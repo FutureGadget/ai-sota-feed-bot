@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/fast-inference",
   "source_hash": "8dd27088f3fbdba3aaf364c49d68a3fa157bdab7648f4d3229914dbc10af1664",
-  "translated_at": "2026-12-06T08:11:51.089366+00:00",
+  "translated_at": "2026-12-07T04:59:33.963211+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "fast-inference",
@@ -66,50 +66,66 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of three unrelated projects that share one goal: serving LLMs faster below the model layer. It began with Resin, a native scheduler for inference engines, and was followed by Hibana, an arXiv paper on agentic inference for unified-memory devices.",
+    "tldr": "Это неформальная подборка из трёх не связанных между собой проектов с общей целью — ускорить сервинг LLM на уровне ниже самой модели. Началось всё с Resin, нативного планировщика для движков инференса, затем появился Hibana — статья на arXiv об агентном инференсе на устройствах с унифицированной памятью.",
     "stale": false,
-    "whats_new": "Warmctl, a new open-source tool shared on Show HN, targets slow cold starts for vLLM servers, adding a startup-latency fix to a thread about scheduling and local serving.",
-    "why_it_matters": "Inference latency increasingly depends on the layers around the model (request scheduling, memory layout, server warm-up), and each of these projects targets one of those layers.",
-    "take_for_builders": "If vLLM startup time limits your autoscaling, measure your current cold-start time first, then trial Warmctl on a non-production replica and compare.",
+    "whats_new": "Warmctl — новый open-source-инструмент, представленный на Show HN, — нацелен на медленный холодный старт серверов vLLM. Он добавляет в обсуждение планирования и локального сервинга способ сократить задержку запуска.",
+    "why_it_matters": "Задержка инференса всё сильнее зависит от слоёв вокруг модели — планирования запросов, раскладки памяти и прогрева сервера. Каждый из этих проектов нацелен на один из таких слоёв.",
+    "take_for_builders": "Если время запуска vLLM ограничивает автомасштабирование, сначала измерьте текущее время холодного старта, затем попробуйте Warmctl на непродакшен-реплике и сравните результаты.",
     "beats": [
       {
-        "kicker": "SCHEDULING",
+        "kicker": "ПЛАНИРОВАНИЕ",
         "tone": "launch",
-        "headline": "Resin: a native scheduler for LLM inference engines",
-        "summary": "A Show HN project that puts request scheduling into a native component sitting in front of the inference engine.",
+        "headline": "Resin: нативный планировщик для движков инференса LLM",
+        "summary": "Проект с Show HN, который переносит планирование запросов в нативный компонент перед движком инференса.",
         "sids": [
           "0a5f683f2cf3f23c"
         ]
       },
       {
-        "kicker": "LOCAL",
+        "kicker": "ЛОКАЛЬНО",
         "tone": "rising",
-        "headline": "Hibana targets agentic inference on unified-memory devices",
-        "summary": "Research on running agent workloads such as coding with open-weight models on local hardware with shared CPU/GPU memory.",
+        "headline": "Hibana нацелен на агентный инференс на устройствах с унифицированной памятью",
+        "summary": "Исследование о запуске агентных нагрузок, например программирования, на открытых моделях на локальном железе с общей памятью CPU/GPU.",
         "sids": [
           "a38548abbeed9a82"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Warmctl tackles vLLM cold starts",
-        "summary": "A Show HN tool aimed at the startup delay before a vLLM server can take traffic.",
+        "headline": "Warmctl борется с холодным стартом vLLM",
+        "summary": "Инструмент с Show HN, нацеленный на задержку при запуске, прежде чем сервер vLLM сможет принимать трафик.",
         "sids": [
           "131509a7651f4930"
         ]
       }
     ],
     "open_questions": [
-      "Does Warmctl publish cold-start timings against a stock vLLM startup on named models and GPUs?",
-      "Does Resin integrate with vLLM or SGLang, or does it require its own engine?",
-      "Does Hibana release code, and which unified-memory hardware does it benchmark on?"
+      "Публикует ли Warmctl замеры холодного старта в сравнении со стандартным запуском vLLM на конкретных моделях и GPU?",
+      "Интегрируется ли Resin с vLLM или SGLang, или ему нужен собственный движок?",
+      "Выложат ли авторы Hibana код и на каком железе с унифицированной памятью они проводят бенчмарки?"
     ],
     "generated_at": "2026-11-11T00:13:33Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "d7678f3e78cf565a",
+      "editorial.take_for_builders": "b5cc9958d8649e84",
+      "editorial.why_it_matters": "0a1279c7fd4b2d40",
+      "editorial.tldr": "623e08c4ac79c8b4",
+      "editorial.beats[0].kicker": "5cbc288938e48d2c",
+      "editorial.beats[1].kicker": "646c19373ac9e27e",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "a8927ca51e810453",
+      "editorial.beats[1].headline": "a3d0282150f51230",
+      "editorial.beats[2].headline": "8a6e9cbbb99f94fd",
+      "editorial.beats[0].summary": "9be7eaf873250f39",
+      "editorial.beats[1].summary": "06eac3b64d443dcc",
+      "editorial.beats[2].summary": "a559767ef5736b21",
+      "editorial.open_questions[0]": "a69196e8d3e384ef",
+      "editorial.open_questions[1]": "24bb3f8de48e4c47",
+      "editorial.open_questions[2]": "770c4b782e175e5f",
       "days[0].items[0].editor_note": "d9275d91a674c920",
       "days[1].items[0].editor_note": "8ce16e900515ba62",
       "days[2].items[0].editor_note": "4aebfb02cf565cf9"

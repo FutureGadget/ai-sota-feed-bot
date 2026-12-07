@@ -2,8 +2,8 @@
   "locale": "ko",
   "source_path": "/storyline/cost-inference",
   "source_hash": "9bab962df4ab85ba1d411115de4f9b3ffe84171688caa097617b030da18fee7e",
-  "translated_at": "2026-11-20T04:23:28.149593+00:00",
-  "model": "google-translate-v2",
+  "translated_at": "2026-12-07T04:40:35.168935+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "cost-inference",
   "label": "Cost Inference",
@@ -30,7 +30,7 @@
           "why_it_matters": "Matches feed focus: agentic.",
           "sid": "282dddb5d1dcd0de",
           "published": "2026-11-02T15:51:46+00:00",
-          "editor_note": "전제는 다음과 같습니다. 추론 에너지는 시퀀스를 따라 비선형적으로 증가하는데, 토큰당 정액 요금제는 이를 숨기고 있습니다."
+          "editor_note": "추론 에너지는 시퀀스를 따라 비선형적으로 증가하며, 균일한 토큰당 과금은 이를 가린다는 전제를 제시한다."
         }
       ]
     },
@@ -45,7 +45,7 @@
           "summary_1line": "Benchmarking OSS inference vendors on cost/latency",
           "sid": "2cf9e0b91befb6ce",
           "published": "2026-11-16T14:51:47+00:00",
-          "editor_note": "OSS 추론 벤더들의 비용과 지연 시간을 비교할 수 있는 재현 가능한 도구를 추가합니다."
+          "editor_note": "OSS 추론 벤더를 비용과 레이턴시 기준으로 비교할 수 있는 재현 가능한 하니스를 추가한다."
         }
       ]
     },
@@ -61,50 +61,73 @@
           "why_it_matters": "Matches feed focus: agentic, eval.",
           "sid": "d5e4755c357c37b0",
           "published": "2026-11-18T12:26:42+00:00",
-          "editor_note": "코딩 에이전트의 GPU 사용량을 줄이기 위해 타임아웃 계층 구조를 제안하여 스레드를 에이전트로 이동합니다."
+          "editor_note": "논의를 에이전트로 옮겨, 코딩 에이전트의 GPU 지출을 줄이는 타임아웃 캐스케이드를 제안한다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a loose research thread on inference cost, not one event. It opened with an arXiv paper arguing that per-token billing hides cost: each token added to the KV-cache makes later tokens more expensive, so energy grows non-linearly with sequence length.",
+    "tldr": "이 글은 단일 사건이 아니라 추론 비용을 둘러싼 느슨한 연구 흐름이다. 시작은 토큰당 과금이 비용을 가린다고 주장한 arXiv 논문이다. KV-cache에 토큰이 하나 추가될 때마다 이후 토큰의 비용이 커지므로, 에너지는 시퀀스 길이에 따라 비선형적으로 증가한다는 것이다.",
     "stale": false,
-    "whats_new": "A Nov 18 arXiv paper proposes timeout cascades to cut the GPU cost of coding agents, two days after an open-source benchmark compared OSS inference vendors on cost and latency.",
-    "why_it_matters": "Long-context and agentic workloads cost more than flat per-token prices suggest, so vendor choice and agent run limits are cost levers, not just latency settings.",
-    "take_for_builders": "Measure your agent's cost per completed task across context lengths before picking a vendor, and test a timeout cap on long-running agent attempts.",
+    "whats_new": "11월 18일 공개된 arXiv 논문이 코딩 에이전트의 GPU 비용을 줄이기 위한 타임아웃 캐스케이드를 제안했다. 이틀 전에는 오픈소스 벤치마크가 OSS 추론 벤더를 비용과 레이턴시 기준으로 비교한 바 있다.",
+    "why_it_matters": "롱 컨텍스트와 에이전트 워크로드는 균일한 토큰당 가격이 시사하는 것보다 비용이 더 든다. 따라서 벤더 선택과 에이전트 실행 한도는 레이턴시 설정만이 아니라 비용 조절 수단이다.",
+    "take_for_builders": "벤더를 고르기 전에 컨텍스트 길이별로 에이전트의 완료 작업당 비용을 측정하고, 오래 실행되는 에이전트 시도에 타임아웃 상한을 적용해 테스트한다.",
     "beats": [
       {
-        "kicker": "THE MODEL",
+        "kicker": "모델",
         "tone": "launch",
-        "headline": "Paper argues tokens are not equally expensive",
-        "summary": "KV-cache growth makes later tokens cost more energy than earlier ones.",
+        "headline": "논문, 토큰마다 비용이 다르다고 주장",
+        "summary": "KV-cache가 커질수록 뒤쪽 토큰은 앞쪽 토큰보다 에너지가 더 많이 든다.",
         "sids": [
           "282dddb5d1dcd0de"
         ]
       },
       {
-        "kicker": "MEASUREMENT",
+        "kicker": "측정",
         "tone": "rising",
-        "headline": "Open-source benchmark compares OSS inference vendors on cost and latency",
+        "headline": "오픈소스 벤치마크, OSS 추론 벤더를 비용과 레이턴시로 비교",
         "sids": [
           "2cf9e0b91befb6ce"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Timeout cascades proposed to cut coding-agent compute",
-        "summary": "Targets agent runs, one of the heaviest GPU consumers.",
+        "headline": "코딩 에이전트의 연산량을 줄이는 타임아웃 캐스케이드 제안",
+        "summary": "GPU를 가장 많이 쓰는 워크로드 중 하나인 에이전트 실행을 겨냥한다.",
         "sids": [
           "d5e4755c357c37b0"
         ]
       }
     ],
     "open_questions": [
-      "Do any inference providers price long-context tokens to reflect KV-cache cost?",
-      "How much do timeout cascades save on a public coding-agent benchmark, and at what pass-rate loss?",
-      "Do the inference-bench vendor rankings hold across model sizes and context lengths?"
+      "KV-cache 비용을 반영해 롱 컨텍스트 토큰 가격을 책정하는 추론 제공업체가 있을까?",
+      "타임아웃 캐스케이드는 공개 코딩 에이전트 벤치마크에서 비용을 얼마나 절감하며, 통과율은 얼마나 떨어질까?",
+      "inference-bench의 벤더 순위는 모델 크기와 컨텍스트 길이가 달라져도 유지될까?"
     ],
     "generated_at": "2026-11-20T00:12:40Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "02631ce8b19a3080",
+      "editorial.take_for_builders": "204ff119c7e5ca91",
+      "editorial.why_it_matters": "b4faff10699deaa9",
+      "editorial.tldr": "c74bf9ccf2cc8e56",
+      "editorial.beats[0].kicker": "01b9305fcfdb3571",
+      "editorial.beats[1].kicker": "337f53b9317649e9",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "aae89b0f96a2107c",
+      "editorial.beats[1].headline": "206df99f8ee5336e",
+      "editorial.beats[2].headline": "6b6beb24ab11f117",
+      "editorial.beats[0].summary": "274b685423e5c7d1",
+      "editorial.beats[2].summary": "c81825635142e549",
+      "editorial.open_questions[0]": "093d168c153e4449",
+      "editorial.open_questions[1]": "a99dee2c61bda1bc",
+      "editorial.open_questions[2]": "8e06a7efeca732cc",
+      "days[0].items[0].editor_note": "b5020ea56208a73f",
+      "days[1].items[0].editor_note": "79a83157160330a9",
+      "days[2].items[0].editor_note": "63e7f69ec3053c28"
+    }
   }
 }

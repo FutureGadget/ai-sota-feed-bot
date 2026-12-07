@@ -1,9 +1,545 @@
 {
   "locale": "ko",
   "source_path": "/topic/vector-kb",
-  "source_hash": "11b4b41149762afec31d6ee59aefff72a91de0b8c8558ae13f272454d385e546",
-  "translated_at": "2026-11-07T03:21:50.338660+00:00",
-  "model": "claude-opus-5-5 (refresh of google/gemma-4-e4b)",
+  "source_hash": "010462cf9eb4765031cced3c2baadb0104e9d1fc5ad7617729a602deecdae9f0",
+  "translated_at": "2026-12-07T04:54:26.282218+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
-  "title": "외부 지식 기반: 벡터 및 그래프 검색"
+  "slug": "vector-kb",
+  "kind": "solution",
+  "title": "외부 지식 베이스: 벡터 및 그래프 검색",
+  "area": null,
+  "status": "active",
+  "summary": "장기 기억을 컨텍스트 윈도우 *밖*의 외부 저장소로 옮긴다. 벡터 인덱스의 임베딩, 또는 엔티티와 관계로 이뤄진 지식 그래프(혹은 둘 다)를 쓰고, 각 단계에서 관련된 부분만 검색해 가져온다. 에이전트가 프롬프트에 들어가는 양보다 더 많이 \"기억\"하는 방식이다.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>장기 기억을 컨텍스트 윈도우 <em>밖</em>의 외부 저장소로 옮긴다. 벡터 인덱스의 임베딩, 또는 엔티티와 관계로 이뤄진 지식 그래프(혹은 둘 다)를 쓰고, 각 단계에서 관련된 부분만 검색해 가져온다. 에이전트가 프롬프트에 들어가는 양보다 더 많이 &quot;기억&quot;하는 방식이다.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>top-k 벡터 유사도는 출발점일 뿐 정답이 아니다.</strong> 프로덕션 스택은 하이브리드 검색으로 수렴하고 있다. 밀집 벡터와 BM25 계열의 어휘 검색을 Reciprocal Rank Fusion 같은 방식으로 결합하고, 메타데이터로 필터링한 뒤 리랭킹한다. 지식 그래프는 평면적 임베딩이 구조적으로 놓치는 전역 컨텍스트, 멀티홉 질문, 출처 추적을 보완한다. 그래프 구축 비용도 낮아지고 있으며, LLM 추출을 동시 출현(co-occurrence) 그래프가 대체하는 추세다.</p>\n<p><strong>저장소는 팀이 이미 운영 중인 인프라로 통합되고 있다.</strong> Valkey, Elasticsearch, AlloyDB, DynamoDB가 모두 운영 데이터 옆에서 벡터 검색을 제공하므로, 별도의 벡터 데이터베이스와 동기화 작업은 점점 필수가 아니게 되고 있다. 대신 새 시스템을 운영하는 부담 없이 벤더별 과금과 기능에 묶이는 트레이드오프가 생긴다.</p>\n<p><strong>회수 품질은 인덱스 앞단에서 결정된다.</strong> 임베딩 모델, 임베딩 전에 구조화된 레코드를 직렬화하는 방식, 리랭크 단계가 저장소 선택보다 결과에 더 큰 영향을 준다. 로컬 저장소도 경로에 LLM 없이 높은 LongMemEval 회수율에 도달할 수 있다.</p>\n<p><strong>열린 질문은 유사도가 애초에 올바른 기본 연산인가 하는 점이다.</strong> 바이템포럴(bi-temporal) 관계형 저장소, 벡터-심볼릭 메모리, 동시 출현 그래프는 정확하고 구조화되었으며 시간을 인식하는 회수를 주장한다. Root Memories 같은 벤치마크는 유사도 검색이 어휘가 아니라 논리적으로 관련된 사실을 놓친다는 점을 보여준다. 이런 대안 대부분은 아직 단일 프로젝트 수준이므로, 벡터 기본값을 대체하는 것이 아니라 그 기본값에 가해지는 설계 압력으로 보는 것이 좋다.</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>검색 단계가 하나 늘어 레이턴시가 추가되고, 최신성과 일관성을 유지해야 하는 인덱스도 생긴다. 회수 품질은 청킹, 임베딩, 리랭킹 수준에 좌우되며 평가하기도 어렵다. 그래프는 모델링과 유지 보수 비용이 들지만 벡터로는 답할 수 없는 멀티홉·연결 질의에 답할 수 있다.</p>\n<p>기존 데이터 저장소에 벡터를 통합하면 동기화 작업은 없어지지만, 검색 기능과 가격이 해당 벤더에 종속된다.</p>\n<p>지속적으로 보존할 지식이 크고, 질의가 드물며, 매 턴보다 느리게 변할 때 가장 적합하다.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>\"에이전트의 두뇌를 위해 데이터베이스를 산다\"는 접근이다. 메모리를 컨텍스트 윈도우보다 훨씬 크게 확장할 수 있고 독립적으로 테스트할 수 있다. 반면 메모리가 직접 소유해야 하는 검색 시스템이 되어, 최신성, 삭제(eviction), 평가 부담이 따라온다.</p>\n<p>다른 데이터베이스를 추가하기 전에 이미 운영 중인 데이터베이스가 벡터를 제공할 수 있는지 먼저 확인한다. <a href=\"/topic/context-compaction\">컨텍스트 압축</a>을 대체하는 것이 아니라 함께 쓰는 방식이며, 검색 품질과 출처 표기는 <a href=\"/topic/grounding\">그라운딩</a>을 참고.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "hybrid-and-graph",
+      "title": "top-k 벡터를 넘어서: 하이브리드 검색과 지식 그래프",
+      "summary": "프로덕션 수준의 회수에는 리랭크를 곁들인 밀집+어휘 검색이 필요하고, 멀티홉과 출처 추적에는 그래프가 필요하다. 그래프 구축은 LLM 추출 없이도 점점 저렴해지고 있다.",
+      "count": 4
+    },
+    {
+      "key": "datastores-you-run",
+      "title": "이미 운영 중인 데이터 저장소에서 수행하는 검색",
+      "summary": "Valkey, Elasticsearch, AlloyDB, DynamoDB, Postgres 확장이 이제 벡터 계층 역할을 겸한다. 멀티테넌시를 위한 필터를 검색 중에 적용해 별도의 벡터 DB와 동기화 작업을 없앤다.",
+      "count": 7
+    },
+    {
+      "key": "recall-quality",
+      "title": "회수율은 저장소가 아니라 임베딩과 랭킹에서 갈린다",
+      "summary": "임베더 선택, 레코드 직렬화, 리랭킹이 인덱스 브랜드보다 회수율에 더 큰 영향을 주며, 경로에 LLM 없이도 높은 회수율에 도달할 수 있다.",
+      "count": 4
+    },
+    {
+      "key": "beyond-vectors",
+      "title": "구조화 및 비벡터 메모리 설계",
+      "summary": "바이템포럴 SQL, 벡터-심볼릭 대수, 동시 출현 그래프는 에이전트 메모리에서 정확하고 구조화된 회수가 유사도 검색을 앞설 수 있다고 주장한다. 대부분은 초기 단계의 프로젝트다.",
+      "count": 4
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-01-milvus-unauthenticated-takeover",
+      "topic": "vector-kb",
+      "date": "2026-12-01",
+      "title": "인증 없는 요청 한 번으로 Milvus 관리 포트를 통해 클러스터 전체의 인증이 해제된다",
+      "theme": "datastores-you-run",
+      "html": "<p>Remedio&#x27;s의 공개 내용에 따르면, Milvus 관리 포트에 인증 없는 요청 한 번만 보내도 클러스터 전체의 인증이 꺼진다. 이후 공격자는 저장된 모든 벡터, 문서, 자격 증명을 장악할 수 있으며, 연구진은 이를 원격 코드 실행으로까지 연결했다.</p>\n<p>개발자 관점에서 보면, 자체 호스팅 벡터 저장소에는 에이전트가 신뢰하는 검색 코퍼스가 들어 있으므로 관리 플레인도 에이전트의 공격 표면에 속한다. 관리 포트는 접근 가능한 네트워크에 노출하지 않고, 수정된 릴리스로 패치하며, 포트가 한 번이라도 노출됐다면 저장소의 내용이 침해된 것으로 간주해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "d5061255abe37077",
+          "title": "AI infrastructure security: Taking over a vector database without credentials"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-29-pg-pinecone-filtered-ivf",
+      "topic": "vector-kb",
+      "date": "2026-11-29",
+      "title": "pg_pinecone, 기존 pgvector 컬럼에 검색 중 필터링 방식의 벡터 인덱스를 추가",
+      "theme": "datastores-you-run",
+      "html": "<p>Pinecone이 Pinecone 계정 없이 기존 pgvector 컬럼을 인덱싱하는 Apache-2.0 Postgres 확장 pg_pinecone을 공개했다. 네이티브 엔진은 RaBitQ 압축(차원당 약 1비트)을 적용한 IVF 클러스터링을 사용하며, 선택도에 따라 전략을 골라 검색 중에 필터를 적용한다. 사후 필터링 방식의 HNSW는 테넌트 하나처럼 좁은 필터에서 너무 적은 행을 반환할 수 있다.</p>\n<p>벤더가 밝힌 수치로는, 행의 10%가 일치하는 조건에서 <strong>12.3ms에 회수율 1.000</strong>을 기록했다. 반복 스캔을 적용한 HNSW는 최대 0.920(5.9ms)이었다. 768차원 벡터 100만 개 기준 인덱스 크기는 <strong>136MB</strong>로, 반정밀도 HNSW의 2GB에 비해 작았다. 선택 사항인 원격 엔진은 SQL 변경 없이 검색을 Pinecone으로 오프로드한다.</p>\n<p>개발자 관점에서 보면, Postgres 기반 멀티테넌트 RAG에서 더는 필터와 회수율 중 하나를 고를 필요가 없어진다. 자체 테넌트 규모 편차에서 직접 벤치마크해 봐야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "be8b80fc934e7f93",
+          "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-jetriever-utility-scored-memory-retrieval",
+      "topic": "vector-kb",
+      "date": "2026-11-18",
+      "title": "유사도가 아니라 유용성을 기준으로 모든 메모리를 점수화했더니, 간접 질의의 85%에서 알맞은 메모리가 1순위로 나왔다",
+      "theme": "beyond-vectors",
+      "html": "<p><strong>Jetriever</strong>는 에이전트 메모리에서 유사도 검색을 쓰지 않는다. 의사결정 모델(Jev)이 저장된 모든 메모리가 현재 질문에 얼마나 유용한지 점수를 매긴다. 유용한 메모리가 질문과 닮지 않은 InMind의 간접 질의 과제 125개에서, 정답 대화를 1순위로 올린 비율은 <strong>84.8%</strong>였다. 같은 조건의 BM25와 MiniLM 대조군은 각각 1.6%와 0%였다. MemoryAgentBench 질문 60개에서는 55.4%로 ReFind의 44.3%를 앞섰다.</p>\n<p>비용은 전체 풀에 대한 모델 호출이다. InMind 질문당 약 <strong>$0.008</strong>, MemoryAgentBench 질문당 $0.031이다. 소규모 개인 저장소에는 저렴하지만 풀 크기에 비례해 선형으로 늘어나므로, 대규모 저장소에서는 저비용 1단계 필터 뒤의 리랭커로 쓰는 것이 적절하다.</p>",
+      "evidence": [
+        {
+          "sid": "b5bf234c229cd676",
+          "title": "Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-memory",
+          "title": "Agents forget across steps and sessions"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-17-dynamodb-native-vector-search",
+      "topic": "vector-kb",
+      "date": "2026-08-17",
+      "title": "DynamoDB, 애플리케이션 행과 함께 쓰는 네이티브 벡터 검색 추가",
+      "theme": "datastores-you-run",
+      "html": "<p>Amazon DynamoDB가 이제 임베딩을 애플리케이션 데이터 옆에 저장하고, <strong><code>SearchVectors</code> API</strong>로 근사 최근접 이웃 쿼리를 실행한다. 필터링된 유사도 검색과 설정 가능한 인덱스도 지원한다. 공개된 사양은 최대 4,096차원, 유클리드/코사인/내적 거리, 수조 개 벡터 규모에서 한 자릿수 밀리초 레이턴시다.</p>\n<p>이미 DynamoDB를 쓰는 팀은 두 시스템을 동기화하는 부담을 덜 수 있다. 대신 과금 항목이 새로 생긴다. 기존 DynamoDB 요금에 더해 기록한 데이터, 검색당 처리한 데이터, 저장한 데이터에 바이트 단위로 요금이 부과된다.</p>",
+      "evidence": [
+        {
+          "sid": "7b2b4d44ea281840",
+          "title": "AWS Introduces Native Vector Search for DynamoDB"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-16-nemotron-3-embed-rteb",
+      "topic": "vector-kb",
+      "date": "2026-07-16",
+      "title": "NVIDIA Nemotron 3 Embed가 RTEB 1위를 기록했고, 1B 모델은 이전 모델 대비 오류를 27% 줄였다",
+      "theme": "recall-quality",
+      "html": "<p>NVIDIA의 Nemotron 3 Embed 라인이 다국어·다도메인 검색 벤치마크 RTEB에서 <strong>종합 1위</strong>를 차지했다. 플래그십 8B 모델의 점수는 78.5%다. 더 작은 <strong>1B 모델은 이전 모델 대비 오류율을 27% 줄였다</strong>.</p>\n<p>임베더를 교체하면 인덱스, 청킹, 리랭크를 건드리지 않고도 그 위에 구축된 모든 검색 아키텍처의 상한이 올라간다. 검색 품질이 좋아지면 에이전트가 더 적은 검색 호출로 근거를 찾으므로, 정확도뿐 아니라 비용과 레이턴시를 줄이는 수단이기도 하다.</p>",
+      "evidence": [
+        {
+          "sid": "980d749ecfc6165f",
+          "title": "NVIDIA Nemotron 3 Embed Ranks #1 Overall on RTEB, Advancing Agentic Retrieval"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-03-alloydb-ai-functions",
+      "topic": "vector-kb",
+      "date": "2026-07-03",
+      "title": "AlloyDB, 데이터베이스 내부에서 벡터·하이브리드 검색과 자연어 질의 제공",
+      "theme": "datastores-you-run",
+      "html": "<p>Google의 AlloyDB는 <strong>벡터 및 하이브리드 검색, 자연어-SQL 변환, AI 함수</strong>를 묶어 제공한다. AI 함수는 Gemini 같은 파운데이션 모델을 데이터베이스 행에 직접 호출하며, 이 함수들의 성능과 비용도 새로 개선됐다.</p>\n<p>범용 운영 데이터베이스가 검색 계층 역할까지 하게 되면서, 구조화된 필터와 유사도 검색을 기준 데이터 시스템에 대한 하나의 쿼리로 실행할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "04ca1a84bd09d4e2",
+          "title": "AlloyDB AI Functions - now with revolutionary performance boosts and cost savings"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-agentcore-metadata-filtering",
+      "topic": "vector-kb",
+      "date": "2026-07-03",
+      "title": "AgentCore Memory, 멀티테넌트 회수를 위한 구조화된 메타데이터 필터링 추가",
+      "theme": "datastores-you-run",
+      "html": "<p>AWS의 AgentCore Memory가 이제 <strong>설정, 수집, 검색 전 단계에 걸쳐 메타데이터를 전달</strong>한다. 덕분에 유사도 순위를 매기기 전에 테넌트, 문서 유형, 기간 같은 필드로 회상 범위를 좁힐 수 있다. AWS는 이를 멀티 에이전트와 멀티 테넌트 아키텍처용 기능으로 설명한다.</p>\n<p>메타데이터 필터는 하이브리드 검색을 실무에서 보완하는 수단이다. 임베딩 거리에 테넌트 구분을 맡기지 않고 테넌트 경계를 강제하며, 후보 집합도 결정적으로 줄인다.</p>",
+      "evidence": [
+        {
+          "sid": "9283a6f418d96ab7",
+          "title": "Structured memory filtering with metadata in AgentCore Memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-01-tigrag-token-cooccurrence-graph",
+      "topic": "vector-kb",
+      "date": "2026-07-01",
+      "title": "TIGRAG, LLM 추출 대신 토큰 동시 출현으로 검색 그래프 구축",
+      "theme": "hybrid-and-graph",
+      "html": "<p>TIGRAG는 LLM 추출 파이프라인 대신 <strong>토큰 동시 출현 통계</strong>(코퍼스에 대한 슬라이딩 윈도우 카운트)로 지식 그래프를 구성한다. 이후 이 그래프를 신경망 리랭킹과 결합해 멀티홉 검색에 활용한다.</p>\n<p>멀티홉 QA에서 dense 방식 및 LLM으로 추출한 GraphRAG와 같거나 더 나은 성능을 내면서 인덱싱 시간, 추론 레이턴시, 프롬프트 크기를 줄였다고 보고한다. 그래프 구축은 프로덕션에 쓰기엔 너무 느리고 비싸다는 통상적인 반론을 약화시키는 결과다.</p>",
+      "evidence": [
+        {
+          "sid": "c54c0758c14bd2c6",
+          "title": "Efficient Retrieval-Augmented Generation via Token Co-occurrence Graphs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-01-graphrag-vector-limits",
+      "topic": "vector-kb",
+      "date": "2026-07-01",
+      "title": "벡터 RAG는 전역 컨텍스트, 멀티홉 추론, 출처 추적에서 한계를 보인다",
+      "theme": "hybrid-and-graph",
+      "html": "<p>Cassie Shum의 InfoQ GraphRAG 발표는 전통적인 벡터 검색이 구조적으로 실패하는 세 가지 지점으로 <strong>전역 컨텍스트, 멀티홉 추론, 출처 추적</strong>을 꼽는다. 해법으로는 오케스트레이션 로직을 데이터 계층으로 내리는, 의미 구조를 갖춘 지식 그래프를 제안한다.</p>\n<p>그래프와 벡터 중 무엇을 고를지는 취향이 아니라 유사도 검색이 답할 수 없는 질문이 무엇이냐에 달려 있다. 질문이 여러 문서에 걸치거나 추적 가능한 출처가 필요하다면, 프롬프트 로직을 더 얹기보다 데이터에 구조를 넣는 방향을 계획해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "567c0f7008740f1a",
+          "title": "Presentation: Graph RAG: Building Smarter Retrieval Workflows with Knowledge Graphs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-target-campaign-matching",
+      "topic": "vector-kb",
+      "date": "2026-06-30",
+      "title": "Target, 규칙 기반 캠페인 매칭을 임베딩, 벡터 검색, LLM 리랭크로 대체",
+      "theme": "recall-quality",
+      "html": "<p>Target은 규칙 기반 워크플로를 대체해, 예측에 쓸 과거 마케팅 캠페인을 <strong>임베딩, 벡터 검색, LLM 랭킹</strong>으로 찾아낸다. top-1 커버리지 <strong>75%, top-3 커버리지 100%</strong>를 보고했으며, 캠페인 결과를 다시 반영해 검색을 개선한다.</p>\n<p>성능 향상이 벡터 저장소 선택이 아니라 레코드를 임베딩하고 리랭크하는 방식과 피드백 루프에서 나온 프로덕션 사례다.</p>",
+      "evidence": [
+        {
+          "sid": "9a34e69e3da208ca",
+          "title": "Inside Target’s LLM-Based System for Semantic Matching in Marketing Forecast Pipelines"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-permutation-invariant-embeddings",
+      "topic": "vector-kb",
+      "date": "2026-06-30",
+      "title": "직렬화된 레코드의 필드 순서가 임베딩 검색 품질을 조용히 좌우한다",
+      "theme": "recall-quality",
+      "html": "<p>구조화된 메타데이터 레코드를 임베딩하려면 필드를 문자열로 직렬화해야 하고, 이때 필드 순서가 고정된다. 표준 파인튜닝 인코더는 필드 레이블이 아니라 절대 위치를 학습하기 때문에, 필드 순서를 바꿔 인덱스를 다시 만들면 <strong>nDCG@10이 7.4포인트 떨어진다</strong>. 논문은 이 의존성을 없애는 순열 불변 파인튜닝을 제안한다.</p>\n<p>카탈로그나 스키마 레코드를 임베딩한다면 직렬화도 검색 모델의 일부다. 인덱스를 튜닝하기 전에 직렬화부터 고정해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "648e4fc20120543d",
+          "title": "Field Order Should Not Matter: Permutation-Invariant Embedding Model Fine-Tuning for Structured Metadata Retrieval"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-elastic-atlas-memory",
+      "topic": "vector-kb",
+      "date": "2026-06-30",
+      "title": "Elastic의 오픈소스 Atlas, Elasticsearch 기반 계층형 에이전트 메모리를 구축하고 MCP로 제공",
+      "theme": "datastores-you-run",
+      "html": "<p>Elastic이 에이전트 메모리 세 범주를 Elasticsearch에 보관하고, 사용자별로 메모리를 격리하며, <a href=\"/topic/mcp\">MCP</a>로 에이전트와 연결하는 <strong>Atlas</strong>를 오픈소스로 공개했다. 질의응답 평가에서 <strong>Recall@10 0.89</strong>를 기록했다.</p>\n<p>검색 저장소는 새 의존성이 아니라 팀이 이미 운영 중인 검색 클러스터이며, 사용자별 격리도 애플리케이션 코드가 아니라 플랫폼이 제공한다.</p>",
+      "evidence": [
+        {
+          "sid": "ca2de3ecb9f0eb55",
+          "title": "Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-27-betterdb-valkey-context-layer",
+      "topic": "vector-kb",
+      "date": "2026-06-27",
+      "title": "BetterDB, 에이전트 메모리, 시맨틱 캐싱, 타입 기반 검색을 하나의 Valkey 인스턴스에 통합",
+      "theme": "datastores-you-run",
+      "html": "<p>BetterDB가 MIT 라이선스의 <strong>Valkey 네이티브 컨텍스트 계층</strong>을 공개했다. 에이전트 메모리, 시맨틱 및 다중 티어 캐싱, 타입이 있는 검색 패키지(npm, PyPI)로 구성되며, 로컬이든 호스팅이든 Valkey나 Redis 호환 인스턴스 어디서나 동작한다.</p>\n<p>별도의 벡터 DB를 사야 하는 단계가 팀이 이미 운영하는 캐시로 흡수된다. 메모리와 캐싱이 하나의 기반을 공유하므로 두 시스템의 일관성을 맞출 필요가 없다.</p>",
+      "evidence": [
+        {
+          "sid": "4532a97181f06d93",
+          "title": "Show HN: BetterDB, MIT Valkey-native context layer for AI agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-22-fernme-hebbian-memory-graph",
+      "topic": "vector-kb",
+      "date": "2026-06-22",
+      "title": "FERNme, LLM 호출을 거의 쓰지 않고 동시 출현으로 메모리 그래프 구축",
+      "theme": "beyond-vectors",
+      "html": "<p>FERNme는 <strong>퍼지 엣지와 헵 방식 동시 출현 규칙</strong>으로 메모리 태그를 만들어 에이전트 메모리 그래프를 키운다. 구조는 임베딩이 아니라 함께 나타나는 항목에서 만들어지며, 업데이트에 필요한 LLM 호출은 거의 0회다.</p>\n<p>읽기 경로뿐 아니라 <em>쓰기</em> 경로에서도 LLM을 배제하면, 대부분의 메모리 계층이 사실을 추출하느라 매 턴 치르는 토큰 비용이 사라진다. 다만 취미 규모의 프로젝트이므로 벤치마크가 아니라 설계 아이디어로 봐야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "eb5267262e7d31c8",
+          "title": "Show HN: FERNme – agent memory that updates with ~zero LLM calls"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-20-vsa-algebraic-memory",
+      "topic": "vector-kb",
+      "date": "2026-06-20",
+      "title": "코딩 에이전트가 RAG 대신 대수적(벡터-심볼릭) 메모리를 채택",
+      "theme": "beyond-vectors",
+      "html": "<p>Show HN에 올라온 코딩 에이전트 raidho는 RAG 방식의 최근접 이웃 조회 대신 <strong>벡터 심볼릭 아키텍처(VSA)</strong> 메모리를 쓴다. 사실을 임베딩 거리로 검색하는 것이 아니라 대수적 바인딩과 번들링 연산으로 결합한다.</p>\n<p>초기 단계의 단일 프로젝트 사례다. 일부 에이전트 워크로드에서는 정확한 구조적 회상이 모호한 유사도 검색보다 나을 수 있다는 더 넓은 논의의 일부로 볼 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "e596543fdecfca96",
+          "title": "Show HN: Coding agent with algebraic memory (VSA) instead of RAG"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-20-memharness-bitemporal-sqlite",
+      "topic": "vector-kb",
+      "date": "2026-06-20",
+      "title": "Memharness, 바이템포럴 에이전트 메모리를 SQLite 파일 하나에 보관",
+      "theme": "beyond-vectors",
+      "html": "<p>Memharness는 에이전트 메모리를 <strong>단일 SQLite 파일에 바이템포럴 방식으로</strong> 저장한다. 각 사실에 그것이 참이었던 시점과 기록된 시점을 함께 남기므로, 회상은 임베딩이 아니라 시간과 구조에 의존한다.</p>\n<p>\"지난 화요일에 우리가 무엇을 믿고 있었나\" 같은 질문에는 시간 컬럼을 가진 관계형 저장소가 유사도 검색이 줄 수 없는 정확한 답을 준다. 운영할 별도 서비스도 필요 없다.</p>",
+      "evidence": [
+        {
+          "sid": "623de2bad771dca8",
+          "title": "Show HN: Memharness – Bi-temporal memory for AI agents, in one SQLite file"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-18-memweave-local-recall-no-llm",
+      "topic": "vector-kb",
+      "date": "2026-06-18",
+      "title": "로컬 메모리 저장소가 회수 경로에 LLM 없이 LongMemEval-S에서 Recall@5 98% 달성",
+      "theme": "recall-quality",
+      "html": "<p>오픈소스 로컬 에이전트 메모리 memweave가 LLM 호출이나 API 키 없이 <strong>LongMemEval-S에서 Recall@5 98%</strong>를 기록했다고 보고했다.</p>\n<p>표준 메모리 벤치마크에서 높은 recall은 검색 엔지니어링만으로 달성할 수 있다. 병목은 모델 규모가 아니며, 회상 경로를 로컬에서 저렴하고 결정적으로 유지할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "2d698f04404f697d",
+          "title": "Local Agent Memory with 98% Recall-5 on LongMemEval-S, no LLMs, no API Key"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-18-hybrid-retrieval-rrf",
+      "topic": "vector-kb",
+      "date": "2026-06-18",
+      "title": "벡터 검색만으로는 부족하다. BM25와 벡터 결과를 Reciprocal Rank Fusion으로 결합한다",
+      "theme": "hybrid-and-graph",
+      "html": "<p>InfoQ의 실무자 기고는 벡터 검색만으로 구성한 RAG 파이프라인의 한계를 설명하고, <strong>BM25 어휘 검색 결과와 벡터 검색 결과를 Reciprocal Rank Fusion(RRF)으로 결합</strong>하는 사내 옴니 검색 애플리케이션을 소개한다.</p>\n<p>dense와 어휘 검색을 합친 하이브리드 검색에 보통 리랭크 단계를 더하는 것이 프로덕션의 최소 기준이다. 단순 top-k 유사도 검색은 키워드 검색이 잡아내는 정확한 용어, ID, 이름을 놓친다.</p>",
+      "evidence": [
+        {
+          "sid": "425a66a9c84b30ae",
+          "title": "Article: Why Vector Search Alone Isn't Enough: Hybrid Retrieval for RAG"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-18-agent-memory-layers-compared",
+      "topic": "vector-kb",
+      "date": "2026-06-18",
+      "title": "Letta, Mem0, Graphiti, Cognee는 그래프 대 벡터 메모리에 대해 서로 다른 입장을 취한다",
+      "theme": "hybrid-and-graph",
+      "html": "<p>오픈 에이전트 메모리 시스템을 비교한 조사에서 <strong>Letta, Mem0, Graphiti, Cognee</strong>를 다룬다. 모두 외부 메모리를 에이전트가 호출하는 계층으로 제공하지만, 사실을 벡터 인덱스에 두는지, 엔티티와 관계로 이뤄진 지식 그래프에 두는지, 아니면 둘 다 쓰는지가 다르다.</p>\n<p>메모리 계층을 고른다는 것은 대체로 이 입장을 고르는 일이다. 그래프는 평면적 임베딩이 놓치는 연결된 멀티홉 질문에 답하지만, 모델링과 유지 보수 비용이 따른다.</p>",
+      "evidence": [
+        {
+          "sid": "5c5003b8c444211d",
+          "title": "Agent Memory Systems and Knowledge Graphs: Letta, Mem0, Graphiti, and Cognee"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-23-grace-graphrag-evidence-interventions",
+      "topic": "grounding",
+      "topic_title": "An agent's answer is only as good as what it retrieved — and whether it can prove it",
+      "date": "2026-11-23",
+      "title": "GRACE perturbs GraphRAG evidence in four controlled ways to show where answers ignore or misuse it"
+    },
+    {
+      "id": "2026-07-14-talranker-tool-adaptive-reranking",
+      "topic": "grounding",
+      "topic_title": "An agent's answer is only as good as what it retrieved — and whether it can prove it",
+      "date": "2026-07-14",
+      "title": "TALRanker decides per document when reranking should call a search tool"
+    },
+    {
+      "id": "2026-07-14-researchqa-citation-grounding",
+      "topic": "grounding",
+      "topic_title": "An agent's answer is only as good as what it retrieved — and whether it can prove it",
+      "date": "2026-07-14",
+      "title": "ResearchQA scores whether answers are backed by verifiable citations, not just correct"
+    },
+    {
+      "id": "2026-06-24-root-memories-logical-recall",
+      "topic": "agent-memory",
+      "topic_title": "Agents forget across steps and sessions",
+      "date": "2026-06-24",
+      "title": "Similarity search misses logically relevant memories; Root Memories benchmarks the gap"
+    }
+  ],
+  "entry_count": 19,
+  "latest_entry_date": "2026-12-01",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "agent-memory",
+      "title": "Agents forget across steps and sessions"
+    },
+    {
+      "slug": "grounding",
+      "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "d5061255abe37077",
+      "title": "AI infrastructure security: Taking over a vector database without credentials"
+    },
+    {
+      "sid": "be8b80fc934e7f93",
+      "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL"
+    },
+    {
+      "sid": "b5bf234c229cd676",
+      "title": "Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility"
+    },
+    {
+      "sid": "7b2b4d44ea281840",
+      "title": "AWS Introduces Native Vector Search for DynamoDB"
+    },
+    {
+      "sid": "980d749ecfc6165f",
+      "title": "NVIDIA Nemotron 3 Embed Ranks #1 Overall on RTEB, Advancing Agentic Retrieval"
+    },
+    {
+      "sid": "04ca1a84bd09d4e2",
+      "title": "AlloyDB AI Functions - now with revolutionary performance boosts and cost savings"
+    },
+    {
+      "sid": "9283a6f418d96ab7",
+      "title": "Structured memory filtering with metadata in AgentCore Memory"
+    },
+    {
+      "sid": "c54c0758c14bd2c6",
+      "title": "Efficient Retrieval-Augmented Generation via Token Co-occurrence Graphs"
+    },
+    {
+      "sid": "567c0f7008740f1a",
+      "title": "Presentation: Graph RAG: Building Smarter Retrieval Workflows with Knowledge Graphs"
+    },
+    {
+      "sid": "9a34e69e3da208ca",
+      "title": "Inside Target’s LLM-Based System for Semantic Matching in Marketing Forecast Pipelines"
+    },
+    {
+      "sid": "648e4fc20120543d",
+      "title": "Field Order Should Not Matter: Permutation-Invariant Embedding Model Fine-Tuning for Structured Metadata Retrieval"
+    },
+    {
+      "sid": "ca2de3ecb9f0eb55",
+      "title": "Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science"
+    },
+    {
+      "sid": "4532a97181f06d93",
+      "title": "Show HN: BetterDB, MIT Valkey-native context layer for AI agents"
+    },
+    {
+      "sid": "eb5267262e7d31c8",
+      "title": "Show HN: FERNme – agent memory that updates with ~zero LLM calls"
+    },
+    {
+      "sid": "e596543fdecfca96",
+      "title": "Show HN: Coding agent with algebraic memory (VSA) instead of RAG"
+    },
+    {
+      "sid": "623de2bad771dca8",
+      "title": "Show HN: Memharness – Bi-temporal memory for AI agents, in one SQLite file"
+    },
+    {
+      "sid": "2d698f04404f697d",
+      "title": "Local Agent Memory with 98% Recall-5 on LongMemEval-S, no LLMs, no API Key"
+    },
+    {
+      "sid": "425a66a9c84b30ae",
+      "title": "Article: Why Vector Search Alone Isn't Enough: Hybrid Retrieval for RAG"
+    },
+    {
+      "sid": "5c5003b8c444211d",
+      "title": "Agent Memory Systems and Knowledge Graphs: Letta, Mem0, Graphiti, and Cognee"
+    }
+  ],
+  "updated": "2026-12-01",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "f93a651c385b5b64",
+      "summary": "45459e22bba6186c",
+      "sections[0].html": "d50d48625158e75f",
+      "sections[1].html": "a46d6051ac2bccdb",
+      "sections[2].html": "340b4a1263c306a2",
+      "sections[3].html": "d38de25c0af8f778",
+      "themes[0].title": "98175ecad37b4818",
+      "themes[1].title": "b8edc27e69267457",
+      "themes[2].title": "a1b204059397632f",
+      "themes[3].title": "b0a2544a85808433",
+      "themes[0].summary": "b8b418eb543ef129",
+      "themes[1].summary": "0b4b5c5838f8e0f3",
+      "themes[2].summary": "5a794341200a3089",
+      "themes[3].summary": "70ccc009e33848a4",
+      "entries[0].title": "fcf6ce7f112576a9",
+      "entries[1].title": "ee52e3efe5da0f39",
+      "entries[2].title": "1f5ec51863faa4c1",
+      "entries[3].title": "6af01d89c996c525",
+      "entries[4].title": "eb97c5188d72f140",
+      "entries[5].title": "7656c5b3c87ad1e0",
+      "entries[6].title": "ef44a7f4e7e5afdc",
+      "entries[7].title": "2c430233de237f79",
+      "entries[8].title": "66ce420b3b4085db",
+      "entries[9].title": "e3678ddf8855764e",
+      "entries[10].title": "3c66f8a5bea110fa",
+      "entries[11].title": "184d147fb1f460b7",
+      "entries[12].title": "309a62dfa41d9454",
+      "entries[13].title": "14b4ffc7d1807167",
+      "entries[14].title": "ea13c3562160250b",
+      "entries[15].title": "4830bad2d1bb8472",
+      "entries[16].title": "d3f43bff3c1f7602",
+      "entries[17].title": "5256b9b6c15c7ddf",
+      "entries[18].title": "493818d62a20c849",
+      "entries[0].html": "daa56b4738f41a9e",
+      "entries[1].html": "0de72ffdff928fcd",
+      "entries[2].html": "53432000a5d500be",
+      "entries[3].html": "ce503224f3b0a982",
+      "entries[4].html": "644da3929e06d266",
+      "entries[5].html": "07108f84661cb259",
+      "entries[6].html": "f41ea76483644b69",
+      "entries[7].html": "760c1c1cfce4eb87",
+      "entries[8].html": "ae70e69a39731f8c",
+      "entries[9].html": "f196534f4773fc81",
+      "entries[10].html": "104238b70f099a83",
+      "entries[11].html": "bf0bd2e92e4821f8",
+      "entries[12].html": "1e9c84a227f482bf",
+      "entries[13].html": "5e018bfa123e7ecb",
+      "entries[14].html": "688949637488b8a9",
+      "entries[15].html": "22824d265440a2a7",
+      "entries[16].html": "047dbb7f13141d18",
+      "entries[17].html": "fe5c1d7544a5d461",
+      "entries[18].html": "9ff75a817d9559cf"
+    }
+  }
 }

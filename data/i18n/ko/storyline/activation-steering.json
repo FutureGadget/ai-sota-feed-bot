@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/activation-steering",
   "source_hash": "ad5ec996cfc99f364816e1b849d0c9d683ecb9593b7ba793c71122ac9858be9e",
-  "translated_at": "2026-12-06T07:33:15.769048+00:00",
+  "translated_at": "2026-12-07T04:39:07.099342+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "activation-steering",
@@ -66,50 +66,66 @@
     }
   ],
   "editorial": {
-    "tldr": "A Nov 13 paper argued that SAE steering applied to every token pushes representations off-distribution and proposed per-token gating that follows the generation trajectory. A Nov 19 paper then recast RL post-training of diffusion transformers as activation steering, tying a costly training step to an inference-time intervention.",
+    "tldr": "11월 13일 논문은 모든 토큰에 SAE 스티어링을 적용하면 표현이 분포 밖으로 밀려난다고 주장하며, 생성 궤적을 따라가는 토큰별 게이팅을 제안했다. 이어 11월 19일 논문은 디퓨전 트랜스포머의 RL 사후 학습을 액티베이션 스티어링으로 재해석해, 비용이 큰 학습 단계를 추론 시점 개입과 연결했다.",
     "stale": false,
-    "whats_new": "A Nov 25 paper, TASK memory, pairs each text memory note with activation steering and a removable knowledge edit, reporting memory-ignoring errors cut to at most 1.5% across ten model-dataset cells on frozen LLMs.",
-    "why_it_matters": "Activation steering is moving from a behavior knob into agent memory, so teams fighting memory hallucination on open-weight models get a no-fine-tuning option beyond better retrieval and prompting.",
-    "take_for_builders": "If your agent ignores or misuses its stored notes on a frozen open-weight model, add a memory-ignoring error rate to your evals now so you can compare TASK-style steering against your current retrieval setup.",
+    "whats_new": "11월 25일 논문 TASK memory는 각 텍스트 메모리 노트에 액티베이션 스티어링과 제거 가능한 지식 편집을 짝지어, 고정된 LLM에서 10개 모델-데이터셋 조합 전반에 걸쳐 메모리 무시 오류를 최대 1.5%까지 줄였다고 보고했다.",
+    "why_it_matters": "액티베이션 스티어링이 동작 제어 수단을 넘어 에이전트 메모리 영역으로 확장되고 있다. 오픈 웨이트 모델에서 메모리 환각과 씨름하는 팀은 더 나은 검색과 프롬프팅 외에 파인튜닝 없이 쓸 수 있는 선택지를 얻는다.",
+    "take_for_builders": "고정된 오픈 웨이트 모델에서 에이전트가 저장된 노트를 무시하거나 잘못 사용한다면, 지금 평가(eval)에 메모리 무시 오류율을 추가해 TASK 방식 스티어링과 현재 검색 구성을 비교해 볼 만하다.",
     "beats": [
       {
-        "kicker": "REFINEMENT",
+        "kicker": "정교화",
         "tone": "launch",
-        "headline": "SAE steering moves from every token to trajectory-aware gating",
-        "summary": "Targets the off-distribution drift that always-on steering causes.",
+        "headline": "SAE 스티어링, 모든 토큰 적용에서 궤적 인식 게이팅으로",
+        "summary": "상시 적용되는 스티어링이 유발하는 분포 이탈 문제를 겨냥한다.",
         "sids": [
           "c782cc86916eca79"
         ]
       },
       {
-        "kicker": "REFRAME",
+        "kicker": "재해석",
         "tone": "turn",
-        "headline": "RL post-training in diffusion transformers recast as activation steering",
+        "headline": "디퓨전 트랜스포머의 RL 사후 학습을 액티베이션 스티어링으로 재해석",
         "sids": [
           "63c5d50779da2bd3"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "TASK memory uses steering plus knowledge edits against memory hallucination",
-        "summary": "Moves steering from output control into how frozen LLMs use stored memories.",
+        "headline": "TASK memory, 스티어링과 지식 편집으로 메모리 환각에 대응",
+        "summary": "스티어링을 출력 제어에서 고정된 LLM이 저장된 메모리를 활용하는 방식으로 확장한다.",
         "sids": [
           "69a487d02c92b580"
         ]
       }
     ],
     "open_questions": [
-      "How much generation quality does trajectory-aware gating recover compared with steering every token?",
-      "Can a steering vector reproduce the RL post-training gains in diffusion transformers without running RL?",
-      "What latency and storage cost does TASK memory add per stored memory compared with text-only notes?",
-      "Do TASK memory's removable knowledge edits stay isolated when many memories are active at once?"
+      "궤적 인식 게이팅은 모든 토큰에 스티어링을 적용하는 방식과 비교해 생성 품질을 얼마나 회복하는가?",
+      "스티어링 벡터로 RL을 실행하지 않고도 디퓨전 트랜스포머의 RL 사후 학습 성과를 재현할 수 있는가?",
+      "TASK memory는 텍스트 노트만 쓸 때보다 저장된 메모리당 레이턴시와 저장 비용을 얼마나 더하는가?",
+      "여러 메모리가 동시에 활성화되어도 TASK memory의 제거 가능한 지식 편집은 서로 격리된 상태를 유지하는가?"
     ],
     "generated_at": "2026-11-27T00:12:32Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "ef49ff3817526dc5",
+      "editorial.take_for_builders": "de0c1051f3612fbb",
+      "editorial.why_it_matters": "69b529b76140e1dd",
+      "editorial.tldr": "d7fd45bf2949a7ef",
+      "editorial.beats[0].kicker": "402a82d4f4cb67d5",
+      "editorial.beats[1].kicker": "42d176d789828ace",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "98dd59e136df464f",
+      "editorial.beats[1].headline": "1b81595d4c154923",
+      "editorial.beats[2].headline": "72cfd15813bdae3c",
+      "editorial.beats[0].summary": "5a4bce251c06de1b",
+      "editorial.beats[2].summary": "0a509d1940d51ee0",
+      "editorial.open_questions[0]": "b6db4c11bcbc0886",
+      "editorial.open_questions[1]": "0f833af9a066f75d",
+      "editorial.open_questions[2]": "c565ff2309a22f7a",
+      "editorial.open_questions[3]": "fcc40eed4f3278b1",
       "days[0].items[0].editor_note": "605b9e7ae60a27a8",
       "days[1].items[0].editor_note": "665c4c5deee09b82",
       "days[2].items[0].editor_note": "8b27024afc918a89"

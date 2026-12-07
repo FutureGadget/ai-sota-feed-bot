@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/long-term-memory",
   "source_hash": "f5e3ad51b1e64a1caef1972b7ba3bbca555a4a3c289b2969e6ece456f2840384",
-  "translated_at": "2026-12-06T08:47:17.960524+00:00",
+  "translated_at": "2026-12-07T05:20:58.120768+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "long-term-memory",
@@ -85,51 +85,67 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a topic thread of separate works, not one event. In mid-November, MIGRO (Nov 11) proposed a memory store that survives a model swap, and a Nov 12 paper modelled dialogue memory on characters' mental states instead of passive semantic recall.",
+    "tldr": "這是由多項獨立研究組成的主題串，而非單一事件。11 月中旬，MIGRO（11 月 11 日）提出可在更換模型後仍保留的記憶儲存機制；11 月 12 日的一篇論文則以角色的心理狀態為對話記憶建模，而非被動的語意回想。",
     "stale": false,
-    "whats_new": "A Nov 29 post tests Mnemonic Proxy as long-term memory for a 32K-context local agent, after a Nov 23 paper reported 73.1% vs 36.2% on a LongMemEval-based benchmark from separately distilled 3B memory and retrieval policies.",
-    "why_it_matters": "Long-term memory is splitting into a separate layer: small dedicated write and retrieval models, stores decoupled from the answering model, and proxies that add memory to short-context local agents.",
-    "take_for_builders": "Keep your memory store and retrieval policy independent of the answering model so you can swap models without losing history, and benchmark a small dedicated retrieval model on your own traces before relying on the 73.1% claim.",
+    "whats_new": "11 月 29 日的一篇文章測試 Mnemonic Proxy，作為 32K 上下文本地代理的長期記憶方案；此前 11 月 23 日的論文指出，在以 LongMemEval 為基礎的基準測試中，分別蒸餾的 3B 記憶策略與檢索策略取得 73.1%，對比 36.2%。",
+    "why_it_matters": "長期記憶正逐漸拆分為獨立的一層：小型專用的寫入與檢索模型、與回答模型解耦的儲存機制，以及為短上下文本地代理加入記憶功能的代理伺服器（proxy）。",
+    "take_for_builders": "將記憶儲存與檢索策略獨立於回答模型之外，就能在抽換模型時不遺失歷史紀錄；在採信 73.1% 的結果之前，建議先用自己的軌跡資料對小型專用檢索模型進行基準測試。",
     "beats": [
       {
-        "kicker": "DECOUPLING",
+        "kicker": "解耦",
         "tone": "launch",
-        "headline": "Memory that outlives the model, and memory of mental states",
-        "summary": "MIGRO keeps retrieval and revisions usable across model versions; a dialogue paper stores relationship state, not just facts.",
+        "headline": "比模型更長壽的記憶，以及心理狀態的記憶",
+        "summary": "MIGRO 讓檢索與修訂內容可跨模型版本使用；一篇對話論文則儲存關係狀態，而不只是事實。",
         "sids": [
           "7e22bab1b14da71f",
           "f48f97340f1b60b5"
         ]
       },
       {
-        "kicker": "THE TURN",
+        "kicker": "轉折",
         "tone": "turn",
-        "headline": "Distilled 3B memory and retrieval policies double the specialist score",
-        "summary": "Independently trained policies plus a fixed generator reach 73.1% vs 36.2% for RL-trained specialists.",
+        "headline": "蒸餾的 3B 記憶與檢索策略使專家模型的分數翻倍",
+        "summary": "獨立訓練的策略搭配固定的生成器，取得 73.1%，對比以強化學習訓練的專家模型的 36.2%。",
         "sids": [
           "e5715f39ebf46303"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "Mnemonic Proxy gives a 32K local agent long-term memory",
-        "summary": "A hands-on test of a memory proxy in front of a short-context local model.",
+        "headline": "Mnemonic Proxy 為 32K 本地代理提供長期記憶",
+        "summary": "實際測試在短上下文本地模型前端加上記憶代理伺服器的效果。",
         "sids": [
           "ef546c630dcfa6ac"
         ]
       }
     ],
     "open_questions": [
-      "Does the 73.1% LongMemEval-based result hold on the standard LongMemEval split and with a different answer generator?",
-      "Does MIGRO show retrieval quality staying flat after an actual model swap?",
-      "Does the Mnemonic Proxy write-up report recall numbers, or only qualitative behavior?"
+      "以 LongMemEval 為基礎的 73.1% 結果，在標準 LongMemEval 切分與不同的答案生成器下是否仍然成立？",
+      "MIGRO 是否顯示在實際更換模型後，檢索品質仍維持不變？",
+      "Mnemonic Proxy 的文章是否提供召回率數據，還是只描述了定性的行為？"
     ],
     "generated_at": "2026-12-01T00:13:10+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "768ea618862e86e7",
+      "editorial.take_for_builders": "ac09ecb1a1344fe4",
+      "editorial.why_it_matters": "f02726910a30e3a9",
+      "editorial.tldr": "2e297ac324699782",
+      "editorial.beats[0].kicker": "94f2ea1bc2ebac2b",
+      "editorial.beats[1].kicker": "ef610c830862d58b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "67a2300a51f2a323",
+      "editorial.beats[1].headline": "f2216c82b4801edf",
+      "editorial.beats[2].headline": "cbff4d934a7f934a",
+      "editorial.beats[0].summary": "5deca9d76017e39c",
+      "editorial.beats[1].summary": "bc4ac9d917537638",
+      "editorial.beats[2].summary": "bbfd82593f16f5cd",
+      "editorial.open_questions[0]": "982361050d8c79c5",
+      "editorial.open_questions[1]": "7e4966347ed72661",
+      "editorial.open_questions[2]": "810838865f1ca221",
       "days[0].items[0].editor_note": "1fc8034cb55f02ee",
       "days[1].items[0].editor_note": "5854e8d1ed0c1db3",
       "days[2].items[0].editor_note": "b7ad0fa773aa9711",

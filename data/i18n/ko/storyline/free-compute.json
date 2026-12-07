@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/free-compute",
   "source_hash": "2acf544629c452c5ce723ef19329a04ff31df97f7e6bb7046d94f0d8c62c0bd2",
-  "translated_at": "2026-11-22T12:45:13.100979+00:00",
+  "translated_at": "2026-12-07T04:41:49.837679+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "free-compute",
@@ -29,7 +29,7 @@
           "summary_1line": "Looping re-applies a block of layers so that each token passes through the block more than once. Adding a loop to a trained model is attractive because it leaves the parameter count, and hence the disk size, the memor...",
           "sid": "c1d2f992b664442f",
           "published": "2026-10-30T16:56:29+00:00",
-          "editor_note": "클러스터의 연구 측면: 루핑을 토큰당 연산량을 더 쓰는 대신 메모리를 고정하는 트레이드오프로 설명하며, DeepSeek와는 무관하다."
+          "editor_note": "이 묶음의 연구 측면: 루핑을 메모리는 그대로 두고 토큰당 컴퓨팅을 늘리는 트레이드오프로 설명하며, DeepSeek과는 무관하다."
         }
       ]
     },
@@ -44,7 +44,7 @@
           "summary_1line": "DeepSeek Imposes Compute Quotas on Free Users as Global Token Usage Ranks No. 1 BigGo Finance",
           "sid": "2eb69b8c3a5ac2dc",
           "published": "2026-11-16T08:26:00+00:00",
-          "editor_note": "무료 사용자에 대한 DeepSeek 연산 할당량 제한을 처음 보도한 기사로, 전 세계 토큰 사용량 1위와 연결지었다."
+          "editor_note": "DeepSeek이 무료 사용자에게 컴퓨팅 할당량을 적용했다는 첫 보도로, 전 세계 토큰 사용량 1위와 연결지었다."
         }
       ]
     },
@@ -59,32 +59,32 @@
           "summary_1line": "DeepSeek Caps Free Service Usage for First Time Amid Chip Shortage, Exposing Compute Infrastructure Limits BigGo Finance",
           "sid": "58ee3f8943d9ab5e",
           "published": "2026-11-17T23:28:57+00:00",
-          "editor_note": "같은 매체의 후속 보도: 이번 제한을 사상 첫 상한으로 규정하고 원인을 칩 부족으로 꼽았다."
+          "editor_note": "같은 매체의 후속 보도로, 사상 첫 제한이라고 짚으며 원인을 칩 부족으로 설명한다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster, not one event: an October arXiv paper on the inference cost of looping layers in trained models, and November reports on DeepSeek's free tier. The common thread is that extra inference compute is never free, whether it comes from model architecture or from serving capacity.",
+    "tldr": "이번 건은 하나의 사건이 아니라 느슨하게 묶인 사례들이다. 학습된 모델에서 레이어를 반복(looping)할 때 드는 추론 비용을 다룬 10월 arXiv 논문과, DeepSeek 무료 티어에 관한 11월 보도다. 모델 아키텍처에서 나오든 서빙 용량에서 나오든, 추가 추론 컴퓨팅은 공짜가 아니라는 점이 공통분모다.",
     "stale": false,
-    "whats_new": "DeepSeek has capped free-user usage with compute quotas for the first time, BigGo Finance reported on Nov 16–17, citing a chip shortage while its global token usage ranks No. 1.",
-    "why_it_matters": "A free or cheap tier from a capacity-constrained open-weight lab can tighten without notice, so it is not a production dependency.",
-    "take_for_builders": "If any agent or eval job runs on DeepSeek's free service, move it to a paid API key or self-hosted weights and add a fallback provider before the quota hits it.",
+    "whats_new": "BigGo Finance는 11월 16~17일, DeepSeek이 처음으로 무료 사용자에게 컴퓨팅 할당량(quota)을 적용했다고 보도했다. 원인으로는 칩 부족을 꼽았으며, DeepSeek의 전 세계 토큰 사용량은 1위다.",
+    "why_it_matters": "용량이 부족한 오픈 웨이트 연구소의 무료 또는 저가 티어는 예고 없이 제한될 수 있으므로 프로덕션 의존 대상으로 삼아서는 안 된다.",
+    "take_for_builders": "에이전트나 평가(eval) 작업이 DeepSeek 무료 서비스에서 돌고 있다면, 할당량에 걸리기 전에 유료 API 키나 자체 호스팅 가중치로 옮기고 폴백 제공자를 추가해야 한다.",
     "beats": [
       {
-        "kicker": "RESEARCH",
+        "kicker": "연구",
         "tone": "neutral",
-        "headline": "Paper asks when looping a trained model pays for its extra inference compute",
-        "summary": "Looping reuses a block of layers so parameter count and memory stay flat, but each token costs more compute at inference.",
+        "headline": "학습된 모델을 루핑하면 추가 추론 컴퓨팅 비용을 감당할 만한지 따진 논문",
+        "summary": "루핑은 레이어 블록을 재사용해 파라미터 수와 메모리는 그대로 유지하지만, 추론 시 토큰당 컴퓨팅 비용은 늘어난다.",
         "sids": [
           "c1d2f992b664442f"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "속보",
         "tone": "now",
-        "headline": "DeepSeek introduces quotas on its free service, citing a chip shortage",
-        "summary": "Both reports come from one outlet (BigGo Finance) via Google News; no first-party DeepSeek notice is in the thread yet.",
+        "headline": "DeepSeek, 칩 부족을 이유로 무료 서비스에 할당량 도입",
+        "summary": "두 보도 모두 Google News를 통해 전달된 단일 매체(BigGo Finance)의 기사이며, 스레드에는 DeepSeek의 공식 공지가 아직 없다.",
         "sids": [
           "2eb69b8c3a5ac2dc",
           "58ee3f8943d9ab5e"
@@ -92,10 +92,31 @@
       }
     ],
     "open_questions": [
-      "Does DeepSeek publish the quota limits or confirm them in a first-party notice?",
-      "Do the caps extend from the free consumer service to the paid API's rate limits?",
-      "Do other Chinese open-weight labs cap their free tiers for the same chip-supply reason?"
+      "DeepSeek이 할당량 한도를 공개하거나 공식 공지로 확인했는가?",
+      "제한이 무료 소비자 서비스에서 유료 API의 레이트 리밋까지 확대되는가?",
+      "다른 중국 오픈 웨이트 연구소들도 같은 칩 공급 문제로 무료 티어를 제한하는가?"
     ],
     "generated_at": "2026-11-19T00:12:35Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "38a083804c226620",
+      "editorial.take_for_builders": "1a75bf0acfe13e80",
+      "editorial.why_it_matters": "754ef57162a3d1b2",
+      "editorial.tldr": "87d66ea0baabf9d7",
+      "editorial.beats[0].kicker": "dd7c11fb60b05928",
+      "editorial.beats[1].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "c72cc22c2b755a64",
+      "editorial.beats[1].headline": "25f8bdb9dad44f90",
+      "editorial.beats[0].summary": "fb72288125b76a75",
+      "editorial.beats[1].summary": "5e34b7d2369d5718",
+      "editorial.open_questions[0]": "697c0b4e5a77c27e",
+      "editorial.open_questions[1]": "73d4bb6c21f5de76",
+      "editorial.open_questions[2]": "03cf357086ad2c4e",
+      "days[0].items[0].editor_note": "1d91382682774ad1",
+      "days[1].items[0].editor_note": "f5fe99d2061fa8c7",
+      "days[2].items[0].editor_note": "4f1aa669cc07d7ca"
+    }
   }
 }

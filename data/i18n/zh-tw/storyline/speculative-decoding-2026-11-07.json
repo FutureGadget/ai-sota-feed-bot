@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/speculative-decoding-2026-11-07",
   "source_hash": "8b22d9ee09e7f9e69c0577f92742da4f18ff54c528451ddc2c1d687620700987",
-  "translated_at": "2026-12-06T08:53:16.418326+00:00",
+  "translated_at": "2026-12-07T05:23:03.616486+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding-2026-11-07",
@@ -252,17 +252,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research-theme thread, not one event: three weeks of independent arXiv papers on speculative decoding from separate groups. Early work pruned and reshaped block-diffusion draft trees (D3Tree, DForkTree), then the focus widened to acceptance-length training objectives and serving-side wins like grammar-forced drafts and KV reuse.",
+    "tldr": "這是一則研究主題串，而非單一事件：由不同團隊獨立發表、為期三週的推測式解碼 arXiv 論文。早期研究著重於修剪並重塑區塊擴散（block-diffusion）草稿樹（D3Tree、DForkTree），之後焦點擴大到接受長度的訓練目標，以及文法強制草稿與 KV 重用等部署與服務端的成效。",
     "stale": false,
-    "whats_new": "DFly2 (Nov 25) drops the drafter's own KV cache and reuses the target's cache and sparse-attention selections, reporting more accepted tokens per step than DFlash and DSpark on long contexts.",
-    "why_it_matters": "Speculative decoding is a near-free throughput lever in vLLM-class stacks, and these papers show the gains now hinge on drafter training, tree shape, and cache sharing rather than drafter size.",
-    "take_for_builders": "If you serve structured or tool-call outputs, benchmark grammar-forced drafting and draft temperature calibration on your own traffic before swapping drafter architectures; treat paper speedups as unreplicated.",
+    "whats_new": "DFly2（11 月 25 日）捨棄 drafter 自有的 KV cache，改為重用目標模型的快取與稀疏注意力選擇結果，並報告在長上下文情境下，每步被接受的 token 數多於 DFlash 與 DSpark。",
+    "why_it_matters": "在 vLLM 這類技術堆疊中，推測式解碼（speculative decoding）幾乎是不需額外成本的吞吐量槓桿；這些論文顯示，現在的增益取決於 drafter 的訓練、樹的形狀與快取共用，而非 drafter 的大小。",
+    "take_for_builders": "若服務的是結構化輸出或工具呼叫輸出，在更換 drafter 架構之前，應先用自己的流量對文法強制草稿生成（grammar-forced drafting）與草稿溫度校準進行基準測試；論文中的加速幅度應視為尚未被重現。",
     "beats": [
       {
-        "kicker": "DRAFT SHAPE",
+        "kicker": "草稿形狀",
         "tone": "launch",
-        "headline": "Block-diffusion and parallel draft trees compete on tokens per verify",
-        "summary": "Work builds on DFlash and DSpark, pruning or reshaping draft trees so each verification row banks more tokens.",
+        "headline": "區塊擴散與平行草稿樹競逐每次驗證可得的 token 數",
+        "summary": "這些研究以 DFlash 與 DSpark 為基礎，修剪或重塑草稿樹，讓每一列驗證能獲得更多 token。",
         "sids": [
           "a4e942d0f147f07c",
           "0aacbce5f85ac122",
@@ -273,10 +273,10 @@
         ]
       },
       {
-        "kicker": "OBJECTIVES",
+        "kicker": "訓練目標",
         "tone": "rising",
-        "headline": "Drafters get trained and calibrated for acceptance length",
-        "summary": "Token-level losses don't optimize how many draft tokens survive verification; three papers target that quantity or its proxies.",
+        "headline": "針對接受長度訓練並校準 drafter",
+        "summary": "token 層級的損失函數並未針對草稿 token 通過驗證的數量進行最佳化；有三篇論文以此數量或其代理指標為目標。",
         "sids": [
           "256bf90ce51f6665",
           "6f4da66d69ee069e",
@@ -284,10 +284,10 @@
         ]
       },
       {
-        "kicker": "SERVING",
+        "kicker": "部署與服務",
         "tone": "now",
-        "headline": "Speculation moves into the serving stack: KV reuse, grammars, cache misses",
-        "summary": "Papers fold speculation into production concerns: invalidated agent KV, structured outputs, and long-context cache cost.",
+        "headline": "推測式解碼進入服務端堆疊：KV 重用、文法、快取未命中",
+        "summary": "這些論文將推測式解碼納入正式環境的考量：失效的代理 KV、結構化輸出，以及長上下文的快取成本。",
         "sids": [
           "018074f62583197d",
           "a34c118cc3850b60",
@@ -296,10 +296,10 @@
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "相關研究",
         "tone": "neutral",
-        "headline": "Other decoding papers clustered in by keyword, not by technique",
-        "summary": "These share the word \"decoding\" but address hallucination, fingerprinting, or recurrent-depth inference, not draft-and-verify.",
+        "headline": "其他解碼論文因關鍵字而被歸入，而非因技術相近",
+        "summary": "這些論文只是都含有「decoding」一詞，探討的是幻覺、指紋辨識或遞迴深度推論，而非草稿與驗證（draft-and-verify）。",
         "sids": [
           "563c7d3375862838",
           "fb7e5418185abe5a",
@@ -309,16 +309,36 @@
       }
     ],
     "open_questions": [
-      "Does any of DFly2, DFlash, or DSpark land in vLLM or SGLang mainline with published throughput numbers?",
-      "Do acceptance-length objectives (REAL Loss, draft calibration) hold their gains under batched, high-concurrency serving?",
-      "Does Grammar-as-a-Draft's speedup on JSON and tool-call outputs reproduce on GPU runtimes, not just TPU v7x?",
-      "Does an independent benchmark compare the draft-tree methods (D3Tree, DForkTree, Pando, Corrective Prefix Attention) on the same targets?"
+      "DFly2、DFlash 或 DSpark 是否有任一者併入 vLLM 或 SGLang 主線，並公布吞吐量數據？",
+      "接受長度目標（REAL Loss、草稿校準）在批次處理、高並行的服務情境下，是否仍能維持其增益？",
+      "Grammar-as-a-Draft 在 JSON 與工具呼叫輸出上的加速效果，是否能在 GPU 執行環境重現，而不僅限於 TPU v7x？",
+      "是否有獨立的基準測試，在相同目標模型上比較各種草稿樹方法（D3Tree、DForkTree、Pando、Corrective Prefix Attention）？"
     ],
     "generated_at": "2026-11-29T00:12:20Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "ab018c0dda6e1ddd",
+      "editorial.take_for_builders": "5e06c6ac87c1890f",
+      "editorial.why_it_matters": "06c9b54fce1eb53f",
+      "editorial.tldr": "0d531ebfef80ba72",
+      "editorial.beats[0].kicker": "364f9c52735454c7",
+      "editorial.beats[1].kicker": "3f8152da90f14dea",
+      "editorial.beats[2].kicker": "309a54a7cad27fad",
+      "editorial.beats[3].kicker": "53a53835cb87fd7a",
+      "editorial.beats[0].headline": "69215bdc59e480fb",
+      "editorial.beats[1].headline": "f2e71cd5bfda2f42",
+      "editorial.beats[2].headline": "f1f78824341cc598",
+      "editorial.beats[3].headline": "2e958b06bbfe163a",
+      "editorial.beats[0].summary": "29c70240dbe3da48",
+      "editorial.beats[1].summary": "4fa8f452678c7832",
+      "editorial.beats[2].summary": "dce311bea5db6690",
+      "editorial.beats[3].summary": "7a566e6969e570cd",
+      "editorial.open_questions[0]": "703ceb5331ca1454",
+      "editorial.open_questions[1]": "1362316a27cc4fb2",
+      "editorial.open_questions[2]": "71b0ddde2ceafa81",
+      "editorial.open_questions[3]": "55a461b9564a9638",
       "days[0].items[0].editor_note": "a152ac84b83347a3",
       "days[1].items[0].editor_note": "a4a12003f5f7021f",
       "days[1].items[1].editor_note": "58e55e948762b7e6",

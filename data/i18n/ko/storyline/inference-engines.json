@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/inference-engines",
   "source_hash": "fe8c24876e8e556984223e570322af67021dcd63ceb566e69155cfff666a6e11",
-  "translated_at": "2026-11-26T05:27:18.984404+00:00",
+  "translated_at": "2026-12-07T04:42:31.519091+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-engines",
@@ -31,7 +31,7 @@
           "why_it_matters": "Matches feed focus: agentic.",
           "sid": "f9d81d0a259ab7bb",
           "published": "2026-11-10T17:16:47+00:00",
-          "editor_note": "엔진 포팅을 에이전트 태스크로 처음 정식화했으며, 범위는 온디바이스 추론으로 한정했다."
+          "editor_note": "엔진 포팅을 에이전트 과제로 규정한 첫 사례이며, 범위는 온디바이스 추론에 한정된다."
         }
       ]
     },
@@ -47,7 +47,7 @@
           "why_it_matters": "Matches feed focus: evaluation.",
           "sid": "9aba4bf153849718",
           "published": "2026-11-22T20:03:21+00:00",
-          "editor_note": "추론 시점 방어라는 관점을 더했다. 다섯 개 모델에서 백도어 공격 성공률은 평균 2.07%였다."
+          "editor_note": "추론 시점 방어라는 관점을 더한다. 백도어 성공률은 5개 모델 평균 2.07%였다."
         }
       ]
     },
@@ -63,50 +63,73 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "781ec9697da4f86b",
           "published": "2026-11-24T18:20:27+00:00",
-          "editor_note": "에이전트가 만든 엔진을 vLLM 방식의 베이스라인과 함께 점수를 매기는 공개 벤치마크로 만들었다."
+          "editor_note": "에이전트가 만든 엔진을 vLLM 방식 베이스라인을 갖춘 오픈 채점 벤치마크로 만든다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a loose theme thread, not one event: three unrelated sources over two weeks treated the inference engine itself as the object of work. It opened with EngineAgent, a paper on using agents to port new LLM architectures into on-device engines, and a Nov 22 paper on stripping backdoor activations at inference time.",
+    "tldr": "하나의 사건이 아니라 느슨하게 묶인 주제 흐름이다. 서로 관련 없는 세 출처가 2주에 걸쳐 추론 엔진 자체를 작업 대상으로 다뤘다. 시작은 에이전트로 새로운 LLM 아키텍처를 온디바이스 엔진에 포팅하는 방법을 다룬 논문 EngineAgent와, 추론 시점에 백도어 활성화를 제거하는 방법을 다룬 11월 22일 논문이었다.",
     "stale": false,
-    "whats_new": "Humanity's Last System (HLS), an open benchmark, gives coding agents live GPU sandboxes for up to 36 hours to build inference servers that are verified and scored for speed against vLLM-style baselines.",
-    "why_it_matters": "Agent-written serving code is moving from research prototype to scored benchmark, so the speed claims around custom inference engines will soon come with a public yardstick against vLLM.",
-    "take_for_builders": "Treat agent-built inference servers as unproven until HLS publishes verified scores; keep vLLM as the serving baseline and rerun your own latency evals before swapping engines.",
+    "whats_new": "오픈 벤치마크 Humanity's Last System(HLS)은 코딩 에이전트에 최대 36시간 동안 라이브 GPU 샌드박스를 제공해 추론 서버를 만들게 하고, 검증을 거쳐 vLLM 방식의 베이스라인 대비 속도를 채점한다.",
+    "why_it_matters": "에이전트가 작성한 서빙 코드가 연구 프로토타입에서 점수가 매겨지는 벤치마크로 넘어가고 있다. 커스텀 추론 엔진의 속도 주장도 곧 vLLM 대비 공개 기준과 함께 제시될 것이다.",
+    "take_for_builders": "HLS가 검증된 점수를 공개하기 전까지 에이전트가 만든 추론 서버는 검증되지 않은 것으로 보는 것이 좋다. 서빙 베이스라인은 vLLM을 유지하고, 엔진을 교체하기 전에 자체 레이턴시 평가를 다시 돌려야 한다.",
     "beats": [
       {
-        "kicker": "AGENTS PORT ENGINES",
+        "kicker": "에이전트가 엔진을 포팅",
         "tone": "launch",
-        "headline": "EngineAgent proposes agents that adapt on-device engines to new LLM architectures",
-        "summary": "Frames per-model engine support across heterogeneous mobile hardware as recurring, costly work worth automating.",
+        "headline": "EngineAgent, 온디바이스 엔진을 새로운 LLM 아키텍처에 맞게 조정하는 에이전트 제안",
+        "summary": "이기종 모바일 하드웨어에서 모델별 엔진 지원을 반복적이고 비용이 큰, 자동화할 가치가 있는 작업으로 규정한다.",
         "sids": [
           "f9d81d0a259ab7bb"
         ]
       },
       {
-        "kicker": "SIDE THREAD",
+        "kicker": "곁가지 흐름",
         "tone": "neutral",
-        "headline": "Training-free SVD filter cuts backdoor attack success to about 2% at inference",
-        "summary": "A security result on CNN and ViT models; it shares the inference-time framing, not the agent theme.",
+        "headline": "학습이 필요 없는 SVD 필터, 추론 시 백도어 공격 성공률을 약 2%로 낮춰",
+        "summary": "CNN과 ViT 모델을 다룬 보안 연구 결과로, 추론 시점이라는 관점은 공유하지만 에이전트 주제와는 무관하다.",
         "sids": [
           "9aba4bf153849718"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "HLS benchmark asks whether agents can build an inference server that beats vLLM",
+        "headline": "HLS 벤치마크, 에이전트가 vLLM을 능가하는 추론 서버를 만들 수 있는지 묻다",
         "sids": [
           "781ec9697da4f86b"
         ]
       }
     ],
     "open_questions": [
-      "Does any agent-built server in HLS beat the vLLM baseline on published results?",
-      "Which models and GPUs does HLS score on, and does the verification step check output correctness as well as speed?",
-      "Does EngineAgent release code or results for a named on-device engine?"
+      "HLS에서 에이전트가 만든 서버 중 공개된 결과 기준으로 vLLM 베이스라인을 앞서는 것이 있는가?",
+      "HLS는 어떤 모델과 GPU로 채점하며, 검증 단계에서 속도뿐 아니라 출력의 정확성도 확인하는가?",
+      "EngineAgent는 특정 온디바이스 엔진에 대한 코드나 결과를 공개하는가?"
     ],
     "generated_at": "2026-11-25T00:30:00+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "d12c8a76b7af3433",
+      "editorial.take_for_builders": "a05cab5f2c2329de",
+      "editorial.why_it_matters": "897680d3637c854a",
+      "editorial.tldr": "17df8c494f98e2aa",
+      "editorial.beats[0].kicker": "bb22ec53c1452632",
+      "editorial.beats[1].kicker": "70b507c0a73ff945",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "c246f066cd82e858",
+      "editorial.beats[1].headline": "0bb2e0d604d7cec8",
+      "editorial.beats[2].headline": "1128b85c59948c22",
+      "editorial.beats[0].summary": "02040923e3f883c5",
+      "editorial.beats[1].summary": "37db0441599f2531",
+      "editorial.open_questions[0]": "5d4ddae5e726aa50",
+      "editorial.open_questions[1]": "189ccce91297950c",
+      "editorial.open_questions[2]": "e1e2fea1433049cb",
+      "days[0].items[0].editor_note": "9ae31168f3a8b6c3",
+      "days[1].items[0].editor_note": "11cfbb54be645a28",
+      "days[2].items[0].editor_note": "79c8c7ec67076220"
+    }
   }
 }

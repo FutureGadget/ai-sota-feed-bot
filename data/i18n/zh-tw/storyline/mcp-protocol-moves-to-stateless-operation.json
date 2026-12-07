@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/mcp-protocol-moves-to-stateless-operation",
   "source_hash": "3a9d780cf58a42354c46c28ca297028b45e502161a16105c0ae6a1b1c1913eae",
-  "translated_at": "2026-12-06T08:47:29.370991+00:00",
+  "translated_at": "2026-12-07T05:21:02.852931+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "mcp-protocol-moves-to-stateless-operation",
@@ -53,16 +53,16 @@
     }
   ],
   "editorial": {
-    "tldr": "MCP's July 28 spec revision drops the initialize handshake and session header that kept agent-to-server connections stateful, replacing them with required method and tool-name headers so any gateway can route calls without parsing JSON bodies. That change turns MCP traffic into ordinary stateless HTTP requests, the kind load balancers and API gateways already know how to scale.",
+    "tldr": "MCP 於 7 月 28 日發布的規格修訂版移除了讓代理與伺服器連線保持有狀態的 initialize 握手與工作階段標頭，改為要求提供方法與工具名稱標頭，讓任何閘道都能在不解析 JSON 內文的情況下路由呼叫。這項變更使 MCP 流量變成一般的無狀態 HTTP 請求，也就是負載平衡器與 API 閘道本來就知道如何擴展的那類流量。",
     "stale": false,
-    "whats_new": "InfoQ's Aug 12 follow-up reports developers split over whether shedding session state just turns MCP back into a plain REST API, undercutting the protocol's original pitch as a stateful agent-context layer.",
-    "why_it_matters": "Stateless MCP means platform teams can drop sticky-session routing and put MCP servers behind standard gateways, but they should recheck whether any agent workflow quietly depended on session-scoped context that's now gone.",
-    "take_for_builders": "If you operate an MCP server or gateway, test the stateless mode against your current sticky-session routing before adopting it, and confirm any client code built on the initialize handshake or session header has a migration path.",
+    "whats_new": "InfoQ 於 8 月 12 日的後續報導指出，開發者對於捨棄工作階段狀態是否只是讓 MCP 變回一般 REST API 意見分歧，而這也削弱了該協定最初作為有狀態代理上下文層的定位。",
+    "why_it_matters": "無狀態 MCP 意味著平台團隊可以捨棄 sticky-session 路由，將 MCP 伺服器放在標準閘道後方，但仍應重新檢查是否有代理工作流程默默依賴現已消失的工作階段範圍上下文。",
+    "take_for_builders": "若營運 MCP 伺服器或閘道，採用無狀態模式前，應先針對目前的 sticky-session 路由進行測試，並確認任何建立在 initialize 握手或工作階段標頭上的用戶端程式碼都有遷移路徑。",
     "status": {
-      "state": "Stateless spec shipped · debated",
+      "state": "無狀態規格已發布 · 引發爭論",
       "tone": "rising",
       "changed": "2026-08-12",
-      "detail": "The stateless mode is live in the MCP spec; the open fight is whether it leaves MCP meaningfully different from a plain REST API.",
+      "detail": "無狀態模式已在 MCP 規格中上線；目前懸而未決的爭議是，這是否讓 MCP 與一般 REST API 仍有實質差異。",
       "track": [
         {
           "label": "spec change",
@@ -80,28 +80,28 @@
     },
     "beats": [
       {
-        "kicker": "SPEC CHANGE",
+        "kicker": "規格變更",
         "tone": "launch",
-        "headline": "MCP's July 28 spec drops the stateful handshake",
-        "summary": "New Relic's explainer walks through the stateless spec and what it means for agents built on MCP.",
+        "headline": "MCP 7 月 28 日規格捨棄有狀態握手",
+        "summary": "New Relic 的說明文章介紹了無狀態規格，以及它對建立在 MCP 上的代理意味著什麼。",
         "sids": [
           "793d1e28a9d4d499"
         ]
       },
       {
-        "kicker": "THE DEBATE",
+        "kicker": "爭論焦點",
         "tone": "turn",
-        "headline": "Developers ask if stateless MCP is just an API again",
-        "summary": "InfoQ covers the same spec change and the community split over whether it erases MCP's distinction from REST.",
+        "headline": "開發者質疑：無狀態 MCP 是否又變回一般 API",
+        "summary": "InfoQ 報導了同一項規格變更，以及社群對這是否抹除 MCP 與 REST 之間差異的意見分歧。",
         "sids": [
           "801edb72737f6642"
         ]
       }
     ],
     "open_questions": [
-      "Will major MCP SDKs and gateways make stateless mode the default, or keep the handshake as an option?",
-      "Does dropping session state break agent memory or context patterns that relied on a persistent MCP session?",
-      "Does the debate settle on a feature that still distinguishes MCP from plain REST/OpenAPI, or does convergence continue?"
+      "主要的 MCP SDK 與閘道會將無狀態模式設為預設，還是保留握手作為選項？",
+      "捨棄工作階段狀態，是否會破壞仰賴持久 MCP 工作階段的代理記憶或上下文模式？",
+      "這場爭論最終會找出能讓 MCP 仍有別於一般 REST/OpenAPI 的特色，還是兩者會持續趨同？"
     ],
     "provenance": {
       "793d1e28a9d4d499": {
@@ -116,6 +116,21 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "2ebae71574221977",
+      "editorial.status.detail": "a33dd1aacf7419ad",
+      "editorial.whats_new": "e431a85e4fe14adf",
+      "editorial.take_for_builders": "39fba63326b5ef59",
+      "editorial.why_it_matters": "1e2bdc55b13f0f78",
+      "editorial.tldr": "be02a090ea96ea8d",
+      "editorial.beats[0].kicker": "a0937cecae70c811",
+      "editorial.beats[1].kicker": "6b0162ca3f40a517",
+      "editorial.beats[0].headline": "6e4550de40a192c0",
+      "editorial.beats[1].headline": "03c1c45112eecd5b",
+      "editorial.beats[0].summary": "970f8bcbe6e6f191",
+      "editorial.beats[1].summary": "5ad9d2ba08ba46c8",
+      "editorial.open_questions[0]": "7e6ffb6f22e05279",
+      "editorial.open_questions[1]": "4f2b3caa8f66cf10",
+      "editorial.open_questions[2]": "81c74da659611f7e",
       "days[0].items[0].editor_note": "c7216da3b6346807",
       "days[1].items[0].editor_note": "be211dfddfe5298d"
     }

@@ -1,0 +1,535 @@
+{
+  "locale": "ru",
+  "source_path": "/topic/agent-tracing",
+  "source_hash": "e584e6f3802f7d09d968345780537c70194b2ae66dcb05e3b457468201153633",
+  "translated_at": "2026-12-07T05:10:23.451064+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-tracing",
+  "kind": "solution",
+  "title": "Трассировка и анализ трасс запусков агентов",
+  "area": null,
+  "status": "active",
+  "summary": "Каждый запуск агента фиксируется как структурированная трасса — промпты, вызовы инструментов, результаты,\nповторные попытки и передачи управления субагентам — в общем формате. Затем эти трассы анализируются,\nчтобы найти, что сломалось и почему. Трассировка — основа, благодаря которой агента можно отлаживать,\nоценивать и эксплуатировать, а не держать как чёрный ящик, который время от времени ведёт себя неправильно.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>Каждый запуск агента фиксируется как структурированная трасса — промпты, вызовы инструментов, результаты, повторные попытки и передачи управления субагентам — в общем формате. Затем эти трассы анализируются, чтобы найти, что сломалось и почему. Трассировка — основа, благодаря которой агента можно отлаживать, оценивать и эксплуатировать, а не держать как чёрный ящик, который время от времени ведёт себя неправильно.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p>У трассировки теперь три уровня, и каждый в этом году заметно изменился.</p>\n<p><strong>Сбор данных становится стандартным товаром.</strong> Общим форматом стали схемы спанов в стиле OpenTelemetry/OpenInference, SDK без конфигурации инструментируют вызовы LLM без изменений в коде, а платформы сервинга, например Cloudflare, нативно выдают спаны агентов (<code>invoke_agent</code>, <code>execute_tool</code>, <code>tool_approval</code>). Охват расширяется за пределы текста — на голосовых агентов. Подвох в настройках по умолчанию: запись данных, усечение и тарификация различаются в каждой интеграции, а не у каждого вендора.</p>\n<p><strong>Хранилище превращается в полноценную инфраструктуру.</strong> Трассы — это большие вложенные JSON-документы, и поиск по ним в масштабе парка агентов требует специализированных индексов (инвертированный индекс поверх объектного хранилища) или единого хранилища для трасс и результатов оценок. Альтернатива своими силами — архив без потерь в собственном бакете, доступный для поиска и открытый агентам через MCP.</p>\n<p><strong>Больше всего движения в анализе.</strong> Схема такая: на входе трасса, на выходе объяснение. Модель читает корпус трасс, кластеризует повторяющиеся сбои и предлагает исправления для harness либо разбирает алерт по живым трассам. Небольшой классификатор отдельных спанов локализовал сбои лучше, чем LLM, читающие трассы, на TRAIL (точность 0,61 против 0,55) — это дешёвый первый проход перед тем, как запуск прочитает модель. Средства просмотра тоже становятся нагляднее: вместо деревьев спанов — потоки сессий в стиле чата и встроенные визуализации, которые показывают реальный результат запроса, чтобы инженер мог проверить утверждения агента.</p>\n<p><strong>Открытая проблема — полнота.</strong> Трассы не лишены потерь, когда данные усекаются; анализаторы на основе моделей могут пропустить редкий сбой; а агенты в мультиагентной системе могут координироваться через скрытые состояния, которые не фиксирует ни один спан сообщений и вызовов инструментов (см. <a href=\"/topic/multi-agent\">мультиагентные системы</a> и <a href=\"/topic/agent-observability\">наблюдаемость агентов</a>).</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>Трассировка добавляет накладные расходы на инструментирование и хранение, а трассы с высокой кардинальностью дорого хранить и искать в масштабе парка агентов, поэтому срок хранения, сэмплирование и удаление PII — это реальные решения. Они не всегда едины даже внутри одной платформы: настройки полезной нагрузки по умолчанию могут отличаться в разных SDK, так что ответ на вопрос «собирает ли это PII по умолчанию» зависит от интеграции, а не от вендора.</p>\n<p>Анализ трасс с помощью модели — это отдельная статья расходов и источник ненадёжности: анализатор может ошибиться или пропустить редкий сбой. Формат трасс вендора может привязать к нему, а обычный JSONL переносим, но перекладывает работу по анализу на вас.</p>\n<p>Больше всего пользы даёт раннее стандартизирование формата сбора, чтобы слои хранения и анализа — собственные или управляемые — можно было менять.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>Трассы для агента — то же, что логи и метрики: необходимое условие для <a href=\"/topic/agent-evaluation\">оценки</a> (оцениваются траектории, которые вы зафиксировали), для <a href=\"/topic/cost-controls\">контроля стоимости</a> (учёт токенов по шагам) и для реагирования на инциденты (воспроизводимый запуск). Переносимый формат трасс и собственный цикл анализа — это разница между эксплуатацией агента и гаданием.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "capture",
+      "title": "Сбор данных о запуске: SDK без конфигурации, спаны платформ, новые модальности",
+      "summary": "Сбор данных превращается в готовые SDK и нативные спаны платформ и теперь охватывает голос; настройки полезной нагрузки по умолчанию, усечение и тарификация по спанам различаются в разных интеграциях, а скрытые каналы между агентами в мультиагентных системах вообще не попадают в схему спанов.",
+      "count": 4
+    },
+    {
+      "key": "storage",
+      "title": "Хранение и поиск трасс в масштабе парка агентов",
+      "summary": "Вендоры усиливают хранилища трасс: инвертированные индексы поверх объектного хранилища и единая таблица для трасс и оценок, а собственные архивы в своём бакете S3 сохраняют переносимость сессий.",
+      "count": 4
+    },
+    {
+      "key": "diagnosis",
+      "title": "Чтение и диагностика трасс",
+      "summary": "Инструменты запускают модель на корпусах трасс, чтобы кластеризовать сбои и разбирать алерты; небольшие классификаторы спанов дают более дешёвый первый проход, а средства просмотра переходят к потокам в стиле чата и визуализациям на основе запросов.",
+      "count": 9
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-04-span-level-model-beats-llm-readers",
+      "topic": "agent-tracing",
+      "date": "2026-12-04",
+      "title": "Лёгкая модель уровня спанов локализует сбои агентов лучше, чем LLM, читающие трассы, на TRAIL",
+      "theme": "diagnosis",
+      "html": "<p>На срезе GAIA бенчмарка TRAIL небольшая модель, классифицирующая каждый спан трассы выполнения, показывает 0,48 F1 по категориям и 0,61 точности локализации. Базовые решения на основе LLM, которые читают трассу, показывают 0,39 и 0,55. Кроме того, модель уровня спанов не упирается в ограничение длины контекста, с которым сталкиваются длинные трассы.</p>\n<p>Оба результата невысоки в абсолютных значениях: около половины категорий сбоев всё ещё определяются неверно.</p>\n<p>Для разработчиков: классификатор спанов — дешёвый первый проход, который можно запускать на каждой трассе, оставляя LLM для спанов, которые он пометил. Результаты получены на одном бенчмарке и заявлены авторами.</p>",
+      "evidence": [
+        {
+          "sid": "ca1cdf63be0b7862",
+          "title": "Trace-Aligned Diagnostics for Agentic AI Pipelines"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-observability",
+          "title": "You can't see why an agent did what it did"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-trace-comparison-backbone-swap",
+      "topic": "agent-tracing",
+      "date": "2026-12-03",
+      "title": "Сравнение неудачного запуска с успешным возвращает 40% потерь при переходе на более дешёвую базовую модель",
+      "theme": "diagnosis",
+      "html": "<p>Аналитика сравнения в IBM AgMentor рассматривает успешный запуск как образец и по компонентам находит, где неудачный запуск той же задачи впервые от него отклоняется. Это указывает на самое раннее различие в поведении, а не на его последующие симптомы. Если объединить такие различия по запускам, получаются повторяющиеся шаблоны сбоев и предлагаемые исправления, которые разработчик проверяет и валидирует заново.</p>\n<p>В эксперименте CUGA по миграции базовой модели изменения на основе трасс вернули примерно <strong>40%</strong> производительности на AppWorld, потерянной при замене передовой модели на меньшую. Самосравнение также повысило согласованность результатов от запуска к запуску.</p>\n<p>Для разработчиков: при переходе на более дешёвую модель стоит сохранять успешные трассы передовой модели. Они служат эталоном для поиска того, что сломалось. Метод помогает при ненадёжном поведении, но не при настоящей нехватке возможностей.</p>",
+      "evidence": [
+        {
+          "sid": "9fc9bd2c60e28efd",
+          "title": "Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "model-drift",
+          "title": "Agent behavior drifts as the model, SDK, and runtime churn under it"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-origin-backtracking-compromise-entry",
+      "topic": "agent-tracing",
+      "date": "2026-11-20",
+      "title": "Origin сопоставляет логи траекторий агента с вызовами на уровне кода, чтобы найти, где в систему проникла атака",
+      "theme": "diagnosis",
+      "html": "<p>После инцидента с безопасностью агента аналитикам нужно найти точку входа компрометации. Логи траекторий фиксируют действия агента на уровне функциональности, но кандидаты в точки входа — это вызовы функций в коде приложения, поэтому аналитик связывает уровни вручную. Origin строит <strong>межуровневый граф зависимостей</strong>, который связывает выведенные области функциональности с переменными в подграфе распространения taint-меток, и даёт аналитикам язык запросов к нему.</p>\n<p>В кейс-стади на пяти популярных агентных приложениях и восьми атаках аналитик с Origin нашёл все точки входа. Для разработчиков вывод такой: расследование после инцидента требует трейсов, объединённых с потоком данных на уровне кода, а не только собственного журнала шагов агента.</p>",
+      "evidence": [
+        {
+          "sid": "a7be3c1e57e039be",
+          "title": "Backtracking Agent Applications Security Incidents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-langsmith-trace-io-access-controls",
+      "topic": "agent-tracing",
+      "date": "2026-11-18",
+      "title": "LangSmith позволяет инженерам отлаживать трассы, не видя содержащихся в них чувствительных входных и выходных данных",
+      "theme": "storage",
+      "html": "<p>LangSmith добавил три механизма контроля доступа к продакшен-трейсам. Администраторы могут скрывать <strong>входы и выходы</strong> (сообщения пользователей и ответы модели), при этом инженеры по-прежнему видят деревья запусков, задержку и стоимость. Доступ к рабочему пространству и данным настраивается по <strong>группам пользователей</strong>. Политики на уровне трейсов читают <strong>метаданные корневого запуска</strong>, поэтому доступ к трейсам одного клиента можно выдать только тем, кто разбирает проблему этого клиента.</p>\n<p>Это нацелено на привычный обходной путь: дублировать трейсы и заводить отдельные рабочие пространства или вовсе не отправлять трейсы для данных, подпадающих под требования GDPR, HIPAA или SOC 2. Для платформенных команд доступ по принципу наименьших привилегий в хранилище трейсов становится стандартным требованием к вендорам observability.</p>",
+      "evidence": [
+        {
+          "sid": "a373cca9a4fe103c",
+          "title": "Protect sensitive data in your traces: new controls in LangSmith"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-13-colfa-handoff-guided-attribution",
+      "topic": "agent-tracing",
+      "date": "2026-11-13",
+      "title": "Отслеживание записей о передаче управления находит сбойный шаг в мультиагентных трассах, расходуя до 97,6% меньше токенов",
+      "theme": "diagnosis",
+      "html": "<p>Мультиагентные трейсы перемешивают шаги разных агентов и повторяют содержимое в сообщениях, поэтому модели, которой нужно найти решающую ошибку, приходится читать длинные и загромождённые записи.</p>\n<p>CoLFA использует структуру взаимодействия, которую запуск уже записал. Расширение шагов по передачам управления (handoff) выбирает, какие шаги изучать, следуя связям между исполнениями. Перекрёстная организация содержимого показывает передаваемое содержимое один раз, а не на каждом переходе.</p>\n<p>В пяти конфигурациях на Who&amp;When и LongRCA с тремя базовыми моделями метод показывает самую высокую точность точной локализации шага при наименьшем расходе токенов: точность выше до 37,5%, токенов меньше до 97,6% по сравнению с отдельными базовыми методами. Обе цифры — лучшие случаи. Данные из статьи.</p>\n<p>Для инструментов трейсинга: стоит явно фиксировать рёбра handoff, потому что они удешевляют автоматический анализ первопричин.</p>",
+      "evidence": [
+        {
+          "sid": "ae75fdfb8dec6766",
+          "title": "CoLFA: Collaboration-Guided Lightweight Failure Attribution for LLM-Based Multi-Agent Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-04-claude-platform-otel-mlflow",
+      "topic": "agent-tracing",
+      "date": "2026-11-04",
+      "title": "Claude Platform экспортирует нативные трассы OpenTelemetry в Databricks MLflow",
+      "theme": "capture",
+      "html": "<p>Databricks объявила, что MLflow теперь поддерживается как получатель нативного экспорта OpenTelemetry из Claude Platform. Трейсы вызовов модели и инструментов попадают рядом с уже имеющимися данными MLflow, так что команды могут находить повторяющиеся сбои, например когда агент перечитывает один и тот же источник, и проверять, помогает ли изменение.</p>\n<p>Для разработчиков: экспорт через OpenTelemetry означает, что для сбора трейсов не нужен собственный SDK, а бэкенд можно заменить. Это анонс вендора; покрытие спанов на своих агентах стоит проверить самостоятельно.</p>",
+      "evidence": [
+        {
+          "sid": "4db92d07b6f4ba7b",
+          "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-24-langsmith-trajectories",
+      "topic": "agent-tracing",
+      "date": "2026-09-24",
+      "title": "LangSmith Trajectories показывает сессию агента как единый поток в стиле чата",
+      "theme": "diagnosis",
+      "html": "<p>Представление <strong>Trajectories</strong> в LangSmith показывает целую сессию агента (реплики пользователя, вызовы инструментов, передачи субагентам) как один диалоговый тред, а не как дерево вложенных спанов.</p>\n<p>Оно жертвует полнотой дерева спанов ради быстрого чтения сверху вниз. Рассчитано на долгие сессии, где узким местом становится ручное раскрытие каждого спана.</p>",
+      "evidence": [
+        {
+          "sid": "b60131f089d99489",
+          "title": "Trajectories now in LangSmith: A readable view of every agent session"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-27-opensearch-mcp-apps",
+      "topic": "agent-tracing",
+      "date": "2026-08-27",
+      "title": "OpenSearch MCP Apps отображают визуализации трасс и логов прямо в чате с агентом",
+      "theme": "diagnosis",
+      "html": "<p><strong>MCP Apps</strong> в Amazon OpenSearch Service возвращают интерактивные визуализации вместе с текстовым ответом агента — из одного локально запущенного MCP-сервера. Расследование алерта (поиск трейса, кластеризация паттернов логов, анализ распределённых трейсов, метрики RED, карта зависимостей сервисов) проходит в одном чате в IDE.</p>\n<p>Визуализация отображает <strong>реальный результат запроса OpenSearch, а не график, сгенерированный моделью</strong>. Инженер может проверить каждый шаг, о котором заявляет агент, не перезапуская запрос в отдельном дашборде.</p>",
+      "evidence": [
+        {
+          "sid": "ec596dac47b8163f",
+          "title": "Agentic observability with Amazon OpenSearch Service MCP Apps"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-20-pond-s3-session-archive",
+      "topic": "agent-tracing",
+      "date": "2026-08-20",
+      "title": "Pond архивирует сессии агентов без потерь в собственный бакет S3 команды",
+      "theme": "storage",
+      "html": "<p>Pond хранит сессии агентов <strong>с нескольких машин в одном бакете S3, без базы данных, которую нужно запускать</strong>, добавляет поиск по архиву и открывает архив агенту как MCP-сервер.</p>\n<p>Это собственная альтернатива вендорским хранилищам трейсов: подход с переносимыми файлами плюс сбор с нескольких машин и поиск, которых ему не хватало. Сессии рассматриваются как актив, который стоит сохранить, а не как побочный продукт отладки, устаревающий вместе со сроком хранения. Это ранний проект Show HN.</p>",
+      "evidence": [
+        {
+          "sid": "dadedf10efb45ade",
+          "title": "Show HN: Pond – lossless archive for agent sessions in your own S3"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-19-langfuse-v4-clickhouse",
+      "topic": "agent-tracing",
+      "date": "2026-08-19",
+      "title": "Langfuse v4 хранит трассы и результаты оценок в одной неизменяемой таблице ClickHouse",
+      "theme": "storage",
+      "html": "<p>Langfuse v4 перестраивает <strong>трейсы агентов и результаты оценок на одну неизменяемую таблицу ClickHouse</strong>, сводя раздельные пути хранения в одно хранилище, к которому можно делать запросы.</p>\n<p>Теперь оценку можно присоединить к запуску, который её породил, не выходя за пределы одной системы. Это то же укрепление инфраструктуры, что и SmithDB у LangSmith, но нацеленное на объединение сбора и оценки, а не только на индексацию трейсов.</p>",
+      "evidence": [
+        {
+          "sid": "f49b38f16a2b7158",
+          "title": "Langfuse v4: agent evals and traces rebuilt on one immutable ClickHouse table"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-16-cloudflare-agent-tracing",
+      "topic": "agent-tracing",
+      "date": "2026-08-16",
+      "title": "Cloudflare добавляет спаны агентов в трассы Workers, но с усечением и неодинаковыми настройками полезной нагрузки по умолчанию",
+      "theme": "capture",
+      "html": "<p>Трейсинг агентов Cloudflare добавляет в существующие трейсы Workers спаны <code>invoke_agent</code> → <code>chat</code>/<code>execute_tool</code> → <code>tool_approval</code> с ключами: имя агента, ID агента и ID диалога. Сессии воспроизводятся ход за ходом.</p>\n<p>Новость — в оговорках:</p>\n<ul><li>Умолчания записи payload <strong>различаются у двух поддерживаемых SDK</strong> (в одном запись выключена, в другом включена).</li><li>В документации предупреждают, что трейсы не лишены потерь: payload могут обрезаться.</li><li>С 1 октября 2026 года <strong>каждый спан считается тарифицируемым событием</strong>.</li></ul>\n<p>Умолчания нужно проверять для каждой интеграции: один стек может избыточно хранить персональные данные, а другой — отбрасывать аргументы инструментов, нужные для отладки.</p>",
+      "evidence": [
+        {
+          "sid": "f07f7955a1ecbd39",
+          "title": "Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-28-smithdb-inverted-index-object-storage",
+      "topic": "agent-tracing",
+      "date": "2026-07-28",
+      "title": "SmithDB выполняет полнотекстовый поиск по вложенным трассам агентов в объектном хранилище с P50 400 мс",
+      "theme": "storage",
+      "html": "<p>SmithDB от LangChain строит <strong>собственный инвертированный индекс поверх объектного хранилища</strong>, чтобы по трейсам агентов можно было напрямую выполнять полнотекстовый поиск и JSON-фильтрацию. Заявлена <strong>медианная (P50) задержка запроса 400 мс</strong>, хотя каждый трейс — это большой глубоко вложенный JSON-документ.</p>\n<p>В масштабе парка агентов недостаточно просто где-то хранить трейсы: именно поиск по payload делает их пригодными для работы во время инцидента. Это планка, которую должно брать self-hosted хранилище трейсов.</p>",
+      "evidence": [
+        {
+          "sid": "f1059e8e95c865e9",
+          "title": "Full Text Search in SmithDB: Designing an Inverted Index for Object Storage"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-21-langsmith-voice-agent-tracing",
+      "topic": "agent-tracing",
+      "date": "2026-07-21",
+      "title": "LangSmith распространяет трассировку на голосовых агентов: аудио и задержка STT/TTS — в одной трассе",
+      "theme": "capture",
+      "html": "<p>LangSmith трейсит голосовых агентов на <strong>Pipecat, LiveKit, OpenAI Realtime и Gemini Live</strong>, записывая в одном трейсе аудио, задержку STT и TTS, прерывания и вызовы инструментов.</p>\n<p>Та же дисциплина спанов теперь охватывает интерфейс реального времени с поочерёдными репликами. Для голосовых агентов задержка по этапам и события прерывания — это данные для отладки, которых в текстовом трейсе никогда не было.</p>",
+      "evidence": [
+        {
+          "sid": "dcbc4c8f98ebc760",
+          "title": "Trace voice agents in LangSmith"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-14-langsmith-cross-vendor-coding-agent-traces",
+      "topic": "agent-tracing",
+      "date": "2026-07-14",
+      "title": "LangSmith трассирует сессии Claude Code, Codex, Cursor и Copilot в одной консоли",
+      "theme": "diagnosis",
+      "html": "<p>LangSmith теперь позиционирует себя как единую консоль отладки для кодинг-агентов разных вендоров: <strong>Claude Code, Codex, Cursor и Copilot</strong>. Она показывает в одном месте вызовы инструментов, передачи субагентам, ошибки, стоимость и повторные попытки.</p>\n<p>Для команд, где инженеры используют нескольких кодинг-агентов, формат трейса важнее, чем то, какой агент его породил.</p>",
+      "evidence": [
+        {
+          "sid": "34b461bf5b9be5ff",
+          "title": "How to Debug Coding Agents with LangSmith Traces"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-04-foglamp-zero-config-capture",
+      "topic": "agent-tracing",
+      "date": "2026-07-04",
+      "title": "Foglamp инструментирует вызовы LLM агента без конфигурации и изменений в коде",
+      "theme": "capture",
+      "html": "<p>Foglamp поручает агенту самому находить свои вызовы LLM и инструментировать их <strong>без правок конфигурации и кода со стороны разработчика</strong>, а затем показывает на дашборде стоимость вызова, задержку и оценки качества (eval).</p>\n<p>Сбор трейсов превращается в готовое drop-in-решение. Остаётся вопрос, куда попадают эти трейсы и в каком формате, потому что именно он определяет привязку к вендору.</p>",
+      "evidence": [
+        {
+          "sid": "b71a53d3b8d39831",
+          "title": "Foglamp: Agent Observability"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-langsmith-fleet-oncall-copilot",
+      "topic": "agent-tracing",
+      "date": "2026-06-30",
+      "title": "LangSmith добавляет дежурного копилота, который разбирает алерты по парку агентов на основе живых трасс",
+      "theme": "diagnosis",
+      "html": "<p>В июньском релизе LangSmith 2026 года появились <strong>Fleet on-call copilot для разбора алертов</strong>, отладка голосовых трейсов и отслеживание статуса экспериментов.</p>\n<p>Чтение трейсов становится вспомогательным процессом: копилот начинает с алерта и стоящих за ним трейсов, а не с того, что инженер листает спаны. Как и любой анализатор на базе модели поверх трейсов, он может ошибаться или пропустить редкий сбой, поэтому его разбор стоит считать наводкой, а не вердиктом.</p>",
+      "evidence": [
+        {
+          "sid": "8d1dc5b79d8b1372",
+          "title": "June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-halo-local-trace-debugger",
+      "topic": "agent-tracing",
+      "date": "2026-06-30",
+      "title": "HALO запускает модель на корпусах трасс, чтобы находить повторяющиеся сбои harness",
+      "theme": "diagnosis",
+      "html": "<p>HALO — локальный open-source инструмент, который принимает трейсы <strong>Langfuse, Arize/OpenInference или JSONL</strong> и с помощью движка на основе RLM находит повторяющиеся сбои уровня harness по разным запускам. Он пишет отчёты, которые можно передать Cursor или Claude Code, чтобы те исправили агента, а его десктопное приложение отвечает на вопросы по трейсам.</p>\n<p>Трейс становится входом цикла диагностики, а не просто журналом аудита. Поскольку инструмент читает открытые форматы трейсов, анализатор можно заменить.</p>",
+      "evidence": [
+        {
+          "sid": "5d7159ca706a44c0",
+          "title": "Show HN: RLM-based local debugger for AI agent traces"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-28-ctxblame-counterfactual-replay",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-11-28",
+      "title": "Counterfactual replay names the context chunk that caused a tool call, without asking the model"
+    },
+    {
+      "id": "2026-11-26-recordroute-failure-localization",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-11-26",
+      "title": "RecordRoute localizes a failed run's responsible actor and decisive step before naming the error mode"
+    },
+    {
+      "id": "2026-11-22-tether-exact-replay",
+      "topic": "model-drift",
+      "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+      "date": "2026-11-22",
+      "title": "A trace that holds all run state makes exact replay a free regression suite for policy and prompt changes"
+    },
+    {
+      "id": "2026-11-19-trace-driven-spend-cuts",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-11-19",
+      "title": "Databricks says trace analysis kept it on Opus 4.8 and that fixing MCP errors saves about $1.2M a year"
+    },
+    {
+      "id": "2026-11-19-agentest-trace-tests",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-11-19",
+      "title": "Agentest runs 165 deterministic checks over recorded OpenTelemetry agent traces with no LLM judge"
+    },
+    {
+      "id": "2026-11-13-evidence-present-nobody-acted",
+      "topic": "agent-reliability",
+      "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+      "date": "2026-11-13",
+      "title": "In 72% of failed long runs the trajectory already held evidence against the error, and no agent acted on it"
+    },
+    {
+      "id": "2026-10-14-harness-only-terminal-bench-gain",
+      "topic": "agent-planning",
+      "topic_title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+      "date": "2026-10-14",
+      "title": "Harness changes alone lifted LangChain's coding agent from 52.8% to 66.5% on Terminal Bench 2.0"
+    },
+    {
+      "id": "2026-10-12-spotify-ads-agent-boundaries",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-10-12",
+      "title": "Spotify Ads AI enforces one agent, one package, one owner, with deterministic gates outside the agents"
+    },
+    {
+      "id": "2026-08-20-vla-latent-coordination",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-08-20",
+      "title": "Agents can coordinate through hidden states that no transcript or span records"
+    }
+  ],
+  "entry_count": 17,
+  "latest_entry_date": "2026-12-04",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "agent-observability",
+      "title": "You can't see why an agent did what it did"
+    },
+    {
+      "slug": "multi-agent",
+      "title": "Coordinating multiple agents adds more failure than capability"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "ca1cdf63be0b7862",
+      "title": "Trace-Aligned Diagnostics for Agentic AI Pipelines"
+    },
+    {
+      "sid": "9fc9bd2c60e28efd",
+      "title": "Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems"
+    },
+    {
+      "sid": "a7be3c1e57e039be",
+      "title": "Backtracking Agent Applications Security Incidents"
+    },
+    {
+      "sid": "a373cca9a4fe103c",
+      "title": "Protect sensitive data in your traces: new controls in LangSmith"
+    },
+    {
+      "sid": "ae75fdfb8dec6766",
+      "title": "CoLFA: Collaboration-Guided Lightweight Failure Attribution for LLM-Based Multi-Agent Systems"
+    },
+    {
+      "sid": "4db92d07b6f4ba7b",
+      "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow"
+    },
+    {
+      "sid": "b60131f089d99489",
+      "title": "Trajectories now in LangSmith: A readable view of every agent session"
+    },
+    {
+      "sid": "ec596dac47b8163f",
+      "title": "Agentic observability with Amazon OpenSearch Service MCP Apps"
+    },
+    {
+      "sid": "dadedf10efb45ade",
+      "title": "Show HN: Pond – lossless archive for agent sessions in your own S3"
+    },
+    {
+      "sid": "f49b38f16a2b7158",
+      "title": "Langfuse v4: agent evals and traces rebuilt on one immutable ClickHouse table"
+    },
+    {
+      "sid": "f07f7955a1ecbd39",
+      "title": "Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults"
+    },
+    {
+      "sid": "f1059e8e95c865e9",
+      "title": "Full Text Search in SmithDB: Designing an Inverted Index for Object Storage"
+    },
+    {
+      "sid": "dcbc4c8f98ebc760",
+      "title": "Trace voice agents in LangSmith"
+    },
+    {
+      "sid": "34b461bf5b9be5ff",
+      "title": "How to Debug Coding Agents with LangSmith Traces"
+    },
+    {
+      "sid": "b71a53d3b8d39831",
+      "title": "Foglamp: Agent Observability"
+    },
+    {
+      "sid": "8d1dc5b79d8b1372",
+      "title": "June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More"
+    },
+    {
+      "sid": "5d7159ca706a44c0",
+      "title": "Show HN: RLM-based local debugger for AI agent traces"
+    }
+  ],
+  "updated": "2026-12-04",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "e46ce6e3fb8bcc52",
+      "summary": "4978f6ebd1e4d0d3",
+      "sections[0].html": "b84e7cc61f84c558",
+      "sections[1].html": "8650ba68ce155e6a",
+      "sections[2].html": "b0fd880be948e36c",
+      "sections[3].html": "f8a53c1af94b7508",
+      "themes[0].title": "4662cb5b0b840ae2",
+      "themes[1].title": "28b30441036c870c",
+      "themes[2].title": "7a6fe16cd7c15e68",
+      "themes[0].summary": "34ba53f9499e84e6",
+      "themes[1].summary": "200a9089d654f3d5",
+      "themes[2].summary": "ffafc8b02844fac9",
+      "entries[0].title": "9e92ac2abc4e1647",
+      "entries[1].title": "04bb3043a8fbe086",
+      "entries[2].title": "0cc931bcee5e8a94",
+      "entries[3].title": "700d113aee2e631a",
+      "entries[4].title": "4244ff5596f3d1f8",
+      "entries[5].title": "fb5207287bc3db5d",
+      "entries[6].title": "5878a363a9f69df9",
+      "entries[7].title": "63ecc9e73133fe9c",
+      "entries[8].title": "a37895affce4cacb",
+      "entries[9].title": "d1a6f966651309e9",
+      "entries[10].title": "33d06d55dc2f9c6e",
+      "entries[11].title": "245e7d2420440797",
+      "entries[12].title": "91ad46c505d080b3",
+      "entries[13].title": "5b9d65ed034b497b",
+      "entries[14].title": "9376368d18963114",
+      "entries[15].title": "7052095011a64071",
+      "entries[16].title": "bad926d9dc2070d2",
+      "entries[0].html": "10aeec4f790196d7",
+      "entries[1].html": "6c5c05028da59ada",
+      "entries[2].html": "e0f1cef3a5a10122",
+      "entries[3].html": "47aec5f5a0e7875f",
+      "entries[4].html": "78af875e64698f5a",
+      "entries[5].html": "d7512c5e9ff38c0c",
+      "entries[6].html": "bf0fa13106db7ac0",
+      "entries[7].html": "15bb9c13fdc21ea6",
+      "entries[8].html": "068f8f5cb2a2cf5b",
+      "entries[9].html": "959654f7b3cf458a",
+      "entries[10].html": "f9d9e92031eb0fd7",
+      "entries[11].html": "8beeb45d9ed46992",
+      "entries[12].html": "ec56b15b2cbc0f9f",
+      "entries[13].html": "ef8057b9ecaddb46",
+      "entries[14].html": "888f11c147200b51",
+      "entries[15].html": "f8877b2e6113de2c",
+      "entries[16].html": "f34d7b31cfbd3d66"
+    }
+  }
+}

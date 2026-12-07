@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/evaluating-tasks",
   "source_hash": "a3ac1dfe3c9e499d81006be10ffe1f711e299d5a6b5d56e05aa084a001def878",
-  "translated_at": "2026-12-06T08:11:32.177317+00:00",
+  "translated_at": "2026-12-07T04:59:26.469448+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "evaluating-tasks",
@@ -213,17 +213,17 @@
     }
   ],
   "editorial": {
-    "tldr": "A loose research cluster, not one event: from Oct 27, arXiv papers on multimodal models gathered around two problems, weak visual perception and answers that lack supporting evidence. Early November added hallucination mitigation, unlearning and knowledge editing, then a human-perception benchmark and an evidence-composing memory system for multimodal agents.",
+    "tldr": "Это не одно событие, а неоднородный исследовательский кластер: с 27 октября статьи на arXiv о мультимодальных моделях сгруппировались вокруг двух проблем — слабого визуального восприятия и ответов без подтверждающих доказательств. В начале ноября добавились темы снижения галлюцинаций, разобучения и редактирования знаний, затем появились бенчмарк восприятия человека и система памяти для мультимодальных агентов, собирающая доказательства.",
     "stale": false,
-    "whats_new": "A Show HN project, Receipts, ships agent skills that make PRDs and metrics cite their evidence, a tooling counterpart to the thread's papers on agents that must back answers with support.",
-    "why_it_matters": "A correct answer is not necessarily a supported one, and these papers treat evidence retrieval, refusal on thin visual input and distrust of conflicting tool output as things to train and test separately from accuracy.",
-    "take_for_builders": "Add a supported-answer check to your agent evals: score whether the cited evidence backs the answer and whether the agent declines when the input is insufficient, separately from answer accuracy.",
+    "whats_new": "Проект Receipts из Show HN предлагает навыки для агентов, которые заставляют PRD и метрики ссылаться на подтверждающие данные. Это инструментальный аналог статей из этой подборки об агентах, которые обязаны подкреплять ответы доказательствами.",
+    "why_it_matters": "Правильный ответ не обязательно обоснован. В этих статьях извлечение доказательств, отказ при скудных визуальных данных и недоверие к противоречивым выводам инструментов рассматриваются как навыки, которые нужно обучать и проверять отдельно от точности.",
+    "take_for_builders": "Добавьте в оценки агентов проверку обоснованности ответа: оценивайте отдельно от точности, подтверждают ли приведённые данные ответ и отказывается ли агент отвечать, когда входных данных недостаточно.",
     "beats": [
       {
-        "kicker": "EVIDENCE",
+        "kicker": "ДОКАЗАТЕЛЬСТВА",
         "tone": "launch",
-        "headline": "Correct is not the same as supported",
-        "summary": "Papers ask agents to retrieve the evidence behind an answer, refuse when an image shows too little, and verify tool outputs that conflict.",
+        "headline": "Правильный ответ — не значит обоснованный",
+        "summary": "В статьях агентов учат находить доказательства, лежащие в основе ответа, отказываться отвечать, если на изображении слишком мало информации, и проверять противоречащие друг другу выводы инструментов.",
         "sids": [
           "afb43d44186a1777",
           "197852ee4cb6ede2",
@@ -232,10 +232,10 @@
         ]
       },
       {
-        "kicker": "PERCEPTION",
+        "kicker": "ВОСПРИЯТИЕ",
         "tone": "rising",
-        "headline": "Visual perception named as the bottleneck for multimodal reasoning",
-        "summary": "Training methods reward perception directly or move reasoning into latent space, and a benchmark tests the visual questions people find easy.",
+        "headline": "Визуальное восприятие названо узким местом мультимодальных рассуждений",
+        "summary": "Методы обучения напрямую поощряют восприятие или переносят рассуждение в латентное пространство, а бенчмарк проверяет визуальные вопросы, которые людям кажутся простыми.",
         "sids": [
           "e379c9bd87f9ef79",
           "abe1652e18273a1a",
@@ -245,10 +245,10 @@
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "СМЕЖНОЕ",
         "tone": "neutral",
-        "headline": "Loosely linked: hallucination, unlearning and editing inside multimodal models",
-        "summary": "These papers share the word \"multimodal\" with the thread but work on model internals, not agent evidence.",
+        "headline": "Слабо связанные темы: галлюцинации, разобучение и редактирование внутри мультимодальных моделей",
+        "summary": "В этих статьях, как и в подборке, фигурирует слово «мультимодальный», но они посвящены внутреннему устройству моделей, а не доказательствам в работе агентов.",
         "sids": [
           "57b08f9866a26766",
           "c43d3ff3aa20c41c",
@@ -256,10 +256,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Evidence handling reaches agent memory and agent skills",
-        "summary": "A memory paper composes evidence across long multimodal histories, and a Show HN project makes product documents cite theirs.",
+        "headline": "Работа с доказательствами добирается до памяти и навыков агентов",
+        "summary": "Статья о памяти собирает доказательства из длинных мультимодальных историй, а проект из Show HN заставляет продуктовые документы ссылаться на свои источники.",
         "sids": [
           "4d29353472d6538a",
           "a6081ae92d24578d"
@@ -267,17 +267,38 @@
       }
     ],
     "open_questions": [
-      "Do KG agents trained to retrieve supporting evidence keep their answer accuracy on standard QA benchmarks?",
-      "Does conflict-aware evidence verification get tested on production security alert triage, beyond the paper's own evaluation?",
-      "How do frontier MLLMs score on HumanSightBench compared with human performance?",
-      "Do refusal behaviours for insufficient visual evidence survive post-training, or does fine-tuning erode them?",
-      "Does Receipts publish any measurement of how often its cited evidence actually supports the claim?"
+      "Сохраняют ли KG-агенты, обученные находить подтверждающие доказательства, точность ответов на стандартных QA-бенчмарках?",
+      "Проверяли ли верификацию доказательств с учётом противоречий на сортировке алертов безопасности в продакшене, помимо собственной оценки авторов статьи?",
+      "Как передовые MLLM выступают на HumanSightBench по сравнению с людьми?",
+      "Сохраняется ли после посттренинга отказ отвечать при недостатке визуальных данных, или дообучение его ослабляет?",
+      "Публикует ли Receipts какие-либо измерения того, как часто приведённые доказательства действительно подтверждают утверждение?"
     ],
     "generated_at": "2026-11-14T00:12:07Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "f9e1f885bfbe46f5",
+      "editorial.take_for_builders": "2f7b66fc006a5e0b",
+      "editorial.why_it_matters": "81ce8ae307dce04d",
+      "editorial.tldr": "0acd193f78795bb5",
+      "editorial.beats[0].kicker": "c0f115f0523fb9b0",
+      "editorial.beats[1].kicker": "7c42baf7c8ac43b6",
+      "editorial.beats[2].kicker": "53a53835cb87fd7a",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "802cf72196c9a11b",
+      "editorial.beats[1].headline": "dd37df5b904aed48",
+      "editorial.beats[2].headline": "d3c9a42b3ea52623",
+      "editorial.beats[3].headline": "a832f1bad40c1caa",
+      "editorial.beats[0].summary": "bcfcff10d5fdd046",
+      "editorial.beats[1].summary": "47b6d62e9e7d46a2",
+      "editorial.beats[2].summary": "b6bb8de23330751c",
+      "editorial.beats[3].summary": "1ff1083588a73e1e",
+      "editorial.open_questions[0]": "880977b10db0f303",
+      "editorial.open_questions[1]": "7cd2f6b654dc01ec",
+      "editorial.open_questions[2]": "04551b65295958c5",
+      "editorial.open_questions[3]": "4c60898e7647b5cb",
+      "editorial.open_questions[4]": "93de7025548d7e85",
       "days[0].items[0].editor_note": "b392b225f2c4dfab",
       "days[0].items[1].editor_note": "450e32f9fec83819",
       "days[0].items[2].editor_note": "924c406533b8010b",

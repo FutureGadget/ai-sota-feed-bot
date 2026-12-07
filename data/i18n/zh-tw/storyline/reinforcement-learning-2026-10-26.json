@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/reinforcement-learning-2026-10-26",
   "source_hash": "b2a7093dff2ec6ade573b07d7dc8d2b3aea509e7315a94dd816a0204bc302c0e",
-  "translated_at": "2026-12-06T08:51:39.994547+00:00",
+  "translated_at": "2026-12-07T05:22:32.004752+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "reinforcement-learning-2026-10-26",
@@ -332,17 +332,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is a topical grouping of 23 arXiv preprints since Oct 27, not one event: what they share is reinforcement learning as a post-training method for LLMs and agents. Most work on one of three problems: what the reward should measure, how to train multi-turn tool-using agents, and how to pay for the rollouts.",
+    "tldr": "這個主題串是依主題彙整自 10 月 27 日以來的 23 篇 arXiv 預印本，並非單一事件，共同點在於把強化學習作為 LLM 與代理的後訓練方法。多數研究聚焦三個問題之一：獎勵應該衡量什麼、如何訓練多輪使用工具的代理，以及如何負擔 rollout 的成本。",
     "stale": false,
-    "whats_new": "Nov 13 adds AutoRL, a multi-agent system proposed to run the full RL training pipeline itself, and a method that bootstraps multi-agent RL from demonstrations; the Nov 12 StateAlign finding that RL tool-use gains can raise tool hallucination stays the main practical flag.",
-    "why_it_matters": "For teams that post-train their own agents, these papers flag three costs: rollout scheduling as an infrastructure problem, reward design, and RL tool-use gains that can bring more tool hallucination.",
-    "take_for_builders": "Before adding GPUs to an agent RL pipeline, measure how much rollout wall-clock goes to environment execution and padding; after any RL tool-use tune, track tool-hallucination rate alongside task success.",
+    "whats_new": "11 月 13 日新增 AutoRL，這是一個多代理系統，據稱可自行執行完整的 RL 訓練流程；另有一種方法，可從示範資料啟動多代理 RL。11 月 12 日 StateAlign 的發現仍是最主要的實務警訊：RL 帶來的工具使用提升，可能加劇工具幻覺。",
+    "why_it_matters": "對於自行後訓練代理的團隊，這些論文指出三項成本：作為基礎設施問題的 rollout 排程、獎勵設計，以及可能帶來更多工具幻覺的 RL 工具使用提升。",
+    "take_for_builders": "在為代理 RL 流程增加 GPU 之前，應先測量 rollout 的實際耗時中，有多少花在環境執行與 padding；任何 RL 工具使用調校之後，除了任務成功率，也應追蹤工具幻覺率。",
     "beats": [
       {
-        "kicker": "REWARD SIGNAL",
+        "kicker": "獎勵訊號",
         "tone": "launch",
-        "headline": "Outcome-only rewards draw four papers on calibration, guidance and self-learning",
-        "summary": "These papers change what the policy is rewarded for: matching confidence to correctness, or using the textual feedback and hints a single outcome score discards.",
+        "headline": "僅依結果給予獎勵的做法引來四篇論文，主題涵蓋校準、引導與自我學習",
+        "summary": "這些論文改變了策略被獎勵的目標：讓信心與正確性相符，或是利用單一結果分數所捨棄的文字回饋與提示。",
         "sids": [
           "d571e973b6e6916d",
           "9471fde9e20a1e58",
@@ -351,10 +351,10 @@
         ]
       },
       {
-        "kicker": "AGENT TRAINING",
+        "kicker": "代理訓練",
         "tone": "rising",
-        "headline": "RL moves onto the agent stack: harnesses, skills, memory and sub-agents",
-        "summary": "Nine papers apply RL to parts of an agent system rather than to a single-turn model; one asks what multi-turn RL actually improves, and one targets the tool hallucination RL can introduce.",
+        "headline": "RL 進入代理技術堆疊：harness、技能、記憶與子代理",
+        "summary": "九篇論文將 RL 應用於代理系統的各個部分，而非單輪模型；其中一篇探討多輪 RL 究竟改善了什麼，另一篇則針對 RL 可能引入的工具幻覺。",
         "sids": [
           "d448a8af2a653453",
           "29493d021878283c",
@@ -368,29 +368,29 @@
         ]
       },
       {
-        "kicker": "ROLLOUT COST",
+        "kicker": "ROLLOUT 成本",
         "tone": "turn",
-        "headline": "Two papers treat rollout scheduling as the bottleneck",
-        "summary": "Environment-aware scheduling under a finite rollout budget on Oct 27, and an offline scheduler for asynchronous LLM RL on Nov 6.",
+        "headline": "兩篇論文將 rollout 排程視為瓶頸",
+        "summary": "10 月 27 日的論文探討在有限 rollout 預算下的環境感知排程，11 月 6 日的論文則提出用於非同步 LLM RL 的離線排程器。",
         "sids": [
           "02ad246823185a44",
           "4f75e58fea1157aa"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "當前",
         "tone": "now",
-        "headline": "AutoRL proposes agents that run the RL pipeline themselves",
-        "summary": "The newest agent-side entry flips the direction: instead of RL training an agent, a multi-agent system is pitched to carry out the RL training loop.",
+        "headline": "AutoRL 提出由代理自行執行 RL 流程",
+        "summary": "最新的代理端論文反轉了方向：不是用 RL 訓練代理，而是提出由多代理系統來執行 RL 訓練迴圈。",
         "sids": [
           "ea7e5e3ff883dd79"
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "相關",
         "tone": "neutral",
-        "headline": "Seven clustered papers sit outside LLM agent post-training",
-        "summary": "Diffusion and flow fine-tuning, classical RL interpretability and theory, world-model memory, and demonstration-bootstrapped multi-agent RL.",
+        "headline": "七篇同組論文不屬於 LLM 代理後訓練範疇",
+        "summary": "包括擴散與流模型微調、傳統 RL 的可解釋性與理論、世界模型記憶，以及從示範資料啟動的多代理 RL。",
         "sids": [
           "65dc6916d3b352f1",
           "4e3ef058b96b399d",
@@ -403,18 +403,43 @@
       }
     ],
     "open_questions": [
-      "Do either of the two rollout-scheduling approaches ship as open-source code or get adopted in a public training stack?",
-      "Does an independent group reproduce the finding that multi-turn RL gains depend on sampling breadth and interaction depth?",
-      "Do the confidence-calibration methods for RLVR hold on agent tasks, beyond the reasoning settings they were proposed for?",
-      "Does co-evolving the harness with the policy beat tuning a harness for a fixed policy on a shared public benchmark?",
-      "Does state-aware RL training cut tool hallucination without giving back the task-success gains, on a public multi-turn tool benchmark?",
-      "Does AutoRL report end-to-end runs where its agents produce a trained policy that beats a human-configured RL baseline?"
+      "這兩種 rollout 排程方法，是否會以開源程式碼發布，或被公開的訓練堆疊採用？",
+      "是否有獨立團隊重現「多輪 RL 的提升取決於取樣廣度與互動深度」這項發現？",
+      "RLVR 的信心校準方法，能否在代理任務上成立，而不僅限於原本提出時的推理情境？",
+      "在共用的公開基準測試上，讓 harness 與策略共同演化，是否優於為固定策略調校 harness？",
+      "在公開的多輪工具基準測試上，狀態感知的 RL 訓練能否在降低工具幻覺的同時，不損失任務成功率的提升？",
+      "AutoRL 是否會公布端到端的執行結果，顯示其代理產出的訓練後策略優於人工設定的 RL 基準線？"
     ],
     "generated_at": "2026-11-17T00:12:26Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a1948e526f889076",
+      "editorial.take_for_builders": "68eea4378b8c43c1",
+      "editorial.why_it_matters": "3ed29fccc6a04463",
+      "editorial.tldr": "dee5dab5fa098556",
+      "editorial.beats[0].kicker": "8d41de7efd81dd9c",
+      "editorial.beats[1].kicker": "d588bd210de5839f",
+      "editorial.beats[2].kicker": "770abf145bc382af",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[4].kicker": "53a53835cb87fd7a",
+      "editorial.beats[0].headline": "9142ee802763632f",
+      "editorial.beats[1].headline": "d620d30b296a2192",
+      "editorial.beats[2].headline": "69f959bafbfc609d",
+      "editorial.beats[3].headline": "b875f10304c84255",
+      "editorial.beats[4].headline": "eb692c3426ebe08b",
+      "editorial.beats[0].summary": "ca1affedef688273",
+      "editorial.beats[1].summary": "fdeba6d1efa301a1",
+      "editorial.beats[2].summary": "15ebe2b60bcbaec2",
+      "editorial.beats[3].summary": "7cdcc843ac8c88d1",
+      "editorial.beats[4].summary": "b0ee6e8889c5f4a4",
+      "editorial.open_questions[0]": "ccfcadddace78123",
+      "editorial.open_questions[1]": "e80c7635fb279874",
+      "editorial.open_questions[2]": "d39954a914c72383",
+      "editorial.open_questions[3]": "e91b52f22817757c",
+      "editorial.open_questions[4]": "21f97eebc7d67212",
+      "editorial.open_questions[5]": "a1e284d830c2c692",
       "days[0].items[0].editor_note": "31b16c56f9bd06e2",
       "days[0].items[1].editor_note": "1c7c06ef0cae02e9",
       "days[1].items[0].editor_note": "f602b4988110fb9a",

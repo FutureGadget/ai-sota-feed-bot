@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/evaluating-tasks",
   "source_hash": "a3ac1dfe3c9e499d81006be10ffe1f711e299d5a6b5d56e05aa084a001def878",
-  "translated_at": "2026-12-06T08:42:49.747292+00:00",
+  "translated_at": "2026-12-07T05:19:22.693804+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "evaluating-tasks",
@@ -213,17 +213,17 @@
     }
   ],
   "editorial": {
-    "tldr": "A loose research cluster, not one event: from Oct 27, arXiv papers on multimodal models gathered around two problems, weak visual perception and answers that lack supporting evidence. Early November added hallucination mitigation, unlearning and knowledge editing, then a human-perception benchmark and an evidence-composing memory system for multimodal agents.",
+    "tldr": "這是一個鬆散的研究群集，而非單一事件：自 10 月 27 日起，arXiv 上有關多模態模型的論文圍繞兩個問題聚集，一是視覺感知薄弱，二是答案缺乏佐證。11 月初又出現幻覺緩解、遺忘（unlearning）與知識編輯的研究，隨後有人類感知基準測試，以及為多模態代理組合證據的記憶系統。",
     "stale": false,
-    "whats_new": "A Show HN project, Receipts, ships agent skills that make PRDs and metrics cite their evidence, a tooling counterpart to the thread's papers on agents that must back answers with support.",
-    "why_it_matters": "A correct answer is not necessarily a supported one, and these papers treat evidence retrieval, refusal on thin visual input and distrust of conflicting tool output as things to train and test separately from accuracy.",
-    "take_for_builders": "Add a supported-answer check to your agent evals: score whether the cited evidence backs the answer and whether the agent declines when the input is insufficient, separately from answer accuracy.",
+    "whats_new": "Show HN 專案 Receipts 提供代理技能（agent skills），讓 PRD 與指標必須附上證據來源，可視為本串討論中「代理須以佐證支撐答案」相關論文的工具面對應。",
+    "why_it_matters": "答案正確不代表有佐證。這些論文將證據檢索、在視覺輸入不足時拒答，以及不信任相互矛盾的工具輸出，視為應與準確度分開訓練與測試的能力。",
+    "take_for_builders": "在 AI 代理的評估中加入「有佐證答案」檢查：與答案準確度分開計分，評估所引用的證據是否支撐答案，以及在輸入不足時代理是否會拒答。",
     "beats": [
       {
-        "kicker": "EVIDENCE",
+        "kicker": "證據",
         "tone": "launch",
-        "headline": "Correct is not the same as supported",
-        "summary": "Papers ask agents to retrieve the evidence behind an answer, refuse when an image shows too little, and verify tool outputs that conflict.",
+        "headline": "正確不等於有佐證",
+        "summary": "論文要求代理檢索答案背後的證據、在圖像資訊過少時拒答，並驗證相互矛盾的工具輸出。",
         "sids": [
           "afb43d44186a1777",
           "197852ee4cb6ede2",
@@ -232,10 +232,10 @@
         ]
       },
       {
-        "kicker": "PERCEPTION",
+        "kicker": "感知",
         "tone": "rising",
-        "headline": "Visual perception named as the bottleneck for multimodal reasoning",
-        "summary": "Training methods reward perception directly or move reasoning into latent space, and a benchmark tests the visual questions people find easy.",
+        "headline": "視覺感知被點名為多模態推理的瓶頸",
+        "summary": "訓練方法直接獎勵感知能力，或將推理移入潛在空間；另有基準測試針對人類覺得容易的視覺問題。",
         "sids": [
           "e379c9bd87f9ef79",
           "abe1652e18273a1a",
@@ -245,10 +245,10 @@
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "相關領域",
         "tone": "neutral",
-        "headline": "Loosely linked: hallucination, unlearning and editing inside multimodal models",
-        "summary": "These papers share the word \"multimodal\" with the thread but work on model internals, not agent evidence.",
+        "headline": "關聯較鬆散：多模態模型內部的幻覺、遺忘與編輯",
+        "summary": "這些論文與本串討論同樣使用「多模態」一詞，但研究的是模型內部機制，而非代理的證據處理。",
         "sids": [
           "57b08f9866a26766",
           "c43d3ff3aa20c41c",
@@ -256,10 +256,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新動態",
         "tone": "now",
-        "headline": "Evidence handling reaches agent memory and agent skills",
-        "summary": "A memory paper composes evidence across long multimodal histories, and a Show HN project makes product documents cite theirs.",
+        "headline": "證據處理延伸至代理記憶與代理技能",
+        "summary": "一篇記憶論文在長期多模態歷史中組合證據，一個 Show HN 專案則讓產品文件附上其證據來源。",
         "sids": [
           "4d29353472d6538a",
           "a6081ae92d24578d"
@@ -267,17 +267,38 @@
       }
     ],
     "open_questions": [
-      "Do KG agents trained to retrieve supporting evidence keep their answer accuracy on standard QA benchmarks?",
-      "Does conflict-aware evidence verification get tested on production security alert triage, beyond the paper's own evaluation?",
-      "How do frontier MLLMs score on HumanSightBench compared with human performance?",
-      "Do refusal behaviours for insufficient visual evidence survive post-training, or does fine-tuning erode them?",
-      "Does Receipts publish any measurement of how often its cited evidence actually supports the claim?"
+      "經過訓練、能檢索佐證證據的 KG 代理，在標準 QA 基準測試上是否仍能維持答案準確度？",
+      "除了論文自身的評估之外，衝突感知的證據驗證是否曾在正式環境的資安警報分流上接受測試？",
+      "前沿 MLLM 在 HumanSightBench 上的表現與人類相比如何？",
+      "針對視覺證據不足的拒答行為，在後訓練後是否仍能保留，還是會被微調削弱？",
+      "Receipts 是否公布過任何衡量結果，說明其引用的證據實際支撐論點的頻率？"
     ],
     "generated_at": "2026-11-14T00:12:07Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "f9e1f885bfbe46f5",
+      "editorial.take_for_builders": "2f7b66fc006a5e0b",
+      "editorial.why_it_matters": "81ce8ae307dce04d",
+      "editorial.tldr": "0acd193f78795bb5",
+      "editorial.beats[0].kicker": "c0f115f0523fb9b0",
+      "editorial.beats[1].kicker": "7c42baf7c8ac43b6",
+      "editorial.beats[2].kicker": "53a53835cb87fd7a",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "802cf72196c9a11b",
+      "editorial.beats[1].headline": "dd37df5b904aed48",
+      "editorial.beats[2].headline": "d3c9a42b3ea52623",
+      "editorial.beats[3].headline": "a832f1bad40c1caa",
+      "editorial.beats[0].summary": "bcfcff10d5fdd046",
+      "editorial.beats[1].summary": "47b6d62e9e7d46a2",
+      "editorial.beats[2].summary": "b6bb8de23330751c",
+      "editorial.beats[3].summary": "1ff1083588a73e1e",
+      "editorial.open_questions[0]": "880977b10db0f303",
+      "editorial.open_questions[1]": "7cd2f6b654dc01ec",
+      "editorial.open_questions[2]": "04551b65295958c5",
+      "editorial.open_questions[3]": "4c60898e7647b5cb",
+      "editorial.open_questions[4]": "93de7025548d7e85",
       "days[0].items[0].editor_note": "b392b225f2c4dfab",
       "days[0].items[1].editor_note": "450e32f9fec83819",
       "days[0].items[2].editor_note": "924c406533b8010b",

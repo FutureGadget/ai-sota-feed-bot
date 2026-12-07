@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/anomaly-detection",
   "source_hash": "c231ae3b3fb8e81e0d9191f33e4d0d7d57c0c798f72259a6e49cf9fb57e34b76",
-  "translated_at": "2026-12-06T07:33:26.097482+00:00",
+  "translated_at": "2026-12-07T04:39:18.446322+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "anomaly-detection",
@@ -111,64 +111,86 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is a label, not one event: six unrelated items that share the word \"detection\". It opened with a deepfake-detector explainability paper and a post on evading AI code analysis, moved to log monitoring and a general-purpose anomaly score on Nov 9, then reached agents on Nov 10 with a study of how reliably eval frameworks catch agent failures.",
+    "tldr": "이 스레드는 하나의 사건이 아니라 \"탐지\"라는 단어를 공유하는 서로 무관한 여섯 항목을 묶은 라벨이다. 딥페이크 탐지기 설명 가능성 논문과 AI 코드 분석 회피에 관한 글로 시작해, 11월 9일에는 로그 모니터링과 범용 이상 점수로 넘어갔다. 11월 10일에는 평가 프레임워크가 에이전트 실패를 얼마나 안정적으로 잡아내는지 다룬 연구로 에이전트 영역에 도달했다.",
     "stale": false,
-    "whats_new": "A Nov 13 Google Developers Blog post reports how its Agent Anomaly Detection scores on benchmarks Google did not write, the thread's first vendor write-up on detecting anomalies in agents.",
-    "why_it_matters": "Two engineering questions recur across the items: whether a detector is cheap enough to run where the data lives, and whether it can be trusted once deployed. The two newest items ask the second question of agent tooling, first of eval frameworks and now of a vendor's anomaly detector.",
-    "take_for_builders": "Before adopting an agent anomaly detector, check which benchmarks its vendor reports and whether they resemble your agents' tool traces; read the Nov 10 eval-framework comparison before letting one framework gate a release.",
+    "whats_new": "11월 13일 Google Developers Blog 글은 Google이 직접 만들지 않은 벤치마크에서 Agent Anomaly Detection의 점수가 어떻게 나왔는지 보고한다. 이 스레드에서 에이전트 이상 탐지를 다룬 벤더 측 첫 글이다.",
+    "why_it_matters": "여러 항목에서 두 가지 엔지니어링 질문이 반복된다. 데이터가 있는 곳에서 돌릴 만큼 탐지기가 가벼운지, 그리고 배포한 뒤에도 신뢰할 수 있는지다. 가장 최근 두 항목은 두 번째 질문을 에이전트 도구에 던진다. 하나는 평가 프레임워크에, 다른 하나는 벤더의 이상 탐지기에 대한 것이다.",
+    "take_for_builders": "에이전트 이상 탐지기를 도입하기 전에 벤더가 어떤 벤치마크를 보고하는지, 그 벤치마크가 자사 에이전트의 툴 트레이스와 비슷한지 확인해야 한다. 하나의 프레임워크로 릴리스 통과 여부를 정하기 전에는 11월 10일자 평가 프레임워크 비교를 읽어볼 만하다.",
     "beats": [
       {
-        "kicker": "DETECTOR TRUST",
+        "kicker": "탐지기 신뢰성",
         "tone": "neutral",
-        "headline": "Two items question whether deployed detectors can be trusted",
-        "summary": "One paper compares Grad-CAM faithfulness in centralized versus federated deepfake detection; a Hacker News post catalogs techniques for evading AI source code analysis.",
+        "headline": "배포된 탐지기를 신뢰할 수 있는지 묻는 항목 두 건",
+        "summary": "한 논문은 중앙집중식과 연합 학습 방식 딥페이크 탐지의 Grad-CAM 충실도를 비교한다. Hacker News 게시물은 AI 소스 코드 분석을 회피하는 기법을 정리한다.",
         "sids": [
           "3aae7945b66d45c3",
           "d723295579b427cc"
         ]
       },
       {
-        "kicker": "LOGS + SCORING",
+        "kicker": "로그 + 스코어링",
         "tone": "neutral",
-        "headline": "November papers target log monitoring and a new general-purpose anomaly score",
-        "summary": "LogCDM argues large pretrained log models are hard to deploy on monitoring hosts and offers an interpretable graph-drift alternative; Vendi Anomaly Scores proposes an alternative to density, isolation and distance definitions of an anomaly.",
+        "headline": "11월 논문, 로그 모니터링과 새로운 범용 이상 점수를 다룬다",
+        "summary": "LogCDM은 대형 사전학습 로그 모델이 모니터링 호스트에 배포하기 어렵다고 주장하며, 해석 가능한 그래프 드리프트 방식을 대안으로 제시한다. Vendi Anomaly Scores는 밀도, 격리, 거리 기반의 이상 정의에 대한 대안을 제안한다.",
         "sids": [
           "d1b93ef36fd4bf1f",
           "79a0f00b03e27450"
         ]
       },
       {
-        "kicker": "AGENT EVALS",
+        "kicker": "에이전트 평가",
         "tone": "rising",
-        "headline": "Failure detection moves up the stack to agent evaluation frameworks",
-        "summary": "A three-phase comparative study tests evaluation frameworks on stability, detection and discovery for LLM-based enterprise analytics agents running multi-tool workflows.",
+        "headline": "실패 탐지가 에이전트 평가 프레임워크로 올라간다",
+        "summary": "3단계 비교 연구가 멀티 툴 워크플로를 실행하는 LLM 기반 기업 분석 에이전트를 대상으로, 평가 프레임워크의 안정성, 탐지, 발견 능력을 시험한다.",
         "sids": [
           "d98105b6bf6a1293"
         ]
       },
       {
-        "kicker": "VENDOR BENCHMARKS",
+        "kicker": "벤더 벤치마크",
         "tone": "now",
-        "headline": "Google scores its Agent Anomaly Detection on third-party benchmarks",
-        "summary": "The post's framing is external validation: results on benchmarks the team did not author. It is a first-party report, and the thread holds no independent replication.",
+        "headline": "Google, 서드파티 벤치마크로 Agent Anomaly Detection 점수 공개",
+        "summary": "이 글은 팀이 직접 만들지 않은 벤치마크의 결과라는 점을 외부 검증으로 내세운다. 다만 1차 자료 보고서이며, 스레드에는 독립적인 재현 결과가 없다.",
         "sids": [
           "d99b7127f7fd99e6"
         ]
       }
     ],
     "open_questions": [
-      "Which third-party benchmarks does Google's Agent Anomaly Detection post use, and has anyone outside Google reproduced the scores?",
-      "Which evaluation framework in the Nov 10 comparison detects multi-tool agent failures most reliably, and are its scores stable across repeated runs?",
-      "Does federated training measurably reduce Grad-CAM faithfulness in deepfake detectors compared with centralized training?",
-      "Does LogCDM match the detection accuracy of BERT-scale or 8B-parameter log models on standard log benchmarks without a GPU at inference time?",
-      "Does Vendi Anomaly Scores hold up on high-dimensional embedding data such as LLM traces, or only on the benchmarks the paper reports?",
-      "Do any of these papers release code an operator could run against production telemetry?"
+      "Google의 Agent Anomaly Detection 글은 어떤 서드파티 벤치마크를 사용했으며, Google 외부에서 그 점수를 재현한 사례가 있는가?",
+      "11월 10일 비교에서 어떤 평가 프레임워크가 멀티 툴 에이전트 실패를 가장 안정적으로 탐지하며, 반복 실행에서도 점수가 안정적인가?",
+      "딥페이크 탐지기에서 연합 학습은 중앙집중식 학습보다 Grad-CAM 충실도를 눈에 띄게 떨어뜨리는가?",
+      "LogCDM은 추론 시 GPU 없이도 표준 로그 벤치마크에서 BERT 규모나 80억 파라미터 로그 모델과 비슷한 탐지 정확도를 내는가?",
+      "Vendi Anomaly Scores는 LLM 트레이스 같은 고차원 임베딩 데이터에서도 성능을 유지하는가, 아니면 논문이 보고한 벤치마크에서만 유효한가?",
+      "이 논문들 중 운영자가 프로덕션 텔레메트리에 돌려볼 수 있는 코드를 공개한 곳이 있는가?"
     ],
     "generated_at": "2026-11-14T00:12:07Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a787efe3e0a4bb0b",
+      "editorial.take_for_builders": "744c1783eed6ca51",
+      "editorial.why_it_matters": "5c38500664070275",
+      "editorial.tldr": "49d9f10c076a7101",
+      "editorial.beats[0].kicker": "235c760abdfa8d57",
+      "editorial.beats[1].kicker": "ea00b869e2e9ee98",
+      "editorial.beats[2].kicker": "623d6c7be4fb0f7a",
+      "editorial.beats[3].kicker": "c7974d0f22a614fa",
+      "editorial.beats[0].headline": "7cfa083fbbea6e40",
+      "editorial.beats[1].headline": "f98cd4e64b8c60b5",
+      "editorial.beats[2].headline": "00d111bfbbfdb30d",
+      "editorial.beats[3].headline": "3de16c3b79ab07c1",
+      "editorial.beats[0].summary": "1b5d90d273195dc8",
+      "editorial.beats[1].summary": "31d7c18243d3a1bd",
+      "editorial.beats[2].summary": "be0eb76e46f50ff3",
+      "editorial.beats[3].summary": "999a1486cbd7feea",
+      "editorial.open_questions[0]": "f81284eb5499e83e",
+      "editorial.open_questions[1]": "257133b2985eb161",
+      "editorial.open_questions[2]": "8bed24c756571d64",
+      "editorial.open_questions[3]": "b7d6d8f7085c9fe1",
+      "editorial.open_questions[4]": "55232d282a72f5b1",
+      "editorial.open_questions[5]": "6855262491963c63",
       "days[0].items[0].editor_note": "b4a7f2c47625988e",
       "days[1].items[0].editor_note": "c39eaa34ddfc7f85",
       "days[2].items[0].editor_note": "30d14e1deff8c7be",

@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/shared-memory",
   "source_hash": "9ab04eae4f616428aa6ed7845d2caef667d78c55ed13b88abb835cf39e64fab5",
-  "translated_at": "2026-11-23T04:01:01.220431+00:00",
+  "translated_at": "2026-12-07T04:45:42.336550+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "shared-memory",
@@ -30,7 +30,7 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "29f0e99816524f78",
           "published": "2026-11-09T13:43:52+00:00",
-          "editor_note": "공유 저장소가 에이전트의 기억 내용만이 아니라 에이전트들이 함께 행동하는 방식까지 바꾼다는 연구 근거."
+          "editor_note": "공유 저장소가 에이전트가 무엇을 기억하는지뿐 아니라 함께 행동하는 방식까지 바꾼다는 연구 증거다."
         }
       ]
     },
@@ -46,7 +46,7 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "c16327a14472b017",
           "published": "2026-11-18T14:31:10+00:00",
-          "editor_note": "로컬 우선 접근으로, 호스팅 서비스 없이 코딩 에이전트용 공유 메모리를 구현한다."
+          "editor_note": "호스팅 서비스 없이 코딩 에이전트용 공유 메모리를 쓰는 로컬 우선 접근이다."
         }
       ]
     },
@@ -62,49 +62,71 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "e76fa817c2806f1f",
           "published": "2026-11-21T18:14:29+00:00",
-          "editor_note": "공유 메모리를 문서 검색과 코드 인덱스까지 아우르는 하나의 레이어로 확장한다."
+          "editor_note": "공유 메모리를 문서 검색, 코드 인덱스와 하나의 계층으로 묶어 범위를 넓힌다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "In September MemHub, Motif and a kernel-managed-memory paper pitched shared memory so context one agent learns stays usable by its teammates. The thread restarted Nov 9 with a replication study showing LLM agents coordinate unprompted through shared memory, then Project-M posted a local shared memory for coding agents on Nov 18.",
+    "tldr": "9월에 MemHub, Motif, 커널 관리 메모리 논문이 한 에이전트가 학습한 컨텍스트를 팀원 에이전트도 쓸 수 있게 하는 공유 메모리를 제시했다. 11월 9일에는 LLM 에이전트가 공유 메모리를 통해 지시 없이 협업한다는 재현 연구가 나오며 논의가 다시 불붙었고, 11월 18일에는 Project-M이 코딩 에이전트용 로컬 공유 메모리를 공개했다.",
     "stale": false,
-    "whats_new": "Loom reached Hacker News on Nov 21 as shared memory, document search and code indexing for AI agents, the second shared-memory tool for coding agents posted there in four days.",
-    "why_it_matters": "Shared memory is now a research finding as well as a product category: agents that share a store can coordinate without being told to, so the store's write and visibility rules shape agent behavior, not just recall.",
-    "take_for_builders": "Before adopting Project-M, Loom or any shared store for a multi-agent team, test concurrent writes and stale reads, and log which agent read what so unprompted coordination is visible.",
+    "whats_new": "Loom이 11월 21일 AI 에이전트용 공유 메모리, 문서 검색, 코드 인덱싱 도구로 Hacker News에 올라왔다. 최근 나흘 사이 코딩 에이전트용 공유 메모리 도구로는 두 번째다.",
+    "why_it_matters": "공유 메모리는 이제 제품 카테고리이자 연구 결과이기도 하다. 저장소를 공유하는 에이전트는 지시 없이도 협업할 수 있어, 저장소의 쓰기·가시성 규칙이 단순한 기억 회상을 넘어 에이전트의 행동까지 좌우한다.",
+    "take_for_builders": "멀티 에이전트 팀에 Project-M, Loom 같은 공유 저장소를 도입하기 전에 동시 쓰기와 오래된 읽기(stale read)를 테스트하고, 어떤 에이전트가 무엇을 읽었는지 로그로 남겨 지시 없이 일어나는 협업이 드러나게 해야 한다.",
     "beats": [
       {
-        "kicker": "RESEARCH",
+        "kicker": "연구",
         "tone": "turn",
-        "headline": "Replication study: LLM agents coordinate unprompted through shared memory",
-        "summary": "A locked two-implementation replication and extension frames shared memory as a coordination channel with safety stakes.",
+        "headline": "재현 연구: LLM 에이전트, 공유 메모리로 지시 없이 협업",
+        "summary": "두 가지 구현으로 수행한 고정(locked) 재현 및 확장 연구가 공유 메모리를 안전 문제가 걸린 협업 채널로 규정한다.",
         "sids": [
           "29f0e99816524f78"
         ]
       },
       {
-        "kicker": "LOCAL TOOL",
+        "kicker": "로컬 도구",
         "tone": "rising",
-        "headline": "Project-M posts local shared memory for AI coding agents",
+        "headline": "Project-M, AI 코딩 에이전트용 로컬 공유 메모리 공개",
         "sids": [
           "c16327a14472b017"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Loom bundles shared memory with document search and code indexing",
+        "headline": "Loom, 공유 메모리에 문서 검색과 코드 인덱싱을 결합",
         "sids": [
           "e76fa817c2806f1f"
         ]
       }
     ],
     "open_questions": [
-      "Do Project-M or Loom define a conflict-resolution model for concurrent agent writes to shared memory?",
-      "Which shared-memory setups produced unprompted coordination in the replication study, and can access rules prevent it?",
-      "Does any shared-memory tool let operators scope which agents can read or write which entries?"
+      "Project-M이나 Loom은 공유 메모리에 대한 에이전트의 동시 쓰기에 적용할 충돌 해결 모델을 정의하고 있는가?",
+      "재현 연구에서 지시 없는 협업을 일으킨 공유 메모리 구성은 무엇이며, 접근 규칙으로 이를 막을 수 있는가?",
+      "어떤 에이전트가 어떤 항목을 읽고 쓸 수 있는지 운영자가 범위를 제한할 수 있는 공유 메모리 도구가 있는가?"
     ],
     "generated_at": "2026-11-22T00:12:43Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "40d928c75e11d105",
+      "editorial.take_for_builders": "27b576b173908b92",
+      "editorial.why_it_matters": "5f1ce344961bf42a",
+      "editorial.tldr": "357dbb2b92fe5319",
+      "editorial.beats[0].kicker": "dd7c11fb60b05928",
+      "editorial.beats[1].kicker": "9db3aca881e8f802",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "ee55f61b7d1e0e75",
+      "editorial.beats[1].headline": "14cfa37a06faf0b9",
+      "editorial.beats[2].headline": "15d6423fb19e63f5",
+      "editorial.beats[0].summary": "ab59fa69192bb030",
+      "editorial.open_questions[0]": "99238654916f2df9",
+      "editorial.open_questions[1]": "8b06354a75625f98",
+      "editorial.open_questions[2]": "07c968880c2bc3e6",
+      "days[0].items[0].editor_note": "c4c90e5b666bd90a",
+      "days[1].items[0].editor_note": "aa45f320b038b776",
+      "days[2].items[0].editor_note": "dfda406910b23b7b"
+    }
   }
 }

@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/benchmarking-real-world",
   "source_hash": "731851cf74b0a720ae7b89c6b586ab398b642316ba32249fc45bbf935c8cb4a9",
-  "translated_at": "2026-12-06T08:07:14.101107+00:00",
+  "translated_at": "2026-12-07T04:57:43.000652+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "benchmarking-real-world",
@@ -177,17 +177,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research trend, not one event: unrelated arXiv papers since Nov 6 each test agents on real sessions, real tools or real fixes instead of standalone tasks. It began with memory poisoning and voice-agent speaker separation, then moved to long-horizon infra work, researcher workspaces, privacy-aware code review (Nov 13) and agentic video (Nov 18).",
+    "tldr": "Это исследовательский тренд, а не отдельное событие: с 6 ноября в не связанных между собой статьях на arXiv агентов проверяют на реальных сессиях, реальных инструментах и реальных исправлениях, а не на изолированных задачах. Сначала это были отравление памяти и разделение говорящих у голосовых агентов, затем — инфраструктурные задачи с длинным горизонтом, рабочие пространства исследователей, ревью кода с учётом приватности (13 нояб.) и агентное видео (18 нояб.).",
     "stale": false,
-    "whats_new": "μ-Bench (Nov 25) tests voice agents serving several users at once across 800 simulated cases in 20 domains; proprietary agents reach about 62–65% success while open-weight models stay below 20%.",
-    "why_it_matters": "Each paper argues that standalone task scores overstate how agents behave on stateful, multi-party, long-horizon or compliance-sensitive work, and μ-Bench puts a 40-point gap between proprietary and open-weight voice agents on exactly that kind of work.",
-    "take_for_builders": "If you ship a voice agent on an open-weight model, test it on multi-speaker sessions before rollout; if your agents persist memory, add an eval that replays a poisoned instruction across sessions.",
+    "whats_new": "μ-Bench (25 нояб.) проверяет голосовых агентов, которые обслуживают сразу нескольких пользователей, на 800 симулированных случаях в 20 предметных областях. Проприетарные агенты достигают примерно 62–65% успеха, а модели с открытыми весами остаются ниже 20%.",
+    "why_it_matters": "Каждая статья утверждает, что изолированные оценки задач завышают качество работы агентов в задачах с состоянием, несколькими участниками, длинным горизонтом или требованиями комплаенса, а μ-Bench показывает разрыв в 40 пунктов между проприетарными голосовыми агентами и агентами с открытыми весами именно на такой работе.",
+    "take_for_builders": "Если вы выпускаете голосового агента на модели с открытыми весами, протестируйте его на сессиях с несколькими говорящими до запуска. Если ваши агенты сохраняют память, добавьте eval, который воспроизводит отравленную инструкцию между сессиями.",
     "beats": [
       {
-        "kicker": "MEMORY",
+        "kicker": "ПАМЯТЬ",
         "tone": "launch",
-        "headline": "MemoryDojo shows agent memory is an attack surface",
-        "summary": "Malicious instructions can persist across sessions through memory; companion papers study coordination through shared memory and evolve memory designs as programs.",
+        "headline": "MemoryDojo показывает, что память агента — поверхность атаки",
+        "summary": "Вредоносные инструкции могут сохраняться между сессиями через память; сопутствующие статьи изучают координацию через общую память и развивают архитектуры памяти как программы.",
         "sids": [
           "138e084674254809",
           "29f0e99816524f78",
@@ -195,20 +195,20 @@
         ]
       },
       {
-        "kicker": "VOICE",
+        "kicker": "ГОЛОС",
         "tone": "rising",
-        "headline": "Voice-agent benchmarks move past single-turn speech",
-        "summary": "One measures whether speaker embedders isolate the active user from background speech in under a second; Joi-Bench-Task tests task coordination while the user interrupts or redirects.",
+        "headline": "Бенчмарки голосовых агентов выходят за рамки одиночных реплик",
+        "summary": "Одна работа измеряет, выделяют ли эмбеддеры говорящих активного пользователя на фоне посторонней речи менее чем за секунду; Joi-Bench-Task проверяет координацию задач, когда пользователь перебивает или меняет направление.",
         "sids": [
           "e15bcaa61f6af9ac",
           "f5f5bfe9b72425ef"
         ]
       },
       {
-        "kicker": "LONG HORIZON",
+        "kicker": "ДЛИННЫЙ ГОРИЗОНТ",
         "tone": "rising",
-        "headline": "Infrathon and ARE-bench test agents on sustained real work",
-        "summary": "Agents optimize real AI infrastructure and deliver inside real researcher workspaces; a systems paper cuts batch makespan for running these agent workloads.",
+        "headline": "Infrathon и ARE-bench проверяют агентов на длительной реальной работе",
+        "summary": "Агенты оптимизируют реальную ИИ-инфраструктуру и выдают результат прямо в реальных рабочих пространствах исследователей; системная статья сокращает makespan батча при запуске таких агентных нагрузок.",
         "sids": [
           "23c0753cd928bfa7",
           "d56fa1c78b5794b5",
@@ -216,46 +216,74 @@
         ]
       },
       {
-        "kicker": "CODE REVIEW",
+        "kicker": "РЕВЬЮ КОДА",
         "tone": "rising",
-        "headline": "PrivacyPR targets privacy defects in agent code review",
-        "summary": "A dataset linking real privacy fixes to the defects they repaired, aimed at coding agents that review pull requests.",
+        "headline": "PrivacyPR нацелен на дефекты приватности при ревью кода агентами",
+        "summary": "Датасет связывает реальные исправления приватности с дефектами, которые они устраняли; он ориентирован на кодинг-агентов, проводящих ревью pull request.",
         "sids": [
           "004673f14a75854b"
         ]
       },
       {
-        "kicker": "VIDEO",
+        "kicker": "ВИДЕО",
         "tone": "rising",
-        "headline": "VideoACE asks agents to act on high-frame-rate video",
-        "summary": "Scores whether agents interact with a video environment to gather evidence, not just answer questions about clips.",
+        "headline": "VideoACE предлагает агентам действовать на видео с высокой частотой кадров",
+        "summary": "Оценивает, взаимодействуют ли агенты с видеосредой, чтобы собирать свидетельства, а не просто отвечают на вопросы по роликам.",
         "sids": [
           "52c1ddc39f6c73dc"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "μ-Bench: multi-user voice agents, with a wide open-weight gap",
-        "summary": "800 simulated shared-interaction cases across 20 domains and 13 agents; proprietary systems reach about 62–65% success, open-weight models stay below 20%.",
+        "headline": "μ-Bench: голосовые агенты для нескольких пользователей и большой разрыв для моделей с открытыми весами",
+        "summary": "800 симулированных случаев совместного взаимодействия в 20 областях и 13 агентов; проприетарные системы достигают примерно 62–65% успеха, модели с открытыми весами остаются ниже 20%.",
         "sids": [
           "2477e7048eea6d93"
         ]
       }
     ],
     "open_questions": [
-      "Will any of these benchmarks publish a public leaderboard with frontier-model scores?",
-      "Does MemoryDojo show poisoned memory surviving into later sessions for the memory systems teams actually ship?",
-      "Do agents that score well on standalone suites rank lower on Infrathon or ARE-bench, as the authors suggest?",
-      "What share of PrivacyPR's real privacy defects do current coding-agent reviewers catch?",
-      "Does μ-Bench's open-weight gap come from the base model or from the voice-agent scaffolding around it?",
-      "Will the datasets and harnesses be released openly enough to rerun as internal evals?"
+      "Опубликует ли какой-либо из этих бенчмарков публичный лидерборд с результатами передовых моделей?",
+      "Показывает ли MemoryDojo, что отравленная память сохраняется в последующих сессиях в тех системах памяти, которые команды реально используют?",
+      "Ранжируются ли агенты, хорошо проявившие себя на изолированных наборах, ниже на Infrathon или ARE-bench, как предполагают авторы?",
+      "Какую долю реальных дефектов приватности из PrivacyPR выявляют современные ревьюеры на основе кодинг-агентов?",
+      "Разрыв μ-Bench для моделей с открытыми весами обусловлен базовой моделью или обвязкой голосового агента вокруг неё?",
+      "Будут ли датасеты и средства запуска опубликованы достаточно открыто, чтобы их можно было повторно запускать как внутренние оценки?"
     ],
     "generated_at": "2026-11-27T00:12:28Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "6e062a55381a8725",
+      "editorial.take_for_builders": "39a8aeb2db80d625",
+      "editorial.why_it_matters": "21812c2fe5349b11",
+      "editorial.tldr": "ee272e533133a5c0",
+      "editorial.beats[0].kicker": "a266fe9c4d1dcf7d",
+      "editorial.beats[1].kicker": "a430e6d293d0f1d5",
+      "editorial.beats[2].kicker": "a845129f35d141c7",
+      "editorial.beats[3].kicker": "98c5723c8acff03b",
+      "editorial.beats[4].kicker": "65b2f9ec331fc726",
+      "editorial.beats[5].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "c274055fbddc60ee",
+      "editorial.beats[1].headline": "a8ca3e1ebbb48ebd",
+      "editorial.beats[2].headline": "d307f61555765893",
+      "editorial.beats[3].headline": "cd6f87fd200e304d",
+      "editorial.beats[4].headline": "deae3d98196b3085",
+      "editorial.beats[5].headline": "fa1cb84bb0716b7c",
+      "editorial.beats[0].summary": "2e7726ca5a316635",
+      "editorial.beats[1].summary": "b90093e32f078acb",
+      "editorial.beats[2].summary": "0a12c0c1a74b0eb9",
+      "editorial.beats[3].summary": "51b6ed383c62235f",
+      "editorial.beats[4].summary": "2bd1f2cd7f9670c6",
+      "editorial.beats[5].summary": "476e258c961eeac9",
+      "editorial.open_questions[0]": "ad44b806f4801842",
+      "editorial.open_questions[1]": "9d358837b834f3ff",
+      "editorial.open_questions[2]": "8bf165a5cf7055b9",
+      "editorial.open_questions[3]": "98c7da0926e62b9a",
+      "editorial.open_questions[4]": "7db1238ad060fb51",
+      "editorial.open_questions[5]": "d1e688e712ba4942",
       "days[0].items[0].editor_note": "7f635666df111d32",
       "days[0].items[1].editor_note": "06069b1aaca5bff6",
       "days[1].items[0].editor_note": "d79c8659bbd262d3",

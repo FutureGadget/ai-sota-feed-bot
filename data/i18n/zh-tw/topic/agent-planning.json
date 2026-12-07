@@ -1,0 +1,1126 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/agent-planning",
+  "source_hash": "4773089a457d2f4d0af4a4ec2ca5f729f407340ea6721bdabac75e093e4eb31f",
+  "translated_at": "2026-12-07T05:28:50.369635+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-planning",
+  "kind": "obstacle",
+  "title": "AI 代理規劃多步驟工作的能力不佳——容易陷入迴圈、停滯或跳過步驟",
+  "area": "planning",
+  "status": "active",
+  "summary": "若交給代理一個需要十個步驟的目標，它往往會走錯路：面對含糊的請求不先詢問就貿然行動、沿著逐漸偏離的計畫執行、陷入重試迴圈，或略過必要的步驟。規劃，也就是把目標轉成正確順序的行動，並知道何時該停下或提問，是有別於工具使用或記憶的獨立失敗模式。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>若交給代理一個需要十個步驟的目標，它往往會走錯路：面對含糊的請求不先詢問就貿然行動、沿著逐漸偏離的計畫執行、陷入重試迴圈，或略過必要的步驟。規劃，也就是把目標轉成正確順序的行動，並知道何時該停下或提問，是有別於工具使用或記憶的獨立失敗模式。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>穩健的規劃來自圍繞迴圈建立的結構，而不是更好的提示詞。</strong>ReAct 迴圈（推理、行動、觀察、重複）是共同的基礎，目前業界已將它視為工程化的基礎設施：具備持久化狀態與分離式回合（detached turns）的框架 API、可移植的迴圈函式庫，以及能在執行途中更動代理工具的 hook。LangGraph、GitHub 與 OpenAI 以不同名稱描述同一種做法：graph、loop 或 harness engineering。</p>\n<p>迴圈之上疊加了三項改進：</p>\n<ul><li><strong>先判斷再承諾。</strong>目標含糊時請求釐清，路徑不明時先探索，估算任務所需的工作量，並為每個步驟設定推理強度。在某項基準測試中，僅靠範圍估算就在成功率相同的情況下將成本降低 85%。</li><li><strong>先驗證，再修正。</strong>有界的 worker/critic 配對、設有迭代上限的評分標準（rubric）評分器，以及引導實作的測試，取代了無止境的重試。跨多個假設診斷某個步驟為何失敗，本身就是一個規劃步驟。</li><li><strong>學習計畫。</strong>事後經驗（hindsight experience）、以真實工具互動進行的強化學習，以及把計畫寫成可重複使用程式碼的代理，表現都優於從零重新推導計畫。程式碼代理合成的規劃器勝過人工設計的規劃器。</li></ul>\n<p><strong>harness 如何在步驟之間傳遞狀態，與模型本身同樣重要。</strong>保留推理內容並啟用壓縮（compaction），使某模型在 ARC-AGI-3 的分數約為原來的三倍。</p>\n<p><strong>尚未解決的問題是衡量。</strong>自我改進的迴圈只能做到與其評估器一樣好，而端對端的通過／失敗結果無法分辨是代理還是迴圈出了問題。針對迴圈控制器單獨評分的基準測試，以及長達數百頁程序的測試，只是第一步；實際生產團隊仍仰賴人類做出大多數規劃決策。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>糟糕的規劃會讓能力強大的模型變成不可靠的代理。它會造成失控的迴圈（屬於<a href=\"/topic/agent-cost\">成本</a>問題）、在含糊的工單上信心滿滿卻做出錯誤的工作，以及損害信任的長時程失敗。解方是為模型加上可控的 harness：有界的迴圈、明確的任務分解、釐清檢查點、驗證，以及失敗時重新規劃。應透過<a href=\"/topic/agent-evaluation\">軌跡層級的評估</a>來證明成效，而不是寄望更大的模型規劃得更好。規劃位於<a href=\"/topic/agent-orchestration\">編排</a>的上游：一旦能可靠地分解任務，問題就變成由誰來執行每個步驟。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "loop-as-infrastructure",
+      "title": "作為可重複使用基礎設施的代理迴圈",
+      "summary": "「推理—行動—觀察」迴圈如今已被封裝成框架、可移植的函式庫與生產環境的 harness；各家廠商一致認為，讓多步驟執行維持在正軌的是圍繞迴圈的結構，而非更巧妙的提示詞。",
+      "count": 13
+    },
+    {
+      "key": "ask-or-proceed",
+      "title": "判斷何時該提問、探索，或該做多少",
+      "summary": "釐清類基準測試、不確定性訊號、即時狀態模型、範圍估算與推理強度調節，讓 harness 在承諾某項計畫之前有明確的應對手段。",
+      "count": 6
+    },
+    {
+      "key": "verify-and-replan",
+      "title": "驗證迴圈與失敗時重新規劃",
+      "summary": "有界的 worker/critic 配對、設有迭代上限的評分標準評分器、以測試為錨點的程式開發，以及多假設的失敗診斷，以明確的「先檢查再修正」步驟取代盲目重試。",
+      "count": 13
+    },
+    {
+      "key": "learned-planning",
+      "title": "從經驗、強化學習與程式碼中學習規劃",
+      "summary": "代理透過事後經驗、以真實工具互動進行的強化學習、可演化的 harness，以及寫成可重複使用程式碼的計畫來改進計畫；評估訊號仍是限制因素。",
+      "count": 10
+    },
+    {
+      "key": "measuring-planning",
+      "title": "針對迴圈與長時程程序的基準測試",
+      "summary": "新的基準測試將迴圈控制器與代理分開評分，測試對 harness 自身生命週期的推理，並將規劃時程拉長到數百頁的程序。",
+      "count": 4
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-03-feedback-refinement-illusion",
+      "topic": "agent-planning",
+      "date": "2026-12-03",
+      "title": "在困難的程式設計問題上，同等預算下 best-of-N 取樣勝過所有迭代回饋迴圈",
+      "theme": "verify-and-replan",
+      "html": "<p>一個受控測試平台比較了編碼代理的六種回饋類型：執行報告、彙總分數、自我反思、LLM 程式碼審查、LLM 生成測試的失敗結果，以及專家提供的標準答案提示。在簡單問題上，幾乎任何回饋都能達到完全準確。在中等難度問題上，標準答案提示帶來 40.4% 的提升，生成測試的失敗結果帶來 24.1%。在困難問題上，提示僅提升 5.3%，生成測試仍是最佳，提升 20.4%。</p>\n<p>在相同的推論預算下，best-of-N 平行取樣在困難問題上優於所有精煉方法。精煉的增益與第一個答案和最佳平行樣本之間的差距相符：這種迴圈能從糟糕的開頭中恢復，但無法超越代理本來就能取樣到的結果。</p>\n<p>給開發者的建議：面對困難任務，應先把預算花在平行候選答案加驗證器，再考慮更長的重試迴圈。</p>",
+      "evidence": [
+        {
+          "sid": "467013efd973c31e",
+          "title": "When Does Feedback Help? Evaluating Feedback for Iterative Refinement in Coding Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-rectifyflow-selective-replanning",
+      "topic": "agent-planning",
+      "date": "2026-12-02",
+      "title": "RectifyFlow 只修復受偏差影響的計畫步驟，使邊緣—雲端工具代理的雲端成本減半",
+      "theme": "verify-and-replan",
+      "html": "<p><strong>RectifyFlow</strong> 先由雲端模型預先撰寫結構化計畫，再由小型邊緣模型執行彼此相依的工具呼叫。執行偏離時，系統會追溯偏差的源頭，沿著相依圖往下游追蹤，只修復受影響的計畫步驟，而不是重新產生整份計畫。</p>\n<p>在 BFCL 與 ToolSandbox 上，它保留了純雲端表現的 <strong>94.6% 與 91.8%</strong>，雲端 API 成本約降低至 <strong>1/2.5 與 1/2.1</strong>；在任務表現上比九個基準方法高出約 1.5 倍，成本則低 1.3 倍。</p>\n<p>給開發者的建議：在規劃器與執行器分離的架構中，每次出錯就完整重新規劃，正是節省成本流失之處。將計畫保留為相依圖，失敗時就只會讓其下游步驟失效。</p>",
+      "evidence": [
+        {
+          "sid": "840cbc6dd2d71bb5",
+          "title": "RectifyFlow: Plan Upfront, Rectify Selectively for Cost-Efficient Edge-Cloud Tool-Using Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-21-agent-mcts-no-gain-yet",
+      "topic": "agent-planning",
+      "date": "2026-11-21",
+      "title": "在 Claude Code 上套用蒙地卡羅樹搜尋，目前仍無法勝過單次的首次嘗試",
+      "theme": "verify-and-replan",
+      "html": "<p>agent-mcts（MIT 授權，v0.3）以蒙地卡羅樹搜尋包裝編碼代理 CLI：探索多條解法分支，從死路回溯，並把更多預算投入有希望的路徑。在兩項由隱藏測試評分的較難任務上（Claude Code 搭配 Haiku，5 回合預算，每種設定執行 10 次），作者表示目前<strong>相較該次執行自身的第一次嘗試並無提升</strong>。先前 99% 對 90% 的結果來自簡單任務，而這些任務的第一次嘗試就已達 98% 以上。</p>\n<p>作者指出分支評審是瓶頸。給開發者的建議：測試階段搜尋只有在選擇器於困難案例上優於隨機時才划算，因此新增分支前應先衡量評審的表現。</p>",
+      "evidence": [
+        {
+          "sid": "ef67826b8d46f737",
+          "title": "Show HN: agent-mcts – Monte Carlo tree search on top of Claude Code"
+        }
+      ],
+      "also": [
+        {
+          "slug": "llm-as-judge",
+          "title": "LLM-as-judge: model-graded evaluation of traces and outputs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-chaos-loop-launch-hardening",
+      "topic": "agent-planning",
+      "date": "2026-11-18",
+      "title": "為期兩週的 Claude chaos loop 動用 11 至 30 個子代理，將一次上線強化到 20 億次請求中僅出現 60 個錯誤",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>在推出 Claude Docs 之前，Anthropic 讓一個 Claude Code 工作階段連續執行兩週，對象是與正式環境鏡像的預備叢集，每天處理超過一百萬份合成文件。它會挑選情境、執行測試框架、透過 Datadog MCP 讀取遙測資料、將修正部署到預備環境，然後重複這個流程，通常約有 11 個子代理，高峰時達 30 個。難以還原的變更，例如結構描述或儲存配置，則需等待人工核准。</p>\n<p>上線時，該服務在約 50 個 pod 上處理了 <strong>460 萬份文件與 20 億次請求，僅出現 60 次伺服器錯誤</strong>。這個迴圈以定價計算約用掉 <strong>12.5 萬美元</strong>的推論費用（廠商自報）。作者估計較小型服務約需 3,000 至 10,000 美元。關鍵在於可讀性：每次查詢的遙測資料，以及沒有垃圾回收的執行環境，讓每項指標都能追溯到團隊自己撰寫的程式碼。</p>",
+      "evidence": [
+        {
+          "sid": "ef13b517c919ea76",
+          "title": "Using a \"chaos loop\" to harden the Claude Docs launch: 60 server errors across billions of requests"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-17-threshold-rule-for-repair-replan-abandon",
+      "topic": "agent-planning",
+      "date": "2026-11-17",
+      "title": "淺層的計畫損壞就修復，深層損壞就重新規劃，新計畫不值其成本時則放棄",
+      "theme": "verify-and-replan",
+      "html": "<p>一篇理論論文推導出代理在計畫執行中途動作失敗後，何時應該修復、重新規劃或放棄。最佳策略是對<strong>有效中斷深度</strong>設定門檻，而該深度取決於計畫結構：一個動作損壞，約需重新驗證 1 + R(G)/n 個動作，其中 R(G) 為具相依關係的動作對數量。完全串列的計畫，應在損害約為 w 條平行鏈計畫的 <strong>1/w</strong> 時就改為重新規劃。</p>\n<p>在反覆中斷的情況下，代理應持續修補一個它從頭規劃時絕不會選擇的計畫，直到累積的<strong>修補債</strong>超過修復的成本優勢。只有在損害可預期地很深時，「一律重新規劃」才是最佳做法。</p>\n<p>給開發者的建議：以針對計畫相依圖的深度檢查，取代固定重試或一律重新規劃的規則。</p>",
+      "evidence": [
+        {
+          "sid": "56d285ed7661f5a6",
+          "title": "When AI Agents Should Repair, Replan, or Abandon: A Threshold Theory of Plan Commitment"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-16-verified-plan-before-tool-calls",
+      "topic": "agent-planning",
+      "date": "2026-11-16",
+      "title": "在任何工具呼叫之前先以形式化方式驗證計畫，使任務成功率提高 1.7 倍，且零違反政策",
+      "theme": "verify-and-replan",
+      "html": "<p>Soteria 針對執行階段護欄常見的缺陷：阻擋不安全的動作雖能阻止違規，卻讓代理陷入無法恢復的困境。</p>\n<p>代理先撰寫<strong>結構化階層式計畫</strong>，並在任何工具執行前，依領域規格對計畫進行形式化驗證。執行期間，經驗證的計畫發揮兩項作用：維持軌跡符合規格，並在動作被阻擋時告訴代理下一步該做什麼。在多項工具使用基準測試中，它的平均任務成功率達到最佳基準方法的 <strong>1.7 倍</strong>，且<strong>沒有任何政策違規</strong>（論文自報）。</p>\n<p>給開發者的建議：阻擋之後需要有恢復途徑。事先依政策檢查計畫能為代理提供這條途徑，而不必以安全換取任務完成。</p>",
+      "evidence": [
+        {
+          "sid": "4dca535a21e12015",
+          "title": "Soteria: Formally Verified Planning with Runtime Enforcement for Safe LLM Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-14-harness-only-terminal-bench-gain",
+      "topic": "agent-planning",
+      "date": "2026-10-14",
+      "title": "僅調整 harness，就讓 LangChain 的程式碼代理在 Terminal Bench 2.0 上從 52.8% 提升到 66.5%",
+      "theme": "verify-and-replan",
+      "html": "<p>在模型固定（gpt-5.2-codex）的情況下，LangChain 表示（<strong>廠商自報</strong>），僅靠調整 harness，Terminal Bench 2.0 就提升了 13.7 分。</p>\n<ul><li><strong>自我驗證：</strong>由中介層阻擋退出，直到代理依任務規格執行驗證；之前代理常寫完程式碼、重讀一遍就停止。</li><li><strong>迴圈偵測：</strong>統計每個檔案的編輯次數，在編輯 N 次後提示代理重新思考。</li><li><strong>推理預算：</strong>規劃用 xhigh、實作用 high、驗證用 xhigh，得分 66.5%；全程使用 xhigh 則因逾時只有 53.9%。</li><li><strong>追蹤分析：</strong>以 LangSmith 追蹤技能驅動這些修改；作者提醒要留意對特定任務過度擬合。</li></ul>",
+      "evidence": [
+        {
+          "sid": "2e12fd56c15d4708",
+          "title": "Improving Deep Agents with harness engineering"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        },
+        {
+          "slug": "agent-tracing",
+          "title": "Tracing and trace analysis for agent runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-26-coding-agents-tamp-programs",
+      "topic": "agent-planning",
+      "date": "2026-09-26",
+      "title": "程式碼代理撰寫的任務與動作規劃器勝過人工設計的規劃器（56–95% 對 47%）",
+      "theme": "learned-planning",
+      "html": "<p>Claude Code（Opus 5）與 Codex（GPT-5.6 Sol、GPT-6 Astra）各自拿到任務描述、模擬器存取權與固定預算，要<strong>合成可重複使用的規劃程式</strong>，之後將程式凍結，並在未見過的案例上測試。在 28 個環境（980 個程式、98,000 個回合）中，三者都勝過人工設計的規劃器：在有規劃器基準的 16 個環境上，<strong>平均成功率為 56-95%，對照 47%</strong>。</p>\n<p>隨著物件數量增加，代理的程式仍保有優勢，且每個案例的運算量少了一個數量級。讓代理把計畫寫成程式碼，比每回合重新規劃更能泛化，成本也更低。</p>",
+      "evidence": [
+        {
+          "sid": "44bb531f443ceb51",
+          "title": "Coding Agents for Generalized Task and Motion Planning Problems"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-17-tasks-over-application-manuals",
+      "topic": "agent-planning",
+      "date": "2026-09-17",
+      "title": "TAM 以數百頁的手冊測試長時程的程序遵循能力",
+      "theme": "measuring-planning",
+      "html": "<p>多數多跳基準測試屬於短時程，只需要幾個檢索或推論步驟。<strong>Tasks over Application Manuals（TAM）</strong>測試模型能否遵循橫跨<strong>數百頁相互依存指引</strong>的真實程序，並發現短基準測試遺漏的落差。</p>\n<p>它測試的是計畫是否與冗長手冊保持一致，而非小型任務圖；相關的長時程落差請見 <a href=\"/topic/agent-evaluation\">agent evaluation</a>。</p>",
+      "evidence": [
+        {
+          "sid": "a2fec596dc68701f",
+          "title": "Tasks over Application Manuals: Revealing Gaps in Long-Horizon Procedural Reasoning for Language Models"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-04-looparena",
+      "topic": "agent-planning",
+      "date": "2026-09-04",
+      "title": "LoopArena 將迴圈的引導效果與程式碼代理本身的能力分開評分",
+      "theme": "measuring-planning",
+      "html": "<p>在迴圈工程中，控制器負責監控進度、分派工作、執行檢查，並決定代理下一步做什麼。<strong>LoopArena</strong> 對擔任控制器角色的模型進行基準測試：迴圈是否信任<strong>過時的進度紀錄</strong>、<strong>跳過驗證</strong>，或<strong>在任務尚未安全到可提交前就停止</strong>。</p>\n<p>單一的端到端通過／失敗結果，無法判斷問題出在代理還是迴圈。LoopArena 將兩者區分開來。</p>",
+      "evidence": [
+        {
+          "sid": "c989986c344e129f",
+          "title": "LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-04-keel-conductor-not-loop",
+      "topic": "agent-planning",
+      "date": "2026-09-04",
+      "title": "Keel 主打的是為能證明自身成果的程式碼代理而設的指揮者，而非代理迴圈",
+      "theme": "loop-as-infrastructure",
+      "html": "<p><strong>Keel</strong>（0.10 版）自稱是「指揮家，而非代理迴圈」，用於讓 AI 編碼代理<strong>證明其工作成果</strong>。</p>\n<p>它明確有別於多數 harness 預設的以迴圈為基本單元的框架：由編排器指揮代理並檢查證據，而不是一個開放式迴圈。這篇 Show HN 貼文沒有提供實測結果。</p>",
+      "evidence": [
+        {
+          "sid": "31358a263041f691",
+          "title": "Show HN: AI coding agents that prove their work"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-04-github-podcast-loop-lingo",
+      "topic": "agent-planning",
+      "date": "2026-09-04",
+      "title": "GitHub 的 podcast 為開發者解析迴圈、harness、squad 與 hill climbing",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>GitHub Podcast 以一集節目探討開發者對話中的新詞彙：<strong>loop engineering、harness、squad、hill climbing</strong>，以及開放權重。</p>\n<p>loop engineering 這套詞彙已從研究與研討會圈子擴散到主流開發者媒體。</p>",
+      "evidence": [
+        {
+          "sid": "a4a0601f1f87b20e",
+          "title": "Decoding the new AI lingo: Loops, harnesses, squads, hill climbing… oh my!"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-04-cordisbench",
+      "topic": "agent-planning",
+      "date": "2026-09-04",
+      "title": "CordisBench 測試模型能否推理動態 harness 的元件生命週期",
+      "theme": "measuring-planning",
+      "html": "<p>動態 harness 讓模型能修改塑造自身執行方式的軟體，因此一處本地外掛變更可能<strong>透過相依關係與清理流程層層傳播</strong>。<strong>CordisBench</strong> 是包含 1,200 道題目的基準測試，用來評估這類生命週期推理，結合了受控的形式化設定與真實程式。</p>\n<p>harness 自身的狀態成為模型必須推理的對象，而不只是在其中執行。</p>",
+      "evidence": [
+        {
+          "sid": "27f54a99fd45b38c",
+          "title": "CordisBench: Can Language Models Reason About Component Lifecycles in Dynamic Agent Harnesses?"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-27-rubric-middleware-revise-loop",
+      "topic": "agent-planning",
+      "date": "2026-08-27",
+      "title": "Deep Agents RubricMiddleware 加入設有迭代上限的「評分後修正」循環",
+      "theme": "verify-and-replan",
+      "html": "<p>LangChain 為 Deep Agents 推出的 <strong>RubricMiddleware</strong>，會把以換行分隔的成功標準清單轉成<strong>評分後修訂的循環</strong>。評分用的子代理擁有自己的模型、提示詞與選用工具，負責檢查輸出；未通過時會注入逐項標準的回饋，代理再據此修訂，直到通過或達到<strong>最大迭代次數上限</strong>。</p>\n<p>把驗證當作規劃步驟，以可重複使用的中介層（middleware）形式提供，而非客製的 harness。評分端的說明見 <a href=\"/topic/llm-as-judge\">LLM-as-judge</a>。</p>",
+      "evidence": [
+        {
+          "sid": "92884e6fce9aba7c",
+          "title": "Introducing Rubrics: Build Agents that Evaluate and Correct Their Work"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-wayfinder-fog-of-war",
+      "topic": "agent-planning",
+      "date": "2026-08-22",
+      "title": "/wayfinder 技能為代理提供在規劃前先探索的明確動作",
+      "theme": "ask-or-proceed",
+      "html": "<p>Matt Pocock 的 <strong>/wayfinder</strong> 技能適用於全新專案，或前進方向不明的工作。它把規劃視為在「<strong>戰爭迷霧</strong>」中摸索：先探索，再確定計畫。</p>\n<p>它在「要求釐清」與「直接進行」之外增加第三種選擇：當任務拆解方式一開始並不明確時，先偵察整片範圍。</p>",
+      "evidence": [
+        {
+          "sid": "9a7583fc09aea8e9",
+          "title": "The /wayfinder Skill: Navigating the “Fog of War” of Planning"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-tdd-agent",
+      "topic": "agent-planning",
+      "date": "2026-08-22",
+      "title": "TDD-Agent 將程式碼代理的計畫錨定在其推理過程中撰寫的測試上",
+      "theme": "verify-and-replan",
+      "html": "<p>現有做法把生成的測試當作<strong>事後的靜態驗證器</strong>，效果有限，測試本身有誤時還可能誤導。<strong>TDD-Agent</strong> 採用測試驅動的推理，讓測試在儲存庫層級的程式碼生成過程中引導實作。</p>\n<p>計畫會錨定在通過測試上，而不是看似合理的 diff。</p>",
+      "evidence": [
+        {
+          "sid": "33eb894710bfa6ef",
+          "title": "TDD-Agent: Test-Driven Reasoning for Code Generation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-cloudflare-astro-triage",
+      "topic": "agent-planning",
+      "date": "2026-08-22",
+      "title": "Cloudflare 以代理包裝問題分流流程，將 Astro 的 GitHub issue 負擔減少 85%",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>根據 InfoQ 報導，Cloudflare 透過 GitHub Actions、Cloudflare Workers 與 Flue，把 AI 代理內建於工作流程，並保留人工參與，使 <strong>Astro</strong> 專案的 GitHub issue 分流工作量減少 <strong>85%</strong>。</p>\n<p>這是一個有實際數據的生產案例，說明應在模型外圍包裝結構化工作流程，而不是對每個 issue 直接呼叫原始模型。</p>",
+      "evidence": [
+        {
+          "sid": "503c543dadac240a",
+          "title": "Cloudflare Cuts Astro GitHub Issues by 85% with AI Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-19-netflix-causal-inference-actor-critic",
+      "topic": "agent-planning",
+      "date": "2026-08-19",
+      "title": "Netflix 開源用於因果推論的 actor-critic 代理工作流程",
+      "theme": "verify-and-replan",
+      "html": "<p>Netflix 開源了用於<strong>觀察性因果推論</strong>的代理式工作流程。給定觀察資料與分析師自己的計畫，<strong>actor-critic 循環</strong>會估計因果關係、撰寫報告並建議後續步驟，以減少分析的繁瑣工作。</p>\n<p>程式碼代理中的 worker/critic 結構也能沿用到資料科學任務，由人類提供代理據以執行的計畫。</p>",
+      "evidence": [
+        {
+          "sid": "cf6f7f1ecca5ceaa",
+          "title": "Netflix Open-Sources Agentic Workflow for Causal Inference"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-19-krystal-loop-worker-critic",
+      "topic": "agent-planning",
+      "date": "2026-08-19",
+      "title": "Krystal Loop Protocol 將程式碼代理的迴圈限定為 worker/critic 配對",
+      "theme": "verify-and-replan",
+      "html": "<p><strong>Krystal Loop Protocol</strong> 把程式碼代理的循環組織成<strong>有界的 worker/critic 配對</strong>：一個角色提出工作成果，第二個角色負責檢查，並在明確的界限內進行，而非無止境地重試。</p>\n<p>它把「先提出再檢查」的結構包裝成具名、可重複使用的協定，而不是客製 harness 的實作細節。</p>",
+      "evidence": [
+        {
+          "sid": "90332d757391eac8",
+          "title": "Krystal Loop Protocol – a bounded worker/critic loop for AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-17-flue-agent-hooks",
+      "topic": "agent-planning",
+      "date": "2026-08-17",
+      "title": "Flue 的 React 風格 hook 讓代理在執行途中掛載工具與子代理",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>Astro 創辦人 Fred Schott 的 <strong>Flue 2</strong> 借用了 React 的 hooks：包含 <code>useSkill()</code>、<code>useTool()</code>、<code>useSubagent()</code> 以及自訂 hooks，內建共 16 個，讓工具、資源與狀態能<strong>在執行期間</strong>附加或變更，而不必事先固定在設定中。</p>\n<p>他的說法點出了規劃上的缺口：客服或分流機器人「無法事先完整設定……它必須即時調整」。harness 是基礎而非事後補強，這為執行中途重新規劃提供了具體機制。</p>",
+      "evidence": [
+        {
+          "sid": "8a940043da46a71f",
+          "title": "React for Agents: Astro Creator Brings Hooks to his Meta-Harness, Flue"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-05-chatgpt-agent-loop",
+      "topic": "agent-planning",
+      "date": "2026-08-05",
+      "title": "ChatGPT 同時在 harness、API 與推論三個層面調校其代理迴圈",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>一篇文章剖析 ChatGPT 如何最佳化自身的代理循環，將 <strong>harness、API 與推論</strong>視為需要一併調校的單一系統。</p>\n<p>這是從已上線的消費級產品內部看到的「循環即基礎設施」觀點，而非來自框架或論文。</p>",
+      "evidence": [
+        {
+          "sid": "eb155c2e5dad2bae",
+          "title": "ChatGPT Optimizes Its Agent Loop: Harness, API, and Inference"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-31-arc-agi-3-two-settings",
+      "topic": "agent-planning",
+      "date": "2026-07-31",
+      "title": "保留推理內容並啟用壓縮，使 GPT-5.6 的 ARC-AGI-3 分數約為原來的三倍",
+      "theme": "learned-planning",
+      "html": "<p>OpenAI 指出，兩項 API 設定，即<strong>跨步驟保留推理狀態</strong>與<strong>啟用上下文壓縮</strong>，合計使 GPT-5.6 的 ARC-AGI-3 分數<strong>約提高為三倍</strong>，效率也有所改善。</p>\n<p>harness 如何在規劃步驟之間傳遞狀態，本身就是一項規劃槓桿，而不只是看由哪個模型執行。評估框架詳見 <a href=\"/topic/agent-evaluation\">agent evaluation</a>。</p>",
+      "evidence": [
+        {
+          "sid": "265c6a0134aba9b6",
+          "title": "How enabling two settings tripled our scores on the ARC-AGI-3 benchmark"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-28-github-harness-is-all-you-need",
+      "topic": "agent-planning",
+      "date": "2026-07-28",
+      "title": "GitHub 的 Copilot 團隊：圍繞穩定的 harness 建立紀律，而非追逐每個新工具",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>GitHub 的〈The harness is all you need (mostly)〉提出一套可重複的 Copilot 工作流程（<strong>原型、規劃、實作、審查</strong>），主張圍繞它建立紀律，而不是每次有新的 AI 工具問世就重新設計架構。</p>\n<p>第二家主要的程式碼代理供應商也支持「循環即基礎設施」的觀點：harness 的穩定性比追逐新奇更有價值。</p>",
+      "evidence": [
+        {
+          "sid": "4e90420c69645ce5",
+          "title": "The harness is all you need (mostly)"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-potre-heterogeneous-reasoning",
+      "topic": "agent-planning",
+      "date": "2026-07-24",
+      "title": "PoTRE 將推理拆分給四個專門的代理，在 Humanity's Last Exam 上名列榜首",
+      "theme": "learned-planning",
+      "html": "<p><strong>PoTRE</strong>（Poly-Topological Reasoning Ensembles）執行四個異質代理（對抗式精煉、階層式策略規劃、頻譜搜尋、直接鏈），並透過任務自適應的聚合層整合結果，採用候選選擇、語意綜合或神經符號驗證。</p>\n<p>它在 <strong>Humanity's Last Exam 上達到 49.92%</strong>，高於先前最佳的官方分數，且推論 token 用量與擴大規模的單一串流基準相近或更少。把長時程推理分解給各個專門角色，能在相近成本下勝過擴大單一推理器的規模；詳見 <a href=\"/topic/multi-agent\">multi-agent</a>。</p>",
+      "evidence": [
+        {
+          "sid": "7a3738f365102451",
+          "title": "PoTRE: Test-Time Reasoning inspired by Cognitive Heterogeneity"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-23-claude-code-verification-skills",
+      "topic": "agent-planning",
+      "date": "2026-07-23",
+      "title": "Anthropic 展示如何將人工檢查轉化為 Claude Code 的驗證技能",
+      "theme": "verify-and-replan",
+      "html": "<p>Anthropic 的指南說明如何把開發者自己的手動檢查（能否編譯、是否符合規格、測試是否通過）轉成<strong>可重複使用的技能</strong>，讓 Claude 執行驗證步驟並<strong>自行閉合回饋循環</strong>。</p>\n<p>驗證成為計畫中已打包、可重複的步驟，而不是由人逐一重新檢查每個輸出。</p>",
+      "evidence": [
+        {
+          "sid": "baa0094f7155ee33",
+          "title": "Building verification loops in Claude Code with skills | Claude by Anthropic"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-22-langgraph-graph-loop-harness",
+      "topic": "agent-planning",
+      "date": "2026-07-22",
+      "title": "LangGraph：graph、loop 與 harness engineering 是同一個概念的三種名稱",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>LangChain 回顧 LangGraph 三年歷程，主張<strong>圖工程、循環工程與 harness 工程</strong>是同一種實務：把模型推理置於明確、可檢視的控制結構中，並在每個步驟提供適當的上下文。</p>\n<p>這種趨同是整個產業的現象，而非單一廠商的模式。應審慎選擇控制結構，而不是仰賴單一提示詞來規劃。</p>",
+      "evidence": [
+        {
+          "sid": "3f02e86b937e7a01",
+          "title": "3 Years of Graph Engineering with LangGraph"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-22-agents-in-the-wild",
+      "topic": "agent-planning",
+      "date": "2026-07-22",
+      "title": "調查指出：代理式系統能進入生產環境，靠的是加入結構，而不只是更強的模型",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>〈Agents in the Wild〉調查代理式系統如何從研究原型走向生產環境，涵蓋軟體工程、科學發現與金融。文章對比了學術界聚焦基準測試與實際部署的需求。</p>\n<p>部署證據支持「在循環外圍建立結構」的論點：支撐生產系統的是任務分解、檢查點與護欄，而不只是更強的模型。</p>",
+      "evidence": [
+        {
+          "sid": "f7adfc455ef66ca9",
+          "title": "Agents in the Wild: Where Research Meets Deployment"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-18-reasoning-effort-dial",
+      "topic": "agent-planning",
+      "date": "2026-07-18",
+      "title": "低／中／高推理強度模式為 harness 提供逐步驟的深思調節旋鈕",
+      "theme": "ask-or-proceed",
+      "html": "<p>Sebastian Raschka 解釋 LLM 如何學會<strong>低、中、高三種推理強度模式</strong>，目前各家供應商已開放這些模式，讓使用者以延遲與成本換取思考深度。</p>\n<p>harness 可以逐步決定「模型在此處行動前該思考多深」，而不是對計畫的每個步驟套用同一個固定的推理預算。</p>",
+      "evidence": [
+        {
+          "sid": "1e95bee9c26709cb",
+          "title": "Controlling Reasoning Effort in LLMs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-15-e3-complexity-aware-scope",
+      "topic": "agent-planning",
+      "date": "2026-07-15",
+      "title": "E3 在執行前先估算任務範圍，在成功率相同的情況下將成本降低 85%",
+      "theme": "ask-or-proceed",
+      "html": "<p>代理常採用「最大上下文優先」的策略，把一行的修改變成整個程式碼庫的稽核。<strong>E3（Estimate, Execute, Expand）</strong>會先估計最小操作點，執行最小足夠路徑，只有在驗證失敗時才擴大範圍。</p>\n<p>在包含 121 項編輯的基準測試中，它與最強基準同樣達到 <strong>100% 成功率</strong>，同時成本降低 <strong>85%</strong>、token 減少 <strong>91%</strong>、檢視的檔案減少 <strong>92%</strong>。以 gpt-4o 進行的線上 harness 測試顯示，過度閱讀的情況較輕微但確實存在。在執行前先判斷任務需要多少工作，是解決計畫範圍過大最便宜的辦法。</p>",
+      "evidence": [
+        {
+          "sid": "8cdcaad96641fb63",
+          "title": "Do AI Agents Know When a Task Is Simple? Toward Complexity-Aware Reasoning and Execution"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-14-genkit-agents-api",
+      "topic": "agent-planning",
+      "date": "2026-07-14",
+      "title": "Google 的 Genkit Agents API 封裝了迴圈，並支援分離式回合與可中斷的工具",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>Google 以預覽版釋出 TypeScript 與 Go 的 <strong>Genkit Agents API</strong>，將訊息歷史、工具呼叫迴圈、串流與狀態持久化整合在單一的 <code>chat()</code> 介面之後。</p>\n<p>有兩個基本元件與規劃相關。<strong>Detached turns</strong> 讓代理在用戶端斷線後仍能繼續工作。<strong>Interruptible tools</strong> 則在規劃途中加入人類介入核准，並在恢復執行時進行防偽造驗證。「詢問或繼續」因此有了框架層級的機制，不必再各自客製。</p>",
+      "evidence": [
+        {
+          "sid": "4b81c55e5bad6a95",
+          "title": "Google's Genkit Ships Agents API with Detached Turns and Human-in-the-Loop for TypeScript and Go"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-09-weng-harness-engineering-rsi",
+      "topic": "agent-planning",
+      "date": "2026-07-09",
+      "title": "Lilian Weng 整理了約 35 篇關於自我改進 harness engineering 的論文",
+      "theme": "learned-planning",
+      "html": "<p>Lilian Weng 的綜述歸納出三種反覆出現的 harness 模式：以目標為導向的<strong>規劃、執行、觀察、改進</strong>迴圈；將<strong>檔案系統作為持久記憶</strong>；以及由父代理產生可檢視的子代理。她進一步把 <strong>harness 程式碼本身</strong>視為可由 LLM 突變運算元演化的產物（AlphaEvolve、Darwin Gödel Machine）。</p>\n<p>她提出的但書與分類同樣重要：自我改進迴圈的成效取決於評估訊號，而薄弱的評估器仍是瓶頸。任何 harness 演化實驗都應搭配<a href=\"/topic/agent-evaluation\">軌跡層級的評估</a>。</p>",
+      "evidence": [
+        {
+          "sid": "2c589c3624db6218",
+          "title": "Harness Engineering for Self-Improvement"
+        },
+        {
+          "sid": "0a08c765f6fbc28a",
+          "title": "[AINews] Lilian Weng summarizes 35 papers on Harness Engineering for RSI"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-04-sagemaker-multi-turn-rl",
+      "topic": "agent-planning",
+      "date": "2026-07-04",
+      "title": "AWS 的多輪強化學習檢查清單：可信環境、外部評估、與任務一致的獎勵",
+      "theme": "learned-planning",
+      "html": "<p>AWS 針對 SageMaker AI 中多輪 RL 所提出的最佳實務，列出了以長時間互動訓練代理的操作步驟：</p>\n<ul><li>建立可信賴的訓練環境</li><li>執行與獎勵訊號分離的<strong>外部評估</strong></li><li>設計<strong>符合最終任務的獎勵</strong></li><li>管理代理執行多輪後會產生的變化</li><li>監控能指出何時該迭代的指標</li></ul>\n<p>這份清單正是「直接用工具互動資料微調」背後的實際檢核項目。</p>",
+      "evidence": [
+        {
+          "sid": "bfeae69131afd34f",
+          "title": "Best practices for multi-turn reinforcement learning in Amazon SageMaker AI"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-04-multi-hypothesis-failure-attribution",
+      "topic": "agent-planning",
+      "date": "2026-07-04",
+      "title": "研究型代理權衡多個失敗假設，比單次反思更能從失敗中復原",
+      "theme": "verify-and-replan",
+      "html": "<p>自主研究代理在實驗失敗後，通常以<strong>單次自由形式的反思</strong>來復原，把指標、日誌與設計選擇壓縮成一則批評。這項研究則針對失敗產生<strong>多個候選解釋</strong>，加以權衡，並圍繞最可能的原因重新規劃。</p>\n<p>失敗診斷因此成為規劃步驟，而不是盲目重試的觸發條件。</p>",
+      "evidence": [
+        {
+          "sid": "5a5b80258f0f8836",
+          "title": "One Reflection Is Not Enough: Self-Correcting Autonomous Research via Multi-Hypothesis Failure Attribution"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-04-candidly-state-aware-harness",
+      "topic": "agent-planning",
+      "date": "2026-07-04",
+      "title": "Candidly 的逐回合狀態模型使脫離互動的回合減半（從 23% 降至 11%）",
+      "theme": "ask-or-proceed",
+      "html": "<p>Candidly 針對每回合的訊息長度、語意一致性等訊號建立了 <strong>IO-HMM</strong>。它推斷對話屬於 Engaged、Detailed、Guided 或 Disengaging 哪一種狀態，並據此調整代理的下一回合。</p>\n<p>在正式環境中，脫離參與的回合從 <strong>23% 降至 11%</strong>，Engaged 狀態則從 <strong>53% 升至 64%</strong>。在過程中推斷計畫是否奏效，而不只是對最終結果評分，值得多加這一個模型。</p>",
+      "evidence": [
+        {
+          "sid": "a98baa78edc4ea0a",
+          "title": "How Candidly Built State Aware Agent Harnesses With Langsmith"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-skill-engineering-vs-one-shot",
+      "topic": "agent-planning",
+      "date": "2026-07-03",
+      "title": "經過迭代、由人類策劃的技能工程，勝過一次到位的 AI 設計",
+      "theme": "learned-planning",
+      "html": "<p>Paul Bakaus 在談論自己的工具 Impeccable 時，反對<strong>一次到位的 AI 設計</strong>：即使在「loopmaxxing」時代，經過迭代、由人工策劃的任務規格（「skills」），也比期望單一提示詞一次做對更能得出好的規劃。</p>\n<p>任務規格應視為跨多次執行持續打磨的產物，並讓人類判斷留在迴圈中。</p>",
+      "evidence": [
+        {
+          "sid": "2566c8933f2e65d1",
+          "title": "Skill engineering and the case against one-shot AI design"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-quality-md-loop-grading",
+      "topic": "agent-planning",
+      "date": "2026-07-03",
+      "title": "QUALITY.md 提出用於評量迴圈工程的開放規格、技能與 CLI",
+      "theme": "measuring-planning",
+      "html": "<p><strong>QUALITY.md</strong> 是一種開放格式、代理技能與 CLI，用於對專案進行整體品質評估。作者發現它適合 <strong>loop engineering</strong>，並希望讓團隊從被動的審查與修補心態，轉為事先定義品質。</p>\n<p>它將 harness 品質列為可直接衡量的項目，而不是隱含在最終結果之中。</p>",
+      "evidence": [
+        {
+          "sid": "9bf2f6419fda7872",
+          "title": "Show HN: QUALITY.md – open format/specification, agent skill, and CLI"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-ports-and-adapters-agent-loop",
+      "topic": "agent-planning",
+      "date": "2026-07-03",
+      "title": "以 ports and adapters 架構打造、不綁定特定供應商的代理迴圈",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>Featherless 的一名工程師反覆重建同一個迴圈（呼叫模型、執行工具、回饋結果、停止），於是將其抽出，並把<strong>每個部分都放在介面之後</strong>。這個採 MIT 授權的成果可搭配任何與 OpenAI 相容的端點，且不掌控 UI 或控制流程。</p>\n<p>迴圈本身因此成為可攜的基礎設施，可獨立於任何特定框架或供應商。</p>",
+      "evidence": [
+        {
+          "sid": "9ae3d20f85fa904c",
+          "title": "Show HN: A provider-agnostic agent loop built on ports and adapters"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-comet-uncertainty-decomposition",
+      "topic": "agent-planning",
+      "date": "2026-07-03",
+      "title": "CoMet 拆解多模態的不確定性，也就是代理判斷是否該提問所需的訊號",
+      "theme": "ask-or-proceed",
+      "html": "<p>CoMet 針對多模態模型的不確定性估計，將模型的<strong>不確定性屬於哪一種</strong>加以分解，區分來自上下文的不確定性，以及有效答案不只一個所造成的不確定性。</p>\n<p>「知道自己不知道什麼」是規劃迴圈在決定要提出釐清問題還是繼續執行時所需的輸入。CoMet 致力於產生這項訊號，而 DiscoBench 等基準測試只對決策本身評分。</p>",
+      "evidence": [
+        {
+          "sid": "6d061c8f299a97ab",
+          "title": "CoMet: Context and Multiplicity Decomposition for Multimodal Uncertainty Estimation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-autoresearch-recipes",
+      "topic": "agent-planning",
+      "date": "2026-07-03",
+      "title": "Autoresearch 讓代理迭代自己的任務配方，人類仍在旁引導",
+      "theme": "learned-planning",
+      "html": "<p>Introspection 共同創辦人 Roland Gavrilescu 介紹了 <strong>autoresearch</strong>：代理跨多次執行迭代自己的任務<strong>配方</strong>，在規劃本身而非個別步驟上形成回饋迴圈。</p>\n<p>他明確指出，人類在引導迴圈上仍然居於核心。自我改進的規劃仍需要有人決定「更好」的意義。</p>",
+      "evidence": [
+        {
+          "sid": "7e29fd14ca16f2a8",
+          "title": "Autoresearch: The feedback loop behind self-improving agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-agent-rft-credit-assignment",
+      "topic": "agent-planning",
+      "date": "2026-07-03",
+      "title": "OpenAI 的 Agent RFT 以真實工具互動訓練推理模型，以解決信用分配問題",
+      "theme": "learned-planning",
+      "html": "<p><strong>Agent RFT</strong> 以強化學習微調推理模型，訓練時使用<strong>即時工具互動與自訂獎勵訊號</strong>。這場 InfoQ 演講將其定位為解決信用分配問題：在長軌跡的眾多步驟中，究竟哪一步導致成功或失敗。</p>\n<p>講者表示，在企業案例中它消除了<strong>長尾 token 迴圈</strong>。訓練現在直接針對規劃，而不只是針對外圍的 harness。</p>",
+      "evidence": [
+        {
+          "sid": "9776829397d5307a",
+          "title": "Presentation: Fine Tuning the Enterprise: Reinforcement Learning in Practice"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-01-morph-reflexes-loop-detection",
+      "topic": "agent-planning",
+      "date": "2026-07-01",
+      "title": "Morph Reflexes 無需前沿模型擔任評審，即可從軌跡中標記出迴圈及其他行為失敗",
+      "theme": "verify-and-replan",
+      "html": "<p>Morph Reflexes 透過 API 提供來自代理軌跡的語意訊號，並備有針對<strong>迴圈</strong>、推理洩漏與使用者挫折感的分類器頭。其訴求是：大規模下，每一回合都用前沿模型來評判，速度太慢且成本太高。</p>\n<p>會停滯或重複的規劃迴圈，需要便宜到能在每一回合執行的偵測器。分類器訊號讓「代理是否卡住」成為執行期檢查，而不是事後檢討的發現。成本細節詳見 <a href=\"/topic/llm-as-judge\">LLM-as-judge</a>。</p>",
+      "evidence": [
+        {
+          "sid": "cf0a37dd32efaf51",
+          "title": "Show HN: Morph Reflexes – Multi-head classifiers for agent traces"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-01-aiewf-loops-software-factories",
+      "topic": "agent-planning",
+      "date": "2026-07-01",
+      "title": "迴圈與軟體工廠主導了 AI Engineer World's Fair",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>Latent Space 自 <strong>AI Engineer World's Fair</strong> 發回的報導指出，「loops」與「software factories」是主要話題之一，與前線部署工程和開放模型並列。所謂 software factories，是指以足夠的基礎設施包住規劃迴圈、使其能重複執行的正式環境配置。</p>\n<p>將規劃視為 harness 問題，已從研究框架進入主流實務工作者的討論。</p>",
+      "evidence": [
+        {
+          "sid": "49d83537b1abacda",
+          "title": "AIEWF Daily Dispatch: Loops, Software Factories & Forward Deployed Engineers"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-stripe-react-compliance-agent",
+      "topic": "agent-planning",
+      "date": "2026-06-30",
+      "title": "Stripe 在專用服務上執行 ReAct 合規代理，並設有護欄與人工監督",
+      "theme": "loop-as-infrastructure",
+      "html": "<p>AWS 一篇介紹 Stripe 金融合規代理的文章，描述了在<strong>專用代理服務</strong>上運行的 <strong>ReAct 框架</strong>（推理、行動、觀察、重複），並搭配護欄、為問責而設的人工監督，以及任務拆解的經驗。</p>\n<p>光靠 ReAct 迴圈，無法在正式環境規模下讓多步驟執行保持在軌道上。規劃的可靠性是架構問題，要靠迴圈周邊的基礎設施解決，而不是提示詞問題。</p>",
+      "evidence": [
+        {
+          "sid": "1e062311eafafa88",
+          "title": "Production-grade AI agents for financial compliance: Lessons from Stripe"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-gui-agents-hindsight-experience",
+      "topic": "agent-planning",
+      "date": "2026-06-30",
+      "title": "能探索並重用事後經驗的 GUI 代理，在規劃重複性任務時表現更好",
+      "theme": "learned-planning",
+      "html": "<p>小型開放多模態網頁代理成本低且保護隱私，但規劃能力差，跨網站的泛化能力也弱。這項研究讓它們<strong>自主探索</strong>介面，並重複利用先前嘗試的<strong>事後經驗</strong>，使其在重複性的 GUI 任務上，任務拆解優於零樣本規劃。</p>\n<p>從先前執行中學到的計畫，勝過每次從頭重新推導的計畫，這在想用小型模型而非前沿模型時最為重要。</p>",
+      "evidence": [
+        {
+          "sid": "d82e3daa1fb038a6",
+          "title": "Empowering GUI Agents via Autonomous Experience Exploration and Hindsight Experience Utilization for Task Planning"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-discobench-clarification",
+      "topic": "agent-planning",
+      "date": "2026-06-30",
+      "title": "DiscoBench 評測搜尋代理面對模糊目標時是否會主動要求釐清",
+      "theme": "ask-or-proceed",
+      "html": "<p>多數搜尋代理基準測試都假設使用者的查詢是完整的。<strong>DiscoBench</strong> 衡量具釐清意識的深度搜尋：代理是否能辨識<strong>未充分指定的目標並提出詢問</strong>，而不是信心十足地沿著錯誤路徑規劃。</p>\n<p>它把「提問」視為 harness 應當測試的一級規劃動作，而不是示弱的表現。</p>",
+      "evidence": [
+        {
+          "sid": "13b90f2d9195e871",
+          "title": "When Search Agents Should Ask: DiscoBench for Clarification-Aware Deep Search"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-dain-dynamic-interaction-network",
+      "topic": "agent-planning",
+      "date": "2026-06-30",
+      "title": "DAIN 依每項任務調整代理協作結構，而非採用固定計畫",
+      "theme": "learned-planning",
+      "html": "<p>DAIN（Dynamic Agent-based Interaction Network）將多模態融合重新定義為<strong>由互動代理組成的動態網路</strong>，其協作與推理結構會依任務調整，而不是靜態的 mixture-of-experts 路由。</p>\n<p>規劃上的啟示是：由誰負責推理什麼，這樣的結構本身可以依任務選擇，而不必事先固定。</p>",
+      "evidence": [
+        {
+          "sid": "28627c9767ffadd1",
+          "title": "DAIN: Dynamic Agent-Based Interaction Network for Efficient and Collaborative Multimodal Reasoning"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-25-hotpath-replay-as-code",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-25",
+      "title": "Hotpath replays a recurring agent job as checked code, cutting a 1,000-run/day bill from $537 to $18"
+    },
+    {
+      "id": "2026-11-19-kaer-secure-replanning",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-11-19",
+      "title": "Kaer shields orchestrator replanning from malicious agent feedback with templates and repair operators"
+    },
+    {
+      "id": "2026-08-27-humans-hold-planning-not-execution",
+      "topic": "agent-reliability",
+      "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+      "date": "2026-08-27",
+      "title": "In 400,000 Claude Code sessions, people make 70% of planning calls but only 20% of execution calls"
+    }
+  ],
+  "entry_count": 46,
+  "latest_entry_date": "2026-12-03",
+  "solutions": [
+    {
+      "slug": "agent-orchestration",
+      "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "467013efd973c31e",
+      "title": "When Does Feedback Help? Evaluating Feedback for Iterative Refinement in Coding Agents"
+    },
+    {
+      "sid": "840cbc6dd2d71bb5",
+      "title": "RectifyFlow: Plan Upfront, Rectify Selectively for Cost-Efficient Edge-Cloud Tool-Using Agents"
+    },
+    {
+      "sid": "ef67826b8d46f737",
+      "title": "Show HN: agent-mcts – Monte Carlo tree search on top of Claude Code"
+    },
+    {
+      "sid": "ef13b517c919ea76",
+      "title": "Using a \"chaos loop\" to harden the Claude Docs launch: 60 server errors across billions of requests"
+    },
+    {
+      "sid": "56d285ed7661f5a6",
+      "title": "When AI Agents Should Repair, Replan, or Abandon: A Threshold Theory of Plan Commitment"
+    },
+    {
+      "sid": "4dca535a21e12015",
+      "title": "Soteria: Formally Verified Planning with Runtime Enforcement for Safe LLM Agents"
+    },
+    {
+      "sid": "2e12fd56c15d4708",
+      "title": "Improving Deep Agents with harness engineering"
+    },
+    {
+      "sid": "44bb531f443ceb51",
+      "title": "Coding Agents for Generalized Task and Motion Planning Problems"
+    },
+    {
+      "sid": "a2fec596dc68701f",
+      "title": "Tasks over Application Manuals: Revealing Gaps in Long-Horizon Procedural Reasoning for Language Models"
+    },
+    {
+      "sid": "c989986c344e129f",
+      "title": "LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering"
+    },
+    {
+      "sid": "31358a263041f691",
+      "title": "Show HN: AI coding agents that prove their work"
+    },
+    {
+      "sid": "a4a0601f1f87b20e",
+      "title": "Decoding the new AI lingo: Loops, harnesses, squads, hill climbing… oh my!"
+    },
+    {
+      "sid": "27f54a99fd45b38c",
+      "title": "CordisBench: Can Language Models Reason About Component Lifecycles in Dynamic Agent Harnesses?"
+    },
+    {
+      "sid": "92884e6fce9aba7c",
+      "title": "Introducing Rubrics: Build Agents that Evaluate and Correct Their Work"
+    },
+    {
+      "sid": "9a7583fc09aea8e9",
+      "title": "The /wayfinder Skill: Navigating the “Fog of War” of Planning"
+    },
+    {
+      "sid": "33eb894710bfa6ef",
+      "title": "TDD-Agent: Test-Driven Reasoning for Code Generation"
+    },
+    {
+      "sid": "503c543dadac240a",
+      "title": "Cloudflare Cuts Astro GitHub Issues by 85% with AI Agents"
+    },
+    {
+      "sid": "cf6f7f1ecca5ceaa",
+      "title": "Netflix Open-Sources Agentic Workflow for Causal Inference"
+    },
+    {
+      "sid": "90332d757391eac8",
+      "title": "Krystal Loop Protocol – a bounded worker/critic loop for AI coding agents"
+    },
+    {
+      "sid": "8a940043da46a71f",
+      "title": "React for Agents: Astro Creator Brings Hooks to his Meta-Harness, Flue"
+    },
+    {
+      "sid": "eb155c2e5dad2bae",
+      "title": "ChatGPT Optimizes Its Agent Loop: Harness, API, and Inference"
+    },
+    {
+      "sid": "265c6a0134aba9b6",
+      "title": "How enabling two settings tripled our scores on the ARC-AGI-3 benchmark"
+    },
+    {
+      "sid": "4e90420c69645ce5",
+      "title": "The harness is all you need (mostly)"
+    },
+    {
+      "sid": "7a3738f365102451",
+      "title": "PoTRE: Test-Time Reasoning inspired by Cognitive Heterogeneity"
+    },
+    {
+      "sid": "baa0094f7155ee33",
+      "title": "Building verification loops in Claude Code with skills | Claude by Anthropic"
+    },
+    {
+      "sid": "3f02e86b937e7a01",
+      "title": "3 Years of Graph Engineering with LangGraph"
+    },
+    {
+      "sid": "f7adfc455ef66ca9",
+      "title": "Agents in the Wild: Where Research Meets Deployment"
+    },
+    {
+      "sid": "1e95bee9c26709cb",
+      "title": "Controlling Reasoning Effort in LLMs"
+    },
+    {
+      "sid": "8cdcaad96641fb63",
+      "title": "Do AI Agents Know When a Task Is Simple? Toward Complexity-Aware Reasoning and Execution"
+    },
+    {
+      "sid": "4b81c55e5bad6a95",
+      "title": "Google's Genkit Ships Agents API with Detached Turns and Human-in-the-Loop for TypeScript and Go"
+    },
+    {
+      "sid": "2c589c3624db6218",
+      "title": "Harness Engineering for Self-Improvement"
+    },
+    {
+      "sid": "0a08c765f6fbc28a",
+      "title": "[AINews] Lilian Weng summarizes 35 papers on Harness Engineering for RSI"
+    },
+    {
+      "sid": "bfeae69131afd34f",
+      "title": "Best practices for multi-turn reinforcement learning in Amazon SageMaker AI"
+    },
+    {
+      "sid": "5a5b80258f0f8836",
+      "title": "One Reflection Is Not Enough: Self-Correcting Autonomous Research via Multi-Hypothesis Failure Attribution"
+    },
+    {
+      "sid": "a98baa78edc4ea0a",
+      "title": "How Candidly Built State Aware Agent Harnesses With Langsmith"
+    },
+    {
+      "sid": "2566c8933f2e65d1",
+      "title": "Skill engineering and the case against one-shot AI design"
+    },
+    {
+      "sid": "9bf2f6419fda7872",
+      "title": "Show HN: QUALITY.md – open format/specification, agent skill, and CLI"
+    },
+    {
+      "sid": "9ae3d20f85fa904c",
+      "title": "Show HN: A provider-agnostic agent loop built on ports and adapters"
+    },
+    {
+      "sid": "6d061c8f299a97ab",
+      "title": "CoMet: Context and Multiplicity Decomposition for Multimodal Uncertainty Estimation"
+    },
+    {
+      "sid": "7e29fd14ca16f2a8",
+      "title": "Autoresearch: The feedback loop behind self-improving agents"
+    },
+    {
+      "sid": "9776829397d5307a",
+      "title": "Presentation: Fine Tuning the Enterprise: Reinforcement Learning in Practice"
+    },
+    {
+      "sid": "cf0a37dd32efaf51",
+      "title": "Show HN: Morph Reflexes – Multi-head classifiers for agent traces"
+    },
+    {
+      "sid": "49d83537b1abacda",
+      "title": "AIEWF Daily Dispatch: Loops, Software Factories & Forward Deployed Engineers"
+    },
+    {
+      "sid": "1e062311eafafa88",
+      "title": "Production-grade AI agents for financial compliance: Lessons from Stripe"
+    },
+    {
+      "sid": "d82e3daa1fb038a6",
+      "title": "Empowering GUI Agents via Autonomous Experience Exploration and Hindsight Experience Utilization for Task Planning"
+    },
+    {
+      "sid": "13b90f2d9195e871",
+      "title": "When Search Agents Should Ask: DiscoBench for Clarification-Aware Deep Search"
+    },
+    {
+      "sid": "28627c9767ffadd1",
+      "title": "DAIN: Dynamic Agent-Based Interaction Network for Efficient and Collaborative Multimodal Reasoning"
+    }
+  ],
+  "updated": "2026-12-03",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "2b32f03031839651",
+      "summary": "9470cb4c3236feed",
+      "sections[0].html": "591d13d0ca95873b",
+      "sections[1].html": "143ea7f74dc8c73c",
+      "sections[2].html": "d7dfcc28363cdada",
+      "themes[0].title": "10b0fced1527180f",
+      "themes[1].title": "26a200e26ee0d1ce",
+      "themes[2].title": "9b90c1783a60ca3e",
+      "themes[3].title": "9b3e70d84c17943f",
+      "themes[4].title": "07c10bf05343cd0d",
+      "themes[0].summary": "bb7e3d1e9e73232d",
+      "themes[1].summary": "ba73e5d1d5313810",
+      "themes[2].summary": "8ee62c8ea1d2836c",
+      "themes[3].summary": "b9bac5a03a60a5f2",
+      "themes[4].summary": "9ce447d8b22f48d7",
+      "entries[0].title": "edb88de47d622428",
+      "entries[1].title": "7326c8f7c6ce2b84",
+      "entries[2].title": "cf95c60338fa933d",
+      "entries[3].title": "80dec0c92ea9afb6",
+      "entries[4].title": "0ec9c8f5c05ebaba",
+      "entries[5].title": "0ec2b558805fe6a2",
+      "entries[6].title": "896ddd7c069c79ce",
+      "entries[7].title": "bde8edf4ebf57887",
+      "entries[8].title": "a3c8f24ef25247fd",
+      "entries[9].title": "40b7600633442604",
+      "entries[10].title": "90855a6ee946b455",
+      "entries[11].title": "680d89423d716ede",
+      "entries[12].title": "b3bc755a8195467a",
+      "entries[13].title": "e176a879dd1ff78f",
+      "entries[14].title": "c93eee441cffe2a2",
+      "entries[15].title": "7574add773fd17c0",
+      "entries[16].title": "a0990f79c6efe24c",
+      "entries[17].title": "a81eafa4b842bd4f",
+      "entries[18].title": "0c84a72bf09c8699",
+      "entries[19].title": "e080122c2a4590ff",
+      "entries[20].title": "721222aeceeed1b3",
+      "entries[21].title": "4f9ed2af1e45b720",
+      "entries[22].title": "70f91008358298f1",
+      "entries[23].title": "e7abb9203a15d1c0",
+      "entries[24].title": "527dc4a710bfbf04",
+      "entries[25].title": "fe760d61ac53cc8c",
+      "entries[26].title": "36e1e8ff55686e25",
+      "entries[27].title": "0ae214420e7e1840",
+      "entries[28].title": "e8ce40f3fe82a4e8",
+      "entries[29].title": "5be0d426ead9c371",
+      "entries[30].title": "8e0de2d69a1a2c3b",
+      "entries[31].title": "afa352648a8e6345",
+      "entries[32].title": "6008d130f2d0014e",
+      "entries[33].title": "9119b72ba69afcdc",
+      "entries[34].title": "ce02f4e4432c0a23",
+      "entries[35].title": "42286ebf6159f673",
+      "entries[36].title": "d611e907746442d6",
+      "entries[37].title": "ec4dbb37af72a665",
+      "entries[38].title": "26fe96f4dad934d8",
+      "entries[39].title": "2a49835deb00b726",
+      "entries[40].title": "31fab4a2cb6aaeea",
+      "entries[41].title": "2f8ca1d965dd7837",
+      "entries[42].title": "039f469d123251fb",
+      "entries[43].title": "b6bf5b78406ee224",
+      "entries[44].title": "59a8872c96cfab8a",
+      "entries[45].title": "2129f3a9aa2b7bd2",
+      "entries[0].html": "36a13df4ba64c472",
+      "entries[1].html": "701ea30ac43f9baf",
+      "entries[2].html": "d26e70bb8a1886ce",
+      "entries[3].html": "e9981dc9512225f9",
+      "entries[4].html": "f6a623dbb60b7a22",
+      "entries[5].html": "250d64c550f59dc1",
+      "entries[6].html": "3bb64bbc89b35fa0",
+      "entries[7].html": "edd0cee9628f2c4e",
+      "entries[8].html": "2f121698e57090a0",
+      "entries[9].html": "287a3a385a11581a",
+      "entries[10].html": "22b824c443393880",
+      "entries[11].html": "7cc770479dd23999",
+      "entries[12].html": "9abc2d9c4d7fe80a",
+      "entries[13].html": "784571ae173a6a98",
+      "entries[14].html": "eed4b6a93bc80a00",
+      "entries[15].html": "cd496be02ab21aa9",
+      "entries[16].html": "0fd9a777fcd96152",
+      "entries[17].html": "b9f22678e452949a",
+      "entries[18].html": "952135d6ced9fb67",
+      "entries[19].html": "a7f89355bf4ef4bb",
+      "entries[20].html": "95344b0a48e13841",
+      "entries[21].html": "fe1edfed6f8f402d",
+      "entries[22].html": "5e36fc8e56de9b24",
+      "entries[23].html": "34c7d53dec0092a2",
+      "entries[24].html": "74ba679c0b24be7a",
+      "entries[25].html": "85302fc04c6ead87",
+      "entries[26].html": "aeed1f56f45eede4",
+      "entries[27].html": "0f42fe2590dc6969",
+      "entries[28].html": "a8e3c913fc4b5bb6",
+      "entries[29].html": "034c619c1a284918",
+      "entries[30].html": "d16172d38295a56c",
+      "entries[31].html": "42b7f3d527314816",
+      "entries[32].html": "273b7f9728e03c6c",
+      "entries[33].html": "0caf195372cddb5c",
+      "entries[34].html": "9aa8e4fd57d6a90a",
+      "entries[35].html": "0939fda11d56f481",
+      "entries[36].html": "18516c2ea25d955f",
+      "entries[37].html": "ebfd327966b80e79",
+      "entries[38].html": "016265f1f6ce71e8",
+      "entries[39].html": "690f0f60513a108d",
+      "entries[40].html": "927d25e2a1f0f422",
+      "entries[41].html": "3751cf7321733fed",
+      "entries[42].html": "1a7b8489ba592254",
+      "entries[43].html": "687a550daa42eeca",
+      "entries[44].html": "4ec54f6bc57733c2",
+      "entries[45].html": "ef6f2caa12389046"
+    }
+  }
+}

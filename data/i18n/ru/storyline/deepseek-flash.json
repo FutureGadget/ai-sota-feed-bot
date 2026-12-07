@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/deepseek-flash",
   "source_hash": "eb4d7ebe1ff39cb95183b30145c2f8faa3a1351cacca3f0940a90c1e3a0962b0",
-  "translated_at": "2026-12-06T08:10:10.068321+00:00",
+  "translated_at": "2026-12-07T04:58:51.350243+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "deepseek-flash",
@@ -79,31 +79,31 @@
     }
   ],
   "editorial": {
-    "tldr": "DeepSeek V4.1 Flash moved onto self-hosted and third-party hosts: a lawyer's eight-V100 server ran 80% of it at 4-bit NVFP4 (reported Nov 15), and Lebrel listed an uncensored variant from $0.13 per million input tokens on Nov 18. On Dec 2 Fireworks AI took its V4.1 Flash 1017 Ultra-Fast model out of preview to general availability.",
+    "tldr": "DeepSeek V4.1 Flash появилась на самостоятельно развёрнутых и сторонних хостах: сервер юриста с восемью V100 запускал 80% модели в 4-битном NVFP4 (сообщение от 15 ноября), а 18 ноября Lebrel предложил вариант без цензуры от $0,13 за миллион входных токенов. 2 декабря Fireworks AI вывела свою модель V4.1 Flash 1017 Ultra-Fast из превью и сделала её общедоступной (GA).",
     "stale": false,
-    "whats_new": "DeepSeek has tuned its DeepInfer serving engine to run V4.1 Flash on Huawei Ascend 950 chips, per an MLQ.ai report on Dec 3.",
-    "why_it_matters": "Flash now runs on a private Nvidia V100 build, a GA Fireworks endpoint and DeepSeek's own Huawei Ascend stack, so the same model name can come from different hardware and serving engines.",
-    "take_for_builders": "Pin which host and build you evaluated (DeepSeek API, Fireworks 1017 Ultra-Fast, or a self-hosted quant) and rerun your evals before switching, since serving engine and hardware now differ by provider.",
+    "whats_new": "По данным MLQ.ai от 3 декабря, DeepSeek настроила свой движок сервинга DeepInfer для запуска V4.1 Flash на чипах Huawei Ascend 950.",
+    "why_it_matters": "Flash теперь работает на частной сборке с Nvidia V100, на GA-эндпоинте Fireworks и на собственном стеке DeepSeek с Huawei Ascend, поэтому под одним названием модели могут скрываться разное оборудование и разные движки сервинга.",
+    "take_for_builders": "Зафиксируйте, на каком хосте и в какой сборке вы проводили оценку (DeepSeek API, Fireworks 1017 Ultra-Fast или самостоятельно развёрнутая квантизованная версия), и перезапустите свои evals перед переходом: движок сервинга и оборудование теперь различаются у разных провайдеров.",
     "status": {
-      "state": "Shipping · multi-host",
+      "state": "Доступно · несколько хостов",
       "tone": "rising",
       "changed": "2026-12-03",
-      "detail": "V4.1 Flash serving has widened from hobbyist builds and third-party hosts to DeepSeek's own engine on Huawei Ascend 950 hardware."
+      "detail": "Сервинг V4.1 Flash вышел за пределы любительских сборок и сторонних хостов: теперь он работает и на собственном движке DeepSeek на оборудовании Huawei Ascend 950."
     },
     "beats": [
       {
-        "kicker": "SELF-HOSTED",
+        "kicker": "САМОСТОЯТЕЛЬНЫЙ ХОСТИНГ",
         "tone": "rising",
-        "headline": "Private eight-V100 server runs 80% of V4.1 Flash at 4-bit NVFP4",
-        "summary": "Needed 1TB of RAM, an added RTX 3090, and a PSU replacement after crashes.",
+        "headline": "Частный сервер с восемью V100 запускает 80% V4.1 Flash в 4-битном NVFP4",
+        "summary": "Потребовались 1 ТБ оперативной памяти, дополнительная RTX 3090 и замена блока питания после сбоев.",
         "sids": [
           "ada9207836ca8196"
         ]
       },
       {
-        "kicker": "THIRD-PARTY HOST",
+        "kicker": "СТОРОННИЙ ХОСТ",
         "tone": "rising",
-        "headline": "Lebrel hosts an uncensored V4.1 Flash from $0.13 per million input tokens",
+        "headline": "Lebrel размещает V4.1 Flash без цензуры от $0,13 за миллион входных токенов",
         "sids": [
           "f98bc560cbed3df7"
         ]
@@ -111,29 +111,29 @@
       {
         "kicker": "GA",
         "tone": "launch",
-        "headline": "Fireworks AI takes V4.1 Flash 1017 Ultra-Fast out of preview",
-        "summary": "The first GA listing of Flash in this thread on a mainstream inference platform.",
+        "headline": "Fireworks AI вывела V4.1 Flash 1017 Ultra-Fast из превью",
+        "summary": "Первый GA-листинг Flash в этой теме на крупной платформе инференса.",
         "sids": [
           "231489f28bd34e88"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "DeepSeek tunes DeepInfer to serve V4.1 Flash on Huawei Ascend 950",
-        "summary": "DeepSeek's own serving engine targets non-Nvidia Chinese hardware.",
+        "headline": "DeepSeek настраивает DeepInfer для сервинга V4.1 Flash на Huawei Ascend 950",
+        "summary": "Собственный движок сервинга DeepSeek ориентирован на китайское оборудование не от Nvidia.",
         "sids": [
           "5323603dbe56ef12"
         ]
       }
     ],
     "open_questions": [
-      "Does DeepSeek's own API now serve V4.1 Flash from Ascend 950 hardware, and does output quality or latency change?",
-      "Is DeepInfer released for other operators, or is it internal to DeepSeek?",
-      "What price, rate limits and throughput does Fireworks publish for V4.1 Flash 1017 Ultra-Fast at GA?",
-      "What does \"Ultra-Fast\" change from DeepSeek's release: quantization, speculative decoding, or hardware only?",
-      "What does Lebrel's \"uncensored\" variant change from DeepSeek's release: weights, fine-tune, or only system prompt?",
-      "Does running 80% of the model on V100s at NVFP4 hold quality on agentic and coding evals?"
+      "Обслуживает ли теперь собственный API DeepSeek модель V4.1 Flash на оборудовании Ascend 950 и меняются ли при этом качество вывода или задержка?",
+      "Выпущен ли DeepInfer для других операторов или он остаётся внутренним инструментом DeepSeek?",
+      "Какие цену, лимиты запросов и пропускную способность Fireworks публикует для V4.1 Flash 1017 Ultra-Fast на этапе GA?",
+      "Что «Ultra-Fast» меняет по сравнению с релизом DeepSeek: квантизацию, speculative decoding или только оборудование?",
+      "Что вариант Lebrel «без цензуры» меняет по сравнению с релизом DeepSeek: веса, дообучение или только системный промпт?",
+      "Сохраняется ли качество при запуске 80% модели на V100 в NVFP4 на агентных и кодовых оценках (evals)?"
     ],
     "provenance": {
       "5323603dbe56ef12": {
@@ -145,6 +145,29 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "2822d41550d71d8b",
+      "editorial.status.detail": "f670ef58064e925e",
+      "editorial.whats_new": "0e865524070312ba",
+      "editorial.take_for_builders": "4926a7862a9b958b",
+      "editorial.why_it_matters": "6e00e82a23d9711f",
+      "editorial.tldr": "78600a6c3902308c",
+      "editorial.beats[0].kicker": "5774a5b23827f475",
+      "editorial.beats[1].kicker": "34ce5a4e15eebe06",
+      "editorial.beats[2].kicker": "0fbc26485e232f57",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "906525e3ad495ea2",
+      "editorial.beats[1].headline": "b42c895cd2c82f36",
+      "editorial.beats[2].headline": "23699271cdbbc3f3",
+      "editorial.beats[3].headline": "b1172950334d1331",
+      "editorial.beats[0].summary": "a9c90a530b9085a6",
+      "editorial.beats[2].summary": "9d0d1b150b385317",
+      "editorial.beats[3].summary": "be1bf76f01eaf330",
+      "editorial.open_questions[0]": "219a06ca7243eba4",
+      "editorial.open_questions[1]": "adaf53cc3bec0368",
+      "editorial.open_questions[2]": "829e488bd3c4efca",
+      "editorial.open_questions[3]": "1903a9b348d5349e",
+      "editorial.open_questions[4]": "1157d4f287b6cf16",
+      "editorial.open_questions[5]": "2c169cc9b8117ca7",
       "days[0].items[0].editor_note": "4ea9c57bcc9e522d",
       "days[1].items[0].editor_note": "2961383085356e1f",
       "days[2].items[0].editor_note": "0ff9543bfa191029",

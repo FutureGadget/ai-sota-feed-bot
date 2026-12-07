@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/recursive-self-improvement",
   "source_hash": "381633b78190440f1a8c528d1b52af0f3be65d584c3d3ea00299ea36f75959d4",
-  "translated_at": "2026-12-06T08:19:25.926229+00:00",
+  "translated_at": "2026-12-07T05:02:37.969597+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "recursive-self-improvement",
@@ -144,36 +144,36 @@
     }
   ],
   "editorial": {
-    "tldr": "Early November's recursive self-improvement (RSI) papers had agents rewrite their own harness (prompts, tools, memory, control loop) with the base model frozen, and added a benchmark, a statistical acceptance test, and a multi-agent science version. From Nov 18 the loop moved into the weights: BaseRSI, Piccolo, and test-time TT-RSI each fold self-generated gains back into the model.",
+    "tldr": "В работах по рекурсивному самоулучшению (RSI) начала ноября агенты переписывали собственную обвязку (промпты, инструменты, память, управляющий цикл) при замороженной базовой модели; тогда же появились бенчмарк, статистический тест принятия и мультиагентная научная версия. С 18 ноября контур переместился в веса: BaseRSI, Piccolo и TT-RSI, работающий на этапе инференса, возвращают в модель выигрыш, полученный от самогенерации.",
     "stale": false,
-    "whats_new": "RSI now has a second science benchmark and its first robotics loop: RecurSciBench (Nov 24) tests whether agents' self-improvement transfers to new tasks, and RoboEvo² (Nov 25) has a coding agent and a VLA policy improve each other.",
-    "why_it_matters": "Self-improving loops now edit harnesses, weights, and robot policies, so the harness and every self-edit become versioned artifacts that need held-out evals, transfer checks, and rollback.",
-    "take_for_builders": "If your agent edits its own prompts, tools, memory, or weights, version every self-edit and gate it on a held-out eval of unseen tasks, with a rollback path, before it reaches production.",
+    "whats_new": "У RSI появился второй научный бенчмарк и первый контур для робототехники: RecurSciBench (24 ноября) проверяет, переносится ли самоулучшение агентов на новые задачи, а в RoboEvo² (25 ноября) агент-программист и VLA-политика улучшают друг друга.",
+    "why_it_matters": "Контуры самоулучшения теперь правят обвязку (harness), веса и политики роботов, поэтому обвязка и каждая самоправка становятся версионируемыми артефактами: для них нужны отложенные оценки, проверки переноса и откат.",
+    "take_for_builders": "Если агент редактирует собственные промпты, инструменты, память или веса, каждую правку стоит версионировать и пропускать через оценку на отложенных невиданных задачах, а перед выходом в продакшен предусмотреть путь отката.",
     "beats": [
       {
-        "kicker": "MEASUREMENT",
+        "kicker": "ИЗМЕРЕНИЕ",
         "tone": "launch",
-        "headline": "Harness RSI gets a benchmark and a statistical safety check",
-        "summary": "Flex-RSI scores how well frontier agents improve their own harness; a second paper accepts a self-edit only with statistical evidence that it helps.",
+        "headline": "У RSI для обвязки появились бенчмарк и статистическая проверка безопасности",
+        "summary": "Flex-RSI оценивает, насколько хорошо передовые агенты улучшают собственную обвязку; вторая работа принимает самоправку, только если есть статистические доказательства её пользы.",
         "sids": [
           "35be0c1374147cac",
           "89699433fb1b1431"
         ]
       },
       {
-        "kicker": "MULTI-AGENT",
+        "kicker": "МУЛЬТИАГЕНТНОСТЬ",
         "tone": "rising",
-        "headline": "SciMARS applies recursive harness adaptation to multi-agent scientific discovery",
-        "summary": "Analysis, experiment design, and verification agents adapt their shared harness task by task in a closed loop.",
+        "headline": "SciMARS применяет рекурсивную адаптацию обвязки к мультиагентным научным открытиям",
+        "summary": "Агенты анализа, планирования экспериментов и верификации адаптируют общую обвязку от задачи к задаче в замкнутом контуре.",
         "sids": [
           "04524b2773c6396e"
         ]
       },
       {
-        "kicker": "THE TURN",
+        "kicker": "ПОВОРОТ",
         "tone": "turn",
-        "headline": "RSI moves from the harness back into the model",
-        "summary": "BaseRSI internalizes harness gains without training, Piccolo co-evolves a 0.8B-27B model family with its data, and TT-RSI distills test-time refinements into weights.",
+        "headline": "RSI переходит из обвязки обратно в модель",
+        "summary": "BaseRSI встраивает выигрыш от обвязки в модель без обучения, Piccolo совместно развивает семейство моделей от 0,8B до 27B вместе с их данными, а TT-RSI дистиллирует улучшения, найденные на этапе инференса, в веса.",
         "sids": [
           "1b4724d33b96f50b",
           "a023d867fd30b5bd",
@@ -181,10 +181,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Transfer benchmarks and an embodied loop",
-        "summary": "RecurSciBench checks whether self-improvement carries to new science tasks; RoboEvo² co-evolves a robot harness and policy.",
+        "headline": "Бенчмарки переноса и воплощённый контур",
+        "summary": "RecurSciBench проверяет, переносится ли самоулучшение на новые научные задачи; RoboEvo² совместно развивает обвязку робота и его политику.",
         "sids": [
           "32c3fead4c4d14a7",
           "9987c5546ed30517"
@@ -192,17 +192,38 @@
       }
     ],
     "open_questions": [
-      "Does Flex-RSI or RecurSciBench publish per-model scores that show which frontier agents actually gain from self-improvement?",
-      "Do statistical acceptance tests for self-edits hold when the eval distribution shifts after deployment?",
-      "Does BaseRSI's training-free internalization keep its gains on tasks outside the harness it learned from?",
-      "Does TT-RSI's label-free +13.89% gain survive on benchmarks where earlier solutions are often wrong?",
-      "Do RoboEvo²'s simulation gains on LIBERO-PRO and RoboTwin carry over to real robots?"
+      "Публикуют ли Flex-RSI или RecurSciBench оценки по отдельным моделям, которые показывают, каким передовым агентам самоулучшение действительно помогает?",
+      "Выдерживают ли статистические тесты принятия самоправок сдвиг распределения оценки после развёртывания?",
+      "Сохраняет ли BaseRSI, встраивающий улучшения без обучения, свой выигрыш на задачах за пределами обвязки, на которой он учился?",
+      "Сохранится ли безразметочный прирост TT-RSI в +13,89% на бенчмарках, где ранние решения часто неверны?",
+      "Переносятся ли выигрыши RoboEvo² в симуляции на LIBERO-PRO и RoboTwin на реальных роботов?"
     ],
     "generated_at": "2026-11-27T00:12:41Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "70815822670d2e0a",
+      "editorial.take_for_builders": "33002f6a931c6d6d",
+      "editorial.why_it_matters": "aa1cd27264ccb08c",
+      "editorial.tldr": "6e10df9f8a43f8ad",
+      "editorial.beats[0].kicker": "337f53b9317649e9",
+      "editorial.beats[1].kicker": "603a06d517a75078",
+      "editorial.beats[2].kicker": "ef610c830862d58b",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "f38c6e30bbea6266",
+      "editorial.beats[1].headline": "d0b2fc2407dd38ce",
+      "editorial.beats[2].headline": "32f0355ddb6693bd",
+      "editorial.beats[3].headline": "b26a4a8f93bf956f",
+      "editorial.beats[0].summary": "f8db92431bcf84bd",
+      "editorial.beats[1].summary": "4ec9ae2898a56bb8",
+      "editorial.beats[2].summary": "3747684cb78ac54f",
+      "editorial.beats[3].summary": "e7d53d0825a3238f",
+      "editorial.open_questions[0]": "08e63287c9ac9e9a",
+      "editorial.open_questions[1]": "18acbbb7c3d5d9c1",
+      "editorial.open_questions[2]": "a922b04a75e04410",
+      "editorial.open_questions[3]": "758e1e1576bb7cac",
+      "editorial.open_questions[4]": "00fccce2f2a47dc0",
       "days[0].items[0].editor_note": "b5f0cf46970d9d0a",
       "days[1].items[0].editor_note": "bb6930be60ce1717",
       "days[2].items[0].editor_note": "9a126cafead29455",

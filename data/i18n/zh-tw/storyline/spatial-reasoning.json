@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/spatial-reasoning",
   "source_hash": "931a0fee124a714c9f14a423ac3ad71379df4f91f536eccc2d288c8a8e79060d",
-  "translated_at": "2026-12-06T08:52:55.542044+00:00",
+  "translated_at": "2026-12-07T05:22:59.083326+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "spatial-reasoning",
@@ -63,50 +63,66 @@
     }
   ],
   "editorial": {
-    "tldr": "Three arXiv papers in four days attack the same weakness: vision-language models that misjudge depth, distance, and layout. They share a theme rather than one event, starting with StereoVLM, which feeds calibrated stereo image pairs to a VLM for metric 3D reasoning.",
+    "tldr": "四天內有三篇 arXiv 論文針對同一個弱點：視覺語言模型對深度、距離與空間配置的誤判。這些論文是共同主題，而非單一事件，首先是 StereoVLM，它將校準過的立體影像對輸入 VLM，以進行公制 3D 推理。",
     "stale": false,
-    "whats_new": "ActSpace-Bench tests whether VLMs explore a scene before answering 994 spatial questions; the strongest models explore purposefully but lose gathered evidence to limited memory.",
-    "why_it_matters": "For agents that act on camera input, the papers point at three levers outside the base model: richer sensor input, extra vision encoders, and memory across exploration steps.",
-    "take_for_builders": "If an agent answers spatial questions from images, log what it saw at each step and check whether the final answer uses it; ActSpace-Bench points at memory, not perception, as the failure point.",
+    "whats_new": "ActSpace-Bench 測試 VLM 在回答 994 道空間問題前是否會先探索場景；表現最強的模型能有目的地探索，卻因記憶有限而遺失已蒐集的證據。",
+    "why_it_matters": "對於依據相機輸入行動的代理，這些論文指出基礎模型之外的三個著力點：更豐富的感測器輸入、額外的視覺編碼器，以及跨探索步驟的記憶。",
+    "take_for_builders": "若代理根據影像回答空間問題，應記錄其每一步所見內容，並檢查最終答案是否使用了這些內容；ActSpace-Bench 指出失敗點在記憶，而非感知。",
     "beats": [
       {
-        "kicker": "INPUT",
+        "kicker": "輸入",
         "tone": "launch",
-        "headline": "StereoVLM adds binocular input for metric depth",
-        "summary": "Trains on calibrated stereo pairs and reports 95.17% depth accuracy on its own Stereo3D-Bench.",
+        "headline": "StereoVLM 加入雙眼輸入以取得公制深度",
+        "summary": "以校準過的立體影像對訓練，在自家的 Stereo3D-Bench 上回報 95.17% 的深度準確率。",
         "sids": [
           "416b7269a8b3e488"
         ]
       },
       {
-        "kicker": "INFERENCE",
+        "kicker": "推論",
         "tone": "rising",
-        "headline": "LatentParse turns vision-encoder features into a text report",
-        "summary": "Training-free: an analyst VLM reads CLIP, DINOv3 and VGGT features, lifting five VLMs by 0.7-2.4 points.",
+        "headline": "LatentParse 將視覺編碼器特徵轉為文字報告",
+        "summary": "免訓練：由分析師 VLM 讀取 CLIP、DINOv3 與 VGGT 特徵，使五個 VLM 提升 0.7 至 2.4 分。",
         "sids": [
           "201b4ccaccfdd1ef"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現在",
         "tone": "now",
-        "headline": "ActSpace-Bench measures active exploration and finds a memory bottleneck",
-        "summary": "234 episodes in 72 real-scanned indoor scenes; evidence gathered while exploring is lost before the answer.",
+        "headline": "ActSpace-Bench 衡量主動探索，並發現記憶瓶頸",
+        "summary": "在 72 個真實掃描的室內場景中共 234 個回合；探索時蒐集的證據在作答前即已遺失。",
         "sids": [
           "8151cba33f4fca30"
         ]
       }
     ],
     "open_questions": [
-      "Does StereoVLM's depth accuracy hold on a benchmark its authors did not build?",
-      "Do LatentParse's 0.7-2.4 point gains justify running an extra analyst VLM and three encoders per query?",
-      "Does adding explicit scene memory close the evidence-loss gap ActSpace-Bench reports?"
+      "StereoVLM 的深度準確率，在非其作者建立的基準測試上是否依然成立？",
+      "LatentParse 提升 0.7 至 2.4 分，是否值得每次查詢都額外執行一個分析師 VLM 與三個編碼器？",
+      "加入明確的場景記憶，能否彌補 ActSpace-Bench 所回報的證據遺失落差？"
     ],
     "generated_at": "2026-11-25T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "dc4883e4a4cdee03",
+      "editorial.take_for_builders": "88648ac117b60cf6",
+      "editorial.why_it_matters": "cd1442844d9de97f",
+      "editorial.tldr": "e2f694bb46cd1987",
+      "editorial.beats[0].kicker": "f4262548cb993257",
+      "editorial.beats[1].kicker": "bc9af82edba3fbee",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "4a2430f92399de28",
+      "editorial.beats[1].headline": "e88f0c7dd31e25be",
+      "editorial.beats[2].headline": "aa8f21049725453d",
+      "editorial.beats[0].summary": "ef634080387f80da",
+      "editorial.beats[1].summary": "d105820bdb1544b3",
+      "editorial.beats[2].summary": "8d27f95030d43550",
+      "editorial.open_questions[0]": "ceca45bbb0f5f779",
+      "editorial.open_questions[1]": "0ff10265f2be56a0",
+      "editorial.open_questions[2]": "1da860334d593bad",
       "days[0].items[0].editor_note": "26a0d92946a55d6d",
       "days[1].items[0].editor_note": "ceb3457c58f1b556",
       "days[1].items[1].editor_note": "b3439636575be0f2"

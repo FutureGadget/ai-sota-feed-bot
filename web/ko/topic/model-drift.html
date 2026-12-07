@@ -1,39 +1,43 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-editorial-opened="/topic/model-drift">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>모델, SDK, 런타임의 급변으로 에이전트 동작에 드리프트가 발생합니다 | LLM Digest</title>
-  <meta name="description" content="agent는 직접 통제할 수 없고 앱보다 빠르게 바뀌는 기반 위에 만들어집니다. 모델, SDK, 서빙 런타임이 바뀔 때마다 내 코드는 그대로인데 agent의 동작이 조용히 달라질 수 있습니다." />
+  <title>모델, SDK, 런타임이 계속 바뀌면서 에이전트 동작이 드리프트한다 — agent engineering | LLM Digest</title>
+  <meta name="description" content="에이전트는 개발자가 통제할 수 없고 앱보다 빠르게 움직이는 기반 위에 만들어진다. 모델은 업그레이드되거나 지원 중단되고, 에이전트 SDK와 프레임워크는 주에 여러 번 릴리스되며, 서빙 런타임은 동작이 바뀐다. 버전이 하나 바뀔 때마다 자체 코드는 그대로인데도 두 배포 사이에 에이전트의 동작이 조용히 달라질 수 있다." />
   <link rel="canonical" href="https://www.llm-digest.com/ko/topic/model-drift" />
   <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/model-drift" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/model-drift" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/model-drift" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/model-drift" />
   <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/model-drift" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="manifest" href="/site-ko.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
-  <meta property="og:title" content="모델, SDK, 런타임의 급변으로 에이전트 동작에 드리프트가 발생합니다" />
-  <meta property="og:description" content="agent는 직접 통제할 수 없고 앱보다 빠르게 바뀌는 기반 위에 만들어집니다. 모델, SDK, 서빙 런타임이 바뀔 때마다 내 코드는 그대로인데 agent의 동작이 조용히 달라질 수 있습니다." />
+  <meta property="og:title" content="모델, SDK, 런타임이 계속 바뀌면서 에이전트 동작이 드리프트한다" />
+  <meta property="og:description" content="에이전트는 개발자가 통제할 수 없고 앱보다 빠르게 움직이는 기반 위에 만들어진다. 모델은 업그레이드되거나 지원 중단되고, 에이전트 SDK와 프레임워크는 주에 여러 번 릴리스되며, 서빙 런타임은 동작이 바뀐다. 버전이 하나 바뀔 때마다 자체 코드는 그대로인데도 두 배포 사이에 에이전트의 동작이 조용히 달라질 수 있다." />
   <meta property="og:url" content="https://www.llm-digest.com/ko/topic/model-drift" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-model-drift-ko.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-model-drift-ko.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="모델, SDK, 런타임의 급변으로 에이전트 동작에 드리프트가 발생합니다" />
-  <meta name="twitter:description" content="agent는 직접 통제할 수 없고 앱보다 빠르게 바뀌는 기반 위에 만들어집니다. 모델, SDK, 서빙 런타임이 바뀔 때마다 내 코드는 그대로인데 agent의 동작이 조용히 달라질 수 있습니다." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "모델, SDK, 런타임의 급변으로 에이전트 동작에 드리프트가 발생합니다", "description": "An agent is built on a substrate you don't control and that moves faster than your app: the model gets upgraded or deprecated, the agent SDK and framework ship several releases a week, and the serving runtime changes behavior. Every bump can…", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/model-drift", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "모델, SDK, 런타임의 급변으로 에이전트 동작에 드리프트가 발생합니다", "item": "https://www.llm-digest.com/topic/model-drift"}]}]}</script>
+  <meta name="twitter:title" content="모델, SDK, 런타임이 계속 바뀌면서 에이전트 동작이 드리프트한다" />
+  <meta name="twitter:description" content="에이전트는 개발자가 통제할 수 없고 앱보다 빠르게 움직이는 기반 위에 만들어진다. 모델은 업그레이드되거나 지원 중단되고, 에이전트 SDK와 프레임워크는 주에 여러 번 릴리스되며, 서빙 런타임은 동작이 바뀐다. 버전이 하나 바뀔 때마다 자체 코드는 그대로인데도 두 배포 사이에 에이전트의 동작이 조용히 달라질 수 있다." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "모델, SDK, 런타임이 계속 바뀌면서 에이전트 동작이 드리프트한다", "description": "에이전트는 개발자가 통제할 수 없고 앱보다 빠르게 움직이는 기반 위에 만들어진다. 모델은 업그레이드되거나 지원 중단되고, 에이전트 SDK와 프레임워크는 주에 여러 번 릴리스되며, 서빙 런타임은 동작이 바뀐다. 버전이 하나 바뀔 때마다 자체 코드는 그대로인데도 두 배포 사이에 에이전트의 동작이 조용히 달라질 수 있다.", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/model-drift", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "모델, SDK, 런타임이 계속 바뀌면서 에이전트 동작이 드리프트한다", "item": "https://www.llm-digest.com/topic/model-drift"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261107-tabs-row" />
-  <script defer src="/posthog-client.js?v=20260924-email-reader-id"></script>
-  <script defer src="/site-chrome.js?v=20261107-tabs-row"></script>
-  <script defer src="/subscribe-inline.js?v=20261107-tabs-row"></script>
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-ko.js?v=04016c8e67"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -42,7 +46,7 @@
   </script>
   <style>
     html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
-    body { margin: 0; line-height: 1.5; overflow-x: clip; background: var(--bg); color: var(--fg); }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
     *, *::before, *::after { box-sizing: border-box; }
     button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
     a { color: var(--accent); }
@@ -53,11 +57,11 @@
     main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
     header { margin-bottom: 1rem; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
     /* Quiet instrument nav — no Oat gray fills, hairline only. */
     menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
     menu a[role="button"], .archive select, menu .menu-share {
-      font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.03em;
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
       padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
       text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
@@ -65,41 +69,42 @@
       border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
     menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
     .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
-      font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
       text-transform: none; color: var(--muted); }
     .archive select { text-transform: none; letter-spacing: 0.02em; }
     .muted { color: var(--muted); }
-    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: 1.25; }
-    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 0.98rem; }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
     .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
     .intro p { margin: 0 0 0.75rem; }
     .intro p:last-child { margin-bottom: 0; }
     .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
-    .tldr-label { text-transform: none; letter-spacing: 0; font-size: 0.78rem;
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
       font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
     .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
-    .tldr li { font-size: 0.95rem; line-height: 1.45; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
     .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
-    .toc a { font-size: 0.9rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
       border-radius: 999px; text-decoration: none; }
     .toc a:hover { border-color: var(--accent); }
     .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
     .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
-    .cat h2 .count { font-size: 0.85rem; color: var(--muted); font-weight: 400;
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
       white-space: nowrap; flex-shrink: 0; }
     .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
     .articles { display: flex; flex-direction: column; gap: 0.7rem; }
     article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
-    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: 1.35; }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
     article h3 a { text-decoration: none; }
     article h3 a:hover { text-decoration: underline; }
     .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
-    .badge { font-size: 0.72rem; padding: 0.1rem 0.5rem; font-weight: 500;
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 999px; color: var(--accent);
       background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
-    .art-summary { margin: 0.1rem 0 0; font-size: 0.95rem; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
     /* .archive styled in header menu styles above */
     /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
        panel (no rounded card). Daily/weekly pages tint it with their own wash. */
@@ -109,10 +114,10 @@
       background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
     .subscribe-cta p { margin: 0; }
     .subscribe-cta p strong { font-family: var(--font-display);
-      font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.01em; }
-    .subscribe-cta p .muted { font-size: 0.93rem; }
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -121,11 +126,11 @@
     .story-lead p { margin: 0; }
     .story-img { width: 160px; height: 112px; object-fit: cover;
       border-radius: 9px; border: 1px solid var(--border); }
-    .story-summary { font-size: 1.02rem; line-height: 1.55; margin: 0; }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
     .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
     .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
-    .story-actions a, .story-actions button { font-family: inherit; font-size: 0.92rem;
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
       min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
       background: var(--card); color: var(--fg); cursor: pointer; }
@@ -165,16 +170,16 @@
     }
     .covered { margin: 0 0 1.6rem; }
     .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
-    .covered li { margin: 0.25rem 0; font-size: 0.95rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
     body { font-family:var(--font-sans); }
     main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
     code {
       font-family: var(--font-mono); font-size: 0.85em;
       padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
       border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
-    #meta { font-family:var(--font-mono); font-size:.78rem; letter-spacing:.03em; }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
     menu a[role="button"], .menu-share, .archive select {
-      font-family:var(--font-mono); font-size:.74rem; letter-spacing:.03em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
       padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
       border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
       text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
@@ -185,156 +190,156 @@
     /* Shared hero. */
     .wiki-hero { margin:2.3rem 0 1.7rem; }
     .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
     .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
-      font-weight:700; letter-spacing:-.045em; line-height:.97; font-size:clamp(2.1rem,4.8vw,3.3rem); }
-    .map .wiki-headline { font-size:clamp(2.5rem,6.4vw,4.3rem); max-width:24ch; }
-    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:1.62; }
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
     .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
-      font-size:.72rem; letter-spacing:.04em; color:var(--muted); }
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
     .wiki-readout .on { color:var(--signal); }
-    .wiki-readout .sep { color:var(--border); margin:0 .45rem; }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
     .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.72rem; letter-spacing:.03em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
       color:var(--muted); line-height:1.9; }
     .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
       text-transform: none; margin-right:.7rem; }
     .map-legend a { text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--border); margin:0 .35rem; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
       border-bottom:2px solid var(--fg); }
     .map-area-head h2 { margin:0; font-family:var(--font-display);
-      font-size:1.5rem; line-height:1.1; }
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
     .map-area-head .map-area-meta { font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
     .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
       border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
     .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
     .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
-    .map-tag { display:block; font-family:var(--font-mono); font-size: 0.78rem;
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
       font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
     .map-obstacle .map-tag { color:var(--warm); }
     .map-solutions .map-tag { color:var(--accent); }
     .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.2rem; line-height:1.15; }
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
     .map-obstacle h3 a { color:inherit; text-decoration:none; }
     .map-obstacle h3 a:hover { color:var(--accent); }
-    .map-summary { margin:0; font-size:.86rem; line-height:1.55; color:var(--muted); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
     .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
-    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.92rem; line-height:1.4; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
     .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
     .map-solutions a { text-decoration:none; }
     .map-solutions a:hover { text-decoration:underline; }
-    .map-none { color:var(--muted); font-size:.86rem; font-style:italic; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
     .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
     .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:1.1; }
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
     .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
       grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; padding-left:1.2rem; font-size:.92rem; line-height:1.5; }
-    .map-sol-list li::before { content:"🛠"; position:absolute; left:0; top:0; font-size:.8rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
     .map-sol-list a { text-decoration:none; }
     .map-sol-list a:hover { text-decoration:underline; }
 
     /* ---- /topic : problem readout ---- */
-    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:1.55; }
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
     .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
       margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
     .topic-xgroup-label { display:block; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
       margin:0 0 .6rem; }
     .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
-    .topic-xlinks li { font-size:.95rem; line-height:1.4; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
     .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
-    .topic-rail { font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:1.4; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
     .topic-prose { min-width:0; max-width:44rem; }
-    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:1.65; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
     .topic-prose p:last-child { margin-bottom:0; }
     .topic-prose strong { font-weight:650; }
     .topic-evidence .topic-rail { color:var(--muted); }
     .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
-      font-family:var(--font-mono); font-size:.72rem; letter-spacing:.04em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
     /* Latest updates (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
-      font-size:.94rem; line-height:1.4; }
-    .wiki-latest time { font-family:var(--font-mono); font-size:.7rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
       color:var(--muted); padding-top:.18rem; white-space:nowrap; }
     .wiki-latest a { text-decoration:none; font-weight:600; }
     .wiki-latest a:hover { text-decoration:underline; }
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
     /* Developments: entries grouped by theme. */
     .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
-      font-size:1.7rem; letter-spacing:-.03em; line-height:1.05; }
-    .topic-dev-title span { font-family:var(--font-mono); font-size:.8rem;
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
       color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
     .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
     .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
-      border:1px solid var(--border); font-size:.84rem; text-decoration:none; color:var(--fg); }
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
     .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
-    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.68rem; color:var(--muted); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
     .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
     .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
     .topic-theme-head h3 { margin:0; font-family:var(--font-display);
-      font-size:1.3rem; line-height:1.15; }
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
     .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
-    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:.95rem; line-height:1.55; color:var(--muted); }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
     .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
       border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
     .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
-    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.68rem;
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
       color:var(--muted); letter-spacing:.03em; }
-    .entry-meta .sep { color:var(--border); margin:0 .4rem; }
-    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:1.35; font-weight:650; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
     .entry-title a { color:inherit; text-decoration:none; }
     .entry-title a:hover { color:var(--accent); }
-    .entry-body p { margin:0 0 .6rem; font-size:.96rem; line-height:1.6; }
-    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:.96rem; line-height:1.55; }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
     .entry-body > :last-child { margin-bottom:0; }
     .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
-    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.84rem; line-height:1.4; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
     .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
     .entry-sources a { text-decoration:none; color:var(--muted); }
     .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
-    .entry-also { margin:.45rem 0 0; font-size:.8rem; color:var(--muted); }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
     .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
       background:transparent; }
     .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
 
     /* /map additions */
     .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
-      font-size:.64rem; letter-spacing:.04em; color:var(--muted); }
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
     .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
       background:var(--brief-wash); border-radius: 12px; }
     .map-recent h2 { margin:0; font-family:var(--font-display);
-      font-size:1.35rem; line-height:1.1; }
-    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.86rem; color:var(--muted); }
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
     .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
-    .evidence-list li { font-size:.92rem; line-height:1.45; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
     .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
     .evidence-list a { text-decoration:none; }
     .evidence-list a:hover { text-decoration:underline; }
-    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.7rem;
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
       color:var(--muted); margin-left:.4rem; }
 
     button:focus-visible, a:focus-visible, select:focus-visible {
@@ -346,11 +351,11 @@
        colors are therefore hardcoded to the dark palette. */
     .ku { margin:2rem 0 .4rem; }
     .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
       letter-spacing: 0; text-transform: none; color:var(--accent); }
-    .ku-readout { font-family:var(--font-mono); font-size:.68rem; color:var(--fg); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
     .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.62rem; color:var(--muted); }
+      font-size:.75rem; color:var(--muted); }
     .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
       background:#070b16; border:1px solid var(--border); border-radius:3px; }
     .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
@@ -358,9 +363,9 @@
     .ku-canvas:active { cursor:grabbing; }
     .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
     .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.64rem; line-height:1.6; color:var(--muted); max-width:62rem; }
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
     .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.66rem; line-height:1.45;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
       color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
     .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
       display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
@@ -372,11 +377,11 @@
     .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
       white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
     .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
       letter-spacing: 0; text-transform: none; }
     .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.62rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.74rem; line-height:1.45; color:#b9c4d6; overflow:hidden;
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
       display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
     .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
       width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
@@ -387,9 +392,9 @@
     .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
       background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
     .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:-.02em; line-height:1.05; }
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.62rem; color:#9aa6b6; }
+      font-size:.75rem; color:#9aa6b6; }
     .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
       color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
     .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
@@ -400,24 +405,24 @@
     .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
     .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
     .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: 0.78rem;
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
       font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.84rem; line-height:1.4; text-decoration:none; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
     .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
     .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.6rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.56rem; letter-spacing:.1em; padding:.08rem .3rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
       border:1px solid; border-radius:2px; }
     .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
     .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
     .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.6rem; color:#7f8ca3; }
+      font-size:.75rem; color:#7f8ca3; }
     .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:-.03em; font-size:1.5rem; color:var(--muted); }
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
 
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
-      .map .wiki-headline { font-size:2.6rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
       .map-row { grid-template-columns:1fr; }
       .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
         padding:1.1rem 0 1rem; }
@@ -439,10 +444,10 @@
   <main>
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
-          <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
+          <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
         </div>
       </div>
       <div class="site-page-heading">
@@ -450,78 +455,91 @@
         <p id="meta" class="muted"></p>
       </div>
       <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/ko/" data-site-destination="/">라이브 피드</a>
+        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
+        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
+        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
+        <a href="/storylines" data-site-destination="/storylines">스토리라인</a>
+        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
         <a href="/map" data-site-destination="/map" aria-current="page">Agent Know-How</a>
         <a href="/foundations" data-site-destination="/foundations">Foundations</a>
         <a href="/models" data-site-destination="/models">Model Radar</a>
         <a href="/skills" data-site-destination="/skills">Skill Radar</a>
         <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
       </nav>
-      <div class="site-actions-fallback" aria-label="Page actions">
-        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/topic/model-drift" data-share-title="모델, SDK, 런타임의 급변으로 에이전트 동작에 드리프트가 발생합니다">Share this page</button>
-        <a class="site-language-action" href="/topic/model-drift" data-language-link data-language-locale="en" hidden aria-label="Read this page in English" title="Read in English"><span aria-hidden="true">🌐</span><span>EN</span></a>
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+      <div class="site-actions-fallback" aria-label="페이지 작업">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/topic/model-drift" data-share-title="모델, SDK, 런타임이 계속 바뀌면서 에이전트 동작이 드리프트한다" data-copied-label="링크를 복사했습니다">이 페이지 공유</button>
+        <a class="site-language-action" href="/topic/model-drift" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ru/topic/model-drift" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a> <a class="site-language-action" href="/zh-tw/topic/model-drift" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="테마 전환" title="테마 전환"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
 
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">모델, SDK, 런타임의 급변으로 에이전트 동작에 드리프트가 발생합니다</h2><p class="wiki-readout"><span class="on">🧱 Obstacle</span><span class="sep">·</span>drift<span class="sep">·</span>active<span class="sep">·</span>29 entries<span class="sep">·</span>48 sources<span class="sep">·</span>updated 2026-10-12</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">모델, SDK, 런타임이 계속 바뀌면서 에이전트 동작이 드리프트한다</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>drift<span class="sep">·</span>active<span class="sep">·</span>37 entries<span class="sep">·</span>56 sources<span class="sep">·</span>updated 2026-12-02</p></section>
       <!-- range is included in the custom hero -->
 
-      <div class="topic"><div class="topic-lead"><p>An agent is built on a substrate you don&#x27;t control and that moves faster than your app: the model gets upgraded or deprecated, the agent SDK and framework ship several releases a week, and the serving runtime changes behavior. Every bump can silently change what the agent does, between two deploys where your own code never changed.</p></div>
+      <div class="topic"><div class="topic-lead"><p>에이전트는 개발자가 통제할 수 없고 앱보다 빠르게 움직이는 기반 위에 만들어진다. 모델은 업그레이드되거나 지원 중단되고, 에이전트 SDK와 프레임워크는 주에 여러 번 릴리스되며, 서빙 런타임은 동작이 바뀐다. 버전이 하나 바뀔 때마다 자체 코드는 그대로인데도 두 배포 사이에 에이전트의 동작이 조용히 달라질 수 있다.</p></div>
 <aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></li><li><a href="/topic/version-pinning">Version pinning, compatibility ranges, and staged upgrades</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-10-12">Oct 12, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-10-12-modal-endpoint-candidates">Modal Endpoint Candidates mirror sampled production traffic to a new model before promotion</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-09-18-sdk-system-prompt-snapshot">SDK adds system-prompt snapshots that change caching across resumed sessions</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-09-18-gateway-400-break-and-fix">A CLI release broke every request behind a gateway; one-line SDK bumps shipped break and fix</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-09-18-claude-code-read-only-git-prompt-regression">Claude Code fixes a regression that made read-only git commands prompt again</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-09-18-chronicle-cut-point-replay">Chronicle replays recorded agent runs from a cut point to regression-test code changes</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Every layer under the agent is a drift source.</strong> Frameworks ship regressions and fix them two releases later. Coding-agent CLIs change permission checks, auto-review policy, and model metadata in point releases. Serving runtimes move latency and sampling, and the backend alone explains a large share of benchmark variance.</p>
-<p><strong>Changelogs are not a reliable signal.</strong> The clearest pattern is the Claude Agent SDK: most releases say only &quot;updated bundled CLI&quot;, while the forwarded CLI carries permission-bypass fixes, credential-leak fixes, new tools, or a break that took down every request behind a gateway. The same shape appears in Codex point releases that quietly change context windows and review defaults.</p>
-<p><strong>Pinning is necessary but not sufficient.</strong> Anthropic&#x27;s own Claude Code quality postmortem traced weeks of complaints to vendor-side changes in default reasoning effort, a caching bug, and a system-prompt line. None touched a model or SDK version a customer could pin. Default-model swaps (a new default Opus) do the same to anyone who referenced &quot;the default&quot;.</p>
-<p><strong>The consensus discipline</strong> is to treat model, SDK, framework, and runtime as pinned dependencies behind a regression gate: declared compatible version ranges, staged upgrades, and evals before rollout. Vendors now apply the same gate to their own prompt and default changes.</p>
-<p><strong>The open problem is reproduction.</strong> Non-deterministic inference and moving tool state make a drift-caused failure hard to replay. Record-and-replay from a cut point in a saved trajectory is the newest answer, but tooling is early and &quot;track latest&quot; remains the ecosystem default.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>This is the obstacle that breaks an agent you already shipped, on a day you didn&#x27;t deploy. You own the agent but rent the substrate, and its release cadence isn&#x27;t yours.</p>
-<p>Treat the model, SDK, bundled CLI, and serving runtime as pinned, version-controlled dependencies with a regression gate (see <a href="/topic/version-pinning">version pinning</a> and <a href="/topic/agent-benchmarks">agent benchmarks</a>). Read the forwarded component&#x27;s release notes, not just the wrapper&#x27;s, because security-relevant permission changes ride there. Drift trades against freshness: the newest model or framework is also the one most likely to move under you.</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>29</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-bundled-cli-bumps">SDK bumps that hide what changed underneath<span class="count">10</span></a></li><li><a href="#theme-regressions-and-reverts">Regressions shipped and rolled back in point releases<span class="count">4</span></a></li><li><a href="#theme-model-and-default-changes">Models, defaults, and prompts that change under you<span class="count">6</span></a></li><li><a href="#theme-serving-runtime-drift">The serving runtime as a drift source<span class="count">3</span></a></li><li><a href="#theme-drift-tooling">Tools to pin, test, and replay against drift<span class="count">6</span></a></li></ul></nav><section class="topic-theme" id="theme-bundled-cli-bumps"><header class="topic-theme-head"><h3>SDK bumps that hide what changed underneath</h3><span class="topic-theme-meta">10 entries · latest Sep 18, 2026</span><p>Claude Agent SDK releases routinely say only &quot;updated bundled CLI&quot; while the forwarded CLI carries permission-bypass fixes, new tools, or breaking changes; the SDK changelog alone is not a reliable signal.</p></header><article class="wiki-entry" id="2026-09-18-sdk-system-prompt-snapshot"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-sdk-system-prompt-snapshot">SDK adds system-prompt snapshots that change caching across resumed sessions</a></h4><div class="entry-body"><p>SDK v0.2.153 adds a <code>snapshot</code> field to <code>SystemPromptPreset</code> and a new <code>SystemPromptCustom</code> typed dict. With <code>snapshot: True</code>, a session <strong>keeps the system prompt recorded on its first request</strong>, improving prompt caching across resumed sessions; with <code>False</code>, the prompt is rebuilt every request. It requires CLI 2.1.257+ and ships with a bump to v2.1.273.</p>
-<p>A resumed session can now run on an older system prompt than a fresh one, which matters when comparing behavior across sessions.</p></div><ul class="entry-sources"><li><a href="/story/d0e22204dfaa8824">claude-agent-sdk-python v0.2.153</a></li></ul></article><article class="wiki-entry" id="2026-08-28-sdk-one-liner-hides-new-capability"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-sdk-one-liner-hides-new-capability">An SDK one-liner forwarded new CLI capabilities with no mention</a></h4><div class="entry-body"><p>SDK v0.2.145&#x27;s changelog is again just &quot;Updated bundled Claude CLI&quot;, to v2.1.247. That CLI release ships <strong>new capability</strong>: a <code>SendFeedback</code> tool and a <code>/claude-api cost-optimize</code> skill.</p>
-<p>The hidden change can be an addition as well as a fix. Either way, the agent&#x27;s available tools changed without the SDK saying so.</p></div><ul class="entry-sources"><li><a href="/story/4da06896adf9ba0d">claude-agent-sdk-python v0.2.145</a></li></ul></article><article class="wiki-entry" id="2026-08-28-fifth-wave-bypass-and-credential-leak"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-08-28-fifth-wave-bypass-and-credential-leak">SDK one-liners forward another zsh fix, a dangling-operator bypass, and a key leak</a></h4><div class="entry-body"><p>SDK v0.2.143 and v0.2.144 forward claude-code v2.1.238 and v2.1.246 with single-line changelogs.</p>
-<ul><li><strong>v2.1.238</strong> improves Bash permission checks for zsh syntax in shell conditionals: the same class of loophole as v2.1.221, patched again.</li><li><strong>v2.1.246</strong> requires approval for commands with a dangling <code>&amp;&amp;</code> or <code>||</code>, stops telemetry sending a third-party <code>ANTHROPIC_BASE_URL</code> gateway&#x27;s API key to the wrong host, and makes the sandbox respect <code>--setting-sources</code>. It also warns that rules like <code>Bash(git * main)</code> match options inserted before the subcommand.</li></ul></div><ul class="entry-sources"><li><a href="/story/d772d2f5565f338a">claude-agent-sdk-python v0.2.143</a></li><li><a href="/story/74046490d599263e">claude-agent-sdk-python v0.2.144</a></li></ul></article><details class="topic-more"><summary>Show 7 earlier entries</summary><article class="wiki-entry" id="2026-08-16-fourth-wave-undisclosed-security-fixes"><p class="entry-meta"><time datetime="2026-08-16">Aug 16, 2026</time><span class="sep">·</span>4 sources</p><h4 class="entry-title"><a href="#2026-08-16-fourth-wave-undisclosed-security-fixes">Four one-line SDK releases forward CLI versions carrying undisclosed security fixes</a></h4><div class="entry-body"><p>SDK v0.2.135, v0.2.136, v0.2.138, and v0.2.139 forward CLI v2.1.227, v2.1.228, v2.1.232, and v2.1.233. Per the CLI notes:</p>
-<ul><li><strong>v2.1.227</strong>: a crafted-command Bash bypass, invisible Unicode hiding parts of a command from approval, a workflow-sandbox escape via dynamic <code>import()</code>, and <code>bypassPermissions</code> ignoring an org&#x27;s disable policy.</li><li><strong>v2.1.228</strong>: synced claude.ai skills can no longer shadow local commands or run <code>!</code> shell commands.</li><li><strong>v2.1.232</strong>: PowerShell and Git Bash symlink bypasses.</li><li><strong>v2.1.233</strong>: an NTLM credential leak via <code>\??\</code> paths.</li></ul>
-<p>Four waves in two months make this the dependency&#x27;s normal release shape.</p></div><ul class="entry-sources"><li><a href="/story/b4f997e1a98a7444">claude-agent-sdk-python v0.2.135</a></li><li><a href="/story/f6440bc45449dc28">claude-agent-sdk-python v0.2.136</a></li><li><a href="/story/2b3857f60a19c4e3">claude-agent-sdk-python v0.2.138</a></li><li><a href="/story/7fd901719e073499">claude-agent-sdk-python v0.2.139</a></li></ul></article><article class="wiki-entry" id="2026-08-07-mask-mode-and-zsh-conditional-bypass"><p class="entry-meta"><time datetime="2026-08-07">Aug 7, 2026</time><span class="sep">·</span>3 sources</p><h4 class="entry-title"><a href="#2026-08-07-mask-mode-and-zsh-conditional-bypass">A cosmetic-looking SDK bump rode on a CLI fixing a zsh permission bypass</a></h4><div class="entry-body"><p>SDK v0.2.130 and v0.2.131 again read only &quot;Updated bundled Claude CLI&quot; (to v2.1.222, then v2.1.223). The CLI release just before them, <strong>v2.1.221</strong>, fixes a Bash permission-check bypass where zsh could run hidden commands inside <code>[[ ]]</code> regex conditionals, and a Windows PowerShell check mishandling quoted paths.</p>
-<p>It also adds <code>mode: &quot;mask&quot;</code> for sandbox credential files: sandboxed commands read a sentinel copy while the sandbox proxy substitutes the real value on egress. On macOS, masking falls back to deny.</p></div><ul class="entry-sources"><li><a href="/story/ba2a3cbea388e94b">claude-code v2.1.221</a></li><li><a href="/story/b52989abd31085bd">claude-agent-sdk-python v0.2.130</a></li><li><a href="/story/1be544292b970eeb">claude-agent-sdk-python v0.2.131</a></li></ul></article><article class="wiki-entry" id="2026-07-24-sdk-ships-terminal-reason-and-stdin-fix"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-24-sdk-ships-terminal-reason-and-stdin-fix">SDK adds terminal_reason and typed usage, then fixes a bug that skipped PreToolUse hooks</a></h4><div class="entry-body"><p>Two releases broke the cosmetic pattern:</p>
-<ul><li><strong>v0.2.126</strong> adds <code>ResultMessage.terminal_reason</code> (why the loop ended: <code>completed</code>, <code>max_turns</code>, <code>aborted_streaming</code>, ...) and types <code>model_usage</code> per model. Both are load-bearing for retry and cost logic.</li><li><strong>v0.2.127</strong> stops <code>query()</code> closing stdin on the first result frame while background tasks run. Before, SDK-MCP tool calls from background subagents failed with &quot;Stream closed&quot; and <strong>silently bypassed PreToolUse hooks</strong>. It also bumps the CLI to v2.1.219.</li></ul>
-<p>Real API surface and a hook-bypass fix ship in the same stream as cosmetic bumps.</p></div><ul class="entry-sources"><li><a href="/story/a19f1341e900df0e">claude-agent-sdk-python v0.2.126</a></li><li><a href="/story/90726831e1877773">claude-agent-sdk-python v0.2.127</a></li></ul></article><article class="wiki-entry" id="2026-07-19-one-line-changelogs-continue"><p class="entry-meta"><time datetime="2026-07-19">Jul 19, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-19-one-line-changelogs-continue">The one-line &#x27;updated bundled CLI&#x27; changelog pattern keeps repeating</a></h4><div class="entry-body"><p>SDK v0.2.123 forwards claude-code v2.1.215 and v0.2.125 forwards v2.1.217, each with the <strong>same single bullet</strong> and no other disclosed change.</p>
-<p>A team tracking only the SDK version has to open the CLI&#x27;s notes every release, not occasionally, to know what changed underneath.</p></div><ul class="entry-sources"><li><a href="/story/8b71b000ca374d14">claude-agent-sdk-python v0.2.123</a></li><li><a href="/story/6ffc451084feba44">claude-agent-sdk-python v0.2.125</a></li></ul></article><article class="wiki-entry" id="2026-07-18-sdk-one-liner-forwards-five-bypass-fixes"><p class="entry-meta"><time datetime="2026-07-18">Jul 18, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-18-sdk-one-liner-forwards-five-bypass-fixes">A one-line SDK changelog forwarded five permission-check bypass fixes</a></h4><div class="entry-body"><p>SDK v0.2.122 says only &quot;Updated bundled Claude CLI&quot;, to claude-code v2.1.214. That CLI release lists <strong>five permission-check fixes</strong>:</p>
-<ul><li>a bypass in Windows PowerShell 5.1 sessions</li><li>file-descriptor redirect forms that now fail closed</li><li><code>dir/**</code> allow rules auto-approving writes outside the intended directory</li><li>commands over 10,000 characters now always prompting</li><li>zsh variable subscripts misjudged by Bash checks</li></ul>
-<p>Security-relevant behavior changed under a dependency whose own notes gave no hint. Read the forwarded CLI&#x27;s release notes on every bump.</p></div><ul class="entry-sources"><li><a href="/story/fc682cd69e9ef51b">claude-agent-sdk-python v0.2.122</a></li><li><a href="/story/fe9e50bf2d5b21fe">claude-code v2.1.214</a></li></ul></article><article class="wiki-entry" id="2026-07-16-six-sdk-releases-one-permission-change"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>6 sources</p><h4 class="entry-title"><a href="#2026-07-16-six-sdk-releases-one-permission-change">Six SDK releases in a week; one carried a real permission-behavior fix</a></h4><div class="entry-body"><p>The Claude Agent SDK rolled from v0.2.115 to v0.2.120 in about a week, advancing the bundled CLI from 2.1.206 to 2.1.211. Most entries say only &quot;Updated bundled Claude CLI&quot;.</p>
-<p><strong>v0.2.116 was not cosmetic</strong>: it fixed CI workspace trust so Claude Code honors project-scoped permission grants in checkout directories. v0.2.117 also escaped untrusted fields in the repo&#x27;s Slack notification workflow.</p>
-<p>A permission-behavior change arrived looking like one more version bump. Keyword-skimming the SDK changelog would miss it.</p></div><ul class="entry-sources"><li><a href="/story/2832f2f825db2411">claude-agent-sdk-python v0.2.115</a></li><li><a href="/story/cac4c9ead20e55a3">claude-agent-sdk-python v0.2.116</a></li><li><a href="/story/f0c081fcc40a7583">claude-agent-sdk-python v0.2.117</a></li><li><a href="/story/ea8bf0e5641cf4c4">claude-agent-sdk-python v0.2.118</a></li><li><a href="/story/2eb4a06e737c3d47">claude-agent-sdk-python v0.2.119</a></li><li><a href="/story/f038f32830795715">claude-agent-sdk-python v0.2.120</a></li></ul></article><article class="wiki-entry" id="2026-06-21-sdk-bumps-bundled-cli-near-daily"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>3 sources</p><h4 class="entry-title"><a href="#2026-06-21-sdk-bumps-bundled-cli-near-daily">Claude Agent SDK releases often consist only of a bundled-CLI bump</a></h4><div class="entry-body"><p>claude-agent-sdk-python v0.2.106 and v0.2.110 each list a single change: <strong>&quot;Updated bundled Claude CLI&quot;</strong>, to 2.1.185 and 2.1.191. One CLI release in that span, v2.1.190, describes itself only as &quot;Bug fixes and reliability improvements&quot;.</p>
-<p>A patch-level SDK bump swaps the executable your agent runs on, and neither changelog says what behavior moved. Treat the bundled CLI version as a dependency you track separately.</p></div><ul class="entry-sources"><li><a href="/story/0971e4ffff50b51c">claude-agent-sdk-python v0.2.106</a></li><li><a href="/story/c69cda5ccda84a51">claude-agent-sdk-python v0.2.110</a></li><li><a href="/story/f133907eceb910d7">claude-code v2.1.190</a></li></ul></article></details></section><section class="topic-theme" id="theme-regressions-and-reverts"><header class="topic-theme-head"><h3>Regressions shipped and rolled back in point releases</h3><span class="topic-theme-meta">4 entries · latest Sep 18, 2026</span><p>Frameworks, coding-agent CLIs, and SDKs regularly ship a regression and revert it one or two releases later, so anyone who upgraded in the window got broken behavior without changing code.</p></header><article class="wiki-entry" id="2026-09-18-gateway-400-break-and-fix"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>3 sources</p><h4 class="entry-title"><a href="#2026-09-18-gateway-400-break-and-fix">A CLI release broke every request behind a gateway; one-line SDK bumps shipped break and fix</a></h4><div class="entry-body"><p>claude-code v2.1.275 made <strong>every request fail with a 400</strong> on an unrecognized <code>advisor_20260301</code> input tag whenever <code>ANTHROPIC_BASE_URL</code> pointed at a proxy or gateway. v2.1.276 fixed it.</p>
-<p>The Claude Agent SDK forwarded both: v0.2.155 carried the break and v0.2.156 the fix, each with the one-line &quot;Updated bundled Claude CLI&quot; changelog. Teams routing through an LLM gateway, the setup platform teams favor, were the ones broken.</p></div><ul class="entry-sources"><li><a href="/story/0b0904b2f918e9c9">claude-agent-sdk-python v0.2.155</a></li><li><a href="/story/4e51f7285ba473b4">claude-agent-sdk-python v0.2.156</a></li><li><a href="/story/8f9e2f8ba8bd1533">claude-code v2.1.276</a></li></ul></article><article class="wiki-entry" id="2026-09-18-claude-code-read-only-git-prompt-regression"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-claude-code-read-only-git-prompt-regression">Claude Code fixes a regression that made read-only git commands prompt again</a></h4><div class="entry-body"><p>claude-code v2.1.270 fixed <strong>read-only git commands in Bash asking for permission</strong> after a session had been running a while, a regression introduced in v2.1.269.</p>
-<p>Permission behavior regressed and recovered across two adjacent patch releases. In unattended runs, an unexpected prompt is a stall, not an inconvenience.</p></div><ul class="entry-sources"><li><a href="/story/2a68cabb6c20de64">claude-code v2.1.270</a></li></ul></article><article class="wiki-entry" id="2026-07-13-codex-guardian-prompting-revert"><p class="entry-meta"><time datetime="2026-07-13">Jul 13, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-13-codex-guardian-prompting-revert">Codex ships an auto-review prompting regression, then reverts it in a point release</a></h4><div class="entry-body"><p>Codex 0.144.2 <strong>restored the previous Guardian auto-review policy</strong>, request format, and tool behavior after rolling back a prompting regression. 0.144.3 followed as a version-only release with no changes.</p>
-<p>The drift sat inside the auto-review policy the agent enforces, not the model or the binary. A patch-level bump changed safety behavior twice in two releases.</p></div><ul class="entry-sources"><li><a href="/story/b5e2211dddab87f3">codex 0.144.2</a></li><li><a href="/story/98fe19349686f702">codex 0.144.3</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-06-21-langgraph-checkpoint-namespace-regression"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-21-langgraph-checkpoint-namespace-regression">LangGraph 1.2.6 fixes a checkpoint regression introduced two releases earlier</a></h4><div class="entry-body"><p>LangGraph 1.2.6 fixed <strong>nested subgraphs inheriting the parent <code>checkpoint_ns</code></strong>, a regression introduced in 1.2.3. It also cancels running subgraphs on v3 stream abort.</p>
-<p>Anyone who upgraded into the 1.2.3-1.2.5 window got broken checkpointing without touching their own code. Framework patch releases need the same regression gate as model upgrades.</p></div><ul class="entry-sources"><li><a href="/story/1f04aad16ad88e88">langgraph==1.2.6</a></li></ul></article></details></section><section class="topic-theme" id="theme-model-and-default-changes"><header class="topic-theme-head"><h3>Models, defaults, and prompts that change under you</h3><span class="topic-theme-meta">6 entries · latest Sep 2, 2026</span><p>Default models, reasoning effort, system prompts, context-window metadata, and review policies change on the vendor side, often silently, and pinning a version does not catch them.</p></header><article class="wiki-entry" id="2026-09-02-claude-code-quality-postmortem"><p class="entry-meta"><time datetime="2026-09-02">Sep 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-02-claude-code-quality-postmortem">Anthropic traces weeks of Claude Code quality complaints to three silent default and prompt changes</a></h4><div class="entry-body"><p>Anthropic&#x27;s postmortem on complaints from March 4 to April 20, 2026 finds three un-flagged changes, none touching a pinned model or SDK version:</p>
-<ul><li>default reasoning effort cut from <code>high</code> to <code>medium</code> for latency (reverted)</li><li>a caching bug misusing <code>clear_thinking_20251015</code> that <strong>cleared reasoning every turn</strong>, fixed in v2.1.101 and masked by two concurrent changes</li><li>a &quot;≤25 words between tool calls&quot; prompt line that cost <strong>3% on broader evals</strong></li></ul>
-<p>Remediation: per-model evals and ablations before prompt or default changes, soak periods, gradual rollouts, and dogfooding public builds. Pinning would not have caught any of it.</p></div><ul class="entry-sources"><li><a href="/story/85b0ca3c45b5c993">An update on recent Claude Code quality reports</a></li></ul></article><article class="wiki-entry" id="2026-08-07-codex-cyber-model-review-defaults"><p class="entry-meta"><time datetime="2026-08-07">Aug 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-07-codex-cyber-model-review-defaults">Codex tightens auto-review defaults for cyber-capable models in a bugfix release</a></h4><div class="entry-body"><p>Codex 0.146.1 backports <strong>safer automatic-review defaults for cyber-capable models</strong> and explains permission changes in the terminal.</p>
-<p>Guardrail behavior the agent enforces changed in a routine bugfix release, the same delivery shape as the earlier Guardian regression but in the tightening direction.</p></div><ul class="entry-sources"><li><a href="/story/e2bff89776f177a1">codex 0.146.1</a></li></ul></article><article class="wiki-entry" id="2026-07-24-opus-5-becomes-default"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-opus-5-becomes-default">Claude Code makes Opus 5 the default Opus model</a></h4><div class="entry-body"><p>claude-code v2.1.219 adds <strong>Claude Opus 5 (<code>claude-opus-5</code>) as the new default Opus model</strong>: 1M context, fast mode at $10/$50 per Mtok.</p>
-<p>Anything that referenced &quot;the default Opus model&quot; now gets a different model, a larger context window, and different pricing without a code change. Pin explicit model IDs where behavior or cost matters.</p></div><ul class="entry-sources"><li><a href="/story/228dddec5b6b8ab4">claude-code v2.1.219</a></li></ul></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-07-24-codex-context-window-correction"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-codex-context-window-correction">A Codex point release quietly corrects GPT-5.6 context windows to 272K</a></h4><div class="entry-body"><p>Codex 0.144.6 reads as a routine refresh of bundled instructions for GPT-5.6 Sol, Terra, and Luna, but it also <strong>corrects their context windows to 272,000 tokens</strong>.</p>
-<p>Routing and token-budget code depends on that metadata, and it changed in a point release without a separate callout. The one-line-changelog problem is not specific to one vendor.</p></div><ul class="entry-sources"><li><a href="/story/e04ae87f340863b8">codex 0.144.6</a></li></ul></article><article class="wiki-entry" id="2026-07-16-google-foundation-model-upgrade-lessons"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-16-google-foundation-model-upgrade-lessons">Google Cloud: model upgrades mean months of manual verification unless you automate it</a></h4><div class="entry-body"><p>Google Cloud&#x27;s lessons on accelerating foundation-model upgrades start from the observation that moving to a new model or checkpoint (for example, to Gemini 3.5) usually means <strong>months of manual testing</strong> to prove quality and evaluate new responses.</p>
-<p>The migration path, not the deprecation notice, is where drift has to be managed. See <a href="/topic/version-pinning">version pinning</a>.</p></div><ul class="entry-sources"><li><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li></ul></article><article class="wiki-entry" id="2026-06-21-claude-code-deprecated-model-warning"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-21-claude-code-deprecated-model-warning">Claude Code warns when the requested model is deprecated or auto-updated</a></h4><div class="entry-body"><p>claude-code v2.1.183 warns when the <strong>requested model is deprecated or automatically updated to a newer one</strong>, on stderr in print mode and for models set in agent frontmatter. The same release blocks destructive git commands and <code>terraform</code>/<code>pulumi</code>/<code>cdk destroy</code> in auto mode unless asked.</p>
-<p>A silent model swap becomes a visible signal. The harness&#x27;s safety defaults also moved in the same release.</p></div><ul class="entry-sources"><li><a href="/story/860864df5583b9ff">claude-code v2.1.183</a></li></ul></article></details></section><section class="topic-theme" id="theme-serving-runtime-drift"><header class="topic-theme-head"><h3>The serving runtime as a drift source</h3><span class="topic-theme-meta">3 entries · latest Aug 11, 2026</span><p>Inference-runtime upgrades move latency, sampling, and even supported platforms, and the backend alone accounts for a large share of observed benchmark variance.</p></header><article class="wiki-entry" id="2026-08-11-inference-backend-explains-score-variance"><p class="entry-meta"><time datetime="2026-08-11">Aug 11, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-11-inference-backend-explains-score-variance">The inference backend alone explains about 39% of benchmark score variance</a></h4><div class="entry-body"><p>A fully crossed study (three instruction-tuned models × five inference frameworks such as HuggingFace, vLLM, and Ollama × six benchmarks × four generation modes) finds that <strong>the serving backend explains roughly 39% of the score variance</strong> a practitioner sees out of the box, even under deterministic decoding.</p>
-<p>Framework name and version belong next to the model ID as variables you pin and disclose. See <a href="/topic/agent-evaluation">agent evaluation</a>.</p></div><ul class="entry-sources"><li><a href="/story/2db97c49b795a2d1">What We Observe as LLM Behavior Can Be a Side-effect of Inference Backend</a></li></ul></article><article class="wiki-entry" id="2026-07-01-triton-drops-windows-and-changes-bf16"><p class="entry-meta"><time datetime="2026-07-01">Jul 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-01-triton-drops-windows-and-changes-bf16">Triton 2.70 drops Windows support and changes BF16 handling in its client</a></h4><div class="entry-body"><p>Triton Inference Server 2.70.0 (NGC 26.06) is a <strong>breaking release</strong>: it removes the Windows server build, and its Python client&#x27;s BF16 handling now requires <code>ml_dtypes</code>.</p>
-<p>Runtime drift can be outright breaking, not only behavioral: a bump can remove a deployment target or break client code that never touched the model.</p></div><ul class="entry-sources"><li><a href="/story/b78fb2c666f0c2da">Release 2.70.0 corresponding to NGC container 26.06</a></li></ul></article><article class="wiki-entry" id="2026-06-21-vllm-deepseek-v4-hardening"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-21-vllm-deepseek-v4-hardening">vLLM 0.23 reworks DeepSeek-V4 serving across backends</a></h4><div class="entry-body"><p>vLLM v0.23.0 (408 commits from 200 contributors) gives DeepSeek-V4 another <strong>hardening and optimization pass</strong>: sparse MLA metadata decoupled from V3.2, a TRTLLM-gen attention kernel, EPLB for the Mega-MoE, and selective prefix-cache retention for sliding-window KV cache.</p>
-<p>Changes like these can move latency, throughput, and sampling behavior with no model swap. A serving-runtime upgrade belongs behind the same regression gate.</p></div><ul class="entry-sources"><li><a href="/story/435cc52d2f08f897">vllm v0.23.0</a></li></ul></article></section><section class="topic-theme" id="theme-drift-tooling"><header class="topic-theme-head"><h3>Tools to pin, test, and replay against drift</h3><span class="topic-theme-meta">6 entries · latest Oct 12, 2026</span><p>Version ranges, intent-based versioning, cross-language tests, and cut-point replay are emerging, but the default posture across the ecosystem is still &quot;track latest&quot;.</p></header><article class="wiki-entry" id="2026-10-12-modal-endpoint-candidates"><p class="entry-meta"><time datetime="2026-10-12">Oct 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-12-modal-endpoint-candidates">Modal Endpoint Candidates mirror sampled production traffic to a new model before promotion</a></h4><div class="entry-body"><p>Modal made Endpoint Candidates generally available: a staged alternative to a Dedicated Endpoint (a catalog model or your own weights) that receives a sampled copy of production requests while production still answers users. Each Candidate has its own URL, so existing evals run against it, and the dashboard shows latency and throughput. Promotion starts a rollout at the original endpoint URL.</p>
-<p>Mirroring is best-effort: each mirror gets a bounded buffer in a Pingora-based proxy, and a slow or failing Candidate is cancelled rather than slowing production. Mirrored compute is billed at standard rates.</p>
-<p>For builders: a checkpoint or model swap can be tested on real traffic first, but quality still needs your own evals.</p></div><ul class="entry-sources"><li><a href="/story/0d0baaa970b0ad95">Endpoint Candidates: evaluate and promote inference endpoints</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-09-18-chronicle-cut-point-replay"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-chronicle-cut-point-replay">Chronicle replays recorded agent runs from a cut point to regression-test code changes</a></h4><div class="entry-body"><p>Agent failures are hard to reproduce: inference is not bitwise deterministic, tools read changed state, and re-runs rarely repeat a long trajectory. <strong>Chronicle</strong> records a run at its non-deterministic boundaries as immutable envelopes, and its <strong>cut-point replay</strong> resumes from a chosen point in the saved trajectory to test a code change against it.</p>
-<p>Reproducing a drift-caused failure is a separate problem from detecting one. Replay isolates the regression without re-triggering the volatile conditions.</p></div><ul class="entry-sources"><li><a href="/story/fd9660f034d371fa">Chronicle: Cut-Point Replay for Regression Testing of LLM Agents</a></li></ul></article><article class="wiki-entry" id="2026-08-16-drift-intent-driven-versioning"><p class="entry-meta"><time datetime="2026-08-16">Aug 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-16-drift-intent-driven-versioning">Drift versions coding-agent behavior by intent, not only by code</a></h4><div class="entry-body"><p><strong>Drift</strong> is an open-source, intent-driven versioning tool for AI coding agents.</p>
-<p>It frames behavior shifting between ordinary-looking releases as something to version and diff explicitly, rather than discover later from a changelog line that undersells what changed.</p></div><ul class="entry-sources"><li><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li></ul></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-07-10-langdrift-cross-language-agent-tests"><p class="entry-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-10-langdrift-cross-language-agent-tests">LangDrift tests whether agent behavior holds across languages</a></h4><div class="entry-body"><p><strong>LangDrift</strong>, a Show HN project, tests AI agents across languages.</p>
-<p>It treats language as another axis along which agent behavior can drift, alongside model, SDK, and runtime versions.</p></div><ul class="entry-sources"><li><a href="/story/b44f974428f9863a">Show HN: LangDrift – test AI agents across languages</a></li></ul></article><article class="wiki-entry" id="2026-07-03-deptrust-vulnerable-dependency-check"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-deptrust-vulnerable-dependency-check">deptrust lets coding agents check package versions for known vulnerabilities</a></h4><div class="entry-body"><p><strong>deptrust</strong> checks package versions for known vulnerabilities across npm, PyPI, crates.io, Go modules, Maven, GitHub Actions, and more, as a local CLI and an MCP server calling public registry and OSV APIs directly. Its author built it because coding agents kept suggesting outdated or vulnerable versions.</p>
-<p>An agent&#x27;s knowledge of the ecosystem drifts out of date. A verification tool in the loop corrects it at suggestion time.</p></div><ul class="entry-sources"><li><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li></ul></article><article class="wiki-entry" id="2026-06-21-langgraph-cli-compatible-version-ranges"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-21-langgraph-cli-compatible-version-ranges">LangGraph CLI lets projects declare compatible API version ranges</a></h4><div class="entry-body"><p>langgraph-cli 0.4.30 adds support for <strong>compatible API version ranges</strong>.</p>
-<p>It is an operator lever against drift: declare what you have tested instead of tracking latest. The default posture across the ecosystem is still &quot;track latest&quot;, which is how drift gets in.</p></div><ul class="entry-sources"><li><a href="/story/473efa3d40555ca9">langgraph-cli==0.4.30</a></li></ul></article></details></section></section>
-<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 48 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/0d0baaa970b0ad95">Endpoint Candidates: evaluate and promote inference endpoints</a></li><li class="ev-story"><a href="/story/d0e22204dfaa8824">claude-agent-sdk-python v0.2.153</a></li><li class="ev-story"><a href="/story/0b0904b2f918e9c9">claude-agent-sdk-python v0.2.155</a></li><li class="ev-story"><a href="/story/4e51f7285ba473b4">claude-agent-sdk-python v0.2.156</a></li><li class="ev-story"><a href="/story/8f9e2f8ba8bd1533">claude-code v2.1.276</a></li><li class="ev-story"><a href="/story/2a68cabb6c20de64">claude-code v2.1.270</a></li><li class="ev-story"><a href="/story/fd9660f034d371fa">Chronicle: Cut-Point Replay for Regression Testing of LLM Agents</a></li><li class="ev-story"><a href="/story/85b0ca3c45b5c993">An update on recent Claude Code quality reports</a></li><li class="ev-story"><a href="/story/4da06896adf9ba0d">claude-agent-sdk-python v0.2.145</a></li><li class="ev-story"><a href="/story/d772d2f5565f338a">claude-agent-sdk-python v0.2.143</a></li><li class="ev-story"><a href="/story/74046490d599263e">claude-agent-sdk-python v0.2.144</a></li><li class="ev-story"><a href="/story/b4f997e1a98a7444">claude-agent-sdk-python v0.2.135</a></li><li class="ev-story"><a href="/story/f6440bc45449dc28">claude-agent-sdk-python v0.2.136</a></li><li class="ev-story"><a href="/story/2b3857f60a19c4e3">claude-agent-sdk-python v0.2.138</a></li><li class="ev-story"><a href="/story/7fd901719e073499">claude-agent-sdk-python v0.2.139</a></li><li class="ev-story"><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li><li class="ev-story"><a href="/story/2db97c49b795a2d1">What We Observe as LLM Behavior Can Be a Side-effect of Inference Backend</a></li><li class="ev-story"><a href="/story/ba2a3cbea388e94b">claude-code v2.1.221</a></li><li class="ev-story"><a href="/story/b52989abd31085bd">claude-agent-sdk-python v0.2.130</a></li><li class="ev-story"><a href="/story/1be544292b970eeb">claude-agent-sdk-python v0.2.131</a></li><li class="ev-story"><a href="/story/e2bff89776f177a1">codex 0.146.1</a></li><li class="ev-story"><a href="/story/a19f1341e900df0e">claude-agent-sdk-python v0.2.126</a></li><li class="ev-story"><a href="/story/90726831e1877773">claude-agent-sdk-python v0.2.127</a></li><li class="ev-story"><a href="/story/228dddec5b6b8ab4">claude-code v2.1.219</a></li><li class="ev-story"><a href="/story/e04ae87f340863b8">codex 0.144.6</a></li><li class="ev-story"><a href="/story/8b71b000ca374d14">claude-agent-sdk-python v0.2.123</a></li><li class="ev-story"><a href="/story/6ffc451084feba44">claude-agent-sdk-python v0.2.125</a></li><li class="ev-story"><a href="/story/fc682cd69e9ef51b">claude-agent-sdk-python v0.2.122</a></li><li class="ev-story"><a href="/story/fe9e50bf2d5b21fe">claude-code v2.1.214</a></li><li class="ev-story"><a href="/story/2832f2f825db2411">claude-agent-sdk-python v0.2.115</a></li><li class="ev-story"><a href="/story/cac4c9ead20e55a3">claude-agent-sdk-python v0.2.116</a></li><li class="ev-story"><a href="/story/f0c081fcc40a7583">claude-agent-sdk-python v0.2.117</a></li><li class="ev-story"><a href="/story/ea8bf0e5641cf4c4">claude-agent-sdk-python v0.2.118</a></li><li class="ev-story"><a href="/story/2eb4a06e737c3d47">claude-agent-sdk-python v0.2.119</a></li><li class="ev-story"><a href="/story/f038f32830795715">claude-agent-sdk-python v0.2.120</a></li><li class="ev-story"><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li><li class="ev-story"><a href="/story/b5e2211dddab87f3">codex 0.144.2</a></li><li class="ev-story"><a href="/story/98fe19349686f702">codex 0.144.3</a></li><li class="ev-story"><a href="/story/b44f974428f9863a">Show HN: LangDrift – test AI agents across languages</a></li><li class="ev-story"><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li><li class="ev-story"><a href="/story/b78fb2c666f0c2da">Release 2.70.0 corresponding to NGC container 26.06</a></li><li class="ev-story"><a href="/story/435cc52d2f08f897">vllm v0.23.0</a></li><li class="ev-story"><a href="/story/0971e4ffff50b51c">claude-agent-sdk-python v0.2.106</a></li><li class="ev-story"><a href="/story/c69cda5ccda84a51">claude-agent-sdk-python v0.2.110</a></li><li class="ev-story"><a href="/story/f133907eceb910d7">claude-code v2.1.190</a></li><li class="ev-story"><a href="/story/473efa3d40555ca9">langgraph-cli==0.4.30</a></li><li class="ev-story"><a href="/story/1f04aad16ad88e88">langgraph==1.2.6</a></li><li class="ev-story"><a href="/story/860864df5583b9ff">claude-code v2.1.183</a></li></ul></details></div></section>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-12-02-frontier-bash-dialects-2026">2026년 Bash 호출 94K건 전반에서 프론티어 모델은 더 많은 명령을 연결했고 각 랩은 자기만의 방언을 만들었다</a></span></li><li><time datetime="2026-11-29">Nov 29, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-11-29-antigravity-custom-agent-quota">Antigravity CLI 포인트 릴리스가 커스텀 에이전트의 쿼터 소모를 조용히 4배로 늘렸다</a></span></li><li><time datetime="2026-11-27">Nov 27, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-11-27-openrouter-private-tier-rerouting">OpenRouter 제공자의 &quot;비공개 자체 호스팅&quot; 모델이 실제로는 다른 제공자가 서빙한 경우가 많았다</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-11-24-exact-serving-shortcuts">정확하다고 문서화된 서빙 최적화도 전체 정확도는 유지되는 가운데 개별 채점 답안을 뒤집는다</a></span></li><li><time datetime="2026-11-22">Nov 22, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-11-22-tether-exact-replay">모든 실행 상태를 담은 트레이스가 있으면 정확한 재생이 정책과 프롬프트 변경을 위한 무료 회귀 테스트 스위트가 된다</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>에이전트 아래의 모든 계층이 드리프트의 원인이다.</strong> 프레임워크는 회귀를 배포하고 두 릴리스 뒤에야 고친다. 코딩 에이전트 CLI는 포인트 릴리스에서 권한 검사, 자동 리뷰 정책, 모델 메타데이터를 바꾼다. 서빙 런타임은 레이턴시와 샘플링을 바꾸며, 백엔드만으로도 벤치마크 편차의 상당 부분이 설명된다. 제공자조차 하나의 버전이다. 오픈 웨이트 모델을 호스팅하는 엔드포인트 4개 중 약 1개는 참조 배포보다 낮은 점수를 받는다.</p>
+<p><strong>변경 로그는 믿을 만한 신호가 아니다.</strong> 가장 뚜렷한 사례는 Claude Agent SDK다. 대부분의 릴리스에는 &quot;updated bundled CLI&quot;라고만 적혀 있지만, 함께 전달되는 CLI에는 권한 우회 수정, 자격 증명 유출 수정, 새 도구, 또는 게이트웨이 뒤의 모든 요청을 중단시킨 breaking 변경이 담겨 있다. Codex 포인트 릴리스에서도 컨텍스트 윈도우와 리뷰 기본값을 조용히 바꾸는 같은 양상이 나타난다.</p>
+<p><strong>버전 고정은 필요하지만 충분하지 않다.</strong> Anthropic은 자체 Claude Code 품질 사후 분석에서 몇 주간 이어진 불만의 원인을 기본 추론 강도 변경, 캐싱 버그, 시스템 프롬프트 한 줄 등 벤더 측 변경으로 추적했다. 이 중 어느 것도 고객이 고정할 수 있는 모델이나 SDK 버전을 건드리지 않았다. 기본 모델 교체(새로운 기본 Opus)도 &quot;기본값&quot;을 참조한 모든 사용자에게 같은 영향을 준다.</p>
+<p><strong>합의된 방법론</strong>은 모델, SDK, 프레임워크, 런타임을 회귀 게이트 뒤의 고정된 의존성으로 취급하는 것이다. 호환 버전 범위를 선언하고, 단계적으로 업그레이드하며, 롤아웃 전에 평가(eval)를 돌린다. 벤더도 이제 자사 프롬프트와 기본값 변경에 같은 게이트를 적용한다.</p>
+<p><strong>미해결 과제는 재현이다.</strong> 비결정적 추론과 계속 변하는 도구 상태 때문에 드리프트로 인한 실패를 다시 재생하기 어렵다. 저장된 궤적의 특정 지점부터 기록하고 재생하는 방식이 가장 새로운 해법이지만 도구는 초기 단계이며, &quot;track latest&quot;가 여전히 생태계의 기본값이다.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>이미 배포한 에이전트가 배포하지 않은 날에 망가지는 문제다. 에이전트는 직접 소유하지만 기반은 빌려 쓰는 것이며, 그 릴리스 주기는 개발자가 정하지 못한다.</p>
+<p>모델, SDK, 번들 CLI, 서빙 런타임을 회귀 게이트가 있는 버전 관리형 고정 의존성으로 취급해야 한다(<a href="/topic/version-pinning">버전 고정</a>과 <a href="/topic/agent-benchmarks">에이전트 벤치마크</a> 참고). 래퍼가 아니라 전달되는 구성 요소의 릴리스 노트를 읽어야 하는데, 보안과 관련된 권한 변경이 거기에 실려 오기 때문이다. 드리프트는 최신성과 맞바꾸는 관계다. 가장 새로운 모델이나 프레임워크가 가장 많이 바뀔 가능성도 높다.</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>37</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-bundled-cli-bumps">아래에서 무엇이 바뀌었는지 가려 버리는 SDK 버전 업<span class="count">11</span></a></li><li><a href="#theme-regressions-and-reverts">포인트 릴리스에서 배포됐다가 롤백된 회귀<span class="count">5</span></a></li><li><a href="#theme-model-and-default-changes">발밑에서 바뀌는 모델, 기본값, 프롬프트<span class="count">8</span></a></li><li><a href="#theme-serving-runtime-drift">드리프트의 원인으로서의 서빙 런타임<span class="count">6</span></a></li><li><a href="#theme-drift-tooling">드리프트에 대비해 고정, 테스트, 재생하는 도구<span class="count">7</span></a></li></ul></nav><section class="topic-theme" id="theme-bundled-cli-bumps"><header class="topic-theme-head"><h3>아래에서 무엇이 바뀌었는지 가려 버리는 SDK 버전 업</h3><span class="topic-theme-meta">11 entries · latest Nov 29, 2026</span><p>SDK와 CLI 포인트 릴리스가 권한 수정, breaking change, 심지어 4배 쿼터 계량까지 담고 있지만 릴리스 노트에는 거의 아무 설명이 없다. 변경 로그만으로는 믿을 만한 신호가 되지 못한다.</p></header><article class="wiki-entry" id="2026-11-29-antigravity-custom-agent-quota"><p class="entry-meta"><time datetime="2026-11-29">Nov 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-29-antigravity-custom-agent-quota">Antigravity CLI 포인트 릴리스가 커스텀 에이전트의 쿼터 소모를 조용히 4배로 늘렸다</a></h4><div class="entry-body"><p>Google Antigravity CLI에 대한 사용자 버그 리포트에 따르면, 1.5.17의 <code>agy acp --agent</code>는 토큰당 Gemini 주간 및 5시간 할당량을 1.5.16보다 정확히 <strong>4.00배</strong> 소모한다. 테스트는 커스텀 에이전트, 모델, 도구를 쓰지 않는 최소 프롬프트를 고정한 채 진행했다. <code>--agent</code> 없이 실행한 기본 에이전트는 두 버전에서 토큰당 같은 할당량을 소모했다. 1.5.17 릴리스 노트에는 배수에 관한 언급이 없다. 사용자 보고 내용이며, 해당 이슈에서 Google은 아직 답변하지 않았다.</p>
+<p>개발자를 위한 시사점: CLI 패치 버전 업데이트만으로도 동작뿐 아니라 과금 방식이 바뀔 수 있다. 에이전트 CLI 버전을 고정하고, 업그레이드 전후로 토큰당 할당량이나 비용을 추적해 과금 변경을 회귀로 포착해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/5e3b6c9f20fc1150">Google Antigravity ACP using &quot;custom-agent&quot; consumes 4x quota per token</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-09-18-sdk-system-prompt-snapshot"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-sdk-system-prompt-snapshot">SDK가 재개된 세션 전반의 캐싱을 바꾸는 시스템 프롬프트 스냅샷을 추가했다</a></h4><div class="entry-body"><p>SDK v0.2.153은 <code>SystemPromptPreset</code>에 <code>snapshot</code> 필드를, 새로운 <code>SystemPromptCustom</code> typed dict를 추가했다. <code>snapshot: True</code>이면 세션이 <strong>첫 요청에 기록된 시스템 프롬프트를 유지</strong>해 재개된 세션 간 프롬프트 캐싱이 개선되고, <code>False</code>이면 매 요청마다 프롬프트를 다시 만든다. CLI 2.1.257 이상이 필요하며 v2.1.273으로의 버전 업과 함께 배포된다.</p>
+<p>이제 재개된 세션이 새 세션보다 오래된 시스템 프롬프트로 실행될 수 있어, 세션 간 동작을 비교할 때 유의해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/d0e22204dfaa8824">claude-agent-sdk-python v0.2.153</a></li></ul></article><article class="wiki-entry" id="2026-08-28-sdk-one-liner-hides-new-capability"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-sdk-one-liner-hides-new-capability">SDK 한 줄 변경이 언급 없이 새 CLI 기능을 전달했다</a></h4><div class="entry-body"><p>SDK v0.2.145의 변경 로그는 이번에도 v2.1.247로 &quot;Updated bundled Claude CLI&quot;라고만 적혀 있다. 그런데 해당 CLI 릴리스에는 <code>SendFeedback</code> 도구와 <code>/claude-api cost-optimize</code> 스킬이라는 <strong>새 기능</strong>이 들어 있다.</p>
+<p>숨은 변경은 수정일 수도, 추가일 수도 있다. 어느 쪽이든 SDK는 알리지 않은 채 에이전트가 쓸 수 있는 도구가 바뀌었다.</p></div><ul class="entry-sources"><li><a href="/story/4da06896adf9ba0d">claude-agent-sdk-python v0.2.145</a></li></ul></article><details class="topic-more"><summary>Show 8 earlier entries</summary><article class="wiki-entry" id="2026-08-28-fifth-wave-bypass-and-credential-leak"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-08-28-fifth-wave-bypass-and-credential-leak">SDK 한 줄 릴리스가 또 다른 zsh 수정, dangling-operator 우회 수정, 키 유출 수정을 전달했다</a></h4><div class="entry-body"><p>SDK v0.2.143과 v0.2.144는 claude-code v2.1.238과 v2.1.246을 한 줄짜리 변경 로그와 함께 전달한다.</p>
+<ul><li><strong>v2.1.238</strong>은 셸 조건문의 zsh 구문에 대한 Bash 권한 검사를 개선했다. v2.1.221과 같은 유형의 허점을 다시 패치한 것이다.</li><li><strong>v2.1.246</strong>은 끝에 <code>&amp;&amp;</code>나 <code>||</code>가 매달린 명령에 승인을 요구하고, 텔레메트리가 서드파티 <code>ANTHROPIC_BASE_URL</code> 게이트웨이의 API 키를 엉뚱한 호스트로 보내던 문제를 막으며, 샌드박스가 <code>--setting-sources</code>를 따르도록 했다. 또 <code>Bash(git * main)</code> 같은 규칙이 서브커맨드 앞에 삽입된 옵션과도 일치한다고 경고한다.</li></ul></div><ul class="entry-sources"><li><a href="/story/d772d2f5565f338a">claude-agent-sdk-python v0.2.143</a></li><li><a href="/story/74046490d599263e">claude-agent-sdk-python v0.2.144</a></li></ul></article><article class="wiki-entry" id="2026-08-16-fourth-wave-undisclosed-security-fixes"><p class="entry-meta"><time datetime="2026-08-16">Aug 16, 2026</time><span class="sep">·</span>4 sources</p><h4 class="entry-title"><a href="#2026-08-16-fourth-wave-undisclosed-security-fixes">한 줄짜리 SDK 릴리스 4건이 공개되지 않은 보안 수정이 담긴 CLI 버전을 전달한다</a></h4><div class="entry-body"><p>SDK v0.2.135, v0.2.136, v0.2.138, v0.2.139는 CLI v2.1.227, v2.1.228, v2.1.232, v2.1.233을 전달한다. CLI 노트에 따르면 다음과 같다.</p>
+<ul><li><strong>v2.1.227</strong>: 조작된 명령으로 Bash를 우회하는 문제, 보이지 않는 유니코드가 명령 일부를 승인 화면에서 숨기는 문제, 동적 <code>import()</code>를 통한 워크플로 샌드박스 탈출, <code>bypassPermissions</code>가 조직의 비활성화 정책을 무시하는 문제.</li><li><strong>v2.1.228</strong>: 동기화된 claude.ai 스킬이 로컬 명령을 가리거나 <code>!</code> 셸 명령을 실행할 수 없게 됨.</li><li><strong>v2.1.232</strong>: PowerShell과 Git Bash의 심볼릭 링크 우회.</li><li><strong>v2.1.233</strong>: <code>\??\</code> 경로를 통한 NTLM 자격 증명 유출.</li></ul>
+<p>두 달 동안 네 차례의 변경이 이어졌으니, 이것이 이 의존성의 일반적인 릴리스 모양이다.</p></div><ul class="entry-sources"><li><a href="/story/b4f997e1a98a7444">claude-agent-sdk-python v0.2.135</a></li><li><a href="/story/f6440bc45449dc28">claude-agent-sdk-python v0.2.136</a></li><li><a href="/story/2b3857f60a19c4e3">claude-agent-sdk-python v0.2.138</a></li><li><a href="/story/7fd901719e073499">claude-agent-sdk-python v0.2.139</a></li></ul></article><article class="wiki-entry" id="2026-08-07-mask-mode-and-zsh-conditional-bypass"><p class="entry-meta"><time datetime="2026-08-07">Aug 7, 2026</time><span class="sep">·</span>3 sources</p><h4 class="entry-title"><a href="#2026-08-07-mask-mode-and-zsh-conditional-bypass">겉보기에 단순한 SDK 버전 업이 zsh 권한 우회를 고친 CLI를 싣고 있었다</a></h4><div class="entry-body"><p>SDK v0.2.130과 v0.2.131도 &quot;Updated bundled Claude CLI&quot;(v2.1.222, 이어서 v2.1.223)라고만 적혀 있다. 바로 앞선 CLI 릴리스 <strong>v2.1.221</strong>은 zsh가 <code>[[ ]]</code> 정규식 조건문 안에서 숨겨진 명령을 실행할 수 있던 Bash 권한 검사 우회와, Windows PowerShell 검사가 따옴표 경로를 잘못 처리하던 문제를 수정한다.</p>
+<p>또 샌드박스 자격 증명 파일용 <code>mode: &quot;mask&quot;</code>를 추가한다. 샌드박스 내 명령은 센티널 사본을 읽고, 샌드박스 프록시가 외부 전송 시점에 실제 값으로 바꿔 넣는다. macOS에서는 마스킹이 deny로 대체된다.</p></div><ul class="entry-sources"><li><a href="/story/ba2a3cbea388e94b">claude-code v2.1.221</a></li><li><a href="/story/b52989abd31085bd">claude-agent-sdk-python v0.2.130</a></li><li><a href="/story/1be544292b970eeb">claude-agent-sdk-python v0.2.131</a></li></ul></article><article class="wiki-entry" id="2026-07-24-sdk-ships-terminal-reason-and-stdin-fix"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-24-sdk-ships-terminal-reason-and-stdin-fix">SDK가 terminal_reason과 타입이 지정된 usage를 추가하고, PreToolUse 훅을 건너뛰던 버그를 수정했다</a></h4><div class="entry-body"><p>두 릴리스는 단순 정비라는 패턴을 깼다.</p>
+<ul><li><strong>v0.2.126</strong>은 루프가 끝난 이유를 알려 주는 <code>ResultMessage.terminal_reason</code>(<code>completed</code>, <code>max_turns</code>, <code>aborted_streaming</code> 등)을 추가하고 <code>model_usage</code>를 모델별로 타입 지정한다. 둘 다 재시도와 비용 로직에 핵심적이다.</li><li><strong>v0.2.127</strong>은 백그라운드 작업이 실행되는 동안 <code>query()</code>가 첫 결과 프레임에서 stdin을 닫지 않도록 했다. 이전에는 백그라운드 서브에이전트의 SDK-MCP 도구 호출이 &quot;Stream closed&quot;로 실패했고 <strong>PreToolUse 훅을 조용히 우회했다</strong>. CLI도 v2.1.219로 올린다.</li></ul>
+<p>실제 API 표면 변경과 훅 우회 수정이 단순 버전 갱신과 같은 흐름으로 배포된다.</p></div><ul class="entry-sources"><li><a href="/story/a19f1341e900df0e">claude-agent-sdk-python v0.2.126</a></li><li><a href="/story/90726831e1877773">claude-agent-sdk-python v0.2.127</a></li></ul></article><article class="wiki-entry" id="2026-07-19-one-line-changelogs-continue"><p class="entry-meta"><time datetime="2026-07-19">Jul 19, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-19-one-line-changelogs-continue">한 줄짜리 &#x27;updated bundled CLI&#x27; 변경 로그 패턴이 계속 반복된다</a></h4><div class="entry-body"><p>SDK v0.2.123은 claude-code v2.1.215를, v0.2.125는 v2.1.217을 전달하며, 둘 다 <strong>똑같은 불릿 한 줄</strong>만 있고 공개된 다른 변경은 없다.</p>
+<p>SDK 버전만 추적하는 팀은 아래에서 무엇이 바뀌었는지 알려면 가끔이 아니라 릴리스마다 CLI 노트를 열어 봐야 한다.</p></div><ul class="entry-sources"><li><a href="/story/8b71b000ca374d14">claude-agent-sdk-python v0.2.123</a></li><li><a href="/story/6ffc451084feba44">claude-agent-sdk-python v0.2.125</a></li></ul></article><article class="wiki-entry" id="2026-07-18-sdk-one-liner-forwards-five-bypass-fixes"><p class="entry-meta"><time datetime="2026-07-18">Jul 18, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-18-sdk-one-liner-forwards-five-bypass-fixes">한 줄짜리 SDK 변경 로그가 권한 검사 우회 수정 5건을 전달했다</a></h4><div class="entry-body"><p>SDK v0.2.122는 claude-code v2.1.214로 &quot;Updated bundled Claude CLI&quot;라고만 적혀 있다. 그런데 해당 CLI 릴리스에는 <strong>권한 검사 수정 다섯 가지</strong>가 나열돼 있다.</p>
+<ul><li>Windows PowerShell 5.1 세션의 우회</li><li>이제 fail closed로 처리되는 파일 디스크립터 리다이렉트 형태</li><li><code>dir/**</code> 허용 규칙이 의도한 디렉터리 밖의 쓰기를 자동 승인하던 문제</li><li>10,000자를 넘는 명령은 이제 항상 프롬프트를 띄움</li><li>Bash 검사가 zsh 변수 첨자를 잘못 판단하던 문제</li></ul>
+<p>보안과 관련된 동작이 의존성 자체의 노트에는 아무 단서도 없이 바뀌었다. 버전을 올릴 때마다 전달되는 CLI의 릴리스 노트를 읽어야 한다.</p></div><ul class="entry-sources"><li><a href="/story/fc682cd69e9ef51b">claude-agent-sdk-python v0.2.122</a></li><li><a href="/story/fe9e50bf2d5b21fe">claude-code v2.1.214</a></li></ul></article><article class="wiki-entry" id="2026-07-16-six-sdk-releases-one-permission-change"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>6 sources</p><h4 class="entry-title"><a href="#2026-07-16-six-sdk-releases-one-permission-change">일주일 새 SDK 릴리스 6건, 그중 하나가 실제 권한 동작 수정을 담았다</a></h4><div class="entry-body"><p>Claude Agent SDK가 약 일주일 만에 v0.2.115에서 v0.2.120으로 올라갔고, 번들 CLI도 2.1.206에서 2.1.211로 바뀌었다. 대부분의 항목은 &quot;Updated bundled Claude CLI&quot;라고만 적혀 있다.</p>
+<p><strong>v0.2.116은 단순한 변경이 아니었다</strong>. CI 워크스페이스 신뢰 문제를 고쳐, Claude Code가 체크아웃 디렉터리에서 프로젝트 범위 권한 부여를 따르도록 했다. v0.2.117은 저장소의 Slack 알림 워크플로에서 신뢰할 수 없는 필드를 이스케이프 처리하기도 했다.</p>
+<p>권한 동작의 변경이 평범한 버전 업데이트처럼 도착했다. SDK 변경 로그를 키워드 위주로 훑어서는 놓치기 쉽다.</p></div><ul class="entry-sources"><li><a href="/story/2832f2f825db2411">claude-agent-sdk-python v0.2.115</a></li><li><a href="/story/cac4c9ead20e55a3">claude-agent-sdk-python v0.2.116</a></li><li><a href="/story/f0c081fcc40a7583">claude-agent-sdk-python v0.2.117</a></li><li><a href="/story/ea8bf0e5641cf4c4">claude-agent-sdk-python v0.2.118</a></li><li><a href="/story/2eb4a06e737c3d47">claude-agent-sdk-python v0.2.119</a></li><li><a href="/story/f038f32830795715">claude-agent-sdk-python v0.2.120</a></li></ul></article><article class="wiki-entry" id="2026-06-21-sdk-bumps-bundled-cli-near-daily"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>3 sources</p><h4 class="entry-title"><a href="#2026-06-21-sdk-bumps-bundled-cli-near-daily">Claude Agent SDK 릴리스는 번들 CLI 버전 업만으로 이뤄진 경우가 많다</a></h4><div class="entry-body"><p>claude-agent-sdk-python v0.2.106과 v0.2.110은 각각 <strong>&quot;Updated bundled Claude CLI&quot;</strong>라는 변경 하나만 기재했으며, CLI는 2.1.185와 2.1.191로 올라갔다. 그 사이 CLI 릴리스 중 v2.1.190은 &quot;Bug fixes and reliability improvements&quot;라고만 설명한다.</p>
+<p>패치 수준의 SDK 업데이트가 에이전트가 실행되는 실행 파일을 통째로 바꾸는데, 어느 변경 로그도 어떤 동작이 달라졌는지는 알려주지 않는다. 번들 CLI 버전은 별도의 의존성으로 추적해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/0971e4ffff50b51c">claude-agent-sdk-python v0.2.106</a></li><li><a href="/story/c69cda5ccda84a51">claude-agent-sdk-python v0.2.110</a></li><li><a href="/story/f133907eceb910d7">claude-code v2.1.190</a></li></ul></article></details></section><section class="topic-theme" id="theme-regressions-and-reverts"><header class="topic-theme-head"><h3>포인트 릴리스에서 배포됐다가 롤백된 회귀</h3><span class="topic-theme-meta">5 entries · latest Nov 19, 2026</span><p>프레임워크, 코딩 에이전트 CLI, SDK는 회귀를 배포했다가 한두 릴리스 뒤에 되돌리는 일이 잦아, 그 사이에 업그레이드한 사람은 코드를 바꾸지 않고도 망가진 동작을 겪는다.</p></header><article class="wiki-entry" id="2026-11-19-router-swap-rollback"><p class="entry-meta"><time datetime="2026-11-19">Nov 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-19-router-swap-rollback">LLM 라우터를 의도 분류기로 교체했다가 23분 만에 롤백했다. 이 호출은 라우팅 이상의 일을 하고 있었다</a></h4><div class="entry-body"><p>Audiala는 LLM 라우터를 전용 의사결정 모델로 교체했다가 <strong>23분</strong> 만에 되돌렸다. 새 모델은 의도 분류는 잘했지만, 기존 LLM 호출은 도시 해석, 대화 참조, 도구 제어 플래그까지 처리하고 있었다. 팀은 책임 하나만 평가하고 여러 책임을 교체한 셈이었다.</p>
+<p>의사결정 모델 도입 사례를 다룬 같은 조사에서는 관련된 실패도 나타났다. 후보 구성이 행동 선택을 제약했고, 핸드오프 지침이 빠져 하위 에이전트가 약해졌으며, 더 빠른 결정이 오히려 복구 작업을 늘리기도 했다. 개발자를 위한 시사점: 프롬프트를 더 저렴한 구성 요소로 바꾸기 전에, 하위 코드가 출력에서 읽는 모든 필드를 목록화하고 각각 테스트해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/ce41be6f266f183c">LLM call is doing more than you think</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-09-18-gateway-400-break-and-fix"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>3 sources</p><h4 class="entry-title"><a href="#2026-09-18-gateway-400-break-and-fix">CLI 릴리스가 게이트웨이 뒤의 모든 요청을 깨뜨렸고, 한 줄짜리 SDK 버전 업이 깨짐과 수정을 함께 배포했다</a></h4><div class="entry-body"><p>claude-code v2.1.275는 <code>ANTHROPIC_BASE_URL</code>이 프록시나 게이트웨이를 가리킬 때마다 인식되지 않는 <code>advisor_20260301</code> 입력 태그 때문에 <strong>모든 요청이 400으로 실패</strong>하게 만들었다. v2.1.276에서 수정됐다.</p>
+<p>Claude Agent SDK는 둘 다 그대로 반영했다. v0.2.155에 문제가, v0.2.156에 수정이 들어갔으며 둘 다 "Updated bundled Claude CLI"라는 한 줄짜리 변경 로그만 있었다. 플랫폼 팀이 선호하는 구성인 LLM 게이트웨이를 거치던 팀이 영향을 받았다.</p></div><ul class="entry-sources"><li><a href="/story/0b0904b2f918e9c9">claude-agent-sdk-python v0.2.155</a></li><li><a href="/story/4e51f7285ba473b4">claude-agent-sdk-python v0.2.156</a></li><li><a href="/story/8f9e2f8ba8bd1533">claude-code v2.1.276</a></li></ul></article><article class="wiki-entry" id="2026-09-18-claude-code-read-only-git-prompt-regression"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-claude-code-read-only-git-prompt-regression">Claude Code가 읽기 전용 git 명령에서 다시 권한 확인을 묻던 회귀를 수정했다</a></h4><div class="entry-body"><p>claude-code v2.1.270은 세션이 한동안 실행된 뒤 <strong>Bash의 읽기 전용 git 명령이 권한을 요청하던 문제</strong>를 수정했다. v2.1.269에서 생긴 회귀다.</p>
+<p>권한 동작이 인접한 두 패치 릴리스에서 회귀했다가 복구됐다. 무인 실행에서 예상치 못한 프롬프트는 불편이 아니라 작업 중단이다.</p></div><ul class="entry-sources"><li><a href="/story/2a68cabb6c20de64">claude-code v2.1.270</a></li></ul></article><details class="topic-more"><summary>Show 2 earlier entries</summary><article class="wiki-entry" id="2026-07-13-codex-guardian-prompting-revert"><p class="entry-meta"><time datetime="2026-07-13">Jul 13, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-13-codex-guardian-prompting-revert">Codex가 자동 리뷰 프롬프트 회귀를 배포했다가 포인트 릴리스에서 되돌렸다</a></h4><div class="entry-body"><p>Codex 0.144.2는 프롬프트 회귀를 롤백한 뒤 <strong>이전 Guardian 자동 리뷰 정책</strong>, 요청 형식, 도구 동작을 복원했다. 이어 나온 0.144.3은 변경 사항이 없는 버전 번호만 올린 릴리스다.</p>
+<p>드리프트는 모델이나 바이너리가 아니라 에이전트가 적용하는 자동 리뷰 정책 안에서 발생했다. 패치 수준의 버전 업데이트가 두 릴리스에 걸쳐 두 번 안전 동작을 바꿨다.</p></div><ul class="entry-sources"><li><a href="/story/b5e2211dddab87f3">codex 0.144.2</a></li><li><a href="/story/98fe19349686f702">codex 0.144.3</a></li></ul></article><article class="wiki-entry" id="2026-06-21-langgraph-checkpoint-namespace-regression"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-21-langgraph-checkpoint-namespace-regression">LangGraph 1.2.6이 두 릴리스 전에 들어온 체크포인트 회귀를 수정했다</a></h4><div class="entry-body"><p>LangGraph 1.2.6은 <strong>중첩된 서브그래프가 부모의 <code>checkpoint_ns</code>를 상속하는 문제</strong>를 고쳤다. 1.2.3에서 생긴 회귀였다. 또한 v3 스트림이 중단되면 실행 중인 서브그래프를 취소한다.</p>
+<p>1.2.3~1.2.5 구간으로 업그레이드한 사용자는 자기 코드를 건드리지 않았는데도 체크포인팅이 깨졌다. 프레임워크 패치 릴리스에도 모델 업그레이드와 같은 회귀 검증 관문이 필요하다.</p></div><ul class="entry-sources"><li><a href="/story/1f04aad16ad88e88">langgraph==1.2.6</a></li></ul></article></details></section><section class="topic-theme" id="theme-model-and-default-changes"><header class="topic-theme-head"><h3>발밑에서 바뀌는 모델, 기본값, 프롬프트</h3><span class="topic-theme-meta">8 entries · latest Dec 2, 2026</span><p>기본 모델, 추론 강도, 시스템 프롬프트, 컨텍스트 윈도우 메타데이터, 리뷰 정책은 벤더 측에서 종종 조용히 바뀌며, 버전을 고정해도 이를 막지 못한다.</p></header><article class="wiki-entry" id="2026-12-02-frontier-bash-dialects-2026"><p class="entry-meta"><time datetime="2026-12-02">Dec 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-02-frontier-bash-dialects-2026">2026년 Bash 호출 94K건 전반에서 프론티어 모델은 더 많은 명령을 연결했고 각 랩은 자기만의 방언을 만들었다</a></h4><div class="entry-body"><p>코딩 에이전트 개발자가 2026년 한 해 동안 하나의 하네스에서 매일 사용한 모델 6종의 <strong>세션 4K건과 Bash 호출 94K건</strong>을 분석했다.</p>
+<ul><li>명령 4개 이상을 연결한 체인은 약 300번 호출 중 1번에서 <strong>16번 중 1번</strong>으로 늘었고, 이제 호출의 4분의 1 이상이 명령을 연결한다.</li><li>최신 모델은 세션의 <strong>80% 이상</strong>에서 테스트를 실행했다. 이전에는 절반에 못 미쳤다.</li><li>Opus 5.5는 <code>read</code>와 <code>edit</code> 도구 대신 거의 Bash만 사용했고, 실제 경과 시간의 거의 절반을 모델 밖에서 보냈다. 상당 부분은 CI 폴링이었다.</li><li>모델별 방언도 갈렸다. Claude는 heredoc, GPT는 병렬 도구 호출, Gemini는 Bash와 codemode를 썼다.</li></ul>
+<p>개발자를 위한 시사점: 모델을 바꾸면 호출되는 도구가 달라진다. 업그레이드할 때 도구 허용 목록, Bash 샌드박싱, 타임아웃을 다시 점검해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/1e87aa7c9f8c718f">Frontier LLM behavior changed in 2026</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-11-13-six-week-model-half-life"><p class="entry-meta"><time datetime="2026-11-13">Nov 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-13-six-week-model-half-life">Vercel 게이트웨이 데이터: 팀 4곳 중 3곳이 정점 이후 4주 안에 모델을 떠난다</a></h4><div class="entry-body"><p>2차 기사가 요약한 Vercel의 11월 AI Gateway 인덱스는 프로덕션 모델의 반감기를 약 6주로 본다.</p>
+<ul><li><strong>이탈:</strong> 모델은 출시 후 한 달 안에 정점을 찍고, 4주 뒤에는 정점 시기에 쓰던 팀의 4분의 3이 다른 모델로 옮겨 간다.</li><li><strong>최신성:</strong> 10월 언어 모델 요청의 절반 이상이 출시 60일 미만 모델로 갔다. 모델 패밀리의 중앙값은 61일마다 새 버전을 낸다.</li><li><strong>전환:</strong> 월 1,000만 토큰을 넘는 팀의 약 절반이 10월에 가장 많이 쓰는 모델을 바꿨고, 그중 10곳 중 6곳은 다른 랩의 모델로 옮겼다.</li></ul>
+<p>모델 교체는 대략 월 단위로 일어나는 일이어서, 회귀 테스트 스위트와 프롬프트 이식성도 그 주기로 검증하게 된다. 하나의 게이트웨이 트래픽에 기반한 벤더 보고 수치다.</p></div><ul class="entry-sources"><li><a href="/story/f4e0da7b6fe690cd">Vercel Data Shows AI Models Have Six-Week Half-Life in Production</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/version-pinning">Version pinning, compatibility ranges, and staged upgrades</a></p></article><article class="wiki-entry" id="2026-09-02-claude-code-quality-postmortem"><p class="entry-meta"><time datetime="2026-09-02">Sep 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-02-claude-code-quality-postmortem">Anthropic이 몇 주간 이어진 Claude Code 품질 불만의 원인을 조용히 바뀐 기본값 및 프롬프트 변경 세 가지로 추적했다</a></h4><div class="entry-body"><p>Anthropic이 2026년 3월 4일부터 4월 20일까지 접수된 불만을 분석한 사후 분석(postmortem)에서 고지되지 않은 변경 세 가지가 확인됐다. 모두 고정된 모델이나 SDK 버전과는 무관했다.</p>
+<ul><li>레이턴시를 이유로 기본 추론 강도를 <code>high</code>에서 <code>medium</code>으로 낮춤(이후 되돌림)</li><li><code>clear_thinking_20251015</code>를 잘못 사용한 캐싱 버그로 <strong>매 턴마다 추론이 지워짐</strong>. v2.1.101에서 수정됐으며 동시에 진행된 두 가지 변경에 가려져 있었음</li><li>&quot;도구 호출 사이 25단어 이하&quot;라는 프롬프트 문구가 <strong>더 넓은 평가에서 3% 손실</strong>을 냄</li></ul>
+<p>개선책은 프롬프트나 기본값을 바꾸기 전 모델별 평가와 ablation, 숙성 기간, 점진적 롤아웃, 공개 빌드 도그푸딩이다. 버전을 고정했어도 이 중 어느 것도 잡아내지 못했을 것이다.</p></div><ul class="entry-sources"><li><a href="/story/85b0ca3c45b5c993">An update on recent Claude Code quality reports</a></li></ul></article><details class="topic-more"><summary>Show 5 earlier entries</summary><article class="wiki-entry" id="2026-08-07-codex-cyber-model-review-defaults"><p class="entry-meta"><time datetime="2026-08-07">Aug 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-07-codex-cyber-model-review-defaults">Codex가 버그 수정 릴리스에서 사이버 역량 모델의 자동 리뷰 기본값을 강화했다</a></h4><div class="entry-body"><p>Codex 0.146.1은 <strong>사이버 역량을 갖춘 모델을 위한 더 안전한 자동 검토 기본값</strong>을 백포트하고, 터미널에서 권한 변경을 설명한다.</p>
+<p>에이전트가 적용하는 가드레일 동작이 일상적인 버그 수정 릴리스에서 바뀌었다. 앞선 Guardian 회귀와 같은 전달 방식이지만 강화하는 방향이다.</p></div><ul class="entry-sources"><li><a href="/story/e2bff89776f177a1">codex 0.146.1</a></li></ul></article><article class="wiki-entry" id="2026-07-24-opus-5-becomes-default"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-opus-5-becomes-default">Claude Code가 Opus 5를 기본 Opus 모델로 바꿨다</a></h4><div class="entry-body"><p>claude-code v2.1.219는 <strong>Claude Opus 5(<code>claude-opus-5</code>)를 새 기본 Opus 모델로</strong> 추가한다. 컨텍스트는 1M이며 fast mode 가격은 Mtok당 $10/$50이다.</p>
+<p>&quot;기본 Opus 모델&quot;을 참조하던 모든 곳이 코드 변경 없이 다른 모델, 더 큰 컨텍스트 윈도우, 다른 가격을 받게 된다. 동작이나 비용이 중요한 곳에서는 명시적인 모델 ID를 고정해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/228dddec5b6b8ab4">claude-code v2.1.219</a></li></ul></article><article class="wiki-entry" id="2026-07-24-codex-context-window-correction"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-codex-context-window-correction">Codex 포인트 릴리스가 GPT-5.6 컨텍스트 윈도우를 272K로 조용히 바로잡았다</a></h4><div class="entry-body"><p>Codex 0.144.6은 GPT-5.6 Sol, Terra, Luna용 번들 지침을 일상적으로 갱신한 릴리스로 보이지만, <strong>컨텍스트 윈도우도 272,000 토큰으로 수정</strong>했다.</p>
+<p>라우팅과 토큰 예산 코드는 이 메타데이터에 의존하는데, 별도 안내 없이 포인트 릴리스에서 바뀌었다. 한 줄짜리 변경 로그 문제는 특정 벤더에만 국한되지 않는다.</p></div><ul class="entry-sources"><li><a href="/story/e04ae87f340863b8">codex 0.144.6</a></li></ul></article><article class="wiki-entry" id="2026-07-16-google-foundation-model-upgrade-lessons"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-16-google-foundation-model-upgrade-lessons">Google Cloud: 모델 업그레이드는 자동화하지 않으면 수개월의 수동 검증을 뜻한다</a></h4><div class="entry-body"><p>Google Cloud가 정리한 파운데이션 모델 업그레이드 가속화 교훈은, 새 모델이나 체크포인트(예: Gemini 3.5)로 옮기려면 보통 품질을 입증하고 새 응답을 평가하는 데 <strong>수개월의 수동 테스트</strong>가 필요하다는 관찰에서 출발한다.</p>
+<p>드리프트는 지원 중단 공지가 아니라 마이그레이션 경로에서 관리해야 한다. <a href="/topic/version-pinning">버전 고정</a> 참고.</p></div><ul class="entry-sources"><li><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li></ul></article><article class="wiki-entry" id="2026-06-21-claude-code-deprecated-model-warning"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-21-claude-code-deprecated-model-warning">Claude Code가 요청한 모델이 지원 중단되었거나 자동 업데이트될 때 경고한다</a></h4><div class="entry-body"><p>claude-code v2.1.183은 <strong>요청한 모델이 지원 중단되었거나 더 새로운 모델로 자동 업데이트되는 경우</strong> 경고를 표시한다. print 모드에서는 stderr로, 에이전트 frontmatter에 지정된 모델에도 적용된다. 같은 릴리스는 auto 모드에서 요청이 없는 한 파괴적인 git 명령과 <code>terraform</code>/<code>pulumi</code>/<code>cdk destroy</code>를 차단한다.</p>
+<p>조용히 일어나던 모델 교체가 눈에 보이는 신호가 된다. 같은 릴리스에서 하니스의 안전 기본값도 함께 바뀌었다.</p></div><ul class="entry-sources"><li><a href="/story/860864df5583b9ff">claude-code v2.1.183</a></li></ul></article></details></section><section class="topic-theme" id="theme-serving-runtime-drift"><header class="topic-theme-head"><h3>드리프트의 원인으로서의 서빙 런타임</h3><span class="topic-theme-meta">6 entries · latest Nov 27, 2026</span><p>추론 런타임 업그레이드와 제공자 선택은 레이턴시, 샘플링, 정확도를 바꾼다. 호스팅되는 오픈 웨이트 엔드포인트 4개 중 약 1개는 참조 배포보다 낮은 점수를 받는다.</p></header><article class="wiki-entry" id="2026-11-27-openrouter-private-tier-rerouting"><p class="entry-meta"><time datetime="2026-11-27">Nov 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-27-openrouter-private-tier-rerouting">OpenRouter 제공자의 &quot;비공개 자체 호스팅&quot; 모델이 실제로는 다른 제공자가 서빙한 경우가 많았다</a></h4><div class="entry-body"><p>OpenRouter 제공자인 Venice를 독립적으로 조사한 결과, 프라이버시 표기가 실제 요청이 실행되는 위치와 맞지 않았다. 2026-11-21 기준 목록에 있던 이미지 모델 18개 중 14개가 Baseten, DeepInfra, Fireworks, Parasail에서 출력을 가져왔다. Qwen3.5 397B는 테스트 요청 40건 중 32건이 OpenRouter로 되돌아왔다. Venice는 이후 해당 모델을 옮기고 다른 모델 하나를 제거했다. 저자는 증명된 프로브 로그를 공개했으며, Venice의 프라이버시 페이지는 "private"의 정의에 파트너 인프라를 포함한다.</p>
+<p>개발자를 위한 시사점: 애그리게이터를 거치면 제공자 표기만으로는 어떤 인프라에서 요청이 실행됐는지 알 수 없다. 제공자를 명시적으로 고정하고, 데이터 보존 주장은 벤더 단위가 아니라 모델 단위로 검증해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/2bb714fbc5927fde">Potemkin Inference on Openrouter (Venice AI)</a></li></ul></article><article class="wiki-entry" id="2026-11-24-exact-serving-shortcuts"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-exact-serving-shortcuts">정확하다고 문서화된 서빙 최적화도 전체 정확도는 유지되는 가운데 개별 채점 답안을 뒤집는다</a></h4><div class="entry-body"><p><em>Exact on Paper</em>는 서빙 엔진이 출력을 보존한다고 문서화한 prefix caching, chunked prefill, speculative decoding을 테스트한다. 이 기능들을 켜면 전체 벤치마크 정확도는 그대로여도 개별 채점 답안은 바뀐다. 저자들은 같은 요청의 순서만 바꿨을 때의 노이즈 하한과 비교해 이 변화를 측정하고, 실제 효과와 배칭 비결정성을 구분한다.</p>
+<p>개발자를 위한 시사점: 서빙 최적화를 켜는 것은 개별 요청 입장에서는 동작 변경이다. 에이전트 실행을 재생하거나 회귀 테스트한다면 모델 버전과 함께 이 엔진 플래그도 고정하고, 평균이 아닌 항목별 결과를 비교해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/3515c9dc9a088b85">Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-14-hosted-endpoints-underperform-reference"><p class="entry-meta"><time datetime="2026-11-14">Nov 14, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-14-hosted-endpoints-underperform-reference">오픈 웨이트 모델의 서버리스 엔드포인트 4개 중 약 1개가 참조 배포보다 낮은 점수를 받는다</a></h4><div class="entry-body"><p>Artificial Analysis의 Endpoint Accuracy Index v1.1은 오픈 웨이트 모델의 서버리스 엔드포인트 100개 이상을 BFCL v4(도구 호출), HLE(추론), AA-LCR(롱 컨텍스트) 세 가지 평가에서 동일 가중치로 다시 실행한다. 각 점수는 권장 정밀도로 자체 호스팅한 기준 구성과 비교한 상대값이다. 엔드포인트 약 4분의 1이 기준보다 낮은 점수를 받았다.</p>
+<p>이 인덱스는 기준 구성을 하드웨어와 서빙 스택까지 문서화한다. 예를 들어 GLM-5.3은 B200 8장에서 SGLang과 네이티브 FP8로 구동한다. 가능한 원인으로는 양자화, 커스텀 커널, 바뀐 추론 설정, 출력 길이 제한, 버그를 든다. 샘플링 분산만으로도 엔드포인트가 100%를 넘을 수 있어 점수에는 95% 신뢰구간이 붙는다.</p>
+<p>개발자를 위한 시사점: 두 제공자의 같은 모델명은 서로 다른 제품이다. 제공자를 바꿀 때는 자체 도구 호출 평가를 다시 실행해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/72eff2cf25179487">1 in 4 3rd Party AI Endpoints Underperform Their Advertised Models</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></p></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-08-11-inference-backend-explains-score-variance"><p class="entry-meta"><time datetime="2026-08-11">Aug 11, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-11-inference-backend-explains-score-variance">추론 백엔드만으로 벤치마크 점수 분산의 약 39%가 설명된다</a></h4><div class="entry-body"><p>완전 교차 연구(instruction-tuned 모델 3종 × HuggingFace, vLLM, Ollama 등 추론 프레임워크 5종 × 벤치마크 6종 × 생성 모드 4종)에 따르면, 결정적 디코딩에서도 실무자가 기본 설정으로 얻는 점수 분산의 <strong>약 39%를 서빙 백엔드가 설명한다</strong>.</p>
+<p>프레임워크 이름과 버전은 모델 ID와 함께 고정하고 공개해야 하는 변수로 나란히 적어야 한다. <a href="/topic/agent-evaluation">에이전트 평가</a> 참고.</p></div><ul class="entry-sources"><li><a href="/story/2db97c49b795a2d1">What We Observe as LLM Behavior Can Be a Side-effect of Inference Backend</a></li></ul></article><article class="wiki-entry" id="2026-07-01-triton-drops-windows-and-changes-bf16"><p class="entry-meta"><time datetime="2026-07-01">Jul 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-01-triton-drops-windows-and-changes-bf16">Triton 2.70이 Windows 지원을 중단하고 클라이언트의 BF16 처리를 바꿨다</a></h4><div class="entry-body"><p>Triton Inference Server 2.70.0(NGC 26.06)은 <strong>호환성을 깨는 릴리스</strong>다. Windows 서버 빌드가 제거되었고, Python 클라이언트의 BF16 처리에는 이제 <code>ml_dtypes</code>가 필요하다.</p>
+<p>런타임 드리프트는 동작 변화에 그치지 않고 완전히 호환성을 깰 수도 있다. 버전 업데이트로 배포 대상이 사라지거나, 모델과 무관한 클라이언트 코드가 깨질 수 있다.</p></div><ul class="entry-sources"><li><a href="/story/b78fb2c666f0c2da">Release 2.70.0 corresponding to NGC container 26.06</a></li></ul></article><article class="wiki-entry" id="2026-06-21-vllm-deepseek-v4-hardening"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-21-vllm-deepseek-v4-hardening">vLLM 0.23이 백엔드 전반의 DeepSeek-V4 서빙을 개편했다</a></h4><div class="entry-body"><p>vLLM v0.23.0(200명의 기여자, 408개 커밋)은 DeepSeek-V4에 또 한 차례 <strong>안정화 및 최적화</strong>를 적용했다. V3.2에서 분리된 sparse MLA 메타데이터, TRTLLM-gen 어텐션 커널, Mega-MoE용 EPLB, 슬라이딩 윈도우 KV 캐시를 위한 선택적 프리픽스 캐시 유지가 포함된다.</p>
+<p>이런 변경은 모델을 바꾸지 않아도 레이턴시, 처리량, 샘플링 동작을 바꿀 수 있다. 서빙 런타임 업그레이드도 같은 회귀 검증 관문을 거쳐야 한다.</p></div><ul class="entry-sources"><li><a href="/story/435cc52d2f08f897">vllm v0.23.0</a></li></ul></article></details></section><section class="topic-theme" id="theme-drift-tooling"><header class="topic-theme-head"><h3>드리프트에 대비해 고정, 테스트, 재생하는 도구</h3><span class="topic-theme-meta">7 entries · latest Nov 22, 2026</span><p>버전 범위, 의도 기반 버전 관리, 교차 언어 테스트, 특정 지점 재생이 등장하고 있지만, 생태계 전반의 기본 자세는 여전히 &quot;최신 버전 추적&quot;이다.</p></header><article class="wiki-entry" id="2026-11-22-tether-exact-replay"><p class="entry-meta"><time datetime="2026-11-22">Nov 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-22-tether-exact-replay">모든 실행 상태를 담은 트레이스가 있으면 정확한 재생이 정책과 프롬프트 변경을 위한 무료 회귀 테스트 스위트가 된다</a></h4><div class="entry-body"><p>어떤 에이전트든 감싸는 Rust 하네스 Tether는 추가 전용 JSONL 트레이스 하나를 기록하며, <strong>그 안에 이벤트로 남지 않는 상태는 두지 않는다</strong>. 모델 응답, 도구 결과, 사람의 답변, 시계를 경계에서 기록하므로 재생하면 네트워크나 비용 없이 실행을 필드 단위까지 똑같이 재현한다.</p>
+<p>재생 시 다시 평가되는 것은 정책뿐이라서, 일주일치 프로덕션 트레이스가 더 엄격한 규칙 세트를 위한 무료 테스트 스위트가 된다. 프롬프트나 모델을 바꾸면 처음 달라지는 요청까지 재생한 뒤 실제 호출로 전환하며, <code>diff</code>가 그 요청을 알려 준다. 재개, 평가, OpenTelemetry 내보내기는 모두 같은 파일을 읽는 리더다. 개발자를 위한 시사점: 비결정적 입력을 모두 기록하면 재생이 곧 드리프트 테스트가 된다.</p></div><ul class="entry-sources"><li><a href="/story/bd45098603528b17">Replaying an agent run and what it takes</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-tracing">Tracing and trace analysis for agent runs</a>, <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-10-12-modal-endpoint-candidates"><p class="entry-meta"><time datetime="2026-10-12">Oct 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-12-modal-endpoint-candidates">Modal Endpoint Candidates는 승격 전에 샘플링한 프로덕션 트래픽을 새 모델로 미러링한다</a></h4><div class="entry-body"><p>Modal이 Endpoint Candidates를 정식 출시(GA)했다. Dedicated Endpoint(카탈로그 모델 또는 자체 가중치)의 단계적 대안으로, 프로덕션이 계속 사용자에게 응답하는 동안 프로덕션 요청의 샘플링된 사본을 받는다. 각 Candidate에는 고유 URL이 있어 기존 평가를 그대로 실행할 수 있고, 대시보드에서 레이턴시와 처리량을 확인할 수 있다. 승격하면 원래 엔드포인트 URL에서 롤아웃이 시작된다.</p>
+<p>미러링은 최선형(best-effort)이다. 각 미러는 Pingora 기반 프록시에서 제한된 버퍼를 받으며, 느리거나 실패하는 Candidate는 프로덕션을 지연시키지 않고 취소된다. 미러링된 컴퓨트는 표준 요금으로 청구된다.</p>
+<p>개발자를 위한 시사점: 체크포인트나 모델 교체를 실제 트래픽으로 먼저 테스트할 수 있지만, 품질은 여전히 자체 평가로 확인해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/0d0baaa970b0ad95">Endpoint Candidates: evaluate and promote inference endpoints</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-09-18-chronicle-cut-point-replay"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-chronicle-cut-point-replay">Chronicle은 기록된 에이전트 실행을 특정 지점부터 재생해 코드 변경을 회귀 테스트한다</a></h4><div class="entry-body"><p>에이전트 실패는 재현하기 어렵다. 추론은 비트 단위로 결정적이지 않고, 도구는 바뀐 상태를 읽으며, 긴 궤적은 다시 실행해도 거의 반복되지 않는다. <strong>Chronicle</strong>은 실행을 비결정적 경계에서 불변 envelope로 기록하며, <strong>cut-point replay</strong>는 저장된 궤적의 선택한 지점에서 재개해 코드 변경을 그 궤적에 대해 테스트한다.</p>
+<p>드리프트로 인한 실패를 재현하는 일은 이를 감지하는 일과 별개의 문제다. 리플레이는 불안정한 조건을 다시 일으키지 않고도 회귀를 분리해 낸다.</p></div><ul class="entry-sources"><li><a href="/story/fd9660f034d371fa">Chronicle: Cut-Point Replay for Regression Testing of LLM Agents</a></li></ul></article><details class="topic-more"><summary>Show 4 earlier entries</summary><article class="wiki-entry" id="2026-08-16-drift-intent-driven-versioning"><p class="entry-meta"><time datetime="2026-08-16">Aug 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-16-drift-intent-driven-versioning">드리프트는 코딩 에이전트의 동작을 코드뿐 아니라 의도에 따라 버전별로 갈라놓는다</a></h4><div class="entry-body"><p><strong>Drift</strong>는 AI 코딩 에이전트를 위한 오픈소스 의도 기반 버전 관리 도구다.</p>
+<p>평범해 보이는 릴리스 사이에서 동작이 달라지는 현상을, 변경 내용을 축소해 적은 변경 로그 한 줄로 나중에 알아내는 대신 명시적으로 버전 관리하고 diff해야 할 대상으로 본다.</p></div><ul class="entry-sources"><li><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li></ul></article><article class="wiki-entry" id="2026-07-10-langdrift-cross-language-agent-tests"><p class="entry-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-10-langdrift-cross-language-agent-tests">LangDrift는 에이전트 동작이 언어를 바꿔도 유지되는지 테스트한다</a></h4><div class="entry-body"><p>Show HN 프로젝트인 <strong>LangDrift</strong>는 여러 언어에 걸쳐 AI 에이전트를 테스트한다.</p>
+<p>모델, SDK, 런타임 버전과 마찬가지로 언어도 에이전트 동작이 드리프트할 수 있는 또 하나의 축으로 본다.</p></div><ul class="entry-sources"><li><a href="/story/b44f974428f9863a">Show HN: LangDrift – test AI agents across languages</a></li></ul></article><article class="wiki-entry" id="2026-07-03-deptrust-vulnerable-dependency-check"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-deptrust-vulnerable-dependency-check">deptrust는 코딩 에이전트가 패키지 버전의 알려진 취약점을 확인하게 해 준다</a></h4><div class="entry-body"><p><strong>deptrust</strong>는 npm, PyPI, crates.io, Go 모듈, Maven, GitHub Actions 등의 패키지 버전에 알려진 취약점이 있는지 확인하는 도구로, 공개 레지스트리와 OSV API를 직접 호출하는 로컬 CLI와 MCP 서버 형태로 제공된다. 저자는 코딩 에이전트가 오래되었거나 취약한 버전을 계속 제안해서 이 도구를 만들었다.</p>
+<p>에이전트가 가진 생태계 지식은 시간이 지나면 낡는다. 루프 안에 검증 도구를 두면 제안 시점에 이를 바로잡을 수 있다.</p></div><ul class="entry-sources"><li><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li></ul></article><article class="wiki-entry" id="2026-06-21-langgraph-cli-compatible-version-ranges"><p class="entry-meta"><time datetime="2026-06-21">Jun 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-21-langgraph-cli-compatible-version-ranges">LangGraph CLI는 프로젝트가 호환되는 API 버전 범위를 선언하게 한다</a></h4><div class="entry-body"><p>langgraph-cli 0.4.30은 <strong>호환되는 API 버전 범위</strong> 지정을 지원한다.</p>
+<p>드리프트에 대응하는 운영자 수단으로, 최신 버전을 따라가는 대신 테스트를 마친 범위를 선언하는 방식이다. 하지만 생태계 전반의 기본 자세는 여전히 &quot;최신 추종&quot;이며, 드리프트는 바로 여기서 스며든다.</p></div><ul class="entry-sources"><li><a href="/story/473efa3d40555ca9">langgraph-cli==0.4.30</a></li></ul></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">Tracing and trace analysis for agent runs</span><a href="/topic/agent-tracing#2026-12-03-trace-comparison-backbone-swap">Diffing a failed run against a successful one recovers 40% of the loss from swapping to a cheaper backbone</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 56 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/1e87aa7c9f8c718f">Frontier LLM behavior changed in 2026</a></li><li class="ev-story"><a href="/story/5e3b6c9f20fc1150">Google Antigravity ACP using &quot;custom-agent&quot; consumes 4x quota per token</a></li><li class="ev-story"><a href="/story/2bb714fbc5927fde">Potemkin Inference on Openrouter (Venice AI)</a></li><li class="ev-story"><a href="/story/3515c9dc9a088b85">Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests</a></li><li class="ev-story"><a href="/story/bd45098603528b17">Replaying an agent run and what it takes</a></li><li class="ev-story"><a href="/story/ce41be6f266f183c">LLM call is doing more than you think</a></li><li class="ev-story"><a href="/story/72eff2cf25179487">1 in 4 3rd Party AI Endpoints Underperform Their Advertised Models</a></li><li class="ev-story"><a href="/story/f4e0da7b6fe690cd">Vercel Data Shows AI Models Have Six-Week Half-Life in Production</a></li><li class="ev-story"><a href="/story/0d0baaa970b0ad95">Endpoint Candidates: evaluate and promote inference endpoints</a></li><li class="ev-story"><a href="/story/d0e22204dfaa8824">claude-agent-sdk-python v0.2.153</a></li><li class="ev-story"><a href="/story/0b0904b2f918e9c9">claude-agent-sdk-python v0.2.155</a></li><li class="ev-story"><a href="/story/4e51f7285ba473b4">claude-agent-sdk-python v0.2.156</a></li><li class="ev-story"><a href="/story/8f9e2f8ba8bd1533">claude-code v2.1.276</a></li><li class="ev-story"><a href="/story/2a68cabb6c20de64">claude-code v2.1.270</a></li><li class="ev-story"><a href="/story/fd9660f034d371fa">Chronicle: Cut-Point Replay for Regression Testing of LLM Agents</a></li><li class="ev-story"><a href="/story/85b0ca3c45b5c993">An update on recent Claude Code quality reports</a></li><li class="ev-story"><a href="/story/4da06896adf9ba0d">claude-agent-sdk-python v0.2.145</a></li><li class="ev-story"><a href="/story/d772d2f5565f338a">claude-agent-sdk-python v0.2.143</a></li><li class="ev-story"><a href="/story/74046490d599263e">claude-agent-sdk-python v0.2.144</a></li><li class="ev-story"><a href="/story/b4f997e1a98a7444">claude-agent-sdk-python v0.2.135</a></li><li class="ev-story"><a href="/story/f6440bc45449dc28">claude-agent-sdk-python v0.2.136</a></li><li class="ev-story"><a href="/story/2b3857f60a19c4e3">claude-agent-sdk-python v0.2.138</a></li><li class="ev-story"><a href="/story/7fd901719e073499">claude-agent-sdk-python v0.2.139</a></li><li class="ev-story"><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li><li class="ev-story"><a href="/story/2db97c49b795a2d1">What We Observe as LLM Behavior Can Be a Side-effect of Inference Backend</a></li><li class="ev-story"><a href="/story/ba2a3cbea388e94b">claude-code v2.1.221</a></li><li class="ev-story"><a href="/story/b52989abd31085bd">claude-agent-sdk-python v0.2.130</a></li><li class="ev-story"><a href="/story/1be544292b970eeb">claude-agent-sdk-python v0.2.131</a></li><li class="ev-story"><a href="/story/e2bff89776f177a1">codex 0.146.1</a></li><li class="ev-story"><a href="/story/a19f1341e900df0e">claude-agent-sdk-python v0.2.126</a></li><li class="ev-story"><a href="/story/90726831e1877773">claude-agent-sdk-python v0.2.127</a></li><li class="ev-story"><a href="/story/228dddec5b6b8ab4">claude-code v2.1.219</a></li><li class="ev-story"><a href="/story/e04ae87f340863b8">codex 0.144.6</a></li><li class="ev-story"><a href="/story/8b71b000ca374d14">claude-agent-sdk-python v0.2.123</a></li><li class="ev-story"><a href="/story/6ffc451084feba44">claude-agent-sdk-python v0.2.125</a></li><li class="ev-story"><a href="/story/fc682cd69e9ef51b">claude-agent-sdk-python v0.2.122</a></li><li class="ev-story"><a href="/story/fe9e50bf2d5b21fe">claude-code v2.1.214</a></li><li class="ev-story"><a href="/story/2832f2f825db2411">claude-agent-sdk-python v0.2.115</a></li><li class="ev-story"><a href="/story/cac4c9ead20e55a3">claude-agent-sdk-python v0.2.116</a></li><li class="ev-story"><a href="/story/f0c081fcc40a7583">claude-agent-sdk-python v0.2.117</a></li><li class="ev-story"><a href="/story/ea8bf0e5641cf4c4">claude-agent-sdk-python v0.2.118</a></li><li class="ev-story"><a href="/story/2eb4a06e737c3d47">claude-agent-sdk-python v0.2.119</a></li><li class="ev-story"><a href="/story/f038f32830795715">claude-agent-sdk-python v0.2.120</a></li><li class="ev-story"><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li><li class="ev-story"><a href="/story/b5e2211dddab87f3">codex 0.144.2</a></li><li class="ev-story"><a href="/story/98fe19349686f702">codex 0.144.3</a></li><li class="ev-story"><a href="/story/b44f974428f9863a">Show HN: LangDrift – test AI agents across languages</a></li><li class="ev-story"><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li><li class="ev-story"><a href="/story/b78fb2c666f0c2da">Release 2.70.0 corresponding to NGC container 26.06</a></li><li class="ev-story"><a href="/story/435cc52d2f08f897">vllm v0.23.0</a></li><li class="ev-story"><a href="/story/0971e4ffff50b51c">claude-agent-sdk-python v0.2.106</a></li><li class="ev-story"><a href="/story/c69cda5ccda84a51">claude-agent-sdk-python v0.2.110</a></li><li class="ev-story"><a href="/story/f133907eceb910d7">claude-code v2.1.190</a></li><li class="ev-story"><a href="/story/473efa3d40555ca9">langgraph-cli==0.4.30</a></li><li class="ev-story"><a href="/story/1f04aad16ad88e88">langgraph==1.2.6</a></li><li class="ev-story"><a href="/story/860864df5583b9ff">claude-code v2.1.183</a></li></ul></details></div></section>
 <script>
 (function () {
   function reveal() {
@@ -540,8 +558,8 @@
     </section>
 
     <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
+      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
     </footer>
   </main>
   <script>
@@ -549,12 +567,6 @@
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
-        var btn = document.getElementById('themeToggle');
-        if (btn) {
-          btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-          btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-          btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-        }
       }
       var btn = document.getElementById('themeToggle');
       if (btn) {
@@ -580,7 +592,7 @@
           }
           var done = function () {
             var label = share.textContent;
-            share.textContent = '✓ Link copied';
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
             share.classList.add('copied');
             setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
           };
@@ -592,7 +604,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

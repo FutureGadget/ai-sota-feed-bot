@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/distributed-inference",
   "source_hash": "4afc2dd828b7a6ca00c2af9578adfd667a04311386f8680ba86775ed98bd9358",
-  "translated_at": "2026-12-06T08:10:54.582398+00:00",
+  "translated_at": "2026-12-07T04:59:11.639098+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "distributed-inference",
@@ -98,35 +98,35 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a pattern across independent projects, not one event. It opened with vLLM's Kinference, an open-source control plane for serving vLLM on Kubernetes, plus a third-party benchmark of it against plain Kubernetes, then moved to an InfoQ podcast on llm-d.",
+    "tldr": "Это закономерность, проявившаяся в независимых проектах, а не единичное событие. Всё началось с Kinference от vLLM, открытого control plane для сервинга vLLM в Kubernetes, и стороннего бенчмарка, сравнивающего его с обычным Kubernetes, а затем продолжилось подкастом InfoQ о llm-d.",
     "stale": false,
-    "whats_new": "Distributed inference work has moved from datacenter clusters to local hardware: an arXiv paper (Superfluid) on a local server shared by several agents, then a Show HN project (Shard) that splits inference across multiple computers.",
-    "why_it_matters": "Multi-node serving is splitting into two tracks: Kubernetes control planes that add tenant rate limits and cost tracking around vLLM, and local setups that pool your own machines to keep data private and avoid per-token cost.",
-    "take_for_builders": "If you run vLLM on Kubernetes and hand-roll per-tenant rate limits or cost tracking, check Kinference and llm-d before building more, and read the benchmark's setup before trusting its numbers.",
+    "whats_new": "Работа над распределённым инференсом переместилась из кластеров дата-центров на локальное железо: сначала появилась статья на arXiv (Superfluid) о локальном сервере, который делят несколько агентов, затем проект Show HN (Shard), разделяющий инференс между несколькими компьютерами.",
+    "why_it_matters": "Мультинодовый сервинг расходится на два направления: control plane на Kubernetes, добавляющие вокруг vLLM лимиты для арендаторов и учёт затрат, и локальные конфигурации, которые объединяют ваши собственные машины, чтобы сохранить приватность данных и не платить за токены.",
+    "take_for_builders": "Если вы запускаете vLLM в Kubernetes и вручную реализуете лимиты запросов для арендаторов или учёт затрат, посмотрите Kinference и llm-d, прежде чем писать что-то ещё, и изучите условия бенчмарка, прежде чем доверять его цифрам.",
     "beats": [
       {
-        "kicker": "CLUSTER",
+        "kicker": "КЛАСТЕР",
         "tone": "launch",
-        "headline": "vLLM ships Kinference, a Kubernetes control plane, and a benchmark follows",
-        "summary": "Token rate limiting, tenant usage and cost tracking, and load balancing for vLLM, then Buoyant's comparison against plain Kubernetes.",
+        "headline": "vLLM выпустила Kinference, control plane для Kubernetes, и появился бенчмарк",
+        "summary": "Лимиты на токены, учёт использования и затрат по арендаторам, балансировка нагрузки для vLLM, а затем сравнение Buoyant с обычным Kubernetes.",
         "sids": [
           "2aca440b2c0823d7",
           "509ceae27e7b57e7"
         ]
       },
       {
-        "kicker": "CONTEXT",
+        "kicker": "КОНТЕКСТ",
         "tone": "rising",
-        "headline": "InfoQ podcast covers llm-d and vLLM on Kubernetes",
+        "headline": "Подкаст InfoQ о llm-d и vLLM в Kubernetes",
         "sids": [
           "1d4bb99a8acae991"
         ]
       },
       {
-        "kicker": "LOCAL",
+        "kicker": "ЛОКАЛЬНО",
         "tone": "now",
-        "headline": "Research and hobby projects take distributed inference off the cluster",
-        "summary": "Superfluid targets one device shared by several agents; Shard spreads a model across several computers.",
+        "headline": "Исследования и хобби-проекты выносят распределённый инференс за пределы кластера",
+        "summary": "Superfluid рассчитан на одно устройство, которое делят несколько агентов; Shard распределяет модель между несколькими компьютерами.",
         "sids": [
           "8da93282dcb219d5",
           "7f9324af008a569c"
@@ -134,16 +134,32 @@
       }
     ],
     "open_questions": [
-      "Does Buoyant's benchmark show Kinference beating plain Kubernetes on latency or throughput, and under what load?",
-      "Will Kinference and llm-d converge, or stay competing control planes for vLLM on Kubernetes?",
-      "Does Superfluid release code, and how does it schedule several agents on one local model?",
-      "What network bandwidth does Shard need before splitting a model across machines beats running it on one?"
+      "Показывает ли бенчмарк Buoyant, что Kinference превосходит обычный Kubernetes по задержке или пропускной способности, и при какой нагрузке?",
+      "Сойдутся ли Kinference и llm-d или останутся конкурирующими control plane для vLLM в Kubernetes?",
+      "Опубликует ли команда Superfluid код и как система планирует работу нескольких агентов на одной локальной модели?",
+      "Какая пропускная способность сети нужна Shard, чтобы разделение модели между машинами работало лучше, чем запуск на одной?"
     ],
     "generated_at": "2026-11-19T00:12:35Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "da90adaa80e6aca3",
+      "editorial.take_for_builders": "fba1bb6ddc9fae3e",
+      "editorial.why_it_matters": "b620465c5b772557",
+      "editorial.tldr": "c0d32a1f5cb2611b",
+      "editorial.beats[0].kicker": "033278922ccddea3",
+      "editorial.beats[1].kicker": "a8bf80b5ebf39d4f",
+      "editorial.beats[2].kicker": "646c19373ac9e27e",
+      "editorial.beats[0].headline": "771620cbe2940685",
+      "editorial.beats[1].headline": "5e8e3e4636cf46e7",
+      "editorial.beats[2].headline": "0cb084571aa92ba5",
+      "editorial.beats[0].summary": "f7da85f972fcf201",
+      "editorial.beats[2].summary": "841018687cbd7c45",
+      "editorial.open_questions[0]": "d004d519ccc2552e",
+      "editorial.open_questions[1]": "f842978da5738aae",
+      "editorial.open_questions[2]": "586c86c2bf3a524c",
+      "editorial.open_questions[3]": "b8c604eca040f156",
       "days[0].items[0].editor_note": "0f64ed82d34468b4",
       "days[1].items[0].editor_note": "757094453852504d",
       "days[2].items[0].editor_note": "dbaa1718a02a51a2",

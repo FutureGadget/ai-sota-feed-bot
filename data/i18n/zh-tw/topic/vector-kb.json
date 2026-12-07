@@ -1,0 +1,545 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/vector-kb",
+  "source_hash": "010462cf9eb4765031cced3c2baadb0104e9d1fc5ad7617729a602deecdae9f0",
+  "translated_at": "2026-12-07T05:34:47.735736+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "vector-kb",
+  "kind": "solution",
+  "title": "外部知識庫：向量與圖形檢索",
+  "area": null,
+  "status": "active",
+  "summary": "將長期記憶*移出*上下文視窗，放進外部儲存（以向量索引存放嵌入，及／或以實體與關係組成的知識圖譜），並在每一步只檢索相關的部分。AI 代理就是這樣「記得」比提示詞容量更多的內容。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>將長期記憶<em>移出</em>上下文視窗，放進外部儲存（以向量索引存放嵌入，及／或以實體與關係組成的知識圖譜），並在每一步只檢索相關的部分。AI 代理就是這樣「記得」比提示詞容量更多的內容。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>Top-k 向量相似度只是底線，不是答案。</strong>正式環境的架構逐漸收斂到混合檢索：稠密向量加上 BM25 式詞彙搜尋，經融合（例如 Reciprocal Rank Fusion）、以中繼資料過濾，再進行重新排序。知識圖譜則補足扁平嵌入在結構上的缺口：全域上下文、多跳問題與資料來源追溯。圖譜建構的成本也在下降，共現圖正取代 LLM 擷取。</p>\n<p><strong>儲存層正整併進團隊原本就在運行的基礎設施。</strong>Valkey、Elasticsearch、AlloyDB 與 DynamoDB 現在都能在營運資料旁提供向量搜尋，因此獨立的向量資料庫與其同步作業愈來愈不是必要項目。代價是要面對各廠商專屬的計費與功能，而不必維運一套新系統。</p>\n<p><strong>召回品質取決於索引的上游。</strong>嵌入模型、結構化記錄在嵌入前的序列化方式，以及重新排序步驟，對結果的影響比儲存層的選擇更大。本機儲存在流程中完全不用 LLM，也能達到很高的 LongMemEval 召回率。</p>\n<p><strong>懸而未決的問題是，相似度究竟是不是正確的基本單元。</strong>雙時態關聯式儲存、向量符號記憶與共現圖，主張應採用精確、結構化且具時間感知的召回。Root Memories 等基準測試顯示，相似度搜尋會漏掉邏輯上相關、但詞彙上不相似的事實。這些替代方案大多仍是單一專案，應視為對向量預設做法的設計壓力，而非取代方案。</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>這會增加一次檢索往返（延遲），還要維持索引的新鮮度與一致性；召回品質取決於切塊、嵌入與重新排序，且難以評估。圖譜會增加建模與維護成本，但能回答向量無法處理的多跳／關聯式查詢。</p>\n<p>將向量併入既有資料儲存可省去同步作業，但會把檢索功能與定價綁定在該廠商上。</p>\n<p>最適合持久知識量大、查詢頻率低，且變動速度慢於每一輪對話的情境。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>這是「為代理的大腦買一個資料庫」的路線：記憶規模可遠超上下文視窗，也能獨立測試，但記憶會變成自己擁有的檢索系統，並帶來新鮮度、淘汰與評估的負擔。</p>\n<p>在新增另一套系統前，先確認目前運行的資料庫能否提供向量服務。此做法與<a href=\"/topic/context-compaction\">上下文壓縮</a>互補而非取代；檢索品質與歸因請見<a href=\"/topic/grounding\">grounding</a>。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "hybrid-and-graph",
+      "title": "超越 top-k 向量：混合檢索與知識圖譜",
+      "summary": "正式環境的召回需要稠密加詞彙檢索並搭配重新排序，多跳與資料來源追溯則需要圖譜；圖譜建構不靠 LLM 擷取，成本正在下降。",
+      "count": 4
+    },
+    {
+      "key": "datastores-you-run",
+      "title": "在已在運行的資料儲存上做檢索",
+      "summary": "Valkey、Elasticsearch、AlloyDB、DynamoDB 與 Postgres 擴充套件現在都兼作向量層，並在搜尋時套用過濾以支援多租戶，省去獨立的向量資料庫及其同步作業。",
+      "count": 7
+    },
+    {
+      "key": "recall-quality",
+      "title": "召回取決於嵌入與排序，而非儲存層",
+      "summary": "嵌入模型的選擇、記錄序列化與重新排序，對召回的影響大於索引的品牌，且流程中不用 LLM 也能達到高召回。",
+      "count": 4
+    },
+    {
+      "key": "beyond-vectors",
+      "title": "結構化與非向量的記憶設計",
+      "summary": "雙時態 SQL、向量符號代數與共現圖主張，對 AI 代理記憶而言，精確、結構化的召回可能勝過相似度；多數仍屬早期專案。",
+      "count": 4
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-01-milvus-unauthenticated-takeover",
+      "topic": "vector-kb",
+      "date": "2026-12-01",
+      "title": "對 Milvus 管理連接埠發出一次未經驗證的請求，即可關閉整個叢集的驗證",
+      "theme": "datastores-you-run",
+      "html": "<p>Remedio 的揭露指出，對 Milvus 管理連接埠發出一次未經驗證的請求，就能關閉整個叢集的驗證。攻擊者隨後可控制所有已儲存的向量、文件與憑證，研究人員並將此漏洞串接成遠端程式碼執行。</p>\n<p>對開發者而言：自行代管的向量儲存存放著代理所信任的檢索語料，因此其管理平面也屬於代理的攻擊面。應讓管理連接埠不在任何可連線的網路上開放，更新至已修正的版本，且只要該連接埠曾經暴露，就應視儲存內容已遭入侵。</p>",
+      "evidence": [
+        {
+          "sid": "d5061255abe37077",
+          "title": "AI infrastructure security: Taking over a vector database without credentials"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-29-pg-pinecone-filtered-ivf",
+      "topic": "vector-kb",
+      "date": "2026-11-29",
+      "title": "pg_pinecone 為既有的 pgvector 欄位新增搜尋時過濾的向量索引",
+      "theme": "datastores-you-run",
+      "html": "<p>Pinecone 發布 pg_pinecone，這是一個 Apache-2.0 授權的 Postgres 擴充套件，無需 Pinecone 帳號即可為既有的 pgvector 欄位建立索引。其原生引擎採用 IVF 分群搭配 RaBitQ 壓縮（每個維度約一位元），並在搜尋時套用過濾，依選擇性挑選策略。對於單一租戶這類狹窄的過濾條件，搜尋後才過濾的 HNSW 可能回傳過少的資料列。</p>\n<p>依廠商提供的數據：在 10% 資料列符合條件時，它達到 <strong>1.000 召回率、耗時 12.3 ms</strong>，而使用迭代掃描的 HNSW 最佳僅 0.920（5.9 ms）。在 100 萬筆 768 維向量上，索引大小為 <strong>136 MB</strong>，半精度 HNSW 則為 2 GB。另有選用的遠端引擎，可在不改動 SQL 的情況下將搜尋卸載到 Pinecone。</p>\n<p>對開發者而言：在 Postgres 上建構多租戶 RAG，不必再在過濾與召回之間二選一。建議以自己的租戶規模分布進行基準測試。</p>",
+      "evidence": [
+        {
+          "sid": "be8b80fc934e7f93",
+          "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-jetriever-utility-scored-memory-retrieval",
+      "topic": "vector-kb",
+      "date": "2026-11-18",
+      "title": "依實用性而非相似度為每則記憶評分，在 85% 的間接查詢中將正確記憶排在第一位",
+      "theme": "beyond-vectors",
+      "html": "<p><strong>Jetriever</strong> 捨棄了代理記憶的相似度搜尋，改由決策模型（Jev）為每則已儲存的記憶評分，判斷其對當前問題的實用性。在 InMind 的 125 項間接查詢任務中（有用的記憶與問題並不相似），它在 <strong>84.8%</strong> 的案例中將標準答案的對話排在第一位。相比之下，對照組 BM25 與 MiniLM 分別只有 1.6% 與 0%。在 60 道 MemoryAgentBench 問題上，它的得分為 55.4%，ReFind 則為 44.3%。</p>\n<p>代價是要對整個記憶池進行一次模型呼叫：每道 InMind 問題約 <strong>0.008 美元</strong>，每道 MemoryAgentBench 問題 0.031 美元。對小型個人儲存而言成本不高，但會隨記憶池大小線性成長，因此在大型儲存中，較適合作為低成本第一階段過濾之後的重新排序器。</p>",
+      "evidence": [
+        {
+          "sid": "b5bf234c229cd676",
+          "title": "Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-memory",
+          "title": "Agents forget across steps and sessions"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-17-dynamodb-native-vector-search",
+      "topic": "vector-kb",
+      "date": "2026-08-17",
+      "title": "DynamoDB 在應用程式資料列旁新增原生向量搜尋",
+      "theme": "datastores-you-run",
+      "html": "<p>Amazon DynamoDB 現可將嵌入向量與應用程式資料存放在一起，並透過 <strong><code>SearchVectors</code> API</strong> 執行近似最近鄰查詢，支援篩選式相似度搜尋與可設定的索引。據報導，其規格包括最高 4,096 維、支援歐氏距離、餘弦與內積距離，並宣稱在兆級向量規模下達到個位數毫秒的延遲。</p>\n<p>對已使用 DynamoDB 的團隊來說，這省去了同步兩套系統的負擔。代價是多了一項計費項目：除了標準 DynamoDB 費用外，還會依寫入資料量、每次搜尋處理的資料量，以及儲存資料量按位元組計費。</p>",
+      "evidence": [
+        {
+          "sid": "7b2b4d44ea281840",
+          "title": "AWS Introduces Native Vector Search for DynamoDB"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-16-nemotron-3-embed-rteb",
+      "topic": "vector-kb",
+      "date": "2026-07-16",
+      "title": "NVIDIA Nemotron 3 Embed 在 RTEB 排名第一；其 1B 模型將前代的錯誤率降低 27%",
+      "theme": "recall-quality",
+      "html": "<p>NVIDIA 的 Nemotron 3 Embed 系列在多語言、多領域檢索基準測試 <strong>RTEB 總排名第 1</strong>，旗艦 8B 模型得分為 78.5%。較小的 <strong>1B 版本將前代的錯誤率降低 27%</strong>。</p>\n<p>更換嵌入模型，就能在不更動索引、切塊或重排序的情況下，拉高所有建立其上的檢索架構的上限。檢索更準確也意味著代理能以更少的搜尋呼叫找到證據，因此這既是準確度的槓桿，也是成本與延遲的槓桿。</p>",
+      "evidence": [
+        {
+          "sid": "980d749ecfc6165f",
+          "title": "NVIDIA Nemotron 3 Embed Ranks #1 Overall on RTEB, Advancing Agentic Retrieval"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-03-alloydb-ai-functions",
+      "topic": "vector-kb",
+      "date": "2026-07-03",
+      "title": "AlloyDB 在資料庫內提供向量與混合搜尋，以及自然語言查詢",
+      "theme": "datastores-you-run",
+      "html": "<p>Google 的 AlloyDB 整合了<strong>向量與混合搜尋、自然語言轉 SQL，以及 AI 函式</strong>，這些函式可直接對資料庫列呼叫 Gemini 等基礎模型，並針對這些函式帶來新的效能與成本改進。</p>\n<p>通用型營運資料庫如今也能兼任檢索層，結構化篩選與相似度搜尋可在同一個查詢中，直接對記錄系統執行。</p>",
+      "evidence": [
+        {
+          "sid": "04ca1a84bd09d4e2",
+          "title": "AlloyDB AI Functions - now with revolutionary performance boosts and cost savings"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-agentcore-metadata-filtering",
+      "topic": "vector-kb",
+      "date": "2026-07-03",
+      "title": "AgentCore Memory 新增結構化中繼資料過濾，支援多租戶召回",
+      "theme": "datastores-you-run",
+      "html": "<p>AWS 的 AgentCore Memory 現可在<strong>設定、擷取與檢索各階段攜帶中繼資料</strong>，因此在相似度排序之前，就能依租戶、文件類型或時間範圍等欄位縮小召回範圍。AWS 將此功能定位為適用於多代理與多租戶架構。</p>\n<p>中繼資料篩選是混合檢索在實務上的互補手段：它能確實落實租戶邊界，並以確定性的方式縮減候選集，而不必仰賴嵌入距離來區隔租戶。</p>",
+      "evidence": [
+        {
+          "sid": "9283a6f418d96ab7",
+          "title": "Structured memory filtering with metadata in AgentCore Memory"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-01-tigrag-token-cooccurrence-graph",
+      "topic": "vector-kb",
+      "date": "2026-07-01",
+      "title": "TIGRAG 以 token 共現建構檢索圖，而非靠 LLM 擷取",
+      "theme": "hybrid-and-graph",
+      "html": "<p>TIGRAG 以<strong>token 共現統計</strong>（對語料庫做滑動視窗計數）建構知識圖譜，而非採用 LLM 擷取流程，再將圖譜搭配神經重排序，用於多跳檢索。</p>\n<p>該研究報告指出，在多跳問答上，其表現與稠密檢索及以 LLM 擷取的 GraphRAG 相當或更好，同時縮短了索引時間、推論延遲與提示詞長度。這削弱了「圖譜建構太慢、太貴，不適合上線」的常見質疑。</p>",
+      "evidence": [
+        {
+          "sid": "c54c0758c14bd2c6",
+          "title": "Efficient Retrieval-Augmented Generation via Token Co-occurrence Graphs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-01-graphrag-vector-limits",
+      "topic": "vector-kb",
+      "date": "2026-07-01",
+      "title": "向量 RAG 在全域上下文、多跳推理與資料來源追溯上表現不足",
+      "theme": "hybrid-and-graph",
+      "html": "<p>Cassie Shum 在 InfoQ 上談 GraphRAG 的演講，指出傳統向量檢索在結構上有三個缺口：<strong>全域上下文、多跳推理與出處追溯</strong>。她提出的解法是以語意結構化的知識圖譜，將編排邏輯下推到資料層。</p>\n<p>選擇圖譜或向量，取決於相似度搜尋無法回答什麼，而非個人偏好。若問題橫跨多份文件，或需要可追溯的來源，就應規劃在資料中建立結構，而不是在上層堆疊更多提示詞邏輯。</p>",
+      "evidence": [
+        {
+          "sid": "567c0f7008740f1a",
+          "title": "Presentation: Graph RAG: Building Smarter Retrieval Workflows with Knowledge Graphs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-target-campaign-matching",
+      "topic": "vector-kb",
+      "date": "2026-06-30",
+      "title": "Target 以嵌入、向量搜尋與 LLM 重新排序，取代規則式的行銷活動比對",
+      "theme": "recall-quality",
+      "html": "<p>Target 以<strong>嵌入向量加向量搜尋再加 LLM 排序</strong>，取代原本以規則為基礎的工作流程，為預測檢索相似的歷史行銷活動。該公司表示達到 <strong>75% 的 top-1 與 100% 的 top-3 涵蓋率</strong>，並將活動成果回饋以優化檢索。</p>\n<p>這是一個正式上線的案例，其成效來自記錄的嵌入與重排序方式，以及回饋迴圈，而非向量儲存庫的選擇。</p>",
+      "evidence": [
+        {
+          "sid": "9a34e69e3da208ca",
+          "title": "Inside Target’s LLM-Based System for Semantic Matching in Marketing Forecast Pipelines"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-permutation-invariant-embeddings",
+      "topic": "vector-kb",
+      "date": "2026-06-30",
+      "title": "序列化記錄中的欄位順序，會悄悄左右嵌入檢索的品質",
+      "theme": "recall-quality",
+      "html": "<p>要嵌入結構化中繼資料記錄，必須將其欄位序列化為字串，因而需要決定欄位順序。標準的微調編碼器在以不同欄位順序重建索引時，<strong>nDCG@10 會下降 7.4 分</strong>，原因是它學到的是絕對位置，而非欄位標籤。論文提出排列不變的微調方法，以消除這種依賴。</p>\n<p>若要嵌入目錄或結構描述記錄，序列化就是檢索模型的一部分，應在調整索引之前先固定下來。</p>",
+      "evidence": [
+        {
+          "sid": "648e4fc20120543d",
+          "title": "Field Order Should Not Matter: Permutation-Invariant Embedding Model Fine-Tuning for Structured Metadata Retrieval"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-elastic-atlas-memory",
+      "topic": "vector-kb",
+      "date": "2026-06-30",
+      "title": "Elastic 開源的 Atlas 在 Elasticsearch 上建構分層的代理記憶，並透過 MCP 提供服務",
+      "theme": "datastores-you-run",
+      "html": "<p>Elastic 開源了 <strong>Atlas</strong>，它在 Elasticsearch 上保存三類代理記憶，為每位使用者隔離記憶，並透過 <a href=\"/topic/mcp\">MCP</a> 與代理連接。在其問答評估中，Recall@10 達 <strong>0.89</strong>。</p>\n<p>檢索儲存庫就是團隊已在運行的搜尋叢集，不必新增相依項目，且每位使用者的隔離由平台提供，而非靠應用程式碼實作。</p>",
+      "evidence": [
+        {
+          "sid": "ca2de3ecb9f0eb55",
+          "title": "Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-27-betterdb-valkey-context-layer",
+      "topic": "vector-kb",
+      "date": "2026-06-27",
+      "title": "BetterDB 將代理記憶、語意快取與具型別檢索整合在單一 Valkey 執行個體上",
+      "theme": "datastores-you-run",
+      "html": "<p>BetterDB 發布了採 MIT 授權、<strong>原生支援 Valkey 的上下文層</strong>：包含代理記憶、語意加多層快取，以及型別化的檢索套件（npm 與 PyPI），可在任何相容 Valkey 或 Redis 的執行個體上運作，無論是本機或託管。</p>\n<p>「另外購買向量資料庫」這一步，被併入團隊原本就在維運的快取中。記憶與快取共用同一個底層，因此不必維持兩套系統的一致性。</p>",
+      "evidence": [
+        {
+          "sid": "4532a97181f06d93",
+          "title": "Show HN: BetterDB, MIT Valkey-native context layer for AI agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-22-fernme-hebbian-memory-graph",
+      "topic": "vector-kb",
+      "date": "2026-06-22",
+      "title": "FERNme 以共現建構記憶圖，幾乎不需呼叫 LLM",
+      "theme": "beyond-vectors",
+      "html": "<p>FERNme 使用<strong>模糊邊與 Hebbian 共現規則</strong>來建立記憶標籤，藉此擴展代理的記憶圖譜。其結構來自同時出現的內容，而非嵌入向量，且更新幾乎不需要呼叫 LLM。</p>\n<p>讓 LLM 不僅退出讀取路徑，也退出<em>寫入</em>路徑，省下了多數記憶層為擷取事實而在每輪對話付出的 token 成本。這是個興趣規模的專案，應視為一種設計構想，而非基準測試結果。</p>",
+      "evidence": [
+        {
+          "sid": "eb5267262e7d31c8",
+          "title": "Show HN: FERNme – agent memory that updates with ~zero LLM calls"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-20-vsa-algebraic-memory",
+      "topic": "vector-kb",
+      "date": "2026-06-20",
+      "title": "一款程式開發代理以代數式（向量符號）記憶取代 RAG",
+      "theme": "beyond-vectors",
+      "html": "<p>Show HN 上的程式設計代理 raidho 以<strong>向量符號架構（VSA）</strong>記憶取代 RAG 式的最近鄰查找：事實透過代數的綁定與疊加運算組合，而非依嵌入距離檢索。</p>\n<p>這只是早期、單一專案的訊號，但屬於更廣泛論點的一部分：對某些代理工作負載而言，精確、結構化的召回可能勝過模糊的相似度。</p>",
+      "evidence": [
+        {
+          "sid": "e596543fdecfca96",
+          "title": "Show HN: Coding agent with algebraic memory (VSA) instead of RAG"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-20-memharness-bitemporal-sqlite",
+      "topic": "vector-kb",
+      "date": "2026-06-20",
+      "title": "Memharness 將雙時態代理記憶存放在單一 SQLite 檔案中",
+      "theme": "beyond-vectors",
+      "html": "<p>Memharness 以<strong>雙時態方式將代理記憶存於單一 SQLite 檔案</strong>：每筆事實都記錄其成立的時間與被記錄的時間，因此召回依靠時間與結構，而非嵌入向量。</p>\n<p>對於「上週二我們認為什麼」這類問題，具時間欄位的關聯式儲存能給出相似度搜尋做不到的精確答案，且不需額外維運獨立服務。</p>",
+      "evidence": [
+        {
+          "sid": "623de2bad771dca8",
+          "title": "Show HN: Memharness – Bi-temporal memory for AI agents, in one SQLite file"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-18-memweave-local-recall-no-llm",
+      "topic": "vector-kb",
+      "date": "2026-06-18",
+      "title": "一個本機記憶儲存在召回流程中不用 LLM，於 LongMemEval-S 達到 98% 的 Recall@5",
+      "theme": "recall-quality",
+      "html": "<p>開源的本機代理記憶 memweave 表示，在 <strong>LongMemEval-S 上達到 98% 的 Recall@5</strong>，且無需呼叫 LLM，也不需要 API 金鑰。</p>\n<p>光靠檢索工程，就能在標準記憶基準測試上取得高召回率。模型規模並非瓶頸，召回路徑可以維持在本機、低成本且具確定性。</p>",
+      "evidence": [
+        {
+          "sid": "2d698f04404f697d",
+          "title": "Local Agent Memory with 98% Recall-5 on LongMemEval-S, no LLMs, no API Key"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-18-hybrid-retrieval-rrf",
+      "topic": "vector-kb",
+      "date": "2026-06-18",
+      "title": "僅靠向量搜尋仍不足；以 Reciprocal Rank Fusion 融合 BM25 與向量結果",
+      "theme": "hybrid-and-graph",
+      "html": "<p>InfoQ 的一篇實務文章說明了僅依賴向量搜尋的 RAG 管線有何限制，並介紹一個內部的全方位搜尋應用，它以<strong>倒數排名融合（RRF）結合 BM25 詞彙結果與向量結果</strong>。</p>\n<p>稠密加詞彙的混合檢索，通常再接一道重排序，是正式上線的基本門檻。單純的 top-k 相似度會漏掉關鍵字搜尋能抓到的精確詞彙、ID 與名稱。</p>",
+      "evidence": [
+        {
+          "sid": "425a66a9c84b30ae",
+          "title": "Article: Why Vector Search Alone Isn't Enough: Hybrid Retrieval for RAG"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-18-agent-memory-layers-compared",
+      "topic": "vector-kb",
+      "date": "2026-06-18",
+      "title": "Letta、Mem0、Graphiti 與 Cognee 對圖譜與向量記憶抱持不同立場",
+      "theme": "hybrid-and-graph",
+      "html": "<p>一份開放代理記憶系統的調查比較了 <strong>Letta、Mem0、Graphiti 與 Cognee</strong>。它們都將外部記憶包裝成代理可呼叫的一層，差異在於事實是存放於向量索引、由實體與關係組成的知識圖譜，還是兩者並用。</p>\n<p>選擇記憶層，很大程度上就是選擇這種立場。圖譜能回答扁平嵌入所漏掉的關聯性、多跳問題，代價是建模與維護成本。</p>",
+      "evidence": [
+        {
+          "sid": "5c5003b8c444211d",
+          "title": "Agent Memory Systems and Knowledge Graphs: Letta, Mem0, Graphiti, and Cognee"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-23-grace-graphrag-evidence-interventions",
+      "topic": "grounding",
+      "topic_title": "An agent's answer is only as good as what it retrieved — and whether it can prove it",
+      "date": "2026-11-23",
+      "title": "GRACE perturbs GraphRAG evidence in four controlled ways to show where answers ignore or misuse it"
+    },
+    {
+      "id": "2026-07-14-talranker-tool-adaptive-reranking",
+      "topic": "grounding",
+      "topic_title": "An agent's answer is only as good as what it retrieved — and whether it can prove it",
+      "date": "2026-07-14",
+      "title": "TALRanker decides per document when reranking should call a search tool"
+    },
+    {
+      "id": "2026-07-14-researchqa-citation-grounding",
+      "topic": "grounding",
+      "topic_title": "An agent's answer is only as good as what it retrieved — and whether it can prove it",
+      "date": "2026-07-14",
+      "title": "ResearchQA scores whether answers are backed by verifiable citations, not just correct"
+    },
+    {
+      "id": "2026-06-24-root-memories-logical-recall",
+      "topic": "agent-memory",
+      "topic_title": "Agents forget across steps and sessions",
+      "date": "2026-06-24",
+      "title": "Similarity search misses logically relevant memories; Root Memories benchmarks the gap"
+    }
+  ],
+  "entry_count": 19,
+  "latest_entry_date": "2026-12-01",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "agent-memory",
+      "title": "Agents forget across steps and sessions"
+    },
+    {
+      "slug": "grounding",
+      "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "d5061255abe37077",
+      "title": "AI infrastructure security: Taking over a vector database without credentials"
+    },
+    {
+      "sid": "be8b80fc934e7f93",
+      "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL"
+    },
+    {
+      "sid": "b5bf234c229cd676",
+      "title": "Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility"
+    },
+    {
+      "sid": "7b2b4d44ea281840",
+      "title": "AWS Introduces Native Vector Search for DynamoDB"
+    },
+    {
+      "sid": "980d749ecfc6165f",
+      "title": "NVIDIA Nemotron 3 Embed Ranks #1 Overall on RTEB, Advancing Agentic Retrieval"
+    },
+    {
+      "sid": "04ca1a84bd09d4e2",
+      "title": "AlloyDB AI Functions - now with revolutionary performance boosts and cost savings"
+    },
+    {
+      "sid": "9283a6f418d96ab7",
+      "title": "Structured memory filtering with metadata in AgentCore Memory"
+    },
+    {
+      "sid": "c54c0758c14bd2c6",
+      "title": "Efficient Retrieval-Augmented Generation via Token Co-occurrence Graphs"
+    },
+    {
+      "sid": "567c0f7008740f1a",
+      "title": "Presentation: Graph RAG: Building Smarter Retrieval Workflows with Knowledge Graphs"
+    },
+    {
+      "sid": "9a34e69e3da208ca",
+      "title": "Inside Target’s LLM-Based System for Semantic Matching in Marketing Forecast Pipelines"
+    },
+    {
+      "sid": "648e4fc20120543d",
+      "title": "Field Order Should Not Matter: Permutation-Invariant Embedding Model Fine-Tuning for Structured Metadata Retrieval"
+    },
+    {
+      "sid": "ca2de3ecb9f0eb55",
+      "title": "Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science"
+    },
+    {
+      "sid": "4532a97181f06d93",
+      "title": "Show HN: BetterDB, MIT Valkey-native context layer for AI agents"
+    },
+    {
+      "sid": "eb5267262e7d31c8",
+      "title": "Show HN: FERNme – agent memory that updates with ~zero LLM calls"
+    },
+    {
+      "sid": "e596543fdecfca96",
+      "title": "Show HN: Coding agent with algebraic memory (VSA) instead of RAG"
+    },
+    {
+      "sid": "623de2bad771dca8",
+      "title": "Show HN: Memharness – Bi-temporal memory for AI agents, in one SQLite file"
+    },
+    {
+      "sid": "2d698f04404f697d",
+      "title": "Local Agent Memory with 98% Recall-5 on LongMemEval-S, no LLMs, no API Key"
+    },
+    {
+      "sid": "425a66a9c84b30ae",
+      "title": "Article: Why Vector Search Alone Isn't Enough: Hybrid Retrieval for RAG"
+    },
+    {
+      "sid": "5c5003b8c444211d",
+      "title": "Agent Memory Systems and Knowledge Graphs: Letta, Mem0, Graphiti, and Cognee"
+    }
+  ],
+  "updated": "2026-12-01",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "f93a651c385b5b64",
+      "summary": "45459e22bba6186c",
+      "sections[0].html": "d50d48625158e75f",
+      "sections[1].html": "a46d6051ac2bccdb",
+      "sections[2].html": "340b4a1263c306a2",
+      "sections[3].html": "d38de25c0af8f778",
+      "themes[0].title": "98175ecad37b4818",
+      "themes[1].title": "b8edc27e69267457",
+      "themes[2].title": "a1b204059397632f",
+      "themes[3].title": "b0a2544a85808433",
+      "themes[0].summary": "b8b418eb543ef129",
+      "themes[1].summary": "0b4b5c5838f8e0f3",
+      "themes[2].summary": "5a794341200a3089",
+      "themes[3].summary": "70ccc009e33848a4",
+      "entries[0].title": "fcf6ce7f112576a9",
+      "entries[1].title": "ee52e3efe5da0f39",
+      "entries[2].title": "1f5ec51863faa4c1",
+      "entries[3].title": "6af01d89c996c525",
+      "entries[4].title": "eb97c5188d72f140",
+      "entries[5].title": "7656c5b3c87ad1e0",
+      "entries[6].title": "ef44a7f4e7e5afdc",
+      "entries[7].title": "2c430233de237f79",
+      "entries[8].title": "66ce420b3b4085db",
+      "entries[9].title": "e3678ddf8855764e",
+      "entries[10].title": "3c66f8a5bea110fa",
+      "entries[11].title": "184d147fb1f460b7",
+      "entries[12].title": "309a62dfa41d9454",
+      "entries[13].title": "14b4ffc7d1807167",
+      "entries[14].title": "ea13c3562160250b",
+      "entries[15].title": "4830bad2d1bb8472",
+      "entries[16].title": "d3f43bff3c1f7602",
+      "entries[17].title": "5256b9b6c15c7ddf",
+      "entries[18].title": "493818d62a20c849",
+      "entries[0].html": "daa56b4738f41a9e",
+      "entries[1].html": "0de72ffdff928fcd",
+      "entries[2].html": "53432000a5d500be",
+      "entries[3].html": "ce503224f3b0a982",
+      "entries[4].html": "644da3929e06d266",
+      "entries[5].html": "07108f84661cb259",
+      "entries[6].html": "f41ea76483644b69",
+      "entries[7].html": "760c1c1cfce4eb87",
+      "entries[8].html": "ae70e69a39731f8c",
+      "entries[9].html": "f196534f4773fc81",
+      "entries[10].html": "104238b70f099a83",
+      "entries[11].html": "bf0bd2e92e4821f8",
+      "entries[12].html": "1e9c84a227f482bf",
+      "entries[13].html": "5e018bfa123e7ecb",
+      "entries[14].html": "688949637488b8a9",
+      "entries[15].html": "22824d265440a2a7",
+      "entries[16].html": "047dbb7f13141d18",
+      "entries[17].html": "fe5c1d7544a5d461",
+      "entries[18].html": "9ff75a817d9559cf"
+    }
+  }
+}

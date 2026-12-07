@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/dflash-speculative-decoding-on-nvidia-blackwell",
   "source_hash": "7c63f5839bc9f4e322aed28649d3f73ec0cb59a37b7339b6ea15e7737319b752",
-  "translated_at": "2026-12-06T08:41:53.928486+00:00",
+  "translated_at": "2026-12-07T05:19:05.391611+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "dflash-speculative-decoding-on-nvidia-blackwell",
@@ -67,16 +67,16 @@
     }
   ],
   "editorial": {
-    "tldr": "Speculative decoding — drafting candidate tokens ahead of the target model to cut serving latency — is a known lever for LLM inference cost. NVIDIA's June 23 developer post introduced DFlash, a speculator built on the target model's own KV projections, claiming up to 15x throughput gains on Blackwell GPUs, and Modal adopted it in production days later with its own open-source speculator models.",
+    "tldr": "推測式解碼是在目標模型之前先草擬候選 token，以降低服務延遲，是已知可壓低 LLM 推論成本的手段。NVIDIA 在 6 月 23 日的開發者文章中介紹了 DFlash，這是一種以目標模型自身 KV 投影建構的 speculator，宣稱在 Blackwell GPU 上吞吐量最高提升 15 倍。數日後，Modal 便在正式環境中採用，並推出自家的開源 speculator 模型。",
     "stale": false,
-    "whats_new": "vLLM and AMD Quark shipped EAGLE-3 speculative decoding for AMD Instinct GPUs on Jul 13, reporting up to 2.00x throughput for Kimi-K2.5 and 1.79x for MiniMax-M2.5 — the first non-NVIDIA vendor to validate speculative decoding as a production latency lever.",
-    "why_it_matters": "Speculative decoding is no longer an NVIDIA/SGLang-only trick: if you're serving on AMD Instinct, vLLM plus AMD Quark now gives you an off-the-shelf EAGLE-3 path alongside DFlash's Blackwell/SGLang path, so hardware choice no longer forces you to build custom draft models.",
-    "take_for_builders": "Running inference on Blackwell with SGLang? Evaluate the open-source DFlash speculators. On AMD Instinct? vLLM plus AMD Quark now ships EAGLE-3 with reported 1.8–2x throughput gains for Kimi-K2.5/MiniMax-M2.5 — check either path before building custom speculative decoding.",
+    "whats_new": "vLLM 與 AMD Quark 於 7 月 13 日推出適用於 AMD Instinct GPU 的 EAGLE-3 推測式解碼，據報 Kimi-K2.5 的吞吐量最高提升 2.00 倍，MiniMax-M2.5 提升 1.79 倍。這是首個驗證推測式解碼可作為正式環境延遲優化手段的非 NVIDIA 廠商。",
+    "why_it_matters": "推測式解碼已不再是 NVIDIA／SGLang 專屬的技巧：若在 AMD Instinct 上提供服務，vLLM 搭配 AMD Quark 現在提供開箱即用的 EAGLE-3 路徑，與 DFlash 的 Blackwell／SGLang 路徑並行，硬體選擇因此不再迫使團隊自行建構草稿模型。",
+    "take_for_builders": "在 Blackwell 上以 SGLang 執行推論？可評估開源的 DFlash speculator。使用 AMD Instinct？vLLM 搭配 AMD Quark 現已提供 EAGLE-3，Kimi-K2.5 與 MiniMax-M2.5 的吞吐量據報提升 1.8 至 2 倍。在自行打造推測式解碼之前，建議先檢視這兩條路徑。",
     "status": {
-      "state": "Spreading across hardware vendors",
+      "state": "擴散至各家硬體廠商",
       "tone": "rising",
       "changed": "2026-07-13",
-      "detail": "AMD Instinct gains its own speculative-decoding path (EAGLE-3 via vLLM + AMD Quark), following NVIDIA's DFlash launch and Modal's production adoption on Blackwell.",
+      "detail": "AMD Instinct 推出自家的推測式解碼路徑（透過 vLLM 與 AMD Quark 支援 EAGLE-3），繼 NVIDIA 發表 DFlash、Modal 在 Blackwell 上投入正式環境採用之後。",
       "track": [
         {
           "label": "launch",
@@ -100,36 +100,36 @@
     },
     "beats": [
       {
-        "kicker": "LAUNCH",
+        "kicker": "發表",
         "tone": "launch",
-        "headline": "NVIDIA introduces DFlash, claiming up to 15x inference gains on Blackwell",
-        "summary": "DFlash generates draft tokens in parallel using the target model's own KV projections, invented by Jian Chen and collaborators at Z Lab.",
+        "headline": "NVIDIA 推出 DFlash，宣稱在 Blackwell 上推論效能最高提升 15 倍",
+        "summary": "DFlash 利用目標模型自身的 KV 投影平行產生草稿 token，由 Z Lab 的 Jian Chen 與合作者發明。",
         "sids": [
           "99bd515fd5fd8083"
         ]
       },
       {
-        "kicker": "ADOPTED",
+        "kicker": "採用",
         "tone": "rising",
-        "headline": "Modal ships open-source DFlash speculator models with Z Lab and SGLang",
-        "summary": "Modal reports DFlash as its best-performing speculative-decoding technique, with a Qwen speculator improving over multi-token prediction by 50%+.",
+        "headline": "Modal 與 Z Lab、SGLang 合作推出開源 DFlash speculator 模型",
+        "summary": "Modal 表示 DFlash 是其表現最佳的推測式解碼技術，其 Qwen speculator 相較多 token 預測提升逾 50%。",
         "sids": [
           "62173e9d865bdec2"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "AMD Instinct gets its own speculative-decoding path via EAGLE-3 and vLLM",
-        "summary": "AMD Quark trains and quantizes EAGLE-3 draft models served through vLLM on AMD Instinct GPUs, delivering up to 2.00x throughput for Kimi-K2.5 and 1.79x for MiniMax-M2.5.",
+        "headline": "AMD Instinct 透過 EAGLE-3 與 vLLM 取得自家的推測式解碼路徑",
+        "summary": "AMD Quark 負責訓練並量化 EAGLE-3 草稿模型，由 vLLM 在 AMD Instinct GPU 上提供服務，Kimi-K2.5 的吞吐量最高提升 2.00 倍，MiniMax-M2.5 提升 1.79 倍。",
         "sids": [
           "f0c08e4beff850db"
         ]
       }
     ],
     "open_questions": [
-      "Does DFlash's speedup hold on non-Blackwell GPUs, or is it Blackwell-specific?",
-      "Will DFlash itself get ported to AMD/vLLM, or does EAGLE-3 stay the AMD-side technique?"
+      "DFlash 的加速效果在非 Blackwell GPU 上是否同樣成立，還是僅限於 Blackwell？",
+      "DFlash 本身會移植到 AMD／vLLM 嗎？還是 EAGLE-3 會持續作為 AMD 端的技術？"
     ],
     "provenance": {
       "99bd515fd5fd8083": {
@@ -144,6 +144,23 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "f8f557f984b97552",
+      "editorial.status.detail": "b5e9e8b6d8671d29",
+      "editorial.whats_new": "04be9e01b2df7433",
+      "editorial.take_for_builders": "955f95cd8feb78bc",
+      "editorial.why_it_matters": "26f05c81d0eea556",
+      "editorial.tldr": "0450f99ba195d16d",
+      "editorial.beats[0].kicker": "9612769f08f06e72",
+      "editorial.beats[1].kicker": "06d1f9ebb8ffc613",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "2ed30a04312b8c78",
+      "editorial.beats[1].headline": "cafad1029851076d",
+      "editorial.beats[2].headline": "a6b1756f09b79743",
+      "editorial.beats[0].summary": "9ca2fd6103e331ba",
+      "editorial.beats[1].summary": "b9bb131dff871eeb",
+      "editorial.beats[2].summary": "f2296085897b0859",
+      "editorial.open_questions[0]": "d54921fbb1ab7ece",
+      "editorial.open_questions[1]": "9f9e9dd08b6840c5",
       "days[0].items[0].editor_note": "3b96a52f459a6872",
       "days[1].items[0].editor_note": "85cf4d4795a2d37d",
       "days[2].items[0].editor_note": "0629ac9160f0480d"

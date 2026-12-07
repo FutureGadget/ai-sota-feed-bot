@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/large-language-2026-11-10",
   "source_hash": "74750663a90417c038cfc6e47ba4f9b3bd1afc92795e3b668e50aca3fa1bd028",
-  "translated_at": "2026-12-06T08:46:50.256896+00:00",
+  "translated_at": "2026-12-07T05:20:49.111114+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "large-language-2026-11-10",
@@ -213,32 +213,32 @@
     }
   ],
   "editorial": {
-    "tldr": "The thread re-clustered around decoding: from Nov 13 a run of arXiv papers proposed faster speculative drafters, covering parallel draft trees, grammar-forced drafts, draft calibration and KV-sharing drafters. Two hallucination-decoding papers from the earlier LLM-research cluster stayed in as side context.",
+    "tldr": "這條主線重新聚焦於解碼：自 11 月 13 日起，一系列 arXiv 論文提出更快的推測式 drafter，涵蓋平行草稿樹、文法強制草稿、草稿校準與共用 KV 的 drafter。先前 LLM 研究群組中的兩篇幻覺解碼論文則保留為背景補充。",
     "stale": false,
-    "whats_new": "Inferact and Red Hat AI released production draft models on Dec 1, DSpark for Kimi K3.1 Pro and DFlash2 for Muse Spark Open, reporting a 5.566 acceptance length on GSM8K for the Kimi draft.",
-    "why_it_matters": "Speculative decoding is moving from paper speedups to ready-made draft checkpoints for named open models, so self-hosted vLLM teams can test it without training a drafter.",
-    "take_for_builders": "If you serve Kimi K3.1 Pro or Muse Spark Open on vLLM, benchmark the released draft on your own prompt mix and measure acceptance length before enabling it by default.",
+    "whats_new": "Inferact 與 Red Hat AI 於 12 月 1 日發布了可用於正式環境的草稿模型：針對 Kimi K3.1 Pro 的 DSpark，以及針對 Muse Spark Open 的 DFlash2。其中 Kimi 草稿模型在 GSM8K 上的接受長度為 5.566。",
+    "why_it_matters": "推測式解碼正從論文中的加速數據，走向為特定開源模型提供現成的草稿檢查點，因此自行託管 vLLM 的團隊無須訓練 drafter 即可測試。",
+    "take_for_builders": "若在 vLLM 上部署 Kimi K3.1 Pro 或 Muse Spark Open，建議先以自身的提示詞組合對已發布的草稿模型做基準測試，並量測接受長度，再決定是否預設啟用。",
     "status": {
-      "state": "Drafts shipping",
+      "state": "草稿模型陸續上線",
       "tone": "launch",
       "changed": "2026-12-01",
-      "detail": "Research drafters keep landing on arXiv while the first vendor-released drafts reach vLLM users."
+      "detail": "研究型 drafter 持續出現在 arXiv，同時首批由廠商釋出的草稿模型已進入 vLLM 使用者的工作流程。"
     },
     "beats": [
       {
-        "kicker": "SERVING",
+        "kicker": "部署與服務",
         "tone": "neutral",
-        "headline": "Callo drafts on invalidated KV so agent cache misses skip the re-prefill wait",
-        "summary": "Starts the thread from a serving problem: agent context edits invalidate cached KV under prefill-decode disaggregation.",
+        "headline": "Callo 在失效的 KV 上產生草稿，讓代理遇到快取未命中時不必等待重新 prefill",
+        "summary": "這條主線從一個部署與服務問題出發：在 prefill-decode 分離架構下，代理的上下文編輯會使已快取的 KV 失效。",
         "sids": [
           "018074f62583197d"
         ]
       },
       {
-        "kicker": "SIDE THREAD",
+        "kicker": "支線",
         "tone": "neutral",
-        "headline": "Decoding as a reliability and identity tool: hallucination fixes and fingerprints",
-        "summary": "Papers that share the decoding theme but not the speed goal.",
+        "headline": "解碼作為可靠性與身分辨識工具：幻覺修正與指紋",
+        "summary": "這些論文與解碼主題相關，但目標並非加速。",
         "sids": [
           "563c7d3375862838",
           "fb7e5418185abe5a",
@@ -248,8 +248,8 @@
       {
         "kicker": "DRAFTERS",
         "tone": "rising",
-        "headline": "A burst of drafter designs: DICE, grammar drafts, corrective attention, Pando trees",
-        "summary": "Nov 20 to 24: each paper raises tokens accepted per verification step by a different route.",
+        "headline": "drafter 設計接連湧現：DICE、文法草稿、修正式注意力、Pando 樹",
+        "summary": "11 月 20 日至 24 日：每篇論文各以不同方式提高每個驗證步驟所接受的 token 數。",
         "sids": [
           "c08838a1ebaaf444",
           "b6559df505fa2a9e",
@@ -258,10 +258,10 @@
         ]
       },
       {
-        "kicker": "TOOLING",
+        "kicker": "工具",
         "tone": "rising",
-        "headline": "Drafter training gets cheaper and modular: LEGOSpec, calibration, DFly2, SpecZip",
-        "summary": "The work shifts from new decoding schemes to how drafts are built, trained and tuned.",
+        "headline": "drafter 訓練更便宜且模組化：LEGOSpec、校準、DFly2、SpecZip",
+        "summary": "研究重點從新的解碼機制，轉向草稿的建構、訓練與調校方式。",
         "sids": [
           "6f4da66d69ee069e",
           "420b2dee4fa3c677",
@@ -271,25 +271,49 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "Inferact and Red Hat AI ship DSpark and DFlash2 drafts for two open models",
+        "headline": "Inferact 與 Red Hat AI 為兩款開源模型發布 DSpark 與 DFlash2 草稿模型",
         "sids": [
           "7614136c26e5a116"
         ]
       }
     ],
     "open_questions": [
-      "Does DSpark's 5.566 GSM8K acceptance length hold on agent and coding traffic, not only math?",
-      "Will GaaD's grammar-forced drafting reach mainline vLLM for JSON and tool-call outputs?",
-      "Do the paper gains over DSpark and DFlash (Corrective Prefix Attention, DFly2) carry over to the released checkpoints?",
-      "Will drafts appear for other open-weight models, or stay limited to Kimi K3.1 Pro and Muse Spark Open?"
+      "DSpark 在 GSM8K 上 5.566 的接受長度，放到代理與程式碼流量而非僅限數學任務時是否依然成立？",
+      "GaaD 的文法強制草稿是否會進入 vLLM 主線，以支援 JSON 與工具呼叫輸出？",
+      "論文中相較 DSpark 與 DFlash 的提升（Corrective Prefix Attention、DFly2）是否同樣適用於已發布的檢查點？",
+      "其他開放權重模型是否也會出現草稿模型，還是僅限於 Kimi K3.1 Pro 與 Muse Spark Open？"
     ],
     "generated_at": "2026-12-02T00:13:24Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "a523473c4f188d60",
+      "editorial.status.detail": "c4cfa1f43f0c004f",
+      "editorial.whats_new": "65984068137991e0",
+      "editorial.take_for_builders": "5382dceccb8a996a",
+      "editorial.why_it_matters": "990458222a23a6aa",
+      "editorial.tldr": "4f3bed85de2ecb31",
+      "editorial.beats[0].kicker": "309a54a7cad27fad",
+      "editorial.beats[1].kicker": "70b507c0a73ff945",
+      "editorial.beats[2].kicker": "1d424021a038a42f",
+      "editorial.beats[3].kicker": "81133e644afc4900",
+      "editorial.beats[4].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "22fe39b58210b256",
+      "editorial.beats[1].headline": "d7c400b601397934",
+      "editorial.beats[2].headline": "b022a31da30925d8",
+      "editorial.beats[3].headline": "72e905c0cf4355c0",
+      "editorial.beats[4].headline": "67676fb629b7389e",
+      "editorial.beats[0].summary": "a7e1c23c9f4d9077",
+      "editorial.beats[1].summary": "654355f509fa3e9f",
+      "editorial.beats[2].summary": "b3aca3bb12d083de",
+      "editorial.beats[3].summary": "06a32f244fef3361",
+      "editorial.open_questions[0]": "a9c16b1a16e39dac",
+      "editorial.open_questions[1]": "019052ba25c04040",
+      "editorial.open_questions[2]": "d113c4d8b4cbb4e2",
+      "editorial.open_questions[3]": "ccee79e6432489fc",
       "days[0].items[0].editor_note": "622e4bcac6f9dff1",
       "days[1].items[0].editor_note": "6fc3733df31202e5",
       "days[2].items[0].editor_note": "0036e8f44eed54a1",

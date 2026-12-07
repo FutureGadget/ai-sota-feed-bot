@@ -1,14 +1,473 @@
 {
   "locale": "ko",
   "source_path": "/topic/speculative-decoding",
-  "source_hash": "87235188df93ba1bd1fffb761078c6bb627ae0af30b929f8ee45146b07e9b57c",
-  "translated_at": "2026-11-07T03:21:50.338660+00:00",
-  "model": "claude-opus-5-5 (refresh of google/gemma-4-e4b)",
+  "source_hash": "797653bb5f44fcc5cd1573daa37e67915cff569fa4c2fa0e7383dca808b911b9",
+  "translated_at": "2026-12-07T04:53:32.499395+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
-  "title": "추측적 디코딩: 저비용 초안 작성 및 병렬 검증",
-  "description": "작은 draft 모델이나 가벼운 head로 후보 토큰 여러 개를 싸게 생성한 뒤, 전체 모델이 한 번의 병렬 forward pass로 검증합니다. 출력 분포를 바꾸지 않고 지연을 줄입니다.",
-  "intro": [
-    "작은 draft 모델이나 가벼운 head로 후보 토큰 여러 개를 싸게 생성한 뒤, 전체 모델이 한 번의 병렬 forward pass로 검증하게 합니다.",
-    "채택된 토큰은 '공짜'로 얻어지므로 출력 분포를 바꾸지 않고 지연이 줄어듭니다. agent의 실제 소요 시간을 지배하는, 한 번에 한 토큰씩 순차적으로 진행되는 디코딩을 겨냥합니다."
-  ]
+  "slug": "speculative-decoding",
+  "kind": "solution",
+  "title": "추측 디코딩: 저렴하게 초안을 만들고 병렬로 검증한다",
+  "area": null,
+  "status": "active",
+  "summary": "작은 *초안(draft)* 모델(또는 경량 헤드)로 후보 토큰 여러 개를 저렴하게 생성한 뒤, 전체 모델이 단일 병렬 포워드 패스로 이를 검증한다. 채택된 토큰은 \"공짜\"로 얻어지므로 출력 분포를 바꾸지 않고 레이턴시가 줄어든다. 에이전트의 실제 소요 시간을 좌우하는, 한 번에 토큰 하나씩 엄격히 순차적으로 진행되는 디코딩을 겨냥한다.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>작은 <em>초안(draft)</em> 모델(또는 경량 헤드)로 후보 토큰 여러 개를 저렴하게 생성한 뒤, 전체 모델이 단일 병렬 포워드 패스로 이를 검증한다. 채택된 토큰은 &quot;공짜&quot;로 얻어지므로 출력 분포를 바꾸지 않고 레이턴시가 줄어든다. 에이전트의 실제 소요 시간을 좌우하는, 한 번에 토큰 하나씩 엄격히 순차적으로 진행되는 디코딩을 겨냥한다.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p>추측 디코딩은 이제 오픈 모델 배포 방식의 일부가 됐다. Kimi K3.1 Pro 같은 1조 파라미터급 모델은 공개된 DSpark, DFlash2 드래프터와 함께 나오며, vLLM은 새 모델의 day-0 지원에 추측 디코딩을 포함해 제공한다.</p>\n<p><strong>초안 방식은 워크로드별로 고르는 선택이다.</strong> 네이티브 MTP 헤드, EAGLE-3, 병렬 드래프터(DFlash, DSpark), 초안 모델이 필요 없는 suffix 디코딩은 모두 NVIDIA와 AMD 환경의 vLLM에서 동작한다. 일반적인 속도 향상은 1.6~2.9배이며, 벤더가 내세우는 최대 15배는 상한선일 뿐 계획용 수치가 아니다.</p>\n<p><strong>조정해야 할 수치는 채택률이며, 에이전트 출력은 예측하기 쉽다.</strong> 최근 방식들은 드래프터를 키우지 않고도 채택률을 높인다. 문법으로 강제된 토큰은 JSON과 도구 호출에서 공짜 두 번째 초안 역할을 하고, 드래프터에 temperature 스케일링을 적용하면 최대 약 10% 개선되며, GPU suffix 디코딩은 반복되는 코드와 도구 출력을 활용해 동시 요청 256개에서도 일반 디코딩보다 빠르다. 최적 설정은 초안 예산에 따라 달라진다. 256노드 트리에 맞춰 조정한 sharpness는 샘플링된 체인에서 타깃 호출을 3~7% 더 늘리므로, 실제 서빙하는 예산에서 드래프터를 벤치마크해야 한다.</p>\n<p><strong>평균 처리량은 꼬리 구간의 성능 저하를 가린다.</strong> 배치에서는 한 요청의 초안이 길어지면 모든 요청의 스텝이 길어진다. SGLang의 기본 설정은 처리량을 13% 높이면서 요청의 약 4분의 1을 느리게 했다. 요청별 지연 상한을 두면 이득은 유지하면서 성능 저하를 1% 미만으로 줄일 수 있다.</p>\n<p><strong>손실형 변형에는 보안 비용이 따른다.</strong> 완화된 채택 기준은 유용성을 낮추는 것보다 더 빠르게 탈옥과 인젝션 성공률을 높이므로, 무손실 검증이 여전히 안전한 기본값이다.</p>\n<p><strong>남은 과제는 긴 에이전트 컨텍스트다.</strong> 드래프터의 채택률은 필요한 텍스트까지의 거리가 멀어질수록 떨어지고, 드래프터의 KV 메모리는 타깃과 자원을 놓고 경쟁한다. 타깃의 캐시와 희소 어텐션을 공유하는 드래프터, 드래프터와 검증자가 서로 다른 컨텍스트를 보는 비대칭 방식이 현재 연구에서 나온 해법이지만 아직 프레임워크 기본값은 아니다.</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>Lossless by construction: the full model still verifies every token, so quality is unchanged. The win depends entirely on <strong>acceptance rate</strong>. If draft and target disagree often (out-of-distribution inputs, a poorly matched draft model), you pay for the draft <em>and</em> the verify and can come out slower.</p>\n<p>It costs extra memory and serving complexity: a second model or draft head to host and keep in sync with the target. The speedup is real on decode-bound, long-output work but marginal on short replies or prefill-bound prompts.</p>\n<p>Treat it as a serving-layer knob tuned to the actual workload. Workload characterization (<a href=\"/topic/agent-latency\">agent latency</a>) and speculation are complementary, not alternatives.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>품질을 맞바꾸지 않고 쓸 수 있는 몇 안 되는 레이턴시 개선 수단이다. 출력이 타깃 모델 단독으로 만들어낼 결과와 일치하므로, 초안 조합만 조정해 두면 폭넓게 켜도 안전하다.</p>\n<p>에이전트 트래픽에서는 루프 단계마다 같은 순차 디코딩 비용을 치르기 때문에, 호출당 절감분이 실행 전체에서 누적된다. 더 작은 손실형 모델을 쓰기 전에 자체 트레이스로 먼저 검증하고, TTFT와 처리량 옆에 채택률도 서빙 대시보드에 추가하는 것이 좋다.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "serving-default",
+      "title": "프로덕션 서빙의 기본값으로서의 추측 디코딩",
+      "summary": "추측 디코딩은 이제 모델과 함께 배포된다. 오픈 드래프터가 1조 파라미터급 모델 출시와 vLLM의 day-0 지원에 맞춰 나오므로, 자체 호스팅하는 쪽이 직접 학습할 일은 드물다.",
+      "count": 4
+    },
+    {
+      "key": "draft-methods",
+      "title": "모델과 가속기별로 초안 방식을 고르고 튜닝하기",
+      "summary": "초안 방식은 서빙 예산에 맞춰 튜닝하는 워크로드별 선택이다. 최근 연구는 구조화된 출력, 보정된 초안, 반복적인 텍스트에서 채택률을 높이고 초안 생성과 검증을 겹쳐 수행한다.",
+      "count": 10
+    },
+    {
+      "key": "agent-context",
+      "title": "긴 에이전트 컨텍스트를 위한 추측 디코딩",
+      "summary": "드래프터의 채택률은 필요한 텍스트까지의 거리가 멀어질수록 떨어진다. 연구에서 나온 해법으로는 캐시 공유, 드래프터와 검증자가 서로 다른 컨텍스트를 보게 하는 방식 등이 있다.",
+      "count": 2
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-04-headstart-overlapped-drafting",
+      "topic": "speculative-decoding",
+      "date": "2026-12-04",
+      "title": "HeadStart는 현재 블록을 검증하는 동안 다음 블록의 초안을 만들어 속도 향상을 최대 54포인트 더한다",
+      "theme": "draft-methods",
+      "html": "<p>DFlash 같은 병렬 드래프터도 다음 블록의 초안을 만들기 전에 검증이 끝나기를 기다린다. HeadStart는 검증자의 중간 레이어에 작은 프로브를 추가해 첫 번째 거부 위치와 그 보정 토큰을 예측한다. 고정된 드래프터는 가장 가능성 높은 결과들에 대한 이어지는 초안을 한 번의 패킹된 패스로 준비하고, 최종 판정과 일치하는 것을 재사용한다.</p>\n<p>재사용된 제안도 모두 표준 검증을 거치므로 그리디 출력은 달라지지 않는다. 단일 H200에서 7개 벤치마크 스위트를 돌린 결과, 순차 드래프팅 대비 AR 정규화 속도 향상이 DFlash에서 최대 54%포인트, DSpark에서 44%포인트 높아졌다. 수치는 저자가 보고한 것이다.</p>\n<p>개발자에게 의미하는 바: 추측 디코딩에 남은 여지는 초안과 검증 사이의 인계 구간이다. 이를 줄이려면 타깃 모델마다 학습된 프로브가 필요하다.</p>",
+      "evidence": [
+        {
+          "sid": "c2aa55286cb0c67b",
+          "title": "HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-04-budget-decides-drafter",
+      "topic": "speculative-decoding",
+      "date": "2026-12-04",
+      "title": "최적의 드래프터는 초안 예산에 따라 달라지므로, 체인과 트리에는 sharpness를 따로 튜닝해야 한다",
+      "theme": "draft-methods",
+      "html": "<p>논문은 단일 토큰 채택률이 total variation으로 정해지는 반면, 드래프트 노드 B개로 이루어진 트리는 타깃 텍스트에 대한 드래프터의 크로스 엔트로피로 log B를 나눈 값 정도를 채택한다고 보인다. 따라서 채택률 하나만으로는 예산이 다른 드래프터들의 순위를 매길 수 없다.</p>\n<p>드래프터 13개를 비교한 결과, 최적 sharpness(확률의 거듭제곱)는 8토큰 체인이 256노드 트리보다 높다. 트리에 맞춰 보정한 sharpness는 샘플링된 체인에서 타깃 호출을 3~7% 더 늘린다. 응답 10개로 보정하자 Qwen3와 Gemma 드래프터 3종에서 트리 타깃 호출이 10~14% 줄었다.</p>\n<p>vLLM에서 temperature 1.5로 Llama-3.2-1B 드래프터를 쓴 경우, 샘플링 드래프팅은 자기회귀 디코딩보다 1.94배 빨랐고 기본 그리디 드래프팅은 더 느렸다.</p>\n<p>개발자에게 의미하는 바: 실제 서빙 예산과 샘플링 temperature에서 드래프터를 벤치마크해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "d526432ebc1d9971",
+          "title": "The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-03-far-not-long-drafters",
+      "topic": "speculative-decoding",
+      "date": "2026-12-03",
+      "title": "긴 입력에서 드래프터의 채택률은 입력 길이가 아니라 필요한 텍스트까지의 거리에 따라 급락한다",
+      "theme": "agent-context",
+      "html": "<p>널리 쓰이는 드래프터는 타깃 모델이 잘 처리하는 긴 입력에서 수용률이 떨어진다. 이 논문은 그 원인이 주로 거리에 있다고 본다. 드래프터는 필요한 텍스트가 유효 범위, 즉 학습 중 접한 가장 먼 거리 안에 있는 동안에는 수용률을 유지하지만, 그 텍스트가 더 멀리 있으면 수용률이 크게 떨어진다. 전체 입력 길이도 수용률을 낮추지만 영향은 더 작다. 저자들은 EAGLE-3에서 이 근접성 법칙을 관찰했다고 밝혔다.</p>\n<p>개발자 참고: 에이전트 컨텍스트는 윈도우 깊숙한 곳의 도구 출력이나 지시를 참조하는 경우가 많다. 짧은 프롬프트에서 얻은 속도 향상이 그대로 이어지리라 기대하기 전에, 실제 컨텍스트 길이와 참조 거리로 드래프터를 벤치마크해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "5af3f1d86d073758",
+          "title": "Far, Not Just Long: What Limits Long-Context Speculative Decoding"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-cadence-speculation-externality",
+      "topic": "speculative-decoding",
+      "date": "2026-12-03",
+      "title": "기본 추측 디코딩은 배치 요청의 4분의 1을 느리게 하며, Cadence는 요청별 지연에 상한을 둔다",
+      "theme": "serving-default",
+      "html": "<p>배치에서는 모든 요청이 같은 디코드 스텝을 함께 기다리므로, 한 요청의 드래프트 토큰이 모든 요청의 스텝을 늘린다. 드래프트가 수용된 요청만 그 대가를 돌려받는다. 112개 요청 스텝 하나에서 SGLang의 기본 스펙큘레이션은 일반 디코딩보다 처리량을 13% 높였지만 <strong>요청의 26%는 오히려 느려졌다</strong>.</p>\n<p>Cadence는 요청별 지연을 자기회귀 디코딩 대비 일정 한도로 제한하는 스텝 단위 컨트롤러다. 여유가 있으면 요청마다 드래프트 토큰 하나를 항상 검증하고, 나머지는 효과가 가장 클 것으로 예상되는 드래프트로 채운다. Qwen3-32B에서 초당 33.8개 요청 조건일 때 일반 디코딩 대비 처리량이 1.30배, SGLang 기본값 대비 1.26배 늘고, 성능 저하 비율은 31.4%에서 0.53%로 줄었다.</p>\n<p>개발자 참고: 평균 처리량은 꼬리 구간의 성능 저하를 가린다. 부하 상황에서 스펙큘레이션을 켜기 전에 요청별 레이턴시를 확인해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "2deaaaed6bfc48e9",
+          "title": "Cadence: Regulating the Speculation Externality in LLM Serving"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-vllm-suffix-decoding-mrv2",
+      "topic": "speculative-decoding",
+      "date": "2026-12-01",
+      "title": "vLLM이 suffix 디코딩을 GPU로 옮겨, 부하가 높은 상황에서도 추측 디코딩을 쓰지 않을 때보다 빠르게 유지한다",
+      "theme": "draft-methods",
+      "html": "<p>vLLM v0.34.0은 반복되는 텍스트로 토큰을 예측하는, 드래프트 모델이 필요 없는 스펙큘레이터인 suffix decoding을 GPU 위의 Model Runner V2에서 비동기 스케줄링과 함께 다시 구현했다. 더 이상 Arctic Inference 패키지가 필요 없다. 프로젝트는 적응형 검증을 적용하면 기존 버전 대비 오프라인 처리량이 동시 요청 64개까지는 <strong>1.05–1.22배</strong>, 128–256개에서는 <strong>1.19–1.33배</strong>라고 밝혔다. 기존 버전은 높은 부하에서 일반 디코딩보다 뒤처졌지만 새 버전은 계속 앞선다.</p>\n<p>개발자 참고: 에이전트 워크로드는 코드, JSON, 도구 출력을 반복하는데, suffix decoding이 효과를 내는 영역이다. 이제 추가 모델이 필요 없고 높은 동시성에서도 손해를 보지 않는다.</p>",
+      "evidence": [
+        {
+          "sid": "8f8e5493b6b64a5c",
+          "title": "Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-kimi-k31-muse-spark-drafters",
+      "topic": "speculative-decoding",
+      "date": "2026-12-01",
+      "title": "vLLM에서 Kimi K3.1 Pro와 Muse Spark Open용 오픈 DSpark, DFlash2 드래프터가 공개됐다",
+      "theme": "serving-default",
+      "html": "<p>Inferact와 Red Hat AI는 1조 파라미터급 오픈 모델 두 개, Kimi K3.1 Pro와 Muse Spark Open용 드래프트 모델 DSpark와 DFlash2를 평가 결과와 함께 공개했다. vLLM에는 드래프터가 타깃의 구조를 그대로 따르는 대신 자체 어텐션 아키텍처를 쓸 수 있도록 KV 캐시 변경이 추가됐다.</p>\n<p>개발자 참고: 프런티어급 오픈 모델을 직접 호스팅하더라도 이제 드래프터를 직접 학습할 필요는 없다. 무손실 스펙큘레이션이 릴리스 패키지의 일부가 되고 있으므로, 순수 디코드 속도만으로 배포 규모를 산정하기 전에 공개된 드래프터가 있는지 확인해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "7614136c26e5a116",
+          "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-26-dfly2-shared-sparsity",
+      "topic": "speculative-decoding",
+      "date": "2026-11-26",
+      "title": "DFly2는 타깃 자체의 KV 캐시와 희소 인덱스 선택을 이용해 긴 컨텍스트 추측 디코딩용 초안을 만든다",
+      "theme": "draft-methods",
+      "html": "<p>긴 컨텍스트에서는 드래프터가 별도의 KV 캐시를 갖는 비용이 커진다. DFly2는 자체 캐시를 두지 않는 블록 병렬 드래프터로, 타깃 모델의 KV 캐시와 타깃의 쿼리별 희소 어텐션 선택을 재사용한다. 저자들은 DFlash와 DSpark 드래프터보다 스텝당 더 많은 토큰이 수용된다고 보고했다.</p>\n<p>개발자 참고: 긴 에이전트 컨텍스트에서는 드래프터 메모리가 타깃과 KV 공간을 두고 경쟁한다. 타깃의 캐시와 희소성을 공유하는 드래프터는 이 비용을 없애며, GPU 하나에서 긴 세션을 많이 서빙할 때 가장 중요하다.</p>",
+      "evidence": [
+        {
+          "sid": "bb4c90dec13b8ea7",
+          "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-draft-temperature-calibration",
+      "topic": "speculative-decoding",
+      "date": "2026-11-25",
+      "title": "드래프트 모델에 temperature 스케일링을 적용하면 거의 비용 없이 추측 채택 길이가 최대 약 10% 늘어난다",
+      "theme": "draft-methods",
+      "html": "<p>드래프트 분포가 타깃 분포와 어긋나면 스펙큘레이티브 디코딩의 속도가 떨어진다. 이 논문은 드래프트 모델에 사후 보정, 주로 표준 <strong>temperature scaling</strong>을 적용해 추가 연산이 거의 없고 어느 모델도 재학습하지 않으면서 여러 작업에서 수용 길이를 최대 약 <strong>10%</strong> 늘렸다고 보고한다.</p>\n<p>개발자 참고: 드래프터를 교체하거나 재학습하기 전에, 자체 트래픽에서 타깃에 맞춰 보정해 보는 편이 낫다. 파라미터 하나만 맞추면 된다.</p>",
+      "evidence": [
+        {
+          "sid": "420b2dee4fa3c677",
+          "title": "Draft Calibration for Speculative Decoding: Accelerating LLM Serving by Matching Draft and Target Distributions"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-24-grammar-as-draft",
+      "topic": "speculative-decoding",
+      "date": "2026-11-24",
+      "title": "문법으로 강제된 토큰이 두 번째 드래프터 역할을 해 JSON과 도구 호출 출력의 채택 길이를 높인다",
+      "theme": "draft-methods",
+      "html": "<p>구조화된 출력에서는 스펙큘레이티브 드래프터가 문법을 보지 못해, 검증기가 거부하는 잘못된 키와 구분자를 계속 제안한다. <em>Grammar-as-a-Draft</em>는 드래프터의 제안과 문법 엔진이 이미 강제하는 토큰을 병합하며, 검증 단계는 강제된 토큰을 로짓 계산 없이 수용한다. 새 커널이 필요 없고 MTP, DFlash, n-gram 드래프터와 함께 쓸 수 있다. 저자들은 vLLM과 TPU v7x의 Rust 런타임에서 더 긴 수용 길이와 더 빠른 디코딩을 보였다. 정규형으로 강제된 토큰을 확정하면 출력 분포가 약간 달라진다.</p>\n<p>개발자 참고: 에이전트는 도구 호출과 JSON 응답에서 많은 출력 토큰을 쓰는데, 그 상당 부분은 문법이 이미 알고 있다.</p>",
+      "evidence": [
+        {
+          "sid": "b6559df505fa2a9e",
+          "title": "Grammar-as-a-Draft: More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        },
+        {
+          "slug": "tool-use",
+          "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-11-securesd-early-token-verification",
+      "topic": "speculative-decoding",
+      "date": "2026-10-11",
+      "title": "손실형 추측 디코딩은 유용성을 낮추는 것보다 더 빠르게 탈옥과 인젝션 성공률을 높인다",
+      "theme": "draft-methods",
+      "html": "<p>손실 있는 스펙큘레이티브 디코딩 방식들을 측정한 연구는 보안과 효용 사이의 비대칭을 발견했다. 추론이 빨라질수록 유틸리티 저하보다 탈옥과 프롬프트 인젝션 공격 성공률이 훨씬 빠르게 오른다. 저자들은 이 손실의 원인이 드래프트 모델이 제안한 초반 토큰에 있다고 추적했다.</p>\n<p>해결책인 <strong>SecureSD</strong>는 디코딩 초반 위치의 드래프트 토큰에 더 엄격한 검증 기준을 적용하며, 효율과 유틸리티를 유지하면서 보안이 개선됐다고 보고한다(논문 보고 수치이며 배포 수치는 없음).</p>\n<p>개발자 참고: 처리량을 얻으려고 손실 있는 수용을 켠다면, 기본 모델만이 아니라 스펙큘레이션을 적용한 구성에서 인젝션과 탈옥 테스트 스위트를 다시 돌려야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "c47efdba3284bb9f",
+          "title": "Secure Speculative Decoding for Large Language Models"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        },
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-28-vllm-amd-method-benchmarks",
+      "topic": "speculative-decoding",
+      "date": "2026-08-28",
+      "title": "vLLM이 AMD GPU에서 다섯 가지 초안 방식을 벤치마크했으며, 최적의 방식은 모델과 작업에 따라 다르다",
+      "theme": "draft-methods",
+      "html": "<p>AMD Instinct GPU에서의 스펙큘레이티브 디코딩에 관한 vLLM 가이드는 네이티브 MTP, Gemma 4의 짝지어진 MTP 체크포인트, EAGLE-3, 병렬 드래프트 방식인 DFlash, DSpark(DFlash에 Markov 헤드를 더한 방식)를 비교한다. 어떤 방식이 가장 좋은지는 모델과 벤치마크에 따라 달라진다.</p>\n<ul><li>Gemma-4-26B: DFlash로 MATH500에서 <strong>2.87배</strong>, Gemma 4 MTP로 GSM8K에서 2.74배</li><li>Qwen3.5-122B: 네이티브 MTP로 MATH500에서 2.20배</li><li>Kimi-K2.5: DFlash로 MATH500에서 2.68배, Qwen3-8B: DSpark로 GSM8K에서 1.63배</li></ul>\n<p><code>num_speculative_tokens</code>는 워크로드별로 조정해야 한다(DFlash는 보통 N=7 근처에서 최고점). 이득보다 비용이 큰 조합을 잡아내려면 엔드투엔드 처리량만이 아니라 평균 수용 길이와 위치별 수용률도 확인해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "b4fa4d7778a6247d",
+          "title": "Exploring Speculative Decoding in vLLM on AMD GPUs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-asymspec-asymmetric-context",
+      "topic": "speculative-decoding",
+      "date": "2026-08-28",
+      "title": "AsymSpec은 드래프터가 전체 컨텍스트를 읽고 검증자는 압축된 뷰로 디코딩하게 한다",
+      "theme": "agent-context",
+      "html": "<p>AsymSpec은 드래프터와 검증기가 동일한 컨텍스트를 공유한다는 가정을 버린다. 경량 드래프터는 에이전트의 압축되지 않은 전체 입력을 읽고, 대형 검증기는 압축된 뷰로 작업한다. 로짓의 대조적 δ-퓨전과 발산 인식 수용 게이트가 검증을 안정적으로 유지한다.</p>\n<p>논문은 전체 컨텍스트 디코딩과 비교해 <strong>전체 컨텍스트 정확도의 약 90%를 유지하면서 처리량 1.3-1.7배, 연산량 0.2-0.3배</strong>를 달성했다고 보고한다. 이는 커지는 컨텍스트를 압축해 비용을 통제하면 대개 작업 정확도도 잃는다는 에이전트의 상충 관계를 겨냥한 것이다. 연구 결과이며 아직 서빙 프레임워크 기능은 아니다.</p>",
+      "evidence": [
+        {
+          "sid": "aad81dd5a952ad5d",
+          "title": "AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-26-vllm-inkling-day0-mtp",
+      "topic": "speculative-decoding",
+      "date": "2026-07-26",
+      "title": "vLLM v0.26.0은 새 모델의 day-0 지원의 일부로 MTP 추측 디코딩을 제공한다",
+      "theme": "serving-default",
+      "html": "<p>vLLM v0.26.0은 Inkling 모델 계열을 추가하면서 첫 릴리스부터 기본 모델링, 구간별 CUDA 그래프, LoRA, NVFP4 양자화, <strong>MTP=1 스펙큘레이티브 디코딩</strong>까지 전체 지원 스택을 갖췄다.</p>\n<p>이제 스펙큘레이션은 이후 최적화 단계에서 덧붙이는 것이 아니라 모델 출시 단계부터 계획된다. vLLM에서 새 모델을 도입할 때는 드래프트 구성을 직접 만들기 전에 해당 모델의 스펙큘레이션 경로가 이미 지원되는지 확인해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "b811cc97eff4aae9",
+          "title": "vllm v0.26.0"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-14-amd-quark-eagle3",
+      "topic": "speculative-decoding",
+      "date": "2026-07-14",
+      "title": "AMD Quark는 Instinct GPU에서 EAGLE-3 초안을 학습하고 서빙해 처리량을 최대 2배까지 높인다",
+      "theme": "draft-methods",
+      "html": "<p>AMD의 Quark 툴킷이 이제 Instinct GPU에서 vLLM으로 <strong>EAGLE-3</strong> 드래프트 모델을 학습, 양자화, 서빙한다. AMD는 Kimi-K2.5에서 최대 <strong>2.00배 처리량</strong>, MiniMax-M2.5에서 1.79배를 보고했다.</p>\n<p>드래프트 후 검증 방식은 더 이상 특정 벤더의 실리콘에 묶여 있지 않다. 혼합 또는 비NVIDIA 플릿을 운영하는 팀은 양쪽에서 같은 서빙 옵션을 기대할 수 있지만, 드래프트 모델은 여전히 타깃마다 학습해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "f0c08e4beff850db",
+          "title": "EAGLE-3 Speculative Decoding on AMD Instinct GPUs: Training and Serving with vLLM and AMD Quark"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-modal-decagon-production-latency",
+      "topic": "speculative-decoding",
+      "date": "2026-06-30",
+      "title": "Modal과 Decagon은 워크로드에 맞춰 추측 디코딩을 튜닝해 프로덕션 추론 레이턴시를 줄였다",
+      "theme": "serving-default",
+      "html": "<p>Modal과 Decagon은 기본 설정을 그대로 쓰는 대신 <strong>드래프트/검증 모델 쌍을 Decagon의 실제 트래픽에 맞게 튜닝</strong>해, 프로덕션 환경에서 speculative decoding으로 SOTA 수준의 추론 레이턴시를 달성한 과정을 설명했다.</p>\n<p>이 글은 speculation을 벤치마크 결과가 아니라 자신의 스택에서도 재현할 수 있는 실전 레이턴시 개선책으로 다룬다. 개발자에게 주는 교훈은 속도 향상 폭이 워크로드에 따라 달라지므로 자신의 트레이스로 직접 측정해야 한다는 점이다.</p>",
+      "evidence": [
+        {
+          "sid": "62173e9d865bdec2",
+          "title": "Achieve state-of-the-art inference latencies with speculative decoding"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-dflash-blackwell-15x",
+      "topic": "speculative-decoding",
+      "date": "2026-06-30",
+      "title": "NVIDIA는 DFlash 추측 디코딩으로 Blackwell에서 추론 성능이 최대 15배 향상된다고 밝혔다",
+      "theme": "draft-methods",
+      "html": "<p>NVIDIA는 토큰을 하나씩이 아니라 여러 개 병렬로 드래프트하는 speculative decoding 기법 DFlash를 Blackwell GPU에서 사용해 추론 성능이 <strong>최대 15배</strong> 향상됐다고 밝혔다.</p>\n<p>이 수치는 계획 수립용 값이 아니라 벤더가 제시한 상한선으로 보는 편이 맞다. 의미 있는 신호는 가속기 벤더가 draft-and-verify를 서빙 프레임워크에 맡기지 않고 자사 하드웨어에 맞게 직접 튜닝하기 시작했다는 점이다.</p>",
+      "evidence": [
+        {
+          "sid": "99bd515fd5fd8083",
+          "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-21-rigtune-measured-serving-config",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-11-21",
+      "title": "Measured serving-config search beat expert vLLM settings by 1.5-2.3x, with a different winner per model"
+    },
+    {
+      "id": "2026-08-28-asymspec-asymmetric-speculative-decoding",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-08-28",
+      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
+    }
+  ],
+  "entry_count": 16,
+  "latest_entry_date": "2026-12-04",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "agent-latency",
+      "title": "Agent loops multiply per-call latency into slow, expensive runs"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "c2aa55286cb0c67b",
+      "title": "HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding"
+    },
+    {
+      "sid": "d526432ebc1d9971",
+      "title": "The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding"
+    },
+    {
+      "sid": "5af3f1d86d073758",
+      "title": "Far, Not Just Long: What Limits Long-Context Speculative Decoding"
+    },
+    {
+      "sid": "2deaaaed6bfc48e9",
+      "title": "Cadence: Regulating the Speculation Externality in LLM Serving"
+    },
+    {
+      "sid": "8f8e5493b6b64a5c",
+      "title": "Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2"
+    },
+    {
+      "sid": "7614136c26e5a116",
+      "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open"
+    },
+    {
+      "sid": "bb4c90dec13b8ea7",
+      "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity"
+    },
+    {
+      "sid": "420b2dee4fa3c677",
+      "title": "Draft Calibration for Speculative Decoding: Accelerating LLM Serving by Matching Draft and Target Distributions"
+    },
+    {
+      "sid": "b6559df505fa2a9e",
+      "title": "Grammar-as-a-Draft: More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs"
+    },
+    {
+      "sid": "c47efdba3284bb9f",
+      "title": "Secure Speculative Decoding for Large Language Models"
+    },
+    {
+      "sid": "b4fa4d7778a6247d",
+      "title": "Exploring Speculative Decoding in vLLM on AMD GPUs"
+    },
+    {
+      "sid": "aad81dd5a952ad5d",
+      "title": "AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs"
+    },
+    {
+      "sid": "b811cc97eff4aae9",
+      "title": "vllm v0.26.0"
+    },
+    {
+      "sid": "f0c08e4beff850db",
+      "title": "EAGLE-3 Speculative Decoding on AMD Instinct GPUs: Training and Serving with vLLM and AMD Quark"
+    },
+    {
+      "sid": "62173e9d865bdec2",
+      "title": "Achieve state-of-the-art inference latencies with speculative decoding"
+    },
+    {
+      "sid": "99bd515fd5fd8083",
+      "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer"
+    }
+  ],
+  "updated": "2026-12-04",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "bda8ae1d98d1c9cd",
+      "summary": "0e83f0ababbcfb40",
+      "sections[0].html": "50c0397351c2044c",
+      "sections[1].html": "6031a5fd26cb2c68",
+      "sections[3].html": "2ee39352e8551e67",
+      "themes[0].title": "0a74b2e7613367d8",
+      "themes[1].title": "42624e775e982c79",
+      "themes[2].title": "a87d6632fb7b9bee",
+      "themes[0].summary": "5f1d32f11a2712ff",
+      "themes[1].summary": "b733e8d75ab03f92",
+      "themes[2].summary": "708dfc705e432f6c",
+      "entries[0].title": "8f468708c02850e4",
+      "entries[1].title": "6783d7709584c5d8",
+      "entries[2].title": "1fc3691a21303493",
+      "entries[3].title": "5f63fb6e74be55e8",
+      "entries[4].title": "cbcdc34654afa11d",
+      "entries[5].title": "5048d3b03508b1b6",
+      "entries[6].title": "ff547024d15ba5c0",
+      "entries[7].title": "00e67a641d7c01ad",
+      "entries[8].title": "6b858545729e9e66",
+      "entries[9].title": "884373db7ae802fd",
+      "entries[10].title": "8786d4700d45fb03",
+      "entries[11].title": "847fcf1f6c75beaf",
+      "entries[12].title": "698d8a312f7bef40",
+      "entries[13].title": "081a45f0d217dca2",
+      "entries[14].title": "909deed84a90da5f",
+      "entries[15].title": "28ea3bff58eb937e",
+      "entries[0].html": "a67145966007023f",
+      "entries[1].html": "7998ec6fae5bbc62",
+      "entries[2].html": "ac1294f595d9ac55",
+      "entries[3].html": "02a1b193af52b87a",
+      "entries[4].html": "bd97e675647dcf72",
+      "entries[5].html": "0a371213ac7e6062",
+      "entries[6].html": "26f94245c0544a9b",
+      "entries[7].html": "edd675e2697b8ed6",
+      "entries[8].html": "0c7b5494eadf61b8",
+      "entries[9].html": "901cc06da10ce725",
+      "entries[10].html": "7248515bfb6a7c8a",
+      "entries[11].html": "31c0999f044eab59",
+      "entries[12].html": "e153e831966b557a",
+      "entries[13].html": "ceab62c6000fff65",
+      "entries[14].html": "b178d4a726c93220",
+      "entries[15].html": "3eaaa91fbb2f27ec"
+    }
+  }
 }

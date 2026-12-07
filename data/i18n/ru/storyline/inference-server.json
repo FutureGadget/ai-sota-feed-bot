@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/inference-server",
   "source_hash": "73ace2667ddc7ed1bb311e704bf053cc1c0a27b66b040568fd1831237a895be9",
-  "translated_at": "2026-12-06T08:13:57.492961+00:00",
+  "translated_at": "2026-12-07T05:00:22.397110+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-server",
@@ -65,41 +65,53 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose thread of three unrelated pieces on running your own LLM inference server, not one developing event. It began with a hobbyist Qwen trainer-plus-server on Show HN (Nov 12) and an arXiv paper on Superfluid, a local server that distributes inference across devices (Nov 13).",
+    "tldr": "Это нестрогая подборка из трёх не связанных между собой материалов о запуске собственного сервера инференса LLM, а не одно развивающееся событие. Всё началось с хобби-проекта на Qwen — тренера вместе с сервером — на Show HN (12 ноября) и статьи на arXiv о Superfluid, локальном сервере, который распределяет инференс между устройствами (13 ноября).",
     "stale": false,
-    "whats_new": "An APNIC post works through a 4-server, 8-GPU vLLM deployment of Llama 3.3 70B and argues request handling and session count, not GPU-to-GPU bandwidth, decide network design at that scale.",
-    "why_it_matters": "For small self-hosted inference fleets, the bottleneck claim shifts sizing effort from interconnect spend toward request routing and concurrency limits.",
-    "take_for_builders": "Before buying faster interconnect for a 2–4 node inference cluster, load-test your real concurrent session count and request mix against the current network first.",
+    "whats_new": "В публикации APNIC разбирается развёртывание vLLM с моделью Llama 3.3 70B на 4 серверах и 8 GPU. Автор утверждает, что на таком масштабе устройство сети определяют обработка запросов и число сессий, а не пропускная способность между GPU.",
+    "why_it_matters": "Для небольших парков самостоятельно размещённого инференса тезис об узком месте смещает усилия по планированию мощностей с затрат на межсоединение к маршрутизации запросов и лимитам параллелизма.",
+    "take_for_builders": "Прежде чем покупать более быстрое межсоединение для инференс-кластера из 2–4 узлов, сначала проведите нагрузочное тестирование на реальном числе одновременных сессий и реальном составе запросов в текущей сети.",
     "beats": [
       {
-        "kicker": "LOCAL SERVING",
+        "kicker": "ЛОКАЛЬНЫЙ СЕРВИНГ",
         "tone": "launch",
-        "headline": "Self-hosted servers: a Qwen hobby project and the Superfluid paper",
-        "summary": "Two early items frame local serving: one open-source trainer with a bundled server, one research system for spreading a model across local devices.",
+        "headline": "Серверы для самостоятельного размещения: хобби-проект на Qwen и статья о Superfluid",
+        "summary": "Два первых материала задают рамку локального сервинга: один open-source тренер со встроенным сервером и одна исследовательская система для распределения модели по локальным устройствам.",
         "sids": [
           "d5d0815a3aa9b544",
           "8da93282dcb219d5"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Few-node GPU inference: network design follows sessions, not bandwidth",
-        "summary": "A worked vLLM example on 8 GPUs across 4 servers moves the thread from single-box serving to small-cluster sizing.",
+        "headline": "Инференс на нескольких GPU-узлах: сеть проектируют под сессии, а не под пропускную способность",
+        "summary": "Разобранный пример vLLM на 8 GPU и 4 серверах переводит тему от сервинга на одной машине к расчёту небольшого кластера.",
         "sids": [
           "2714f44b3c3e9482"
         ]
       }
     ],
     "open_questions": [
-      "Does any vLLM or SGLang benchmark confirm that session count outweighs interconnect bandwidth for 70B-class models on 2–4 nodes?",
-      "Does Superfluid release code or measured latency against a single-GPU baseline?"
+      "Подтверждает ли какой-нибудь бенчмарк vLLM или SGLang, что для моделей класса 70B на 2–4 узлах число сессий важнее пропускной способности межсоединения?",
+      "Опубликуют ли авторы Superfluid код или измеренную задержку в сравнении с базовым вариантом на одном GPU?"
     ],
     "generated_at": "2026-11-26T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "dc467345f48ad0a7",
+      "editorial.take_for_builders": "21afd324fd11699e",
+      "editorial.why_it_matters": "b9bdf8bb2c160d68",
+      "editorial.tldr": "7e446e8c87cc5d88",
+      "editorial.beats[0].kicker": "f0ab469bb8202522",
+      "editorial.beats[1].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "1ec4c101d324461b",
+      "editorial.beats[1].headline": "d2ff077738a3477d",
+      "editorial.beats[0].summary": "70140488d97d8957",
+      "editorial.beats[1].summary": "7071974c2344ff25",
+      "editorial.open_questions[0]": "39eeb1b4ccb7ce41",
+      "editorial.open_questions[1]": "8268271cabba5316",
       "days[0].items[0].editor_note": "74ca28d7a6d4c157",
       "days[1].items[0].editor_note": "d0ed4c03eecd093b",
       "days[2].items[0].editor_note": "75e98e338183d85c"

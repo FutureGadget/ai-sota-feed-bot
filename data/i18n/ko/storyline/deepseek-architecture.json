@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/deepseek-architecture",
   "source_hash": "a7748729c152a0abf250b782fa5064a27e97cdb186cc268f64ee135406b007e5",
-  "translated_at": "2026-12-06T07:37:19.875540+00:00",
+  "translated_at": "2026-12-07T04:40:42.175158+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "deepseek-architecture",
@@ -66,16 +66,16 @@
     }
   ],
   "editorial": {
-    "tldr": "DeepSeek opened a two-day limited beta for V4.1-Flash on Sep 8, built on a new natively multimodal architecture. Two days later DeepSeek claimed the redesign cuts agentic-task costs by 80%.",
+    "tldr": "DeepSeek는 9월 8일 새로운 네이티브 멀티모달 아키텍처를 기반으로 한 V4.1-Flash의 이틀간 제한적 베타를 시작했다. 이틀 뒤 DeepSeek는 이 재설계로 에이전트 작업 비용이 80% 줄어든다고 주장했다.",
     "stale": false,
-    "whats_new": "A Sep 12 technical deep dive details the design behind those claims: a 763B-parameter causal encoder-decoder split (8B encoder, 16B decoder) with native vision support.",
-    "why_it_matters": "Splitting encoder (prefill) from decoder (decode) at the architecture level is a structural lever on agentic-workload cost and latency, separate from raw benchmark scores -- the kind of change worth understanding before you trust a vendor's cost-cut claim.",
-    "take_for_builders": "Before adopting V4.1-Flash for agentic workloads, benchmark its actual cost and latency against your current backend rather than trusting the 80% figure as-is.",
+    "whats_new": "9월 12일 공개된 기술 심층 분석 글은 이러한 주장의 바탕이 되는 설계를 설명한다. 763B 파라미터 규모의 causal 인코더-디코더 분리 구조(인코더 8B, 디코더 16B)에 네이티브 비전을 지원한다.",
+    "why_it_matters": "인코더(prefill)와 디코더(decode)를 아키텍처 수준에서 분리하는 방식은 단순 벤치마크 점수와는 별개로 에이전트 워크로드의 비용과 레이턴시를 좌우하는 구조적 요소다. 벤더의 비용 절감 주장을 믿기 전에 이해해 둘 만한 변화다.",
+    "take_for_builders": "에이전트 워크로드에 V4.1-Flash를 도입하기 전에는 80%라는 수치를 그대로 믿기보다, 현재 사용 중인 백엔드와 실제 비용 및 레이턴시를 직접 벤치마크해 비교해야 한다.",
     "status": {
-      "state": "Beta · architecture detailed",
+      "state": "베타 · 아키텍처 상세 공개",
       "tone": "rising",
       "changed": "2026-09-12",
-      "detail": "A two-day limited beta shipped Sep 8; DeepSeek's 80%-cost-cut claim followed Sep 10, and a Sep 12 technical write-up lays out the causal encoder-decoder design behind it.",
+      "detail": "9월 8일 이틀간의 제한적 베타가 시작됐고, 9월 10일 DeepSeek가 비용 80% 절감을 주장했으며, 9월 12일 기술 문서에서 그 바탕이 되는 causal 인코더-디코더 설계가 공개됐다.",
       "track": [
         {
           "label": "beta ships",
@@ -99,42 +99,59 @@
     },
     "beats": [
       {
-        "kicker": "BETA",
+        "kicker": "베타",
         "tone": "launch",
-        "headline": "Two-day limited beta ships with a natively multimodal architecture",
-        "summary": "DeepSeek opened a short beta window for V4.1-Flash rather than a full release.",
+        "headline": "네이티브 멀티모달 아키텍처를 갖춘 이틀간의 제한적 베타 시작",
+        "summary": "DeepSeek는 V4.1-Flash를 정식 출시하지 않고 짧은 베타 기간만 열었다.",
         "sids": [
           "10c8980f417e7cbe"
         ]
       },
       {
-        "kicker": "COST CLAIM",
+        "kicker": "비용 주장",
         "tone": "rising",
-        "headline": "DeepSeek claims the new architecture cuts agentic costs 80%",
-        "summary": "The figure comes from DeepSeek itself, not yet an independent benchmark.",
+        "headline": "DeepSeek, 새 아키텍처로 에이전트 비용 80% 절감 주장",
+        "summary": "이 수치는 독립적인 벤치마크가 아니라 아직 DeepSeek 자체 발표에서 나온 것이다.",
         "sids": [
           "271d169f0aac4782"
         ]
       },
       {
-        "kicker": "ARCHITECTURE DETAIL",
+        "kicker": "아키텍처 상세",
         "tone": "now",
-        "headline": "Technical breakdown: a 763B-parameter causal encoder-decoder split with vision",
-        "summary": "An 8B encoder and 16B decoder disaggregate prefill from decode at the model level.",
+        "headline": "기술 분석: 비전을 지원하는 763B 파라미터 causal 인코더-디코더 분리 구조",
+        "summary": "8B 인코더와 16B 디코더가 모델 수준에서 prefill과 decode를 분리한다.",
         "sids": [
           "d1d28ac13afc9a24"
         ]
       }
     ],
     "open_questions": [
-      "Does the 80% agentic-cost reduction hold up under independent benchmarking, or is it DeepSeek's own figure?",
-      "Does the encoder-decoder split require changes to how existing serving stacks (vLLM, SGLang) deploy the model?"
+      "에이전트 비용 80% 절감은 독립적인 벤치마크에서도 유지될까, 아니면 DeepSeek 자체 수치에 그칠까?",
+      "인코더-디코더 분리 구조 때문에 기존 서빙 스택(vLLM, SGLang)의 모델 배포 방식을 바꿔야 할까?"
     ],
     "generated_at": "2026-09-12T10:15:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "fcf0803951d34c90",
+      "editorial.status.detail": "e7d712cfb676f5fa",
+      "editorial.whats_new": "a34706ced097f98e",
+      "editorial.take_for_builders": "38a59033dc613f08",
+      "editorial.why_it_matters": "fba1815a4e0c6040",
+      "editorial.tldr": "569468ab1323ed44",
+      "editorial.beats[0].kicker": "639181fd63cbad6e",
+      "editorial.beats[1].kicker": "72ac6dee51cbef23",
+      "editorial.beats[2].kicker": "85800000b39481c1",
+      "editorial.beats[0].headline": "9d92567d2406672c",
+      "editorial.beats[1].headline": "17dd4c64176ef054",
+      "editorial.beats[2].headline": "f743f994439c432c",
+      "editorial.beats[0].summary": "22fa08394257b3e3",
+      "editorial.beats[1].summary": "80568e95b79b62b7",
+      "editorial.beats[2].summary": "fbdacc8cc7290c5f",
+      "editorial.open_questions[0]": "52f68258bf7999a6",
+      "editorial.open_questions[1]": "d172a2dabd9da301",
       "days[0].items[0].editor_note": "c1a3f16535a93559",
       "days[1].items[0].editor_note": "e1a9c95b37227191",
       "days[2].items[0].editor_note": "eef1f83062b620dd"

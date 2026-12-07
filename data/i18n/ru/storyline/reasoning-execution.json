@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/reasoning-execution",
   "source_hash": "31a28980d6ff7fa4cee76f2bbc328a5399a02a96a2160c91575ebd2852943b6e",
-  "translated_at": "2026-12-06T08:19:06.619926+00:00",
+  "translated_at": "2026-12-07T05:02:28.811263+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "reasoning-execution",
@@ -69,53 +69,68 @@
     }
   ],
   "editorial": {
-    "tldr": "Two October papers treated the gap between an agent's reasoning and its tool execution as a design surface: speculative execution to cut voice-agent latency, and a Petri-net supervisor to block unsafe calls. A November benchmark then measured where MCP agents fail across that gap.",
+    "tldr": "Две октябрьские статьи рассматривали разрыв между рассуждением агента и исполнением инструментов как область проектирования: спекулятивное исполнение для снижения задержки голосовых агентов и супервайзер на сетях Петри для блокировки небезопасных вызовов. Ноябрьский бенчмарк затем измерил, где именно MCP-агенты дают сбои в этом разрыве.",
     "stale": false,
-    "whats_new": "MCPHallu (Nov 5) benchmarks reasoning, execution, and memory hallucinations in MCP agents, shifting the thread from proposed harnesses to measured failure modes.",
-    "why_it_matters": "Agents calling tools across multiple MCP servers fail in distinct ways: wrong plans, wrong calls, wrong recall. Latency tricks and safety gates between reasoning and action both change where those failures surface.",
-    "take_for_builders": "Log reasoning, tool-call, and memory errors separately in your MCP agent evals, and treat the papers' harness and speculation results as unreplicated until you test them on your own tools.",
+    "whats_new": "MCPHallu (5 ноября) оценивает галлюцинации в рассуждении, исполнении и памяти у MCP-агентов и переводит тему от предлагаемых обвязок к измеренным типам сбоев.",
+    "why_it_matters": "Агенты, вызывающие инструменты на нескольких MCP-серверах, ошибаются по-разному: неверные планы, неверные вызовы, неверное воспроизведение из памяти. Приёмы снижения задержки и защитные барьеры между рассуждением и действием по-разному меняют то, где проявляются эти сбои.",
+    "take_for_builders": "Логируйте ошибки рассуждения, вызовов инструментов и памяти в оценках MCP-агентов раздельно, а результаты обвязки и спекуляции из статей считайте невоспроизведёнными, пока не проверите их на собственных инструментах.",
     "status": {
-      "state": "Developing",
+      "state": "В разработке",
       "tone": "rising",
       "changed": "2026-11-05",
-      "detail": "Research papers only so far; no production implementation or independent replication in this thread."
+      "detail": "Пока только научные статьи; в этой ветке нет ни продакшн-реализации, ни независимого воспроизведения."
     },
     "beats": [
       {
-        "kicker": "SPECULATE",
+        "kicker": "СПЕКУЛЯЦИЯ",
         "tone": "launch",
-        "headline": "Voice agents start reasoning and calling tools while the user is still speaking",
+        "headline": "Голосовые агенты начинают рассуждать и вызывать инструменты, пока пользователь ещё говорит",
         "sids": [
           "52090699e3b64ede"
         ]
       },
       {
-        "kicker": "GUARD",
+        "kicker": "ЗАЩИТА",
         "tone": "rising",
-        "headline": "Petri-net supervisor sits between the LLM and its tools to block unsafe execution",
+        "headline": "Супервайзер на сетях Петри стоит между LLM и её инструментами и блокирует небезопасное исполнение",
         "sids": [
           "52c63825356144e3"
         ]
       },
       {
-        "kicker": "MEASURE",
+        "kicker": "ИЗМЕРЕНИЕ",
         "tone": "now",
-        "headline": "MCPHallu benchmarks where MCP agents hallucinate",
+        "headline": "MCPHallu измеряет, где галлюцинируют MCP-агенты",
         "sids": [
           "45b80d77d473d30f"
         ]
       }
     ],
     "open_questions": [
-      "Do speculative tool calls in voice agents hold up when the user revises the request mid-sentence?",
-      "Does the Petri-net harness add measurable latency or block legitimate calls in real MCP deployments?",
-      "Which MCPHallu failure category (reasoning, execution, memory) dominates across current models?"
+      "Выдерживают ли спекулятивные вызовы инструментов в голосовых агентах ситуацию, когда пользователь меняет запрос посреди фразы?",
+      "Добавляет ли обвязка на сетях Петри заметную задержку или блокирует ли легитимные вызовы в реальных MCP-развёртываниях?",
+      "Какая категория сбоев MCPHallu (рассуждение, исполнение, память) преобладает у современных моделей?"
     ],
     "generated_at": "2026-11-07T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "48bcc732675207a7",
+      "editorial.whats_new": "0aea60ba3b2df22a",
+      "editorial.take_for_builders": "4c6aad3a58aadf02",
+      "editorial.why_it_matters": "03d5ba40ae823cc1",
+      "editorial.tldr": "2cd9d559410d6ab4",
+      "editorial.beats[0].kicker": "6556e2a2f28057d3",
+      "editorial.beats[1].kicker": "f61b206ce78afa7b",
+      "editorial.beats[2].kicker": "0bb2241e31a9f7eb",
+      "editorial.beats[0].headline": "7dc542b7324ad8c0",
+      "editorial.beats[1].headline": "7dfdc0218353f5a7",
+      "editorial.beats[2].headline": "1980168074fd629f",
+      "editorial.open_questions[0]": "c87242dfb7b146f9",
+      "editorial.open_questions[1]": "68f11afe79105823",
+      "editorial.open_questions[2]": "7b902e450964eedf",
       "days[0].items[0].editor_note": "0370785f5102496f",
       "days[1].items[0].editor_note": "a46872e795789cf3",
       "days[2].items[0].editor_note": "4a7a026389556011"

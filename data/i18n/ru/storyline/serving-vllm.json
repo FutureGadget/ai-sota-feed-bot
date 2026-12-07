@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/serving-vllm",
   "source_hash": "e633c8e4abe955fab935713463dfee7c45e3904c9861f10e91caefb3c5ffb7fc",
-  "translated_at": "2026-12-06T08:21:01.998854+00:00",
+  "translated_at": "2026-12-07T05:03:11.777216+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "serving-vllm",
@@ -65,49 +65,64 @@
     }
   ],
   "editorial": {
-    "tldr": "vLLM shipped a TileRT-powered latency-optimized decode engine that pairs with existing prefill behind one shared serving layer, then an Attention-FFN Disaggregation plugin adding GPU and Ascend NPU backends for MoE serving. Both landed as drop-in additions through the same V1 connector interface, with no changes required to already-running deployments.",
+    "tldr": "vLLM выпустила движок декодирования TileRT, оптимизированный по задержке: он работает в паре с существующим prefill через единый слой сервинга. Затем появился плагин Attention-FFN Disaggregation с бэкендами для GPU и Ascend NPU для сервинга MoE. Оба обновления добавляются через тот же интерфейс коннектора V1 и не требуют изменений в уже работающих развёртываниях.",
     "stale": false,
-    "whats_new": "Netflix disclosed the internals of its in-house LLM serving platform, built on Triton and vLLM — the thread's first large-scale production-adoption proof point after vLLM's July engine upgrades.",
-    "why_it_matters": "These are incremental, drop-in performance levers rather than rewrites — teams already running vLLM can adopt TileRT decode or AFD disaggregation one at a time, and Netflix's disclosure shows the connector model already scales to hyperscaler traffic.",
-    "take_for_builders": "If you're serving MoE or long-context workloads on vLLM, benchmark the AFD plugin and TileRT decode path against your current setup before your next capacity review — both are additive through the V1 connector, so you can pilot without a stack rewrite.",
+    "whats_new": "Netflix рассказала о внутреннем устройстве собственной платформы для сервинга LLM, построенной на Triton и vLLM. Это первое крупное подтверждение использования в продакшене в этой теме после июльских обновлений движка vLLM.",
+    "why_it_matters": "Это не переписывание, а поэтапные улучшения производительности, которые можно просто добавить: команды, уже использующие vLLM, могут по очереди внедрить декодирование TileRT или дезагрегацию AFD. Раскрытие деталей со стороны Netflix показывает, что модель коннекторов уже справляется с трафиком уровня гиперскейлера.",
+    "take_for_builders": "Если вы запускаете в vLLM MoE-модели или нагрузки с длинным контекстом, сравните плагин AFD и путь декодирования TileRT с текущей конфигурацией до следующего пересмотра мощностей. Оба решения подключаются через коннектор V1, поэтому пилот не потребует переписывать стек.",
     "beats": [
       {
-        "kicker": "TILERT DECODE",
+        "kicker": "ДЕКОДИРОВАНИЕ TILERT",
         "tone": "launch",
-        "headline": "vLLM adds a TileRT-powered latency-optimized decode engine",
-        "summary": "vLLM pairs its existing prefill with a separate TileRT decode engine through the V1 connector interface, coexisting with native decode behind one shared serving layer.",
+        "headline": "vLLM добавляет движок декодирования на базе TileRT, оптимизированный по задержке",
+        "summary": "vLLM связывает существующий prefill с отдельным движком декодирования TileRT через интерфейс коннектора V1: он сосуществует с нативным декодированием в рамках единого слоя сервинга.",
         "sids": [
           "d08095949d6300c2"
         ]
       },
       {
-        "kicker": "MOE DISAGGREGATION",
+        "kicker": "ДЕЗАГРЕГАЦИЯ MOE",
         "tone": "rising",
-        "headline": "vLLM ships an AFD plugin, disaggregating attention and FFN for MoE serving",
-        "summary": "The Attention-FFN Disaggregation plugin adds GPU and Ascend NPU backend support with connector-based execution, graph mode, and ubatching for MoE models.",
+        "headline": "vLLM выпускает плагин AFD, разделяющий attention и FFN при сервинге MoE",
+        "summary": "Плагин Attention-FFN Disaggregation добавляет поддержку бэкендов GPU и Ascend NPU, выполнение через коннекторы, графовый режим и ubatching для MoE-моделей.",
         "sids": [
           "94813f8b6bc86093"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Netflix details its in-house Triton + vLLM serving platform",
-        "summary": "Netflix goes public with how its production LLM serving stack combines Triton and vLLM — the thread's first big real-world adoption signal, not just an engine feature.",
+        "headline": "Netflix рассказала о своей внутренней платформе сервинга на Triton и vLLM",
+        "summary": "Netflix публично рассказала, как её продакшен-стек для сервинга LLM сочетает Triton и vLLM. Это первый крупный сигнал реального внедрения в этой теме, а не просто новая возможность движка.",
         "sids": [
           "64c163bb191bab4e"
         ]
       }
     ],
     "open_questions": [
-      "Does Netflix's in-house platform build on vLLM's TileRT decode and AFD disaggregation upgrades, or run a separate internal stack on top of vLLM?",
-      "Does AFD's Ascend NPU backend and TileRT's decode latency gains hold up on independent benchmarks outside vLLM's own posts?"
+      "Построена ли внутренняя платформа Netflix на обновлениях vLLM — декодировании TileRT и дезагрегации AFD — или это отдельный внутренний стек поверх vLLM?",
+      "Подтвердятся ли выигрыш TileRT по задержке декодирования и работа бэкенда AFD для Ascend NPU в независимых бенчмарках, а не только в публикациях самой vLLM?"
     ],
     "generated_at": "2026-08-03T00:04:27+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a34958c30c87112d",
+      "editorial.take_for_builders": "2bf78c45cb75af7f",
+      "editorial.why_it_matters": "e889d6358f3c3742",
+      "editorial.tldr": "732c072ed7037115",
+      "editorial.beats[0].kicker": "b1b6a9f87b293122",
+      "editorial.beats[1].kicker": "341f5b7a59f1a191",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "60b63d455a2403be",
+      "editorial.beats[1].headline": "b0def7499a08c6ee",
+      "editorial.beats[2].headline": "f092ce8f40e55b07",
+      "editorial.beats[0].summary": "7ba98d1c2e56b0d7",
+      "editorial.beats[1].summary": "599c78579e504bc9",
+      "editorial.beats[2].summary": "13a3e392297f01ae",
+      "editorial.open_questions[0]": "b048cb40b3051e22",
+      "editorial.open_questions[1]": "a4e286acf6cf5e92",
       "days[0].items[0].editor_note": "cc228e8e73a86cbd",
       "days[1].items[0].editor_note": "5dcd1286af9d4800",
       "days[2].items[0].editor_note": "4dfc79bb156a375f"

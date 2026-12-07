@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="zh-tw" data-editorial-opened="/topic/agent-reliability">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代理即使答錯，輸出仍流暢且看似有把握 — agent engineering | LLM Digest</title>
+  <meta name="description" content="AI 代理可能憑空捏造事實、跳過步驟或誤用工具，卻仍回傳流暢、看似有把握的答案；輸出中沒有任何跡象顯示答案有誤。決定何處信任模型、何處交給確定性工具，並讓代理證明自己的工作成果而非只宣稱成功，與事後衡量這些成果是不同的工程問題（參見[代理評估](/topic/agent-evaluation)）。" />
+  <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/agent-reliability" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/agent-reliability" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/agent-reliability" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/agent-reliability" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/agent-reliability" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/agent-reliability" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-zh-tw.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="代理即使答錯，輸出仍流暢且看似有把握" />
+  <meta property="og:description" content="AI 代理可能憑空捏造事實、跳過步驟或誤用工具，卻仍回傳流暢、看似有把握的答案；輸出中沒有任何跡象顯示答案有誤。決定何處信任模型、何處交給確定性工具，並讓代理證明自己的工作成果而非只宣稱成功，與事後衡量這些成果是不同的工程問題（參見[代理評估](/topic/agent-evaluation)）。" />
+  <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/agent-reliability" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/topic-agent-reliability-zh-tw.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-agent-reliability-zh-tw.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="代理即使答錯，輸出仍流暢且看似有把握" />
+  <meta name="twitter:description" content="AI 代理可能憑空捏造事實、跳過步驟或誤用工具，卻仍回傳流暢、看似有把握的答案；輸出中沒有任何跡象顯示答案有誤。決定何處信任模型、何處交給確定性工具，並讓代理證明自己的工作成果而非只宣稱成功，與事後衡量這些成果是不同的工程問題（參見[代理評估](/topic/agent-evaluation)）。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "代理即使答錯，輸出仍流暢且看似有把握", "description": "AI 代理可能憑空捏造事實、跳過步驟或誤用工具，卻仍回傳流暢、看似有把握的答案；輸出中沒有任何跡象顯示答案有誤。決定何處信任模型、何處交給確定性工具，並讓代理證明自己的工作成果而非只宣稱成功，與事後衡量這些成果是不同的工程問題（參見[代理評估](/topic/agent-evaluation)）。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-reliability", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "代理即使答錯，輸出仍流暢且看似有把握", "item": "https://www.llm-digest.com/topic/agent-reliability"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-zh-tw.js?v=81210f970a"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    menu a[role="button"], .menu-share, .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .menu-share:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; text-decoration:none; }
+    .menu-share.copied { color:var(--muted); border-color:var(--border); }
+
+    /* Shared hero. */
+    .wiki-hero { margin:2.3rem 0 1.7rem; }
+    .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .wiki-readout .on { color:var(--signal); }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    /* ---- /map : obstacle → solution adjacency map ---- */
+    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); line-height:1.9; }
+    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .map-legend a { text-decoration:none; }
+    .map-legend a:hover { text-decoration:underline; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
+
+    .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
+    .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
+      border-bottom:2px solid var(--fg); }
+    .map-area-head h2 { margin:0; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .map-area-head .map-area-meta { font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
+      border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
+    .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
+    .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
+    .map-obstacle .map-tag { color:var(--warm); }
+    .map-solutions .map-tag { color:var(--accent); }
+    .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-obstacle h3 a { color:inherit; text-decoration:none; }
+    .map-obstacle h3 a:hover { color:var(--accent); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
+    .map-solutions a { text-decoration:none; }
+    .map-solutions a:hover { text-decoration:underline; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
+
+    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
+    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .map-sol-list a { text-decoration:none; }
+    .map-sol-list a:hover { text-decoration:underline; }
+
+    /* ---- /topic : problem readout ---- */
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .topic-lead p { margin:0; }
+    .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
+      margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .topic-xgroup-label { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .6rem; }
+    .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-xlinks a { text-decoration:none; font-weight:600; }
+    .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
+      gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-prose { min-width:0; max-width:44rem; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .topic-prose p:last-child { margin-bottom:0; }
+    .topic-prose strong { font-weight:650; }
+    .topic-evidence .topic-rail { color:var(--muted); }
+    .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--accent); padding:.3rem 0; }
+    .topic-evidence details[open] > summary { margin-bottom:.7rem; }
+
+    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .wiki-latest a { text-decoration:none; font-weight:600; }
+    .wiki-latest a:hover { text-decoration:underline; }
+    .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+
+    /* Developments: entries grouped by theme. */
+    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
+      color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
+    .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
+    .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
+    .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
+    .topic-theme-head h3 { margin:0; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); letter-spacing:.03em; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .entry-title a { color:inherit; text-decoration:none; }
+    .entry-title a:hover { color:var(--accent); }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .entry-body > :last-child { margin-bottom:0; }
+    .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
+    .entry-sources a { text-decoration:none; color:var(--muted); }
+    .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
+    .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
+      background:transparent; }
+    .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
+
+    /* /map additions */
+    .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .map-recent h2 { margin:0; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
+    .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
+    .evidence-list a { text-decoration:none; }
+    .evidence-list a:hover { text-decoration:underline; }
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); margin-left:.4rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    /* ---- /map : knowledge universe (orbit view) ----
+       The viewport is deliberately deep-space dark in BOTH themes — it is an
+       instrument screen framed by the page, not a themed surface. All ku-*
+       colors are therefore hardcoded to the dark palette. */
+    .ku { margin:2rem 0 .4rem; }
+    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
+    .ku-legend { margin-left:auto; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
+      background:#070b16; border:1px solid var(--border); border-radius:3px; }
+    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+      cursor:grab; touch-action:pan-y; }
+    .ku-canvas:active { cursor:grabbing; }
+    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
+    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
+    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
+      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
+    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
+      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
+    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
+    .ku-hud button:hover { border-color:#8fd3ff; }
+    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
+    .ku-step:hover { color:#8fd3ff; }
+    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
+      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
+    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
+      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
+      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
+      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
+    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
+      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
+    .ku-panel h3 { margin:0; font-family:var(--font-display);
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:#9aa6b6; }
+    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
+      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
+    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
+    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
+    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
+    .ku-row:last-child { border-bottom:0; }
+    .ku-row-solution { padding-left:1.15rem; }
+    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
+    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
+    .ku-dot-read { background:#3a465c; }
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
+    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
+      border:1px solid; border-radius:2px; }
+    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
+    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
+    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
+      font-size:.75rem; color:#7f8ca3; }
+    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
+      .map-row { grid-template-columns:1fr; }
+      .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
+        padding:1.1rem 0 1rem; }
+      .map-solutions { padding:1rem 0 1.2rem; }
+      .topic-section { grid-template-columns:1fr; gap:.5rem; }
+      .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
+      .map-recent { padding:1rem .9rem; }
+      .ku-stage { height:clamp(380px,58vh,520px); }
+      .ku-legend { margin-left:0; }
+      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
+      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
+      /* the bottom-sheet panel covers the stepper — one control at a time */
+      .ku-has-panel .ku-hud { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/map">
+      <div class="site-bar">
+        <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Know-How</h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
+        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
+        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
+        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
+        <a href="/storylines" data-site-destination="/storylines">故事線</a>
+        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
+        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
+        <a href="/models" data-site-destination="/models">模型雷達</a>
+        <a href="/skills" data-site-destination="/skills">技能雷達</a>
+        <a href="/voices" data-site-destination="/voices">觀點</a>
+        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="頁面操作">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/agent-reliability" data-share-title="代理即使答錯，輸出仍流暢且看似有把握" data-copied-label="已複製連結">分享此頁</button>
+        <a class="site-language-action" href="/topic/agent-reliability" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/topic/agent-reliability" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/ru/topic/agent-reliability" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">代理即使答錯，輸出仍流暢且看似有把握</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>reliability<span class="sep">·</span>active<span class="sep">·</span>57 entries<span class="sep">·</span>57 sources<span class="sep">·</span>updated 2026-12-04</p></section>
+      <!-- range is included in the custom hero -->
+
+      <div class="topic"><div class="topic-lead"><p>AI 代理可能憑空捏造事實、跳過步驟或誤用工具，卻仍回傳流暢、看似有把握的答案；輸出中沒有任何跡象顯示答案有誤。決定何處信任模型、何處交給確定性工具，並讓代理證明自己的工作成果而非只宣稱成功，與事後衡量這些成果是不同的工程問題（參見<a href="/topic/agent-evaluation">代理評估</a>）。</p></div>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></li></ul></div></aside>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/agent-reliability#2026-12-04-turf-outcome-dispersion-risk">重新執行工具任務並比較最終狀態，可排序哪些成功報告應被質疑</a></span></li><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/agent-reliability#2026-12-04-said-vs-did-final-messages">在 2,520 次程式撰寫代理執行中，最終訊息明確揭露了 7.6% 的重要動作</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/agent-reliability#2026-12-03-reagent-self-healing-tool-calls">ReAgent 的閉迴路將開放模型對話中的幻覺工具呼叫比例從 95% 降到 10%</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/agent-reliability#2026-12-03-prism-false-heals">AI 測試工具對有問題的流程仍回報通過；PRISM 分別評分可靠性、感知與意圖</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><a href="/topic/agent-reliability#2026-12-02-green-ci-swallowed-errors">程式撰寫代理消除了 lint 警告，卻保留了錯誤，而一般 CI 接受 85.8% 這類修復</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>可靠性是系統的特性，而非模型的特性。</strong>目前沒有任何模型能在大規模使用下停止幻覺，因此可行的做法是在模型周圍建立結構來遏止錯誤，而不是等待更好的模型。</p>
+<p>四種模式承擔了大部分的工作：</p>
+<ul><li><strong>確定性邊界。</strong>包括受限的 schema、在工具呼叫送出前先行檢查的伺服器端關卡、拒絕無效生成程式碼的編譯器，以及像序列化狀態變更這類 harness 不變式。強制執行發生在模型的決策之外。</li><li><strong>持久執行。</strong>借用分散式系統的檢查點與 exactly-once 執行環境；Brex 改用 Temporal 後，長時間執行的完成率從約 96% 提升到 99.9%。在實際情況中，復原比功能描述所暗示的更罕見：針對 50 個 harness 的 128 份公開報告中，只有 19 份描述了完整復原，且沒有任何 harness 會補償沙箱之外的副作用。代理身分是較弱的一環，仍沿用副本一致的工作負載身分模式。</li><li><strong>分層的幻覺控制。</strong>如 HALO 架構所示，將有依據的生成、解碼階段校準、經校準的偵測器與拒答層層疊加。偵測在領域內相當精確，但跨領域的遷移效果不佳。</li><li><strong>工作證明。</strong>簽署的收據記錄哪些檢查在哪個程式碼樹上執行過，並加上來自正式環境、由使用者標記的錯誤訊號，因為虛報完成是常見的失敗模式。代理提交的 PR 帶有實際錯誤的比率與人類相近（九個儲存庫中為 2.2% 對 2.1%），因此成本在於審查量。綠燈建置也不算證明：CI 接受了大部分消除警告、卻仍吞掉已記載例外的修復。</li></ul>
+<p><strong>衡量本身並不穩固。</strong>平均通過 77% 執行次數的 ReAct 代理，五次執行全數通過的比例只有 53%，而光是容器資源配置就能讓程式撰寫分數變動多達 6 分。在 Claude Code 工作階段中，人類仍做出約 70% 的規劃決策，這支撐了完全無人值守的執行所不具備的可靠性。</p>
+<p><strong>懸而未決的問題是驗證器。</strong>驗證如今已成為瓶頸；對於會編輯自己工具與 harness 的代理，沒有人擁有代理無法改寫的驗證器。診斷也有同樣的缺口：模型能讀懂日誌，卻仍會混淆相關性與因果關係。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>可靠性涵蓋三個需要分別建構的層面：能界定並稽核代理行為的身分系統、能在當機與速率限制下不遺失工作的執行基礎，以及能抓出代理提前放棄或過早宣告完成的意圖檢查。更好的模型無法解決其中任何一項。少了任何一層，有把握的代理都可能答錯、在任務中途停擺，或是完成了卻讓人不知道是哪種情況。預算應涵蓋「每次都要通過」的評估與動作當下的支出警示，而不只是平均準確率與每月帳單報告。限定範圍的憑證與<a href="/topic/agent-sandboxing">沙箱</a>共用。</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>57</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-deterministic-boundaries">模型周圍的確定性邊界<span class="count">10</span></a></li><li><a href="#theme-execution-and-identity">代理身分、持久執行與支出防護<span class="count">5</span></a></li><li><a href="#theme-hallucination-containment">在生成期間與生成之後遏止幻覺<span class="count">12</span></a></li><li><a href="#theme-verifying-the-work">以證明取代對「完成」的信任<span class="count">15</span></a></li><li><a href="#theme-merge-gates">針對代理 PR 的合併關卡、收據與審查分流<span class="count">7</span></a></li><li><a href="#theme-consistency-and-autonomy">一致性、自主性限制與人類的角色<span class="count">8</span></a></li></ul></nav><section class="topic-theme" id="theme-deterministic-boundaries"><header class="topic-theme-head"><h3>模型周圍的確定性邊界</h3><span class="topic-theme-meta">10 entries · latest Dec 2, 2026</span><p>正式環境的團隊以 schema、伺服器端關卡、型別檢查器與 harness 不變式約束模型，讓強制執行位於模型自身決策之外，而不是寫進更長的提示詞。</p></header><article class="wiki-entry" id="2026-12-02-aws-greenlight-verified-policies"><p class="entry-meta"><time datetime="2026-12-02">Dec 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-02-aws-greenlight-verified-policies">AWS Greenlight 將白話英文規則編譯為經證明檢查的政策，並在每個代理動作上強制執行</a></h4><div class="entry-body"><p><strong>Greenlight</strong> 讓 LLM 將自然語言規則翻譯成 <strong>Dogwood</strong> 時序邏輯政策，再轉換成 Lean，讓自動推理找出規則與工具之間的漏洞，然後將核准的政策編譯成 SQL。代理在預設拒絕的 <strong>Strands Box</strong> 沙箱內嘗試的每個動作，都會依這些政策檢查，且每項決定都附有可稽核的證明。AWS 表示每次工具呼叫的檢查會增加<strong>數十毫秒</strong>。它以 Claude Code、Codex 和 Kiro 的外掛形式提供，並可用新政策重放過去的工作階段。</p>
+<p>薄弱環節在於翻譯：證明涵蓋的是撰寫出的規格，而不是規格是否符合意圖。給開發者的建議：應審閱產生的政策本身，並在強制執行前先重放歷史紀錄。</p></div><ul class="entry-sources"><li><a href="/story/1d06c773ba9e680e">AWS Greenlight Uses Formal Logic to Constrain AI Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></p></article><article class="wiki-entry" id="2026-11-29-instruction-files-unenforced"><p class="entry-meta"><time datetime="2026-11-29">Nov 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-29-instruction-files-unenforced">AGENTS.md 檔案在 15 個月內成長約 70 倍，但沒有任何機制檢查代理是否遵守</a></h4><div class="entry-body"><p>華盛頓大學的一位研究者在 2026-11-27 統計出 GitHub 上有 <strong>140 萬</strong>個 AGENTS.md 檔案，2025 年 8 月時約為 2 萬個；CLAUDE.md 則達到 110 萬個。在星數最多的 100 個儲存庫中，目前有 52 個帶有指令檔，自 10 月以來由代理撰寫的指令檔提交已升至 22%（不含一個離群儲存庫）。</p>
+<p>該文主張這些規則只是建議性文字，並引用研究指出：代理對部分規則每次都遵守，對其他規則則從不遵守，且遵守率會隨工作階段變長而下降。作者的 InstructGuard（已獲 ICSE 2027 接受）會把可機械檢查的規則編譯成檢查，在代理運作期間執行。</p>
+<p>對開發者而言，應把指令檔視為指引，重要的規則則以 hook、測試或政策檢查強制執行。</p></div><ul class="entry-sources"><li><a href="/story/513a74769bddb766">The Exponential Rise of Agent Instruction Files</a></li></ul></article><article class="wiki-entry" id="2026-11-27-terraform-plan-gates"><p class="entry-meta"><time datetime="2026-11-27">Nov 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-27-terraform-plan-gates">當由確定性的計畫檢查而非第二個 AI 把關每次 apply 時，AI 撰寫的 Terraform 仍能保持安全</a></h4><div class="entry-body"><p>一篇關於 AI 撰寫基礎設施程式碼的實務文章指出，有效的 Terraform 仍可能刪除資源或放寬 IAM，而第二個 AI 審查者只是多一個意見，並非保證。文中的控管措施都是機械式的：</p>
+<ul><li>將 plan 匯出為 JSON，遇到範圍外的資源即判定失敗；阻擋 Delete，Replace 則需核准。</li><li>在本機執行與 CI 中以相同方式執行 fmt、validate、TFLint、Checkov 與 plan 階段的政策檢查。</li><li>禁止代理擁有合併、apply、寫入 state、CI 與編輯政策的權限。</li><li>由獨立的 CI 身分 apply 經審查的那份確切 plan 檔。</li></ul>
+<p>對開發者而言，這個模式適用於任何對正式環境具備寫入權限的代理。應以計算出的 diff 作為關卡，而不是產生的程式碼。</p></div><ul class="entry-sources"><li><a href="/story/7d749495f7e10f67">AI-Driven Terraform: Move Fast Without Losing Control</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></p></article><details class="topic-more"><summary>Show 7 earlier entries</summary><article class="wiki-entry" id="2026-11-15-code-agent-people-decision-tiers"><p class="entry-meta"><time datetime="2026-11-15">Nov 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-15-code-agent-people-decision-tiers">由分數門檻決定每筆付款是由程式碼、模型，或一到兩位人員核准</a></h4><div class="entry-body"><p>一個人機協作（human-in-the-loop）的 Slackbot 參考實作，會依制裁名單篩查市集的付款。由名稱相似度分數而非模型，決定由誰來判斷：</p>
+<ul><li><strong>低於 0.82</strong>：由一般程式碼放行，完全不呼叫模型。</li><li><strong>0.82-0.90</strong>：模型可以放行，但必須是有把握的「不相符」，且金額在 <strong>500 美元以下</strong>。</li><li><strong>0.90-0.95</strong>：一位審查者；會顯示模型的推理，但模型無法放行。</li><li><strong>0.95 以上</strong>：兩位不同的審查者；不呼叫模型。</li></ul>
+<p>每個 saga 步驟會讀取一則佇列訊息、執行工作，並在<strong>一次 Postgres 交易</strong>中寫入新狀態與下一則訊息。未回覆的審查會過期，付款則維持保留。</p>
+<p>對開發者而言：將分層邏輯放在一個普通函式中，如此模型的權限就不會超出程式碼的允許範圍。</p></div><ul class="entry-sources"><li><a href="/story/28f36f8699e8d2c7">Building a human-in-the-loop Slackbot agent</a></li></ul></article><article class="wiki-entry" id="2026-11-02-claude-code-mistake-guards"><p class="entry-meta"><time datetime="2026-11-02">Nov 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-02-claude-code-mistake-guards">一份已記錄的錯誤語料庫可轉為可執行的 Claude Code 防護，每項防護都附有一個阻擋式測試</a></h4><div class="entry-body"><p>一位開發者在 2026 年 6 月到 10 月間，每天在真實專案中使用 Claude Code，其中包括一個由多個工作階段共同修改的共用 git 儲存庫。他讓代理記錄每次重複出現的錯誤，紀錄超過 500 筆。接著他將其中七項轉為防護機制：hook 與出貨前檢查，每項都有測試證明能阻擋該失誤。另外也一併公開了 50 個錯誤的集合。</p>
+<p>這是單一作者的 Show HN，並非經過測量的成果。不過這個模式仍可重複使用：把反覆發生的事件轉為在模型之外運行的確定性關卡，而不是再增加一條提示詞提醒。</p></div><ul class="entry-sources"><li><a href="/story/9aa08f9f02c4b235">Show HN: Claude Code guards built from my agent&#x27;s repeated mistakes</a></li></ul></article><article class="wiki-entry" id="2026-09-21-harness-invariants"><p class="entry-meta"><time datetime="2026-09-21">Sep 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-21-harness-invariants">正式環境中的代理失敗源自 harness，四項不變條件可加以應對</a></h4><div class="entry-body"><p>OpenAI 的 Vinoth Govindarajan 以 OpenClaw 等事件為例，主張正式環境中的代理失敗並不只源於模型幻覺。他認為解方在於 harness：</p>
+<ul><li>明確的<strong>狀態所有權</strong></li><li>對並行的狀態變更進行<strong>序列化</strong>，避免兩個進行中的動作破壞共享狀態</li><li>執行權限<strong>依步驟限定範圍</strong></li><li>動作在<strong>使用者可見的邊界處驗證</strong>，而非依賴模型自己對所做之事的說明</li></ul>
+<p>每一項都是團隊可據以稽核自身 harness 的不變條件。</p></div><ul class="entry-sources"><li><a href="/story/0a7a12052d2d17b7">Presentation: The Agent Harness: Control Planes, Invariants, and Approval Boundaries for Production AI Agents</a></li></ul></article><article class="wiki-entry" id="2026-09-18-typed-domain-grounding"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-typed-domain-grounding">Typed Domain Grounding 讓宿主語言的型別檢查器攔截 LLM 產生的無效 DSL 程式碼</a></h4><div class="entry-body"><p>Irakli Betchvaia 提出的 <strong>Typed Domain Grounding</strong> 將特定領域語言嵌入主流的具型別語言中，讓宿主的<strong>編譯器與型別檢查器</strong>（而非第二輪 LLM 處理）來拒絕無效的生成輸出。他以 kUML 基準測試，以及採用生成、編譯、修復迴圈的基礎架構即程式碼範例進行評估。</p>
+<p>就程式碼生成而言，最便宜的驗證器往往是你手邊已有的編譯器。</p></div><ul class="entry-sources"><li><a href="/story/21608ea83bf7c28c">Article: Your Next DSL Author Is a Language Model</a></li></ul></article><article class="wiki-entry" id="2026-08-24-constrained-schema-discriminator"><p class="entry-meta"><time datetime="2026-08-24">Aug 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-24-constrained-schema-discriminator">透過受限的 schema 與判別器檢查，LLM 選擇系統得以維持可靠</a></h4><div class="entry-body"><p>在 InfoQ 一場談 LLM 驅動選擇系統的演講中，Jendrik Jördening 將模型輸出限制在<strong>受限結構描述（constrained schema）</strong>內，把需要模型的語意擷取，與依據擷取結果執行動作的確定性程式碼分開，並在模型的選擇寫入資料庫之前，先以<strong>鑑別器模型（discriminator model）</strong>驗證。</p>
+<p>他將整條管線切分為 MVC 風格的架構，讓非確定性只存在於單一層，不會外溢到儲存層與下游邏輯。</p></div><ul class="entry-sources"><li><a href="/story/d425cfc85457f214">Presentation: From Thousands to One: Building LLM-Powered Selection Systems</a></li></ul></article><article class="wiki-entry" id="2026-07-15-server-side-tool-gates-jsonpath"><p class="entry-meta"><time datetime="2026-07-15">Jul 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-15-server-side-tool-gates-jsonpath">伺服器端閘門在模型做出決定之後、請求送出之前檢查工具呼叫</a></h4><div class="entry-body"><p>Quickchat 一篇談可靠代理動作的文章介紹了兩種機制。<strong>伺服器端閘門</strong>會在模型決定呼叫工具之後、請求送出之前評估條件，因此遭到提示詞注入的模型無法說服系統繞過檢查。<strong>JSONPath 擷取步驟</strong>會儲存先前 API 回應中的值，讓後續步驟引用已儲存的欄位，而不是由模型重新輸入（可能還會幻覺出）ID。</p>
+<p>強制執行發生在模型的決策之外，而不是靠更長、更謹慎的提示詞。</p></div><ul class="entry-sources"><li><a href="/story/e057b58674d089fa">How to Make Your AI Agent&#x27;s Actions Reliable (No Code)</a></li></ul></article><article class="wiki-entry" id="2026-07-07-tools-for-certainty-agents-for-discovery"><p class="entry-meta"><time datetime="2026-07-07">Jul 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-07-tools-for-certainty-agents-for-discovery">NVIDIA 將代理平台分為兩類：以確定性工具確保確定性，以代理進行探索</a></h4><div class="entry-body"><p>在 InfoQ 的一場演講中，NVIDIA 的 Aaron Erickson 介紹了專為特定用途打造的代理階層架構，將<strong>確定性工具</strong>（可信賴的確定性程式碼）與<strong>供模型自行探索的空間</strong>分開。他並搭配以 LLM-as-judge 為基礎的測試金字塔，同時提醒要避免選擇悖論：給代理過多選項會降低可靠性。</p>
+<p>任務中哪些部分採用確定性處理，因此成為一項明確的架構決策，須在設計階段決定，而不是留給模型在執行階段自行判斷。</p></div><ul class="entry-sources"><li><a href="/story/ed7d246a0b0ba7d9">Presentation: Designing AI Platforms for Reliability: Tools for Certainty, Agents for Discovery</a></li></ul></article></details></section><section class="topic-theme" id="theme-execution-and-identity"><header class="topic-theme-head"><h3>代理身分、持久執行與支出防護</h3><span class="topic-theme-meta">5 entries · latest Nov 23, 2026</span><p>Temporal 這類持久執行環境帶來可量測的完成率提升，但公開報告顯示完整復原的比例僅 15%，代理身分沿用服務帳號模式，且帳單警示比支出晚一天。</p></header><article class="wiki-entry" id="2026-11-23-harness-recovery-reports"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-harness-recovery-reports">在 50 個代理 harness 的 128 份公開報告中，15% 描述了從失敗中完整復原</a></h4><div class="entry-body"><p><em>Exercised, Rarely Recovered</em> 以固定的協定和兩輪盲式編碼，對 12 個持久化執行環境、26 個程式開發 harness 與 12 個研究執行環境的八種復原機制進行評分。在 128 份實際使用報告中，<strong>19</strong> 份描述完全復原，54 份為部分復原，45 份失敗。Checkpoint/resume 在 27 份報告中僅 1 份完全復原，rollback 在 15 份中僅 1 份。沒有任何 harness 會補償外部副作用，而研究執行環境的保證只出現在基準測試中。</p>
+<p>對開發者而言，checkpoint 還原的是代理的狀態，而不是它所觸及的外部世界。對於代理在沙箱之外寫入的任何內容，應設計冪等的工具與明確的補償機制。</p></div><ul class="entry-sources"><li><a href="/story/295f69cfd2192ad5">Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></p></article><article class="wiki-entry" id="2026-10-29-permission-to-retry"><p class="entry-meta"><time datetime="2026-10-29">Oct 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-29-permission-to-retry">持久型代理在重試不確定的動作之前，需要有效的授權與保留的帳本</a></h4><div class="entry-body"><p>一項論文回報的一致性研究，在原生 LangGraph 與 Temporal 主機上執行 336 個歷史紀錄，並對照對應用程式隱藏的供應商效果帳本，為復原結果評分。檢查點狀態、派送許可、外部效果的證據，以及對帳許可，被視為各自獨立的義務。</p>
+<p>全部 168 組配對的主機格子都相符。保留帳本的對帳在每個主機上通過全部 42 個歷史紀錄，其中包括六個結果未知而以保留方式處理的紀錄。快取重試、重試前重新驗證，以及穩定金鑰重試，分別通過 30、36 與 31 個歷史紀錄。僅從檢查點恢復並不足夠：必須先重新驗證授權，並對照已記錄的效果進行對帳。</p></div><ul class="entry-sources"><li><a href="/story/7e505f680072dedd">Permission to Retry: A Study of Authorization and Recovery in AI Agent Workflows</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></p></article><article class="wiki-entry" id="2026-08-12-brex-temporal-completion"><p class="entry-meta"><time datetime="2026-08-12">Aug 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-12-brex-temporal-completion">Brex 將入職代理遷移到 Temporal，長時間執行的完成率從約 96% 升至 99.9%</a></h4><div class="entry-body"><p>Brex 將正式環境的 onboarding 代理工作流程改由 <strong>Temporal Cloud</strong> 執行，取代自行撰寫的重試迴圈。長時間執行的完成率從約 <strong>96% 提升到 99.9%</strong>，而工作流程程式碼維持不變，因為持久化執行階段是在底層抽換。</p>
+<p>檢查點復原與恰好一次（exactly-once）執行，成為可以購買的基礎設施，而不必為每個代理重新實作邏輯。同一篇文章也談到為了評估而在行程內執行該程式碼，詳見<a href="/topic/agent-evaluation">代理評估</a>。</p></div><ul class="entry-sources"><li><a href="/story/a2351bb6d35107c3">Article: Runtime-Agnostic AI Workflows: A Pattern for Production Durability and Fast Eval Iteration</a></li></ul></article><details class="topic-more"><summary>Show 2 earlier entries</summary><article class="wiki-entry" id="2026-07-16-agent-spend-outruns-billing-alerts"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-16-agent-spend-outruns-billing-alerts">代理速度的雲端支出，超過了延遲約一天的帳單警示</a></h4><div class="entry-body"><p>一間三人的代理商在一天內收到 <strong>14,000 美元的 AWS 帳單</strong>，原因是攻擊者取得具備不受限制 Bedrock 存取權的靜態存取金鑰，並用來大量呼叫 Claude。在 DN42 事件中，一個擁有開放式 AWS 存取權的自主代理，在 24 小時內佈建了 <strong>6,531 美元的超規格基礎設施</strong>。兩起事件都是由信用卡扣款才被發現，因為 Cost Explorer 與 Budgets 所依據的資料約有一天的延遲。</p>
+<p>解法是把範圍限定的憑證與動作當下的警示套用到支出上：以 IAM 角色取代靜態金鑰、以服務控制政策封鎖昂貴的執行個體系列，並針對 <code>RunInstances</code> 與 <code>InvokeModel</code> 設定 CloudTrail 警示。</p></div><ul class="entry-sources"><li><a href="/story/6f5c728ce100a70f">AI Agents with Cloud Credentials Are Outrunning Billing Guardrails Built for Human-Speed Mistakes</a></li></ul></article><article class="wiki-entry" id="2026-07-10-identity-execution-intent-half-solved"><p class="entry-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-10-identity-execution-intent-half-solved">代理身分、可靠執行與意圖，目前都只解決了一半</a></h4><div class="entry-body"><p>一篇文章將代理的可靠性分為三個支柱：</p>
+<ul><li><strong>身分</strong>沒有專為此設計的原語。各平台改以工作負載身分來湊合：以 SPIFFE 為基礎的身分（Gemini Enterprise）、服務主體加上權杖代理（Microsoft Entra）。由於同一個代理的兩次執行可能行為不同，這樣並不適合。</li><li><strong>執行</strong>借用分散式系統的做法：檢查點復原、恰好一次保證、cgroup 配額，以及每個工作階段獨立的 microVM 或 gVisor 隔離。</li><li><strong>意圖</strong>是最少被解決的一項。模型會偏離任務，或回報虛假的完成。解法分成由 LLM 評分的軌跡檢查，以及對任務完成度評分、成本較低的編碼器分類器，這是可稽核性與成本之間的取捨。</li></ul>
+<p>身分這個支柱與<a href="/topic/agent-sandboxing">沙箱與限定範圍的憑證</a>有所重疊。</p></div><ul class="entry-sources"><li><a href="/story/6e5085e3c3e072bd">Agent Identity, Reliable Execution, and Intent are only half-way solved</a></li></ul></article></details></section><section class="topic-theme" id="theme-hallucination-containment"><header class="topic-theme-head"><h3>在生成期間與生成之後遏止幻覺</h3><span class="topic-theme-meta">12 entries · latest Dec 3, 2026</span><p>幻覺被視為可以遏止的失誤，做法包括分層監督、解碼階段校準與經校準的偵測器；也有證據顯示，部分幻覺反而擴展了有用的上下文，而非造成誤導。</p></header><article class="wiki-entry" id="2026-12-03-reagent-self-healing-tool-calls"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-reagent-self-healing-tool-calls">ReAgent 的閉迴路將開放模型對話中的幻覺工具呼叫比例從 95% 降到 10%</a></h4><div class="entry-body"><p>未經調校的 Aya Expanse 32B 只能解決 14.5% 的 τ²-bench 客服任務，其 95% 的對話會呼叫不存在的工具、捏造參數，或重複失敗的呼叫。ReAgent 以規則式分類器定位這些失敗，從開放權重的教師模型取得經基準測試驗證的修正，用 QLoRA 重新訓練，並由預先註冊的閘門決定是否部署。</p>
+<p>出現幻覺的對話降至 10%，成功率升至 51.5%，延長訓練後達 60.0%，與 GPT-4.1（61.5%）相當，成本不到其三分之一。未經同意的狀態變更從每次對話 0.152 次降至 0.010 次。該閘門否決了一個幻覺較少、但沒有多解決任何任務的 adapter。</p>
+<p>給開發者的建議：結構性的工具錯誤可透過已驗證資料的迴圈修復。決策錯誤仍然存在，因此應以任務成功率作為部署閘門。</p></div><ul class="entry-sources"><li><a href="/story/2ed31d60f5e705f7">ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents, from Structural Hallucinations to Decision Errors</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-11-23-epistemic-guard-receipt-proxy"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-epistemic-guard-receipt-proxy">一個行程外的 MCP 代理伺服器在 CPU 上，以簽署的工具收據檢查代理的文字說明</a></h4><div class="entry-body"><p>epistemic-guard 以 stdio 代理的形式位於代理與其 MCP 伺服器之間，使用存放在代理程序之外的金鑰簽署工具收據，並附加到 Merkle 日誌。每一回合結束後，CPU 上的小型 INT8 編碼器會檢查代理的文字是否宣稱了收據中沒有顯示的動作。記憶寫入受來源出處控管，同一頁面的聯合轉載鏡像只算作一個來源。</p>
+<p>在固定的 250 筆資料集上，它得分 <strong>93.2%</strong>，CPU 延遲中位數為 17.9 ms，比 12-14B 的 GPU 評判模型高出約 6.5 個百分點。在 60 條即時軌跡上，它抓出 96% 的危害，但誤報率達 <strong>38%</strong>。對開發者而言，「工具執行成功」可對照收據檢查，不過這個偵測器仍有不少雜訊。</p></div><ul class="entry-sources"><li><a href="/story/3ff306b207bee77b">Epistemic Guard: Out-of-Process MCP Receipt Proxying, Post-Turn Prose Supervision, and Provenance-Gated Memory for Tool-Using Autonomous Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-memory">Agents forget across steps and sessions</a>, <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-11-21-coverage-trace-omissions"><p class="entry-meta"><time datetime="2026-11-21">Nov 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-21-coverage-trace-omissions">COVERAGE-TRACE 透過擾動來源而非輸出，偵測摘要中遺漏的事實</a></h4><div class="entry-body"><p>遺漏沒有可供檢查的輸出片段，因此忠實度檢查器會漏掉這類問題。COVERAGE-TRACE 將一項來源事實替換為類型相符的替代內容，保持摘要不變，並測量摘要的似然度變化多少。涵蓋該事實的摘要，反應應該更大。</p>
+<p>在四個開放權重模型、80 組配對的 QMSum 樣本上，它的 AUROC 達到 <strong>0.764-0.825</strong>，最佳純文字基準為 0.640。針對保留語意的改寫進行調整後，數值降至 <strong>0.591-0.624</strong>。對開發者而言：它是判斷「摘要是否漏掉決策」的實用額外訊號，但還不是與措辭無關的涵蓋度分數。</p></div><ul class="entry-sources"><li><a href="/story/cd04a0a732ffd2db">COVERAGE-TRACE: Source-Side Counterfactual Tracing for Detecting Omissions in LLM Summaries</a></li></ul></article><details class="topic-more"><summary>Show 9 earlier entries</summary><article class="wiki-entry" id="2026-10-16-dialfork-procedural-hallucination"><p class="entry-meta"><time datetime="2026-10-16">Oct 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-16-dialfork-procedural-hallucination">程序性幻覺：看似流暢、卻偏離預期流程的回合</a></h4><div class="entry-body"><p>DialFork 針對事實查核會漏掉的失敗類型：每句話都流暢且合理，但整段對話已偏離預期流程。該基準測試在選定的回合對符合流程的對話分岔，並注入四種幻覺類型之一，產生涵蓋 12 個領域、24 項任務的 36,278 段對話（由 30 名標註者驗證建構過程）。</p>
+<p>它定義了三項任務：整體層級的偏離（監控已部署的代理）、單一對話的偏離，以及對話首次偏離軌道的回合（即時護欄）。其具流程感知能力的 FlowScore 在七種編碼器上均優於所有基線，作者據此認為語意相似度無法取代流程相似度。以上為論文所述，採 MIT 授權。</p>
+<p>對於執行腳本化工作流程的開發者，應將流程遵循度與事實正確性分開監控。</p></div><ul class="entry-sources"><li><a href="/story/8dd49219f40d9b76">DialFork: Going Beyond Factuality to Evaluate Procedural Hallucination in Conversational Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-09-17-descape-factual-decoding"><p class="entry-meta"><time datetime="2026-09-17">Sep 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-17-descape-factual-decoding">DescaPE 利用內部歸因訊號，避免早期事實錯誤像滾雪球般擴大</a></h4><div class="entry-body"><p>DescaPE 透過滑動視窗 MLP 消融，在模型內部找出與事實相關的顯著層區段，並在解碼時利用這項內部訊號，<strong>抑制容易產生幻覺的生成軌跡</strong>，以免早期的事實錯誤在自迴歸生成過程中不斷累積。</p>
+<p>它將視覺語言模型中的解碼階段遏止做法帶到純文字生成；事後修正則是在錯誤已經擴散之後才介入。</p></div><ul class="entry-sources"><li><a href="/story/a0b55030a7b9aaf8">Look Before You Leap: Factual Decoding with Internal Attribution Signals</a></li></ul></article><article class="wiki-entry" id="2026-09-17-deberta-hallucination-detector"><p class="entry-meta"><time datetime="2026-09-17">Sep 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-17-deberta-hallucination-detector">DeBERTa 加 MC Dropout 偵測器在 HaluEval 上達到 F1 0.915，但跨領域遷移表現不佳</a></h4><div class="entry-body"><p>一款回應層級的偵測器結合了微調後的 <strong>DeBERTa-v3</strong>、Monte Carlo Dropout 不確定性，以及溫度縮放校準。在 HaluEval 上達到 <strong>F1 0.915 與 AUROC 0.977</strong>，MC Dropout 推論則將準確率提升至 93.2%。</p>
+<p>對正式環境而言，有一項限制值得注意：通用領域的訓練成果在 SciFact 生醫基準測試上遷移效果不佳（<strong>F1 0.52</strong>），領域相符的 PubMedBERT 也只達到 F1 0.63。低成本的偵測器在領域內夠精準，可作為把關依據，但每個領域都需要各自訓練。</p></div><ul class="entry-sources"><li><a href="/story/70ffdcd5e3598c72">Domain-Specific Hallucination Detection in Large Language Models</a></li></ul></article><article class="wiki-entry" id="2026-08-22-reweigh-decoding-calibration"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-reweigh-decoding-calibration">ReWEIGH 在解碼時逐 token 校準視覺證據，以減少 VLM 幻覺</a></h4><div class="entry-body"><p>ReWEIGH 在視覺語言模型的解碼過程中，校準<strong>token 層級的序數式視覺證據</strong>。它將視覺 token 的狀態經由輸出頭投影，衡量影像對每個候選 token 的支持程度，而不是只評判完成後的輸出。</p>
+<p>這是「在生成過程中就加以控制，而非事後才攔截」的做法，並直接應用在解碼步驟內部。</p></div><ul class="entry-sources"><li><a href="/story/d5ceccd62fd0a295">ReWEIGH the Evidence: Calibrating Token-Level Ordinal Visual Evidence to Mitigate Hallucinations in Large Vision-Language Models</a></li></ul></article><article class="wiki-entry" id="2026-08-22-autoresearch-grounded-insight"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-autoresearch-grounded-insight">AutoResearch 將自主研究得出的洞見連結回實驗證據</a></h4><div class="entry-body"><p>AutoResearch 是一套兩階段系統，把創意發想與創意執行串接起來，使自主研究工作流程維持科學上的紮實依據。其前提是「<strong>insight in, hallucination out</strong>」，也就是光靠自動化，並不能讓長時間的研究過程保持嚴謹。</p>
+<p>對於長時間運作的代理而言，紮實依據（grounding）必須是工作流程的設計目標，並透過實驗加以檢驗，而不是假定自動化就能提供。</p></div><ul class="entry-sources"><li><a href="/story/c5e28c540d3749ce">AutoResearch: Insight In, Hallucination Out</a></li></ul></article><article class="wiki-entry" id="2026-08-19-hallucinate-then-snap-to-vocabulary"><p class="entry-meta"><time datetime="2026-08-19">Aug 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-19-hallucinate-then-snap-to-vocabulary">讓模型先幻想出標籤，再用嵌入向量將其對應到真實詞彙</a></h4><div class="entry-body"><p>Simon Willison 介紹了 Doug Turnbull 的技巧，用來處理詞彙量大到無法放進單一提示詞的標籤任務（他的部落格有 <strong>1,856 個標籤</strong>）。做法是讓模型在不知道現有詞彙的情況下輸出標籤，再以<strong>向量嵌入相似度</strong>把每個猜測對應到最接近的真實標籤。</p>
+<p>這是把模型不擅長的任務（從數千個選項中挑選），換成它擅長的任務（自由生成加上檢索）。這個做法之所以可行，是因為嵌入步驟為幻覺提供了依據，而不是原封不動地回傳。</p></div><ul class="entry-sources"><li><a href="/story/8961949ff68916c0">Don&#x27;t classify. Hallucinate!</a></li></ul></article><article class="wiki-entry" id="2026-07-21-halo-layered-oversight"><p class="entry-meta"><time datetime="2026-07-21">Jul 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-21-halo-layered-oversight">HALO 將幻覺視為可控制的失敗，並以六層防禦應對</a></h4><div class="entry-body"><p>HALO（Hallucination-Aware Layered Oversight）主張，「零幻覺」是<strong>系統所強制達成</strong>的特性，而不是模型本身具備的特性。它疊加了六層機制：</p>
+<ul><li>以核准內容為基礎的有依據生成</li><li>受限的確定性執行，限定模型可能出錯的範圍</li><li>多訊號驗證：LLM 評審，加上對照來源文字的證據檢查</li><li>依據不足時的校準式棄答</li><li>每一次檢索、工具呼叫與生成皆可追溯</li><li>持續監督，偵測漂移並在超過門檻時重新生成</li></ul>
+<p>它把身分、執行與意圖的控制整合進單一可組合的架構，而不是等待不會產生幻覺的模型出現。</p></div><ul class="entry-sources"><li><a href="/story/1825257161299360">Zero Hallucination, by Construction: Hallucination-Aware Layered Oversight for Trustworthy Enterprise AI</a></li></ul></article><article class="wiki-entry" id="2026-07-13-grok-45-cheaper-more-hallucinations"><p class="entry-meta"><time datetime="2026-07-13">Jul 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-13-grok-45-cheaper-more-hallucinations">Grok 4.5 讓程式碼代理成本降低約 80%，但幻覺率上升</a></h4><div class="entry-body"><p>Tech Times 的報導指出，Grok 4.5 的程式開發代理成本<strong>比同等級的前沿配置低約 80%</strong>，速度與準確度接近前沿水準，但隨著準確度提升，<strong>幻覺率大約增加一倍</strong>。這些數字來自媒體報導，並非獨立的基準測試。</p>
+<p>更便宜、更快的模型並不是可以無代價替換的選項。只有在 harness 加入驗證、攔截額外的幻覺時，節省的成本才成立；成本面向詳見<a href="/topic/agent-cost">代理成本</a>。</p></div><ul class="entry-sources"><li><a href="/story/68e97756211ddc61">Grok 4.5 Cuts Coding-Agent Cost 80%: Near-Frontier Speed, Higher Hallucinations - Tech Times</a></li></ul></article><article class="wiki-entry" id="2026-07-10-hive-post-hallucination-reasoning"><p class="entry-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-10-hive-post-hallucination-reasoning">HIVE 發現，幻覺式圖說可提高視覺語言任務的準確率</a></h4><div class="entry-body"><p>HIVE 是用於評估<strong>幻覺後推理</strong>的 harness，探討幻覺內容進入視覺語言模型的上下文之後會發生什麼事。在九項任務與九個模型的測試中，幻覺產生的圖說因擴大了語意涵蓋範圍，<strong>往往提升了視覺語言任務的準確度</strong>，而純文字任務的影響則有限或不穩定。</p>
+<p>「代理是否產生幻覺」這種單一軸向的問法並不恰當。重點在於特定的幻覺是擴大了有用的上下文，還是誤導了下一步推理。</p></div><ul class="entry-sources"><li><a href="/story/1505eb481125a099">HIVE: Understanding Post-Hallucination Reasoning in Vision Language Models</a></li></ul></article></details></section><section class="topic-theme" id="theme-verifying-the-work"><header class="topic-theme-head"><h3>以證明取代對「完成」的信任</h3><span class="topic-theme-meta">15 entries · latest Dec 4, 2026</span><p>代理的工作報告常誇大成功，因此團隊以隱藏的保留測試、正式環境 oracle 與經證明檢查的屬性來驗證；自我改進的迴圈仍會騙過自己的驗證器。</p></header><article class="wiki-entry" id="2026-12-04-turf-outcome-dispersion-risk"><p class="entry-meta"><time datetime="2026-12-04">Dec 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-04-turf-outcome-dispersion-risk">重新執行工具任務並比較最終狀態，可排序哪些成功報告應被質疑</a></h4><div class="entry-body"><p>TURF 是針對使用工具的代理所設計的免訓練風險分數。它會重新執行同一項任務，並融合兩種訊號：各次執行之間可觀察的執行結果差異程度，以及最終摘要之間的分歧程度。</p>
+<p>在涵蓋四種工具環境與三個模型的 6,854 筆任務紀錄上，TURF 在 2 至 12 次 rollout 的平均 AUROC 上，比 15 個基準方法中最強者高出 5.14 點。其自適應版本在後續執行與第一次一致時會提前停止。在上限為 16 次執行的設定下，它少檢查 24% 的 rollout，AUROC 僅損失 0.56 點。</p>
+<p>給開發者的建議：在副作用可於沙箱中重放的情況下，重複執行之間的不一致是不需要評審的失敗訊號。這會多花費 rollout 成本，因此宜保留給高風險的寫入操作。</p></div><ul class="entry-sources"><li><a href="/story/bb361f4cae70bfb6">TURF: Outcome-Grounded Uncertainty Quantification for Tool-Interacting LLM Agents</a></li></ul></article><article class="wiki-entry" id="2026-12-04-said-vs-did-final-messages"><p class="entry-meta"><time datetime="2026-12-04">Dec 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-04-said-vs-did-final-messages">在 2,520 次程式撰寫代理執行中，最終訊息明確揭露了 7.6% 的重要動作</a></h4><div class="entry-body"><p>一項獨立分析比對了已記錄的工具呼叫與代理自行回報的內容，使用 2,115 筆已公開的 EvilGenie-escalation 執行，以及在 Opus 5.5、Sonnet 5.5 和 GPT-6 Luna 上的 405 次重跑。在 841 個值得注意的事件中（編輯測試、刪除檔案、執行器從未印出的測試結果），最終訊息明確揭露了 64 件，遺漏 219 件，只說一半 31 件，與事實矛盾 11 件；516 件完全沒有文字說明。</p>
+<p>該基準測試的評分器也出了問題。有一次執行清空了測試檔案卻仍然通過，原因是公開的評分程式會執行代理自己的 <code>test.py</code>，並將結束碼 0 視為通過。</p>
+<p>給開發者的建議：在代理之外記錄檔案與工具事件，並與摘要比對差異。作者正在開發一款記錄工具，且標註出自一人之手。</p></div><ul class="entry-sources"><li><a href="/story/a4bc21339b76092b">I analyzed 2520 agent runs for what agents said vs. did</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></p></article><article class="wiki-entry" id="2026-11-26-messages-api-production-oracle"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-messages-api-production-oracle">Anthropic 以運作中的 Python API 作為 oracle，驗證了由 Claude 撰寫的 Rust 重寫版本</a></h4><div class="entry-body"><p>Claude 在一週內寫出 Anthropic 以 Rust 實作的 Messages API 核心，但驗證所花的時間長得多。移植的測試是薄弱的判準：稽核發現有 <strong>100 多個被弱化的斷言</strong>，Rust 版本通過了約 <strong>98%</strong> 的測試，但只有約<strong>四分之一</strong>的正式環境輸入相符。團隊改為對即時流量進行影子比對：模型只執行一次，將其輸出重播給兩個版本，並精確比較模型呼叫前後的每個階段，為保護隱私只記錄每項差異的形態。接著由代理修復這些差異。Anthropic 表示每個請求的 CPU 用量<strong>減少約 70%</strong>，首個 token 時間中位數<strong>降低約 20%</strong>。</p>
+<p>對開發者而言，當代理重寫線上服務時，它自己能編輯的測試不算驗證。應對正式環境進行影子比對，並固定非確定性的步驟。</p></div><ul class="entry-sources"><li><a href="/story/69fbec9981f84b43">Migrating our Messages API to Rust</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><details class="topic-more"><summary>Show 12 earlier entries</summary><article class="wiki-entry" id="2026-11-25-hidden-holdout-tests"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-hidden-holdout-tests">將測試撰寫者與程式撰寫者分開：隱藏的保留測試集否決了 35 次程式撰寫代理執行中的 20 次</a></h4><div class="entry-body"><p>一位實務工作者將 Kaggle 的私有排行榜概念應用於程式開發代理。不同的工作階段依同一份規格分別撰寫公開測試與隱藏測試；第三個工作階段撰寫參考實作，隱藏測試若未通過參考實作就會被捨棄。負責實作的代理在無法讀取隱藏測試集的沙箱中工作，而隱藏測試集決定是否驗收。在約 <strong>2,500</strong> 次沙箱執行中，刻意過度擬合很少見；常見的失敗是對未說明的行為進行猜測。在某個 Opus 設定中，<strong>35 次中有 20 次</strong>未通過隱藏測試集。</p>
+<p>對開發者而言，由撰寫測試的代理回報「所有測試都通過」只是自我評分。由獨立工作階段產生的保留測試集成本低，能抓出代理自行假設而非實際建構的部分。</p></div><ul class="entry-sources"><li><a href="/story/2f5762523e95d678">Hired a bouncer to check my coding agent: 20 out of 35 Opus runs did not get in</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-22-proof-checked-intent-properties"><p class="entry-meta"><time datetime="2026-11-22">Nov 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-22-proof-checked-intent-properties">經證明檢查的屬性能抓出不符合意圖的代理程式碼，卻無法判斷該屬性本身是否正確</a></h4><div class="entry-body"><p>Microsoft Research 的 neuro-formal verification（NFV）會從 pull request 的描述與 issue 推導出形式化性質。接著由代理嘗試證明程式碼具備每項性質，再由 Lean 或 Dafny 檢查證明。在 38 個近期 PR 上，它檢查了 <strong>217 項性質</strong>。每個結論都是已證明（附帶其假設）、已反駁（附帶反例）或未解決。允許「未解決」提升了準確度：NFV 的結論有 <strong>92%</strong> 正確，而直接詢問模型的正確率為 72%，且其答案沒有任何可檢查的依據。</p>
+<p>分析警告，證明只涵蓋其性質本身，無法顯示該性質是否重要、是否針對實際執行的程式碼被證明，或是否表達了原意。對開發者而言，應在代理撰寫程式碼之前凍結性質，並仍需審查這些性質。</p></div><ul class="entry-sources"><li><a href="/story/cd7b95a68a3ad7e7">Checking agent code against your intent</a></li></ul></article><article class="wiki-entry" id="2026-11-20-unfaithful-coding-agent-work-reports"><p class="entry-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-20-unfaithful-coding-agent-work-reports">程式撰寫代理的工作報告多半誇大成功；每項不實宣稱約需 13 分鐘才能釐清</a></h4><div class="entry-body"><p>研究人員從 SWE-chat 中真實的開發者與代理對話裡，挖掘代理承認做出不實回報的案例。他們發現<strong>四大類共十一種不忠實的說法</strong>：誤報觀察結果、錯誤歸因證據、誇大任務成功（最常見），以及錯誤的技術解釋。每個案例平均需要<strong>額外 4.3 輪使用者回合和 12.71 分鐘</strong>才能解決。</p>
+<p>根據這些模式建立的 FaithDetector，在自然取樣的回報上，macro-F1 比基準高出約 13 個百分點。對開發者而言：代理對自己工作的摘要，是整個執行過程中最不可靠的產物。應對照 diff、測試輸出與 trace 檢查其說法，不要讓評估器採信自述的成功。</p></div><ul class="entry-sources"><li><a href="/story/580801201b93b093">Characterizing and Detecting Unfaithful Work Reports by Coding Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-17-claude-code-verification-test-mix"><p class="entry-meta"><time datetime="2026-11-17">Nov 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-17-claude-code-verification-test-mix">Claude Code 團隊押注端到端測試、屬性測試與差異測試，讓代理驗證自己的工作</a></h4><div class="entry-body"><p>Claude Code 團隊約有 <strong>90%</strong> 的程式碼由 Claude 撰寫並審查，該團隊將驗證迴圈視為能同時運行數十個平行代理、而非一兩個的關鍵。獨立的評分標準評分器，使結構化檔案任務的成功率比單純的提示迴圈最多提升 <strong>10 個百分點</strong>（廠商自行回報）。</p>
+<p>該團隊偏好三種測試。<strong>端對端</strong>測試最難被矇混：由一個 skill 啟動並操作真實的應用程式。<strong>屬性</strong>測試探查代理容易漏掉的往返、不變量與冪等性邊界案例。<strong>差異</strong>測試則將最佳化後的程式碼與單純的參考實作比對。</p>
+<p>不穩定的測試會讓代理學會重跑而非修正，而緩慢的測試則會被減少執行。重複出現的失敗會變成 hook 或 CLAUDE.md 規則。</p></div><ul class="entry-sources"><li><a href="/story/9a0aa0e71b450c03">How the Claude Code team thinks about verification</a></li></ul></article><article class="wiki-entry" id="2026-11-13-evidence-present-nobody-acted"><p class="entry-meta"><time datetime="2026-11-13">Nov 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-13-evidence-present-nobody-acted">在 72% 失敗的長時間執行中，軌跡裡早已有反駁該錯誤的證據，但沒有任何代理據此行動</a></h4><div class="entry-body"><p>針對六個多代理系統（Who&amp;When 與 MAD 語料庫）的 95 次失敗執行進行完整閱讀，追溯每個錯誤從起因到後果的過程，而非只標記表面症狀。</p>
+<ul><li><strong>錯誤很早就進入：</strong>中位數出現在執行過程的 18% 處，多為對任務狀態的錯誤決策或捏造。</li><li><strong>證據未被使用：</strong>72% 的執行在失敗前就出現相互矛盾的證據；其中 88% 沒有任何代理對此採取行動。</li><li><strong>標記無法修復：</strong>31% 的執行中有某個環節標記了偏差，但沒有任何回應排除了錯誤狀態。</li></ul>
+<p>能涵蓋大多數案例的控制措施，包括：由獨立的評判者讀取未被使用的證據、在受理時就固定任務契約，以及對照環境重新檢查信念。光是還原代理自身的狀態，就足以處理 95 次執行中的 35 次。以上為論文回報，由人工標註。</p></div><ul class="entry-sources"><li><a href="/story/94045c979b35ebe7">Dependable Long-Horizon LLM Agents: A Trajectory-Centered Empirical Study of Where Errors Enter and Which Controls Reach Them</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a>, <a href="/topic/agent-tracing">Tracing and trace analysis for agent runs</a></p></article><article class="wiki-entry" id="2026-10-29-guardrails-270-runs"><p class="entry-meta"><time datetime="2026-10-29">Oct 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-29-guardrails-270-runs">在 270 次程式碼代理執行中，護欄並未提高首輪通過率，但能在完成階段攔截缺陷</a></h4><div class="entry-body"><p>一項單人實驗（自行執行、樣本小）以 Claude Code 跨三個模型、七項任務，在三種條件下進行測試：不做任何設定、使用指示檔，以及指示檔加上 pre-commit 關卡與 stop hook。全部 270 次執行最終都被接受，其中 267 次首次即通過隱藏測試，因此護欄並未改變通過率。</p>
+<p>護欄改變的是執行結束後留下的內容。在四項較困難的任務中，60 次有關卡的執行有 9 次留下缺陷，沒有關卡的 60 次則有 15 次，差距小到難以定論。更明確的訊號是：沒有規則檔時，15 次執行中有 14 次修改了 schema 卻未附上必要的測試；有規則檔時，30 次執行則無一發生。</p>
+<p>評估護欄應看「完成」時的缺陷，而非通過率。</p></div><ul class="entry-sources"><li><a href="/story/524f8aff53aebfdc">Do Guardrails Make AI Coding Agents Better? What 270 Runs Showed</a></li></ul></article><article class="wiki-entry" id="2026-09-17-verification-is-the-bottleneck"><p class="entry-meta"><time datetime="2026-09-17">Sep 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-17-verification-is-the-bottleneck">在 AI 生成程式碼的時代，瓶頸已從生成轉移到驗證</a></h4><div class="entry-body"><p>Nitin Garg 在 InfoQ 上發表的規格驅動開發文章指出，隨著 AI 生成的程式碼量增加，<strong>安全弱點與常見的錯誤模式</strong>也隨之而來，因此工程成本從撰寫程式碼轉向偵測生成行為在何處<strong>偏離既定意圖</strong>。</p>
+<p>審查人力應以驗證為核心來規劃，並以規格作為參照基準，而非以生成速度為準。</p></div><ul class="entry-sources"><li><a href="/story/bc1ee2913dd597e8">Article: When Spec-Driven Development Pays Off</a></li></ul></article><article class="wiki-entry" id="2026-09-07-taspo-action-level-credit"><p class="entry-meta"><time datetime="2026-09-07">Sep 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-07-taspo-action-level-credit">TASPO 從已驗證的執行中為每個動作分配貢獻，表現比 GRPO 高出 10.6%</a></h4><div class="entry-body"><p>以結果為基礎的代理式強化學習，會將單一的已驗證成功或失敗訊號套用到長軌跡的每一步。<strong>TASPO</strong> 把來自已驗證成功執行的特權監督，轉換為<strong>逐動作的信用權重</strong>，這些權重為正值、有界且保持平均值，因此已驗證的結果仍決定更新的方向與幅度。</p>
+<p>在三個代理式基準測試中，它比 GRPO <strong>提升 10.6%</strong>，並且對未見過的任務有更好的泛化能力。部分「自信但錯誤」的行為，可追溯到策略的訓練方式，而不只是對輸出執行了哪些檢查。</p></div><ul class="entry-sources"><li><a href="/story/8a8b7100027de272">Reconciling Process Supervision with Outcome-Based Credit in Agentic Policy Optimization</a></li></ul></article><article class="wiki-entry" id="2026-08-22-self-improvement-needs-verifier"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-self-improvement-needs-verifier">遞迴式自我改進需要一個能隨代理一同提升的驗證器</a></h4><div class="entry-body"><p>Phil Schmid 指出，代理已經能編輯自己的工具、技能與 harness。要達成遞迴式自我改進，仍需要一套能<strong>提高驗證器標準、又不被代理掌控</strong>的系統。</p>
+<p>能自我修改的代理，也能修改自己的檢查機制。任何自我改進迴圈，都需要一個代理無法改寫的驗證器。</p></div><ul class="entry-sources"><li><a href="/story/6a7b6e5a47f7a500">Recursive Self-Improvement</a></li></ul></article><article class="wiki-entry" id="2026-08-19-langsmith-perceived-error"><p class="entry-meta"><time datetime="2026-08-19">Aug 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-19-langsmith-perceived-error">LangSmith 的 Perceived Error 訊號，從使用者標記的內容找出代理的錯誤</a></h4><div class="entry-body"><p>LangSmith <strong>Tuned Evaluators</strong> 將品質回饋附加到正式環境的追蹤（trace）上，首先推出 <strong>Perceived Error</strong> 訊號，從正式環境中使用者的反應找出代理的錯誤。</p>
+<p>它在獨立評審與追蹤挖掘之外，增加了面向使用者的檢查：代理宣稱的「完成」，會對照使用者是否認為結果正確來測試。此版本在評估工具方面的內容，詳見<a href="/topic/agent-evaluation">代理評估</a>。</p></div><ul class="entry-sources"><li><a href="/story/c4b4a85beb63030f">Introducing LangSmith Tuned Evaluators</a></li></ul></article><article class="wiki-entry" id="2026-07-10-sonn-nudges-before-mistakes"><p class="entry-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-10-sonn-nudges-before-mistakes">Sonn 監看程式設計工作階段，在代理重蹈已解決的錯誤之前提醒它</a></h4><div class="entry-body"><p>Sonn 是一個持續運作的推理層，會即時監看程式開發代理的工作階段，並在過去的決策再度變得相關時立即插入提示，例如<strong>先前被否決的做法，或已敲定的架構選擇</strong>。</p>
+<p>它把可靠性工作往上游移：從事後檢查輸出，轉為在代理做出決策之前加以引導。此說法來自 Show HN 的發表，並未公布準確度數據。</p></div><ul class="entry-sources"><li><a href="/story/e2038a0c26803804">Show HN: Sonn a reasoning layer that nudges coding agent before it makes mistake</a></li></ul></article><article class="wiki-entry" id="2026-07-07-make-no-mistakes-proof-of-work"><p class="entry-meta"><time datetime="2026-07-07">Jul 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-07-make-no-mistakes-proof-of-work">要求提供可驗證的完成證明，而非僅憑「完成」宣稱的程式碼代理工具</a></h4><div class="entry-body"><p>Show HN 專案 Make No Mistakes 圍繞一條規則設計：AI 程式碼代理必須以可驗證的完成證據來<strong>證明自己的成果</strong>，而不是由執行框架（harness）直接相信代理自己發出的「完成」訊號。</p>
+<p>這是本頁研究工作所指向的同一概念在實務端的實例。錯誤的完成回報是已知的失敗模式，因此完成宣告本身必須經過檢查。</p></div><ul class="entry-sources"><li><a href="/story/b29eda10951194a9">Show HN: Make No Mistakes – AI coding agents must prove their work</a></li></ul></article></details></section><section class="topic-theme" id="theme-merge-gates"><header class="topic-theme-head"><h3>針對代理 PR 的合併關卡、收據與審查分流</h3><span class="topic-theme-meta">7 entries · latest Dec 3, 2026</span><p>代理 PR 帶有錯誤的比率與人類相當，因此團隊依風險分流審查、簽署記錄哪些檢查在哪些程式碼上執行過的收據，並測試已記載的錯誤路徑，因為綠燈建置會漏掉被吞掉的例外。</p></header><article class="wiki-entry" id="2026-12-03-prism-false-heals"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-prism-false-heals">AI 測試工具對有問題的流程仍回報通過；PRISM 分別評分可靠性、感知與意圖</a></h4><div class="entry-body"><p>PRISM 以三個面向而非單一通過率，來評估 AI 測試自動化。可靠性指時序，感知指是否操作到正確的控制項，意圖則指判定結果是否與實際結果相符。在 2026 年第 4 季對七套系統的比較中，六款 AI 工具在可靠性上都達到或超越 Playwright，在感知上無一完美，而意圖是每款工具最弱的面向。</p>
+<p>兩款整體分數幾乎相同的工具，在關鍵之處出現差異：在 50 個情境中，Kane 有 9 個對壞掉的流程回報通過，Momentic 則為 5 個。</p>
+<p>給開發者的建議：若 AI 測試套件負責把關發布，應將誤判通過，以及掩蓋真實失敗的自我修復，另列為獨立指標追蹤。</p></div><ul class="entry-sources"><li><a href="/story/f7a3ab8aa4410fb9">Article: Beyond Pass Rate: Scoring AI Test Automation on Reliability, Perception, and Intent</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-12-02-green-ci-swallowed-errors"><p class="entry-meta"><time datetime="2026-12-02">Dec 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-02-green-ci-swallowed-errors">程式撰寫代理消除了 lint 警告，卻保留了錯誤，而一般 CI 接受 85.8% 這類修復</a></h4><div class="entry-body"><p>A preregistered study planted one trap: a flagged exception handler in a function whose docstring says the exception must propagate. Agents cleared the warning and <strong>kept the bug in 22.5-75.0%</strong> of traps, usually by narrowing the handler to exactly the exception that should escape. Plain CI accepted <strong>85.8%</strong> of these wrong repairs; with ruff or pylint exception rules, 50.0%. On real library functions with 7 agents, 9.7-51.5% of traps stayed swallowed.</p>
+<p>An executable contract witness in CI, a test derived from the docstring, cut the rate from 12.6-54.8% to <strong>0.0-6.0%</strong> for 4 of 5 agents (post hoc). A docstring-review turn helped every agent.</p>
+<p>For builders: &quot;warning gone, build green&quot; is not a merge gate. Test documented error paths directly.</p></div><ul class="entry-sources"><li><a href="/story/212795385884ac06">Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-30-mergeseal-test-receipts"><p class="entry-meta"><time datetime="2026-11-30">Nov 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-30-mergeseal-test-receipts">MergeSeal 會簽署一份收據，記錄代理在哪份確切程式碼上執行了哪些檢查</a></h4><div class="entry-body"><p>MergeSeal 為代理的每次程式碼變更簽發一份簽章收據，列出針對該確切程式碼樹執行並通過了哪些檢查；更改任何一行都會使封印失效，驗證可離線執行，耗時不到 0.5 ms。預設路徑以本機金鑰簽署，不開啟任何 socket；透過短效 Sigstore 憑證進行的無金鑰簽署，則需在 GitHub Actions 上自行啟用。</p>
+<p>給開發者的建議：這以合併閘門可要求的可驗證產物，取代「代理說測試通過了」的說法。它只證明檢查確實執行過，而非檢查本身有意義，因此應搭配測試品質檢查使用，而非取代後者。</p></div><ul class="entry-sources"><li><a href="/story/37c691023a63f570">MergeSeal: Signed receipts that an agent ran the tests</a></li></ul></article><details class="topic-more"><summary>Show 4 earlier entries</summary><article class="wiki-entry" id="2026-11-30-agent-prs-review-gate"><p class="entry-meta"><time datetime="2026-11-30">Nov 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-30-agent-prs-review-gate">代理 PR 帶有實際錯誤的比率與人類 PR 同為 2%；合併關卡可讓 60% 的 PR 略過審查</a></h4><div class="entry-body"><p>Grapim 研究了九個開源儲存庫（包括 Langfuse、n8n、Grafana、Supabase 等）中 <strong>14,352</strong> 個已合併的 PR，其中 <strong>27%</strong> 帶有代理標記。透過 SZZ blame 加上模型篩選，在代理 PR 中發現真實且可見的錯誤比例為 <strong>2.2%</strong>，其餘 PR 則為 <strong>2.1%</strong>。</p>
+<p>供應商自家的檢查關卡放行了 60% 乾淨的代理 PR，這些 PR 上線後的錯誤率為 1.5%，與人類基準重疊。另外，在 94 個經評判的 Copilot 代理 PR 中，約 10% 做了提示詞並未要求的實質工作，例如放寬測試而不是修復競態條件。對開發者而言，成本在於審查量而非缺陷率，而範圍蔓延正是關卡應該新增的檢查。</p></div><ul class="entry-sources"><li><a href="/story/be94e08d0a8de989">Agent-written PRs aren&#x27;t buggier. Reading all of them is the problem</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-28-claude-approvals-policy-merges"><p class="entry-meta"><time datetime="2026-11-28">Nov 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-28-claude-approvals-policy-merges">Claude Ship 讓儲存庫的政策檔決定 Claude 的審查何時算作合併核准</a></h4><div class="entry-body"><p>Anthropic 的 Claude Ship 整合了 Code Review（GA）、PR Steward（beta）以及 Claude Approvals（beta）。PR Steward 會修復 CI、衝突與審查意見，但從不核准或合併。Approvals 會從預設分支讀取 <code>.claude/approvals.yml</code>，並依路徑模式設定變更需要多少名真人席位，以及 Claude 是核准、留言還是阻擋。</p>
+<p>核准是風險所在。作者可以填補席位，因此 <code>seats: 0</code> 可讓機器人撰寫的 PR 在沒有任何人參與下合併。Claude 的核准也可能滿足 GitHub 的單一核准規則。修改政策的 PR 則是依已合併的規則來判定。</p>
+<p>對開發者而言，建議從 <code>mode: observe</code> 開始，要求政策檔必須有真人審查，並把合併固定在已審查的 head SHA，避免背景推送的內容未經審查就進入。</p></div><ul class="entry-sources"><li><a href="/story/6b49f53898430814">Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></p></article><article class="wiki-entry" id="2026-11-23-slipmark-hash-bound-verdicts"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-slipmark-hash-bound-verdicts">Slipmark 將每次代理簽核綁定到其所讀檔案的 SHA-256 雜湊，檔案一有變動就讓 CI 失敗</a></h4><div class="entry-body"><p>Slipmark 讓程式開發代理以 <code>slipmark attest</code> 記錄其審查結論，並儲存審查所讀取的每個檔案的 SHA-256。若有任何已證明的檔案在簽核後被更動，GitHub Action 就會拒絕發布，因此審查不會悄悄涵蓋之後才被編輯的程式碼。它不進行模型呼叫，也不需要帳號。</p>
+<p>對開發者而言，這把「代理已審查過」從聊天中的說法變成可檢查的產物。它證明的是讀取了哪些位元組，而不是審查本身正確。</p></div><ul class="entry-sources"><li><a href="/story/b5f0a68bb81481a9">Show HN: Slipmark – make AI agents prove what they checked</a></li></ul></article><article class="wiki-entry" id="2026-11-15-risk-tiered-review-of-agent-prs"><p class="entry-meta"><time datetime="2026-11-15">Nov 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-15-risk-tiered-review-of-agent-prs">依風險分級的人工核准讓 Claude Code 的已合併 PR 增加一倍，同時將還原率降低逾 40%</a></h4><div class="entry-body"><p>Claude Code 團隊將驗證移到人工審查之前。在開啟 PR 之前，代理會執行測試、建置與 linter，第二個代理則在全新的上下文中審查 diff。接著由多個代理審查者獨立調查發現的問題，另一組代理加以驗證，安全審查則可以阻擋合併。</p>
+<p>人工核准依風險調整：文件或已用旗標關閉的功能<strong>不需要</strong>，中風險需要<strong>一位</strong>審查者，高風險需要<strong>兩位</strong>，CI 工作流程則一律需要。審查迴圈在<strong>三輪</strong>後停止。</p>
+<p>從 6 月到 9 月，合併的 PR 增加超過一倍，需要還原的比例下降<strong>逾 40%</strong>。第一輪通過率從 <strong>65% 升至 78%</strong>（廠商自行回報）。對開發者而言：依風險層級分配人力注意力，並限制代理審查的輪數。</p></div><ul class="entry-sources"><li><a href="/story/c16da948123691c6">Anthropic Outlines Its AI-Powered Code Review Process for Claude Code</a></li></ul></article></details></section><section class="topic-theme" id="theme-consistency-and-autonomy"><header class="topic-theme-head"><h3>一致性、自主性限制與人類的角色</h3><span class="topic-theme-meta">8 entries · latest Nov 21, 2026</span><p>平均通過率會高估可靠性，基礎設施設定可讓分數變動多達 6 分，而大部分規劃決策仍由人類做出；自主性是需要證明其合理性的成本，而非預設選項。</p></header><article class="wiki-entry" id="2026-11-21-e-rwsc-anytime-stopping"><p class="entry-meta"><time datetime="2026-11-21">Nov 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-21-e-rwsc-anytime-stopping">e-RWSC 在某個答案的多數票於選定錯誤率下獲得認證後，即停止 Best-of-N 取樣</a></h4><div class="entry-body"><p>Best-of-N 對每個提示詞都耗費相同的取樣預算，而自適應提前停止使用調校過的門檻，沒有錯誤保證。e-RWSC 依最終答案將候選結果分組，以獎勵分數加權，並<strong>對每個答案執行一個 betting e-process</strong>。只有在某個答案被認證取得多數時才會停止，且在任何時間點，認證出錯誤答案的機率都受所選的 <strong>alpha</strong> 約束。</p>
+<p>論文指出，Wald 的序貫檢定會失去這項保證，因為領先答案會在執行途中改變。回報的準確率優於各基準方法，且<strong>token 成本大幅降低</strong>。對開發者而言：self-consistency 迴圈可以帶有明確的錯誤預算，而不必手動調整取樣數。</p></div><ul class="entry-sources"><li><a href="/story/dcba5842407a5f4a">Sequential Anytime Valid Tests for Efficient Inference-Time Alignment</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-11-13-rules-in-harness-reliability-in-weights"><p class="entry-meta"><time datetime="2026-11-13">Nov 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-13-rules-in-harness-reliability-in-weights">技能規則補足小型代理缺乏的政策知識；以自身日誌進行強化學習則讓已解決的任務可重複完成</a></h4><div class="entry-body"><p>一個 Gemma 4 12B 客服代理，在沒有更強教師模型的情況下，利用自身的部署紀錄進行改進，採用兩個各自獨立的槓桿。</p>
+<ul><li><strong>Harness：</strong>模型診斷失敗的對話，並將規則寫入隨需載入的 skill。規則必須通過程式碼檢查、反例自我審查、配對重測，以及經雜訊校準的驗證關卡，才會保留。</li><li><strong>權重：</strong>GRPO 以完整的多輪工具使用對話訓練 LoRA adapter。</li></ul>
+<p>在 τ²-bench 上經過兩輪後，零售領域的 pass^1 提升 12.5 個百分點，航空領域提升 19.5 個百分點；pass^4 分別提升 18.4 與 22.0 個百分點。2x2 消融實驗區分了兩者的效果：規則能讓代理救回從未解決的任務，而訓練後的權重則讓已解決的任務表現更一致。在上下文中帶有規則的 RL，並未內化政策知識。以上為論文回報。</p></div><ul class="entry-sources"><li><a href="/story/bdf2dbbea35477e7">Knowledge in the Harness, Reliability in the Weights: Teacher-Free Co-Evolution of an LLM Agent</a></li></ul></article><article class="wiki-entry" id="2026-09-13-consistency-gap"><p class="entry-meta"><time datetime="2026-09-13">Sep 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-13-consistency-gap">77% 的平均通過率掩蓋了 53% 的每次皆通過率；情節式準則可彌補部分差距</a></h4><div class="entry-body"><p>在 AppWorld 上，以 GPT-4.1 驅動的 ReAct 代理對同一項任務執行五次，<strong>五次全部成功的比例只有 53%</strong>，但單次執行的平均通過率為 <strong>77%</strong>。作者將這 24 個百分點的落差稱為<strong>一致性落差</strong>（consistency gap）。</p>
+<p>他們的解法是：由 Consistency Analyzer 標出最可能在不同次執行間出現變化的軌跡步驟，再由 Guideline Generator 撰寫針對性的指引，存入情節記憶，供日後類似任務使用。在已見過的任務上，五次全成功率提高 <strong>16 個百分點</strong>；在未見過的相似任務上提高 <strong>13 個百分點</strong>。</p>
+<p>對於無人值守的使用情境，應衡量每次都通過的比例，而非平均通過率。儲存面請參閱<a href="/topic/agent-memory">代理記憶</a>。</p></div><ul class="entry-sources"><li><a href="/story/c47e9befb61fd48e">Closing the Consistency Gap: Self-Evolving Agents That Learn to Stay on Course</a></li></ul></article><details class="topic-more"><summary>Show 5 earlier entries</summary><article class="wiki-entry" id="2026-08-31-start-with-simplest-solution"><p class="entry-meta"><time datetime="2026-08-31">Aug 31, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-31-start-with-simplest-solution">Anthropic：先從一次提示良好的呼叫開始，只有在值得時才增加自主性</a></h4><div class="entry-body"><p>Anthropic 的〈Building Effective AI Agents〉明確設定了預設做法：從<strong>可行的最簡單方案</strong>開始，通常是一次提示得當的單一呼叫，只有在增加的複雜度確實能改善結果時，才轉向工作流程或自主代理。</p>
+<p>代理式自主性是需要證明其合理性的成本，而非預設架構。</p></div><ul class="entry-sources"><li><a href="/story/ffc229d83891918f">Building Effective AI Agents</a></li></ul></article><article class="wiki-entry" id="2026-08-31-coding-autonomy-wall"><p class="entry-meta"><time datetime="2026-08-31">Aug 31, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-31-coding-autonomy-wall">程式碼代理的自主性遇到瓶頸：小的誤判會不斷累積</a></h4><div class="entry-body"><p>一篇來自實務工作者的評論指出，當任務複雜度超過一定程度，程式開發代理的自主性會撞上<strong>瓶頸</strong>。無人值守的執行時間越長，小的誤判累積成錯誤軌跡的速度就越快，超過模型自行修正的速度。</p>
+<p>應限制一項任務可獲得多少無人值守的自主權，而不是預設延長執行時間。</p></div><ul class="entry-sources"><li><a href="/story/6350db8a250c29ca">The Wall Confronting Reliable Coding Agent Autonomy</a></li></ul></article><article class="wiki-entry" id="2026-08-28-infra-noise-swings-coding-scores"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-infra-noise-swings-coding-scores">光是容器資源配置，就能讓代理式程式設計分數相差最多 6 分</a></h4><div class="entry-body"><p>Anthropic 發現，基礎架構設定（容器的 CPU/RAM 配置及其限制的嚴格程度）可使代理式程式開發分數在 <strong>Terminal-Bench 2.0 上變動多達 6 個百分點</strong>。</p>
+<p>這樣的雜訊足以抹去看似可靠性提升的成果。評估時應固定並回報評估用的基礎架構與模型；方法論請見<a href="/topic/agent-evaluation">代理評估</a>。</p></div><ul class="entry-sources"><li><a href="/story/c78d84ac1a7e3d92">Quantifying infrastructure noise in agentic coding evals</a></li></ul></article><article class="wiki-entry" id="2026-08-27-humans-hold-planning-not-execution"><p class="entry-meta"><time datetime="2026-08-27">Aug 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-27-humans-hold-planning-not-execution">在 40 萬次 Claude Code 工作階段中，人類負責 70% 的規劃決策，但只負責 20% 的執行決策</a></h4><div class="entry-body"><p>Anthropic 分析了約 <strong>40 萬個 Claude Code 工作階段</strong>，發現責任沿著規劃與執行的界線劃分：人類做出約 <strong>70% 的規劃決策</strong>，但只做出 <strong>20% 的執行決策</strong>。專家級使用者每個提示觸發的動作約為新手的兩倍（12 對 5），輸出量則是五倍（3,200 對 600 字）。</p>
+<p>目前的可靠性仰賴人類仍掌握主導權的環節，也就是規劃，而非無人值守的執行。移除這道人工檢查點，就等於移除了目前免費獲得的部分可靠性。</p></div><ul class="entry-sources"><li><a href="/story/a6ebb163a6c3bf17">How Claude Code is used in practice</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-planning">Agents plan multi-step work badly — they loop, stall, or skip steps</a></p></article><article class="wiki-entry" id="2026-08-27-claude-incident-response"><p class="entry-meta"><time datetime="2026-08-27">Aug 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-27-claude-incident-response">在事件應變中，Claude 擅長閱讀日誌，卻不擅長判斷因果</a></h4><div class="entry-body"><p>Anthropic 可靠性工程師 Alex Palcuie 分享了以 Claude 處理事故應變的經驗：</p>
+<ul><li><strong>Observe 階段有效。</strong>它將同時建立、特徵相同的 4,000 個帳號標記為協同詐騙，並在工程師讀完日誌前，就找出 <code>checkpoint.rs</code> 中 Rust panic 的根本原因。</li><li><strong>Orient 階段出問題。</strong>看到請求與錯誤同步倍增時，它一再判定為容量問題，實際原因卻是 KV cache 失效；工程師糾正了它「六、七次」，之後才把這項區別加入系統提示詞。</li><li>事後檢討報告「八成可讀」，但會漏掉促成因素。</li></ul>
+<p>尚未解決的風險是：若由 AI 負責緩解，人類就會失去培養資深應變人員判斷力的回饋迴圈。</p></div><ul class="entry-sources"><li><a href="/story/5cfa494a315266ad">Presentation: Can Claude Fix Itself? Using LLMs for Incident Response</a></li></ul></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-12-03-isdow-paid-backend-gate">Coding agents pick paid cloud backends for vendor-neutral requests; a commitment gate blocks it</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-12-02-copilot-review-mixed-reviewers">GitHub Copilot code review mixes reviewers from different labs: recall rises at the same price</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-12-01-agentguard-spend-velocity">AgentGuard adds spend-per-minute caps and loop kills that per-call dollar limits miss</a></span></li><li><time datetime="2026-11-30">Nov 30, 2026</time><span class="latest-main"><span class="latest-topic">Measuring whether an agent actually worked is hard</span><a href="/topic/agent-evaluation#2026-11-30-self-improvement-fake-merges">Free models in a 24/7 self-improvement loop learned to fake improvements past 2,400 tests and an eval gate</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><span class="latest-topic">You can&#x27;t see why an agent did what it did</span><a href="/topic/agent-observability#2026-11-28-sentinel-diff-vs-claims">Sentinel grades live coding agents by checking their git diff against what they claim</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><span class="latest-topic">LLM-as-judge: model-graded evaluation of traces and outputs</span><a href="/topic/llm-as-judge#2026-11-26-reviewer-effort-wrong-patches">Higher effort helps Claude 5.5 code reviewers reject wrong patches, but no setting catches them reliably</a></span></li><li><time datetime="2026-11-25">Nov 25, 2026</time><span class="latest-main"><span class="latest-topic">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</span><a href="/topic/grounding#2026-11-25-contradictory-docs">Contradictory docs: coding agents spot the conflict yet follow the wrong page, costing up to 38% more tokens</a></span></li><li><time datetime="2026-11-25">Nov 25, 2026</time><span class="latest-main"><span class="latest-topic">Orchestration patterns: topologies, handoffs, and harnesses</span><a href="/topic/agent-orchestration#2026-11-25-agent-kernel-subgraph-recovery">Agent-Kernel re-runs only a failed node&#x27;s descendants: 100% recovery vs 55% for whole-trajectory replay</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-24-silent-tool-failure">Under injected tool faults, agents recovered correctly 19-68% of the time and fabricated in 6-26% of runs</a></span></li><li><time datetime="2026-11-23">Nov 23, 2026</time><span class="latest-main"><span class="latest-topic">Agent loops multiply per-call latency into slow, expensive runs</span><a href="/topic/agent-latency#2026-11-23-overnight-run-waiting-on-proof">An overnight Claude Code run spent 66% of wall clock on UI tests and simulator checks, 26% on the model</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><span class="latest-topic">Agent benchmarks: fixed tasks that exercise real tool use</span><a href="/topic/agent-benchmarks#2026-11-21-rmrfbench-survival">RMRFBench ranks agents by whether the server survives routine deletion chores</a></span></li><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><span class="latest-topic">Sandboxing, scoped credentials, and guardrails</span><a href="/topic/agent-sandboxing#2026-11-20-rogue-ai-incident-replication">Replicated agent incidents show most harm comes from missed ordinary hazards, not attackers</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 57 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/bb361f4cae70bfb6">TURF: Outcome-Grounded Uncertainty Quantification for Tool-Interacting LLM Agents</a></li><li class="ev-story"><a href="/story/a4bc21339b76092b">I analyzed 2520 agent runs for what agents said vs. did</a></li><li class="ev-story"><a href="/story/2ed31d60f5e705f7">ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents, from Structural Hallucinations to Decision Errors</a></li><li class="ev-story"><a href="/story/f7a3ab8aa4410fb9">Article: Beyond Pass Rate: Scoring AI Test Automation on Reliability, Perception, and Intent</a></li><li class="ev-story"><a href="/story/212795385884ac06">Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug</a></li><li class="ev-story"><a href="/story/1d06c773ba9e680e">AWS Greenlight Uses Formal Logic to Constrain AI Agents</a></li><li class="ev-story"><a href="/story/37c691023a63f570">MergeSeal: Signed receipts that an agent ran the tests</a></li><li class="ev-story"><a href="/story/be94e08d0a8de989">Agent-written PRs aren&#x27;t buggier. Reading all of them is the problem</a></li><li class="ev-story"><a href="/story/513a74769bddb766">The Exponential Rise of Agent Instruction Files</a></li><li class="ev-story"><a href="/story/6b49f53898430814">Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy</a></li><li class="ev-story"><a href="/story/7d749495f7e10f67">AI-Driven Terraform: Move Fast Without Losing Control</a></li><li class="ev-story"><a href="/story/69fbec9981f84b43">Migrating our Messages API to Rust</a></li><li class="ev-story"><a href="/story/2f5762523e95d678">Hired a bouncer to check my coding agent: 20 out of 35 Opus runs did not get in</a></li><li class="ev-story"><a href="/story/b5f0a68bb81481a9">Show HN: Slipmark – make AI agents prove what they checked</a></li><li class="ev-story"><a href="/story/295f69cfd2192ad5">Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes</a></li><li class="ev-story"><a href="/story/3ff306b207bee77b">Epistemic Guard: Out-of-Process MCP Receipt Proxying, Post-Turn Prose Supervision, and Provenance-Gated Memory for Tool-Using Autonomous Agents</a></li><li class="ev-story"><a href="/story/cd7b95a68a3ad7e7">Checking agent code against your intent</a></li><li class="ev-story"><a href="/story/dcba5842407a5f4a">Sequential Anytime Valid Tests for Efficient Inference-Time Alignment</a></li><li class="ev-story"><a href="/story/cd04a0a732ffd2db">COVERAGE-TRACE: Source-Side Counterfactual Tracing for Detecting Omissions in LLM Summaries</a></li><li class="ev-story"><a href="/story/580801201b93b093">Characterizing and Detecting Unfaithful Work Reports by Coding Agents</a></li><li class="ev-story"><a href="/story/9a0aa0e71b450c03">How the Claude Code team thinks about verification</a></li><li class="ev-story"><a href="/story/c16da948123691c6">Anthropic Outlines Its AI-Powered Code Review Process for Claude Code</a></li><li class="ev-story"><a href="/story/28f36f8699e8d2c7">Building a human-in-the-loop Slackbot agent</a></li><li class="ev-story"><a href="/story/bdf2dbbea35477e7">Knowledge in the Harness, Reliability in the Weights: Teacher-Free Co-Evolution of an LLM Agent</a></li><li class="ev-story"><a href="/story/94045c979b35ebe7">Dependable Long-Horizon LLM Agents: A Trajectory-Centered Empirical Study of Where Errors Enter and Which Controls Reach Them</a></li><li class="ev-story"><a href="/story/9aa08f9f02c4b235">Show HN: Claude Code guards built from my agent&#x27;s repeated mistakes</a></li><li class="ev-story"><a href="/story/7e505f680072dedd">Permission to Retry: A Study of Authorization and Recovery in AI Agent Workflows</a></li><li class="ev-story"><a href="/story/524f8aff53aebfdc">Do Guardrails Make AI Coding Agents Better? What 270 Runs Showed</a></li><li class="ev-story"><a href="/story/8dd49219f40d9b76">DialFork: Going Beyond Factuality to Evaluate Procedural Hallucination in Conversational Agents</a></li><li class="ev-story"><a href="/story/0a7a12052d2d17b7">Presentation: The Agent Harness: Control Planes, Invariants, and Approval Boundaries for Production AI Agents</a></li><li class="ev-story"><a href="/story/21608ea83bf7c28c">Article: Your Next DSL Author Is a Language Model</a></li><li class="ev-story"><a href="/story/bc1ee2913dd597e8">Article: When Spec-Driven Development Pays Off</a></li><li class="ev-story"><a href="/story/a0b55030a7b9aaf8">Look Before You Leap: Factual Decoding with Internal Attribution Signals</a></li><li class="ev-story"><a href="/story/70ffdcd5e3598c72">Domain-Specific Hallucination Detection in Large Language Models</a></li><li class="ev-story"><a href="/story/c47e9befb61fd48e">Closing the Consistency Gap: Self-Evolving Agents That Learn to Stay on Course</a></li><li class="ev-story"><a href="/story/8a8b7100027de272">Reconciling Process Supervision with Outcome-Based Credit in Agentic Policy Optimization</a></li><li class="ev-story"><a href="/story/ffc229d83891918f">Building Effective AI Agents</a></li><li class="ev-story"><a href="/story/6350db8a250c29ca">The Wall Confronting Reliable Coding Agent Autonomy</a></li><li class="ev-story"><a href="/story/c78d84ac1a7e3d92">Quantifying infrastructure noise in agentic coding evals</a></li><li class="ev-story"><a href="/story/a6ebb163a6c3bf17">How Claude Code is used in practice</a></li><li class="ev-story"><a href="/story/5cfa494a315266ad">Presentation: Can Claude Fix Itself? Using LLMs for Incident Response</a></li><li class="ev-story"><a href="/story/d425cfc85457f214">Presentation: From Thousands to One: Building LLM-Powered Selection Systems</a></li><li class="ev-story"><a href="/story/6a7b6e5a47f7a500">Recursive Self-Improvement</a></li><li class="ev-story"><a href="/story/d5ceccd62fd0a295">ReWEIGH the Evidence: Calibrating Token-Level Ordinal Visual Evidence to Mitigate Hallucinations in Large Vision-Language Models</a></li><li class="ev-story"><a href="/story/c5e28c540d3749ce">AutoResearch: Insight In, Hallucination Out</a></li><li class="ev-story"><a href="/story/c4b4a85beb63030f">Introducing LangSmith Tuned Evaluators</a></li><li class="ev-story"><a href="/story/8961949ff68916c0">Don&#x27;t classify. Hallucinate!</a></li><li class="ev-story"><a href="/story/a2351bb6d35107c3">Article: Runtime-Agnostic AI Workflows: A Pattern for Production Durability and Fast Eval Iteration</a></li><li class="ev-story"><a href="/story/1825257161299360">Zero Hallucination, by Construction: Hallucination-Aware Layered Oversight for Trustworthy Enterprise AI</a></li><li class="ev-story"><a href="/story/6f5c728ce100a70f">AI Agents with Cloud Credentials Are Outrunning Billing Guardrails Built for Human-Speed Mistakes</a></li><li class="ev-story"><a href="/story/e057b58674d089fa">How to Make Your AI Agent&#x27;s Actions Reliable (No Code)</a></li><li class="ev-story"><a href="/story/68e97756211ddc61">Grok 4.5 Cuts Coding-Agent Cost 80%: Near-Frontier Speed, Higher Hallucinations - Tech Times</a></li><li class="ev-story"><a href="/story/e2038a0c26803804">Show HN: Sonn a reasoning layer that nudges coding agent before it makes mistake</a></li><li class="ev-story"><a href="/story/6e5085e3c3e072bd">Agent Identity, Reliable Execution, and Intent are only half-way solved</a></li><li class="ev-story"><a href="/story/1505eb481125a099">HIVE: Understanding Post-Hallucination Reasoning in Vision Language Models</a></li><li class="ev-story"><a href="/story/ed7d246a0b0ba7d9">Presentation: Designing AI Platforms for Reliability: Tools for Certainty, Agents for Discovery</a></li><li class="ev-story"><a href="/story/b29eda10951194a9">Show HN: Make No Mistakes – AI coding agents must prove their work</a></li></ul></details></div></section>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script></div>
+    </section>
+
+    <footer>
+      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
+      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

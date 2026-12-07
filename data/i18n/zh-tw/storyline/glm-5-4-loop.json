@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/storyline/glm-5-4-loop",
-  "source_hash": "b611a7081a855f5b1a012f6ecd4c8703325561ef4c65010955577ba3e3d9525d",
-  "translated_at": "2026-12-06T08:43:55.674260+00:00",
+  "source_hash": "3ff48463087a9177e8ad5aefc634f08726f0fc398793e2cf67012182f35bb012",
+  "translated_at": "2026-12-07T05:19:45.040842+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "glm-5-4-loop",
@@ -12,7 +12,7 @@
   "source_count": 3,
   "first_seen": "2026-11-23T07:14:15+00:00",
   "last_updated": "2026-12-02T08:24:05+00:00",
-  "generated_at": "2026-12-06T00:12:45.167325+00:00",
+  "generated_at": "2026-12-07T00:11:17.385405+00:00",
   "sources": [
     "hackernews_ai",
     "search_cn_open_weight_labs",
@@ -97,16 +97,16 @@
     }
   ],
   "editorial": {
-    "tldr": "Z.ai (Zhipu) released GLM-5.4 on Nov 23, a 750B loop transformer that passes its 28 weight-shared layers twice, first to Coding Plan users and without open weights. A day later Zhipu claimed 2-3T-class performance, while Tech Times noted the looping saves memory but not compute.",
+    "tldr": "Z.ai（智譜）於 11 月 23 日發布 GLM-5.4，這是一個 750B 的迴圈 transformer，讓 28 層共享權重的網路層重複執行兩次，先提供給 Coding Plan 使用者，且未開放權重。一天後，智譜宣稱其效能達 2-3T 等級，Tech Times 則指出，迴圈設計能節省記憶體，但無法節省運算量。",
     "stale": false,
-    "whats_new": "GLM-5.4 is now callable on the Z.ai API Platform as of Dec 2, with a 1M-token context window and up to 128K output tokens.",
-    "why_it_matters": "Rerunning the 28 layers cuts weight memory but not per-token compute, so GLM-5.4 should serve like a deeper model on latency and cost, not like a plain 750B one.",
-    "take_for_builders": "Before routing coding-agent traffic to GLM-5.4, run your own coding evals on the API and measure latency per token; check the data terms, since Chinese law governs the model.",
+    "whats_new": "截至 12 月 2 日，GLM-5.4 已可在 Z.ai API Platform 上呼叫，支援 1M token 的上下文視窗，最多可輸出 128K token。",
+    "why_it_matters": "重複執行 28 層可降低權重記憶體用量，但不會減少每個 token 的運算量，因此 GLM-5.4 在延遲與成本上的表現應接近更深的模型，而非一般的 750B 模型。",
+    "take_for_builders": "在將編碼代理的流量導向 GLM-5.4 之前，應先在該 API 上自行執行編碼評估並量測每個 token 的延遲；由於該模型受中國法律管轄，也需確認資料條款。",
     "status": {
-      "state": "API available · weights not open",
+      "state": "API 已開放 · 權重未開源",
       "tone": "rising",
       "changed": "2026-12-02",
-      "detail": "The model moved from a Coding Plan release to a public API, but open weights and independent benchmarks are both still missing.",
+      "detail": "該模型已從 Coding Plan 版本推進到公開 API，但開放權重與獨立基準測試至今仍付之闕如。",
       "track": [
         {
           "label": "Coding Plan only",
@@ -124,10 +124,10 @@
     },
     "beats": [
       {
-        "kicker": "LAUNCH",
+        "kicker": "發表",
         "tone": "launch",
-        "headline": "GLM-5.4 ships as a 750B loop transformer that runs 28 layers twice",
-        "summary": "Z.ai frames it as its first looped model, aimed at generalized coding, released first to Coding Plan users with vision.",
+        "headline": "GLM-5.4 以 750B 迴圈 transformer 問世，28 層重複執行兩次",
+        "summary": "Z.ai 將其定位為首款迴圈模型，主打通用編碼，並先向 Coding Plan 使用者提供，且具備視覺能力。",
         "sids": [
           "414a6c5fd9291c20",
           "8328dbcf64c7a708",
@@ -135,30 +135,30 @@
         ]
       },
       {
-        "kicker": "THE CLAIM",
+        "kicker": "官方說法",
         "tone": "turn",
-        "headline": "Zhipu claims 2-3T-class performance; the loop saves memory, not compute",
-        "summary": "The efficiency claim is unverified, and the looping cuts weight memory without cutting per-token compute.",
+        "headline": "智譜宣稱效能達 2-3T 等級；迴圈設計省記憶體，不省運算量",
+        "summary": "效率宣稱尚未獲得驗證，且迴圈設計降低了權重記憶體用量，卻沒有降低每個 token 的運算量。",
         "sids": [
           "23b31e845283d676",
           "eee2a9d44b7a1208"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "GLM-5.4 opens on the Z.ai API with 1M context and 128K output",
+        "headline": "GLM-5.4 在 Z.ai API 開放，支援 1M 上下文與 128K 輸出",
         "sids": [
           "0f77f061dfedac16"
         ]
       }
     ],
     "open_questions": [
-      "Will Z.ai publish GLM-5.4 open weights, and under what license?",
-      "Does an independent benchmark confirm 2-3T-class performance from the 750B model?",
-      "What per-token price does Z.ai set for GLM-5.4 on its API?",
-      "How does per-token latency compare with non-looped models when every token runs the 28 layers twice?",
-      "Do other labs adopt looped layers in flagship models after GLM-5.4?"
+      "Z.ai 是否會公開 GLM-5.4 的開放權重？採用何種授權條款？",
+      "是否有獨立基準測試能證實這個 750B 模型達到 2-3T 等級的效能？",
+      "Z.ai 會為 GLM-5.4 的 API 訂定多少每 token 價格？",
+      "當每個 token 都要執行 28 層兩次時，每個 token 的延遲與非迴圈模型相比如何？",
+      "繼 GLM-5.4 之後，其他實驗室是否會在旗艦模型中採用迴圈層？"
     ],
     "provenance": {
       "0f77f061dfedac16": {
@@ -170,6 +170,25 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "2e0c44e3a7b8c536",
+      "editorial.status.detail": "ff68bf2297f10ce3",
+      "editorial.whats_new": "5354e1364550d076",
+      "editorial.take_for_builders": "bec27ae9ef194633",
+      "editorial.why_it_matters": "b5679bb4aa9eb501",
+      "editorial.tldr": "a320344e7b2eba18",
+      "editorial.beats[0].kicker": "9612769f08f06e72",
+      "editorial.beats[1].kicker": "70c8183865249cac",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "2936535b0b6a9477",
+      "editorial.beats[1].headline": "e040a32f07c76c62",
+      "editorial.beats[2].headline": "23eecf8ea1dcb1d9",
+      "editorial.beats[0].summary": "3635ffab9c072a6d",
+      "editorial.beats[1].summary": "c8939e4d0bb805f1",
+      "editorial.open_questions[0]": "96acd7d7aba0e3ed",
+      "editorial.open_questions[1]": "f6c89ebd5cf09871",
+      "editorial.open_questions[2]": "5fd33f38b305508f",
+      "editorial.open_questions[3]": "4077deda77045b39",
+      "editorial.open_questions[4]": "e4661774aa615258",
       "days[0].items[0].editor_note": "ca62a8f85966d773",
       "days[0].items[1].editor_note": "774623ccc3248498",
       "days[0].items[2].editor_note": "2ac15c0b424ed7e2",

@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/uncertainty-quantification",
   "source_hash": "8c409cbd27decab1107a6e4ae6793be3f10eead3e120aa240f81e8a03cfb8f76",
-  "translated_at": "2026-12-06T08:22:34.061858+00:00",
+  "translated_at": "2026-12-07T05:03:41.733833+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "uncertainty-quantification",
@@ -68,50 +68,66 @@
     }
   ],
   "editorial": {
-    "tldr": "On Nov 13 an arXiv paper proposed ensemble-of-ensembles uncertainty estimates for black-box LLMs that split prompt ambiguity from knowledge gaps. A Nov 18 paper moved the question to evaluation, estimating benchmark performance from at most 31 revealed outcomes with a Beta prior.",
+    "tldr": "13 ноября в статье на arXiv предложили оценки неопределённости на основе ансамбля ансамблей для LLM типа «чёрный ящик», которые отделяют неоднозначность промпта от пробелов в знаниях. Статья от 18 ноября перенесла вопрос на оценку моделей: она оценивает результат на бенчмарке максимум по 31 известному исходу с помощью априорного бета-распределения.",
     "stale": false,
-    "whats_new": "A Nov 24 benchmark tested eight uncertainty signals as monitors of LLM recommender rankings on four datasets and found the method ranking changes when the LLM backbone changes.",
-    "why_it_matters": "A confidence signal tuned on one model may not carry over when you swap the backbone, so uncertainty-based routing, abstention, and monitoring need per-model validation.",
-    "take_for_builders": "If you gate, route, or abstain on an uncertainty score, re-check its calibration on your eval set every time you change the underlying model.",
+    "whats_new": "Бенчмарк от 24 ноября проверил восемь сигналов неопределённости как мониторы ранжирования в LLM-рекомендателях на четырёх датасетах. Оказалось, что рейтинг методов меняется при смене LLM-основы.",
+    "why_it_matters": "Сигнал уверенности, настроенный на одной модели, может не сработать после замены основы, поэтому маршрутизация, отказ от ответа и мониторинг на основе неопределённости требуют проверки для каждой модели отдельно.",
+    "take_for_builders": "Если вы отсекаете, маршрутизируете запросы или воздерживаетесь от ответа по оценке неопределённости, перепроверяйте её калибровку на своём наборе оценок при каждой смене базовой модели.",
     "beats": [
       {
-        "kicker": "METHOD",
+        "kicker": "МЕТОД",
         "tone": "launch",
-        "headline": "Black-box ensembles separate ambiguity from knowledge gaps",
-        "summary": "Brings Bayesian-style aleatoric/epistemic splits to API-only LLMs.",
+        "headline": "Ансамбли для «чёрного ящика» разделяют неоднозначность и пробелы в знаниях",
+        "summary": "Переносит байесовское разделение алеаторной и эпистемической неопределённости на LLM, доступные только через API.",
         "sids": [
           "3985de9df0cd2149"
         ]
       },
       {
-        "kicker": "EVAL COST",
+        "kicker": "СТОИМОСТЬ ОЦЕНКИ",
         "tone": "rising",
-        "headline": "Bayesian estimates from 31 outcomes replace large eval runs",
-        "summary": "Applies uncertainty to the eval itself: how sure a small benchmark sample can make you.",
+        "headline": "Байесовские оценки по 31 исходу заменяют большие прогоны оценок",
+        "summary": "Применяет неопределённость к самой оценке: насколько уверенным можно быть по небольшой выборке бенчмарка.",
         "sids": [
           "a1b60d2b0521f078"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Uncertainty method rankings shift between LLM backbones",
-        "summary": "A fixed-ranking recommender benchmark shows no single signal wins across models.",
+        "headline": "Рейтинги методов оценки неопределённости меняются при смене LLM-основы",
+        "summary": "Бенчмарк рекомендательных систем с фиксированным ранжированием показывает, что ни один сигнал не выигрывает на всех моделях.",
         "sids": [
           "31eff569e0a28590"
         ]
       }
     ],
     "open_questions": [
-      "Does the backbone-dependent ranking of uncertainty signals also appear outside recommendation tasks?",
-      "Does the ensemble-of-ensembles method stay reliable when evaluated across multiple model backbones?",
-      "Can 31-outcome Bayesian estimates predict agent or tool-use benchmark scores, not only static benchmarks?"
+      "Проявляется ли зависимость рейтинга сигналов неопределённости от основы и за пределами задач рекомендаций?",
+      "Остаётся ли метод ансамбля ансамблей надёжным при проверке на нескольких моделях-основах?",
+      "Могут ли байесовские оценки по 31 исходу предсказывать результаты бенчмарков агентов и использования инструментов, а не только статических бенчмарков?"
     ],
     "generated_at": "2026-11-26T00:20:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "e67afb489c0765eb",
+      "editorial.take_for_builders": "fdd04454493a9c86",
+      "editorial.why_it_matters": "a44ad7a68b887453",
+      "editorial.tldr": "6631d998f778c4dc",
+      "editorial.beats[0].kicker": "05a024367d526a72",
+      "editorial.beats[1].kicker": "9de0582600e3616b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "104e3cd776ae15bb",
+      "editorial.beats[1].headline": "f4e24782234932e6",
+      "editorial.beats[2].headline": "cc7d9e5b5af71ff9",
+      "editorial.beats[0].summary": "61fc1692c5e50c5a",
+      "editorial.beats[1].summary": "78dff2af1c5ea2c8",
+      "editorial.beats[2].summary": "777e94bb05d577fd",
+      "editorial.open_questions[0]": "a23a2f2f743f6575",
+      "editorial.open_questions[1]": "0b73ec66c6f0c33b",
+      "editorial.open_questions[2]": "aee2428d34f8ed20",
       "days[0].items[0].editor_note": "b3f484c52803fd4a",
       "days[1].items[0].editor_note": "6a1e3f0258b4f5e0",
       "days[2].items[0].editor_note": "9de166ca24fae1eb"

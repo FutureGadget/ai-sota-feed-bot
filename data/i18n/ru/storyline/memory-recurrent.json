@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/memory-recurrent",
   "source_hash": "3b7dce8cad47e86c01222ac84e59c7b7d894d749f149247b3f874c441bb2436b",
-  "translated_at": "2026-12-06T08:16:14.600464+00:00",
+  "translated_at": "2026-12-07T05:01:17.705449+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "memory-recurrent",
@@ -66,50 +66,66 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one event: three unrelated arXiv papers share the words \"recurrent memory\". It opened with the Dynamical Memory Transformer, which pairs attention with selective recurrent memories to keep per-token cost constant instead of growing with the KV cache.",
+    "tldr": "Это не одно событие: три не связанные между собой статьи на arXiv объединяет лишь словосочетание «рекуррентная память». Всё началось с Dynamical Memory Transformer, который сочетает внимание с селективной рекуррентной памятью, чтобы стоимость обработки токена оставалась постоянной, а не росла вместе с KV-кэшем.",
     "stale": false,
-    "whats_new": "The latest paper (Nov 16) benchmarks memory capacity of variational quantum recurrent networks for time-series prediction, which is off the LLM-inference path entirely.",
-    "why_it_matters": "Only the first two papers touch the long-context cost problem builders pay for: KV-cache growth versus fixed-size recurrent state in SSM-style models.",
-    "take_for_builders": "No action: treat these as research to watch, and wait for released weights or a long-context eval before changing any KV-cache or model-choice plans.",
+    "whats_new": "В последней статье (16 ноября) измеряется ёмкость памяти вариационных квантовых рекуррентных сетей в задаче предсказания временных рядов — это совсем не относится к инференсу LLM.",
+    "why_it_matters": "Только первые две статьи затрагивают проблему стоимости длинного контекста, с которой сталкиваются разработчики: рост KV-кэша против рекуррентного состояния фиксированного размера в моделях типа SSM.",
+    "take_for_builders": "Действий не требуется: считайте это исследованиями, за которыми стоит следить, и дождитесь опубликованных весов или оценки на длинном контексте, прежде чем менять планы по KV-кэшу или выбору модели.",
     "beats": [
       {
-        "kicker": "CONTEXT COST",
+        "kicker": "СТОИМОСТЬ КОНТЕКСТА",
         "tone": "launch",
-        "headline": "Dynamical Memory Transformer targets constant-cost attention",
-        "summary": "Hybrid design: keep attention's direct retrieval, but compress history into selective recurrent memories so per-token cost stops scaling with context length.",
+        "headline": "Dynamical Memory Transformer нацелен на внимание с постоянной стоимостью",
+        "summary": "Гибридная архитектура: сохраняет прямой поиск по контексту, свойственный вниманию, но сжимает историю в селективную рекуррентную память, так что стоимость обработки токена перестаёт расти с длиной контекста.",
         "sids": [
           "61e185e423e61214"
         ]
       },
       {
-        "kicker": "THEORY",
+        "kicker": "ТЕОРИЯ",
         "tone": "rising",
-        "headline": "Representation theory questions diagonal SSM recurrences",
-        "summary": "Examines what linear recurrent memory can represent when implementations make the recurrence diagonal to keep the parallel scan cheap.",
+        "headline": "Теория представлений ставит под вопрос диагональные рекуррентности в SSM",
+        "summary": "Исследует, что способна представлять линейная рекуррентная память, если в реализациях рекуррентность делают диагональной, чтобы параллельный скан оставался дешёвым.",
         "sids": [
           "1e587df8b443a929"
         ]
       },
       {
-        "kicker": "TANGENT",
+        "kicker": "В СТОРОНЕ",
         "tone": "neutral",
-        "headline": "Quantum recurrent networks benchmarked on time-series memory",
-        "summary": "Shares the vocabulary, not the thread: a quantum ML benchmark with no bearing on LLM serving.",
+        "headline": "Квантовые рекуррентные сети проверили на памяти во временных рядах",
+        "summary": "Общая только терминология, но не тема: бенчмарк квантового ML, не имеющий отношения к сервингу LLM.",
         "sids": [
           "46d71c45a0641225"
         ]
       }
     ],
     "open_questions": [
-      "Does the Dynamical Memory Transformer publish long-context retrieval results against a full-KV-cache baseline?",
-      "Does the diagonal-recurrence analysis lead to a concrete non-diagonal SSM variant with a parallel scan of comparable cost?",
-      "Does any inference engine ship support for a selective-recurrent-memory hybrid?"
+      "Публикует ли Dynamical Memory Transformer результаты поиска по длинному контексту в сравнении с базовой моделью с полным KV-кэшем?",
+      "Приводит ли анализ диагональных рекуррентностей к конкретному недиагональному варианту SSM с параллельным сканом сопоставимой стоимости?",
+      "Есть ли инференс-движки, поддерживающие гибрид с селективной рекуррентной памятью?"
     ],
     "generated_at": "2026-11-18T00:13:28Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "16ebf4c4899105c7",
+      "editorial.take_for_builders": "0a6affb2d41974b8",
+      "editorial.why_it_matters": "3f83c824fbb70097",
+      "editorial.tldr": "ba5b43626e0a8d2b",
+      "editorial.beats[0].kicker": "df3682f6884f473f",
+      "editorial.beats[1].kicker": "abdac08bec83e632",
+      "editorial.beats[2].kicker": "15db86d8bfb0e697",
+      "editorial.beats[0].headline": "072ff8caa8ea24d0",
+      "editorial.beats[1].headline": "f2fa06bb870752ee",
+      "editorial.beats[2].headline": "99396df7e086ffab",
+      "editorial.beats[0].summary": "c819939f956f6246",
+      "editorial.beats[1].summary": "ac5518bc14c51f07",
+      "editorial.beats[2].summary": "bca4afcce55194df",
+      "editorial.open_questions[0]": "e7f7ce0485079fb2",
+      "editorial.open_questions[1]": "636090902ee2d7c3",
+      "editorial.open_questions[2]": "7f9cec0338586a4d",
       "days[0].items[0].editor_note": "11db6ae815c3cd00",
       "days[1].items[0].editor_note": "d26cb8e44b1c0c25",
       "days[2].items[0].editor_note": "149fa828d0c552fc"

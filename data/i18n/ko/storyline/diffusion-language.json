@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/diffusion-language",
   "source_hash": "20a99797627064411823e47beefb703c0a057ac4c4aa048cbbbea73de69a6071",
-  "translated_at": "2026-11-22T12:45:01.340398+00:00",
+  "translated_at": "2026-12-07T04:41:19.755663+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "diffusion-language",
@@ -30,7 +30,7 @@
           "summary_1line": "Multimodal discrete diffusion language models (dLLMs) generate responses through iterative mask prediction and offer a promising alternative to autoregressive large vision-language models. However, they still suffer f...",
           "sid": "57b08f9866a26766",
           "published": "2026-11-03T15:28:11+00:00",
-          "editor_note": "출발점은 신뢰성 문제다. 멀티모달 이산 확산 LM의 환각을 시각적 이득 순서로 마스크 예측을 정렬해 완화한다."
+          "editor_note": "출발점은 신뢰성 문제다. 멀티모달 이산 diffusion LM의 환각을 시각적 이득 순으로 마스크 예측 순서를 정해 완화한다."
         }
       ]
     },
@@ -45,7 +45,7 @@
           "summary_1line": "Diffusion language models can write many tokens per step, but must choose which tokens are safe to commit together. Mean-field decoding penalizes pairs of positions whose predictions look alike. We replace this proxy with the coupling itself: how much committing one token changes",
           "sid": "0491c6de7a511fb5",
           "published": "2026-11-05T17:10:03+00:00",
-          "editor_note": "병렬 디코딩으로 넘어간다. mean-field 유사도 대용 지표 대신, 토큰 하나를 확정했을 때 다른 토큰이 어떻게 달라지는지를 직접 측정한다."
+          "editor_note": "병렬 디코딩으로 넘어간다. mean-field 유사도 근사 대신 토큰 하나를 확정하면 다른 토큰이 어떻게 달라지는지를 측정한다."
         },
         {
           "title": "SpecCTMC: Exact Speculative Simulation of Diffusion Language Model Continuous-Time Markov Chains",
@@ -56,7 +56,7 @@
           "why_it_matters": "Matches feed focus: evaluation.",
           "sid": "2fb1a0f31494270f",
           "published": "2026-11-05T17:41:20+00:00",
-          "editor_note": "같은 질문에 정확한 답을 낸다. 연속 시간 마르코프 체인을 추측적으로 시뮬레이션해, 병렬 샘플링에서도 출력 분포를 유지한다."
+          "editor_note": "같은 질문에 정확한 답을 내놓는다. 연속 시간 Markov 체인을 speculative하게 시뮬레이션해 병렬 샘플링에서도 출력 분포를 유지한다."
         }
       ]
     },
@@ -71,7 +71,7 @@
           "summary_1line": "Diffusion language models (DLMs) enable parallel token generation through iterative denoising, yet their inference remains costly due to repeated attention over a growing historical prefix and repeated processing of the entire current generation block. Historical attention become",
           "sid": "5fbc35eb022e4033",
           "published": "2026-11-06T09:59:42+00:00",
-          "editor_note": "블록 확산 비용을 다룬 첫 논문이다. 과거 프리픽스 어텐션과 현재 블록 처리를 모두 희소화한다."
+          "editor_note": "block-diffusion 비용을 다룬 첫 논문이다. 과거 프리픽스 어텐션과 현재 블록 처리를 모두 희소화한다."
         }
       ]
     },
@@ -86,7 +86,7 @@
           "summary_1line": "Speculative decoding speeds up language models by letting a lightweight drafter propose several future tokens that the target model verifies in parallel. Block diffusion drafters such as DFlash draft a whole block in one forward pass, and DDTree builds a draft tree from their per",
           "sid": "0aacbce5f85ac122",
           "published": "2026-11-09T13:06:52+00:00",
-          "editor_note": "블록 확산을 드래프터로 쓴다. 타깃 모델의 추측 디코딩을 위해 분기 지점을 인식하는 드래프트 트리를 만든다."
+          "editor_note": "block diffusion을 드래프터로 쓴다. 타깃 모델의 speculative decoding을 위해 fork를 고려한 드래프트 트리를 사용한다."
         }
       ]
     },
@@ -102,7 +102,7 @@
           "why_it_matters": "Matches feed focus: eval.",
           "sid": "ca0cd6bcfdb70098",
           "published": "2026-11-10T17:40:24+00:00",
-          "editor_note": "디노이징 블록을 서로 겹쳐, 블록 확산 LM이 블록 경계마다 치르던 레이턴시를 없앤다."
+          "editor_note": "디노이징 블록을 겹쳐서 block diffusion LM이 블록 경계마다 레이턴시를 치르지 않도록 한다."
         }
       ]
     },
@@ -117,7 +117,7 @@
           "summary_1line": "Remasking allows diffusion language models to revisit generated text, but effective correction requires knowing when and what to revise. Our diagnosis on Sudoku reveals two gaps. Hidden states contain error information that token confidence does not reliably expose, and remasking",
           "sid": "679b2c4e802619e6",
           "published": "2026-11-12T18:58:50+00:00",
-          "editor_note": "자가 수정으로 방향을 돌린다. 토큰 신뢰도가 놓치는 오류를 은닉 상태가 드러내므로, 학습된 신호로 리마스크 시점을 결정한다."
+          "editor_note": "자기 수정으로 넘어간다. 토큰 신뢰도가 놓치는 오류를 히든 스테이트가 드러내므로, 학습된 신호로 언제 리마스킹할지 결정한다."
         }
       ]
     },
@@ -133,7 +133,7 @@
           "why_it_matters": "Matches feed focus: evaluation.",
           "sid": "cbe67172baf08ac4",
           "published": "2026-11-19T10:47:26+00:00",
-          "editor_note": "품질을 유지하면서 비용이 가장 낮은 스케줄은 태스크, 모델, 샘플러에 따라 달라진다는 점을 보이고, 워크로드별로 이를 보정한다."
+          "editor_note": "품질을 유지하는 가장 저렴한 스케줄이 태스크, 모델, 샘플러에 따라 달라짐을 보이고, 이를 워크로드별로 보정한다."
         },
         {
           "title": "dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement",
@@ -144,32 +144,32 @@
           "why_it_matters": "Matches feed focus: eval.",
           "sid": "a8a16da3f476938c",
           "published": "2026-11-19T15:40:24+00:00",
-          "editor_note": "최신 연구다. 순환형 잠재 정제를 통해 각 단계에서 확정해도 될 만큼 신뢰할 수 있는 토큰 예측을 더 많이 만든다."
+          "editor_note": "최신 논문이다. 잠재 표현을 반복적으로 정제해 매 스텝에서 더 많은 토큰 예측을 확정할 만큼 신뢰할 수 있게 만든다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This thread is now a run of independent arXiv papers on diffusion language models, not one event or vendor launch. It opened Nov 3 with hallucination in multimodal dLLMs, moved to which tokens can be committed in parallel (Nov 5), then to block-diffusion inference cost and speculative drafting (Nov 6-10).",
+    "tldr": "이 스레드는 이제 단일 이벤트나 특정 벤더의 출시가 아니라, diffusion 언어 모델을 다룬 독립적인 arXiv 논문들의 연속이다. 11월 3일 멀티모달 dLLM의 환각 문제로 시작해, 어떤 토큰을 병렬로 확정할 수 있는지(11월 5일)로 넘어갔고, 이어 block-diffusion 추론 비용과 speculative drafting(11월 6~10일)을 다뤘다.",
     "stale": false,
-    "whats_new": "Two Nov 19 papers attack the denoising step count directly: one calibrates the cheapest schedule per task, model and sampler instead of using one fixed schedule, and dLoop refines latents recurrently to commit more tokens per step.",
-    "why_it_matters": "The open problem for diffusion LMs has shifted from \"can they generate in parallel\" to \"how many denoising steps does a given workload really need\", which is the number that sets their serving latency and cost.",
-    "take_for_builders": "Do not plan capacity around diffusion LMs yet; if you evaluate one, record denoising steps per request and quality per task, because the schedule papers show the cheapest safe step count varies by workload.",
+    "whats_new": "11월 19일 공개된 두 논문은 디노이징 스텝 수를 직접 겨냥한다. 하나는 고정된 단일 스케줄 대신 태스크, 모델, 샘플러별로 가장 저렴한 스케줄을 보정하고, dLoop는 잠재 표현을 반복적으로 다듬어 스텝당 더 많은 토큰을 확정한다.",
+    "why_it_matters": "diffusion LM의 남은 과제는 \"병렬로 생성할 수 있는가\"에서 \"특정 워크로드에 디노이징 스텝이 실제로 몇 번 필요한가\"로 옮겨 갔다. 이 수치가 서빙 레이턴시와 비용을 결정한다.",
+    "take_for_builders": "아직 diffusion LM을 기준으로 용량을 계획할 단계는 아니다. 평가해 본다면 요청당 디노이징 스텝 수와 태스크별 품질을 기록해 두는 편이 좋다. 스케줄 논문들은 안전하게 쓸 수 있는 최소 스텝 수가 워크로드마다 다르다는 점을 보여준다.",
     "beats": [
       {
-        "kicker": "RELIABILITY",
+        "kicker": "신뢰성",
         "tone": "launch",
-        "headline": "Multimodal diffusion LMs inherit the hallucination problem",
-        "summary": "VIGOR orders mask predictions by visual gain to cut hallucinations in multimodal discrete diffusion LMs.",
+        "headline": "멀티모달 diffusion LM도 환각 문제를 그대로 물려받는다",
+        "summary": "VIGOR는 시각적 이득 순으로 마스크 예측 순서를 정해 멀티모달 이산 diffusion LM의 환각을 줄인다.",
         "sids": [
           "57b08f9866a26766"
         ]
       },
       {
-        "kicker": "PARALLEL DECODING",
+        "kicker": "병렬 디코딩",
         "tone": "rising",
-        "headline": "Which tokens can be committed together without changing the output",
-        "summary": "Two papers replace the independent-sampling shortcut: one measures token coupling directly, the other simulates the continuous-time chain exactly.",
+        "headline": "출력을 바꾸지 않고 함께 확정할 수 있는 토큰",
+        "summary": "두 논문은 독립 샘플링이라는 지름길을 대체한다. 하나는 토큰 간 결합을 직접 측정하고, 다른 하나는 연속 시간 체인을 정확하게 시뮬레이션한다.",
         "sids": [
           "0491c6de7a511fb5",
           "2fb1a0f31494270f"
@@ -178,8 +178,8 @@
       {
         "kicker": "BLOCK DIFFUSION",
         "tone": "rising",
-        "headline": "Block diffusion gets sparse attention, overlapping blocks and draft trees",
-        "summary": "Work targets repeated prefix attention, block-boundary latency, and block-diffusion drafters for speculative decoding of autoregressive models.",
+        "headline": "Block diffusion에 희소 어텐션, 겹치는 블록, 드래프트 트리가 도입된다",
+        "summary": "반복되는 프리픽스 어텐션, 블록 경계 레이턴시, 자기회귀 모델의 speculative decoding을 위한 block-diffusion 드래프터를 다루는 연구들이다.",
         "sids": [
           "5fbc35eb022e4033",
           "0aacbce5f85ac122",
@@ -187,10 +187,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Fewer, better-chosen denoising steps: remasking, adaptive schedules, looped refinement",
-        "summary": "The latest papers decide when to revise a token and how many steps a workload needs, rather than speeding up each step.",
+        "headline": "더 적고 더 잘 고른 디노이징 스텝: 리마스킹, 적응형 스케줄, 루프형 정제",
+        "summary": "최신 논문들은 각 스텝의 속도를 높이는 대신 언제 토큰을 수정할지, 워크로드에 몇 스텝이 필요한지를 정한다.",
         "sids": [
           "679b2c4e802619e6",
           "cbe67172baf08ac4",
@@ -199,12 +199,47 @@
       }
     ],
     "open_questions": [
-      "Does any inference framework or vendor ship diffusion LLM serving with parallel decoding?",
-      "Do task-calibrated denoising schedules keep quality on agentic and tool-calling workloads, not only the paper's benchmarks?",
-      "Do block-diffusion drafters like DForkTree beat standard autoregressive drafters on end-to-end tokens per second in a production speculative-decoding stack?",
-      "Does learned remasking transfer from Sudoku diagnostics to code and long-form text generation?",
-      "Is there a head-to-head latency and quality comparison of a diffusion LM against a same-size autoregressive model at matched serving cost?"
+      "병렬 디코딩을 갖춘 diffusion LLM 서빙을 제공하는 추론 프레임워크나 벤더가 있는가?",
+      "태스크별로 보정한 디노이징 스케줄이 논문의 벤치마크뿐 아니라 에이전트와 툴 호출 워크로드에서도 품질을 유지하는가?",
+      "DForkTree 같은 block-diffusion 드래프터가 실제 운영 환경의 speculative decoding 스택에서 종단 간 초당 토큰 수 기준으로 표준 자기회귀 드래프터를 앞서는가?",
+      "학습된 리마스킹이 Sudoku 진단에서 코드와 장문 텍스트 생성으로도 이어지는가?",
+      "서빙 비용을 맞춘 조건에서 diffusion LM과 같은 크기의 자기회귀 모델을 레이턴시와 품질 면에서 직접 비교한 결과가 있는가?"
     ],
     "generated_at": "2026-11-21T00:12:23Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "00c61dd40c97bd9a",
+      "editorial.take_for_builders": "2785513846c8e7a4",
+      "editorial.why_it_matters": "15cdf8099ff713d8",
+      "editorial.tldr": "6ff66cd68fd679d7",
+      "editorial.beats[0].kicker": "582890f0c8267413",
+      "editorial.beats[1].kicker": "f56ca77888e8e163",
+      "editorial.beats[2].kicker": "c0652019133184f2",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "4b2062f57ecc6c65",
+      "editorial.beats[1].headline": "eeb33ed1326af8d6",
+      "editorial.beats[2].headline": "2ca586eec389018b",
+      "editorial.beats[3].headline": "a5a3a8e7068ac6a6",
+      "editorial.beats[0].summary": "cc5d814f0cf97b59",
+      "editorial.beats[1].summary": "e0b3ea3e37ff3022",
+      "editorial.beats[2].summary": "d4ba6e4733bfc300",
+      "editorial.beats[3].summary": "9b2c60b0f6edd04e",
+      "editorial.open_questions[0]": "a53e9a894d2c4266",
+      "editorial.open_questions[1]": "9d65769f61f1bf96",
+      "editorial.open_questions[2]": "354fd9a405e9ced4",
+      "editorial.open_questions[3]": "668ba8df6f3f88e8",
+      "editorial.open_questions[4]": "7c6affe676ba3b51",
+      "days[0].items[0].editor_note": "543355336d73e33f",
+      "days[1].items[0].editor_note": "0df66fc4df11d7c4",
+      "days[1].items[1].editor_note": "4651e35a31a8fc24",
+      "days[2].items[0].editor_note": "bf2c3cacf9c826f3",
+      "days[3].items[0].editor_note": "5f4c12f04c9dfbe2",
+      "days[4].items[0].editor_note": "8181bfa60facead9",
+      "days[5].items[0].editor_note": "3ceb0caf6cc2ad7b",
+      "days[6].items[0].editor_note": "05557ffab0aeacf6",
+      "days[6].items[1].editor_note": "b7909fa1206894e6"
+    }
   }
 }

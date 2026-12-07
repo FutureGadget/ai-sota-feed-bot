@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/openai-fixes-18-year-old-libunwind-core-dump-bug",
   "source_hash": "c0f762231d708c136a2f90cd7f1acf248e1620635c8a30a686bfe960cb9528bf",
-  "translated_at": "2026-12-06T07:43:24.519391+00:00",
+  "translated_at": "2026-12-07T04:44:36.677241+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "openai-fixes-18-year-old-libunwind-core-dump-bug",
@@ -51,40 +51,40 @@
     }
   ],
   "editorial": {
-    "tldr": "OpenAI engineers spent months chasing mysterious crashes in Rockset, the C++ data infrastructure behind ChatGPT search, where functions returned to invalid addresses and stack pointers shifted unexpectedly. Instead of debugging crashes one at a time, they built a pipeline to mine a year of production core dumps for population-level patterns — \"epidemiological debugging.\"",
+    "tldr": "OpenAI 엔지니어들은 ChatGPT 검색을 뒷받침하는 C++ 데이터 인프라 Rockset에서 함수가 유효하지 않은 주소로 리턴하고 스택 포인터가 예기치 않게 이동하는 원인 불명의 크래시를 수개월간 추적했다. 이들은 크래시를 하나씩 디버깅하는 대신, 1년치 프로덕션 코어 덤프를 분석해 집단 수준의 패턴을 찾아내는 파이프라인을 구축했다. 이른바 \"역학적 디버깅\"이다.",
     "stale": false,
-    "whats_new": "InfoQ's write-up details the fix: an 18-year-old GNU libunwind race condition with a roughly 100-picosecond vulnerable window, made real by OpenAI's frequent per-query timer signals, has been patched upstream by reordering the instruction- and stack-pointer updates.",
-    "why_it_matters": "A textbook 18-year-old unwinding-library race only became visible at OpenAI's request volume and signal frequency — a reminder that widely-used systems libraries can hide production-breaking bugs that only trigger at extreme scale or aggressive timer/signal usage.",
-    "take_for_builders": "If your service delivers signals frequently (per-query timers, profilers) on a C/C++ stack that links libunwind for exception unwinding, check whether your build already carries the upstream setcontext fix before writing off 'impossible' crashes as hardware noise.",
+    "whats_new": "InfoQ 기사는 수정 내용을 자세히 다뤘다. 18년 된 GNU libunwind 레이스 컨디션은 취약 구간이 약 100피코초에 불과했지만, OpenAI가 쿼리마다 자주 발생시키는 타이머 시그널 때문에 실제 문제로 불거졌다. 이 버그는 명령어 포인터와 스택 포인터의 갱신 순서를 바꾸는 방식으로 업스트림에서 패치됐다.",
+    "why_it_matters": "교과서적인 18년 된 언와인딩 라이브러리 레이스 컨디션이 OpenAI 수준의 요청량과 시그널 빈도에서야 비로소 드러났다. 널리 쓰이는 시스템 라이브러리에도 극단적인 규모나 공격적인 타이머·시그널 사용에서만 발현되는, 프로덕션을 망가뜨리는 버그가 숨어 있을 수 있음을 보여준다.",
+    "take_for_builders": "쿼리별 타이머나 프로파일러처럼 시그널을 자주 전달하는 서비스가 예외 언와인딩을 위해 libunwind를 링크하는 C/C++ 스택에서 동작한다면, '있을 수 없는' 크래시를 하드웨어 노이즈로 치부하기 전에 빌드에 업스트림 setcontext 수정이 이미 포함돼 있는지 확인해야 한다.",
     "status": {
-      "state": "Resolved · fix upstreamed",
+      "state": "해결됨 · 수정 사항 업스트림 반영",
       "tone": "resolved",
       "changed": "2026-07-09",
-      "detail": "Root-caused to a silent Azure hardware fault plus an upstream libunwind race condition; the software fix has been submitted upstream."
+      "detail": "원인은 Azure의 무증상 하드웨어 결함과 업스트림 libunwind의 레이스 컨디션으로 밝혀졌으며, 소프트웨어 수정안은 업스트림에 제출됐다."
     },
     "beats": [
       {
-        "kicker": "INVESTIGATION",
+        "kicker": "조사",
         "tone": "launch",
-        "headline": "OpenAI mines a year of ChatGPT core dumps to catch untraceable Rockset crashes",
-        "summary": "An automated core-dump pipeline replaced one-crash-at-a-time debugging with population-level pattern search across return-to-null and misaligned-stack failures.",
+        "headline": "OpenAI, 1년치 ChatGPT 코어 덤프를 분석해 추적 불가능했던 Rockset 크래시를 잡아내다",
+        "summary": "자동화된 코어 덤프 파이프라인이 크래시를 하나씩 디버깅하던 방식을 대체해, null 리턴과 스택 정렬 오류 실패 전반에서 집단 수준의 패턴을 검색했다.",
         "sids": [
           "f1f7d4f8001b4288"
         ]
       },
       {
-        "kicker": "THE FIX",
+        "kicker": "해결책",
         "tone": "turn",
-        "headline": "Root cause: a silent Azure hardware fault plus an 18-year-old libunwind race condition",
-        "summary": "The software bug's vulnerable window was about 100 picoseconds — only exposed by OpenAI's frequent per-query timer signals — and was closed by reordering the pointer updates.",
+        "headline": "근본 원인: Azure의 무증상 하드웨어 결함과 18년 된 libunwind 레이스 컨디션",
+        "summary": "이 소프트웨어 버그의 취약 구간은 약 100피코초였으며, OpenAI가 쿼리마다 자주 발생시키는 타이머 시그널 때문에 드러났다. 포인터 갱신 순서를 바꿔 문제를 해결했다.",
         "sids": [
           "0f2902f359de6749"
         ]
       }
     ],
     "open_questions": [
-      "Has the libunwind race-condition fix landed in a released version, or only been submitted upstream?",
-      "Did the same Azure hardware fault affect other tenants on that host, or was it isolated to OpenAI's workload?"
+      "libunwind 레이스 컨디션 수정은 정식 릴리스 버전에 반영됐는가, 아니면 업스트림에 제출만 된 상태인가?",
+      "같은 Azure 하드웨어 결함이 해당 호스트의 다른 테넌트에도 영향을 줬는가, 아니면 OpenAI 워크로드에만 국한됐는가?"
     ],
     "provenance": {
       "f1f7d4f8001b4288": {
@@ -99,6 +99,20 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "285314f7011943b8",
+      "editorial.status.detail": "e31e9972e8f99cb2",
+      "editorial.whats_new": "5090d8a7aa96adb5",
+      "editorial.take_for_builders": "a9405e8c025bc0af",
+      "editorial.why_it_matters": "4c7d4c76b17d58dd",
+      "editorial.tldr": "035804dcdff1078f",
+      "editorial.beats[0].kicker": "92269b88cebfe44b",
+      "editorial.beats[1].kicker": "5d134bd55ced5d06",
+      "editorial.beats[0].headline": "5a5187474e052505",
+      "editorial.beats[1].headline": "ec8ddf7844920a82",
+      "editorial.beats[0].summary": "177dc2d5cab9853b",
+      "editorial.beats[1].summary": "6d769f955e47853e",
+      "editorial.open_questions[0]": "1ed5ca2f8397becb",
+      "editorial.open_questions[1]": "48ae06fadcab4ef2",
       "days[0].items[0].editor_note": "9869118ad19470c8",
       "days[1].items[0].editor_note": "d14a2652d9e90668"
     }

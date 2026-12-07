@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/learning-adaptive",
   "source_hash": "e382449eccac901eb52eb88f879b738aea18c7ee1b758b4e56e8b604c71d2d7b",
-  "translated_at": "2026-12-06T08:15:25.906090+00:00",
+  "translated_at": "2026-12-07T05:00:52.993651+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "learning-adaptive",
@@ -66,50 +66,66 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one developing event: three unrelated arXiv papers share the word \"adaptive\" and one idea, spending scarce resources where they help most. LAND (Nov 2) varies Best-of-N draws per input, and ASP (Nov 6) schedules RL rollouts to cut idle GPU time.",
+    "tldr": "Это не одно развивающееся событие: три не связанные между собой статьи на arXiv объединяет слово «адаптивный» и одна идея — тратить дефицитные ресурсы там, где они приносят больше пользы. LAND (2 ноября) варьирует число генераций Best-of-N для каждого входа, а ASP (6 ноября) планирует RL-роллауты, чтобы сократить простой GPU.",
     "stale": false,
-    "whats_new": "A Nov 9 theory paper shows adaptive quantization keeps TD learning's fast convergence rate even when an agent's updates cross a rate-limited channel.",
-    "why_it_matters": "Each paper targets a different budget: inference samples (LAND), RL-training GPU utilization (ASP), and communication bandwidth (TD quantization); only the first two touch production LLM stacks today.",
-    "take_for_builders": "If you run Best-of-N or async RL, read LAND and ASP for per-input sample budgets and rollout scheduling; treat the TD paper as theory, not a deployment change.",
+    "whats_new": "Теоретическая статья от 9 ноября показывает, что адаптивное квантование сохраняет высокую скорость сходимости TD-обучения, даже когда обновления агента передаются по каналу с ограниченной пропускной способностью.",
+    "why_it_matters": "Каждая статья нацелена на свой бюджет: сэмплы при инференсе (LAND), загрузку GPU при RL-обучении (ASP) и пропускную способность канала (квантование в TD). Сегодня к продакшен-стекам LLM относятся только первые две.",
+    "take_for_builders": "Если вы используете Best-of-N или асинхронное RL, посмотрите LAND и ASP: они посвящены бюджету сэмплов на каждый вход и планированию роллаутов. Статью про TD стоит воспринимать как теорию, а не как повод что-то менять в продакшене.",
     "beats": [
       {
-        "kicker": "INFERENCE",
+        "kicker": "ИНФЕРЕНС",
         "tone": "launch",
-        "headline": "LAND learns how many Best-of-N draws each input deserves",
-        "summary": "Fixed-N sampling wastes compute on inputs whose candidate scores barely vary.",
+        "headline": "LAND учится определять, сколько генераций Best-of-N нужно каждому входу",
+        "summary": "Фиксированное N тратит вычисления впустую на входах, у которых оценки кандидатов почти не различаются.",
         "sids": [
           "72c9dee23b49167c"
         ]
       },
       {
-        "kicker": "TRAINING",
+        "kicker": "ОБУЧЕНИЕ",
         "tone": "rising",
-        "headline": "ASP schedules asynchronous RL rollouts to reduce underutilization",
-        "summary": "Targets padding bubbles and other idle time across multi-instance LLM RL rollouts.",
+        "headline": "ASP планирует асинхронные RL-роллауты, чтобы снизить недозагрузку",
+        "summary": "Направлен на пузыри из-за паддинга и другие простои в RL-роллаутах LLM на нескольких инстансах.",
         "sids": [
           "4f75e58fea1157aa"
         ]
       },
       {
-        "kicker": "THEORY",
+        "kicker": "ТЕОРИЯ",
         "tone": "neutral",
-        "headline": "Adaptive quantization preserves TD-learning rates over rate-limited links",
-        "summary": "Policy evaluation with linear function approximation under a bandwidth constraint.",
+        "headline": "Адаптивное квантование сохраняет скорость TD-обучения на каналах с ограниченной пропускной способностью",
+        "summary": "Оценка политики с линейной аппроксимацией функции при ограничении пропускной способности.",
         "sids": [
           "ad7659407811cbec"
         ]
       }
     ],
     "open_questions": [
-      "Does LAND publish compute savings against fixed-N Best-of-N on a standard reward-model benchmark?",
-      "Is ASP's scheduler released as code, or integrated into an open RL framework?",
-      "Does the adaptive-quantization result extend beyond linear function approximation?"
+      "Публикует ли LAND экономию вычислений по сравнению с Best-of-N с фиксированным N на стандартном бенчмарке reward-моделей?",
+      "Выложен ли планировщик ASP в виде кода или интегрирован в открытый RL-фреймворк?",
+      "Распространяется ли результат по адаптивному квантованию за пределы линейной аппроксимации функции?"
     ],
     "generated_at": "2026-11-11T00:13:33Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a2df3b7925d3ea63",
+      "editorial.take_for_builders": "e97fc73659e4a025",
+      "editorial.why_it_matters": "eba372a54ec4d12c",
+      "editorial.tldr": "f3949b0f869fdddb",
+      "editorial.beats[0].kicker": "bc9af82edba3fbee",
+      "editorial.beats[1].kicker": "25806b3b4fcf4b16",
+      "editorial.beats[2].kicker": "abdac08bec83e632",
+      "editorial.beats[0].headline": "4194d32f9e714b2d",
+      "editorial.beats[1].headline": "f6ac631d535b013b",
+      "editorial.beats[2].headline": "41db31a7621df41e",
+      "editorial.beats[0].summary": "02d7e3b4618d2612",
+      "editorial.beats[1].summary": "430ae7cb2333a1aa",
+      "editorial.beats[2].summary": "9dd2086d02c3b249",
+      "editorial.open_questions[0]": "990c5d17b1c65723",
+      "editorial.open_questions[1]": "d2a8208c3f7b16c8",
+      "editorial.open_questions[2]": "11b8e068dc608633",
       "days[0].items[0].editor_note": "c2d13593b68371d6",
       "days[1].items[0].editor_note": "6c7581fdca3de384",
       "days[2].items[0].editor_note": "076f55a9ec79024c"

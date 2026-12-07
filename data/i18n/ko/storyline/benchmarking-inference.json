@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/benchmarking-inference",
   "source_hash": "b0a27c303cec92484ffa4cc6c8f91ae6f7dfbe1399d5b15872bb99bd1788818d",
-  "translated_at": "2026-12-06T07:35:39.082901+00:00",
+  "translated_at": "2026-12-07T04:39:34.177752+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "benchmarking-inference",
@@ -68,54 +68,70 @@
     }
   ],
   "editorial": {
-    "tldr": "On Sep 8 AWS published GPU-instance benchmarks for small LLM inference on SageMaker AI, comparing G5, G6, G6e and G7 on throughput, latency and cost per token. Sep 24 brought NVIDIA's SWE-Serve, which benchmarks agentic engineering for production inference serving.",
+    "tldr": "AWS는 9월 8일 SageMaker AI에서 소형 LLM 추론을 위한 GPU 인스턴스 벤치마크를 공개했다. G5, G6, G6e, G7을 처리량, 레이턴시, 토큰당 비용 기준으로 비교했다. 9월 24일에는 NVIDIA가 프로덕션 추론 서빙에서 에이전트형 엔지니어링을 벤치마크하는 SWE-Serve를 내놓았다.",
     "stale": false,
-    "whats_new": "AgentPerfBench (arXiv, Sep 28) proposes a benchmark suite for inference performance of agentic LLMs, arguing that serving engines like vLLM and SGLang are tuned against workloads that don't represent agents.",
-    "why_it_matters": "Serving-engine and hardware choices are made against benchmark workloads, so instance sizing and scheduler tuning based on chat-style traffic may not hold for agent traffic.",
-    "take_for_builders": "Before sizing GPU instances from chat-workload benchmarks, replay your own agent traces (long prefixes, many tool-call turns) through vLLM or SGLang and compare cost per token.",
+    "whats_new": "AgentPerfBench(arXiv, 9월 28일)는 에이전트형 LLM의 추론 성능을 측정하는 벤치마크 모음을 제안한다. vLLM, SGLang 같은 서빙 엔진이 에이전트를 대표하지 못하는 워크로드에 맞춰 튜닝돼 있다는 주장이다.",
+    "why_it_matters": "서빙 엔진과 하드웨어는 벤치마크 워크로드를 기준으로 선택된다. 따라서 채팅형 트래픽에 근거한 인스턴스 사이징과 스케줄러 튜닝은 에이전트 트래픽에서는 맞지 않을 수 있다.",
+    "take_for_builders": "채팅 워크로드 벤치마크로 GPU 인스턴스 규모를 정하기 전에, 자체 에이전트 트레이스(긴 프리픽스, 많은 툴 호출 턴)를 vLLM이나 SGLang에 재생해 토큰당 비용을 비교해 보는 것이 좋다.",
     "status": {
-      "state": "Developing",
+      "state": "진행 중",
       "tone": "rising",
       "changed": "2026-09-28",
-      "detail": "Three benchmarking efforts in three weeks, moving from instance-level GPU comparisons toward agent-specific serving workloads."
+      "detail": "3주 사이 벤치마크 작업이 세 건 나왔다. 인스턴스 단위 GPU 비교에서 에이전트 전용 서빙 워크로드로 무게중심이 옮겨가고 있다."
     },
     "beats": [
       {
-        "kicker": "BASELINE",
+        "kicker": "기준선",
         "tone": "launch",
-        "headline": "AWS benchmarks Qwen3-Coder-30B and Nemotron-3-Nano-30B across G5, G6, G6e and G7",
-        "summary": "Instance-level comparison of throughput, latency and cost per token for small MoE models.",
+        "headline": "AWS, G5·G6·G6e·G7에서 Qwen3-Coder-30B와 Nemotron-3-Nano-30B 벤치마크",
+        "summary": "소형 MoE 모델의 처리량, 레이턴시, 토큰당 비용을 인스턴스 단위로 비교했다.",
         "sids": [
           "8b3a4550ce0344d8"
         ]
       },
       {
-        "kicker": "SERVING",
+        "kicker": "서빙",
         "tone": "rising",
-        "headline": "NVIDIA publishes SWE-Serve for agentic engineering on production inference serving",
+        "headline": "NVIDIA, 프로덕션 추론 서빙에서의 에이전트형 엔지니어링용 SWE-Serve 공개",
         "sids": [
           "485a8d96b72d9981"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "AgentPerfBench targets inference performance of agentic LLMs on vLLM and SGLang-style engines",
-        "summary": "Argues serving optimizations are benchmark-driven, so representative agent workloads matter.",
+        "headline": "AgentPerfBench, vLLM·SGLang 계열 엔진에서 에이전트형 LLM의 추론 성능을 겨냥",
+        "summary": "서빙 최적화는 벤치마크에 좌우되므로 대표성 있는 에이전트 워크로드가 중요하다고 주장한다.",
         "sids": [
           "8424df2cc3f5d4ac"
         ]
       }
     ],
     "open_questions": [
-      "Do AgentPerfBench results show different engine or hardware rankings than chat-style benchmarks?",
-      "Will AWS repeat its G7 vs G5/G6 comparison with an agentic workload?"
+      "AgentPerfBench 결과에서는 채팅형 벤치마크와 다른 엔진 또는 하드웨어 순위가 나타날까?",
+      "AWS는 G7과 G5/G6 비교를 에이전트 워크로드로 다시 수행할까?"
     ],
     "generated_at": "2026-09-29T05:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "7fce4edfe0685a67",
+      "editorial.whats_new": "667e6f222eb57d42",
+      "editorial.take_for_builders": "9498c22c9e3d7bb8",
+      "editorial.why_it_matters": "5efdc3990f77be79",
+      "editorial.tldr": "74d49664a91b2bec",
+      "editorial.beats[0].kicker": "678bf03b47ad9601",
+      "editorial.beats[1].kicker": "309a54a7cad27fad",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "e9c7d9708886a1af",
+      "editorial.beats[1].headline": "fadf232f6cc7164c",
+      "editorial.beats[2].headline": "20ede2a4ae31da27",
+      "editorial.beats[0].summary": "dfbe6359e867f760",
+      "editorial.beats[2].summary": "7db3e3dc3a1dbf06",
+      "editorial.open_questions[0]": "86bc06bf1b4d8c1d",
+      "editorial.open_questions[1]": "332a19e13b6e65a9",
       "days[0].items[0].editor_note": "033a33e522980b40",
       "days[1].items[0].editor_note": "cba83e48862a0c51",
       "days[2].items[0].editor_note": "c4524bbbb8f0af85"

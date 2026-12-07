@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/continual-learning",
   "source_hash": "4a1dd6328c64e0d323b27ec6df7ee5f766e6a04e0317c1e2398da9a13cae3e8b",
-  "translated_at": "2026-12-06T08:40:27.343777+00:00",
+  "translated_at": "2026-12-07T05:18:32.402465+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "continual-learning",
@@ -104,43 +104,43 @@
     }
   ],
   "editorial": {
-    "tldr": "November's continual-learning papers started with cheaper adapters: RASP (Nov 2) keeps one fixed-size LoRA instead of a branch per session, and a Nov 9 paper shares one prompt across tasks with no rehearsal data. On Nov 18 the thread moved toward deployment, adding specialist vision models to a trained agent's tools and running continual learning on edge devices.",
+    "tldr": "11 月的持續學習論文一開始著重於更低成本的 adapter：RASP（11 月 2 日）只維護一個固定大小的 LoRA，而不是每個工作階段一個分支；11 月 9 日的一篇論文則讓各任務共用同一個提示詞，且不需要重播資料。11 月 18 日起，這條脈絡轉向部署，包括為已訓練的代理在工具中加入專門的視覺模型，以及在邊緣裝置上執行持續學習。",
     "stale": false,
-    "whats_new": "Nov 19: two papers carry continual learning into reinforcement learning, one choosing replay by policy improvement and the other using grid-cell-inspired successor features as a reusable basis across changing tasks.",
-    "why_it_matters": "Updating a deployed model or agent without retraining or regressions is the cost problem here; fixed-size adapters, incremental tool addition and targeted replay are the candidate mechanisms.",
-    "take_for_builders": "Do not adopt yet; if you add tools or fine-tune adapters on a live agent, rerun the old task evals after each update to catch regressions.",
+    "whats_new": "11 月 19 日：兩篇論文將持續學習帶入強化學習，一篇依策略改進幅度選擇重播內容，另一篇以受網格細胞啟發的後繼特徵作為跨變動任務可重複使用的基底。",
+    "why_it_matters": "此處的成本問題在於更新已部署的模型或代理時，既不重新訓練，也不產生退化；固定大小的 adapter、漸進式新增工具與針對性重播是目前的候選機制。",
+    "take_for_builders": "暫不建議採用；若在運行中的代理上新增工具或微調 adapter，每次更新後應重跑舊任務的評估，以找出退化。",
     "status": {
-      "state": "Developing · research",
+      "state": "發展中 · 研究",
       "tone": "rising",
       "changed": "2026-11-19",
-      "detail": "Six arXiv papers in November on a shared theme rather than one event; all research-stage, none shipped in a product or framework."
+      "detail": "11 月有六篇 arXiv 論文圍繞同一主題，並非單一事件；全部處於研究階段，尚未進入任何產品或框架。"
     },
     "beats": [
       {
-        "kicker": "ADAPTERS",
+        "kicker": "ADAPTER",
         "tone": "launch",
-        "headline": "Fixed-cost adapters replace per-task growth",
-        "summary": "Two vision-transformer papers bound parameter cost: one stationary-size LoRA, then one shared prompt with no replay buffer.",
+        "headline": "固定成本的 adapter 取代隨任務增長的做法",
+        "summary": "兩篇 vision transformer 論文限制了參數成本：一篇採用大小固定的 LoRA，另一篇採用共用提示詞且不需重播緩衝區。",
         "sids": [
           "d8518666be6b2970",
           "de25d9c4c09e2ab0"
         ]
       },
       {
-        "kicker": "DEPLOYMENT",
+        "kicker": "部署",
         "tone": "rising",
-        "headline": "Continual learning reaches agent tool spaces and edge hardware",
-        "summary": "Incremental tool addition for multimodal agents and an end-to-end edge platform, both on Nov 18.",
+        "headline": "持續學習延伸到代理的工具空間與邊緣硬體",
+        "summary": "11 月 18 日有兩項成果：為多模態代理漸進式新增工具，以及一個端到端的邊緣平台。",
         "sids": [
           "3d0b2294ca5ad80c",
           "1efbc276679369d7"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "The thread branches into continual reinforcement learning",
-        "summary": "Two Nov 19 papers target agents whose task changes: replay chosen by policy improvement, and successor features built on a grid-cell basis.",
+        "headline": "這條脈絡分支到持續強化學習",
+        "summary": "11 月 19 日的兩篇論文針對任務會變動的代理：一篇依策略改進幅度選擇重播，另一篇以網格細胞為基底建構後繼特徵。",
         "sids": [
           "3e8eb23833610c66",
           "4554d13ae5865101"
@@ -148,16 +148,35 @@
       }
     ],
     "open_questions": [
-      "Does the tool-space extension paper show that adding a specialist model leaves existing tool-use accuracy unchanged?",
-      "Do RASP or the single-prompt method report results beyond vision transformers, on LLMs?",
-      "Does Hypnos release code or report on-device memory and latency figures?",
-      "Do the continual RL papers test on language-model agents, or only on classic RL environments?"
+      "工具空間擴充的論文是否顯示，加入專門模型後，既有的工具使用準確率維持不變？",
+      "RASP 或單一提示詞方法是否回報了 vision transformer 以外、在 LLM 上的結果？",
+      "Hypnos 是否釋出程式碼，或回報裝置端的記憶體與延遲數據？",
+      "持續強化學習的論文是在語言模型代理上測試，還是只在經典強化學習環境中測試？"
     ],
     "generated_at": "2026-11-23T00:12:24Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "a286842f109b4c7d",
+      "editorial.status.detail": "abe3fcffab4f7dc1",
+      "editorial.whats_new": "f3235038012a19d8",
+      "editorial.take_for_builders": "0ad718e150eb2058",
+      "editorial.why_it_matters": "95fa9f5e5315bb70",
+      "editorial.tldr": "5393b213d8afd6d4",
+      "editorial.beats[0].kicker": "2f3ca673d780c1ff",
+      "editorial.beats[1].kicker": "feb892b2eb317276",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "658a34c44816de66",
+      "editorial.beats[1].headline": "eee013e98229d7d3",
+      "editorial.beats[2].headline": "f041361856a654d5",
+      "editorial.beats[0].summary": "5ee849b72153e03a",
+      "editorial.beats[1].summary": "afeee0a5b303ce93",
+      "editorial.beats[2].summary": "a40af4b879aa1489",
+      "editorial.open_questions[0]": "fe470558131e6070",
+      "editorial.open_questions[1]": "d09e1e77ed13e934",
+      "editorial.open_questions[2]": "a0575f26da4d424b",
+      "editorial.open_questions[3]": "a3573b602fdbaae3",
       "days[0].items[0].editor_note": "9faee87a10ab9fd9",
       "days[1].items[0].editor_note": "ad1047acdfbb4a43",
       "days[2].items[0].editor_note": "8153e0b9faab52e0",

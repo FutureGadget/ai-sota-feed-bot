@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-tw" data-editorial-opened="/topic/agent-latency">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴 — agent engineering | LLM Digest</title>
+  <meta name="description" content="聊天機器人只需等待一次模型呼叫；代理則要依序等待*許多次*： 規劃、呼叫工具、讀取結果、再次決策。使用者實際感受到的 實際耗時，等於每步延遲乘以迴圈長度，因此針對 單次請求吞吐量調校的部署與服務堆疊，仍可能讓代理運作緩慢。延遲是執行階段中 [成本](/topic/agent-cost)的孿生問題：讓帳單不斷攀升的迴圈，同樣也會耗盡時間。" />
+  <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/agent-latency" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/agent-latency" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/agent-latency" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/agent-latency" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/agent-latency" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/agent-latency" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-zh-tw.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴" />
+  <meta property="og:description" content="聊天機器人只需等待一次模型呼叫；代理則要依序等待*許多次*： 規劃、呼叫工具、讀取結果、再次決策。使用者實際感受到的 實際耗時，等於每步延遲乘以迴圈長度，因此針對 單次請求吞吐量調校的部署與服務堆疊，仍可能讓代理運作緩慢。延遲是執行階段中 [成本](/topic/agent-cost)的孿生問題：讓帳單不斷攀升的迴圈，同樣也會耗盡時間。" />
+  <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/agent-latency" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/topic-agent-latency-zh-tw.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-agent-latency-zh-tw.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴" />
+  <meta name="twitter:description" content="聊天機器人只需等待一次模型呼叫；代理則要依序等待*許多次*： 規劃、呼叫工具、讀取結果、再次決策。使用者實際感受到的 實際耗時，等於每步延遲乘以迴圈長度，因此針對 單次請求吞吐量調校的部署與服務堆疊，仍可能讓代理運作緩慢。延遲是執行階段中 [成本](/topic/agent-cost)的孿生問題：讓帳單不斷攀升的迴圈，同樣也會耗盡時間。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴", "description": "聊天機器人只需等待一次模型呼叫；代理則要依序等待*許多次*： 規劃、呼叫工具、讀取結果、再次決策。使用者實際感受到的 實際耗時，等於每步延遲乘以迴圈長度，因此針對 單次請求吞吐量調校的部署與服務堆疊，仍可能讓代理運作緩慢。延遲是執行階段中 [成本](/topic/agent-cost)的孿生問題：讓帳單不斷攀升的迴圈，同樣也會耗盡時間。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-latency", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴", "item": "https://www.llm-digest.com/topic/agent-latency"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-zh-tw.js?v=81210f970a"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    menu a[role="button"], .menu-share, .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .menu-share:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; text-decoration:none; }
+    .menu-share.copied { color:var(--muted); border-color:var(--border); }
+
+    /* Shared hero. */
+    .wiki-hero { margin:2.3rem 0 1.7rem; }
+    .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .wiki-readout .on { color:var(--signal); }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    /* ---- /map : obstacle → solution adjacency map ---- */
+    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); line-height:1.9; }
+    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .map-legend a { text-decoration:none; }
+    .map-legend a:hover { text-decoration:underline; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
+
+    .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
+    .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
+      border-bottom:2px solid var(--fg); }
+    .map-area-head h2 { margin:0; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .map-area-head .map-area-meta { font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
+      border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
+    .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
+    .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
+    .map-obstacle .map-tag { color:var(--warm); }
+    .map-solutions .map-tag { color:var(--accent); }
+    .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-obstacle h3 a { color:inherit; text-decoration:none; }
+    .map-obstacle h3 a:hover { color:var(--accent); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
+    .map-solutions a { text-decoration:none; }
+    .map-solutions a:hover { text-decoration:underline; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
+
+    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
+    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .map-sol-list a { text-decoration:none; }
+    .map-sol-list a:hover { text-decoration:underline; }
+
+    /* ---- /topic : problem readout ---- */
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .topic-lead p { margin:0; }
+    .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
+      margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .topic-xgroup-label { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .6rem; }
+    .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-xlinks a { text-decoration:none; font-weight:600; }
+    .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
+      gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-prose { min-width:0; max-width:44rem; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .topic-prose p:last-child { margin-bottom:0; }
+    .topic-prose strong { font-weight:650; }
+    .topic-evidence .topic-rail { color:var(--muted); }
+    .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--accent); padding:.3rem 0; }
+    .topic-evidence details[open] > summary { margin-bottom:.7rem; }
+
+    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .wiki-latest a { text-decoration:none; font-weight:600; }
+    .wiki-latest a:hover { text-decoration:underline; }
+    .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+
+    /* Developments: entries grouped by theme. */
+    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
+      color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
+    .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
+    .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
+    .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
+    .topic-theme-head h3 { margin:0; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); letter-spacing:.03em; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .entry-title a { color:inherit; text-decoration:none; }
+    .entry-title a:hover { color:var(--accent); }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .entry-body > :last-child { margin-bottom:0; }
+    .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
+    .entry-sources a { text-decoration:none; color:var(--muted); }
+    .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
+    .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
+      background:transparent; }
+    .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
+
+    /* /map additions */
+    .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .map-recent h2 { margin:0; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
+    .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
+    .evidence-list a { text-decoration:none; }
+    .evidence-list a:hover { text-decoration:underline; }
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); margin-left:.4rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    /* ---- /map : knowledge universe (orbit view) ----
+       The viewport is deliberately deep-space dark in BOTH themes — it is an
+       instrument screen framed by the page, not a themed surface. All ku-*
+       colors are therefore hardcoded to the dark palette. */
+    .ku { margin:2rem 0 .4rem; }
+    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
+    .ku-legend { margin-left:auto; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
+      background:#070b16; border:1px solid var(--border); border-radius:3px; }
+    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+      cursor:grab; touch-action:pan-y; }
+    .ku-canvas:active { cursor:grabbing; }
+    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
+    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
+    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
+      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
+    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
+      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
+    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
+    .ku-hud button:hover { border-color:#8fd3ff; }
+    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
+    .ku-step:hover { color:#8fd3ff; }
+    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
+      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
+    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
+      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
+      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
+      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
+    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
+      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
+    .ku-panel h3 { margin:0; font-family:var(--font-display);
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:#9aa6b6; }
+    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
+      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
+    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
+    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
+    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
+    .ku-row:last-child { border-bottom:0; }
+    .ku-row-solution { padding-left:1.15rem; }
+    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
+    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
+    .ku-dot-read { background:#3a465c; }
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
+    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
+      border:1px solid; border-radius:2px; }
+    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
+    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
+    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
+      font-size:.75rem; color:#7f8ca3; }
+    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
+      .map-row { grid-template-columns:1fr; }
+      .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
+        padding:1.1rem 0 1rem; }
+      .map-solutions { padding:1rem 0 1.2rem; }
+      .topic-section { grid-template-columns:1fr; gap:.5rem; }
+      .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
+      .map-recent { padding:1rem .9rem; }
+      .ku-stage { height:clamp(380px,58vh,520px); }
+      .ku-legend { margin-left:0; }
+      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
+      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
+      /* the bottom-sheet panel covers the stepper — one control at a time */
+      .ku-has-panel .ku-hud { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/map">
+      <div class="site-bar">
+        <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Know-How</h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
+        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
+        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
+        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
+        <a href="/storylines" data-site-destination="/storylines">故事線</a>
+        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
+        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
+        <a href="/models" data-site-destination="/models">模型雷達</a>
+        <a href="/skills" data-site-destination="/skills">技能雷達</a>
+        <a href="/voices" data-site-destination="/voices">觀點</a>
+        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="頁面操作">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/agent-latency" data-share-title="代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴" data-copied-label="已複製連結">分享此頁</button>
+        <a class="site-language-action" href="/topic/agent-latency" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/topic/agent-latency" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/ru/topic/agent-latency" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>latency<span class="sep">·</span>active<span class="sep">·</span>69 entries<span class="sep">·</span>73 sources<span class="sep">·</span>updated 2026-12-04</p></section>
+      <!-- range is included in the custom hero -->
+
+      <div class="topic"><div class="topic-lead"><p>聊天機器人只需等待一次模型呼叫；代理則要依序等待<em>許多次</em>：規劃、呼叫工具、讀取結果、再次決策。使用者實際感受到的耗時，等於每步延遲乘以迴圈長度，因此針對單次請求吞吐量調校的部署與服務堆疊，仍可能讓代理運作緩慢。延遲是執行階段中<a href="/topic/agent-cost">成本</a>的孿生問題：讓帳單不斷攀升的迴圈，同樣也會耗盡時間。</p></div>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/context-compaction">Context compaction: summarize, compress, and curate the working set</a></li><li><a href="/topic/speculative-decoding">Speculative decoding: draft cheaply, verify in parallel</a></li></ul></div></aside>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/agent-latency#2026-12-04-qwen4-day-0-sparse-attention">Qwen4-35B-A3B 以 Apache-2.0 授權發布，具備 1M 上下文，在 vLLM 中需要 8 GiB 的 KV 快取</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><a href="/topic/agent-latency#2026-12-01-position-independent-caching-reasoning">與位置無關的 KV 重用加快了 prefill，但會讓推理模型產生更長、更不準確的答案</a></span></li><li><time datetime="2026-11-30">Nov 30, 2026</time><span class="latest-main"><a href="/topic/agent-latency#2026-11-30-rebasekv-handoff-prefill">RebaseKV 在代理交接時從繼承的快取進行解碼，使首個 token 延遲降低 2.95 倍</a></span></li><li><time datetime="2026-11-25">Nov 25, 2026</time><span class="latest-main"><a href="/topic/agent-latency#2026-11-25-loomkv-lossless-kv">LoomKV：將 KV 無損壓縮至 0.71 倍大小，在超過 LMCache 驅逐斷崖後取得 2.7-3.6 倍 goodput</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><a href="/topic/agent-latency#2026-11-24-nightwatch-proactive-perception">一個 0.8B 的監看模型盯著畫面，使電腦操作代理的非推理等待時間減少 33%</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>代理延遲同時在多個層面被攻克，而在長時間的代理執行中，真正的限制因素往往完全不在模型內部。</p>
+<p><strong>代理流量不同於聊天。</strong>程式碼代理送出的請求具有突發、長上下文、穿插工具呼叫的特性，KV 快取重用率超過 80%。排程器正針對這種型態重新打造：感知工作階段的排程、在服務層內部進行路由、將推論與工具環境共同排程（批次完成速度提升 10-65%），以及能根據即時流量線上自我重新調校的系統。</p>
+<p><strong>瓶頸在於搬移 KV 狀態，而非 FLOPs。</strong>上下文每一步都在增長，將其串流回來受限於頻寬。目前有四種解法互相競爭：壓縮快取（現已能無損壓縮至 0.71 倍大小）、卸載到共享 RAM 與 NVMe 層（AMD 回報 NVMe 達到 DRAM 吞吐量的 99% 以上）、跨 GPU 分片，或透過感知前綴的路由來重用。重用有其鋒利的一面：一旦被重用的文字位於提示詞中段，未經修復的快取得分可能比完全不用還差。</p>
+<p><strong>引擎日趨專門化，調校也講求量測。</strong>解耦式架構依階段與運算類型拆分服務。新模型在第 0 天就能獲得調校過的服務，之後每次發布還有每個 token 數個百分點的核心（kernel）效能增益。經過實測的設定搜尋，以 1.5-2.3 倍勝過專家的 vLLM 設定，且每個模型的最佳設定都不同，因此預設值只是起點，而非答案。</p>
+<p><strong>減少每一步的工作量</strong>是另一個槓桿：以延遲優先的小型模型、學習式提示詞壓縮、稀疏注意力，以及更好的推測式草稿生成。上下文裁剪存在經實測的斷崖：預算低於一半時，除非裁剪能保留指令與工具狀態，否則失敗機率會急遽上升。</p>
+<p><strong>尚未解決的問題在引擎之外。</strong>一次整夜的程式碼代理執行，將 66% 的實際耗時花在 UI 測試與模擬器檢查，只有 26% 用於模型。工具往返、驗證與冷啟動主導了這類迴圈，任何服務最佳化都碰不到它們。讓這些工作重疊進行（在使用者說話時執行工具、用小型監看模型盯著畫面），是下一波效能提升的所在。語音則設下了整個迴圈必須達成的硬性下限。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>延遲是代理架構、使用者耐心與 GPU 帳單三者交會之處，而這三者之間會直接相互取捨。</p>
+<p>延遲預算應該分配到<em>整個迴圈</em>，而不是單次呼叫：計算循序的模型跳數，盡可能把工作交給更快或更小的模型，並減少每一步解碼與串流的 token（<a href="/topic/context-compaction">壓縮</a>、KV 重用、<a href="/topic/speculative-decoding">推測式解碼</a>）。應選擇針對代理所產生的突發、長上下文型態調校的服務引擎，而非針對聊天基準測試調校的引擎。量測工具延遲時應採冷啟動，而非對照已預熱的快取。</p>
+<p>互動模式（語音、即時寫程式）設有硬性上限，因此交付成果應是能依任務推算的延遲預算，而非一次性的推論最佳化。</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>69</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-agent-traffic">針對代理型態流量的排程、批次處理與路由<span class="count">11</span></a></li><li><a href="#theme-kv-state">KV 狀態：壓縮、卸載、分片、重用<span class="count">19</span></a></li><li><a href="#theme-engine-architecture">解耦式與專門化的服務引擎<span class="count">12</span></a></li><li><a href="#theme-day-0-support">為新模型與硬體提供第 0 天的服務<span class="count">12</span></a></li><li><a href="#theme-less-work-per-step">減少每步工作量：小型模型、更短的提示詞、更快的草稿生成<span class="count">7</span></a></li><li><a href="#theme-beyond-the-engine">模型之外的延遲：工具、冷啟動與語音<span class="count">8</span></a></li></ul></nav><section class="topic-theme" id="theme-agent-traffic"><header class="topic-theme-head"><h3>針對代理型態流量的排程、批次處理與路由</h3><span class="topic-theme-meta">11 entries · latest Nov 18, 2026</span><p>代理流量具有突發、長上下文與大量使用快取的特性；感知工作階段的排程、學習式批次處理，以及服務層內部的路由，勝過針對聊天調校的預設值，且協同調校時各項槓桿的效果會疊加。</p></header><article class="wiki-entry" id="2026-11-18-evolving-infra-online-adaptive-serving"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-evolving-infra-online-adaptive-serving">一套能針對代理流量線上自我重新調校的服務系統，在端對端延遲上勝過 Dynamo</a></h4><div class="entry-body"><p><strong>Evolving Infra</strong>（MIT Han Lab，作者來自 Georgia Tech、UIUC、Berkeley、NVIDIA 與 OpenAI）是一套 LLM 服務系統，完全透過線上方式適應代理工作負載，不需離線剖析。作者在最多 256 張 GB300 GPU 上，以 GLM-5.2 與 Kimi K2.6 部署程式碼、數學與電腦操作代理。他們表示，相較 NVIDIA Dynamo，平均端到端延遲最多降低 <strong>4.1 倍</strong>，P95 首 token 時間降低 <strong>14 倍</strong>。以上為作者自行公布的數據。</p>
+<p>值得檢驗的主張是：代理流量的變化太大，不適合只剖析一次的設定。若成立，服務團隊將針對即時代理工作階段持續調校，而不是在部署時對固定配方做基準測試。該儲存庫在 Hugging Face 上提供代理軌跡，可供重播。</p></div><ul class="entry-sources"><li><a href="/story/d87fc1f9790063c0">Evolving Infra: An inference framework that adapt to dynamic agent workload</a></li></ul></article><article class="wiki-entry" id="2026-11-13-batch-makespan-env-coordination"><p class="entry-meta"><time datetime="2026-11-13">Nov 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-13-batch-makespan-env-coordination">將推論與環境共同排程，使代理批次完成時間縮短 10-65%</a></h4><div class="entry-body"><p>評估、合成資料與 RL rollout 批次會在推論與環境步驟之間交替進行，因此服務層與環境池共同決定完成時間。這篇論文協調了三件事：</p>
+<ul><li><strong>軌跡感知路由：</strong>在平衡負載的同時，讓樣本留在持有其快取的工作節點上。</li><li><strong>資源模型：</strong>設定樣本並行度，以善用平行性，又不致迫使重新計算。</li><li><strong>鏈推進動作排程（Chain-Advancing Action Scheduling）：</strong>在環境容量吃緊時，將樣本的接納與環境執行分開，並優先處理最長的鏈，以縮短批次的尾端。</li></ul>
+<p>在 BFCL、SWE-bench Multilingual、WideSearch 與 MCP-Atlas 上的實際執行中，makespan 縮短了 10.4% 至 65.0%，評估分數不變。以上由訓練 Ling-3.x 模型的團隊在其自有技術堆疊上提出。</p></div><ul class="entry-sources"><li><a href="/story/e372c76cd210406f">Reducing Batch Makespan for LLM Agent Workloads through Inference-Environment Coordination</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-10-15-delta-tokenizer-session-ttft"><p class="entry-meta"><time datetime="2026-10-15">Oct 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-15-delta-tokenizer-session-ttft">只對每一輪新增的文字進行 tokenize，降低代理的 TTFT；這是 KV 重用之後遺留的 CPU 步驟</a></h4><div class="entry-body"><p>推論引擎會重用工作階段共享前綴的 KV 快取，但 CPU 前端每一輪仍會對整段對話重新做 tokenization。Delta Tokenizer 會保留先前的 token 序列，只對新增文字加上一小段尾端重新編碼，並在 tokenizer 的切分規則不可能移動的邊界處接合，因此輸出維持精確。</p>
+<p>論文報告的結果：</p>
+<ul><li>每輪工作階段的 tokenization 速度比 Hugging Face 參考實作快約 40 倍。</li><li>在 SGLang 中：100K token 時 TTFT 中位數降低 59%；代理工作階段在負載下的 P99 TTFT 降低 9.5 倍，長請求阻塞前端時則降低 23 倍。</li></ul>
+<p>長工作階段的代理不應只分析 GPU 時間，也應檢視 tokenization。</p></div><ul class="entry-sources"><li><a href="/story/d4d5081186e81c2b">Delta Tokenizer: Reference-Identical Tokenization of Session Deltas and Segment-Parallelism for Long Prompts on Multicore CPUs</a></li></ul></article><details class="topic-more"><summary>Show 8 earlier entries</summary><article class="wiki-entry" id="2026-10-06-hear-harness-engine-protocol"><p class="entry-meta"><time datetime="2026-10-06">Oct 6, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-06-hear-harness-engine-protocol">一種從框架到引擎的協定，藉由共享工作流程意圖，使代理的首個 token 時間縮短 2.23 倍</a></h4><div class="entry-body"><p><strong>HEAR</strong> 是一種雙向協定：代理框架（harness）傳送工作流程意圖（相依關係、上下文生命週期、目標），推論引擎則回傳即時狀態（佇列、KV 快取、資源壓力、能力）。策略與協定語意保持分離。</p>
+<p>在記憶體受限的並行服務情境下，感知快取的協調在 SCBench 上帶來 <strong>1.61 倍</strong>的批次加速，以及首個 token 時間中位數降低 <strong>2.23 倍</strong>。針對特定工作負載的執行模式，在 BrowseComp-Plus 與 DeepResearchBench 上分別帶來 <strong>1.23 倍</strong>與 <strong>2.45 倍</strong>的端對端加速。以上皆為論文報告的基準測試結果。</p>
+<p>對開發者而言：代理框架知道哪些內容會被重用，引擎無法僅從請求串流推斷。</p></div><ul class="entry-sources"><li><a href="/story/3ef8a9b8fee4fad6">Can Agent Harnesses and Inference Engines Hear Each Other? The HEAR Protocol for Agentic LLM Serving</a></li></ul></article><article class="wiki-entry" id="2026-09-10-vllm-agentx-agentic-serving"><p class="entry-meta"><time datetime="2026-09-10">Sep 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-10-vllm-agentx-agentic-serving">針對 SemiAnalysis AgentX 調校的 vLLM，在代理式流量上達到每 GPU 每秒 13 萬個 token</a></h4><div class="entry-body"><p>vLLM 說明了針對 <strong>SemiAnalysis AgentX</strong> 的最佳化做法。AgentX 是一項基準測試，以代理式流量而非聊天型流量為serving 堆疊評分。vLLM 將 KV 快取管理、平行化、排程與 prefill/decode 分離整合成一套調校過的堆疊，達到<strong>每 GPU 每秒最高 130K token</strong>，並在該基準測試上回報相較 Opus 5 有 14.6 倍至 106 倍的服務成本優勢。</p>
+<p>這與其說是新的最佳化手段，不如說是證據：針對代理流量一併調校時，既有手段的效益會疊加。成本比較數據為 vLLM 自行提供。</p></div><ul class="entry-sources"><li><a href="/story/9bd5188163ee117b">vLLM x AgentX: Optimizing for Real-World Agentic Serving</a></li></ul></article><article class="wiki-entry" id="2026-08-28-vllm-ios-continuous-batching"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-vllm-ios-continuous-batching">在 iPhone 上使用連續批次處理，多代理吞吐量相較 llama.cpp 提升近一倍</a></h4><div class="entry-body"><p>有人將 vLLM 的<strong>連續批次處理</strong>（continuous batching）從零以 Swift 移植到 iPhone 的 MLX kernel 上，對較晚到達的請求進行左側填補，並合併到共享的 KV 快取偏移中。在 8 條並行串流下，總吞吐量達到<strong>每秒 169 個 token</strong>，llama.cpp 則為 90。</p>
+<p>一個包含 16 個請求、約 17K 個提示詞 token 的多代理工作負載在 25 秒內完成，且未出現過熱降頻；llama.cpp 處理一半負載就需要 47 秒。連續批次處理同樣能應付裝置端的並行 decode，而不僅限於資料中心。</p></div><ul class="entry-sources"><li><a href="/story/ec2a07215adc6507">vLLM-iOS: 88% Faster Multi-Agent Inference on iOS</a></li></ul></article><article class="wiki-entry" id="2026-07-27-vllm-semantic-router-mixture-of-models"><p class="entry-meta"><time datetime="2026-07-27">Jul 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-27-vllm-semantic-router-mixture-of-models">vLLM Semantic Router 將路由重新定義為 Mixture-of-Models 引擎</a></h4><div class="entry-body"><p>vLLM Semantic Router 在 GitHub 星數達到 5,000 之際，訂定了下一階段目標：為 Mixture-of-Models 時代打造<strong>訓練、評估與推論引擎</strong>。</p>
+<p>「由哪個模型處理這個請求」成為 serving 層的首要決策，並擁有自己的評估迴圈，而不是外掛在引擎上的路由功能。對代理而言，每次呼叫要選快而便宜，還是慢而強大，就是在這裡決定的。</p></div><ul class="entry-sources"><li><a href="/story/aba45d95421e53e0">The Next Model Is a System: Building the Mixture-of-Models Era</a></li></ul></article><article class="wiki-entry" id="2026-07-10-smetric-session-centric-scheduling"><p class="entry-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-10-smetric-session-centric-scheduling">SMetric 在不損失 KV 快取重用的前提下排程代理工作階段，以平衡負載</a></h4><div class="entry-body"><p>SMetric 發現，代理流量在生產環境中已有<strong>超過 80% 的 KV 快取重用率</strong>，但通用排程器過度偏重快取局部性，使負載不平衡限制了叢集吞吐量。代理只會根據完整回應採取行動，因此叢集每秒 token 數比單一 token 的延遲更重要。</p>
+<p>它會對每個代理工作階段的第一跳進行負載平衡，之後的每個請求再以快取感知方式路由。相較先前的排程器，回報的增益為：在 prefill-decode 共置下<strong>吞吐量提升 10 至 16%</strong>，在分離式服務下 prefill 提升 2 至 34%。</p></div><ul class="entry-sources"><li><a href="/story/07f37058d3d7c72b">SMetric: Rethink LLM Scheduling for Serving Agents with Balanced Session-centric Scheduling</a></li></ul></article><article class="wiki-entry" id="2026-07-07-adaptive-batching-policy-gradients"><p class="entry-meta"><time datetime="2026-07-07">Jul 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-07-adaptive-batching-policy-gradients">以 RL 學習的批次處理策略，針對靜態批次處理無法應付的突發流量</a></h4><div class="entry-body"><p>靜態批次處理策略需要針對各種流量型態手動調校，且在模式改變時無法適應。這篇論文訓練 <strong>REINFORCE 與 PPO 代理</strong>來學習批次處理與路由策略，在離散事件模擬器上對佇列狀態、請求類型與 GPU 可用性建模，並以排隊理論與生產環境追蹤資料（Azure Functions、BurstGPT）驗證該模擬器。</p>
+<p>代理的工具呼叫產生的正是這種突發且異質的負載，而非聊天工作負載那種穩定的到達率。</p></div><ul class="entry-sources"><li><a href="/story/c841afae435d6473">Adaptive Inference Batching using Policy Gradients</a></li></ul></article><article class="wiki-entry" id="2026-07-03-vllm-semantic-router-micro-agent"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-vllm-semantic-router-micro-agent">vLLM Semantic Router 在服務層內執行有界限的微型代理</a></h4><div class="entry-body"><p>vLLM Semantic Router 將其 <code>vllm-sr/auto</code> 路由轉變為有界的<strong>微型代理執行階段</strong>：信心評分、評級、模型融合與工作流程都在服務層<em>內部</em>執行，而不是在上方另一個編排跳點中進行。</p>
+<p>每移除一個編排跳點，代理就少付出一次完整模型呼叫的延遲。服務層正開始吸收原本屬於應用程式的邏輯。</p></div><ul class="entry-sources"><li><a href="/story/c0c3ec4a6aba7980">Micro-Agent: Beat Frontier Models with Collaboration inside Model API</a></li></ul></article><article class="wiki-entry" id="2026-06-30-tracelab-coding-agent-workloads"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-06-30-tracelab-coding-agent-workloads">TraceLab 剖析真實的程式開發代理流量，讓伺服器可據此調校</a></h4><div class="entry-body"><p>華盛頓大學的 TraceLab 針對服務系統研究，描述跨多個代理與模型系列的真實日常程式開發代理使用情況。現有的公開 trace 與基準測試無法反映這類使用方式。</p>
+<p>其前提是：<strong>代理工作負載與聊天不同</strong>。程式開發代理發出的請求具有突發性、長上下文，且與工具呼叫交錯，因此以通用聊天 trace 調校的伺服器，是針對錯誤的負載型態進行最佳化。</p></div><ul class="entry-sources"><li><a href="/story/0ca61ed96ddd38e5">TraceLab: Characterizing Coding Agent Workloads for LLM Serving</a></li><li><a href="/story/d3e345ae085932a6">TraceLab: Characterizing Coding Agent Workloads for LLM Serving</a></li></ul></article></details></section><section class="topic-theme" id="theme-kv-state"><header class="topic-theme-head"><h3>KV 狀態：壓縮、卸載、分片、重用</h3><span class="topic-theme-meta">19 entries · latest Dec 1, 2026</span><p>搬移代理不斷增長的 KV 狀態是瓶頸；量化、共享 RAM/NVMe 層、上下文平行與感知前綴的路由都能降低此負擔，但在乾淨前綴之外的重用需要修復。</p></header><article class="wiki-entry" id="2026-12-01-position-independent-caching-reasoning"><p class="entry-meta"><time datetime="2026-12-01">Dec 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-01-position-independent-caching-reasoning">與位置無關的 KV 重用加快了 prefill，但會讓推理模型產生更長、更不準確的答案</a></h4><div class="entry-body"><p>一項針對八種位置無關快取方法（無論 KV 區塊位於提示詞何處都能重複使用）的研究發現，當重新計算比例在 20% 以下時，這些方法在推理模型上會損失準確度。它們產生的 token 也比完整 prefill 更多，因此一開始節省的時間會在解碼階段再度耗掉。作者提出一種無需訓練的三步驟修正方法。</p>
+<p>對開發者而言：在推理模型上為 RAG 或工具結果啟用區塊重用快取之前，應衡量端到端延遲與輸出長度，而非首個 token 時間。</p></div><ul class="entry-sources"><li><a href="/story/eb3409f9305f1e0d">Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-11-30-rebasekv-handoff-prefill"><p class="entry-meta"><time datetime="2026-11-30">Nov 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-30-rebasekv-handoff-prefill">RebaseKV 在代理交接時從繼承的快取進行解碼，使首個 token 延遲降低 2.95 倍</a></h4><div class="entry-body"><p>多代理管線中的每一次交接，都會重新對下一個代理的上下文做 prefill。RebaseKV 無需訓練：下一個代理從前一個代理 KV 快取經位置調整後的副本開始解碼，同時並行執行精確的 prefill，之後再與其對齊。作者指出，在五代理的 GSM8K 管線中，首個 token 延遲降低 <strong>2.95 倍</strong>。</p>
+<p>對開發者而言：交接時的 prefill 是每一跳都要付出的成本，且隨代理數量增加。此方法需要存取服務引擎，因此適用於自行代管的技術堆疊；所回報的效益來自簡短的算術基準測試，而非長篇、大量使用工具的上下文。</p></div><ul class="entry-sources"><li><a href="/story/6d1ee99f63f1d42a">RebaseKV: Hiding Prefill Latency in Multi-Agent LLMs via Optimistic Cache Alignment</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-11-25-loomkv-lossless-kv"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-loomkv-lossless-kv">LoomKV：將 KV 無損壓縮至 0.71 倍大小，在超過 LMCache 驅逐斷崖後取得 2.7-3.6 倍 goodput</a></h4><div class="entry-body"><p>LoomKV 以針對 BF16 高位元組、每個注意力頭 3 位元的編碼對 KV 快取進行<strong>無損</strong>壓縮，在未修改的 vLLM + LMCache 引擎上，將 BF16 KV 儲存為原始大小的 <strong>0.71 倍</strong>，FP8 則為 0.85-0.87 倍。在層級模式下，壓縮後的 DRAM/SSD 層級表現得像 <strong>1.4 倍</strong>大的原始層級；在 AgentX 代理追蹤上，跨越 LMCache 的 LRU 斷崖時，goodput 為 <strong>2.7-3.6 倍</strong>，平均 TTFT 降低 <strong>1.9-3.1 倍</strong>。池模式可在 GPU 上多容納 <strong>1.31-1.34 倍</strong>的 token。在容量並非限制時，吞吐量最多僅損失 <strong>2.2%</strong>，且層級模式為位元級精確。</p>
+<p>對開發者而言：代理的前綴重用受容量限制。無損壓縮可換得層級容量，又不會有失真式 KV 量化帶來的輸出偏移。</p></div><ul class="entry-sources"><li><a href="/story/f1cc2271c89a756c">LoomKV: Lossless KV Cache Compression from GPU Memory to SSD for LLM Serving</a></li></ul></article><details class="topic-more"><summary>Show 16 earlier entries</summary><article class="wiki-entry" id="2026-11-23-mori-umbp-nvme-kv-pool"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-mori-umbp-nvme-kv-pool">AMD 的 MoRI UMBP 從 NVMe 提供代理式 KV 池，在相同容量下吞吐量達 DRAM 的 99% 以上</a></h4><div class="entry-body"><p>vLLM 部落格重播了真實的 Claude Code 工作階段（單輪輸入 token 中位數為 <strong>142K</strong>，超過 96% 為先前已見過的前綴），在 16 張 MI355X GPU 上執行 Kimi-K3。KV 命中率每提高 1%，約可帶來 10% 的吞吐量。將 1.8 TB 的 KV 池從 DRAM 移到本機 NVMe，並搭配 80 GB 的 DRAM 暫存緩衝區，吞吐量的差距維持在 <strong>1%</strong> 以內，TTFT 中位數的差距在 0.8 秒以內。</p>
+<p>收益來自保留能力：在 70 個工作階段下，4.6 TB 的 NVMe 池維持了 <strong>93%</strong> 的命中率，1.0 TB 的 DRAM 池則為 52%。代價是磁碟損耗，在 96 個工作階段下約相當於額定壽命的 5.5 個月。多數結果僅為單次執行。給開發者的建議：KV 層級應依保留時間（以分鐘計）來規劃容量，而不是依 RAM 大小。</p></div><ul class="entry-sources"><li><a href="/story/fa08bb9c21c2e185">Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-11-20-tidecache-hybrid-cache-streaming"><p class="entry-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-20-tidecache-hybrid-cache-streaming">TideCache 逐層串流混合模型的注意力快取，多完成最多 2.04 倍的代理輪次</a></h4><div class="entry-body"><p>混合式開放權重模型會維持兩種快取：隨上下文增長的全域注意力 KV，以及大小有界的循環狀態。以 SGLang 為基礎、針對 GB300 與 GH200 超級晶片打造的 TideCache 可同時管理兩者。它會在有界狀態層運算的同時，<strong>將下一個全域注意力層的前綴預取到共用的 GPU 槽位</strong>，因此長前綴不必一直常駐於 HBM。排程器會依每個請求選擇常駐或串流式執行。</p>
+<p>在七種模型與平台組合上，與搭配 HiCache 的 SGLang 相比，作者表示代理輪數最多可增加 <strong>2.04 倍</strong>，P50 每 token 延遲降低 20-59%，代理 P50 TTFT 加快 1.40-3.05 倍。給部署混合式模型的開發者：為純注意力模型設計的快取管理會讓容量閒置，且效益取決於 CPU 與 GPU 超級晶片之間的頻寬。</p></div><ul class="entry-sources"><li><a href="/story/024d4dfaa92472bb">TideCache: Efficient Hybrid LLM Serving with Transparent Cache Management and Layer-Wise Streaming</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-11-19-gemma4-kv-cache-once"><p class="entry-meta"><time datetime="2026-11-19">Nov 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-19-gemma4-kv-cache-once">只儲存一次 Gemma 4 的綁定 key/value 快取，在核心（kernel）不變的情況下使解碼 KV 記憶體降低 1.34-1.40 倍</a></h4><div class="entry-body"><p>在 Gemma 4 31B 的全域注意力層中，key 是 value 的固定縮放，但作者檢查的開放引擎仍會儲存完整的 key 與完整的 value（每個 KV head、每個 token 為 1,024 個值）。只儲存一列 <strong>640 個值</strong>的資料，並透過兩個重疊的跨步檢視讀取，即可讓現成的 paged-attention kernel 不經修改直接執行。</p>
+<p>在 vLLM 原型中，32K-64K token 時每個請求的穩態解碼 KV 記憶體減少 <strong>1.34-1.40 倍</strong>；在固定 15 GiB 池的解碼引擎上處理 16K 提示詞時，每步解碼的 token 數為原來的 <strong>1.38 倍</strong>。代價是：在相同批次大小下，eager 步驟慢 4-9%，且目前尚無法與 8 位元 KV 快取疊加。給開發者的建議：針對特定模型設計的快取配置是引擎尚未取用的免費容量。</p></div><ul class="entry-sources"><li><a href="/story/a2babe4c488b1701">Storing the Gemma 4 K=V Cache Once: Exact Global-KV Memory Savings in a Paged Serving Engine with Unchanged Attention Kernels</a></li></ul></article><article class="wiki-entry" id="2026-11-18-sagemaker-kv-aware-routing"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-sagemaker-kv-aware-routing">SageMaker 將每個請求路由到實際持有其快取前綴的副本</a></h4><div class="entry-body"><p>SageMaker AI 即時端點新增了 <strong>KV 感知路由</strong>。vLLM 容器會在每次儲存與逐出時發布快取事件。受管理的索引會為每個執行個體保存已快取內容的截斷雜湊，路由器則將每個請求送往 token 比對最長、且負載不會過高的執行個體。</p>
+<p>這解決了先前「雜湊前 N 個位元組」前綴路由的兩個問題。舊的路由器會持續把請求送往已逐出快取的執行個體；在早期對話輪次比設定的前綴長度還短時，也會把請求分散到不同執行個體。對多輪代理而言，新做法能讓不斷增長的歷史紀錄停留在同一個已暖機的副本上。此功能至少需要兩個執行個體，會退回到負載感知路由，只需一個環境變數加上 <code>RoutingStrategy: KV_AWARE</code> 即可啟用。</p></div><ul class="entry-sources"><li><a href="/story/ef90af83544e1ea4">Amazon SageMaker AI real-time endpoints now support KV cache aware routing</a></li></ul></article><article class="wiki-entry" id="2026-11-13-parallel-prompting-shared-document"><p class="entry-meta"><time datetime="2026-11-13">Nov 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-13-parallel-prompting-shared-document">將針對同一份快取文件的多個問題以平行串流方式解碼，速度快 3.7-6 倍</a></h4><div class="entry-body"><p>當許多問題共用一份長文件時，前綴快取可免去重複的 prefill，但每個解碼步驟仍須針對每個問題各讀取一次該文件的 KV 快取，因此解碼受限於記憶體頻寬。</p>
+<p>Parallel Prompting 將 P 個問題當作單一請求的 P 條串流來解碼。每個步驟只讀取共用文件一次，kernel 內的串流 ID 注意力遮罩則確保每個答案只以該文件及自己的問題為條件。</p>
+<ul><li><strong>實作：</strong>在三個 SGLang 檔案中約 80 行程式碼，外加一個小型引擎套件。</li><li><strong>結果：</strong>在 A100 上比原生 SGLang 快 3.7 倍，在 RTX A6000 上快 5.9-6.0 倍；測試使用 CodeLlama-7B、8k-16k token 的文件，以及每份文件 64-256 個問題。</li></ul>
+<p>適用於 LLM 評審、標註與文件問答的批次作業。以上為論文所述，僅在一個 7B 模型上測試。</p></div><ul class="entry-sources"><li><a href="/story/6711271701a16ef8">Read Once, Answer Many: Parallel Prompting for Shared-Context LLM Inference</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/llm-as-judge">LLM-as-judge: model-graded evaluation of traces and outputs</a>, <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-10-13-vllm-bidirectional-kv-transfer"><p class="entry-meta"><time datetime="2026-10-13">Oct 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-13-vllm-bidirectional-kv-transfer">vLLM 的雙向 KV 傳輸讓 prefill 節點在後續輪次中重用 decode 端的 KV</a></h4><div class="entry-body"><p>在拆分式（disaggregated）的 vLLM 部署中，解碼節點已持有它所生成 token 的 KV 快取。vLLM 部落格說明，將該 KV 傳回預填（prefill）節點，讓對話後續輪次不必重新計算，可使首個 token 時間縮短，<strong>在長篇多輪提示詞上最高達 3.3 倍</strong>（廠商自行報告）。</p>
+<p>對開發者而言：多輪代理流量每輪都會重送不斷增長的歷史紀錄，因此預填重算主導了 TTFT。若採用拆分式部署與服務，增加預填容量前，應先確認引擎是否重用解碼端的 KV。</p></div><ul class="entry-sources"><li><a href="/story/bfe6eaadf6028df8">Improve TTFT for Multi-Turn Agentic Workloads with Bi-Directional KV Transfer in vLLM</a></li></ul></article><article class="wiki-entry" id="2026-10-01-high-bandwidth-flash-kv"><p class="entry-meta"><time datetime="2026-10-01">Oct 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-01-high-bandwidth-flash-kv">高頻寬快閃記憶體可用來存放代理式 KV 狀態，但寫入耐久度構成限制</a></h4><div class="entry-body"><p>一項特性研究評估將<strong>高頻寬快閃記憶體（HBF）</strong>作為 LLM 服務的額外加速器記憶體。代理式工作負載會在不斷增長的上下文中重複互動，因此保留 KV 狀態以供重用更顯重要。</p>
+<p>HBF 能增加容量，但其存取成本與<strong>有限的寫入耐久度</strong>，使它難以用於每一步都要重寫的狀態。這是值得關注的硬體選項，但目前還不宜據以規劃。</p></div><ul class="entry-sources"><li><a href="/story/0588c8c0813b65e1">Characterizing High Bandwidth Flash for LLM Serving</a></li></ul></article><article class="wiki-entry" id="2026-09-13-sagemaker-prefix-aware-routing"><p class="entry-meta"><time datetime="2026-09-13">Sep 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-13-sagemaker-prefix-aware-routing">SageMaker 的感知前綴路由透過保持 KV 快取溫熱，使 P50 TTFT 最多降低 77%</a></h4><div class="entry-body"><p>Amazon SageMaker Inference 的<strong>前綴感知路由</strong>會將共享提示詞前綴的請求送到同一個執行個體，使先前請求建立的 KV 快取仍保持熱狀態。在 Llama 3.1 70B 上，<strong>P50 首個 token 時間最多降低 77%</strong>，KV 快取命中率則從約 25% 提升至 80% 以上。</p>
+<p>無須修復快取，只需將請求並置。一旦服務擴展到多個執行個體，請求的放置位置就與快取壓縮同樣重要。</p></div><ul class="entry-sources"><li><a href="/story/4f4661ca3038bcff">Reduce LLM latency with prefix-aware routing on Amazon SageMaker Inference</a></li></ul></article><article class="wiki-entry" id="2026-09-11-kvsharearena-non-prefix-reuse"><p class="entry-meta"><time datetime="2026-09-11">Sep 11, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-11-kvsharearena-non-prefix-reuse">KVShareArena：在提示詞前綴之外重複使用 KV，分數可能比完全不用快取更差</a></h4><div class="entry-body"><p>前綴快取假設被重用的文字位於提示詞開頭。RAG 會針對每次查詢組合不同的片段，多代理協調器則會讀取其他代理的報告，因此可重用的文字會落在<strong>提示詞中段</strong>，位置不對，有時還來自另一個檢查點。</p>
+<p>KVShareArena 針對這種情況為各種重用方法評分。僅修正位置，在問題只需單一來源時已足夠；但問題需要多個檢索來源時，只有願意付出部分重新編碼或額外訓練成本的方法，才能彌補一半到三分之二的差距。<strong>未修復的快取，分數可能比沒有快取更差</strong>，而在單一提示詞上看似無害的壓縮，表現也會落後於單純的位置修正。</p></div><ul class="entry-sources"><li><a href="/story/38a96835bd201857">KVShareArena: KV-Cache Reuse Across Contexts and Model Checkpoints</a></li></ul></article><article class="wiki-entry" id="2026-09-09-vllm-hisparse-glm-5-3"><p class="entry-meta"><time datetime="2026-09-09">Sep 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-09-vllm-hisparse-glm-5-3">當 KV 快取無法再放入 GPU 記憶體時，vLLM 的 HiSparse 層級讓 GLM 5.3 仍能持續解碼</a></h4><div class="entry-body"><p>vLLM 整合了 <strong>HiSparse，作為由壓力驅動的記憶體層級</strong>，可與 Hybrid Memory Allocator 及 KV offloading 搭配運作。一旦請求的 KV 狀態無法再放進 GPU 記憶體，它便會啟動，讓 GLM 5.3 的請求得以持續 decode，而不會停滯或退回較慢的路徑。</p>
+<p>在儲存頻寬瓶頸原本會限制並行量的情境下，並行量仍能維持在高水準。</p></div><ul class="entry-sources"><li><a href="/story/be33ba45a7db1738">GLM 5.3 Optimizations, Part 1: Hybrid HiSparse Offloading in vLLM</a></li></ul></article><article class="wiki-entry" id="2026-09-02-cross-model-kv-sharing"><p class="entry-meta"><time datetime="2026-09-02">Sep 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-02-cross-model-kv-sharing">跨模型 KV 層讓一個模型可略過另一個模型已完成的 prefill</a></h4><div class="entry-body"><p>一種通用的上下文重用層，可將某個模型產生的 KV 狀態轉換成<strong>另一個模型</strong>可使用的形式，從而省去第二個模型的 prefill。</p>
+<ul><li>同系列（Qwen2.5-7B 至 1.5B）：LongBench2 準確率由 27.59% <em>提升</em>至 34.48%。</li><li>跨系列（Qwen2.5-1.5B 至 Gemma-2-2B）：在 4K 上下文下，prefill 成本最多減少 <strong>67.05%</strong>。</li><li>大模型至小模型（Llama3.1-70B 至 Qwen2.5-7B）：端到端延遲<strong>從 899ms 降至 138ms</strong>，準確率為 44.0%，對照 45.7%。</li></ul>
+<p>這適用於多模型管線，否則便宜的模型得重複執行大模型的 prefill。</p></div><ul class="entry-sources"><li><a href="/story/da31200faa97b5f9">A Universal Context-Reuse Layer for Cross-Model KV Sharing</a></li></ul></article><article class="wiki-entry" id="2026-08-22-vllm-omni-distributed-layerwise-offload"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-vllm-omni-distributed-layerwise-offload">vLLM-Omni 跨裝置串流 DiT 權重，在 64 GB HBM 上服務 124 GB 的模型</a></h4><div class="entry-body"><p>vLLM-Omni 的 <strong>Distributed Layerwise Offload</strong> 會將 diffusion transformer 權重分片，並跨裝置串流傳輸。它能在 64 GB 的 HBM 上服務實測 124 GB 的 Cosmos3 模型，並估計可望支援 200B 以上參數的模型。</p>
+<p>它將「以卸載取代容納」的做法套用到模型權重而非 KV 狀態：決定特定叢集能容納哪些模型的是記憶體容量，而非運算能力。</p></div><ul class="entry-sources"><li><a href="/story/a0661b7f263e39ff">Distributed Layerwise Offload: Scaling Toward 200B+ DiT Models Efficiently in vLLM-Omni</a></li></ul></article><article class="wiki-entry" id="2026-08-09-vllm-decode-context-parallelism"><p class="entry-meta"><time datetime="2026-08-09">Aug 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-09-vllm-decode-context-parallelism">vLLM Decode Context Parallelism 對 KV 快取進行分片，使長上下文吞吐量達到 3 倍</a></h4><div class="entry-body"><p>vLLM 的 <strong>Decode Context Parallelism（DCP）</strong>沿序列維度將 KV 快取分片到多張 GPU。在長上下文的代理式工作負載上，相較標準張量平行，其回報吞吐量提高 <strong>3 倍</strong>。</p>
+<p>它以平行化而非壓縮或卸載來解決儲存頻寬瓶頸：每張 GPU 只保存並讀取長代理上下文中屬於自己的那一段。</p></div><ul class="entry-sources"><li><a href="/story/fcb5eeae253e1eba">Efficient Decode Context Parallelism with vLLM for Long Context Workloads</a></li></ul></article><article class="wiki-entry" id="2026-07-26-openlake-kv-offload"><p class="entry-meta"><time datetime="2026-07-26">Jul 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-26-openlake-kv-offload">OpenLake 將 KV 快取卸載至共用 RAM/NVMe，使跨主機 TTFT 從 44 秒降至 0.6 秒</a></h4><div class="entry-body"><p>OpenLake 將 KV 狀態從 GPU 記憶體卸載到<strong>共用的 RAM 與 NVMe 層</strong>，並透過 CUDA kernel 在區塊離開 GPU 前進行無損壓縮。其動機在於：Gemma 4 31B 上一段 256K token 的對話會產生約 43GB 的 KV 狀態，超過 80GB H100 的一半。</p>
+<p>由於這一層是共用的，在某台主機上快取的前綴，可以低成本地由另一台主機取用，而不必重新計算。在 128K 上下文的工作負載中，前綴跨主機重用時，<strong>首個 token 時間從 44 秒降至 0.6 秒</strong>。該專案宣稱長時程推論成本降低 50%。</p></div><ul class="entry-sources"><li><a href="/story/309c04c4364dddf7">Show HN: Cuts Long Horizon Inference Costs by 50% via external KV Cache Offload</a></li></ul></article><article class="wiki-entry" id="2026-07-01-rabitqcache-kv-quantization"><p class="entry-meta"><time datetime="2026-07-01">Jul 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-01-rabitqcache-kv-quantization">RaBitQCache 以旋轉二進位量化壓縮 KV 快取</a></h4><div class="entry-body"><p>RaBitQCache 使用<strong>隨機旋轉二元量化</strong>來壓縮 KV 快取，並在稀疏注意力檢索中以自適應的 top-p token 預算取代固定的 top-k，在長上下文推論中維持生成品質。</p>
+<p>它降低了 DualPath 指為代理式瓶頸的記憶體 I/O：快取越小，每一步需要搬移的狀態就越少。</p></div><ul class="entry-sources"><li><a href="/story/0933879c19d86a9c">RaBitQCache: Rotated Binary Quantization for KVCache in Long Context LLM Inference</a></li></ul></article><article class="wiki-entry" id="2026-06-30-dualpath-storage-bandwidth"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-dualpath-storage-bandwidth">DualPath：代理式推論的瓶頸在於儲存頻寬，而非運算</a></h4><div class="entry-body"><p>DualPath 發現，代理式 LLM 推論的關鍵限制是<strong>儲存頻寬</strong>而非運算：代理不斷增長的 KV 與上下文狀態，必須在迴圈的每一步重新串流載入。</p>
+<p>這改變了最佳化的目標。相較於加快 kernel，縮小、卸載、分片或重複利用每一步都必須搬移的狀態，效果更大。</p></div><ul class="entry-sources"><li><a href="/story/e313a171aa375adf">DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference</a></li></ul></article></details></section><section class="topic-theme" id="theme-engine-architecture"><header class="topic-theme-head"><h3>解耦式與專門化的服務引擎</h3><span class="topic-theme-meta">12 entries · latest Nov 21, 2026</span><p>引擎現在依階段（prefill/decode）與運算類型（attention/FFN）拆分服務，加入特定硬體的核心（kernel），也是大型部署者在正式環境中實際運行的方案。</p></header><article class="wiki-entry" id="2026-11-21-rigtune-measured-serving-config"><p class="entry-meta"><time datetime="2026-11-21">Nov 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-21-rigtune-measured-serving-config">經實測的服務設定搜尋以 1.5-2.3 倍勝過專家的 vLLM 設定，且每個模型的最佳設定都不同</a></h4><div class="entry-body"><p>rigtune 會在使用者的 GPU 上，以使用者自己的提示詞，對推論引擎（vLLM、SGLang、llama.cpp）、權重精度、KV 快取類型與推測式解碼進行基準測試，再將表現最佳的組合以相容 OpenAI 的 API 提供服務。作者表示，在 Qwen3.5-9B 上相較預設設定與 vLLM <code>auto_tune</code> 至少提升 <strong>1.8 倍</strong>；在 Gemma 4 12B 上相較最佳專家設定提升 <strong>1.5-1.7 倍</strong>；在 H200 上執行 Qwen3.5-35B-A3B 時，相較預設 vLLM 提升 <strong>2.26 倍</strong>，且 GSM8K 的答題表現未受影響。</p>
+<p>每次勝出的做法都不同：檢查點本身的 MTP head（預設關閉）、後綴解碼，或是 fp8 權重搭配 fp8 KV 快取。給開發者的建議：服務參數無法跨模型或跨 GPU 通用，應以自己的工作負載實測。</p></div><ul class="entry-sources"><li><a href="/story/1c77760f5ff21c14">Show HN: Find and serve fast LLM config for your GPU</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/speculative-decoding">Speculative decoding: draft cheaply, verify in parallel</a></p></article><article class="wiki-entry" id="2026-11-18-vllm-monokernel-low-concurrency-decode"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-vllm-monokernel-low-concurrency-decode">將一個解碼器層融合為兩次核心（kernel）啟動，使 AMD 上 vLLM 的單一使用者解碼速度約提升一倍</a></h4><div class="entry-body"><p>在低並行度下，程式碼代理要等待解碼，而解碼是一連串小型 GPU kernel，每個都要付出啟動與排空的成本。vLLM 的 FlyDSL <strong>MonoKernels</strong> 在單一常駐啟動中執行多個相依階段，預取後續的權重，並在 tile 就緒後立即交接。</p>
+<p>在 MI325X 上，單一解碼器層從 <strong>32 個 kernel、320 µs 降到 2 個 kernel、115 µs</strong>。在代理式工作階段軌跡上，單一使用者的 P90 互動性從 182 提升到 411 tok/s。並行度為 1 時增益最大，批次變大後增益縮小。對於並行度為 4 的 DeepSeek-V4.1-Flash，兩個 TP4 副本比單一 mono TP8 伺服器快 26%。此功能需主動啟用（<code>--monokernel</code>），並依模型分別提供，因此需確認自己的模型是否已涵蓋。</p></div><ul class="entry-sources"><li><a href="/story/70c82430c7b2a8f8">Keeping Agents Fast: High-Interactivity Decode with FlyDSL MonoKernels in vLLM</a></li></ul></article><article class="wiki-entry" id="2026-10-17-vllm-agent-assisted-kernels"><p class="entry-meta"><time datetime="2026-10-17">Oct 17, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-10-17-vllm-agent-assisted-kernels">vLLM 推出由代理撰寫的解碼核心（kernel），並以限定範圍的變更與正確性測試把關</a></h4><div class="entry-body"><p>兩篇 vLLM 文章介紹了由代理輔助的解碼路徑最佳化。Kimi K3 一文涵蓋在 NVIDIA GB300 上用於解碼的 CuTe DSL kernel；Reflection Beam-1.0 一文（總參數 501B，啟用 23B）則報告<strong>解碼延遲降低 2.71 倍</strong>（廠商自行報告），並搭配具備自適應驗證的 DFlash2 推測式解碼。</p>
+<p>Kimi K3 一文強調相關防護措施：限定範圍的變更、正確性測試，以及在代理撰寫的 kernel 上線前提供可重現的基準測試。</p>
+<p>對開發者而言：應將代理產出的 kernel 加速視同其他效能修補。採用引擎新版前，先要求提供正確性測試套件與可重現的基準測試。</p></div><ul class="entry-sources"><li><a href="/story/58d2e800a62db5e1">Hyper Optimizing Kimi K3 in vLLM: Moving Fast and Responsibly</a></li><li><a href="/story/5726df15bb134984">Serving Reflection Beam on vLLM from Day 0</a></li></ul></article><details class="topic-more"><summary>Show 9 earlier entries</summary><article class="wiki-entry" id="2026-09-23-vllm-qwen3-8-pd-serving"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-vllm-qwen3-8-pd-serving">Qwen3.8-2.4T 的解耦式服務在 GB300 NVL72 上達到每秒 5K 個 token，並附有可重現的做法</a></h4><div class="entry-body"><p>vLLM 在 GB300 NVL72 上以預填／解碼拆分式服務 <strong>Qwen3.8-2.4T</strong>，達到<strong>總吞吐量每秒 5,000 個 token</strong>，以及每位使用者每秒 180 個 token 的互動性。文章公開了方法論，讓其他團隊能在自己的技術堆疊上重現結果。</p>
+<p>可重現的做法，能讓發布當天的數字成為可用來測試自家部署的基準線。</p></div><ul class="entry-sources"><li><a href="/story/c30b19170c960cb5">PD Serving of Qwen3.8-2.4T</a></li></ul></article><article class="wiki-entry" id="2026-07-27-netflix-triton-vllm-platform"><p class="entry-meta"><time datetime="2026-07-27">Jul 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-27-netflix-triton-vllm-platform">Netflix 在 Triton 與 vLLM 上運行自家的 LLM 服務平台</a></h4><div class="entry-body"><p>Netflix 詳細介紹了其內部自建、以 <strong>Triton 與 vLLM</strong> 為基礎的 LLM serving 平台。</p>
+<p>這是來自實務端的資料點，顯示本站追蹤的開源引擎與 serving 技術，是大型部署者在生產環境中實際執行的，而不只是模型實驗室在發表當天展示的內容。</p></div><ul class="entry-sources"><li><a href="/story/64c163bb191bab4e">Netflix Details Its In-House LLM Serving Platform with Triton and vLLM - infoq.com</a></li></ul></article><article class="wiki-entry" id="2026-07-24-vllm-afd-attention-ffn-disaggregation"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-vllm-afd-attention-ffn-disaggregation">vLLM 的 AFD 外掛為 MoE 服務拆分注意力與 FFN</a></h4><div class="entry-body"><p>vLLM AFD 外掛在 MoE 服務中，讓<strong>注意力與 FFN 運算在各自獨立的執行路徑上進行</strong>，支援 GPU 與 Ascend NPU 後端、基於 connector 的執行，以及圖與微批次（「ubatching」）處理。</p>
+<p>Prefill/decode 分離是依<em>階段</em>切分請求；AFD 則是依<em>運算類型</em>切分單一次前向傳遞。這為大型開放 MoE 模型在兩部分之間分配硬體，提供了第二個可調整的參數。</p></div><ul class="entry-sources"><li><a href="/story/94813f8b6bc86093">Announcing vLLM AFD Plugin: Disaggregating Attention and FFN for Flexible MoE Serving</a></li></ul></article><article class="wiki-entry" id="2026-07-15-vllm-tilert-specialized-decode"><p class="entry-meta"><time datetime="2026-07-15">Jul 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-15-vllm-tilert-specialized-decode">vLLM 與 TileRT 透過 RDMA，將標準 prefill 與專用解碼引擎搭配運作</a></h4><div class="entry-body"><p>TileRT 透過 V1 connector 介面，將<strong>僅解碼的執行階段</strong>接入 vLLM 的 prefill/decode 分離架構，且無須修改 vLLM。KV 狀態透過 RDMA 從原生 vLLM 的 prefill 節點傳送到 TileRT 的 decode 節點，一抵達即開始多 token 推測式解碼。</p>
+<p>在 8 張 GPU 的設定下，於最佳情況 4.0 token 的接受率時達到解碼吞吐量峰值。目前每個 decode 節點<strong>僅能處理一個進行中的請求</strong>，且支援的模型清單有限。</p></div><ul class="entry-sources"><li><a href="/story/d08095949d6300c2">vLLM x TileRT: Specialized Decode for Latency-Critical Serving</a></li></ul></article><article class="wiki-entry" id="2026-07-12-vllm-v0-25-mrv2-default"><p class="entry-meta"><time datetime="2026-07-12">Jul 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-12-vllm-v0-25-mrv2-default">vLLM v0.25.0 將 Model Runner V2 設為預設，並移除 PagedAttention</a></h4><div class="entry-body"><p>vLLM v0.25.0 讓 <strong>Model Runner V2 成為所有稠密模型的預設執行路徑</strong>，並刪除舊版 PagedAttention 實作。MRv2 新增對 Mamba 混合模型的前綴快取，以及相容於完整 CUDA graphs 的動態推測式解碼。各模型系列的工具呼叫與推理 token 解析，則統一由單一的 Streaming Parser Engine 處理。</p>
+<p>固定使用舊版 vLLM 的團隊應規劃升級：該引擎最初聞名的注意力路徑已經移除。</p></div><ul class="entry-sources"><li><a href="/story/76c7b104c7dfd8b4">vllm v0.25.0</a></li></ul></article><article class="wiki-entry" id="2026-07-10-vllm-transformers-backend-native-speed"><p class="entry-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-10-vllm-transformers-backend-native-speed">vLLM 的 transformers 後端無需為每個模型撰寫程式碼，即可達到原生吞吐量</a></h4><div class="entry-body"><p>vLLM 的 transformers 建模後端利用 <code>torch.fx</code> 圖分析加上 AST 改寫，<strong>自動將運算融合為最佳化的 vLLM kernel</strong>。在稠密與 MoE 的 Qwen3 模型上，其吞吐量與逐模型原生整合相當，且無須為每個模型手寫程式碼。</p>
+<p>跟上新架構是對延遲的一種維護稅。這項做法降低了讓新模型走上快速路徑的成本。</p></div><ul class="entry-sources"><li><a href="/story/3ce97f6a8c6c0f29">Native-speed vLLM transformers modeling backend</a></li></ul></article><article class="wiki-entry" id="2026-07-06-vllm-hpc-ops-hunyuan"><p class="entry-meta"><time datetime="2026-07-06">Jul 6, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-06-vllm-hpc-ops-hunyuan">vLLM 的 HPC-Ops 後端針對 H20 上的 Hunyuan Hy3，調校注意力與 FP8 MoE 核心</a></h4><div class="entry-body"><p>騰訊的 HPC-Ops 為 NVIDIA H20 上的 Hunyuan Hy3 模型，將針對 Hopper 最佳化的注意力與 <strong>FP8 MoE 後端</strong>整合進 vLLM，改善了混合長度解碼、MoE 延遲、首個 token 時間與每個輸出 token 時間。</p>
+<p>服務效能的提升越來越依賴特定模型與硬體。它所針對的混合長度、突發式解碼，正是代理迴圈產生的模式，而非通用基準測試所假設的均勻批次。</p></div><ul class="entry-sources"><li><a href="/story/7b0c24a5e0c92a10">vLLM × HPC-Ops: High-Performance Attention and MoE Backends from Tencent Hunyuan</a></li></ul></article><article class="wiki-entry" id="2026-06-30-nvidia-aws-low-latency-at-scale"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-nvidia-aws-low-latency-at-scale">NVIDIA 與 AWS 以大規模低延遲推論作為合作訴求</a></h4><div class="entry-body"><p>NVIDIA 與 AWS 在 Amazon OpenSearch 和 Amazon EC2 上的合作，圍繞四項限制展開：<strong>低延遲推論</strong>、快速向量搜尋、GPU 性價比，以及在擴展時不會讓維運複雜度倍增的基礎設施。</p>
+<p>基礎設施廠商現在明確以延遲作為賣點。對代理而言，引擎原始速度只能改善延遲預算中的一項；迴圈長度與工具往返次數仍會使延遲成倍增加。</p></div><ul class="entry-sources"><li><a href="/story/dca39fe0489bebd0">NVIDIA and AWS Collaborate to Bring AI to Production at Scale</a></li></ul></article><article class="wiki-entry" id="2026-06-30-modular-26-4-moe-serving"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-modular-26-4-moe-serving">Modular 26.4 推出號稱達到業界頂尖水準的 MoE 服務</a></h4><div class="entry-body"><p>Modular 26.4 推出被該公司稱為業界最先進的<strong>混合專家（mixture-of-experts）服務</strong>，同時提供透過代理技能進行模型上線，以及 Mojo 1.0 Beta 2。效能說法來自廠商自行公布。</p>
+<p>這是又一個在 MoE 解碼上競爭的引擎，而 MoE 正是目前多數大型開放權重模型採用的架構。切換引擎前，應先以自己的代理流量進行測量。</p></div><ul class="entry-sources"><li><a href="/story/e2f43565cf7c0d8e">Modular 26.4: SOTA Moe Serving, Model Bringup via Agent Skills, Mojo 1.0 Beta 2</a></li></ul></article></details></section><section class="topic-theme" id="theme-day-0-support"><header class="topic-theme-head"><h3>為新模型與硬體提供第 0 天的服務</h3><span class="topic-theme-meta">12 entries · latest Dec 4, 2026</span><p>新的開放權重模型與加速器在發表時就能獲得量化、推測式、解耦式的服務，之後每次發布還有每個 token 數個百分點的穩定核心（kernel）效能增益。</p></header><article class="wiki-entry" id="2026-12-04-qwen4-day-0-sparse-attention"><p class="entry-meta"><time datetime="2026-12-04">Dec 4, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-12-04-qwen4-day-0-sparse-attention">Qwen4-35B-A3B 以 Apache-2.0 授權發布，具備 1M 上下文，在 vLLM 中需要 8 GiB 的 KV 快取</a></h4><div class="entry-body"><p>Alibaba 的 Qwen4-35B-A3B 是多模態 MoE 模型，每個 token 約有 3B 個活躍參數，並搭配 20B 的 n-gram 嵌入表。Day-0 支援涵蓋 transformers、llama.cpp、vLLM、SGLang 與 MLX。</p>
+<p>這項架構改變了部署與服務的運算帳。40 層中有 30 層是具固定大小狀態的 Gated DeltaNet，因此只有 10 層稀疏注意力需要保留 KV 快取。vLLM 指出，每 1M token 上下文的 NVFP4 快取為 8 GiB，完整 BF16 注意力則為 80 GiB；使用 FP8 檢查點時，在 B300 上單一請求可達每秒 514 個 token。它將 n-gram 表保留在主機記憶體中，讓完整上下文可放入單一 GPU。</p>
+<p>對開發者而言：在單一 GPU 上自行代管 1M 上下文，如今已成為現成配方。這些數字由廠商提供，請以自己的工具呼叫工作負載進行測試。</p></div><ul class="entry-sources"><li><a href="/story/5eca8860eaebf67e">Welcome Qwen 4: Cutting-edge intelligence on-device</a></li><li><a href="/story/f75d1290ecc14f50">Qwen4-35B-A3B on vLLM: Day-0 Support</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-11-21-inkling-2-mini-looped-model"><p class="entry-meta"><time datetime="2026-11-21">Nov 21, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-11-21-inkling-2-mini-looped-model">vLLM 在第 0 天即支援 Inkling 2 Mini，這是一個每個 token 會將中間層執行三次的迴圈式模型</a></h4><div class="entry-body"><p>Thinking Machines 的 Inkling 2 Mini 會讓<strong>中間 12 層在每個 token 上以共用權重執行三次</strong>，每一輪都有<strong>自己的 KV 快取</strong>，並接收來自上一輪的閘控訊息。這是一個多模態 MoE 模型，<strong>總參數 26B、啟用參數 3.5B</strong>，上下文最長 1M token，並內建原生的 DSpark 推測器。vLLM 在發表當天即支援 Blackwell、Hopper 與 DGX Spark，Hugging Face 則推薦用於本機環境。</p>
+<p>給開發者的建議：迴圈式模型的啟用參數量會低估每個 token 的快取佔用，因為每一輪迴圈都保有獨立的 KV 狀態，因此應依服務引擎提供的數字來規劃記憶體，而不是依參數量。</p></div><ul class="entry-sources"><li><a href="/story/227c0cb62bf0dc78">Inkling 2 Mini on vLLM: Day-0 Support for a Looped Model</a></li><li><a href="/story/824c03b970f1dc58">Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup</a></li></ul></article><article class="wiki-entry" id="2026-10-08-vllm-deepseek-v41-flash-agentic-throughput"><p class="entry-meta"><time datetime="2026-10-08">Oct 8, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-08-vllm-deepseek-v41-flash-agentic-throughput">vLLM 在發布後三週內，將 DeepSeek-V4.1-Flash 的代理式吞吐量提升 5 倍</a></h4><div class="entry-body"><p>vLLM 報告指出，在 DeepSeek-V4.1-Flash 發布三週後，已使該模型<strong>在低並行度下加速 1.9 倍</strong>，並讓<strong>在代理式基準測試 SemiAnalysis AgentX 上的吞吐量提高 5 倍</strong>（廠商自行報告）。效能提升來自 SWA bounded replay、CUDA graphs、DeepSeek 的新 kernel，以及 vLLM 自身的 kernel 融合。</p>
+<p>對開發者而言：day-0 支援只是服務效能曲線的起點，而非終點。依發布首週的數字規劃容量前，應在上線數週後重新對自行代管的模型做基準測試。</p></div><ul class="entry-sources"><li><a href="/story/611a6830e42643a9">DeepSeek-V4.1-Flash on vLLM: 5x Agentic Throughput Since Day 0</a></li></ul></article><details class="topic-more"><summary>Show 9 earlier entries</summary><article class="wiki-entry" id="2026-09-23-vllm-v0-30-deepseek-v4-1-flash"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-vllm-v0-30-deepseek-v4-1-flash">vLLM v0.30.0 新增 DeepSeek-V4.1-Flash，其整個 KV 快取採用 MXFP8</a></h4><div class="entry-body"><p>vLLM v0.30.0（315 位貢獻者、762 次提交）新增 <strong>DeepSeek-V4.1-Flash</strong>，透過 SM100 上的 FlashMLA V4.1 加速，其整個 KV 快取以 MXFP8 儲存；另新增 GLM-5.3-Flash、K2-Horizon 與其他新模型。此版本還加入縮短冷啟動時間的「Fast Start」路徑。</p>
+<p>這屬於例行、持續累積的服務效能提升：新模型在同一個版本中，同時帶來較低精度的 KV 快取與更快的注意力 kernel。</p></div><ul class="entry-sources"><li><a href="/story/3762ff1d2e307774">vllm v0.30.0</a></li></ul></article><article class="wiki-entry" id="2026-09-09-vllm-tenstorrent-plugin"><p class="entry-meta"><time datetime="2026-09-09">Sep 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-09-vllm-tenstorrent-plugin">Tenstorrent 加速器以樹外平台外掛形式加入 vLLM</a></h4><div class="entry-body"><p>Tenstorrent 以<strong>樹外（out-of-tree）平台外掛</strong>的形式加入 vLLM，外掛圍繞該硬體的網格（mesh）架構設計，包含：階段式排程、Galaxy 上的單一程序資料平行、搭配主機端備援的裝置端取樣，以及非同步 decode 重疊。</p>
+<p>外掛路徑讓非 NVIDIA 硬體不需分支（fork）即可執行同一套 serving 引擎，也為以 vLLM 為基礎的堆疊拓寬了硬體選擇。</p></div><ul class="entry-sources"><li><a href="/story/d30ab09b3c362794">Serving LLMs on Tenstorrent Hardware: Inside the vLLM TT Plugin</a></li></ul></article><article class="wiki-entry" id="2026-08-28-vllm-v0-28-kimi-k3-deepseek-v4"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-vllm-v0-28-kimi-k3-deepseek-v4">vLLM v0.28.0 加速 Kimi K3，並為所有解碼模式加入 DeepSeek V4 稀疏 MLA</a></h4><div class="entry-body"><p>vLLM v0.28.0 持續對 <strong>Kimi K3</strong> 進行全堆疊最佳化：支援 Decode Context Parallel、融合的 FlashKDA decode 與 prefill kernel、核心層級加速 1.5 至 3 倍的合併 all-gather、可使 <strong>DSpark 首個 token 時間改善約 60%</strong> 的自適應推測式 token 預算，以及每張 GPU 可節省約 17 GiB 的共享專家分片。</p>
+<p>此版本也完整實作了 DeepSeek V4 的稀疏 MLA，涵蓋一般 decode、MTP 與 DSpark 推測式解碼。快速路徑如今涵蓋該模型執行的所有 decode 模式。</p></div><ul class="entry-sources"><li><a href="/story/99ece13e787f3487">vllm v0.28.0</a></li></ul></article><article class="wiki-entry" id="2026-07-27-vllm-kimi-k3-day-0"><p class="entry-meta"><time datetime="2026-07-27">Jul 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-27-vllm-kimi-k3-day-0">vLLM 在五天後，將 Kimi K3 預覽版轉為高效的 day-0 服務</a></h4><div class="entry-body"><p>vLLM 的 <strong>Kimi K3 day-0</strong> 支援沿用預覽版的混合 KDA 前綴快取，並新增 DSpark 推測式解碼、生產規模的分離式部署，以及橫跨 NVIDIA 與 AMD GPU 的最佳化 kernel。</p>
+<p>預覽版與正式生產支援之間的差距在一個發布週期內就已補上。針對延遲調校的 serving 在第一天就能提供，而且如今在模型從預覽到正式發布（GA）的過程中都能維持，不只是發表當天。</p></div><ul class="entry-sources"><li><a href="/story/5ed10ede4abacd52">Kimi K3 Is Here: Efficient Day-0 Support on vLLM</a></li></ul></article><article class="wiki-entry" id="2026-07-26-vllm-v0-26-inkling-deepseek-v4"><p class="entry-meta"><time datetime="2026-07-26">Jul 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-26-vllm-v0-26-inkling-deepseek-v4">vLLM v0.26.0 推出完整的 Inkling 技術堆疊，並縮短 DeepSeek-V4 的解碼延遲</a></h4><div class="entry-body"><p>vLLM v0.26.0 在同一版本中推出 <strong>Inkling 模型系列</strong>，並加入 piecewise CUDA graphs、Hopper FA4 relative attention、MTP=1 推測式解碼、LoRA 與 NVFP4 量化。</p>
+<p>DeepSeek-V4 效能優化帶來專用的路由 kernel（<strong>端到端 TPOT 改善 2.94%</strong>）、融合 top-k bias（kernel 層級 1.5 至 2 倍）以及移除冗餘複製（TPOT 改善 1.8%），且無須更動服務架構。這類逐步的小幅增益，會在代理迴圈的每一步中不斷累積。</p></div><ul class="entry-sources"><li><a href="/story/b811cc97eff4aae9">vllm v0.26.0</a></li></ul></article><article class="wiki-entry" id="2026-07-25-vllm-vera-rubin"><p class="entry-meta"><time datetime="2026-07-25">Jul 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-25-vllm-vera-rubin">vLLM 在 NVIDIA Vera Rubin 預發行硬體上完成端到端運行</a></h4><div class="entry-body"><p>vLLM now runs <strong>end-to-end on pre-release NVIDIA Vera Rubin</strong> hardware.</p>
+<p>Day-0 support now covers GPU generations, not only models. Teams planning capacity on the next hardware generation can expect the open engine to be ready at launch.</p></div><ul class="entry-sources"><li><a href="/story/90414bf337cae373">vLLM Runs on NVIDIA Vera Rubin Hardware</a></li></ul></article><article class="wiki-entry" id="2026-07-25-vllm-kimi-k3-preview"><p class="entry-meta"><time datetime="2026-07-25">Jul 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-25-vllm-kimi-k3-preview">vLLM 預覽支援正式環境規模的 Kimi K3，並提供感知 KDA 的前綴快取</a></h4><div class="entry-body"><p>vLLM 預覽了 <strong>Kimi K3</strong> 的生產規模支援，包括具備 KDA 感知的前綴快取、融合 kernel、最佳化的 MXFP4 MoE、多模態整合，以及初步的 NVIDIA 與 AMD 路徑。</p>
+<p>此預覽早於完整的最佳化流程推出，將 day-0 模式延伸到另一種帶有自有注意力變體的開放權重新架構。</p></div><ul class="entry-sources"><li><a href="/story/73489cffeb776e1f">A Preview of Production-Scale Kimi K3 Support on vLLM</a></li></ul></article><article class="wiki-entry" id="2026-07-16-vllm-inkling-day-0"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-16-vllm-inkling-day-0">vLLM 在 day 0 服務 1T 參數的 Inkling，每位使用者達到每秒 380 個 token</a></h4><div class="entry-body"><p>vLLM 在 Thinking Machines 的 <strong>1T 參數多模態模型 Inkling</strong> 發表當天，就推出完整功能支援，涵蓋 MTP、長上下文服務與平行化。在 4 張 NVIDIA GB200 GPU 上，使用推測式解碼時每位使用者可達 <strong>380 tokens/sec，未使用時為 140</strong>。</p>
+<p>新模型現在在發表時就能獲得針對延遲調校的服務，因此推測式解碼與平行化從第一天起就能使用，而不必等到後續的最佳化流程。</p></div><ul class="entry-sources"><li><a href="/story/66c593bb8d830d85">TML Inkling on vLLM: Day-0 Support with Optimized Performance</a></li></ul></article><article class="wiki-entry" id="2026-06-30-vllm-v0-24-minimax-m3"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-vllm-v0-24-minimax-m3">vLLM v0.24.0 新增支援 MiniMax-M3，並加入 MXFP4、FP8 稀疏 GQA 與 AMD 調校</a></h4><div class="entry-body"><p>vLLM v0.24.0（256 位貢獻者提交 571 個 commit）新增 <strong>MiniMax-M3</strong>，並隨後快速加入 BF16/FP8 indexer、MXFP4 支援、FP8 稀疏 GQA，以及 AMD/ROCm 調校：gfx950 上的 MXFP8 MoE、MI300X 上的 FP8 逐通道權重，以及 FP8 KV 快取修正。此版本也修正了 MiniMax-M2 的效能退化，並持續完善 DeepSeek-V4 支援。</p>
+<p>新的開放權重模型在同一版本中就附帶量化且針對特定廠商的快速路徑，自行代管的使用者不必等到後續的最佳化流程。</p></div><ul class="entry-sources"><li><a href="/story/6cc910fb018354bf">vllm v0.24.0</a></li></ul></article></details></section><section class="topic-theme" id="theme-less-work-per-step"><header class="topic-theme-head"><h3>減少每步工作量：小型模型、更短的提示詞、更快的草稿生成</h3><span class="topic-theme-meta">7 entries · latest Nov 24, 2026</span><p>以延遲優先的小型模型、學習式提示詞壓縮、感知協定的裁剪，以及更好的推測式草稿生成，都能減少解碼工作；將上下文裁剪到預算一半以下會使失敗率大幅上升。</p></header><article class="wiki-entry" id="2026-11-24-dissparse-top-p-attention"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-dissparse-top-p-attention">vLLM 中的管線化 top-p 稀疏注意力使區塊選取加快 1.17-1.80 倍，並能容納最多 8 倍大的批次</a></h4><div class="entry-body"><p><em>DisSparse</em> 將 top-p 稀疏注意力整合進 vLLM，用於長上下文服務。雙串流管線讓區塊選擇與注意力運算重疊進行，並以基於直方圖的核心降低選擇成本。作者指出，區塊選擇加快 <strong>1.17-1.80 倍</strong>，批次最多可放大 <strong>8 倍</strong>。</p>
+<p>對開發者而言：長代理上下文使瓶頸落在注意力而非權重。Top-p 選擇會調整每一步讀取的 KV 區塊數量，這對上下文隨每次工具結果增長的代理流量相當重要。</p></div><ul class="entry-sources"><li><a href="/story/25b4eea501a6e6c1">DisSparse: Pipelined Top-$p$ Sparse Attention for Long-Context LLM Serving</a></li></ul></article><article class="wiki-entry" id="2026-10-21-heartbeat-thinking-voice-agents"><p class="entry-meta"><time datetime="2026-10-21">Oct 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-21-heartbeat-thinking-voice-agents">語音代理可在使用者仍在說話時執行工具，使最終回應延遲降低 36%</a></h4><div class="entry-body"><p>推測式語音代理在每次逐字稿更新時就中斷生成，可能使工具呼叫在參數尚未完整時被截斷。Heartbeat Thinking 改為每隔一段時間，針對最新的部分逐字稿啟動新一輪推理，而先前的推理與已派發的工具則會執行到完成。一份共享紀錄會保存已完成的推理與工具結果，用來補齊缺少的參數並啟動相依的呼叫。</p>
+<p>論文在 FDBench v3 上對照視窗式推測基準，報告如下：</p>
+<ul><li>工具涵蓋率提高 16 個百分點。</li><li>最終回應的平均延遲降低 36.4%。</li></ul>
+<p>對最終任務品質的影響則因基準測試而異。</p></div><ul class="entry-sources"><li><a href="/story/52090699e3b64ede">Heartbeat Thinking: Speculative Reasoning and Tool Execution While Listening in Realtime Voice Agents</a></li></ul></article><article class="wiki-entry" id="2026-09-18-protocol-aware-context-trimming"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-protocol-aware-context-trimming">上下文裁剪在預算低於一半時出現失敗斷崖；感知協定的裁剪則能維持穩定</a></h4><div class="entry-body"><p>一項針對多步驟代理式工作流程中五種裁剪策略的研究發現，依近期性、相關性與摘要的裁剪可節省約 60% 的 token，但任務成功率降至 <strong>66.6-77.3%</strong>。保留指令、工具狀態與未解決相依關係的協定感知裁剪可達 92.2%；再加上自適應預算護欄，成功率可達 <strong>96.0%</strong>、連鎖失敗率為 1.0%，同時仍節省 56.0% 的 token。</p>
+<p>保留 25% 以下的上下文，失敗機率比保留 50% 以上高出 <strong>10.92 倍</strong>（p &lt; 0.001）。這為<a href="/topic/context-compaction">壓縮</a>能做到多極端設下底線，超過後延遲節省將以正確性為代價。</p></div><ul class="entry-sources"><li><a href="/story/a3b54d5a91acaa5a">Protocol-Preserving Context Trimming for Agentic Workflows: Benefits, Failure Regimes, and Budget Guardrails</a></li></ul></article><details class="topic-more"><summary>Show 4 earlier entries</summary><article class="wiki-entry" id="2026-09-05-shopify-gisting-system-prompt"><p class="entry-meta"><time datetime="2026-09-05">Sep 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-05-shopify-gisting-system-prompt">Shopify 的 gisting 技術將 6,000 個 token 的系統提示詞壓縮為 1,500 個學習而來的 token</a></h4><div class="entry-body"><p>Shopify 訓練可學習的<strong>「gist」token</strong>，以重現長系統提示詞的行為：教師模型使用完整提示詞執行，學生模型則透過最小化輸出之間的 KL 散度來學習 gist token，並在 serving 時以這些精簡的 token 取代提示詞。</p>
+<p>在 Sidekick GraphQL 代理上，提示詞從約 6,000 個 token 縮減為 1,500 個，品質維持不變。<strong>端到端延遲從 6.8 秒降至 4.2 秒</strong>，首個 token 時間從 438ms 降至 354ms，吞吐量從每秒 20.2 次查詢提高到 23.4 次，足以在相同負載下減少 GPU 配置。成本面請見：<a href="/topic/agent-cost">代理成本</a>。</p></div><ul class="entry-sources"><li><a href="/story/be54aebcc77405a5">Shopify Introduces Gisting: Compressing LLM System Prompts into Learned Tokens</a></li></ul></article><article class="wiki-entry" id="2026-08-28-asymspec-context-asymmetric-speculation"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-asymspec-context-asymmetric-speculation">AsymSpec 讓草稿模型讀取完整上下文，驗證模型則解碼壓縮後的檢視</a></h4><div class="entry-body"><p>AsymSpec 取消了推測式解碼要求草稿模型與目標模型共用相同上下文的限制。輕量的<strong>草稿模型讀取代理完整、未壓縮的輸入</strong>，大型驗證模型則從壓縮後的視圖進行 decode，並以感知差異的接受閘門維持驗證穩定。</p>
+<p>它能恢復約 <strong>90% 的完整上下文準確率</strong>，吞吐量為 1.3 至 1.7 倍，運算量則是以完整上下文 decode 的 0.2 至 0.3 倍。這緩解了為降低延遲而壓縮日益增長的代理上下文，與壓縮所損失準確率之間的常見取捨。</p></div><ul class="entry-sources"><li><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li></ul></article><article class="wiki-entry" id="2026-08-19-dartree-speculative-draft-trees"><p class="entry-meta"><time datetime="2026-08-19">Aug 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-19-dartree-speculative-draft-trees">DARTree 草擬 token 樹，在無損推測解碼中最高加速 9.73 倍</a></h4><div class="entry-body"><p>DARTree 將擴散式草稿模型所用的預訓練自迴歸修正頭，從單一草稿鏈擴展為<strong>草稿樹</strong>，並在一個批次中對整棵樹的候選項進行評分與剪枝。</p>
+<p>在七項數學、程式碼與聊天基準測試中，每輪驗證最多可接受 <strong>12.97 個 token</strong>（比 DFlash 多 98.6%，比 Domino 多 27.9%），相較於一般自迴歸解碼，無損加速最高達 9.73 倍。此方法無需訓練。原理請見：<a href="/topic/speculative-decoding">推測式解碼</a>。</p></div><ul class="entry-sources"><li><a href="/story/80e7ec208d50f270">DARTree: Speculative Diffusion Decoding with Autoregressive Draft Trees</a></li></ul></article><article class="wiki-entry" id="2026-06-30-kog-laneformer-latency-first-model"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-kog-laneformer-latency-first-model">Kog Laneformer 2B 是與其推論引擎一同打造、以延遲優先的小型模型</a></h4><div class="entry-body"><p>Kog 將 Laneformer 2B 打造為<strong>延遲優先的模型</strong>，與 Kog 推論引擎共同設計，而不是事後再調整以適應快速的伺服器。</p>
+<p>代理的大多數呼叫並不需要前沿模型的廣度。把大部分呼叫交給小型且表現可預測的模型，與控制<a href="/topic/agent-cost">成本</a>的降級做法相同，只是套用在實際耗時上。</p></div><ul class="entry-sources"><li><a href="/story/537f21de13e2a85a">Kog Laneformer 2B: The Latency-First Model Behind Kog Inference Engine</a></li></ul></article></details></section><section class="topic-theme" id="theme-beyond-the-engine"><header class="topic-theme-head"><h3>模型之外的延遲：工具、冷啟動與語音</h3><span class="topic-theme-meta">8 entries · latest Nov 24, 2026</span><p>工具往返、驗證執行與冷啟動往往主導實際耗時（在一次整夜的程式碼代理執行中占 66%）；讓它們與模型工作重疊進行是新興的解法。</p></header><article class="wiki-entry" id="2026-11-24-nightwatch-proactive-perception"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-nightwatch-proactive-perception">一個 0.8B 的監看模型盯著畫面，使電腦操作代理的非推理等待時間減少 33%</a></h4><div class="entry-body"><p><em>NightWatch</em> 將電腦操作 VLM 代理與一個 <strong>0.8B</strong> 的監控模型搭配，後者會串流介面狀態，讓主代理不必再以固定間隔休眠，或反覆截圖來確認頁面是否載入完成。它在 OSWorld 上將非推理的實際耗時縮短 <strong>33%</strong>，並將 DynaCU-Bench 成功率從 <strong>39.5% 提升至 44.2%</strong>。</p>
+<p>對開發者而言：電腦操作代理的許多延遲來自等待，而非推論。一個小而便宜、能在介面就緒時發出訊號的監看程式，不必改動主模型即可挽回這些時間。</p></div><ul class="entry-sources"><li><a href="/story/271d24131ba5b79a">Don&#x27;t Sleep, Keep Watch: Proactive Perception for Computer-Use Agents</a></li></ul></article><article class="wiki-entry" id="2026-11-23-overnight-run-waiting-on-proof"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-overnight-run-waiting-on-proof">一次整夜的 Claude Code 執行，將 66% 的實際耗時花在 UI 測試與模擬器檢查，只有 26% 用於模型</a></h4><div class="entry-body"><p>一位開發者記錄了一次 14.6 小時的運行：一個管理者工作階段驅動 11 個功能代理，以及 Opus 與 Codex 審查者。UI 測試執行占實際耗時的 <strong>33%</strong>，模擬器檢查與影片另占 <strong>33%</strong>；模型思考與撰寫占 <strong>26%</strong>，程式碼審查占 5%，建置占 1%。單一類別的 UI 測試執行了 191 次，審查後的修正輪次占去整晚的三分之一。</p>
+<p>規劃中的改進屬於結構面而非模型面：同時進行兩個功能，各自擁有獨立的 worktree 與模擬器；提交時即開始審查；每個功能只執行一次完整 UI 測試套件；細節性問題則延後到一次統一的修飾階段處理。對開發者而言：在購買更快的模型之前，應先剖析驗證迴圈。</p></div><ul class="entry-sources"><li><a href="/story/26a3da6a312086c4">My AI coding agents spend most of their time waiting</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-10-01-gke-pod-snapshots-cold-start"><p class="entry-meta"><time datetime="2026-10-01">Oct 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-01-gke-pod-snapshots-cold-start">GKE Pod 快照使模型啟動延遲最多降低 89%，但快取失效是其中的難題</a></h4><div class="entry-body"><p>GKE Pod snapshots 會透過 gVisor 將 CPU 與 GPU 記憶體檢查點存到 Cloud Storage。Google 報告<strong>啟動延遲最多降低 89%</strong>，70B 模型 37 秒載入完成，8B 模型則為 15 秒。GKE Agent Sandbox 用它來暫停閒置的代理，而不必維持暖機資源池。</p>
+<p>問題在於失效：快照只有在 Pod 規格雜湊、機器系列、CPU 架構、gVisor 版本與 GPU 驅動程式版本都相符時才會命中，任何不符都會退回一般的緩慢啟動。快照生命週期管理因此成為新的維運工作。</p></div><ul class="entry-sources"><li><a href="/story/b37c7cb1295646d6">GKE Pod Snapshots Cut Model Load Times, and Move the Work to Snapshot Lifecycle Management</a></li></ul></article><details class="topic-more"><summary>Show 5 earlier entries</summary><article class="wiki-entry" id="2026-08-28-web-search-api-latency"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-web-search-api-latency">網路搜尋 API 的延遲中位數相差 12 倍，快取未命中時成本最多高出 37 倍</a></h4><div class="entry-body"><p>在相同的 10 筆結果請求條件下測量九個網頁搜尋 API，發現中位數回應時間相差 <strong>12 倍</strong>（320ms 至 3.9 秒），且單一供應商的快取與冷啟動回應之間最多相差 <strong>37 倍</strong>（105ms 對 3,937ms）。</p>
+<p>多數供應商的快取會在 5 至 60 分鐘內過期，因此代理的搜尋呼叫遇到冷快取的頻率，遠高於針對熱快取的基準測試所顯示的結果。選擇搜尋工具不只是功能問題，也是延遲上的決策。</p></div><ul class="entry-sources"><li><a href="/story/c6927bdb3ec146a9">The Web-Search Latency Your Agent Pays</a></li></ul></article><article class="wiki-entry" id="2026-08-05-openai-gpt-live-voice"><p class="entry-meta"><time datetime="2026-08-05">Aug 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-05-openai-gpt-live-voice">OpenAI 在六個月內打造出 GPT-Live 無輪次、低延遲的語音系統</a></h4><div class="entry-body"><p>OpenAI 介紹了在六個月內打造 <strong>GPT-Live</strong> 的過程。這是一套連續語音系統，採用無輪次的語音模型（不需按鍵說話式的輪流發言）與低延遲架構。</p>
+<p>這是模型供應商自行發表的工程案例，說明如何達到互動延遲的下限，角度出自產品端，而非 serving 廠商的基準測試。</p></div><ul class="entry-sources"><li><a href="/story/deec56a13e2b9b57">How we built a realtime system for responsive voice AI in six months</a></li></ul></article><article class="wiki-entry" id="2026-07-16-cube-query-latency-agents"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-16-cube-query-latency-agents">一個代理請求會展開成數十個查詢，每個查詢都受限於聊天時代的延遲預算</a></h4><div class="entry-body"><p>Cube 指出，單一代理請求會擴散成數十個資料庫或 API 查詢，多步驟工作流程則會擴散成數百個。每個查詢都沿用聊天時代的期待：<strong>幾百毫秒讓人覺得反應迅速，幾秒鐘則讓人覺得壞掉了</strong>。</p>
+<p>儀表板語意層模式（透過查詢改寫提供預先聚合的彙總，搭配具分區裁剪的欄式儲存）正被重新用作代理基礎設施，因為它原本就是為大量小型互動式查詢而設計，而非少量大型批次查詢。</p></div><ul class="entry-sources"><li><a href="/story/3f7129b93f7a9b75">Query Latency in the Age of AI Agents</a></li></ul></article><article class="wiki-entry" id="2026-07-01-local-ci-feedback-latency"><p class="entry-meta"><time datetime="2026-07-01">Jul 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-01-local-ci-feedback-latency">本地 CI 縮短開發者與程式開發代理的回饋迴圈</a></h4><div class="entry-body"><p>Modern Treasury 在開發者的機器上執行檢查，而不是往返遠端 CI runner，藉此降低<strong>人類開發者與程式碼代理</strong>的回饋延遲。</p>
+<p>對程式碼代理而言，等待 CI runner 與每次模型呼叫占用相同的實際時間預算。即使推論很快，緩慢的工具往返仍可能主導整個迴圈。</p></div><ul class="entry-sources"><li><a href="/story/bbc9b11398e5a4c1">Reducing Feedback Latency with Local CI for Developers and AI Agents</a></li></ul></article><article class="wiki-entry" id="2026-06-30-loka-nova-sonic-voice-agent"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-loka-nova-sonic-voice-agent">Loka 的 Nova 2 Sonic 語音代理將往返時間視為設計限制</a></h4><div class="entry-body"><p>Loka 以 Amazon Nova 2 Sonic 打造語音代理，要解決一個明確的問題：<strong>緩慢、機械化的語音助理會讓客戶掛斷電話</strong>，進而損害品牌並推高客服成本。其架構從一開始就把往返時間視為首要限制，而不是事後再做調校。</p>
+<p>互動模式會設下硬性的延遲下限。語音代理的延遲預算取決於來電者何時失去耐心，而不是服務堆疊碰巧能提供多少效能。</p></div><ul class="entry-sources"><li><a href="/story/c66b542cadbb4592">How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic</a></li></ul></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">Speculative decoding: draft cheaply, verify in parallel</span><a href="/topic/speculative-decoding#2026-12-03-far-not-long-drafters">Drafter acceptance on long inputs collapses with distance to the needed text, not input length</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">Speculative decoding: draft cheaply, verify in parallel</span><a href="/topic/speculative-decoding#2026-12-03-cadence-speculation-externality">Default speculative decoding slows a quarter of batched requests; Cadence caps each request&#x27;s delay</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><span class="latest-topic">Speculative decoding: draft cheaply, verify in parallel</span><a href="/topic/speculative-decoding#2026-12-01-vllm-suffix-decoding-mrv2">vLLM moves suffix decoding onto the GPU and keeps it faster than no speculation at high load</a></span></li><li><time datetime="2026-11-30">Nov 30, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-30-snowballcost-long-responses">SnowballCost measures how million-token responses inflate serving cost and finds threshold lengths</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-28-build-finder-price-per-tok-s">A roofline-style model prices self-hosted decode speed per build and publishes its error</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-26-gramdelta-evolving-grammars">GramDelta updates decoding masks for grammar rules added mid-generation, with 11x lower latency than replay</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><span class="latest-topic">Speculative decoding: draft cheaply, verify in parallel</span><a href="/topic/speculative-decoding#2026-11-26-dfly2-shared-sparsity">DFly2 drafts from the target&#x27;s own KV cache and sparse index picks for long-context speculative decoding</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-11-24-serving-substrate-rankings">Multi-agent topology rankings flip with the serving stack: Star fell from first to fourth under KV pressure</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-24-livelora-kv-migration">LiveLoRA migrates a session&#x27;s KV cache across LoRA updates, about 69x faster than re-prefilling history</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Speculative decoding: draft cheaply, verify in parallel</span><a href="/topic/speculative-decoding#2026-11-24-grammar-as-draft">Grammar-forced tokens become a second drafter, raising acceptance length for JSON and tool-call outputs</a></span></li><li><time datetime="2026-11-22">Nov 22, 2026</time><span class="latest-main"><span class="latest-topic">Agent infrastructure buckles under concurrency, not just load</span><a href="/topic/scalability#2026-11-22-lambda-gpu-shared-model">AWS Lambda runs GPU inference with up to 48 concurrent invocations sharing one model copy</a></span></li><li><time datetime="2026-11-22">Nov 22, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-22-kv-cache-skill-fit-check">AWS KV-cache agent skill checks fit before setup and warns hit counters can look healthy on wrong answers</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 73 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/5eca8860eaebf67e">Welcome Qwen 4: Cutting-edge intelligence on-device</a></li><li class="ev-story"><a href="/story/f75d1290ecc14f50">Qwen4-35B-A3B on vLLM: Day-0 Support</a></li><li class="ev-story"><a href="/story/eb3409f9305f1e0d">Fast to Start, Slow to Finish: Revisiting Position-Independent Caching for Reasoning Models</a></li><li class="ev-story"><a href="/story/6d1ee99f63f1d42a">RebaseKV: Hiding Prefill Latency in Multi-Agent LLMs via Optimistic Cache Alignment</a></li><li class="ev-story"><a href="/story/f1cc2271c89a756c">LoomKV: Lossless KV Cache Compression from GPU Memory to SSD for LLM Serving</a></li><li class="ev-story"><a href="/story/271d24131ba5b79a">Don&#x27;t Sleep, Keep Watch: Proactive Perception for Computer-Use Agents</a></li><li class="ev-story"><a href="/story/25b4eea501a6e6c1">DisSparse: Pipelined Top-$p$ Sparse Attention for Long-Context LLM Serving</a></li><li class="ev-story"><a href="/story/26a3da6a312086c4">My AI coding agents spend most of their time waiting</a></li><li class="ev-story"><a href="/story/fa08bb9c21c2e185">Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe</a></li><li class="ev-story"><a href="/story/1c77760f5ff21c14">Show HN: Find and serve fast LLM config for your GPU</a></li><li class="ev-story"><a href="/story/227c0cb62bf0dc78">Inkling 2 Mini on vLLM: Day-0 Support for a Looped Model</a></li><li class="ev-story"><a href="/story/824c03b970f1dc58">Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup</a></li><li class="ev-story"><a href="/story/024d4dfaa92472bb">TideCache: Efficient Hybrid LLM Serving with Transparent Cache Management and Layer-Wise Streaming</a></li><li class="ev-story"><a href="/story/a2babe4c488b1701">Storing the Gemma 4 K=V Cache Once: Exact Global-KV Memory Savings in a Paged Serving Engine with Unchanged Attention Kernels</a></li><li class="ev-story"><a href="/story/70c82430c7b2a8f8">Keeping Agents Fast: High-Interactivity Decode with FlyDSL MonoKernels in vLLM</a></li><li class="ev-story"><a href="/story/ef90af83544e1ea4">Amazon SageMaker AI real-time endpoints now support KV cache aware routing</a></li><li class="ev-story"><a href="/story/d87fc1f9790063c0">Evolving Infra: An inference framework that adapt to dynamic agent workload</a></li><li class="ev-story"><a href="/story/6711271701a16ef8">Read Once, Answer Many: Parallel Prompting for Shared-Context LLM Inference</a></li><li class="ev-story"><a href="/story/e372c76cd210406f">Reducing Batch Makespan for LLM Agent Workloads through Inference-Environment Coordination</a></li><li class="ev-story"><a href="/story/52090699e3b64ede">Heartbeat Thinking: Speculative Reasoning and Tool Execution While Listening in Realtime Voice Agents</a></li><li class="ev-story"><a href="/story/58d2e800a62db5e1">Hyper Optimizing Kimi K3 in vLLM: Moving Fast and Responsibly</a></li><li class="ev-story"><a href="/story/5726df15bb134984">Serving Reflection Beam on vLLM from Day 0</a></li><li class="ev-story"><a href="/story/d4d5081186e81c2b">Delta Tokenizer: Reference-Identical Tokenization of Session Deltas and Segment-Parallelism for Long Prompts on Multicore CPUs</a></li><li class="ev-story"><a href="/story/bfe6eaadf6028df8">Improve TTFT for Multi-Turn Agentic Workloads with Bi-Directional KV Transfer in vLLM</a></li><li class="ev-story"><a href="/story/611a6830e42643a9">DeepSeek-V4.1-Flash on vLLM: 5x Agentic Throughput Since Day 0</a></li><li class="ev-story"><a href="/story/3ef8a9b8fee4fad6">Can Agent Harnesses and Inference Engines Hear Each Other? The HEAR Protocol for Agentic LLM Serving</a></li><li class="ev-story"><a href="/story/0588c8c0813b65e1">Characterizing High Bandwidth Flash for LLM Serving</a></li><li class="ev-story"><a href="/story/b37c7cb1295646d6">GKE Pod Snapshots Cut Model Load Times, and Move the Work to Snapshot Lifecycle Management</a></li><li class="ev-story"><a href="/story/3762ff1d2e307774">vllm v0.30.0</a></li><li class="ev-story"><a href="/story/c30b19170c960cb5">PD Serving of Qwen3.8-2.4T</a></li><li class="ev-story"><a href="/story/a3b54d5a91acaa5a">Protocol-Preserving Context Trimming for Agentic Workflows: Benefits, Failure Regimes, and Budget Guardrails</a></li><li class="ev-story"><a href="/story/4f4661ca3038bcff">Reduce LLM latency with prefix-aware routing on Amazon SageMaker Inference</a></li><li class="ev-story"><a href="/story/38a96835bd201857">KVShareArena: KV-Cache Reuse Across Contexts and Model Checkpoints</a></li><li class="ev-story"><a href="/story/9bd5188163ee117b">vLLM x AgentX: Optimizing for Real-World Agentic Serving</a></li><li class="ev-story"><a href="/story/d30ab09b3c362794">Serving LLMs on Tenstorrent Hardware: Inside the vLLM TT Plugin</a></li><li class="ev-story"><a href="/story/be33ba45a7db1738">GLM 5.3 Optimizations, Part 1: Hybrid HiSparse Offloading in vLLM</a></li><li class="ev-story"><a href="/story/be54aebcc77405a5">Shopify Introduces Gisting: Compressing LLM System Prompts into Learned Tokens</a></li><li class="ev-story"><a href="/story/da31200faa97b5f9">A Universal Context-Reuse Layer for Cross-Model KV Sharing</a></li><li class="ev-story"><a href="/story/c6927bdb3ec146a9">The Web-Search Latency Your Agent Pays</a></li><li class="ev-story"><a href="/story/99ece13e787f3487">vllm v0.28.0</a></li><li class="ev-story"><a href="/story/ec2a07215adc6507">vLLM-iOS: 88% Faster Multi-Agent Inference on iOS</a></li><li class="ev-story"><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li><li class="ev-story"><a href="/story/a0661b7f263e39ff">Distributed Layerwise Offload: Scaling Toward 200B+ DiT Models Efficiently in vLLM-Omni</a></li><li class="ev-story"><a href="/story/80e7ec208d50f270">DARTree: Speculative Diffusion Decoding with Autoregressive Draft Trees</a></li><li class="ev-story"><a href="/story/fcb5eeae253e1eba">Efficient Decode Context Parallelism with vLLM for Long Context Workloads</a></li><li class="ev-story"><a href="/story/deec56a13e2b9b57">How we built a realtime system for responsive voice AI in six months</a></li><li class="ev-story"><a href="/story/aba45d95421e53e0">The Next Model Is a System: Building the Mixture-of-Models Era</a></li><li class="ev-story"><a href="/story/5ed10ede4abacd52">Kimi K3 Is Here: Efficient Day-0 Support on vLLM</a></li><li class="ev-story"><a href="/story/64c163bb191bab4e">Netflix Details Its In-House LLM Serving Platform with Triton and vLLM - infoq.com</a></li><li class="ev-story"><a href="/story/b811cc97eff4aae9">vllm v0.26.0</a></li><li class="ev-story"><a href="/story/309c04c4364dddf7">Show HN: Cuts Long Horizon Inference Costs by 50% via external KV Cache Offload</a></li><li class="ev-story"><a href="/story/90414bf337cae373">vLLM Runs on NVIDIA Vera Rubin Hardware</a></li><li class="ev-story"><a href="/story/73489cffeb776e1f">A Preview of Production-Scale Kimi K3 Support on vLLM</a></li><li class="ev-story"><a href="/story/94813f8b6bc86093">Announcing vLLM AFD Plugin: Disaggregating Attention and FFN for Flexible MoE Serving</a></li><li class="ev-story"><a href="/story/66c593bb8d830d85">TML Inkling on vLLM: Day-0 Support with Optimized Performance</a></li><li class="ev-story"><a href="/story/3f7129b93f7a9b75">Query Latency in the Age of AI Agents</a></li><li class="ev-story"><a href="/story/d08095949d6300c2">vLLM x TileRT: Specialized Decode for Latency-Critical Serving</a></li><li class="ev-story"><a href="/story/76c7b104c7dfd8b4">vllm v0.25.0</a></li><li class="ev-story"><a href="/story/3ce97f6a8c6c0f29">Native-speed vLLM transformers modeling backend</a></li><li class="ev-story"><a href="/story/07f37058d3d7c72b">SMetric: Rethink LLM Scheduling for Serving Agents with Balanced Session-centric Scheduling</a></li><li class="ev-story"><a href="/story/c841afae435d6473">Adaptive Inference Batching using Policy Gradients</a></li><li class="ev-story"><a href="/story/7b0c24a5e0c92a10">vLLM × HPC-Ops: High-Performance Attention and MoE Backends from Tencent Hunyuan</a></li><li class="ev-story"><a href="/story/c0c3ec4a6aba7980">Micro-Agent: Beat Frontier Models with Collaboration inside Model API</a></li><li class="ev-story"><a href="/story/0933879c19d86a9c">RaBitQCache: Rotated Binary Quantization for KVCache in Long Context LLM Inference</a></li><li class="ev-story"><a href="/story/bbc9b11398e5a4c1">Reducing Feedback Latency with Local CI for Developers and AI Agents</a></li><li class="ev-story"><a href="/story/6cc910fb018354bf">vllm v0.24.0</a></li><li class="ev-story"><a href="/story/0ca61ed96ddd38e5">TraceLab: Characterizing Coding Agent Workloads for LLM Serving</a></li><li class="ev-story"><a href="/story/d3e345ae085932a6">TraceLab: Characterizing Coding Agent Workloads for LLM Serving</a></li><li class="ev-story"><a href="/story/dca39fe0489bebd0">NVIDIA and AWS Collaborate to Bring AI to Production at Scale</a></li><li class="ev-story"><a href="/story/e2f43565cf7c0d8e">Modular 26.4: SOTA Moe Serving, Model Bringup via Agent Skills, Mojo 1.0 Beta 2</a></li><li class="ev-story"><a href="/story/c66b542cadbb4592">How Loka Built a Natural, Low-Latency Voice Agent with Amazon Nova 2 Sonic</a></li><li class="ev-story"><a href="/story/537f21de13e2a85a">Kog Laneformer 2B: The Latency-First Model Behind Kog Inference Engine</a></li><li class="ev-story"><a href="/story/e313a171aa375adf">DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference</a></li></ul></details></div></section>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script></div>
+    </section>
+
+    <footer>
+      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
+      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

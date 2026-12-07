@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/reasoning-execution",
   "source_hash": "31a28980d6ff7fa4cee76f2bbc328a5399a02a96a2160c91575ebd2852943b6e",
-  "translated_at": "2026-12-06T08:50:46.696793+00:00",
+  "translated_at": "2026-12-07T05:22:13.123814+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "reasoning-execution",
@@ -69,53 +69,68 @@
     }
   ],
   "editorial": {
-    "tldr": "Two October papers treated the gap between an agent's reasoning and its tool execution as a design surface: speculative execution to cut voice-agent latency, and a Petri-net supervisor to block unsafe calls. A November benchmark then measured where MCP agents fail across that gap.",
+    "tldr": "10 月的兩篇論文將代理的推理與工具執行之間的落差視為一個設計面向：一篇以推測式執行降低語音代理的延遲，另一篇以 Petri net 監督器阻擋不安全的呼叫。11 月的一項基準測試則衡量了 MCP 代理在這段落差中的失敗位置。",
     "stale": false,
-    "whats_new": "MCPHallu (Nov 5) benchmarks reasoning, execution, and memory hallucinations in MCP agents, shifting the thread from proposed harnesses to measured failure modes.",
-    "why_it_matters": "Agents calling tools across multiple MCP servers fail in distinct ways: wrong plans, wrong calls, wrong recall. Latency tricks and safety gates between reasoning and action both change where those failures surface.",
-    "take_for_builders": "Log reasoning, tool-call, and memory errors separately in your MCP agent evals, and treat the papers' harness and speculation results as unreplicated until you test them on your own tools.",
+    "whats_new": "MCPHallu（11 月 5 日）針對 MCP 代理的推理、執行與記憶幻覺進行基準測試，使討論從提出的測試框架轉向實測的失效模式。",
+    "why_it_matters": "代理跨多個 MCP 伺服器呼叫工具時，會以不同方式失敗：規劃錯誤、呼叫錯誤、回憶錯誤。延遲優化技巧，以及介於推理與行動之間的安全閘門，都會改變這些失敗出現的位置。",
+    "take_for_builders": "在 MCP 代理的評估中，應分別記錄推理、工具呼叫與記憶錯誤；在自己的工具上測試之前，這些論文的測試框架與推測式執行結果應視為尚未複現。",
     "status": {
-      "state": "Developing",
+      "state": "進行中",
       "tone": "rising",
       "changed": "2026-11-05",
-      "detail": "Research papers only so far; no production implementation or independent replication in this thread."
+      "detail": "目前僅有研究論文，本討論串中尚無正式環境實作或獨立複現。"
     },
     "beats": [
       {
-        "kicker": "SPECULATE",
+        "kicker": "推測",
         "tone": "launch",
-        "headline": "Voice agents start reasoning and calling tools while the user is still speaking",
+        "headline": "語音代理在使用者仍在說話時，就開始推理並呼叫工具",
         "sids": [
           "52090699e3b64ede"
         ]
       },
       {
-        "kicker": "GUARD",
+        "kicker": "防護",
         "tone": "rising",
-        "headline": "Petri-net supervisor sits between the LLM and its tools to block unsafe execution",
+        "headline": "Petri net 監督器位於 LLM 與其工具之間，以阻擋不安全的執行",
         "sids": [
           "52c63825356144e3"
         ]
       },
       {
-        "kicker": "MEASURE",
+        "kicker": "衡量",
         "tone": "now",
-        "headline": "MCPHallu benchmarks where MCP agents hallucinate",
+        "headline": "MCPHallu 對 MCP 代理的幻覺發生位置進行基準測試",
         "sids": [
           "45b80d77d473d30f"
         ]
       }
     ],
     "open_questions": [
-      "Do speculative tool calls in voice agents hold up when the user revises the request mid-sentence?",
-      "Does the Petri-net harness add measurable latency or block legitimate calls in real MCP deployments?",
-      "Which MCPHallu failure category (reasoning, execution, memory) dominates across current models?"
+      "當使用者在句子中途修改請求時，語音代理中的推測式工具呼叫是否仍然可靠？",
+      "在實際的 MCP 部署中，Petri net 測試框架是否會增加可測量的延遲，或阻擋合法的呼叫？",
+      "在目前的模型中，MCPHallu 的哪一種失敗類別（推理、執行、記憶）佔比最高？"
     ],
     "generated_at": "2026-11-07T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "48bcc732675207a7",
+      "editorial.whats_new": "0aea60ba3b2df22a",
+      "editorial.take_for_builders": "4c6aad3a58aadf02",
+      "editorial.why_it_matters": "03d5ba40ae823cc1",
+      "editorial.tldr": "2cd9d559410d6ab4",
+      "editorial.beats[0].kicker": "6556e2a2f28057d3",
+      "editorial.beats[1].kicker": "f61b206ce78afa7b",
+      "editorial.beats[2].kicker": "0bb2241e31a9f7eb",
+      "editorial.beats[0].headline": "7dc542b7324ad8c0",
+      "editorial.beats[1].headline": "7dfdc0218353f5a7",
+      "editorial.beats[2].headline": "1980168074fd629f",
+      "editorial.open_questions[0]": "c87242dfb7b146f9",
+      "editorial.open_questions[1]": "68f11afe79105823",
+      "editorial.open_questions[2]": "7b902e450964eedf",
       "days[0].items[0].editor_note": "0370785f5102496f",
       "days[1].items[0].editor_note": "a46872e795789cf3",
       "days[2].items[0].editor_note": "4a7a026389556011"

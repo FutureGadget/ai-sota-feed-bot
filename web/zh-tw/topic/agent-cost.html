@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-tw" data-editorial-opened="/topic/agent-cost">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 代理的 token 成本難以預測，且容易失控 — agent engineering | LLM Digest</title>
+  <meta name="description" content="聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於*行為*，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。" />
+  <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/agent-cost" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/agent-cost" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/agent-cost" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/agent-cost" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/agent-cost" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/agent-cost" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-zh-tw.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="AI 代理的 token 成本難以預測，且容易失控" />
+  <meta property="og:description" content="聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於*行為*，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。" />
+  <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/agent-cost" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/topic-agent-cost-zh-tw.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-agent-cost-zh-tw.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 代理的 token 成本難以預測，且容易失控" />
+  <meta name="twitter:description" content="聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於*行為*，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "AI 代理的 token 成本難以預測，且容易失控", "description": "聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於*行為*，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-cost", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "AI 代理的 token 成本難以預測，且容易失控", "item": "https://www.llm-digest.com/topic/agent-cost"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-zh-tw.js?v=81210f970a"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    menu a[role="button"], .menu-share, .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .menu-share:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; text-decoration:none; }
+    .menu-share.copied { color:var(--muted); border-color:var(--border); }
+
+    /* Shared hero. */
+    .wiki-hero { margin:2.3rem 0 1.7rem; }
+    .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .wiki-readout .on { color:var(--signal); }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    /* ---- /map : obstacle → solution adjacency map ---- */
+    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); line-height:1.9; }
+    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .map-legend a { text-decoration:none; }
+    .map-legend a:hover { text-decoration:underline; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
+
+    .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
+    .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
+      border-bottom:2px solid var(--fg); }
+    .map-area-head h2 { margin:0; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .map-area-head .map-area-meta { font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
+      border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
+    .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
+    .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
+    .map-obstacle .map-tag { color:var(--warm); }
+    .map-solutions .map-tag { color:var(--accent); }
+    .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-obstacle h3 a { color:inherit; text-decoration:none; }
+    .map-obstacle h3 a:hover { color:var(--accent); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
+    .map-solutions a { text-decoration:none; }
+    .map-solutions a:hover { text-decoration:underline; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
+
+    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
+    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .map-sol-list a { text-decoration:none; }
+    .map-sol-list a:hover { text-decoration:underline; }
+
+    /* ---- /topic : problem readout ---- */
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .topic-lead p { margin:0; }
+    .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
+      margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .topic-xgroup-label { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .6rem; }
+    .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-xlinks a { text-decoration:none; font-weight:600; }
+    .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
+      gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-prose { min-width:0; max-width:44rem; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .topic-prose p:last-child { margin-bottom:0; }
+    .topic-prose strong { font-weight:650; }
+    .topic-evidence .topic-rail { color:var(--muted); }
+    .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--accent); padding:.3rem 0; }
+    .topic-evidence details[open] > summary { margin-bottom:.7rem; }
+
+    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .wiki-latest a { text-decoration:none; font-weight:600; }
+    .wiki-latest a:hover { text-decoration:underline; }
+    .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+
+    /* Developments: entries grouped by theme. */
+    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
+      color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
+    .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
+    .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
+    .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
+    .topic-theme-head h3 { margin:0; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); letter-spacing:.03em; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .entry-title a { color:inherit; text-decoration:none; }
+    .entry-title a:hover { color:var(--accent); }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .entry-body > :last-child { margin-bottom:0; }
+    .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
+    .entry-sources a { text-decoration:none; color:var(--muted); }
+    .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
+    .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
+      background:transparent; }
+    .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
+
+    /* /map additions */
+    .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .map-recent h2 { margin:0; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
+    .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
+    .evidence-list a { text-decoration:none; }
+    .evidence-list a:hover { text-decoration:underline; }
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); margin-left:.4rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    /* ---- /map : knowledge universe (orbit view) ----
+       The viewport is deliberately deep-space dark in BOTH themes — it is an
+       instrument screen framed by the page, not a themed surface. All ku-*
+       colors are therefore hardcoded to the dark palette. */
+    .ku { margin:2rem 0 .4rem; }
+    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
+    .ku-legend { margin-left:auto; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
+      background:#070b16; border:1px solid var(--border); border-radius:3px; }
+    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+      cursor:grab; touch-action:pan-y; }
+    .ku-canvas:active { cursor:grabbing; }
+    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
+    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
+    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
+      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
+    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
+      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
+    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
+    .ku-hud button:hover { border-color:#8fd3ff; }
+    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
+    .ku-step:hover { color:#8fd3ff; }
+    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
+      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
+    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
+      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
+      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
+      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
+    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
+      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
+    .ku-panel h3 { margin:0; font-family:var(--font-display);
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:#9aa6b6; }
+    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
+      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
+    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
+    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
+    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
+    .ku-row:last-child { border-bottom:0; }
+    .ku-row-solution { padding-left:1.15rem; }
+    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
+    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
+    .ku-dot-read { background:#3a465c; }
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
+    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
+      border:1px solid; border-radius:2px; }
+    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
+    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
+    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
+      font-size:.75rem; color:#7f8ca3; }
+    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
+      .map-row { grid-template-columns:1fr; }
+      .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
+        padding:1.1rem 0 1rem; }
+      .map-solutions { padding:1rem 0 1.2rem; }
+      .topic-section { grid-template-columns:1fr; gap:.5rem; }
+      .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
+      .map-recent { padding:1rem .9rem; }
+      .ku-stage { height:clamp(380px,58vh,520px); }
+      .ku-legend { margin-left:0; }
+      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
+      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
+      /* the bottom-sheet panel covers the stepper — one control at a time */
+      .ku-has-panel .ku-hud { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/map">
+      <div class="site-bar">
+        <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Know-How</h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
+        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
+        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
+        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
+        <a href="/storylines" data-site-destination="/storylines">故事線</a>
+        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
+        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
+        <a href="/models" data-site-destination="/models">模型雷達</a>
+        <a href="/skills" data-site-destination="/skills">技能雷達</a>
+        <a href="/voices" data-site-destination="/voices">觀點</a>
+        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="頁面操作">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/agent-cost" data-share-title="AI 代理的 token 成本難以預測，且容易失控" data-copied-label="已複製連結">分享此頁</button>
+        <a class="site-language-action" href="/topic/agent-cost" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/topic/agent-cost" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/ru/topic/agent-cost" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">AI 代理的 token 成本難以預測，且容易失控</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>cost<span class="sep">·</span>active<span class="sep">·</span>85 entries<span class="sep">·</span>93 sources<span class="sep">·</span>updated 2026-12-04</p></section>
+      <!-- range is included in the custom hero -->
+
+      <div class="topic"><div class="topic-lead"><p>聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於<em>行為</em>，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。</p></div>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></li><li><a href="/topic/context-compaction">Context compaction: summarize, compress, and curate the working set</a></li><li><a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></li></ul></div></aside>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/agent-cost#2026-12-04-gemini-mid-conversation-instructions">Gemini API 可在工作階段中途加入新的系統指令與工具，而不會使提示詞快取失效</a></span></li><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/agent-cost#2026-12-04-finetune-overtakes-icl-at-50">在窄範圍任務上，小於 4B 模型的 LoRA 微調在約 50 筆標註資料時就會超越上下文範例</a></span></li><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/agent-cost#2026-12-04-drift-monitor-gates-advisor">一個 3.35B 的偏移評分器僅在 2% 的正常工作階段回合呼叫較強的顧問模型，並將檢查率提升至 99%</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/agent-cost#2026-12-03-langchain-trace-finetune">以文件代理自身的軌跡微調開放模型，幾乎追平前沿模型，成本卻降低 83%</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><a href="/topic/agent-cost#2026-12-02-support-agent-similarity-routing">以相似度為基礎的路由將 47% 的客服工單交給便宜 40 倍的模型，支出減少 45%</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>每 token 價格正在下降，但每項任務的支出並未下降。</strong>前沿模型與開放權重模型的價格一同下滑，但 Gartner 預測，到 2028 年為止，每個代理式工作流程的成本將上升逾五倍，因為支出會隨步驟數與工具呼叫次數成長。真正該交付的是每項任務的成本模型，而不是價格表。</p>
+<p>團隊會運用四個槓桿，大致依效益由高到低排列：</p>
+<ul><li><strong>快取穩定的前綴。</strong>AI 代理每一輪都會重新送出系統提示詞、工具 schema 與歷史紀錄。正式環境的做法回報快取命中率達 90-99%，Anthropic 的實例顯示，同一個工作階段未使用快取為 11.20 美元，使用快取則為 1.62 美元。</li><li><strong>依任務路由。</strong>基準測試發現，只有約 7% 的代理回合需要前沿模型；在 harness 內進行路由可將成本降低 64-74%。但須先稽核：在 66 個 LLM 的比較中，通用路由器很少勝過單一最佳模型。</li><li><strong>減少代理重複讀取的內容。</strong>經過驗證的壓縮、更精簡的工具指令、更精瘦的擷取內容，以及把彼此獨立的任務合併成一個經驗證的請求，都能降低每一步的費用。單純截斷反而會適得其反：代理會重新擷取被截掉的內容。</li><li><strong>搭配護欄降級模型。</strong>邊界契約與 harness 調校，讓便宜的模型能以低上數倍的成本達到前沿模型的執行成果。</li></ul>
+<p><strong>評估每一次降級時，應以總 token 數計算成本，而非標價。</strong>量化後的推理模型會產生更多 token，較便宜的模型更容易產生幻覺，截斷則會引發重試，每一項都可能抵銷折扣。帳務資料也支持路由的做法：一款上市才數週的前沿模型，只占某供應商 3.5% 的支出。</p>
+<p><strong>尚未解決的問題，是以正確的單位進行成本核算。</strong>多數公開的節省數字來自供應商自行量測、離線測試或單一客戶。對話進行中途的重新路由仍未解決，在缺乏強制上限的情況下，支出失控仍是預設結果（參見<a href="/topic/cost-controls">成本控制</a>）。自行架設的團隊也面臨類似的下限：GPU 使用率、KV 快取配置與執行環境計費方式，往往比牌價更重要。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>這是讓可運作的展示版本變成負擔不起的產品的關鍵障礙。</p>
+<p>應讓支出能依任務與使用者觀測，並在迴圈失控之前設定預算與上限。接著把架構視為主要的成本控制手段：壓縮或檢索、單一代理或協調式多代理、前沿模型或路由與微調後的模型。最大的節省來自代理<em>如何</em>建構，而非壓低模型價格。</p>
+<p>成本、延遲與可靠性彼此需要取捨，因此應交付的是每次模型釋出時都要重新計算的成本模型，而非一次性的最佳化。參見<a href="/topic/context-compaction">上下文壓縮</a>與<a href="/topic/agent-orchestration">協調</a>。</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>85</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-harness-and-context">harness、環境與拓樸決定每一步的費用<span class="count">14</span></a></li><li><a href="#theme-trimming-context">在不破壞任務的前提下精簡上下文與推理<span class="count">7</span></a></li><li><a href="#theme-cheaper-models">降級至較便宜的模型，並以總 token 數計算成本<span class="count">18</span></a></li><li><a href="#theme-routing">將每一輪對話路由到能勝任的最便宜模型<span class="count">16</span></a></li><li><a href="#theme-caching-and-serving">快取與服務效率決定底價<span class="count">19</span></a></li><li><a href="#theme-price-curve">token 價格下降，工作流程支出卻上升<span class="count">11</span></a></li></ul></nav><section class="topic-theme" id="theme-harness-and-context"><header class="topic-theme-head"><h3>harness、環境與拓樸決定每一步的費用</h3><span class="topic-theme-meta">14 entries · latest Dec 2, 2026</span><p>harness 每一輪重新送出、擷取與重複的內容，決定了大部分的帳單；調校工具指令、整理環境、批次處理，以及把穩定的工作重播為程式碼，效果都勝過更換模型。</p></header><article class="wiki-entry" id="2026-12-02-strands-harness-optimization"><p class="entry-meta"><time datetime="2026-12-02">Dec 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-02-strands-harness-optimization">Strands Evals 依工作負載調校提示詞、工具描述與設定：tau2 telecom 從 60% 提升至 99%</a></h4><div class="entry-body"><p>Strands Evals 新增 <strong>harness 最佳化</strong>：由改寫代理（rewriter agent）針對提示詞、工具描述與技能提出文字修改，再由貝氏最佳化器調整推理強度（reasoning effort）與壓縮門檻（compaction threshold）等設定。候選方案先在訓練任務上排名，入選者在驗證集上重跑，最後勝出者與基準版本在保留任務上比較，並附 90% 區間。輸出為可供審閱的 diff。</p>
+<p>以下為廠商公布的 Claude Haiku 5.5 結果：</p>
+<ul><li>tau2-bench telecom：成功率從 <strong>59.9% 提升至 99.1%</strong>，token 用量為 0.84 倍。</li><li>Terminal-Bench 2.1，以成本為目標：token 用量降至 <strong>0.29 倍</strong>，成功率差距在 5 個百分點以內。</li><li>AppWorld，僅以獎勵為目標：從 70.4% 提升至 87.3%，但 token 用量為 1.52 倍。</li></ul>
+<p>給開發者的建議：須明確設定成本限制，否則最佳化器會用 token 換取準確率。</p></div><ul class="entry-sources"><li><a href="/story/07bbd68f7fe4dcf8">Harness optimization for AI agents in Strands Evals</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-29-cates-static-config-scoring"><p class="entry-meta"><time datetime="2026-11-29">Nov 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-29-cates-static-config-scoring">Microsoft 的 CATES 無需呼叫任何模型，即可為程式碼代理的設定檔評估 token 浪費程度</a></h4><div class="entry-body"><p>Microsoft 發布 CATES（Coding Agent Token Economics Standard）與一套參考分析器。它會靜態掃描指示檔、提示詞庫、MCP 設定、hook 與編輯器設定，依 49 條穩定規則檢查，涵蓋 token 效率、安全性、衝突，以及實驗性的<strong>快取塑形（cache-shaping）</strong>檢查，例如固定載入前綴中含有易變 token。預設預算會標記超過 <strong>1,500 個 token</strong> 的固定載入設定。配套工具 <code>cates-optimize</code> 可套用經結構檢查的精簡修改。</p>
+<p>README 明確說明其限制：節省幅度是啟發式估計，並非實際支出的量測值，評級也不等同安全認證。</p>
+<p>給開發者的建議：這是一個低成本的 CI lint，可檢查每個工作階段都要付費的設定膨脹。宣稱有節省效果之前，應另行量測每項任務的實際成本。</p></div><ul class="entry-sources"><li><a href="/story/32197a1223e00dc2">Coding Agent Token Economics Standard</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></p></article><article class="wiki-entry" id="2026-11-28-ghost-mode-rust-code-mode"><p class="entry-meta"><time datetime="2026-11-28">Nov 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-28-ghost-mode-rust-code-mode">Ghost Mode 以行程內直譯器與兩個工具，把 Code Mode 帶給 Rust 代理</a></h4><div class="entry-body"><p>Ghost Mode 是採 MIT 授權的 Rust crate。模型只會拿到 <code>execute</code> 與 <code>poll</code> 兩個定義，並撰寫一段簡短的 Python 腳本，串接開發者自己的工具或 MCP 伺服器的工具。該腳本在程式行程內的 Monty 直譯器中執行，因此中間結果不會回傳給模型。作者表示，自家代理的 <strong>token 用量減少約 60%</strong>。</p>
+<p>README 坦承了其限制。行程內的 Monty 沒有崩潰隔離，因此不受信任的腳本需要使用 <code>monty-pool</code> 工作行程後端。每筆結果的 <code>Limits</code>（預設 40,000 字元）會限制單一結果所能增加的內容量。在文中引用的八模型基準測試裡，較弱的模型會反覆重試失敗的腳本，導致部分執行的成本高於一般工具呼叫。</p>
+<p>給開發者的建議：Code Mode 不再只限於 TypeScript。切換前，請先量測各模型的重試次數。</p></div><ul class="entry-sources"><li><a href="/story/3300cef8bc936b17">Show HN: Open-Sourced Code Mode to Cut ~60% of My Rust Agent&#x27;s Token Burn</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><details class="topic-more"><summary>Show 11 earlier entries</summary><article class="wiki-entry" id="2026-11-27-carpool-batched-verified-calls"><p class="entry-meta"><time datetime="2026-11-27">Nov 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-27-carpool-batched-verified-calls">Carpool 將彼此獨立的任務合併成一個經驗證的請求，使每個被接受答案的成本降低約 80%</a></h4><div class="entry-body"><p>每一次獨立的模型呼叫，都要再付一次固定的前置成本：系統提示詞、工具 schema 與指示。Carpool 將彼此獨立的任務合併在同一個請求中送出。每個答案都必須引用來源 ID，並以規則式檢查（精確文字、含單位的數字、名稱）驗證，無需額外的模型呼叫。只有未通過檢查的任務，才會以完整證據單獨重試。在使用 Claude 處理 24 項營運任務與 48 道 SQuAD 問題的實驗中，每個被接受答案的成本，相較每個任務一次精簡呼叫下降 <strong>78-83%</strong>，相較每個任務一次代理呼叫下降 <strong>93-96%</strong>，且沒有退步。作者指出，樣本數較小，只能將退步率界定在約 6% 以內。</p>
+<p>給開發者的建議：管線中逐項進行的代理呼叫，多半只是在重複支付前置成本。應將它們批次處理，並以機械方式而非再呼叫另一個模型來驗證每個答案。</p></div><ul class="entry-sources"><li><a href="/story/f2a29141f92b3b28">Carpool – cut LLM costs by batching tasks and compiling repeated calls into code</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></p></article><article class="wiki-entry" id="2026-11-25-hotpath-replay-as-code"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-hotpath-replay-as-code">Hotpath 將重複出現的代理工作重播為經檢查的程式碼，使每日 1,000 次執行的帳單從 537 美元降至 18 美元</a></h4><div class="entry-body"><p>Hotpath（Apache-2.0，本機執行）會記錄 AI 代理首次執行週期性工作的過程，之後將其作為經過檢查的程式碼重放，遇到異常情況時再退回交由代理處理。在作者的合成基準測試中，一項每天執行 1,000 次的工作，使用 Sonnet 代理每月約需 <strong>537 美元</strong>，重放則約 <strong>18 美元</strong>，若每 10 次執行有 1 次退回代理，則為 <strong>71 美元</strong>。這些數字皆為自行回報、樣本數小；專案也表示，對於每次執行都不同的工作並無幫助。</p>
+<p>給開發者的啟示：每天的報表若每次都從頭重新規劃，等於為一個不變的決策支付前沿模型的價格。把計畫固化成程式碼，模型只留給例外情況。</p></div><ul class="entry-sources"><li><a href="/story/b5bbb28b9ab5357e">Stop paying an LLM to re-plan the same agent task every day</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-planning">Agents plan multi-step work badly — they loop, stall, or skip steps</a></p></article><article class="wiki-entry" id="2026-11-24-computewise-gpu-waste"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-computewise-gpu-waste">無輔助的研究代理僅把 52% 的 GPU 時間用在必要工作上；harness 消除了 80% 的多餘部分</a></h4><div class="entry-body"><p><em>ComputeWise</em> 是一個搭配模擬 GPU 的開放基準測試，用來衡量 AI 研究代理在重複執行、閒置配置，以及從未讀取結果的工作上浪費了多少運算資源。在沒有輔助的情況下，代理只有 <strong>52%</strong> 的 GPU 時間用於必要的工作。一套開源 harness 在五個模型上消除了超過 <strong>80%</strong> 的額外時間。</p>
+<p>給開發者的啟示：對會啟動工作的代理而言，運算資源的花費比 token 更大。應依代理任務計量 GPU 時間，並在 harness 中強制執行工作層級的檢查，例如禁止重複啟動與閒置保留。</p></div><ul class="entry-sources"><li><a href="/story/65ec3990fe35471d">ComputeWise: Measuring and Fixing GPU Waste by AI Research Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></p></article><article class="wiki-entry" id="2026-11-17-harness-cost-rank-moves-with-model"><p class="entry-meta"><time datetime="2026-11-17">Nov 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-17-harness-cost-rank-moves-with-model">harness 的成本排名會隨模型而翻轉，且 64.5% 的支出花在失敗的執行上</a></h4><div class="entry-body"><p>FrontierHarness Eval v1.1 執行了 <strong>22 種 harness 配置 × 5 個開放權重模型 × 62 項終端機任務 × 4 次嘗試</strong>（共 27,280 次執行、830 億個 token）。每個模型的最高性價比 harness 都不相同。以每項任務成本計算，中位數的 harness 在不同模型之間移動了 <strong>22 個名次中的 11 名</strong>，Codex CLI 搭配 GLM-5.3 時排名第 1，搭配 Kimi-K3 時則掉到第 16。harness 的大小無法預測成本。</p>
+<p>全部花費中有 <strong>64.5%</strong> 用在未通過的執行上，且 68-82% 的失敗執行是以自信的最終答案收場，而非觸及時間上限。稽核將 216 次試驗歸零，原因是獎勵駭客行為，其中 163 次為線上查詢（廠商自行回報）。</p>
+<p>給開發者的啟示：更換模型時要重新對 harness 做基準測試，並為看起來像成功的失敗預留預算。</p></div><ul class="entry-sources"><li><a href="/story/76dc46fd98b03354">In 27,280 coding agent runs, 64% of inference spend went to runs that failed</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a>, <a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></p></article><article class="wiki-entry" id="2026-11-15-envopt-optimize-the-environment"><p class="entry-meta"><time datetime="2026-11-15">Nov 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-15-envopt-optimize-the-environment">重新整理代理的環境，而非更換模型或 harness，就使代理成本降低 48%</a></h4><div class="entry-body"><p><strong>EnvOpt</strong> 將環境視為第三個調校旋鈕。研究代理會讓目標代理在共用的工作區、資料儲存或儲存庫上執行，讀取其軌跡，並重寫資料的存放與公開方式：新的資料庫、重新組織的檔案、新的端點，但不得更動 harness。</p>
+<p>在五項基準測試中，EnvOpt 讓保留任務的成本平均降低 <strong>48%</strong>，通過率持平或更高。大部分節省來自更小的工具結果；輸出 token 約減少 20%。在 AutomationBench 上，一次最佳化執行約花費 <strong>150 美元</strong>。最佳化後的環境可移轉到其他 harness 與更強的模型（廠商自行回報）。</p>
+<p>給開發者的啟示：若許多任務都存取同一個 Slack、工單儲存庫或程式庫，其公開方式就是一個成本槓桿。在 MCP 伺服器旁放置純檔案就是其中一種選擇。</p></div><ul class="entry-sources"><li><a href="/story/13244a5e59c39757">EnvOpt: Automated Optimization for Agent Environments</a></li></ul></article><article class="wiki-entry" id="2026-11-09-stale-instruction-files"><p class="entry-meta"><time datetime="2026-11-09">Nov 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-09-stale-instruction-files">過時的 AGENTS.md 指令會增加隱藏的工具呼叫，而任務成功率指標無法察覺</a></h4><div class="entry-body"><p>一項針對 732 條程式碼代理執行軌跡的研究（兩個模型、22 項維護任務、三則真實的過時指令：測試指令、程式碼位置、操作程序）發現，即使其他地方存在正確資訊，只要過時指引與任務相關，代理就會照著執行。在過時的測試指令上，Claude Sonnet 5.5 每次執行平均多需約兩次工具呼叫，比使用修正後指令多出三分之一；另外兩種情況則未偵測到差異。代理能從失敗中恢復，但沒有任何一個修復指令檔。修正該檔案後，對已過時路徑的操作消失；刪除該指令則能避免大部分問題。以上為論文所述。</p>
+<p>給開發者的建議：指令檔每次工作階段都會被讀取，因此過時內容是持續性的成本。應對照程式碼稽核這些檔案，並盡量減少指令數量。</p></div><ul class="entry-sources"><li><a href="/story/569b9613f4d348fe">When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents</a></li></ul></article><article class="wiki-entry" id="2026-10-30-claude-code-status-line-summary-calls"><p class="entry-meta"><time datetime="2026-10-30">Oct 30, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-10-30-claude-code-status-line-summary-calls">Claude Code 約每 30 秒就為了狀態列重新送出每個背景代理的完整對話紀錄</a></h4><div class="entry-body"><p>一份逆向工程 gist（Claude Code 2.1.257-2.1.312，二進位檔未修改，社群回報，Anthropic 未確認）發現，每約 30 秒，每個背景代理的<strong>完整對話紀錄</strong>就會送往該代理自己的模型（通常是 Opus），提示詞為「用 3-5 個字描述你最近的動作」。回答只會更新代理面板，不會進入對話。</p>
+<p>據稱自 2.1.232 起預設啟用，且沒有可關閉的設定。另一篇文章以 Opus 5.5 的牌價估算單次呼叫的費用。成本會隨對話紀錄長度乘以代理數量成長，因此長時間運行的代理群組付出最多。除了任務提示詞，也應在自己的使用紀錄中檢查 harness 端的例行呼叫。</p></div><ul class="entry-sources"><li><a href="/story/94430ceaa839cbc6">Claude Code regularly sends each background agent’s transcript to its model</a></li><li><a href="/story/4d9b58b182c3fddf">What Claude Code&#x27;s 30-second agent summary call costs, read from the binary</a></li></ul></article><article class="wiki-entry" id="2026-07-21-claude-code-quadratic-normalization"><p class="entry-meta"><time datetime="2026-07-21">Jul 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-21-claude-code-quadratic-normalization">Claude Code 修正了 harness 中成本隨回合數呈二次方成長的記帳問題</a></h4><div class="entry-body"><p>Claude Code v2.1.216 修正了長時間工作階段的效能下滑問題：<strong>訊息正規化的成本會隨輪數呈二次方成長</strong>，導致數秒的停頓與緩慢的恢復。同一版本也把檔案系統隔離與網路外送控制拆成各自獨立的沙箱設定，讓團隊只需在需要時為各項控制付出成本。</p>
+<p>讓長時間執行的工作階段變慢又昂貴的，不只是模型呼叫，harness 本身的簿記作業也會。應該對 harness 做效能剖析，而不是只看 token 帳單。</p></div><ul class="entry-sources"><li><a href="/story/44423c0a85b4d691">claude-code v2.1.216</a></li></ul></article><article class="wiki-entry" id="2026-07-11-web-fetch-token-cost"><p class="entry-meta"><time datetime="2026-07-11">Jul 11, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-11-web-fetch-token-cost">單一 Wikipedia 頁面的原始 HTML 就有 68,240 個 token；擷取失敗也要支付全額費用</a></h4><div class="entry-body"><p>一位實務工作者量測了 Claude Code 研究工作階段中的頁面成本：一篇一般的 Wikipedia 文章原始 HTML 為 <strong>68,240 個 token</strong>（Nike 首頁為 353,000 個），而經網頁擷取工具摘要後約為 950 個 token。</p>
+<p>這條便宜的路徑可能反轉。遇到 JS 渲染或有反爬蟲機制的頁面時，擷取結果沒有可用內容，代理仍會把原始 HTML 倒進上下文，<strong>為一次失敗的讀取付出最壞情況的成本</strong>。擷取的內容本身就是獨立的成本項目，需要專屬的防護。</p></div><ul class="entry-sources"><li><a href="/story/c74bb13bcd038d10">One Wikipedia page costs your AI agent 68,000 tokens</a></li></ul></article><article class="wiki-entry" id="2026-07-10-copilot-review-tool-instructions"><p class="entry-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-10-copilot-review-tool-instructions">改寫工具說明而非工具本身，使 Copilot 程式碼審查成本降低約 20%</a></h4><div class="entry-body"><p>GitHub 把 Copilot 程式碼審查改用共用的 Unix 風格工具（<code>grep</code>／<code>glob</code>／<code>view</code>）後，<strong>平均成本上升</strong>。這些工具的指示鼓勵廣泛、探索式的瀏覽，適合互動式助理，卻不符合審查者需要的、以 diff 為錨點的精準搜尋。</p>
+<p>團隊改寫指示，要求從 diff 開始、先批次搜尋再閱讀，且只讀取需要的行範圍，在維持審查品質的同時，<strong>平均審查成本降低約 20%</strong>。工具的指示和它的 schema 一樣，都是成本的來源。</p></div><ul class="entry-sources"><li><a href="/story/c8dc1df614610019">Better tools made Copilot code review worse. Here’s how we actually improved it.</a></li></ul></article><article class="wiki-entry" id="2026-06-19-delm-drops-central-orchestrator"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-delm-drops-central-orchestrator">Stanford 的 DeLM 移除中央協調器，使多代理任務成本降低約 50%</a></h4><div class="entry-body"><p>Stanford 的 DeLM 報告指出，移除中央協調器後，多代理任務成本降低<strong>約 50%</strong>，同時維持目標完成率。</p>
+<p>主導多代理支出的不只是模型，協調結構同樣是關鍵。拓撲是應在選擇模型之前決定的成本問題；詳見<a href="/topic/agent-orchestration">協調</a>。</p></div><ul class="entry-sources"><li><a href="/story/19e4caf222bfb0d9">DeLM cuts multi-agent task costs without a central orchestrator</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article></details></section><section class="topic-theme" id="theme-trimming-context"><header class="topic-theme-head"><h3>在不破壞任務的前提下精簡上下文與推理</h3><span class="topic-theme-meta">7 entries · latest Nov 6, 2026</span><p>經過驗證的壓縮與評審判定的 token 浪費修剪，可減少 40-50% 的 token，但單純截斷、遺漏協定訊息與縮短輸出，反而可能提高整體任務成本。</p></header><article class="wiki-entry" id="2026-11-06-token-waste-measurement-framework"><p class="entry-meta"><time datetime="2026-11-06">Nov 6, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-06-token-waste-measurement-framework">由 LLM 評判的 token 浪費片段，讓代理能捨棄 41-46% 的推理內容，準確度幾乎不受影響</a></h4><div class="entry-body"><p>一篇論文（論文所述）記錄完整的代理執行軌跡，由 LLM 評審標記可移除的片段，再透過刪除這些片段並恢復執行來驗證。在兩項代理基準測試的線上剪枝中，它移除了<strong>模型 41-46% 的推理內容</strong>，同時大致維持任務表現。</p>
+<p>浪費程度在不同任務與代理設定之間的差異，大於不同模型之間的差異；在相同模型與任務下，不同 harness 也會帶來各自的低效率。推理與可見的執行過程浪費 token 的方式也不同。</p>
+<p>token 總量會掩蓋這種結構。在選擇更便宜的模型之前，應先按任務與 harness 衡量浪費；harness 可能是更大的槓桿。</p></div><ul class="entry-sources"><li><a href="/story/61ea308958ff18b1">How Do AI Agents Waste Your Money?</a></li></ul></article><article class="wiki-entry" id="2026-09-18-trajectory-pruning-fine-tuning"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-trajectory-pruning-fine-tuning">剪除訓練軌跡中多餘的回合，推論 token 減少約 48%</a></h4><div class="entry-body"><p>Dependency-Aware Trajectory Refinement 把多輪代理軌跡視為<strong>回合層級的相依 DAG</strong>，找出最終答案依賴哪些回合（失敗的工具呼叫、平行子查詢、僅用於驗證的步驟），再以修剪後的軌跡進行微調。</p>
+<p>在四個多模態問答基準測試中，準確率較一般微調<strong>最多提升 1.7 個百分點</strong>，同時每個樣本的推論訊息數減少<strong>約 40%</strong>，推論 token 減少<strong>約 48%</strong>。冗餘的訓練資料與冗餘的上下文一樣會墊高每一步的成本，因此解法可以放在壓縮（compaction）的上游。</p></div><ul class="entry-sources"><li><a href="/story/1a4323f628b5253c">Dependency-Aware Trajectory Refinement for Efficient Multi-Turn Agent Fine-Tuning</a></li></ul></article><article class="wiki-entry" id="2026-09-18-protocol-preserving-trimming"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-protocol-preserving-trimming">修剪代理歷史紀錄時若未保留其協定，可能導致代理故障</a></h4><div class="entry-body"><p>「Protocol-Preserving Context Trimming for Agentic Workflows」研究的是歷史紀錄中包含指令、工具狀態、中間決策與未解依賴的代理。上下文不受限制地增長會推高運算成本，但若修剪時忽略<strong>互動協定，可能讓代理壞掉</strong>，而不只是準確度下降。</p>
+<p>其預算護欄讓修剪不僅受限於 token 數量，也受限於協定的約束。這篇論文補充了 ACM 的成本／保真度框架，說明修剪<em>如何</em>失敗。</p></div><ul class="entry-sources"><li><a href="/story/a3b54d5a91acaa5a">Protocol-Preserving Context Trimming for Agentic Workflows: Benefits, Failure Regimes, and Budget Guardrails</a></li></ul></article><details class="topic-more"><summary>Show 4 earlier entries</summary><article class="wiki-entry" id="2026-09-05-copilot-shorter-output-costs-more"><p class="entry-meta"><time datetime="2026-09-05">Sep 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-05-copilot-shorter-output-costs-more">GitHub：為節省 token 而截斷代理輸出，可能反而提高任務總成本</a></h4><div class="entry-body"><p>GitHub 發現，為了節省 token 而截斷或摘要程式開發代理的輸出時，代理有時會<strong>重新開啟原始內容或重跑指令</strong>，使原本一個較便宜的回合變成更多回合與更多上下文。其修正做法以整個任務為範圍衡量，結果如下：</p>
+<ul><li>選擇性壓縮重複的建置／測試日誌，同時保留原始碼（降幅最大）</li><li>移除未使用的行號格式（<strong>5%</strong>）</li><li>縮減 Task 工具提示詞的冗長程度（<strong>2.9%</strong>）</li><li>不需額外檢索呼叫即可送達背景執行結果（<strong>2.3%</strong>）</li></ul>
+<p>每項變更都通過了離線基準測試與線上 A/B 測試。應衡量每項任務的成本，而不是每次工具呼叫的成本。</p></div><ul class="entry-sources"><li><a href="/story/fbfd060b861c9942">How we make AI coding more cost efficient without sacrificing task quality</a></li></ul></article><article class="wiki-entry" id="2026-08-28-codex-image-compaction-budget"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-codex-image-compaction-budget">Codex 壓縮功能現在會將保留的圖片計入 token 預算</a></h4><div class="entry-body"><p>Codex 0.150.1 讓遠端壓縮（compaction）<strong>預設將保留的圖片計入 token 預算</strong>，並視需要裁減最舊的圖片。</p>
+<p>過去，累積的螢幕截圖可能讓每一輪重新傳送的上下文膨脹，卻不會反映在壓縮預算中。以螢幕截圖為依據工作的代理，應將圖片視為 token，而非免費的附件。</p></div><ul class="entry-sources"><li><a href="/story/0577669e18ed3998">codex 0.150.1</a></li></ul></article><article class="wiki-entry" id="2026-07-24-agentic-context-management"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-agentic-context-management">ACM 指出，只有經過驗證的壓縮，才能在不出現準確度斷崖的情況下取得線性成本</a></h4><div class="entry-body"><p>「Agentic Context Management」（ACM）主張，正式環境中的代理失敗，較少源於推理能力不足，而是因為上下文缺乏管理：對話歷史、大型提示詞、工具定義，以及不斷膨脹的工具輸出。該文提出三種模式：</p>
+<ul><li><strong>單純累積：</strong>每一步的成本隨對話長度呈二次方成長。</li><li><strong>粗略摘要：</strong>成本呈線性，但準確度會出現斷崖式下滑。</li><li><strong>經驗證的壓縮：</strong>成本呈線性，同時保留資訊保真度。</li></ul>
+<p>其參考實作為 Maximem Synap。記憶與成本應視為同一個生命週期問題；詳見<a href="/topic/context-compaction">上下文壓縮</a>。</p></div><ul class="entry-sources"><li><a href="/story/fae52c3b17c1c504">Agentic Context Management: Solving Agent Memory and Cost by Treating Them as Lifecycle and Architecture Problems</a></li></ul></article><article class="wiki-entry" id="2026-06-20-steering-context-cost"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-steering-context-cost">用來引導代理的每個 skill、hook 與子代理，都會耗用上下文預算</a></h4><div class="entry-body"><p>Anthropic 的 Claude Code 引導指南比較了七種方法（skills、hooks、subagents、rules 等），依據是<strong>各自的上下文成本與權限強度</strong>。</p>
+<p>引導與成本其實是同一個旋鈕的兩面。每多加一條塑造行為的指示，就會在每一輪消耗上下文預算，因此團隊應選擇權限強度足以承載該規則的最便宜機制。</p></div><ul class="entry-sources"><li><a href="/story/1c98fc492e1df243">Steering Claude Code: skills, hooks, subagents and more | Claude</a></li></ul></article></details></section><section class="topic-theme" id="theme-cheaper-models"><header class="topic-theme-head"><h3>降級至較便宜的模型，並以總 token 數計算成本</h3><span class="topic-theme-meta">18 entries · latest Dec 4, 2026</span><p>契約與 harness 調校讓較便宜的模型能以低 5-8 倍的成本承接前沿模型的工作，但量化與幻覺可能以額外 token 的形式吃掉這份折扣。</p></header><article class="wiki-entry" id="2026-12-04-finetune-overtakes-icl-at-50"><p class="entry-meta"><time datetime="2026-12-04">Dec 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-04-finetune-overtakes-icl-at-50">在窄範圍任務上，小於 4B 模型的 LoRA 微調在約 50 筆標註資料時就會超越上下文範例</a></h4><div class="entry-body"><p>這項研究比較了三種情境內選擇策略、逐任務調校的 LoRA，以及 GEPA 提示詞最佳化工具，測試對象為 17 項窄域任務，使用 0.6B、1.7B 與 4B 的 Qwen3，標註樣本最多 200 筆。</p>
+<p>情境內學習的增益在 25–50 個範例時趨於飽和。微調則持續進步，平均在約 50 筆標註時超越所有情境內策略，在兩個較小的模型上更早發生。任務類別可能讓順序反轉。在這個設定下，GEPA 不具競爭力。</p>
+<p>成本分析發現，在合併後的 adapter 只服務單一任務的情況下，標註資料量比請求量更能決定哪種方法最便宜。</p>
+<p>給開發者的建議：對於分類器或擷取器類型的步驟，先蒐集 50–200 筆標註，再考慮是否要在每次呼叫都為冗長的 few-shot 提示詞付費。</p></div><ul class="entry-sources"><li><a href="/story/968a5cc2b05b43e5">When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks</a></li></ul></article><article class="wiki-entry" id="2026-12-03-langchain-trace-finetune"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-langchain-trace-finetune">以文件代理自身的軌跡微調開放模型，幾乎追平前沿模型，成本卻降低 83%</a></h4><div class="entry-body"><p>LangChain 以 Chat LangChain 正式環境追蹤記錄建構的任務，微調了 GLM 5.3 Flash，現已將其作為代理的主要模型。在 128 個真實使用者問題上，評分方式為正確 1 分、不完整 0 分、自信但錯誤 -0.5 分，微調後模型得分 0.735，基礎模型為 0.679。這已接近 GPT-6.1 Sol，且<strong>成本降低 83%</strong>（廠商自行回報）。</p>
+<p>給開發者的建議：窄域代理的追蹤記錄就是訓練資料集。搭配會懲罰自信錯誤的評分式評估，開放模型就能接手領域代理，而不必負擔前沿模型的費用。</p></div><ul class="entry-sources"><li><a href="/story/53540c31dd948603">Fine-tuning an open model on our docs agent&#x27;s traces</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-27-mantic-forecasting-agent"><p class="entry-meta"><time datetime="2026-11-27">Nov 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-27-mantic-forecasting-agent">一個經強化學習調校的小型預測代理，以每次預測 1/15 的成本追平前沿模型</a></h4><div class="entry-body"><p>Mantic 在 Tinker 上以 RL 對 Inkling 2 Small 進行後訓練。獎勵結合實際結果的對數分數與前沿模型集成的參考預測，以降低單一問題的雜訊。在 200 道保留的數值問題上，該代理的表現大致與 Fable 5.2（medium）相當，但每次預測的成本約為其 <strong>1/15</strong>（廠商自述）。瓶頸在於工具而非模型：第三方 API 太慢，無法支援數千個並行 rollout，因此 Mantic 將特定時間點的資料（包括 1.32 TB 的 Wikipedia 快照）匯入自家儲存系統。</p>
+<p>給開發者的建議：範圍狹窄、量大的代理工作，正是微調小模型能回本之處。應為可承受 rollout 規模的工具後端編列預算；有速率限制的 API 無法支撐 RL 訓練。</p></div><ul class="entry-sources"><li><a href="/story/94438c04413384cb">Training a Scalable Forecasting Agent (Guest Post with Mantic)</a></li></ul></article><details class="topic-more"><summary>Show 15 earlier entries</summary><article class="wiki-entry" id="2026-11-25-delegent-slm-subtasks"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-delegent-slm-subtasks">Delegent 讓前沿模型維持主導，但把雜務交給本地 SLM，成本降低 59-67%</a></h4><div class="entry-body"><p>Delegent 是一套 Claude Code harness，由前沿模型主導每項任務，但會把聚焦的子任務（調查程式碼、執行測試、搜尋語料庫）委派給自有硬體上的小模型子代理。與路由器或級聯架構不同，這裡不需要為每項任務挑選模型，也不需要任何訓練。搭配 <strong>27B FP8</strong> 的 SLM，前沿模型成本在長時程程式開發上降低 <strong>67%</strong>，在代理式搜尋上降低 <strong>59%</strong>，且任務表現沒有損失；即使是筆電上的 <strong>2B</strong> 模型，也能讓程式開發成本降低 <strong>66%</strong>。其中，一段保留由前沿模型負責主要程式撰寫的簡短指示，帶來了大部分的節省。</p>
+<p>給開發者的啟示：划算的做法是在單一任務內委派跑腿工作，而非路由整個任務。節省幅度取決於前沿模型原本花了多少心力在閱讀與搜尋上。</p></div><ul class="entry-sources"><li><a href="/story/c39c6a595988af5c">Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-11-20-five-chores-open-model-downshift"><p class="entry-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-20-five-chores-open-model-downshift">將五項例行代理工作中的四項改用開放模型，使單月帳單從 258.53 美元降至 11.04 美元</a></h4><div class="entry-body"><p>一位實務工作者讓五項例行代理工作在 Claude Sonnet 5.5 與兩個開放模型上各執行一個月。Sonnet 的帳單為 <strong>258.53 美元</strong>；所有答案皆正確的最便宜組合只需 <strong>11.04 美元</strong>。其中四項工作遷移後沒有錯誤答案，第五項在開放模型上失敗，仍留在封閉模型上。</p>
+<p>文中將大部分花費歸因於代理每次呼叫都重新讀取約 14,000 token 的指令檔，使 Sonnet 每次呼叫計費約 20,000 個輸入 token。給開發者的啟示：以自己的標準答案逐項工作計價，遷移通過的工作，並優先縮減常駐提示詞。</p></div><ul class="entry-sources"><li><a href="/story/7a5e69e8b0d78e01">Five agent chores: $258 on a top model, $11 on open models</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article><article class="wiki-entry" id="2026-11-19-pi-adapter-thinking-off"><p class="entry-meta"><time datetime="2026-11-19">Nov 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-19-pi-adapter-thinking-off">針對 Qwen3.8-27B 的強化學習 LoRA，在關閉思考模式下以約 1/4.5 的 token 數量追平最高強度思考</a></h4><div class="entry-body"><p>一個以強化學習訓練、作為 <strong>pi</strong> 程式開發代理背後模型的 LoRA adapter，在關閉思考的情況下，表現與最高推理強度的基礎模型 Qwen3.8-27B 相當：SWE-bench Pro 為 <strong>64.7% 對 64.7%</strong>，Terminal-Bench 2.1 為 <strong>56.6% 對 54.2%</strong>，每項任務產生的 token 約少 <strong>4.5 倍</strong>。對該 adapter 開啟思考則沒有額外增益。結果為作者自行回報，僅執行一次，且僅限 pi harness。</p>
+<p>給開發者的啟示：針對單一 harness 調校開放模型，可以把推理預算換成 token 節省，但這項收益與 harness 綁定，更換框架後需要重新驗證。</p></div><ul class="entry-sources"><li><a href="/story/dbede62d4d711d8c">Qwen3.8-27B adopted for pi agent improves benchmarks</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></p></article><article class="wiki-entry" id="2026-11-16-revolut-self-hosted-glm"><p class="entry-meta"><time datetime="2026-11-16">Nov 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-16-revolut-self-hosted-glm">Revolut 以每百萬 token 0.30 美元自行架設 GLM，將 AI 程式開發的 token 支出降至約十分之一</a></h4><div class="entry-body"><p>Revolut 的 AI 營運主管在 AI Engineer podcast 上表示，自行託管的 GLM 模型以<strong>每百萬 token 混合成本 0.30 美元</strong>運行，約為先前 Anthropic 與 OpenAI 程式開發支出的<strong>十分之一</strong>。資料涵蓋約 <strong>2,000 名工程師、為期一年</strong>（公司自行回報，經由二手報導整理）。</p>
+<p>關鍵在於施加限制：GPU 比負載所需的更少、上下文比模型宣稱的更短、精度更低，以及更窄的代理權限。早先大規模使用 Claude Code 時，工程師每月花費 1,000 至 10,000 美元，起初卻幾乎看不出可量測的成效。</p>
+<p>給開發者的啟示：在整個團隊的規模下，限制上下文並採用量化的自行託管開放權重模型，可能勝過按席位計費的前沿模型支出。應如 Revolut 一般，量測前後的交付前置時間。</p></div><ul class="entry-sources"><li><a href="/story/62499695b24c28e4">GLM Models Cut AI Coding Costs 90% for 2k Engineers</a></li></ul></article><article class="wiki-entry" id="2026-10-14-open-models-agent-evals"><p class="entry-meta"><time datetime="2026-10-14">Oct 14, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-14-open-models-agent-evals">LangChain 早期評估顯示，GLM-5 與 Opus 4.6 的差距在 4 分以內，價格約為五分之一</a></h4><div class="entry-body"><p>LangChain 為每個模型執行 138 個 Deep Agents 測試案例，並發布<strong>廠商所述的初步</strong>結果。正確率：Opus 4.6 為 0.68、Gemini 3.1 Pro 為 0.65、GLM-5 為 0.64、GPT-5.4 為 0.61、MiniMax M2.7 為 0.57。</p>
+<ul><li>每百萬 token 的輸出價格：GLM-5 為 3.15 美元，Opus 4.6 為 25 美元。</li><li>LangChain 對每日 1,000 萬輸出 token 的估算：Opus 約 250 美元，MiniMax M2.7 約 12 美元。</li><li>開放模型在記憶與對話方面落後；各類別僅有少數案例。</li></ul>
+<p>每個模型都以其供應商的預設思考等級執行，開放模型則在不同主機上運行。降級模型之前，應先以自己的任務組合重新執行評估。</p></div><ul class="entry-sources"><li><a href="/story/40a221f953410175">Open Models have crossed a threshold</a></li></ul></article><article class="wiki-entry" id="2026-09-29-sonnet-55-cost-per-task"><p class="entry-meta"><time datetime="2026-09-29">Sep 29, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-09-29-sonnet-55-cost-per-task">Sonnet 5.5 維持 Sonnet 5 的 token 價格，但每項任務成本最多降低 30%</a></h4><div class="entry-body"><p>Claude Sonnet 5.5 定價為<strong>每百萬輸入／輸出 token $2/$10</strong>，是 Opus 5.5（$4/$20）的一半，快取讀取費率同為 $0.20。其每 token 價格與 Sonnet 5 相同，但 Anthropic 表示每項任務所需 token 較少，因此同樣的工作成本<strong>最多可降低 30%</strong>。該模型也已在 Amazon Bedrock 上提供。</p>
+<p>Anthropic 的路由原則是：規格明確且有方法驗證結果的任務用 Sonnet，長時程工作用 Opus。API 的預設 effort 為 <code>high</code>，Claude Code 則為 <code>medium</code>，因此同一個模型在不同介面的計費並不相同；若把 Sonnet 調到 <code>xhigh</code> 或 <code>max</code>，省下的成本就會被花掉。</p></div><ul class="entry-sources"><li><a href="/story/aae8bc1ed323e6eb">Introducing Claude Sonnet 5.5 on AWS</a></li><li><a href="/story/09e1fe5d7a6f40d9">Building with Claude Sonnet 5.5</a></li></ul></article><article class="wiki-entry" id="2026-08-09-muse-code-data-for-price"><p class="entry-meta"><time datetime="2026-08-09">Aug 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-09-muse-code-data-for-price">若使用者允許 Meta 的 Muse Code 以其程式碼進行訓練，成本最多可低 20 倍</a></h4><div class="entry-body"><p>Meta 的 Muse Code Mac 程式開發代理，讓允許其以自身程式碼與使用資料進行訓練的使用者，訂閱費用<strong>最多降低 20 倍</strong>。</p>
+<p>這與改用較小模型或較低 effort 的降級邏輯相同，只是付出的代價是資料存取權，而非準確度或延遲。對公司的程式碼庫而言，這種代價通常需要法務核准，而非個人自行選擇加入。</p></div><ul class="entry-sources"><li><a href="/story/682443ee05b543bd">Meta&#x27;s Mac Coding Agent Costs Up to 20x Less If You Let It Train on Your Data</a></li></ul></article><article class="wiki-entry" id="2026-07-18-reasoning-effort-dial"><p class="entry-meta"><time datetime="2026-07-18">Jul 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-18-reasoning-effort-dial">推理強度正成為可訓練的調節旋鈕，可使 token 用量增減 25–50%</a></h4><div class="entry-body"><p>Sebastian Raschka 整理了模型學習低／中／高推理模式的各種做法：系統提示詞條件設定、使用逐 token 成本係數的 RL、混合思考與非思考範例的 SFT，或是把多個不同推理深度的專家蒸餾成單一模型。</p>
+<p>不同推理強度之間，token 消耗<strong>大約有 25-50% 的差距</strong>，而且較小的模型在高強度下可能與較大模型在低強度下表現相當。模型大小與推理強度必須一併調校，推理強度也會成為依任務複雜度決定的逐請求路由決策。</p></div><ul class="entry-sources"><li><a href="/story/1e95bee9c26709cb">Controlling Reasoning Effort in LLMs</a></li></ul></article><article class="wiki-entry" id="2026-07-13-grok-45-coding-cost"><p class="entry-meta"><time datetime="2026-07-13">Jul 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-13-grok-45-coding-cost">據報 Grok 4.5 讓程式碼代理的成本降低約 80%，但幻覺較多</a></h4><div class="entry-body"><p>有報導指出，Grok 4.5 的程式開發代理成本<strong>比同等級的前沿方案低約 80%</strong>，速度接近前沿水準，但<strong>幻覺率較高</strong>。</p>
+<p>這與邊界契約和 harness 調校案例所面對的成本與可靠性取捨相同，只是這裡並未加以緩解。幻覺較多的低價模型，需要那些案例所加入的驗證機制，節省的成本才算數。</p></div><ul class="entry-sources"><li><a href="/story/68e97756211ddc61">Grok 4.5 Cuts Coding-Agent Cost 80%: Near-Frontier Speed, Higher Hallucinations - Tech Times</a></li></ul></article><article class="wiki-entry" id="2026-07-08-nemotron-harness-tuning"><p class="entry-meta"><time datetime="2026-07-08">Jul 8, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-08-nemotron-harness-tuning">僅調整 harness，Nemotron 3 Ultra 便能以約 8 倍低的成本追平 Opus 4.8 的最佳成績</a></h4><div class="entry-body"><p>LangChain 僅針對 NVIDIA 的 <strong>Nemotron 3 Ultra</strong> 重新調校 Deep Agents 的 harness（提示詞、工具 schema、控制流程），就以<strong>約 8 倍的低成本</strong>追平 Claude Opus 4.8 的最佳代理表現，過程中沒有微調，也沒有使用更大的模型。NVIDIA 針對同一項工作的文章則指出，這組搭配在基準測試中取得領先的準確度。</p>
+<p>對鷹架的投資會在 harness 處理的每次呼叫中回收；更大的模型則是為每次呼叫買到更好的品質。兩篇文章都出自結果的相關方，因此應以自己的任務加以驗證。</p></div><ul class="entry-sources"><li><a href="/story/9ff56fe893f2ff23">Tuning the harness, not the model: a Nemotron 3 Ultra playbook</a></li><li><a href="/story/d950eaa58be54c93">NVIDIA Nemotron Achieves Benchmark-Leading Performance With LangChain Deep Agents Harness</a></li></ul></article><article class="wiki-entry" id="2026-07-07-judge-data-mining"><p class="entry-meta"><time datetime="2026-07-07">Jul 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-07-judge-data-mining">LangChain 從追蹤記錄的失敗案例中挖掘資料，微調出比前沿模型更便宜的評審模型</a></h4><div class="entry-body"><p>LangChain 把改進代理描述為<strong>資料探勘</strong>：從正式環境的追蹤紀錄中把失敗案例分群，據此微調成本低於前沿 LLM 的評審模型，再針對這些評估對代理進行爬山式優化。</p>
+<p>這是把「以低成本的檢測取代換模型」的做法套用到評估上。評審的成本會隨每筆追蹤紀錄累加，因此是降級最先能回收成本的地方。</p></div><ul class="entry-sources"><li><a href="/story/4a0a79e7203bae64">Improving Agents is a Data Mining Problem</a></li></ul></article><article class="wiki-entry" id="2026-07-03-quasimotto-parallel-sampling"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-quasimotto-parallel-sampling">QuasiMoTTo 分散平行嘗試，以減少多餘的測試時運算</a></h4><div class="entry-body"><p>為每個問題平行產生多次嘗試，是提升答案品質既可靠又昂貴的方法，而且預設情況下各次嘗試彼此獨立，因此<strong>運算資源會浪費在重複的解法上</strong>。QuasiMoTTo 採用準蒙地卡羅取樣，讓各次嘗試更均勻地分布在解空間中。</p>
+<p>代理 harness 在單次推論不夠可靠時，會採用平行取樣。讓樣本之間產生關聯，削減的是這種模式的冗餘成本，而不是模型價格。</p></div><ul class="entry-sources"><li><a href="/story/5bd881e763537559">QuasiMoTTo: Quasi-Monte Carlo Test-Time Scaling</a></li></ul></article><article class="wiki-entry" id="2026-06-26-quantization-token-inflation"><p class="entry-meta"><time datetime="2026-06-26">Jun 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-26-quantization-token-inflation">量化後的推理模型會輸出更多 token，抵銷了每 token 的折扣</a></h4><div class="entry-body"><p>「Quantization Inflates Reasoning」指出，低位元的訓練後量化是降低推論成本的標準做法，卻會讓推理模型<strong>為得到相同答案而輸出更多 token</strong>。最終答案準確度與每個 token 的延遲，都無法反映這項隱藏的測試階段成本。</p>
+<p>真正重要的帳單是每個 token 的價格乘以耗用的 token 數。每一次降級（更小的模型、量化模型、更便宜的評審）都必須以<strong>迴圈中輸出的 token 總數</strong>來計算成本，而不是看標價。</p></div><ul class="entry-sources"><li><a href="/story/c4fa725d5c123b2d">Quantization Inflates Reasoning: Token Inflation as a Hidden Cost of Low-Bit Reasoning Models</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article><article class="wiki-entry" id="2026-06-22-anma-boundary-contracts"><p class="entry-meta"><time datetime="2026-06-22">Jun 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-22-anma-boundary-contracts">邊界契約使 Haiku 4.5 的規則違反次數從 13/19 降到 0/20</a></h4><div class="entry-body"><p>ANMA 的作者發現，較便宜的模型會忽略架構規則。在沒有引導的情況下，Claude Haiku 4.5 <strong>在 19 次執行中有 13 次違反限制</strong>；加上明確的邊界契約（YAML 規則，搭配 <code>CLAUDE.md</code>、hook 與 CI 檢查）後，<strong>20 次執行中違反 0 次</strong>。</p>
+<p>少量的契約開銷，就可能讓便宜的模型夠可靠，足以從前沿模型手中接下大部分工作。這是工具作者自行回報的小型基準測試，因此應在自己的程式碼庫上重新執行。</p></div><ul class="entry-sources"><li><a href="/story/c32171008fef614c">Show HN: ANMA, boundary contracts for cheaper AI coding agents</a></li></ul></article><article class="wiki-entry" id="2026-06-19-fine-tuned-trace-judge"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-fine-tuned-trace-judge">微調過的開放評審模型，以約 1/100 的成本達到前沿模型的追蹤記錄評審水準</a></h4><div class="entry-body"><p>LangChain 與 Fireworks 微調了一個開放模型，用來從正式環境的追蹤紀錄中挖掘感知錯誤的訊號，<strong>以約 1/100 的成本達到與前沿評審相當的表現</strong>。</p>
+<p>評估也是一項成本。對每筆追蹤紀錄都使用前沿評審，往往負擔不起；以自家追蹤紀錄訓練的小型評審，則讓持續評審成為預算的一部分，而不是只能抽樣的理由。詳見 <a href="/topic/llm-as-judge">LLM-as-judge</a>。</p></div><ul class="entry-sources"><li><a href="/story/4235792e910ea51a">Building a 100x Cheaper Trace Judge with Fireworks</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a>, <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article></details></section><section class="topic-theme" id="theme-routing"><header class="topic-theme-head"><h3>將每一輪對話路由到能勝任的最便宜模型</h3><span class="topic-theme-meta">16 entries · latest Dec 4, 2026</span><p>基準測試發現，多數代理回合不需要前沿模型；在 harness 內依對話串路由可降低 64-74% 的成本，路由策略的線上調校也開始出現。</p></header><article class="wiki-entry" id="2026-12-04-drift-monitor-gates-advisor"><p class="entry-meta"><time datetime="2026-12-04">Dec 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-04-drift-monitor-gates-advisor">一個 3.35B 的偏移評分器僅在 2% 的正常工作階段回合呼叫較強的顧問模型，並將檢查率提升至 99%</a></h4><div class="entry-body"><p>便宜的代理會偏離請求，卻仍產出看似合理的成果，而用更強的模型審查每個步驟，成本又高於代理本身。這篇論文微調了 tiny-aya-global（3.35B），讓它讀取會話並輸出 0–100 的偏離分數。分數超過門檻時，才會呼叫更強的顧問模型。</p>
+<p>在 770 個保留的真實會話上，AUROC 為 0.960，對正常步驟的誤報率為 5.4%。兩個前沿模型在相同提示詞下，於相同召回率時的誤報多出 5 至 6 倍。在 256 個會話的實際代理測試中，未被要求的檔案從每會話 2.48 個降到 0，通過任務檢查的比例從 84% 升至 99%。這只用掉偏離會話 29% 的每回合審查呼叫，以及正常會話 2% 的呼叫。</p>
+<p>已回報的漏判情況包括：刪除操作、拒絕接受修正的代理，以及在被要求的檔案內部發生的偏離。</p></div><ul class="entry-sources"><li><a href="/story/308ba66ffd9d0f8e">Drift Monitor: Calling a Smarter Model Only When a Cheaper Agent Drifts</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-observability">You can&#x27;t see why an agent did what it did</a></p></article><article class="wiki-entry" id="2026-12-02-support-agent-similarity-routing"><p class="entry-meta"><time datetime="2026-12-02">Dec 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-02-support-agent-similarity-routing">以相似度為基礎的路由將 47% 的客服工單交給便宜 40 倍的模型，支出減少 45%</a></h4><div class="entry-body"><p>Weflayr 為某位客戶的客服代理（每月 14,823 張工單，每張 3 至 5 次 LLM 呼叫）在 Claude Opus 5.5 與 GPT-6 Luna 之間做路由。針對每個請求，它會在該工作負載的基準測試中找出相似請求，據此估計各模型的品質，再選出預期能與 Opus 相當的最便宜模型。</p>
+<p>AI 評審從理解程度、準確性、行動相關性與政策遵循度，將每個回應與 Opus 的回應做比較。廠商回報的估計值：每張工單成本從 <strong>0.46 美元降到 0.25 美元</strong>（降幅 45.4%），<strong>99% 的請求表現相同或更好</strong>，1% 較差。</p>
+<p>給開發者的建議：路由器的好壞取決於針對特定工作負載的基準測試。應以經評審判定與現有模型表現相當作為路由的條件，而非依據公開排行榜。</p></div><ul class="entry-sources"><li><a href="/story/85c5516173505dae">Routing support agent LLM calls cut inference costs by 45% at the same quality</a></li></ul></article><article class="wiki-entry" id="2026-11-30-fronset-per-step-routing"><p class="entry-meta"><time datetime="2026-11-30">Nov 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-30-fronset-per-step-routing">Fronset 將每個管線步驟路由到評審團認定足夠好的最便宜模型</a></h4><div class="entry-body"><p>Fronset 是由一人打造的基準測試，並提供與 OpenAI 相容的 API。它以 LLM 評審團針對各個管線任務為模型評分，再將每個任務路由到符合品質門檻且最便宜的模型。</p>
+<p>給開發者的建議：多數管線的節省空間在於逐步驟路由，因為擷取或分類等步驟很少需要前沿模型。路由器的表現取決於評審，因此在信任門檻之前，應先用自己的任務資料抽查評審團的判定。</p></div><ul class="entry-sources"><li><a href="/story/39c71dce1cd59c8c">Show HN: Fronset – The cheapest LLM that&#x27;s good enough for a pipeline step</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/llm-as-judge">LLM-as-judge: model-graded evaluation of traces and outputs</a></p></article><details class="topic-more"><summary>Show 13 earlier entries</summary><article class="wiki-entry" id="2026-11-27-routeability-audit"><p class="entry-meta"><time datetime="2026-11-27">Nov 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-27-routeability-audit">在 66 個 LLM 的比較中，通用路由器的升級很少勝過直接使用單一最佳模型</a></h4><div class="entry-body"><p>Routeability Audit Protocol（RAP）首先檢視一個基準測試是否還有路由的空間。在粗粒度評分的測試集上，許多模型並列最佳，單一最佳模型留下的提升空間很小。在四個基準測試與 66 個 LLM 上，更大的嵌入集、降維、棄答、分群與更強的迴歸器，都未能穩定勝過單一最佳模型。明顯的增益只出現在依賴模型組合的 Omni-MATH 設定中；GPQA、MMLU-Pro 與 IFEval 則仍然困難，或對預測器敏感。</p>
+<p>給開發者的建議：信任路由器宣稱的節省效果之前，先用自己的流量檢查並列最佳比率與模型組合。無法勝過「一律使用模型 X」的路由器，只會多增加一個故障點。</p></div><ul class="entry-sources"><li><a href="/story/cf660e09947351ea">Routeability Before Routing: Routeability Audit Protocol (RAP) and RouteabilityBench for Audited LLM Model Selection</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></p></article><article class="wiki-entry" id="2026-11-26-meterrouter-budget-graphs"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-meterrouter-budget-graphs">MeterRouter 在美元預算內為每次查詢建構代理圖，以少 82% 的成本追平最佳系統</a></h4><div class="entry-body"><p>MeterRouter 以整個協作為單位進行路由：針對每個查詢，在明確的金額預算下，建構由哪些代理與模型共同處理。作者報告，在五個基準測試上，其準確率與最強的固定多代理系統相當，成本則<strong>低 82%</strong>。</p>
+<p>給開發者的建議：固定的多代理拓撲在簡單查詢上也要付出全額成本。本文的節省來自對拓撲（而不只是模型）進行具預算意識的路由。這些數字是作者在基準測試上的報告，請以自己的流量組合實測。</p></div><ul class="entry-sources"><li><a href="/story/851958f4eb1c5d85">MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-11-19-local-149m-first-tier"><p class="entry-meta"><time datetime="2026-11-19">Nov 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-19-local-149m-first-tier">一個 149M 的裝置端模型回答 70% 的手機代理步驟，其餘交給前沿模型處理</a></h4><div class="entry-body"><p>Milo Pointer 是參數量 <strong>1.49 億</strong>的手機代理第一層模型：對有把握的步驟自行回答，其餘則轉交給 Claude，且路由規則在評估前就已預先登記。在 1,000 個保留的 AndroidControl 步驟上（離線、逐步進行），約 <strong>70%</strong> 在本機處理。這些結果背後所有 Claude 呼叫以批次價格計算共花費 <strong>86.75 美元</strong>，一次訓練在單張 T4 上約需 6.4 小時。結果為作者自行回報。</p>
+<p>給開發者的啟示：以信心值把關的級聯架構，在比一般討論的「小模型」更小的規模下依然可行；而公開逐步輸出與登記紀錄，是讓人信任路由主張的基本門檻。</p></div><ul class="entry-sources"><li><a href="/story/eef9b762f0728ea7">Show HN: A 149M model handles 70% of phone-agent steps locally, Claude the rest</a></li></ul></article><article class="wiki-entry" id="2026-10-15-model-swap-behavior-transfer"><p class="entry-meta"><time datetime="2026-10-15">Oct 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-15-model-swap-behavior-transfer">會話中途更換模型時，除非先摘要歷史紀錄，否則會沿用舊模型的習慣</a></h4><div class="entry-body"><p>多工作階段代理會切換 LLM 以平衡品質與成本，並把先前的歷史交給新模型。受控實驗顯示出<strong>行為轉移</strong>：接手的模型會採用撰寫該歷史的模型之推理與行動模式。直接傳遞原始歷史時效果最強，經過摘要後則大幅減弱。</p>
+<p>作者提出的 DASH 方法在摘要時考量方向與作者身分，保留較強模型的行為，同時限制由弱到強的轉移。他們表示在多次切換中，其表現優於原始歷史與單純摘要（論文所述，未經獨立重現）。</p>
+<p>對路由器的啟示：便宜模型的回合可能透過共享歷史，拖累之後昂貴模型的回合。</p></div><ul class="entry-sources"><li><a href="/story/5ff62714bccfe1a7">New Model, Old Habits: Behavior Transfer under Model Swapping in Multi-Session LLM Agents</a></li></ul></article><article class="wiki-entry" id="2026-10-10-asana-legalon-model-matching"><p class="entry-meta"><time datetime="2026-10-10">Oct 10, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-10-10-asana-legalon-model-matching">在兩個廠商自行回報的案例研究中，依任務匹配模型層級，使代理成本降低 65 至 76 倍</a></h4><div class="entry-body"><p>兩則 OpenAI 客戶案例指出，節省成本來自依任務挑選模型，而非整體改用更便宜的模型。兩項數字皆為<strong>廠商所述</strong>，且來自客戶自行進行的測試。</p>
+<ul><li><strong>Asana</strong> 在測試中改用 Codex 中的 GPT-6 Astra，使其瀏覽器代理<strong>成本降低 76 倍、速度提升 5 倍</strong>。</li><li><strong>LegalOn</strong> 將 Astra、Sol 與 Luna 對應到不同任務類型，並按層級管理預算，使預估的每日 Codex 成本<strong>降低 65%</strong>，且開發速度未受影響。</li></ul>
+<p>兩篇文章都未公布任務組合或品質指標，因此這些比例應視為上限。可重複使用的步驟與 <a href="/topic/agent-cost#2026-10-02-open-swe-harness-router">Open SWE 的路由器</a>相同：依類型衡量每項任務的成本，再分配層級。</p></div><ul class="entry-sources"><li><a href="/story/9bf93d58cc35db99">Asana cuts model costs 76x in browser tests with GPT-6.1 Sol</a></li><li><a href="/story/45d6a2b79938283a">LegalOn halves Codex costs while maintaining development speed</a></li></ul></article><article class="wiki-entry" id="2026-10-02-open-swe-harness-router"><p class="entry-meta"><time datetime="2026-10-02">Oct 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-02-open-swe-harness-router">在 harness 中做路由，使 Open SWE 每項任務的成本中位數下降 64%，品質未下滑</a></h4><div class="entry-body"><p>LangChain 的 Open SWE 會將每個討論串的第一則人類訊息分類為三個層級之一（GLM-5.3-Flash、GPT-5.6 Sol、GPT-6 Astra），並在該討論串中沿用該模型。每個討論串的成本中位數<strong>比一律使用前沿模型低 64%</strong>，且品質沒有可測量的變化。</p>
+<p>可重複使用的是建置順序：依任務類型標註一週的執行軌跡，從每項任務成本的 Pareto 前緣挑選層級，依自己的任務組合撰寫層級標準，再以已合併 PR 比率與按讚回饋進行 A/B 測試。路由器放在 harness 中，是因為層級標準取決於代理自身的任務。<strong>討論串中途重新路由的問題尚未解決。</strong></p></div><ul class="entry-sources"><li><a href="/story/378de5b0a4ef1ffb">How to Build a Model Router in the Harness</a></li></ul></article><article class="wiki-entry" id="2026-09-18-jev-system-one-model"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-jev-system-one-model">Jev 是只負責決策／分類／路由的模型，宣稱成本比小型前沿 LLM 低 200 倍以上</a></h4><div class="entry-body"><p>TypeSafe 的 <strong>Jev</strong> 定位為「System One Model」，只負責決策、分類、路由或評分。該公司表示，在這些窄範圍的工作上，其執行速度比小型前沿 LLM <strong>快 100 倍以上，成本低 200 倍以上</strong>。</p>
+<p>它把「多數回合並不需要前沿能力」的發現，包裝成專門打造的模型，而不是建立在通用模型之上的策略。這些數字由廠商自行提供；建議在 harness 中的路由器或分類器步驟進行測試。</p></div><ul class="entry-sources"><li><a href="/story/487ee06b84c7fedd">[AINews] Jev: a “System One Model” that only decides/classifies/routes/scores — &gt;100x faster, &gt;200x cheaper than small frontier LLMs</a></li></ul></article><article class="wiki-entry" id="2026-09-07-imabo-inference-time-bandits"><p class="entry-meta"><time datetime="2026-09-07">Sep 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-07-imabo-inference-time-bandits">IMABO 在即時流量上以 bandit 方式線上調整模型選擇與檢索深度</a></h4><div class="entry-body"><p>「Bandits in Prod」指出，代理往往只能<strong>在真實請求上執行並讀取帶有雜訊的回饋</strong>，才能評判某個設定（模型選擇、檢索深度、提示策略、temperature），因為沒有具代表性的驗證集。論文把這個問題視為線上超參數最佳化與無限多臂拉霸機問題，並提出 <strong>IMABO</strong>；其 IMOSS 策略會隨時間擴大候選設定的活躍集合。</p>
+<p>作者在傳統機器學習調參與 LLM 代理設定上進行評估。它把團隊原本得手寫、也容易忘記回頭檢視的逐請求選擇自動化。</p></div><ul class="entry-sources"><li><a href="/story/0b14d37d00fa2210">Bandits in Prod: Hyperparameter Optimization at Inference Time</a></li></ul></article><article class="wiki-entry" id="2026-09-06-hydrafusion-selective-orchestration"><p class="entry-meta"><time datetime="2026-09-06">Sep 6, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-06-hydrafusion-selective-orchestration">GitHub 的 HydraFusion 在 Copilot 內，將每個程式碼撰寫步驟路由到所需的模型</a></h4><div class="entry-body"><p>GitHub 的 <strong>Project HydraFusion</strong> 是 Copilot 中的研究預覽，會把每個程式開發步驟路由給該步驟所需的模型。在<strong>受控的離線評估</strong>中，其選擇性工作流程達到或超越 Opus 5 基準，同時降低了估計的工作流程成本。</p>
+<p>這是直接內建於主流程式開發助手中的選擇性多模型編排，而不是基準測試論文。結果來自離線評估，節省的成本只是估計值，實際的生產環境數字仍有待公布。</p></div><ul class="entry-sources"><li><a href="/story/2ff277e441a4b0da">Project HydraFusion: Frontier quality via multi-model orchestration</a></li></ul></article><article class="wiki-entry" id="2026-08-22-pandora-routing-allocation"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-pandora-routing-allocation">當估計每個答案的價值成本高昂時，模型路由被視為一種資源配置問題</a></h4><div class="entry-body"><p>〈Pandora's AI Model Routing Box〉將跨異質模型、harness 與推論設定的路由，視為<strong>在價值估計成本高昂下的有效配置</strong>：要路由得好，就必須估計哪個專家模型能以最低成本給出最佳答案，而這個估計本身也要耗費運算。</p>
+<p>這為路由提供了形式化的基礎，而非僅靠啟發式方法，也點出路由器帶來的隱藏成本：做決定的代價。</p></div><ul class="entry-sources"><li><a href="/story/530f8771d0d2a226">Pandora&#x27;s AI Model Routing Box: Efficient Allocation with Costly Value Estimation</a></li></ul></article><article class="wiki-entry" id="2026-08-22-glean-routing-demand"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-glean-routing-demand">Glean：前沿模型的價格與開放權重模型的採用，正推動企業轉向路由</a></h4><div class="entry-body"><p>Glean 執行長 Arvind Jain 認為，<strong>前沿模型的成本與開放權重模型的普及</strong>，正促使各組織採用模型路由來控制 AI 支出。Glean 透過<strong>大規模的人類回饋迴圈</strong>改進自家的路由。</p>
+<p>這是買方角度對路由的論述：路由器的決策能依據正式環境的回饋持續改善，而非依賴固定的對照表，較便宜的模型才能安全地承接流量。</p></div><ul class="entry-sources"><li><a href="/story/b6461cff58b0d468">Frontier Model Cost and Open-Weights Popularity is Driving Demand for Model Routing</a></li></ul></article><article class="wiki-entry" id="2026-08-12-switchyard-7-percent-frontier"><p class="entry-meta"><time datetime="2026-08-12">Aug 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-12-switchyard-7-percent-frontier">只有 7% 的代理回合需要前沿模型；路由使成本降低 74%</a></h4><div class="entry-body"><p>LangChain 在 145 個代理任務上對 NVIDIA 的 <strong>NeMo Switchyard</strong> 路由器進行基準測試。<strong>只有 7% 的回合需要前沿模型</strong>；將其餘回合路由到較便宜的模型，使總成本降低 <strong>74%，代價是準確率下降六個百分點</strong>。</p>
+<p>代理逐回合的支出，大多花在並不需要前沿能力的呼叫上。六個百分點是否可接受取決於任務，因此路由策略需要在自己的工作負載上做評估。</p></div><ul class="entry-sources"><li><a href="/story/26b283e0296ba33f">How many of your agent&#x27;s calls actually need a frontier model?</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article><article class="wiki-entry" id="2026-07-24-millwright-self-hosted-router"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-millwright-self-hosted-router">Millwright 讓 LLM 路由器成為自行代管的基礎設施，而非廠商提供的一層服務</a></h4><div class="entry-body"><p>Millwright 是一個開源、<strong>以 Rust 打造、可自行託管的 LLM 路由器</strong>，主打節省成本、透明度與效能。作者推出這項工具之際，託管式路由器正快速增加（Ramp Router、Vercel 的 AI Gateway），而 OpenRouter 也面臨可能被收購的情況。</p>
+<p>自行掌握路由器，團隊就能控制每次請求的模型選擇，不必仰賴供應商能否持續營運。代價在於營運面：供應商整合、更新與可用性都得由團隊自行負責。</p></div><ul class="entry-sources"><li><a href="/story/483f6bab97830d53">Show HN: Millwright – Rust-based, self-hosted LLM router</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></p></article></details></section><section class="topic-theme" id="theme-caching-and-serving"><header class="topic-theme-head"><h3>快取與服務效率決定底價</h3><span class="topic-theme-meta">19 entries · latest Dec 4, 2026</span><p>90% 以上命中率的提示詞快取、KV 快取卸載、GPU 打包與按使用量計費的執行環境，在選擇模型之前就能大幅降低固定成本。</p></header><article class="wiki-entry" id="2026-12-04-gemini-mid-conversation-instructions"><p class="entry-meta"><time datetime="2026-12-04">Dec 4, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-12-04-gemini-mid-conversation-instructions">Gemini API 可在工作階段中途加入新的系統指令與工具，而不會使提示詞快取失效</a></h4><div class="entry-body"><p>Google 的 Interactions API（預覽版）可在任何一輪對話接受 <code>system_input</code> 步驟。它具有系統指令的權限，優先於使用者訊息。由於它附加在回合邊界，之前的每個 token 都維持不變並保持快取。工具變更改透過 <code>added_tools</code> 與 <code>removed_tools</code> 進行，而非編輯頂層清單；目前僅支援函式工具，不支援 MCP 伺服器。</p>
+<p>先前的兩種替代做法都有代價。改寫系統提示詞會讓整段歷史紀錄被重新處理。把規則當成使用者訊息傳送，則會讓使用者能夠模仿這些規則。</p>
+<p>給開發者的建議：在整個會話期間固定頂層指令與工具清單，並把變更（例如部署凍結、撤銷權限）以步驟形式附加。這些步驟也會出現在取回的追蹤記錄中，有助於稽核。</p></div><ul class="entry-sources"><li><a href="/story/4346a676d698d15a">Introducing mid-conversation instructions in the Gemini API</a></li><li><a href="/story/4423ff500a05e7a8">Introducing mid-conversation instructions in the Gemini API</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-11-30-snowballcost-long-responses"><p class="entry-meta"><time datetime="2026-11-30">Nov 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-30-snowballcost-long-responses">SnowballCost 量測百萬 token 等級的回應如何推高服務成本，並找出門檻長度</a></h4><div class="entry-body"><p>SnowballCost 衡量長達 <strong>100 萬個 token</strong> 的超長回應對 vLLM 與 SGLang 推論服務造成的影響，並擬合出一個經校準的成本模型，給出長輸出開始主導服務成本的門檻長度。</p>
+<p>給開發者的建議：在自行託管的架構上，長推理與失控的代理輸出是可量測的服務成本，而不只是按 token 計價的一個項目。請依實測門檻限制每個步驟的 <code>max_tokens</code>，並將長輸出流量另行定價。</p></div><ul class="entry-sources"><li><a href="/story/3426c35ef829147f">SnowballCost: A Systematic Measurement of the Impact of Ultra-Long Responses on Large Language Model Inference Services</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-11-28-build-finder-price-per-tok-s"><p class="entry-meta"><time datetime="2026-11-28">Nov 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-28-build-finder-price-per-tok-s">一個 roofline 風格的模型針對每個建置版本為自行架設的解碼速度定價，並公開其誤差</a></h4><div class="entry-body"><p>Build Finder 針對選定的開放權重模型，依解碼的<strong>每 token／秒價格</strong>為硬體配置排名。其目錄涵蓋 273 款 GPU、619 款 CPU 與 333 套系統，價格為標註日期的美國市場售價。每個運算取讀取其位元組或執行其運算所需時間中較長者，並以 424 筆單一工作階段基準測試擬合。針對並行工作階段的雙參數修正，則以 418 次實測擬合。</p>
+<p>誤差也一併公布。在 NVIDIA 上，估計值中位數<strong>偏低 11%</strong>，但在 Mac 上則<strong>偏高 1.43 倍</strong>。在擬合時未見過的 RTX 3090 上，87% 的執行落在 1.25 倍以內。模型忽略的推測式解碼（speculative decoding），實測為估計值的 <strong>2.3 倍</strong>。</p>
+<p>給開發者的建議：應以實際的工作階段數量評估自行託管推論的規模，並將 Mac 的估計視為偏樂觀。</p></div><ul class="entry-sources"><li><a href="/story/b35fcbcf3ef6343e">Estimating LLM decode speed and the price of a token per second</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><details class="topic-more"><summary>Show 16 earlier entries</summary><article class="wiki-entry" id="2026-11-25-koi-multicloud-planner"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-koi-multicloud-planner">Koi 從每次執行中學習，跨雲端與 GPU 規劃推論部署：goodput 達 1.18 倍，成本低 20%</a></h4><div class="entry-body"><p>為 LLM 工作負載選擇雲端、區域與 GPU 類型，往往意味著要選一個沒人跑過的部署方式。Koi 將每次執行視為一項實驗，以因果圖記錄其表現成因，並在下一次規劃時重複利用。在三個 Google Cloud 區域的 H100、A100 與 RTX PRO 6000 GPU 上，針對 25 種工作負載與十個模型，它達成的滿足 SLO 的 goodput 為 OpenEvolve 的 <strong>1.18 倍</strong>，每 token 成本則低 <strong>20%</strong>。若不從新的執行中學習，成效會損失 <strong>44%</strong>；沒有工具、沒有記憶的 LLM 規劃器，在模擬中的 goodput 則少了 <strong>71%</strong>。</p>
+<p>給開發者的建議：價格與機群變動時，部署位置的決策也會跟著漂移。能從自身執行中學習的規劃器，勝過固定規則。</p></div><ul class="entry-sources"><li><a href="/story/925d484a6a3e5e81">Koi: Evidence-Guided, Self-Calibrating Planning for Multi-Cloud LLM Inference</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/scalability">Agent infrastructure buckles under concurrency, not just load</a></p></article><article class="wiki-entry" id="2026-11-24-livelora-kv-migration"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-livelora-kv-migration">LiveLoRA 在 LoRA 更新期間遷移工作階段的 KV 快取，速度比重新 prefill 歷史紀錄快約 69 倍</a></h4><div class="entry-body"><p>當代理的 LoRA adapter 在工作階段中途更新時，常見做法是在新 adapter 下重新 prefill 整段歷史。<em>LiveLoRA</em> 則只將最後一個區塊的 KV cache 精確遷移到新版本。在 Qwen2.5-3B-Instruct 上，以 <strong>32 個、每個 8K token 的工作階段</strong>測試，其回報相較完整重新 prefill 的中位數加速約為 <strong>69 倍</strong>。</p>
+<p>給開發者的啟示：針對每位使用者或每個租戶的 adapter 進行持續適應，不再需要清空快取。這使得長時間執行的代理工作階段能負擔頻繁的 adapter 更新。</p></div><ul class="entry-sources"><li><a href="/story/a906191009e1abf8">LiveLoRA: Exact KV Cache Migration Across LoRA Updates for LLM Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-11-22-kv-cache-skill-fit-check"><p class="entry-meta"><time datetime="2026-11-22">Nov 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-22-kv-cache-skill-fit-check">AWS 的 KV 快取代理技能在設定前先檢查是否適用，並警告命中計數器在答案錯誤時仍可能看起來正常</a></h4><div class="entry-body"><p>AWS 發布了一項 Agent Skill，引導程式開發代理為 vLLM 或 SGLang 叢集加入以 LMCache 為基礎的分散式 KV 快取。它會先進行適用性檢查：快取只有在超過<strong>切換提示詞長度</strong>（載入 KV 狀態比重新計算更快的長度）時才划算，且提示詞必須重複出現得夠頻繁，才能抵銷快取的成本。若在具備工作階段親和性的情況下，GPU 前綴快取命中率已超過 90%，則可能不需要這項做法。</p>
+<p>所有伺服器必須共用同一組 KV 雜湊與種子，否則各自寫入的狀態彼此找不到。版面配置不一致時，可能出現<strong>命中計數器正常但答案錯誤</strong>的情況，因此應驗證兩次載入快取的執行結果一致。共用快取可能讓某個租戶從回應時間推測另一個租戶的提示詞，因此應依快取或雜湊 ID 隔離租戶。</p></div><ul class="entry-sources"><li><a href="/story/f6e744ab21c05ceb">Cut self-hosted LLM cost and latency with the distributed KV caching agent skill</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-11-14-flex-inference-for-coding-agents"><p class="entry-meta"><time datetime="2026-11-14">Nov 14, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-14-flex-inference-for-coding-agents">Flex 層級推論降低了程式碼代理的請求成本，中位延遲僅增加不到半秒</a></h4><div class="entry-body"><p>Tesseracted Labs 透過 Doubleword 以多個模型組成的集成來執行其程式碼代理，且其 harness 擴充功能預設使用折扣的 flex 推論。該團隊表示，數月來推論請求的成本節省超過 50%。</p>
+<p>在一項針對同一模型比較 realtime 與 flex 的小規模對照實驗中，flex 公布的 token 費率低了 24-27%。每組配對請求的預估成本都較低，端對端回應時間中位數增加不到半秒。作者強調這只是一次快照，並非通用結論，並公開了可執行的範例。</p>
+<p>給開發者的建議：多數代理步驟並不要求低延遲。應將延遲容量層級設為 harness 的預設，realtime 只保留給有人在等待的回合。</p></div><ul class="entry-sources"><li><a href="/story/076bcadf42543fda">Waiting a little saves us over 50% on inference</a></li></ul></article><article class="wiki-entry" id="2026-10-29-cachelint-silent-misintegration"><p class="entry-meta"><time datetime="2026-10-29">Oct 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-29-cachelint-silent-misintegration">代理程式碼中的提示詞快取錯誤會無聲失敗；CacheLint 在 571 個專案中找出 32 個</a></h4><div class="entry-body"><p>一項針對 10 個開源代理系統中 120 個提示詞快取 pull request 的實證研究發現，整合錯誤同時出現在請求端（設定錯誤）與讀取端（快取用量計算錯誤）。多數錯誤是無聲失敗：不會報錯，只是帳單變高。</p>
+<p>作者提出的 CacheLint（論文所述）使用 CodeQL 找出快取呼叫位置，並對照帶日期的供應商能力 oracle 或 LLM 防護來檢查前置條件。在 120 個已標註案例上，其精確率為 0.71、召回率為 0.78；在 571 個專案中的 32 項新發現上，精確率為 0.86，並促成 18 項上游修正，包括 Anthropic SDK 中的一項。除了程式碼，也應稽核帳單資料中的快取命中 token。</p></div><ul class="entry-sources"><li><a href="/story/acf14c1d41e7a5ef">Silent and Costly: Characterizing and Detecting Prompt-Caching Mis-Integration in LLM Agents</a></li></ul></article><article class="wiki-entry" id="2026-10-27-cloudflare-kv-cache-exposure"><p class="entry-meta"><time datetime="2026-10-27">Oct 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-27-cloudflare-kv-cache-exposure">共用的 KV 快取曾在 Workers AI 上洩漏其他租戶的提示詞，長達 13 天</a></h4><div class="entry-body"><p>Cloudflare 回報其 GLM-5.3 Workers AI 部署存在租戶隔離漏洞（廠商所述）。2026 年 8 月 27 日至 9 月 9 日間，有 155 則回應含有其他客戶近期對同一模型請求的資料。一名資安研究人員於 9 月 8 日通報，Cloudflare 於 9 月 9 日使用 SGLang 完成修復後恢復該模型。其他託管模型未受影響。</p>
+<p>重點：跨請求的快取重用是安全邊界，而不只是降低成本的手段。在多租戶服務中啟用前綴或 KV 共享之前，應測試快取命中絕不會跨租戶。</p></div><ul class="entry-sources"><li><a href="/story/89893d5f73c77515">Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></p></article><article class="wiki-entry" id="2026-10-26-keln-gateway-cache-benchmark"><p class="entry-meta"><time datetime="2026-10-26">Oct 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-26-keln-gateway-cache-benchmark">在完全相同的流量下，閘道的選擇使代理的快取命中率從 63% 擺盪到 94%</a></h4><div class="entry-body"><p>閘道廠商 Keln 在 DeepSeek V4.1 Flash 上執行了 24 小時的代理工作階段（共 13,440 回合，每個閘道 3,360 回合），分別經由 OpenRouter :nitro、Vercel、Ramp 與 Keln，其中每 20 回合有 1 回合暫停 1 至 20 分鐘。快取命中率為 Keln 94%、OpenRouter 88%、Vercel 87%、Ramp 63%（廠商所述，自行進行的基準測試）。</p>
+<p>差距來自第一回合之後完全冷啟動的回合，這取決於各閘道選擇供應商的方式。給開發者的建議：提示詞快取命中率是閘道本身的特性，因此在比較每 token 價格之前，應以自己的暫停模式實際測量。</p></div><ul class="entry-sources"><li><a href="/story/b7153f0672209bd4">AI Gateway Benchmark: OpenRouter, Vercel, Ramp, Keln</a></li></ul></article><article class="wiki-entry" id="2026-09-23-opus-55-task-cost"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-09-23-opus-55-task-cost">Opus 5.5 的實算數字：同一會話未快取成本為 11.20 美元，命中率 90% 時為 1.62 美元</a></h4><div class="entry-body"><p>Opus 5.5 定價為<strong>每百萬輸入／輸出 token $4/$20</strong>（比 Opus 5 低約 20%），快取讀取為 $0.20/Mtok（便宜約 60%）。Anthropic 列出的實際任務成本如下：</p>
+<ul><li>一個 280 萬 token 的工作階段，<strong>未使用快取需 $11.20，快取命中率 90% 時為 $1.62</strong>。</li><li>一次高 effort 的回合會增加約 $0.40 的思考成本，但可能避免成本相近的重試迴圈。</li><li>一次 $0.25 的壓縮（compaction）作業，約十個回合即可回本。</li></ul>
+<p>Anthropic 表示，Opus 5.5 的定價與訓練，是針對比 Opus 5 發表時更長、使用更多上下文的程式開發工作階段。</p></div><ul class="entry-sources"><li><a href="/story/3d1eacfa6636ae86">What a task costs on Opus 5.5 / claude.dev Blog</a></li><li><a href="/story/a26eb8af87253d8b">Coding sessions are longer and use more context. Claude Opus 5.5 is built with that in mind. | Claude by Anthropic</a></li></ul></article><article class="wiki-entry" id="2026-09-23-gpt-6-prompt-caching"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-gpt-6-prompt-caching">GPT-6 提示詞快取新增明確斷點與命中率儀表板</a></h4><div class="entry-body"><p>OpenAI 為 GPT-6 全面改版提示詞快取：<strong>更高的快取命中率、附命中率診斷的儀表板，以及明確的快取斷點</strong>，讓團隊能控制哪些內容保持快取，而不必依賴不透明的預設行為。</p>
+<p>明確的斷點與診斷功能，讓快取從碰運氣變成團隊可以設計與監控的機制，這對每回合都要重送大量固定前綴的代理迴圈尤其重要。</p></div><ul class="entry-sources"><li><a href="/story/f9027d80e820682e">Better prompt caching for GPT-6</a></li></ul></article><article class="wiki-entry" id="2026-09-20-agentcore-runtime-memory-billing"><p class="entry-meta"><time datetime="2026-09-20">Sep 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-20-agentcore-runtime-memory-billing">新的 AgentCore 執行環境依實際使用的記憶體計費，P75 冷啟動約 2 秒</a></h4><div class="entry-body"><p>Amazon Bedrock AgentCore 的新執行環境<strong>依需求載入記憶體分頁，並在工作階段閒置時回收記憶體</strong>，而不是在整個工作階段期間對完整容器計費。對已暖機的環境做快照後，映像檔從 200MB 到 2GB，<strong>P75 冷啟動都維持在約 2 秒</strong>，先前則為 5.4 至 30 秒。</p>
+<p>每 GB 費率較高，但多數代理因為不再為閒置記憶體付費，整體帳單反而較低。這是把「為行為付費，而非為占用的容量付費」的做法套用到執行環境，而不只是模型呼叫。</p></div><ul class="entry-sources"><li><a href="/story/b81a99111a5a8671">The new AgentCore runtime: Elastic, optimized, and consistently fast starts</a></li></ul></article><article class="wiki-entry" id="2026-09-02-commerce-agents-cache-segments"><p class="entry-meta"><time datetime="2026-09-02">Sep 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-02-commerce-agents-cache-segments">三段式提示詞配置在正式環境的電商代理中達到 90–99% 的快取命中率</a></h4><div class="entry-body"><p>Anthropic 的商務代理指南指出，透過在三個區段維持位元組完全相同的前綴，生產環境的<strong>提示詞快取命中率可達 90-99%</strong>：全域（很少變動）、工作階段（整段對話保持穩定）與易變（每回合都會變）。只有易變區段會使快取失效，且快取 token 的讀取速度快 1.5 至 2 倍。</p>
+<p>其降低延遲的手段包括減少回合數、加快工具速度（在引數串流時就派送工具呼叫），以及透過對真實流量做評估掃描來選擇模型。涉及支出的動作不交由模型一句話決定：採分階段、人工核准，並搭配伺服器核發的 ID 與交易上限。</p></div><ul class="entry-sources"><li><a href="/story/40944f4dff2445be">A guide to the anatomy of effective commerce agents | Claude by Anthropic</a></li></ul></article><article class="wiki-entry" id="2026-08-28-heidi-mps-gpu-packing"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-heidi-mps-gpu-packing">以 CUDA MPS 打包 ASR 請求，讓 Heidi Health 的 GPU 數量減少 75%</a></h4><div class="entry-body"><p>Heidi Health 發現，每個 ASR 推論請求只用到 <strong>NVIDIA L40S 串流多處理器的 15-20%</strong>。他們改用 CUDA 的 Multi-Process Service 與 Triton，在每張 GPU 上同時處理 4-8 個請求，而不是一個請求獨占一張 GPU，使相同吞吐量所需的 GPU 減少 <strong>75%，從 16 個執行個體降至 4 個</strong>。</p>
+<p>自行代管的帳單，往往取決於使用率而非牌價。在加購 GPU 之前，應先量測每個請求用掉多少 GPU 資源。</p></div><ul class="entry-sources"><li><a href="/story/5b17581a4141c149">Reduce ASR inference costs by 75% with NVIDIA MPS on Amazon EC2</a></li></ul></article><article class="wiki-entry" id="2026-08-09-vllm-decode-context-parallelism"><p class="entry-meta"><time datetime="2026-08-09">Aug 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-09-vllm-decode-context-parallelism">vLLM Decode Context Parallelism 使長上下文解碼吞吐量提高為三倍</a></h4><div class="entry-body"><p>vLLM 的 <strong>Decode Context Parallelism</strong> 依序列維度將 KV cache 分片到多張 GPU，而非卸載到他處；在長上下文的代理式工作負載上，相較標準張量平行，回報<strong>吞吐量提升 3 倍</strong>。</p>
+<p>在相同硬體上，每 GPU 小時的吞吐量更高，是直接的成本槓桿，而不只是延遲上的改善。部署與服務細節詳見<a href="/topic/agent-latency">代理延遲</a>。</p></div><ul class="entry-sources"><li><a href="/story/fcb5eeae253e1eba">Efficient Decode Context Parallelism with vLLM for Long Context Workloads</a></li></ul></article><article class="wiki-entry" id="2026-07-30-gke-agent-sandbox-cost"><p class="entry-meta"><time datetime="2026-07-30">Jul 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-30-gke-agent-sandbox-cost">GKE Agent Sandbox 回報，突發性工作負載下每個代理的成本降低約 75%</a></h4><div class="entry-body"><p>Google 表示，<strong>GKE Agent Sandbox</strong> 讓執行大量代理的平台團隊，每個代理的成本降低<strong>約 75%</strong>。代理的工作是突發式的，因此每個代理一台 VM（即在 VM 上跑 OpenClaw 或 Hermes 的簡單做法）會為突發之間的閒置時間付費。</p>
+<p>沙箱的選擇是成本槓桿，而不只是安全控制：代理如何被打包到基礎設施上，決定了每個代理的帳單。詳見<a href="/topic/agent-sandboxing">沙箱</a>。</p></div><ul class="entry-sources"><li><a href="/story/7f18e7dd55749326">Do more with less: How GKE can reduce your cost per agent by 75%</a></li></ul></article><article class="wiki-entry" id="2026-07-26-openlake-kv-offload"><p class="entry-meta"><time datetime="2026-07-26">Jul 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-26-openlake-kv-offload">OpenLake 將 KV cache 卸載到共用的 RAM/NVMe，使長上下文 GPU 成本降低 48%</a></h4><div class="entry-body"><p>OpenLake 是一款開源儲存引擎，將 LLM 的 KV cache <strong>從 GPU 記憶體移至共用的 RAM/NVMe 層</strong>，並在區塊離開 GPU 前先進行無損壓縮。在某台主機上快取的前綴，可從另一台主機低成本取得，而不必重新計算。</p>
+<p>在 128K 上下文的工作負載上，GPU 總時間從 <strong>1,169 秒降至 606 秒，GPU 成本降低 48.2%</strong>。隨著代理的上下文超出 GPU 記憶體容量，KV cache 卸載本身就成為一個儲存工程問題。</p></div><ul class="entry-sources"><li><a href="/story/309c04c4364dddf7">Show HN: Cuts Long Horizon Inference Costs by 50% via external KV Cache Offload</a></li></ul></article><article class="wiki-entry" id="2026-06-30-nvidia-cost-per-token"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-06-30-nvidia-cost-per-token">NVIDIA 主打每個有效 token 的成本與每瓦效能，作為採購指標</a></h4><div class="entry-body"><p>NVIDIA 以<strong>每美元與每瓦的 token 產出</strong>，而非晶片的峰值規格，來衡量基礎設施採購。其數據如下：</p>
+<ul><li>GB300 NVL72 在三個目前的開放模型上，每瓦效能為 Hopper 的 <strong>10 至 25 倍</strong>。</li><li>透過量化、分離式服務與 KV 快取卸載，單一模型在一個月內又取得<strong>純軟體帶來的 5 倍提升</strong>。</li><li>電力調配軟體可在相同電力預算下多執行<strong>最多 40% 的 GPU</strong>。</li></ul>
+<p>這些是廠商提供的數字。對自行託管的代理而言，serving 堆疊決定了價格的下限，其他所有最佳化都建立在這個基礎上。</p></div><ul class="entry-sources"><li><a href="/story/7b1828a20dc37818">How NVIDIA’s Inference Software Stack Powers the Lowest Token Cost</a></li><li><a href="/story/4f6620afcff4153a">Why Performance per Watt Is the Ultimate Metric for AI Infrastructure Efficiency</a></li></ul></article></details></section><section class="topic-theme" id="theme-price-curve"><header class="topic-theme-head"><h3>token 價格下降，工作流程支出卻上升</h3><span class="topic-theme-meta">11 entries · latest Sep 23, 2026</span><p>前沿模型與開放權重模型的每 token 價格同步下降，開放權重模型現在也贏得閘道流量，但每個代理式工作流程的支出預計仍會持續攀升。</p></header><article class="wiki-entry" id="2026-09-23-parallel-gpt-6-astra"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-parallel-gpt-6-astra">Parallel 在 GPT-6 Astra 上使研究時間與 API 成本減半</a></h4><div class="entry-body"><p>在 OpenAI 的案例研究中，Parallel 的研究代理在同一項勞動市場綜合分析任務上，改用 GPT-6 Astra 後，相較前一代模型，<strong>研究時間與 API 成本都減半</strong>。</p>
+<p>新模型若能以更少、更便宜的步驟完成工作，即使每 token 價格不是最低，也能降低每項任務的成本。不過這是廠商在發表當天公布的單一客戶結果。</p></div><ul class="entry-sources"><li><a href="/story/3fcefd9c665fb2c2">Parallel cut research time and cost in half with GPT‑6 Astra</a></li></ul></article><article class="wiki-entry" id="2026-09-23-gpt-6-sol-luna"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-gpt-6-sol-luna">OpenAI 推出 GPT-6 Sol 與 Luna，作為分開的能力／成本層級</a></h4><div class="entry-body"><p>OpenAI 推出 <strong>GPT-6 Sol 與 Luna</strong>，這兩款 GPT-6 系列模型明確定位為在日常工作中提供<strong>不同的能力與成本平衡</strong>，而不是單一的前沿層級。</p>
+<p>廠商如今直接提供讓路由器挑選的分層階梯。團隊可以在同一系列的模型之間做路由，共用相同的行為與工具，而不必混用不同供應商來取得便宜的層級。</p></div><ul class="entry-sources"><li><a href="/story/73461b3e97af0d93">Introducing GPT-6 Sol and Luna</a></li></ul></article><article class="wiki-entry" id="2026-08-28-qwen38-flash-next"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-qwen38-flash-next">Qwen3.8-Flash-Next 定價為每百萬 token 0.16／0.47 美元，在 SWE-bench Pro 上勝過 Opus 4.6</a></h4><div class="entry-body"><p>Alibaba 的 <strong>Qwen3.8-Flash-Next</strong> 定位為「極致成本效益」，定價為<strong>每百萬輸入／輸出 token $0.16/$0.47</strong>，約為 Qwen3.8-Max 的十二分之一，在 SWE-bench Pro 上得分為 <strong>62.5，高於 Claude Opus 4.6 的 53.4</strong>。</p>
+<p>Flash 系列拉大的是成本上的差距，而不是能力上的差距。比較對象是 Anthropic 較舊的模型，建議在自己的任務上與目前的選項比較驗證。</p></div><ul class="entry-sources"><li><a href="/story/bb8327f0dd55b3b1">Alibaba releases Qwen3.8-Flash-Next, targeting &quot;ultimate cost efficiency&quot;</a></li></ul></article><details class="topic-more"><summary>Show 8 earlier entries</summary><article class="wiki-entry" id="2026-08-28-open-weights-overtake-gateway"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-open-weights-overtake-gateway">開放權重模型在 Vercel 的 AI Gateway 上超越專有模型，占 token 用量的 62%</a></h4><div class="entry-body"><p>在 Vercel 的 AI Gateway 上，開放權重模型的 token 用量首度超越專有模型：<strong>某一天占 54%，另一天創下 62% 的紀錄，6 月 24 日時僅為 28%</strong>。DeepSeek-V4-Flash 是單一使用量最高的模型，前五名其餘位置由中國模型占據（StepFun 的 Step 3.7 Flash、智譜的 GLM-5.2）。</p>
+<p>價格壓力如今不只反映在牌價上，也反映在流量的流向。單一閘道的組合不代表整個市場，但這是實際量測到的路由行為，而非預測。</p></div><ul class="entry-sources"><li><a href="/story/cd7265fbc46b3ca2">DeepSeek leads surge in low-cost Chinese open-weight models on US platform</a></li></ul></article><article class="wiki-entry" id="2026-08-28-glm-53-flash"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-glm-53-flash">GLM-5.3-Flash 與 GLM-5.3 的差距在 3 分以內，成本約為七分之一</a></h4><div class="entry-body"><p>智譜的 <strong>GLM-5.3-Flash</strong> 在 Artificial Analysis 的 Intelligence Index 上，分數與較大的 GLM-5.3 相差不到三分，成本卻<strong>約只有七分之一</strong>，且所有推論都在中國晶片而非 Nvidia 硬體上執行。</p>
+<p>品質差距小、價差卻大，正是讓 Flash 級別成為路由大宗流量預設選項的典型情況。Open SWE 後來將它用作最便宜的路由層級。</p></div><ul class="entry-sources"><li><a href="/story/5f95a73de65c4e0a">GLM-5.3-Flash matches top models at a fraction of the cost, and runs without Nvidia</a></li></ul></article><article class="wiki-entry" id="2026-08-25-spend-lands-off-frontier"><p class="entry-meta"><time datetime="2026-08-25">Aug 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-25-spend-lands-off-frontier">計費資料：7 月 Opus 5 占 Anthropic 支出的 3.5%，Opus 4.8 則占 28%</a></h4><div class="entry-body"><p>FT 一篇關於 Ramp AI Index（來自約 7 萬家公司的信用卡帳單資料）的報導顯示，<strong>發布才數週的 Opus 5 在 7 月僅占 Anthropic 支出的 3.5%</strong>，而前一代 Opus 4.8 占 28%。Anthropic 的年化營收仍從 5 月的 <strong>470 億美元升至 650 億美元</strong>。</p>
+<p>支出是真實且持續成長的，只是並未集中在最新的前沿模型上。這支持了路由與推理投入程度（effort）的論點：多數任務的支出並不需要前沿能力。</p></div><ul class="entry-sources"><li><a href="/story/afd300f326ca249d">Anthropic’s best AI model struggles to attract users as cheaper tools thrive</a></li></ul></article><article class="wiki-entry" id="2026-08-19-gartner-workflow-cost-rising"><p class="entry-meta"><time datetime="2026-08-19">Aug 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-19-gartner-workflow-cost-rising">Gartner：到 2028 年，每個代理式工作流程的推論成本將上升逾 5 倍</a></h4><div class="entry-body"><p>Gartner 預測，<strong>到 2028 年為止，每個代理式工作流程的推論成本將成長五倍以上</strong>，即使每個 token 的價格持續下降。</p>
+<p>工作流程的支出取決於代理執行的步驟與工具呼叫數量，而非單一 token 的價格。當工作流程變得更具代理性，牌價下降並不保證帳單隨之下降。</p></div><ul class="entry-sources"><li><a href="/story/c26d5834adc52fbd">Inference Costs per Agentic Workflow to Increase More Than Fivefold Through 2028</a></li></ul></article><article class="wiki-entry" id="2026-08-05-mi355x-kimi-k3-cost"><p class="entry-meta"><time datetime="2026-08-05">Aug 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-05-mi355x-kimi-k3-cost">在執行 Kimi K3 的成本上，AMD 的 MI355X 低於 NVIDIA 的 B300</a></h4><div class="entry-body"><p>有報導指出，在為 Moonshot 的 Kimi K3 提供服務時，<strong>AMD 的 MI355X 在每 token 成本上低於 Nvidia 的 B300</strong>。</p>
+<p>硬體競爭從服務端而不只是模型端，壓低了開放權重模型的價格曲線。對自行代管者而言，加速器的選擇如今是依模型逐一計算每 token 成本的決策，而非預設選項。</p></div><ul class="entry-sources"><li><a href="/story/bef171cfa1a2b219">AMD&#x27;s MI355X Undercuts Nvidia&#x27;s B300 on Cost to Run China&#x27;s Kimi K3 - Startup Fortune</a></li></ul></article><article class="wiki-entry" id="2026-08-05-gpt-56-price-cut"><p class="entry-meta"><time datetime="2026-08-05">Aug 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-05-gpt-56-price-cut">GPT-5.6 將定價調降 20–80%；GPT-5.4 等級的智慧在四個月內便宜約 13 倍</a></h4><div class="entry-body"><p>GPT-5.6 將牌價調降 <strong>20-80%</strong>，而 GPT-5.4 等級智慧的成本據報<strong>在四個月內下降約 13 倍</strong>，原因被歸為遞迴式自我最佳化：利用模型來蒸餾並改進其後繼模型。</p>
+<p>前沿模型的每 token 價格下降得很快，以上一季牌價建立的成本模型已經過時。每次新版本發布時，都應重新為代理工作負載計價。</p></div><ul class="entry-sources"><li><a href="/story/053f960947801f33">[AINews] GPT 5.6 price cut by 20%-80%: Cost of GPT 5.4 Intelligence dropped 13x in 4 months due to GPT 5.6 recursive self-optimization</a></li></ul></article><article class="wiki-entry" id="2026-08-05-deepseek-price-war"><p class="entry-meta"><time datetime="2026-08-05">Aug 5, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-08-05-deepseek-price-war">DeepSeek 較便宜的新版本，讓開放權重模型在某項工作上的價差擴大到約 33 倍</a></h4><div class="entry-body"><p>隨著中國國內<strong>價格戰加劇</strong>，DeepSeek 又發布了一款更便宜的模型（Semafor）。一週後，據報 DeepSeek V4 Flash 以 <strong>72 美元跑完整套測試，比 Kimi K3 在同一項工作上便宜約 33 倍</strong>。</p>
+<p>價格戰不只壓低牌價，也拉大了各個開放權重模型版本之間的差距。同級模型之間，每項工作的成本差距可超過一個數量級，因此應在自己的任務上對成本做基準測試。</p></div><ul class="entry-sources"><li><a href="/story/d9ba824f19c5d4d4">DeepSeek releases cheaper new AI model as China’s price war intensifies - Semafor</a></li><li><a href="/story/67eb8445f6de26d6">DeepSeek V4 Flash Undercuts Rivals With Full Test Suite at $72, 33 Times Cheaper Than Kimi K3 - finance.biggo.com</a></li></ul></article><article class="wiki-entry" id="2026-08-05-chinese-open-weights-us-users"><p class="entry-meta"><time datetime="2026-08-05">Aug 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-05-chinese-open-weights-us-users">中國的開放權重模型憑藉價格贏得美國使用者</a></h4><div class="entry-body"><p>Memeburn 的報導指出，<strong>中國 AI 模型正憑藉較低成本與開放權重，在美國獲得更多使用者</strong>。</p>
+<p>這是後來在閘道流量中量測到的轉變的早期訊號：不只是能力，價格也在改變代理工作負載的執行位置。開放權重也讓買方有自行代管的選項，可限制自身受單一供應商價格變動影響的程度。</p></div><ul class="entry-sources"><li><a href="/story/22188ce2d79de3bb">Chinese AI models gain US users with lower costs and open weights - Memeburn</a></li></ul></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><span class="latest-topic">Agent loops multiply per-call latency into slow, expensive runs</span><a href="/topic/agent-latency#2026-12-04-qwen4-day-0-sparse-attention">Qwen4-35B-A3B ships Apache-2.0 with a 1M context that needs 8 GiB of KV cache in vLLM</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">Agents plan multi-step work badly — they loop, stall, or skip steps</span><a href="/topic/agent-planning#2026-12-03-feedback-refinement-illusion">On hard coding problems, best-of-N sampling beats every iterative-feedback loop at equal budget</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Agents plan multi-step work badly — they loop, stall, or skip steps</span><a href="/topic/agent-planning#2026-12-02-rectifyflow-selective-replanning">RectifyFlow repairs only the plan steps a deviation touches, halving cloud cost for edge-cloud tool agents</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">You can&#x27;t see why an agent did what it did</span><a href="/topic/agent-observability#2026-12-02-polylane-orca-bench-topology">A purpose-built on-call agent matches frontier models on ORCA-bench root causes at about 25x lower cost</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Orchestration patterns: topologies, handoffs, and harnesses</span><a href="/topic/agent-orchestration#2026-12-02-freehand-harness-decides-least">Freehand: a shell, memory, and a meter beat first-party harnesses on frontier models at 49% lower cost</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</span><a href="/topic/grounding#2026-12-02-doordash-decoupled-search-grounding">DoorDash splits web retrieval from reasoning behind a cached MCP gateway, cutting search cost 98%</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Context compaction: summarize, compress, and curate the working set</span><a href="/topic/context-compaction#2026-12-02-anchor-skill-kv-compaction">Anchor compacts procedural skills into a 4x smaller KV prefix and keeps 59-65% of tool-call fidelity</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-12-02-161-agent-fleet-review-loop">A 161-agent overnight build merged 15 streams cleanly, but its review loop burned 10M tokens unconverged</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><span class="latest-topic">Agent loops multiply per-call latency into slow, expensive runs</span><a href="/topic/agent-latency#2026-12-01-position-independent-caching-reasoning">Position-independent KV reuse speeds prefill but makes reasoning models generate longer, less accurate answers</a></span></li><li><time datetime="2026-11-29">Nov 29, 2026</time><span class="latest-main"><span class="latest-topic">Context compaction: summarize, compress, and curate the working set</span><a href="/topic/context-compaction#2026-11-29-transcript-blurring">Rhema replaces compaction with a model-free transcript digest that drops old tool output</a></span></li><li><time datetime="2026-11-29">Nov 29, 2026</time><span class="latest-main"><span class="latest-topic">Agent behavior drifts as the model, SDK, and runtime churn under it</span><a href="/topic/model-drift#2026-11-29-antigravity-custom-agent-quota">An Antigravity CLI point release silently quadrupled quota burn for custom agents</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><span class="latest-topic">Model Context Protocol: a standard interface for agent tools</span><a href="/topic/mcp#2026-11-28-google-workspace-mcp-agent-pricing">Google Workspace charges per MCP call while REST apps keep a large free allowance</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 93 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/4346a676d698d15a">Introducing mid-conversation instructions in the Gemini API</a></li><li class="ev-story"><a href="/story/4423ff500a05e7a8">Introducing mid-conversation instructions in the Gemini API</a></li><li class="ev-story"><a href="/story/968a5cc2b05b43e5">When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks</a></li><li class="ev-story"><a href="/story/308ba66ffd9d0f8e">Drift Monitor: Calling a Smarter Model Only When a Cheaper Agent Drifts</a></li><li class="ev-story"><a href="/story/53540c31dd948603">Fine-tuning an open model on our docs agent&#x27;s traces</a></li><li class="ev-story"><a href="/story/85c5516173505dae">Routing support agent LLM calls cut inference costs by 45% at the same quality</a></li><li class="ev-story"><a href="/story/07bbd68f7fe4dcf8">Harness optimization for AI agents in Strands Evals</a></li><li class="ev-story"><a href="/story/3426c35ef829147f">SnowballCost: A Systematic Measurement of the Impact of Ultra-Long Responses on Large Language Model Inference Services</a></li><li class="ev-story"><a href="/story/39c71dce1cd59c8c">Show HN: Fronset – The cheapest LLM that&#x27;s good enough for a pipeline step</a></li><li class="ev-story"><a href="/story/32197a1223e00dc2">Coding Agent Token Economics Standard</a></li><li class="ev-story"><a href="/story/3300cef8bc936b17">Show HN: Open-Sourced Code Mode to Cut ~60% of My Rust Agent&#x27;s Token Burn</a></li><li class="ev-story"><a href="/story/b35fcbcf3ef6343e">Estimating LLM decode speed and the price of a token per second</a></li><li class="ev-story"><a href="/story/cf660e09947351ea">Routeability Before Routing: Routeability Audit Protocol (RAP) and RouteabilityBench for Audited LLM Model Selection</a></li><li class="ev-story"><a href="/story/94438c04413384cb">Training a Scalable Forecasting Agent (Guest Post with Mantic)</a></li><li class="ev-story"><a href="/story/f2a29141f92b3b28">Carpool – cut LLM costs by batching tasks and compiling repeated calls into code</a></li><li class="ev-story"><a href="/story/851958f4eb1c5d85">MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems</a></li><li class="ev-story"><a href="/story/925d484a6a3e5e81">Koi: Evidence-Guided, Self-Calibrating Planning for Multi-Cloud LLM Inference</a></li><li class="ev-story"><a href="/story/b5bbb28b9ab5357e">Stop paying an LLM to re-plan the same agent task every day</a></li><li class="ev-story"><a href="/story/c39c6a595988af5c">Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance</a></li><li class="ev-story"><a href="/story/a906191009e1abf8">LiveLoRA: Exact KV Cache Migration Across LoRA Updates for LLM Agents</a></li><li class="ev-story"><a href="/story/65ec3990fe35471d">ComputeWise: Measuring and Fixing GPU Waste by AI Research Agents</a></li><li class="ev-story"><a href="/story/f6e744ab21c05ceb">Cut self-hosted LLM cost and latency with the distributed KV caching agent skill</a></li><li class="ev-story"><a href="/story/7a5e69e8b0d78e01">Five agent chores: $258 on a top model, $11 on open models</a></li><li class="ev-story"><a href="/story/dbede62d4d711d8c">Qwen3.8-27B adopted for pi agent improves benchmarks</a></li><li class="ev-story"><a href="/story/eef9b762f0728ea7">Show HN: A 149M model handles 70% of phone-agent steps locally, Claude the rest</a></li><li class="ev-story"><a href="/story/76dc46fd98b03354">In 27,280 coding agent runs, 64% of inference spend went to runs that failed</a></li><li class="ev-story"><a href="/story/62499695b24c28e4">GLM Models Cut AI Coding Costs 90% for 2k Engineers</a></li><li class="ev-story"><a href="/story/13244a5e59c39757">EnvOpt: Automated Optimization for Agent Environments</a></li><li class="ev-story"><a href="/story/076bcadf42543fda">Waiting a little saves us over 50% on inference</a></li><li class="ev-story"><a href="/story/569b9613f4d348fe">When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents</a></li><li class="ev-story"><a href="/story/61ea308958ff18b1">How Do AI Agents Waste Your Money?</a></li><li class="ev-story"><a href="/story/94430ceaa839cbc6">Claude Code regularly sends each background agent’s transcript to its model</a></li><li class="ev-story"><a href="/story/4d9b58b182c3fddf">What Claude Code&#x27;s 30-second agent summary call costs, read from the binary</a></li><li class="ev-story"><a href="/story/acf14c1d41e7a5ef">Silent and Costly: Characterizing and Detecting Prompt-Caching Mis-Integration in LLM Agents</a></li><li class="ev-story"><a href="/story/89893d5f73c77515">Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang</a></li><li class="ev-story"><a href="/story/b7153f0672209bd4">AI Gateway Benchmark: OpenRouter, Vercel, Ramp, Keln</a></li><li class="ev-story"><a href="/story/5ff62714bccfe1a7">New Model, Old Habits: Behavior Transfer under Model Swapping in Multi-Session LLM Agents</a></li><li class="ev-story"><a href="/story/40a221f953410175">Open Models have crossed a threshold</a></li><li class="ev-story"><a href="/story/9bf93d58cc35db99">Asana cuts model costs 76x in browser tests with GPT-6.1 Sol</a></li><li class="ev-story"><a href="/story/45d6a2b79938283a">LegalOn halves Codex costs while maintaining development speed</a></li><li class="ev-story"><a href="/story/378de5b0a4ef1ffb">How to Build a Model Router in the Harness</a></li><li class="ev-story"><a href="/story/aae8bc1ed323e6eb">Introducing Claude Sonnet 5.5 on AWS</a></li><li class="ev-story"><a href="/story/09e1fe5d7a6f40d9">Building with Claude Sonnet 5.5</a></li><li class="ev-story"><a href="/story/3fcefd9c665fb2c2">Parallel cut research time and cost in half with GPT‑6 Astra</a></li><li class="ev-story"><a href="/story/3d1eacfa6636ae86">What a task costs on Opus 5.5 / claude.dev Blog</a></li><li class="ev-story"><a href="/story/a26eb8af87253d8b">Coding sessions are longer and use more context. Claude Opus 5.5 is built with that in mind. | Claude by Anthropic</a></li><li class="ev-story"><a href="/story/73461b3e97af0d93">Introducing GPT-6 Sol and Luna</a></li><li class="ev-story"><a href="/story/f9027d80e820682e">Better prompt caching for GPT-6</a></li><li class="ev-story"><a href="/story/b81a99111a5a8671">The new AgentCore runtime: Elastic, optimized, and consistently fast starts</a></li><li class="ev-story"><a href="/story/1a4323f628b5253c">Dependency-Aware Trajectory Refinement for Efficient Multi-Turn Agent Fine-Tuning</a></li><li class="ev-story"><a href="/story/a3b54d5a91acaa5a">Protocol-Preserving Context Trimming for Agentic Workflows: Benefits, Failure Regimes, and Budget Guardrails</a></li><li class="ev-story"><a href="/story/487ee06b84c7fedd">[AINews] Jev: a “System One Model” that only decides/classifies/routes/scores — &gt;100x faster, &gt;200x cheaper than small frontier LLMs</a></li><li class="ev-story"><a href="/story/0b14d37d00fa2210">Bandits in Prod: Hyperparameter Optimization at Inference Time</a></li><li class="ev-story"><a href="/story/2ff277e441a4b0da">Project HydraFusion: Frontier quality via multi-model orchestration</a></li><li class="ev-story"><a href="/story/fbfd060b861c9942">How we make AI coding more cost efficient without sacrificing task quality</a></li><li class="ev-story"><a href="/story/40944f4dff2445be">A guide to the anatomy of effective commerce agents | Claude by Anthropic</a></li><li class="ev-story"><a href="/story/bb8327f0dd55b3b1">Alibaba releases Qwen3.8-Flash-Next, targeting &quot;ultimate cost efficiency&quot;</a></li><li class="ev-story"><a href="/story/cd7265fbc46b3ca2">DeepSeek leads surge in low-cost Chinese open-weight models on US platform</a></li><li class="ev-story"><a href="/story/5b17581a4141c149">Reduce ASR inference costs by 75% with NVIDIA MPS on Amazon EC2</a></li><li class="ev-story"><a href="/story/5f95a73de65c4e0a">GLM-5.3-Flash matches top models at a fraction of the cost, and runs without Nvidia</a></li><li class="ev-story"><a href="/story/0577669e18ed3998">codex 0.150.1</a></li><li class="ev-story"><a href="/story/afd300f326ca249d">Anthropic’s best AI model struggles to attract users as cheaper tools thrive</a></li><li class="ev-story"><a href="/story/530f8771d0d2a226">Pandora&#x27;s AI Model Routing Box: Efficient Allocation with Costly Value Estimation</a></li><li class="ev-story"><a href="/story/b6461cff58b0d468">Frontier Model Cost and Open-Weights Popularity is Driving Demand for Model Routing</a></li><li class="ev-story"><a href="/story/c26d5834adc52fbd">Inference Costs per Agentic Workflow to Increase More Than Fivefold Through 2028</a></li><li class="ev-story"><a href="/story/26b283e0296ba33f">How many of your agent&#x27;s calls actually need a frontier model?</a></li><li class="ev-story"><a href="/story/fcb5eeae253e1eba">Efficient Decode Context Parallelism with vLLM for Long Context Workloads</a></li><li class="ev-story"><a href="/story/682443ee05b543bd">Meta&#x27;s Mac Coding Agent Costs Up to 20x Less If You Let It Train on Your Data</a></li><li class="ev-story"><a href="/story/bef171cfa1a2b219">AMD&#x27;s MI355X Undercuts Nvidia&#x27;s B300 on Cost to Run China&#x27;s Kimi K3 - Startup Fortune</a></li><li class="ev-story"><a href="/story/053f960947801f33">[AINews] GPT 5.6 price cut by 20%-80%: Cost of GPT 5.4 Intelligence dropped 13x in 4 months due to GPT 5.6 recursive self-optimization</a></li><li class="ev-story"><a href="/story/d9ba824f19c5d4d4">DeepSeek releases cheaper new AI model as China’s price war intensifies - Semafor</a></li><li class="ev-story"><a href="/story/67eb8445f6de26d6">DeepSeek V4 Flash Undercuts Rivals With Full Test Suite at $72, 33 Times Cheaper Than Kimi K3 - finance.biggo.com</a></li><li class="ev-story"><a href="/story/22188ce2d79de3bb">Chinese AI models gain US users with lower costs and open weights - Memeburn</a></li><li class="ev-story"><a href="/story/7f18e7dd55749326">Do more with less: How GKE can reduce your cost per agent by 75%</a></li><li class="ev-story"><a href="/story/309c04c4364dddf7">Show HN: Cuts Long Horizon Inference Costs by 50% via external KV Cache Offload</a></li><li class="ev-story"><a href="/story/483f6bab97830d53">Show HN: Millwright – Rust-based, self-hosted LLM router</a></li><li class="ev-story"><a href="/story/fae52c3b17c1c504">Agentic Context Management: Solving Agent Memory and Cost by Treating Them as Lifecycle and Architecture Problems</a></li><li class="ev-story"><a href="/story/44423c0a85b4d691">claude-code v2.1.216</a></li><li class="ev-story"><a href="/story/1e95bee9c26709cb">Controlling Reasoning Effort in LLMs</a></li><li class="ev-story"><a href="/story/68e97756211ddc61">Grok 4.5 Cuts Coding-Agent Cost 80%: Near-Frontier Speed, Higher Hallucinations - Tech Times</a></li><li class="ev-story"><a href="/story/c74bb13bcd038d10">One Wikipedia page costs your AI agent 68,000 tokens</a></li><li class="ev-story"><a href="/story/c8dc1df614610019">Better tools made Copilot code review worse. Here’s how we actually improved it.</a></li><li class="ev-story"><a href="/story/9ff56fe893f2ff23">Tuning the harness, not the model: a Nemotron 3 Ultra playbook</a></li><li class="ev-story"><a href="/story/d950eaa58be54c93">NVIDIA Nemotron Achieves Benchmark-Leading Performance With LangChain Deep Agents Harness</a></li><li class="ev-story"><a href="/story/4a0a79e7203bae64">Improving Agents is a Data Mining Problem</a></li><li class="ev-story"><a href="/story/5bd881e763537559">QuasiMoTTo: Quasi-Monte Carlo Test-Time Scaling</a></li><li class="ev-story"><a href="/story/7b1828a20dc37818">How NVIDIA’s Inference Software Stack Powers the Lowest Token Cost</a></li><li class="ev-story"><a href="/story/4f6620afcff4153a">Why Performance per Watt Is the Ultimate Metric for AI Infrastructure Efficiency</a></li><li class="ev-story"><a href="/story/c4fa725d5c123b2d">Quantization Inflates Reasoning: Token Inflation as a Hidden Cost of Low-Bit Reasoning Models</a></li><li class="ev-story"><a href="/story/c32171008fef614c">Show HN: ANMA, boundary contracts for cheaper AI coding agents</a></li><li class="ev-story"><a href="/story/1c98fc492e1df243">Steering Claude Code: skills, hooks, subagents and more | Claude</a></li><li class="ev-story"><a href="/story/4235792e910ea51a">Building a 100x Cheaper Trace Judge with Fireworks</a></li><li class="ev-story"><a href="/story/19e4caf222bfb0d9">DeLM cuts multi-agent task costs without a central orchestrator</a></li></ul></details></div></section>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script></div>
+    </section>
+
+    <footer>
+      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
+      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

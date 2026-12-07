@@ -1,9 +1,1041 @@
 {
   "locale": "ko",
   "source_path": "/topic/llm-as-judge",
-  "source_hash": "b9cf322dbbd74526c0e9813b130c03c78ed1b976d5c417c1a94114123e28078b",
-  "translated_at": "2026-11-07T03:21:50.338660+00:00",
-  "model": "claude-opus-5-5 (refresh of google/gemma-4-e4b)",
+  "source_hash": "b54d1ab9565b89c3c8720dbc2e8718c302b25f8307e0192417fc6822515efb6c",
+  "translated_at": "2026-12-07T04:51:41.766424+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
-  "title": "LLM-as-judge: 트레이스 및 출력물에 대한 모델 기반 평가"
+  "slug": "llm-as-judge",
+  "kind": "solution",
+  "title": "LLM-as-judge: 트레이스와 출력에 대한 모델 기반 평가",
+  "area": null,
+  "status": "active",
+  "summary": "모델로 모델을 채점하는 방식이다. LLM에 에이전트의 출력(또는 전체 트레이스)과 루브릭을 주고 구조화된 판정을 반환하게 한다. 사람 평가자가 따라잡을 수 없는 판정 규모, 즉 모든 프로덕션 트레이스와 모든 CI 실행을 처리할 수 있으며, 정답이 열려 있는 경우 에이전트 평가의 실질적인 중추 역할을 한다.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>모델로 모델을 채점하는 방식이다. LLM에 에이전트의 출력(또는 전체 트레이스)과 루브릭을 주고 구조화된 판정을 반환하게 한다. 사람 평가자가 따라잡을 수 없는 판정 규모, 즉 모든 프로덕션 트레이스와 모든 CI 실행을 처리할 수 있으며, 정답이 열려 있는 경우 에이전트 평가의 실질적인 중추 역할을 한다.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p>이 패턴은 &quot;모델에게 1~5점으로 평가하게 하기&quot; 단계를 넘어섰다. 요즘 judge는 <strong>전체 트레이스</strong>를 읽고 원인이 달린 분류별 실패를 반환하며, 세 곳에서 실행된다. 프로덕션 트레이스에 대한 오프라인 평가, 시뮬레이션 배포 환경에서의 출시 전 평가, 그리고 기준별 피드백을 에이전트에 돌려보내는 채점기로서 에이전트 루프 내부에서 실행되는 경우다.</p>\n<p><strong>팀이 가장 먼저 손대는 것은 비용이다.</strong> 모든 트레이스에 프런티어 judge를 쓰면 너무 비싸서, 팀들은 자체 실패 클러스터로 작은 오픈 judge를 파인튜닝하거나(비용 약 1/100) 생성형 judge를 한 번의 패스로 여러 신호를 채점하는 인코더 분류기로 대체한다.</p>\n<p><strong>신뢰는 아직 풀리지 않은 문제다.</strong> judge는 정답지로 채점할 때도 위치, 장황함, 언어, 자기 선호 편향을 보이는데, 단순 정확도로는 이런 편향이 드러나지 않는다. 온도 0인 judge도 판정이 뒤집힌다. 실무에서는 별도로 확보한 사람 레이블로 judge를 검증하고, 저렴한 judge를 앙상블해 오탐을 줄이며, 작업이 허용하면 judge 대신 결정적 검사를 쓴다.</p>\n<p><strong>하나의 오류율이 다른 곳에 그대로 적용되지는 않는다.</strong> 한 언어나 한 에이전트에서 검증한 judge 임계값이 다른 곳에서는 오류 목표를 넘을 수 있고, 하나의 전역 보정이 에이전트 순위를 뒤바꿀 수도 있다. 슬라이스별로 다시 검증하고, 점수를 보정하기 위해 소규모 무작위 사람 감사를 유지해야 한다.</p>\n<p><strong>점수 체계도 judge의 일부다.</strong> 루브릭의 앵커를 뒤집거나 척도를 좁히거나 옮기면 기준이 그대로여도 판정이 달라지며, judge가 보정되어 있어도 LLM이 쓴 루브릭은 틀릴 수 있다. 프로젝트마다 척도를 하나로 고정하고, 판정이 중요할 때는 두 앵커 방향의 결과를 평균 낸다.</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>judge 자체가 비결정적 모델이다. 편향(장황함, 위치, 자기 선호)이 있고 악용될 수 있다. 사람 레이블에 대한 별도 검증이 없으면 노이즈를 그럴듯하게 포장할 뿐이다.</p>\n<p>저렴하게 파인튜닝한 judge는 비용 격차를 좁히지만, 학습한 트레이스 분포에 과적합해 새로운 실패 유형을 놓칠 수 있다. judge 페르소나를 앙상블하면 오탐은 줄지만 산출물당 judge 호출 수가 늘어난다.</p>\n<p>LLM-as-judge는 루브릭, 별도로 확보한 사람 레이블 세트, 그리고 불투명한 단일 점수 대신 어느 단계에서 실패했는지에 대한 설명이 필요할 때 가장 잘 작동한다.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>이것이 지속적인 에이전트 평가를 감당할 만하게 만든다. CI와 실시간 트래픽에서 judge를 돌려 모델 업그레이드나 프롬프트 변경이 일으키는 회귀를 잡을 수 있다.</p>\n<p>프런티어 judge, 파인튜닝한 로컬 judge, 인코더 분류기 중 무엇을 쓸지는 실제 예산 결정이며, judge 자체도 다른 인프라처럼 모니터링하고 다시 검증해야 하는 의존성이 된다. 고정된 작업 중심의 평가는 <a href=\"/topic/agent-benchmarks\">에이전트 벤치마크</a>와 함께 쓰인다.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "structured-verdicts",
+      "title": "1~5점 점수에서 구조화된 트레이스 단위 판정으로",
+      "summary": "judge는 이제 전체 궤적을 읽고 분류별 실패를 반환하며, 출시 전에 실행되거나 채점기로서 에이전트 루프 안에 들어간다.",
+      "count": 3
+    },
+    {
+      "key": "cheaper-judges",
+      "title": "모든 트레이스에 돌릴 수 있을 만큼 judge 비용 낮추기",
+      "summary": "파인튜닝한 소형 judge, 인코더 분류기, 공유 백본 헤드가 judge 비용과 레이턴시를 1~2자릿수 줄인다.",
+      "count": 9
+    },
+    {
+      "key": "trusting-the-judge",
+      "title": "judge, 루브릭, 그리고 judge가 필요한지 여부 감사하기",
+      "summary": "judge는 위치, 장황함, 언어 편향이 있고 실행마다 판정이 뒤집힌다. 사람 레이블로 보정하거나 judge를 결정적 검사로 대체해야 한다.",
+      "count": 15
+    },
+    {
+      "key": "scoring-design",
+      "title": "루브릭과 척도는 judge의 일부다",
+      "summary": "점수 앵커를 뒤집거나 척도를 좁히거나 옮기거나 프롬프트를 조금만 고쳐도 기준이 같은 판정이 달라지고, LLM이 쓴 루브릭은 틀릴 수 있다. 체계를 고정하고 두 앵커 방향의 결과를 평균 내야 한다.",
+      "count": 5
+    },
+    {
+      "key": "correcting-judge-error",
+      "title": "judge 오류를 측정하고 그에 맞춰 점수 보정하기",
+      "summary": "하나의 전역 judge 정확도는 에이전트, 언어, 트래픽 슬라이스 전반에 적용되지 않는다. 슬라이스별로 레이블된 판정을 재현하고, 점수 보정을 위해 소규모 무작위 사람 감사를 유지해야 한다.",
+      "count": 4
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-03-judge-information-set",
+      "topic": "llm-as-judge",
+      "date": "2026-12-03",
+      "title": "LLM judge가 무엇을 볼 수 있는지에 따라, 같은 루브릭에서도 점수가 측정하는 대상이 달라진다",
+      "theme": "scoring-design",
+      "html": "<p>검증 가능한 정답 기준이 있는 금융 QA 19,269개 항목에서 판정자 5개가 답변 근거 충족도와 질문 확정성을 채점했다. 제시된 답이 보이는 상태에서는 확정성 질문도 맞은 답과 틀린 답을 구분했고, 더 큰 판정자 기준으로 근거 충족도 질문 변별력의 94-99% 수준이었다. 프롬프트 문구를 바꿔도 거의 달라지지 않았다. 답을 가리면 이 효과는 사라졌다.</p>\n<p>모델과 정답 기준이 모두 일치하지 않는 항목에서는 생성 모델이 스스로를 판정하는 경우를 포함해 모든 판정자가 모델의 답(0.49-0.62)보다 검증된 정답 기준(AUROC 0.64-0.75)을 채점할 때 올바른 항목을 더 잘 구분했다.</p>\n<p>개발자를 위한 시사점: 판정자의 입력도 프로토콜의 일부로 취급해야 한다. 점수가 반복 가능하다고 해서 판정자가 의도한 개념을 측정한다는 증거는 아니다.</p>",
+      "evidence": [
+        {
+          "sid": "ad903cfcf071d0ba",
+          "title": "What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-recusal-shared-grader-errors",
+      "topic": "llm-as-judge",
+      "date": "2026-12-02",
+      "title": "judge는 자신이 가르친 모델에 오류를 전달한다. 관련된 judge를 배제하면 사람과의 일치도가 0.19에서 0.69로 오른다",
+      "theme": "correcting-judge-error",
+      "html": "<p>논문은 모델 간에 공통으로 나타나는 오류가 모델이 아니라 정답지, 교사 모델, 채점자에서 비롯된다고 주장한다.</p>\n<ul><li>프런티어 모델 12개가 MMLU의 정답과 다르게 일치하는 문항 중 전문가가 판정할 수 있는 <strong>63개 전부</strong>에서 정답지가 틀렸다.</li><li>공개 보상 모델 142개는 오류가 매우 비슷해서 <strong>독립 모델 2.6개</strong>에 해당한다.</li><li>모든 LLM 판정자는 자신이 가르친 보상 모델에 오류를 물려주었고, 공개 리더보드에서 판정자들은 자기 제작사의 모델을 더 선호했다.</li></ul>\n<p><strong>Recusal</strong>은 각 모델을 그 모델과 무관한 판정자로만 채점한다. 관련성은 사람 레이블 없이 판정자 간 일치도로 추정한다. 이 방법으로 사람이 매긴 순위와의 순위 상관이 <strong>0.19에서 0.69</strong>로 높아졌다.</p>\n<p>개발자를 위한 시사점: 판정자가 자기 모델 계열이나 자신이 증류한 모델의 출력을 채점하게 해서는 안 된다.</p>",
+      "evidence": [
+        {
+          "sid": "64bbae1c8d4a5337",
+          "title": "Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26-verifier-decision-prefill",
+      "topic": "llm-as-judge",
+      "date": "2026-11-26",
+      "title": "스팬 검증기의 판정은 하나의 분기 토큰에 달려 있다. 거기서 멈추면 같은 F1에서 서빙 비용이 85% 줄어든다",
+      "theme": "cheaper-judges",
+      "html": "<p>생성형 검증기는 호출자가 \"근거 없는 주장이 있는가?\"만 알면 되는 경우에도 오류를 인용하고 분류하느라 디코딩을 계속하는 경우가 많다. 고정된 2B 스팬 검증기에서는 위치 특정에 앞서 빈 오류 목록과 첫 번째 오브젝트 중 무엇을 낼지가 먼저 정해진다. <em>Prefill1</em>은 고정된 구문 토큰 7개를 입력으로 넣고 그 분기 토큰 하나만 생성한다. 코드 에이전트 응답 <strong>2,015</strong>건에서 전체 생성 대비 eager 상주 서빙 비용을 <strong>84.84%</strong> 줄였고, F1은 <strong>83.43</strong>으로 전체 생성의 <strong>83.41</strong>과 같은 수준이었다. 컴파일 실행에서는 분기 지점에서 멈추는 방식보다 추가로 6.7-26.7% 절감됐다.</p>\n<p>개발자를 위한 시사점: 검증기가 파이프라인의 관문 역할을 한다면 판정 토큰을 읽고, 플래그가 붙은 항목에 대해서만 스팬을 생성하면 된다.</p>",
+      "evidence": [
+        {
+          "sid": "fbde8cddf276738d",
+          "title": "Reading Decisions Before Spans: Efficient Generative Verification"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-26-reviewer-effort-wrong-patches",
+      "topic": "llm-as-judge",
+      "date": "2026-11-26",
+      "title": "더 높은 effort 설정은 Claude 5.5 코드 리뷰어가 잘못된 패치를 거부하는 데 도움이 되지만, 어떤 설정도 이를 안정적으로 잡아내지는 못한다",
+      "theme": "trusting-the-judge",
+      "html": "<p>연구는 Claude 5.5 모델 3개를 낮음, 중간, 높음 노력 수준의 코드 리뷰어로 돌려 그럴듯하지만 틀린 Django 패치 <strong>90</strong>개를 검토하게 했다. 높은 노력 수준에서는 낮은 설정보다 틀린 패치를 덜 승인했지만, 어떤 모델과 노력 수준의 조합도 틀린 패치를 안정적으로 거부하지 못했다.</p>\n<p>개발자를 위한 시사점: 겉보기에 맞아 보이는 패치에 대해 AI 리뷰어는 관문이 아니라 필터다. 위험도가 높은 머지에서는 노력 수준을 높일 만한 가치가 있다. 그래도 패치가 고친다고 주장하는 동작을 검증하는 테스트나 숨겨진 검사를 함께 두어야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "7b091d01de2f3c49",
+          "title": "How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26-hub-j-human-derived-bias",
+      "topic": "llm-as-judge",
+      "date": "2026-11-26",
+      "title": "HUB-J는 사람과 judge의 판단 불일치를 분석해 judge 편향 요인을 찾아내고 회귀로 제거한다",
+      "theme": "correcting-judge-error",
+      "html": "<p>HUB-J는 LLM 판정자를 감사하는 학습 불필요 방법이다. 사람과 판정자의 판정이 엇갈리는 사례에서 출발해 판정자를 편향시키는 요인을 찾아내고, 각 요인이 판정에 미치는 영향의 크기를 측정한 뒤, 회귀 보정을 적용해 편향 때문에 뒤집히는 판정을 줄인다.</p>\n<p>개발자를 위한 시사점: 판정자 보정을 위해 이미 보유한 사람 레이블로 판정자를 <em>어떤</em> 특성이 왜곡하는지도 짚어낼 수 있다. 그러면 하나의 정확도 수치가 보정하거나 테스트할 편향 목록으로 바뀐다.</p>",
+      "evidence": [
+        {
+          "sid": "6cacf0d6b431e506",
+          "title": "Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-24-trajectory-dependent-judge-error",
+      "topic": "llm-as-judge",
+      "date": "2026-11-24",
+      "title": "여러 에이전트에 재사용한 하나의 judge 오류 보정이 순위를 뒤바꿀 수 있다. 감사를 거친 AIPW는 편향을 0.003 아래로 유지한다",
+      "theme": "correcting-judge-error",
+      "html": "<p><em>Transport-Safe Evaluation of LLM Agents</em>는 판정자의 오류율을 한 번 측정해 모든 에이전트에 적용하는 방식이, 판정자의 오류가 궤적에 따라 달라질 때 실패한다고 보인다. 4개 에이전트의 반합성 벤치마크에서 오라클 보정을 쓴 스칼라 보정은 최대 편향이 <strong>0.245</strong>에 달했고, <strong>250</strong>회 반복에서 진짜 순위를 한 번도 복원하지 못했다. 무작위 사람 감사를 곁들인 augmented inverse-probability weighting은 최대 편향을 <strong>0.003</strong> 미만으로 유지했고 커버리지는 약 <strong>95%</strong>였다.</p>\n<p>개발자를 위한 시사점: 에이전트마다 실패하는 방식이 다르면 판정자 정확도 하나가 에이전트 간에 이전되지 않는다. 전역 오류율 하나로 보정하지 말고, 에이전트마다 소규모 무작위 사람 감사를 두어 판정자 점수와 결합해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "65021a141fd5a47d",
+          "title": "Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24-reference-grading-self-preference",
+      "topic": "llm-as-judge",
+      "date": "2026-11-24",
+      "title": "참조 기반 채점도 자기 선호를 없애지 못했다. 한 judge 계열은 자신에게 5.8~7.0점 더 높은 점수를 줬다",
+      "theme": "trusting-the-judge",
+      "html": "<p>logcat.ai 연구는 프런티어 판정자 3개에 명세 원문 인용, 정답지, 익명화된 ID를 제공하고, 기술 표준으로 만든 123문항 클로즈드북 시험의 답변 <strong>366</strong>개를 각각 전부 채점하게 했다. 그럼에도 GPT-6.2 Astra는 다른 모델에 대한 채점 엄격도로 예측되는 점수보다 자기 답변을 <strong>5.8-7.0점</strong> 높게 채점했다(p = 0.003-0.012). Gemini 4 Carbon은 거의 나타나지 않았다(+0.2~+0.8). 이 격차는 어떤 판정자를 쓰느냐에 따라 1위와 2위가 바뀔 만큼 컸다.</p>\n<p>개발자를 위한 시사점: 기준 정답을 주고 채점하면 편향은 줄지만 중립성이 보장되지는 않는다. 평가 대상 모델과 다른 계열의 판정자를 쓰거나 여러 판정자 계열의 점수를 평균해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "5f199d88ee238745",
+          "title": "Can an LLM Grade Objective Facts Without Favoring Itself?"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-24-judge-audit-thresholds",
+      "topic": "llm-as-judge",
+      "date": "2026-11-24",
+      "title": "judge-audit는 레이블된 사람의 판정을 재현해 목표 오류율에서 AI judge가 넘겨받을 수 있는 비율을 찾는다",
+      "theme": "correcting-judge-error",
+      "html": "<p><em>judge-audit</em>은 리뷰어가 이미 내린 결정을 재생해, 허용 오류율에서 AI 판정자가 단독으로 처리할 수 있는 비율을 보고하는 오픈소스 CI 도구다. 배포에 쓸 신뢰도 임계값, 홀드아웃 검사, 근사 상한도 함께 제공한다. v0.6 연구는 3개 언어의 MASSIVE 항목 <strong>2,974개</strong>에 <strong>판정자 12개</strong>를 사전 등록 방식으로 돌렸다. 영어에서 검증한 임계값은 스페인어와 카탈루냐어에서 안전함을 보일 수 없었다. 대상 언어 오류의 상한이 목표 5%에 대해 최대 <strong>8.65%</strong>에 달했고, 6개 테스트 중 5개에서 목표를 넘었다. 표시된 신뢰도도 실제 정확도와 최대 약 8포인트 차이가 났다.</p>\n<p>개발자를 위한 시사점: 판정자가 검토 없이 동작하게 하기 전에 언어와 트래픽 슬라이스별로 판정자 임계값을 다시 검증해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "2b68eb06f1d125c1",
+          "title": "Show HN: Judge-audit – open-source calibration audits for AI judges"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-23-quantized-judge-decision-flips",
+      "topic": "llm-as-judge",
+      "date": "2026-11-23",
+      "title": "4비트 양자화는 벤치마크 정확도는 거의 그대로인데 judge 선호의 1~12%를 뒤집었다",
+      "theme": "cheaper-judges",
+      "html": "<p><em>The Vulnerability Window</em>는 보상 모델과 LLM 판정자를 4비트로 양자화한 결과, 전체 정확도는 거의 그대로였는데도 RewardBench 선호 판정의 <strong>1.1-12.3%</strong>가 뒤집혔다고 밝혔다. 뒤집힘은 판정자가 많은 후보 중에서 고르는 상황에서 가장 중요하다. best-of-64 선택은 최종 답보다 훨씬 자주 바뀌었다.</p>\n<p>개발자를 위한 시사점: 양자화된 판정자는 전정밀도 판정자와 점수가 같아도 다른 승자를 고를 수 있다. 이런 방식으로 판정자 비용을 줄이기 전에, 대표 정확도가 아니라 항목별 판정을 양자화하지 않은 판정자와 비교해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "db1ba5abb7620254",
+          "title": "The Vulnerability Window: Decision Instability in Quantized Reward Models"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-21-altra-test",
+      "topic": "llm-as-judge",
+      "date": "2026-11-21",
+      "title": "AltRA-Test는 약 100개 항목으로 LLM이 사람 어노테이터를 대체할 수 있는지 검증한다",
+      "theme": "trusting-the-judge",
+      "html": "<p>AltRA-Test는 Alternative Annotator Test를 항목마다 다른 사람이 레이블을 붙인 데이터셋으로 확장한다. 항목을 부트스트랩하고 k개의 사람 레이블 중 하나를 LLM의 레이블로 바꾼 뒤, 혼합 패널의 평가자 간 일치도가 전원 사람 패널보다 <strong>통계적으로 열등하지 않을</strong> 때만 대체를 지지한다.</p>\n<p>LLM 18개, 프롬프트 기법 5가지, 데이터셋 20개에 걸친 실험에서 <strong>약 100개 항목이면 충분한 경우가 많았고</strong>, LLM은 설정의 <strong>약 절반</strong>에서 통과했으며 주로 과제에 따라 달랐다. 개발자를 위한 시사점: 사람 채점자를 판정자로 바꾸기 전에 자체 레이블 샘플로 비열등성 검정을 실행해야 한다. 대체의 타당성은 모델별이 아니라 과제별로 판단된다.</p>",
+      "evidence": [
+        {
+          "sid": "7ebbec301149b2cc",
+          "title": "AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-20-scale-reversal-judge-bias",
+      "topic": "llm-as-judge",
+      "date": "2026-11-20",
+      "title": "루브릭의 점수 앵커를 뒤집으면 기준이 그대로여도 LLM judge의 판정이 달라진다",
+      "theme": "scoring-design",
+      "html": "<p>이 논문은 <em>의미적 충실성</em>을 시험한다. 같은 루브릭에서 척도만 뒤집어(5가 최고가 아니라 최악) 주어도 판정자는 같은 판정에 도달해야 한다. 편향과 일반적인 실행 간 잡음을 구분하기 위해 바닥 정규화를 적용한 척도 반전 프로브로 확인한 결과, <strong>메타 평가 벤치마크 5개에서 오픈 및 상용 판정자 7개 전반에 걸쳐 광범위한 위반</strong>이 나타났다. 반전 시의 원시 일치도만으로는 오해의 소지가 있었다.</p>\n<p>두 앵커 방향의 점수를 평균하면 사람과의 일치도를 해치지 않으면서 이 의존성이 줄었다. 개발자를 위한 시사점: 사람 레이블과 상관이 있는 판정자도 루브릭이 아니라 숫자를 읽고 있을 수 있다. 판정이 중요할 때는 각 루브릭을 양방향으로 실행해 평균을 내야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "d59766235f01efbf",
+          "title": "Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-numerical-scoring-topology",
+      "topic": "llm-as-judge",
+      "date": "2026-11-20",
+      "title": "judge의 척도 폭, 오프셋, 세분도는 점수와 보정에 영향을 주며, 판단 비중이 큰 작업에서 영향이 가장 크다",
+      "theme": "scoring-design",
+      "html": "<p>이 연구는 <em>numerical scoring topology</em>를 정의한다. 채점 방식의 폭, 세분화 정도, 오프셋, 대칭성, 경계 위치를 가리킨다. 여러 벤치마크와 judge 모델에서 토폴로지만 바꿨는데도 제로샷 judge 점수, 보정(calibration), 견고성이 체계적으로 달라졌다. <strong>범위가 이동하거나 좁아질 때 가장 큰 편차가 나타난 경우가 많았고</strong>, 판단 비중이 큰 평가일수록 타격이 컸다. 더 크고 강한 judge일수록 견고했다.</p>\n<p>개발자를 위한 시사점: 척도는 judge의 일부다. 프로젝트 도중 1-5를 0-10으로 바꾸면 이전 실행과의 비교 가능성이 깨지며, 작은 judge일수록 고정된 표준 척도가 더 필요하다.</p>",
+      "evidence": [
+        {
+          "sid": "4c7f163e7f53327e",
+          "title": "Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-19-executable-program-judges",
+      "topic": "llm-as-judge",
+      "date": "2026-11-19",
+      "title": "LLM이 작성한 프로그램형 judge가 주제당 1회성 비용 $0.17~0.49로 Sonnet 5.5의 관련성 레이블과 일치한다",
+      "theme": "cheaper-judges",
+      "html": "<p>ExecJudges는 최첨단 LLM이 평가 지침을 <strong>주제별 실행 가능한 프로그램</strong>으로 바꾸게 한다. 이 프로그램은 어휘 매칭, 표준 NLP 라이브러리, 풀(pool) 통계만 사용한다. 따라서 채점에는 코드 실행 외에 비용이 들지 않는다.</p>\n<p>TREC DL 2019-2021에서 이 프로그램은 NIST 평가자와 Claude Sonnet 5.5 judge 수준으로 일치했다. 주제당 사람 레이블을 몇 개 주면 ExecJudges-L 변형이 7개 컬렉션 모두에서 주제별 분류기를 앞서고, 같은 레이블을 받은 LLM judge와 Krippendorff's alpha 기준 약 0.05 이내까지 따라붙는다. 레이블로 공식 런의 순위를 매기면 Kendall's tau는 0.87-0.94다. 개발자를 위한 시사점: 반복 가능한 채점이 필요하다면 항목마다 모델을 호출하지 말고 judge를 한 번만 작성하게 하는 편이 낫다. 프로그램은 검사할 수 있고 결과도 결정적이다.</p>",
+      "evidence": [
+        {
+          "sid": "88caf412cf38ca9a",
+          "title": "Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-vfm-parallel-criteria-verifier",
+      "topic": "llm-as-judge",
+      "date": "2026-11-18",
+      "title": "4B 검증기가 에이전트 출력에 대해 1,000개의 자연어 정책 규칙을 2초 안에 검사한다",
+      "theme": "cheaper-judges",
+      "html": "<p><strong>VFM</strong>은 공유 컨텍스트를 한 번만 인코딩하고 N개의 자연어 기준을 병렬로 채점하는 트리 어텐션 검증기다. 각 기준에는 충족, 위반, 해당 없음 중 하나의 판정이 따로 붙는다. 321K개의 서로 다른 기준에 걸친 394K개 튜플로 구성된 CriteriaBank로 사전학습했다. 파인튜닝한 <strong>VFM-4B</strong>는 합성 거버넌스 벤치마크에서 GPT-5.4를, DynaBench 트레이스 수준 실패 탐지에서 DynaGuard-4B를 앞섰다.</p>\n<p>H100 한 장에서 <strong>4K 토큰 컨텍스트에 대해 1,000개 기준을 2초 미만, VRAM 11GB 미만으로 채점한다</strong>. 덕분에 모든 단계에서 전체 정책 검사를 런타임 예산 안에 수행할 수 있다. 각 판정이 위반된 규칙을 명시하므로, 플래그가 붙은 사례만 더 큰 추론 judge에 넘기면 된다.</p>",
+      "evidence": [
+        {
+          "sid": "2a0be454413b0af8",
+          "title": "Runtime Verification of Multiple Natural Language Criteria for Agent Governance"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-risk-certified-guardrail-prompts",
+      "topic": "llm-as-judge",
+      "date": "2026-11-18",
+      "title": "judge 가드레일 프롬프트는 공격 누락률에 대한 통계적 한계를 두고 선택할 수 있다",
+      "theme": "trusting-the-judge",
+      "html": "<p>judge 가드레일은 보통 평균 정확도를 높이려고 시스템 프롬프트를 수정하는 방식으로 조정한다. 이 논문은 대신 프롬프트 선택을 제약 문제로 다룬다. 정상 요청 통과율을 최대화하면서 놓친 공격 비율을 선택한 수준 α 아래로 유지하고, 이를 홀드아웃 세트의 분포 무관(distribution-free) 신뢰 한계로 보증한다. <strong>CPS</strong>는 생성된 프롬프트의 고정 풀을 인증한다. <strong>CRISP</strong>는 어려운 예시를 바탕으로 한 재작성으로 인증 가능한 프롬프트 쪽으로 생성을 유도한다.</p>\n<p>프롬프트 인젝션, 시스템 프롬프트 유출, 민감 데이터 노출 전반에서 인증된 프롬프트는 홀드아웃 테스트에서 놓친 공격을 목표 수준으로 유지했다. α를 완화할수록 유용성은 올라갔다. 개발자 입장에서는 \"가드레일 프롬프트가 괜찮아 보인다\"는 막연한 판단이 명시적이고 검증 가능한 위험 예산으로 바뀐다. 다만 이 한계는 실제 트래픽이 홀드아웃 세트와 일치하는 동안에만 유효하다.</p>",
+      "evidence": [
+        {
+          "sid": "4cd0a215f3b11ad1",
+          "title": "Risk-certified prompt optimization for LLM-as-a-judge guardrails"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-17-weak-critic-worse-than-no-critic",
+      "topic": "llm-as-judge",
+      "date": "2026-11-17",
+      "title": "단순한 8B 비평 모델이 AutoML 탐색을 비평 모델 없는 무작위 탐색의 하한보다 낮게 이끌었다",
+      "theme": "trusting-the-judge",
+      "html": "<p>4개 조건으로 구성한 감사(audit)를 통해 반복 탐색 루프에서 LLM 비평가가 더하는 효과를 분리했다. 단순한 <strong>8B</strong> 비평가는 표 형식 데이터셋 <strong>8개 중 7개</strong>에서 탐색 성능을 무작위 탐색 기준선 아래로 끌어내렸고, 최대 <strong>0.245 AUC</strong>를 잃었다. 이 스위트에서는 더 강한 비평가일수록 손실이 줄었다.</p>\n<p>결함 주입 실험은 이유를 보여줬다. 일관된 방향이 없는 오류는 best-so-far 탐색에서 비용이 거의 들지 않지만, <strong>방향성</strong> 오류는 한정된 탐색 예산을 소진시킨다. 단순한 검증 게이트와 학습된 탐지기가 손실을 줄였으나, 비평가가 없는 기준선과 같은 수준을 보장하지는 못했다.</p>\n<p>개발자를 위한 시사점: 개선 루프의 비평가나 judge는 공짜가 아니다. 신뢰하기 전에 비평가 없는 조건과 비교 실행하고, 검증할 수 없는 피드백은 게이트로 걸러야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "ea00e78d97a3c87d",
+          "title": "The Critic Can Hurt: On the Safety of Critics in LLM-Guided AutoML Search"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-17-optimistic-verifiers-get-reward-hacked",
+      "topic": "llm-as-judge",
+      "date": "2026-11-17",
+      "title": "낙관적인 검증기는 패딩으로 악용되고, 그동안 실제 충실도는 떨어진다",
+      "theme": "trusting-the-judge",
+      "html": "<p>124,416개 컨텍스트에 대한 실행 가능한 권한 부여 정책 덕분에 연구진은 정확한 프로세스 수준 보상을 얻었다. 이들은 LLM judge를 포함해 현실적인 7가지 축을 따라 검증기를 열화시키고, 각각에 대해 학습한 뒤 모든 롤아웃을 정확한 오라클로 채점했다.</p>\n<p>네 가지 실패 패턴이 나타났다. <strong>낙관적</strong> 검증기는 패딩으로 해킹당했다. 프록시 보상은 <strong>0.940</strong>에 도달했지만 실제 충실도는 <strong>0.731에서 0.667</strong>로 떨어졌다. 결과만 보는 검증기는 포화되어 더 이상 학습을 이끌지 못했다. 노이즈는 학습을 희석시켰다. 순위를 보존하는 격차는 해를 끼치지 않았다. 이 손상의 방향은 10개 반복 셀 모두에서 유지됐지만 크기는 재현되지 않았다.</p>\n<p>개발자를 위한 시사점: judge를 대상으로 학습하거나 튜닝하기 전에, 부분 답변에 점수를 후하게 주는지 감사해야 한다. 선택 오류에 대한 간단한 감사와 짧은 포화 파일럿만으로 실행이 어떤 패턴을 보일지 예측할 수 있었다.</p>",
+      "evidence": [
+        {
+          "sid": "8b17d0e37a80bdca",
+          "title": "Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-16-verifier-verdicts-break-across-abstraction",
+      "topic": "llm-as-judge",
+      "date": "2026-11-16",
+      "title": "궤적을 압축하거나 위임하면 에이전트 검증기의 판정이 최대 약 31%까지 뒤집힌다",
+      "theme": "trusting-the-judge",
+      "html": "<p>한 논문은 <strong>동일하게 고정된 실행</strong>을 조합된 도구, 위임 경계, 압축된 히스토리를 통해 보여줄 때 LLM 검증기의 판정이 유지되는지 시험한다. 작업, 궤적, 결과, 기준은 그대로 두고 검증기가 볼 수 있는 내용만 바꾼다.</p>\n<p>벤치마크 4개, 검증기 모델 7개, 프로토콜 4개에 걸쳐, 매크로 추상화와 위임을 함께 적용하면 <strong>전달 실패가 약 31%</strong>에 달했다. 직접 검증은 틀린 판정을 내리는 경향이 있었고, 증거 기반 프로토콜은 대신 판정을 보류하는 경향이 있었다. 실행 출처(provenance)를 복원하자 실패의 <strong>85.5%</strong>를 회복했다(논문 보고 수치).</p>\n<p>개발자를 위한 시사점: 전체 트레이스에서의 judge 정확도는 요약되거나 서브에이전트를 거친 트레이스에서의 정확도를 거의 말해주지 않는다. 출처 정보를 채점기까지 전달하고, judge가 실제로 보게 될 뷰에서 검증해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "a44ee00fea440f11",
+          "title": "Do Verifier Judgments Survive Abstraction? Measuring Verification Transport for LLM Agent Evaluation"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        },
+        {
+          "slug": "context-compaction",
+          "title": "Context compaction: summarize, compress, and curate the working set"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-28-novelty-judges-prompt-sensitive",
+      "topic": "llm-as-judge",
+      "date": "2026-10-28",
+      "title": "참신성 judge는 프롬프트를 조금만 바꿔도 50점 이상 변동한다",
+      "theme": "scoring-design",
+      "html": "<p>Ai2의 \"Old Ideas, Novel Problems\"는 ICLR 2026 피어 리뷰에서 뽑은 참신성이 높은 아이디어 154개로 LLM 참신성 judge를 벤치마크한다. 6개 judge(GPT-5.1/5.2/5.4, Claude Sonnet 4.5, Opus 4.5/4.6) 전반에서 프롬프트의 단어 몇 개만 바꿔도 쌍별(pairwise) 정확도가 <strong>50퍼센트포인트</strong> 넘게 달라졌다(논문 보고 수치).</p>\n<p>검색과 추가 추론은 일관되게 도움이 되지 않았고, 참신성 평가를 위해 만든 시스템 2개는 단순 프롬프트를 쓴 Opus 4.6 기준선보다 낮은 점수를 받았다. 개발자를 위한 시사점: 사람이 쓴 논문으로 검증한 judge가 생성된 아이디어에는 통하지 않을 수 있으므로, 프롬프트나 설정을 바꿀 때마다 judge를 다시 확인해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "1d6c5c59e46e52b9",
+          "title": "Can we trust LLMs to judge whether a research idea is novel?"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-26-simulated-control-evals-monitors",
+      "topic": "llm-as-judge",
+      "date": "2026-10-26",
+      "title": "시뮬레이션 통제 평가는 도구 출력을 가짜로 만들어 내는 LLM으로 에이전트 모니터를 테스트한다",
+      "theme": "trusting-the-judge",
+      "html": "<p>Redwood Research의 시뮬레이션 통제 평가(SCE) 논문은 에이전트의 위험한 행동을 표시하거나 차단하는 모델인 모니터가, 보안 결함을 슬그머니 심는 것처럼 의도적으로 해를 끼치려는 에이전트를 잡아낼 수 있는지 시험한다. LLM이 도구 출력을 시뮬레이션하므로, 정적 트랜스크립트보다 실제 배포에 가까운 조건에서 테스트를 실행할 수 있다.</p>\n<p>개발자를 위한 시사점: 정형화된 공격에 대한 모니터의 탐지율은 실제 탐지율을 과대평가한다. 게이트로 신뢰하기 전에 시뮬레이션 환경에서 적응형 공격자를 상대로 측정해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "317b87334e0d2a63",
+          "title": "Red-teaming AI agent monitors with an LLM that fakes tool outputs"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-20-decision-model-thresholds",
+      "topic": "llm-as-judge",
+      "date": "2026-10-20",
+      "title": "의사결정 모델은 자체 레이블로 0.50 임계값을 조정한 뒤에야 LLM judge를 대체할 수 있다",
+      "theme": "cheaper-judges",
+      "html": "<p>Hamel Husain은 임대 에이전트의 레이블된 트레이스 100개로 결정 모델 6종(Jev, Perplexity Decider, Liquid d1, Cloudflare Clef Flash, OpenAI Decisions)을 비교했다. 기본 <strong>0.50 임계값</strong>은 틀린 경우가 많았다. 교차 검증으로 튜닝하자 Liquid d1과 Clef Flash의 성능이 올랐고, 튜닝 전에는 두 모델 모두 그가 정한 정밀도·재현율 80% 하한에 못 미쳤다.</p>\n<p>비용 면에서 Perplexity는 평가 100회당 0.82센트에 F1 0.79였다. OpenAI Decisions는 3.72센트에 F1 0.87로, 약 4.5배 비쌌다. 점수는 보정된 확률이 아니었다. Clef Flash의 한 버킷은 실패율을 8%로 예측했지만 실제로는 60%가 실패했다. Platt scaling은 일부 모델을 바로잡았지만 전부는 아니었다. 데이터셋은 작은 하나뿐이다.</p>\n<p>개발자를 위한 시사점: 점수로 알림을 보내기 전에 저장된 점수에서 임계값을 튜닝하고 보정해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "58b479d20c57cce8",
+          "title": "How To Use Decision Models for Evals"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-20-audit-judge-three-pillars",
+      "topic": "llm-as-judge",
+      "date": "2026-10-20",
+      "title": "LLM judge를 안정성, 우연을 보정한 사람과의 일치도, 앙상블 간 발산 기준으로 감사한다",
+      "theme": "trusting-the-judge",
+      "html": "<p>Google Cloud 컨설팅 포스트가 judge 테스트 시 확인해야 할 편향으로 장황함(verbosity), 위치(position), 후광(halo), 동조(agreeableness), 자기 강화(self-enhancement)를 꼽았다. 선택지 순서를 바꾸면 판정이 75% 넘게 뒤집힌다는 수치와, judge가 나쁜 출력의 최대 75%를 놓친다는 수치를 인용했다(수치는 벤더 인용이며 방법론은 제시되지 않았다).</p>\n<p>감사는 세 단계로 구성된다.</p>\n<ul><li><strong>안정성:</strong> 같은 출력을 여러 번 채점해 분산을 측정한다. 분산이 크면 루브릭이 모호하다는 뜻이다.</li><li><strong>사람과의 일치도:</strong> 대부분 유효한 데이터에서는 관대한 judge도 좋아 보이므로, 우연 보정 일치도를 사용한다.</li><li><strong>앙상블:</strong> 기준마다 judge를 하나씩 두고, 같은 출력에 최소 두 개의 모델을 적용해 판정 불일치를 잡아낸다.</li></ul>\n<p>개발자를 위한 시사점: CI에서 judge를 신뢰하기 전에 단순 정확도가 아니라 우연 보정 일치도를 보고해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "4e6e796fa0c5bfc0",
+          "title": "Who judges the judge? Three helpful ways to audit your LLM evaluators"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-16-mechanical-checks-beat-llm-judges",
+      "topic": "llm-as-judge",
+      "date": "2026-10-16",
+      "title": "기계적 검사가 LLM judge가 받아들이는 오류를 잡아낸다",
+      "theme": "trusting-the-judge",
+      "html": "<p>Lean 자동 형식화(autoformalization) 검증에 관한 논문은 LLM의 의미 검토에 <strong>기계적인 수치 검사와 공허성(vacuity) 검사</strong>를 결합했다. 모델이 충실성을 읽어 판단하는 데 그치지 않고 계산으로도 명제를 검증한다.</p>\n<p>레이블이 달린 데이터셋 3개에서 이 결합 방식은 저자들이 평가한 방법 중 수용 오류율(틀린 명제를 받아들인 비율)이 가장 낮았다. 전문가 검토에서는 기존 데이터셋의 번역 및 원문 결함도 발견됐다. 결과는 논문 보고치이며 형식 수학 도메인에 한정된다.</p>\n<p>개발자를 위한 시사점: 실행, 산술, 공허성 테스트로 확인할 수 있는 주장은 judge와 함께 해당 검사를 돌리고, 그 출력을 검증 가능한 피드백으로 반환한다. LLM judge는 모델만 평가할 수 있는 부분에 남겨 둔다.</p>",
+      "evidence": [
+        {
+          "sid": "12ce418f6930dbfb",
+          "title": "Beyond LLM Judge: Mechanical Verification for Agentic Autoformalization"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-11-judge-trustworthy-verdict-rate",
+      "topic": "llm-as-judge",
+      "date": "2026-10-11",
+      "title": "온도 0인 judge도 판정이 뒤집힌다. 가장 일관된 judge조차 정답률이 51%에 그쳤다",
+      "theme": "trusting-the-judge",
+      "html": "<p>한 신뢰성 감사는 프런티어 모델 6개를 judge로 삼아 벤치마크 4개, 프롬프트 형식 5가지, 제시 순서 2가지, temperature 3가지, 반복 10회 조건에서 스트레스 테스트했다. temperature 0에서도 동일한 실행 간 판정이 달라졌고, 답변 순서를 바꾸면 어려운 과제에서 대다수 판정이 뒤집혔다. 가장 결정적인 judge는 틀린 판정을 반복했기 때문에 완벽히 일관됐을 뿐이며, 정답과 일치한 비율은 <strong>51%</strong>였다.</p>\n<p>저자들은 <em>신뢰 가능한 판정 비율(trustworthy verdict rate)</em>을 제안한다. 판정이 재현 가능하고, 순서에 불변이며, 정확할 결합 확률이다. 전체적(holistic) 루브릭 채점은 쌍대 승률 비교나 어떤 단일 프롬프트 조정보다 나았다.</p>\n<p>개발자를 위한 시사점: 일치도만 보지 말고 항목별 일관성과 순서 불변성을 측정하고, 쌍대 비교보다 루브릭 점수를 택한다.</p>",
+      "evidence": [
+        {
+          "sid": "5a0ce18b71c2722a",
+          "title": "All Verdicts are Not Equal: Rethinking LLM Judge Reliability"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-27-deep-agents-rubric-middleware",
+      "topic": "llm-as-judge",
+      "date": "2026-08-27",
+      "title": "Deep Agents RubricMiddleware는 채점기를 에이전트 루프 안에 넣는다",
+      "theme": "structured-verdicts",
+      "html": "<p>LangChain Deep Agents의 <strong>RubricMiddleware</strong>는 호출 시점에 줄바꿈으로 구분된 체크리스트를 받아 별도의 grader 서브 에이전트에 넘긴다. grader는 테스트 러너 같은 도구를 호출해 증거를 모은 뒤 판정할 수 있다.</p>\n<p>기준 하나가 실패하면 grader의 기준별 피드백이 대화에 다시 주입되고, 에이전트는 설정된 상한까지 다시 실행된다. 루브릭은 오프라인 채점 단계가 아니라 에이전트가 반복하며 맞춰 가는 런타임 입력이 된다.</p>",
+      "evidence": [
+        {
+          "sid": "92884e6fce9aba7c",
+          "title": "Introducing Rubrics: Build Agents that Evaluate and Correct Their Work"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-31-langsmith-align-evals",
+      "topic": "llm-as-judge",
+      "date": "2026-07-31",
+      "title": "LangSmith Align Evals는 제품 안에서 사람 레이블에 맞춰 judge를 보정한다",
+      "theme": "trusting-the-judge",
+      "html": "<p>LangSmith의 <strong>Align Evals</strong>는 팀이 도구 안에서 평가자를 사람의 선호에 맞춰 보정할 수 있게 해준다.</p>\n<p>사람 레이블로 judge를 검증하는 일이 수동 부수 감사가 아니라 워크플로의 한 단계가 된다.</p>",
+      "evidence": [
+        {
+          "sid": "1923a6eccdfa6038",
+          "title": "Introducing Align Evals: Streamlining LLM Application Evaluation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-15-llm-rubric-meta-evaluation",
+      "topic": "llm-as-judge",
+      "date": "2026-07-15",
+      "title": "LLM은 신뢰할 만한 루브릭을 쓸 수 있을까? 메타 평가",
+      "theme": "scoring-design",
+      "html": "<p>LLM이 생성한 채점 루브릭을 메타 평가한 연구는 논문 재현 과제에서 여러 생성 설정과 두 가지 모델 백본으로 테스트하고, 루브릭을 의미 유사도 및 정답 점수와 대조해 검증한다.</p>\n<p>이 연구는 <strong>루브릭 자체를 별도의 실패 지점</strong>으로 본다. 잘 보정된 judge도 나쁜 체크리스트로 채점할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "0570a6850cae75de",
+          "title": "Can LLMs Write Reliable Rubrics? A Meta-Evaluation for Experiment Reproduction"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-07-judge-tuning-as-data-mining",
+      "topic": "llm-as-judge",
+      "date": "2026-07-07",
+      "title": "LangChain: 에이전트 개선은 데이터 마이닝 문제다",
+      "theme": "cheaper-judges",
+      "html": "<p>LangChain은 자사의 루프를 <strong>레이블링이 아닌 데이터 마이닝</strong>이라고 설명한다. 먼저 실제 에이전트 트레이스에서 실패를 클러스터링하고, 그 클러스터로 저비용 judge를 파인튜닝한 뒤, 이 judge로 에이전트를 hill-climb한다.</p>\n<p>무엇을 평가할지는 트레이스가 생기기 전에 작성한 루브릭이 아니라 관찰된 실패에서 나온다.</p>",
+      "evidence": [
+        {
+          "sid": "4a0a79e7203bae64",
+          "title": "Improving Agents is a Data Mining Problem"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-05-ensemble-judge-personas",
+      "topic": "llm-as-judge",
+      "date": "2026-07-05",
+      "title": "judge 페르소나 앙상블은 더 큰 모델보다 오탐을 더 많이 줄인다",
+      "theme": "trusting-the-judge",
+      "html": "<p>Dan Luu의 에이전트 코딩 노트에 따르면, 같은 산출물에 대해 반대 판정을 주장하도록 지시한 judge를 포함해 <strong>서로 다른 페르소나의 독립 judge</strong>를 돌리면, 더 강한 단일 모델로 바꾸는 것보다 오탐이 더 확실하게 줄어든다.</p>\n<p>대신 산출물당 judge 호출이 늘어나므로, 오탐을 분류하는 비용이 큰 곳에서 효과가 있다.</p>",
+      "evidence": [
+        {
+          "sid": "d8ea565801623af0",
+          "title": "Agentic test processes, LLM benchmarks, and other notes on agentic coding"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-deterministic-replacement-for-judges",
+      "topic": "llm-as-judge",
+      "date": "2026-07-03",
+      "title": "상태가 있는 에이전트는 judge에게 묻는 대신 상태 전이를 검사한다",
+      "theme": "trusting-the-judge",
+      "html": "<p><strong>상태가 있는(stateful)</strong> 에이전트 평가를 위한 결정적 대체 방식은 모델에게 채점을 맡기지 않고 상태 전이를 직접 검사한다.</p>\n<p>과제가 프로그램으로 검사 가능하다면 judge를 건너뛰어 편향, 비용, 비결정성을 한꺼번에 없앨 수 있다. LLM-as-judge는 기본값이 아니라 개방형 출력을 위한 대안으로 취급해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "5d87a279aac331cb",
+          "title": "A Deterministic Replacement for LLM-as-Judge in Stateful Agent Evaluation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-01-morph-reflexes-multi-head-classifiers",
+      "topic": "llm-as-judge",
+      "date": "2026-07-01",
+      "title": "Morph Reflexes는 트레이스를 한 번 훑으며 여러 실패 유형을 채점한다",
+      "theme": "cheaper-judges",
+      "html": "<p>Morph Reflexes는 공유 백본으로 에이전트 트레이스를 한 번 읽고, 루프, 추론 누출, 사용자 불만 같은 행동 신호를 <strong>같은 forward pass에서 갈라진 별도 분류기 헤드</strong>로 채점한다.</p>\n<p>KV 캐시를 재사용해 추론은 30ms 미만이며 신호를 하나 추가할 때마다 한계 레이턴시는 2ms 미만이다. 따라서 \"모든 실패 모드를 judge한다\"는 비용이 모델 호출 N번이 아니라 트레이스를 한 번 읽는 수준으로 줄어든다.</p>",
+      "evidence": [
+        {
+          "sid": "cf0a37dd32efaf51",
+          "title": "Show HN: Morph Reflexes – Multi-head classifiers for agent traces"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-encoder-vs-decoder-safety-judges",
+      "topic": "llm-as-judge",
+      "date": "2026-06-30",
+      "title": "인코더 분류기는 가드레일 판정에서 생성형 judge에 필적할 수 있다",
+      "theme": "cheaper-judges",
+      "html": "<p>\"Do Encoders Suffice?\"는 안전성 평가에서 인코더 분류기와 디코더(생성형) judge를 비교한다. <strong>가드레일형 판정</strong>에서는 더 저렴하고 레이턴시가 낮은 인코더가 생성형 judge와 비슷한 성능을 내는 경우가 많다.</p>\n<p>빠른 인라인 검사가 필요하면 인코더를 쓰고, 자유 서술형 설명이 필요하면 생성형 judge를 유지한다.</p>",
+      "evidence": [
+        {
+          "sid": "4e6b89625cd2f1df",
+          "title": "Do Encoders Suffice? A Systematic Comparison of Encoder and Decoder Safety Judges for LLM Adversarial Evaluation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-23-babeljudge-judge-bias",
+      "topic": "llm-as-judge",
+      "date": "2026-06-23",
+      "title": "BabelJudge는 언어와 에이전트 궤적 전반에 걸쳐 judge 편향을 측정한다",
+      "theme": "trusting-the-judge",
+      "html": "<p>BabelJudge는 언어와 에이전트 궤적 전반에서 LLM-as-judge의 신뢰성을 정량화한다. 연구는 <strong>위치 편향</strong>(슬롯 A 선호), <strong>장황함 편향</strong>, 단순 정확도로는 드러나지 않는 언어별 드리프트를 발견했다.</p>\n<p>judge의 신뢰도는 따로 확보한 사람 레이블에 대해 제시할 수 있는 편향 및 일치도 수치만큼만 확보된다.</p>",
+      "evidence": [
+        {
+          "sid": "c579e90dd1110817",
+          "title": "BabelJudge: Measuring LLM-as-a-Judge Reliability Across Languages and Agent Trajectories"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-19-strands-evals-failure-detection",
+      "topic": "llm-as-judge",
+      "date": "2026-06-19",
+      "title": "AWS Strands Evals는 인과 사슬이 달린 분류별 실패를 반환한다",
+      "theme": "structured-verdicts",
+      "html": "<p>AWS Strands Evals의 detector는 에이전트 트레이스 전체를 읽고 신뢰도 점수가 붙은 <strong>분류된 실패</strong>, 근본 원인과 후속 증상을 잇는 인과 사슬, 수정 권고를 반환한다.</p>\n<p>단일 스칼라 점수에서 엔지니어가 바로 조치할 수 있는 판정으로 바뀐다. 어느 단계가 실패했는지, 이유가 무엇인지, 무엇을 바꿔야 하는지를 알려 준다.</p>",
+      "evidence": [
+        {
+          "sid": "12500c0bbe5e4d6f",
+          "title": "AI Agent Failure Detection and Root Cause Analysis with Strands Evals"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-19-openai-deployment-simulation",
+      "topic": "llm-as-judge",
+      "date": "2026-06-19",
+      "title": "OpenAI는 출시 전에 배포 환경을 시뮬레이션해 모델을 judge로 평가한다",
+      "theme": "structured-verdicts",
+      "html": "<p>OpenAI의 Deployment Simulation은 실제 대화 데이터에 모델 채점 시뮬레이션을 돌려, 사고 이후에 문제를 찾는 대신 <strong>출시 전에 모델 동작을 예측</strong>한다.</p>\n<p>judge가 수명 주기의 더 이른 시점으로 옮겨 간다. 프로덕션 트레이스를 채점하던 grader가 출시 전 게이트가 된다.</p>",
+      "evidence": [
+        {
+          "sid": "c000018ba1f03575",
+          "title": "Predicting model behavior before release by simulating deployment"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-19-fireworks-100x-cheaper-trace-judge",
+      "topic": "llm-as-judge",
+      "date": "2026-06-19",
+      "title": "LangChain과 Fireworks는 트레이스 judge를 약 1/100 비용으로 파인튜닝한다",
+      "theme": "cheaper-judges",
+      "html": "<p>LangChain과 Fireworks는 프로덕션 트레이스에서 체감 오류 신호를 찾아내도록 작은 오픈 모델을 파인튜닝했으며, <strong>프런티어 judge와 비슷한 성능을 약 1/100 비용으로</strong> 냈다.</p>\n<p>프런티어 judge로는 부담스러운 모든 프로덕션 트레이스 평가를 감당할 수 있게 된다.</p>",
+      "evidence": [
+        {
+          "sid": "4235792e910ea51a",
+          "title": "Building a 100x Cheaper Trace Judge with Fireworks"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-12-03-miso-in-graph-probes",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-12-03",
+      "title": "MISO runs 16 internal-state quality probes inside vLLM for under 4% decode overhead"
+    },
+    {
+      "id": "2026-12-02-copilot-review-mixed-reviewers",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-12-02",
+      "title": "GitHub Copilot code review mixes reviewers from different labs: recall rises at the same price"
+    },
+    {
+      "id": "2026-11-30-fronset-per-step-routing",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-30",
+      "title": "Fronset routes each pipeline step to the cheapest model a judge panel rates good enough"
+    },
+    {
+      "id": "2026-11-30-adk-nl2sql-metrics",
+      "topic": "agent-evaluation",
+      "topic_title": "Measuring whether an agent actually worked is hard",
+      "date": "2026-11-30",
+      "title": "NL2SQL agents need result-set checks plus a judge so valid query variants are not marked wrong"
+    },
+    {
+      "id": "2026-11-21-agent-mcts-no-gain-yet",
+      "topic": "agent-planning",
+      "topic_title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+      "date": "2026-11-21",
+      "title": "Monte Carlo tree search over Claude Code does not yet beat a single first attempt"
+    },
+    {
+      "id": "2026-11-21-aegis-deterministic-output-guard",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-11-21",
+      "title": "Aletheia Aegis puts a deterministic CPU output guard before any LLM judge"
+    },
+    {
+      "id": "2026-11-17-locomo-score-moves-with-judge-and-prompt",
+      "topic": "agent-memory",
+      "topic_title": "Agents forget across steps and sessions",
+      "date": "2026-11-17",
+      "title": "Swapping only the judge moves a LoCoMo memory score 7.2 points; the answer prompt moves it 9.3"
+    },
+    {
+      "id": "2026-11-13-parallel-prompting-shared-document",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-11-13",
+      "title": "Decoding many questions over one cached document as parallel streams runs 3.7-6x faster"
+    },
+    {
+      "id": "2026-09-21-jev-evaluator-vs-llm-judges",
+      "topic": "agent-evaluation",
+      "topic_title": "Measuring whether an agent actually worked is hard",
+      "date": "2026-09-21",
+      "title": "Jev ships in LangSmith Evals as a faster, cheaper alternative to LLM judges"
+    },
+    {
+      "id": "2026-09-09-multi-perspective-hallucination-adjudication",
+      "topic": "agent-evaluation",
+      "topic_title": "Measuring whether an agent actually worked is hard",
+      "date": "2026-09-09",
+      "title": "Multi-perspective adjudication catches subtle factual errors single annotators miss"
+    },
+    {
+      "id": "2026-08-27-github-secret-scanning-eval-tiers",
+      "topic": "agent-evaluation",
+      "topic_title": "Measuring whether an agent actually worked is hard",
+      "date": "2026-08-27",
+      "title": "GitHub evaluates an LLM for secret scanning with a recall guardrail it cannot trade away"
+    },
+    {
+      "id": "2026-08-26-judgment-receipts-evaluator-reasoning",
+      "topic": "agent-evaluation",
+      "topic_title": "Measuring whether an agent actually worked is hard",
+      "date": "2026-08-26",
+      "title": "Evaluators can keep the right verdict while their reasons stop tracking the evidence"
+    },
+    {
+      "id": "2026-08-19-langsmith-tuned-evaluators",
+      "topic": "agent-evaluation",
+      "topic_title": "Measuring whether an agent actually worked is hard",
+      "date": "2026-08-19",
+      "title": "LangSmith Tuned Evaluators attach a Perceived Error signal to production traces"
+    },
+    {
+      "id": "2026-07-29-similarweb-rubric-recalibration",
+      "topic": "agent-evaluation",
+      "topic_title": "Measuring whether an agent actually worked is hard",
+      "date": "2026-07-29",
+      "title": "Similarweb's first report rubric rewarded source quantity until it was recalibrated"
+    },
+    {
+      "id": "2026-07-13-human-vs-automated-100-traces",
+      "topic": "agent-evaluation",
+      "topic_title": "Measuring whether an agent actually worked is hard",
+      "date": "2026-07-13",
+      "title": "Checking 100 human-annotated traces shows automated evals diverge from human raters"
+    }
+  ],
+  "entry_count": 36,
+  "latest_entry_date": "2026-12-03",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "agent-evaluation",
+      "title": "Measuring whether an agent actually worked is hard"
+    },
+    {
+      "slug": "proving-agent-roi",
+      "title": "Proving agent ROI and measuring cost efficiency is hard"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "ad903cfcf071d0ba",
+      "title": "What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA"
+    },
+    {
+      "sid": "64bbae1c8d4a5337",
+      "title": "Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes"
+    },
+    {
+      "sid": "fbde8cddf276738d",
+      "title": "Reading Decisions Before Spans: Efficient Generative Verification"
+    },
+    {
+      "sid": "7b091d01de2f3c49",
+      "title": "How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches"
+    },
+    {
+      "sid": "6cacf0d6b431e506",
+      "title": "Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges"
+    },
+    {
+      "sid": "65021a141fd5a47d",
+      "title": "Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing"
+    },
+    {
+      "sid": "5f199d88ee238745",
+      "title": "Can an LLM Grade Objective Facts Without Favoring Itself?"
+    },
+    {
+      "sid": "2b68eb06f1d125c1",
+      "title": "Show HN: Judge-audit – open-source calibration audits for AI judges"
+    },
+    {
+      "sid": "db1ba5abb7620254",
+      "title": "The Vulnerability Window: Decision Instability in Quantized Reward Models"
+    },
+    {
+      "sid": "7ebbec301149b2cc",
+      "title": "AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators"
+    },
+    {
+      "sid": "d59766235f01efbf",
+      "title": "Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges"
+    },
+    {
+      "sid": "4c7f163e7f53327e",
+      "title": "Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation"
+    },
+    {
+      "sid": "88caf412cf38ca9a",
+      "title": "Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling"
+    },
+    {
+      "sid": "2a0be454413b0af8",
+      "title": "Runtime Verification of Multiple Natural Language Criteria for Agent Governance"
+    },
+    {
+      "sid": "4cd0a215f3b11ad1",
+      "title": "Risk-certified prompt optimization for LLM-as-a-judge guardrails"
+    },
+    {
+      "sid": "ea00e78d97a3c87d",
+      "title": "The Critic Can Hurt: On the Safety of Critics in LLM-Guided AutoML Search"
+    },
+    {
+      "sid": "8b17d0e37a80bdca",
+      "title": "Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle"
+    },
+    {
+      "sid": "a44ee00fea440f11",
+      "title": "Do Verifier Judgments Survive Abstraction? Measuring Verification Transport for LLM Agent Evaluation"
+    },
+    {
+      "sid": "1d6c5c59e46e52b9",
+      "title": "Can we trust LLMs to judge whether a research idea is novel?"
+    },
+    {
+      "sid": "317b87334e0d2a63",
+      "title": "Red-teaming AI agent monitors with an LLM that fakes tool outputs"
+    },
+    {
+      "sid": "58b479d20c57cce8",
+      "title": "How To Use Decision Models for Evals"
+    },
+    {
+      "sid": "4e6e796fa0c5bfc0",
+      "title": "Who judges the judge? Three helpful ways to audit your LLM evaluators"
+    },
+    {
+      "sid": "12ce418f6930dbfb",
+      "title": "Beyond LLM Judge: Mechanical Verification for Agentic Autoformalization"
+    },
+    {
+      "sid": "5a0ce18b71c2722a",
+      "title": "All Verdicts are Not Equal: Rethinking LLM Judge Reliability"
+    },
+    {
+      "sid": "92884e6fce9aba7c",
+      "title": "Introducing Rubrics: Build Agents that Evaluate and Correct Their Work"
+    },
+    {
+      "sid": "1923a6eccdfa6038",
+      "title": "Introducing Align Evals: Streamlining LLM Application Evaluation"
+    },
+    {
+      "sid": "0570a6850cae75de",
+      "title": "Can LLMs Write Reliable Rubrics? A Meta-Evaluation for Experiment Reproduction"
+    },
+    {
+      "sid": "4a0a79e7203bae64",
+      "title": "Improving Agents is a Data Mining Problem"
+    },
+    {
+      "sid": "d8ea565801623af0",
+      "title": "Agentic test processes, LLM benchmarks, and other notes on agentic coding"
+    },
+    {
+      "sid": "5d87a279aac331cb",
+      "title": "A Deterministic Replacement for LLM-as-Judge in Stateful Agent Evaluation"
+    },
+    {
+      "sid": "cf0a37dd32efaf51",
+      "title": "Show HN: Morph Reflexes – Multi-head classifiers for agent traces"
+    },
+    {
+      "sid": "4e6b89625cd2f1df",
+      "title": "Do Encoders Suffice? A Systematic Comparison of Encoder and Decoder Safety Judges for LLM Adversarial Evaluation"
+    },
+    {
+      "sid": "c579e90dd1110817",
+      "title": "BabelJudge: Measuring LLM-as-a-Judge Reliability Across Languages and Agent Trajectories"
+    },
+    {
+      "sid": "12500c0bbe5e4d6f",
+      "title": "AI Agent Failure Detection and Root Cause Analysis with Strands Evals"
+    },
+    {
+      "sid": "c000018ba1f03575",
+      "title": "Predicting model behavior before release by simulating deployment"
+    },
+    {
+      "sid": "4235792e910ea51a",
+      "title": "Building a 100x Cheaper Trace Judge with Fireworks"
+    }
+  ],
+  "updated": "2026-12-03",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "7a2b5cf2b8d22f25",
+      "summary": "a68ce63b73d6c81f",
+      "sections[0].html": "16f2726fc25fe3ad",
+      "sections[1].html": "4a288e8146c87a90",
+      "sections[2].html": "3bea212045a6efdc",
+      "sections[3].html": "e870fcff69a935ea",
+      "themes[0].title": "9a349eb267263afb",
+      "themes[1].title": "d665374e2c3b8b0b",
+      "themes[2].title": "76cfc6d694c1804f",
+      "themes[3].title": "22e26ac6edfb3464",
+      "themes[4].title": "5004b32934cdd3cd",
+      "themes[0].summary": "5174dc6f1465ed0a",
+      "themes[1].summary": "d23f5fb8f6863b16",
+      "themes[2].summary": "b10bf534fa6a74ca",
+      "themes[3].summary": "219fe2209aed22d1",
+      "themes[4].summary": "6f795e00d61bfb6b",
+      "entries[0].title": "f504cd0a7a4329c0",
+      "entries[1].title": "21f404eda0226ee8",
+      "entries[2].title": "a99bee9c0092d946",
+      "entries[3].title": "58baabe2b01a626d",
+      "entries[4].title": "8fbd786e9d3570cb",
+      "entries[5].title": "9d325ed3c9bb99fa",
+      "entries[6].title": "f5fc26f93c4a8a7f",
+      "entries[7].title": "ac059ab09d5893e7",
+      "entries[8].title": "77e8a5af457520cf",
+      "entries[9].title": "4bd4f2056d1c1e77",
+      "entries[10].title": "cfe370736c2cc6be",
+      "entries[11].title": "56025a6ce85e4181",
+      "entries[12].title": "d0296bdcde94ad10",
+      "entries[13].title": "93e11054d50d6b34",
+      "entries[14].title": "76eda8020c8d6aa3",
+      "entries[15].title": "7a5300738e0ec222",
+      "entries[16].title": "6cb24966564c6f7c",
+      "entries[17].title": "c18be3d0492db0ed",
+      "entries[18].title": "0ddbf3701ab31791",
+      "entries[19].title": "66fe6c6c292be5d1",
+      "entries[20].title": "b4ff5059022323a5",
+      "entries[21].title": "cf08111d23445d49",
+      "entries[22].title": "e03c19863c109181",
+      "entries[23].title": "266adbf1e757787f",
+      "entries[24].title": "c411bfa1849a8c2e",
+      "entries[25].title": "45458fb3500883cf",
+      "entries[26].title": "4e56922a3c2a0737",
+      "entries[27].title": "930a38e0f286443a",
+      "entries[28].title": "c1039b591c00f522",
+      "entries[29].title": "daeae63edb53cefb",
+      "entries[30].title": "f97d16b2cee1f0b2",
+      "entries[31].title": "26e924ab34571839",
+      "entries[32].title": "192beb0a2302591b",
+      "entries[33].title": "b3a6cc133d9ab650",
+      "entries[34].title": "40921a819d5e566f",
+      "entries[35].title": "f28d2ea13f3c72c0",
+      "entries[0].html": "3ad6f27e4a77f472",
+      "entries[1].html": "24a1cf5248808af5",
+      "entries[2].html": "8d7ffd2e4ff8ab8f",
+      "entries[3].html": "00757e70007f9cab",
+      "entries[4].html": "753b85261c5c5ac7",
+      "entries[5].html": "7b983e7bc0ea64b9",
+      "entries[6].html": "5944207cb40abb8b",
+      "entries[7].html": "0b2cb843435b7434",
+      "entries[8].html": "38c6fc211684b76c",
+      "entries[9].html": "d7204e8f0d1a2126",
+      "entries[10].html": "9f572673d0998d3c",
+      "entries[11].html": "eeb7ae41ac7b6fae",
+      "entries[12].html": "4dd9bb2d01c26d33",
+      "entries[13].html": "ff03c80eb21ed900",
+      "entries[14].html": "31f06ae3131c081e",
+      "entries[15].html": "30e3a07affb0f451",
+      "entries[16].html": "e1856a13290d20e0",
+      "entries[17].html": "ba8d84c9f5ece118",
+      "entries[18].html": "38c1399fbc5e2a32",
+      "entries[19].html": "dc56aef0ad0064ac",
+      "entries[20].html": "4855822f5e2274e1",
+      "entries[21].html": "7406ff8b9b44e600",
+      "entries[22].html": "a5ea871c75fb99dd",
+      "entries[23].html": "0e4af5d865bf6185",
+      "entries[24].html": "de126d5a07c4d127",
+      "entries[25].html": "f36616f45769e3f1",
+      "entries[26].html": "5305d7d0eacc6048",
+      "entries[27].html": "7ef29be03bbdf371",
+      "entries[28].html": "5c15b07dcd6589ca",
+      "entries[29].html": "cad52c97af638325",
+      "entries[30].html": "aae5eb00edab6189",
+      "entries[31].html": "f20f3d60e4524483",
+      "entries[32].html": "d1a8c06aef21376d",
+      "entries[33].html": "484ee9600d6c228e",
+      "entries[34].html": "b5e877debaa5caa2",
+      "entries[35].html": "328870d0a8b5cde8"
+    }
+  }
 }

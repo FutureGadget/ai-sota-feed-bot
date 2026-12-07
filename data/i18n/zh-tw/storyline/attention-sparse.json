@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/attention-sparse",
   "source_hash": "56d76638808cbf7e72f80cccf1710b5a0870da9fd4fc1307472c65bb7f7d9028",
-  "translated_at": "2026-12-06T08:37:36.641767+00:00",
+  "translated_at": "2026-12-07T05:17:29.660849+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "attention-sparse",
@@ -84,50 +84,65 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of four independent arXiv papers, not one event: each attacks the cost of long-context attention by letting a query attend only to a selected subset of keys. It opened with work on DeepSeek Sparse Attention's learned indexer, then two training-free methods that choose keys by semantic blocks or per-head structure.",
+    "tldr": "這是由四篇獨立 arXiv 論文組成的鬆散群組，並非單一事件：各篇都讓查詢只關注選定的部分 key，以降低長上下文注意力的成本。群組以探討 DeepSeek Sparse Attention 學習式索引器的研究開頭，接著是兩種以語意區塊或各注意力頭結構來選取 key 的免訓練方法。",
     "stale": false,
-    "whats_new": "DTS (Nov 19) scores attention tiles by deltas to decide which blocks to skip, targeting the prefill bottleneck of long documents and codebases.",
-    "why_it_matters": "Sparse attention is where long-context prefill cost and KV memory traffic get cut, so these selection methods decide how cheap 100K-token RAG and codebase prompts become in serving stacks.",
-    "take_for_builders": "Treat these as research only: wait for a serving-engine kernel and an independent long-context accuracy eval before swapping attention in production.",
+    "whats_new": "DTS（11 月 19 日）依據差值為注意力 tile 評分，藉此決定要跳過哪些區塊，針對長文件與程式碼庫在 prefill 階段的瓶頸。",
+    "why_it_matters": "稀疏注意力能降低長上下文 prefill 的成本與 KV 記憶體流量，因此這些選取方法將決定 100K token 的 RAG 與程式碼庫提示詞在服務架構中的成本能壓到多低。",
+    "take_for_builders": "這些目前僅屬研究成果：在正式環境替換注意力機制之前，應先等待推論引擎的 kernel，以及獨立的長上下文準確度評估。",
     "beats": [
       {
-        "kicker": "LEARNED INDEXER",
+        "kicker": "學習式索引器",
         "tone": "launch",
-        "headline": "Overlapping selection and attention in DeepSeek Sparse Attention",
-        "summary": "Starts from production-style sparse attention, where a learned indexer picks keys per query.",
+        "headline": "DeepSeek Sparse Attention 中選取與注意力的重疊",
+        "summary": "從正式環境風格的稀疏注意力出發，由學習式索引器針對每個查詢挑選 key。",
         "sids": [
           "2ef0f5e9028f8dae"
         ]
       },
       {
-        "kicker": "TRAINING-FREE",
+        "kicker": "免訓練",
         "tone": "rising",
-        "headline": "Two methods pick keys without retraining the model",
-        "summary": "One clusters keys into coarse semantic blocks; the other adapts sparsity per attention head.",
+        "headline": "兩種無需重新訓練模型即可挑選 key 的方法",
+        "summary": "其一將 key 分群為粗粒度的語意區塊；另一則依各注意力頭調整稀疏度。",
         "sids": [
           "2d77f36eefa1549d",
           "da4e6d10d3401d6d"
         ]
       },
       {
-        "kicker": "LATEST",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "DTS: delta-based tile scoring for block-sparse prefill",
+        "headline": "DTS：用於區塊稀疏 prefill 的差值式 tile 評分",
         "sids": [
           "f350b66d46c34624"
         ]
       }
     ],
     "open_questions": [
-      "Do any of these methods ship in vLLM, SGLang, or TensorRT-LLM kernels?",
-      "Which method holds accuracy on long-context benchmarks like RULER at matched sparsity?",
-      "Do the training-free methods compose with KV-cache quantization and prefix caching?"
+      "這些方法是否已納入 vLLM、SGLang 或 TensorRT-LLM 的 kernel？",
+      "在相同稀疏度下，哪種方法在 RULER 等長上下文基準測試中能維持準確度？",
+      "這些免訓練方法能否與 KV 快取量化及前綴快取搭配使用？"
     ],
     "generated_at": "2026-11-21T00:12:20Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "4e5858873e399078",
+      "editorial.take_for_builders": "d110b8d69451456a",
+      "editorial.why_it_matters": "395ea34230befd28",
+      "editorial.tldr": "d7ee6e32ac5b8e0f",
+      "editorial.beats[0].kicker": "016277f30f7542ac",
+      "editorial.beats[1].kicker": "bd21331b9156d033",
+      "editorial.beats[2].kicker": "b336adc1bdbaff2c",
+      "editorial.beats[0].headline": "f46d2c3cdc4d83a7",
+      "editorial.beats[1].headline": "5735d2d0dc55c92a",
+      "editorial.beats[2].headline": "59b5f408dbc4f9a3",
+      "editorial.beats[0].summary": "7b94070b1a478caf",
+      "editorial.beats[1].summary": "1ead3b73a885a6e0",
+      "editorial.open_questions[0]": "96f780c1e0dc6ca5",
+      "editorial.open_questions[1]": "b002a29038489f7e",
+      "editorial.open_questions[2]": "7b89422fee25ec9a",
       "days[0].items[0].editor_note": "986ef5353b24e3ea",
       "days[1].items[0].editor_note": "87543617c397ea9b",
       "days[2].items[0].editor_note": "09d78235ccd4192d",

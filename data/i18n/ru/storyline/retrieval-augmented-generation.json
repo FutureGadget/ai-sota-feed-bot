@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/retrieval-augmented-generation",
   "source_hash": "df87d2ae1b4f255e98c606bbfd7cbc943357f97bcf5fb16e3c0473ebdb9dbee5",
-  "translated_at": "2026-12-06T08:20:26.546668+00:00",
+  "translated_at": "2026-12-07T05:02:48.212964+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "retrieval-augmented-generation",
@@ -112,77 +112,103 @@
     }
   ],
   "editorial": {
-    "tldr": "Late-October and early-November papers worked on the RAG pipeline itself: training embedding retrievers on their own mistakes for multi-hop questions, and TRIO's task refinement. By Nov 6-10 the papers were testing RAG's assumptions instead, against compacted fact memory, on competitive programming, and against the context token budget.",
+    "tldr": "Статьи конца октября и начала ноября посвящены самому пайплайну RAG: обучению эмбеддинг-ретриверов на собственных ошибках для многошаговых вопросов и уточнению задач в TRIO. К 6–10 ноября статьи уже проверяли допущения RAG: сравнивали его со сжатой памятью фактов, тестировали на соревновательном программировании и оценивали по бюджету токенов контекста.",
     "stale": false,
-    "whats_new": "A Nov 12 paper, \"Cited but Unused,\" reports that RAG citations frequently misstate where an answer came from, and that standard citation verification cannot detect it.",
-    "why_it_matters": "A citation that passes verification may still not be what the model used, so citation checks alone do not prove a RAG answer is grounded in the retrieved documents.",
-    "take_for_builders": "If you treat citations as your groundedness signal, add an ablation check to your evals: remove the cited passage and see whether the answer changes.",
+    "whats_new": "В статье «Cited but Unused» от 12 ноября сообщается, что цитаты в RAG часто неверно указывают, откуда взят ответ, а стандартная проверка цитат этого не обнаруживает.",
+    "why_it_matters": "Цитата, прошедшая проверку, всё равно может не совпадать с тем, что использовала модель, поэтому одних проверок цитат недостаточно, чтобы доказать, что ответ RAG опирается на извлечённые документы.",
+    "take_for_builders": "Если вы используете цитаты как сигнал обоснованности ответа, добавьте в оценки (evals) абляционную проверку: уберите цитируемый фрагмент и посмотрите, изменится ли ответ.",
     "status": {
-      "state": "Developing",
+      "state": "Тема развивается",
       "tone": "rising",
       "changed": "2026-11-12",
-      "detail": "Six separate arXiv papers in two weeks, not one event: they probe retriever training, pipeline refinement, agent memory, code tasks, context cost, and citation provenance."
+      "detail": "Шесть отдельных статей на arXiv за две недели — это не одно событие: в них исследуют обучение ретриверов, доработку пайплайнов, память агентов, задачи с кодом, стоимость контекста и происхождение цитат."
     },
     "beats": [
       {
-        "kicker": "RETRIEVER",
+        "kicker": "РЕТРИВЕР",
         "tone": "launch",
-        "headline": "Training embedding models on their own retrieval mistakes for multi-hop RAG",
-        "summary": "Multi-hop answers are only reliable if the retriever finds all the evidence.",
+        "headline": "Обучение эмбеддинг-моделей на собственных ошибках извлечения для многошагового RAG",
+        "summary": "Ответы на многошаговые вопросы надёжны, только если ретривер находит все свидетельства.",
         "sids": [
           "cc7fe353e9f92660"
         ]
       },
       {
-        "kicker": "PIPELINE",
+        "kicker": "ПАЙПЛАЙН",
         "tone": "rising",
-        "headline": "TRIO proposes task refinement with individual optimization for RAG",
+        "headline": "TRIO предлагает уточнение задач с индивидуальной оптимизацией для RAG",
         "sids": [
           "401ca1e322883a2d"
         ]
       },
       {
-        "kicker": "STRESS TESTS",
+        "kicker": "СТРЕСС-ТЕСТЫ",
         "tone": "rising",
-        "headline": "RAG measured against compacted fact memory and on competitive programming",
-        "summary": "Two Nov 6 papers evaluate where RAG helps instead of proposing a new retriever.",
+        "headline": "RAG сравнили со сжатой памятью фактов и проверили на соревновательном программировании",
+        "summary": "Две статьи от 6 ноября оценивают, где RAG действительно помогает, а не предлагают новый ретривер.",
         "sids": [
           "eb1f61303f3e3d57",
           "49e633d61cb9577d"
         ]
       },
       {
-        "kicker": "COST",
+        "kicker": "СТОИМОСТЬ",
         "tone": "neutral",
-        "headline": "OpticalRAG compresses retrieved documents in pixel space to save tokens",
-        "summary": "It targets the token budget, arguing aggressive text compression discards fine-grained detail.",
+        "headline": "OpticalRAG сжимает извлечённые документы в пиксельном пространстве, чтобы экономить токены",
+        "summary": "Работа нацелена на бюджет токенов и утверждает, что агрессивное сжатие текста отбрасывает мелкие детали.",
         "sids": [
           "1eb45d5078fca72b"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "turn",
-        "headline": "\"Cited but Unused\": RAG citations frequently misstate provenance",
-        "summary": "The paper says standard verification cannot detect the mismatch.",
+        "headline": "«Cited but Unused»: цитаты в RAG часто неверно указывают источник ответа",
+        "summary": "В статье говорится, что стандартная проверка не может обнаружить это несоответствие.",
         "sids": [
           "9a823f949628f234"
         ]
       }
     ],
     "open_questions": [
-      "Do the multi-hop retriever gains hold on benchmarks other than those the paper reports?",
-      "Does compacted fact memory beat transcript RAG outside the paper's paired evaluation?",
-      "Will any of these methods ship in a widely used RAG framework?",
-      "Does the citation-provenance gap reproduce across models and RAG stacks beyond those the paper measured?",
-      "Does a practical check emerge that catches a cited-but-unused source in production?",
-      "Does pixel-space compression preserve answer accuracy on documents where exact figures or identifiers matter?"
+      "Сохранятся ли улучшения многошаговых ретриверов на бенчмарках, отличных от тех, что приведены в статье?",
+      "Превосходит ли сжатая память фактов RAG по транскриптам за пределами парной оценки из статьи?",
+      "Попадёт ли какой-нибудь из этих методов в широко используемый фреймворк RAG?",
+      "Воспроизводится ли разрыв в происхождении цитат на других моделях и стеках RAG, помимо тех, что измеряли в статье?",
+      "Появится ли практичная проверка, которая в продакшене выявляет источник, который процитирован, но не использован?",
+      "Сохраняет ли сжатие в пиксельном пространстве точность ответов на документах, где важны точные числа или идентификаторы?"
     ],
     "generated_at": "2026-11-14T00:12:07Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "d7c1ab593ff558e7",
+      "editorial.whats_new": "a3e6343ec3ea0a6f",
+      "editorial.take_for_builders": "1d4708595876fced",
+      "editorial.why_it_matters": "600cbe44846ea1ae",
+      "editorial.tldr": "340d425c95b4de77",
+      "editorial.beats[0].kicker": "6cf41729fd0bdef0",
+      "editorial.beats[1].kicker": "cb4bc453f9cc5cfe",
+      "editorial.beats[2].kicker": "72b2ab6478a4e6a1",
+      "editorial.beats[3].kicker": "acda47627f691f0d",
+      "editorial.beats[4].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "178ec8afd78bf6f4",
+      "editorial.beats[1].headline": "cf805da85297413a",
+      "editorial.beats[2].headline": "13c0bc9ad18509ad",
+      "editorial.beats[3].headline": "d706229c9001a9f9",
+      "editorial.beats[4].headline": "c321fc67a1d5917c",
+      "editorial.beats[0].summary": "6bd634e71649e527",
+      "editorial.beats[2].summary": "2af14d5ffbf5fb4f",
+      "editorial.beats[3].summary": "725a64a00d1afed0",
+      "editorial.beats[4].summary": "b2522f189c33a8af",
+      "editorial.open_questions[0]": "0604590ac3c98d41",
+      "editorial.open_questions[1]": "6ea1964c9db72597",
+      "editorial.open_questions[2]": "3894fefed59ebc0c",
+      "editorial.open_questions[3]": "ea21ba11ecf4d7c7",
+      "editorial.open_questions[4]": "279179edaa1f5f12",
+      "editorial.open_questions[5]": "27f6aeda52be9c1a",
       "days[0].items[0].editor_note": "8c3690b691b73b6c",
       "days[1].items[0].editor_note": "9b7f7c12d980be5f",
       "days[2].items[0].editor_note": "b2321645f885b03a",

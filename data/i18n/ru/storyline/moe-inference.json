@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/moe-inference",
   "source_hash": "7a0235d7b4a1399f6c384f3c460b5ce147deb555488609ae63f680fbe106e363",
-  "translated_at": "2026-12-06T08:16:33.833271+00:00",
+  "translated_at": "2026-12-07T05:01:24.521183+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "moe-inference",
@@ -81,49 +81,63 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a pattern across independent work, not one event: early November brought an NVIDIA post on fitting a 124B MoE onto one DGX Spark and a Show HN project, MoEShift, claiming faster MoE inference with half the RAM. A Nov 13 arXiv paper then took the same data-movement problem to TPUs with a fused kernel that also balances uneven expert loads.",
+    "tldr": "Это закономерность, проявившаяся в независимых работах, а не единичное событие: в начале ноября NVIDIA опубликовала пост о том, как уместить MoE на 124 млрд параметров на одном DGX Spark, а в Show HN появился проект MoEShift, который обещает более быстрый инференс MoE с вдвое меньшим объёмом RAM. Затем статья на arXiv от 13 ноября перенесла ту же проблему перемещения данных на TPU и предложила объединённое ядро, которое заодно балансирует неравномерную нагрузку на экспертов.",
     "stale": false,
-    "whats_new": "Hugging Face (Nov 18) describes expert streaming in Transformers that runs a 180B-parameter MoE in 32GB of RAM, the largest model-to-memory ratio in this thread.",
-    "why_it_matters": "MoE serving is bound by moving expert weights, not FLOPs, so memory traffic and expert load balance decide which models fit your hardware and how fast they run.",
-    "take_for_builders": "Before sizing hardware for an MoE, measure peak memory and expert-load traffic with streaming on and off; parameter count alone will mislead you.",
+    "whats_new": "Hugging Face (18 ноября) описывает потоковую подгрузку экспертов в Transformers, которая позволяет запустить MoE на 180 млрд параметров в 32 ГБ RAM — это самое большое отношение размера модели к памяти в этой подборке.",
+    "why_it_matters": "Сервинг MoE упирается в перемещение весов экспертов, а не в FLOPs, поэтому трафик памяти и балансировка нагрузки между экспертами определяют, какие модели поместятся на имеющееся железо и как быстро они будут работать.",
+    "take_for_builders": "Прежде чем подбирать железо под MoE, стоит измерить пиковое потребление памяти и трафик загрузки экспертов с включённым и выключенным стримингом: одно число параметров вводит в заблуждение.",
     "beats": [
       {
-        "kicker": "SMALL HARDWARE",
+        "kicker": "КОМПАКТНОЕ ЖЕЛЕЗО",
         "tone": "launch",
-        "headline": "Large MoEs squeezed onto a DGX Spark and a Mac",
-        "summary": "Two unrelated projects attack the same RAM ceiling on single machines.",
+        "headline": "Крупные MoE уместили на DGX Spark и Mac",
+        "summary": "Два не связанных между собой проекта решают одну и ту же проблему нехватки RAM на одиночных машинах.",
         "sids": [
           "b836eb939c37ffa5",
           "99fb85f961738c74"
         ]
       },
       {
-        "kicker": "KERNELS",
+        "kicker": "ЯДРА",
         "tone": "rising",
-        "headline": "Fuse-All kernel targets data movement and expert imbalance on TPUs",
+        "headline": "Ядро Fuse-All решает проблемы перемещения данных и дисбаланса экспертов на TPU",
         "sids": [
           "bd35aab13d66f65e"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Transformers streams experts: 180B parameters in 32GB of RAM",
+        "headline": "Transformers стримит экспертов: 180 млрд параметров в 32 ГБ RAM",
         "sids": [
           "ec56b5eff9affb1c"
         ]
       }
     ],
     "open_questions": [
-      "What tokens-per-second does Transformers expert streaming reach at 32GB, and on which storage tier?",
-      "Do the DGX Spark and MoEShift results publish RAM and throughput figures others can reproduce?",
-      "Does the Fuse-All kernel's load balancing ship in a public TPU serving stack?"
+      "Сколько токенов в секунду достигает потоковая подгрузка экспертов в Transformers при 32 ГБ и на каком типе накопителя?",
+      "Публикуют ли авторы DGX Spark и MoEShift показатели RAM и пропускной способности, которые смогут воспроизвести другие?",
+      "Попадёт ли балансировка нагрузки из ядра Fuse-All в публичный стек сервинга на TPU?"
     ],
     "generated_at": "2026-11-19T00:12:35Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "726bcbc943a3f1ad",
+      "editorial.take_for_builders": "488245306c69b80f",
+      "editorial.why_it_matters": "8202e60c0ef07f84",
+      "editorial.tldr": "d73fcb65a50d9536",
+      "editorial.beats[0].kicker": "7008d1129f1bb1a2",
+      "editorial.beats[1].kicker": "cc80514bec9fd72a",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "701d00aa536787e2",
+      "editorial.beats[1].headline": "378c76f392d2cd9e",
+      "editorial.beats[2].headline": "8aeb747382b2e21d",
+      "editorial.beats[0].summary": "3b1b453b6c2ad478",
+      "editorial.open_questions[0]": "a6341e828479433a",
+      "editorial.open_questions[1]": "204bfb1448d0b40b",
+      "editorial.open_questions[2]": "3a6dc40569365c65",
       "days[0].items[0].editor_note": "57906bbe659bb42f",
       "days[1].items[0].editor_note": "f409764c8a25465e",
       "days[2].items[0].editor_note": "a4e352f46b43496c",

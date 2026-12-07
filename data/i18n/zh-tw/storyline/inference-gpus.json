@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/inference-gpus",
   "source_hash": "ea6553b661c231ef97bff2115fb28d66ce4d8e8ee9913d6b55d670bbe5e942ff",
-  "translated_at": "2026-12-06T08:45:14.314199+00:00",
+  "translated_at": "2026-12-07T05:20:17.677305+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-gpus",
@@ -65,51 +65,68 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose thread of separate projects about getting more inference out of GPUs, not one event. It began with two Hacker News projects that move LLM serving off a single high-end CUDA stack: a project-maya pull request for mixed CUDA+ROCm inference titled up to 48% faster, and Kindi, billed by its author as the fastest engine for low-cost GPUs.",
+    "tldr": "這是一串鬆散的獨立專案討論，主題是從 GPU 擠出更多推論效能，並非單一事件。起點是 Hacker News 上兩個讓 LLM 部署與服務不再依賴單一高階 CUDA 堆疊的專案：一是 project-maya 的混合 CUDA+ROCm 推論 pull request，標題宣稱最多快 48%；另一個是 Kindi，作者稱其為低成本 GPU 上最快的引擎。",
     "stale": false,
-    "whats_new": "Amazon SageMaker AI now monitors generative AI inference endpoints by default, flagging latency drift, idle GPUs, and serving-configuration changes that could improve performance or cut cost.",
-    "why_it_matters": "GPU spend on inference is set by utilization as much as by hardware choice; SageMaker now surfaces idle capacity and latency drift by default, while the alternative-GPU engines in this thread still rest on self-reported speed claims.",
-    "take_for_builders": "On SageMaker, review the new endpoint findings for idle GPUs before you add capacity; elsewhere, rerun your own latency and throughput evals before trusting any alternative-GPU engine, and keep your CUDA serving path as the fallback.",
+    "whats_new": "Amazon SageMaker AI 現在預設監控生成式 AI 推論端點，能標示延遲漂移、閒置 GPU，以及可提升效能或降低成本的部署與服務設定變更。",
+    "why_it_matters": "推論的 GPU 支出，取決於使用率，也取決於硬體選擇；SageMaker 現在預設會呈現閒置容量與延遲漂移，而本串討論中的替代 GPU 引擎，其速度仍僅憑自行公布的說法。",
+    "take_for_builders": "使用 SageMaker 時，增加容量前請先查看新的端點檢測結果中是否有閒置 GPU；在其他環境中，採用任何替代 GPU 引擎前，應先自行重跑延遲與吞吐量評估，並保留 CUDA 服務路徑作為後備。",
     "beats": [
       {
-        "kicker": "MIXED-VENDOR",
+        "kicker": "混合廠商",
         "tone": "launch",
-        "headline": "Dual CUDA+ROCm backend PR claims up to 48% faster mixed-vendor inference",
-        "summary": "An open pull request, not a release; the speedup comes from the PR title alone.",
+        "headline": "雙 CUDA+ROCm 後端 PR 宣稱混合廠商推論最多快 48%",
+        "summary": "這是仍未合併的 pull request，並非正式版本；速度提升的說法僅來自 PR 標題。",
         "sids": [
           "fed29696ba0516e2"
         ]
       },
       {
-        "kicker": "LOW-COST",
+        "kicker": "低成本",
         "tone": "rising",
-        "headline": "Kindi pitches itself as the fastest engine for low-cost GPUs",
-        "summary": "The angle shifts from GPU vendor to GPU price tier; the speed claim is unverified.",
+        "headline": "Kindi 自稱是低成本 GPU 上最快的引擎",
+        "summary": "切入角度從 GPU 廠商轉向 GPU 價格層級；速度說法尚未經驗證。",
         "sids": [
           "1adc84018e934ecd"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "SageMaker AI flags latency drift and idle GPUs on inference endpoints",
-        "summary": "The focus moves from new engines to measuring how well existing GPU endpoints are used.",
+        "headline": "SageMaker AI 標示推論端點的延遲漂移與閒置 GPU",
+        "summary": "焦點從新引擎轉向衡量現有 GPU 端點的使用效率。",
         "sids": [
           "735d1f9416d3ebe2"
         ]
       }
     ],
     "open_questions": [
-      "Does SageMaker's endpoint monitoring cost extra, and can its recommendations be applied automatically or only by hand?",
-      "Does Kindi publish benchmarks naming the GPUs, models, and baseline engines behind its \"fastest\" claim?",
-      "Does the project-maya CUDA+ROCm pull request merge, and what workload and baseline produce the 48% figure?",
-      "Does an independent benchmark compare mixed NVIDIA+AMD inference against a single-vendor setup at equal cost?"
+      "SageMaker 的端點監控是否需額外付費？其建議能自動套用，還是只能手動處理？",
+      "Kindi 是否公布基準測試，說明其「最快」說法所依據的 GPU、模型與比較基準引擎？",
+      "project-maya 的 CUDA+ROCm pull request 是否會合併？48% 這個數字是在什麼工作負載與比較基準下得出的？",
+      "是否有獨立基準測試，在相同成本下比較 NVIDIA+AMD 混合推論與單一廠商設定？"
     ],
     "generated_at": "2026-11-23T00:12:25Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "cbe75153f53de146",
+      "editorial.take_for_builders": "4e6f92b2ee1ffb5d",
+      "editorial.why_it_matters": "d189c571e3eb73a7",
+      "editorial.tldr": "51d4d456559dfc0c",
+      "editorial.beats[0].kicker": "26170a0bc8e077bf",
+      "editorial.beats[1].kicker": "ed061e0aab55678b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "63c56fa79e89e780",
+      "editorial.beats[1].headline": "e2ff0792f30cb254",
+      "editorial.beats[2].headline": "e1a5944e2c3c0bd5",
+      "editorial.beats[0].summary": "17a4d6ac01392074",
+      "editorial.beats[1].summary": "10760ee8e96b0c27",
+      "editorial.beats[2].summary": "7856f7cf3b79bd43",
+      "editorial.open_questions[0]": "c7078d09bb7ee820",
+      "editorial.open_questions[1]": "4d67999293797f82",
+      "editorial.open_questions[2]": "813bdd57030d8efe",
+      "editorial.open_questions[3]": "6bffe1b1d92d3518",
       "days[0].items[0].editor_note": "8394f930f0d0b4f8",
       "days[1].items[0].editor_note": "677c8956a46a18d3",
       "days[2].items[0].editor_note": "2cab6dc4c4f17387"

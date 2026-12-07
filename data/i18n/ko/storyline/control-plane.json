@@ -2,8 +2,8 @@
   "locale": "ko",
   "source_path": "/storyline/control-plane",
   "source_hash": "d69cebbdbbc264bd0dc0927c26a8a81e768f6c7e342f8dbfcc31b11682d07d0d",
-  "translated_at": "2026-11-19T04:29:03.419862+00:00",
-  "model": "google-translate-v2",
+  "translated_at": "2026-12-07T04:40:35.600154+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "control-plane",
   "label": "Control Plane",
@@ -30,7 +30,7 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "a9067e338ea6566b",
           "published": "2026-10-30T15:03:29+00:00",
-          "editor_note": "클러스터를 엽니다. 에이전트를 위한 로컬, 텍스트에 구애받지 않는 컨텍스트 제어 평면입니다."
+          "editor_note": "이 묶음의 시작: 에이전트용 로컬 텍스트 비가시형 컨텍스트 컨트롤 플레인."
         }
       ]
     },
@@ -45,7 +45,7 @@
           "summary_1line": "Kinference is a new open source inference control plane for building scalable inference platforms with vLLM and Kubernetes, providing token rate limiting, tenant usage and cost tracking, intelligent load balancing, an...",
           "sid": "2aca440b2c0823d7",
           "published": "2026-11-04T00:00:00+00:00",
-          "editor_note": "용어를 인프라로 옮깁니다. 속도 제한 및 사용량 추적 기능을 갖춘 vLLM 및 Kubernetes용 오픈 소스 추론 제어 평면입니다."
+          "editor_note": "용어를 인프라로 옮겼다: 속도 제한과 사용량 추적을 갖춘 vLLM 및 Kubernetes용 오픈소스 추론 컨트롤 플레인."
         }
       ]
     },
@@ -61,7 +61,7 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "5239c892cb76b746",
           "published": "2026-11-15T17:12:48+00:00",
-          "editor_note": "Hacker News에 게시된 내용을 보면, 해당 용어가 자체 호스팅 컨트롤 플레인을 사용하는 코딩 에이전트로 좁혀집니다."
+          "editor_note": "Hacker News에 올라온 셀프 호스팅 컨트롤 플레인으로 이 이름의 범위를 코딩 에이전트로 좁혔다."
         }
       ]
     },
@@ -77,61 +77,90 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "52db107ccd0104e2",
           "published": "2026-11-18T01:48:00+00:00",
-          "editor_note": "레이블을 캐시 관리로 확장합니다. 에이전트 KV 접두사 캐시를 항상 활성화 상태로 유지하는 것을 목표로 하는 게이트 계층입니다."
+          "editor_note": "이 이름을 캐시 관리로 확장했다: 에이전트의 KV 프리픽스 캐시를 따뜻하게 유지하는 것을 목표로 한 게이트 계층."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of independent projects sharing a label, not one developing event. Omneum opened it on Oct 30 with a local context control plane for agents, and on Nov 4 the vLLM blog introduced Kinference, an open source inference control plane for vLLM on Kubernetes, followed by GitSeed for coding agents on Nov 15.",
+    "tldr": "이는 하나의 사건이 아니라 같은 이름을 공유하는 독립 프로젝트들의 느슨한 묶음이다. 10월 30일 Omneum이 에이전트용 로컬 컨텍스트 컨트롤 플레인으로 문을 열었고, 11월 4일 vLLM 블로그가 Kubernetes에서 vLLM을 위한 오픈소스 추론 컨트롤 플레인 Kinference를 소개했으며, 11월 15일에는 코딩 에이전트용 GitSeed가 뒤를 이었다.",
     "stale": false,
-    "whats_new": "QuadGate, posted to Hacker News on Nov 18, pitches a 4-gate control plane that keeps agent KV prefix caches warm.",
-    "why_it_matters": "\"Control plane\" now names four different layers: agent context, coding-agent orchestration, multi-tenant inference serving, and prefix-cache management. Check which layer a tool actually governs before adopting it.",
-    "take_for_builders": "If you run vLLM on Kubernetes, evaluate Kinference for per-tenant rate limits and cost tracking in a staging cluster. Treat Omneum, GitSeed and QuadGate as early experiments until they show releases, benchmarks and outside contributors.",
+    "whats_new": "11월 18일 Hacker News에 올라온 QuadGate는 에이전트의 KV 프리픽스 캐시를 따뜻하게(warm) 유지하는 4게이트 컨트롤 플레인을 내세운다.",
+    "why_it_matters": "이제 \"컨트롤 플레인\"은 에이전트 컨텍스트, 코딩 에이전트 오케스트레이션, 멀티테넌트 추론 서빙, 프리픽스 캐시 관리라는 네 가지 서로 다른 계층을 가리킨다. 도입하기 전에 해당 도구가 실제로 어느 계층을 제어하는지 확인해야 한다.",
+    "take_for_builders": "Kubernetes에서 vLLM을 운영한다면 스테이징 클러스터에서 테넌트별 속도 제한과 비용 추적을 위해 Kinference를 평가해 볼 만하다. Omneum, GitSeed, QuadGate는 릴리스, 벤치마크, 외부 기여자가 확인되기 전까지 초기 실험으로 봐야 한다.",
     "beats": [
       {
-        "kicker": "AGENT CONTEXT",
+        "kicker": "에이전트 컨텍스트",
         "tone": "neutral",
-        "headline": "Omneum pitches a local, text-blind context control plane for agents",
-        "summary": "A Show HN project applying the label to context management for AI agents.",
+        "headline": "Omneum, 에이전트용 로컬 텍스트 비가시형 컨텍스트 컨트롤 플레인 제안",
+        "summary": "AI 에이전트의 컨텍스트 관리에 이 이름을 적용한 Show HN 프로젝트.",
         "sids": [
           "a9067e338ea6566b"
         ]
       },
       {
-        "kicker": "INFERENCE",
+        "kicker": "추론",
         "tone": "rising",
-        "headline": "Kinference brings an open source control plane to vLLM on Kubernetes",
-        "summary": "Token rate limiting, tenant usage and cost tracking, and load balancing for self-run inference platforms.",
+        "headline": "Kinference, Kubernetes 위의 vLLM에 오픈소스 컨트롤 플레인 도입",
+        "summary": "자체 운영 추론 플랫폼을 위한 토큰 속도 제한, 테넌트 사용량 및 비용 추적, 로드 밸런싱.",
         "sids": [
           "2aca440b2c0823d7"
         ]
       },
       {
-        "kicker": "CODING AGENTS",
+        "kicker": "코딩 에이전트",
         "tone": "neutral",
-        "headline": "GitSeed pitches a self-hosted control plane for coding agents",
-        "summary": "The label returns to open source agent tooling, scoped to AI coding agents.",
+        "headline": "GitSeed, 코딩 에이전트용 셀프 호스팅 컨트롤 플레인 제안",
+        "summary": "이 이름이 오픈소스 에이전트 도구로 돌아왔으며, 범위는 AI 코딩 에이전트로 한정된다.",
         "sids": [
           "5239c892cb76b746"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "QuadGate targets warm KV prefix caches for agents",
-        "summary": "A Show HN project that places a 4-gate control layer between agents and the inference cache.",
+        "headline": "QuadGate, 에이전트용 KV 프리픽스 캐시를 따뜻하게 유지하는 것을 목표로 한다",
+        "summary": "에이전트와 추론 캐시 사이에 4게이트 제어 계층을 두는 Show HN 프로젝트.",
         "sids": [
           "52db107ccd0104e2"
         ]
       }
     ],
     "open_questions": [
-      "Does Kinference see adoption or contributions beyond its launch post on the vLLM blog?",
-      "Does QuadGate publish cache hit-rate or latency numbers, and does it work with vLLM prefix caching?",
-      "What does GitSeed actually control for coding agents: sandboxes, permissions, repo access, or just job scheduling?",
-      "Does Omneum gain users or contributors after its Show HN post?"
+      "Kinference는 vLLM 블로그의 출시 글 이후에도 도입 사례나 기여가 나오는가?",
+      "QuadGate는 캐시 적중률이나 레이턴시 수치를 공개하는가, 그리고 vLLM 프리픽스 캐싱과 함께 동작하는가?",
+      "GitSeed는 코딩 에이전트에 대해 실제로 무엇을 제어하는가: 샌드박스, 권한, 저장소 접근, 아니면 단순한 작업 스케줄링인가?",
+      "Omneum은 Show HN 게시 이후 사용자나 기여자를 얻는가?"
     ],
     "generated_at": "2026-11-19T00:12:35Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "f9098ff2f8fe4726",
+      "editorial.take_for_builders": "c645a93e38c76b87",
+      "editorial.why_it_matters": "240c91a9e3868c85",
+      "editorial.tldr": "fe31f0ddccdec2c1",
+      "editorial.beats[0].kicker": "ad0657f6eb7dd69b",
+      "editorial.beats[1].kicker": "bc9af82edba3fbee",
+      "editorial.beats[2].kicker": "7ad5f007b3214e90",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "0eee6ac414870717",
+      "editorial.beats[1].headline": "0678bb997fb89833",
+      "editorial.beats[2].headline": "a328b99e9eb7714e",
+      "editorial.beats[3].headline": "97699a33b63017a2",
+      "editorial.beats[0].summary": "6fe8edfe8db39a2d",
+      "editorial.beats[1].summary": "f5b74a5a2a964e39",
+      "editorial.beats[2].summary": "639b0b0eec1bcdcf",
+      "editorial.beats[3].summary": "d2d8e2a9f72cdfed",
+      "editorial.open_questions[0]": "d633dbeb377fabd7",
+      "editorial.open_questions[1]": "35c4072e6d280f33",
+      "editorial.open_questions[2]": "3670540b8c9f538e",
+      "editorial.open_questions[3]": "ec2e92e668eb5924",
+      "days[0].items[0].editor_note": "d2d4dcfdff85cc30",
+      "days[1].items[0].editor_note": "89c2ff2e5fd6f0ef",
+      "days[2].items[0].editor_note": "8fd379c4e702e239",
+      "days[3].items[0].editor_note": "43f85b4b524c9463"
+    }
   }
 }

@@ -1,9 +1,535 @@
 {
   "locale": "ko",
   "source_path": "/topic/agent-tracing",
-  "source_hash": "a07101e996bd3f941acd14b1e7875a6783484b9af2a51b23f092f061ef061e98",
-  "translated_at": "2026-11-07T03:21:50.338660+00:00",
-  "model": "claude-opus-5-5 (refresh of google/gemma-4-e4b)",
+  "source_hash": "e584e6f3802f7d09d968345780537c70194b2ae66dcb05e3b457468201153633",
+  "translated_at": "2026-12-07T04:49:21.968694+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
-  "title": "에이전트 실행 추적 및 분석"
+  "slug": "agent-tracing",
+  "kind": "solution",
+  "title": "에이전트 실행의 트레이싱과 트레이스 분석",
+  "area": null,
+  "status": "active",
+  "summary": "프롬프트, 도구 호출, 결과, 재시도, 서브 에이전트 핸드오프까지 에이전트 실행 하나하나를 공통 포맷의 구조화된 트레이스로 수집한 뒤, 이를 분석해 무엇이 왜 깨졌는지 찾아낸다. 트레이싱은 에이전트를 가끔 오작동하는 블랙박스가 아니라 디버깅하고, 평가하고, 운영할 수 있는 대상으로 만드는 기반이다.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>프롬프트, 도구 호출, 결과, 재시도, 서브 에이전트 핸드오프까지 에이전트 실행 하나하나를 공통 포맷의 구조화된 트레이스로 수집한 뒤, 이를 분석해 무엇이 왜 깨졌는지 찾아낸다. 트레이싱은 에이전트를 가끔 오작동하는 블랙박스가 아니라 디버깅하고, 평가하고, 운영할 수 있는 대상으로 만드는 기반이다.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p>트레이싱은 이제 세 개의 계층으로 나뉘며, 올해 각 계층이 모두 움직였다.</p>\n<p><strong>수집은 범용화되고 있다.</strong> OpenTelemetry/OpenInference 방식의 스팬 스키마가 공통 포맷으로 자리 잡았고, 설정이 필요 없는 SDK는 코드 변경 없이 LLM 호출을 계측한다. Cloudflare 같은 서빙 플랫폼은 에이전트 스팬(<code>invoke_agent</code>, <code>execute_tool</code>, <code>tool_approval</code>)을 기본으로 내보낸다. 적용 범위도 텍스트를 넘어 음성 에이전트로 넓어지고 있다. 문제는 기본값에 있다. 페이로드 기록, 잘라내기(truncation), 과금 방식이 벤더가 아니라 통합(integration)마다 다르다.</p>\n<p><strong>스토리지는 본격적인 인프라가 되고 있다.</strong> 트레이스는 크고 중첩된 JSON 문서이므로, 대규모로 검색하려면 목적에 맞게 만든 인덱스(오브젝트 스토리지 위의 역색인)나 트레이스와 평가 결과를 함께 담는 단일 저장소가 필요하다. 자체 운영 대안으로는 자신의 버킷에 무손실 아카이브를 두고 검색하며 MCP로 에이전트에 노출하는 방식이 있다.</p>\n<p><strong>가장 큰 변화는 분석에서 일어나고 있다.</strong> 패턴은 트레이스를 넣으면 설명이 나오는 방식이다. 모델이 트레이스 코퍼스를 읽고 반복되는 실패를 묶어 하니스 수정안을 제안하거나, 라이브 트레이스로 알림을 선별한다. 작은 스팬 단위 분류기는 TRAIL에서 LLM 트레이스 리더보다 실패 위치를 더 잘 짚었다(정확도 0.61 대 0.55). 모델이 실행을 읽기 전에 거치는 저렴한 1차 패스로 쓸 수 있다. 뷰어도 읽기 쉬워지고 있다. 스팬 트리 대신 채팅 형태의 세션 스레드를 보여주고, 실제 쿼리 결과를 렌더링하는 인라인 시각화로 에이전트의 주장을 엔지니어가 직접 확인할 수 있게 한다.</p>\n<p><strong>남은 과제는 완전성이다.</strong> 페이로드가 잘리면 트레이스는 무손실이 아니고, 모델 기반 트레이스 분석기는 드문 실패를 놓칠 수 있다. 멀티 에이전트 시스템에서는 에이전트들이 메시지·도구 호출 스팬에 기록되지 않는 은닉 상태를 통해 협업하기도 한다(<a href=\"/topic/multi-agent\">멀티 에이전트</a>와 <a href=\"/topic/agent-observability\">에이전트 관측성</a> 참고).</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>트레이싱에는 계측 오버헤드와 스토리지 비용이 따르고, 카디널리티가 높은 트레이스는 대규모로 보관하고 검색하기에 비용이 많이 든다. 따라서 보존 기간, 샘플링, PII 제거는 실질적인 결정 사항이다. 같은 플랫폼 안에서도 일관되지 않다. 페이로드 기본값이 SDK마다 다를 수 있어서, &quot;기본적으로 PII를 수집하는가&quot;라는 질문의 답은 벤더가 아니라 통합마다 다르다.</p>\n<p>모델 기반 트레이스 분석은 그 자체로 LLM 비용과 신뢰성 부담이 따로 생긴다. 분석기가 틀리거나 드문 실패를 놓칠 수 있다. 벤더 고유의 트레이스 포맷은 종속을 만들 수 있고, 일반 JSONL은 이식성이 좋은 대신 분석 부담이 사용자에게 넘어간다.</p>\n<p>수집 포맷을 일찍 표준화하면 직접 만들었든 관리형이든 스토리지와 분석 계층을 교체 가능하게 유지할 수 있어 가장 이득이 크다.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>트레이스는 에이전트 세계의 로그이자 메트릭이다. <a href=\"/topic/agent-evaluation\">평가</a>(수집해 둔 궤적을 채점한다), <a href=\"/topic/cost-controls\">비용 통제</a>(단계별 토큰 귀속), 인시던트 대응(재현 가능한 실행)의 전제 조건이다. 이식 가능한 트레이스 포맷과 분석 루프를 갖추느냐가 에이전트를 운영하느냐, 추측에 의존하느냐를 가른다.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "capture",
+      "title": "실행 수집: 설정 없는 SDK, 플랫폼 스팬, 새로운 모달리티",
+      "summary": "수집은 바로 끼워 쓰는 SDK와 플랫폼 기본 스팬으로 범용화되었고 이제 음성까지 다룬다. 다만 페이로드 기본값, 잘라내기, 스팬별 과금은 통합마다 다르며, 멀티 에이전트의 잠재 채널은 스팬 스키마에 전혀 잡히지 않는다.",
+      "count": 4
+    },
+    {
+      "key": "storage",
+      "title": "대규모 트레이스 저장과 검색",
+      "summary": "벤더들은 오브젝트 스토리지 위의 역색인과 트레이스·평가를 합친 단일 테이블로 트레이스 저장소를 강화하고 있다. 한편 자체 S3 버킷에 두는 아카이브는 세션의 이식성을 유지해 준다.",
+      "count": 4
+    },
+    {
+      "key": "diagnosis",
+      "title": "트레이스 읽기와 진단",
+      "summary": "도구들은 트레이스 코퍼스에 모델을 돌려 실패를 군집화하고 알림을 선별한다. 작은 스팬 단위 분류기는 더 저렴한 1차 패스가 되며, 뷰어는 채팅 형태의 스레드와 쿼리 기반 시각화로 옮겨가고 있다.",
+      "count": 9
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-04-span-level-model-beats-llm-readers",
+      "topic": "agent-tracing",
+      "date": "2026-12-04",
+      "title": "가벼운 스팬 단위 모델이 TRAIL에서 LLM 트레이스 리더보다 에이전트 실패 위치를 더 잘 찾아냈다",
+      "theme": "diagnosis",
+      "html": "<p>TRAIL 벤치마크의 GAIA 스플릿에서, 실행 트레이스의 각 스팬을 분류하는 작은 모델은 카테고리 F1 0.48, 위치 특정 정확도 0.61을 기록했다. 트레이스를 읽는 LLM 기반 베이스라인은 각각 0.39와 0.55였다. 스팬 모델은 긴 트레이스가 부딪히는 컨텍스트 길이 제한도 피한다.</p>\n<p>두 결과 모두 절대 수치로는 낮다. 실패 카테고리의 약 절반은 여전히 틀린다.</p>\n<p>개발자 관점에서 스팬 단위 분류기는 모든 트레이스에 돌릴 수 있는 저렴한 1차 패스이며, 분류기가 표시한 스팬에만 LLM을 쓰면 된다. 결과는 하나의 벤치마크에서 나왔고 저자가 직접 보고한 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "ca1cdf63be0b7862",
+          "title": "Trace-Aligned Diagnostics for Agentic AI Pipelines"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-observability",
+          "title": "You can't see why an agent did what it did"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-trace-comparison-backbone-swap",
+      "topic": "agent-tracing",
+      "date": "2026-12-03",
+      "title": "실패한 실행과 성공한 실행을 비교(diff)하면 더 저렴한 백본으로 교체할 때 잃은 성능의 40%를 회복할 수 있다",
+      "theme": "diagnosis",
+      "html": "<p>IBM AgMentor의 비교 분석은 성공한 실행을 시연 사례로 보고, 같은 작업에서 실패한 실행이 처음 어긋나는 지점을 컴포넌트별로 찾아낸다. 이는 하위 증상이 아니라 가장 이른 행동 차이를 가리킨다. 이런 차이를 여러 실행에 걸쳐 모으면 반복되는 실패 패턴과 수정 제안이 나오며, 개발자가 이를 검토하고 다시 검증한다.</p>\n<p>CUGA 백본 마이그레이션 실험에서, 트레이스 기반 변경은 프런티어 모델을 더 작은 모델로 바꿨을 때 잃은 AppWorld 성능의 약 <strong>40%</strong>를 회복했다. 자기 비교는 실행 간 일관성도 개선했다.</p>\n<p>개발자 관점에서는 더 저렴한 모델로 옮길 때 프런티어 모델의 통과 트레이스를 보관해 두는 것이 좋다. 무엇이 깨졌는지 찾는 기준이 된다. 이 방법은 불안정한 동작에는 도움이 되지만 실제 역량 격차는 메우지 못한다.</p>",
+      "evidence": [
+        {
+          "sid": "9fc9bd2c60e28efd",
+          "title": "Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "model-drift",
+          "title": "Agent behavior drifts as the model, SDK, and runtime churn under it"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-origin-backtracking-compromise-entry",
+      "topic": "agent-tracing",
+      "date": "2026-11-20",
+      "title": "Origin은 에이전트 궤적 로그를 코드 수준 호출에 매핑해 공격이 유입된 지점을 찾는다",
+      "theme": "diagnosis",
+      "html": "<p>에이전트 보안 사고가 발생하면 분석가는 침해 진입점을 찾아야 한다. 궤적(trajectory) 로그는 에이전트가 기능 수준에서 무엇을 했는지 기록하지만, 진입점 후보는 애플리케이션 코드의 함수 호출이어서 분석가가 계층 사이를 직접 오가며 추적해야 한다. Origin은 추론한 기능 영역과 taint 전파 서브그래프의 변수를 연결하는 <strong>계층 간 의존성 그래프</strong>를 만들고, 이를 조회하는 쿼리 언어를 분석가에게 제공한다.</p>\n<p>인기 에이전트 애플리케이션 5개와 공격 8건을 대상으로 한 사례 연구에서, Origin을 쓴 분석가는 모든 진입점을 찾아냈다. 개발자에게 주는 시사점은 사고 이후 포렌식에는 에이전트 자체의 단계 로그만으로는 부족하고, 코드 수준 데이터 흐름과 결합된 트레이스가 필요하다는 점이다.</p>",
+      "evidence": [
+        {
+          "sid": "a7be3c1e57e039be",
+          "title": "Backtracking Agent Applications Security Incidents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-langsmith-trace-io-access-controls",
+      "topic": "agent-tracing",
+      "date": "2026-11-18",
+      "title": "LangSmith는 엔지니어가 트레이스 안의 민감한 입출력을 보지 않고도 디버깅할 수 있게 한다",
+      "theme": "storage",
+      "html": "<p>LangSmith가 프로덕션 트레이스용 접근 제어 세 가지를 추가했다. 관리자는 <strong>입력과 출력</strong>(사용자 메시지와 모델 응답)을 숨길 수 있고, 엔지니어는 그대로 런 트리, 레이턴시, 비용을 볼 수 있다. 워크스페이스와 데이터 접근 권한은 <strong>사용자 그룹</strong> 단위로 설정할 수 있다. 트레이스 수준 정책은 <strong>루트 런 메타데이터</strong>를 읽기 때문에, 특정 고객의 트레이스에 대한 접근을 해당 고객의 이슈를 처리하는 사람에게만 부여할 수 있다.</p>\n<p>이는 GDPR, HIPAA, SOC 2 의무가 적용되는 데이터에 대해 트레이스를 중복 생성하고 워크스페이스를 분리하거나, 아예 트레이스를 보내지 않던 기존 우회 방식을 겨냥한 것이다. 플랫폼 팀 입장에서는 트레이스 저장소의 최소 권한 접근이 옵저버빌리티 벤더의 표준 요건이 되어 가고 있다.</p>",
+      "evidence": [
+        {
+          "sid": "a373cca9a4fe103c",
+          "title": "Protect sensitive data in your traces: new controls in LangSmith"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-13-colfa-handoff-guided-attribution",
+      "topic": "agent-tracing",
+      "date": "2026-11-13",
+      "title": "핸드오프 기록을 따라가면 멀티 에이전트 트레이스에서 실패 단계를 최대 97.6% 적은 토큰으로 찾을 수 있다",
+      "theme": "diagnosis",
+      "html": "<p>멀티 에이전트 트레이스는 서로 다른 에이전트의 단계가 뒤섞여 있고 메시지마다 내용이 반복되기 때문에, 결정적 오류를 찾아야 하는 모델이 길고 어수선한 기록을 읽어야 한다.</p>\n<p>CoLFA는 실행 중 이미 기록된 협업 구조를 활용한다. 핸드오프 기반 단계 확장은 실행이 어떻게 연결되는지를 따라가며 살펴볼 단계를 고른다. 교차 참조 콘텐츠 구성은 전달된 내용을 매 홉마다 반복하지 않고 한 번만 제시한다.</p>\n<p>Who&amp;When과 LongRCA의 5가지 설정에서 백본 모델 3개로 실험한 결과, 가장 낮은 토큰 사용량으로 가장 높은 정확한 단계 위치 특정 정확도를 기록했다고 보고했다. 개별 베이스라인 대비 정확도는 최대 37.5% 높고 토큰은 최대 97.6% 적다. 두 수치 모두 최선의 경우다. 논문 보고 수치.</p>\n<p>트레이스 도구 측면에서는 핸드오프 엣지를 명시적으로 기록해 두면 자동 근본 원인 분석 비용이 낮아진다.</p>",
+      "evidence": [
+        {
+          "sid": "ae75fdfb8dec6766",
+          "title": "CoLFA: Collaboration-Guided Lightweight Failure Attribution for LLM-Based Multi-Agent Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-04-claude-platform-otel-mlflow",
+      "topic": "agent-tracing",
+      "date": "2026-11-04",
+      "title": "Claude Platform은 네이티브 OpenTelemetry 트레이스를 Databricks MLflow로 내보낸다",
+      "theme": "capture",
+      "html": "<p>Databricks는 MLflow가 이제 Claude Platform의 네이티브 OpenTelemetry 내보내기를 지원하는 대상이 되었다고 발표했다. 모델 호출과 도구 호출의 트레이스가 기존 MLflow 데이터 옆에 쌓이므로, 팀은 에이전트가 같은 소스를 반복해서 읽는 것과 같은 반복적 실패를 찾고 변경이 도움이 되는지 검증할 수 있다.</p>\n<p>개발자 관점에서 OpenTelemetry 내보내기는 트레이스 수집에 커스텀 SDK가 필요 없고 백엔드를 교체할 수 있다는 뜻이다. 벤더 발표이므로 자체 에이전트에서 스팬 커버리지를 확인해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "4db92d07b6f4ba7b",
+          "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-24-langsmith-trajectories",
+      "topic": "agent-tracing",
+      "date": "2026-09-24",
+      "title": "LangSmith Trajectories는 에이전트 세션을 채팅 형태의 단일 스레드로 보여준다",
+      "theme": "diagnosis",
+      "html": "<p>LangSmith의 <strong>Trajectories</strong> 뷰는 전체 에이전트 세션(사용자 턴, 도구 호출, 서브 에이전트 핸드오프)을 중첩 스팬 트리가 아니라 하나의 대화 스레드로 보여준다.</p>\n<p>스팬 트리의 완전성을 일부 포기하는 대신 위에서 아래로 빠르게 읽을 수 있다. 모든 스팬을 손으로 펼치는 것이 병목인 장시간 세션을 겨냥한 기능이다.</p>",
+      "evidence": [
+        {
+          "sid": "b60131f089d99489",
+          "title": "Trajectories now in LangSmith: A readable view of every agent session"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-27-opensearch-mcp-apps",
+      "topic": "agent-tracing",
+      "date": "2026-08-27",
+      "title": "OpenSearch MCP Apps는 트레이스와 로그 시각화를 에이전트 채팅 안에 인라인으로 렌더링한다",
+      "theme": "diagnosis",
+      "html": "<p>Amazon OpenSearch Service의 <strong>MCP Apps</strong>는 로컬에서 실행하는 MCP 서버 하나로 에이전트의 텍스트 응답과 함께 인터랙티브 시각화를 반환한다. 알림 조사(트레이스 조회, 로그 패턴 클러스터링, 분산 트레이스 분석, RED 메트릭, 서비스 의존성 매핑)가 IDE 채팅 스레드 하나에서 이루어진다.</p>\n<p>시각화는 모델이 생성한 차트가 아니라 <strong>실제 OpenSearch 쿼리 결과</strong>를 렌더링한다. 엔지니어는 별도 대시보드에서 쿼리를 다시 실행하지 않고도 에이전트가 주장하는 각 단계를 검증할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "ec596dac47b8163f",
+          "title": "Agentic observability with Amazon OpenSearch Service MCP Apps"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-20-pond-s3-session-archive",
+      "topic": "agent-tracing",
+      "date": "2026-08-20",
+      "title": "Pond는 에이전트 세션을 팀 소유의 S3 버킷에 무손실로 아카이빙한다",
+      "theme": "storage",
+      "html": "<p>Pond는 <strong>여러 머신의 에이전트 세션을 데이터베이스 서비스 없이 S3 버킷 하나에</strong> 저장하고, 아카이브 검색 기능을 더하며, 아카이브를 MCP 서버로 에이전트에 노출한다.</p>\n<p>벤더 트레이스 저장소에 맞서는 자체 소유 방식으로, 이식 가능한 파일 방식에 기존에 부족했던 다중 머신 수집과 검색을 더했다. 세션을 보존 기간이 지나면 사라지는 디버깅 부산물이 아니라 보관할 자산으로 다룬다. 초기 단계의 Show HN 프로젝트다.</p>",
+      "evidence": [
+        {
+          "sid": "dadedf10efb45ade",
+          "title": "Show HN: Pond – lossless archive for agent sessions in your own S3"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-19-langfuse-v4-clickhouse",
+      "topic": "agent-tracing",
+      "date": "2026-08-19",
+      "title": "Langfuse v4는 트레이스와 평가 결과를 하나의 불변 ClickHouse 테이블에 저장한다",
+      "theme": "storage",
+      "html": "<p>Langfuse v4는 <strong>에이전트 트레이스와 평가 결과를 모두 불변(immutable) ClickHouse 테이블 하나로</strong> 재구축해, 따로 나뉘어 있던 저장 경로를 쿼리 가능한 단일 저장소로 합쳤다.</p>\n<p>이제 점수를 시스템 경계를 넘지 않고 해당 점수를 만든 런에 바로 조인할 수 있다. LangSmith의 SmithDB와 같은 인프라 강화 방향이지만, 트레이스 인덱싱에 그치지 않고 수집과 평가의 통합을 목표로 한다.</p>",
+      "evidence": [
+        {
+          "sid": "f49b38f16a2b7158",
+          "title": "Langfuse v4: agent evals and traces rebuilt on one immutable ClickHouse table"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-16-cloudflare-agent-tracing",
+      "topic": "agent-tracing",
+      "date": "2026-08-16",
+      "title": "Cloudflare가 Workers 트레이스에 에이전트 스팬을 추가했지만, 잘라내기가 있고 페이로드 기본값이 일정하지 않다",
+      "theme": "capture",
+      "html": "<p>Cloudflare의 에이전트 트레이싱은 기존 Workers 트레이스에 <code>invoke_agent</code> → <code>chat</code>/<code>execute_tool</code> → <code>tool_approval</code> 스팬을 추가하며, 에이전트 이름, 에이전트 ID, 대화 ID를 키로 사용한다. 세션은 턴 단위로 재생할 수 있다.</p>\n<p>핵심은 유의할 점들이다.</p>\n<ul><li>페이로드 기록 <strong>기본값이 지원하는 두 SDK 사이에서 다르다</strong>(한쪽은 꺼짐, 다른 쪽은 켜짐).</li><li>문서는 트레이스가 무손실이 아니며 페이로드가 잘릴 수 있다고 경고한다.</li><li>2026년 10월 1일부터 <strong>모든 스팬이 과금 대상 이벤트로 집계된다</strong>.</li></ul>\n<p>통합마다 기본값을 확인해야 한다. 한 스택은 개인 데이터를 과도하게 보관할 수 있고, 다른 스택은 디버깅 세션에 필요한 도구 인자를 버릴 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "f07f7955a1ecbd39",
+          "title": "Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-28-smithdb-inverted-index-object-storage",
+      "topic": "agent-tracing",
+      "date": "2026-07-28",
+      "title": "SmithDB는 오브젝트 스토리지에 있는 중첩된 에이전트 트레이스를 P50 400ms로 전문 검색한다",
+      "theme": "storage",
+      "html": "<p>LangChain의 SmithDB는 <strong>오브젝트 스토리지 위에 커스텀 역색인</strong>을 구축해 에이전트 트레이스를 전문 검색하고 JSON으로 직접 필터링할 수 있게 한다. 각 트레이스가 크고 깊게 중첩된 JSON 문서인데도 쿼리 레이턴시 <strong>중앙값(P50) 400 ms</strong>를 기록했다고 밝혔다.</p>\n<p>플릿 규모에서는 \"트레이스가 어딘가에 저장되어 있다\"는 것만으로는 부족하다. 페이로드를 검색할 수 있어야 사고 상황에서 트레이스를 쓸 수 있다. 자체 호스팅 트레이스 저장소가 충족해야 할 기준이다.</p>",
+      "evidence": [
+        {
+          "sid": "f1059e8e95c865e9",
+          "title": "Full Text Search in SmithDB: Designing an Inverted Index for Object Storage"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-21-langsmith-voice-agent-tracing",
+      "topic": "agent-tracing",
+      "date": "2026-07-21",
+      "title": "LangSmith는 트레이싱을 음성 에이전트로 확장해 오디오와 STT/TTS 레이턴시를 하나의 트레이스에 담는다",
+      "theme": "capture",
+      "html": "<p>LangSmith는 <strong>Pipecat, LiveKit, OpenAI Realtime, Gemini Live</strong>로 만든 음성 에이전트를 트레이싱하며, 오디오, STT 및 TTS 레이턴시, 끼어들기(interruption), 도구 호출을 하나의 트레이스에 담는다.</p>\n<p>같은 스팬 규율이 이제 실시간 턴 교환 인터페이스까지 적용된다. 음성 에이전트에서는 단계별 레이턴시와 끼어들기 이벤트가 텍스트 트레이스에는 없던 디버깅 데이터다.</p>",
+      "evidence": [
+        {
+          "sid": "dcbc4c8f98ebc760",
+          "title": "Trace voice agents in LangSmith"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-14-langsmith-cross-vendor-coding-agent-traces",
+      "topic": "agent-tracing",
+      "date": "2026-07-14",
+      "title": "LangSmith는 Claude Code, Codex, Cursor, Copilot 세션을 하나의 콘솔에서 트레이싱한다",
+      "theme": "diagnosis",
+      "html": "<p>LangSmith는 이제 서로 다른 벤더의 코딩 에이전트인 <strong>Claude Code, Codex, Cursor, Copilot</strong>를 위한 단일 디버그 콘솔을 표방한다. 도구 호출, 서브 에이전트 핸드오프, 오류, 비용, 재시도를 한곳에서 보여준다.</p>\n<p>엔지니어들이 여러 코딩 에이전트를 쓰는 팀에는 어떤 에이전트가 트레이스를 만들었는지보다 트레이스 형식이 더 중요하다.</p>",
+      "evidence": [
+        {
+          "sid": "34b461bf5b9be5ff",
+          "title": "How to Debug Coding Agents with LangSmith Traces"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-04-foglamp-zero-config-capture",
+      "topic": "agent-tracing",
+      "date": "2026-07-04",
+      "title": "Foglamp는 설정이나 코드 변경 없이 에이전트의 LLM 호출을 계측한다",
+      "theme": "capture",
+      "html": "<p>Foglamp는 에이전트가 자신의 LLM 호출을 자동으로 감지해 <strong>개발자가 설정이나 코드를 건드리지 않고</strong> 계측하게 하며, 호출당 비용, 레이턴시, 품질/평가 점수를 대시보드에 보여준다.</p>\n<p>수집은 드롭인 방식으로 범용화되고 있다. 남는 결정은 이 트레이스가 어디에 어떤 형식으로 쌓이느냐이며, 이것이 락인을 좌우한다.</p>",
+      "evidence": [
+        {
+          "sid": "b71a53d3b8d39831",
+          "title": "Foglamp: Agent Observability"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-langsmith-fleet-oncall-copilot",
+      "topic": "agent-tracing",
+      "date": "2026-06-30",
+      "title": "LangSmith가 라이브 트레이스로 플릿 알림을 선별하는 온콜 코파일럿을 추가했다",
+      "theme": "diagnosis",
+      "html": "<p>LangSmith의 2026년 6월 릴리스는 <strong>알림 분류를 위한 Fleet 온콜 코파일럿</strong>, 음성 트레이스 디버깅, 실험 상태 추적을 추가한다.</p>\n<p>트레이스 읽기가 보조 워크플로로 바뀐다. 코파일럿은 엔지니어가 스팬을 스크롤하는 대신 알림과 그 뒤의 트레이스에서 출발한다. 트레이스를 분석하는 다른 모델 기반 분석기와 마찬가지로 틀리거나 드문 실패를 놓칠 수 있으므로, 분류 결과는 판정이 아니라 단서로 취급해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "8d1dc5b79d8b1372",
+          "title": "June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-halo-local-trace-debugger",
+      "topic": "agent-tracing",
+      "date": "2026-06-30",
+      "title": "HALO는 트레이스 코퍼스에 모델을 돌려 반복되는 하니스 실패를 찾아낸다",
+      "theme": "diagnosis",
+      "html": "<p>HALO는 <strong>Langfuse, Arize/OpenInference, JSONL 트레이스</strong>를 가져와 RLM 기반 엔진으로 여러 런에 걸쳐 반복되는 하네스 수준의 실패 모드를 찾는 오픈소스 로컬 도구다. 에이전트를 패치하도록 Cursor나 Claude Code에 넘길 수 있는 리포트를 작성하고, 데스크톱 앱에서는 트레이스에 대한 질문에 답한다.</p>\n<p>트레이스는 단순한 감사 로그가 아니라 진단 루프의 입력이 된다. 공개 트레이스 형식을 읽기 때문에 분석기를 교체할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "5d7159ca706a44c0",
+          "title": "Show HN: RLM-based local debugger for AI agent traces"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-28-ctxblame-counterfactual-replay",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-11-28",
+      "title": "Counterfactual replay names the context chunk that caused a tool call, without asking the model"
+    },
+    {
+      "id": "2026-11-26-recordroute-failure-localization",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-11-26",
+      "title": "RecordRoute localizes a failed run's responsible actor and decisive step before naming the error mode"
+    },
+    {
+      "id": "2026-11-22-tether-exact-replay",
+      "topic": "model-drift",
+      "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+      "date": "2026-11-22",
+      "title": "A trace that holds all run state makes exact replay a free regression suite for policy and prompt changes"
+    },
+    {
+      "id": "2026-11-19-trace-driven-spend-cuts",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-11-19",
+      "title": "Databricks says trace analysis kept it on Opus 4.8 and that fixing MCP errors saves about $1.2M a year"
+    },
+    {
+      "id": "2026-11-19-agentest-trace-tests",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-11-19",
+      "title": "Agentest runs 165 deterministic checks over recorded OpenTelemetry agent traces with no LLM judge"
+    },
+    {
+      "id": "2026-11-13-evidence-present-nobody-acted",
+      "topic": "agent-reliability",
+      "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+      "date": "2026-11-13",
+      "title": "In 72% of failed long runs the trajectory already held evidence against the error, and no agent acted on it"
+    },
+    {
+      "id": "2026-10-14-harness-only-terminal-bench-gain",
+      "topic": "agent-planning",
+      "topic_title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+      "date": "2026-10-14",
+      "title": "Harness changes alone lifted LangChain's coding agent from 52.8% to 66.5% on Terminal Bench 2.0"
+    },
+    {
+      "id": "2026-10-12-spotify-ads-agent-boundaries",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-10-12",
+      "title": "Spotify Ads AI enforces one agent, one package, one owner, with deterministic gates outside the agents"
+    },
+    {
+      "id": "2026-08-20-vla-latent-coordination",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-08-20",
+      "title": "Agents can coordinate through hidden states that no transcript or span records"
+    }
+  ],
+  "entry_count": 17,
+  "latest_entry_date": "2026-12-04",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "agent-observability",
+      "title": "You can't see why an agent did what it did"
+    },
+    {
+      "slug": "multi-agent",
+      "title": "Coordinating multiple agents adds more failure than capability"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "ca1cdf63be0b7862",
+      "title": "Trace-Aligned Diagnostics for Agentic AI Pipelines"
+    },
+    {
+      "sid": "9fc9bd2c60e28efd",
+      "title": "Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems"
+    },
+    {
+      "sid": "a7be3c1e57e039be",
+      "title": "Backtracking Agent Applications Security Incidents"
+    },
+    {
+      "sid": "a373cca9a4fe103c",
+      "title": "Protect sensitive data in your traces: new controls in LangSmith"
+    },
+    {
+      "sid": "ae75fdfb8dec6766",
+      "title": "CoLFA: Collaboration-Guided Lightweight Failure Attribution for LLM-Based Multi-Agent Systems"
+    },
+    {
+      "sid": "4db92d07b6f4ba7b",
+      "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow"
+    },
+    {
+      "sid": "b60131f089d99489",
+      "title": "Trajectories now in LangSmith: A readable view of every agent session"
+    },
+    {
+      "sid": "ec596dac47b8163f",
+      "title": "Agentic observability with Amazon OpenSearch Service MCP Apps"
+    },
+    {
+      "sid": "dadedf10efb45ade",
+      "title": "Show HN: Pond – lossless archive for agent sessions in your own S3"
+    },
+    {
+      "sid": "f49b38f16a2b7158",
+      "title": "Langfuse v4: agent evals and traces rebuilt on one immutable ClickHouse table"
+    },
+    {
+      "sid": "f07f7955a1ecbd39",
+      "title": "Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults"
+    },
+    {
+      "sid": "f1059e8e95c865e9",
+      "title": "Full Text Search in SmithDB: Designing an Inverted Index for Object Storage"
+    },
+    {
+      "sid": "dcbc4c8f98ebc760",
+      "title": "Trace voice agents in LangSmith"
+    },
+    {
+      "sid": "34b461bf5b9be5ff",
+      "title": "How to Debug Coding Agents with LangSmith Traces"
+    },
+    {
+      "sid": "b71a53d3b8d39831",
+      "title": "Foglamp: Agent Observability"
+    },
+    {
+      "sid": "8d1dc5b79d8b1372",
+      "title": "June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More"
+    },
+    {
+      "sid": "5d7159ca706a44c0",
+      "title": "Show HN: RLM-based local debugger for AI agent traces"
+    }
+  ],
+  "updated": "2026-12-04",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "e46ce6e3fb8bcc52",
+      "summary": "4978f6ebd1e4d0d3",
+      "sections[0].html": "b84e7cc61f84c558",
+      "sections[1].html": "8650ba68ce155e6a",
+      "sections[2].html": "b0fd880be948e36c",
+      "sections[3].html": "f8a53c1af94b7508",
+      "themes[0].title": "4662cb5b0b840ae2",
+      "themes[1].title": "28b30441036c870c",
+      "themes[2].title": "7a6fe16cd7c15e68",
+      "themes[0].summary": "34ba53f9499e84e6",
+      "themes[1].summary": "200a9089d654f3d5",
+      "themes[2].summary": "ffafc8b02844fac9",
+      "entries[0].title": "9e92ac2abc4e1647",
+      "entries[1].title": "04bb3043a8fbe086",
+      "entries[2].title": "0cc931bcee5e8a94",
+      "entries[3].title": "700d113aee2e631a",
+      "entries[4].title": "4244ff5596f3d1f8",
+      "entries[5].title": "fb5207287bc3db5d",
+      "entries[6].title": "5878a363a9f69df9",
+      "entries[7].title": "63ecc9e73133fe9c",
+      "entries[8].title": "a37895affce4cacb",
+      "entries[9].title": "d1a6f966651309e9",
+      "entries[10].title": "33d06d55dc2f9c6e",
+      "entries[11].title": "245e7d2420440797",
+      "entries[12].title": "91ad46c505d080b3",
+      "entries[13].title": "5b9d65ed034b497b",
+      "entries[14].title": "9376368d18963114",
+      "entries[15].title": "7052095011a64071",
+      "entries[16].title": "bad926d9dc2070d2",
+      "entries[0].html": "10aeec4f790196d7",
+      "entries[1].html": "6c5c05028da59ada",
+      "entries[2].html": "e0f1cef3a5a10122",
+      "entries[3].html": "47aec5f5a0e7875f",
+      "entries[4].html": "78af875e64698f5a",
+      "entries[5].html": "d7512c5e9ff38c0c",
+      "entries[6].html": "bf0fa13106db7ac0",
+      "entries[7].html": "15bb9c13fdc21ea6",
+      "entries[8].html": "068f8f5cb2a2cf5b",
+      "entries[9].html": "959654f7b3cf458a",
+      "entries[10].html": "f9d9e92031eb0fd7",
+      "entries[11].html": "8beeb45d9ed46992",
+      "entries[12].html": "ec56b15b2cbc0f9f",
+      "entries[13].html": "ef8057b9ecaddb46",
+      "entries[14].html": "888f11c147200b51",
+      "entries[15].html": "f8877b2e6113de2c",
+      "entries[16].html": "f34d7b31cfbd3d66"
+    }
+  }
 }

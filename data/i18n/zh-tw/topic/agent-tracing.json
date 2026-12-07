@@ -1,0 +1,535 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/agent-tracing",
+  "source_hash": "e584e6f3802f7d09d968345780537c70194b2ae66dcb05e3b457468201153633",
+  "translated_at": "2026-12-07T05:29:11.406906+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-tracing",
+  "kind": "solution",
+  "title": "AI 代理執行的追蹤與追蹤分析",
+  "area": null,
+  "status": "active",
+  "summary": "將每次代理執行記錄為結構化追蹤，涵蓋提示詞、工具呼叫、結果、重試與子代理交接，並採用通用格式，再分析這些追蹤，找出哪裡出錯以及原因。追蹤是讓代理可除錯、可評估、可運維的基礎，否則代理就只是偶爾出狀況的黑箱。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>將每次代理執行記錄為結構化追蹤，涵蓋提示詞、工具呼叫、結果、重試與子代理交接，並採用通用格式，再分析這些追蹤，找出哪裡出錯以及原因。追蹤是讓代理可除錯、可評估、可運維的基礎，否則代理就只是偶爾出狀況的黑箱。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p>追蹤目前分為三個層次，且each 層今年都有進展。</p>\n<p><strong>擷取正走向商品化。</strong>OpenTelemetry/OpenInference 風格的 span 結構描述已成為通用格式，零設定 SDK 不需修改程式碼即可為 LLM 呼叫加上檢測，Cloudflare 等部署與服務平台也原生輸出代理 span（<code>invoke_agent</code>、<code>execute_tool</code>、<code>tool_approval</code>）。支援範圍已從文字擴展到語音代理。問題出在預設值：酬載記錄、截斷與計費方式，取決於各個整合，而非各個廠商。</p>\n<p><strong>儲存正成為真正的基礎設施。</strong>追蹤是龐大且巢狀的 JSON 文件，要在大規模叢集下搜尋，需要專用索引（建立在物件儲存上的反向索引），或是將追蹤與評估結果放在同一個儲存系統。自行掌控的替代方案，是在自己的 bucket 中建立無損封存，並透過 MCP 開放給代理搜尋。</p>\n<p><strong>分析是目前變動最大的部分。</strong>模式是輸入追蹤、輸出解釋：由模型讀取追蹤語料、將重複出現的失敗分群並提出 harness 修正建議，或根據即時追蹤研判警報。在 TRAIL 上，小型的逐 span 分類器定位失敗的表現優於以 LLM 讀取追蹤的做法（準確率 0.61 對 0.55），可作為模型讀取執行紀錄前低成本的第一道篩選。檢視器也變得更易讀：以聊天式的工作階段對話串取代 span 樹，並以內嵌視覺化呈現實際查詢結果，讓工程師能查證代理的說法。</p>\n<p><strong>尚未解決的問題是完整性。</strong>酬載被截斷時，追蹤並非無損；以模型分析追蹤的工具可能漏掉罕見的失敗；多代理系統中的代理還可能透過隱藏狀態協調，而這些狀態不會被任何訊息與工具呼叫 span 記錄（參見<a href=\"/topic/multi-agent\">多代理</a>與<a href=\"/topic/agent-observability\">代理可觀測性</a>）。</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>追蹤會帶來檢測負擔與儲存成本，高基數追蹤在大規模叢集下的保存與搜尋成本也很高，因此保留期限、取樣與 PII 清除都是需要實際決定的事項。即使在同一個平台內，做法也不一致：酬載預設值可能因 SDK 而異，所以「預設是否會擷取 PII」要依各個整合來回答，而非依廠商。</p>\n<p>以模型分析追蹤本身就是一項 LLM 成本與可靠性的支出項目；分析器可能出錯，或漏掉罕見的失敗。廠商專屬的追蹤格式可能造成綁定，純 JSONL 雖然可攜，卻會把分析的負擔轉移給使用者。</p>\n<p>最佳做法是及早標準化擷取格式，讓儲存與分析層無論自建或託管，都能保持可替換。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>追蹤之於代理，就像日誌與指標：它是<a href=\"/topic/agent-evaluation\">評估</a>（對已擷取的軌跡評分）、<a href=\"/topic/cost-controls\">成本控制</a>（逐步驟的 token 歸因）以及事故應變（可重播的執行）的前提。擁有可攜的追蹤格式與分析迴圈，正是營運代理與憑空猜測之間的差別。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "capture",
+      "title": "擷取執行過程：零設定 SDK、平台 span、新型態",
+      "summary": "擷取正走向商品化，出現即插即用的 SDK 與平台原生 span，現已涵蓋語音；酬載預設值、截斷與逐 span 計費因整合而異，而多代理的潛在通道則完全不在 span 結構描述的涵蓋範圍內。",
+      "count": 4
+    },
+    {
+      "key": "storage",
+      "title": "在大規模叢集下儲存與搜尋追蹤",
+      "summary": "廠商正強化追蹤儲存，採用建立在物件儲存上的反向索引，並將追蹤與評估放在同一張資料表；而在自己的 S3 bucket 中自行保管封存，則能讓工作階段保持可攜。",
+      "count": 4
+    },
+    {
+      "key": "diagnosis",
+      "title": "讀取與診斷追蹤",
+      "summary": "工具以模型處理追蹤語料，將失敗分群並研判警報；小型逐 span 分類器提供成本較低的第一道篩選；檢視器則轉向聊天式對話串與以查詢為基礎的視覺化。",
+      "count": 9
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-04-span-level-model-beats-llm-readers",
+      "topic": "agent-tracing",
+      "date": "2026-12-04",
+      "title": "在 TRAIL 上，輕量的 span 層級模型定位代理失敗的表現優於以 LLM 讀取追蹤的做法",
+      "theme": "diagnosis",
+      "html": "<p>在 TRAIL 基準測試的 GAIA 分割上，一個對執行追蹤中每個 span 進行分類的小型模型，類別 F1 為 0.48，定位準確率為 0.61。讀取追蹤的 LLM 基準做法則分別為 0.39 與 0.55。此外，該 span 模型也避開了長追蹤會碰到的上下文長度限制。</p>\n<p>兩項結果的絕對數值都偏低：仍有約一半的失敗類別判斷錯誤。</p>\n<p>對開發者而言：逐 span 分類器是可對每筆追蹤執行的低成本第一道篩選，再把被標記的 span 交給 LLM 處理。這些結果來自單一基準測試，且為作者自行回報。</p>",
+      "evidence": [
+        {
+          "sid": "ca1cdf63be0b7862",
+          "title": "Trace-Aligned Diagnostics for Agentic AI Pipelines"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-observability",
+          "title": "You can't see why an agent did what it did"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-trace-comparison-backbone-swap",
+      "topic": "agent-tracing",
+      "date": "2026-12-03",
+      "title": "將失敗的執行與成功的執行比對，可挽回改用較便宜骨幹模型所損失效能的 40%",
+      "theme": "diagnosis",
+      "html": "<p>IBM AgMentor 的比較分析把成功的執行視為示範，逐元件找出同一任務的失敗執行最早從哪裡偏離。這能指出最早出現的行為差異，而非其後續症狀。將跨多次執行的這些差異彙整後，可得出反覆出現的失敗模式與建議修正，再由開發者審查並重新驗證。</p>\n<p>在 CUGA 骨幹模型遷移實驗中，當前沿模型換成較小的模型時，以追蹤為依據的調整挽回了約 <strong>40%</strong> 在 AppWorld 上損失的效能。自我比較也提升了不同執行之間的一致性。</p>\n<p>對開發者而言：改用較便宜的模型時，應保留前沿模型通過的追蹤，作為定位問題的參考。此方法有助於處理不穩定的行為，無法解決真正的能力缺口。</p>",
+      "evidence": [
+        {
+          "sid": "9fc9bd2c60e28efd",
+          "title": "Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "model-drift",
+          "title": "Agent behavior drifts as the model, SDK, and runtime churn under it"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-origin-backtracking-compromise-entry",
+      "topic": "agent-tracing",
+      "date": "2026-11-20",
+      "title": "Origin 將代理軌跡日誌對應到程式碼層級的呼叫，以找出攻擊從何處進入",
+      "theme": "diagnosis",
+      "html": "<p>AI 代理發生資安事件後，分析人員必須找出入侵的進入點。軌跡日誌記錄的是代理在功能層級做了什麼，但候選進入點是應用程式碼中的函式呼叫，因此分析人員得手動在不同層之間追查。Origin 建立了一張<strong>跨層相依圖</strong>，把推論出的功能區域連結到污點傳播子圖中的變數，並提供分析人員可在其上查詢的查詢語言。</p>\n<p>在對五個熱門代理應用程式與八種攻擊進行的案例研究中，使用 Origin 的分析人員找出了每一個進入點。對開發者而言：事後鑑識需要的是與程式碼層級資料流相連結的追蹤，而不只是代理自身的步驟日誌。</p>",
+      "evidence": [
+        {
+          "sid": "a7be3c1e57e039be",
+          "title": "Backtracking Agent Applications Security Incidents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-langsmith-trace-io-access-controls",
+      "topic": "agent-tracing",
+      "date": "2026-11-18",
+      "title": "LangSmith 讓工程師無需看到追蹤中的敏感輸入與輸出，也能除錯",
+      "theme": "storage",
+      "html": "<p>LangSmith 為正式環境的追蹤新增三項存取控制。管理員可以隱藏<strong>輸入與輸出</strong>（使用者訊息與模型回應），而工程師仍可看到執行樹、延遲與成本。工作區與資料存取權限可依<strong>使用者群組</strong>設定。追蹤層級的政策會讀取<strong>根執行（root-run）中繼資料</strong>，因此可以只讓處理特定客戶問題的人員存取該客戶的追蹤。</p>\n<p>這項功能針對的是常見的變通做法：對受 GDPR、HIPAA 或 SOC 2 規範的資料，另外複製追蹤並建立獨立工作區，或乾脆不送出追蹤。對平台團隊來說，追蹤儲存庫中的最小權限存取，正逐漸成為對可觀測性廠商的標準要求。</p>",
+      "evidence": [
+        {
+          "sid": "a373cca9a4fe103c",
+          "title": "Protect sensitive data in your traces: new controls in LangSmith"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-13-colfa-handoff-guided-attribution",
+      "topic": "agent-tracing",
+      "date": "2026-11-13",
+      "title": "追蹤交接紀錄可在多代理追蹤中定位失敗步驟，並減少最多 97.6% 的 token",
+      "theme": "diagnosis",
+      "html": "<p>多代理追蹤會交錯記錄不同代理的步驟，且內容在各則訊息之間重複出現，因此要模型找出決定性錯誤，就得閱讀冗長又雜亂的記錄。</p>\n<p>CoLFA 利用執行過程中已記錄的協作結構。交接導引的步驟展開（handoff-guided step expansion）依據各次執行之間的連接方式，挑選要檢視的步驟。交叉引用的內容組織（cross-referenced content organization）則讓傳遞過的內容只呈現一次，而不是在每一次交接時重複出現。</p>\n<p>在 Who&amp;When 與 LongRCA 的五種設定、三種骨幹模型下，該方法回報了最高的精確步驟定位準確率，且 token 用量最低：相較個別基準方法，準確率最多提升 37.5%，token 最多減少 97.6%。這兩個數字都是最佳情況，數據出自論文自行回報。</p>\n<p>對追蹤工具而言：應明確記錄交接邊（handoff edge），因為這能讓自動化根因分析更省成本。</p>",
+      "evidence": [
+        {
+          "sid": "ae75fdfb8dec6766",
+          "title": "CoLFA: Collaboration-Guided Lightweight Failure Attribution for LLM-Based Multi-Agent Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-04-claude-platform-otel-mlflow",
+      "topic": "agent-tracing",
+      "date": "2026-11-04",
+      "title": "Claude Platform 將原生 OpenTelemetry 追蹤匯出至 Databricks MLflow",
+      "theme": "capture",
+      "html": "<p>Databricks 宣布，MLflow 現已成為 Claude Platform 原生 OpenTelemetry 匯出所支援的目的地。模型與工具呼叫的追蹤會與既有的 MLflow 資料並列，團隊因此能找出反覆出現的失敗，例如代理重複讀取同一個來源，並測試某項變更是否有幫助。</p>\n<p>對開發者而言：OpenTelemetry 匯出代表擷取追蹤不需要自訂 SDK，後端也可以隨時替換。這是廠商發布的公告，請自行檢查各代理的 span 涵蓋範圍。</p>",
+      "evidence": [
+        {
+          "sid": "4db92d07b6f4ba7b",
+          "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-24-langsmith-trajectories",
+      "topic": "agent-tracing",
+      "date": "2026-09-24",
+      "title": "LangSmith Trajectories 將代理工作階段呈現為單一聊天式對話串",
+      "theme": "diagnosis",
+      "html": "<p>LangSmith 的 <strong>Trajectories</strong> 檢視把完整的代理工作階段（使用者回合、工具呼叫、子代理交接）呈現為單一對話串，而不是巢狀 span 組成的樹。</p>\n<p>它以 span 樹的完整性換取由上而下的快速閱讀，針對的是長時間執行的工作階段，因為在這類情境中，手動展開每個 span 是瓶頸。</p>",
+      "evidence": [
+        {
+          "sid": "b60131f089d99489",
+          "title": "Trajectories now in LangSmith: A readable view of every agent session"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-27-opensearch-mcp-apps",
+      "topic": "agent-tracing",
+      "date": "2026-08-27",
+      "title": "OpenSearch MCP Apps 在代理聊天中內嵌呈現追蹤與日誌視覺化",
+      "theme": "diagnosis",
+      "html": "<p>Amazon OpenSearch Service 的 <strong>MCP Apps</strong> 可透過一個在本機執行的 MCP server，在代理的文字回應之外一併傳回互動式視覺化。警示調查（追蹤查詢、日誌模式分群、分散式追蹤分析、RED 指標、服務相依對應）都能在同一個 IDE 對話串中完成。</p>\n<p>視覺化呈現的是<strong>實際的 OpenSearch 查詢結果，而非模型生成的圖表</strong>。工程師不必在另一個儀表板重新執行查詢，就能驗證代理所聲稱的每一個步驟。</p>",
+      "evidence": [
+        {
+          "sid": "ec596dac47b8163f",
+          "title": "Agentic observability with Amazon OpenSearch Service MCP Apps"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-20-pond-s3-session-archive",
+      "topic": "agent-tracing",
+      "date": "2026-08-20",
+      "title": "Pond 將代理工作階段無損封存到團隊自己的 S3 bucket",
+      "theme": "storage",
+      "html": "<p>Pond 能把<strong>來自多台機器的代理工作階段存放在同一個 S3 bucket，不需要執行任何資料庫服務</strong>，並提供對封存資料的搜尋，同時以 MCP server 的形式向代理公開封存內容。</p>\n<p>它是相對於廠商追蹤儲存庫的自主擁有方案：既維持可攜式檔案的做法，也補上先前缺少的多機器收集與搜尋。它把工作階段視為值得保留的資產，而不是隨保留期限過期的除錯副產物。目前是處於早期階段的 Show HN 專案。</p>",
+      "evidence": [
+        {
+          "sid": "dadedf10efb45ade",
+          "title": "Show HN: Pond – lossless archive for agent sessions in your own S3"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-19-langfuse-v4-clickhouse",
+      "topic": "agent-tracing",
+      "date": "2026-08-19",
+      "title": "Langfuse v4 將追蹤與評估結果存放在同一張不可變的 ClickHouse 資料表",
+      "theme": "storage",
+      "html": "<p>Langfuse v4 把<strong>代理追蹤與評估結果都重建到同一張不可變的 ClickHouse 資料表</strong>上，將原本分開的儲存路徑合併為單一可查詢的儲存庫。</p>\n<p>現在分數可以直接連結回產生它的執行，不必跨系統。這與 LangSmith 的 SmithDB 屬於同類基礎設施強化，但目標是統一擷取與評估，而不只是為追蹤建立索引。</p>",
+      "evidence": [
+        {
+          "sid": "f49b38f16a2b7158",
+          "title": "Langfuse v4: agent evals and traces rebuilt on one immutable ClickHouse table"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-16-cloudflare-agent-tracing",
+      "topic": "agent-tracing",
+      "date": "2026-08-16",
+      "title": "Cloudflare 在 Workers 追蹤中加入代理 span，但存在截斷與酬載預設值不一致的問題",
+      "theme": "capture",
+      "html": "<p>Cloudflare 的代理追蹤在既有的 Workers 追蹤中新增 <code>invoke_agent</code> → <code>chat</code>/<code>execute_tool</code> → <code>tool_approval</code> span，並以代理名稱、代理 ID 與對話 ID 作為索引鍵。工作階段可逐回合重播。</p>\n<p>真正值得注意的是這些限制：</p>\n<ul><li>酬載（payload）記錄的<strong>預設值在兩個支援的 SDK 之間不同</strong>（一個關閉，另一個開啟）。</li><li>文件警告追蹤並非無損，酬載可能被截斷。</li><li>自 2026 年 10 月 1 日起，<strong>每個 span 都算一次計費事件</strong>。</li></ul>\n<p>應逐一檢查各整合的預設值：同一套技術堆疊可能過度保留個人資料，另一套則可能遺失除錯時需要的工具參數。</p>",
+      "evidence": [
+        {
+          "sid": "f07f7955a1ecbd39",
+          "title": "Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-28-smithdb-inverted-index-object-storage",
+      "topic": "agent-tracing",
+      "date": "2026-07-28",
+      "title": "SmithDB 可對物件儲存中的巢狀代理追蹤進行全文搜尋，P50 為 400 ms",
+      "theme": "storage",
+      "html": "<p>LangChain 的 SmithDB 在物件儲存上建立<strong>自訂倒排索引</strong>，讓代理追蹤可以直接進行全文搜尋與 JSON 篩選。儘管每筆追蹤都是龐大且巢狀很深的 JSON 文件，它仍回報查詢延遲<strong>中位數（P50）為 400 ms</strong>。</p>\n<p>在大規模代理叢集下，「追蹤有存放在某處」並不夠：能搜尋酬載，才能讓追蹤在事件處理時真正派上用場。這是自行代管的追蹤儲存庫必須達到的門檻。</p>",
+      "evidence": [
+        {
+          "sid": "f1059e8e95c865e9",
+          "title": "Full Text Search in SmithDB: Designing an Inverted Index for Object Storage"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-21-langsmith-voice-agent-tracing",
+      "topic": "agent-tracing",
+      "date": "2026-07-21",
+      "title": "LangSmith 將追蹤延伸到語音代理，音訊與 STT/TTS 延遲都記錄在同一筆追蹤中",
+      "theme": "capture",
+      "html": "<p>LangSmith 可追蹤以 <strong>Pipecat、LiveKit、OpenAI Realtime 與 Gemini Live</strong> 建構的語音代理，在單一追蹤中擷取音訊、STT 與 TTS 延遲、打斷事件與工具呼叫。</p>\n<p>同樣的 span 規範如今涵蓋了即時、輪流發言的介面。對語音代理而言，各階段延遲與打斷事件，是文字追蹤從未提供過的除錯資料。</p>",
+      "evidence": [
+        {
+          "sid": "dcbc4c8f98ebc760",
+          "title": "Trace voice agents in LangSmith"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-14-langsmith-cross-vendor-coding-agent-traces",
+      "topic": "agent-tracing",
+      "date": "2026-07-14",
+      "title": "LangSmith 在同一個主控台追蹤 Claude Code、Codex、Cursor 與 Copilot 的工作階段",
+      "theme": "diagnosis",
+      "html": "<p>LangSmith 現在將自己定位為來自不同廠商的程式開發代理的統一除錯主控台，涵蓋 <strong>Claude Code、Codex、Cursor 與 Copilot</strong>。它在同一處顯示工具呼叫、子代理交接、錯誤、成本與重試。</p>\n<p>對工程師同時使用多種程式開發代理的團隊來說，追蹤格式比追蹤由哪個代理產生更重要。</p>",
+      "evidence": [
+        {
+          "sid": "34b461bf5b9be5ff",
+          "title": "How to Debug Coding Agents with LangSmith Traces"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-04-foglamp-zero-config-capture",
+      "topic": "agent-tracing",
+      "date": "2026-07-04",
+      "title": "Foglamp 無需設定或修改程式碼，即可為代理的 LLM 呼叫加上檢測",
+      "theme": "capture",
+      "html": "<p>Foglamp 讓代理自動偵測自己的 LLM 呼叫並加以插樁，<strong>開發者無需修改設定或程式碼</strong>，再於儀表板上顯示每次呼叫的成本、延遲，以及品質與評估分數。</p>\n<p>擷取正逐漸商品化，變成即插即用的功能。剩下的決策是這些追蹤要存放在哪裡、使用什麼格式，因為這才決定了是否被鎖定。</p>",
+      "evidence": [
+        {
+          "sid": "b71a53d3b8d39831",
+          "title": "Foglamp: Agent Observability"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-langsmith-fleet-oncall-copilot",
+      "topic": "agent-tracing",
+      "date": "2026-06-30",
+      "title": "LangSmith 新增值班 copilot，可根據即時追蹤研判整批代理的警報",
+      "theme": "diagnosis",
+      "html": "<p>LangSmith 2026 年 6 月的版本新增了<strong>用於警示分流的 Fleet 值班副駕駛（on-call copilot）</strong>、語音追蹤除錯，以及實驗狀態追蹤。</p>\n<p>追蹤閱讀變成一種輔助式工作流程：副駕駛從警示及其背後的追蹤著手，而不是由工程師逐一捲動 span。如同任何建立在追蹤之上的模型分析器，它可能出錯，或漏掉罕見的失敗，因此應將其分流結果視為線索，而非定論。</p>",
+      "evidence": [
+        {
+          "sid": "8d1dc5b79d8b1372",
+          "title": "June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-halo-local-trace-debugger",
+      "topic": "agent-tracing",
+      "date": "2026-06-30",
+      "title": "HALO 以模型處理追蹤語料，找出重複出現的 harness 失敗",
+      "theme": "diagnosis",
+      "html": "<p>HALO 是一款開源的本機工具，可匯入 <strong>Langfuse、Arize/OpenInference 或 JSONL 追蹤</strong>，並使用以 RLM 為基礎的引擎，找出跨多次執行反覆出現的 harness 層級失敗模式。它會產生報告，可交給 Cursor 或 Claude Code 來修補代理，其桌面應用程式也能針對使用者的追蹤回答問題。</p>\n<p>追蹤成為診斷迴圈的輸入，而不只是稽核日誌。由於它讀取的是開放的追蹤格式，分析器可以隨時替換。</p>",
+      "evidence": [
+        {
+          "sid": "5d7159ca706a44c0",
+          "title": "Show HN: RLM-based local debugger for AI agent traces"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-28-ctxblame-counterfactual-replay",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-11-28",
+      "title": "Counterfactual replay names the context chunk that caused a tool call, without asking the model"
+    },
+    {
+      "id": "2026-11-26-recordroute-failure-localization",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-11-26",
+      "title": "RecordRoute localizes a failed run's responsible actor and decisive step before naming the error mode"
+    },
+    {
+      "id": "2026-11-22-tether-exact-replay",
+      "topic": "model-drift",
+      "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+      "date": "2026-11-22",
+      "title": "A trace that holds all run state makes exact replay a free regression suite for policy and prompt changes"
+    },
+    {
+      "id": "2026-11-19-trace-driven-spend-cuts",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-11-19",
+      "title": "Databricks says trace analysis kept it on Opus 4.8 and that fixing MCP errors saves about $1.2M a year"
+    },
+    {
+      "id": "2026-11-19-agentest-trace-tests",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-11-19",
+      "title": "Agentest runs 165 deterministic checks over recorded OpenTelemetry agent traces with no LLM judge"
+    },
+    {
+      "id": "2026-11-13-evidence-present-nobody-acted",
+      "topic": "agent-reliability",
+      "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+      "date": "2026-11-13",
+      "title": "In 72% of failed long runs the trajectory already held evidence against the error, and no agent acted on it"
+    },
+    {
+      "id": "2026-10-14-harness-only-terminal-bench-gain",
+      "topic": "agent-planning",
+      "topic_title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+      "date": "2026-10-14",
+      "title": "Harness changes alone lifted LangChain's coding agent from 52.8% to 66.5% on Terminal Bench 2.0"
+    },
+    {
+      "id": "2026-10-12-spotify-ads-agent-boundaries",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-10-12",
+      "title": "Spotify Ads AI enforces one agent, one package, one owner, with deterministic gates outside the agents"
+    },
+    {
+      "id": "2026-08-20-vla-latent-coordination",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-08-20",
+      "title": "Agents can coordinate through hidden states that no transcript or span records"
+    }
+  ],
+  "entry_count": 17,
+  "latest_entry_date": "2026-12-04",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "agent-observability",
+      "title": "You can't see why an agent did what it did"
+    },
+    {
+      "slug": "multi-agent",
+      "title": "Coordinating multiple agents adds more failure than capability"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "ca1cdf63be0b7862",
+      "title": "Trace-Aligned Diagnostics for Agentic AI Pipelines"
+    },
+    {
+      "sid": "9fc9bd2c60e28efd",
+      "title": "Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems"
+    },
+    {
+      "sid": "a7be3c1e57e039be",
+      "title": "Backtracking Agent Applications Security Incidents"
+    },
+    {
+      "sid": "a373cca9a4fe103c",
+      "title": "Protect sensitive data in your traces: new controls in LangSmith"
+    },
+    {
+      "sid": "ae75fdfb8dec6766",
+      "title": "CoLFA: Collaboration-Guided Lightweight Failure Attribution for LLM-Based Multi-Agent Systems"
+    },
+    {
+      "sid": "4db92d07b6f4ba7b",
+      "title": "Claude Platform now supports native OpenTelemetry observability in Databricks MLflow"
+    },
+    {
+      "sid": "b60131f089d99489",
+      "title": "Trajectories now in LangSmith: A readable view of every agent session"
+    },
+    {
+      "sid": "ec596dac47b8163f",
+      "title": "Agentic observability with Amazon OpenSearch Service MCP Apps"
+    },
+    {
+      "sid": "dadedf10efb45ade",
+      "title": "Show HN: Pond – lossless archive for agent sessions in your own S3"
+    },
+    {
+      "sid": "f49b38f16a2b7158",
+      "title": "Langfuse v4: agent evals and traces rebuilt on one immutable ClickHouse table"
+    },
+    {
+      "sid": "f07f7955a1ecbd39",
+      "title": "Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults"
+    },
+    {
+      "sid": "f1059e8e95c865e9",
+      "title": "Full Text Search in SmithDB: Designing an Inverted Index for Object Storage"
+    },
+    {
+      "sid": "dcbc4c8f98ebc760",
+      "title": "Trace voice agents in LangSmith"
+    },
+    {
+      "sid": "34b461bf5b9be5ff",
+      "title": "How to Debug Coding Agents with LangSmith Traces"
+    },
+    {
+      "sid": "b71a53d3b8d39831",
+      "title": "Foglamp: Agent Observability"
+    },
+    {
+      "sid": "8d1dc5b79d8b1372",
+      "title": "June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More"
+    },
+    {
+      "sid": "5d7159ca706a44c0",
+      "title": "Show HN: RLM-based local debugger for AI agent traces"
+    }
+  ],
+  "updated": "2026-12-04",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "e46ce6e3fb8bcc52",
+      "summary": "4978f6ebd1e4d0d3",
+      "sections[0].html": "b84e7cc61f84c558",
+      "sections[1].html": "8650ba68ce155e6a",
+      "sections[2].html": "b0fd880be948e36c",
+      "sections[3].html": "f8a53c1af94b7508",
+      "themes[0].title": "4662cb5b0b840ae2",
+      "themes[1].title": "28b30441036c870c",
+      "themes[2].title": "7a6fe16cd7c15e68",
+      "themes[0].summary": "34ba53f9499e84e6",
+      "themes[1].summary": "200a9089d654f3d5",
+      "themes[2].summary": "ffafc8b02844fac9",
+      "entries[0].title": "9e92ac2abc4e1647",
+      "entries[1].title": "04bb3043a8fbe086",
+      "entries[2].title": "0cc931bcee5e8a94",
+      "entries[3].title": "700d113aee2e631a",
+      "entries[4].title": "4244ff5596f3d1f8",
+      "entries[5].title": "fb5207287bc3db5d",
+      "entries[6].title": "5878a363a9f69df9",
+      "entries[7].title": "63ecc9e73133fe9c",
+      "entries[8].title": "a37895affce4cacb",
+      "entries[9].title": "d1a6f966651309e9",
+      "entries[10].title": "33d06d55dc2f9c6e",
+      "entries[11].title": "245e7d2420440797",
+      "entries[12].title": "91ad46c505d080b3",
+      "entries[13].title": "5b9d65ed034b497b",
+      "entries[14].title": "9376368d18963114",
+      "entries[15].title": "7052095011a64071",
+      "entries[16].title": "bad926d9dc2070d2",
+      "entries[0].html": "10aeec4f790196d7",
+      "entries[1].html": "6c5c05028da59ada",
+      "entries[2].html": "e0f1cef3a5a10122",
+      "entries[3].html": "47aec5f5a0e7875f",
+      "entries[4].html": "78af875e64698f5a",
+      "entries[5].html": "d7512c5e9ff38c0c",
+      "entries[6].html": "bf0fa13106db7ac0",
+      "entries[7].html": "15bb9c13fdc21ea6",
+      "entries[8].html": "068f8f5cb2a2cf5b",
+      "entries[9].html": "959654f7b3cf458a",
+      "entries[10].html": "f9d9e92031eb0fd7",
+      "entries[11].html": "8beeb45d9ed46992",
+      "entries[12].html": "ec56b15b2cbc0f9f",
+      "entries[13].html": "ef8057b9ecaddb46",
+      "entries[14].html": "888f11c147200b51",
+      "entries[15].html": "f8877b2e6113de2c",
+      "entries[16].html": "f34d7b31cfbd3d66"
+    }
+  }
+}

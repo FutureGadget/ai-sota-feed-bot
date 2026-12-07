@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/federated-learning",
   "source_hash": "30074b53846cfa1f25b41147a69be53709d941b732aa6ae4adfdb3770df3633f",
-  "translated_at": "2026-12-06T07:38:52.782896+00:00",
+  "translated_at": "2026-12-07T04:41:45.063294+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "federated-learning",
@@ -61,26 +61,26 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one event: it is three separate arXiv papers that apply LLMs or agents to federated learning (FL). The first, FedReason on Nov 5, asks whether an LLM can inspect client models and pick the server's aggregation rule without any training.",
+    "tldr": "이는 하나의 사건이 아니라, LLM이나 에이전트를 연합학습(FL)에 적용한 서로 다른 arXiv 논문 세 편이다. 11월 5일 공개된 첫 번째 논문 FedReason은 LLM이 학습 없이 클라이언트 모델을 살펴보고 서버의 집계 규칙을 고를 수 있는지 묻는다.",
     "stale": false,
-    "whats_new": "Two Nov 12 papers move agents into FL operations: Cortex-FL uses agents to find collaborators and coordinate training, and a companion paper proposes scientific checks to catch FL code that silently drifts from its protocol.",
-    "why_it_matters": "Agents are being pitched as the operators of multi-party training, where a silent config or partitioning bug produces plausible but wrong results.",
-    "take_for_builders": "If you run or let agents generate FL experiments, add explicit checks on data partitioning and aggregation config before trusting results; treat LLM-driven aggregation as research, not a deployable default.",
+    "whats_new": "11월 12일 공개된 두 논문이 에이전트를 FL 운영에 도입한다. Cortex-FL은 에이전트로 협력 대상을 찾고 학습을 조율하며, 함께 나온 논문은 프로토콜에서 조용히 벗어나는 FL 코드를 잡아내는 과학적 검증 방식을 제안한다.",
+    "why_it_matters": "에이전트가 다자간 학습의 운영자로 제안되고 있는데, 이런 환경에서는 설정이나 파티셔닝의 조용한 버그가 그럴듯하지만 틀린 결과를 낳는다.",
+    "take_for_builders": "FL 실험을 직접 돌리거나 에이전트에게 생성하게 한다면, 결과를 신뢰하기 전에 데이터 파티셔닝과 집계 설정에 대한 명시적 검증을 추가해야 한다. LLM 기반 집계는 배포용 기본값이 아니라 연구 단계로 봐야 한다.",
     "beats": [
       {
-        "kicker": "LLM AS AGGREGATOR",
+        "kicker": "집계기로서의 LLM",
         "tone": "launch",
-        "headline": "FedReason: an LLM chooses the aggregation rule per round",
-        "summary": "Replaces a fixed rule, each built for one kind of client heterogeneity, with an LLM that inspects client weights.",
+        "headline": "FedReason: LLM이 라운드마다 집계 규칙을 선택",
+        "summary": "각각 한 가지 유형의 클라이언트 이질성에 맞춰 만들어진 고정 규칙을, 클라이언트 가중치를 살펴보는 LLM으로 대체한다.",
         "sids": [
           "416b05f86baa94c5"
         ]
       },
       {
-        "kicker": "AGENTS RUN FL",
+        "kicker": "FL을 운영하는 에이전트",
         "tone": "now",
-        "headline": "Agents coordinate FL; checks test whether runs match the paper",
-        "summary": "One paper hands collaborator discovery, task prep and incentives to agents; the other targets implementation errors that still yield reasonable-looking results.",
+        "headline": "에이전트가 FL을 조율하고, 검증으로 실행이 논문과 일치하는지 확인",
+        "summary": "한 논문은 협력 대상 탐색, 작업 준비, 인센티브를 에이전트에 맡기고, 다른 논문은 그럴듯한 결과를 내면서도 남아 있는 구현 오류를 겨냥한다.",
         "sids": [
           "da32c83c0713c2ad",
           "3c8be7d703db1d67"
@@ -88,15 +88,28 @@
       }
     ],
     "open_questions": [
-      "Does FedReason's LLM-chosen aggregation beat the best fixed rule on standard non-IID benchmarks?",
-      "Is Cortex-FL's code released, and has it run across real organizational boundaries?",
-      "Do the paper-faithful checks catch errors introduced by coding agents, not just human practitioners?"
+      "FedReason의 LLM 선택 집계가 표준 non-IID 벤치마크에서 가장 좋은 고정 규칙을 앞서는가?",
+      "Cortex-FL의 코드는 공개됐으며, 실제 조직 경계를 넘나드는 환경에서 실행된 적이 있는가?",
+      "논문 충실성 검증은 사람 실무자뿐 아니라 코딩 에이전트가 만든 오류도 잡아내는가?"
     ],
     "generated_at": "2026-11-16T00:11:54Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "d020a6b6659cd6f0",
+      "editorial.take_for_builders": "34c27059b1d1aca1",
+      "editorial.why_it_matters": "4806b2072041bf26",
+      "editorial.tldr": "efef2572599269e6",
+      "editorial.beats[0].kicker": "9095498a76a25e63",
+      "editorial.beats[1].kicker": "68779881d627b671",
+      "editorial.beats[0].headline": "88167f4e5fa08b21",
+      "editorial.beats[1].headline": "f3d8f4aa8deea226",
+      "editorial.beats[0].summary": "a24318057f595b07",
+      "editorial.beats[1].summary": "4f37ac1c34fb0c80",
+      "editorial.open_questions[0]": "8db30a919c09b24a",
+      "editorial.open_questions[1]": "5a0e7e6d87f67c32",
+      "editorial.open_questions[2]": "39c82c1eb943f97a",
       "days[0].items[0].editor_note": "caf13b2316987b78",
       "days[1].items[0].editor_note": "b5a1a4d3d39af0f2",
       "days[1].items[1].editor_note": "d682803e59c1da20"

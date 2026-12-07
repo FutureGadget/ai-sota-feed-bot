@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/inkling-mini",
   "source_hash": "93779290abfa608aa5130c785f1ebdce462bf22edff60474f1c7c0354b3843fd",
-  "translated_at": "2026-12-06T08:14:04.520716+00:00",
+  "translated_at": "2026-12-07T05:00:29.365876+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inkling-mini",
@@ -161,42 +161,42 @@
     }
   ],
   "editorial": {
-    "tldr": "Thinking Machines Lab released Inkling 2 Mini on Nov 20: a looped multimodal MoE with about 26B total parameters, roughly 3B active per token, and a 1M-token context, with day-0 vLLM serving on Blackwell, Hopper and DGX Spark. On Nov 25 an agent-driven tuning run lifted single-user decode on one RTX PRO 6000 from 136 to 190.6 tok/s, and Rustling brought the model to Apple silicon.",
+    "tldr": "Thinking Machines Lab 20 ноября выпустила Inkling 2 Mini — циклическую мультимодальную MoE-модель с примерно 26 млрд параметров всего, около 3 млрд активных на токен и контекстом в 1 млн токенов; сервинг через vLLM был доступен в день релиза на Blackwell, Hopper и DGX Spark. 25 ноября настройка с помощью агента подняла скорость декодирования для одного пользователя на одной RTX PRO 6000 со 136 до 190,6 ток/с, а Rustling принёс модель на Apple silicon.",
     "stale": true,
-    "whats_new": "A second Apple silicon engine, Inkling-rs, shipped on Nov 30: standalone Rust and Metal, mapping GGUF files straight into unified GPU memory with no external ML runtime.",
-    "why_it_matters": "A 26B MoE with about 3B active parameters and 1M context now has serving paths on datacenter GPUs, one workstation card and two independent Mac runtimes, so local coding-agent backends no longer need a hosted API.",
-    "take_for_builders": "If you run a local coding-agent backend, benchmark Inkling 2 Mini with the vLLM Docker image or one of the Mac engines on your own hardware before adopting the community tuning numbers.",
+    "whats_new": "30 ноября вышел второй движок для Apple silicon — Inkling-rs: автономное решение на Rust и Metal, которое отображает файлы GGUF прямо в унифицированную память GPU без внешнего ML-рантайма.",
+    "why_it_matters": "MoE-модель на 26 млрд параметров с примерно 3 млрд активных и контекстом в 1 млн токенов теперь можно запускать на GPU для дата-центров, на одной рабочей карте и на двух независимых рантаймах для Mac, так что локальным бэкендам для агентов-программистов больше не нужен облачный API.",
+    "take_for_builders": "Если вы запускаете локальный бэкенд для агента-программиста, проверьте Inkling 2 Mini на собственном железе — через Docker-образ vLLM или один из движков для Mac, — прежде чем опираться на результаты настройки от сообщества.",
     "status": {
-      "state": "Shipping · ecosystem growing",
+      "state": "Выпущено · экосистема растёт",
       "tone": "rising",
       "changed": "2026-11-30",
-      "detail": "Open-weight release with vLLM support at launch; community tuning and two non-CUDA Apple silicon runtimes followed within ten days."
+      "detail": "Релиз с открытыми весами и поддержкой vLLM в день запуска; в течение десяти дней появились настройка силами сообщества и два рантайма для Apple silicon без CUDA."
     },
     "beats": [
       {
-        "kicker": "LAUNCH",
+        "kicker": "ЗАПУСК",
         "tone": "launch",
-        "headline": "Inkling 2 Mini ships with day-0 vLLM serving",
-        "summary": "A looped-transformer MoE at about 26B total parameters, released with a vLLM Docker image for NVIDIA GPUs.",
+        "headline": "Inkling 2 Mini вышла с сервингом через vLLM в день релиза",
+        "summary": "MoE-модель с циклическим трансформером и примерно 26 млрд параметров всего; вышла с Docker-образом vLLM для GPU NVIDIA.",
         "sids": [
           "824c03b970f1dc58",
           "227c0cb62bf0dc78"
         ]
       },
       {
-        "kicker": "TUNING",
+        "kicker": "НАСТРОЙКА",
         "tone": "rising",
-        "headline": "Agent-driven tuning hits 190.6 tok/s on one RTX PRO 6000",
-        "summary": "46 valid runs raised single-user decode 40% and 8-user throughput 26% on a single workstation GPU.",
+        "headline": "Настройка с помощью агента дала 190,6 ток/с на одной RTX PRO 6000",
+        "summary": "46 валидных запусков повысили скорость декодирования для одного пользователя на 40%, а пропускную способность для 8 пользователей — на 26% на одной рабочей GPU.",
         "sids": [
           "df3be113c8aed13f"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Two Rust engines put the model on Apple silicon",
-        "summary": "Rustling serves an OpenAI-compatible API for coding agents; Inkling-rs runs on Metal with no external ML runtime.",
+        "headline": "Два движка на Rust запустили модель на Apple silicon",
+        "summary": "Rustling предоставляет API, совместимый с OpenAI, для агентов-программистов; Inkling-rs работает на Metal без внешнего ML-рантайма.",
         "sids": [
           "5e2106f0eb891f07",
           "97d7a9d18621d078"
@@ -204,10 +204,10 @@
       }
     ],
     "open_questions": [
-      "Do the RTX PRO 6000 tuning gains land upstream in vLLM or another mainline server?",
-      "What decode speed do Rustling and Inkling-rs reach on common Apple silicon chips?",
-      "How does Inkling 2 Mini score on coding-agent benchmarks against other small MoE models?",
-      "How much of the 1M-token context fits in memory on a single-GPU or Mac deployment?"
+      "Попадут ли улучшения от настройки на RTX PRO 6000 в основную ветку vLLM или другого основного сервера?",
+      "Какую скорость декодирования показывают Rustling и Inkling-rs на распространённых чипах Apple silicon?",
+      "Как Inkling 2 Mini выступает на бенчмарках для агентов-программистов по сравнению с другими небольшими MoE-моделями?",
+      "Какая часть контекста в 1 млн токенов помещается в память при развёртывании на одной GPU или на Mac?"
     ],
     "provenance": {
       "97d7a9d18621d078": {
@@ -219,6 +219,25 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "a7f5274a6be3bc3c",
+      "editorial.status.detail": "8f6a477eab682f94",
+      "editorial.whats_new": "5e3e336ee71c705f",
+      "editorial.take_for_builders": "f0dd603df095748b",
+      "editorial.why_it_matters": "8d19ebcc54257110",
+      "editorial.tldr": "cb12e8d26363242c",
+      "editorial.beats[0].kicker": "9612769f08f06e72",
+      "editorial.beats[1].kicker": "0c666b5e32a3d8c1",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "caef275597a144ff",
+      "editorial.beats[1].headline": "9874775bb0008c64",
+      "editorial.beats[2].headline": "f72e92f05022d9bd",
+      "editorial.beats[0].summary": "9edf0b71637dde3d",
+      "editorial.beats[1].summary": "f7d483416452fad8",
+      "editorial.beats[2].summary": "1fa2efb58eefbc01",
+      "editorial.open_questions[0]": "7dca12683e8de330",
+      "editorial.open_questions[1]": "e5b38cb08d3edb3b",
+      "editorial.open_questions[2]": "cbc88d772392a736",
+      "editorial.open_questions[3]": "4675e7d692f86afc",
       "days[2].items[0].editor_note": "4b271895e774a3c6",
       "days[2].items[1].editor_note": "bebda37ae08fef30",
       "days[4].items[0].editor_note": "45f534082964391e",

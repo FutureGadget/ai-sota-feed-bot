@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/closing-gap",
   "source_hash": "a4070d2da1fed1a94f2299f40e6a63076e55182661ec4a9685b633ca9e126508",
-  "translated_at": "2026-12-06T07:36:57.584903+00:00",
+  "translated_at": "2026-12-07T04:40:26.647628+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "closing-gap",
@@ -67,50 +67,66 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one developing story: three unrelated items share only the phrase \"closing the gap\" in their titles. Two October arXiv papers target model-side gaps, KV-cache memory in looped transformers and the CLIP-style modality gap in embeddings.",
+    "tldr": "하나의 진행 중인 사안이 아니다. 서로 무관한 세 건이 제목에 \"closing the gap\"이라는 표현만 공유한다. 10월 arXiv 논문 두 편은 모델 측 격차를 다루는데, 하나는 루프형 트랜스포머의 KV 캐시 메모리이고 다른 하나는 임베딩의 CLIP 계열 모달리티 갭이다.",
     "stale": false,
-    "whats_new": "OpenAI published ThinkYoung research and EMEA education-partnership lessons on AI literacy for teachers, an education-policy piece with no technical link to the earlier papers.",
-    "why_it_matters": "Only the KV-sharing paper bears on inference cost: looped architectures multiply KV-cache memory per recurrence, which sets serving footprint if they reach production.",
-    "take_for_builders": "Nothing to change: treat these as three separate reads, and keep the KV-sharing paper on file only if you evaluate looped or recurrent-depth models for serving.",
+    "whats_new": "OpenAI가 교사를 위한 AI 리터러시를 다룬 ThinkYoung 연구와 EMEA 교육 파트너십에서 얻은 교훈을 공개했다. 앞선 논문들과 기술적 연관이 없는 교육 정책 관련 글이다.",
+    "why_it_matters": "추론 비용과 관련된 것은 KV 공유 논문뿐이다. 루프형 아키텍처는 반복마다 KV 캐시 메모리가 늘어나며, 프로덕션에 도입되면 이것이 서빙 메모리 사용량을 좌우한다.",
+    "take_for_builders": "바꿀 것은 없다. 세 건을 별개의 글로 보고, KV 공유 논문은 루프형 또는 recurrent-depth 모델의 서빙을 평가하는 경우에만 보관하면 된다.",
     "beats": [
       {
-        "kicker": "INFERENCE MEMORY",
+        "kicker": "추론 메모리",
         "tone": "launch",
-        "headline": "BeNice! proposes KV-sharing to cut looped-model cache memory",
-        "summary": "Looped architectures reuse layers but create a separate KV-cache per recurrence; the paper shares caches across loops.",
+        "headline": "BeNice!, 루프형 모델의 캐시 메모리를 줄이는 KV 공유 제안",
+        "summary": "루프형 아키텍처는 레이어를 재사용하지만 반복마다 별도의 KV 캐시를 만든다. 이 논문은 반복 간에 캐시를 공유한다.",
         "sids": [
           "4130504d6e1870e2"
         ]
       },
       {
-        "kicker": "EMBEDDINGS",
+        "kicker": "임베딩",
         "tone": "neutral",
-        "headline": "Simplex-constrained representations target the modality gap",
-        "summary": "A separate research thread on aligning CLIP/CLAP-style multimodal embedding spaces.",
+        "headline": "모달리티 갭을 겨냥한 simplex 제약 표현",
+        "summary": "CLIP/CLAP 계열 멀티모달 임베딩 공간을 정렬하는 별도의 연구 흐름이다.",
         "sids": [
           "5386e0ca809d2a22"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "OpenAI on the AI guidance gap in education",
-        "summary": "A policy and partnership write-up on teacher support and AI literacy, outside the engineering lens.",
+        "headline": "교육 분야의 AI 가이던스 격차에 관한 OpenAI의 입장",
+        "summary": "교사 지원과 AI 리터러시에 관한 정책 및 파트너십 정리 글로, 엔지니어링 관점에서는 벗어난다.",
         "sids": [
           "69d4d9d74efa0162"
         ]
       }
     ],
     "open_questions": [
-      "Does BeNice!'s KV-sharing hold quality at the recurrence depths looped models need to match deeper dense models?",
-      "Does any serving stack (vLLM, SGLang, TensorRT-LLM) add support for looped-architecture KV-sharing?",
-      "Does reducing the modality gap measurably improve cross-modal retrieval recall in production embedding pipelines?"
+      "BeNice!의 KV 공유는 루프형 모델이 더 깊은 dense 모델에 필적하기 위해 필요한 반복 깊이에서도 품질을 유지하는가?",
+      "vLLM, SGLang, TensorRT-LLM 같은 서빙 스택 중 루프형 아키텍처의 KV 공유를 지원하는 곳이 나올까?",
+      "모달리티 갭을 줄이면 프로덕션 임베딩 파이프라인의 크로스모달 검색 재현율이 실제로 눈에 띄게 개선되는가?"
     ],
     "generated_at": "2026-11-11T00:13:31Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "da443f7eda2b06e9",
+      "editorial.take_for_builders": "c98ae3eff35278ed",
+      "editorial.why_it_matters": "3da83bd9f600862d",
+      "editorial.tldr": "779058f7467b7ed2",
+      "editorial.beats[0].kicker": "5540203f137124c1",
+      "editorial.beats[1].kicker": "9fbaeaa82d90993c",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "893c1844cdec3cbb",
+      "editorial.beats[1].headline": "26a65223df706237",
+      "editorial.beats[2].headline": "fad9ef9874820fab",
+      "editorial.beats[0].summary": "a8154cdade4fdbd1",
+      "editorial.beats[1].summary": "66f0f6a4e23d65d4",
+      "editorial.beats[2].summary": "3908526ccc979481",
+      "editorial.open_questions[0]": "2d160b073b9bbf5d",
+      "editorial.open_questions[1]": "934818e7e0426239",
+      "editorial.open_questions[2]": "33c68e50e92ac878",
       "days[0].items[0].editor_note": "180b74c477fd5dd4",
       "days[1].items[0].editor_note": "3ba7fc21728f5a8c",
       "days[2].items[0].editor_note": "98540f50fed91f65"

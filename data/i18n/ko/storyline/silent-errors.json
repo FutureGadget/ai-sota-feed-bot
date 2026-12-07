@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/silent-errors",
   "source_hash": "a87e76e0c74079d903e2ae7d5f3c096e1532771ed41154585475a6118a3137f0",
-  "translated_at": "2026-12-06T07:45:04.912799+00:00",
+  "translated_at": "2026-12-07T04:45:43.570021+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "silent-errors",
@@ -83,58 +83,76 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research trend, not one developing event: four independent arXiv papers in two weeks study outputs that pass every check and are still wrong. The first two found them in agent leaderboard harnesses and in LLM code repairs after API migrations.",
+    "tldr": "이는 하나의 진행 중인 사건이 아니라 연구 동향이다. 2주 동안 독립적인 arXiv 논문 4편이 모든 검사를 통과하고도 틀린 출력을 다뤘다. 앞선 두 논문은 에이전트 리더보드 하니스와 API 마이그레이션 후 LLM 코드 수정에서 이런 오류를 찾아냈다.",
     "stale": false,
-    "whats_new": "A Nov 13 companion paper moves from measuring silent errors to catching them: a small model in a browser tab flags clean, well-formed orders that the customer never placed.",
-    "why_it_matters": "Schema validation, clean exits and passing typical-input tests do not catch these errors. Agent evals and LLM-generated code need checks on the meaning of the output, not just its shape.",
-    "take_for_builders": "Add semantic checks to your release gate: test migrated or LLM-repaired code on edge inputs, not only typical ones, and audit eval harness scoring before trusting a leaderboard gap.",
+    "whats_new": "11월 13일 후속 논문은 침묵 오류를 측정하는 단계에서 잡아내는 단계로 나아간다. 브라우저 탭에서 실행되는 소형 모델이, 형식은 올바르지만 고객이 주문하지 않은 주문을 걸러낸다.",
+    "why_it_matters": "스키마 검증, 정상 종료, 일반 입력 테스트 통과만으로는 이런 오류를 잡지 못한다. 에이전트 평가와 LLM이 생성한 코드는 출력의 형태뿐 아니라 의미까지 검사해야 한다.",
+    "take_for_builders": "릴리스 게이트에 시맨틱 검사를 추가해야 한다. 마이그레이션했거나 LLM으로 수정한 코드는 일반적인 입력뿐 아니라 엣지 입력으로도 테스트하고, 리더보드 격차를 신뢰하기 전에 평가 하니스의 채점 방식을 점검해야 한다.",
     "beats": [
       {
-        "kicker": "EVALS",
+        "kicker": "평가",
         "tone": "launch",
-        "headline": "Silent instrument errors reorder a public agent leaderboard",
-        "summary": "A 13-point gap on database-touching airline tasks may reflect the measuring harness, not the agent's general ability.",
+        "headline": "계측 도구의 침묵 오류가 공개 에이전트 리더보드 순위를 바꾼다",
+        "summary": "데이터베이스를 다루는 항공 과제에서 나타난 13포인트 격차는 에이전트의 일반 능력이 아니라 측정 하니스를 반영한 것일 수 있다.",
         "sids": [
           "7dfaaa125cb6bf17"
         ]
       },
       {
-        "kicker": "CODE REPAIR",
+        "kicker": "코드 수정",
         "tone": "turn",
-        "headline": "LLM repairs after API migrations run cleanly but return wrong results",
-        "summary": "Preregistered study of 73 tasks over 60 documented changes in CPython, Node.js and SQLite; typical-input release checks ship the bad repairs.",
+        "headline": "API 마이그레이션 후 LLM이 수정한 코드는 문제없이 실행되지만 틀린 결과를 반환한다",
+        "summary": "CPython, Node.js, SQLite에서 문서화된 변경 60건에 걸친 73개 과제를 대상으로 한 사전 등록 연구로, 일반 입력 기반 릴리스 검사는 잘못된 수정을 그대로 통과시킨다.",
         "sids": [
           "eb99161271fd6e76"
         ]
       },
       {
-        "kicker": "PARSING",
+        "kicker": "파싱",
         "tone": "rising",
-        "headline": "Output format choice controls how often small parsers fail silently",
-        "summary": "Sub-billion fine-tuned models on the PIZZA ordering benchmark emit well-formed but wrong trees at rates that depend on the target format.",
+        "headline": "출력 형식 선택이 소형 파서의 침묵 실패 빈도를 좌우한다",
+        "summary": "PIZZA 주문 벤치마크에서 10억 파라미터 미만의 파인튜닝 모델은 형식은 올바르지만 틀린 트리를 출력하며, 그 비율은 대상 형식에 따라 달라진다.",
         "sids": [
           "463947138381fd18"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Catching well-formed wrong orders with an in-browser language model",
+        "headline": "브라우저 내 언어 모델로 형식은 맞지만 틀린 주문 잡아내기",
         "sids": [
           "ecee4c24e69ad111"
         ]
       }
     ],
     "open_questions": [
-      "Do public agent leaderboards re-score entries after correcting the harness errors the Nov 3 paper describes?",
-      "Does the format effect seen on PIZZA hold for larger models or for tool-call JSON in agent loops?",
-      "How many wrong-but-valid outputs does the browser-tab checker miss, and how often does it flag correct orders?"
+      "공개 에이전트 리더보드는 11월 3일 논문이 설명한 하니스 오류를 바로잡은 뒤 항목을 다시 채점하는가?",
+      "PIZZA에서 확인된 형식 효과는 더 큰 모델이나 에이전트 루프의 툴 호출 JSON에서도 유지되는가?",
+      "브라우저 탭 검사기는 틀렸지만 유효한 출력을 얼마나 놓치며, 올바른 주문은 얼마나 자주 잘못 걸러내는가?"
     ],
     "generated_at": "2026-11-17T00:12:21Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "1b9970d54d89048b",
+      "editorial.take_for_builders": "4cb21b1ac4b49d0c",
+      "editorial.why_it_matters": "d4b4bf9eed66b9b3",
+      "editorial.tldr": "8ed62db7fd8af155",
+      "editorial.beats[0].kicker": "cc7b14f6992c17f8",
+      "editorial.beats[1].kicker": "2d93172380577937",
+      "editorial.beats[2].kicker": "01dbade54265b6dd",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "3a7767061ecdb12a",
+      "editorial.beats[1].headline": "922e82ec75ad1400",
+      "editorial.beats[2].headline": "e00c5348aa9ba1f4",
+      "editorial.beats[3].headline": "fc69326a054e2e80",
+      "editorial.beats[0].summary": "7b73f3431975bd8e",
+      "editorial.beats[1].summary": "c4915f99aeaab3d4",
+      "editorial.beats[2].summary": "71e8bc3bcfa98f50",
+      "editorial.open_questions[0]": "9723ac6d854116b7",
+      "editorial.open_questions[1]": "7dbce4b4af93b1af",
+      "editorial.open_questions[2]": "6c0df5eb24d2c330",
       "days[0].items[0].editor_note": "cde48b283e7cd309",
       "days[1].items[0].editor_note": "4043f471dd215ba1",
       "days[2].items[0].editor_note": "de91900a88a57057",

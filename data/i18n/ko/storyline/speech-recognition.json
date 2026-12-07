@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/speech-recognition",
   "source_hash": "93ef9390a4de4598690b4898c8b9da2efcb6b0264a65215ba731353621a9c872",
-  "translated_at": "2026-12-06T07:45:48.454637+00:00",
+  "translated_at": "2026-12-07T04:46:06.513678+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speech-recognition",
@@ -68,51 +68,68 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a topical cluster of three independent arXiv papers on speech recognition, not one unfolding event. A late-October paper ran Kroko, a 65.7M-parameter streaming Zipformer2 transducer, at 2 and 4 bits on an ESP32-P4 microcontroller with no neural accelerator, and a second argued that ASR benchmarks still assume a single ground-truth transcript per utterance.",
+    "tldr": "이 글은 음성 인식을 다룬 서로 독립적인 arXiv 논문 세 편을 묶은 주제별 모음이며, 하나의 사건이 전개되는 내용이 아니다. 10월 말 논문 하나는 65.7M 파라미터 스트리밍 Zipformer2 트랜스듀서 Kroko를 신경망 가속기가 없는 ESP32-P4 마이크로컨트롤러에서 2비트와 4비트로 실행했다. 다른 논문 하나는 ASR 벤치마크가 여전히 발화당 단일 정답 전사를 가정한다고 주장했다.",
     "stale": false,
-    "whats_new": "Earlybird, a 29M-parameter predictive streaming recognizer, targets the 90-400 ms that streaming ASR typically waits after a speaker finishes a word before outputting it, a delay it frames as a voice-agent cost.",
-    "why_it_matters": "The three papers touch separate parts of a voice-agent stack: where the recognizer can run, how soon it emits words, and whether a single-reference benchmark can score speech models that generate rather than transcribe.",
-    "take_for_builders": "Treat all three as single-paper claims: before changing a voice pipeline, measure your own recognizer's word-finalization delay, since that is the number Earlybird's 90-400 ms framing says to compare against.",
+    "whats_new": "29M 파라미터 예측형 스트리밍 인식기 Earlybird는 스트리밍 ASR이 화자가 단어를 끝낸 뒤 출력하기까지 보통 기다리는 90-400 ms를 겨냥한다. 논문은 이 지연을 음성 에이전트의 비용으로 규정한다.",
+    "why_it_matters": "세 논문은 음성 에이전트 스택의 서로 다른 부분을 다룬다. 인식기를 어디서 실행할 수 있는지, 단어를 얼마나 빨리 내보내는지, 그리고 전사가 아니라 생성을 하는 음성 모델을 단일 레퍼런스 벤치마크로 평가할 수 있는지다.",
+    "take_for_builders": "세 논문 모두 단일 논문의 주장으로 받아들여야 한다. 음성 파이프라인을 바꾸기 전에 자신의 인식기가 단어를 확정하기까지 걸리는 지연부터 측정해야 한다. Earlybird의 90-400 ms 프레이밍이 비교 대상으로 제시하는 수치가 바로 이것이기 때문이다.",
     "beats": [
       {
-        "kicker": "FOOTPRINT",
+        "kicker": "풋프린트",
         "tone": "launch",
-        "headline": "A 65.7M-parameter streaming transducer runs on an ESP32-P4 in 2 and 4 bits",
-        "summary": "The target chip has two 400 MHz RISC-V cores, a 128-bit SIMD extension and 32 MB of PSRAM, with no neural accelerator.",
+        "headline": "65.7M 파라미터 스트리밍 트랜스듀서, ESP32-P4에서 2비트와 4비트로 실행",
+        "summary": "대상 칩은 400 MHz RISC-V 코어 2개, 128비트 SIMD 확장, 32 MB PSRAM을 갖췄으며 신경망 가속기는 없다.",
         "sids": [
           "64d5612d6441ca2f"
         ]
       },
       {
-        "kicker": "EVALUATION",
+        "kicker": "평가",
         "tone": "neutral",
-        "headline": "A benchmark proposal for grounded generative speech recognition",
-        "summary": "The paper argues that speech language models moved ASR from transcription to general speech-to-text generation while benchmarks kept one reference transcript per utterance.",
+        "headline": "그라운딩된 생성형 음성 인식을 위한 벤치마크 제안",
+        "summary": "논문은 음성 언어 모델이 ASR을 전사에서 범용 음성-텍스트 생성으로 확장했지만, 벤치마크는 여전히 발화당 레퍼런스 전사를 하나만 쓴다고 주장한다.",
         "sids": [
           "e829938c6d7f203a"
         ]
       },
       {
-        "kicker": "LATENCY",
+        "kicker": "레이턴시",
         "tone": "now",
-        "headline": "Earlybird predicts words early to cut streaming lag in 29M parameters",
-        "summary": "It starts from the observation that streaming recognizers output a word 90-400 ms after the speaker finishes it.",
+        "headline": "Earlybird, 단어를 미리 예측해 29M 파라미터로 스트리밍 지연을 줄인다",
+        "summary": "논문은 스트리밍 인식기가 화자가 단어를 끝낸 뒤 90-400 ms 후에 그 단어를 출력한다는 관찰에서 출발한다.",
         "sids": [
           "1cd37d39d82ad148"
         ]
       }
     ],
     "open_questions": [
-      "What accuracy does the 2-bit and 4-bit Kroko encoder lose against the full-precision model, and does it run in real time on the ESP32-P4?",
-      "How much of the 90-400 ms output delay does Earlybird remove, and at what word-error cost when a prediction is wrong?",
-      "Do existing speech language models rank differently under a grounded generative benchmark than under single-reference WER?",
-      "Does any of the three papers ship code or weights that others can reproduce?"
+      "2비트와 4비트 Kroko 인코더는 풀 프리시전 모델 대비 정확도를 얼마나 잃으며, ESP32-P4에서 실시간으로 동작하는가?",
+      "Earlybird는 90-400 ms 출력 지연 중 얼마를 없애며, 예측이 틀렸을 때 단어 오류율은 얼마나 늘어나는가?",
+      "기존 음성 언어 모델은 그라운딩된 생성형 벤치마크에서 단일 레퍼런스 WER과 다른 순위를 보이는가?",
+      "세 논문 중 다른 사람이 재현할 수 있는 코드나 가중치를 공개한 논문이 있는가?"
     ],
     "generated_at": "2026-11-12T00:13:57Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "cc443b2834eef1d2",
+      "editorial.take_for_builders": "750dfee68abb1e88",
+      "editorial.why_it_matters": "763c9a90d6d438d9",
+      "editorial.tldr": "5759be8767533203",
+      "editorial.beats[0].kicker": "7cedb59e131ff05a",
+      "editorial.beats[1].kicker": "d618ddb656d0ccb5",
+      "editorial.beats[2].kicker": "4ed0d483050be949",
+      "editorial.beats[0].headline": "7fc0f177821a62d4",
+      "editorial.beats[1].headline": "1fd3dacbecbe2482",
+      "editorial.beats[2].headline": "e899f47d67cdc7fe",
+      "editorial.beats[0].summary": "ce1b5975f878b206",
+      "editorial.beats[1].summary": "225d1c5dcb55c82e",
+      "editorial.beats[2].summary": "cfe7415116ec7d2c",
+      "editorial.open_questions[0]": "e91b0c5fdb56043a",
+      "editorial.open_questions[1]": "a079f198c1f14466",
+      "editorial.open_questions[2]": "152184933ee50608",
+      "editorial.open_questions[3]": "273c9f8fb78741d8",
       "days[0].items[0].editor_note": "b7cea5f451311531",
       "days[1].items[0].editor_note": "4adfdfdd761f4ebe",
       "days[2].items[0].editor_note": "99c6c7bd4161ba27"

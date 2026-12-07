@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/anomaly-detection",
   "source_hash": "c231ae3b3fb8e81e0d9191f33e4d0d7d57c0c798f72259a6e49cf9fb57e34b76",
-  "translated_at": "2026-12-06T08:06:07.409683+00:00",
+  "translated_at": "2026-12-07T04:57:20.766428+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "anomaly-detection",
@@ -111,64 +111,86 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is a label, not one event: six unrelated items that share the word \"detection\". It opened with a deepfake-detector explainability paper and a post on evading AI code analysis, moved to log monitoring and a general-purpose anomaly score on Nov 9, then reached agents on Nov 10 with a study of how reliably eval frameworks catch agent failures.",
+    "tldr": "Эта ветка — скорее ярлык, чем одно событие: шесть не связанных между собой материалов, объединённых словом «обнаружение». Она началась со статьи об объяснимости детектора дипфейков и поста об обходе ИИ-анализа кода, затем 9 ноября перешла к мониторингу логов и универсальной оценке аномальности, а 10 ноября дошла до агентов — с исследованием того, насколько надёжно фреймворки для оценок ловят сбои агентов.",
     "stale": false,
-    "whats_new": "A Nov 13 Google Developers Blog post reports how its Agent Anomaly Detection scores on benchmarks Google did not write, the thread's first vendor write-up on detecting anomalies in agents.",
-    "why_it_matters": "Two engineering questions recur across the items: whether a detector is cheap enough to run where the data lives, and whether it can be trusted once deployed. The two newest items ask the second question of agent tooling, first of eval frameworks and now of a vendor's anomaly detector.",
-    "take_for_builders": "Before adopting an agent anomaly detector, check which benchmarks its vendor reports and whether they resemble your agents' tool traces; read the Nov 10 eval-framework comparison before letting one framework gate a release.",
+    "whats_new": "В посте Google Developers Blog от 13 ноября рассказывается, как Agent Anomaly Detection показывает себя на бенчмарках, которые Google не писала сама. Это первый в ветке отчёт вендора об обнаружении аномалий в агентах.",
+    "why_it_matters": "В материалах повторяются два инженерных вопроса: достаточно ли детектор дёшев, чтобы работать там, где лежат данные, и можно ли ему доверять после развёртывания. Два самых новых материала задают второй вопрос инструментам для агентов: сначала фреймворкам для оценок, а теперь и детектору аномалий от вендора.",
+    "take_for_builders": "Прежде чем внедрять детектор аномалий агентов, стоит проверить, по каким бенчмаркам отчитывается вендор и похожи ли они на трассы вызовов инструментов ваших агентов. Сравнение фреймворков для оценок от 10 ноября лучше прочитать до того, как один фреймворк начнёт решать, выпускать ли релиз.",
     "beats": [
       {
-        "kicker": "DETECTOR TRUST",
+        "kicker": "ДОВЕРИЕ К ДЕТЕКТОРАМ",
         "tone": "neutral",
-        "headline": "Two items question whether deployed detectors can be trusted",
-        "summary": "One paper compares Grad-CAM faithfulness in centralized versus federated deepfake detection; a Hacker News post catalogs techniques for evading AI source code analysis.",
+        "headline": "Два материала ставят под вопрос, можно ли доверять развёрнутым детекторам",
+        "summary": "В одной статье сравнивается достоверность Grad-CAM в централизованном и федеративном обнаружении дипфейков; в посте на Hacker News собраны приёмы обхода ИИ-анализа исходного кода.",
         "sids": [
           "3aae7945b66d45c3",
           "d723295579b427cc"
         ]
       },
       {
-        "kicker": "LOGS + SCORING",
+        "kicker": "ЛОГИ И СКОРИНГ",
         "tone": "neutral",
-        "headline": "November papers target log monitoring and a new general-purpose anomaly score",
-        "summary": "LogCDM argues large pretrained log models are hard to deploy on monitoring hosts and offers an interpretable graph-drift alternative; Vendi Anomaly Scores proposes an alternative to density, isolation and distance definitions of an anomaly.",
+        "headline": "Ноябрьские статьи посвящены мониторингу логов и новой универсальной оценке аномальности",
+        "summary": "Авторы LogCDM утверждают, что большие предобученные модели логов трудно развернуть на хостах мониторинга, и предлагают интерпретируемую альтернативу на основе дрейфа графов; Vendi Anomaly Scores предлагает альтернативу определениям аномалии через плотность, изоляцию и расстояние.",
         "sids": [
           "d1b93ef36fd4bf1f",
           "79a0f00b03e27450"
         ]
       },
       {
-        "kicker": "AGENT EVALS",
+        "kicker": "ОЦЕНКИ АГЕНТОВ",
         "tone": "rising",
-        "headline": "Failure detection moves up the stack to agent evaluation frameworks",
-        "summary": "A three-phase comparative study tests evaluation frameworks on stability, detection and discovery for LLM-based enterprise analytics agents running multi-tool workflows.",
+        "headline": "Обнаружение сбоев поднимается выше по стеку — к фреймворкам для оценки агентов",
+        "summary": "Трёхфазное сравнительное исследование проверяет фреймворки для оценки по стабильности, обнаружению и выявлению проблем на примере корпоративных аналитических агентов на основе LLM, которые выполняют сценарии с несколькими инструментами.",
         "sids": [
           "d98105b6bf6a1293"
         ]
       },
       {
-        "kicker": "VENDOR BENCHMARKS",
+        "kicker": "БЕНЧМАРКИ ВЕНДОРОВ",
         "tone": "now",
-        "headline": "Google scores its Agent Anomaly Detection on third-party benchmarks",
-        "summary": "The post's framing is external validation: results on benchmarks the team did not author. It is a first-party report, and the thread holds no independent replication.",
+        "headline": "Google оценивает свой Agent Anomaly Detection на сторонних бенчмарках",
+        "summary": "Пост подаёт результаты как внешнюю валидацию: это итоги на бенчмарках, которые команда не писала. При этом это отчёт самой компании, а независимых воспроизведений в ветке нет.",
         "sids": [
           "d99b7127f7fd99e6"
         ]
       }
     ],
     "open_questions": [
-      "Which third-party benchmarks does Google's Agent Anomaly Detection post use, and has anyone outside Google reproduced the scores?",
-      "Which evaluation framework in the Nov 10 comparison detects multi-tool agent failures most reliably, and are its scores stable across repeated runs?",
-      "Does federated training measurably reduce Grad-CAM faithfulness in deepfake detectors compared with centralized training?",
-      "Does LogCDM match the detection accuracy of BERT-scale or 8B-parameter log models on standard log benchmarks without a GPU at inference time?",
-      "Does Vendi Anomaly Scores hold up on high-dimensional embedding data such as LLM traces, or only on the benchmarks the paper reports?",
-      "Do any of these papers release code an operator could run against production telemetry?"
+      "Какие сторонние бенчмарки использованы в посте о Google Agent Anomaly Detection и воспроизвёл ли кто-нибудь вне Google эти результаты?",
+      "Какой фреймворк для оценки из сравнения от 10 ноября надёжнее всего обнаруживает сбои агентов с несколькими инструментами и стабильны ли его результаты при повторных запусках?",
+      "Заметно ли федеративное обучение снижает достоверность Grad-CAM в детекторах дипфейков по сравнению с централизованным обучением?",
+      "Достигает ли LogCDM точности обнаружения моделей логов масштаба BERT или с 8 млрд параметров на стандартных бенчмарках логов, не требуя GPU на инференсе?",
+      "Работает ли Vendi Anomaly Scores на многомерных данных эмбеддингов, например на трассах LLM, или только на бенчмарках из статьи?",
+      "Публикует ли кто-нибудь из авторов этих статей код, который оператор мог бы запустить на продакшен-телеметрии?"
     ],
     "generated_at": "2026-11-14T00:12:07Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a787efe3e0a4bb0b",
+      "editorial.take_for_builders": "744c1783eed6ca51",
+      "editorial.why_it_matters": "5c38500664070275",
+      "editorial.tldr": "49d9f10c076a7101",
+      "editorial.beats[0].kicker": "235c760abdfa8d57",
+      "editorial.beats[1].kicker": "ea00b869e2e9ee98",
+      "editorial.beats[2].kicker": "623d6c7be4fb0f7a",
+      "editorial.beats[3].kicker": "c7974d0f22a614fa",
+      "editorial.beats[0].headline": "7cfa083fbbea6e40",
+      "editorial.beats[1].headline": "f98cd4e64b8c60b5",
+      "editorial.beats[2].headline": "00d111bfbbfdb30d",
+      "editorial.beats[3].headline": "3de16c3b79ab07c1",
+      "editorial.beats[0].summary": "1b5d90d273195dc8",
+      "editorial.beats[1].summary": "31d7c18243d3a1bd",
+      "editorial.beats[2].summary": "be0eb76e46f50ff3",
+      "editorial.beats[3].summary": "999a1486cbd7feea",
+      "editorial.open_questions[0]": "f81284eb5499e83e",
+      "editorial.open_questions[1]": "257133b2985eb161",
+      "editorial.open_questions[2]": "8bed24c756571d64",
+      "editorial.open_questions[3]": "b7d6d8f7085c9fe1",
+      "editorial.open_questions[4]": "55232d282a72f5b1",
+      "editorial.open_questions[5]": "6855262491963c63",
       "days[0].items[0].editor_note": "b4a7f2c47625988e",
       "days[1].items[0].editor_note": "c39eaa34ddfc7f85",
       "days[2].items[0].editor_note": "30d14e1deff8c7be",

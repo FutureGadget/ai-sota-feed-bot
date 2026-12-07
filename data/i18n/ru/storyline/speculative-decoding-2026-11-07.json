@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/speculative-decoding-2026-11-07",
   "source_hash": "8b22d9ee09e7f9e69c0577f92742da4f18ff54c528451ddc2c1d687620700987",
-  "translated_at": "2026-12-06T08:21:50.402032+00:00",
+  "translated_at": "2026-12-07T05:03:25.333850+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding-2026-11-07",
@@ -252,17 +252,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research-theme thread, not one event: three weeks of independent arXiv papers on speculative decoding from separate groups. Early work pruned and reshaped block-diffusion draft trees (D3Tree, DForkTree), then the focus widened to acceptance-length training objectives and serving-side wins like grammar-forced drafts and KV reuse.",
+    "tldr": "Это тематическая ветка исследований, а не отдельное событие: за три недели независимые группы опубликовали на arXiv несколько статей о спекулятивном декодировании. Ранние работы обрезали и перестраивали деревья черновых токенов на основе блочной диффузии (D3Tree, DForkTree), затем фокус расширился до целевых функций обучения под длину принятой последовательности и выигрышей на стороне сервинга, таких как черновая генерация с принудительной грамматикой и переиспользование KV.",
     "stale": false,
-    "whats_new": "DFly2 (Nov 25) drops the drafter's own KV cache and reuses the target's cache and sparse-attention selections, reporting more accepted tokens per step than DFlash and DSpark on long contexts.",
-    "why_it_matters": "Speculative decoding is a near-free throughput lever in vLLM-class stacks, and these papers show the gains now hinge on drafter training, tree shape, and cache sharing rather than drafter size.",
-    "take_for_builders": "If you serve structured or tool-call outputs, benchmark grammar-forced drafting and draft temperature calibration on your own traffic before swapping drafter architectures; treat paper speedups as unreplicated.",
+    "whats_new": "DFly2 (25 ноября) отказывается от собственного KV-кэша черновой модели и переиспользует кэш целевой модели и её выбор разреженного внимания. По заявленным результатам, на длинных контекстах за шаг принимается больше токенов, чем у DFlash и DSpark.",
+    "why_it_matters": "Спекулятивное декодирование — почти бесплатный способ повысить пропускную способность в стеках уровня vLLM, а эти статьи показывают, что выигрыш теперь зависит от обучения черновой модели, формы дерева и совместного использования кэша, а не от размера черновой модели.",
+    "take_for_builders": "Если вы работаете со структурированными выводами или вызовами инструментов, прежде чем менять архитектуру черновой модели, проверьте на собственном трафике черновую генерацию с принудительной грамматикой и калибровку температуры черновой модели. Ускорения из статей стоит считать невоспроизведёнными.",
     "beats": [
       {
-        "kicker": "DRAFT SHAPE",
+        "kicker": "Форма черновика",
         "tone": "launch",
-        "headline": "Block-diffusion and parallel draft trees compete on tokens per verify",
-        "summary": "Work builds on DFlash and DSpark, pruning or reshaping draft trees so each verification row banks more tokens.",
+        "headline": "Блочная диффузия и параллельные деревья черновиков соревнуются по числу токенов на проверку",
+        "summary": "Работы развивают DFlash и DSpark: обрезают или перестраивают деревья черновиков, чтобы каждая строка проверки давала больше токенов.",
         "sids": [
           "a4e942d0f147f07c",
           "0aacbce5f85ac122",
@@ -273,10 +273,10 @@
         ]
       },
       {
-        "kicker": "OBJECTIVES",
+        "kicker": "Целевые функции",
         "tone": "rising",
-        "headline": "Drafters get trained and calibrated for acceptance length",
-        "summary": "Token-level losses don't optimize how many draft tokens survive verification; three papers target that quantity or its proxies.",
+        "headline": "Черновые модели обучают и калибруют под длину принятой последовательности",
+        "summary": "Потери на уровне токенов не оптимизируют, сколько черновых токенов пройдёт проверку; три статьи нацелены на эту величину или её приближения.",
         "sids": [
           "256bf90ce51f6665",
           "6f4da66d69ee069e",
@@ -284,10 +284,10 @@
         ]
       },
       {
-        "kicker": "SERVING",
+        "kicker": "Сервинг",
         "tone": "now",
-        "headline": "Speculation moves into the serving stack: KV reuse, grammars, cache misses",
-        "summary": "Papers fold speculation into production concerns: invalidated agent KV, structured outputs, and long-context cache cost.",
+        "headline": "Спекуляция переходит в стек сервинга: переиспользование KV, грамматики, промахи кэша",
+        "summary": "Статьи встраивают спекуляцию в производственные задачи: инвалидированный KV агентов, структурированные выводы и стоимость кэша при длинном контексте.",
         "sids": [
           "018074f62583197d",
           "a34c118cc3850b60",
@@ -296,10 +296,10 @@
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "Смежные работы",
         "tone": "neutral",
-        "headline": "Other decoding papers clustered in by keyword, not by technique",
-        "summary": "These share the word \"decoding\" but address hallucination, fingerprinting, or recurrent-depth inference, not draft-and-verify.",
+        "headline": "Другие работы о декодировании попали сюда по ключевому слову, а не по методу",
+        "summary": "В этих работах тоже встречается слово «декодирование», но они посвящены галлюцинациям, снятию отпечатков или инференсу с рекуррентной глубиной, а не схеме «черновик и проверка».",
         "sids": [
           "563c7d3375862838",
           "fb7e5418185abe5a",
@@ -309,16 +309,36 @@
       }
     ],
     "open_questions": [
-      "Does any of DFly2, DFlash, or DSpark land in vLLM or SGLang mainline with published throughput numbers?",
-      "Do acceptance-length objectives (REAL Loss, draft calibration) hold their gains under batched, high-concurrency serving?",
-      "Does Grammar-as-a-Draft's speedup on JSON and tool-call outputs reproduce on GPU runtimes, not just TPU v7x?",
-      "Does an independent benchmark compare the draft-tree methods (D3Tree, DForkTree, Pando, Corrective Prefix Attention) on the same targets?"
+      "Попадёт ли что-нибудь из DFly2, DFlash или DSpark в основную ветку vLLM или SGLang с опубликованными показателями пропускной способности?",
+      "Сохранят ли целевые функции под длину принятой последовательности (REAL Loss, калибровка черновика) свой выигрыш при пакетном сервинге с высокой конкурентностью?",
+      "Воспроизведётся ли ускорение Grammar-as-a-Draft на JSON и вызовах инструментов в GPU-рантаймах, а не только на TPU v7x?",
+      "Сравнит ли какой-нибудь независимый бенчмарк методы деревьев черновиков (D3Tree, DForkTree, Pando, Corrective Prefix Attention) на одних и тех же целевых моделях?"
     ],
     "generated_at": "2026-11-29T00:12:20Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "ab018c0dda6e1ddd",
+      "editorial.take_for_builders": "5e06c6ac87c1890f",
+      "editorial.why_it_matters": "06c9b54fce1eb53f",
+      "editorial.tldr": "0d531ebfef80ba72",
+      "editorial.beats[0].kicker": "364f9c52735454c7",
+      "editorial.beats[1].kicker": "3f8152da90f14dea",
+      "editorial.beats[2].kicker": "309a54a7cad27fad",
+      "editorial.beats[3].kicker": "53a53835cb87fd7a",
+      "editorial.beats[0].headline": "69215bdc59e480fb",
+      "editorial.beats[1].headline": "f2e71cd5bfda2f42",
+      "editorial.beats[2].headline": "f1f78824341cc598",
+      "editorial.beats[3].headline": "2e958b06bbfe163a",
+      "editorial.beats[0].summary": "29c70240dbe3da48",
+      "editorial.beats[1].summary": "4fa8f452678c7832",
+      "editorial.beats[2].summary": "dce311bea5db6690",
+      "editorial.beats[3].summary": "7a566e6969e570cd",
+      "editorial.open_questions[0]": "703ceb5331ca1454",
+      "editorial.open_questions[1]": "1362316a27cc4fb2",
+      "editorial.open_questions[2]": "71b0ddde2ceafa81",
+      "editorial.open_questions[3]": "55a461b9564a9638",
       "days[0].items[0].editor_note": "a152ac84b83347a3",
       "days[1].items[0].editor_note": "a4a12003f5f7021f",
       "days[1].items[1].editor_note": "58e55e948762b7e6",

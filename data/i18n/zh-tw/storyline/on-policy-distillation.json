@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/on-policy-distillation",
   "source_hash": "b9b8d10f04137006922e952197af58b2360c68ad8540feb94fa730ab7afae406",
-  "translated_at": "2026-12-06T08:49:42.924993+00:00",
+  "translated_at": "2026-12-07T05:21:55.294163+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "on-policy-distillation",
@@ -95,32 +95,32 @@
     }
   ],
   "editorial": {
-    "tldr": "On Nov 8 an arXiv paper measured how much quantized or asynchronous rollout mismatch on-policy distillation (OPD) tolerates. Over Nov 9-10, three papers pushed OPD into agent training: recovering skills lost to best-checkpoint GRPO selection, picking teacher reference trajectories for multi-turn tool use, and training coding-agent file-memory habits.",
+    "tldr": "11 月 8 日，一篇 arXiv 論文量測了 on-policy 蒸餾（OPD）能容忍多大程度的量化或非同步 rollout 不匹配。11 月 9 日至 10 日，三篇論文將 OPD 推進到代理訓練：找回因 GRPO 只選最佳檢查點而流失的技能、為多輪工具使用挑選教師參考軌跡，以及訓練程式開發代理的檔案記憶習慣。",
     "stale": false,
-    "whats_new": "Nov 25: CARE-OPD, an arXiv paper, replays trajectory prefixes during on-policy distillation of long-horizon agents and reports 59.5% on SWE-bench Verified with 45% less training time than asynchronous online OPD.",
-    "why_it_matters": "OPD is becoming a standard agent post-training step, and rollout generation is its dominant cost; CARE-OPD and the mismatch study both target that cost directly.",
-    "take_for_builders": "If you distill long-horizon or coding agents on-policy, benchmark prefix replay against your async online OPD before buying more rollout compute; CARE-OPD's 45% saving is self-reported and unreplicated.",
+    "whats_new": "11 月 25 日：arXiv 論文 CARE-OPD 在長時程代理的 on-policy 蒸餾過程中重播軌跡前綴，在 SWE-bench Verified 上取得 59.5%，訓練時間比非同步線上 OPD 少 45%。",
+    "why_it_matters": "OPD 正成為代理後訓練的標準步驟，而 rollout 生成是其最主要的成本；CARE-OPD 與不匹配研究都直接針對這項成本。",
+    "take_for_builders": "若以 on-policy 方式蒸餾長時程或程式開發代理，在增加 rollout 運算資源之前，建議先拿前綴重播與現有的非同步線上 OPD 做基準測試；CARE-OPD 的 45% 節省為作者自行回報，尚未經複現。",
     "status": {
-      "state": "Active research thread",
+      "state": "研究活躍中",
       "tone": "rising",
       "changed": "2026-11-25",
-      "detail": "A cluster of arXiv papers adapting OPD to agents and cutting its rollout cost; no independent replication yet."
+      "detail": "一批 arXiv 論文正將 OPD 應用於代理，並降低其 rollout 成本；目前尚無獨立複現。"
     },
     "beats": [
       {
-        "kicker": "ROLLOUT COST",
+        "kicker": "ROLLOUT 成本",
         "tone": "launch",
-        "headline": "Study tests how much training-inference mismatch OPD tolerates",
-        "summary": "Quantized inference and asynchronous rollouts cut OPD's generation cost but make student samples drift from the trained policy.",
+        "headline": "研究測試 OPD 能容忍多大的訓練與推論不匹配",
+        "summary": "量化推論與非同步 rollout 可降低 OPD 的生成成本，但會使學生模型的樣本偏離正在訓練的策略。",
         "sids": [
           "0fc8668945f28662"
         ]
       },
       {
-        "kicker": "AGENT TURN",
+        "kicker": "代理回合",
         "tone": "turn",
-        "headline": "OPD moves into agent RL, tool-use trajectories, and coding-agent memory",
-        "summary": "Three papers in two days apply OPD to multi-turn agents rather than single-response students.",
+        "headline": "OPD 進入代理強化學習、工具使用軌跡與程式開發代理記憶",
+        "summary": "兩天內有三篇論文將 OPD 應用於多輪代理，而非單次回應的學生模型。",
         "sids": [
           "43d2f07b8fa119c1",
           "9d2ae92f0e830442",
@@ -128,26 +128,45 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現在",
         "tone": "now",
-        "headline": "CARE-OPD claims 45% faster agent distillation via prefix replay",
+        "headline": "CARE-OPD 稱透過前綴重播使代理蒸餾加快 45%",
         "sids": [
           "ef3d8c76b471800a"
         ]
       }
     ],
     "open_questions": [
-      "What quantization level or rollout staleness does the mismatch study find safe for OPD students?",
-      "Does any group release code that reproduces Agentic-OPD's capability recovery on a different agent benchmark?",
-      "Does action-sequence alignment for choosing teacher references beat using any successful trajectory on a public tool-use benchmark?",
-      "Does CARE-OPD's 59.5% SWE-bench Verified result and 45% training-time cut hold when a third party reruns it?",
-      "Is prefix replay compatible with quantized rollouts, or do the two cost savings conflict?"
+      "不匹配研究認為，OPD 學生模型可安全採用何種量化程度或 rollout 陳舊程度？",
+      "是否有團隊釋出程式碼，在不同的代理基準測試上複現 Agentic-OPD 的能力恢復？",
+      "在公開的工具使用基準測試上，以動作序列對齊挑選教師參考軌跡，是否優於使用任一成功軌跡？",
+      "CARE-OPD 在 SWE-bench Verified 上 59.5% 的成績與 45% 的訓練時間縮減，經第三方重跑後是否仍成立？",
+      "前綴重播能否與量化 rollout 相容，還是這兩種成本節省會互相衝突？"
     ],
     "generated_at": "2026-11-27T00:12:25Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "8c47094393851466",
+      "editorial.status.detail": "93b617101cf9c5d3",
+      "editorial.whats_new": "baeffde02122c063",
+      "editorial.take_for_builders": "6a8c79566e94b116",
+      "editorial.why_it_matters": "05ab6ec8bb34ca97",
+      "editorial.tldr": "884fe66f3607337a",
+      "editorial.beats[0].kicker": "770abf145bc382af",
+      "editorial.beats[1].kicker": "2499f33b49d41c9b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "7ff72082146887b9",
+      "editorial.beats[1].headline": "1f667411afdb7ccc",
+      "editorial.beats[2].headline": "e6e003b56fd784a6",
+      "editorial.beats[0].summary": "c99368f2c7da9775",
+      "editorial.beats[1].summary": "fdd3c071cc42ca56",
+      "editorial.open_questions[0]": "193ea18eeb4b43f7",
+      "editorial.open_questions[1]": "782e118e069033a2",
+      "editorial.open_questions[2]": "94002afad794e052",
+      "editorial.open_questions[3]": "44517e873223723c",
+      "editorial.open_questions[4]": "1e07a7b6253c33b7",
       "days[0].items[0].editor_note": "76b3cbd82687cbea",
       "days[1].items[0].editor_note": "8a1d99ece2e29f14",
       "days[1].items[1].editor_note": "3f36c11243eed3c3",

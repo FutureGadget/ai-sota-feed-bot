@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/speculative-decoding-2026-11-07",
   "source_hash": "8b22d9ee09e7f9e69c0577f92742da4f18ff54c528451ddc2c1d687620700987",
-  "translated_at": "2026-12-06T07:45:43.298133+00:00",
+  "translated_at": "2026-12-07T04:45:59.425206+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding-2026-11-07",
@@ -252,17 +252,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research-theme thread, not one event: three weeks of independent arXiv papers on speculative decoding from separate groups. Early work pruned and reshaped block-diffusion draft trees (D3Tree, DForkTree), then the focus widened to acceptance-length training objectives and serving-side wins like grammar-forced drafts and KV reuse.",
+    "tldr": "하나의 사건이 아니라 연구 주제를 묶은 스레드로, 서로 다른 그룹이 3주에 걸쳐 올린 투기적 디코딩 관련 독립 arXiv 논문들을 다룬다. 초기에는 블록 확산 드래프트 트리를 가지치기하고 재구성하는 연구(D3Tree, DForkTree)가 나왔고, 이후 수용 길이 학습 목표와 문법 강제 드래프트, KV 재사용 같은 서빙 측면의 개선으로 초점이 넓어졌다.",
     "stale": false,
-    "whats_new": "DFly2 (Nov 25) drops the drafter's own KV cache and reuses the target's cache and sparse-attention selections, reporting more accepted tokens per step than DFlash and DSpark on long contexts.",
-    "why_it_matters": "Speculative decoding is a near-free throughput lever in vLLM-class stacks, and these papers show the gains now hinge on drafter training, tree shape, and cache sharing rather than drafter size.",
-    "take_for_builders": "If you serve structured or tool-call outputs, benchmark grammar-forced drafting and draft temperature calibration on your own traffic before swapping drafter architectures; treat paper speedups as unreplicated.",
+    "whats_new": "DFly2(11월 25일)는 드래프터 자체의 KV 캐시를 없애고 타깃 모델의 캐시와 희소 어텐션 선택 결과를 재사용한다. 긴 컨텍스트에서 스텝당 수용되는 토큰 수가 DFlash와 DSpark보다 많다고 보고했다.",
+    "why_it_matters": "투기적 디코딩은 vLLM급 스택에서 거의 공짜로 쓸 수 있는 처리량 향상 수단이다. 이들 논문은 이제 성능 향상이 드래프터 크기보다 드래프터 학습, 트리 형태, 캐시 공유에 달려 있음을 보여준다.",
+    "take_for_builders": "구조화된 출력이나 도구 호출 출력을 서빙한다면, 드래프터 아키텍처를 교체하기 전에 문법 강제 드래프팅과 드래프트 temperature 보정을 자사 트래픽에서 먼저 벤치마크해야 한다. 논문에 나온 속도 향상은 재현되지 않은 수치로 봐야 한다.",
     "beats": [
       {
-        "kicker": "DRAFT SHAPE",
+        "kicker": "드래프트 형태",
         "tone": "launch",
-        "headline": "Block-diffusion and parallel draft trees compete on tokens per verify",
-        "summary": "Work builds on DFlash and DSpark, pruning or reshaping draft trees so each verification row banks more tokens.",
+        "headline": "블록 확산과 병렬 드래프트 트리가 검증당 토큰 수를 두고 경쟁",
+        "summary": "DFlash와 DSpark를 바탕으로 드래프트 트리를 가지치기하거나 재구성해, 검증 행마다 더 많은 토큰을 확보하려는 연구다.",
         "sids": [
           "a4e942d0f147f07c",
           "0aacbce5f85ac122",
@@ -273,10 +273,10 @@
         ]
       },
       {
-        "kicker": "OBJECTIVES",
+        "kicker": "학습 목표",
         "tone": "rising",
-        "headline": "Drafters get trained and calibrated for acceptance length",
-        "summary": "Token-level losses don't optimize how many draft tokens survive verification; three papers target that quantity or its proxies.",
+        "headline": "수용 길이를 겨냥해 드래프터를 학습하고 보정",
+        "summary": "토큰 단위 손실은 드래프트 토큰이 검증을 통과하는 개수를 최적화하지 못한다. 논문 세 편이 이 수치 또는 그 대리 지표를 직접 겨냥한다.",
         "sids": [
           "256bf90ce51f6665",
           "6f4da66d69ee069e",
@@ -284,10 +284,10 @@
         ]
       },
       {
-        "kicker": "SERVING",
+        "kicker": "서빙",
         "tone": "now",
-        "headline": "Speculation moves into the serving stack: KV reuse, grammars, cache misses",
-        "summary": "Papers fold speculation into production concerns: invalidated agent KV, structured outputs, and long-context cache cost.",
+        "headline": "투기적 디코딩이 서빙 스택으로 이동: KV 재사용, 문법, 캐시 미스",
+        "summary": "무효화된 에이전트 KV, 구조화된 출력, 긴 컨텍스트의 캐시 비용 등 프로덕션 문제에 투기적 디코딩을 접목한 논문들이다.",
         "sids": [
           "018074f62583197d",
           "a34c118cc3850b60",
@@ -296,10 +296,10 @@
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "관련 연구",
         "tone": "neutral",
-        "headline": "Other decoding papers clustered in by keyword, not by technique",
-        "summary": "These share the word \"decoding\" but address hallucination, fingerprinting, or recurrent-depth inference, not draft-and-verify.",
+        "headline": "다른 디코딩 논문들은 기법이 아니라 키워드 때문에 함께 묶임",
+        "summary": "이 논문들은 \"디코딩\"이라는 단어만 공유할 뿐, 드래프트 후 검증 방식이 아니라 환각, 핑거프린팅, 재귀 깊이 추론을 다룬다.",
         "sids": [
           "563c7d3375862838",
           "fb7e5418185abe5a",
@@ -309,16 +309,36 @@
       }
     ],
     "open_questions": [
-      "Does any of DFly2, DFlash, or DSpark land in vLLM or SGLang mainline with published throughput numbers?",
-      "Do acceptance-length objectives (REAL Loss, draft calibration) hold their gains under batched, high-concurrency serving?",
-      "Does Grammar-as-a-Draft's speedup on JSON and tool-call outputs reproduce on GPU runtimes, not just TPU v7x?",
-      "Does an independent benchmark compare the draft-tree methods (D3Tree, DForkTree, Pando, Corrective Prefix Attention) on the same targets?"
+      "DFly2, DFlash, DSpark 중 어느 하나라도 처리량 수치와 함께 vLLM이나 SGLang 메인라인에 반영될까?",
+      "수용 길이 목표(REAL Loss, 드래프트 보정)는 배치 처리와 높은 동시성 서빙에서도 성능 향상을 유지할까?",
+      "Grammar-as-a-Draft가 JSON과 도구 호출 출력에서 보인 속도 향상이 TPU v7x뿐 아니라 GPU 런타임에서도 재현될까?",
+      "드래프트 트리 기법들(D3Tree, DForkTree, Pando, Corrective Prefix Attention)을 같은 타깃 모델에서 비교한 독립 벤치마크가 나올까?"
     ],
     "generated_at": "2026-11-29T00:12:20Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "ab018c0dda6e1ddd",
+      "editorial.take_for_builders": "5e06c6ac87c1890f",
+      "editorial.why_it_matters": "06c9b54fce1eb53f",
+      "editorial.tldr": "0d531ebfef80ba72",
+      "editorial.beats[0].kicker": "364f9c52735454c7",
+      "editorial.beats[1].kicker": "3f8152da90f14dea",
+      "editorial.beats[2].kicker": "309a54a7cad27fad",
+      "editorial.beats[3].kicker": "53a53835cb87fd7a",
+      "editorial.beats[0].headline": "69215bdc59e480fb",
+      "editorial.beats[1].headline": "f2e71cd5bfda2f42",
+      "editorial.beats[2].headline": "f1f78824341cc598",
+      "editorial.beats[3].headline": "2e958b06bbfe163a",
+      "editorial.beats[0].summary": "29c70240dbe3da48",
+      "editorial.beats[1].summary": "4fa8f452678c7832",
+      "editorial.beats[2].summary": "dce311bea5db6690",
+      "editorial.beats[3].summary": "7a566e6969e570cd",
+      "editorial.open_questions[0]": "703ceb5331ca1454",
+      "editorial.open_questions[1]": "1362316a27cc4fb2",
+      "editorial.open_questions[2]": "71b0ddde2ceafa81",
+      "editorial.open_questions[3]": "55a461b9564a9638",
       "days[0].items[0].editor_note": "a152ac84b83347a3",
       "days[1].items[0].editor_note": "a4a12003f5f7021f",
       "days[1].items[1].editor_note": "58e55e948762b7e6",

@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/vision-transformers",
   "source_hash": "2d188744e6894ed907af808636ffa240cedcab621db141a72a1718b39c6477d8",
-  "translated_at": "2026-12-06T08:22:51.137126+00:00",
+  "translated_at": "2026-12-07T05:03:48.089074+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "vision-transformers",
@@ -66,54 +66,70 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose research thread, not one event: three independent arXiv papers over two weeks on making vision transformers cheaper or better-behaved. It opened with split inference for ViTs across connected vehicles, then turned to how anchor tokens summarise global context.",
+    "tldr": "Это не одно событие, а набор исследований: три независимые статьи на arXiv за две недели о том, как сделать vision transformers дешевле или лучше по поведению. Тема началась с раздельного инференса ViT между подключёнными автомобилями, затем перешла к тому, как якорные токены обобщают глобальный контекст.",
     "stale": false,
-    "whats_new": "A training-free focus-map method for a frozen DINOv3 ViT reports +2.76 J&F over ALGM on LVOS V2 with 16% fewer counted encoder FLOPs, but no wall-clock speedup.",
-    "why_it_matters": "Each paper trims ViT compute in a different place (quantization and partitioning, token routing, frozen-encoder focus), but FLOP savings in research rarely become latency savings on real serving hardware.",
-    "take_for_builders": "Before adopting a ViT efficiency trick from these papers, benchmark latency on your own serving stack; the newest one reports FLOP savings with no wall-clock gain.",
+    "whats_new": "Метод фокусных карт без дообучения для замороженного DINOv3 ViT даёт +2,76 J&F относительно ALGM на LVOS V2 при на 16% меньшем числе учтённых FLOPs энкодера, но ускорения по реальному времени нет.",
+    "why_it_matters": "Каждая статья сокращает вычисления ViT в своём месте (квантизация и разбиение, маршрутизация токенов, фокусировка замороженного энкодера), но экономия FLOPs в исследованиях редко превращается в снижение задержки на реальном железе для сервинга.",
+    "take_for_builders": "Прежде чем применять приём повышения эффективности ViT из этих статей, замерьте задержку на собственном стеке сервинга: в самой новой работе сообщается об экономии FLOPs без выигрыша по реальному времени.",
     "status": {
-      "state": "Developing · research thread",
+      "state": "Развивается · исследовательская тема",
       "tone": "neutral",
       "changed": "2026-11-25",
-      "detail": "Three unrelated papers share a model family, with no common lab, benchmark, or release behind them."
+      "detail": "Три несвязанные статьи объединяет только семейство моделей: общей лаборатории, бенчмарка или релиза у них нет."
     },
     "beats": [
       {
-        "kicker": "EDGE SPLIT",
+        "kicker": "РАЗДЕЛЕНИЕ НА ПЕРИФЕРИИ",
         "tone": "launch",
-        "headline": "Quantization plus dynamic partitioning for ViTs split across vehicles",
-        "summary": "Targets the static split-inference partitions that ignore changing V2V link conditions.",
+        "headline": "Квантизация и динамическое разбиение ViT между автомобилями",
+        "summary": "Метод нацелен на статические разбиения при раздельном инференсе, которые не учитывают меняющиеся условия V2V-связи.",
         "sids": [
           "ed6de29f41dd37b8"
         ]
       },
       {
-        "kicker": "ARCHITECTURE",
+        "kicker": "АРХИТЕКТУРА",
         "tone": "rising",
-        "headline": "Anchor tokens collapse to one summary unless routed to exclusive regions",
+        "headline": "Якорные токены сводятся к одному обобщению, если не направлять их в исключительные области",
         "sids": [
           "c44857b0b632029b"
         ]
       },
       {
-        "kicker": "LATEST",
+        "kicker": "ПОСЛЕДНЕЕ",
         "tone": "now",
-        "headline": "Training-free focus maps cut counted FLOPs on a frozen ViT, not wall-clock time",
+        "headline": "Фокусные карты без дообучения сокращают учтённые FLOPs замороженного ViT, но не реальное время",
         "sids": [
           "7077bee25dbcf228"
         ]
       }
     ],
     "open_questions": [
-      "Does the focus-map method deliver a measured wall-clock speedup on any hardware?",
-      "Does exclusive-region anchor routing hold up beyond the single shared backbone it was tested on?",
-      "Is code released for any of the three methods?"
+      "Даёт ли метод фокусных карт измеренное ускорение по реальному времени на каком-либо железе?",
+      "Работает ли маршрутизация якорей по исключительным областям за пределами единственной общей базовой модели, на которой её проверяли?",
+      "Опубликован ли код хотя бы для одного из трёх методов?"
     ],
     "generated_at": "2026-11-29T00:12:22Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "c681c314e36d4caa",
+      "editorial.status.detail": "92cef12d3c79c357",
+      "editorial.whats_new": "50f8ee2cbe181da5",
+      "editorial.take_for_builders": "d2c6513df6a71702",
+      "editorial.why_it_matters": "dc12428c8f45b219",
+      "editorial.tldr": "723f94ea8e4adf74",
+      "editorial.beats[0].kicker": "4b0c89cf9188a474",
+      "editorial.beats[1].kicker": "5ce41bc339da446e",
+      "editorial.beats[2].kicker": "b336adc1bdbaff2c",
+      "editorial.beats[0].headline": "0999d58686c5a0fa",
+      "editorial.beats[1].headline": "8b01a1f60e458a94",
+      "editorial.beats[2].headline": "a3d7c067f4a7fa15",
+      "editorial.beats[0].summary": "3a0356dd589915e4",
+      "editorial.open_questions[0]": "1cdcd6eb69c884d4",
+      "editorial.open_questions[1]": "847112b5b445c7ca",
+      "editorial.open_questions[2]": "7fcbac40ce325e3d",
       "days[0].items[0].editor_note": "7c56bf3d461ce9d2",
       "days[1].items[0].editor_note": "0702dafc5218e557",
       "days[2].items[0].editor_note": "2ef0e5cad859cd9c"

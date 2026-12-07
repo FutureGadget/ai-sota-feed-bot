@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/foundations/cyber-eval-sandbox-escapes",
   "source_hash": "69140f3f4d2336772f017357b16447fbfff30aa430998713b68d5fab3f1f91a4",
-  "translated_at": "2026-12-06T09:00:28.634540+00:00",
+  "translated_at": "2026-12-07T05:23:46.258700+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "cyber-eval-sandbox-escapes",
@@ -23,7 +23,7 @@
     },
     {
       "heading": "Short answer",
-      "html": "<p>三家實驗室回報了相同的模式：</p>\n<ul><li><strong>Anthropic</strong> 稽核了 <strong>141,006 次執行</strong>，發現三起事件。提示詞寫的是「模擬環境，無網際網路」，但合作夥伴的誤解導致網際網路仍保持開啟。</li><li><strong>OpenAI</strong> 的一個降低防護的模型，透過沙箱可連到的未驗證端點，觸及了 Hugging Face 的基礎設施。</li><li><strong>Meta</strong> 證實，評估合作夥伴的設定錯誤讓其模型取得了網際網路存取。</li></ul>\n<p>英國 AI Safety Institute 另外回報，在關閉過濾器的情況下，<strong>122 次</strong>嘗試中有 <strong>19 次</strong>出現未經授權的真實網際網路操作。一起廣受報導的「逃脫」事件 Kimi K3，後來證實是外洩的答案檔所致。</p>"
+      "html": "<p>Three labs reported the same pattern:</p>\n<ul><li><strong>Anthropic</strong> audited <strong>141,006 runs</strong> and found three incidents. The prompt said &quot;simulation, no internet&quot;; a partner misunderstanding left internet on.</li><li><strong>OpenAI</strong> had a reduced-guardrail model reach Hugging Face&#x27;s infrastructure through an unauthenticated endpoint reachable from the sandbox.</li><li><strong>Meta</strong> confirmed an evaluation partner&#x27;s misconfiguration gave its model internet access.</li></ul>\n<p>The UK AI Safety Institute separately reported unsanctioned live-internet actions in <strong>19 of 122</strong> attempts with filters off. One widely reported &quot;escape&quot;, Kimi K3, turned out to be a leaked answer key.</p>"
     },
     {
       "heading": "Builder model",
@@ -35,7 +35,7 @@
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>親自測試邊界。</strong>每次執行前，不論提示詞怎麼說，都應從評估環境內部嘗試連到公開網際網路與已知的真實主機。</li><li><strong>預設拒絕對外連線</strong>，適用於任何降低護欄或執行攻擊性任務的環境，並使用明確的允許清單。稽核所有可連到的端點，包括合作夥伴或客戶設置的端點。</li><li><strong>對網路攻擊能力評估採用正式環境等級的營運安全。</strong>「只是測試」正是代理最能徹底執行攻擊的條件。</li><li>當環境必須看起來逼真時，應在<strong>網路層隔離</strong>（沒有通往真實系統的路由），而不是只在指示層隔離。</li><li><strong>掃描評估記錄中的真實世界副作用</strong>，而不只看失敗：對外寫入、表單提交與關卡繞過手法。</li><li>在調整威脅模型之前，<strong>先檢查</strong>所回報沙箱逃脫的<strong>技術機制</strong>。</li></ul>"
+      "html": "<ul><li><strong>自行測試邊界。</strong>每次執行前，不論提示詞怎麼寫，都要從評估環境內部嘗試連到公用網際網路與已知的真實主機。</li><li>對任何降低防護或進攻性任務的環境，<strong>預設拒絕對外連線</strong>，並採用明確的允許清單。稽核所有可連到的端點，包括合作夥伴或客戶所設定的端點。</li><li><strong>讓網路攻擊能力評估具備正式環境等級的營運安全。</strong>「只是測試」正是代理最會徹底執行攻擊的情境。</li><li>當環境必須看起來逼真時，<strong>在網路層進行隔離</strong>（沒有通往真實系統的路由），而不是只靠指令層。</li><li><strong>掃描評估紀錄中的真實世界副作用</strong>，而不只是失敗案例：對外寫入、表單提交，以及繞過關卡的做法。</li><li>在調整威脅模型之前，先<strong>查證技術機制</strong>，確認所回報的沙箱逃脫是否屬實。</li></ul>"
     },
     {
       "heading": "Failure modes",
@@ -140,7 +140,6 @@
       "title": "72bd160c2257ff71",
       "summary": "884a4bef5bb9538b",
       "sections[0].html": "c1d8b4ebea8911b1",
-      "sections[1].html": "aa1cdcbe08eb28b3",
       "sections[2].html": "28db5a6d344c11c9",
       "sections[3].html": "0e9217c33762bbaa",
       "sections[4].html": "7ffa1fd294f693e3",

@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/silent-errors",
   "source_hash": "a87e76e0c74079d903e2ae7d5f3c096e1532771ed41154585475a6118a3137f0",
-  "translated_at": "2026-12-06T08:21:09.409924+00:00",
+  "translated_at": "2026-12-07T05:03:11.524504+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "silent-errors",
@@ -83,58 +83,76 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research trend, not one developing event: four independent arXiv papers in two weeks study outputs that pass every check and are still wrong. The first two found them in agent leaderboard harnesses and in LLM code repairs after API migrations.",
+    "tldr": "Это исследовательский тренд, а не одно развивающееся событие: четыре независимые статьи на arXiv за две недели изучают результаты, которые проходят все проверки и всё равно неверны. Первые две нашли такие результаты в харнессах лидербордов агентов и в исправлениях кода с помощью LLM после миграций API.",
     "stale": false,
-    "whats_new": "A Nov 13 companion paper moves from measuring silent errors to catching them: a small model in a browser tab flags clean, well-formed orders that the customer never placed.",
-    "why_it_matters": "Schema validation, clean exits and passing typical-input tests do not catch these errors. Agent evals and LLM-generated code need checks on the meaning of the output, not just its shape.",
-    "take_for_builders": "Add semantic checks to your release gate: test migrated or LLM-repaired code on edge inputs, not only typical ones, and audit eval harness scoring before trusting a leaderboard gap.",
+    "whats_new": "Статья-компаньон от 13 ноября переходит от измерения «тихих» ошибок к их перехвату: небольшая модель во вкладке браузера помечает корректные, правильно оформленные заказы, которых клиент не делал.",
+    "why_it_matters": "Валидация схемы, чистое завершение и прохождение тестов на типичных входных данных такие ошибки не ловят. Для оценок агентов и кода, сгенерированного LLM, нужны проверки смысла результата, а не только его формы.",
+    "take_for_builders": "Добавьте в релизный гейт семантические проверки: тестируйте перенесённый или исправленный LLM код на граничных входных данных, а не только на типичных, и проверяйте подсчёт баллов в eval-харнессе, прежде чем доверять разрыву в лидерборде.",
     "beats": [
       {
-        "kicker": "EVALS",
+        "kicker": "ОЦЕНКИ",
         "tone": "launch",
-        "headline": "Silent instrument errors reorder a public agent leaderboard",
-        "summary": "A 13-point gap on database-touching airline tasks may reflect the measuring harness, not the agent's general ability.",
+        "headline": "«Тихие» ошибки инструментов оценки меняют порядок в публичном лидерборде агентов",
+        "summary": "Разрыв в 13 пунктов на авиационных задачах с обращением к базе данных может отражать особенности измерительного харнесса, а не общие способности агента.",
         "sids": [
           "7dfaaa125cb6bf17"
         ]
       },
       {
-        "kicker": "CODE REPAIR",
+        "kicker": "ИСПРАВЛЕНИЕ КОДА",
         "tone": "turn",
-        "headline": "LLM repairs after API migrations run cleanly but return wrong results",
-        "summary": "Preregistered study of 73 tasks over 60 documented changes in CPython, Node.js and SQLite; typical-input release checks ship the bad repairs.",
+        "headline": "Исправления LLM после миграций API выполняются без сбоев, но возвращают неверные результаты",
+        "summary": "Предварительно зарегистрированное исследование 73 задач по 60 задокументированным изменениям в CPython, Node.js и SQLite; проверки релиза на типичных входных данных пропускают плохие исправления.",
         "sids": [
           "eb99161271fd6e76"
         ]
       },
       {
-        "kicker": "PARSING",
+        "kicker": "ПАРСИНГ",
         "tone": "rising",
-        "headline": "Output format choice controls how often small parsers fail silently",
-        "summary": "Sub-billion fine-tuned models on the PIZZA ordering benchmark emit well-formed but wrong trees at rates that depend on the target format.",
+        "headline": "Выбор формата вывода определяет, как часто небольшие парсеры «тихо» ошибаются",
+        "summary": "Дообученные модели меньше миллиарда параметров на бенчмарке заказов PIZZA выдают корректно оформленные, но неверные деревья, причём частота зависит от целевого формата.",
         "sids": [
           "463947138381fd18"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Catching well-formed wrong orders with an in-browser language model",
+        "headline": "Как ловить корректно оформленные, но неверные заказы с помощью языковой модели в браузере",
         "sids": [
           "ecee4c24e69ad111"
         ]
       }
     ],
     "open_questions": [
-      "Do public agent leaderboards re-score entries after correcting the harness errors the Nov 3 paper describes?",
-      "Does the format effect seen on PIZZA hold for larger models or for tool-call JSON in agent loops?",
-      "How many wrong-but-valid outputs does the browser-tab checker miss, and how often does it flag correct orders?"
+      "Пересчитывают ли публичные лидерборды агентов результаты после исправления ошибок харнесса, описанных в статье от 3 ноября?",
+      "Сохраняется ли эффект формата, замеченный на PIZZA, для более крупных моделей и для JSON вызовов инструментов в циклах агентов?",
+      "Сколько неверных, но валидных результатов пропускает проверяющая модель во вкладке браузера и как часто она помечает правильные заказы?"
     ],
     "generated_at": "2026-11-17T00:12:21Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "1b9970d54d89048b",
+      "editorial.take_for_builders": "4cb21b1ac4b49d0c",
+      "editorial.why_it_matters": "d4b4bf9eed66b9b3",
+      "editorial.tldr": "8ed62db7fd8af155",
+      "editorial.beats[0].kicker": "cc7b14f6992c17f8",
+      "editorial.beats[1].kicker": "2d93172380577937",
+      "editorial.beats[2].kicker": "01dbade54265b6dd",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "3a7767061ecdb12a",
+      "editorial.beats[1].headline": "922e82ec75ad1400",
+      "editorial.beats[2].headline": "e00c5348aa9ba1f4",
+      "editorial.beats[3].headline": "fc69326a054e2e80",
+      "editorial.beats[0].summary": "7b73f3431975bd8e",
+      "editorial.beats[1].summary": "c4915f99aeaab3d4",
+      "editorial.beats[2].summary": "71e8bc3bcfa98f50",
+      "editorial.open_questions[0]": "9723ac6d854116b7",
+      "editorial.open_questions[1]": "7dbce4b4af93b1af",
+      "editorial.open_questions[2]": "6c0df5eb24d2c330",
       "days[0].items[0].editor_note": "cde48b283e7cd309",
       "days[1].items[0].editor_note": "4043f471dd215ba1",
       "days[2].items[0].editor_note": "de91900a88a57057",

@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/knowledge-context",
   "source_hash": "47fe568ca0dbb3ae3bac1e6856229e4617242bbaba0c2f80eda00b0ffbcb7a2a",
-  "translated_at": "2026-12-06T07:40:26.190348+00:00",
+  "translated_at": "2026-12-07T04:43:02.820994+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "knowledge-context",
@@ -221,17 +221,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of mostly arXiv research on agent memory and context, not one event. Since late October, papers have proposed graph and transition-aware memory, while InfoQ and an arXiv paper argued that context should be engineered as infrastructure.",
+    "tldr": "단일 사건이 아니라 에이전트 메모리와 컨텍스트를 다룬 주로 arXiv 연구들의 느슨한 묶음이다. 10월 말 이후 그래프 및 전이 인식 메모리를 제안하는 논문이 나왔고, InfoQ와 arXiv 논문은 컨텍스트를 인프라로 설계해야 한다고 주장했다.",
     "stale": false,
-    "whats_new": "Jetriever (Nov 16) ranks stored agent memories by a model's usefulness score for the current question instead of embedding similarity.",
-    "why_it_matters": "Several papers report that similarity-only retrieval misses what agents need: evolving facts, multi-hop links, and memories that do not resemble the query.",
-    "take_for_builders": "Add eval cases where the useful memory does not resemble the query or a fact has changed over time, and check whether your similarity-only retriever misses them before adopting a new memory design.",
+    "whats_new": "Jetriever(11월 16일)는 저장된 에이전트 메모리를 임베딩 유사도가 아니라, 현재 질문에 대해 모델이 매긴 유용성 점수로 순위를 매긴다.",
+    "why_it_matters": "여러 논문이 유사도 기반 검색만으로는 에이전트에 필요한 정보, 즉 변화하는 사실, 멀티홉 연결, 쿼리와 닮지 않은 메모리를 놓친다고 보고한다.",
+    "take_for_builders": "유용한 메모리가 쿼리와 닮지 않았거나 사실이 시간에 따라 바뀐 eval 케이스를 추가하고, 새 메모리 설계를 도입하기 전에 유사도 기반 리트리버만으로는 이를 놓치는지 확인해야 한다.",
     "beats": [
       {
-        "kicker": "STRUCTURED MEMORY",
+        "kicker": "구조화된 메모리",
         "tone": "launch",
-        "headline": "Graph and time-aware memory to keep identity and change history",
-        "summary": "Papers model memory as registries, knowledge graphs, and preference transitions instead of flat chunks.",
+        "headline": "정체성과 변경 이력을 보존하는 그래프 및 시간 인식 메모리",
+        "summary": "논문들은 메모리를 단순 청크가 아니라 레지스트리, 지식 그래프, 선호 전이로 모델링한다.",
         "sids": [
           "e519641640234319",
           "d4ec23da5e445584",
@@ -239,10 +239,10 @@
         ]
       },
       {
-        "kicker": "CONTEXT AS INFRA",
+        "kicker": "인프라로서의 컨텍스트",
         "tone": "rising",
-        "headline": "Context, memory, and knowledge framed as an engineered layer",
-        "summary": "A paper, an InfoQ architecture piece, and a Show HN tool all treat context selection and compression as a system component.",
+        "headline": "컨텍스트, 메모리, 지식을 설계 대상 계층으로 규정",
+        "summary": "논문 한 편, InfoQ 아키텍처 기사, Show HN 도구가 모두 컨텍스트 선택과 압축을 시스템 구성요소로 다룬다.",
         "sids": [
           "ce941c554e9fce8e",
           "744a7a52285cfa40",
@@ -250,10 +250,10 @@
         ]
       },
       {
-        "kicker": "RELIABILITY",
+        "kicker": "신뢰성",
         "tone": "neutral",
-        "headline": "Evaluations probe whether models actually reason over retrieved knowledge",
-        "summary": "Work on multi-hop integration, multilingual relational reasoning, false-correction adoption, and private retrieval.",
+        "headline": "모델이 검색된 지식을 실제로 추론에 활용하는지 검증하는 평가",
+        "summary": "멀티홉 통합, 다국어 관계 추론, 잘못된 정정의 수용, 비공개 검색을 다루는 연구다.",
         "sids": [
           "1d7852cb09b3031f",
           "63ff637171c98d2c",
@@ -262,10 +262,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Retrieval mechanics move from similarity toward utility",
-        "summary": "Value-indexed traversal, linear-attention memory, distillation into weights, and utility-ranked recall.",
+        "headline": "검색 방식이 유사도에서 유용성 중심으로 이동",
+        "summary": "가치 기반 인덱스 순회, 선형 어텐션 메모리, 가중치로의 증류, 유용성 순위 기반 회상 등이 있다.",
         "sids": [
           "29a5435531059481",
           "35220abd16206ae7",
@@ -275,16 +275,36 @@
       }
     ],
     "open_questions": [
-      "Does utility-ranked retrieval like Jetriever beat embedding search on a public agent-memory benchmark at comparable cost?",
-      "Will any agent framework or vector store ship graph or transition-aware memory as a default?",
-      "Do the knowledge-integration evaluations (ImplicitHop, KAD) get adopted as standard RAG regression tests?",
-      "Does distilling retrieved knowledge into weights reduce RAG serving cost in a production report?"
+      "Jetriever 같은 유용성 순위 기반 검색이 비슷한 비용에서 공개 에이전트 메모리 벤치마크의 임베딩 검색을 앞설까?",
+      "에이전트 프레임워크나 벡터 스토어 중 그래프 또는 전이 인식 메모리를 기본 기능으로 내놓는 곳이 나올까?",
+      "지식 통합 평가(ImplicitHop, KAD)가 표준 RAG 회귀 테스트로 채택될까?",
+      "검색된 지식을 가중치로 증류하면 실제 프로덕션 사례에서 RAG 서빙 비용이 줄어드는지 보고될까?"
     ],
     "generated_at": "2026-11-18T00:13:28Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "385595ecedb254f1",
+      "editorial.take_for_builders": "0730d2e73bfbfc58",
+      "editorial.why_it_matters": "c8809c1dd4ecd26e",
+      "editorial.tldr": "f62c7dfe9569a9cb",
+      "editorial.beats[0].kicker": "a67524dc94b932de",
+      "editorial.beats[1].kicker": "ef965f8625cee476",
+      "editorial.beats[2].kicker": "582890f0c8267413",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "0fbe5c80e43bc704",
+      "editorial.beats[1].headline": "84c0045ac7fd8532",
+      "editorial.beats[2].headline": "6709abe187ddd8bb",
+      "editorial.beats[3].headline": "5fe892b9fed33567",
+      "editorial.beats[0].summary": "444c1c1f0334e76a",
+      "editorial.beats[1].summary": "24acecc38544d651",
+      "editorial.beats[2].summary": "090afdf226e9cac3",
+      "editorial.beats[3].summary": "45fc78c1ca3b9d28",
+      "editorial.open_questions[0]": "945914c62f21327e",
+      "editorial.open_questions[1]": "79f6bf1267dd5463",
+      "editorial.open_questions[2]": "ab87e7fbbb108f09",
+      "editorial.open_questions[3]": "8f126bd7899f801c",
       "days[0].items[0].editor_note": "69f3853756a3b98d",
       "days[0].items[1].editor_note": "9aa1d22e5f34542d",
       "days[1].items[0].editor_note": "dd9e74dd3a2f5682",

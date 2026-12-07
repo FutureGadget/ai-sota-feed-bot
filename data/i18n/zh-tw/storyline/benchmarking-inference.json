@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/benchmarking-inference",
   "source_hash": "b0a27c303cec92484ffa4cc6c8f91ae6f7dfbe1399d5b15872bb99bd1788818d",
-  "translated_at": "2026-12-06T08:37:55.673296+00:00",
+  "translated_at": "2026-12-07T05:17:34.092095+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "benchmarking-inference",
@@ -68,54 +68,70 @@
     }
   ],
   "editorial": {
-    "tldr": "On Sep 8 AWS published GPU-instance benchmarks for small LLM inference on SageMaker AI, comparing G5, G6, G6e and G7 on throughput, latency and cost per token. Sep 24 brought NVIDIA's SWE-Serve, which benchmarks agentic engineering for production inference serving.",
+    "tldr": "9 月 8 日，AWS 發布了 SageMaker AI 上小型 LLM 推論的 GPU 執行個體基準測試，比較 G5、G6、G6e 與 G7 的吞吐量、延遲與每 token 成本。9 月 24 日，NVIDIA 推出 SWE-Serve，用於對正式環境推論服務中的代理式工程進行基準測試。",
     "stale": false,
-    "whats_new": "AgentPerfBench (arXiv, Sep 28) proposes a benchmark suite for inference performance of agentic LLMs, arguing that serving engines like vLLM and SGLang are tuned against workloads that don't represent agents.",
-    "why_it_matters": "Serving-engine and hardware choices are made against benchmark workloads, so instance sizing and scheduler tuning based on chat-style traffic may not hold for agent traffic.",
-    "take_for_builders": "Before sizing GPU instances from chat-workload benchmarks, replay your own agent traces (long prefixes, many tool-call turns) through vLLM or SGLang and compare cost per token.",
+    "whats_new": "AgentPerfBench（arXiv，9 月 28 日）提出一套用於評估代理式 LLM 推論效能的基準測試套件，並指出 vLLM、SGLang 等推論服務引擎的調校所依據的工作負載，並不能代表代理的實際使用情境。",
+    "why_it_matters": "服務引擎與硬體的選擇是依據基準測試工作負載而定，因此以聊天式流量為基礎的執行個體規模規劃與排程器調校，未必適用於代理流量。",
+    "take_for_builders": "在依據聊天工作負載的基準測試來規劃 GPU 執行個體規模之前，建議先將自家的代理軌跡（長前綴、大量工具呼叫輪次）透過 vLLM 或 SGLang 重播，並比較每 token 成本。",
     "status": {
-      "state": "Developing",
+      "state": "發展中",
       "tone": "rising",
       "changed": "2026-09-28",
-      "detail": "Three benchmarking efforts in three weeks, moving from instance-level GPU comparisons toward agent-specific serving workloads."
+      "detail": "三週內出現三項基準測試工作，從執行個體層級的 GPU 比較，轉向針對代理的服務工作負載。"
     },
     "beats": [
       {
-        "kicker": "BASELINE",
+        "kicker": "基準",
         "tone": "launch",
-        "headline": "AWS benchmarks Qwen3-Coder-30B and Nemotron-3-Nano-30B across G5, G6, G6e and G7",
-        "summary": "Instance-level comparison of throughput, latency and cost per token for small MoE models.",
+        "headline": "AWS 在 G5、G6、G6e 與 G7 上對 Qwen3-Coder-30B 與 Nemotron-3-Nano-30B 進行基準測試",
+        "summary": "針對小型 MoE 模型，在執行個體層級比較吞吐量、延遲與每 token 成本。",
         "sids": [
           "8b3a4550ce0344d8"
         ]
       },
       {
-        "kicker": "SERVING",
+        "kicker": "服務",
         "tone": "rising",
-        "headline": "NVIDIA publishes SWE-Serve for agentic engineering on production inference serving",
+        "headline": "NVIDIA 發布 SWE-Serve，用於正式環境推論服務中的代理式工程",
         "sids": [
           "485a8d96b72d9981"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "AgentPerfBench targets inference performance of agentic LLMs on vLLM and SGLang-style engines",
-        "summary": "Argues serving optimizations are benchmark-driven, so representative agent workloads matter.",
+        "headline": "AgentPerfBench 針對 vLLM 與 SGLang 類引擎上代理式 LLM 的推論效能",
+        "summary": "主張服務最佳化受基準測試驅動，因此具代表性的代理工作負載相當重要。",
         "sids": [
           "8424df2cc3f5d4ac"
         ]
       }
     ],
     "open_questions": [
-      "Do AgentPerfBench results show different engine or hardware rankings than chat-style benchmarks?",
-      "Will AWS repeat its G7 vs G5/G6 comparison with an agentic workload?"
+      "AgentPerfBench 的結果是否顯示出與聊天式基準測試不同的引擎或硬體排名？",
+      "AWS 是否會以代理式工作負載重做 G7 與 G5/G6 的比較？"
     ],
     "generated_at": "2026-09-29T05:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "7fce4edfe0685a67",
+      "editorial.whats_new": "667e6f222eb57d42",
+      "editorial.take_for_builders": "9498c22c9e3d7bb8",
+      "editorial.why_it_matters": "5efdc3990f77be79",
+      "editorial.tldr": "74d49664a91b2bec",
+      "editorial.beats[0].kicker": "678bf03b47ad9601",
+      "editorial.beats[1].kicker": "309a54a7cad27fad",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "e9c7d9708886a1af",
+      "editorial.beats[1].headline": "fadf232f6cc7164c",
+      "editorial.beats[2].headline": "20ede2a4ae31da27",
+      "editorial.beats[0].summary": "dfbe6359e867f760",
+      "editorial.beats[2].summary": "7db3e3dc3a1dbf06",
+      "editorial.open_questions[0]": "86bc06bf1b4d8c1d",
+      "editorial.open_questions[1]": "332a19e13b6e65a9",
       "days[0].items[0].editor_note": "033a33e522980b40",
       "days[1].items[0].editor_note": "cba83e48862a0c51",
       "days[2].items[0].editor_note": "c4524bbbb8f0af85"

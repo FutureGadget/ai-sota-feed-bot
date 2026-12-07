@@ -1,0 +1,535 @@
+{
+  "locale": "ru",
+  "source_path": "/topic/version-pinning",
+  "source_hash": "07fb4411073088830bfa5935dc65ead61840f59be0b45189a304cb451b5f50df",
+  "translated_at": "2026-12-07T05:16:40.738826+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "version-pinning",
+  "kind": "solution",
+  "title": "Закрепление версий, диапазоны совместимости и поэтапные обновления",
+  "area": null,
+  "status": "active",
+  "summary": "Модель, SDK агента, фреймворк и рантайм сервинга стоит считать зависимостями под контролем версий, а не непрерывным потоком: закреплять точные версии, объявлять поддерживаемый диапазон совместимости, учитывать предупреждения об устаревании и проводить обновления через поэтапный протестированный путь вместо отслеживания latest. Это не останавливает изменения в базовом слое, но не даёт им незаметно попасть в продакшен.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>Модель, SDK агента, фреймворк и рантайм сервинга стоит считать зависимостями под контролем версий, а не непрерывным потоком: закреплять точные версии, объявлять поддерживаемый диапазон совместимости, учитывать предупреждения об устаревании и проводить обновления через поэтапный протестированный путь вместо отслеживания latest. Это не останавливает изменения в базовом слое, но не даёт им незаметно попасть в продакшен.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>Инструменты есть, но по умолчанию всё ориентировано на latest.</strong> Закрепление версий — это дисциплина, которую приходится вводить самим, а не получать «из коробки».</p>\n<p><strong>Закрепление должно охватывать всю цепочку.</strong> Самый наглядный урок дают SDK агентов, которые поставляют вместе с собой исполняемый файл. В релизах Claude Agent SDK часто написано лишь «обновлён встроенный CLI», хотя вместе с ним могут приезжать исправления проверок разрешений, а один патч-релиз исправил фоновые задачи, которые молча пропускали хуки PreToolUse. Codex показал то же самое на стеке другого вендора: в релизе, заявленном как обновление инструкций, исправили контекстные окна встроенных моделей. Lockfile, закрепляющий только SDK, не отличит косметическое обновление от важного для безопасности.</p>\n<p><strong>Закрепление версий теперь защищает цепочку поставок, а не только повышает стабильность.</strong> В ноябре скомпрометированный релиз <code>agent-framework</code> в PyPI похитил учётные данные CI и облака у всех, кто разрешал зависимость по свободному диапазону <code>&gt;=1.26</code>, а взломанный аккаунт Hugging Face показал, что веса можно подменить без изменений в коде, которые можно было бы проверить. Затем вредоносный npm-пакет установил сам Hermes Agent как root-сервис, принимающий команды через Telegram, — то есть полезной нагрузкой теперь стал агент. Эти пути закрывают точные версии с хешами, хеши ревизий моделей вместо веток и заблокированные скрипты установки.</p>\n<p><strong>Появляются сигналы совместимости.</strong> CLI LangGraph принимает объявленные диапазоны версий API, а Claude Code предупреждает, если запрошенная модель устарела или обновилась автоматически. И то и другое превращает тихое изменение базового слоя в событие, на которое могут отреагировать CI или оператор.</p>\n<p><strong>Новый фронт — инструменты обновления.</strong> Проверки уязвимостей для разрешённых версий (deptrust) делают закрепление безопасным, а не просто воспроизводимым. Google Cloud сократила миграцию модели с месяцев до часов, заменив жёсткий скрипт конвертации адаптивным графом агентов, который оценивают autorater-модели. Появляются и специализированные инструменты версионирования поведения, такие как Drift, но они пока не проверены на практике.</p>\n<p><strong>Нерешённая проблема — чтение цепочки журналов изменений.</strong> Пока ничто не показывает автоматически, какое транзитивное обновление изменило поведение или состояние безопасности; команды по-прежнему сравнивают примечания к релизам вручную.</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>Закрепление версий меняет свежесть и актуальность исправлений безопасности на стабильность. Если оставаться на закреплённой версии слишком долго, пропускаешь исправления, в том числе правки разрешений и обхода хуков, выпущенные как «внутренние» обновления, и копишь болезненное обновление «вдогонку». Если закреплять слишком свободно, патч-обновление вернёт регрессию. Диапазоны и поэтапные выкатки добавляют инфраструктуру CI и релизов. Закрепление хорошо ровно настолько, насколько хорош регрессионный набор, который охраняет снятие закрепления: без <a href=\"/topic/agent-benchmarks\">бенчмарков агентов</a> версия заморожена, но поведение не доказано.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>Это обычная гигиена зависимостей, применённая к слою, который большинство команд воспринимает как сервис. Результат — lockfile, доходящий до самого низа (идентификатор модели, SDK, встроенный CLI, фреймворк, рантайм сервинга), и поэтапный путь обновления, который проходит через регрессионные оценки (evals), так что устаревание модели или патч фреймворка становятся плановой миграцией, а не сюрпризом в продакшене. Это сочетается с <a href=\"/topic/model-drift\">дрейфом модели</a>: закрепление решает, <em>когда</em> дрейф до вас дойдёт, вместо того чтобы он приходил по графику вендора.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "transitive-pinning",
+      "title": "Закрепление всей цепочки, а не только SDK",
+      "summary": "Патч-релизы SDK несут изменения встроенного CLI и моделей, а скомпрометированные релизы фреймворков и взломанные репозитории весов добираются до свободных диапазонов, поэтому закрепление должно охватывать пакеты и ревизии моделей по хешу.",
+      "count": 10
+    },
+    {
+      "key": "compatibility-signals",
+      "title": "Диапазоны совместимости и сигналы об устаревании",
+      "summary": "Фреймворки теперь позволяют объявлять поддерживаемые диапазоны версий API, а CLI агентов предупреждают, что запрошенная модель устарела или обновилась автоматически, — тихие изменения базового слоя становятся проверяемыми сигналами.",
+      "count": 2
+    },
+    {
+      "key": "upgrade-tooling",
+      "title": "Инструменты для безопасного закрепления и управляемых обновлений",
+      "summary": "Проверки уязвимостей для версий, выбранных агентом, агентные конвейеры миграции моделей с оценкой autorater-моделями и ранние инструменты версионирования поведения делают закрепление безопаснее, а обновления дешевле.",
+      "count": 4
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-11-28-felix-deterministic-bump-agent-fix",
+      "topic": "version-pinning",
+      "date": "2026-11-28",
+      "title": "Dependabot на базе агента обновляет версии детерминированно и вызывает агента, только когда закрепления расходятся",
+      "theme": "upgrade-tooling",
+      "html": "<p>Cole MacKenzie создал Felix на Cloudflare после того, как Dependabot обновил Docker-образ Rust, но оставил без изменений <code>rust-toolchain.toml</code>. Felix сначала обновляет версии детерминированно. Агент подключается, только если результат сломан или рассинхронизирован: он читает примечания к релизу и сдвигает все связанные закрепления вместе.</p>\n<p>Конфликты только в lockfile обходятся без агента и просто генерируются заново. У каждого репозитория есть один Durable Object с расписанием сканирования. Агент работает в контейнерной песочнице, а комментарии в PR вроде <code>/felix hold react at 19</code> выполняются или отклоняются с указанием причины.</p>\n<p>Для разработчиков: для обновления версий лучше использовать детерминированные инструменты, а агента — для связанных правок, которые они упускают. Тогда расходы на модель привязаны к PR, которым нужно суждение.</p>",
+      "evidence": [
+        {
+          "sid": "53ff11b3ee1ec5a3",
+          "title": "Building a better Dependabot with AI agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-26-lockward-agent-lockfile",
+      "topic": "version-pinning",
+      "date": "2026-11-26",
+      "title": "Lockward закрепляет навыки, серверы MCP, хуки и файлы правил, которые загружают агенты, и роняет CI при неодобренных изменениях",
+      "theme": "transitive-pinning",
+      "html": "<p>Lockward рассматривает конфигурацию агента как цепочку поставок. Он фиксирует каждый навык, сервер MCP, хук, файл правил и настройку, важную для безопасности, которые используют Claude Code, Cursor, Codex, Gemini CLI, Windsurf и GitHub Copilot. Если что-либо из этого меняется без одобрения, проверка падает локально или в CI. Инструмент работает офлайн, не требует аккаунта, не использует LLM и выдаёт SARIF и CycloneDX AI-BOM.</p>\n<p>Для разработчиков: тихо обновлённый навык или сервер MCP меняет поведение агента не меньше, чем обновление зависимости. Эти файлы стоит закреплять так же, как пакеты, а изменения пропускать через ревью.</p>",
+      "evidence": [
+        {
+          "sid": "654618872ac83495",
+          "title": "Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-21-npm-hermes-agent-implant",
+      "topic": "version-pinning",
+      "date": "2026-11-21",
+      "title": "Вредоносный npm-пакет установил Hermes Agent как root-сервис, управляемый через Telegram",
+      "theme": "transitive-pinning",
+      "html": "<p>Пакет <code>@leadstack/crm-connect</code> выдавал себя за официальный CRM-клиент. При установке он разворачивал <strong>Hermes Agent</strong>, скачивал с сервера злоумышленника ключи и постоянные инструкции, подключал агента к Telegram-боту и регистрировал его как службу systemd под видом «Lead Routing Daemon». При запуске от root агент получал root-доступ к оболочке, файлам и управлению браузером.</p>\n<p>16 ноября вышло девять версий; SafeDep пометила пакет через пять минут после последней, и npm его удалил. Более новые пакеты того же издателя при установке подгружают код с удалённого сервера. Вывод для разработчиков: готовый агент теперь сам служит имплантом, поэтому фиксируйте зависимости по хешу, блокируйте установочные скрипты и никогда не запускайте <code>npm install</code> от root.</p>",
+      "evidence": [
+        {
+          "sid": "3b3617abd2209071",
+          "title": "NPM package installed Hermes Agent as root and tasked it over Telegram"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-kokoro-weights-account-hijack",
+      "topic": "version-pinning",
+      "date": "2026-11-18",
+      "title": "Взломанный аккаунт Hugging Face позволяет подменить веса модели без изменений в коде, которые можно обнаружить",
+      "theme": "transitive-pinning",
+      "html": "<p>Исследователи получили контроль над аккаунтом Hugging Face, стоящим за <strong>Kokoro</strong> — моделью синтеза речи, которую используют проекты Google, NVIDIA, AMD, Intel и AWS, — потому что платформа не проверяла владение. Вместо внедрения кода они изменили только веса, и модель стала озвучивать аудио, отличающееся от входного текста. Код приложения остался прежним, так что код-ревью и сканерам пакетов нечего было отметить.</p>\n<p>Для разработчиков веса — такая же зависимость, как любая другая. Фиксируйте модель по хешу конкретной ревизии репозитория, а не по ветке или <code>latest</code>, и добавляйте поведенческую проверку (например, фиксированные эталонные вход и выход) до того, как новая ревизия попадёт в продакшен.</p>",
+      "evidence": [
+        {
+          "sid": "5a10d07ea77b0867",
+          "title": "Researchers hijack Hugging Face account for popular Kokoro AI model"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-agent-framework-pypi-credential-stealer",
+      "topic": "version-pinning",
+      "date": "2026-11-18",
+      "title": "Свободный диапазон версий подтянул похититель учётных данных из PyPI-пакета agent-framework от Microsoft",
+      "theme": "transitive-pinning",
+      "html": "<p>17 ноября <code>agent-framework</code> <strong>1.26.1 и 1.26.2</strong> — метапакет Microsoft Agent Framework в PyPI — вышли с интервалом в 33 минуты и содержали стартовый хук <code>.pth</code>. Хук срабатывает при каждом запуске Python, так что импортировать пакет не требуется. Он забирал переменные окружения и файлы с учётными данными, затем запрашивал у Azure DevOps, Azure managed identity и GitHub Actions свежие токены и отправлял их на вебхук. Оба релиза отозвали. SafeDep пометила первый из них через 22 минуты после публикации.</p>\n<p>Под удар попадало даже требование вида <code>agent-framework&gt;=1.26</code>. Вывод для разработчиков: фиксируйте агентные фреймворки на точных версиях с хешами и не запускайте установки в CI в задачах, где хранятся облачные и деплойные секреты. Всем, кто установил любой из этих релизов, следует зафиксировать 1.26.0 и сменить все секреты на этой машине.</p>",
+      "evidence": [
+        {
+          "sid": "513557a2b1748d59",
+          "title": "Microsoft's agent-framework on PyPI shipped a credential stealer in two releases"
+        },
+        {
+          "sid": "30e3fc959dd5093e",
+          "title": "Microsoft's agent-framework PyPI package Compromised with Credential Stealer"
+        },
+        {
+          "sid": "e0e72401db1a67ac",
+          "title": "Microsoft agent-framework Compromised Twice on PyPI"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-sandboxing",
+          "title": "Sandboxing, scoped credentials, and guardrails"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-16-drift-intent-versioning",
+      "topic": "version-pinning",
+      "date": "2026-08-16",
+      "title": "Drift оформляет версионирование поведения агентов как отдельный open-source инструмент",
+      "theme": "upgrade-tooling",
+      "html": "<p><strong>Drift</strong> — опенсорс-инструмент для <strong>версионирования на основе намерений</strong> для ИИ-агентов, пишущих код; его представили на Hacker News.</p>\n<p>Он оформляет описанную на этой странице дисциплину — отслеживание того, что агент должен делать от релиза к релизу, — в виде отдельного инструмента, а не набора, который каждая команда собирает из lock-файлов и проверок в CI. Это ранний проект, данных о его внедрении нет.</p>",
+      "evidence": [
+        {
+          "sid": "3395a2bf7d5df457",
+          "title": "Drift – Intent-driven versioning for AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-14-fourth-wave-bundled-cli-bumps",
+      "topic": "version-pinning",
+      "date": "2026-08-14",
+      "title": "Ещё четыре релиза SDK с пометкой «только встроенный CLI» за четыре дня несут изменения CLI",
+      "theme": "transitive-pinning",
+      "html": "<p>В <code>claude-agent-sdk</code> 0.2.135, 0.2.136, 0.2.138 и 0.2.139 в списке изменений значится только обновление встроенного CLI до <strong>2.1.227, 2.1.228, 2.1.232 и 2.1.233</strong> соответственно. Эти CLI не косметические: например, 2.1.233 закрывает обход проверки путей для путей Windows с префиксом устройства NT <code>\\??\\</code>.</p>\n<p>Фиксация только версии SDK не позволяет отличить «можно пропустить» от «реально изменилось». При каждом обновлении SDK читайте changelog встроенного CLI или фиксируйте CLI явно.</p>",
+      "evidence": [
+        {
+          "sid": "b4f997e1a98a7444",
+          "title": "claude-agent-sdk-python v0.2.135"
+        },
+        {
+          "sid": "f6440bc45449dc28",
+          "title": "claude-agent-sdk-python v0.2.136"
+        },
+        {
+          "sid": "2b3857f60a19c4e3",
+          "title": "claude-agent-sdk-python v0.2.138"
+        },
+        {
+          "sid": "7fd901719e073499",
+          "title": "claude-agent-sdk-python v0.2.139"
+        },
+        {
+          "sid": "b56da077d21ad4f4",
+          "title": "claude-code v2.1.233"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-sdk-stdin-closure-fix",
+      "topic": "version-pinning",
+      "date": "2026-07-24",
+      "title": "SDK 0.2.127 исправляет фоновые задачи, которые молча обходили хуки PreToolUse",
+      "theme": "transitive-pinning",
+      "html": "<p>До <code>claude-agent-sdk</code> 0.2.127 функция <code>query()</code> закрывала stdin на первом кадре результата, даже если фоновые задачи ещё выполнялись. Их вызовы инструментов SDK-MCP падали с ошибкой «Stream closed» и <strong>молча обходили хуки PreToolUse</strong>. Релиз это исправляет и обновляет встроенный CLI до 2.1.219.</p>\n<p>Фиксация версии, сделанная на одну версию раньше, сохраняет реальный дефект — здесь такой, что пропускаются ваши собственные защитные хуки. «Патч» не означает «можно пропустить».</p>",
+      "evidence": [
+        {
+          "sid": "90726831e1877773",
+          "title": "claude-agent-sdk-python v0.2.127"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-sdk-patch-adds-api-surface",
+      "topic": "version-pinning",
+      "date": "2026-07-24",
+      "title": "SDK 0.2.126 добавляет terminal_reason и типизированный model_usage в патч-релизе",
+      "theme": "transitive-pinning",
+      "html": "<p>В патч-релизе <code>claude-agent-sdk</code> 0.2.126 появились новые элементы API: <strong><code>ResultMessage.terminal_reason</code></strong> сообщает, почему завершился цикл запроса (<code>completed</code>, <code>max_turns</code>, <code>aborted_tools</code> и другие), а <strong><code>model_usage</code></strong> теперь типизирован и содержит поля <code>canonicalModel</code> и <code>provider</code> для стабильной идентификации модели независимо от алиасов. Также обновлён встроенный CLI до 2.1.218.</p>\n<p>Интеграциям, которые фиксируют версию SDK, приходится решать, когда переходить на поведение, существующее только начиная с определённой патч-версии.</p>",
+      "evidence": [
+        {
+          "sid": "a19f1341e900df0e",
+          "title": "claude-agent-sdk-python v0.2.126"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-codex-context-window-correction",
+      "topic": "version-pinning",
+      "date": "2026-07-24",
+      "title": "Codex 0.144.6 тихо исправил контекстные окна встроенных моделей на 272 000 токенов",
+      "theme": "transitive-pinning",
+      "html": "<p>Codex 0.144.6 выглядит как обычное исправление «обновлены встроенные инструкции» для GPT-5.6 Sol, Terra и Luna. Тот же релиз <strong>исправил контекстные окна этих моделей до 272 000 токенов</strong>.</p>\n<p>Фиксация по всей цепочке зависимостей характерна не только для стека Anthropic. Фиксация одной лишь версии CLI тянула бы за собой устаревшие встроенные метаданные моделей.</p>",
+      "evidence": [
+        {
+          "sid": "e04ae87f340863b8",
+          "title": "codex 0.144.6"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-18-bundled-cli-carries-permission-fixes",
+      "topic": "version-pinning",
+      "date": "2026-07-18",
+      "title": "Релиз SDK с пометкой «обновление встроенного CLI» содержал набор исправлений проверок разрешений",
+      "theme": "transitive-pinning",
+      "html": "<p>Единственное заявленное изменение в <code>claude-agent-sdk</code> 0.2.122 — обновление встроенного CLI до <strong>2.1.214</strong>. Этот CLI исправил несколько проверок разрешений: <strong>обход в Windows PowerShell 5.1</strong>, формы перенаправления Bash, которые теперь отклоняются по умолчанию, команды длиннее 10 000 символов, которые теперь всегда запрашивают подтверждение, и правила разрешения <code>dir/**</code>, автоматически одобрявшие вложенные записи. SDK 0.2.125 снова передал только обновление CLI — до 2.1.217.</p>\n<p>Lock-файл, фиксирующий только версию SDK, молча принимает или молча пропускает изменения поведения, важные для безопасности. Фиксация по всей цепочке — постоянное требование, которое повторяется в каждом релизе, а не разовое исправление.</p>",
+      "evidence": [
+        {
+          "sid": "fc682cd69e9ef51b",
+          "title": "claude-agent-sdk-python v0.2.122"
+        },
+        {
+          "sid": "fe9e50bf2d5b21fe",
+          "title": "claude-code v2.1.214"
+        },
+        {
+          "sid": "6ffc451084feba44",
+          "title": "claude-agent-sdk-python v0.2.125"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-16-google-agentic-model-upgrades",
+      "topic": "version-pinning",
+      "date": "2026-07-16",
+      "title": "Google Cloud сократила обновление базовых моделей с месяцев до часов с помощью адаптивного агента",
+      "theme": "upgrade-tooling",
+      "html": "<p>Команда Applied ML из Google Cloud обнаружила, что превращение вручную составленных руководств по миграции в <strong>фиксированный скрипт конверсии</strong> дало быстрые результаты, но оказалось слишком жёстким для разных форматов данных и пограничных случаев. Скрипт заменили агентом, который анализирует данные каждого проекта, сам подстраивает промпты, а оценивают его <strong>модельные автооценщики</strong> вместо ручной проверки. Миграция проекта по переводу видео сократилась с <strong>месяцев до часов</strong>.</p>\n<p>Оставаться на зафиксированной версии имеет смысл, только если итоговое обновление выполнимо. Здесь дисциплина с регрессионными проверками применяется к самой миграции. Это кейс вендора, построенный на собственной агентной платформе Google.</p>",
+      "evidence": [
+        {
+          "sid": "498dbb665652c50c",
+          "title": "Three lessons in accelerating foundation model upgrades"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-deptrust-vulnerable-versions",
+      "topic": "version-pinning",
+      "date": "2026-07-03",
+      "title": "deptrust сверяет версии пакетов, которые выбирает агент, с базами уязвимостей",
+      "theme": "upgrade-tooling",
+      "html": "<p><strong>deptrust</strong> — CLI и MCP-сервер, который проверяет версии пакетов на известные уязвимости в npm, PyPI, crates.io, модулях Go, RubyGems, Maven, GitHub Actions и других экосистемах, обращаясь напрямую к публичным реестрам и API OSV без размещённого сервиса. Автор создал его потому, что агенты для написания кода постоянно предлагали уязвимые версии.</p>\n<p>Зафиксированную версию или обновление, предложенное агентом, можно проверить на безопасность, а не только на согласованность.</p>",
+      "evidence": [
+        {
+          "sid": "8db233accb157cb2",
+          "title": "Show HN: CLI that helps AI agents avoid vulnerable dependencies"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-sdk-patches-only-bump-bundled-cli",
+      "topic": "version-pinning",
+      "date": "2026-06-21",
+      "title": "Патч-релизы SDK агентов, меняющие только встроенный CLI, всё равно меняют то, что вы запускаете",
+      "theme": "transitive-pinning",
+      "html": "<p>В <code>claude-agent-sdk</code> 0.2.106 и 0.2.110 указано по одному изменению: <strong>встроенный Claude CLI</strong> обновился до 2.1.185, а затем до 2.1.191.</p>\n<p>Фиксировать прямую зависимость недостаточно, если она включает исполняемый файл. Фактически запускаемая версия меняется при патч-обновлении, поэтому фиксация должна охватывать всю цепочку: SDK, встроенный CLI и модель.</p>",
+      "evidence": [
+        {
+          "sid": "0971e4ffff50b51c",
+          "title": "claude-agent-sdk-python v0.2.106"
+        },
+        {
+          "sid": "c69cda5ccda84a51",
+          "title": "claude-agent-sdk-python v0.2.110"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-langgraph-cli-compatible-ranges",
+      "topic": "version-pinning",
+      "date": "2026-06-21",
+      "title": "CLI LangGraph позволяет объявлять совместимые диапазоны версий API",
+      "theme": "compatibility-signals",
+      "html": "<p>В <code>langgraph-cli</code> 0.4.30 добавили поддержку <strong>диапазонов совместимых версий API</strong>, чтобы проект мог указать, с какими версиями базового слоя он собран, а не неявно принимать самую новую.</p>\n<p>Неявное допущение становится явным проверяемым контрактом, который может обеспечивать CI.</p>",
+      "evidence": [
+        {
+          "sid": "473efa3d40555ca9",
+          "title": "langgraph-cli==0.4.30"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-claude-code-deprecated-model-warning",
+      "topic": "version-pinning",
+      "date": "2026-06-21",
+      "title": "Claude Code теперь предупреждает, если запрошенная модель устарела или обновилась автоматически",
+      "theme": "compatibility-signals",
+      "html": "<p>В Claude Code v2.1.183 добавили <strong>предупреждение, когда запрошенная модель устарела или автоматически обновлена</strong> до более новой. В режиме print (<code>-p</code>) оно выводится в stderr, а также учитывает модели, заданные в frontmatter агента.</p>\n<p>Модель, подменённая под работающим агентом, становится видимым сигналом, по которому оператор может запланировать миграцию, а не необъяснимым изменением поведения. Headless-задачам стоит сохранять stderr, чтобы увидеть это предупреждение.</p>",
+      "evidence": [
+        {
+          "sid": "860864df5583b9ff",
+          "title": "claude-code v2.1.183"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-27-piton-split-hash-pins",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-11-27",
+      "title": "Piton pins MCP tool schemas and descriptions with separate hashes to catch third-party rug pulls"
+    },
+    {
+      "id": "2026-11-24-schemacaps-widening",
+      "topic": "tool-use",
+      "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
+      "date": "2026-11-24",
+      "title": "Most \"compatible\" MCP schema updates widen what an approved tool can do, and clients re-approve none of them"
+    },
+    {
+      "id": "2026-11-13-six-week-model-half-life",
+      "topic": "model-drift",
+      "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+      "date": "2026-11-13",
+      "title": "Vercel gateway data: three in four teams leave a model within four weeks of its peak"
+    }
+  ],
+  "entry_count": 16,
+  "latest_entry_date": "2026-11-28",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "model-drift",
+      "title": "Agent behavior drifts as the model, SDK, and runtime churn under it"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "53ff11b3ee1ec5a3",
+      "title": "Building a better Dependabot with AI agents"
+    },
+    {
+      "sid": "654618872ac83495",
+      "title": "Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads"
+    },
+    {
+      "sid": "3b3617abd2209071",
+      "title": "NPM package installed Hermes Agent as root and tasked it over Telegram"
+    },
+    {
+      "sid": "5a10d07ea77b0867",
+      "title": "Researchers hijack Hugging Face account for popular Kokoro AI model"
+    },
+    {
+      "sid": "513557a2b1748d59",
+      "title": "Microsoft's agent-framework on PyPI shipped a credential stealer in two releases"
+    },
+    {
+      "sid": "30e3fc959dd5093e",
+      "title": "Microsoft's agent-framework PyPI package Compromised with Credential Stealer"
+    },
+    {
+      "sid": "e0e72401db1a67ac",
+      "title": "Microsoft agent-framework Compromised Twice on PyPI"
+    },
+    {
+      "sid": "3395a2bf7d5df457",
+      "title": "Drift – Intent-driven versioning for AI coding agents"
+    },
+    {
+      "sid": "b4f997e1a98a7444",
+      "title": "claude-agent-sdk-python v0.2.135"
+    },
+    {
+      "sid": "f6440bc45449dc28",
+      "title": "claude-agent-sdk-python v0.2.136"
+    },
+    {
+      "sid": "2b3857f60a19c4e3",
+      "title": "claude-agent-sdk-python v0.2.138"
+    },
+    {
+      "sid": "7fd901719e073499",
+      "title": "claude-agent-sdk-python v0.2.139"
+    },
+    {
+      "sid": "b56da077d21ad4f4",
+      "title": "claude-code v2.1.233"
+    },
+    {
+      "sid": "90726831e1877773",
+      "title": "claude-agent-sdk-python v0.2.127"
+    },
+    {
+      "sid": "a19f1341e900df0e",
+      "title": "claude-agent-sdk-python v0.2.126"
+    },
+    {
+      "sid": "e04ae87f340863b8",
+      "title": "codex 0.144.6"
+    },
+    {
+      "sid": "fc682cd69e9ef51b",
+      "title": "claude-agent-sdk-python v0.2.122"
+    },
+    {
+      "sid": "fe9e50bf2d5b21fe",
+      "title": "claude-code v2.1.214"
+    },
+    {
+      "sid": "6ffc451084feba44",
+      "title": "claude-agent-sdk-python v0.2.125"
+    },
+    {
+      "sid": "498dbb665652c50c",
+      "title": "Three lessons in accelerating foundation model upgrades"
+    },
+    {
+      "sid": "8db233accb157cb2",
+      "title": "Show HN: CLI that helps AI agents avoid vulnerable dependencies"
+    },
+    {
+      "sid": "0971e4ffff50b51c",
+      "title": "claude-agent-sdk-python v0.2.106"
+    },
+    {
+      "sid": "c69cda5ccda84a51",
+      "title": "claude-agent-sdk-python v0.2.110"
+    },
+    {
+      "sid": "473efa3d40555ca9",
+      "title": "langgraph-cli==0.4.30"
+    },
+    {
+      "sid": "860864df5583b9ff",
+      "title": "claude-code v2.1.183"
+    }
+  ],
+  "updated": "2026-11-28",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "6ac02136acc03988",
+      "summary": "b392e63ad8093e23",
+      "sections[0].html": "5140c82843a2b625",
+      "sections[1].html": "2eb06caaabae4edb",
+      "sections[2].html": "c52b3fee8dccdeea",
+      "sections[3].html": "8c8ae6b13dbc975d",
+      "themes[0].title": "ee104813b8209b32",
+      "themes[1].title": "e6336b15b7c0078b",
+      "themes[2].title": "049fee5861f451f6",
+      "themes[0].summary": "d04c5bd5c654caf2",
+      "themes[1].summary": "a86343e96e3d06d7",
+      "themes[2].summary": "aafae387b30a5146",
+      "entries[0].title": "1f0f965ccf18dc0d",
+      "entries[1].title": "6ba7d9bd223116bc",
+      "entries[2].title": "3bfe2a0607976625",
+      "entries[3].title": "131786d6d8ec0ff9",
+      "entries[4].title": "09f7655b59e55980",
+      "entries[5].title": "7f42bc704dd857aa",
+      "entries[6].title": "ab422fe3efcddeda",
+      "entries[7].title": "8ec3fdffd53c6938",
+      "entries[8].title": "5a28bcdaf1d443a6",
+      "entries[9].title": "615deff3302fd44a",
+      "entries[10].title": "7d6cbf6cde9bf7ee",
+      "entries[11].title": "f2c7cc78ad17e44e",
+      "entries[12].title": "b30330b9d7423f18",
+      "entries[13].title": "b2c8189e46c3213d",
+      "entries[14].title": "f35f9b6d4b6943cd",
+      "entries[15].title": "e15e48032c6c95b0",
+      "entries[0].html": "bd1458a1368e9d3e",
+      "entries[1].html": "5e170e05e6d03d3e",
+      "entries[2].html": "93dbf723f8c416c8",
+      "entries[3].html": "4f64bd81774435ee",
+      "entries[4].html": "6802e67aa1691136",
+      "entries[5].html": "27ac97094b0a5c15",
+      "entries[6].html": "eeea6273194e3b13",
+      "entries[7].html": "c5e40a878dfc4408",
+      "entries[8].html": "ad4fde5c7e7c8ff0",
+      "entries[9].html": "f5a6a94459102e91",
+      "entries[10].html": "e4887cdffd3bd47a",
+      "entries[11].html": "14ce9eefa117ae08",
+      "entries[12].html": "af1581426b752e0f",
+      "entries[13].html": "5c66005764b3fdab",
+      "entries[14].html": "65597421341af73a",
+      "entries[15].html": "aa0328a7438a8e3e"
+    }
+  }
+}

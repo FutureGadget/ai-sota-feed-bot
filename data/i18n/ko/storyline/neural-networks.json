@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/neural-networks",
   "source_hash": "abc4d5faf2658d6fb55f3427d1a3d776788faf5f0f58556018306e83a2a37fdc",
-  "translated_at": "2026-12-06T07:42:46.547971+00:00",
+  "translated_at": "2026-12-07T04:44:17.201609+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "neural-networks",
@@ -99,53 +99,70 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a topic thread, not one event: five unrelated arXiv papers from Nov 16-27 that share the phrase \"neural networks\". They cover quantum RNN benchmarks, quantization-error bounds, adversarial calibration, and a linear-memory language model.",
+    "tldr": "하나의 사건이 아니라 주제별 묶음이다. 11월 16~27일에 올라온 서로 무관한 arXiv 논문 5편이 \"neural networks\"라는 표현을 공유한다. 주제는 양자 RNN 벤치마크, 양자화 오차 상한, 적대적 보정(calibration), 선형 메모리 언어 모델이다.",
     "stale": false,
-    "whats_new": "Bench the Weights (Nov 27) gives agents 42 pretrained models with 2-3 hidden weight bugs each; the best agent recovers 80% of lost performance on average without gradients.",
-    "why_it_matters": "Only two papers touch production concerns: provable bounds on quantization error, and a benchmark for agents that debug model weights.",
-    "take_for_builders": "Skim Bench the Weights if you build agents for ML ops tasks; treat the rest as research reading with no deployment action yet.",
+    "whats_new": "Bench the Weights(11월 27일)는 에이전트에게 각각 2~3개의 숨겨진 가중치 버그가 있는 사전학습 모델 42개를 제공한다. 가장 성능이 좋은 에이전트는 그래디언트 없이 손실된 성능의 평균 80%를 복구한다.",
+    "why_it_matters": "프로덕션과 관련된 논문은 두 편뿐이다. 양자화 오차에 대한 증명 가능한 상한(bound)과 모델 가중치를 디버깅하는 에이전트용 벤치마크다.",
+    "take_for_builders": "ML 운영 작업용 에이전트를 만든다면 Bench the Weights를 훑어볼 만하다. 나머지는 아직 배포 단계에서 할 일이 없는 연구 읽을거리로 보면 된다.",
     "beats": [
       {
-        "kicker": "THEORY",
+        "kicker": "이론",
         "tone": "neutral",
-        "headline": "Quantum RNN capacity and zonotope bounds on quantization error",
-        "summary": "Two analysis papers: one benchmarks memory in variational quantum RNNs, the other bounds rounding and clamping error in quantized ReLU networks.",
+        "headline": "양자 RNN 용량과 양자화 오차에 대한 조노토프(zonotope) 상한",
+        "summary": "분석 논문 두 편이다. 하나는 변분 양자 RNN의 메모리를 벤치마크하고, 다른 하나는 양자화된 ReLU 네트워크의 반올림 및 클램핑 오차의 상한을 구한다.",
         "sids": [
           "46d71c45a0641225",
           "dc60c3e88c8904ed"
         ]
       },
       {
-        "kicker": "ARCHITECTURES",
+        "kicker": "아키텍처",
         "tone": "rising",
-        "headline": "Low-confidence-by-design classifiers and a linear-memory LM",
-        "summary": "One shallow network stays unconfident on adversarial inputs; LimeTree reports 19 WikiText-103 perplexity and 100% KV retrieval at 16,384 tokens.",
+        "headline": "설계상 낮은 확신도를 갖는 분류기와 선형 메모리 LM",
+        "summary": "얕은 네트워크 하나는 적대적 입력에서 확신도를 낮게 유지한다. LimeTree는 WikiText-103 퍼플렉시티 19, 16,384 토큰에서 KV 검색 100%를 기록했다고 보고한다.",
         "sids": [
           "0ee7c242dcdd5bf5",
           "0262467d4932b5dc"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Agents asked to find and fix bugs inside model weights",
-        "summary": "A 42-problem benchmark where the best agent recovers 80% of lost performance on average.",
+        "headline": "모델 가중치 안의 버그를 찾아 고치도록 한 에이전트",
+        "summary": "문제 42개로 구성된 벤치마크로, 가장 성능이 좋은 에이전트는 손실된 성능의 평균 80%를 복구한다.",
         "sids": [
           "a0c1d524b0975db8"
         ]
       }
     ],
     "open_questions": [
-      "Is the Bench the Weights benchmark and its agent harness released for others to run?",
-      "Which agent and base model reached the 80% average recovery?",
-      "Does the zonotope quantization bound scale beyond feed-forward ReLU networks to transformer layers?",
-      "Does LimeTree's 16,384-token retrieval result hold at model sizes beyond WikiText-103 scale?"
+      "Bench the Weights 벤치마크와 에이전트 하네스가 다른 사람이 실행할 수 있도록 공개되었는가?",
+      "평균 80% 복구율을 달성한 에이전트와 베이스 모델은 무엇인가?",
+      "조노토프 양자화 상한은 피드포워드 ReLU 네트워크를 넘어 트랜스포머 레이어로도 확장되는가?",
+      "LimeTree의 16,384 토큰 검색 결과는 WikiText-103 규모를 넘어서는 모델 크기에서도 유지되는가?"
     ],
     "generated_at": "2026-12-01T00:13:11Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "01b962463767ff40",
+      "editorial.take_for_builders": "63f8d0495d47ca51",
+      "editorial.why_it_matters": "87fcab994a1d792b",
+      "editorial.tldr": "18649beb828259ba",
+      "editorial.beats[0].kicker": "abdac08bec83e632",
+      "editorial.beats[1].kicker": "c36322cac9f62cd2",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "f94ee07ca101e618",
+      "editorial.beats[1].headline": "f845cde444e2516a",
+      "editorial.beats[2].headline": "909f3add0c12b68f",
+      "editorial.beats[0].summary": "ce5c408437b0874b",
+      "editorial.beats[1].summary": "99992b7e0bae4a28",
+      "editorial.beats[2].summary": "abf66cca16bf53b6",
+      "editorial.open_questions[0]": "88a7b78468c943ba",
+      "editorial.open_questions[1]": "f939d02e9b6de13f",
+      "editorial.open_questions[2]": "7bb7eb335bb7db45",
+      "editorial.open_questions[3]": "1de5446f01502c52",
       "days[0].items[0].editor_note": "769379e3fb89389e",
       "days[1].items[0].editor_note": "16ce62b7468cf625",
       "days[2].items[0].editor_note": "1846a48f38ae2d2d",

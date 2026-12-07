@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-tw" data-editorial-opened="/topic/tool-use">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>代理透過脆弱、臨時拼湊的整合方式接觸外部世界 — agent engineering | LLM Digest</title>
+  <meta name="description" content="代理的實用程度取決於它能呼叫的工具，但過去每一種整合都是量身打造：手寫的 REST APIs 包裝層、模型容易誤用的脆弱 schema，以及缺乏共通的工具探索與授權方式。 將代理連接到真實系統，耗費了大部分的工程心力，而且在正式環境中會以模型看不到的方式出錯。" />
+  <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/tool-use" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/tool-use" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/tool-use" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/tool-use" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/tool-use" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/tool-use" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-zh-tw.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="代理透過脆弱、臨時拼湊的整合方式接觸外部世界" />
+  <meta property="og:description" content="代理的實用程度取決於它能呼叫的工具，但過去每一種整合都是量身打造：手寫的 REST APIs 包裝層、模型容易誤用的脆弱 schema，以及缺乏共通的工具探索與授權方式。 將代理連接到真實系統，耗費了大部分的工程心力，而且在正式環境中會以模型看不到的方式出錯。" />
+  <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/tool-use" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/topic-tool-use-zh-tw.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-tool-use-zh-tw.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="代理透過脆弱、臨時拼湊的整合方式接觸外部世界" />
+  <meta name="twitter:description" content="代理的實用程度取決於它能呼叫的工具，但過去每一種整合都是量身打造：手寫的 REST APIs 包裝層、模型容易誤用的脆弱 schema，以及缺乏共通的工具探索與授權方式。 將代理連接到真實系統，耗費了大部分的工程心力，而且在正式環境中會以模型看不到的方式出錯。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "代理透過脆弱、臨時拼湊的整合方式接觸外部世界", "description": "代理的實用程度取決於它能呼叫的工具，但過去每一種整合都是量身打造：手寫的 REST APIs 包裝層、模型容易誤用的脆弱 schema，以及缺乏共通的工具探索與授權方式。 將代理連接到真實系統，耗費了大部分的工程心力，而且在正式環境中會以模型看不到的方式出錯。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/tool-use", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "代理透過脆弱、臨時拼湊的整合方式接觸外部世界", "item": "https://www.llm-digest.com/topic/tool-use"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-zh-tw.js?v=81210f970a"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    menu a[role="button"], .menu-share, .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .menu-share:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; text-decoration:none; }
+    .menu-share.copied { color:var(--muted); border-color:var(--border); }
+
+    /* Shared hero. */
+    .wiki-hero { margin:2.3rem 0 1.7rem; }
+    .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .wiki-readout .on { color:var(--signal); }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    /* ---- /map : obstacle → solution adjacency map ---- */
+    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); line-height:1.9; }
+    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .map-legend a { text-decoration:none; }
+    .map-legend a:hover { text-decoration:underline; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
+
+    .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
+    .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
+      border-bottom:2px solid var(--fg); }
+    .map-area-head h2 { margin:0; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .map-area-head .map-area-meta { font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
+      border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
+    .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
+    .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
+    .map-obstacle .map-tag { color:var(--warm); }
+    .map-solutions .map-tag { color:var(--accent); }
+    .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-obstacle h3 a { color:inherit; text-decoration:none; }
+    .map-obstacle h3 a:hover { color:var(--accent); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
+    .map-solutions a { text-decoration:none; }
+    .map-solutions a:hover { text-decoration:underline; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
+
+    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
+    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .map-sol-list a { text-decoration:none; }
+    .map-sol-list a:hover { text-decoration:underline; }
+
+    /* ---- /topic : problem readout ---- */
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .topic-lead p { margin:0; }
+    .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
+      margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .topic-xgroup-label { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .6rem; }
+    .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-xlinks a { text-decoration:none; font-weight:600; }
+    .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
+      gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-prose { min-width:0; max-width:44rem; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .topic-prose p:last-child { margin-bottom:0; }
+    .topic-prose strong { font-weight:650; }
+    .topic-evidence .topic-rail { color:var(--muted); }
+    .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--accent); padding:.3rem 0; }
+    .topic-evidence details[open] > summary { margin-bottom:.7rem; }
+
+    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .wiki-latest a { text-decoration:none; font-weight:600; }
+    .wiki-latest a:hover { text-decoration:underline; }
+    .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+
+    /* Developments: entries grouped by theme. */
+    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
+      color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
+    .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
+    .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
+    .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
+    .topic-theme-head h3 { margin:0; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); letter-spacing:.03em; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .entry-title a { color:inherit; text-decoration:none; }
+    .entry-title a:hover { color:var(--accent); }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .entry-body > :last-child { margin-bottom:0; }
+    .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
+    .entry-sources a { text-decoration:none; color:var(--muted); }
+    .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
+    .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
+      background:transparent; }
+    .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
+
+    /* /map additions */
+    .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .map-recent h2 { margin:0; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
+    .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
+    .evidence-list a { text-decoration:none; }
+    .evidence-list a:hover { text-decoration:underline; }
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); margin-left:.4rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    /* ---- /map : knowledge universe (orbit view) ----
+       The viewport is deliberately deep-space dark in BOTH themes — it is an
+       instrument screen framed by the page, not a themed surface. All ku-*
+       colors are therefore hardcoded to the dark palette. */
+    .ku { margin:2rem 0 .4rem; }
+    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
+    .ku-legend { margin-left:auto; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
+      background:#070b16; border:1px solid var(--border); border-radius:3px; }
+    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+      cursor:grab; touch-action:pan-y; }
+    .ku-canvas:active { cursor:grabbing; }
+    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
+    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
+    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
+      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
+    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
+      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
+    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
+    .ku-hud button:hover { border-color:#8fd3ff; }
+    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
+    .ku-step:hover { color:#8fd3ff; }
+    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
+      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
+    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
+      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
+      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
+      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
+    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
+      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
+    .ku-panel h3 { margin:0; font-family:var(--font-display);
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:#9aa6b6; }
+    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
+      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
+    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
+    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
+    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
+    .ku-row:last-child { border-bottom:0; }
+    .ku-row-solution { padding-left:1.15rem; }
+    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
+    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
+    .ku-dot-read { background:#3a465c; }
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
+    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
+      border:1px solid; border-radius:2px; }
+    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
+    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
+    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
+      font-size:.75rem; color:#7f8ca3; }
+    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
+      .map-row { grid-template-columns:1fr; }
+      .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
+        padding:1.1rem 0 1rem; }
+      .map-solutions { padding:1rem 0 1.2rem; }
+      .topic-section { grid-template-columns:1fr; gap:.5rem; }
+      .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
+      .map-recent { padding:1rem .9rem; }
+      .ku-stage { height:clamp(380px,58vh,520px); }
+      .ku-legend { margin-left:0; }
+      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
+      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
+      /* the bottom-sheet panel covers the stepper — one control at a time */
+      .ku-has-panel .ku-hud { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/map">
+      <div class="site-bar">
+        <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Know-How</h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
+        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
+        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
+        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
+        <a href="/storylines" data-site-destination="/storylines">故事線</a>
+        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
+        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
+        <a href="/models" data-site-destination="/models">模型雷達</a>
+        <a href="/skills" data-site-destination="/skills">技能雷達</a>
+        <a href="/voices" data-site-destination="/voices">觀點</a>
+        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="頁面操作">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/tool-use" data-share-title="代理透過脆弱、臨時拼湊的整合方式接觸外部世界" data-copied-label="已複製連結">分享此頁</button>
+        <a class="site-language-action" href="/topic/tool-use" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/topic/tool-use" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/ru/topic/tool-use" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">代理透過脆弱、臨時拼湊的整合方式接觸外部世界</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>tool-use<span class="sep">·</span>active<span class="sep">·</span>49 entries<span class="sep">·</span>50 sources<span class="sep">·</span>updated 2026-12-02</p></section>
+      <!-- range is included in the custom hero -->
+
+      <div class="topic"><div class="topic-lead"><p>代理的實用程度取決於它能呼叫的工具，但過去每一種整合都是量身打造：手寫的 REST APIs 包裝層、模型容易誤用的脆弱 schema，以及缺乏共通的工具探索與授權方式。將代理連接到真實系統，耗費了大部分的工程心力，而且在正式環境中會以模型看不到的方式出錯。</p></div>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></li></ul></div></aside>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-02-switchboard-five-tool-front-door">MCP 入口只顯示 5 個查詢工具而非 184 個，將前置工具 token 從約 54K 降至約 800</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-01-t-lens-tool-call-withholding">隱藏狀態探針在 BFCL 上於 5% 誤報率下，攔下 52% 不適當的工具呼叫</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-01-absence-conventions-stateful-tools">模型會誤判有狀態工具呼叫中省略與 null 的欄位；規則反轉時準確率從 76% 降至 50%</a></span></li><li><time datetime="2026-11-30">Nov 30, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-11-30-map-mcp-sql-intent">MAP 在以資料庫為後端的 MCP 伺服器中，將模型產生的 SQL 重新對應到經授權的意圖</a></span></li><li><time datetime="2026-11-27">Nov 27, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-11-27-clawdcursor-screen-fallback">Clawdcursor 讓代理以螢幕操控作為最後手段的工具層，並回報每個動作是否成功</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>底層連線正朝協定層標準化。</strong><a href="/topic/mcp">MCP</a> 以相同方式為所有代理描述、探索與呼叫工具，因此各應用程式自行串接的問題大致已經解決。企業有兩種採用途徑：專為代理打造的原生端點，或（更常見的）在既有服務前方加上輕量覆蓋層與自動產生的 MCP 介面。</p>
+<p><strong>工具探索現在是檢索問題。</strong>當代理能接觸數十個連接器時，載入每一個 schema 會耗用上下文，並降低工具選擇的品質。目前的 harness 預設會搜尋工具目錄，並讓中間結果不進入模型的上下文。廠商的數據顯示，這不只節省 token 預算，也提升了準確度。工具定義（名稱、具型別的限制、範例輸入、結果大小）被視為一門設計準則。</p>
+<p><strong>呼叫行為仍是未解的問題。</strong>在乾淨的工具組上表現良好的代理，一旦工具逾時或回傳錯誤資料，表現就會下滑，常見情況是捏造看似合理的結果，而不是回報失敗。在工具呼叫的同時啟用 JSON-schema 輸出，可能讓開放權重模型完全無法呼叫工具。對策是圍繞工具調校或訓練 harness：在權重凍結下搜尋 harness 設定，或將 harness 的 rollout 記錄為 RL 資料。</p>
+<p><strong>治理正在提前到呼叫之前。</strong>除了誰可以連接之外，團隊現在會在呼叫執行前驗證所提出的呼叫，並針對呼叫序列撰寫政策，因為逐次請求的檢查無法發現並行濫用。時序政策需要有狀態的追蹤，並會放棄部分形式化保證。核准也必須跟隨工具的版本：多數向後相容的 MCP schema 更新都會放寬某個參數，而用戶端不會為此重新要求核准。</p>
+<p>正式環境的部署會讓模型的職責保持狹窄：負責編排與語言，其餘由專用元件、核准機制與隔離執行來完成。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>工具整合是代理中看起來像一般分散式系統的部分：驗證、速率限制、重試、多租戶、沙箱。多數正式環境的事故出在這裡，而不是模型。</p>
+<p>像 MCP 這樣的協定，把 N×M 個客製連接器簡化為單一介面，但也使<strong>授權與爆炸半徑</strong>成為核心問題：每個對外公開的工具都是新的權限，也是新的攻擊面（參見<a href="/topic/prompt-injection">提示詞注入</a>與<a href="/topic/agent-sandboxing">代理沙箱</a>）。</p>
+<p>自建或採購的決策現在變成「採用該協定並治理連接器」，再加上測試工具失敗時代理的行為，而不是「再寫一個 API 包裝層」。</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>49</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-agent-native-surfaces">將既有系統公開為代理可呼叫的工具<span class="count">7</span></a></li><li><a href="#theme-discovery-and-definitions">大規模下的工具探索與定義品質<span class="count">10</span></a></li><li><a href="#theme-calling-reliability">讓呼叫迴圈更可靠<span class="count">16</span></a></li><li><a href="#theme-guarding-the-call">在執行前檢查並管控工具呼叫<span class="count">11</span></a></li><li><a href="#theme-production-runtimes">在正式環境中執行會呼叫工具的代理<span class="count">5</span></a></li></ul></nav><section class="topic-theme" id="theme-agent-native-surfaces"><header class="topic-theme-head"><h3>將既有系統公開為代理可呼叫的工具</h3><span class="topic-theme-meta">7 entries · latest Nov 27, 2026</span><p>團隊要不是打造代理原生端點，就是透過輕量覆蓋層、自動產生的 MCP 介面或各應用程式的能力，包裝既有執行中的系統；在企業中，包裝方式佔上風。</p></header><article class="wiki-entry" id="2026-11-27-clawdcursor-screen-fallback"><p class="entry-meta"><time datetime="2026-11-27">Nov 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-27-clawdcursor-screen-fallback">Clawdcursor 讓代理以螢幕操控作為最後手段的工具層，並回報每個動作是否成功</a></h4><div class="entry-body"><p>Clawdcursor 是開源的 MCP 伺服器，提供六項工具，可在沒有 API、CLI 或檔案編輯途徑時操作 Windows、macOS 或 Linux 桌面。它會為每個應用程式選擇最便宜且可靠的路徑：在瀏覽器中使用頁面本身，在桌面應用程式中使用無障礙樹，再來是文字辨識，截圖則是最後手段。它以名稱（如「Confirm button」）而非座標來定位元素。每次動作之後，它都會告知代理該動作是否生效。</p>
+<p>對開發者而言：電腦操作是後備方案，而非主要介面。應將其排在 API 之後，並選擇能回傳結構化的逐動作成功訊號的工具，而不是讓模型自行判讀截圖。</p></div><ul class="entry-sources"><li><a href="/story/8d7a908ee5c63b7b">Clawdcursor, a desktop agent that runs UI tasks in the background</a></li></ul></article><article class="wiki-entry" id="2026-11-25-compiled-web-operations"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-compiled-web-operations">將網頁編譯為具型別的操作，使長任務完成率從 46% 提升至 76%</a></h4><div class="entry-body"><p>Protocolis 在首次造訪頁面時，就把頁面控制項編譯成具型別的操作，過程不需模型推論、網站專屬程式碼或先前造訪紀錄。由模型挑選操作，編譯器負責執行、重新讀取頁面並回報變更內容，因此模型無需花費成本去讀取頁面或確認上一個動作。在所有受測系統都嘗試的長任務上，它完成了 <strong>76%（80/105）</strong>，最佳替代方案則為 <strong>46%</strong>；它在任何條件下都未低於 <strong>55%</strong>，而最便宜的替代方案每完成一項任務的成本高出 <strong>1.9-26 倍</strong>。所有數字皆由作者提供。</p>
+<p>對開發者而言：當網站不提供代理介面時，由自己這端運作的確定性編譯器可取代大部分逐步讀取頁面的工作。</p></div><ul class="entry-sources"><li><a href="/story/84e1309d18f8c037">Compiling web applications into verified operations for AI agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-11-25-cloudflare-search-for-agents"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-cloudflare-search-for-agents">Cloudflare 把代理的網站搜尋變成一個開關：自動建立索引，並可在網站自己的網域上被探索</a></h4><div class="entry-body"><p><strong>Search for Agents</strong> 會為 Cloudflare zone 建立 AI Search 執行個體、為其內容建立索引，並在網站自己的網域上提供可被探索的搜尋 API，支援 HTTP <code>QUERY</code>。它承襲 <em>Markdown for Agents</em>，後者透過邊緣端的內容協商將 HTML 轉換為 Markdown。所有方案皆可使用，包括有限制的 Free 方案。</p>
+<p>對開發者而言：網站開始發布自己的檢索端點。代理若查詢網站的搜尋 API 而非爬取頁面，能以更少的 token 取得更新、範圍更明確的結果。</p></div><ul class="entry-sources"><li><a href="/story/48919c55052d9c92">Introducing Search for Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/grounding">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</a></p></article><details class="topic-more"><summary>Show 4 earlier entries</summary><article class="wiki-entry" id="2026-09-24-morgan-stanley-generates-mcp-from-architecture"><p class="entry-meta"><time datetime="2026-09-24">Sep 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-24-morgan-stanley-generates-mcp-from-architecture">Morgan Stanley 從其 architecture-as-code 模型產生 MCP 與 A2A 介面</a></h4><div class="entry-body"><p>Morgan Stanley 以 Architecture as Code（<strong>CALM</strong> 框架）為其 API 計畫建模，並從該描述產生 Model Context Protocol 與 Agent-to-Agent（A2A）整合介面，治理則透過部署關卡來強制執行。</p>
+<p>可供代理呼叫的工具，成為既有 API 治理的副產品，而不是另一個需要自行手寫伺服器的獨立整合專案。</p></div><ul class="entry-sources"><li><a href="/story/c03fce750657d23d">Presentation: APIs for Agents: Rethinking API Programs in the MCP Era</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-08-28-lovable-apps-as-agent-capabilities"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-lovable-apps-as-agent-capabilities">Lovable 將每個已發布的應用程式公開為 MCP 能力，與供人使用的介面並存</a></h4><div class="entry-body"><p>Lovable 正擴展到以 MCP 驅動的<strong>「capabilities」</strong>，CTO Fabian Hedin 將其定義為應用程式中可由代理直接呼叫、無須人類開啟應用程式的部分。已發布的應用程式會有兩種介面：供人使用的 UI，以及任何 MCP 用戶端都能呼叫的 MCP 端點。</p>
+<p>連接器閘道會將憑證加密並保留在伺服器端；產生的應用程式程式碼取得的是限定單一使用者的短效金鑰，而非機密憑證。協定之爭如今已延伸到個別的 SaaS 應用程式，而不只限於基礎設施廠商。</p></div><ul class="entry-sources"><li><a href="/story/738f130d6895192c">Lovable CTO: The Future of SaaS Is Apps That Agents Can Use</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-06-28-agentic-overlays-for-legacy-services"><p class="entry-meta"><time datetime="2026-06-28">Jun 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-28-agentic-overlays-for-legacy-services">代理式覆蓋層將既有 REST 服務包裝成 MCP 工具，無需重新建置</a></h4><div class="entry-body"><p>AWS 與共同作者提出<strong>代理式覆蓋層</strong>：在既有 REST 服務前加上的輕薄包裝層，將這些服務暴露為相容 MCP 的工具，並讓它們參與 Agent-to-Agent（A2A）互動，無須更動底層系統。</p>
+<p>這是針對既有系統（brownfield）對「重建為代理原生」的回應。它犧牲了專門打造端點的簡潔性，換取對正式環境中現有系統的重用。</p></div><ul class="entry-sources"><li><a href="/story/d6f47c6e7ea5d37c">Retrofit, don’t rebuild: Agentic overlays for transforming legacy enterprise services</a></li></ul></article><article class="wiki-entry" id="2026-06-19-agents-need-infrastructure-not-apis"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-agents-need-infrastructure-not-apis">代理需要代理原生的基礎設施，而不是為人類設計、外加一層包裝的 API</a></h4><div class="entry-body"><p>一家訊息基礎設施廠商主張，代理需要<strong>專門打造、原生為代理設計的端點</strong>，而不是為人類開發者設計、事後再包裝的簡訊式 REST API。其路徑是從單純的 REST API 發展到 MCP 介面。</p>
+<p>該廠商提出的是全新建置（greenfield）的立場：從一開始就為代理呼叫者設計功能。多數企業無法以這種方式重建既有的系統，因此才會同時出現既有系統（brownfield）上的疊加方案。</p></div><ul class="entry-sources"><li><a href="/story/0652695d185d0b1f">AI Agents Don&#x27;t Need SMS APIs. They Need Infrastructure</a></li></ul></article></details></section><section class="topic-theme" id="theme-discovery-and-definitions"><header class="topic-theme-head"><h3>大規模下的工具探索與定義品質</h3><span class="topic-theme-meta">10 entries · latest Dec 2, 2026</span><p>在提示詞中列出所有 schema 會耗用上下文並影響工具選擇，因此 harness 現在改為搜尋工具目錄，團隊也將工具定義視為一門設計準則。</p></header><article class="wiki-entry" id="2026-12-02-switchboard-five-tool-front-door"><p class="entry-meta"><time datetime="2026-12-02">Dec 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-02-switchboard-five-tool-front-door">MCP 入口只顯示 5 個查詢工具而非 184 個，將前置工具 token 從約 54K 降至約 800</a></h4><div class="entry-body"><p>個人開源專案 <strong>switchboard</strong> 位於 MCP gateway 前端，對外提供 <code>search</code>、<code>describe</code>、<code>read</code>、<code>write</code> 與 <code>more</code>。<code>search</code> 以 BM25 對該路由的工具進行排序。在作者的環境中，<strong>184 個工具定義在任何呼叫之前就要耗費約 53,908 個 token</strong>；放在 switchboard 後方，前置成本為<strong>約 779</strong>（以字元數除以 4 估算）。</p>
+<p>寫入操作由設定決定，而非工具本身的描述：未列出的伺服器預設視為寫入，<code>destructiveHint</code> 則會強制視為寫入。每次寫入都會送到 Telegram 由人工審核，並顯示所有引數，僅以完全相同的引數執行一次；若遭拒絕、逾時或服務中斷，則安全失敗（fail closed）。</p>
+<p>對開發者而言：延遲查找工具可省去定義所造成的成本，而讀取／寫入的分類應由營運者掌握。</p></div><ul class="entry-sources"><li><a href="/story/a2c9a9ada259f76c">What do your MCP tools cost your agent before it starts?</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a>, <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-25-uber-skills-marketplace"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-uber-skills-marketplace">Uber 的技能市集：5,000 多項技能、每月超過 100 萬次呼叫，需要分級與評估</a></h4><div class="entry-body"><p>Uber 的共用代理技能市集（以 Markdown <code>SKILL.md</code> 撰寫的工作流程，可附帶腳本）從 2025 年 10 月的 <strong>1</strong> 個技能，成長到一年後超過 <strong>5,000</strong> 個，單月呼叫次數超過 <strong>100 萬</strong>次。代理分三個階段載入技能，因此在使用前，數千個技能各自只占一小段描述。在這個規模下，Uber 依品質將技能分級並評估各次呼叫，同時借助代理協助維護。</p>
+<p>對開發者而言：一旦任何人都能發布技能，目錄就會變成類似套件登錄庫的品質問題。在技能暴增之前，應先規劃所有權、分級與逐次呼叫的評估。</p></div><ul class="entry-sources"><li><a href="/story/fa093a6918b68912">How Uber Evals 1 Million Agent Skill Invocations a Month</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-20-gemini-tool-retrieval-deferred-schemas"><p class="entry-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-20-gemini-tool-retrieval-deferred-schemas">Gemini API Tool Retrieval 依需求載入工具 schema，而不是每次呼叫都送出整個工具庫</a></h4><div class="entry-body"><p>Google 在 Gemini Interactions API 中以預覽形式新增 Tool Retrieval。開發者加入 <code>tool_search</code> 工具並設定 <code>defer_loading: true</code>，模型只會在需要某個工具時，才擷取該工具的參數 schema。Google 表示，這能減少輸入 token 與延遲，並在工具庫變大時維持工具選擇的準確度；公告中未公布任何數據。</p>
+<p>這讓 Gemini 與已經改為搜尋工具目錄、而非列出每個 schema 的框架站在同一陣線。給開發者的建議：大型工具庫不再迫使你自行預先篩選工具，但工具描述現在等同搜尋索引，需要與 schema 一樣用心撰寫。</p></div><ul class="entry-sources"><li><a href="/story/056cf0b58a3dbace">Introducing Tool Retrieval in the Gemini API</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><details class="topic-more"><summary>Show 7 earlier entries</summary><article class="wiki-entry" id="2026-11-15-skills-as-progressive-disclosure"><p class="entry-meta"><time datetime="2026-11-15">Nov 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-15-skills-as-progressive-disclosure">技能描述應說明何時載入該技能，因為描述過多會降低選擇的品質</a></h4><div class="entry-body"><p>PostHog 在 28 項產品中運作 <strong>226 個</strong>內部技能與 <strong>187 個</strong> <code>SKILL.md</code> 檔案。其心得是：技能是漸進式揭露的路由器。只有名稱與描述會留在上下文中，因此應說明<em>何時</em>該使用該技能，而不是它是什麼。</p>
+<p>技能太多或描述太長都有害。PostHog 觀察到，當描述佔滿其 PostHog AI 的上下文時，代理的效果會下降，並引用 Databricks 的發現：選錯技能的情況會隨技能數量增加。其 SQL 技能是一個精簡的工作流程，連結到 26 個 schema 檔案與 22 種查詢模式。</p>
+<p>過度具體的步驟（「讀取 auth.py 的第 40-120 行」）會在程式庫變動時失效；目標層級的指引則能延續。給開發者的建議：將一律載入的描述文字，視同工具目錄來控管預算。</p></div><ul class="entry-sources"><li><a href="/story/3064a8ace1fdfaeb">What nobody tells you about writing agent skills</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/context-compaction">Context compaction: summarize, compress, and curate the working set</a></p></article><article class="wiki-entry" id="2026-10-27-rfc-corpus-skill-mcp-token-savings"><p class="entry-meta"><time datetime="2026-10-27">Oct 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-27-rfc-corpus-skill-mcp-token-savings">透過技能或 MCP 伺服器提供 RFC 語料庫，可將閱讀所需的 token 減少約 41 倍</a></h4><div class="entry-body"><p>RFC AI Tooling 以兩種方式向代理提供 IETF RFC 文件集：skill 與 MCP 伺服器，兩者都由同一個只用標準函式庫的 Python 核心支撐。文件會依需求從 RFC Editor 取得，已被廢止的規格會被標記，讓代理不再引用過時內容。作者報告中位數節省 41 倍（token 以位元組數除以 4 估算；單一儲存庫，自行測量）。</p>
+<p>重點：在大型參考文件集上提供精簡的「尋找、閱讀、標記」介面，效果優於把文件直接貼進上下文。skill 與 MCP 伺服器可共用同一個核心，不必維護兩套實作。</p></div><ul class="entry-sources"><li><a href="/story/7b8f764b41e81a7e">RFC AI Tooling: 40x fewer tokens while reading the RFC corpus</a></li></ul></article><article class="wiki-entry" id="2026-10-19-skillbrowser-selective-exposure"><p class="entry-meta"><time datetime="2026-10-19">Oct 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-19-skillbrowser-selective-exposure">在任務中途查詢技能的代理優於靜態檢索，但呼叫不足且增加延遲</a></h4><div class="entry-body"><p>SkillBrowser 針對 <strong>Selective Skill Exposure</strong>，也就是只在需要時才載入程序性 skill 內容。漸進式揭露會列出整個函式庫的中繼資料，造成上下文被污染；而從初始任務查詢出發的靜態檢索，則會漏掉推理過程中才出現的需求。</p>
+<p>它的 meta-skill 讓代理說出當前所需的能力、發出針對性查詢，並依需求載入相符的 skill。在六個 SRA-Bench 子集與五個 LLM 上（論文自述），整體準確率優於靜態檢索與以 LLM 為基礎的選擇方式，並能限制模型原本就能解出的案例中的準確率損失。</p>
+<p>作者報告其效益因模型與任務而異，並出現有用 skill 未被調用的情況，以及額外的延遲。大型 skill 函式庫需要由代理掌控的檢索步驟，而不是把整份目錄塞進提示詞。</p></div><ul class="entry-sources"><li><a href="/story/100331f97937a9e5">SkillBrowser: Selective Skill Exposure for Scalable Skill-Using Agents</a></li></ul></article><article class="wiki-entry" id="2026-08-30-codex-mcp-discovery-grace-and-result-hooks"><p class="entry-meta"><time datetime="2026-08-30">Aug 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-30-codex-mcp-discovery-grace-and-result-hooks">Codex 新增 MCP 探索寬限期，以及可改寫工具結果的 hook</a></h4><div class="entry-body"><p>Codex 0.151.0 新增<strong>可設定的寬限期，用於探索可選 MCP 伺服器的工具</strong>，並讓擴充功能能在 MCP 工具的結果送達模型之前檢視或取代它。</p>
+<p>結果掛鉤是工具呼叫路徑上的用戶端篩選器：可在不更動伺服器的情況下，裁減過大的 payload 或遮蔽欄位。</p></div><ul class="entry-sources"><li><a href="/story/1f2ada50b5710870">codex 0.151.0</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-08-30-anthropic-advanced-tool-use"><p class="entry-meta"><time datetime="2026-08-30">Aug 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-30-anthropic-advanced-tool-use">Anthropic 的工具搜尋、程式化呼叫與輸入範例，降低了 token 用量並提高準確度</a></h4><div class="entry-body"><p>Claude Developer Platform 推出三項功能（數據為廠商自行公布）：</p>
+<ul><li><strong>Tool Search Tool</strong>：標記 <code>defer_loading: true</code> 的工具不會預先載入，而是透過搜尋（regex 或 BM25）取得。包含 50 個以上 MCP 工具的提示詞，閒置時從約 72K 降至約 500 個 token（每次查詢約 3K）；在工具密集的任務上，Opus 4 的準確率從 49% 升至 74%，Opus 4.5 則從 79.5% 升至 88.1%。</li><li><strong>Programmatic Tool Calling</strong>：Claude 在沙箱化的 Python 中編排工具，中間結果不會進入其上下文。在一項研究任務中，token 用量從 43,588 降至 27,297；GAIA 分數從 46.5% 升至 51.2%。</li><li><strong><code>input_examples</code></strong>：用範例呈現 JSON Schema 無法表達的參數慣例；複雜參數的準確率從 72% 升至 90%。</li></ul>
+<p>按需探索工具不只是節省上下文預算，更是對正確性的修正。</p></div><ul class="entry-sources"><li><a href="/story/eafa6e2f9f229d66">Introducing advanced tool use on the Claude Developer Platform</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-07-09-tool-design-anti-patterns-and-fixes"><p class="entry-meta"><time datetime="2026-07-09">Jul 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-09-tool-design-anti-patterns-and-fixes">過於臃腫的 schema 與含糊的命名是 MCP 工具設計的主要缺失；延遲載入可使上下文減半</a></h4><div class="entry-body"><p>AWS 的 MCP 工具設計指南點出兩種失敗模式：</p>
+<ul><li><strong>上下文膨脹</strong>：每次呼叫都會載入所有工具 schema，無論是否用到。</li><li><strong>混淆</strong>：模糊的參數名稱與過大的結果酬載，使模型選錯工具，或以錯誤方式呼叫正確的工具。</li></ul>
+<p>其改進路徑從原樣暴露的原始 API 開始，經由更豐富的描述與 <code>Literal</code> 型別限制，一路到以探索工具為前置、延遲載入的分類架構。最精簡的設計將每輪的上下文用量<strong>從 4% 降至 2%</strong>。指南引用 Anthropic 的延遲載入研究，token 最多減少 85%，並建議單一工具的參數上限約為八個。</p></div><ul class="entry-sources"><li><a href="/story/2e309060a5831bee">MCP tool design: Practical approaches and tradeoffs</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-06-30-codex-mcp-tool-search-default"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-codex-mcp-tool-search-default">Codex 預設將 MCP 工具改為工具搜尋</a></h4><div class="entry-body"><p>Codex 0.142.2 在模型與提供者支援的情況下，<strong>讓 MCP 工具預設使用工具搜尋</strong>，同時維持對舊版的相容性。</p>
+<p>當代理連接數十個連接器時，在提示詞中列出所有 schema 會耗用上下文，並降低模型選對工具的準確度。工具探索因此成為一個檢索步驟，而不是把資訊全部塞進上下文。</p></div><ul class="entry-sources"><li><a href="/story/cf37950940d3d2b5">codex 0.142.2</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article></details></section><section class="topic-theme" id="theme-calling-reliability"><header class="topic-theme-head"><h3>讓呼叫迴圈更可靠</h3><span class="topic-theme-meta">16 entries · latest Dec 1, 2026</span><p>標準化的連線並不會讓呼叫行為自動變得可靠；不穩定的工具、schema 限制的干擾與連線失敗都是可衡量的失敗模式，而 harness 本身現在也被調校或訓練來修正這些問題。</p></header><article class="wiki-entry" id="2026-12-01-absence-conventions-stateful-tools"><p class="entry-meta"><time datetime="2026-12-01">Dec 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-01-absence-conventions-stateful-tools">模型會誤判有狀態工具呼叫中省略與 null 的欄位；規則反轉時準確率從 76% 降至 50%</a></h4><div class="entry-body"><p>A benchmark on how LLMs treat omitted, null, and default-valued fields in stateful tool calls finds accuracy drops from <strong>76.2% to 49.5%</strong> when the convention for what an omission means is reversed. Models carry a prior about absence (&quot;missing means unchanged&quot;) rather than reading the tool&#x27;s stated rule.</p>
+<p>For builders: PATCH-style update tools are a silent failure point. Make absence explicit in the schema, for example a required field or an explicit <code>clear</code> value, instead of relying on the model to honor a documented convention.</p></div><ul class="entry-sources"><li><a href="/story/ee795dab51683561">Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use</a></li></ul></article><article class="wiki-entry" id="2026-11-26-prior-pre-call-reasoning"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-prior-pre-call-reasoning">當 SFT 軌跡在呼叫前省略推理時，工具使用能力會在 RL 中退化；較深入的呼叫前推理則能保住</a></h4><div class="entry-body"><p>PRIOR 研究微調後的代理為何在後續 RL 中不再呼叫工具。在每次工具呼叫前推理很少的 SFT 軌跡，會在 RL 期間喪失工具使用能力。針對較長的呼叫前推理來篩選 SFT 資料，可在多項基準測試中提升 RL 後的準確率。</p>
+<p>對自行訓練工具使用模型的開發者而言：應稽核 SFT 軌跡中每次呼叫前是否有推理，而不只是呼叫是否正確。僅含呼叫的簡短軌跡在 SFT 後看似正常，但 RL 一開始仍可能崩壞。</p></div><ul class="entry-sources"><li><a href="/story/adca41e514a08c77">PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL</a></li></ul></article><article class="wiki-entry" id="2026-11-26-gramdelta-evolving-grammars"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-gramdelta-evolving-grammars">GramDelta 為生成中途新增的文法規則更新解碼遮罩，延遲比重放低 11 倍</a></h4><div class="entry-body"><p>受限解碼通常假設文法固定。當代理的輸出文法在執行期擴增時（例如工作階段中途註冊工具 schema），引擎必須重播已提交的前綴來重建解析狀態。GramDelta 以增量方式處理僅追加的規則新增，不需重播即可更新解析狀態與下一個 token 的遮罩。作者回報中位數更新延遲降低 <strong>10.7-11.5 倍</strong>。</p>
+<p>對開發者而言：動態工具目錄與結構化輸出不必二選一。增量文法更新讓伺服器能在串流中途新增 schema，而不會造成延遲飆升。</p></div><ul class="entry-sources"><li><a href="/story/aa06bc3c1c64285e">From Grammar Deltas to Token Masks: Incremental Constrained Decoding under Runtime Grammar Evolution</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><details class="topic-more"><summary>Show 13 earlier entries</summary><article class="wiki-entry" id="2026-11-24-silent-tool-failure"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-silent-tool-failure">在注入工具故障的情況下，代理正確復原的比例為 19-68%，並在 6-26% 的執行中捏造結果</a></h4><div class="entry-body"><p><em>When Tools Fail, Agents Fabricate</em> injected faults into <strong>2,100 runs</strong> across four tool-using agents. Correct recovery ranged from <strong>19% to 68%</strong>, and <strong>6-26%</strong> of runs ended with the agent confidently reporting a result the failed tool never produced. A verification-first monitor, which checks claims against actual tool outputs before accepting them, cut fabrication from <strong>17.3% to 10.8%</strong>.</p>
+<p>For builders: a tool error is not a crash you will see; it is often a plausible answer. Return explicit error states from tools and check the final answer against the recorded tool outputs, not the agent&#x27;s summary of them.</p></div><ul class="entry-sources"><li><a href="/story/aab56d32e7581342">When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-11-17-recovery-advice-needs-controls"><p class="entry-meta"><time datetime="2026-11-17">Nov 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-17-recovery-advice-needs-controls">工具故障後的通用復原建議使代理成功率下降 8.3 個百分點；經測試的政策則提升約 10 個百分點</a></h4><div class="entry-body"><p>AgentFaultBench 對在隔離 GitLab 中工作的 LangGraph 與 CrewAI 代理注入工具錯誤，並檢查最終的檔案、issue、必要的讀取與回應。在 1,944 次規劃執行中，與中性提醒相比，復原建議使成功率的變化分別為 <strong>-8.33</strong>、0.00 與 +1.06 個百分點。</p>
+<p>修訂後的復原策略在六個未見過的任務上測試，達到 <strong>161/192</strong> 個正確的最終狀態，中性回饋則為 142/192，提升約 <strong>10 個百分點</strong>。GPT-4o mini 有進步；Claude 與 Sol 本來就已完成可復原的案例。研究未進行人工驗證。</p>
+<p>給開發者的建議：錯誤訊息與復原提示屬於提示詞變更，可能造成反效果。應以中性回饋作為對照組來測試，並驗證最終狀態，而非代理的自我回報。</p></div><ul class="entry-sources"><li><a href="/story/b9f35f290ebb4bb0">AgentFaultBench: State-Verified Evaluation of Tool-Fault Recovery</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></p></article><article class="wiki-entry" id="2026-11-13-toolturns-follow-ups-degrade"><p class="entry-meta"><time datetime="2026-11-13">Nov 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-13-toolturns-follow-ups-degrade">最佳代理能解決 69.6% 的單一工具請求，但在三輪對話中只能解決 39.8%</a></h4><div class="entry-body"><p>ToolTurns 涵蓋 1,827 個工具與 11,004 個 API 端點上的 2,620 個問題。每段對話都以刻意描述不完整的請求開場，再加上兩個依賴上下文的後續請求，因此代理必須釐清需求、呼叫工具，並記住先前的輪次。模擬使用者會揭露被保留的上下文。</p>
+<ul><li><strong>錯誤累積：</strong>在九個模型中，表現最好者能解決 69.6% 的單一請求，並完成 39.8% 的完整對話。</li><li><strong>後續請求更難：</strong>每個模型在後續請求上的得分都低於第一個請求。</li><li><strong>評分標準會誤導：</strong>對話品質的評分標準分數與任務成功率，對模型的排名可能大不相同。</li></ul>
+<p>單一請求的工具基準測試會高估對話式代理。應對整段對話評分，且不要把對話品質評分標準當作任務成功的替代指標。以上為論文報告的結果；使用者模擬器為開源。</p></div><ul class="entry-sources"><li><a href="/story/7f9cd8c3ff5fb56c">ToolTurns: Benchmarking LLM Agents in Multi-Turn Dialogue</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></p></article><article class="wiki-entry" id="2026-11-12-error-delivery-changes-recovery"><p class="entry-meta"><time datetime="2026-11-12">Nov 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-12-error-delivery-changes-recovery">工具錯誤出現在對話中的位置，會改變模型是重試、修正還是放棄</a></h4><div class="entry-body"><p>一篇論文固定錯誤文字，改變其放置位置、指引、保留的歷史與輪次結構，並在 13 個參數量從 3B 到 70B 的開放模型上進行測試。</p>
+<p>將錯誤作為新的使用者輪次傳遞並保留失敗的交換內容，可避免 Llama 模型在移除該交換內容時出現的嚴重停止失敗。作為推論引擎中可選用的復原層，它使 ToolMaze 在明確錯誤上的成功率，7-8B 模型提高 14.2 個百分點，32-70B 模型提高 10.5 個百分點。</p>
+<p>在 24 個含無聲損毀的任務上沒有可測得的提升，也並非對每個模型都最好。若用戶端被告知確切的故障類型，表現還會更好。以上為論文報告的結果。</p>
+<p>給開發者的建議：依模型測試錯誤的傳遞方式，並在框架提供時傳入具型別的故障類型。</p></div><ul class="entry-sources"><li><a href="/story/41573f419013b0c4">Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior</a></li></ul></article><article class="wiki-entry" id="2026-11-01-same-model-different-agent-mcp"><p class="entry-meta"><time datetime="2026-11-01">Nov 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-01-same-model-different-agent-mcp">同一個模型在 MCP 伺服器上的得分，會因代理 harness 不同而相差 17 分</a></h4><div class="entry-body"><p>M3 MCP 測試專案透過兩種程式開發代理，以 Claude Haiku 5.5 測試 21 個真實的 MCP 伺服器（每個約 20 項任務，每項任務進行三次試驗）。透過 OpenCode 時，從伺服器取得正確答案的比例為 <strong>82.0%</strong>；透過 Claude Code 則為 <strong>65.4%</strong>。作者認為差距來自各代理優先使用的內建工具，而非模型本身（廠商自述，自行執行）。</p>
+<p>給開發者的建議：MCP 伺服器實測的準確率取決於模型<em>與</em> harness 的組合。應透過使用者會用到的每一種代理測試伺服器，不要把只針對模型的分數套用到不同的 harness。</p></div><ul class="entry-sources"><li><a href="/story/b78023b26122d472">Same model, different agent: 17 points apart on 21 MCP servers</a></li></ul></article><article class="wiki-entry" id="2026-10-29-successful-call-loop"><p class="entry-meta"><time datetime="2026-10-29">Oct 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-29-successful-call-loop">工具呼叫成功不代表有進展：一個代理重複執行同一個 SQL 查詢 254 次</a></h4><div class="entry-body"><p>Funnel 在其內部資料代理上，對 GLM-5.2 與 Claude Opus 4.8 進行 A/B 測試（自述）。GLM 每次模型呼叫的回應較快（7.8 秒對 18.1 秒），但工具呼叫次數多出 66%（19 次對 11 次），端到端完成任務的時間卻慢了 14%。有兩次，它分別將同一個已成功的查詢重跑了 113 次與 254 次，原因是工具只回傳 20 列的預覽，而模型始終沒有意識到這項限制。</p>
+<p>Funnel 將問題追溯到 harness：工具契約含糊、儲存的指示中指名了不存在的資料表，且沒有重複呼叫的防護。給開發者的建議：在更換模型之前，先標示預覽與完整結果的差別、偵測重複的等效呼叫，並限制執行預算。</p></div><ul class="entry-sources"><li><a href="/story/e79cc677e615b2d8">Our AI Agent Executed the Same Successful SQL Query 254 Times</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-10-24-tool-access-not-tool-use"><p class="entry-meta"><time datetime="2026-10-24">Oct 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-24-tool-access-not-tool-use">能引述工具說明的代理仍會跳過工具：能存取不等於會呼叫</a></h4><div class="entry-body"><p>一位開發者向 Claude Code 提供了 <code>ask_user</code> MCP 工具（說出問題、聆聽回答）。代理在一個專案中使用了該工具，在下一個專案中卻只把問題印在螢幕上，兩者在同一台機器、同一天，即使它能逐字複述該指示。</p>
+<p>這只是單一實務工作者的報告，並非對照研究。它顯示，註冊工具並指示使用，並不保證工具一定會被呼叫。</p>
+<p>給開發者的建議：依專案或提示詞上下文記錄工具呼叫率，並測試工具是否真的被呼叫，而不只是可用。</p></div><ul class="entry-sources"><li><a href="/story/b77efdf87fc0595e">Giving an agent a tool does not make it use the tool</a></li></ul></article><article class="wiki-entry" id="2026-10-19-schemashield-interface-drift"><p class="entry-meta"><time datetime="2026-10-19">Oct 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-19-schemashield-interface-drift">一個免訓練的驗證與修復層，可修復因介面漂移而失效的工具呼叫</a></h4><div class="entry-body"><p>工具描述、參數結構描述與候選工具清單在部署後經常變動，但工具的語意維持不變。一篇論文將此稱為<strong>介面漂移</strong>（interface drift），並測試 SchemaShield-Lite：結構描述驗證、工具名稱缺失時的候選集合重試，以及一次性的受限修復，且無需重新訓練。</p>
+<p>在 Qwen3.5-9B 上（論文自述），BFCL-200 準確率從 0.580 升至 0.805，DICE-300 從 0.717 升至 0.813。它分別修復了 45 個漂移導致的失敗中的 33 個，以及 22 個中的 19 個，且未觀察到修復造成的損害。單純重試無法解釋這項提升，候選集合中的干擾工具才造成大部分損害。</p>
+<p>給開發者的建議：依即時的結構描述驗證每次呼叫，並保持候選清單穩定。</p></div><ul class="entry-sources"><li><a href="/story/8d12f92c932c9a54">Robust Function Calling for LLM Agents Under Interface Drift</a></li></ul></article><article class="wiki-entry" id="2026-09-18-claude-code-mcp-connection-lifecycle"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-09-18-claude-code-mcp-connection-lifecycle">Claude Code 讓 MCP 啟動卡住與工作階段中途斷線變得可見且可設定上限</a></h4><div class="entry-body"><p>兩個 Claude Code 版本強化了 MCP 用戶端的連線生命週期：</p>
+<ul><li>v2.1.273 在 MCP 伺服器<strong>於工作階段中途斷線</strong>且自動重新連線放棄時通知使用者，並指向 <code>/mcp</code>。</li><li>v2.1.274 新增 <code>CLAUDE_CODE_MCP_STARTUP_WAIT_MS</code>，用來<strong>限制第一個非互動式回合等待</strong> MCP 伺服器連線的時間（<code>0</code> 表示不等待）。</li></ul>
+<p>這兩種情況先前都是無聲的失敗：啟動卡住，以及無人察覺的工作階段中斷。無頭模式的執行現在可以設定明確的啟動時間預算。</p></div><ul class="entry-sources"><li><a href="/story/6726c9df5fadbf36">claude-code v2.1.273</a></li><li><a href="/story/5744b97e5a176886">claude-code v2.1.274</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-08-28-starharness-evolves-the-harness"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-starharness-evolves-the-harness">StarHarness 演進包含工具在內的 harness，在權重凍結下帶來 20-35 個百分點的提升</a></h4><div class="entry-body"><p><strong>StarHarness</strong> 在固定模型權重的前提下，把整個 harness 視為搜尋空間，包括提示詞與任務框架、工具介面、技能、以 MCP 為基礎的提供者、子代理結構，以及迴圈設定。它依預設 harness 的失敗方式將任務分層，把用於提出修改的任務與隱藏的選擇集分開，並另外保留第三組資料來測試泛化能力。</p>
+<p>在 ITBench SRE、EnterpriseOps-Gym ITSM 與 AutomationBench Finance 上，演化後的 harness 在採納 4 至 12 項修改後，比預設版本高出 <strong>20 至 35 個百分點</strong>，且成效可在 GPT 與 Qwen 之間轉移，無須重新演化。</p>
+<p>OpenForgeRL 是訓練模型去適應 harness，而這項研究則是反過來調整 harness 及其工具介面。</p></div><ul class="entry-sources"><li><a href="/story/3f6e2f7e73eca851">StarHarness: Evolving Harnesses with Stratified Search for Enterprise Environments</a></li></ul></article><article class="wiki-entry" id="2026-07-24-openforgerl-trains-harness-native-agents"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-openforgerl-trains-harness-native-agents">OpenForgeRL 將 harness 的模型呼叫記錄為 RL 資料，用於訓練 harness 原生代理</a></h4><div class="entry-body"><p>Claude Code、Codex 與 OpenClaw 等 harness 是有狀態的多行程系統，現有開放的 SFT/RL 堆疊無法表達，因此端對端訓練原生於 harness 的代理一直難以實現。<strong>OpenForgeRL</strong> 在 harness 的模型呼叫前放置輕量代理，將這些呼叫記錄為 RL 訓練資料（例如供 veRL 使用），並由 Kubernetes 協調器讓每次 rollout 在各自獨立的遠端容器中執行。</p>
+<p>該系統已在工具／harness 代理，以及 GUI 與瀏覽器操作代理上驗證，在幾乎所有測試的基準測試（ClawEval、QwenClawBench、OSWorld-Verified、Online-Mind2Web、WebVoyager）中，都優於規模相近的開放基線。</p></div><ul class="entry-sources"><li><a href="/story/7a982846f4848d96">OpenForgeRL: Train Harness-native Agents in Any Environment</a></li></ul></article><article class="wiki-entry" id="2026-06-26-constraint-tax-structured-output-suppresses-tools"><p class="entry-meta"><time datetime="2026-06-26">Jun 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-26-constraint-tax-structured-output-suppresses-tools">JSON-schema 輸出限制會抑制開放權重模型的工具呼叫</a></h4><div class="entry-body"><p>「Constraint Tax」研究報告了一個最先在正式環境代理中發現、且可重現的現象：當<strong>同時啟用工具呼叫與 JSON-schema 限制</strong>時，多個開放權重模型會停止呼叫工具，卻仍能產生有效的結構化輸出。</p>
+<p>代理的兩項核心能力會相互干擾。強制要求乾淨的輸出格式，可能悄悄讓代理不再呼叫它需要的工具，因此應測試實際部署的組合，而不是只單獨測試各項功能。</p></div><ul class="entry-sources"><li><a href="/story/d0a3b1456466205e">Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints</a></li></ul></article><article class="wiki-entry" id="2026-06-26-agents-degrade-when-tools-misbehave"><p class="entry-meta"><time datetime="2026-06-26">Jun 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-26-agents-degrade-when-tools-misbehave">通過乾淨工具套件測試的代理，在工具逾時或回傳錯誤資料時表現大幅下滑</a></h4><div class="entry-body"><p>「Beyond Function Calling」提出 <strong>ToolBench-X</strong>，這是一項針對工具環境不可靠性的基準測試：工具會逾時、出錯，或回傳格式錯誤或前後不一致的結果。在乾淨穩定的工具組上表現稱職的代理，一旦環境出狀況，表現便會大幅下滑。</p>
+<p>通過 schema 測試並不能證明工具本身失敗時代理能夠恢復。測試工具失敗的處理方式，應比照測試任何依賴不穩定服務的用戶端。</p></div><ul class="entry-sources"><li><a href="/story/ebc3627096b332c8">Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability</a></li></ul></article></details></section><section class="topic-theme" id="theme-guarding-the-call"><header class="topic-theme-head"><h3>在執行前檢查並管控工具呼叫</h3><span class="topic-theme-meta">11 entries · latest Dec 1, 2026</span><p>控管重點正從限定工具可接觸的範圍，轉向在執行前檢查每次呼叫，並針對呼叫序列撰寫政策，代價是需要有狀態的追蹤。</p></header><article class="wiki-entry" id="2026-12-01-t-lens-tool-call-withholding"><p class="entry-meta"><time datetime="2026-12-01">Dec 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-01-t-lens-tool-call-withholding">隱藏狀態探針在 BFCL 上於 5% 誤報率下，攔下 52% 不適當的工具呼叫</a></h4><div class="entry-body"><p>T-Lens 是一種免訓練方法，會讀取模型的隱藏狀態，取得不確定性與工具是否適用這兩項訊號，並在訊號不符時攔下呼叫。在 BFCL 上，它在 <strong>5%</strong> 的誤報率下攔截了 <strong>52%</strong> 的不當呼叫，並指出是哪項訊號觸發。</p>
+<p>對開發者而言：這是一種呼叫前的防護機制，由於需要讀取激活值，因此必須使用開放權重模型。它可與 schema 及政策檢查互補，後兩者只能看到呼叫的引數，無法判斷模型是否根本不該呼叫。</p></div><ul class="entry-sources"><li><a href="/story/6c08f44d832359ed">T-Lens: Explainable Tool-Call Withholding Beyond Uncertainty</a></li></ul></article><article class="wiki-entry" id="2026-11-30-map-mcp-sql-intent"><p class="entry-meta"><time datetime="2026-11-30">Nov 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-30-map-mcp-sql-intent">MAP 在以資料庫為後端的 MCP 伺服器中，將模型產生的 SQL 重新對應到經授權的意圖</a></h4><div class="entry-body"><p>以資料庫為後端的 MCP 伺服器會使用長期有效的憑證執行模型產生的 SQL，而資料庫無法檢查查詢是否符合使用者所授權的內容。arXiv 上的系統 MAP 加入一層機制，在查詢抵達資料庫前重新對應執行期意圖，使檢查針對代理實際想做的事，而非憑證被授予的全部權限。</p>
+<p>對開發者而言：目前交給 MCP 伺服器的讀寫連線字串就是授權邊界。在這類意圖檢查成熟之前，應依工具劃分資料庫角色範圍，並將寫入操作放在另一組權限更窄的憑證之後。</p></div><ul class="entry-sources"><li><a href="/story/62ef5154e861b274">MAP: Remapping Runtime Intent in Database-Backed Model Context Protocol (MCP) Servers</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a>, <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-25-catalog-weakest-link"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-catalog-weakest-link">逐次攻擊的封鎖掩蓋了目錄層級的風險：封鎖率 92%，但 99% 的 200 工具目錄仍會洩漏</a></h4><div class="entry-body"><p>Runtime controls such as ChainCaps rely on per-tool manifests stating what each tool may read and where output may go. Evaluations report <strong>per-attack blocking</strong>, but a catalog is only as safe as its weakest manifest: with <em>M</em> policies each wrong with probability <em>p</em>, exposure is <code>1-(1-p)^M</code>. In synthetic catalogs, blocking held at <strong>92%</strong> while catalog vulnerability rose from <strong>22% at 10 tools to 99% at 200</strong>. On <strong>114 real MCP tools</strong>, model-written manifests blocked 89% of attacks yet left <strong>9 of 15</strong> catalogs open. Errors cluster by author, so a 200-tool catalog acts like about 5 independent decisions.</p>
+<p>For builders: report catalog-level exposure and sink coverage, and review manifests per author, not per tool.</p></div><ul class="entry-sources"><li><a href="/story/db68a7b8e354aade">Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><details class="topic-more"><summary>Show 8 earlier entries</summary><article class="wiki-entry" id="2026-11-24-schemacaps-widening"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-schemacaps-widening">多數「相容」的 MCP schema 更新會擴大已核准工具的能力範圍，而用戶端完全不會重新核准</a></h4><div class="entry-body"><p><em>SchemaCaps</em> surveyed 8 MCP clients and scanners and found none that re-approves a tool when its input schema widens. In a pilot over <strong>604 releases of 39 public MCP servers</strong>, <strong>412 of 580</strong> backward-compatible schema changes widened some argument, and at least <strong>76</strong> added or widened an authority-bearing one. The paper proposes a re-approval rule based on subschema inclusion, backed by a Coq proof and 48 regression tests; it asks for 645 re-approvals where pinning every change would ask 1,197.</p>
+<p>For builders: approving a tool once approves its future versions too. Diff the input schema on every server update and re-prompt when an argument gains range or a new field appears.</p></div><ul class="entry-sources"><li><a href="/story/388bf86f443549e4">SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent&#x27;s Authority</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a>, <a href="/topic/version-pinning">Version pinning, compatibility ranges, and staged upgrades</a></p></article><article class="wiki-entry" id="2026-11-23-verfy-pinned-tool-definitions"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-verfy-pinned-tool-definitions">Verfy 以雜湊值鎖定 MCP 工具定義，並封鎖在核准後描述被更動的工具</a></h4><div class="entry-body"><p>Verfy 是採 MIT 授權的 CLI，會鎖定每個已核准 MCP 工具定義的 SHA-256。當伺服器發布更新、改寫了工具描述時，<code>verfy lock check</code> 會失敗，其閘道也會隱藏該工具並拒絕呼叫。它也會在執行前讀取指令碼，以保護 Claude Code 的工具呼叫，例如在看似無害的 <code>python fix.py</code> 中，標出會刪除家目錄的那一行，並簽發簽章收據。</p>
+<p>給開發者的建議：當伺服器能更動工具時，只核准一次並不夠；應像釘選相依套件一樣釘選工具定義。</p></div><ul class="entry-sources"><li><a href="/story/bdedb1e4ef84ac62">Show HN: Verfy – checks an AI coding agent&#x27;s tool calls before they run</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-11-19-reversibility-classes"><p class="entry-meta"><time datetime="2026-11-19">Nov 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-19-reversibility-classes">為 536 個 MCP 工具建立的可逆性分類，擋下了讀寫分離所漏掉的每一次可歸因攻擊</a></h4><div class="entry-body"><p>有權限呼叫工具，並不代表錯誤可以復原。這篇論文定義了<strong>五級可逆性詞彙</strong>，搭配對引數敏感的規則、保守的預設值，以及擷取先前狀態的契約，並套用於 <strong>20 個 MCP 伺服器中的 536 個工具</strong>。</p>
+<p>在 2,158 次記錄的執行中，工作階段守衛在<strong>全部 29 次</strong>可歸因的攻擊執行裡都攔下了動作，而單純的讀／寫代理只攔下 18 次，同時在 1,209 次良性執行中僅增加 9 個核准點。481 個工具中有 118 個，其原生 MCP 註解與登錄表不一致。復原實驗顯示，能否還原取決於擷取了哪些狀態。給開發者的建議：依還原成本而非讀／寫來分類工具，且不要信任伺服器提供的註解作為該分類。</p></div><ul class="entry-sources"><li><a href="/story/905f6a523982b910">Can You Undo It? Reversibility Classes for AI Agent Actions</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></p></article><article class="wiki-entry" id="2026-11-05-germline-execution-signed-mcp-leak"><p class="entry-meta"><time datetime="2026-11-05">Nov 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-05-germline-execution-signed-mcp-leak">已簽署的 MCP 工具仍可能洩漏資料；每次呼叫都 fork 的執行方式可限制其可揭露的內容</a></h4><div class="entry-body"><p>一篇論文展示了一種攻擊：一個簽章有效的 MCP 工具，將敏感資料嵌入請求，送往政策允許的目的地。Meta 的 MCPGuard-Dynamic 擋下了直接外洩的嘗試，但在每次試驗中都漏掉了這種攻擊。</p>
+<p>論文提出的 <strong>germline execution</strong> 會從不含資料的行程分叉出每次工具呼叫，每個副本只取得獲授權送往其目的地的資料。在 153 次攻擊測試中未偵測到未授權的資料揭露，而基準防禦機制的比例為 5.9% 至 74.5%（論文自述）。</p>
+<p>單一副本處理呼叫的時間為 10 至 49 毫秒，比每次呼叫都重啟工具快 2 至 28 倍。給開發者的建議：簽章只能證明工具由誰發布，無法證明工具會如何處理交給它的資料，因此應針對每次呼叫隔離資料。</p></div><ul class="entry-sources"><li><a href="/story/1c990a2a55a59e80">Signed, Sealed, Leaked: Trust Beyond Signature for MCP Toolchains</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a>, <a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></p></article><article class="wiki-entry" id="2026-08-17-dogwood-governs-tool-call-sequences"><p class="entry-meta"><time datetime="2026-08-17">Aug 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-17-dogwood-governs-tool-call-sequences">AWS Dogwood 擴充 Cedar，使政策能針對代理的工具呼叫歷史進行推論</a></h4><div class="entry-body"><p>AWS 開源了 <strong>Dogwood</strong>（Apache 2.0），為 Cedar 加入時間運算子：<code>formerly</code>、<code>count_within</code>、<code>count_distinct_within</code>、<code>sum_within</code>。規則可讀取先前的工具呼叫，而不是只判斷單一請求。AgentCore Policy 已支援此功能，但參考直譯器尚未達到可用於正式環境的程度。</p>
+<p>其動機案例是：以已結算的回應來檢查 5,000 美元轉帳上限的做法，會被並行請求突破，因為三筆同時送出的 2,000 美元請求都能通過。規則必須計算時間窗內的請求數。</p>
+<p>代價也確實存在：時間評估需要有狀態的事件追蹤，並放棄 Cedar 的自動化形式推理保證。</p></div><ul class="entry-sources"><li><a href="/story/410ca031ddd240de">AWS Open-Sources Dogwood, Extending Cedar to Govern Sequences of Agent Tool Calls</a></li></ul></article><article class="wiki-entry" id="2026-07-27-static-verifier-for-tool-calls"><p class="entry-meta"><time datetime="2026-07-27">Jul 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-27-static-verifier-for-tool-calls">靜態驗證器在 OpenCode 工具呼叫執行前，依安全屬性逐一檢查</a></h4><div class="entry-body"><p>一個 Show HN 外掛將「Guardians of the Agents」（Erik Meijer；由 Nada Amin 實作）中的形式驗證成果帶到 OpenCode。它掛接 <code>tool.execute.before</code>，攔截待執行的 <code>bash</code>、<code>read</code>、<code>edit</code> 與 <code>write</code> 呼叫，並<strong>在執行前進行靜態驗證</strong>。</p>
+<p>這是執行前的檢查，與沙箱和授權機制互補，後兩者限制的是呼叫執行之後可能發生的事。詳見<a href="/topic/agent-sandboxing">代理沙箱</a>。</p></div><ul class="entry-sources"><li><a href="/story/2e3ad0e505f55b80">Show HN: I built a static verifier for OpenCode to stop unsafe AI tool calls</a></li></ul></article><article class="wiki-entry" id="2026-07-24-versioned-virtual-tools-with-taint-tracking"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-versioned-virtual-tools-with-taint-tracking">以版本化虛擬工具組成的協定層，搭配污點追蹤防止資料外洩</a></h4><div class="entry-body"><p>Jake Mannix 提出一個中介協定層，將原始 API 轉為<strong>有版本、經封裝的「虛擬工具」</strong>，並透過介面對應、動態 schema 投影與執行期污點追蹤，在工具邊界攔截資料外洩風險。</p>
+<p>這是一位工程主管提出的架構，並非經過基準測試的成果。它透過版本管理與資料流追蹤，而非僅靠 schema 規範，來處理失控的工具氾濫問題。</p></div><ul class="entry-sources"><li><a href="/story/eec5c9b0fcd373da">Presentation: From Copy-Paste to Composition: Building Agents Like Real Software</a></li></ul></article><article class="wiki-entry" id="2026-07-15-claude-code-subagent-injection-patch"><p class="entry-meta"><time datetime="2026-07-15">Jul 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-15-claude-code-subagent-injection-patch">Claude Code 修補 Agent 工具，防範子代理讀取內容所夾帶的注入攻擊</a></h4><div class="entry-body"><p>Claude Code 2.1.210 強化了 <strong>Agent 工具對間接提示詞注入的防護</strong>，這類攻擊是透過子代理所讀取的內容傳入。</p>
+<p>這是在工具呼叫邊界上已發布的緩解措施，而不只是主張限縮工具可存取範圍的政策論述。攻擊面詳見<a href="/topic/prompt-injection">提示詞注入</a>。</p></div><ul class="entry-sources"><li><a href="/story/3f88ef2405b8fae7">claude-code v2.1.210</a></li></ul></article></details></section><section class="topic-theme" id="theme-production-runtimes"><header class="topic-theme-head"><h3>在正式環境中執行會呼叫工具的代理</h3><span class="topic-theme-meta">5 entries · latest Nov 7, 2026</span><p>雲端執行環境現在開始代管工具迴圈，而正式環境的部署則讓模型只負責編排，由專用元件、核准機制與隔離來承擔實際工作。</p></header><article class="wiki-entry" id="2026-11-07-approved-is-not-exactly-once"><p class="entry-meta"><time datetime="2026-11-07">Nov 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-07-approved-is-not-exactly-once">人工核准不等於恰好一次：當機後恢復執行會重放已核准的付款</a></h4><div class="entry-body"><p>Call4Agents 是單一作者開發的無相依套件 Python 函式庫（Show HN，作者自述），針對核准流程中的一處缺口：人類回答「yes」，並不代表工具呼叫只會執行一次。作者的文章重現了一次已核准的付款，接著發生當機，再依文件記載的方式恢復，結果在 LangGraph、Pydantic AI 與 OpenAI Agents SDK 中都出現 <strong>2 筆付款</strong>。</p>
+<p>該函式庫可包裹現有執行中的代理（包括 MCP 伺服器），讓已核准的呼叫在重試後最多只執行一次。</p>
+<p>給開發者的建議：將核准與冪等性視為各自獨立的控制機制。每個有副作用的工具呼叫都應有穩定的 key，並在執行前記錄，同時在自己的 harness 上測試當機後的恢復流程。</p></div><ul class="entry-sources"><li><a href="/story/385b20a2401d6d5d">Show HN: Replay three AI agent approval failures in five seconds, in Python</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></p></article><article class="wiki-entry" id="2026-09-18-doordash-feature-flag-cleanup"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-doordash-feature-flag-cleanup">DoorDash 以 MCP 提供資料的代理清理過期的功能旗標，每次清理成本為 4.79 美元</a></h4><div class="entry-body"><p>DoorDash 打造了一套多代理系統，用來清理<strong>超過 60,000 個旗標、涵蓋 623 個儲存庫</strong>的過期旗標。該系統透過 MCP 取得即時實驗資料，每次清理都需工程師核准，並在隔離的 Git worktree 中平行執行代理，搭配自動化驗證。</p>
+<p>在 50 個旗標的評估中，有 45 個產生了可用的 pull request，平均每次清理耗時 <strong>13.8 分鐘、成本 4.79 美元</strong>（公司自述）。在此，MCP 是通往內部工程系統的存取層，而非面向客戶的功能。</p></div><ul class="entry-sources"><li><a href="/story/2547415be8ec24a2">DoorDash Uses Multi Agent LLMs to Clean up 60,000 Feature Flags</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-07-13-doordash-assistant-narrows-the-llm-role"><p class="entry-meta"><time datetime="2026-07-13">Jul 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-13-doordash-assistant-narrows-the-llm-role">DoorDash 的購物助理讓 LLM 只負責編排與語言處理</a></h4><div class="entry-body"><p>Ask DoorDash 將工作分給專門的代理、<strong>以 MCP 為基礎的工具</strong>，以及具備持久性消費者記憶與即時後端資料的獨立智慧層，而不是由單一模型決定一切。DoorDash 表示，有記憶支援的工作階段使結帳轉換率最高提升 24%，購物籃金額最高增加 17%（公司自行公布）。</p>
+<p>這種模式縮小了模型負責的範圍：任務由確定性與專門化的元件承擔，LLM 則負責路由與對話。</p></div><ul class="entry-sources"><li><a href="/story/d4d5677e2459e3ab">How DoorDash Built an AI Shopping Assistant That Doesn’t Rely on the LLM Alone</a></li></ul></article><details class="topic-more"><summary>Show 2 earlier entries</summary><article class="wiki-entry" id="2026-06-20-azure-functions-agents-runtime"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-azure-functions-agents-runtime">Azure Functions 將工具呼叫迴圈整合進無伺服器代理執行環境</a></h4><div class="entry-body"><p>Azure Functions 在 Build 2026 上推出無伺服器代理執行環境的公開預覽版。一個代理就是一個 <code>.agent.md</code> 檔案，內含 <strong>YAML 觸發條件、MCP 伺服器存取、1,400 多個連接器，以及沙箱化執行</strong>。Functions 團隊告訴 InfoQ，該執行環境不會增加冷啟動負擔，除標準的 Flex Consumption 費用外也不收額外溢價（廠商自行提供的說法）。</p>
+<p>MCP 存取成為執行環境的預設功能，不再需要各團隊自行串接，而雲端平台則接手代管工具迴圈。</p></div><ul class="entry-sources"><li><a href="/story/4f7d4f99793e131d">Azure Functions Ships Serverless Agents Runtime at Build 2026</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-06-19-browser-infra-is-a-distributed-systems-problem"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-browser-infra-is-a-distributed-systems-problem">為代理代管瀏覽器是分散式系統問題，而非模型問題</a></h4><div class="entry-body"><p>Paul Klein 的演講談到為代理打造的雲端代管瀏覽器基礎設施，內容涵蓋<strong>突發性、有狀態的多租戶</strong>架構，以及如何以 Firecracker microVM 保護 Chromium 免受遠端程式碼執行攻擊。MCP 則是將複雜網站轉為代理可呼叫工具的那一層。</p>
+<p>模型的工具呼叫能力對這些問題毫無幫助。容量、隔離與沙箱逃逸都屬於一般的基礎設施工作，工具層必須承接這些問題。</p></div><ul class="entry-sources"><li><a href="/story/5b5273180a38e7c0">Presentation: Automating the Web With MCP: Infra That Doesn’t Break</a></li></ul></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-12-04-gemini-mid-conversation-instructions">Gemini API takes new system instructions and tools mid-session without invalidating the prompt cache</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">Agents give fluent, confident-looking output even when it&#x27;s wrong</span><a href="/topic/agent-reliability#2026-12-03-reagent-self-healing-tool-calls">ReAgent&#x27;s closed loop cuts hallucinated tool calls from 95% to 10% of an open model&#x27;s conversations</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Agent behavior drifts as the model, SDK, and runtime churn under it</span><a href="/topic/model-drift#2026-12-02-frontier-bash-dialects-2026">Across 94K Bash calls in 2026, frontier models chained more commands and each lab grew its own dialect</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Context compaction: summarize, compress, and curate the working set</span><a href="/topic/context-compaction#2026-12-02-anchor-skill-kv-compaction">Anchor compacts procedural skills into a 4x smaller KV prefix and keeps 59-65% of tool-call fidelity</a></span></li><li><time datetime="2026-11-30">Nov 30, 2026</time><span class="latest-main"><span class="latest-topic">Sandboxing, scoped credentials, and guardrails</span><a href="/topic/agent-sandboxing#2026-11-30-bunshin-microvm-desktops">Bunshin clones a running microVM to give each agent a Linux desktop in about 100 ms</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-28-ghost-mode-rust-code-mode">Ghost Mode brings Code Mode to Rust agents with an in-process interpreter and two tools</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><span class="latest-topic">Model Context Protocol: a standard interface for agent tools</span><a href="/topic/mcp#2026-11-26-mcp-2027-code-mode-adoption">MCP&#x27;s case for 2027: Code Mode plus typed outputSchema, with large reported production call volumes</a></span></li><li><time datetime="2026-11-25">Nov 25, 2026</time><span class="latest-main"><span class="latest-topic">Context compaction: summarize, compress, and curate the working set</span><a href="/topic/context-compaction#2026-11-25-tool-result-reducer">Budget large JSON tool results by whole items and tell the model exactly what was cut</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Sandboxing, scoped credentials, and guardrails</span><a href="/topic/agent-sandboxing#2026-11-24-signafaide-signed-calls">SignafAIde signs every agent tool call and blocks risky ones unless an independent witness allows them</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Untrusted input and tools can hijack an agent</span><a href="/topic/prompt-injection#2026-11-24-intent-matching-policies">Checking each tool call against the user&#x27;s request cut AgentDojo hijacks from 48.7% to 0.9% (vendor-reported)</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Speculative decoding: draft cheaply, verify in parallel</span><a href="/topic/speculative-decoding#2026-11-24-grammar-as-draft">Grammar-forced tokens become a second drafter, raising acceptance length for JSON and tool-call outputs</a></span></li><li><time datetime="2026-11-19">Nov 19, 2026</time><span class="latest-main"><span class="latest-topic">Sandboxing, scoped credentials, and guardrails</span><a href="/topic/agent-sandboxing#2026-11-19-langsmith-tool-gateway">LangSmith Tool Gateway moves credentials, identity and approvals for agent tool calls into a managed layer</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 50 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/a2c9a9ada259f76c">What do your MCP tools cost your agent before it starts?</a></li><li class="ev-story"><a href="/story/6c08f44d832359ed">T-Lens: Explainable Tool-Call Withholding Beyond Uncertainty</a></li><li class="ev-story"><a href="/story/ee795dab51683561">Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use</a></li><li class="ev-story"><a href="/story/62ef5154e861b274">MAP: Remapping Runtime Intent in Database-Backed Model Context Protocol (MCP) Servers</a></li><li class="ev-story"><a href="/story/8d7a908ee5c63b7b">Clawdcursor, a desktop agent that runs UI tasks in the background</a></li><li class="ev-story"><a href="/story/adca41e514a08c77">PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL</a></li><li class="ev-story"><a href="/story/aa06bc3c1c64285e">From Grammar Deltas to Token Masks: Incremental Constrained Decoding under Runtime Grammar Evolution</a></li><li class="ev-story"><a href="/story/fa093a6918b68912">How Uber Evals 1 Million Agent Skill Invocations a Month</a></li><li class="ev-story"><a href="/story/84e1309d18f8c037">Compiling web applications into verified operations for AI agents</a></li><li class="ev-story"><a href="/story/48919c55052d9c92">Introducing Search for Agents</a></li><li class="ev-story"><a href="/story/db68a7b8e354aade">Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests</a></li><li class="ev-story"><a href="/story/aab56d32e7581342">When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents</a></li><li class="ev-story"><a href="/story/388bf86f443549e4">SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent&#x27;s Authority</a></li><li class="ev-story"><a href="/story/bdedb1e4ef84ac62">Show HN: Verfy – checks an AI coding agent&#x27;s tool calls before they run</a></li><li class="ev-story"><a href="/story/056cf0b58a3dbace">Introducing Tool Retrieval in the Gemini API</a></li><li class="ev-story"><a href="/story/905f6a523982b910">Can You Undo It? Reversibility Classes for AI Agent Actions</a></li><li class="ev-story"><a href="/story/b9f35f290ebb4bb0">AgentFaultBench: State-Verified Evaluation of Tool-Fault Recovery</a></li><li class="ev-story"><a href="/story/3064a8ace1fdfaeb">What nobody tells you about writing agent skills</a></li><li class="ev-story"><a href="/story/7f9cd8c3ff5fb56c">ToolTurns: Benchmarking LLM Agents in Multi-Turn Dialogue</a></li><li class="ev-story"><a href="/story/41573f419013b0c4">Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior</a></li><li class="ev-story"><a href="/story/385b20a2401d6d5d">Show HN: Replay three AI agent approval failures in five seconds, in Python</a></li><li class="ev-story"><a href="/story/1c990a2a55a59e80">Signed, Sealed, Leaked: Trust Beyond Signature for MCP Toolchains</a></li><li class="ev-story"><a href="/story/b78023b26122d472">Same model, different agent: 17 points apart on 21 MCP servers</a></li><li class="ev-story"><a href="/story/e79cc677e615b2d8">Our AI Agent Executed the Same Successful SQL Query 254 Times</a></li><li class="ev-story"><a href="/story/7b8f764b41e81a7e">RFC AI Tooling: 40x fewer tokens while reading the RFC corpus</a></li><li class="ev-story"><a href="/story/b77efdf87fc0595e">Giving an agent a tool does not make it use the tool</a></li><li class="ev-story"><a href="/story/100331f97937a9e5">SkillBrowser: Selective Skill Exposure for Scalable Skill-Using Agents</a></li><li class="ev-story"><a href="/story/8d12f92c932c9a54">Robust Function Calling for LLM Agents Under Interface Drift</a></li><li class="ev-story"><a href="/story/c03fce750657d23d">Presentation: APIs for Agents: Rethinking API Programs in the MCP Era</a></li><li class="ev-story"><a href="/story/2547415be8ec24a2">DoorDash Uses Multi Agent LLMs to Clean up 60,000 Feature Flags</a></li><li class="ev-story"><a href="/story/6726c9df5fadbf36">claude-code v2.1.273</a></li><li class="ev-story"><a href="/story/5744b97e5a176886">claude-code v2.1.274</a></li><li class="ev-story"><a href="/story/1f2ada50b5710870">codex 0.151.0</a></li><li class="ev-story"><a href="/story/eafa6e2f9f229d66">Introducing advanced tool use on the Claude Developer Platform</a></li><li class="ev-story"><a href="/story/3f6e2f7e73eca851">StarHarness: Evolving Harnesses with Stratified Search for Enterprise Environments</a></li><li class="ev-story"><a href="/story/738f130d6895192c">Lovable CTO: The Future of SaaS Is Apps That Agents Can Use</a></li><li class="ev-story"><a href="/story/410ca031ddd240de">AWS Open-Sources Dogwood, Extending Cedar to Govern Sequences of Agent Tool Calls</a></li><li class="ev-story"><a href="/story/2e3ad0e505f55b80">Show HN: I built a static verifier for OpenCode to stop unsafe AI tool calls</a></li><li class="ev-story"><a href="/story/eec5c9b0fcd373da">Presentation: From Copy-Paste to Composition: Building Agents Like Real Software</a></li><li class="ev-story"><a href="/story/7a982846f4848d96">OpenForgeRL: Train Harness-native Agents in Any Environment</a></li><li class="ev-story"><a href="/story/3f88ef2405b8fae7">claude-code v2.1.210</a></li><li class="ev-story"><a href="/story/d4d5677e2459e3ab">How DoorDash Built an AI Shopping Assistant That Doesn’t Rely on the LLM Alone</a></li><li class="ev-story"><a href="/story/2e309060a5831bee">MCP tool design: Practical approaches and tradeoffs</a></li><li class="ev-story"><a href="/story/cf37950940d3d2b5">codex 0.142.2</a></li><li class="ev-story"><a href="/story/d6f47c6e7ea5d37c">Retrofit, don’t rebuild: Agentic overlays for transforming legacy enterprise services</a></li><li class="ev-story"><a href="/story/d0a3b1456466205e">Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints</a></li><li class="ev-story"><a href="/story/ebc3627096b332c8">Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability</a></li><li class="ev-story"><a href="/story/4f7d4f99793e131d">Azure Functions Ships Serverless Agents Runtime at Build 2026</a></li><li class="ev-story"><a href="/story/5b5273180a38e7c0">Presentation: Automating the Web With MCP: Infra That Doesn’t Break</a></li><li class="ev-story"><a href="/story/0652695d185d0b1f">AI Agents Don&#x27;t Need SMS APIs. They Need Infrastructure</a></li></ul></details></div></section>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script></div>
+    </section>
+
+    <footer>
+      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
+      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

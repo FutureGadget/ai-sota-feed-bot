@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/deepseek-architecture",
   "source_hash": "a7748729c152a0abf250b782fa5064a27e97cdb186cc268f64ee135406b007e5",
-  "translated_at": "2026-12-06T08:40:52.241797+00:00",
+  "translated_at": "2026-12-07T05:18:40.551060+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "deepseek-architecture",
@@ -66,16 +66,16 @@
     }
   ],
   "editorial": {
-    "tldr": "DeepSeek opened a two-day limited beta for V4.1-Flash on Sep 8, built on a new natively multimodal architecture. Two days later DeepSeek claimed the redesign cuts agentic-task costs by 80%.",
+    "tldr": "DeepSeek 於 9 月 8 日開放 V4.1-Flash 為期兩天的限量 beta，採用全新的原生多模態架構。兩天後，DeepSeek 宣稱這次重新設計可將代理式任務的成本降低 80%。",
     "stale": false,
-    "whats_new": "A Sep 12 technical deep dive details the design behind those claims: a 763B-parameter causal encoder-decoder split (8B encoder, 16B decoder) with native vision support.",
-    "why_it_matters": "Splitting encoder (prefill) from decoder (decode) at the architecture level is a structural lever on agentic-workload cost and latency, separate from raw benchmark scores -- the kind of change worth understanding before you trust a vendor's cost-cut claim.",
-    "take_for_builders": "Before adopting V4.1-Flash for agentic workloads, benchmark its actual cost and latency against your current backend rather than trusting the 80% figure as-is.",
+    "whats_new": "9 月 12 日發布的技術深度解析詳述了上述說法背後的設計：採用 763B 參數的因果編碼器—解碼器拆分架構（8B 編碼器、16B 解碼器），並原生支援視覺。",
+    "why_it_matters": "在架構層級將編碼器（prefill）與解碼器（decode）拆開，是影響代理式工作負載成本與延遲的結構性手段，與原始基準測試分數無關。在採信廠商的降本說法之前，這類變動值得先弄清楚。",
+    "take_for_builders": "在將 V4.1-Flash 用於代理式工作負載之前，應先針對目前使用的後端實測其實際成本與延遲，而非直接採信 80% 這個數字。",
     "status": {
-      "state": "Beta · architecture detailed",
+      "state": "Beta・架構細節公布",
       "tone": "rising",
       "changed": "2026-09-12",
-      "detail": "A two-day limited beta shipped Sep 8; DeepSeek's 80%-cost-cut claim followed Sep 10, and a Sep 12 technical write-up lays out the causal encoder-decoder design behind it.",
+      "detail": "為期兩天的限量 beta 於 9 月 8 日推出；DeepSeek 隨後在 9 月 10 日宣稱成本降低 80%，並在 9 月 12 日發布技術文章，說明其背後的因果編碼器—解碼器設計。",
       "track": [
         {
           "label": "beta ships",
@@ -101,40 +101,57 @@
       {
         "kicker": "BETA",
         "tone": "launch",
-        "headline": "Two-day limited beta ships with a natively multimodal architecture",
-        "summary": "DeepSeek opened a short beta window for V4.1-Flash rather than a full release.",
+        "headline": "為期兩天的限量 beta 推出，採用原生多模態架構",
+        "summary": "DeepSeek 為 V4.1-Flash 開放的是短期 beta 測試，而非完整發布。",
         "sids": [
           "10c8980f417e7cbe"
         ]
       },
       {
-        "kicker": "COST CLAIM",
+        "kicker": "成本說法",
         "tone": "rising",
-        "headline": "DeepSeek claims the new architecture cuts agentic costs 80%",
-        "summary": "The figure comes from DeepSeek itself, not yet an independent benchmark.",
+        "headline": "DeepSeek 宣稱新架構可將代理式成本降低 80%",
+        "summary": "該數字來自 DeepSeek 自身，尚非獨立的基準測試結果。",
         "sids": [
           "271d169f0aac4782"
         ]
       },
       {
-        "kicker": "ARCHITECTURE DETAIL",
+        "kicker": "架構細節",
         "tone": "now",
-        "headline": "Technical breakdown: a 763B-parameter causal encoder-decoder split with vision",
-        "summary": "An 8B encoder and 16B decoder disaggregate prefill from decode at the model level.",
+        "headline": "技術解析：763B 參數、具備視覺能力的因果編碼器—解碼器拆分架構",
+        "summary": "8B 編碼器與 16B 解碼器在模型層級上將 prefill 與 decode 分離。",
         "sids": [
           "d1d28ac13afc9a24"
         ]
       }
     ],
     "open_questions": [
-      "Does the 80% agentic-cost reduction hold up under independent benchmarking, or is it DeepSeek's own figure?",
-      "Does the encoder-decoder split require changes to how existing serving stacks (vLLM, SGLang) deploy the model?"
+      "代理式成本降低 80% 的說法，能否通過獨立基準測試驗證，還是僅為 DeepSeek 自己提出的數字？",
+      "編碼器—解碼器拆分是否需要現有的部署與服務堆疊（vLLM、SGLang）調整部署該模型的方式？"
     ],
     "generated_at": "2026-09-12T10:15:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "fcf0803951d34c90",
+      "editorial.status.detail": "e7d712cfb676f5fa",
+      "editorial.whats_new": "a34706ced097f98e",
+      "editorial.take_for_builders": "38a59033dc613f08",
+      "editorial.why_it_matters": "fba1815a4e0c6040",
+      "editorial.tldr": "569468ab1323ed44",
+      "editorial.beats[0].kicker": "639181fd63cbad6e",
+      "editorial.beats[1].kicker": "72ac6dee51cbef23",
+      "editorial.beats[2].kicker": "85800000b39481c1",
+      "editorial.beats[0].headline": "9d92567d2406672c",
+      "editorial.beats[1].headline": "17dd4c64176ef054",
+      "editorial.beats[2].headline": "f743f994439c432c",
+      "editorial.beats[0].summary": "22fa08394257b3e3",
+      "editorial.beats[1].summary": "80568e95b79b62b7",
+      "editorial.beats[2].summary": "fbdacc8cc7290c5f",
+      "editorial.open_questions[0]": "52f68258bf7999a6",
+      "editorial.open_questions[1]": "d172a2dabd9da301",
       "days[0].items[0].editor_note": "c1a3f16535a93559",
       "days[1].items[0].editor_note": "e1a9c95b37227191",
       "days[2].items[0].editor_note": "eef1f83062b620dd"

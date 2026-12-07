@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/cost-inference",
   "source_hash": "9bab962df4ab85ba1d411115de4f9b3ffe84171688caa097617b030da18fee7e",
-  "translated_at": "2026-12-06T08:40:35.503713+00:00",
+  "translated_at": "2026-12-07T05:18:33.130532+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "cost-inference",
@@ -67,49 +67,64 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose research thread on inference cost, not one event. It opened with an arXiv paper arguing that per-token billing hides cost: each token added to the KV-cache makes later tokens more expensive, so energy grows non-linearly with sequence length.",
+    "tldr": "這是一條關於推論成本的鬆散研究脈絡，而非單一事件。起點是一篇 arXiv 論文，主張按 token 計費會掩蓋真實成本：每新增一個 token 到 KV-cache，後續 token 的成本就會更高，因此能耗會隨序列長度非線性成長。",
     "stale": false,
-    "whats_new": "A Nov 18 arXiv paper proposes timeout cascades to cut the GPU cost of coding agents, two days after an open-source benchmark compared OSS inference vendors on cost and latency.",
-    "why_it_matters": "Long-context and agentic workloads cost more than flat per-token prices suggest, so vendor choice and agent run limits are cost levers, not just latency settings.",
-    "take_for_builders": "Measure your agent's cost per completed task across context lengths before picking a vendor, and test a timeout cap on long-running agent attempts.",
+    "whats_new": "11 月 18 日發表於 arXiv 的一篇論文提出 timeout cascade（逾時級聯）方法，以降低程式開發 AI 代理的 GPU 成本；兩天前，一項開源基準測試才比較了各家開源推論供應商的成本與延遲。",
+    "why_it_matters": "長上下文與代理式工作負載的成本，高於單一每 token 定價所呈現的水準，因此供應商選擇與代理執行上限不只是延遲設定，也是控制成本的手段。",
+    "take_for_builders": "選擇供應商之前，先在不同上下文長度下衡量代理每完成一項任務的成本，並測試對長時間執行的代理嘗試設定逾時上限。",
     "beats": [
       {
-        "kicker": "THE MODEL",
+        "kicker": "模型",
         "tone": "launch",
-        "headline": "Paper argues tokens are not equally expensive",
-        "summary": "KV-cache growth makes later tokens cost more energy than earlier ones.",
+        "headline": "論文主張 token 的成本並不相同",
+        "summary": "KV-cache 持續成長，使後面的 token 比前面的 token 消耗更多能源。",
         "sids": [
           "282dddb5d1dcd0de"
         ]
       },
       {
-        "kicker": "MEASUREMENT",
+        "kicker": "量測",
         "tone": "rising",
-        "headline": "Open-source benchmark compares OSS inference vendors on cost and latency",
+        "headline": "開源基準測試比較開源推論供應商的成本與延遲",
         "sids": [
           "2cf9e0b91befb6ce"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "Timeout cascades proposed to cut coding-agent compute",
-        "summary": "Targets agent runs, one of the heaviest GPU consumers.",
+        "headline": "有人提出 timeout cascade，以降低程式開發代理的運算量",
+        "summary": "針對代理執行，這是 GPU 耗用最大的工作負載之一。",
         "sids": [
           "d5e4755c357c37b0"
         ]
       }
     ],
     "open_questions": [
-      "Do any inference providers price long-context tokens to reflect KV-cache cost?",
-      "How much do timeout cascades save on a public coding-agent benchmark, and at what pass-rate loss?",
-      "Do the inference-bench vendor rankings hold across model sizes and context lengths?"
+      "是否有推論供應商會依 KV-cache 成本，為長上下文 token 訂定相應價格？",
+      "在公開的程式開發代理基準測試上，timeout cascade 能節省多少成本，通過率又會損失多少？",
+      "inference-bench 的供應商排名，在不同模型大小與上下文長度下是否依然成立？"
     ],
     "generated_at": "2026-11-20T00:12:40Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "02631ce8b19a3080",
+      "editorial.take_for_builders": "204ff119c7e5ca91",
+      "editorial.why_it_matters": "b4faff10699deaa9",
+      "editorial.tldr": "c74bf9ccf2cc8e56",
+      "editorial.beats[0].kicker": "01b9305fcfdb3571",
+      "editorial.beats[1].kicker": "337f53b9317649e9",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "aae89b0f96a2107c",
+      "editorial.beats[1].headline": "206df99f8ee5336e",
+      "editorial.beats[2].headline": "6b6beb24ab11f117",
+      "editorial.beats[0].summary": "274b685423e5c7d1",
+      "editorial.beats[2].summary": "c81825635142e549",
+      "editorial.open_questions[0]": "093d168c153e4449",
+      "editorial.open_questions[1]": "a99dee2c61bda1bc",
+      "editorial.open_questions[2]": "8e06a7efeca732cc",
       "days[0].items[0].editor_note": "b5020ea56208a73f",
       "days[1].items[0].editor_note": "79a83157160330a9",
       "days[2].items[0].editor_note": "63e7f69ec3053c28"

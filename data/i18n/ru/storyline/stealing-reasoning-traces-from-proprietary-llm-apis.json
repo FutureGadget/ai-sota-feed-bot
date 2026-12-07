@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/stealing-reasoning-traces-from-proprietary-llm-apis",
   "source_hash": "332d50950dfb57e1271acf9a95c5f5527c845b1788262dbf3094726fd290ac11",
-  "translated_at": "2026-12-06T08:21:58.516914+00:00",
+  "translated_at": "2026-12-07T05:03:26.112745+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "stealing-reasoning-traces-from-proprietary-llm-apis",
@@ -51,48 +51,64 @@
     }
   ],
   "editorial": {
-    "tldr": "A paper says Anthropic, OpenAI, and Google all return encrypted chain-of-thought blocks to API clients that can be replayed back to the API to reconstruct the hidden reasoning trace. Simon Willison surfaced the finding on Aug 11 under the vanity domain stolen-thoughts.com.",
+    "tldr": "В статье говорится, что Anthropic, OpenAI и Google возвращают клиентам API зашифрованные блоки цепочки рассуждений, которые можно отправить обратно в API и восстановить скрытую трассу рассуждений. Саймон Уиллисон обратил внимание на эту находку 11 августа и опубликовал её на домене stolen-thoughts.com.",
     "stale": false,
-    "whats_new": "A day later, Latent Space's AINews digest picked up the same finding, framing the technique as an inverse of speculative decoding — extracting hidden reasoning instead of accelerating generation.",
-    "why_it_matters": "If your stack proxies, caches, or logs responses from a reasoning-token API, don't treat the encrypted chain-of-thought blocks as inert — this research says they can be replayed to reconstruct reasoning you never had direct access to.",
-    "take_for_builders": "If you proxy or log responses from Claude, GPT, or Gemini's reasoning-token APIs, audit whether your pipeline retains the encrypted chain-of-thought blocks longer than necessary — this research treats them as replayable, not inert.",
+    "whats_new": "Днём позже дайджест AINews от Latent Space подхватил эту находку и описал технику как инверсию speculative decoding: она извлекает скрытые рассуждения, а не ускоряет генерацию.",
+    "why_it_matters": "Если ваш стек проксирует, кеширует или логирует ответы API с токенами рассуждения, не считайте зашифрованные блоки цепочки рассуждений безвредными: по данным исследования, их можно воспроизвести и восстановить рассуждения, к которым у вас не было прямого доступа.",
+    "take_for_builders": "Если вы проксируете или логируете ответы API с токенами рассуждения от Claude, GPT или Gemini, проверьте, не хранит ли ваш конвейер зашифрованные блоки цепочки рассуждений дольше необходимого: исследование считает их пригодными для повторного воспроизведения, а не безвредными.",
     "status": {
-      "state": "New disclosure",
+      "state": "Новое раскрытие уязвимости",
       "tone": "alert",
       "changed": "2026-08-11",
-      "reenable": "no vendor response confirmed yet",
-      "detail": "A side-channel technique for reconstructing encrypted chain-of-thought from three major provider APIs surfaced Aug 11 and is still circulating with no confirmed fix."
+      "reenable": "ответ вендоров пока не подтверждён",
+      "detail": "Побочный канал для восстановления зашифрованной цепочки рассуждений через API трёх крупных провайдеров стал известен 11 августа и продолжает обсуждаться; подтверждённого исправления нет."
     },
     "beats": [
       {
-        "kicker": "DISCLOSURE",
+        "kicker": "РАСКРЫТИЕ",
         "tone": "launch",
-        "headline": "Encrypted reasoning traces can be replayed off Anthropic, OpenAI, and Google APIs",
-        "summary": "A paper reports all three providers return encrypted chain-of-thought blocks to API clients that can later be replayed back to reconstruct the hidden reasoning.",
+        "headline": "Зашифрованные трассы рассуждений можно воспроизвести через API Anthropic, OpenAI и Google",
+        "summary": "В статье сообщается, что все три провайдера возвращают клиентам API зашифрованные блоки цепочки рассуждений, которые позже можно отправить обратно и восстановить скрытые рассуждения.",
         "sids": [
           "ae0bb8510d8a9c3c"
         ]
       },
       {
-        "kicker": "PICKUP",
+        "kicker": "ПОДХВАТ",
         "tone": "now",
-        "headline": "Latent Space frames the exploit as speculative decoding's dual-use twin",
-        "summary": "The next day's AINews digest describes the technique as functioning like speculative decoding in reverse — extracting reasoning rather than accelerating it.",
+        "headline": "Latent Space называет эксплойт двойником speculative decoding двойного назначения",
+        "summary": "Дайджест AINews на следующий день описывает технику как speculative decoding наоборот: она извлекает рассуждения, а не ускоряет их.",
         "sids": [
           "68b415c71f0bdd55"
         ]
       }
     ],
     "open_questions": [
-      "Which specific API endpoints or SDK versions are affected, and have Anthropic, OpenAI, or Google shipped a fix?",
-      "Does replaying the encrypted blocks recover the full reasoning trace, or only partial/statistical information?",
-      "Is this exploitable by any API caller, or does it require a proxy or intermediary sitting on the request path?"
+      "Каких именно эндпоинтов API или версий SDK это касается и выпустили ли Anthropic, OpenAI или Google исправление?",
+      "Позволяет ли воспроизведение зашифрованных блоков восстановить трассу рассуждений полностью или только частичную или статистическую информацию?",
+      "Может ли это использовать любой вызывающий API или нужен прокси либо посредник на пути запроса?"
     ],
     "generated_at": "2026-08-13T05:10:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "2ec4b8af94b0d887",
+      "editorial.status.detail": "2fc94b6a0e7d2b52",
+      "editorial.status.reenable": "a5f54b873620d9c0",
+      "editorial.whats_new": "c53bf70e9873dfce",
+      "editorial.take_for_builders": "be8afa24507005e4",
+      "editorial.why_it_matters": "32b7444178574dd0",
+      "editorial.tldr": "16665bc688112679",
+      "editorial.beats[0].kicker": "406aabdc72417520",
+      "editorial.beats[1].kicker": "d1118fdbbef779b1",
+      "editorial.beats[0].headline": "5fc79c22a0ad5445",
+      "editorial.beats[1].headline": "2ea1444c885b2fda",
+      "editorial.beats[0].summary": "6b651b2192a74154",
+      "editorial.beats[1].summary": "31ee20a419ec8658",
+      "editorial.open_questions[0]": "4c7bd058e38d64e6",
+      "editorial.open_questions[1]": "b66d192505906eaa",
+      "editorial.open_questions[2]": "1465dbe3cb9f2aa9",
       "days[0].items[0].editor_note": "7aecfafbd4a73901",
       "days[1].items[0].editor_note": "e5ce76a9ec2e39fa"
     }

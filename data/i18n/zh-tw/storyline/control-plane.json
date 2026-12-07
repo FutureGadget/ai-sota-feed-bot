@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/control-plane",
   "source_hash": "d69cebbdbbc264bd0dc0927c26a8a81e768f6c7e342f8dbfcc31b11682d07d0d",
-  "translated_at": "2026-12-06T08:40:31.893713+00:00",
+  "translated_at": "2026-12-07T05:18:32.546496+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "control-plane",
@@ -83,60 +83,80 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of independent projects sharing a label, not one developing event. Omneum opened it on Oct 30 with a local context control plane for agents, and on Nov 4 the vLLM blog introduced Kinference, an open source inference control plane for vLLM on Kubernetes, followed by GitSeed for coding agents on Nov 15.",
+    "tldr": "這是一批共用同一標籤的獨立專案，而非單一的發展事件。Omneum 於 10 月 30 日率先推出，提供給代理使用的本機上下文控制平面；11 月 4 日 vLLM 部落格介紹了 Kinference，這是用於 Kubernetes 上 vLLM 的開源推論控制平面；11 月 15 日則出現了針對程式碼代理的 GitSeed。",
     "stale": false,
-    "whats_new": "QuadGate, posted to Hacker News on Nov 18, pitches a 4-gate control plane that keeps agent KV prefix caches warm.",
-    "why_it_matters": "\"Control plane\" now names four different layers: agent context, coding-agent orchestration, multi-tenant inference serving, and prefix-cache management. Check which layer a tool actually governs before adopting it.",
-    "take_for_builders": "If you run vLLM on Kubernetes, evaluate Kinference for per-tenant rate limits and cost tracking in a staging cluster. Treat Omneum, GitSeed and QuadGate as early experiments until they show releases, benchmarks and outside contributors.",
+    "whats_new": "QuadGate 於 11 月 18 日發布在 Hacker News，主打以 4 道閘門組成的控制平面，讓 AI 代理的 KV 前綴快取保持熱狀態。",
+    "why_it_matters": "「控制平面」如今指涉四種不同的層級：代理上下文、程式碼代理編排、多租戶推論服務，以及前綴快取管理。採用工具前，應先確認它實際管理的是哪一層。",
+    "take_for_builders": "若在 Kubernetes 上執行 vLLM，可在預備（staging）叢集中評估 Kinference，用於各租戶的速率限制與成本追蹤。在 Omneum、GitSeed 與 QuadGate 推出正式版本、基準測試並出現外部貢獻者之前，建議視為早期實驗。",
     "beats": [
       {
-        "kicker": "AGENT CONTEXT",
+        "kicker": "代理上下文",
         "tone": "neutral",
-        "headline": "Omneum pitches a local, text-blind context control plane for agents",
-        "summary": "A Show HN project applying the label to context management for AI agents.",
+        "headline": "Omneum 推出本機、不讀取文字內容的代理上下文控制平面",
+        "summary": "一個 Show HN 專案，將此標籤用於 AI 代理的上下文管理。",
         "sids": [
           "a9067e338ea6566b"
         ]
       },
       {
-        "kicker": "INFERENCE",
+        "kicker": "推論",
         "tone": "rising",
-        "headline": "Kinference brings an open source control plane to vLLM on Kubernetes",
-        "summary": "Token rate limiting, tenant usage and cost tracking, and load balancing for self-run inference platforms.",
+        "headline": "Kinference 為 Kubernetes 上的 vLLM 帶來開源控制平面",
+        "summary": "為自行營運的推論平台提供 token 速率限制、租戶用量與成本追蹤，以及負載平衡。",
         "sids": [
           "2aca440b2c0823d7"
         ]
       },
       {
-        "kicker": "CODING AGENTS",
+        "kicker": "程式碼代理",
         "tone": "neutral",
-        "headline": "GitSeed pitches a self-hosted control plane for coding agents",
-        "summary": "The label returns to open source agent tooling, scoped to AI coding agents.",
+        "headline": "GitSeed 推出可自行託管的程式碼代理控制平面",
+        "summary": "此標籤再度出現在開源代理工具中，範圍限於 AI 程式碼代理。",
         "sids": [
           "5239c892cb76b746"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "QuadGate targets warm KV prefix caches for agents",
-        "summary": "A Show HN project that places a 4-gate control layer between agents and the inference cache.",
+        "headline": "QuadGate 針對代理鎖定熱 KV 前綴快取",
+        "summary": "一個 Show HN 專案，在代理與推論快取之間設置 4 道閘門的控制層。",
         "sids": [
           "52db107ccd0104e2"
         ]
       }
     ],
     "open_questions": [
-      "Does Kinference see adoption or contributions beyond its launch post on the vLLM blog?",
-      "Does QuadGate publish cache hit-rate or latency numbers, and does it work with vLLM prefix caching?",
-      "What does GitSeed actually control for coding agents: sandboxes, permissions, repo access, or just job scheduling?",
-      "Does Omneum gain users or contributors after its Show HN post?"
+      "Kinference 在 vLLM 部落格的發表文章之外，是否出現採用或貢獻？",
+      "QuadGate 是否會公布快取命中率或延遲數據，並且是否支援 vLLM 的前綴快取？",
+      "GitSeed 對程式碼代理究竟控制什麼：沙箱、權限、儲存庫存取，還是只有工作排程？",
+      "Omneum 在 Show HN 貼文之後，是否獲得使用者或貢獻者？"
     ],
     "generated_at": "2026-11-19T00:12:35Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "f9098ff2f8fe4726",
+      "editorial.take_for_builders": "c645a93e38c76b87",
+      "editorial.why_it_matters": "240c91a9e3868c85",
+      "editorial.tldr": "fe31f0ddccdec2c1",
+      "editorial.beats[0].kicker": "ad0657f6eb7dd69b",
+      "editorial.beats[1].kicker": "bc9af82edba3fbee",
+      "editorial.beats[2].kicker": "7ad5f007b3214e90",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "0eee6ac414870717",
+      "editorial.beats[1].headline": "0678bb997fb89833",
+      "editorial.beats[2].headline": "a328b99e9eb7714e",
+      "editorial.beats[3].headline": "97699a33b63017a2",
+      "editorial.beats[0].summary": "6fe8edfe8db39a2d",
+      "editorial.beats[1].summary": "f5b74a5a2a964e39",
+      "editorial.beats[2].summary": "639b0b0eec1bcdcf",
+      "editorial.beats[3].summary": "d2d8e2a9f72cdfed",
+      "editorial.open_questions[0]": "d633dbeb377fabd7",
+      "editorial.open_questions[1]": "35c4072e6d280f33",
+      "editorial.open_questions[2]": "3670540b8c9f538e",
+      "editorial.open_questions[3]": "ec2e92e668eb5924",
       "days[0].items[0].editor_note": "d2d4dcfdff85cc30",
       "days[1].items[0].editor_note": "89c2ff2e5fd6f0ef",
       "days[2].items[0].editor_note": "8fd379c4e702e239",

@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/speech-recognition",
   "source_hash": "93ef9390a4de4598690b4898c8b9da2efcb6b0264a65215ba731353621a9c872",
-  "translated_at": "2026-12-06T08:53:21.783009+00:00",
+  "translated_at": "2026-12-07T05:23:05.636825+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speech-recognition",
@@ -68,51 +68,68 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a topical cluster of three independent arXiv papers on speech recognition, not one unfolding event. A late-October paper ran Kroko, a 65.7M-parameter streaming Zipformer2 transducer, at 2 and 4 bits on an ESP32-P4 microcontroller with no neural accelerator, and a second argued that ASR benchmarks still assume a single ground-truth transcript per utterance.",
+    "tldr": "這是由三篇獨立的 arXiv 語音辨識論文組成的主題彙整，並非單一事件的後續發展。10 月下旬的一篇論文讓 Kroko（65.7M 參數的串流 Zipformer2 transducer）以 2 位元與 4 位元，在沒有神經網路加速器的 ESP32-P4 微控制器上執行；另一篇則指出，ASR 基準測試仍假設每段語音只有一份標準答案轉錄文字。",
     "stale": false,
-    "whats_new": "Earlybird, a 29M-parameter predictive streaming recognizer, targets the 90-400 ms that streaming ASR typically waits after a speaker finishes a word before outputting it, a delay it frames as a voice-agent cost.",
-    "why_it_matters": "The three papers touch separate parts of a voice-agent stack: where the recognizer can run, how soon it emits words, and whether a single-reference benchmark can score speech models that generate rather than transcribe.",
-    "take_for_builders": "Treat all three as single-paper claims: before changing a voice pipeline, measure your own recognizer's word-finalization delay, since that is the number Earlybird's 90-400 ms framing says to compare against.",
+    "whats_new": "Earlybird 是一個 29M 參數的預測式串流辨識器，針對串流 ASR 在說話者說完一個詞後，通常要等待 90-400 ms 才輸出該詞的延遲，並將這段延遲視為語音代理的成本。",
+    "why_it_matters": "這三篇論文分別涉及語音代理技術堆疊的不同環節：辨識器能在哪裡執行、輸出詞的速度有多快，以及單一參考答案的基準測試能否評分生成式而非轉錄式的語音模型。",
+    "take_for_builders": "這三項都應視為單篇論文的主張：在更動語音管線之前，先測量自家辨識器的詞確定延遲，因為 Earlybird 以 90-400 ms 的框架，正是要拿這個數字來比較。",
     "beats": [
       {
-        "kicker": "FOOTPRINT",
+        "kicker": "資源占用",
         "tone": "launch",
-        "headline": "A 65.7M-parameter streaming transducer runs on an ESP32-P4 in 2 and 4 bits",
-        "summary": "The target chip has two 400 MHz RISC-V cores, a 128-bit SIMD extension and 32 MB of PSRAM, with no neural accelerator.",
+        "headline": "65.7M 參數的串流 transducer 以 2 位元與 4 位元在 ESP32-P4 上執行",
+        "summary": "目標晶片具備兩顆 400 MHz RISC-V 核心、128 位元 SIMD 擴充指令集與 32 MB PSRAM，沒有神經網路加速器。",
         "sids": [
           "64d5612d6441ca2f"
         ]
       },
       {
-        "kicker": "EVALUATION",
+        "kicker": "評估",
         "tone": "neutral",
-        "headline": "A benchmark proposal for grounded generative speech recognition",
-        "summary": "The paper argues that speech language models moved ASR from transcription to general speech-to-text generation while benchmarks kept one reference transcript per utterance.",
+        "headline": "針對有根據的生成式語音辨識所提出的基準測試",
+        "summary": "論文指出，語音語言模型已讓 ASR 從轉錄走向通用的語音轉文字生成，但基準測試仍然對每段語音只採用一份參考轉錄文字。",
         "sids": [
           "e829938c6d7f203a"
         ]
       },
       {
-        "kicker": "LATENCY",
+        "kicker": "延遲",
         "tone": "now",
-        "headline": "Earlybird predicts words early to cut streaming lag in 29M parameters",
-        "summary": "It starts from the observation that streaming recognizers output a word 90-400 ms after the speaker finishes it.",
+        "headline": "Earlybird 提前預測詞彙，以 29M 參數降低串流延遲",
+        "summary": "論文的出發點是觀察到，串流辨識器會在說話者說完一個詞之後 90-400 ms 才輸出該詞。",
         "sids": [
           "1cd37d39d82ad148"
         ]
       }
     ],
     "open_questions": [
-      "What accuracy does the 2-bit and 4-bit Kroko encoder lose against the full-precision model, and does it run in real time on the ESP32-P4?",
-      "How much of the 90-400 ms output delay does Earlybird remove, and at what word-error cost when a prediction is wrong?",
-      "Do existing speech language models rank differently under a grounded generative benchmark than under single-reference WER?",
-      "Does any of the three papers ship code or weights that others can reproduce?"
+      "2 位元與 4 位元的 Kroko 編碼器相較於全精度模型會損失多少準確率，又能否在 ESP32-P4 上即時執行？",
+      "Earlybird 能消除多少 90-400 ms 的輸出延遲？預測錯誤時，字錯率的代價又是多少？",
+      "現有的語音語言模型在有根據的生成式基準測試下，排名是否與單一參考答案的 WER 不同？",
+      "這三篇論文是否有釋出可供他人重現的程式碼或權重？"
     ],
     "generated_at": "2026-11-12T00:13:57Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "cc443b2834eef1d2",
+      "editorial.take_for_builders": "750dfee68abb1e88",
+      "editorial.why_it_matters": "763c9a90d6d438d9",
+      "editorial.tldr": "5759be8767533203",
+      "editorial.beats[0].kicker": "7cedb59e131ff05a",
+      "editorial.beats[1].kicker": "d618ddb656d0ccb5",
+      "editorial.beats[2].kicker": "4ed0d483050be949",
+      "editorial.beats[0].headline": "7fc0f177821a62d4",
+      "editorial.beats[1].headline": "1fd3dacbecbe2482",
+      "editorial.beats[2].headline": "e899f47d67cdc7fe",
+      "editorial.beats[0].summary": "ce1b5975f878b206",
+      "editorial.beats[1].summary": "225d1c5dcb55c82e",
+      "editorial.beats[2].summary": "cfe7415116ec7d2c",
+      "editorial.open_questions[0]": "e91b0c5fdb56043a",
+      "editorial.open_questions[1]": "a079f198c1f14466",
+      "editorial.open_questions[2]": "152184933ee50608",
+      "editorial.open_questions[3]": "273c9f8fb78741d8",
       "days[0].items[0].editor_note": "b7cea5f451311531",
       "days[1].items[0].editor_note": "4adfdfdd761f4ebe",
       "days[2].items[0].editor_note": "99c6c7bd4161ba27"

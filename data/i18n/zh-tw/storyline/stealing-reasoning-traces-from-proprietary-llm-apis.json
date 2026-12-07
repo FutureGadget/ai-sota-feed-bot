@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/stealing-reasoning-traces-from-proprietary-llm-apis",
   "source_hash": "332d50950dfb57e1271acf9a95c5f5527c845b1788262dbf3094726fd290ac11",
-  "translated_at": "2026-12-06T08:53:25.743516+00:00",
+  "translated_at": "2026-12-07T05:23:07.863330+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "stealing-reasoning-traces-from-proprietary-llm-apis",
@@ -51,48 +51,64 @@
     }
   ],
   "editorial": {
-    "tldr": "A paper says Anthropic, OpenAI, and Google all return encrypted chain-of-thought blocks to API clients that can be replayed back to the API to reconstruct the hidden reasoning trace. Simon Willison surfaced the finding on Aug 11 under the vanity domain stolen-thoughts.com.",
+    "tldr": "一篇論文指出，Anthropic、OpenAI 與 Google 都會向 API 用戶端回傳加密的思維鏈區塊，而這些區塊可重新送回 API，以重建隱藏的推理軌跡。Simon Willison 於 8 月 11 日透過自訂網域 stolen-thoughts.com 披露了這項發現。",
     "stale": false,
-    "whats_new": "A day later, Latent Space's AINews digest picked up the same finding, framing the technique as an inverse of speculative decoding — extracting hidden reasoning instead of accelerating generation.",
-    "why_it_matters": "If your stack proxies, caches, or logs responses from a reasoning-token API, don't treat the encrypted chain-of-thought blocks as inert — this research says they can be replayed to reconstruct reasoning you never had direct access to.",
-    "take_for_builders": "If you proxy or log responses from Claude, GPT, or Gemini's reasoning-token APIs, audit whether your pipeline retains the encrypted chain-of-thought blocks longer than necessary — this research treats them as replayable, not inert.",
+    "whats_new": "一天後，Latent Space 的 AINews 電子報也報導了同一項發現，並將該技術描述為推測式解碼的反向操作：不是加速生成，而是擷取隱藏的推理內容。",
+    "why_it_matters": "若系統會代理、快取或記錄推理 token API 的回應，就不應將加密的思維鏈區塊視為無害；這項研究指出，這些區塊可被重放，藉此重建原本無法直接取得的推理內容。",
+    "take_for_builders": "若會代理或記錄 Claude、GPT 或 Gemini 推理 token API 的回應，應檢查資料處理管線是否將加密的思維鏈區塊保留過久；這項研究將這些區塊視為可重放，而非無害。",
     "status": {
-      "state": "New disclosure",
+      "state": "最新揭露",
       "tone": "alert",
       "changed": "2026-08-11",
-      "reenable": "no vendor response confirmed yet",
-      "detail": "A side-channel technique for reconstructing encrypted chain-of-thought from three major provider APIs surfaced Aug 11 and is still circulating with no confirmed fix."
+      "reenable": "尚未確認任何廠商回應",
+      "detail": "一項側通道技術可從三大供應商的 API 重建加密的思維鏈，8 月 11 日曝光後仍在流傳，目前尚無確認的修補。"
     },
     "beats": [
       {
-        "kicker": "DISCLOSURE",
+        "kicker": "揭露",
         "tone": "launch",
-        "headline": "Encrypted reasoning traces can be replayed off Anthropic, OpenAI, and Google APIs",
-        "summary": "A paper reports all three providers return encrypted chain-of-thought blocks to API clients that can later be replayed back to reconstruct the hidden reasoning.",
+        "headline": "加密的推理軌跡可從 Anthropic、OpenAI 與 Google 的 API 重放取得",
+        "summary": "一篇論文指出，三家供應商都會向 API 用戶端回傳加密的思維鏈區塊，這些區塊之後可被重放，以重建隱藏的推理內容。",
         "sids": [
           "ae0bb8510d8a9c3c"
         ]
       },
       {
-        "kicker": "PICKUP",
+        "kicker": "後續報導",
         "tone": "now",
-        "headline": "Latent Space frames the exploit as speculative decoding's dual-use twin",
-        "summary": "The next day's AINews digest describes the technique as functioning like speculative decoding in reverse — extracting reasoning rather than accelerating it.",
+        "headline": "Latent Space 將此漏洞利用稱為推測式解碼的雙面用途孿生技術",
+        "summary": "隔天的 AINews 電子報將該技術描述為運作方式類似反向的推測式解碼：擷取推理內容，而非加速推理。",
         "sids": [
           "68b415c71f0bdd55"
         ]
       }
     ],
     "open_questions": [
-      "Which specific API endpoints or SDK versions are affected, and have Anthropic, OpenAI, or Google shipped a fix?",
-      "Does replaying the encrypted blocks recover the full reasoning trace, or only partial/statistical information?",
-      "Is this exploitable by any API caller, or does it require a proxy or intermediary sitting on the request path?"
+      "受影響的具體 API 端點或 SDK 版本為何？Anthropic、OpenAI 或 Google 是否已推出修補？",
+      "重放加密區塊能還原完整的推理軌跡，還是只能取得部分或統計性的資訊？",
+      "任何 API 呼叫者都能利用此漏洞，還是需要位於請求路徑上的代理或中介者？"
     ],
     "generated_at": "2026-08-13T05:10:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "2ec4b8af94b0d887",
+      "editorial.status.detail": "2fc94b6a0e7d2b52",
+      "editorial.status.reenable": "a5f54b873620d9c0",
+      "editorial.whats_new": "c53bf70e9873dfce",
+      "editorial.take_for_builders": "be8afa24507005e4",
+      "editorial.why_it_matters": "32b7444178574dd0",
+      "editorial.tldr": "16665bc688112679",
+      "editorial.beats[0].kicker": "406aabdc72417520",
+      "editorial.beats[1].kicker": "d1118fdbbef779b1",
+      "editorial.beats[0].headline": "5fc79c22a0ad5445",
+      "editorial.beats[1].headline": "2ea1444c885b2fda",
+      "editorial.beats[0].summary": "6b651b2192a74154",
+      "editorial.beats[1].summary": "31ee20a419ec8658",
+      "editorial.open_questions[0]": "4c7bd058e38d64e6",
+      "editorial.open_questions[1]": "b66d192505906eaa",
+      "editorial.open_questions[2]": "1465dbe3cb9f2aa9",
       "days[0].items[0].editor_note": "7aecfafbd4a73901",
       "days[1].items[0].editor_note": "e5ce76a9ec2e39fa"
     }

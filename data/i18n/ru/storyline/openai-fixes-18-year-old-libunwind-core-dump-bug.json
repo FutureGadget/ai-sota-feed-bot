@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/openai-fixes-18-year-old-libunwind-core-dump-bug",
   "source_hash": "c0f762231d708c136a2f90cd7f1acf248e1620635c8a30a686bfe960cb9528bf",
-  "translated_at": "2026-12-06T08:18:22.727117+00:00",
+  "translated_at": "2026-12-07T05:02:14.196148+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "openai-fixes-18-year-old-libunwind-core-dump-bug",
@@ -51,40 +51,40 @@
     }
   ],
   "editorial": {
-    "tldr": "OpenAI engineers spent months chasing mysterious crashes in Rockset, the C++ data infrastructure behind ChatGPT search, where functions returned to invalid addresses and stack pointers shifted unexpectedly. Instead of debugging crashes one at a time, they built a pipeline to mine a year of production core dumps for population-level patterns — \"epidemiological debugging.\"",
+    "tldr": "Инженеры OpenAI несколько месяцев искали причину загадочных сбоев в Rockset — C++-инфраструктуре данных, на которой работает поиск ChatGPT. Функции возвращались по недопустимым адресам, а указатели стека неожиданно смещались. Вместо того чтобы разбирать сбои по одному, инженеры построили конвейер, который анализирует годовой массив core dump из продакшена и ищет закономерности на уровне всей выборки — «эпидемиологическую отладку».",
     "stale": false,
-    "whats_new": "InfoQ's write-up details the fix: an 18-year-old GNU libunwind race condition with a roughly 100-picosecond vulnerable window, made real by OpenAI's frequent per-query timer signals, has been patched upstream by reordering the instruction- and stack-pointer updates.",
-    "why_it_matters": "A textbook 18-year-old unwinding-library race only became visible at OpenAI's request volume and signal frequency — a reminder that widely-used systems libraries can hide production-breaking bugs that only trigger at extreme scale or aggressive timer/signal usage.",
-    "take_for_builders": "If your service delivers signals frequently (per-query timers, profilers) on a C/C++ stack that links libunwind for exception unwinding, check whether your build already carries the upstream setcontext fix before writing off 'impossible' crashes as hardware noise.",
+    "whats_new": "В материале InfoQ подробно описано исправление: в GNU libunwind 18 лет существовало состояние гонки с уязвимым окном около 100 пикосекунд. Оно проявлялось из-за частых таймерных сигналов на каждый запрос в OpenAI. Баг исправлен в upstream перестановкой порядка обновления указателя инструкций и указателя стека.",
+    "why_it_matters": "Классическая гонка в библиотеке раскрутки стека, прожившая 18 лет, стала заметна только при объёме запросов и частоте сигналов OpenAI. Это напоминание о том, что в широко используемых системных библиотеках могут скрываться ошибки, ломающие продакшен и проявляющиеся лишь при экстремальных масштабах или активном использовании таймеров и сигналов.",
+    "take_for_builders": "Если ваш сервис часто получает сигналы (таймеры на каждый запрос, профилировщики) на стеке C/C++, который линкуется с libunwind для раскрутки стека при исключениях, проверьте, есть ли в вашей сборке upstream-исправление setcontext, прежде чем списывать «невозможные» сбои на аппаратный шум.",
     "status": {
-      "state": "Resolved · fix upstreamed",
+      "state": "Решено · исправление отправлено в upstream",
       "tone": "resolved",
       "changed": "2026-07-09",
-      "detail": "Root-caused to a silent Azure hardware fault plus an upstream libunwind race condition; the software fix has been submitted upstream."
+      "detail": "Причина найдена: скрытый аппаратный сбой в Azure и состояние гонки в upstream-библиотеке libunwind. Программное исправление отправлено в upstream."
     },
     "beats": [
       {
-        "kicker": "INVESTIGATION",
+        "kicker": "РАССЛЕДОВАНИЕ",
         "tone": "launch",
-        "headline": "OpenAI mines a year of ChatGPT core dumps to catch untraceable Rockset crashes",
-        "summary": "An automated core-dump pipeline replaced one-crash-at-a-time debugging with population-level pattern search across return-to-null and misaligned-stack failures.",
+        "headline": "OpenAI проанализировала годовой архив core dump ChatGPT, чтобы поймать неуловимые сбои Rockset",
+        "summary": "Автоматизированный конвейер для анализа core dump заменил отладку по одному сбою поиском закономерностей по всей выборке — среди сбоев с возвратом по нулевому адресу и с выравниванием стека.",
         "sids": [
           "f1f7d4f8001b4288"
         ]
       },
       {
-        "kicker": "THE FIX",
+        "kicker": "ИСПРАВЛЕНИЕ",
         "tone": "turn",
-        "headline": "Root cause: a silent Azure hardware fault plus an 18-year-old libunwind race condition",
-        "summary": "The software bug's vulnerable window was about 100 picoseconds — only exposed by OpenAI's frequent per-query timer signals — and was closed by reordering the pointer updates.",
+        "headline": "Первопричина: скрытый аппаратный сбой в Azure и 18-летнее состояние гонки в libunwind",
+        "summary": "Уязвимое окно программной ошибки составляло около 100 пикосекунд и проявлялось только из-за частых таймерных сигналов на каждый запрос в OpenAI. Ошибку закрыли перестановкой порядка обновления указателей.",
         "sids": [
           "0f2902f359de6749"
         ]
       }
     ],
     "open_questions": [
-      "Has the libunwind race-condition fix landed in a released version, or only been submitted upstream?",
-      "Did the same Azure hardware fault affect other tenants on that host, or was it isolated to OpenAI's workload?"
+      "Попало ли исправление состояния гонки в libunwind в выпущенную версию или оно пока только отправлено в upstream?",
+      "Затронул ли тот же аппаратный сбой Azure других арендаторов на этом хосте или он ограничился рабочей нагрузкой OpenAI?"
     ],
     "provenance": {
       "f1f7d4f8001b4288": {
@@ -99,6 +99,20 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "285314f7011943b8",
+      "editorial.status.detail": "e31e9972e8f99cb2",
+      "editorial.whats_new": "5090d8a7aa96adb5",
+      "editorial.take_for_builders": "a9405e8c025bc0af",
+      "editorial.why_it_matters": "4c7d4c76b17d58dd",
+      "editorial.tldr": "035804dcdff1078f",
+      "editorial.beats[0].kicker": "92269b88cebfe44b",
+      "editorial.beats[1].kicker": "5d134bd55ced5d06",
+      "editorial.beats[0].headline": "5a5187474e052505",
+      "editorial.beats[1].headline": "ec8ddf7844920a82",
+      "editorial.beats[0].summary": "177dc2d5cab9853b",
+      "editorial.beats[1].summary": "6d769f955e47853e",
+      "editorial.open_questions[0]": "1ed5ca2f8397becb",
+      "editorial.open_questions[1]": "48ae06fadcab4ef2",
       "days[0].items[0].editor_note": "9869118ad19470c8",
       "days[1].items[0].editor_note": "d14a2652d9e90668"
     }

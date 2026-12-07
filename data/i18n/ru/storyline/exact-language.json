@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/exact-language",
   "source_hash": "217a8a703585f153be533c1adb4d42326cba5ebe7e9b81975fbfc09e8457336f",
-  "translated_at": "2026-12-06T08:11:47.791041+00:00",
+  "translated_at": "2026-12-07T04:59:32.422629+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "exact-language",
@@ -68,49 +68,64 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose grouping, not one event: three unrelated arXiv papers that share a theme of exactness guarantees for language models. It began with SpecCTMC (Nov 5), exact speculative sampling for diffusion LMs, then a study of small models trained under an exact verifier (Nov 16).",
+    "tldr": "Это условная подборка, а не единое событие: три несвязанные статьи на arXiv, объединённые темой гарантий точности для языковых моделей. Сначала вышла SpecCTMC (5 нояб.) о точном спекулятивном сэмплировании для диффузионных языковых моделей, затем — исследование небольших моделей, обученных с точным верификатором (16 нояб.).",
     "stale": false,
-    "whats_new": "FrontierReplay (Nov 19) proposes exact prefix-cache reuse for hybrid attention/recurrent models, whose in-place state updates normally limit reuse to saved checkpoint positions.",
-    "why_it_matters": "Each paper targets a correctness guarantee platform teams usually trade away for speed: unchanged output distributions, verifiable decisions, and exact cache reuse.",
-    "take_for_builders": "If you serve hybrid attention/recurrent models, check how your prefix cache handles recurrent state before assuming transformer-style hit rates; otherwise treat these as research to watch, not to deploy.",
+    "whats_new": "FrontierReplay (19 нояб.) предлагает точное повторное использование префиксного кеша для гибридных моделей с вниманием и рекуррентными слоями. Из-за обновления состояния на месте повторное использование там обычно ограничено сохранёнными позициями-чекпойнтами.",
+    "why_it_matters": "Каждая из работ нацелена на гарантию корректности, которой команды платформ обычно жертвуют ради скорости: неизменные распределения выходных данных, проверяемые решения и точное повторное использование кеша.",
+    "take_for_builders": "Если вы сервите гибридные модели с вниманием и рекуррентными слоями, проверьте, как префиксный кеш обрабатывает рекуррентное состояние, прежде чем рассчитывать на долю попаданий как у трансформеров. В остальных случаях это исследования, за которыми стоит следить, а не внедрять.",
     "beats": [
       {
-        "kicker": "SAMPLING",
+        "kicker": "СЭМПЛИРОВАНИЕ",
         "tone": "launch",
-        "headline": "SpecCTMC: parallel diffusion-LM decoding without changing the output distribution",
-        "summary": "Exact continuous-time speculative simulation instead of independent multi-token sampling.",
+        "headline": "SpecCTMC: параллельное декодирование диффузионных языковых моделей без изменения распределения выходных данных",
+        "summary": "Точная спекулятивная симуляция в непрерывном времени вместо независимого сэмплирования нескольких токенов.",
         "sids": [
           "2fb1a0f31494270f"
         ]
       },
       {
-        "kicker": "VERIFICATION",
+        "kicker": "ВЕРИФИКАЦИЯ",
         "tone": "neutral",
-        "headline": "Small models under an exact verifier learn procedure, not judgment",
+        "headline": "Малые модели с точным верификатором учат процедуру, а не суждение",
         "sids": [
           "ce03d967f429d822"
         ]
       },
       {
-        "kicker": "CACHING",
+        "kicker": "КЕШИРОВАНИЕ",
         "tone": "now",
-        "headline": "FrontierReplay: split-free exact prefix caching for hybrid models",
-        "summary": "Targets the gap between coarse state-save grids and wasted reusable prefixes.",
+        "headline": "FrontierReplay: точное префиксное кеширование для гибридных моделей без разбиения",
+        "summary": "Направлена на разрыв между грубой сеткой сохранения состояния и впустую потерянными переиспользуемыми префиксами.",
         "sids": [
           "da45bc7dce4c51b6"
         ]
       }
     ],
     "open_questions": [
-      "Does FrontierReplay ship in an open-source inference server such as vLLM or SGLang?",
-      "What wall-clock speedup does SpecCTMC report over standard masked-diffusion decoding?",
-      "Do exact-verifier results hold for models larger than the small ones studied?"
+      "Появится ли FrontierReplay в инференс-серверах с открытым исходным кодом, таких как vLLM или SGLang?",
+      "Какое ускорение по времени выполнения SpecCTMC показывает по сравнению со стандартным декодированием масочной диффузии?",
+      "Сохраняются ли результаты с точным верификатором для моделей крупнее изученных малых?"
     ],
     "generated_at": "2026-11-21T00:12:20Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "14c00df49761a08b",
+      "editorial.take_for_builders": "33b23cdb74dbd6a3",
+      "editorial.why_it_matters": "86450ca0d80c837d",
+      "editorial.tldr": "8af42255379a2858",
+      "editorial.beats[0].kicker": "1fc53d7b6ac4d6c4",
+      "editorial.beats[1].kicker": "61b46388091b4368",
+      "editorial.beats[2].kicker": "bd4e50f710e00856",
+      "editorial.beats[0].headline": "cfb75d7be1d10f74",
+      "editorial.beats[1].headline": "3d010eb5e21c473d",
+      "editorial.beats[2].headline": "76678b16631c0121",
+      "editorial.beats[0].summary": "9d17fd87f6d69aab",
+      "editorial.beats[2].summary": "5a37d6b1755c98ec",
+      "editorial.open_questions[0]": "2ba081d4957f8688",
+      "editorial.open_questions[1]": "e5a54d6c170e5d17",
+      "editorial.open_questions[2]": "6e57aa42906f5f16",
       "days[0].items[0].editor_note": "abd4faa4c410c5c0",
       "days[1].items[0].editor_note": "fc6180b3cc58e3fd",
       "days[2].items[0].editor_note": "7dd7a60b67cab400"

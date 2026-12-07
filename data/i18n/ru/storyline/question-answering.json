@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/question-answering",
   "source_hash": "348956ee8117a4d1cb73b05b46ff22d7836ab74507baf5d891ec97fbf9f0ec27",
-  "translated_at": "2026-12-06T08:18:59.762557+00:00",
+  "translated_at": "2026-12-07T05:02:29.951389+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "question-answering",
@@ -89,44 +89,44 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research-theme thread of separate arXiv QA papers, not a single event. It opened Nov 12 with SAGE-QA questioning Exact Match scoring on SQuAD 2.0, then JET (Nov 17) targeted tool-calling agents that keep exploring a repository after they already have enough to answer.",
+    "tldr": "Это тематическая подборка отдельных QA-работ на arXiv, а не одно событие. Она началась 12 ноября со статьи SAGE-QA, которая ставит под сомнение оценку по Exact Match на SQuAD 2.0, затем 17 ноября вышла JET — о агентах с вызовом инструментов, которые продолжают исследовать репозиторий, даже когда информации для ответа уже достаточно.",
     "stale": false,
-    "whats_new": "A Nov 25 medical-QA study finds only 44.7-50.6% of claims flagged by a verify-and-revise pipeline were real hallucinations, and the correction step itself introduced 35% of final errors.",
-    "why_it_matters": "Across all five papers, the proxy signal (Exact Match, answerability, hallucination flags, generated-question scores) diverges from real answer quality, so RAG and agent evals built on those proxies can misreport progress.",
-    "take_for_builders": "Before shipping an auto-correct or self-verify step in a RAG pipeline, measure the errors it introduces against a hand-graded sample, not just the ones it flags; treat all five papers as preprints.",
+    "whats_new": "Исследование медицинского QA от 25 ноября показало: лишь 44,7–50,6% утверждений, отмеченных конвейером verify-and-revise, действительно были галлюцинациями, а сам шаг исправления привёл к 35% итоговых ошибок.",
+    "why_it_matters": "Во всех пяти работах прокси-сигнал (Exact Match, answerability, флаги галлюцинаций, оценки сгенерированных вопросов) расходится с реальным качеством ответов, поэтому оценки RAG и агентов, построенные на таких прокси, могут искажать картину прогресса.",
+    "take_for_builders": "Перед внедрением шага автоисправления или самопроверки в RAG-конвейер стоит измерить ошибки, которые он вносит, на размеченной вручную выборке, а не только те, что он отмечает. Все пять работ следует считать препринтами.",
     "beats": [
       {
-        "kicker": "EVALUATION",
+        "kicker": "ОЦЕНКА",
         "tone": "launch",
-        "headline": "SAGE-QA challenges Exact Match scoring for grounded, abstention-aware QA",
-        "summary": "Scores whether an answer is supported by the passage or correctly abstains on SQuAD 2.0.",
+        "headline": "SAGE-QA оспаривает оценку по Exact Match для QA с опорой на источник и возможностью отказа от ответа",
+        "summary": "Оценивает, подтверждается ли ответ фрагментом текста или модель корректно отказывается отвечать, на SQuAD 2.0.",
         "sids": [
           "2e73b9cb16efae6d"
         ]
       },
       {
-        "kicker": "AGENTS",
+        "kicker": "АГЕНТЫ",
         "tone": "rising",
-        "headline": "JET tunes code-repository QA agents to stop exploring once they have enough",
-        "summary": "Targets tool-calling agents that keep invoking tools after gathering sufficient evidence.",
+        "headline": "JET настраивает QA-агентов по репозиториям кода так, чтобы они прекращали поиск, когда информации достаточно",
+        "summary": "Нацелена на агентов с вызовом инструментов, которые продолжают обращаться к ним после сбора достаточных данных.",
         "sids": [
           "950bd91368b8cd66"
         ]
       },
       {
-        "kicker": "FAILURE MODE",
+        "kicker": "СБОЙ",
         "tone": "turn",
-        "headline": "Verify-and-revise on cardiology guidelines: the fixer causes a third of the errors",
-        "summary": "Over four ESC guidelines, about half of flagged claims were false alarms, and revisions introduced 35% of final errors.",
+        "headline": "Verify-and-revise на кардиологических руководствах: исправляющий шаг вызывает треть ошибок",
+        "summary": "На четырёх руководствах ESC около половины отмеченных утверждений оказались ложными срабатываниями, а исправления внесли 35% итоговых ошибок.",
         "sids": [
           "c02d3094c82964f9"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Memory structures for QA: better structure scores do not always mean better answers",
-        "summary": "Scene-graph memory and self-editing knowledge bases both show gains on internal metrics that do not fully carry to QA accuracy or human questions.",
+        "headline": "Структуры памяти для QA: высокие оценки структуры не всегда означают лучшие ответы",
+        "summary": "Память на основе графов сцен и саморедактируемые базы знаний улучшают внутренние метрики, но этот выигрыш не полностью переносится на точность QA и вопросы, написанные людьми.",
         "sids": [
           "301a9b3d0d28ce80",
           "bc5735225c73ef8a"
@@ -134,17 +134,38 @@
       }
     ],
     "open_questions": [
-      "How far do SQuAD 2.0 model rankings move when scored with SAGE-QA instead of Exact Match?",
-      "Is SAGE-QA's grounding check released as code that can be dropped into an existing RAG eval harness?",
-      "Does JET's early-stopping cut tool calls on repositories outside its training benchmark without lowering answer accuracy?",
-      "Does a stricter hallucination detector make verify-and-revise a net gain, or should flagged claims be routed to abstention instead of rewriting?",
-      "Does Knowledge-Base Gradient Descent improve results on human-written questions in any follow-up evaluation?"
+      "Насколько изменятся рейтинги моделей на SQuAD 2.0, если оценивать их по SAGE-QA, а не по Exact Match?",
+      "Опубликована ли проверка опоры на источник из SAGE-QA в виде кода, который можно встроить в существующую систему оценки RAG?",
+      "Сокращает ли ранняя остановка в JET число вызовов инструментов на репозиториях вне обучающего бенчмарка, не снижая точность ответов?",
+      "Делает ли более строгий детектор галлюцинаций verify-and-revise полезным в целом, или отмеченные утверждения лучше направлять на отказ от ответа, а не переписывать?",
+      "Улучшает ли Knowledge-Base Gradient Descent результаты на вопросах, написанных людьми, в каких-либо последующих оценках?"
     ],
     "generated_at": "2026-11-29T00:12:21Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "c7ed031251884c40",
+      "editorial.take_for_builders": "efc35cae833f672e",
+      "editorial.why_it_matters": "0dc5fb6a4aca8a4d",
+      "editorial.tldr": "e1dad9e5ecf696fd",
+      "editorial.beats[0].kicker": "d618ddb656d0ccb5",
+      "editorial.beats[1].kicker": "370f346f47cb65d9",
+      "editorial.beats[2].kicker": "4b1e4beb487b3a9e",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "0f17f8c864388688",
+      "editorial.beats[1].headline": "cb0b03ae0fd1b623",
+      "editorial.beats[2].headline": "41be7a834d75bcce",
+      "editorial.beats[3].headline": "e4a5ddddf9c502d4",
+      "editorial.beats[0].summary": "6310cfc09832d560",
+      "editorial.beats[1].summary": "157fabe9db300ccc",
+      "editorial.beats[2].summary": "428708ff213f9cf5",
+      "editorial.beats[3].summary": "18954fffed933450",
+      "editorial.open_questions[0]": "d4941daea6ae198d",
+      "editorial.open_questions[1]": "72c4b68f779c82ec",
+      "editorial.open_questions[2]": "f118cad10d13e714",
+      "editorial.open_questions[3]": "1207bdd3a25bfec8",
+      "editorial.open_questions[4]": "aa4cd66210ba695c",
       "days[0].items[0].editor_note": "05941e9692b45019",
       "days[1].items[0].editor_note": "cf13581f2b6c512f",
       "days[2].items[0].editor_note": "98c517c19656b159",

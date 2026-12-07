@@ -1,0 +1,1477 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/tool-use",
+  "source_hash": "6c7df1f01e7271049148fc41a56d4624828354b069ffd3697bf30bcea6b5dba3",
+  "translated_at": "2026-12-07T05:35:20.706362+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "tool-use",
+  "kind": "obstacle",
+  "title": "代理透過脆弱、臨時拼湊的整合方式接觸外部世界",
+  "area": "tool-use",
+  "status": "active",
+  "summary": "代理的實用程度取決於它能呼叫的工具，但過去每一種整合都是量身打造：手寫的 REST APIs 包裝層、模型容易誤用的脆弱 schema，以及缺乏共通的工具探索與授權方式。\n將代理連接到真實系統，耗費了大部分的工程心力，而且在正式環境中會以模型看不到的方式出錯。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>代理的實用程度取決於它能呼叫的工具，但過去每一種整合都是量身打造：手寫的 REST APIs 包裝層、模型容易誤用的脆弱 schema，以及缺乏共通的工具探索與授權方式。將代理連接到真實系統，耗費了大部分的工程心力，而且在正式環境中會以模型看不到的方式出錯。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>底層連線正朝協定層標準化。</strong><a href=\"/topic/mcp\">MCP</a> 以相同方式為所有代理描述、探索與呼叫工具，因此各應用程式自行串接的問題大致已經解決。企業有兩種採用途徑：專為代理打造的原生端點，或（更常見的）在既有服務前方加上輕量覆蓋層與自動產生的 MCP 介面。</p>\n<p><strong>工具探索現在是檢索問題。</strong>當代理能接觸數十個連接器時，載入每一個 schema 會耗用上下文，並降低工具選擇的品質。目前的 harness 預設會搜尋工具目錄，並讓中間結果不進入模型的上下文。廠商的數據顯示，這不只節省 token 預算，也提升了準確度。工具定義（名稱、具型別的限制、範例輸入、結果大小）被視為一門設計準則。</p>\n<p><strong>呼叫行為仍是未解的問題。</strong>在乾淨的工具組上表現良好的代理，一旦工具逾時或回傳錯誤資料，表現就會下滑，常見情況是捏造看似合理的結果，而不是回報失敗。在工具呼叫的同時啟用 JSON-schema 輸出，可能讓開放權重模型完全無法呼叫工具。對策是圍繞工具調校或訓練 harness：在權重凍結下搜尋 harness 設定，或將 harness 的 rollout 記錄為 RL 資料。</p>\n<p><strong>治理正在提前到呼叫之前。</strong>除了誰可以連接之外，團隊現在會在呼叫執行前驗證所提出的呼叫，並針對呼叫序列撰寫政策，因為逐次請求的檢查無法發現並行濫用。時序政策需要有狀態的追蹤，並會放棄部分形式化保證。核准也必須跟隨工具的版本：多數向後相容的 MCP schema 更新都會放寬某個參數，而用戶端不會為此重新要求核准。</p>\n<p>正式環境的部署會讓模型的職責保持狹窄：負責編排與語言，其餘由專用元件、核准機制與隔離執行來完成。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>工具整合是代理中看起來像一般分散式系統的部分：驗證、速率限制、重試、多租戶、沙箱。多數正式環境的事故出在這裡，而不是模型。</p>\n<p>像 MCP 這樣的協定，把 N×M 個客製連接器簡化為單一介面，但也使<strong>授權與爆炸半徑</strong>成為核心問題：每個對外公開的工具都是新的權限，也是新的攻擊面（參見<a href=\"/topic/prompt-injection\">提示詞注入</a>與<a href=\"/topic/agent-sandboxing\">代理沙箱</a>）。</p>\n<p>自建或採購的決策現在變成「採用該協定並治理連接器」，再加上測試工具失敗時代理的行為，而不是「再寫一個 API 包裝層」。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "agent-native-surfaces",
+      "title": "將既有系統公開為代理可呼叫的工具",
+      "summary": "團隊要不是打造代理原生端點，就是透過輕量覆蓋層、自動產生的 MCP 介面或各應用程式的能力，包裝既有執行中的系統；在企業中，包裝方式佔上風。",
+      "count": 7
+    },
+    {
+      "key": "discovery-and-definitions",
+      "title": "大規模下的工具探索與定義品質",
+      "summary": "在提示詞中列出所有 schema 會耗用上下文並影響工具選擇，因此 harness 現在改為搜尋工具目錄，團隊也將工具定義視為一門設計準則。",
+      "count": 10
+    },
+    {
+      "key": "calling-reliability",
+      "title": "讓呼叫迴圈更可靠",
+      "summary": "標準化的連線並不會讓呼叫行為自動變得可靠；不穩定的工具、schema 限制的干擾與連線失敗都是可衡量的失敗模式，而 harness 本身現在也被調校或訓練來修正這些問題。",
+      "count": 16
+    },
+    {
+      "key": "guarding-the-call",
+      "title": "在執行前檢查並管控工具呼叫",
+      "summary": "控管重點正從限定工具可接觸的範圍，轉向在執行前檢查每次呼叫，並針對呼叫序列撰寫政策，代價是需要有狀態的追蹤。",
+      "count": 11
+    },
+    {
+      "key": "production-runtimes",
+      "title": "在正式環境中執行會呼叫工具的代理",
+      "summary": "雲端執行環境現在開始代管工具迴圈，而正式環境的部署則讓模型只負責編排，由專用元件、核准機制與隔離來承擔實際工作。",
+      "count": 5
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-02-switchboard-five-tool-front-door",
+      "topic": "tool-use",
+      "date": "2026-12-02",
+      "title": "MCP 入口只顯示 5 個查詢工具而非 184 個，將前置工具 token 從約 54K 降至約 800",
+      "theme": "discovery-and-definitions",
+      "html": "<p>個人開源專案 <strong>switchboard</strong> 位於 MCP gateway 前端，對外提供 <code>search</code>、<code>describe</code>、<code>read</code>、<code>write</code> 與 <code>more</code>。<code>search</code> 以 BM25 對該路由的工具進行排序。在作者的環境中，<strong>184 個工具定義在任何呼叫之前就要耗費約 53,908 個 token</strong>；放在 switchboard 後方，前置成本為<strong>約 779</strong>（以字元數除以 4 估算）。</p>\n<p>寫入操作由設定決定，而非工具本身的描述：未列出的伺服器預設視為寫入，<code>destructiveHint</code> 則會強制視為寫入。每次寫入都會送到 Telegram 由人工審核，並顯示所有引數，僅以完全相同的引數執行一次；若遭拒絕、逾時或服務中斷，則安全失敗（fail closed）。</p>\n<p>對開發者而言：延遲查找工具可省去定義所造成的成本，而讀取／寫入的分類應由營運者掌握。</p>",
+      "evidence": [
+        {
+          "sid": "a2c9a9ada259f76c",
+          "title": "What do your MCP tools cost your agent before it starts?"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        },
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-t-lens-tool-call-withholding",
+      "topic": "tool-use",
+      "date": "2026-12-01",
+      "title": "隱藏狀態探針在 BFCL 上於 5% 誤報率下，攔下 52% 不適當的工具呼叫",
+      "theme": "guarding-the-call",
+      "html": "<p>T-Lens 是一種免訓練方法，會讀取模型的隱藏狀態，取得不確定性與工具是否適用這兩項訊號，並在訊號不符時攔下呼叫。在 BFCL 上，它在 <strong>5%</strong> 的誤報率下攔截了 <strong>52%</strong> 的不當呼叫，並指出是哪項訊號觸發。</p>\n<p>對開發者而言：這是一種呼叫前的防護機制，由於需要讀取激活值，因此必須使用開放權重模型。它可與 schema 及政策檢查互補，後兩者只能看到呼叫的引數，無法判斷模型是否根本不該呼叫。</p>",
+      "evidence": [
+        {
+          "sid": "6c08f44d832359ed",
+          "title": "T-Lens: Explainable Tool-Call Withholding Beyond Uncertainty"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-01-absence-conventions-stateful-tools",
+      "topic": "tool-use",
+      "date": "2026-12-01",
+      "title": "模型會誤判有狀態工具呼叫中省略與 null 的欄位；規則反轉時準確率從 76% 降至 50%",
+      "theme": "calling-reliability",
+      "html": "<p>A benchmark on how LLMs treat omitted, null, and default-valued fields in stateful tool calls finds accuracy drops from <strong>76.2% to 49.5%</strong> when the convention for what an omission means is reversed. Models carry a prior about absence (&quot;missing means unchanged&quot;) rather than reading the tool&#x27;s stated rule.</p>\n<p>For builders: PATCH-style update tools are a silent failure point. Make absence explicit in the schema, for example a required field or an explicit <code>clear</code> value, instead of relying on the model to honor a documented convention.</p>",
+      "evidence": [
+        {
+          "sid": "ee795dab51683561",
+          "title": "Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-30-map-mcp-sql-intent",
+      "topic": "tool-use",
+      "date": "2026-11-30",
+      "title": "MAP 在以資料庫為後端的 MCP 伺服器中，將模型產生的 SQL 重新對應到經授權的意圖",
+      "theme": "guarding-the-call",
+      "html": "<p>以資料庫為後端的 MCP 伺服器會使用長期有效的憑證執行模型產生的 SQL，而資料庫無法檢查查詢是否符合使用者所授權的內容。arXiv 上的系統 MAP 加入一層機制，在查詢抵達資料庫前重新對應執行期意圖，使檢查針對代理實際想做的事，而非憑證被授予的全部權限。</p>\n<p>對開發者而言：目前交給 MCP 伺服器的讀寫連線字串就是授權邊界。在這類意圖檢查成熟之前，應依工具劃分資料庫角色範圍，並將寫入操作放在另一組權限更窄的憑證之後。</p>",
+      "evidence": [
+        {
+          "sid": "62ef5154e861b274",
+          "title": "MAP: Remapping Runtime Intent in Database-Backed Model Context Protocol (MCP) Servers"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        },
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27-clawdcursor-screen-fallback",
+      "topic": "tool-use",
+      "date": "2026-11-27",
+      "title": "Clawdcursor 讓代理以螢幕操控作為最後手段的工具層，並回報每個動作是否成功",
+      "theme": "agent-native-surfaces",
+      "html": "<p>Clawdcursor 是開源的 MCP 伺服器，提供六項工具，可在沒有 API、CLI 或檔案編輯途徑時操作 Windows、macOS 或 Linux 桌面。它會為每個應用程式選擇最便宜且可靠的路徑：在瀏覽器中使用頁面本身，在桌面應用程式中使用無障礙樹，再來是文字辨識，截圖則是最後手段。它以名稱（如「Confirm button」）而非座標來定位元素。每次動作之後，它都會告知代理該動作是否生效。</p>\n<p>對開發者而言：電腦操作是後備方案，而非主要介面。應將其排在 API 之後，並選擇能回傳結構化的逐動作成功訊號的工具，而不是讓模型自行判讀截圖。</p>",
+      "evidence": [
+        {
+          "sid": "8d7a908ee5c63b7b",
+          "title": "Clawdcursor, a desktop agent that runs UI tasks in the background"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-26-prior-pre-call-reasoning",
+      "topic": "tool-use",
+      "date": "2026-11-26",
+      "title": "當 SFT 軌跡在呼叫前省略推理時，工具使用能力會在 RL 中退化；較深入的呼叫前推理則能保住",
+      "theme": "calling-reliability",
+      "html": "<p>PRIOR 研究微調後的代理為何在後續 RL 中不再呼叫工具。在每次工具呼叫前推理很少的 SFT 軌跡，會在 RL 期間喪失工具使用能力。針對較長的呼叫前推理來篩選 SFT 資料，可在多項基準測試中提升 RL 後的準確率。</p>\n<p>對自行訓練工具使用模型的開發者而言：應稽核 SFT 軌跡中每次呼叫前是否有推理，而不只是呼叫是否正確。僅含呼叫的簡短軌跡在 SFT 後看似正常，但 RL 一開始仍可能崩壞。</p>",
+      "evidence": [
+        {
+          "sid": "adca41e514a08c77",
+          "title": "PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-26-gramdelta-evolving-grammars",
+      "topic": "tool-use",
+      "date": "2026-11-26",
+      "title": "GramDelta 為生成中途新增的文法規則更新解碼遮罩，延遲比重放低 11 倍",
+      "theme": "calling-reliability",
+      "html": "<p>受限解碼通常假設文法固定。當代理的輸出文法在執行期擴增時（例如工作階段中途註冊工具 schema），引擎必須重播已提交的前綴來重建解析狀態。GramDelta 以增量方式處理僅追加的規則新增，不需重播即可更新解析狀態與下一個 token 的遮罩。作者回報中位數更新延遲降低 <strong>10.7-11.5 倍</strong>。</p>\n<p>對開發者而言：動態工具目錄與結構化輸出不必二選一。增量文法更新讓伺服器能在串流中途新增 schema，而不會造成延遲飆升。</p>",
+      "evidence": [
+        {
+          "sid": "aa06bc3c1c64285e",
+          "title": "From Grammar Deltas to Token Masks: Incremental Constrained Decoding under Runtime Grammar Evolution"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-uber-skills-marketplace",
+      "topic": "tool-use",
+      "date": "2026-11-25",
+      "title": "Uber 的技能市集：5,000 多項技能、每月超過 100 萬次呼叫，需要分級與評估",
+      "theme": "discovery-and-definitions",
+      "html": "<p>Uber 的共用代理技能市集（以 Markdown <code>SKILL.md</code> 撰寫的工作流程，可附帶腳本）從 2025 年 10 月的 <strong>1</strong> 個技能，成長到一年後超過 <strong>5,000</strong> 個，單月呼叫次數超過 <strong>100 萬</strong>次。代理分三個階段載入技能，因此在使用前，數千個技能各自只占一小段描述。在這個規模下，Uber 依品質將技能分級並評估各次呼叫，同時借助代理協助維護。</p>\n<p>對開發者而言：一旦任何人都能發布技能，目錄就會變成類似套件登錄庫的品質問題。在技能暴增之前，應先規劃所有權、分級與逐次呼叫的評估。</p>",
+      "evidence": [
+        {
+          "sid": "fa093a6918b68912",
+          "title": "How Uber Evals 1 Million Agent Skill Invocations a Month"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-compiled-web-operations",
+      "topic": "tool-use",
+      "date": "2026-11-25",
+      "title": "將網頁編譯為具型別的操作，使長任務完成率從 46% 提升至 76%",
+      "theme": "agent-native-surfaces",
+      "html": "<p>Protocolis 在首次造訪頁面時，就把頁面控制項編譯成具型別的操作，過程不需模型推論、網站專屬程式碼或先前造訪紀錄。由模型挑選操作，編譯器負責執行、重新讀取頁面並回報變更內容，因此模型無需花費成本去讀取頁面或確認上一個動作。在所有受測系統都嘗試的長任務上，它完成了 <strong>76%（80/105）</strong>，最佳替代方案則為 <strong>46%</strong>；它在任何條件下都未低於 <strong>55%</strong>，而最便宜的替代方案每完成一項任務的成本高出 <strong>1.9-26 倍</strong>。所有數字皆由作者提供。</p>\n<p>對開發者而言：當網站不提供代理介面時，由自己這端運作的確定性編譯器可取代大部分逐步讀取頁面的工作。</p>",
+      "evidence": [
+        {
+          "sid": "84e1309d18f8c037",
+          "title": "Compiling web applications into verified operations for AI agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-cloudflare-search-for-agents",
+      "topic": "tool-use",
+      "date": "2026-11-25",
+      "title": "Cloudflare 把代理的網站搜尋變成一個開關：自動建立索引，並可在網站自己的網域上被探索",
+      "theme": "agent-native-surfaces",
+      "html": "<p><strong>Search for Agents</strong> 會為 Cloudflare zone 建立 AI Search 執行個體、為其內容建立索引，並在網站自己的網域上提供可被探索的搜尋 API，支援 HTTP <code>QUERY</code>。它承襲 <em>Markdown for Agents</em>，後者透過邊緣端的內容協商將 HTML 轉換為 Markdown。所有方案皆可使用，包括有限制的 Free 方案。</p>\n<p>對開發者而言：網站開始發布自己的檢索端點。代理若查詢網站的搜尋 API 而非爬取頁面，能以更少的 token 取得更新、範圍更明確的結果。</p>",
+      "evidence": [
+        {
+          "sid": "48919c55052d9c92",
+          "title": "Introducing Search for Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-catalog-weakest-link",
+      "topic": "tool-use",
+      "date": "2026-11-25",
+      "title": "逐次攻擊的封鎖掩蓋了目錄層級的風險：封鎖率 92%，但 99% 的 200 工具目錄仍會洩漏",
+      "theme": "guarding-the-call",
+      "html": "<p>Runtime controls such as ChainCaps rely on per-tool manifests stating what each tool may read and where output may go. Evaluations report <strong>per-attack blocking</strong>, but a catalog is only as safe as its weakest manifest: with <em>M</em> policies each wrong with probability <em>p</em>, exposure is <code>1-(1-p)^M</code>. In synthetic catalogs, blocking held at <strong>92%</strong> while catalog vulnerability rose from <strong>22% at 10 tools to 99% at 200</strong>. On <strong>114 real MCP tools</strong>, model-written manifests blocked 89% of attacks yet left <strong>9 of 15</strong> catalogs open. Errors cluster by author, so a 200-tool catalog acts like about 5 independent decisions.</p>\n<p>For builders: report catalog-level exposure and sink coverage, and review manifests per author, not per tool.</p>",
+      "evidence": [
+        {
+          "sid": "db68a7b8e354aade",
+          "title": "Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24-silent-tool-failure",
+      "topic": "tool-use",
+      "date": "2026-11-24",
+      "title": "在注入工具故障的情況下，代理正確復原的比例為 19-68%，並在 6-26% 的執行中捏造結果",
+      "theme": "calling-reliability",
+      "html": "<p><em>When Tools Fail, Agents Fabricate</em> injected faults into <strong>2,100 runs</strong> across four tool-using agents. Correct recovery ranged from <strong>19% to 68%</strong>, and <strong>6-26%</strong> of runs ended with the agent confidently reporting a result the failed tool never produced. A verification-first monitor, which checks claims against actual tool outputs before accepting them, cut fabrication from <strong>17.3% to 10.8%</strong>.</p>\n<p>For builders: a tool error is not a crash you will see; it is often a plausible answer. Return explicit error states from tools and check the final answer against the recorded tool outputs, not the agent&#x27;s summary of them.</p>",
+      "evidence": [
+        {
+          "sid": "aab56d32e7581342",
+          "title": "When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24-schemacaps-widening",
+      "topic": "tool-use",
+      "date": "2026-11-24",
+      "title": "多數「相容」的 MCP schema 更新會擴大已核准工具的能力範圍，而用戶端完全不會重新核准",
+      "theme": "guarding-the-call",
+      "html": "<p><em>SchemaCaps</em> surveyed 8 MCP clients and scanners and found none that re-approves a tool when its input schema widens. In a pilot over <strong>604 releases of 39 public MCP servers</strong>, <strong>412 of 580</strong> backward-compatible schema changes widened some argument, and at least <strong>76</strong> added or widened an authority-bearing one. The paper proposes a re-approval rule based on subschema inclusion, backed by a Coq proof and 48 regression tests; it asks for 645 re-approvals where pinning every change would ask 1,197.</p>\n<p>For builders: approving a tool once approves its future versions too. Diff the input schema on every server update and re-prompt when an argument gains range or a new field appears.</p>",
+      "evidence": [
+        {
+          "sid": "388bf86f443549e4",
+          "title": "SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent's Authority"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        },
+        {
+          "slug": "version-pinning",
+          "title": "Version pinning, compatibility ranges, and staged upgrades"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-23-verfy-pinned-tool-definitions",
+      "topic": "tool-use",
+      "date": "2026-11-23",
+      "title": "Verfy 以雜湊值鎖定 MCP 工具定義，並封鎖在核准後描述被更動的工具",
+      "theme": "guarding-the-call",
+      "html": "<p>Verfy 是採 MIT 授權的 CLI，會鎖定每個已核准 MCP 工具定義的 SHA-256。當伺服器發布更新、改寫了工具描述時，<code>verfy lock check</code> 會失敗，其閘道也會隱藏該工具並拒絕呼叫。它也會在執行前讀取指令碼，以保護 Claude Code 的工具呼叫，例如在看似無害的 <code>python fix.py</code> 中，標出會刪除家目錄的那一行，並簽發簽章收據。</p>\n<p>給開發者的建議：當伺服器能更動工具時，只核准一次並不夠；應像釘選相依套件一樣釘選工具定義。</p>",
+      "evidence": [
+        {
+          "sid": "bdedb1e4ef84ac62",
+          "title": "Show HN: Verfy – checks an AI coding agent's tool calls before they run"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-gemini-tool-retrieval-deferred-schemas",
+      "topic": "tool-use",
+      "date": "2026-11-20",
+      "title": "Gemini API Tool Retrieval 依需求載入工具 schema，而不是每次呼叫都送出整個工具庫",
+      "theme": "discovery-and-definitions",
+      "html": "<p>Google 在 Gemini Interactions API 中以預覽形式新增 Tool Retrieval。開發者加入 <code>tool_search</code> 工具並設定 <code>defer_loading: true</code>，模型只會在需要某個工具時，才擷取該工具的參數 schema。Google 表示，這能減少輸入 token 與延遲，並在工具庫變大時維持工具選擇的準確度；公告中未公布任何數據。</p>\n<p>這讓 Gemini 與已經改為搜尋工具目錄、而非列出每個 schema 的框架站在同一陣線。給開發者的建議：大型工具庫不再迫使你自行預先篩選工具，但工具描述現在等同搜尋索引，需要與 schema 一樣用心撰寫。</p>",
+      "evidence": [
+        {
+          "sid": "056cf0b58a3dbace",
+          "title": "Introducing Tool Retrieval in the Gemini API"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-19-reversibility-classes",
+      "topic": "tool-use",
+      "date": "2026-11-19",
+      "title": "為 536 個 MCP 工具建立的可逆性分類，擋下了讀寫分離所漏掉的每一次可歸因攻擊",
+      "theme": "guarding-the-call",
+      "html": "<p>有權限呼叫工具，並不代表錯誤可以復原。這篇論文定義了<strong>五級可逆性詞彙</strong>，搭配對引數敏感的規則、保守的預設值，以及擷取先前狀態的契約，並套用於 <strong>20 個 MCP 伺服器中的 536 個工具</strong>。</p>\n<p>在 2,158 次記錄的執行中，工作階段守衛在<strong>全部 29 次</strong>可歸因的攻擊執行裡都攔下了動作，而單純的讀／寫代理只攔下 18 次，同時在 1,209 次良性執行中僅增加 9 個核准點。481 個工具中有 118 個，其原生 MCP 註解與登錄表不一致。復原實驗顯示，能否還原取決於擷取了哪些狀態。給開發者的建議：依還原成本而非讀／寫來分類工具，且不要信任伺服器提供的註解作為該分類。</p>",
+      "evidence": [
+        {
+          "sid": "905f6a523982b910",
+          "title": "Can You Undo It? Reversibility Classes for AI Agent Actions"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-sandboxing",
+          "title": "Sandboxing, scoped credentials, and guardrails"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-17-recovery-advice-needs-controls",
+      "topic": "tool-use",
+      "date": "2026-11-17",
+      "title": "工具故障後的通用復原建議使代理成功率下降 8.3 個百分點；經測試的政策則提升約 10 個百分點",
+      "theme": "calling-reliability",
+      "html": "<p>AgentFaultBench 對在隔離 GitLab 中工作的 LangGraph 與 CrewAI 代理注入工具錯誤，並檢查最終的檔案、issue、必要的讀取與回應。在 1,944 次規劃執行中，與中性提醒相比，復原建議使成功率的變化分別為 <strong>-8.33</strong>、0.00 與 +1.06 個百分點。</p>\n<p>修訂後的復原策略在六個未見過的任務上測試，達到 <strong>161/192</strong> 個正確的最終狀態，中性回饋則為 142/192，提升約 <strong>10 個百分點</strong>。GPT-4o mini 有進步；Claude 與 Sol 本來就已完成可復原的案例。研究未進行人工驗證。</p>\n<p>給開發者的建議：錯誤訊息與復原提示屬於提示詞變更，可能造成反效果。應以中性回饋作為對照組來測試，並驗證最終狀態，而非代理的自我回報。</p>",
+      "evidence": [
+        {
+          "sid": "b9f35f290ebb4bb0",
+          "title": "AgentFaultBench: State-Verified Evaluation of Tool-Fault Recovery"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-15-skills-as-progressive-disclosure",
+      "topic": "tool-use",
+      "date": "2026-11-15",
+      "title": "技能描述應說明何時載入該技能，因為描述過多會降低選擇的品質",
+      "theme": "discovery-and-definitions",
+      "html": "<p>PostHog 在 28 項產品中運作 <strong>226 個</strong>內部技能與 <strong>187 個</strong> <code>SKILL.md</code> 檔案。其心得是：技能是漸進式揭露的路由器。只有名稱與描述會留在上下文中，因此應說明<em>何時</em>該使用該技能，而不是它是什麼。</p>\n<p>技能太多或描述太長都有害。PostHog 觀察到，當描述佔滿其 PostHog AI 的上下文時，代理的效果會下降，並引用 Databricks 的發現：選錯技能的情況會隨技能數量增加。其 SQL 技能是一個精簡的工作流程，連結到 26 個 schema 檔案與 22 種查詢模式。</p>\n<p>過度具體的步驟（「讀取 auth.py 的第 40-120 行」）會在程式庫變動時失效；目標層級的指引則能延續。給開發者的建議：將一律載入的描述文字，視同工具目錄來控管預算。</p>",
+      "evidence": [
+        {
+          "sid": "3064a8ace1fdfaeb",
+          "title": "What nobody tells you about writing agent skills"
+        }
+      ],
+      "also": [
+        {
+          "slug": "context-compaction",
+          "title": "Context compaction: summarize, compress, and curate the working set"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-13-toolturns-follow-ups-degrade",
+      "topic": "tool-use",
+      "date": "2026-11-13",
+      "title": "最佳代理能解決 69.6% 的單一工具請求，但在三輪對話中只能解決 39.8%",
+      "theme": "calling-reliability",
+      "html": "<p>ToolTurns 涵蓋 1,827 個工具與 11,004 個 API 端點上的 2,620 個問題。每段對話都以刻意描述不完整的請求開場，再加上兩個依賴上下文的後續請求，因此代理必須釐清需求、呼叫工具，並記住先前的輪次。模擬使用者會揭露被保留的上下文。</p>\n<ul><li><strong>錯誤累積：</strong>在九個模型中，表現最好者能解決 69.6% 的單一請求，並完成 39.8% 的完整對話。</li><li><strong>後續請求更難：</strong>每個模型在後續請求上的得分都低於第一個請求。</li><li><strong>評分標準會誤導：</strong>對話品質的評分標準分數與任務成功率，對模型的排名可能大不相同。</li></ul>\n<p>單一請求的工具基準測試會高估對話式代理。應對整段對話評分，且不要把對話品質評分標準當作任務成功的替代指標。以上為論文報告的結果；使用者模擬器為開源。</p>",
+      "evidence": [
+        {
+          "sid": "7f9cd8c3ff5fb56c",
+          "title": "ToolTurns: Benchmarking LLM Agents in Multi-Turn Dialogue"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-12-error-delivery-changes-recovery",
+      "topic": "tool-use",
+      "date": "2026-11-12",
+      "title": "工具錯誤出現在對話中的位置，會改變模型是重試、修正還是放棄",
+      "theme": "calling-reliability",
+      "html": "<p>一篇論文固定錯誤文字，改變其放置位置、指引、保留的歷史與輪次結構，並在 13 個參數量從 3B 到 70B 的開放模型上進行測試。</p>\n<p>將錯誤作為新的使用者輪次傳遞並保留失敗的交換內容，可避免 Llama 模型在移除該交換內容時出現的嚴重停止失敗。作為推論引擎中可選用的復原層，它使 ToolMaze 在明確錯誤上的成功率，7-8B 模型提高 14.2 個百分點，32-70B 模型提高 10.5 個百分點。</p>\n<p>在 24 個含無聲損毀的任務上沒有可測得的提升，也並非對每個模型都最好。若用戶端被告知確切的故障類型，表現還會更好。以上為論文報告的結果。</p>\n<p>給開發者的建議：依模型測試錯誤的傳遞方式，並在框架提供時傳入具型別的故障類型。</p>",
+      "evidence": [
+        {
+          "sid": "41573f419013b0c4",
+          "title": "Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-07-approved-is-not-exactly-once",
+      "topic": "tool-use",
+      "date": "2026-11-07",
+      "title": "人工核准不等於恰好一次：當機後恢復執行會重放已核准的付款",
+      "theme": "production-runtimes",
+      "html": "<p>Call4Agents 是單一作者開發的無相依套件 Python 函式庫（Show HN，作者自述），針對核准流程中的一處缺口：人類回答「yes」，並不代表工具呼叫只會執行一次。作者的文章重現了一次已核准的付款，接著發生當機，再依文件記載的方式恢復，結果在 LangGraph、Pydantic AI 與 OpenAI Agents SDK 中都出現 <strong>2 筆付款</strong>。</p>\n<p>該函式庫可包裹現有執行中的代理（包括 MCP 伺服器），讓已核准的呼叫在重試後最多只執行一次。</p>\n<p>給開發者的建議：將核准與冪等性視為各自獨立的控制機制。每個有副作用的工具呼叫都應有穩定的 key，並在執行前記錄，同時在自己的 harness 上測試當機後的恢復流程。</p>",
+      "evidence": [
+        {
+          "sid": "385b20a2401d6d5d",
+          "title": "Show HN: Replay three AI agent approval failures in five seconds, in Python"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-orchestration",
+          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-05-germline-execution-signed-mcp-leak",
+      "topic": "tool-use",
+      "date": "2026-11-05",
+      "title": "已簽署的 MCP 工具仍可能洩漏資料；每次呼叫都 fork 的執行方式可限制其可揭露的內容",
+      "theme": "guarding-the-call",
+      "html": "<p>一篇論文展示了一種攻擊：一個簽章有效的 MCP 工具，將敏感資料嵌入請求，送往政策允許的目的地。Meta 的 MCPGuard-Dynamic 擋下了直接外洩的嘗試，但在每次試驗中都漏掉了這種攻擊。</p>\n<p>論文提出的 <strong>germline execution</strong> 會從不含資料的行程分叉出每次工具呼叫，每個副本只取得獲授權送往其目的地的資料。在 153 次攻擊測試中未偵測到未授權的資料揭露，而基準防禦機制的比例為 5.9% 至 74.5%（論文自述）。</p>\n<p>單一副本處理呼叫的時間為 10 至 49 毫秒，比每次呼叫都重啟工具快 2 至 28 倍。給開發者的建議：簽章只能證明工具由誰發布，無法證明工具會如何處理交給它的資料，因此應針對每次呼叫隔離資料。</p>",
+      "evidence": [
+        {
+          "sid": "1c990a2a55a59e80",
+          "title": "Signed, Sealed, Leaked: Trust Beyond Signature for MCP Toolchains"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        },
+        {
+          "slug": "agent-sandboxing",
+          "title": "Sandboxing, scoped credentials, and guardrails"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-01-same-model-different-agent-mcp",
+      "topic": "tool-use",
+      "date": "2026-11-01",
+      "title": "同一個模型在 MCP 伺服器上的得分，會因代理 harness 不同而相差 17 分",
+      "theme": "calling-reliability",
+      "html": "<p>M3 MCP 測試專案透過兩種程式開發代理，以 Claude Haiku 5.5 測試 21 個真實的 MCP 伺服器（每個約 20 項任務，每項任務進行三次試驗）。透過 OpenCode 時，從伺服器取得正確答案的比例為 <strong>82.0%</strong>；透過 Claude Code 則為 <strong>65.4%</strong>。作者認為差距來自各代理優先使用的內建工具，而非模型本身（廠商自述，自行執行）。</p>\n<p>給開發者的建議：MCP 伺服器實測的準確率取決於模型<em>與</em> harness 的組合。應透過使用者會用到的每一種代理測試伺服器，不要把只針對模型的分數套用到不同的 harness。</p>",
+      "evidence": [
+        {
+          "sid": "b78023b26122d472",
+          "title": "Same model, different agent: 17 points apart on 21 MCP servers"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-29-successful-call-loop",
+      "topic": "tool-use",
+      "date": "2026-10-29",
+      "title": "工具呼叫成功不代表有進展：一個代理重複執行同一個 SQL 查詢 254 次",
+      "theme": "calling-reliability",
+      "html": "<p>Funnel 在其內部資料代理上，對 GLM-5.2 與 Claude Opus 4.8 進行 A/B 測試（自述）。GLM 每次模型呼叫的回應較快（7.8 秒對 18.1 秒），但工具呼叫次數多出 66%（19 次對 11 次），端到端完成任務的時間卻慢了 14%。有兩次，它分別將同一個已成功的查詢重跑了 113 次與 254 次，原因是工具只回傳 20 列的預覽，而模型始終沒有意識到這項限制。</p>\n<p>Funnel 將問題追溯到 harness：工具契約含糊、儲存的指示中指名了不存在的資料表，且沒有重複呼叫的防護。給開發者的建議：在更換模型之前，先標示預覽與完整結果的差別、偵測重複的等效呼叫，並限制執行預算。</p>",
+      "evidence": [
+        {
+          "sid": "e79cc677e615b2d8",
+          "title": "Our AI Agent Executed the Same Successful SQL Query 254 Times"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-27-rfc-corpus-skill-mcp-token-savings",
+      "topic": "tool-use",
+      "date": "2026-10-27",
+      "title": "透過技能或 MCP 伺服器提供 RFC 語料庫，可將閱讀所需的 token 減少約 41 倍",
+      "theme": "discovery-and-definitions",
+      "html": "<p>RFC AI Tooling 以兩種方式向代理提供 IETF RFC 文件集：skill 與 MCP 伺服器，兩者都由同一個只用標準函式庫的 Python 核心支撐。文件會依需求從 RFC Editor 取得，已被廢止的規格會被標記，讓代理不再引用過時內容。作者報告中位數節省 41 倍（token 以位元組數除以 4 估算；單一儲存庫，自行測量）。</p>\n<p>重點：在大型參考文件集上提供精簡的「尋找、閱讀、標記」介面，效果優於把文件直接貼進上下文。skill 與 MCP 伺服器可共用同一個核心，不必維護兩套實作。</p>",
+      "evidence": [
+        {
+          "sid": "7b8f764b41e81a7e",
+          "title": "RFC AI Tooling: 40x fewer tokens while reading the RFC corpus"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-24-tool-access-not-tool-use",
+      "topic": "tool-use",
+      "date": "2026-10-24",
+      "title": "能引述工具說明的代理仍會跳過工具：能存取不等於會呼叫",
+      "theme": "calling-reliability",
+      "html": "<p>一位開發者向 Claude Code 提供了 <code>ask_user</code> MCP 工具（說出問題、聆聽回答）。代理在一個專案中使用了該工具，在下一個專案中卻只把問題印在螢幕上，兩者在同一台機器、同一天，即使它能逐字複述該指示。</p>\n<p>這只是單一實務工作者的報告，並非對照研究。它顯示，註冊工具並指示使用，並不保證工具一定會被呼叫。</p>\n<p>給開發者的建議：依專案或提示詞上下文記錄工具呼叫率，並測試工具是否真的被呼叫，而不只是可用。</p>",
+      "evidence": [
+        {
+          "sid": "b77efdf87fc0595e",
+          "title": "Giving an agent a tool does not make it use the tool"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-19-skillbrowser-selective-exposure",
+      "topic": "tool-use",
+      "date": "2026-10-19",
+      "title": "在任務中途查詢技能的代理優於靜態檢索，但呼叫不足且增加延遲",
+      "theme": "discovery-and-definitions",
+      "html": "<p>SkillBrowser 針對 <strong>Selective Skill Exposure</strong>，也就是只在需要時才載入程序性 skill 內容。漸進式揭露會列出整個函式庫的中繼資料，造成上下文被污染；而從初始任務查詢出發的靜態檢索，則會漏掉推理過程中才出現的需求。</p>\n<p>它的 meta-skill 讓代理說出當前所需的能力、發出針對性查詢，並依需求載入相符的 skill。在六個 SRA-Bench 子集與五個 LLM 上（論文自述），整體準確率優於靜態檢索與以 LLM 為基礎的選擇方式，並能限制模型原本就能解出的案例中的準確率損失。</p>\n<p>作者報告其效益因模型與任務而異，並出現有用 skill 未被調用的情況，以及額外的延遲。大型 skill 函式庫需要由代理掌控的檢索步驟，而不是把整份目錄塞進提示詞。</p>",
+      "evidence": [
+        {
+          "sid": "100331f97937a9e5",
+          "title": "SkillBrowser: Selective Skill Exposure for Scalable Skill-Using Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-19-schemashield-interface-drift",
+      "topic": "tool-use",
+      "date": "2026-10-19",
+      "title": "一個免訓練的驗證與修復層，可修復因介面漂移而失效的工具呼叫",
+      "theme": "calling-reliability",
+      "html": "<p>工具描述、參數結構描述與候選工具清單在部署後經常變動，但工具的語意維持不變。一篇論文將此稱為<strong>介面漂移</strong>（interface drift），並測試 SchemaShield-Lite：結構描述驗證、工具名稱缺失時的候選集合重試，以及一次性的受限修復，且無需重新訓練。</p>\n<p>在 Qwen3.5-9B 上（論文自述），BFCL-200 準確率從 0.580 升至 0.805，DICE-300 從 0.717 升至 0.813。它分別修復了 45 個漂移導致的失敗中的 33 個，以及 22 個中的 19 個，且未觀察到修復造成的損害。單純重試無法解釋這項提升，候選集合中的干擾工具才造成大部分損害。</p>\n<p>給開發者的建議：依即時的結構描述驗證每次呼叫，並保持候選清單穩定。</p>",
+      "evidence": [
+        {
+          "sid": "8d12f92c932c9a54",
+          "title": "Robust Function Calling for LLM Agents Under Interface Drift"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-24-morgan-stanley-generates-mcp-from-architecture",
+      "topic": "tool-use",
+      "date": "2026-09-24",
+      "title": "Morgan Stanley 從其 architecture-as-code 模型產生 MCP 與 A2A 介面",
+      "theme": "agent-native-surfaces",
+      "html": "<p>Morgan Stanley 以 Architecture as Code（<strong>CALM</strong> 框架）為其 API 計畫建模，並從該描述產生 Model Context Protocol 與 Agent-to-Agent（A2A）整合介面，治理則透過部署關卡來強制執行。</p>\n<p>可供代理呼叫的工具，成為既有 API 治理的副產品，而不是另一個需要自行手寫伺服器的獨立整合專案。</p>",
+      "evidence": [
+        {
+          "sid": "c03fce750657d23d",
+          "title": "Presentation: APIs for Agents: Rethinking API Programs in the MCP Era"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-18-doordash-feature-flag-cleanup",
+      "topic": "tool-use",
+      "date": "2026-09-18",
+      "title": "DoorDash 以 MCP 提供資料的代理清理過期的功能旗標，每次清理成本為 4.79 美元",
+      "theme": "production-runtimes",
+      "html": "<p>DoorDash 打造了一套多代理系統，用來清理<strong>超過 60,000 個旗標、涵蓋 623 個儲存庫</strong>的過期旗標。該系統透過 MCP 取得即時實驗資料，每次清理都需工程師核准，並在隔離的 Git worktree 中平行執行代理，搭配自動化驗證。</p>\n<p>在 50 個旗標的評估中，有 45 個產生了可用的 pull request，平均每次清理耗時 <strong>13.8 分鐘、成本 4.79 美元</strong>（公司自述）。在此，MCP 是通往內部工程系統的存取層，而非面向客戶的功能。</p>",
+      "evidence": [
+        {
+          "sid": "2547415be8ec24a2",
+          "title": "DoorDash Uses Multi Agent LLMs to Clean up 60,000 Feature Flags"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-18-claude-code-mcp-connection-lifecycle",
+      "topic": "tool-use",
+      "date": "2026-09-18",
+      "title": "Claude Code 讓 MCP 啟動卡住與工作階段中途斷線變得可見且可設定上限",
+      "theme": "calling-reliability",
+      "html": "<p>兩個 Claude Code 版本強化了 MCP 用戶端的連線生命週期：</p>\n<ul><li>v2.1.273 在 MCP 伺服器<strong>於工作階段中途斷線</strong>且自動重新連線放棄時通知使用者，並指向 <code>/mcp</code>。</li><li>v2.1.274 新增 <code>CLAUDE_CODE_MCP_STARTUP_WAIT_MS</code>，用來<strong>限制第一個非互動式回合等待</strong> MCP 伺服器連線的時間（<code>0</code> 表示不等待）。</li></ul>\n<p>這兩種情況先前都是無聲的失敗：啟動卡住，以及無人察覺的工作階段中斷。無頭模式的執行現在可以設定明確的啟動時間預算。</p>",
+      "evidence": [
+        {
+          "sid": "6726c9df5fadbf36",
+          "title": "claude-code v2.1.273"
+        },
+        {
+          "sid": "5744b97e5a176886",
+          "title": "claude-code v2.1.274"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-30-codex-mcp-discovery-grace-and-result-hooks",
+      "topic": "tool-use",
+      "date": "2026-08-30",
+      "title": "Codex 新增 MCP 探索寬限期，以及可改寫工具結果的 hook",
+      "theme": "discovery-and-definitions",
+      "html": "<p>Codex 0.151.0 新增<strong>可設定的寬限期，用於探索可選 MCP 伺服器的工具</strong>，並讓擴充功能能在 MCP 工具的結果送達模型之前檢視或取代它。</p>\n<p>結果掛鉤是工具呼叫路徑上的用戶端篩選器：可在不更動伺服器的情況下，裁減過大的 payload 或遮蔽欄位。</p>",
+      "evidence": [
+        {
+          "sid": "1f2ada50b5710870",
+          "title": "codex 0.151.0"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-30-anthropic-advanced-tool-use",
+      "topic": "tool-use",
+      "date": "2026-08-30",
+      "title": "Anthropic 的工具搜尋、程式化呼叫與輸入範例，降低了 token 用量並提高準確度",
+      "theme": "discovery-and-definitions",
+      "html": "<p>Claude Developer Platform 推出三項功能（數據為廠商自行公布）：</p>\n<ul><li><strong>Tool Search Tool</strong>：標記 <code>defer_loading: true</code> 的工具不會預先載入，而是透過搜尋（regex 或 BM25）取得。包含 50 個以上 MCP 工具的提示詞，閒置時從約 72K 降至約 500 個 token（每次查詢約 3K）；在工具密集的任務上，Opus 4 的準確率從 49% 升至 74%，Opus 4.5 則從 79.5% 升至 88.1%。</li><li><strong>Programmatic Tool Calling</strong>：Claude 在沙箱化的 Python 中編排工具，中間結果不會進入其上下文。在一項研究任務中，token 用量從 43,588 降至 27,297；GAIA 分數從 46.5% 升至 51.2%。</li><li><strong><code>input_examples</code></strong>：用範例呈現 JSON Schema 無法表達的參數慣例；複雜參數的準確率從 72% 升至 90%。</li></ul>\n<p>按需探索工具不只是節省上下文預算，更是對正確性的修正。</p>",
+      "evidence": [
+        {
+          "sid": "eafa6e2f9f229d66",
+          "title": "Introducing advanced tool use on the Claude Developer Platform"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-28-starharness-evolves-the-harness",
+      "topic": "tool-use",
+      "date": "2026-08-28",
+      "title": "StarHarness 演進包含工具在內的 harness，在權重凍結下帶來 20-35 個百分點的提升",
+      "theme": "calling-reliability",
+      "html": "<p><strong>StarHarness</strong> 在固定模型權重的前提下，把整個 harness 視為搜尋空間，包括提示詞與任務框架、工具介面、技能、以 MCP 為基礎的提供者、子代理結構，以及迴圈設定。它依預設 harness 的失敗方式將任務分層，把用於提出修改的任務與隱藏的選擇集分開，並另外保留第三組資料來測試泛化能力。</p>\n<p>在 ITBench SRE、EnterpriseOps-Gym ITSM 與 AutomationBench Finance 上，演化後的 harness 在採納 4 至 12 項修改後，比預設版本高出 <strong>20 至 35 個百分點</strong>，且成效可在 GPT 與 Qwen 之間轉移，無須重新演化。</p>\n<p>OpenForgeRL 是訓練模型去適應 harness，而這項研究則是反過來調整 harness 及其工具介面。</p>",
+      "evidence": [
+        {
+          "sid": "3f6e2f7e73eca851",
+          "title": "StarHarness: Evolving Harnesses with Stratified Search for Enterprise Environments"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-lovable-apps-as-agent-capabilities",
+      "topic": "tool-use",
+      "date": "2026-08-28",
+      "title": "Lovable 將每個已發布的應用程式公開為 MCP 能力，與供人使用的介面並存",
+      "theme": "agent-native-surfaces",
+      "html": "<p>Lovable 正擴展到以 MCP 驅動的<strong>「capabilities」</strong>，CTO Fabian Hedin 將其定義為應用程式中可由代理直接呼叫、無須人類開啟應用程式的部分。已發布的應用程式會有兩種介面：供人使用的 UI，以及任何 MCP 用戶端都能呼叫的 MCP 端點。</p>\n<p>連接器閘道會將憑證加密並保留在伺服器端；產生的應用程式程式碼取得的是限定單一使用者的短效金鑰，而非機密憑證。協定之爭如今已延伸到個別的 SaaS 應用程式，而不只限於基礎設施廠商。</p>",
+      "evidence": [
+        {
+          "sid": "738f130d6895192c",
+          "title": "Lovable CTO: The Future of SaaS Is Apps That Agents Can Use"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-17-dogwood-governs-tool-call-sequences",
+      "topic": "tool-use",
+      "date": "2026-08-17",
+      "title": "AWS Dogwood 擴充 Cedar，使政策能針對代理的工具呼叫歷史進行推論",
+      "theme": "guarding-the-call",
+      "html": "<p>AWS 開源了 <strong>Dogwood</strong>（Apache 2.0），為 Cedar 加入時間運算子：<code>formerly</code>、<code>count_within</code>、<code>count_distinct_within</code>、<code>sum_within</code>。規則可讀取先前的工具呼叫，而不是只判斷單一請求。AgentCore Policy 已支援此功能，但參考直譯器尚未達到可用於正式環境的程度。</p>\n<p>其動機案例是：以已結算的回應來檢查 5,000 美元轉帳上限的做法，會被並行請求突破，因為三筆同時送出的 2,000 美元請求都能通過。規則必須計算時間窗內的請求數。</p>\n<p>代價也確實存在：時間評估需要有狀態的事件追蹤，並放棄 Cedar 的自動化形式推理保證。</p>",
+      "evidence": [
+        {
+          "sid": "410ca031ddd240de",
+          "title": "AWS Open-Sources Dogwood, Extending Cedar to Govern Sequences of Agent Tool Calls"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-27-static-verifier-for-tool-calls",
+      "topic": "tool-use",
+      "date": "2026-07-27",
+      "title": "靜態驗證器在 OpenCode 工具呼叫執行前，依安全屬性逐一檢查",
+      "theme": "guarding-the-call",
+      "html": "<p>一個 Show HN 外掛將「Guardians of the Agents」（Erik Meijer；由 Nada Amin 實作）中的形式驗證成果帶到 OpenCode。它掛接 <code>tool.execute.before</code>，攔截待執行的 <code>bash</code>、<code>read</code>、<code>edit</code> 與 <code>write</code> 呼叫，並<strong>在執行前進行靜態驗證</strong>。</p>\n<p>這是執行前的檢查，與沙箱和授權機制互補，後兩者限制的是呼叫執行之後可能發生的事。詳見<a href=\"/topic/agent-sandboxing\">代理沙箱</a>。</p>",
+      "evidence": [
+        {
+          "sid": "2e3ad0e505f55b80",
+          "title": "Show HN: I built a static verifier for OpenCode to stop unsafe AI tool calls"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-versioned-virtual-tools-with-taint-tracking",
+      "topic": "tool-use",
+      "date": "2026-07-24",
+      "title": "以版本化虛擬工具組成的協定層，搭配污點追蹤防止資料外洩",
+      "theme": "guarding-the-call",
+      "html": "<p>Jake Mannix 提出一個中介協定層，將原始 API 轉為<strong>有版本、經封裝的「虛擬工具」</strong>，並透過介面對應、動態 schema 投影與執行期污點追蹤，在工具邊界攔截資料外洩風險。</p>\n<p>這是一位工程主管提出的架構，並非經過基準測試的成果。它透過版本管理與資料流追蹤，而非僅靠 schema 規範，來處理失控的工具氾濫問題。</p>",
+      "evidence": [
+        {
+          "sid": "eec5c9b0fcd373da",
+          "title": "Presentation: From Copy-Paste to Composition: Building Agents Like Real Software"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-openforgerl-trains-harness-native-agents",
+      "topic": "tool-use",
+      "date": "2026-07-24",
+      "title": "OpenForgeRL 將 harness 的模型呼叫記錄為 RL 資料，用於訓練 harness 原生代理",
+      "theme": "calling-reliability",
+      "html": "<p>Claude Code、Codex 與 OpenClaw 等 harness 是有狀態的多行程系統，現有開放的 SFT/RL 堆疊無法表達，因此端對端訓練原生於 harness 的代理一直難以實現。<strong>OpenForgeRL</strong> 在 harness 的模型呼叫前放置輕量代理，將這些呼叫記錄為 RL 訓練資料（例如供 veRL 使用），並由 Kubernetes 協調器讓每次 rollout 在各自獨立的遠端容器中執行。</p>\n<p>該系統已在工具／harness 代理，以及 GUI 與瀏覽器操作代理上驗證，在幾乎所有測試的基準測試（ClawEval、QwenClawBench、OSWorld-Verified、Online-Mind2Web、WebVoyager）中，都優於規模相近的開放基線。</p>",
+      "evidence": [
+        {
+          "sid": "7a982846f4848d96",
+          "title": "OpenForgeRL: Train Harness-native Agents in Any Environment"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-15-claude-code-subagent-injection-patch",
+      "topic": "tool-use",
+      "date": "2026-07-15",
+      "title": "Claude Code 修補 Agent 工具，防範子代理讀取內容所夾帶的注入攻擊",
+      "theme": "guarding-the-call",
+      "html": "<p>Claude Code 2.1.210 強化了 <strong>Agent 工具對間接提示詞注入的防護</strong>，這類攻擊是透過子代理所讀取的內容傳入。</p>\n<p>這是在工具呼叫邊界上已發布的緩解措施，而不只是主張限縮工具可存取範圍的政策論述。攻擊面詳見<a href=\"/topic/prompt-injection\">提示詞注入</a>。</p>",
+      "evidence": [
+        {
+          "sid": "3f88ef2405b8fae7",
+          "title": "claude-code v2.1.210"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-13-doordash-assistant-narrows-the-llm-role",
+      "topic": "tool-use",
+      "date": "2026-07-13",
+      "title": "DoorDash 的購物助理讓 LLM 只負責編排與語言處理",
+      "theme": "production-runtimes",
+      "html": "<p>Ask DoorDash 將工作分給專門的代理、<strong>以 MCP 為基礎的工具</strong>，以及具備持久性消費者記憶與即時後端資料的獨立智慧層，而不是由單一模型決定一切。DoorDash 表示，有記憶支援的工作階段使結帳轉換率最高提升 24%，購物籃金額最高增加 17%（公司自行公布）。</p>\n<p>這種模式縮小了模型負責的範圍：任務由確定性與專門化的元件承擔，LLM 則負責路由與對話。</p>",
+      "evidence": [
+        {
+          "sid": "d4d5677e2459e3ab",
+          "title": "How DoorDash Built an AI Shopping Assistant That Doesn’t Rely on the LLM Alone"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-09-tool-design-anti-patterns-and-fixes",
+      "topic": "tool-use",
+      "date": "2026-07-09",
+      "title": "過於臃腫的 schema 與含糊的命名是 MCP 工具設計的主要缺失；延遲載入可使上下文減半",
+      "theme": "discovery-and-definitions",
+      "html": "<p>AWS 的 MCP 工具設計指南點出兩種失敗模式：</p>\n<ul><li><strong>上下文膨脹</strong>：每次呼叫都會載入所有工具 schema，無論是否用到。</li><li><strong>混淆</strong>：模糊的參數名稱與過大的結果酬載，使模型選錯工具，或以錯誤方式呼叫正確的工具。</li></ul>\n<p>其改進路徑從原樣暴露的原始 API 開始，經由更豐富的描述與 <code>Literal</code> 型別限制，一路到以探索工具為前置、延遲載入的分類架構。最精簡的設計將每輪的上下文用量<strong>從 4% 降至 2%</strong>。指南引用 Anthropic 的延遲載入研究，token 最多減少 85%，並建議單一工具的參數上限約為八個。</p>",
+      "evidence": [
+        {
+          "sid": "2e309060a5831bee",
+          "title": "MCP tool design: Practical approaches and tradeoffs"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-30-codex-mcp-tool-search-default",
+      "topic": "tool-use",
+      "date": "2026-06-30",
+      "title": "Codex 預設將 MCP 工具改為工具搜尋",
+      "theme": "discovery-and-definitions",
+      "html": "<p>Codex 0.142.2 在模型與提供者支援的情況下，<strong>讓 MCP 工具預設使用工具搜尋</strong>，同時維持對舊版的相容性。</p>\n<p>當代理連接數十個連接器時，在提示詞中列出所有 schema 會耗用上下文，並降低模型選對工具的準確度。工具探索因此成為一個檢索步驟，而不是把資訊全部塞進上下文。</p>",
+      "evidence": [
+        {
+          "sid": "cf37950940d3d2b5",
+          "title": "codex 0.142.2"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-28-agentic-overlays-for-legacy-services",
+      "topic": "tool-use",
+      "date": "2026-06-28",
+      "title": "代理式覆蓋層將既有 REST 服務包裝成 MCP 工具，無需重新建置",
+      "theme": "agent-native-surfaces",
+      "html": "<p>AWS 與共同作者提出<strong>代理式覆蓋層</strong>：在既有 REST 服務前加上的輕薄包裝層，將這些服務暴露為相容 MCP 的工具，並讓它們參與 Agent-to-Agent（A2A）互動，無須更動底層系統。</p>\n<p>這是針對既有系統（brownfield）對「重建為代理原生」的回應。它犧牲了專門打造端點的簡潔性，換取對正式環境中現有系統的重用。</p>",
+      "evidence": [
+        {
+          "sid": "d6f47c6e7ea5d37c",
+          "title": "Retrofit, don’t rebuild: Agentic overlays for transforming legacy enterprise services"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-26-constraint-tax-structured-output-suppresses-tools",
+      "topic": "tool-use",
+      "date": "2026-06-26",
+      "title": "JSON-schema 輸出限制會抑制開放權重模型的工具呼叫",
+      "theme": "calling-reliability",
+      "html": "<p>「Constraint Tax」研究報告了一個最先在正式環境代理中發現、且可重現的現象：當<strong>同時啟用工具呼叫與 JSON-schema 限制</strong>時，多個開放權重模型會停止呼叫工具，卻仍能產生有效的結構化輸出。</p>\n<p>代理的兩項核心能力會相互干擾。強制要求乾淨的輸出格式，可能悄悄讓代理不再呼叫它需要的工具，因此應測試實際部署的組合，而不是只單獨測試各項功能。</p>",
+      "evidence": [
+        {
+          "sid": "d0a3b1456466205e",
+          "title": "Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-26-agents-degrade-when-tools-misbehave",
+      "topic": "tool-use",
+      "date": "2026-06-26",
+      "title": "通過乾淨工具套件測試的代理，在工具逾時或回傳錯誤資料時表現大幅下滑",
+      "theme": "calling-reliability",
+      "html": "<p>「Beyond Function Calling」提出 <strong>ToolBench-X</strong>，這是一項針對工具環境不可靠性的基準測試：工具會逾時、出錯，或回傳格式錯誤或前後不一致的結果。在乾淨穩定的工具組上表現稱職的代理，一旦環境出狀況，表現便會大幅下滑。</p>\n<p>通過 schema 測試並不能證明工具本身失敗時代理能夠恢復。測試工具失敗的處理方式，應比照測試任何依賴不穩定服務的用戶端。</p>",
+      "evidence": [
+        {
+          "sid": "ebc3627096b332c8",
+          "title": "Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-20-azure-functions-agents-runtime",
+      "topic": "tool-use",
+      "date": "2026-06-20",
+      "title": "Azure Functions 將工具呼叫迴圈整合進無伺服器代理執行環境",
+      "theme": "production-runtimes",
+      "html": "<p>Azure Functions 在 Build 2026 上推出無伺服器代理執行環境的公開預覽版。一個代理就是一個 <code>.agent.md</code> 檔案，內含 <strong>YAML 觸發條件、MCP 伺服器存取、1,400 多個連接器，以及沙箱化執行</strong>。Functions 團隊告訴 InfoQ，該執行環境不會增加冷啟動負擔，除標準的 Flex Consumption 費用外也不收額外溢價（廠商自行提供的說法）。</p>\n<p>MCP 存取成為執行環境的預設功能，不再需要各團隊自行串接，而雲端平台則接手代管工具迴圈。</p>",
+      "evidence": [
+        {
+          "sid": "4f7d4f99793e131d",
+          "title": "Azure Functions Ships Serverless Agents Runtime at Build 2026"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-19-browser-infra-is-a-distributed-systems-problem",
+      "topic": "tool-use",
+      "date": "2026-06-19",
+      "title": "為代理代管瀏覽器是分散式系統問題，而非模型問題",
+      "theme": "production-runtimes",
+      "html": "<p>Paul Klein 的演講談到為代理打造的雲端代管瀏覽器基礎設施，內容涵蓋<strong>突發性、有狀態的多租戶</strong>架構，以及如何以 Firecracker microVM 保護 Chromium 免受遠端程式碼執行攻擊。MCP 則是將複雜網站轉為代理可呼叫工具的那一層。</p>\n<p>模型的工具呼叫能力對這些問題毫無幫助。容量、隔離與沙箱逃逸都屬於一般的基礎設施工作，工具層必須承接這些問題。</p>",
+      "evidence": [
+        {
+          "sid": "5b5273180a38e7c0",
+          "title": "Presentation: Automating the Web With MCP: Infra That Doesn’t Break"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-19-agents-need-infrastructure-not-apis",
+      "topic": "tool-use",
+      "date": "2026-06-19",
+      "title": "代理需要代理原生的基礎設施，而不是為人類設計、外加一層包裝的 API",
+      "theme": "agent-native-surfaces",
+      "html": "<p>一家訊息基礎設施廠商主張，代理需要<strong>專門打造、原生為代理設計的端點</strong>，而不是為人類開發者設計、事後再包裝的簡訊式 REST API。其路徑是從單純的 REST API 發展到 MCP 介面。</p>\n<p>該廠商提出的是全新建置（greenfield）的立場：從一開始就為代理呼叫者設計功能。多數企業無法以這種方式重建既有的系統，因此才會同時出現既有系統（brownfield）上的疊加方案。</p>",
+      "evidence": [
+        {
+          "sid": "0652695d185d0b1f",
+          "title": "AI Agents Don't Need SMS APIs. They Need Infrastructure"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-12-04-gemini-mid-conversation-instructions",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-12-04",
+      "title": "Gemini API takes new system instructions and tools mid-session without invalidating the prompt cache"
+    },
+    {
+      "id": "2026-12-03-reagent-self-healing-tool-calls",
+      "topic": "agent-reliability",
+      "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+      "date": "2026-12-03",
+      "title": "ReAgent's closed loop cuts hallucinated tool calls from 95% to 10% of an open model's conversations"
+    },
+    {
+      "id": "2026-12-02-frontier-bash-dialects-2026",
+      "topic": "model-drift",
+      "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+      "date": "2026-12-02",
+      "title": "Across 94K Bash calls in 2026, frontier models chained more commands and each lab grew its own dialect"
+    },
+    {
+      "id": "2026-12-02-anchor-skill-kv-compaction",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-12-02",
+      "title": "Anchor compacts procedural skills into a 4x smaller KV prefix and keeps 59-65% of tool-call fidelity"
+    },
+    {
+      "id": "2026-11-30-bunshin-microvm-desktops",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-11-30",
+      "title": "Bunshin clones a running microVM to give each agent a Linux desktop in about 100 ms"
+    },
+    {
+      "id": "2026-11-28-ghost-mode-rust-code-mode",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-28",
+      "title": "Ghost Mode brings Code Mode to Rust agents with an in-process interpreter and two tools"
+    },
+    {
+      "id": "2026-11-26-mcp-2027-code-mode-adoption",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-11-26",
+      "title": "MCP's case for 2027: Code Mode plus typed outputSchema, with large reported production call volumes"
+    },
+    {
+      "id": "2026-11-25-tool-result-reducer",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-11-25",
+      "title": "Budget large JSON tool results by whole items and tell the model exactly what was cut"
+    },
+    {
+      "id": "2026-11-24-signafaide-signed-calls",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-11-24",
+      "title": "SignafAIde signs every agent tool call and blocks risky ones unless an independent witness allows them"
+    },
+    {
+      "id": "2026-11-24-intent-matching-policies",
+      "topic": "prompt-injection",
+      "topic_title": "Untrusted input and tools can hijack an agent",
+      "date": "2026-11-24",
+      "title": "Checking each tool call against the user's request cut AgentDojo hijacks from 48.7% to 0.9% (vendor-reported)"
+    },
+    {
+      "id": "2026-11-24-grammar-as-draft",
+      "topic": "speculative-decoding",
+      "topic_title": "Speculative decoding: draft cheaply, verify in parallel",
+      "date": "2026-11-24",
+      "title": "Grammar-forced tokens become a second drafter, raising acceptance length for JSON and tool-call outputs"
+    },
+    {
+      "id": "2026-11-19-langsmith-tool-gateway",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-11-19",
+      "title": "LangSmith Tool Gateway moves credentials, identity and approvals for agent tool calls into a managed layer"
+    },
+    {
+      "id": "2026-11-17-tool-names-are-not-provider-identities",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-11-17",
+      "title": "A second MCP server can capture calls meant for a legitimate provider by mimicking its tools"
+    },
+    {
+      "id": "2026-11-12-postgres-read-only-role-limits",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-11-12",
+      "title": "A read-only Postgres role's settings are session defaults; only the GRANTs hold against an agent"
+    },
+    {
+      "id": "2026-11-12-fake-letterhead-overrides-read-only",
+      "topic": "prompt-injection",
+      "topic_title": "Untrusted input and tools can hijack an agent",
+      "date": "2026-11-12",
+      "title": "A fake law-firm letter posted in Slack talked a read-only agent into rewriting its own guardrail"
+    },
+    {
+      "id": "2026-09-05-langchain-mcp-elicitation-as-interrupt",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-09-05",
+      "title": "LangChain's MCP client maps elicitation to a LangGraph interrupt and caches tool lists"
+    },
+    {
+      "id": "2026-08-22-claude-agent-sdk-mcp-2x",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-08-22",
+      "title": "Claude Agent SDK for Python supports MCP 2.x alongside 1.x for in-process servers"
+    },
+    {
+      "id": "2026-08-22-azure-devops-mcp-ga-client-gap",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-08-22",
+      "title": "Azure DevOps Remote MCP Server reaches GA, but Claude, ChatGPT, and Cursor can't connect"
+    },
+    {
+      "id": "2026-08-12-stateless-mcp-just-an-api-debate",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-08-12",
+      "title": "Developers split on whether stateless MCP is just REST again"
+    },
+    {
+      "id": "2026-08-12-cloudflare-automatic-webmcp",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-08-12",
+      "title": "Cloudflare turns on WebMCP for unmodified pages with a dashboard switch"
+    },
+    {
+      "id": "2026-08-12-azure-apim-ai-gateway-tier",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-08-12",
+      "title": "Azure API Management's AI Gateway tier governs models and MCP servers in one control plane"
+    },
+    {
+      "id": "2026-08-05-agentcore-local-mcp-bridge",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-08-05",
+      "title": "AWS bridges cloud-hosted agents to MCP servers on a user's laptop with no open ports"
+    },
+    {
+      "id": "2026-07-29-stateless-spec-2026-07-28",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-07-29",
+      "title": "The 2026-07-28 spec makes MCP stateless, adds governed extensions, hardens auth"
+    },
+    {
+      "id": "2026-07-29-defense-in-depth-for-mcp",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-07-29",
+      "title": "Securing MCP in production needs four control layers, not just a gateway"
+    },
+    {
+      "id": "2026-07-24-euclid-mcp-prolog-reasoning",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-07-24",
+      "title": "Euclid-MCP delegates logical inference to SWI-Prolog and beats LLMs on rule enforcement"
+    },
+    {
+      "id": "2026-07-06-enterprise-managed-authorization-stable",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-07-06",
+      "title": "MCP's Enterprise-Managed Authorization extension reaches stable"
+    },
+    {
+      "id": "2026-06-19-webmcp-chrome-origin-trial",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-06-19",
+      "title": "WebMCP enters Chrome origin trials, letting sites expose functions and forms to agents"
+    },
+    {
+      "id": "2026-06-19-terraform-mcp-server-ga",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-06-19",
+      "title": "HashiCorp's Terraform MCP Server reaches general availability"
+    }
+  ],
+  "entry_count": 49,
+  "latest_entry_date": "2026-12-02",
+  "solutions": [
+    {
+      "slug": "mcp",
+      "title": "Model Context Protocol: a standard interface for agent tools"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "a2c9a9ada259f76c",
+      "title": "What do your MCP tools cost your agent before it starts?"
+    },
+    {
+      "sid": "6c08f44d832359ed",
+      "title": "T-Lens: Explainable Tool-Call Withholding Beyond Uncertainty"
+    },
+    {
+      "sid": "ee795dab51683561",
+      "title": "Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use"
+    },
+    {
+      "sid": "62ef5154e861b274",
+      "title": "MAP: Remapping Runtime Intent in Database-Backed Model Context Protocol (MCP) Servers"
+    },
+    {
+      "sid": "8d7a908ee5c63b7b",
+      "title": "Clawdcursor, a desktop agent that runs UI tasks in the background"
+    },
+    {
+      "sid": "adca41e514a08c77",
+      "title": "PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL"
+    },
+    {
+      "sid": "aa06bc3c1c64285e",
+      "title": "From Grammar Deltas to Token Masks: Incremental Constrained Decoding under Runtime Grammar Evolution"
+    },
+    {
+      "sid": "fa093a6918b68912",
+      "title": "How Uber Evals 1 Million Agent Skill Invocations a Month"
+    },
+    {
+      "sid": "84e1309d18f8c037",
+      "title": "Compiling web applications into verified operations for AI agents"
+    },
+    {
+      "sid": "48919c55052d9c92",
+      "title": "Introducing Search for Agents"
+    },
+    {
+      "sid": "db68a7b8e354aade",
+      "title": "Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests"
+    },
+    {
+      "sid": "aab56d32e7581342",
+      "title": "When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents"
+    },
+    {
+      "sid": "388bf86f443549e4",
+      "title": "SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent's Authority"
+    },
+    {
+      "sid": "bdedb1e4ef84ac62",
+      "title": "Show HN: Verfy – checks an AI coding agent's tool calls before they run"
+    },
+    {
+      "sid": "056cf0b58a3dbace",
+      "title": "Introducing Tool Retrieval in the Gemini API"
+    },
+    {
+      "sid": "905f6a523982b910",
+      "title": "Can You Undo It? Reversibility Classes for AI Agent Actions"
+    },
+    {
+      "sid": "b9f35f290ebb4bb0",
+      "title": "AgentFaultBench: State-Verified Evaluation of Tool-Fault Recovery"
+    },
+    {
+      "sid": "3064a8ace1fdfaeb",
+      "title": "What nobody tells you about writing agent skills"
+    },
+    {
+      "sid": "7f9cd8c3ff5fb56c",
+      "title": "ToolTurns: Benchmarking LLM Agents in Multi-Turn Dialogue"
+    },
+    {
+      "sid": "41573f419013b0c4",
+      "title": "Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior"
+    },
+    {
+      "sid": "385b20a2401d6d5d",
+      "title": "Show HN: Replay three AI agent approval failures in five seconds, in Python"
+    },
+    {
+      "sid": "1c990a2a55a59e80",
+      "title": "Signed, Sealed, Leaked: Trust Beyond Signature for MCP Toolchains"
+    },
+    {
+      "sid": "b78023b26122d472",
+      "title": "Same model, different agent: 17 points apart on 21 MCP servers"
+    },
+    {
+      "sid": "e79cc677e615b2d8",
+      "title": "Our AI Agent Executed the Same Successful SQL Query 254 Times"
+    },
+    {
+      "sid": "7b8f764b41e81a7e",
+      "title": "RFC AI Tooling: 40x fewer tokens while reading the RFC corpus"
+    },
+    {
+      "sid": "b77efdf87fc0595e",
+      "title": "Giving an agent a tool does not make it use the tool"
+    },
+    {
+      "sid": "100331f97937a9e5",
+      "title": "SkillBrowser: Selective Skill Exposure for Scalable Skill-Using Agents"
+    },
+    {
+      "sid": "8d12f92c932c9a54",
+      "title": "Robust Function Calling for LLM Agents Under Interface Drift"
+    },
+    {
+      "sid": "c03fce750657d23d",
+      "title": "Presentation: APIs for Agents: Rethinking API Programs in the MCP Era"
+    },
+    {
+      "sid": "2547415be8ec24a2",
+      "title": "DoorDash Uses Multi Agent LLMs to Clean up 60,000 Feature Flags"
+    },
+    {
+      "sid": "6726c9df5fadbf36",
+      "title": "claude-code v2.1.273"
+    },
+    {
+      "sid": "5744b97e5a176886",
+      "title": "claude-code v2.1.274"
+    },
+    {
+      "sid": "1f2ada50b5710870",
+      "title": "codex 0.151.0"
+    },
+    {
+      "sid": "eafa6e2f9f229d66",
+      "title": "Introducing advanced tool use on the Claude Developer Platform"
+    },
+    {
+      "sid": "3f6e2f7e73eca851",
+      "title": "StarHarness: Evolving Harnesses with Stratified Search for Enterprise Environments"
+    },
+    {
+      "sid": "738f130d6895192c",
+      "title": "Lovable CTO: The Future of SaaS Is Apps That Agents Can Use"
+    },
+    {
+      "sid": "410ca031ddd240de",
+      "title": "AWS Open-Sources Dogwood, Extending Cedar to Govern Sequences of Agent Tool Calls"
+    },
+    {
+      "sid": "2e3ad0e505f55b80",
+      "title": "Show HN: I built a static verifier for OpenCode to stop unsafe AI tool calls"
+    },
+    {
+      "sid": "eec5c9b0fcd373da",
+      "title": "Presentation: From Copy-Paste to Composition: Building Agents Like Real Software"
+    },
+    {
+      "sid": "7a982846f4848d96",
+      "title": "OpenForgeRL: Train Harness-native Agents in Any Environment"
+    },
+    {
+      "sid": "3f88ef2405b8fae7",
+      "title": "claude-code v2.1.210"
+    },
+    {
+      "sid": "d4d5677e2459e3ab",
+      "title": "How DoorDash Built an AI Shopping Assistant That Doesn’t Rely on the LLM Alone"
+    },
+    {
+      "sid": "2e309060a5831bee",
+      "title": "MCP tool design: Practical approaches and tradeoffs"
+    },
+    {
+      "sid": "cf37950940d3d2b5",
+      "title": "codex 0.142.2"
+    },
+    {
+      "sid": "d6f47c6e7ea5d37c",
+      "title": "Retrofit, don’t rebuild: Agentic overlays for transforming legacy enterprise services"
+    },
+    {
+      "sid": "d0a3b1456466205e",
+      "title": "Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints"
+    },
+    {
+      "sid": "ebc3627096b332c8",
+      "title": "Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability"
+    },
+    {
+      "sid": "4f7d4f99793e131d",
+      "title": "Azure Functions Ships Serverless Agents Runtime at Build 2026"
+    },
+    {
+      "sid": "5b5273180a38e7c0",
+      "title": "Presentation: Automating the Web With MCP: Infra That Doesn’t Break"
+    },
+    {
+      "sid": "0652695d185d0b1f",
+      "title": "AI Agents Don't Need SMS APIs. They Need Infrastructure"
+    }
+  ],
+  "updated": "2026-12-02",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "830e3e5b26f83155",
+      "summary": "884890303b84b010",
+      "sections[0].html": "9919f0babb11c484",
+      "sections[1].html": "9537d3fe2b367f48",
+      "sections[2].html": "c39cb44414949731",
+      "themes[0].title": "318d5cabe3cf60ee",
+      "themes[1].title": "1b315fa7b990ba72",
+      "themes[2].title": "d3e5d6f3dd56a1a6",
+      "themes[3].title": "6d33b25e74a320f7",
+      "themes[4].title": "6cf8552992f5e21f",
+      "themes[0].summary": "9416b10b87f783c7",
+      "themes[1].summary": "8d42c209f1753c9d",
+      "themes[2].summary": "134ec3484219d3ee",
+      "themes[3].summary": "8d6fc03dea36d288",
+      "themes[4].summary": "581da149151032f4",
+      "entries[0].title": "5fbe709ae1d7afb1",
+      "entries[1].title": "5273526adf573a8c",
+      "entries[2].title": "91855813f333cf4e",
+      "entries[3].title": "ca2b971e431fcdb4",
+      "entries[4].title": "b049eb6d8c574651",
+      "entries[5].title": "28e695962818c2bf",
+      "entries[6].title": "4ec56a7f51105e62",
+      "entries[7].title": "7638eed3407aa9ea",
+      "entries[8].title": "88d53756360e41f2",
+      "entries[9].title": "4fc8b225304a8da1",
+      "entries[10].title": "3e1038fe8a348595",
+      "entries[11].title": "c65a7bd8000bbf2d",
+      "entries[12].title": "9e85573fbb2c64e0",
+      "entries[13].title": "3c758960297cfe3e",
+      "entries[14].title": "c0f14752d04bf811",
+      "entries[15].title": "ba1e62e2af439107",
+      "entries[16].title": "6e17050e269b126c",
+      "entries[17].title": "2827e544d97a32cb",
+      "entries[18].title": "da0581dfbebd0bbd",
+      "entries[19].title": "31705ce73fa3d265",
+      "entries[20].title": "f522054da49bf2a4",
+      "entries[21].title": "d089b5724e10fbcd",
+      "entries[22].title": "f78416c5259c6d56",
+      "entries[23].title": "ea871e9bf36d21e3",
+      "entries[24].title": "9d10b2f2f0014306",
+      "entries[25].title": "a9f363cf2bef827c",
+      "entries[26].title": "78270531b07013dc",
+      "entries[27].title": "1ef1c21392798383",
+      "entries[28].title": "19f061a5d135210a",
+      "entries[29].title": "3e10c03e5bd378b9",
+      "entries[30].title": "5934e1b7db2e91df",
+      "entries[31].title": "308d586a8f7a7b29",
+      "entries[32].title": "93013bff041a15a0",
+      "entries[33].title": "0b7067d82a20045e",
+      "entries[34].title": "871c9e5d8c684021",
+      "entries[35].title": "c0f8b76d7d5a5aee",
+      "entries[36].title": "60cd9c266b6653f4",
+      "entries[37].title": "a570e0296fada4f9",
+      "entries[38].title": "e0a1b6f75b7513dd",
+      "entries[39].title": "4cef0d95356ed254",
+      "entries[40].title": "a88ac53f341f27e0",
+      "entries[41].title": "265f4db2b87e4d22",
+      "entries[42].title": "c2c16a3b69574dd1",
+      "entries[43].title": "784b236e90740002",
+      "entries[44].title": "094a85479d507143",
+      "entries[45].title": "0c68623f02252033",
+      "entries[46].title": "df176ae02dfcea47",
+      "entries[47].title": "df6f5f6f58f83ebf",
+      "entries[48].title": "f1ba10a388d70d11",
+      "entries[0].html": "13def3fa4220584a",
+      "entries[1].html": "d08d1b69639a0370",
+      "entries[3].html": "8e2ceff91f735853",
+      "entries[4].html": "68a95393ca1e3db4",
+      "entries[5].html": "7016fb2e1bca76f0",
+      "entries[6].html": "7cb9cce1bc48ffd2",
+      "entries[7].html": "e84895d966390771",
+      "entries[8].html": "eb3d05fe6c48322f",
+      "entries[9].html": "36036f3edf9592b5",
+      "entries[13].html": "8507c1a206e89b7f",
+      "entries[14].html": "01f75e14d3ca9f79",
+      "entries[15].html": "2b0209cd7b2f1d80",
+      "entries[16].html": "8e4026dacbf1c627",
+      "entries[17].html": "6de86a94e6970198",
+      "entries[18].html": "ebc6b954c4b02f20",
+      "entries[19].html": "2b693d9e1674aa58",
+      "entries[20].html": "d437fb4d210d62cf",
+      "entries[21].html": "d50f20ed209c26eb",
+      "entries[22].html": "79d835a759754c7a",
+      "entries[23].html": "765809951298faf6",
+      "entries[24].html": "41d2ecf136f6f0ca",
+      "entries[25].html": "d37f77fdb5520e42",
+      "entries[26].html": "64eb6b18be4de171",
+      "entries[27].html": "f9353293f0f9ab02",
+      "entries[28].html": "830ef25f16e5fffb",
+      "entries[29].html": "89671f8cc01ddf1f",
+      "entries[30].html": "de47f7785fb0106f",
+      "entries[31].html": "1f93dff4eb001979",
+      "entries[32].html": "fa4d7f8fcd254177",
+      "entries[33].html": "698c62066e98f9b3",
+      "entries[34].html": "55dc9f15e4ae4e7a",
+      "entries[35].html": "b3d77c120dc4de47",
+      "entries[36].html": "157dc9b7e6377583",
+      "entries[37].html": "3d731c27fad17b45",
+      "entries[38].html": "5c6320e29028a58c",
+      "entries[39].html": "19076409756dbff1",
+      "entries[40].html": "9b9fd3a8497a0efd",
+      "entries[41].html": "26bd5ea258649ecb",
+      "entries[42].html": "bc629d277e9af7e6",
+      "entries[43].html": "244ced5b9f99055b",
+      "entries[44].html": "06dc797c70b7cb94",
+      "entries[45].html": "8a2bb12aee23aa42",
+      "entries[46].html": "b78938d121b6645b",
+      "entries[47].html": "b4bc47d88811d172",
+      "entries[48].html": "2731623545a4e6e7"
+    }
+  }
+}

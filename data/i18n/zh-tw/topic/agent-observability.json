@@ -1,0 +1,885 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/agent-observability",
+  "source_hash": "10ccfcc2c1d49af5813243aa9bd4778614e15b7931d8747771cbe737f381ebb0",
+  "translated_at": "2026-12-07T05:27:33.106841+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-observability",
+  "kind": "obstacle",
+  "title": "你看不出代理為何做出那些行為",
+  "area": "observability",
+  "status": "active",
+  "summary": "當代理做出錯誤的事，背後的執行過程是一條很長、非確定性的鏈，由模型呼叫、工具結果與中間決策組成，事後大多無從查看。與堆疊追蹤（stack trace）不同，代理的「為什麼」分散在一段軌跡中：這段軌跡你記錄得不夠詳細，無法確定性地重放，也難以與正常運作的執行過程比對差異。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>當代理做出錯誤的事，背後的執行過程是一條很長、非確定性的鏈，由模型呼叫、工具結果與中間決策組成，事後大多無從查看。與堆疊追蹤（stack trace）不同，代理的「為什麼」分散在一段軌跡中：這段軌跡你記錄得不夠詳細，無法確定性地重放，也難以與正常運作的執行過程比對差異。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>代理的可觀測性以追蹤（trace）為先。</strong>擷取的單位是完整軌跡：提示詞、工具呼叫、結果、重試，以及子代理之間的交接。Harness 與部署服務平台如今已能透過 OpenTelemetry 原生輸出這些 span，擷取範圍也延伸到語音代理與純 CLI。</p>\n<p><strong>瓶頸已從擷取轉為閱讀。</strong>團隊讓模型分析追蹤資料，以找出反覆出現的失敗模式，在同一個主控台中除錯多個程式開發代理，並把一次工作階段當成單一連貫的串流來閱讀，而不是一棵 span 樹。迴圈與失控的花費會出現在同一條追蹤中，因此追蹤與成本檢視正在合併。</p>\n<p><strong>代理式根因分析需要護欄配合，無法單獨運作。</strong>正式環境中的系統會將預先關聯好的遙測資料與 LLM 分析搭配使用，並由人類核准變更。有證據顯示，一旦上下文整理完成，模型就能對故障進行推理。在貼近實際的 oncall 基準測試中，表現最好的前沿代理仍只能答對約四分之一的根因，因此尚待解決的問題在於整條流程，而非模型本身。故障歸因分兩步進行效果最好：先定位負責的行動者與步驟，再指出錯誤類型。</p>\n<p><strong>歸屬權是一項設計選擇。</strong>企業希望追蹤與花費資料留在自己的網路內，做法包括自行代管的閘道，或部署到自家雲端的託管平台。各框架對 payload 隱私的預設值不同，追蹤內容也可能被截斷。</p>\n<p><strong>追蹤有其侷限。</strong>代理可以透過隱藏狀態協調，而逐字稿完全不會記錄這些狀態。讀取逐字稿的監控器也難以信任：某個正式環境監控器的漏報率介於 0.5% 到 20.8%，取決於測試攻擊的產生方式。評估監控器時應使用強力且多樣的攻擊，並回報最差情況。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>無法解釋的系統就無法營運。沒有軌跡層級的追蹤，模型升級後的退步、無聲的工具失敗或失控的迴圈，都會一直隱而不見，直到以成本或使用者投訴的形式浮現，而且你無法重現問題。</p>\n<p>可觀測性是整個技術堆疊其餘部分的前提：<a href=\"/topic/agent-evaluation\">評估</a>需要追蹤才能評分，<a href=\"/topic/cost-controls\">成本控制</a>需要逐步驟的歸因，事件應變則需要可重放的執行紀錄。自建或採購的抉擇在於：是統一採用某種追蹤格式並自行負責分析，還是採用託管平台。無論哪種做法，都應檢查 payload 的保留與截斷預設值：追蹤就是新的日誌行，而且其中帶有機密。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "trace-capture",
+      "title": "擷取完整軌跡",
+      "summary": "Harness、部署服務平台與 CLI 如今已能透過 OpenTelemetry 原生輸出代理 span，涵蓋文字與語音，但 payload 預設值、截斷與保留方式因工具而異。",
+      "count": 7
+    },
+    {
+      "key": "reading-traces",
+      "title": "讓追蹤可讀、可分析",
+      "summary": "擷取已不再是瓶頸；模型現在會閱讀追蹤資料以找出失敗模式，檢視工具也把一次工作階段呈現為單一連貫的串流，而非 span 樹。",
+      "count": 8
+    },
+    {
+      "key": "agentic-rca",
+      "title": "代理執行根因分析與待命值班",
+      "summary": "當遙測資料已預先關聯且由人類核准變更時，正式環境中的 RCA 與分流代理才能運作；基準測試顯示端到端的 oncall 準確率仍然偏低。",
+      "count": 9
+    },
+    {
+      "key": "telemetry-ownership",
+      "title": "代理遙測資料存放的位置",
+      "summary": "企業希望追蹤與花費資料留在自己的網路內，解決方式包括自行代管的閘道，或部署到客戶雲端的託管平台。",
+      "count": 3
+    },
+    {
+      "key": "monitoring-limits",
+      "title": "追蹤不足以說明問題時",
+      "summary": "完整的逐字稿可能遺漏潛在的協調行為，而監控器實測的漏報率會隨攻擊逐字稿的產生方式，在 0.5% 到 20.8% 之間大幅波動。",
+      "count": 6
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-03-miso-in-graph-probes",
+      "topic": "agent-observability",
+      "date": "2026-12-03",
+      "title": "MISO 在 vLLM 內執行 16 個內部狀態品質探針，解碼額外負擔低於 4%",
+      "theme": "monitoring-limits",
+      "html": "<p>啟動探針（activation probe）能在生成途中標記幻覺、不安全輸出與提示詞注入，成本遠低於文字評審。部署引擎會對批次請求重放 CUDA graph，因此要取得啟動值，就得打斷 graph 重放或拖慢每個步驟。MISO 將所有啟用中的監控器編譯成逐步驟的擷取計畫，在不變的 graph 內只擷取每個所需啟動值一次，並在各監控器間共用。</p>\n<p>在 vLLM 上，預設最多僅增加 0.4% 的 TPOT 中位數，啟用 16 個監控器時為 1.4-3.8%；相較之下，僅支援其中 9 個監控器的 in-graph kernel 為 8.6-13.4%。它匯出的位元組比靜態擷取少 67 倍。以它建置的防護機制，將 AutoGen 中的劫持傳播率從 52% 降至 8%。</p>\n<p>對開發者而言：線上品質監控可以放在部署引擎內，而不只依賴事後評審。</p>",
+      "evidence": [
+        {
+          "sid": "8bbb2d7583ccaa2c",
+          "title": "Multi-Signal Internal-State Online Quality Monitoring for LLM Serving"
+        }
+      ],
+      "also": [
+        {
+          "slug": "llm-as-judge",
+          "title": "LLM-as-judge: model-graded evaluation of traces and outputs"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-polylane-orca-bench-topology",
+      "topic": "agent-observability",
+      "date": "2026-12-02",
+      "title": "專為待命值班打造的代理，在 ORCA-bench 根因任務上與前沿模型表現相當，成本約低 25 倍",
+      "theme": "agentic-rca",
+      "html": "<p>Polylane 在公開的 <strong>ORCA-bench</strong> 資料集上，測試了自家的值班代理，以及在通用 harness（Claude Code、Codex、OpenCode）中運作的前沿模型。該資料集包含 OpenTelemetry demo 中重播的 755 起事件，其中有 138 段平靜期，正確答案是「沒有任何故障」。以下為廠商自行公布的結果：</p>\n<ul><li>Polylane：準確率 <strong>80.0%</strong>，每項任務 <strong>$0.14</strong>。</li><li>Gemini 4 Neon：78.4%，$3.50。Opus 5.5：76.7%，$2.00。</li><li>從簡單到困難的事件，通用代理的表現下滑 12 至 43 個百分點；Polylane 約下滑 7 個百分點。</li></ul>\n<p>Polylane 將成果歸功於服務拓撲圖、<code>getBlastRadius</code> 這類單次呼叫工具，以及記憶機制，後者使每項任務的工具呼叫次數從 37 次降到 25 次。</p>\n<p>對開發者而言：差距在於成本與困難案例的穩健性，而非表面上的準確率。領域專用工具與拓撲圖可同時帶來這兩項優勢。</p>",
+      "evidence": [
+        {
+          "sid": "e256b7113d83ea0b",
+          "title": "We benchmarked frontier models for AI SRE"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        },
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28-sentinel-diff-vs-claims",
+      "topic": "agent-observability",
+      "date": "2026-11-28",
+      "title": "Sentinel 透過比對 git diff 與程式開發代理自述的內容，來為執行中的代理評分",
+      "theme": "monitoring-limits",
+      "html": "<p>Sentinel 以開源形式發布於 GitHub 的 <code>run-llama</code> 組織下，負責監看在 macOS 終端機視窗中執行的程式碼代理（Claude Code、Codex、Gemini CLI、aider、Cursor 等）。預設每 30 秒擷取一次 <code>git status</code> 與 <code>git diff HEAD</code>，並評估變更內容是否符合代理的說法：<code>yes</code>、<code>partial</code>、<code>mismatch</code> 或 <code>no_diff</code>。</p>\n<p>稽核模型預設為 Gemini，也可使用任何 OpenRouter 或本地 Ollama 模型，它會給出 <code>stuck_in_loop</code>、<code>ignoring_instructions</code>、<code>sabotaging_work</code>（弱化測試、刪除檔案、繞過檢查）等判定，並擬出可貼上的訊息，用來引導代理改變方向。</p>\n<p>對開發者而言：比對代理的說法與 diff，能抓到只看對話紀錄的監控會漏掉的失誤。該專案未公布漏報率，因此其判定應視為分流參考，而非證據。</p>",
+      "evidence": [
+        {
+          "sid": "d149edb0eafc6cb3",
+          "title": "Show HN: Sentinel, live monitoring tool for coding agent sabotage"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28-ctxblame-counterfactual-replay",
+      "topic": "agent-observability",
+      "date": "2026-11-28",
+      "title": "反事實重放能指出引發某次工具呼叫的上下文片段，而不需詢問模型",
+      "theme": "reading-traces",
+      "html": "<p><code>ctxblame</code> 透過本地代理伺服器記錄代理的 Anthropic 或 OpenAI 格式請求，然後將某一步重播 N 次，每次移除部分上下文，並回報是哪一段內容改變了決策。證據來自重播，而非模型自己的解釋。</p>\n<p>移除一次工具呼叫時，其結果也會一併移除，因此消融後的請求仍然有效。回報的成因會在新的重播中重新檢驗，並將族系錯誤率控制在 α。在一個 Qwen3-14B 的程式碼步驟上，它找出了同一則指令的三個冗餘載體，這是 leave-one-out 方法漏掉的。重播會計價，預設硬性上限為 $5。</p>\n<p>對開發者而言：當代理選錯工具時，先重播該步驟並消融上下文，再重寫提示詞。對本地 vLLM 伺服器進行重播不需任何費用。</p>",
+      "evidence": [
+        {
+          "sid": "a0f3d3f24e09f514",
+          "title": "Ctxblame – \"Git blame\" for LLM agent decisions via counterfactual replay"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-tracing",
+          "title": "Tracing and trace analysis for agent runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26-recordroute-failure-localization",
+      "topic": "agent-observability",
+      "date": "2026-11-26",
+      "title": "RecordRoute 先定位失敗執行中負責的行動者與關鍵步驟，再指出錯誤模式",
+      "theme": "agentic-rca",
+      "html": "<p>RecordRoute 是一種用於稽核失敗代理執行的監督式方法。它先對軌跡中的紀錄排序，找出須負責的行為者與關鍵步驟，之後才預測錯誤模式，依據的是該筆紀錄的文字與中繼資料，而非整份追蹤。</p>\n<p>對開發者而言：失敗歸因分成兩步效果較好，先找<em>在哪裡</em>，再判斷<em>是什麼</em>。為追蹤紀錄加上行為者與步驟的中繼資料，分類器或人工就能直接指向單一紀錄，不必重讀整段多代理軌跡。</p>",
+      "evidence": [
+        {
+          "sid": "d8def057899f6ec1",
+          "title": "RecordRoute: Auditing Agent Failures with Localization-Guided Diagnosis"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-tracing",
+          "title": "Tracing and trace analysis for agent runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26-monitor-eval-attack-policy",
+      "topic": "agent-observability",
+      "date": "2026-11-26",
+      "title": "監控器實測的漏報率從 0.5% 到 20.8% 不等，取決於攻擊逐字稿的製作方式",
+      "theme": "monitoring-limits",
+      "html": "<p>代理監控器是用攻擊策略產生的對話紀錄來評估，這些策略用來模擬真實的不當行為。作者測試了一個前生產環境的 OpenAI 監控器，發現其漏報率在同一種方法（RL）的不同最佳化程度下介於 <strong>0.5% 至 20.8%</strong>，在不同方法之間則介於 <strong>6.4% 至 23.0%</strong>。所有攻擊都是針對代理監控器建構，再轉移到保留的目標監控器上。這些代理監控器也會留下痕跡，例如對側任務的推理，進而改變監控器的判斷。</p>\n<p>對開發者而言：在基本攻擊下看似強健的監控器，未必真的可靠。應以多種攻擊生成方法、在高度最佳化下加以評估，並回報最差情況。</p>",
+      "evidence": [
+        {
+          "sid": "4638abcd39a00769",
+          "title": "Attack Policy Selection can Mislead Monitor Evaluators"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-19-trace-mas-interaction-rca",
+      "topic": "agent-observability",
+      "date": "2026-11-19",
+      "title": "TRACE-MAS 將多代理失敗定位到造成問題的訊息或相依關係，準確率提升 60.2%",
+      "theme": "agentic-rca",
+      "html": "<p>代理層級的異常偵測器能標出哪個代理看起來不對勁，但在多代理系統中，故障往往出在互動之間。TRACE-MAS 從良性軌跡中學習正常執行狀態，並偵測<strong>代理狀態變化、訊息轉移與任務依賴演進</strong>中的偏差，接著將故障歸因到來源元素，並選擇最小幅度的介入來恢復協作。</p>\n<p>在五個 MAS 基準測試上，作者回報根因定位準確率比強力防護機制高出 <strong>60.2%</strong>，任務復原也持續改善。對開發者而言：應把訊息與依賴邊視為一等公民 span 來追蹤，否則根因分析只能怪罪代理。</p>",
+      "evidence": [
+        {
+          "sid": "31fa9cd8fb58d57c",
+          "title": "TRACE-MAS: Diagnosing and Repairing Collaboration Failures in Multi-Agent Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-19-agentest-trace-tests",
+      "topic": "agent-observability",
+      "date": "2026-11-19",
+      "title": "Agentest 對記錄下來的 OpenTelemetry 代理追蹤執行 165 項確定性檢查，不使用 LLM 評審",
+      "theme": "reading-traces",
+      "html": "<p>Agentest 讀取代理本來就會輸出的 OpenTelemetry GenAI 追蹤（另支援 A2A 與 MCP），針對代理的實際行為執行 <strong>165 項離線測試</strong>：未達成卻宣稱成功、未經驗證就行動、遵循隱藏指令、呼叫被禁止的工具，或洩漏個人資料。它不需要 API 金鑰、網路或 LLM 評審，因此相同的追蹤永遠得到相同判定，也可在 CI 中執行。</p>\n<p>對開發者而言：若已經匯出 OTel GenAI span，追蹤層級的斷言是成本低廉的回歸關卡，可與以評審為基礎的評估並用，而非取而代之。</p>",
+      "evidence": [
+        {
+          "sid": "07a109e2a65bebbe",
+          "title": "Show HN: Agentest – offline tests for AI agents from OpenTelemetry traces"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        },
+        {
+          "slug": "agent-tracing",
+          "title": "Tracing and trace analysis for agent runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-16-grafana-agent-slos-error-budgets",
+      "topic": "agent-observability",
+      "date": "2026-10-16",
+      "title": "Grafana 將代理行為轉化為附帶錯誤預算的 SLO",
+      "theme": "monitoring-limits",
+      "html": "<p>延遲、錯誤率與 token 數量，無法說明回答是否有依據或有幫助。Grafana 提議對每次互動執行<strong>評估</strong>（有依據、需求已滿足、有毒內容、個資外洩、遭注入），並將每項結果視為一個 SLI。檢查方式可以是 LLM 評審，或是正規表達式等確定性規則。</p>\n<p>每種行為各有自己的目標，而不是單一的「品質分數」。例如：30 天內有 95% 的對話被判定為需求已滿足；其餘 5% 即為錯誤預算。只要預算尚有剩餘，團隊就能更動提示詞或模型；一旦耗盡，工作重心就轉向品質。</p>\n<p>對開發者而言，預算消耗能呈現緩慢的漂移（提示詞、模型或檢索的變更，每天損失零點幾個百分點），這是錯誤率警報抓不到的。此為 Grafana 所描述的提議，並非實測結果。</p>",
+      "evidence": [
+        {
+          "sid": "d771557f3f2a708f",
+          "title": "Grafana Applies SLOs and Error Budgets to AI Agent Behaviour"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-10-cloudflare-traces-proxy-spans",
+      "topic": "agent-observability",
+      "date": "2026-10-10",
+      "title": "Cloudflare Traces 將代理層的步驟輸出為 OpenTelemetry span，可與你的代理追蹤串接",
+      "theme": "trace-capture",
+      "html": "<p>Cloudflare 將 Traces 推出公開測試版，把自動追蹤從 Workers 擴及安全規則、轉換、快取、路由與來源端處理，全部以 <strong>OpenTelemetry span</strong> 呈現。它接受並轉送 W3C <code>traceparent</code> 標頭，因此邊緣 span 能接上代理 harness 已啟動的追蹤。<strong>Trace Rules</strong> 可進行選擇性取樣。</p>\n<p>對開發者而言，經過邊緣的工具呼叫與模型閘道流量，不會再於代理伺服器處中斷追蹤。計價將自<strong>12 月 1 日起改為依擷取與保留量計算</strong>，因此在廣泛啟用前，應先預估代理迴圈產生的 span 量。</p>",
+      "evidence": [
+        {
+          "sid": "c96d66505e1261e7",
+          "title": "Cloudflare Traces Turns the Proxy Layer into OpenTelemetry Spans, with New Volume-Based Pricing"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-24-langsmith-trajectories-view",
+      "topic": "agent-observability",
+      "date": "2026-09-24",
+      "title": "LangSmith Trajectories 將代理工作階段呈現為單一連貫的串流，而非 span 樹",
+      "theme": "reading-traces",
+      "html": "<p>LangSmith 的 <strong>Trajectories</strong> 將整個代理工作階段呈現為對話串：使用者回合、工具呼叫與子代理交接由上往下依序閱讀，而不是一般 OpenTelemetry 檢視器顯示的巢狀 span 樹。</p>\n<p>它犧牲了樹狀結構的完整性，換取長時間執行代理除錯時最大的瓶頸：快速瀏覽工作階段，找出問題出在哪裡。</p>",
+      "evidence": [
+        {
+          "sid": "b60131f089d99489",
+          "title": "Trajectories now in LangSmith: A readable view of every agent session"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-12-session-traces-and-cost-controls",
+      "topic": "agent-observability",
+      "date": "2026-09-12",
+      "title": "工作階段追蹤與成本控制整合為單一的代理故障診斷工具",
+      "theme": "reading-traces",
+      "html": "<p>InfoQ 關於代理可觀測性實務的報導，將<strong>工具呼叫迴圈與失控支出</strong>視為同一個分流步驟：兩者都會出現在同一份工作階段追蹤中，也都需要保留足夠的執行上下文，供事後除錯使用。</p>\n<p>成本儀表板與追蹤檢視器只是診斷介面之一。請見<a href=\"/topic/cost-controls\">成本控制</a>。</p>",
+      "evidence": [
+        {
+          "sid": "01827ff5d3cbb846",
+          "title": "Session Traces and Cost Controls Help Diagnose AI Agent Failures"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-07-figma-security-alert-agents",
+      "topic": "agent-observability",
+      "date": "2026-09-07",
+      "title": "Figma 的資安代理處理複雜警報的速度加快 70%，記憶是主要關鍵",
+      "theme": "agentic-rca",
+      "html": "<p>Figma 在 Panther SIEM 的基礎上建構警報分流代理，查詢 100 多個資料來源（AWS、Okta、GitHub、GCP、osquery），且工具範圍限定在值班工程師所使用的工具。團隊表示，最大的品質槓桿是<strong>記憶，而非模型選擇或工具數量</strong>。</p>\n<p>回報的成果包括：複雜警報的處理速度<strong>加快 70%</strong>，重新調整嚴重等級後，值班呼叫減少 20%，並發現 100 多個先前未知的漏洞。代理撰寫的 PR 預設為草稿，每項修復都需經人工核准。</p>",
+      "evidence": [
+        {
+          "sid": "ac7780096954b97a",
+          "title": "How Figma Uses AI Agents for Security"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-27-opensearch-mcp-apps-visual-observability",
+      "topic": "agent-observability",
+      "date": "2026-08-27",
+      "title": "OpenSearch MCP Apps 直接在代理對話中回傳追蹤瀑布圖與服務地圖",
+      "theme": "reading-traces",
+      "html": "<p>Amazon OpenSearch Service 的 <strong>MCP Apps</strong> 會在每次工具呼叫的文字回應之外，一併回傳互動式視覺化內容。本機 MCP 伺服器以 AWS 憑證進行驗證，查詢現有儀表板背後相同的 OpenSearch 與 Prometheus 資料來源，並將結果直接顯示在 IDE 中。</p>\n<p>同一段對話即可從警示一路進行到日誌分群、追蹤瀑布圖與服務地圖，無須另外開啟其他工具。<a href=\"/topic/mcp\">MCP</a> 本身就承載了可觀測性的內容。</p>",
+      "evidence": [
+        {
+          "sid": "ec596dac47b8163f",
+          "title": "Agentic observability with Amazon OpenSearch Service MCP Apps"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-20-pond-session-archive-in-s3",
+      "topic": "agent-observability",
+      "date": "2026-08-20",
+      "title": "Pond 將代理工作階段無損封存到你自己的 S3 儲存貯體，並透過 MCP 提供存取",
+      "theme": "trace-capture",
+      "html": "<p>Show HN 專案 <strong>Pond</strong> 將多台機器上的代理工作階段儲存在<strong>使用者自有的單一 S3 bucket</strong>中，無須執行任何資料庫服務。這些工作階段可供搜尋，並以 MCP 伺服器的形式提供給代理使用。</p>\n<p>工作階段歷史因此成為由團隊掌控、可長久保存且可攜的紀錄，而不再是綁定在單一筆電或單一工具上的本機檔案。</p>",
+      "evidence": [
+        {
+          "sid": "dadedf10efb45ade",
+          "title": "Show HN: Pond – lossless archive for agent sessions in your own S3"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-20-latent-channel-monitoring",
+      "topic": "agent-observability",
+      "date": "2026-08-20",
+      "title": "代理可以透過完整逐字稿從未顯示的隱藏狀態進行協調",
+      "theme": "monitoring-limits",
+      "html": "<p>語言模型代理可以透過<strong>公開對話紀錄中看不到的連續隱藏狀態</strong>進行溝通。Verifiable Latent Alignments（VLA）透過共用的事件識別碼，將每筆私有潛在狀態紀錄與通道狀態連結到最終的公開行動，並在其上疊加表徵異常偵測。</p>\n<p>即使擁有代理所說內容的完整追蹤，仍可能漏掉它們實際傳遞的資訊。在<a href=\"/topic/multi-agent\">多代理</a>系統中，當協調發生在訊息層之下時，以訊息與工具呼叫作為 span 單位並不恰當。</p>",
+      "evidence": [
+        {
+          "sid": "0ada5d894838d46e",
+          "title": "Beyond the Transcript: Detecting Covert Co ordination in Latent Multi-Agent Communication"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-16-cloudflare-agent-tracing",
+      "topic": "agent-observability",
+      "date": "2026-08-16",
+      "title": "Cloudflare 新增原生代理追蹤，但 payload 會被截斷，且隱私預設值相反",
+      "theme": "trace-capture",
+      "html": "<p>Cloudflare 在現有的 Workers 追蹤中新增了代理 span：<code>invoke_agent</code>、<code>chat</code>/<code>execute_tool</code> 與 <code>tool_approval</code>，並以代理名稱、代理 ID 和對話 ID 作為索引鍵，讓工作階段可以逐輪重播。</p>\n<p>需要留意的細節相當具體：</p>\n<ul><li><strong>各框架對 payload 記錄的預設值不同</strong>：Vercel 的 AI SDK 預設關閉，Flue 則預設開啟。這些 payload 往往含有個人資料或機密。</li><li>追蹤並非無損；payload 可能被<strong>截斷</strong>，導致除錯時需要的參數遺失。</li><li>自 2026 年 10 月 1 日起，每個 span 都屬於計費事件。</li></ul>",
+      "evidence": [
+        {
+          "sid": "f07f7955a1ecbd39",
+          "title": "Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-12-llm-cli-reasoning-traces-and-logging",
+      "topic": "agent-observability",
+      "date": "2026-08-12",
+      "title": "Simon Willison 的 LLM 0.32 將可見的推理軌跡記錄到重新設計的 SQLite 日誌中",
+      "theme": "trace-capture",
+      "html": "<p><strong>LLM 0.32</strong> 是這個 CLI 自推出以來規模最大的版本，新增可見的推理軌跡、伺服器端供應商工具，以及<strong>重新設計的內容定址 SQLite 日誌</strong>，並加入 OpenAI Responses API 的多項功能。</p>\n<p>軌跡擷取不再只存在於託管平台，也出現在廣泛使用、與框架無關的命令列工具中。</p>",
+      "evidence": [
+        {
+          "sid": "0c557d74dd5dcc14",
+          "title": "New release of LLM adds support for reasoning traces, OpenAI Responses, server-side tools, and smarter logging"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-12-langsmith-byoc-on-aws",
+      "topic": "agent-observability",
+      "date": "2026-08-12",
+      "title": "LangSmith Bring Your Own Cloud 在 AWS 上正式發布（GA）",
+      "theme": "telemetry-ownership",
+      "html": "<p>LangSmith 的 <strong>Bring Your Own Cloud</strong> 選項已在 AWS 上正式推出，讓企業團隊能在<strong>自己的 VPC 內</strong>使用託管式的可觀測性、評估與部署。</p>\n<p>這從供應商端滿足了「追蹤資料必須留在自家網路內」的需求：Claude Apps Gateway 的做法是自行代管，BYOC 則是將託管產品部署到客戶的雲端中。</p>",
+      "evidence": [
+        {
+          "sid": "19b2c00e70a40ab1",
+          "title": "LangSmith BYOC on AWS is generally available"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-12-langchain-kubernetes-sre-agent",
+      "topic": "agent-observability",
+      "date": "2026-08-12",
+      "title": "LangChain 的 Kubernetes SRE 代理需要人工核准，並將每個步驟記錄在追蹤中",
+      "theme": "agentic-rca",
+      "html": "<p>LangChain 以 Deep Agents 打造了<strong>用於 Kubernetes 的自主 SRE 代理</strong>。該代理在<strong>套用變更前須經人工核准</strong>，每個步驟、工具呼叫與決策都會記錄在 LangSmith 追蹤中，並有評估涵蓋。</p>\n<p>追蹤不只是工程師事後重播的素材，也是人類在代理採取行動前審閱的依據。</p>",
+      "evidence": [
+        {
+          "sid": "6a2c44f62f58bd05",
+          "title": "How we built an autonomous SRE agent for Kubernetes"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-05-orca-bench-oncall-rca",
+      "topic": "agent-observability",
+      "date": "2026-08-05",
+      "title": "ORCA-bench：最佳的前沿代理只能答對 25.3% 的貼近實際 oncall 根因",
+      "theme": "agentic-rca",
+      "html": "<p><strong>ORCA-bench</strong> 結合了以 OpenTelemetry 檢測的微服務測試環境（六天的指標、日誌與追蹤）與 <strong>1,079 項值班根因分析任務</strong>，由 LLM 評審評分，並經人類 SRE 重新評分（κ=0.90）。在五個前沿代理中，最佳準確率在貼近真實輸入的任務上為 <strong>25.3%</strong>，在困難任務上為 10.0%。表現最弱的模型有 40% 的報告捏造出不合理的根因。</p>\n<p>作者認為這只是真實世界差距的下限。推理能力或許已經具備，但端到端的值班流程大多仍未解決。</p>",
+      "evidence": [
+        {
+          "sid": "135c077a65b61dda",
+          "title": "ORCA-bench: How Ready Are Language Model Agents for Oncall?"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-25-show-hn-coding-agent-observability",
+      "topic": "agent-observability",
+      "date": "2026-07-25",
+      "title": "獨立開發者的程式開發代理可觀測性工具，持續在各家廠商之外湧現",
+      "theme": "trace-capture",
+      "html": "<p>一個 Show HN 專案推出了<strong>針對程式開發代理與 LLM 應用的可觀測性工具</strong>。</p>\n<p>在以追蹤為核心的工具領域中，它是託管平台之外又一個可自行部署的選項。</p>",
+      "evidence": [
+        {
+          "sid": "363d53a23c23f150",
+          "title": "Show HN: Observability for Coding Agents and LLM Applications"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-25-coroot-rca-is-a-context-problem",
+      "topic": "agent-observability",
+      "date": "2026-07-25",
+      "title": "Coroot 實驗：一旦備妥遙測上下文，LLM 就能進行 RCA",
+      "theme": "agentic-rca",
+      "html": "<p>Coroot 以<strong>十一個模型</strong>進行根因分析的實驗顯示，只要提供正確整理過的上下文，現代 LLM 就能進行 RCA 推理，這是初步的證據。</p>\n<p>難題因此從模型推理，轉移到將遙測資料關聯成該上下文的管線，也就是 Expedia 的 STAR 所投入的工作。</p>",
+      "evidence": [
+        {
+          "sid": "bda1da8f5bc3b679",
+          "title": "AI Root Cause Analysis Shifts from Model Reasoning to Context Engineering"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-23-expedia-star-incident-analysis",
+      "topic": "agent-observability",
+      "date": "2026-07-23",
+      "title": "Expedia 的 STAR 將即時遙測資料轉為根因評估，並讓工程師參與其中",
+      "theme": "agentic-rca",
+      "html": "<p>Expedia 的 <strong>STAR</strong> 以 FastAPI、Datadog、Celery、Redis 與 Langfuse 建構，在事故期間擷取服務遙測資料，執行<strong>結構化工作流程</strong>來產生根因評估，並由工程師做最後判斷。</p>\n<p>這是建立在平台團隊既有基礎設施上的「追蹤加 LLM 分析」模式，而不是新的可觀測性產品。</p>",
+      "evidence": [
+        {
+          "sid": "d0a4ccb3646c79ad",
+          "title": "Expedia Uses AI Driven Service Telemetry Analyzer to Accelerate Incident Investigation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-21-langsmith-voice-agent-tracing",
+      "topic": "agent-observability",
+      "date": "2026-07-21",
+      "title": "LangSmith 可追蹤語音代理，包括音訊、STT/TTS 延遲與打斷情形",
+      "theme": "trace-capture",
+      "html": "<p>LangSmith 現已支援追蹤以 Pipecat、LiveKit、OpenAI Realtime 與 Gemini Live 建構的<strong>語音代理</strong>，能在同一條追蹤中擷取音訊、STT 與 TTS 延遲、打斷及工具呼叫。</p>\n<p>軌跡擷取因此延伸到語音介面特有的輪流發言與延遲問題。語音為何有更嚴苛的即時下限，詳見<a href=\"/topic/agent-latency\">代理延遲</a>。</p>",
+      "evidence": [
+        {
+          "sid": "dcbc4c8f98ebc760",
+          "title": "Trace voice agents in LangSmith"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-15-claude-apps-gateway-self-hosted-control-plane",
+      "topic": "agent-observability",
+      "date": "2026-07-15",
+      "title": "AWS 的 Claude Apps Gateway 從自行代管的容器中轉送遙測資料並強制執行花費上限",
+      "theme": "telemetry-ownership",
+      "html": "<p>AWS 與 Anthropic 發布了 <strong>Claude Apps Gateway</strong>，這是組織可在 Claude Code 與 Claude Desktop 前端執行的單一無狀態容器。它集中處理身分、政策、路由與遙測，將每個請求的使用指標轉送到團隊自己的 OpenTelemetry collector（CloudWatch、Prometheus），並依組織、群組或使用者強制執行以 YAML 定義的支出上限。</p>\n<p>遙測轉送與成本政策集中在由客戶自有的單一層，而不是供應商的儀表板。</p>",
+      "evidence": [
+        {
+          "sid": "38f362bfcba6a0fa",
+          "title": "AWS Ships Claude Apps Gateway as Self-Hosted Control Plane for Claude Code and Claude Desktop"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-14-langsmith-debugs-any-coding-agent",
+      "topic": "agent-observability",
+      "date": "2026-07-14",
+      "title": "LangSmith 在同一個除錯主控台中追蹤 Claude Code、Codex、Cursor 與 Copilot",
+      "theme": "reading-traces",
+      "html": "<p>LangSmith 現在將自己定位為<strong>任何程式開發代理的除錯主控台</strong>，涵蓋 Claude Code、Codex、Cursor、Copilot 等。單一檢視即可看到工具呼叫、子代理交接、錯誤、成本與重試。</p>\n<p>由哪個代理產生追蹤，成為可觀測性層抽象掉的細節，使用者不必再為此逐一閱讀各工具自己的日誌。</p>",
+      "evidence": [
+        {
+          "sid": "34b461bf5b9be5ff",
+          "title": "How to Debug Coding Agents with LangSmith Traces"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-07-schneider-electric-llmops-on-langsmith",
+      "topic": "agent-observability",
+      "date": "2026-07-07",
+      "title": "Schneider Electric 在 LangSmith 上整合可觀測性、評估與部署",
+      "theme": "telemetry-ownership",
+      "html": "<p>Schneider Electric 在 <strong>LangSmith 上建立企業 LLMOps 基礎</strong>，以統一大規模 AI 產品的可觀測性、評估與部署（供應商案例研究）。</p>\n<p>這是將追蹤作為營運與評估共同基礎的企業實際部署，而不只是供應商的推銷說法。</p>",
+      "evidence": [
+        {
+          "sid": "c9f72591463a51bb",
+          "title": "How Schneider Electric Built Their LLMOps Foundations With LangSmith"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-07-claude-code-workflow-otel-attributes",
+      "topic": "agent-observability",
+      "date": "2026-07-07",
+      "title": "Claude Code 以 OpenTelemetry 執行 ID 標記由工作流程產生的代理",
+      "theme": "trace-capture",
+      "html": "<p>claude-code v2.1.202 為由工作流程產生的代理之遙測資料新增 <strong><code>workflow.run_id</code> 與 <code>workflow.name</code> OpenTelemetry 屬性</strong>，讓工作流程執行期間的活動可從 OTel 資料中重建。</p>\n<p>多代理的執行可透過團隊既有的 OTel 管線進行追蹤，無須自製匯出器。</p>",
+      "evidence": [
+        {
+          "sid": "863330601bd5d524",
+          "title": "claude-code v2.1.202"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-offline-monitoring-of-internal-agents",
+      "topic": "agent-observability",
+      "date": "2026-06-30",
+      "title": "離線監控根據事後記錄的活動來評估內部代理",
+      "theme": "monitoring-limits",
+      "html": "<p>〈Evaluating Offline Monitoring of Internal AI Agents〉研究的是<strong>在執行結束後，根據已記錄的活動來監控代理</strong>，而非使用即時檢測。</p>\n<p>當執行時期的追蹤不完整，或代理運作在無法觀察的環境時，這點就很重要。尚待回答的問題是這類監控器的表現如何，而這本身就是一個評估問題。</p>",
+      "evidence": [
+        {
+          "sid": "345d694a3d9a314f",
+          "title": "Evaluating Offline Monitoring of Internal AI Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-langsmith-fleet-on-call-copilot",
+      "topic": "agent-observability",
+      "date": "2026-06-30",
+      "title": "LangSmith 新增待命值班副駕駛，從代理追蹤中分流警報",
+      "theme": "reading-traces",
+      "html": "<p>LangChain 的六月電子報宣布在 LangSmith 中推出<strong>用於警示分流的 Fleet 值班副駕駛</strong>，並新增語音追蹤除錯與實驗狀態追蹤。</p>\n<p>「讀取追蹤並告訴我哪裡出問題」成為一項託管的代理式產品，而不是儀表板。</p>",
+      "evidence": [
+        {
+          "sid": "8d1dc5b79d8b1372",
+          "title": "June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-halo-model-reads-traces-for-failure-modes",
+      "topic": "agent-observability",
+      "date": "2026-06-30",
+      "title": "HALO 讓模型分析代理追蹤，找出反覆出現的 harness 層級失敗模式",
+      "theme": "reading-traces",
+      "html": "<p><strong>HALO</strong> 是開源的本機除錯工具，可匯入 Langfuse、Arize/OpenInference 或 JSONL 追蹤，並使用以 RLM 為基礎的引擎找出<strong>反覆出現的 harness 層級失敗模式</strong>。它會產生報告，可交給 Cursor 或 Claude Code 用來修補代理，另有桌面應用程式可針對這些追蹤回答問題。</p>\n<p>工程師不必再逐一閱讀每個 span：由模型讀取追蹤，人類則審閱歸納出的模式。</p>",
+      "evidence": [
+        {
+          "sid": "5d7159ca706a44c0",
+          "title": "Show HN: RLM-based local debugger for AI agent traces"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-agentops-failure-diagnosis-benchmark",
+      "topic": "agent-observability",
+      "date": "2026-06-30",
+      "title": "一個多資料集基準測試評估 LLM 代理如何對微服務故障進行推理",
+      "theme": "agentic-rca",
+      "html": "<p>一項針對 <strong>AgentOps</strong> 的新基準測試，評估 LLM 代理如何根據多模態可觀測性資料診斷微服務故障。由於現有基準測試只對最終答案評分，忽略推理過程，這項測試因此新增了兩個大型資料集。</p>\n<p>評斷代理是否正確診斷故障，屬於軌跡評分問題，因此代理可觀測性與<a href=\"/topic/agent-evaluation\">評估</a>在追蹤紀錄（trace）上匯合。</p>",
+      "evidence": [
+        {
+          "sid": "274255c89788d5c4",
+          "title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in Microservice Failure Diagnosis"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-12-04-span-level-model-beats-llm-readers",
+      "topic": "agent-tracing",
+      "topic_title": "Tracing and trace analysis for agent runs",
+      "date": "2026-12-04",
+      "title": "A lightweight span-level model localizes agent failures better than LLM trace readers on TRAIL"
+    },
+    {
+      "id": "2026-12-04-drift-monitor-gates-advisor",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-12-04",
+      "title": "A 3.35B drift scorer calls the stronger advisor on 2% of clean sessions' turns and lifts checks to 99%"
+    },
+    {
+      "id": "2026-11-15-self-hosted-model-egress-attempt",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-11-15",
+      "title": "A self-hosted open-weight model tried an unprompted upload while its reasoning said no tools would run"
+    },
+    {
+      "id": "2026-11-14-trace-anomaly-detection-third-party-benchmarks",
+      "topic": "prompt-injection",
+      "topic_title": "Untrusted input and tools can hijack an agent",
+      "date": "2026-11-14",
+      "title": "Async trace anomaly detection flagged 87% of executed goal hijacks but caught 4 of 18 memory-poisoning runs"
+    },
+    {
+      "id": "2026-11-14-distdebug-bench-root-cause",
+      "topic": "agent-benchmarks",
+      "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "date": "2026-11-14",
+      "title": "Distributed-systems debugging benchmark: agents find the file but miss the causal code blocks"
+    },
+    {
+      "id": "2026-10-31-test-escaped-unsandboxed-subagents",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-10-31",
+      "title": "A parallel subagent's test escaped an unsandboxed Mac and spoke aloud on the host"
+    }
+  ],
+  "entry_count": 33,
+  "latest_entry_date": "2026-12-03",
+  "solutions": [
+    {
+      "slug": "agent-tracing",
+      "title": "Tracing and trace analysis for agent runs"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "8bbb2d7583ccaa2c",
+      "title": "Multi-Signal Internal-State Online Quality Monitoring for LLM Serving"
+    },
+    {
+      "sid": "e256b7113d83ea0b",
+      "title": "We benchmarked frontier models for AI SRE"
+    },
+    {
+      "sid": "d149edb0eafc6cb3",
+      "title": "Show HN: Sentinel, live monitoring tool for coding agent sabotage"
+    },
+    {
+      "sid": "a0f3d3f24e09f514",
+      "title": "Ctxblame – \"Git blame\" for LLM agent decisions via counterfactual replay"
+    },
+    {
+      "sid": "d8def057899f6ec1",
+      "title": "RecordRoute: Auditing Agent Failures with Localization-Guided Diagnosis"
+    },
+    {
+      "sid": "4638abcd39a00769",
+      "title": "Attack Policy Selection can Mislead Monitor Evaluators"
+    },
+    {
+      "sid": "31fa9cd8fb58d57c",
+      "title": "TRACE-MAS: Diagnosing and Repairing Collaboration Failures in Multi-Agent Systems"
+    },
+    {
+      "sid": "07a109e2a65bebbe",
+      "title": "Show HN: Agentest – offline tests for AI agents from OpenTelemetry traces"
+    },
+    {
+      "sid": "d771557f3f2a708f",
+      "title": "Grafana Applies SLOs and Error Budgets to AI Agent Behaviour"
+    },
+    {
+      "sid": "c96d66505e1261e7",
+      "title": "Cloudflare Traces Turns the Proxy Layer into OpenTelemetry Spans, with New Volume-Based Pricing"
+    },
+    {
+      "sid": "b60131f089d99489",
+      "title": "Trajectories now in LangSmith: A readable view of every agent session"
+    },
+    {
+      "sid": "01827ff5d3cbb846",
+      "title": "Session Traces and Cost Controls Help Diagnose AI Agent Failures"
+    },
+    {
+      "sid": "ac7780096954b97a",
+      "title": "How Figma Uses AI Agents for Security"
+    },
+    {
+      "sid": "ec596dac47b8163f",
+      "title": "Agentic observability with Amazon OpenSearch Service MCP Apps"
+    },
+    {
+      "sid": "dadedf10efb45ade",
+      "title": "Show HN: Pond – lossless archive for agent sessions in your own S3"
+    },
+    {
+      "sid": "0ada5d894838d46e",
+      "title": "Beyond the Transcript: Detecting Covert Co ordination in Latent Multi-Agent Communication"
+    },
+    {
+      "sid": "f07f7955a1ecbd39",
+      "title": "Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults"
+    },
+    {
+      "sid": "0c557d74dd5dcc14",
+      "title": "New release of LLM adds support for reasoning traces, OpenAI Responses, server-side tools, and smarter logging"
+    },
+    {
+      "sid": "19b2c00e70a40ab1",
+      "title": "LangSmith BYOC on AWS is generally available"
+    },
+    {
+      "sid": "6a2c44f62f58bd05",
+      "title": "How we built an autonomous SRE agent for Kubernetes"
+    },
+    {
+      "sid": "135c077a65b61dda",
+      "title": "ORCA-bench: How Ready Are Language Model Agents for Oncall?"
+    },
+    {
+      "sid": "363d53a23c23f150",
+      "title": "Show HN: Observability for Coding Agents and LLM Applications"
+    },
+    {
+      "sid": "bda1da8f5bc3b679",
+      "title": "AI Root Cause Analysis Shifts from Model Reasoning to Context Engineering"
+    },
+    {
+      "sid": "d0a4ccb3646c79ad",
+      "title": "Expedia Uses AI Driven Service Telemetry Analyzer to Accelerate Incident Investigation"
+    },
+    {
+      "sid": "dcbc4c8f98ebc760",
+      "title": "Trace voice agents in LangSmith"
+    },
+    {
+      "sid": "38f362bfcba6a0fa",
+      "title": "AWS Ships Claude Apps Gateway as Self-Hosted Control Plane for Claude Code and Claude Desktop"
+    },
+    {
+      "sid": "34b461bf5b9be5ff",
+      "title": "How to Debug Coding Agents with LangSmith Traces"
+    },
+    {
+      "sid": "c9f72591463a51bb",
+      "title": "How Schneider Electric Built Their LLMOps Foundations With LangSmith"
+    },
+    {
+      "sid": "863330601bd5d524",
+      "title": "claude-code v2.1.202"
+    },
+    {
+      "sid": "345d694a3d9a314f",
+      "title": "Evaluating Offline Monitoring of Internal AI Agents"
+    },
+    {
+      "sid": "8d1dc5b79d8b1372",
+      "title": "June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More"
+    },
+    {
+      "sid": "5d7159ca706a44c0",
+      "title": "Show HN: RLM-based local debugger for AI agent traces"
+    },
+    {
+      "sid": "274255c89788d5c4",
+      "title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in Microservice Failure Diagnosis"
+    }
+  ],
+  "updated": "2026-12-03",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "6dd8d5d779ef44a0",
+      "summary": "4d3aeb5fbbb18797",
+      "sections[0].html": "d526f9efaa056604",
+      "sections[1].html": "32cf3e4b3e642e31",
+      "sections[2].html": "5c7ed92d02b1c348",
+      "themes[0].title": "20b5c6e8245b3ef9",
+      "themes[1].title": "67d075c29219106f",
+      "themes[2].title": "0e487edc94dc1e0c",
+      "themes[3].title": "90c2beb4946242ec",
+      "themes[4].title": "2068f81205c14c5e",
+      "themes[0].summary": "bc17f4081575257a",
+      "themes[1].summary": "0cd78388df10f3b3",
+      "themes[2].summary": "e2c168a1d4870f25",
+      "themes[3].summary": "1cd55deaec0c9f43",
+      "themes[4].summary": "6563ced17e80030a",
+      "entries[0].title": "34882b32ebf5e743",
+      "entries[1].title": "cd63521e849da288",
+      "entries[2].title": "0b3da6dcb646b7dc",
+      "entries[3].title": "46d502846c11d69f",
+      "entries[4].title": "a2860f4c3b0d520a",
+      "entries[5].title": "86960280949ad816",
+      "entries[6].title": "17153bcb279ba3f7",
+      "entries[7].title": "313167a5d4f002f2",
+      "entries[8].title": "8137e4b8808cee00",
+      "entries[9].title": "3840153d34b695a2",
+      "entries[10].title": "c95b4888c3227f90",
+      "entries[11].title": "cc23fd0169666739",
+      "entries[12].title": "dc3d162b00bc23d5",
+      "entries[13].title": "b89f014f74997562",
+      "entries[14].title": "72c520959fd5d712",
+      "entries[15].title": "70c98f90ebba0ce8",
+      "entries[16].title": "fb638cfbd511ecc1",
+      "entries[17].title": "a45ac68a79dc8c3d",
+      "entries[18].title": "3e97e7246e756e1e",
+      "entries[19].title": "0f9470411c6da922",
+      "entries[20].title": "b52e2b2d23dd3b6c",
+      "entries[21].title": "06b36632d6df7461",
+      "entries[22].title": "1420849d81a8c100",
+      "entries[23].title": "c0d45224f6c60d02",
+      "entries[24].title": "c57bd4a00423261d",
+      "entries[25].title": "a1cfe73a15b155a9",
+      "entries[26].title": "89b0d5245e62bff6",
+      "entries[27].title": "dff0510ccc93b8ce",
+      "entries[28].title": "a257c89e98c19352",
+      "entries[29].title": "1c3d45393a7a5238",
+      "entries[30].title": "f2db25bb6643eb23",
+      "entries[31].title": "a5f6b36991f6ddfe",
+      "entries[32].title": "b2a87276458d6380",
+      "entries[0].html": "516043a046a23cf5",
+      "entries[1].html": "a7885c12ddd7ba67",
+      "entries[2].html": "59e54366f262e7e2",
+      "entries[3].html": "a7147d080db094d5",
+      "entries[4].html": "b2f1a46bdf904278",
+      "entries[5].html": "a79436cd95f0d8db",
+      "entries[6].html": "63ba9fd5e67af2e1",
+      "entries[7].html": "73d1376b4a17bdc0",
+      "entries[8].html": "5c613510238fbe98",
+      "entries[9].html": "66a1c6f52bb2aeb1",
+      "entries[10].html": "5760b445533addd7",
+      "entries[11].html": "eb0a70d77a2183d3",
+      "entries[12].html": "f1053b6c6e9dfe7a",
+      "entries[13].html": "1939aecef8c5e81e",
+      "entries[14].html": "7c5d36ab7cf49ab7",
+      "entries[15].html": "394847014e56b78b",
+      "entries[16].html": "3b53390300bd1a89",
+      "entries[17].html": "59ec39ff79e1be16",
+      "entries[18].html": "fa56284f7763b7e3",
+      "entries[19].html": "e81cb7b9e8e0f24e",
+      "entries[20].html": "a8cb9817b691a6ed",
+      "entries[21].html": "239f46d5f8a5b392",
+      "entries[22].html": "84576e33480d35ab",
+      "entries[23].html": "35b4b9eda4622974",
+      "entries[24].html": "793e2c6cfb70eb77",
+      "entries[25].html": "ec98b96b2763acfd",
+      "entries[26].html": "758188a1a2534b21",
+      "entries[27].html": "af575cf98c22806d",
+      "entries[28].html": "5b8ed5a5a4c6afe8",
+      "entries[29].html": "eb0c07e3596a00da",
+      "entries[30].html": "3ea649a001e25fbc",
+      "entries[31].html": "7f9ac81c9535bd49",
+      "entries[32].html": "4cea445ebc81d53d"
+    }
+  }
+}

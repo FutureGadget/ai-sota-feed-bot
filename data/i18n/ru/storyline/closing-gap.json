@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/closing-gap",
   "source_hash": "a4070d2da1fed1a94f2299f40e6a63076e55182661ec4a9685b633ca9e126508",
-  "translated_at": "2026-12-06T08:08:58.962534+00:00",
+  "translated_at": "2026-12-07T04:58:27.281497+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "closing-gap",
@@ -67,50 +67,66 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one developing story: three unrelated items share only the phrase \"closing the gap\" in their titles. Two October arXiv papers target model-side gaps, KV-cache memory in looped transformers and the CLIP-style modality gap in embeddings.",
+    "tldr": "Это не одна развивающаяся история: три несвязанных материала объединяет лишь фраза «closing the gap» в заголовках. Две октябрьские статьи на arXiv посвящены разрывам на стороне моделей: памяти под KV-кэш в зацикленных трансформерах и разрыву модальностей (modality gap) в эмбеддингах в стиле CLIP.",
     "stale": false,
-    "whats_new": "OpenAI published ThinkYoung research and EMEA education-partnership lessons on AI literacy for teachers, an education-policy piece with no technical link to the earlier papers.",
-    "why_it_matters": "Only the KV-sharing paper bears on inference cost: looped architectures multiply KV-cache memory per recurrence, which sets serving footprint if they reach production.",
-    "take_for_builders": "Nothing to change: treat these as three separate reads, and keep the KV-sharing paper on file only if you evaluate looped or recurrent-depth models for serving.",
+    "whats_new": "OpenAI опубликовала исследование ThinkYoung и материалы об уроках партнёрств в сфере образования в регионе EMEA, посвящённые ИИ-грамотности учителей. Это материал об образовательной политике, не связанный технически с предыдущими статьями.",
+    "why_it_matters": "На стоимость инференса влияет только статья о KV-sharing: зацикленные архитектуры умножают память под KV-кэш на каждую рекурренцию, что определяет объём ресурсов для сервинга, если такие модели дойдут до продакшена.",
+    "take_for_builders": "Ничего менять не нужно: считайте это тремя отдельными материалами, а статью о KV-sharing стоит сохранить, только если вы оцениваете зацикленные (looped) или рекуррентные по глубине модели для сервинга.",
     "beats": [
       {
-        "kicker": "INFERENCE MEMORY",
+        "kicker": "ПАМЯТЬ ИНФЕРЕНСА",
         "tone": "launch",
-        "headline": "BeNice! proposes KV-sharing to cut looped-model cache memory",
-        "summary": "Looped architectures reuse layers but create a separate KV-cache per recurrence; the paper shares caches across loops.",
+        "headline": "BeNice! предлагает KV-sharing, чтобы сократить память кэша в зацикленных моделях",
+        "summary": "Зацикленные архитектуры повторно используют слои, но создают отдельный KV-кэш на каждую рекурренцию; в статье кэши общие для всех циклов.",
         "sids": [
           "4130504d6e1870e2"
         ]
       },
       {
-        "kicker": "EMBEDDINGS",
+        "kicker": "ЭМБЕДДИНГИ",
         "tone": "neutral",
-        "headline": "Simplex-constrained representations target the modality gap",
-        "summary": "A separate research thread on aligning CLIP/CLAP-style multimodal embedding spaces.",
+        "headline": "Представления с ограничением на симплекс нацелены на разрыв модальностей",
+        "summary": "Отдельное направление исследований по согласованию мультимодальных пространств эмбеддингов в стиле CLIP/CLAP.",
         "sids": [
           "5386e0ca809d2a22"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "OpenAI on the AI guidance gap in education",
-        "summary": "A policy and partnership write-up on teacher support and AI literacy, outside the engineering lens.",
+        "headline": "OpenAI о нехватке руководства по ИИ в образовании",
+        "summary": "Материал о политике и партнёрствах, посвящённый поддержке учителей и ИИ-грамотности, не относится к инженерной тематике.",
         "sids": [
           "69d4d9d74efa0162"
         ]
       }
     ],
     "open_questions": [
-      "Does BeNice!'s KV-sharing hold quality at the recurrence depths looped models need to match deeper dense models?",
-      "Does any serving stack (vLLM, SGLang, TensorRT-LLM) add support for looped-architecture KV-sharing?",
-      "Does reducing the modality gap measurably improve cross-modal retrieval recall in production embedding pipelines?"
+      "Сохраняет ли KV-sharing из BeNice! качество на глубинах рекурренции, которые нужны зацикленным моделям, чтобы сравниться с более глубокими плотными моделями?",
+      "Добавит ли какой-нибудь стек сервинга (vLLM, SGLang, TensorRT-LLM) поддержку KV-sharing для зацикленных архитектур?",
+      "Заметно ли уменьшение разрыва модальностей улучшает полноту кросс-модального поиска в продакшен-конвейерах эмбеддингов?"
     ],
     "generated_at": "2026-11-11T00:13:31Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "da443f7eda2b06e9",
+      "editorial.take_for_builders": "c98ae3eff35278ed",
+      "editorial.why_it_matters": "3da83bd9f600862d",
+      "editorial.tldr": "779058f7467b7ed2",
+      "editorial.beats[0].kicker": "5540203f137124c1",
+      "editorial.beats[1].kicker": "9fbaeaa82d90993c",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "893c1844cdec3cbb",
+      "editorial.beats[1].headline": "26a65223df706237",
+      "editorial.beats[2].headline": "fad9ef9874820fab",
+      "editorial.beats[0].summary": "a8154cdade4fdbd1",
+      "editorial.beats[1].summary": "66f0f6a4e23d65d4",
+      "editorial.beats[2].summary": "3908526ccc979481",
+      "editorial.open_questions[0]": "2d160b073b9bbf5d",
+      "editorial.open_questions[1]": "934818e7e0426239",
+      "editorial.open_questions[2]": "33c68e50e92ac878",
       "days[0].items[0].editor_note": "180b74c477fd5dd4",
       "days[1].items[0].editor_note": "3ba7fc21728f5a8c",
       "days[2].items[0].editor_note": "98540f50fed91f65"

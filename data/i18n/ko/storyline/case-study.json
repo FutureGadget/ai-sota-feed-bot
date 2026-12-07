@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/case-study",
   "source_hash": "0ec5235f07c5d37b4823ff8fe772dcc7a89384afc190362aee01243431edd993",
-  "translated_at": "2026-12-06T07:33:45.845280+00:00",
+  "translated_at": "2026-12-07T04:39:47.957045+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "case-study",
@@ -123,72 +123,96 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one story: the seven papers share only the phrase \"case study\" or \"empirical study\" in their titles. They form a loose November run of arXiv work that measures how agents and models actually behave, covering where long-horizon errors enter, what token spend tracks, KV cache reuse, benchmark throttling, web-element hallucination and over-editing coding agents.",
+    "tldr": "하나의 이야기가 아니다. 이 논문 일곱 편이 공유하는 것은 제목에 들어간 \"case study\" 또는 \"empirical study\"라는 표현뿐이다. 11월에 올라온 arXiv 연구들이 느슨하게 묶인 흐름으로, 에이전트와 모델이 실제로 어떻게 동작하는지를 측정한다. 다루는 주제는 장기 과제에서 오류가 유입되는 지점, 토큰 사용량이 무엇을 반영하는지, KV 캐시 재사용, 벤치마크 점수 조절, 웹 요소 환각, 과잉 수정을 하는 코딩 에이전트다.",
     "stale": false,
-    "whats_new": "The newest paper finds that adding a generated helper image to visual question answering lowers mean accuracy by 3.7 points across 13 model pairs, with declines on nine of ten tasks.",
-    "why_it_matters": "The common thread is measurement: several of these papers test whether a number teams already rely on (pass rate, token spend, benchmark score) means what they assume it means.",
-    "take_for_builders": "If you gate coding-agent patches on passing tests alone, add a diff-size or revert-and-retest check, because a passing patch can still carry edits the tests never needed.",
+    "whats_new": "최신 논문에 따르면 시각 질의응답(VQA)에 생성된 보조 이미지를 추가하면 13개 모델 쌍 전체에서 평균 정확도가 3.7포인트 떨어졌고, 10개 과제 중 9개에서 성능이 하락했다.",
+    "why_it_matters": "공통된 주제는 측정이다. 이 논문들 가운데 여러 편은 팀들이 이미 의존하는 수치(통과율, 토큰 사용량, 벤치마크 점수)가 그들이 가정하는 의미를 실제로 갖는지 검증한다.",
+    "take_for_builders": "코딩 에이전트의 패치를 테스트 통과 여부만으로 승인한다면, 통과한 패치에도 테스트가 필요로 하지 않은 수정이 섞여 있을 수 있으므로 diff 크기 확인이나 revert 후 재테스트 검사를 추가하는 것이 좋다.",
     "beats": [
       {
-        "kicker": "WHERE AGENTS FAIL",
+        "kicker": "에이전트가 실패하는 지점",
         "tone": "launch",
-        "headline": "Two papers trace agent failures back to their origin",
-        "summary": "One follows long-horizon trajectories to where an error first enters. The other uses mechanistic interpretability on web agents that hallucinate page elements.",
+        "headline": "논문 두 편, 에이전트 실패의 기원을 추적",
+        "summary": "한 편은 장기 과제의 궤적을 따라가 오류가 처음 유입되는 지점을 찾는다. 다른 한 편은 페이지 요소를 환각하는 웹 에이전트에 기계적 해석 가능성 기법을 적용한다.",
         "sids": [
           "94045c979b35ebe7",
           "75db6f155d9769a5"
         ]
       },
       {
-        "kicker": "MEASUREMENT",
+        "kicker": "측정",
         "tone": "rising",
-        "headline": "Token spend and benchmark scores are tested as proxies",
-        "summary": "One links five weeks of engineers' coding-agent token usage to their output. The other asks whether a model can be driven to a target score while looking like a naturally weaker model.",
+        "headline": "토큰 사용량과 벤치마크 점수를 대리 지표로 검증",
+        "summary": "한 편은 엔지니어들의 5주간 코딩 에이전트 토큰 사용량을 그들의 결과물과 연결한다. 다른 한 편은 자연스럽게 약한 모델처럼 보이면서도 목표 점수에 맞춰 모델을 조절할 수 있는지 묻는다.",
         "sids": [
           "77f0b452ecfd74d0",
           "9b791542dc8bb7cc"
         ]
       },
       {
-        "kicker": "INFERENCE",
+        "kicker": "추론",
         "tone": "neutral",
-        "headline": "KV cache reuse across a model update, tested on DeepSeek-V4-Flash",
-        "summary": "An infrastructure outlier in the cluster: it asks what a cached prefix still preserves after the model weights change.",
+        "headline": "모델 업데이트 이후의 KV 캐시 재사용, DeepSeek-V4-Flash로 검증",
+        "summary": "이 묶음에서 인프라 분야의 예외적인 논문으로, 모델 가중치가 바뀐 뒤에도 캐시된 프리픽스가 무엇을 여전히 보존하는지를 다룬다.",
         "sids": [
           "60cf435fff992a90"
         ]
       },
       {
-        "kicker": "OVER-EDITING",
+        "kicker": "과잉 수정",
         "tone": "rising",
-        "headline": "Coding agents' unneeded edits measured by revert-and-retest",
-        "summary": "Delta Residue Attribution reverts each patch unit and reruns the tests, across 7,660 Copilot CLI trajectories from 18 models. Any edit the tests do not need counts as over-editing.",
+        "headline": "코딩 에이전트의 불필요한 수정을 revert 후 재테스트로 측정",
+        "summary": "Delta Residue Attribution은 패치 단위를 하나씩 되돌리고 테스트를 다시 실행하는 방식으로, 18개 모델의 Copilot CLI 궤적 7,660개를 분석한다. 테스트에 필요하지 않은 수정은 모두 과잉 수정으로 간주한다.",
         "sids": [
           "043f8331a0f789b2"
         ]
       },
       {
-        "kicker": "LATEST",
+        "kicker": "최신",
         "tone": "now",
-        "headline": "A generated helper image lowers visual-reasoning accuracy by 3.7 points",
-        "summary": "Across 13 model pairs, adding a generated image to visual question answering hurt accuracy on nine of ten tasks.",
+        "headline": "생성된 보조 이미지가 시각 추론 정확도를 3.7포인트 낮춘다",
+        "summary": "13개 모델 쌍에서 시각 질의응답에 생성 이미지를 추가하자 10개 과제 중 9개에서 정확도가 떨어졌다.",
         "sids": [
           "f96de64196c2f4d2"
         ]
       }
     ],
     "open_questions": [
-      "Does the over-edit study report which of the 18 models over-edit least, and by how much?",
-      "Does the token-spend paper find any correlation between spend and merged engineering output?",
-      "Does the DeepSeek-V4-Flash study find any cached state that survives a weight update without degrading outputs?",
-      "Does the long-horizon study name a control that catches errors at the step where they enter?",
-      "Does the image-generation study say what set apart the one task without a decline?"
+      "과잉 수정 연구는 18개 모델 중 어느 모델이 과잉 수정을 가장 적게 하는지, 그리고 그 차이가 얼마인지 보고하는가?",
+      "토큰 사용량 논문은 사용량과 병합된 엔지니어링 결과물 사이에서 어떤 상관관계라도 발견하는가?",
+      "DeepSeek-V4-Flash 연구는 가중치 업데이트 후에도 출력 품질 저하 없이 유지되는 캐시 상태를 발견하는가?",
+      "장기 과제 연구는 오류가 유입되는 단계에서 이를 잡아내는 통제 방안을 제시하는가?",
+      "이미지 생성 연구는 성능이 하락하지 않은 한 과제가 다른 과제와 무엇이 달랐는지 설명하는가?"
     ],
     "generated_at": "2026-11-28T00:12:43Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "db323eda4a52f457",
+      "editorial.take_for_builders": "d25dbb7e00290594",
+      "editorial.why_it_matters": "936db6a02a173376",
+      "editorial.tldr": "cc4a9e5100991f9a",
+      "editorial.beats[0].kicker": "dbd5494afac33a22",
+      "editorial.beats[1].kicker": "337f53b9317649e9",
+      "editorial.beats[2].kicker": "bc9af82edba3fbee",
+      "editorial.beats[3].kicker": "4e08355f42b3862b",
+      "editorial.beats[4].kicker": "b336adc1bdbaff2c",
+      "editorial.beats[0].headline": "5251f798044e6da4",
+      "editorial.beats[1].headline": "f79cf0733e5c292a",
+      "editorial.beats[2].headline": "02045ca2635496e6",
+      "editorial.beats[3].headline": "f68887439ecb4e9a",
+      "editorial.beats[4].headline": "24a529e6df87f89e",
+      "editorial.beats[0].summary": "29b2a9ce1848a7e0",
+      "editorial.beats[1].summary": "a32255bbb8153726",
+      "editorial.beats[2].summary": "11c0dc51fca114f3",
+      "editorial.beats[3].summary": "4a9c370ffa43ea33",
+      "editorial.beats[4].summary": "1c33020d209a8772",
+      "editorial.open_questions[0]": "d27241ba66201bf0",
+      "editorial.open_questions[1]": "579e3816feb62fac",
+      "editorial.open_questions[2]": "d501579cf2e7bf5e",
+      "editorial.open_questions[3]": "72d33a6b1a158992",
+      "editorial.open_questions[4]": "a0af7bae733880bf",
       "days[0].items[0].editor_note": "c8bcfe3ac84c55ec",
       "days[1].items[0].editor_note": "6d923a27321f8256",
       "days[1].items[1].editor_note": "9507643d8e67d9ae",

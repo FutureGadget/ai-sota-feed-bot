@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/routing-inference",
   "source_hash": "d10f7cd536ea6ac00aa8aebb36a514ad7be446be3271583ab5c68cc85feb5331",
-  "translated_at": "2026-12-06T08:52:04.243312+00:00",
+  "translated_at": "2026-12-07T05:22:40.771950+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "routing-inference",
@@ -206,17 +206,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a theme thread, not one event: 13 items from Nov 6 to Nov 24 that each cut LLM serving cost at a different layer, mostly arXiv papers plus Google's XLA Serving Engine launch and an AWS case study. Through Nov 19 the KV cache was the most-attacked target, ending with RoCoKV and TideCache.",
+    "tldr": "這是一個主題串，並非單一事件：共 13 項內容，時間從 11 月 6 日至 11 月 24 日，各自在不同層面降低 LLM 服務成本，多數為 arXiv 論文，另有 Google 推出 XLA Serving Engine 與一則 AWS 案例研究。截至 11 月 19 日，KV cache 是最受關注的優化目標，最後出現的是 RoCoKV 與 TideCache。",
     "stale": false,
-    "whats_new": "LoomKV (Nov 24) compresses the KV cache losslessly from GPU memory down to SSD on an unmodified serving engine, storing BF16 KV at 0.71x raw size and reporting 2.7-3.6x raw goodput on the AgentX trace.",
-    "why_it_matters": "KV-cache memory is the dominant serving bottleneck in this thread (7 of 13 items), and LoomKV is the first entry that claims lossless savings without engine changes, so cache tiering may become a drop-in layer rather than a fork.",
-    "take_for_builders": "If you offload KV cache with LMCache or similar, measure goodput as the working set crosses your LRU capacity before adding GPUs; that cliff is where LoomKV claims its gains.",
+    "whats_new": "LoomKV（11 月 24 日）可在未修改的推論服務引擎上，將 KV cache 從 GPU 記憶體到 SSD 進行無損壓縮，BF16 KV 的儲存大小為原始的 0.71 倍，並在 AgentX trace 上回報 2.7 至 3.6 倍於原始方案的 goodput。",
+    "why_it_matters": "KV cache 記憶體是本串中最主要的推論服務瓶頸（13 項中占 7 項），而 LoomKV 是第一個宣稱無需修改引擎即可無損節省記憶體的項目，因此快取分層未來可能成為可直接套用的一層，而不必另立分支。",
+    "take_for_builders": "若使用 LMCache 或類似工具卸載 KV cache，在增加 GPU 之前，應先量測工作集超出 LRU 容量時的 goodput；LoomKV 宣稱的效能提升正是來自這道斷崖。",
     "beats": [
       {
-        "kicker": "SERVING",
+        "kicker": "推論服務",
         "tone": "neutral",
-        "headline": "Serving stacks: XLA Serving Engine, edge simulation, cross-Region routing",
-        "summary": "Infrastructure that decides where and on what hardware requests run.",
+        "headline": "服務堆疊：XLA Serving Engine、邊緣模擬、跨區域路由",
+        "summary": "決定請求在何處、以何種硬體執行的基礎設施。",
         "sids": [
           "9b6ce22e2f29b264",
           "791a1b16a3fdcbe1",
@@ -224,10 +224,10 @@
         ]
       },
       {
-        "kicker": "EFFICIENCY",
+        "kicker": "效率",
         "tone": "neutral",
-        "headline": "Fewer tokens and less traffic: VLM cropping, MoE activation deltas, shorter chain-of-thought",
-        "summary": "Cost cuts outside the cache: smaller visual inputs, compressed expert-parallel communication, and shorter reasoning training targets.",
+        "headline": "更少的 token 與更少的流量：VLM 裁切、MoE 啟動差異、更短的 chain-of-thought",
+        "summary": "快取之外的成本削減：更小的視覺輸入、壓縮後的專家平行通訊，以及更短的推理訓練目標。",
         "sids": [
           "d7a4f91e59e352a3",
           "dec4d075135f7b7e",
@@ -237,8 +237,8 @@
       {
         "kicker": "KV CACHE",
         "tone": "rising",
-        "headline": "The KV cache becomes the main target",
-        "summary": "Six papers attack cache memory: intent-aware prefix reuse, verified compression, prefill/decode KV translation, Gemma 4 shared K=V storage, reasoning-trace compression, and hybrid-model cache streaming in SGLang.",
+        "headline": "KV cache 成為主要目標",
+        "summary": "六篇論文針對快取記憶體提出方法：意圖感知的前綴重用、經驗證的壓縮、prefill/decode 之間的 KV 轉換、Gemma 4 共用 K=V 儲存、推理軌跡壓縮，以及 SGLang 中混合模型的快取串流。",
         "sids": [
           "e5680f897e15540f",
           "5bfc543d91bf8d2a",
@@ -249,27 +249,48 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "LoomKV: lossless KV compression across GPU, CPU and SSD tiers",
-        "summary": "Stores BF16 KV at 0.71x raw size on an unmodified engine and reports 2.7-3.6x goodput past LMCache's LRU cliff.",
+        "headline": "LoomKV：跨 GPU、CPU 與 SSD 層級的無損 KV 壓縮",
+        "summary": "在未修改的引擎上，將 BF16 KV 儲存為原始大小的 0.71 倍，並回報在超過 LMCache 的 LRU 斷崖後仍有 2.7 至 3.6 倍的 goodput。",
         "sids": [
           "f1cc2271c89a756c"
         ]
       }
     ],
     "open_questions": [
-      "Do any of the KV-cache methods (RoCoKV, Verify Before You Fetch, BridgeKV, LoomKV) land in vLLM, SGLang or another mainstream serving engine?",
-      "Does LoomKV release code, and do its goodput gains hold on traces other than AgentX?",
-      "Does TideCache's SGLang implementation get merged upstream or released as code?",
-      "Does the Gemma 4 store-K=V-once trick ship in a paged serving engine release, and with what measured memory savings?",
-      "Does Google publish throughput or latency benchmarks for XLA Serving Engine against vLLM on the same hardware?"
+      "這些 KV cache 方法（RoCoKV、Verify Before You Fetch、BridgeKV、LoomKV）是否會被納入 vLLM、SGLang 或其他主流推論服務引擎？",
+      "LoomKV 是否會釋出程式碼？其 goodput 提升在 AgentX 以外的 trace 上是否依然成立？",
+      "TideCache 在 SGLang 上的實作是否會合併至上游，或以程式碼形式釋出？",
+      "Gemma 4 只儲存一次 K=V 的做法是否會出現在支援分頁的推論服務引擎版本中？實測可節省多少記憶體？",
+      "Google 是否會公布 XLA Serving Engine 在相同硬體上與 vLLM 比較的吞吐量或延遲基準測試？"
     ],
     "generated_at": "2026-11-26T00:30:00Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "14d80048e8adc6b4",
+      "editorial.take_for_builders": "2239830195458d36",
+      "editorial.why_it_matters": "a1d3f6e89c7c5f84",
+      "editorial.tldr": "2f8c726bf2ac0ac7",
+      "editorial.beats[0].kicker": "309a54a7cad27fad",
+      "editorial.beats[1].kicker": "b5be856e52bb792e",
+      "editorial.beats[2].kicker": "1e03ea1f547cd1b6",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "496e377d8e69c081",
+      "editorial.beats[1].headline": "10017ec4d331ac58",
+      "editorial.beats[2].headline": "c1054abb69893a62",
+      "editorial.beats[3].headline": "cbdbe8fec5bc26f5",
+      "editorial.beats[0].summary": "3b2a913c51c9dff6",
+      "editorial.beats[1].summary": "976f4e0a9661861f",
+      "editorial.beats[2].summary": "50c40f4902514219",
+      "editorial.beats[3].summary": "644f0aebb6448467",
+      "editorial.open_questions[0]": "e879bdc1a92f23ae",
+      "editorial.open_questions[1]": "8ed8abfaebfe4d94",
+      "editorial.open_questions[2]": "3df3ef946a57022f",
+      "editorial.open_questions[3]": "a38f521f3bf0eb24",
+      "editorial.open_questions[4]": "f42048980b7e5345",
       "days[0].items[0].editor_note": "c0bd70bf5ac18a4b",
       "days[0].items[1].editor_note": "7791b911669af955",
       "days[1].items[0].editor_note": "bdc39957ce2547f4",

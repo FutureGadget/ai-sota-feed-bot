@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/inference-gpu",
   "source_hash": "d14d3bcfb8b42ab26adc00868f909f52271e3e2dad868e724b5c68da4f148529",
-  "translated_at": "2026-12-06T08:45:09.655799+00:00",
+  "translated_at": "2026-12-07T05:20:13.758581+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-gpu",
@@ -81,61 +81,82 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose topic cluster about running inference on GPUs, not one event. Its main thread is AWS adding managed ways to share one GPU: NVIDIA MIG partitions for SageMaker endpoints on Nov 6, then Lambda GPU functions with up to 48 concurrent invocations per model on Nov 22.",
+    "tldr": "這是一組鬆散的主題集合，內容圍繞在 GPU 上執行推論，並非單一事件。主線是 AWS 新增多種代管方式來共享單張 GPU：11 月 6 日為 SageMaker 端點提供 NVIDIA MIG 分割區，11 月 22 日推出 Lambda GPU 函式，每個模型最多支援 48 個並行呼叫。",
     "stale": false,
-    "whats_new": "An APNIC design guide for self-hosted inference on a few GPU nodes, built on a 4-server, 8-GPU vLLM setup running Llama 3.3 70B, argues that request handling and session count matter more than GPU-to-GPU bandwidth.",
-    "why_it_matters": "Whether you rent shared GPUs from AWS or run a few nodes yourself, utilization now depends on how requests are batched and routed more than on raw interconnect speed.",
-    "take_for_builders": "Before buying faster interconnect for a small self-hosted cluster, load-test request concurrency and session counts on vLLM; for bursty small models, benchmark SageMaker MIG and Lambda GPU first.",
+    "whats_new": "APNIC 發布一份針對少量 GPU 節點自行代管推論的設計指南，以 4 台伺服器、8 張 GPU、執行 Llama 3.3 70B 的 vLLM 環境為基礎，主張請求處理與工作階段數量比 GPU 之間的頻寬更重要。",
+    "why_it_matters": "無論是向 AWS 租用共享 GPU，還是自行運行少量節點，GPU 使用率如今更取決於請求的批次處理與路由方式，而非原始互連速度。",
+    "take_for_builders": "在為小型自行代管叢集購買更快的互連硬體之前，應先在 vLLM 上對請求並行數與工作階段數做負載測試；針對突發流量的小型模型，則應先對 SageMaker MIG 與 Lambda GPU 進行基準測試。",
     "beats": [
       {
-        "kicker": "PARTITION",
+        "kicker": "分割區",
         "tone": "launch",
-        "headline": "SageMaker endpoints can split one GPU with NVIDIA MIG",
-        "summary": "Hardware-isolated partitions let one GPU host several models or a right-sized slice for one.",
+        "headline": "SageMaker 端點可使用 NVIDIA MIG 切分單張 GPU",
+        "summary": "硬體隔離的分割區可讓單張 GPU 同時代管多個模型，或為單一模型提供大小合適的切片。",
         "sids": [
           "819549b983fd9118"
         ]
       },
       {
-        "kicker": "SIDE NOTE",
+        "kicker": "旁註",
         "tone": "neutral",
-        "headline": "Hobby project: a Windows Vulkan GGUF engine written in Delphi",
-        "summary": "A Hacker News item on local inference, unrelated to the managed-service thread.",
+        "headline": "個人專案：以 Delphi 撰寫的 Windows Vulkan GGUF 引擎",
+        "summary": "一則關於本地推論的 Hacker News 項目，與代管服務的主線無關。",
         "sids": [
           "cd44a088d357479c"
         ]
       },
       {
-        "kicker": "SERVERLESS",
+        "kicker": "無伺服器",
         "tone": "rising",
-        "headline": "Lambda runs GPU inference with 48 concurrent invocations per model",
-        "summary": "Lambda Managed Instances on G-series GPUs share one loaded model across invocations, with vLLM and SGLang base images.",
+        "headline": "Lambda 以每個模型 48 個並行呼叫執行 GPU 推論",
+        "summary": "G 系列 GPU 上的 Lambda Managed Instances 讓多次呼叫共享同一個已載入的模型，並提供 vLLM 與 SGLang 基礎映像檔。",
         "sids": [
           "9e6bd2a43844cbfa"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "Self-hosted view: network design for a 4-node, 8-GPU vLLM cluster",
-        "summary": "For Llama 3.3 70B on a few servers, the guide puts request handling and session count ahead of GPU-to-GPU bandwidth.",
+        "headline": "自行代管視角：4 節點、8 GPU vLLM 叢集的網路設計",
+        "summary": "針對在少量伺服器上執行 Llama 3.3 70B，該指南將請求處理與工作階段數量置於 GPU 之間頻寬之前。",
         "sids": [
           "2714f44b3c3e9482"
         ]
       }
     ],
     "open_questions": [
-      "Which G-series instance types and regions does Lambda GPU support at launch?",
-      "How does Lambda GPU pricing compare with a SageMaker endpoint on a MIG partition for the same model?",
-      "What cold-start time does a Lambda GPU function show when it loads a model?",
-      "Does SageMaker MIG support cover all MIG profiles, or only a fixed set of partition sizes?",
-      "At what model size or node count does GPU-to-GPU bandwidth become the bottleneck again for a small vLLM cluster?"
+      "Lambda GPU 在推出時支援哪些 G 系列執行個體類型與區域？",
+      "對於同一個模型，Lambda GPU 的定價與 MIG 分割區上的 SageMaker 端點相比如何？",
+      "Lambda GPU 函式在載入模型時的冷啟動時間是多少？",
+      "SageMaker 的 MIG 支援是涵蓋所有 MIG 設定檔，還是僅限固定的幾種分割區大小？",
+      "當模型規模或節點數達到多少時，GPU 之間的頻寬會再度成為小型 vLLM 叢集的瓶頸？"
     ],
     "generated_at": "2026-11-26T00:20:00Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "b245e173eb59b669",
+      "editorial.take_for_builders": "8b5c6fa4ad249ed7",
+      "editorial.why_it_matters": "468519802f87640e",
+      "editorial.tldr": "a65c3ade57906643",
+      "editorial.beats[0].kicker": "59d5712cd0a93ece",
+      "editorial.beats[1].kicker": "7780ed3b58ca6d0e",
+      "editorial.beats[2].kicker": "a3f7ccb62d6604fc",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "d9992a8e26a67964",
+      "editorial.beats[1].headline": "af0b391a4f3b7fd3",
+      "editorial.beats[2].headline": "3bc22a7e632a8789",
+      "editorial.beats[3].headline": "a36f8281c2179187",
+      "editorial.beats[0].summary": "698c0c3ff67a46dd",
+      "editorial.beats[1].summary": "7b3583f9d8d50a94",
+      "editorial.beats[2].summary": "dcf01e4e6cdaf230",
+      "editorial.beats[3].summary": "49e7bcd618b45c01",
+      "editorial.open_questions[0]": "d2b3b588ae345011",
+      "editorial.open_questions[1]": "2c4558118e41f7f8",
+      "editorial.open_questions[2]": "cc3d5382753b9bc7",
+      "editorial.open_questions[3]": "c499af5935bf2d9a",
+      "editorial.open_questions[4]": "01468fccf21ece0d",
       "days[0].items[0].editor_note": "f34ba2ed8780ac7f",
       "days[1].items[0].editor_note": "6aa9ae585145a4a5",
       "days[2].items[0].editor_note": "2d4935f4d3d1d436",

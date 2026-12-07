@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/evaluating-tasks",
   "source_hash": "a3ac1dfe3c9e499d81006be10ffe1f711e299d5a6b5d56e05aa084a001def878",
-  "translated_at": "2026-12-06T07:34:01.839772+00:00",
+  "translated_at": "2026-12-07T04:41:34.844939+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "evaluating-tasks",
@@ -213,17 +213,17 @@
     }
   ],
   "editorial": {
-    "tldr": "A loose research cluster, not one event: from Oct 27, arXiv papers on multimodal models gathered around two problems, weak visual perception and answers that lack supporting evidence. Early November added hallucination mitigation, unlearning and knowledge editing, then a human-perception benchmark and an evidence-composing memory system for multimodal agents.",
+    "tldr": "하나의 사건이 아닌 느슨한 연구 묶음이다. 10월 27일부터 멀티모달 모델을 다룬 arXiv 논문들이 약한 시각 인지와 뒷받침 근거가 없는 답변이라는 두 문제를 중심으로 모였다. 11월 초에는 환각 완화, 언러닝과 지식 편집, 이어서 인간 인지 벤치마크와 멀티모달 에이전트를 위한 근거 구성형 메모리 시스템이 추가됐다.",
     "stale": false,
-    "whats_new": "A Show HN project, Receipts, ships agent skills that make PRDs and metrics cite their evidence, a tooling counterpart to the thread's papers on agents that must back answers with support.",
-    "why_it_matters": "A correct answer is not necessarily a supported one, and these papers treat evidence retrieval, refusal on thin visual input and distrust of conflicting tool output as things to train and test separately from accuracy.",
-    "take_for_builders": "Add a supported-answer check to your agent evals: score whether the cited evidence backs the answer and whether the agent declines when the input is insufficient, separately from answer accuracy.",
+    "whats_new": "Show HN에 올라온 프로젝트 Receipts는 PRD와 지표가 근거를 인용하도록 만드는 에이전트 스킬을 제공한다. 답변을 뒷받침할 근거를 요구하는 에이전트 논문들의 도구 쪽 대응물이다.",
+    "why_it_matters": "정답이라고 해서 반드시 근거가 뒷받침되는 것은 아니다. 이 논문들은 근거 검색, 빈약한 시각 입력에 대한 거부, 상충하는 도구 출력에 대한 불신을 정확도와 분리해 학습하고 테스트해야 할 대상으로 다룬다.",
+    "take_for_builders": "에이전트 평가(eval)에 '근거 기반 답변' 검사를 추가하라. 인용한 근거가 답변을 뒷받침하는지, 입력이 불충분할 때 에이전트가 답을 거부하는지를 답변 정확도와는 별도로 채점한다.",
     "beats": [
       {
-        "kicker": "EVIDENCE",
+        "kicker": "근거",
         "tone": "launch",
-        "headline": "Correct is not the same as supported",
-        "summary": "Papers ask agents to retrieve the evidence behind an answer, refuse when an image shows too little, and verify tool outputs that conflict.",
+        "headline": "정답과 근거 기반 답변은 다르다",
+        "summary": "논문들은 에이전트가 답변의 근거를 검색하고, 이미지에 정보가 너무 적으면 거부하며, 상충하는 도구 출력을 검증하도록 요구한다.",
         "sids": [
           "afb43d44186a1777",
           "197852ee4cb6ede2",
@@ -232,10 +232,10 @@
         ]
       },
       {
-        "kicker": "PERCEPTION",
+        "kicker": "인지",
         "tone": "rising",
-        "headline": "Visual perception named as the bottleneck for multimodal reasoning",
-        "summary": "Training methods reward perception directly or move reasoning into latent space, and a benchmark tests the visual questions people find easy.",
+        "headline": "멀티모달 추론의 병목으로 지목된 시각 인지",
+        "summary": "학습 방법은 인지 능력을 직접 보상하거나 추론을 잠재 공간으로 옮기며, 한 벤치마크는 사람에게 쉬운 시각 질문을 테스트한다.",
         "sids": [
           "e379c9bd87f9ef79",
           "abe1652e18273a1a",
@@ -245,10 +245,10 @@
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "인접 주제",
         "tone": "neutral",
-        "headline": "Loosely linked: hallucination, unlearning and editing inside multimodal models",
-        "summary": "These papers share the word \"multimodal\" with the thread but work on model internals, not agent evidence.",
+        "headline": "느슨하게 연결된 주제: 멀티모달 모델 내부의 환각, 언러닝, 편집",
+        "summary": "이 논문들은 스레드와 '멀티모달'이라는 단어를 공유하지만, 에이전트의 근거가 아니라 모델 내부를 다룬다.",
         "sids": [
           "57b08f9866a26766",
           "c43d3ff3aa20c41c",
@@ -256,10 +256,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Evidence handling reaches agent memory and agent skills",
-        "summary": "A memory paper composes evidence across long multimodal histories, and a Show HN project makes product documents cite theirs.",
+        "headline": "근거 처리가 에이전트 메모리와 에이전트 스킬로 확장된다",
+        "summary": "한 메모리 논문은 긴 멀티모달 기록 전반에서 근거를 구성하고, Show HN 프로젝트는 제품 문서가 근거를 인용하게 만든다.",
         "sids": [
           "4d29353472d6538a",
           "a6081ae92d24578d"
@@ -267,17 +267,38 @@
       }
     ],
     "open_questions": [
-      "Do KG agents trained to retrieve supporting evidence keep their answer accuracy on standard QA benchmarks?",
-      "Does conflict-aware evidence verification get tested on production security alert triage, beyond the paper's own evaluation?",
-      "How do frontier MLLMs score on HumanSightBench compared with human performance?",
-      "Do refusal behaviours for insufficient visual evidence survive post-training, or does fine-tuning erode them?",
-      "Does Receipts publish any measurement of how often its cited evidence actually supports the claim?"
+      "뒷받침 근거를 검색하도록 학습한 KG 에이전트는 표준 QA 벤치마크에서 답변 정확도를 유지하는가?",
+      "상충 인지형 근거 검증은 논문 자체 평가를 넘어 실제 운영 환경의 보안 알림 분류에서도 테스트되는가?",
+      "최신 MLLM은 HumanSightBench에서 사람의 성능과 비교해 어떤 점수를 받는가?",
+      "시각 근거가 불충분할 때 거부하는 행동은 사후 학습 후에도 유지되는가, 아니면 파인튜닝으로 약해지는가?",
+      "Receipts는 인용한 근거가 실제로 주장을 뒷받침하는 빈도에 대한 측정 결과를 공개하는가?"
     ],
     "generated_at": "2026-11-14T00:12:07Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "f9e1f885bfbe46f5",
+      "editorial.take_for_builders": "2f7b66fc006a5e0b",
+      "editorial.why_it_matters": "81ce8ae307dce04d",
+      "editorial.tldr": "0acd193f78795bb5",
+      "editorial.beats[0].kicker": "c0f115f0523fb9b0",
+      "editorial.beats[1].kicker": "7c42baf7c8ac43b6",
+      "editorial.beats[2].kicker": "53a53835cb87fd7a",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "802cf72196c9a11b",
+      "editorial.beats[1].headline": "dd37df5b904aed48",
+      "editorial.beats[2].headline": "d3c9a42b3ea52623",
+      "editorial.beats[3].headline": "a832f1bad40c1caa",
+      "editorial.beats[0].summary": "bcfcff10d5fdd046",
+      "editorial.beats[1].summary": "47b6d62e9e7d46a2",
+      "editorial.beats[2].summary": "b6bb8de23330751c",
+      "editorial.beats[3].summary": "1ff1083588a73e1e",
+      "editorial.open_questions[0]": "880977b10db0f303",
+      "editorial.open_questions[1]": "7cd2f6b654dc01ec",
+      "editorial.open_questions[2]": "04551b65295958c5",
+      "editorial.open_questions[3]": "4c60898e7647b5cb",
+      "editorial.open_questions[4]": "93de7025548d7e85",
       "days[0].items[0].editor_note": "b392b225f2c4dfab",
       "days[0].items[1].editor_note": "450e32f9fec83819",
       "days[0].items[2].editor_note": "924c406533b8010b",

@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/prompt-injection",
   "source_hash": "50f9db92bce40cf426714e7ac39a92b7bdd036a815c9a744555d635ca3faf947",
-  "translated_at": "2026-12-06T08:18:55.125084+00:00",
+  "translated_at": "2026-12-07T05:02:29.082637+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "prompt-injection",
@@ -142,89 +142,119 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a topic cluster, not one event: early-November papers proposed a runtime defense for tool-using agents and widened injection testing to task tampering and injected reasoning. A Nov 8 paper argued for treating the model as untrusted, and practitioner posts followed with a lawyerspeak guardrail bypass and a case for authorization scoping.",
+    "tldr": "Это тематический кластер, а не отдельное событие: в начале ноября в статьях предложили защиту времени выполнения для агентов с инструментами и расширили тестирование инъекций до подмены задачи и внедрённых рассуждений. Статья от 8 ноября предлагала считать модель недоверенной, а затем появились посты практиков: об обходе защитных фильтров с помощью юридического стиля и о доводах за ограничение авторизации.",
     "stale": false,
-    "whats_new": "A Nov 23 paper, Conartist, reports adaptive multi-step injection succeeding 32.12% of the time on a 576-instance tool-use benchmark and 66.67% on a Reddit GUI benchmark across five backbone models.",
-    "why_it_matters": "Adaptive, multi-step attacks against computer-using agents land often enough that a text-reading guardrail cannot be the last line; the control that holds is the permission boundary enforced in code around each tool call.",
-    "take_for_builders": "Give each agent task the narrowest credentials it needs and gate high-impact tool calls with deterministic policy or human approval, then add adaptive multi-step, task-tampering, and legal-register cases to your red-team suite.",
+    "whats_new": "В статье Conartist от 23 ноября сообщается, что адаптивная многошаговая инъекция срабатывает в 32,12% случаев на бенчмарке использования инструментов из 576 экземпляров и в 66,67% на бенчмарке с GUI Reddit — по пяти базовым моделям.",
+    "why_it_matters": "Адаптивные многошаговые атаки на агентов, работающих с компьютером, удаются достаточно часто, поэтому защитный фильтр, читающий текст, не может быть последним рубежом. Работает граница разрешений, которую код принудительно обеспечивает вокруг каждого вызова инструмента.",
+    "take_for_builders": "Выдавайте каждой задаче агента минимально необходимые учётные данные, а вызовы инструментов с высоким влиянием ограничивайте детерминированной политикой или подтверждением человека. Затем добавьте в набор для red-teaming адаптивные многошаговые сценарии, подмену задачи и случаи в юридическом стиле.",
     "beats": [
       {
-        "kicker": "RUNTIME DEFENSE",
+        "kicker": "ЗАЩИТА ВРЕМЕНИ ВЫПОЛНЕНИЯ",
         "tone": "launch",
-        "headline": "SPILLWAY separates target admission from sanitization",
-        "summary": "Argues against putting an LLM on the decision that lets an action through, since that decision can itself be manipulated.",
+        "headline": "SPILLWAY разделяет допуск цели и санитизацию",
+        "summary": "Автор выступает против того, чтобы доверять LLM решение о пропуске действия, поскольку этим решением тоже можно манипулировать.",
         "sids": [
           "ff6fd9e5c49f2a11"
         ]
       },
       {
-        "kicker": "WIDER ATTACKS",
+        "kicker": "БОЛЕЕ ШИРОКИЕ АТАКИ",
         "tone": "rising",
-        "headline": "Benchmarks add task tampering and thought injection",
-        "summary": "Attacks move past instruction override: attacker content can alter the outcome of the user's own task, or target a reasoning model's chain-of-thought stage.",
+        "headline": "В бенчмарках появились подмена задачи и инъекция мыслей",
+        "summary": "Атаки выходят за рамки переопределения инструкций: контент атакующего может изменить результат собственной задачи пользователя или нацелиться на этап цепочки рассуждений модели.",
         "sids": [
           "8cb3780368901295",
           "83722b13b6167c53"
         ]
       },
       {
-        "kicker": "THE TURN",
+        "kicker": "ПОВОРОТ",
         "tone": "turn",
-        "headline": "Paper frames injection as structural and treats the model as untrusted",
-        "summary": "Compares in-prompt defences (hardened prompts, spotlighting) against deterministic policy enforcement, human approval, and taint tracking, validated on open-weights models.",
+        "headline": "В статье инъекция описана как структурная проблема, а модель считается недоверенной",
+        "summary": "Сравниваются защиты внутри промпта (усиленные промпты, spotlighting) и детерминированное применение политик, подтверждение человеком и отслеживание taint; проверка проведена на моделях с открытыми весами.",
         "sids": [
           "54f1f65b7c731a1b"
         ]
       },
       {
-        "kicker": "FRICTION",
+        "kicker": "ТРЕНИЕ",
         "tone": "alert",
-        "headline": "Practitioner post claims guardrail bypass using lawyerspeak",
-        "summary": "A write-up on defeating agent guardrails with legal-style language, the first non-paper item in the thread.",
+        "headline": "Практик утверждает, что обошёл защитные фильтры с помощью юридического стиля",
+        "summary": "Разбор того, как обойти защитные фильтры агентов с помощью языка в юридическом стиле; первый материал в ветке, не являющийся статьёй.",
         "sids": [
           "5b14ba0a321ddbad"
         ]
       },
       {
-        "kicker": "CONTAINMENT",
+        "kicker": "СДЕРЖИВАНИЕ",
         "tone": "rising",
-        "headline": "Practitioner guidance: scope agent authorization to limit injection damage",
-        "summary": "Stack Builders frames authorization, not detection, as the control that caps what an injected agent can do.",
+        "headline": "Рекомендация практиков: ограничивать авторизацию агента, чтобы уменьшить ущерб от инъекции",
+        "summary": "Stack Builders считает, что ограничивает возможности агента с внедрённой инъекцией авторизация, а не обнаружение.",
         "sids": [
           "08a0e8fcc9a87a88"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Conartist automates adaptive multi-step injection against computer-using agents",
-        "summary": "A two-stage adaptive red-teaming framework reports 32.12% attack success on tool use and 66.67% on a Reddit GUI benchmark.",
+        "headline": "Conartist автоматизирует адаптивную многошаговую инъекцию против агентов, работающих с компьютером",
+        "summary": "Двухэтапный фреймворк адаптивного red-teaming показывает успешность атак 32,12% на использовании инструментов и 66,67% на бенчмарке с GUI Reddit.",
         "sids": [
           "8f913d3c64972156"
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "СМЕЖНОЕ",
         "tone": "neutral",
-        "headline": "FATCAT: hardware fault injection bypasses on-device alignment",
-        "summary": "Not prompt injection: an electromagnetic fault-injection attack on GPU SoCs makes Llama 3.2 1B and Gemma 3 1B fulfill refused requests, clustered here by shared vocabulary.",
+        "headline": "FATCAT: аппаратная инъекция сбоев обходит выравнивание на устройстве",
+        "summary": "Это не промпт-инъекция: электромагнитная атака с инъекцией сбоев на GPU SoC заставляет Llama 3.2 1B и Gemma 3 1B выполнять запросы, которые они ранее отклоняли; здесь материал попал в кластер из-за общей лексики.",
         "sids": [
           "849440de0b308dcc"
         ]
       }
     ],
     "open_questions": [
-      "Does SPILLWAY's admission/sanitization split keep its robustness in independent evaluation on real agent frameworks?",
-      "Which guardrail products does the lawyerspeak bypass work against, and do their vendors confirm or patch it?",
-      "Do deterministic policy enforcement and taint tracking hold on closed frontier models, beyond the open-weights models the paper validated on?",
-      "How far does Conartist's attack success rate fall against agents that run under deterministic policy enforcement or scoped credentials?",
-      "Do agent frameworks ship per-tool, per-task scoped credentials by default, or is authorization scoping still left to each team?"
+      "Сохранит ли разделение SPILLWAY на допуск и санитизацию устойчивость в независимой оценке на реальных агентных фреймворках?",
+      "Против каких защитных продуктов работает обход в юридическом стиле и подтверждают ли его вендоры или исправляют?",
+      "Работают ли детерминированное применение политик и отслеживание taint на закрытых передовых моделях, а не только на моделях с открытыми весами, на которых это проверяли в статье?",
+      "Насколько снижается успешность атак Conartist против агентов, работающих под детерминированным применением политик или с ограниченными учётными данными?",
+      "Поставляют ли агентные фреймворки по умолчанию учётные данные с ограничением по инструменту и задаче, или ограничение авторизации по-прежнему остаётся на усмотрение каждой команды?"
     ],
     "generated_at": "2026-11-25T00:30:00Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "7cd3c71655e1af73",
+      "editorial.take_for_builders": "ac2cf30373e71865",
+      "editorial.why_it_matters": "06deb79a86ad07d7",
+      "editorial.tldr": "ace4794ded74f636",
+      "editorial.beats[0].kicker": "5c0692e96145de1a",
+      "editorial.beats[1].kicker": "b06fb876a9f831c5",
+      "editorial.beats[2].kicker": "ef610c830862d58b",
+      "editorial.beats[3].kicker": "d27bf4d962adc8bb",
+      "editorial.beats[4].kicker": "7f7bb49b71521fe4",
+      "editorial.beats[5].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[6].kicker": "53a53835cb87fd7a",
+      "editorial.beats[0].headline": "cf0f5dacb58199a5",
+      "editorial.beats[1].headline": "115a34f64de0649c",
+      "editorial.beats[2].headline": "8db24b00d84946f8",
+      "editorial.beats[3].headline": "871b73878aada734",
+      "editorial.beats[4].headline": "5229954e94321127",
+      "editorial.beats[5].headline": "0c4a6db1e40a2aba",
+      "editorial.beats[6].headline": "f24f3234decc739f",
+      "editorial.beats[0].summary": "dfe2be8e387792c8",
+      "editorial.beats[1].summary": "976ab70a552f299e",
+      "editorial.beats[2].summary": "ee75d3e79ca845ba",
+      "editorial.beats[3].summary": "acd4253e7c057ddc",
+      "editorial.beats[4].summary": "8bc3c9b716b8c7b3",
+      "editorial.beats[5].summary": "fa865e270a0631c4",
+      "editorial.beats[6].summary": "86a482cfd76299a5",
+      "editorial.open_questions[0]": "5696a68907f7e6e1",
+      "editorial.open_questions[1]": "144cdaad4d7b6900",
+      "editorial.open_questions[2]": "355a8e9eaa869d3e",
+      "editorial.open_questions[3]": "f93b139a8629d470",
+      "editorial.open_questions[4]": "a21d5ff376b00f21",
       "days[0].items[0].editor_note": "b7786137592a2b52",
       "days[1].items[0].editor_note": "fedde246a1035dd1",
       "days[2].items[0].editor_note": "d718d70cc12b4ee6",

@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/blind-spots",
   "source_hash": "4ba11497b069c48a839e3bf11b5e5d8f773be7c9866840e21b034be99f2c0d1a",
-  "translated_at": "2026-12-02T18:38:46.027922+00:00",
+  "translated_at": "2026-12-07T04:39:45.215956+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "blind-spots",
@@ -46,7 +46,7 @@
           "why_it_matters": "Matches feed focus: agent, evaluation.",
           "sid": "ab5bcea7ed94a195",
           "published": "2026-11-22T05:25:28+00:00",
-          "editor_note": "에이전트가 의존 코드 업데이트를 건너뛰는 실패 유형에 이름을 붙였으며, 표준 테스트로는 이를 잡아내지 못한다."
+          "editor_note": "실패 양상을 명시했다. 에이전트는 의존 코드 업데이트를 건너뛰고, 표준 테스트는 이를 놓친다."
         }
       ]
     },
@@ -62,51 +62,75 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "d62724b66bea12e5",
           "published": "2026-11-30T17:30:00+00:00",
-          "editor_note": "한 벤더가 내놓은 프로덕션 환경의 해법으로, 리뷰어 하나 대신 서로 독립적인 AI 리뷰어 여러 개를 쓴다."
+          "editor_note": "벤더가 내놓은 프로덕션 해법으로, 리뷰어 하나 대신 독립적인 AI 리뷰어 여러 개를 쓴다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a loose topic thread, not one event: three unrelated pieces share the phrase \"blind spots\". It started with a robotics perception paper on Nov 17, and a Nov 22 study found coding agents leave broken consumer code after edits that benchmark tests never catch.",
+    "tldr": "하나의 사건이 아니라 느슨하게 묶인 주제 모음이다. 서로 무관한 세 글이 \"blind spots\"라는 표현만 공유한다. 11월 17일 로보틱스 인식 논문에서 시작됐고, 11월 22일 연구에서는 코딩 에이전트가 수정 후 소비자 코드를 깨진 채로 남기며 벤치마크 테스트는 이를 잡지 못한다는 결과가 나왔다.",
     "stale": false,
-    "whats_new": "GitHub says Copilot code review now runs multiple independent AI reviewers to catch more bugs with less noise, trading detection against false positives and latency.",
-    "why_it_matters": "Two of the three items say the same thing about coding agents: one pass, whether an agent's edit or a single reviewer, misses defects that passing tests won't show.",
-    "take_for_builders": "If your agent edits shared code, add tests that call each changed function's callers, and don't treat a passing benchmark suite as proof the edit is complete.",
+    "whats_new": "GitHub는 Copilot 코드 리뷰가 이제 서로 독립적인 AI 리뷰어 여러 개를 실행해 노이즈는 줄이고 더 많은 버그를 잡는다고 밝혔다. 탐지율과 오탐, 레이턴시 사이의 절충이 따른다.",
+    "why_it_matters": "세 항목 중 두 항목은 코딩 에이전트에 대해 같은 이야기를 한다. 에이전트의 수정이든 단일 리뷰어든 한 번의 패스로는, 테스트를 통과해도 드러나지 않는 결함을 놓친다는 것이다.",
+    "take_for_builders": "에이전트가 공유 코드를 수정한다면, 변경된 각 함수의 호출부를 실행하는 테스트를 추가해야 한다. 벤치마크 스위트를 통과했다고 해서 수정이 완결됐다고 봐서는 안 된다.",
     "beats": [
       {
-        "kicker": "ADJACENT",
+        "kicker": "관련 주제",
         "tone": "neutral",
-        "headline": "Perception paper probes the planner to find which missed objects matter",
-        "summary": "Robotics and driving research; it shares only the phrase with the coding items.",
+        "headline": "인식 논문, 플래너를 탐색해 어떤 누락 객체가 중요한지 찾아낸다",
+        "summary": "로보틱스·자율주행 연구로, 코딩 관련 항목과는 표현만 공유한다.",
         "sids": [
           "053b88b703e2d43d"
         ]
       },
       {
-        "kicker": "FAILURE MODE",
+        "kicker": "실패 양상",
         "tone": "turn",
-        "headline": "Coding agents leave dependent code broken, and benchmark tests miss it",
-        "summary": "Trajectories on DeepSWE, SWE-bench Verified and FeatureBench show edit-propagation omissions that the original tests do not detect.",
+        "headline": "코딩 에이전트가 의존 코드를 깨진 채로 두지만 벤치마크 테스트는 이를 놓친다",
+        "summary": "DeepSWE, SWE-bench Verified, FeatureBench의 궤적에서 기존 테스트가 탐지하지 못하는 수정 전파 누락이 확인된다.",
         "sids": [
           "ab5bcea7ed94a195"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "GitHub runs several independent reviewers in Copilot code review",
-        "summary": "Vendor write-up on balancing bug catch against false positives and latency.",
+        "headline": "GitHub, Copilot 코드 리뷰에서 독립적인 리뷰어 여러 개를 실행",
+        "summary": "버그 탐지와 오탐, 레이턴시 사이의 균형을 다룬 벤더의 설명 글.",
         "sids": [
           "d62724b66bea12e5"
         ]
       }
     ],
     "open_questions": [
-      "Does GitHub publish catch-rate or false-positive numbers for multi-reviewer Copilot code review?",
-      "Would multi-reviewer code review catch the edit-propagation defects the Nov 22 study found?",
-      "Do SWE-bench-style benchmarks add tests on consumer code to score propagation omissions?"
+      "GitHub는 멀티 리뷰어 Copilot 코드 리뷰의 탐지율이나 오탐률 수치를 공개하는가?",
+      "멀티 리뷰어 코드 리뷰는 11월 22일 연구에서 발견된 수정 전파 결함을 잡아낼 수 있을까?",
+      "SWE-bench 계열 벤치마크는 전파 누락을 채점하기 위해 소비자 코드에 대한 테스트를 추가하는가?"
     ],
     "generated_at": "2026-12-01T00:14:00Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "fbc23fe2330d8bfb",
+      "editorial.take_for_builders": "f63bd837330dfb22",
+      "editorial.why_it_matters": "0a8c1e6bf1d82b8f",
+      "editorial.tldr": "b9ae177d180d9e85",
+      "editorial.beats[0].kicker": "53a53835cb87fd7a",
+      "editorial.beats[1].kicker": "4b1e4beb487b3a9e",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "216712308d9c419e",
+      "editorial.beats[1].headline": "20a81fff95910178",
+      "editorial.beats[2].headline": "1901f17ae041100b",
+      "editorial.beats[0].summary": "81a9d4db1546ab36",
+      "editorial.beats[1].summary": "b047ef5c9c4748a0",
+      "editorial.beats[2].summary": "3e1f99118e3a0a80",
+      "editorial.open_questions[0]": "103c55b3ec6af915",
+      "editorial.open_questions[1]": "c1b4bb70d4d23b48",
+      "editorial.open_questions[2]": "10344277d91c2c25",
+      "days[0].items[0].editor_note": "9db78335cf66feaf",
+      "days[1].items[0].editor_note": "6f9d44121f27de45",
+      "days[2].items[0].editor_note": "24c604417dc2b9d1"
+    }
   }
 }

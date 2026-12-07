@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/policy-learning",
   "source_hash": "138e2facb7fdc93dc0414ad5d5ba972ca2e4e570d102a67c9fc22ffb8c9acbcb",
-  "translated_at": "2026-12-06T08:18:40.539689+00:00",
+  "translated_at": "2026-12-07T05:02:23.033156+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "policy-learning",
@@ -79,35 +79,35 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a theme thread, not one event: four November arXiv papers that share the phrase \"policy learning\" or \"policy improvement\" across continual RL, search agents, model routing, and game agents. It opened with a general continual-RL replay method and turned agent-specific with CO-GRAFT's role-level attribution of Search-R1's RL gains.",
+    "tldr": "Это тематическая подборка, а не одно событие: четыре ноябрьские статьи на arXiv, объединённые термином «policy learning» или «policy improvement», посвящены непрерывному RL, поисковым агентам, маршрутизации моделей и игровым агентам. Начиналась она с общего метода replay для непрерывного RL, а затем перешла к агентной теме — атрибуции прироста от RL у Search-R1 по ролям в CO-GRAFT.",
     "stale": false,
-    "whats_new": "Two Nov 27 papers apply policy learning to LLM prompt routing, picking the best model per task from actively chosen pairwise preferences, and to visual game agents trained with step-level expert action supervision.",
-    "why_it_matters": "For agent builders, the useful strands are attribution and routing: knowing which agent role RL improved, and which model wins per task, tells you where to spend fine-tuning, eval, and labeling budget.",
-    "take_for_builders": "Before RL-tuning a whole agent or hand-labeling a router, ablate per role and spend preference labels only on the task-model pairs where the ranking is still uncertain.",
+    "whats_new": "В двух статьях от 27 ноября policy learning применяют к маршрутизации промптов между LLM — выбору лучшей модели для каждой задачи по активно подбираемым парным предпочтениям, а также к визуальным игровым агентам, обучаемым с пошаговой экспертной разметкой действий.",
+    "why_it_matters": "Для разработчиков агентов полезны два направления — атрибуция и маршрутизация: если знать, какую роль агента улучшил RL и какая модель выигрывает на каждой задаче, видно, куда вкладывать бюджет на дообучение, оценку и разметку.",
+    "take_for_builders": "Прежде чем настраивать всего агента с помощью RL или размечать маршрутизатор вручную, стоит провести абляцию по ролям и тратить разметку предпочтений только на те пары «задача — модель», где ранжирование остаётся неопределённым.",
     "beats": [
       {
-        "kicker": "METHODS",
+        "kicker": "МЕТОДЫ",
         "tone": "launch",
-        "headline": "Continual-RL replay guided by policy improvement",
-        "summary": "A general RL methods paper with no agent-system deployment.",
+        "headline": "Replay в непрерывном RL, управляемый улучшением политики",
+        "summary": "Общая статья о методах RL без развёртывания в агентных системах.",
         "sids": [
           "3e8eb23833610c66"
         ]
       },
       {
-        "kicker": "ATTRIBUTION",
+        "kicker": "АТРИБУЦИЯ",
         "tone": "turn",
-        "headline": "CO-GRAFT attributes search-agent RL gains to individual roles",
-        "summary": "Grafting RL-trained and pre-RL policies role by role shows query generation explains at most 15% of Search-R1's gain.",
+        "headline": "CO-GRAFT приписывает прирост от RL у поисковых агентов отдельным ролям",
+        "summary": "Поролевое объединение политик, обученных с RL и до RL, показывает, что генерация запросов объясняет не более 15% прироста Search-R1.",
         "sids": [
           "567190b13cf55806"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Policy learning reaches prompt routing and keyboard-and-mouse game agents",
-        "summary": "One paper learns a per-task model router from active preference queries; another supervises game agents at the action step.",
+        "headline": "Policy learning добавляется к маршрутизации промптов и игровым агентам с клавиатурой и мышью",
+        "summary": "В одной статье маршрутизатор моделей для каждой задачи обучается на активных запросах предпочтений, в другой игровые агенты обучаются с контролем на уровне шага действия.",
         "sids": [
           "85d3d058369ed192",
           "0b65d991de4d9ef0"
@@ -115,16 +115,33 @@
       }
     ],
     "open_questions": [
-      "Does CO-GRAFT's role-level attribution hold for agents beyond Search-R1?",
-      "If query generation explains at most 15% of the gain, which role explains the rest?",
-      "How many pairwise preference labels does the active routing method need to match a fully labeled router on the three LLM benchmarks?",
-      "Will any of these policy-learning methods ship in an open-source agent or routing framework?"
+      "Сохранится ли поролевая атрибуция CO-GRAFT для агентов, отличных от Search-R1?",
+      "Если генерация запросов объясняет не более 15% прироста, какая роль объясняет остальное?",
+      "Сколько парных меток предпочтений нужно методу активной маршрутизации, чтобы сравняться с полностью размеченным маршрутизатором на трёх бенчмарках для LLM?",
+      "Попадёт ли какой-нибудь из этих методов policy learning в open-source фреймворк для агентов или маршрутизации?"
     ],
     "generated_at": "2026-12-01T00:13:01+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "d806aa2db8ccb60f",
+      "editorial.take_for_builders": "6d5a3055ae0719d5",
+      "editorial.why_it_matters": "9c2f72c6e757dd96",
+      "editorial.tldr": "08033b76b60e212b",
+      "editorial.beats[0].kicker": "202d4b15acaafd9e",
+      "editorial.beats[1].kicker": "5ced04e9876f2dd8",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "c7613bcd627ef31a",
+      "editorial.beats[1].headline": "7cf9e402090648e7",
+      "editorial.beats[2].headline": "5dd8f0ed69ae6386",
+      "editorial.beats[0].summary": "cd113de79ca89b1d",
+      "editorial.beats[1].summary": "6885f48650befcb6",
+      "editorial.beats[2].summary": "dbeb5d7ae9255688",
+      "editorial.open_questions[0]": "7240b69632922ec4",
+      "editorial.open_questions[1]": "47140503597bd93b",
+      "editorial.open_questions[2]": "87648b9354af697c",
+      "editorial.open_questions[3]": "05ee3a6646959ca2",
       "days[0].items[0].editor_note": "3cd7357bf51e8e43",
       "days[1].items[0].editor_note": "d25e1734331d3f8f",
       "days[2].items[0].editor_note": "3ca7be51d7d1e919",

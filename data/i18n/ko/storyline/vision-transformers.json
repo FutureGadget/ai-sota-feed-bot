@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/vision-transformers",
   "source_hash": "2d188744e6894ed907af808636ffa240cedcab621db141a72a1718b39c6477d8",
-  "translated_at": "2026-12-06T07:46:29.751161+00:00",
+  "translated_at": "2026-12-07T04:46:29.937931+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "vision-transformers",
@@ -66,54 +66,70 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose research thread, not one event: three independent arXiv papers over two weeks on making vision transformers cheaper or better-behaved. It opened with split inference for ViTs across connected vehicles, then turned to how anchor tokens summarise global context.",
+    "tldr": "하나의 사건이 아니라 느슨하게 이어진 연구 스레드로, 비전 트랜스포머를 더 저렴하게 만들거나 더 잘 동작하게 하려는 독립적인 arXiv 논문 세 편이 2주에 걸쳐 나왔다. 먼저 커넥티드 차량 간 ViT 분할 추론이 나왔고, 이어 앵커 토큰이 전역 컨텍스트를 요약하는 방식을 다룬 논문이 나왔다.",
     "stale": false,
-    "whats_new": "A training-free focus-map method for a frozen DINOv3 ViT reports +2.76 J&F over ALGM on LVOS V2 with 16% fewer counted encoder FLOPs, but no wall-clock speedup.",
-    "why_it_matters": "Each paper trims ViT compute in a different place (quantization and partitioning, token routing, frozen-encoder focus), but FLOP savings in research rarely become latency savings on real serving hardware.",
-    "take_for_builders": "Before adopting a ViT efficiency trick from these papers, benchmark latency on your own serving stack; the newest one reports FLOP savings with no wall-clock gain.",
+    "whats_new": "고정된 DINOv3 ViT에 학습 없이 적용하는 focus-map 방식이 LVOS V2에서 ALGM 대비 J&F +2.76을 기록하고 집계된 인코더 FLOPs를 16% 줄였다고 보고했지만, 실제 실행 시간(wall-clock) 단축은 없다.",
+    "why_it_matters": "세 논문은 각각 양자화와 파티셔닝, 토큰 라우팅, 고정 인코더 포커스 등 서로 다른 지점에서 ViT 연산량을 줄인다. 다만 연구에서의 FLOPs 절감이 실제 서빙 하드웨어의 레이턴시 절감으로 이어지는 경우는 드물다.",
+    "take_for_builders": "이 논문들의 ViT 효율화 기법을 도입하기 전에 자체 서빙 스택에서 레이턴시를 벤치마크해야 한다. 가장 최근 논문은 FLOPs는 줄었지만 wall-clock 이득은 없다고 보고한다.",
     "status": {
-      "state": "Developing · research thread",
+      "state": "진행 중 · 연구 스레드",
       "tone": "neutral",
       "changed": "2026-11-25",
-      "detail": "Three unrelated papers share a model family, with no common lab, benchmark, or release behind them."
+      "detail": "서로 무관한 논문 세 편이 같은 모델 계열을 다루지만, 공통된 연구소나 벤치마크, 릴리스는 없다."
     },
     "beats": [
       {
-        "kicker": "EDGE SPLIT",
+        "kicker": "엣지 분할",
         "tone": "launch",
-        "headline": "Quantization plus dynamic partitioning for ViTs split across vehicles",
-        "summary": "Targets the static split-inference partitions that ignore changing V2V link conditions.",
+        "headline": "차량 간에 분할된 ViT를 위한 양자화와 동적 파티셔닝",
+        "summary": "변화하는 V2V 링크 상태를 무시하는 정적 분할 추론 파티션을 겨냥한다.",
         "sids": [
           "ed6de29f41dd37b8"
         ]
       },
       {
-        "kicker": "ARCHITECTURE",
+        "kicker": "아키텍처",
         "tone": "rising",
-        "headline": "Anchor tokens collapse to one summary unless routed to exclusive regions",
+        "headline": "앵커 토큰은 배타적 영역으로 라우팅하지 않으면 하나의 요약으로 붕괴한다",
         "sids": [
           "c44857b0b632029b"
         ]
       },
       {
-        "kicker": "LATEST",
+        "kicker": "최신",
         "tone": "now",
-        "headline": "Training-free focus maps cut counted FLOPs on a frozen ViT, not wall-clock time",
+        "headline": "학습이 필요 없는 focus map으로 고정 ViT의 집계 FLOPs를 줄였지만 wall-clock 시간은 줄지 않았다",
         "sids": [
           "7077bee25dbcf228"
         ]
       }
     ],
     "open_questions": [
-      "Does the focus-map method deliver a measured wall-clock speedup on any hardware?",
-      "Does exclusive-region anchor routing hold up beyond the single shared backbone it was tested on?",
-      "Is code released for any of the three methods?"
+      "focus-map 방식은 어떤 하드웨어에서든 측정된 wall-clock 속도 향상을 보여주는가?",
+      "배타적 영역 앵커 라우팅은 테스트에 쓰인 단일 공유 백본 밖에서도 유효한가?",
+      "세 방법 중 코드가 공개된 것이 있는가?"
     ],
     "generated_at": "2026-11-29T00:12:22Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "c681c314e36d4caa",
+      "editorial.status.detail": "92cef12d3c79c357",
+      "editorial.whats_new": "50f8ee2cbe181da5",
+      "editorial.take_for_builders": "d2c6513df6a71702",
+      "editorial.why_it_matters": "dc12428c8f45b219",
+      "editorial.tldr": "723f94ea8e4adf74",
+      "editorial.beats[0].kicker": "4b0c89cf9188a474",
+      "editorial.beats[1].kicker": "5ce41bc339da446e",
+      "editorial.beats[2].kicker": "b336adc1bdbaff2c",
+      "editorial.beats[0].headline": "0999d58686c5a0fa",
+      "editorial.beats[1].headline": "8b01a1f60e458a94",
+      "editorial.beats[2].headline": "a3d7c067f4a7fa15",
+      "editorial.beats[0].summary": "3a0356dd589915e4",
+      "editorial.open_questions[0]": "1cdcd6eb69c884d4",
+      "editorial.open_questions[1]": "847112b5b445c7ca",
+      "editorial.open_questions[2]": "7fcbac40ce325e3d",
       "days[0].items[0].editor_note": "7c56bf3d461ce9d2",
       "days[1].items[0].editor_note": "0702dafc5218e557",
       "days[2].items[0].editor_note": "2ef0e5cad859cd9c"

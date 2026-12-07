@@ -1,0 +1,429 @@
+{
+  "locale": "ru",
+  "source_path": "/topic/proving-agent-roi",
+  "source_hash": "0ff4e0d61928b1549584f107f756ba173529515faa5aabe40b707fd67f3a5088",
+  "translated_at": "2026-12-07T05:13:45.954817+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "proving-agent-roi",
+  "kind": "obstacle",
+  "title": "Доказать ROI агентов и измерить экономическую эффективность сложно",
+  "area": "cost",
+  "status": "active",
+  "summary": "Рассчитать реальную окупаемость инвестиций (ROI) агентных систем мешает то, что трудно измерить сэкономленное время, отследить расход токенов на задачу и учесть скрытые издержки, например инфляцию токенов в квантизированных моделях. Платформенным инженерам нужно перейти от общих заявлений о продуктивности к учёту стоимости задачи с инструментированием и к измерению результатов на основе данных.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>Рассчитать реальную окупаемость инвестиций (ROI) агентных систем мешает то, что трудно измерить сэкономленное время, отследить расход токенов на задачу и учесть скрытые издержки, например инфляцию токенов в квантизированных моделях. Платформенным инженерам нужно перейти от общих заявлений о продуктивности к учёту стоимости задачи с инструментированием и к измерению результатов на основе данных.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>Язык разговора об ROI сходится к стоимости успешно выполненной задачи.</strong> Финансовый директор OpenAI предлагает использовать её как ключевую метрику отчётности, а Anthropic советует покупателям выбирать модели по стоимости задачи, опираясь на собственные оценки (evals), а не на лидерборд. Чтобы доказать ROI, нужно относить расходы и результат к одной и той же единице работы.</p>\n<p><strong>Инструменты атрибуции теперь доходят до этой единицы.</strong> Открытые счётчики относят токены к pull request или к кодинг-агенту. Консоли вендоров, самостоятельно размещаемые шлюзы и платформенные хабы управления отслеживают расходы по пользователям и проектам и показывают нетегированные расходы — именно этот разрыв ломает chargeback.</p>\n<p><strong>У стоимостной стороны есть скрытые ловушки.</strong> Экономия на цене токена может исчезнуть в общем числе токенов: квантизированные модели рассуждения генерируют их больше. Замеры показывают, сколько денег уходит впустую: передовая модель требовалась лишь примерно в 7% ходов агента, а отказ от центрального оркестратора сократил стоимость мультиагентной системы примерно вдвое.</p>\n<p><strong>Сторона результатов по-прежнему состоит в основном из кейсов вендоров.</strong> Среди заявленных цифр — рост продуктивности инженеров на 21% и рост конверсии на 250%, причём каждая — это один опубликованный вендором клиентский показатель. Первое масштабное независимое исследование указывает в обратную сторону: в 718 компаниях кодинг-агенты добавили около 30% кода, при этом объём завершённой работы не изменился, а ревью стало занимать на 49% больше времени.</p>\n<p><strong>Самая полезная точка данных — контрпример.</strong> Внедрение передовой модели для кода примерно среди 3500 инженеров подняло общие расходы на кодинг примерно на 60%: модель помогает на сложных задачах, но не на большинстве задач средней и низкой сложности. Решением стал бюджетный уровень, направляющий модель на задачи, где она окупается, — то есть атрибуция стоимости задачи, применённая постфактум.</p>\n<p><strong>Открытая проблема — единица ценности.</strong> Расходы теперь связываются со вмёрдженными pull request (результаты в LangSmith), но вмёрдженный PR не учитывает нагрузку на ревью и откаты; объём выпущенной работы на час ревью — метрика, которую пока никто не инструментирует.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>Платформенные инженеры не могут обосновывать бюджеты на ИИ расплывчатыми заявлениями о продуктивности. Им нужно инструментирование, которое отслеживает стоимость задачи, сопоставляет результаты с замещаемым трудом и не даёт токенам расходоваться бесконтрольно.</p>\n<p>Оценивая переход на более дешёвую модель, политику маршрутизации или квантизацию, считайте стоимость по общему числу токенов в трейсе, а не по цене за токен в прайс-листе. Дорогие модели стоит раскатывать по уровням задач, предварительно настроив атрибуцию, а не включать для всех сразу. См. <a href=\"/topic/cost-controls\">контроль затрат</a> и <a href=\"/topic/agent-cost\">стоимость агентов</a>.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "per-task-attribution",
+      "title": "Учёт расходов по пользователям, проектам и сессиям",
+      "summary": "Счётчики на уровне сессий, самостоятельно размещаемые шлюзы и платформенные хабы управления опускают атрибуцию расходов ниже агрегата по аккаунту — это данные, которые нужны для расчёта стоимости задачи.",
+      "count": 4
+    },
+    {
+      "key": "roi-metric",
+      "title": "Стоимость успешно выполненной задачи как метрика ROI",
+      "summary": "Финансовые подразделения и вендоры моделей теперь формулируют ROI и выбор модели через стоимость успешно выполненной задачи, определяемую оценками под конкретную нагрузку, а не ценой за токен или лидербордами.",
+      "count": 2
+    },
+    {
+      "key": "outcome-evidence",
+      "title": "Кейсы с результатами и внедрение, которое увеличило расходы",
+      "summary": "Кейсы вендоров сообщают о приросте, но внедрение среди 3500 инженеров увеличило расходы примерно на 60%, а исследование 718 компаний показало на 30% больше кода, неизменный объём выпущенной работы и ревью, замедлившееся на 49%.",
+      "count": 6
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-11-20-fleet-feature-optimization-ab-lift",
+      "topic": "proving-agent-roi",
+      "date": "2026-11-20",
+      "title": "Агентный оптимизатор признаков для продакшен-моделей ранжирования повысил основную онлайн-метрику на 0,20% в A/B-тестах",
+      "theme": "outcome-evidence",
+      "html": "<p>Эта система настраивает выбор признаков для парка продакшен-моделей ранжирования при общих ограничениях на стоимость пайплайна и QPS на модель. LLM-агенты предлагают кросс-признаки и запускают 10–25 асинхронных итераций настройки; <strong>детерминированные инструменты выполняют и проверяют каждый эксперимент</strong>, а этап обрезки удерживает стоимость пайплайна в рамках бюджета.</p>\n<p>На продакшен-моделях система в среднем улучшила нормализованную энтропию на 0,31% в рамках бюджета, сократила стоимость пайплайна на 2,3% без регрессии сверх шума и после запуска <strong>повысила основную онлайн-метрику на 0,20% в A/B-тестах</strong>. Для разработчиков это редкий случай заявления об ROI агента, подтверждённого онлайн-результатом A/B-теста, — он стал возможен благодаря тому, что агент предлагает гипотезы, а инструменты их измеряют.</p>",
+      "evidence": [
+        {
+          "sid": "448f3844d5358398",
+          "title": "Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-langsmith-spend-per-merged-pr",
+      "topic": "proving-agent-roi",
+      "date": "2026-11-18",
+      "title": "LangSmith относит расходы кодинг-агентов на pull request, включая расходы, которые так и не привели к PR",
+      "theme": "per-task-attribution",
+      "html": "<p>LangSmith добавил для кодинг-агентов <strong>outcomes</strong>. Pull request на GitHub и merge request на GitLab связываются с трассируемыми тредами, которые их породили, в Claude Code, Codex и у других провайдеров. Атрибуция справляется с ситуациями, когда один тред открывает несколько PR, а над одним PR работают несколько тредов. Дашборд показывает, сколько стоил вмёрдженный PR и какая доля расходов не привела ни к одному PR, а также тренды до и после смены модели командой.</p>\n<p>Для разработчиков это переносит единицу ROI с токенов на пользователя на стоимость вмёрдженного изменения. Но вмёрдженный PR по-прежнему лишь косвенный показатель, а не доказательство ценности: он не учитывает нагрузку на ревью и откаты.</p>",
+      "evidence": [
+        {
+          "sid": "2a783f6259dc0b2d",
+          "title": "LangSmith for Coding Agents: Now track spend by outcome"
+        }
+      ],
+      "also": [
+        {
+          "slug": "cost-controls",
+          "title": "Cost controls: budgets, metering, and per-task attribution"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-coding-agents-shift-bottleneck-to-review",
+      "topic": "proving-agent-roi",
+      "date": "2026-11-18",
+      "title": "В 718 компаниях кодинг-агенты увеличили объём кода на 30%, время ревью выросло на 49%, а объём выпущенной работы не изменился",
+      "theme": "outcome-evidence",
+      "html": "<p>Рабочая статья Гарвардского университета авторов Fiona Chen и James Stratton охватывает 718 компаний. Инженеры в компаниях, внедривших кодинг-агентов, добавили примерно на <strong>30% больше кода</strong>. Объём завершённой работы заметно не вырос, а прохождение кода через ревью стало занимать на <strong>49% больше времени</strong>. Это статья для рынка труда, не прошедшая полного рецензирования.</p>\n<p>Вывод согласуется с выходящими сейчас инструментами атрибуции по PR: черновой код стал дешевле, а ограничением стала проверка человеком. Тем, кто измеряет ROI агентов, стоит считать вмёрдженную и выпущенную работу и задержку ревью, а не строки кода или открытые PR. Инвестиции в агентов, которые заодно не снижают нагрузку на ревью (ревью по уровням риска, проверочные тесты), могут не изменить пропускную способность.</p>",
+      "evidence": [
+        {
+          "sid": "4d189ef1f84f674b",
+          "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-databricks-frontier-rollout-spend",
+      "topic": "proving-agent-roi",
+      "date": "2026-09-18",
+      "title": "Внедрение передовой модели для кода в Databricks увеличило общие расходы на кодинг примерно на 60%",
+      "theme": "outcome-evidence",
+      "html": "<p>Databricks сообщает, что внедрение передовой модели для кода (Astra, судя по заголовку рассылки) среди примерно <strong>3500 инженеров увеличило общие расходы на кодинг примерно на 60%</strong>, несмотря на репутацию модели как экономной по токенам. Модель «однозначно» помогает на сложных задачах с длинным горизонтом, но «может не дать заметного улучшения на задачах средней и низкой сложности», которые составляют основную часть ежедневной работы.</p>\n<p>В ответ Databricks ввела отдельный бюджетный уровень, направляющий модель на задачи, где она окупается. Цифра дошла до публики из вторых рук — через пост руководителя, процитированный в рассылке, — поэтому её стоит считать <strong>ориентировочной, а не проверенной аудитом</strong>.</p>",
+      "evidence": [
+        {
+          "sid": "3c123bff8ba1a302",
+          "title": "[AINews] Reality Checks on AI News (Yegge shuts down Gas Town, Databricks’ +60% Astra cost)"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-15-langchain-gtm-agent-outcomes",
+      "topic": "proving-agent-roi",
+      "date": "2026-09-15",
+      "title": "GTM-агент LangChain показывает рост конверсии на 250% и 40 сэкономленных часов на сотрудника",
+      "theme": "outcome-evidence",
+      "html": "<p>Собственный sales-агент LangChain, работающий в продакшене с декабря 2025 года, показывает такие результаты:</p>\n<ul><li><strong>рост на 250%</strong> конверсии из лидов в квалифицированные возможности</li><li><strong>40 часов в месяц сэкономлено на одного менеджера</strong> (1320 часов по всей команде)</li><li>ежедневная активность — 50%, еженедельная — 86%</li></ul>\n<p>Здесь действует та же оговорка, что и для других кейсов: данные опубликованы вендором и относятся к одному клиенту. Полезен сам набор метрик: рост конверсии, сэкономленные часы и уровень внедрения вместе говорят больше, чем один процент прироста производительности.</p>",
+      "evidence": [
+        {
+          "sid": "27f2f50d69e9ceef",
+          "title": "How we built LangChain’s GTM Agent"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-10-1password-codex-productivity",
+      "topic": "proving-agent-roi",
+      "date": "2026-09-10",
+      "title": "1Password сообщает о росте продуктивности инженеров на 21% благодаря Codex",
+      "theme": "outcome-evidence",
+      "html": "<p>1Password сообщает о <strong>росте продуктивности инженеров на 21%</strong> после внедрения Codex при сохранении действующих политик проверки безопасности.</p>\n<p>Это показатель результата, а не расходов. Он тоже <strong>опубликован вендором и относится к одному клиенту</strong>: это отдельная точка данных, а не независимые измерения по каждой задаче, которые нужны команде, чтобы обосновать собственный кейс.</p>",
+      "evidence": [
+        {
+          "sid": "a1b72811dd254b50",
+          "title": "1Password increases engineering productivity 21% with Codex"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-databricks-governance-hub",
+      "topic": "proving-agent-roi",
+      "date": "2026-08-28",
+      "title": "Databricks Governance Hub отслеживает расходы на ИИ по пользователям относительно бюджетов",
+      "theme": "per-task-attribution",
+      "html": "<p><strong>Governance Hub</strong> от Databricks добавляет представление, специфичное для ИИ, к дашбордам расходов по всему аккаунту. Он отслеживает потребление токенов и активность моделей через Unity AI Gateway, <strong>отмечает превышение бюджетных порогов по расходам отдельных пользователей</strong> и показывает расходы без тегов.</p>\n<p>Именно расходы без тегов ломают chargeback. Если спускать атрибуцию до уровня пользователя и проекта, подход со стоимостью задачи получает нужные данные вместо агрегата по всему аккаунту.</p>",
+      "evidence": [
+        {
+          "sid": "76b9048de1c5767f",
+          "title": "Introducing Governance Hub: Intelligent, account-level governance over your Databricks estate"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-26-anthropic-model-selection-cost-per-task",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-26",
+      "title": "Anthropic советует покупателям выбирать модели по стоимости задачи, опираясь на собственные оценки",
+      "theme": "roi-metric",
+      "html": "<p>Руководство Anthropic по выбору модели советует сравнивать классы моделей по <strong>стоимости задачи, а не стоимости токена</strong>, а выбор подтверждать оценками (evals), созданными под собственную нагрузку, а не баллом из рейтинга.</p>\n<p>Так выбор модели становится частью расчёта ROI. Модель с более дешёвым токеном, которой нужно больше токенов или повторных попыток, может обходиться дороже в пересчёте на задачу, и показать это может только оценка под конкретную нагрузку.</p>",
+      "evidence": [
+        {
+          "sid": "069dd5549b1700c4",
+          "title": "Claude models explained: choosing the best model for your use case | Claude by Anthropic"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-21-reverse-engineering-is-cheap",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-21",
+      "title": "Почти бесплатная генерация кода меняет то, какие автоматизации вообще стоит создавать",
+      "theme": "outcome-evidence",
+      "html": "<p>Саймон Уиллисон собирает истории людей, которые с помощью кодинг-агентов <strong>восстанавливают недокументированные API домашних устройств</strong> и автоматизируют их. Раньше это было возможно, но редко стоило риска поддержки. Когда написание автоматизации почти ничего не стоит, так же дёшево выбросить её и переписать при смене API.</p>\n<p>Сдвиг в ROI — не только в меньшем счёте за задачу. Исчезает затрата, которая раньше ограничивала такую работу, и круг того, что стоит делать, расширяется.</p>",
+      "evidence": [
+        {
+          "sid": "b3d901fa5502f189",
+          "title": "Reverse-engineering is cheap now"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-17-openai-cfo-ai-scorecard",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-17",
+      "title": "Финансовый директор OpenAI предлагает использовать стоимость успешно выполненной задачи как ключевую метрику ROI ИИ",
+      "theme": "roi-metric",
+      "html": "<p>Сара Фрайар, финансовый директор OpenAI, предложила практическую систему оценки ИИ из четырёх показателей: <strong>полезная выполненная работа, стоимость успешной задачи, надёжность и отдача от вычислений</strong>.</p>\n<p>Это та самая атрибуция по задачам, за которую выступают инженеры, только её продвигает финансовая функция. Похоже, стоимость успешной задачи становится общим языком ROI, а не соглашением одной платформенной команды. При этом предложение исходит от вендора, которому выгодны траты на вычисления, поэтому его стоит считать способом взглянуть на проблему, а не нейтральным стандартом.</p>",
+      "evidence": [
+        {
+          "sid": "c5c5248230951857",
+          "title": "A scorecard for the AI age"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-09-claude-apps-gateway-aws",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-09",
+      "title": "AWS выпустила самостоятельно размещаемый control plane для управления доступом, стоимостью и политиками Claude Code",
+      "theme": "per-task-attribution",
+      "html": "<p><strong>Claude apps gateway for AWS</strong> — это самостоятельно размещаемый control plane, который даёт организации единую точку управления <strong>доступом, расходами и политиками</strong> для Claude Code и Claude Desktop. Он работает на Amazon Bedrock и Claude Platform on AWS.</p>\n<p>Управление выходит за рамки административной консоли вендора и переносится в инфраструктуру, которую организация запускает сама. Компромисс обычный: больше контроля над атрибуцией и политиками, но и сервис, который нужно эксплуатировать.</p>",
+      "evidence": [
+        {
+          "sid": "055894614946248f",
+          "title": "Introducing Claude apps gateway for AWS"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-04-agentmeter-coding-agent-costs",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-04",
+      "title": "AgentMeter показывает, сколько стоит каждый ИИ-агент для написания кода",
+      "theme": "per-task-attribution",
+      "html": "<p>AgentMeter — инструмент с открытым исходным кодом — показывает разработчику, <strong>сколько стоят его ИИ-агенты для кодинга</strong>, и разбивает расходы на токены по агентам, а не оставляет их единой суммой в счёте провайдера.</p>\n<p>Атрибуция на уровне сессий — сырьё для обоснования ROI. Без неё доступна только суммарная стоимость API, которую нельзя сопоставить ни с одним конкретным результатом.</p>",
+      "evidence": [
+        {
+          "sid": "4a5901ff818ec6d5",
+          "title": "Show HN: AgentMeter – Know what your AI coding agents cost"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-25-ifood-remote-agents-platform",
+      "topic": "agent-orchestration",
+      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "date": "2026-11-25",
+      "title": "iFood turns repo chores across 15,000 repositories into API calls that return merge requests"
+    },
+    {
+      "id": "2026-11-20-five-chores-open-model-downshift",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-20",
+      "title": "Moving four of five routine agent jobs to open models cut a month's bill from $258.53 to $11.04"
+    },
+    {
+      "id": "2026-11-19-trace-driven-spend-cuts",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-11-19",
+      "title": "Databricks says trace analysis kept it on Opus 4.8 and that fixing MCP errors saves about $1.2M a year"
+    },
+    {
+      "id": "2026-08-27-google-cloud-agent-finops",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-08-27",
+      "title": "Google Cloud ships anomaly root-causing, project spend caps, and off-peak discounts for agents"
+    },
+    {
+      "id": "2026-08-12-switchyard-7-percent-frontier",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-08-12",
+      "title": "Only 7% of agent turns needed a frontier model; routing cut cost 74%"
+    },
+    {
+      "id": "2026-07-07-claude-enterprise-analytics-controls",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-07-07",
+      "title": "Claude Enterprise adds model-level entitlements and spend alerts to admin analytics"
+    },
+    {
+      "id": "2026-07-04-ai-costguard-local-budget",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-07-04",
+      "title": "ai-costguard enforces a hard cost budget inside a single agent process"
+    },
+    {
+      "id": "2026-06-26-quantization-token-inflation",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-06-26",
+      "title": "Quantized reasoning models emit more tokens, eating their per-token discount"
+    },
+    {
+      "id": "2026-06-20-prtokens-cost-per-pr",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-06-20",
+      "title": "Prtokens shows how many agent tokens a single pull request burned"
+    },
+    {
+      "id": "2026-06-19-fine-tuned-trace-judge",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-06-19",
+      "title": "A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost"
+    },
+    {
+      "id": "2026-06-19-delm-drops-central-orchestrator",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-06-19",
+      "title": "Stanford's DeLM cuts multi-agent task cost ~50% by dropping the central orchestrator"
+    }
+  ],
+  "entry_count": 12,
+  "latest_entry_date": "2026-11-20",
+  "solutions": [
+    {
+      "slug": "cost-controls",
+      "title": "Cost controls: budgets, metering, and per-task attribution"
+    },
+    {
+      "slug": "llm-as-judge",
+      "title": "LLM-as-judge: model-graded evaluation of traces and outputs"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "448f3844d5358398",
+      "title": "Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models"
+    },
+    {
+      "sid": "2a783f6259dc0b2d",
+      "title": "LangSmith for Coding Agents: Now track spend by outcome"
+    },
+    {
+      "sid": "4d189ef1f84f674b",
+      "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review"
+    },
+    {
+      "sid": "3c123bff8ba1a302",
+      "title": "[AINews] Reality Checks on AI News (Yegge shuts down Gas Town, Databricks’ +60% Astra cost)"
+    },
+    {
+      "sid": "27f2f50d69e9ceef",
+      "title": "How we built LangChain’s GTM Agent"
+    },
+    {
+      "sid": "a1b72811dd254b50",
+      "title": "1Password increases engineering productivity 21% with Codex"
+    },
+    {
+      "sid": "76b9048de1c5767f",
+      "title": "Introducing Governance Hub: Intelligent, account-level governance over your Databricks estate"
+    },
+    {
+      "sid": "069dd5549b1700c4",
+      "title": "Claude models explained: choosing the best model for your use case | Claude by Anthropic"
+    },
+    {
+      "sid": "b3d901fa5502f189",
+      "title": "Reverse-engineering is cheap now"
+    },
+    {
+      "sid": "c5c5248230951857",
+      "title": "A scorecard for the AI age"
+    },
+    {
+      "sid": "055894614946248f",
+      "title": "Introducing Claude apps gateway for AWS"
+    },
+    {
+      "sid": "4a5901ff818ec6d5",
+      "title": "Show HN: AgentMeter – Know what your AI coding agents cost"
+    }
+  ],
+  "updated": "2026-11-20",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "77f42ec640be6a60",
+      "summary": "8670f7e361daddab",
+      "sections[0].html": "e0417673edfd59df",
+      "sections[1].html": "b6ab591fa4016844",
+      "sections[2].html": "13d82a9e14383051",
+      "themes[0].title": "cd6a0782d90aa4f9",
+      "themes[1].title": "a47fd5a71e67dc5b",
+      "themes[2].title": "e78819c59d18a435",
+      "themes[0].summary": "47ec7aa5fb6e4ba2",
+      "themes[1].summary": "642fc916a4cd4914",
+      "themes[2].summary": "b4987ad15da2da67",
+      "entries[0].title": "f5633da6e25de241",
+      "entries[1].title": "545b2a6feaa31bbc",
+      "entries[2].title": "892a0c901027dec6",
+      "entries[3].title": "6b561972cf6e70e8",
+      "entries[4].title": "1422159ecff81f3e",
+      "entries[5].title": "8cc8de18e2396991",
+      "entries[6].title": "d64b98987e5bcef1",
+      "entries[7].title": "dde979aabb896318",
+      "entries[8].title": "5bd003d496127058",
+      "entries[9].title": "58e4aba9a2aa4069",
+      "entries[10].title": "fba80882081d0aa2",
+      "entries[11].title": "d3703f8b4c15d2b6",
+      "entries[0].html": "0425f7a745559667",
+      "entries[1].html": "bb8a9e437bf774b6",
+      "entries[2].html": "8090f8aa7e71bb46",
+      "entries[3].html": "0b7b97af51be4de8",
+      "entries[4].html": "73f3ba8698c27046",
+      "entries[5].html": "4824d03c17b0bbd5",
+      "entries[6].html": "f5ef49fce6cd2563",
+      "entries[7].html": "d07e0b54801dfab6",
+      "entries[8].html": "e97872f4d3eea8b5",
+      "entries[9].html": "b0fc89702f587573",
+      "entries[10].html": "cd11e5609d0ed656",
+      "entries[11].html": "e1e222050d850454"
+    }
+  }
+}

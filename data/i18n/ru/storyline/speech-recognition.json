@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/speech-recognition",
   "source_hash": "93ef9390a4de4598690b4898c8b9da2efcb6b0264a65215ba731353621a9c872",
-  "translated_at": "2026-12-06T08:21:54.851305+00:00",
+  "translated_at": "2026-12-07T05:03:24.983871+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speech-recognition",
@@ -68,51 +68,68 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a topical cluster of three independent arXiv papers on speech recognition, not one unfolding event. A late-October paper ran Kroko, a 65.7M-parameter streaming Zipformer2 transducer, at 2 and 4 bits on an ESP32-P4 microcontroller with no neural accelerator, and a second argued that ASR benchmarks still assume a single ground-truth transcript per utterance.",
+    "tldr": "Это тематическая подборка из трёх независимых статей на arXiv о распознавании речи, а не одно развивающееся событие. В статье конца октября потоковый трансдьюсер Kroko на архитектуре Zipformer2 с 65,7 млн параметров запустили в 2 и 4 битах на микроконтроллере ESP32-P4 без нейроускорителя. Во второй статье утверждается, что бенчмарки ASR по-прежнему исходят из единственной эталонной транскрипции на каждое высказывание.",
     "stale": false,
-    "whats_new": "Earlybird, a 29M-parameter predictive streaming recognizer, targets the 90-400 ms that streaming ASR typically waits after a speaker finishes a word before outputting it, a delay it frames as a voice-agent cost.",
-    "why_it_matters": "The three papers touch separate parts of a voice-agent stack: where the recognizer can run, how soon it emits words, and whether a single-reference benchmark can score speech models that generate rather than transcribe.",
-    "take_for_builders": "Treat all three as single-paper claims: before changing a voice pipeline, measure your own recognizer's word-finalization delay, since that is the number Earlybird's 90-400 ms framing says to compare against.",
+    "whats_new": "Earlybird — предиктивный потоковый распознаватель на 29 млн параметров. Он нацелен на те 90–400 мс, которые потоковое ASR обычно ждёт после окончания слова, прежде чем выдать его. Эту задержку авторы называют издержкой для голосовых агентов.",
+    "why_it_matters": "Три статьи затрагивают разные части стека голосового агента: где может работать распознаватель, как быстро он выдаёт слова и можно ли оценивать бенчмарком с единственным эталоном речевые модели, которые не транскрибируют, а генерируют текст.",
+    "take_for_builders": "Все три работы стоит воспринимать как заявления отдельных статей: прежде чем менять голосовой пайплайн, измерьте задержку финализации слов у своего распознавателя — именно с этой величиной, согласно оценке Earlybird в 90–400 мс, и нужно сравнивать.",
     "beats": [
       {
-        "kicker": "FOOTPRINT",
+        "kicker": "РЕСУРСЫ",
         "tone": "launch",
-        "headline": "A 65.7M-parameter streaming transducer runs on an ESP32-P4 in 2 and 4 bits",
-        "summary": "The target chip has two 400 MHz RISC-V cores, a 128-bit SIMD extension and 32 MB of PSRAM, with no neural accelerator.",
+        "headline": "Потоковый трансдьюсер на 65,7 млн параметров работает на ESP32-P4 в 2 и 4 битах",
+        "summary": "У целевого чипа два ядра RISC-V на 400 МГц, 128-битное SIMD-расширение и 32 МБ PSRAM, нейроускорителя нет.",
         "sids": [
           "64d5612d6441ca2f"
         ]
       },
       {
-        "kicker": "EVALUATION",
+        "kicker": "ОЦЕНКА",
         "tone": "neutral",
-        "headline": "A benchmark proposal for grounded generative speech recognition",
-        "summary": "The paper argues that speech language models moved ASR from transcription to general speech-to-text generation while benchmarks kept one reference transcript per utterance.",
+        "headline": "Предложение бенчмарка для обоснованного генеративного распознавания речи",
+        "summary": "Авторы утверждают, что речевые языковые модели перевели ASR от транскрибирования к общей генерации текста из речи, а бенчмарки по-прежнему используют одну эталонную транскрипцию на высказывание.",
         "sids": [
           "e829938c6d7f203a"
         ]
       },
       {
-        "kicker": "LATENCY",
+        "kicker": "ЗАДЕРЖКА",
         "tone": "now",
-        "headline": "Earlybird predicts words early to cut streaming lag in 29M parameters",
-        "summary": "It starts from the observation that streaming recognizers output a word 90-400 ms after the speaker finishes it.",
+        "headline": "Earlybird предсказывает слова заранее, чтобы сократить задержку потокового распознавания в 29 млн параметров",
+        "summary": "Исходная точка — наблюдение, что потоковые распознаватели выдают слово через 90–400 мс после того, как говорящий его закончил.",
         "sids": [
           "1cd37d39d82ad148"
         ]
       }
     ],
     "open_questions": [
-      "What accuracy does the 2-bit and 4-bit Kroko encoder lose against the full-precision model, and does it run in real time on the ESP32-P4?",
-      "How much of the 90-400 ms output delay does Earlybird remove, and at what word-error cost when a prediction is wrong?",
-      "Do existing speech language models rank differently under a grounded generative benchmark than under single-reference WER?",
-      "Does any of the three papers ship code or weights that others can reproduce?"
+      "Сколько точности теряет 2- и 4-битный энкодер Kroko по сравнению с моделью полной точности и работает ли он в реальном времени на ESP32-P4?",
+      "Какую часть задержки вывода в 90–400 мс убирает Earlybird и какой ценой по частоте ошибок в словах, если предсказание оказывается неверным?",
+      "Ранжируются ли существующие речевые языковые модели по-разному в обоснованном генеративном бенчмарке и по WER с единственным эталоном?",
+      "Публикует ли хотя бы одна из трёх работ код или веса, которые другие смогут воспроизвести?"
     ],
     "generated_at": "2026-11-12T00:13:57Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "cc443b2834eef1d2",
+      "editorial.take_for_builders": "750dfee68abb1e88",
+      "editorial.why_it_matters": "763c9a90d6d438d9",
+      "editorial.tldr": "5759be8767533203",
+      "editorial.beats[0].kicker": "7cedb59e131ff05a",
+      "editorial.beats[1].kicker": "d618ddb656d0ccb5",
+      "editorial.beats[2].kicker": "4ed0d483050be949",
+      "editorial.beats[0].headline": "7fc0f177821a62d4",
+      "editorial.beats[1].headline": "1fd3dacbecbe2482",
+      "editorial.beats[2].headline": "e899f47d67cdc7fe",
+      "editorial.beats[0].summary": "ce1b5975f878b206",
+      "editorial.beats[1].summary": "225d1c5dcb55c82e",
+      "editorial.beats[2].summary": "cfe7415116ec7d2c",
+      "editorial.open_questions[0]": "e91b0c5fdb56043a",
+      "editorial.open_questions[1]": "a079f198c1f14466",
+      "editorial.open_questions[2]": "152184933ee50608",
+      "editorial.open_questions[3]": "273c9f8fb78741d8",
       "days[0].items[0].editor_note": "b7cea5f451311531",
       "days[1].items[0].editor_note": "4adfdfdd761f4ebe",
       "days[2].items[0].editor_note": "99c6c7bd4161ba27"

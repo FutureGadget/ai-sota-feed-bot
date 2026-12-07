@@ -1,0 +1,1081 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/model-drift",
+  "source_hash": "f8961ce182d188c2f7b00a3209e66a6df44c3b5b43786f4e3980b73c24e832f8",
+  "translated_at": "2026-12-07T05:33:13.619558+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "model-drift",
+  "kind": "obstacle",
+  "title": "模型、SDK 與執行環境持續變動，AI 代理行為隨之漂移",
+  "area": "drift",
+  "status": "active",
+  "summary": "AI 代理建立在一個你無法掌控、且變動速度比應用程式更快的基礎之上：模型會升級或被淘汰，代理 SDK 與框架每週發布數個版本，serving 執行環境的行為也會改變。每次版本更動都可能悄悄改變代理的行為，即使兩次部署之間你自己的程式碼完全沒變。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>AI 代理建立在一個你無法掌控、且變動速度比應用程式更快的基礎之上：模型會升級或被淘汰，代理 SDK 與框架每週發布數個版本，serving 執行環境的行為也會改變。每次版本更動都可能悄悄改變代理的行為，即使兩次部署之間你自己的程式碼完全沒變。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>代理底下的每一層都是漂移來源。</strong>框架會釋出迴歸問題，並在兩個版本之後才修復。程式開發代理 CLI 會在小版本中更動權限檢查、自動審查政策與模型中繼資料。serving 執行環境會改變延遲與取樣行為，光是後端就能解釋基準測試結果變異的一大部分。就連供應商也是一種版本：開放權重模型的託管端點中，約每四個就有一個得分低於其參考部署。</p>\n<p><strong>變更記錄並非可靠的訊號。</strong>最明顯的例子是 Claude Agent SDK：多數版本只寫「updated bundled CLI」，但轉送進來的 CLI 其實帶有權限繞過修復、憑證外洩修復、新工具，甚至是一次讓閘道後方所有請求失效的破壞性變更。Codex 的小版本也有類似情形，悄悄更動上下文視窗與審查預設值。</p>\n<p><strong>固定版本有必要，但並不足夠。</strong>Anthropic 自己的 Claude Code 品質事後檢討，將數週的客訴歸因於供應商端的變更：預設推理強度、快取錯誤，以及系統提示詞中的一行文字。這些都沒有動到客戶可以固定的模型或 SDK 版本。預設模型的替換（例如新的預設 Opus）也會對引用「預設」的人造成同樣影響。</p>\n<p><strong>業界共識的做法</strong>是將模型、SDK、框架與執行環境視為固定版本的相依套件，並設置迴歸關卡：宣告相容的版本範圍、分階段升級，以及上線前先做評估。供應商現在也對自家的提示詞與預設值變更套用同樣的關卡。</p>\n<p><strong>尚未解決的問題是重現。</strong>非確定性的推論與不斷變動的工具狀態，讓漂移造成的失敗難以重播。從已儲存軌跡中的切點進行錄製與重播是最新的解法，但工具仍處早期，「track latest」依然是生態系的預設做法。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>這個障礙會讓你已經上線的代理，在你沒有部署的某一天壞掉。代理歸你所有，但底層基礎是租來的，其發布節奏也不由你決定。</p>\n<p>應將模型、SDK、內附 CLI 與 serving 執行環境視為固定版本、納入版本控制的相依套件，並設置迴歸關卡（參見<a href=\"/topic/version-pinning\">版本固定</a>與<a href=\"/topic/agent-benchmarks\">代理基準測試</a>）。除了外層包裝的發布說明，也要閱讀被轉送元件的發布說明，因為與安全相關的權限變更就藏在那裡。漂移與新鮮度互為取捨：最新的模型或框架，也最可能在你不知情時發生變動。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "bundled-cli-bumps",
+      "title": "SDK 版本更新隱藏了底層的變更內容",
+      "summary": "SDK 與 CLI 的小版本會夾帶權限修復、破壞性變更，甚至 4 倍的配額計量，而發布說明幾乎隻字未提；光看變更記錄並非可靠的訊號。",
+      "count": 11
+    },
+    {
+      "key": "regressions-and-reverts",
+      "title": "小版本中出現迴歸問題並被回滾",
+      "summary": "框架、程式開發代理 CLI 與 SDK 經常釋出迴歸問題，並在一兩個版本後撤回，因此在這段期間升級的人，即使沒改程式碼也遇到行為異常。",
+      "count": 5
+    },
+    {
+      "key": "model-and-default-changes",
+      "title": "在你不知情下改變的模型、預設值與提示詞",
+      "summary": "預設模型、推理強度、系統提示詞、上下文視窗中繼資料與審查政策，常在供應商端被悄悄更動，而固定版本無法攔下這些變化。",
+      "count": 8
+    },
+    {
+      "key": "serving-runtime-drift",
+      "title": "serving 執行環境是漂移來源",
+      "summary": "推論執行環境的升級與供應商的選擇會影響延遲、取樣與準確度；開放權重模型的託管端點中，約每四個就有一個得分低於其參考部署。",
+      "count": 6
+    },
+    {
+      "key": "drift-tooling",
+      "title": "用來固定、測試與重播以對抗漂移的工具",
+      "summary": "版本範圍、以意圖為基礎的版本管理、跨語言測試與切點重播正在興起，但整個生態系的預設做法仍是「track latest」。",
+      "count": 7
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-02-frontier-bash-dialects-2026",
+      "topic": "model-drift",
+      "date": "2026-12-02",
+      "title": "在 2026 年的 9.4 萬次 Bash 呼叫中，前沿模型串接了更多指令，且各家實驗室發展出各自的用法",
+      "theme": "model-and-default-changes",
+      "html": "<p>一名程式開發代理的開發者分析了 2026 年間在同一套 harness 中每天使用的六個模型，共 <strong>4K 個工作階段與 94K 次 Bash 呼叫</strong>。</p>\n<ul><li>串接 4 個以上指令的鏈，從約每 300 次呼叫出現 1 次，增加到<strong>每 16 次 1 次</strong>；現在超過四分之一的呼叫會串接指令。</li><li>最新模型在<strong>超過 80%</strong> 的工作階段中執行測試，先前不到一半。</li><li>Opus 5.5 幾乎不再使用 <code>read</code> 和 <code>edit</code> 工具，改用 Bash，且近一半的實際耗時花在模型之外，其中大部分是輪詢 CI。</li><li>各模型的慣用寫法出現分歧：Claude 偏好 heredoc，GPT 偏好平行工具呼叫，Gemini 則是 Bash 加 codemode。</li></ul>\n<p>對開發者而言：更換模型會改變被呼叫的工具。升級時應重新檢查工具允許清單、Bash 沙箱與逾時設定。</p>",
+      "evidence": [
+        {
+          "sid": "1e87aa7c9f8c718f",
+          "title": "Frontier LLM behavior changed in 2026"
+        }
+      ],
+      "also": [
+        {
+          "slug": "tool-use",
+          "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-antigravity-custom-agent-quota",
+      "topic": "model-drift",
+      "date": "2026-11-29",
+      "title": "Antigravity CLI 的一個小版本悄悄讓自訂代理的配額消耗增為 4 倍",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>一份針對 Google Antigravity CLI 的使用者錯誤回報顯示，1.5.17 版的 <code>agy acp --agent</code> 每個 token 消耗的 Gemini 每週與 5 小時配額，恰好是 1.5.16 版的 <strong>4.00 倍</strong>。測試固定了自訂代理、模型與不使用工具的最小提示詞。未加 <code>--agent</code> 的預設代理在兩個版本中每個 token 消耗的配額相同。1.5.17 的版本說明未提及任何倍率。此為使用者回報；在所引用的 issue 中，Google 尚未回應。</p>\n<p>對開發者而言：CLI 的修補版本升級可能改變計量方式，而不只是行為。應固定代理 CLI 的版本，並在升級前後追蹤每個 token 的配額或花費，讓計費變動能被視為迴歸問題。</p>",
+      "evidence": [
+        {
+          "sid": "5e3b6c9f20fc1150",
+          "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27-openrouter-private-tier-rerouting",
+      "topic": "model-drift",
+      "date": "2026-11-27",
+      "title": "OpenRouter 某供應商標榜「私有、自行代管」的模型，往往實際由其他供應商提供服務",
+      "theme": "serving-runtime-drift",
+      "html": "<p>一項針對 OpenRouter 供應商 Venice 的獨立探測發現，其隱私標示與請求實際執行的位置不符。2026-11-21，所列 18 個影像模型中有 14 個從 Baseten、DeepInfra、Fireworks 或 Parasail 取得輸出。以 Qwen3.5 397B 而言，40 次測試請求中有 32 次又繞回 OpenRouter。Venice 隨後移動了該模型，並移除另一個模型。作者公布了經過認證的探測記錄；Venice 的隱私頁面將「private」定義為包含合作夥伴的基礎設施。</p>\n<p>對開發者而言：透過聚合平台時，供應商標籤無法說明請求實際在哪個基礎設施上執行。應明確指定供應商，並逐一模型而非逐一廠商驗證資料保留的說法。</p>",
+      "evidence": [
+        {
+          "sid": "2bb714fbc5927fde",
+          "title": "Potemkin Inference on Openrouter (Venice AI)"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-24-exact-serving-shortcuts",
+      "topic": "model-drift",
+      "date": "2026-11-24",
+      "title": "文件標示為精確的 serving 最佳化，仍會翻轉個別評分題目的答案，整體準確度卻維持不變",
+      "theme": "serving-runtime-drift",
+      "html": "<p><em>Exact on Paper</em> 測試了前綴快取、分塊預填充與推測式解碼，服務引擎的文件都將這些功能描述為不會改變輸出。開啟這些功能後，個別評分答案會改變，儘管整體基準測試準確率維持不變。作者以單純重新排序相同請求所產生的雜訊底線為基準來衡量這些變動，藉此區分真正的影響與批次處理的非確定性。</p>\n<p>對開發者而言：開啟服務最佳化，對任何單一請求都是行為變更。若要重播或對代理執行進行迴歸測試，應將這些引擎旗標與模型版本一併固定，並比較逐項結果，而非平均值。</p>",
+      "evidence": [
+        {
+          "sid": "3515c9dc9a088b85",
+          "title": "Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-22-tether-exact-replay",
+      "topic": "model-drift",
+      "date": "2026-11-22",
+      "title": "保存完整執行狀態的軌跡，讓精確重播成為針對策略與提示詞變更的免費迴歸測試集",
+      "theme": "drift-tooling",
+      "html": "<p>Tether 是以 Rust 撰寫、可包裝任何代理的 harness，它寫出單一的僅附加 JSONL 追蹤檔，且<strong>不保留任何不屬於其中事件的狀態</strong>。模型回應、工具結果、人工回答與時鐘都在邊界處被記錄，因此重播能逐欄位重現整次執行，不需網路也不花費任何成本。</p>\n<p>政策是重播時唯一會重新評估的部分，因此一週的正式環境追蹤檔就能成為免費的測試套件，用來測試更嚴格的規則集。修改過的提示詞或模型會重播到第一個不同的請求，然後轉為即時執行；<code>diff</code> 會指出該請求。恢復執行、評估與 OpenTelemetry 匯出，都是讀取同一個檔案。對開發者而言：記錄每一個非確定性輸入，重播就能成為漂移測試。</p>",
+      "evidence": [
+        {
+          "sid": "bd45098603528b17",
+          "title": "Replaying an agent run and what it takes"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-tracing",
+          "title": "Tracing and trace analysis for agent runs"
+        },
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-19-router-swap-rollback",
+      "topic": "model-drift",
+      "date": "2026-11-19",
+      "title": "以意圖分類器取代 LLM 路由器的做法在 23 分鐘內被回滾：該呼叫的功能不只是路由",
+      "theme": "regressions-and-reverts",
+      "html": "<p>Audiala 以專用的決策模型取代 LLM 路由器，<strong>23 分鐘</strong>後便還原。新模型對意圖的分類沒有問題，但舊的 LLM 呼叫同時也在解析城市、對話中的指涉，以及工具控制旗標。團隊只評估了其中一項職責，卻取代了多項職責。</p>\n<p>同一份決策模型採用情況的調查還發現了相關的失敗模式：候選項建構限制了動作選擇，缺少交接指示削弱了下游代理，而更快的決策有時反而帶來更多復原工作。對開發者而言：在以更便宜的元件取代提示詞之前，應盤點下游程式碼從其輸出中讀取的每個欄位，並逐一測試。</p>",
+      "evidence": [
+        {
+          "sid": "ce41be6f266f183c",
+          "title": "LLM call is doing more than you think"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-14-hosted-endpoints-underperform-reference",
+      "topic": "model-drift",
+      "date": "2026-11-14",
+      "title": "開放權重模型的無伺服器端點中，約每 4 個就有 1 個得分低於參考部署",
+      "theme": "serving-runtime-drift",
+      "html": "<p>Artificial Analysis 的 Endpoint Accuracy Index v1.1 對 100 多個開放權重模型的無伺服器端點，重新執行三項權重相同的評估：BFCL v4（工具呼叫）、HLE（推理）與 AA-LCR（長上下文）。每項分數都是相對於以建議精度自行託管的參考基準。大約每四個端點就有一個分數低於其參考基準。</p>\n<p>該指數將每個參考基準的記載細到硬體與服務堆疊，例如在八張 B200 上以 SGLang 與原生 FP8 執行 GLM-5.3。它指出可能的原因包括量化、自訂 kernel、推論設定變更、輸出長度限制與錯誤。分數附有 95% 信賴區間，因為光是抽樣變異就可能讓端點的分數超過 100%。</p>\n<p>對開發者而言：不同供應商提供的同名模型，其實是兩種產品。更換供應商時，應重新執行自己的工具呼叫評估。</p>",
+      "evidence": [
+        {
+          "sid": "72eff2cf25179487",
+          "title": "1 in 4 3rd Party AI Endpoints Underperform Their Advertised Models"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-13-six-week-model-half-life",
+      "topic": "model-drift",
+      "date": "2026-11-13",
+      "title": "Vercel 閘道資料：四分之三的團隊在模型達到高峰後四週內就會離開該模型",
+      "theme": "model-and-default-changes",
+      "html": "<p>根據一篇二手整理文章對 Vercel 11 月 AI Gateway 指數的摘要，正式環境中模型的半衰期約為六週。</p>\n<ul><li><strong>汰換：</strong>模型在上線後一個月內達到高峰，四週後，高峰期使用該模型的團隊中有四分之三已經轉用其他模型。</li><li><strong>新近度：</strong>10 月超過一半的語言模型請求流向上線不到 60 天的模型。中位數的模型家族每 61 天推出新版本。</li><li><strong>切換：</strong>每月使用超過 1,000 萬 token 的團隊中，約有一半在 10 月更換了最常用的模型，其中六成的切換是跨實驗室。</li></ul>\n<p>模型更換大約每月就會發生一次，因此迴歸測試套件與提示詞可攜性也得以此頻率接受檢驗。此為廠商根據單一閘道的流量所提供的資料。</p>",
+      "evidence": [
+        {
+          "sid": "f4e0da7b6fe690cd",
+          "title": "Vercel Data Shows AI Models Have Six-Week Half-Life in Production"
+        }
+      ],
+      "also": [
+        {
+          "slug": "version-pinning",
+          "title": "Version pinning, compatibility ranges, and staged upgrades"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-12-modal-endpoint-candidates",
+      "topic": "model-drift",
+      "date": "2026-10-12",
+      "title": "Modal Endpoint Candidates 在升級前，將取樣的正式環境流量鏡射到新模型",
+      "theme": "drift-tooling",
+      "html": "<p>Modal 宣布 Endpoint Candidates 正式推出：這是 Dedicated Endpoint（目錄中的模型或自有權重）的分階段替代方案，會接收正式請求的抽樣副本，而正式環境仍繼續回應使用者。每個 Candidate 都有自己的 URL，因此現有評估可直接對它執行，儀表板也會顯示延遲與吞吐量。升級（promotion）會在原本的端點 URL 上啟動部署。</p>\n<p>鏡像採盡力而為的方式：每個鏡像在以 Pingora 為基礎的代理中有一個有界緩衝區，速度慢或失敗的 Candidate 會被取消，而不會拖慢正式環境。鏡像運算以標準費率計費。</p>\n<p>對開發者而言：檢查點或模型的更換可先用真實流量測試，但品質仍需靠自己的評估來確認。</p>",
+      "evidence": [
+        {
+          "sid": "0d0baaa970b0ad95",
+          "title": "Endpoint Candidates: evaluate and promote inference endpoints"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-18-sdk-system-prompt-snapshot",
+      "topic": "model-drift",
+      "date": "2026-09-18",
+      "title": "SDK 新增系統提示詞快照，會改變恢復工作階段時的快取行為",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>SDK v0.2.153 在 <code>SystemPromptPreset</code> 新增 <code>snapshot</code> 欄位，並新增 <code>SystemPromptCustom</code> 型別字典。設為 <code>snapshot: True</code> 時，工作階段會<strong>保留第一次請求時記錄的系統提示詞</strong>，改善恢復工作階段時的提示詞快取；設為 <code>False</code> 時，則每次請求都重建提示詞。此功能需要 CLI 2.1.257 以上版本，並隨版本升級至 v2.1.273 一起發布。</p>\n<p>恢復的工作階段現在可能使用比全新工作階段更舊的系統提示詞，這在比較不同工作階段的行為時需要留意。</p>",
+      "evidence": [
+        {
+          "sid": "d0e22204dfaa8824",
+          "title": "claude-agent-sdk-python v0.2.153"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-gateway-400-break-and-fix",
+      "topic": "model-drift",
+      "date": "2026-09-18",
+      "title": "一次 CLI 發布讓閘道後方的所有請求失效；單行的 SDK 版本更新先後引入並修復破壞性變更",
+      "theme": "regressions-and-reverts",
+      "html": "<p>claude-code v2.1.275 在 <code>ANTHROPIC_BASE_URL</code> 指向代理或閘道時，會因無法辨識的 <code>advisor_20260301</code> 輸入標籤，讓<strong>每個請求都以 400 失敗</strong>。v2.1.276 已修正此問題。</p>\n<p>Claude Agent SDK 也同步轉發了這兩個版本：v0.2.155 帶有此問題，v0.2.156 帶有修正，兩者的變更記錄都只有一行「Updated bundled Claude CLI」。透過 LLM 閘道路由請求的團隊（平台團隊偏好的架構）正是受影響的對象。</p>",
+      "evidence": [
+        {
+          "sid": "0b0904b2f918e9c9",
+          "title": "claude-agent-sdk-python v0.2.155"
+        },
+        {
+          "sid": "4e51f7285ba473b4",
+          "title": "claude-agent-sdk-python v0.2.156"
+        },
+        {
+          "sid": "8f9e2f8ba8bd1533",
+          "title": "claude-code v2.1.276"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-claude-code-read-only-git-prompt-regression",
+      "topic": "model-drift",
+      "date": "2026-09-18",
+      "title": "Claude Code 修復迴歸問題，該問題曾讓唯讀 git 指令再度跳出確認提示",
+      "theme": "regressions-and-reverts",
+      "html": "<p>claude-code v2.1.270 修正了工作階段執行一段時間後，<strong>Bash 中的唯讀 git 指令仍會要求權限</strong>的問題，這是 v2.1.269 引入的迴歸。</p>\n<p>權限行為在相鄰的兩個修補版本間先退步、後恢復。在無人值守的執行中，意外的提示會造成停擺，而不只是不便。</p>",
+      "evidence": [
+        {
+          "sid": "2a68cabb6c20de64",
+          "title": "claude-code v2.1.270"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-chronicle-cut-point-replay",
+      "topic": "model-drift",
+      "date": "2026-09-18",
+      "title": "Chronicle 從切點重播已錄製的代理執行，用於對程式碼變更進行迴歸測試",
+      "theme": "drift-tooling",
+      "html": "<p>AI 代理的失敗難以重現：推論在位元層級並非確定性，工具會讀取已變動的狀態，重新執行也很少能重現一條長軌跡。<strong>Chronicle</strong> 在非確定性邊界，以不可變的 envelope 記錄一次執行，其 <strong>cut-point replay</strong> 則從已儲存軌跡中選定的點恢復執行，以測試程式碼變更。</p>\n<p>重現由漂移造成的失敗，與偵測漂移是兩個不同的問題。重播能隔離出迴歸，又不必重新觸發易變的條件。</p>",
+      "evidence": [
+        {
+          "sid": "fd9660f034d371fa",
+          "title": "Chronicle: Cut-Point Replay for Regression Testing of LLM Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-02-claude-code-quality-postmortem",
+      "topic": "model-drift",
+      "date": "2026-09-02",
+      "title": "Anthropic 將數週的 Claude Code 品質客訴歸因於三項悄悄更動的預設值與提示詞",
+      "theme": "model-and-default-changes",
+      "html": "<p>Anthropic 針對 2026 年 3 月 4 日至 4 月 20 日間的客訴發表事後檢討，找出三項未標示的變更，且都不涉及已固定的模型或 SDK 版本：</p>\n<ul><li>為降低延遲，將預設推理強度從 <code>high</code> 降為 <code>medium</code>（已還原）</li><li>快取錯誤誤用 <code>clear_thinking_20251015</code>，導致<strong>每一輪都清除推理內容</strong>，已在 v2.1.101 修正，且被兩項同時進行的變更掩蓋</li><li>提示詞中「工具呼叫之間 ≤25 字」的一行，使<strong>較廣泛的評估下降 3%</strong></li></ul>\n<p>補救措施包括：變更提示詞或預設值前先做各模型的評估與消融實驗、設置浸泡期、漸進式發布，以及內部試用公開版本（dogfooding）。固定版本無法攔截其中任何一項。</p>",
+      "evidence": [
+        {
+          "sid": "85b0ca3c45b5c993",
+          "title": "An update on recent Claude Code quality reports"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-sdk-one-liner-hides-new-capability",
+      "topic": "model-drift",
+      "date": "2026-08-28",
+      "title": "一則單行的 SDK 變更記錄轉送了新的 CLI 功能，卻隻字未提",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>SDK v0.2.145 的更新日誌再度只寫「Updated bundled Claude CLI」，對應 v2.1.247。該 CLI 版本帶來<strong>新功能</strong>：<code>SendFeedback</code> 工具與 <code>/claude-api cost-optimize</code> skill。</p>\n<p>隱藏的變更可能是新增功能，也可能是修正。無論哪種，AI 代理可用的工具都變了，SDK 卻沒有說明。</p>",
+      "evidence": [
+        {
+          "sid": "4da06896adf9ba0d",
+          "title": "claude-agent-sdk-python v0.2.145"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-fifth-wave-bypass-and-credential-leak",
+      "topic": "model-drift",
+      "date": "2026-08-28",
+      "title": "SDK 的單行變更記錄轉送了另一項 zsh 修復、一個懸空運算子繞過問題與一次金鑰外洩的修復",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>SDK v0.2.143 與 v0.2.144 分別轉發 claude-code v2.1.238 與 v2.1.246，更新日誌都只有一行。</p>\n<ul><li><strong>v2.1.238</strong> 改進 shell 條件式中 zsh 語法的 Bash 權限檢查：與 v2.1.221 同一類漏洞，再次修補。</li><li><strong>v2.1.246</strong> 要求對結尾帶有懸空 <code>&amp;&amp;</code> 或 <code>||</code> 的指令進行核准，停止遙測將第三方 <code>ANTHROPIC_BASE_URL</code> 閘道的 API key 傳送到錯誤的主機，並讓沙箱遵守 <code>--setting-sources</code>。它也警告，<code>Bash(git * main)</code> 之類的規則會比對插在子指令前的選項。</li></ul>",
+      "evidence": [
+        {
+          "sid": "d772d2f5565f338a",
+          "title": "claude-agent-sdk-python v0.2.143"
+        },
+        {
+          "sid": "74046490d599263e",
+          "title": "claude-agent-sdk-python v0.2.144"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-16-fourth-wave-undisclosed-security-fixes",
+      "topic": "model-drift",
+      "date": "2026-08-16",
+      "title": "四個單行的 SDK 版本轉送了帶有未公開安全修復的 CLI 版本",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>SDK v0.2.135、v0.2.136、v0.2.138 與 v0.2.139 分別轉發 CLI v2.1.227、v2.1.228、v2.1.232 與 v2.1.233。依 CLI 說明：</p>\n<ul><li><strong>v2.1.227</strong>：精心構造指令的 Bash 繞過、不可見 Unicode 讓指令的部分內容不出現在核准畫面、透過動態 <code>import()</code> 的工作流程沙箱逃逸，以及 <code>bypassPermissions</code> 忽略組織的停用政策。</li><li><strong>v2.1.228</strong>：同步的 claude.ai skills 不再能遮蔽本機指令，或執行 <code>!</code> shell 指令。</li><li><strong>v2.1.232</strong>：PowerShell 與 Git Bash 的符號連結繞過。</li><li><strong>v2.1.233</strong>：透過 <code>\\??\\</code> 路徑的 NTLM 憑證外洩。</li></ul>\n<p>兩個月內出現四波修補，顯示這是該相依套件常態的發布樣貌。</p>",
+      "evidence": [
+        {
+          "sid": "b4f997e1a98a7444",
+          "title": "claude-agent-sdk-python v0.2.135"
+        },
+        {
+          "sid": "f6440bc45449dc28",
+          "title": "claude-agent-sdk-python v0.2.136"
+        },
+        {
+          "sid": "2b3857f60a19c4e3",
+          "title": "claude-agent-sdk-python v0.2.138"
+        },
+        {
+          "sid": "7fd901719e073499",
+          "title": "claude-agent-sdk-python v0.2.139"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-16-drift-intent-driven-versioning",
+      "topic": "model-drift",
+      "date": "2026-08-16",
+      "title": "漂移讓程式開發代理的行為依意圖而有不同版本，而不僅是依程式碼",
+      "theme": "drift-tooling",
+      "html": "<p><strong>Drift</strong> 是一款開源、以意圖驅動的 AI 程式碼代理版本管理工具。</p>\n<p>它主張，外觀看似平常的版本之間所發生的行為變化，應被明確地做版本管理與比對，而不是事後才從低估變更內容的更新日誌中發現。</p>",
+      "evidence": [
+        {
+          "sid": "3395a2bf7d5df457",
+          "title": "Drift – Intent-driven versioning for AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-11-inference-backend-explains-score-variance",
+      "topic": "model-drift",
+      "date": "2026-08-11",
+      "title": "光是推論後端就能解釋約 39% 的基準測試分數變異",
+      "theme": "serving-runtime-drift",
+      "html": "<p>一項完全交叉的研究（三個指令微調模型 × 五個推論框架，如 HuggingFace、vLLM 與 Ollama × 六項基準測試 × 四種生成模式）發現，即使在確定性解碼下，實務人員開箱即用所看到的分數，其變異中<strong>約 39% 可由部署與服務後端解釋</strong>。</p>\n<p>框架名稱與版本應與模型 ID 並列，作為需要固定並公開的變數。詳見<a href=\"/topic/agent-evaluation\">代理評估</a>。</p>",
+      "evidence": [
+        {
+          "sid": "2db97c49b795a2d1",
+          "title": "What We Observe as LLM Behavior Can Be a Side-effect of Inference Backend"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-07-mask-mode-and-zsh-conditional-bypass",
+      "topic": "model-drift",
+      "date": "2026-08-07",
+      "title": "一次看似僅為外觀調整的 SDK 版本更新，實際搭載了修復 zsh 權限繞過問題的 CLI",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>SDK v0.2.130 與 v0.2.131 再度只寫「Updated bundled Claude CLI」（分別對應 v2.1.222 與 v2.1.223）。在這兩版之前的 CLI 版本 <strong>v2.1.221</strong>，修正了 Bash 權限檢查繞過問題（zsh 可在 <code>[[ ]]</code> 正規表示式條件式內執行隱藏指令），以及 Windows PowerShell 檢查誤處理帶引號路徑的問題。</p>\n<p>它還為沙箱憑證檔案新增 <code>mode: &quot;mask&quot;</code>：沙箱內的指令讀到的是哨兵副本，沙箱代理則在對外傳出時替換成真實值。在 macOS 上，遮罩會退回為拒絕。</p>",
+      "evidence": [
+        {
+          "sid": "ba2a3cbea388e94b",
+          "title": "claude-code v2.1.221"
+        },
+        {
+          "sid": "b52989abd31085bd",
+          "title": "claude-agent-sdk-python v0.2.130"
+        },
+        {
+          "sid": "1be544292b970eeb",
+          "title": "claude-agent-sdk-python v0.2.131"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-07-codex-cyber-model-review-defaults",
+      "topic": "model-drift",
+      "date": "2026-08-07",
+      "title": "Codex 在錯誤修正版本中，收緊具資安能力模型的自動審查預設值",
+      "theme": "model-and-default-changes",
+      "html": "<p>Codex 0.146.1 向後移植了<strong>針對具資安攻擊能力模型的更安全自動審查預設值</strong>，並在終端機中說明權限變更。</p>\n<p>AI 代理所執行的護欄行為，在一次例行的錯誤修正版本中改變了。其交付方式與先前的 Guardian 迴歸相同，只是這次是朝收緊的方向。</p>",
+      "evidence": [
+        {
+          "sid": "e2bff89776f177a1",
+          "title": "codex 0.146.1"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-sdk-ships-terminal-reason-and-stdin-fix",
+      "topic": "model-drift",
+      "date": "2026-07-24",
+      "title": "SDK 新增 terminal_reason 與具型別的 usage，隨後修復略過 PreToolUse hook 的錯誤",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>有兩個版本打破了僅為外觀更新的模式：</p>\n<ul><li><strong>v0.2.126</strong> 新增 <code>ResultMessage.terminal_reason</code>（迴圈結束的原因：<code>completed</code>、<code>max_turns</code>、<code>aborted_streaming</code> 等），並為每個模型的 <code>model_usage</code> 加上型別。兩者對重試與成本邏輯都至關重要。</li><li><strong>v0.2.127</strong> 讓 <code>query()</code> 在背景任務執行時，不再於第一個結果 frame 就關閉 stdin。先前，來自背景子代理的 SDK-MCP 工具呼叫會失敗並出現「Stream closed」，且<strong>悄悄繞過 PreToolUse hooks</strong>。它同時將 CLI 升至 v2.1.219。</li></ul>\n<p>實際的 API 介面變更與 hook 繞過修正，和外觀性的版本升級出現在同一個發布串流中。</p>",
+      "evidence": [
+        {
+          "sid": "a19f1341e900df0e",
+          "title": "claude-agent-sdk-python v0.2.126"
+        },
+        {
+          "sid": "90726831e1877773",
+          "title": "claude-agent-sdk-python v0.2.127"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-opus-5-becomes-default",
+      "topic": "model-drift",
+      "date": "2026-07-24",
+      "title": "Claude Code 將 Opus 5 設為預設的 Opus 模型",
+      "theme": "model-and-default-changes",
+      "html": "<p>claude-code v2.1.219 新增 <strong>Claude Opus 5（<code>claude-opus-5</code>）作為新的預設 Opus 模型</strong>：1M 上下文，快速模式定價為每百萬 token $10/$50。</p>\n<p>任何參照「預設 Opus 模型」的程式，如今不需修改程式碼，就會取得不同的模型、更大的上下文視窗與不同的定價。行為或成本重要之處，應固定明確的模型 ID。</p>",
+      "evidence": [
+        {
+          "sid": "228dddec5b6b8ab4",
+          "title": "claude-code v2.1.219"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-codex-context-window-correction",
+      "topic": "model-drift",
+      "date": "2026-07-24",
+      "title": "Codex 小版本悄悄將 GPT-5.6 的上下文視窗修正為 272K",
+      "theme": "model-and-default-changes",
+      "html": "<p>Codex 0.144.6 看似只是例行更新 GPT-5.6 Sol、Terra 與 Luna 的內建指示，但它同時<strong>將其上下文視窗修正為 272,000 個 token</strong>。</p>\n<p>路由與 token 預算相關程式碼依賴這項中繼資料，而它在小版本更新中變動，卻沒有另外標示。單行更新日誌的問題並非單一廠商獨有。</p>",
+      "evidence": [
+        {
+          "sid": "e04ae87f340863b8",
+          "title": "codex 0.144.6"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-19-one-line-changelogs-continue",
+      "topic": "model-drift",
+      "date": "2026-07-19",
+      "title": "單行「updated bundled CLI」的變更記錄模式不斷重演",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>SDK v0.2.123 轉發 claude-code v2.1.215，v0.2.125 則轉發 v2.1.217，兩者都只有<strong>同一行條目</strong>，沒有其他揭露的變更。</p>\n<p>只追蹤 SDK 版本的團隊，必須每次發布都查看 CLI 的說明，而不是偶爾查看，才能知道底層改變了什麼。</p>",
+      "evidence": [
+        {
+          "sid": "8b71b000ca374d14",
+          "title": "claude-agent-sdk-python v0.2.123"
+        },
+        {
+          "sid": "6ffc451084feba44",
+          "title": "claude-agent-sdk-python v0.2.125"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-18-sdk-one-liner-forwards-five-bypass-fixes",
+      "topic": "model-drift",
+      "date": "2026-07-18",
+      "title": "一則單行的 SDK 變更記錄轉送了五項權限檢查繞過修復",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>SDK v0.2.122 只寫「Updated bundled Claude CLI」，對應 claude-code v2.1.214。該 CLI 版本列出<strong>五項權限檢查修正</strong>：</p>\n<ul><li>Windows PowerShell 5.1 工作階段中的繞過問題</li><li>檔案描述符重新導向形式現在改為失敗即關閉（fail closed）</li><li><code>dir/**</code> 允許規則會自動核准目標目錄以外的寫入</li><li>超過 10,000 字元的指令現在一律會提示</li><li>Bash 檢查誤判 zsh 變數下標</li></ul>\n<p>與安全相關的行為在相依套件之下改變，而該套件自身的說明卻毫無提示。每次升級都應閱讀所轉發 CLI 的發布說明。</p>",
+      "evidence": [
+        {
+          "sid": "fc682cd69e9ef51b",
+          "title": "claude-agent-sdk-python v0.2.122"
+        },
+        {
+          "sid": "fe9e50bf2d5b21fe",
+          "title": "claude-code v2.1.214"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-16-six-sdk-releases-one-permission-change",
+      "topic": "model-drift",
+      "date": "2026-07-16",
+      "title": "一週內發布六個 SDK 版本；其中一個帶有實質的權限行為修復",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>Claude Agent SDK 在約一週內從 v0.2.115 更新到 v0.2.120，內建的 CLI 也從 2.1.206 推進到 2.1.211。多數條目只寫著「Updated bundled Claude CLI」。</p>\n<p><strong>v0.2.116 並非單純的外觀調整</strong>：它修正了 CI 工作區信任問題，讓 Claude Code 在 checkout 目錄中遵循專案範圍的權限授予。v0.2.117 也對該儲存庫 Slack 通知工作流程中不受信任的欄位做了跳脫處理。</p>\n<p>權限行為的變更看起來只是又一次版本升級。若只靠關鍵字瀏覽 SDK 變更日誌，就會漏掉這項變更。</p>",
+      "evidence": [
+        {
+          "sid": "2832f2f825db2411",
+          "title": "claude-agent-sdk-python v0.2.115"
+        },
+        {
+          "sid": "cac4c9ead20e55a3",
+          "title": "claude-agent-sdk-python v0.2.116"
+        },
+        {
+          "sid": "f0c081fcc40a7583",
+          "title": "claude-agent-sdk-python v0.2.117"
+        },
+        {
+          "sid": "ea8bf0e5641cf4c4",
+          "title": "claude-agent-sdk-python v0.2.118"
+        },
+        {
+          "sid": "2eb4a06e737c3d47",
+          "title": "claude-agent-sdk-python v0.2.119"
+        },
+        {
+          "sid": "f038f32830795715",
+          "title": "claude-agent-sdk-python v0.2.120"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-16-google-foundation-model-upgrade-lessons",
+      "topic": "model-drift",
+      "date": "2026-07-16",
+      "title": "Google Cloud：模型升級意味著數月的人工驗證，除非將其自動化",
+      "theme": "model-and-default-changes",
+      "html": "<p>Google Cloud 關於加速基礎模型升級的經驗，起點是一項觀察：遷移到新模型或新檢查點（例如 Gemini 3.5），通常需要<strong>數個月的人工測試</strong>，以驗證品質並評估新的回應。</p>\n<p>漂移必須在遷移路徑上管理，而不是靠停用通知。詳見<a href=\"/topic/version-pinning\">版本鎖定</a>。</p>",
+      "evidence": [
+        {
+          "sid": "498dbb665652c50c",
+          "title": "Three lessons in accelerating foundation model upgrades"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-13-codex-guardian-prompting-revert",
+      "topic": "model-drift",
+      "date": "2026-07-13",
+      "title": "Codex 釋出自動審查提示詞的迴歸問題，並在小版本中撤回",
+      "theme": "regressions-and-reverts",
+      "html": "<p>Codex 0.144.2 在回復一項提示詞退化問題後，<strong>恢復了先前的 Guardian 自動審查政策</strong>、請求格式與工具行為。隨後的 0.144.3 僅更新版本號，沒有任何變更。</p>\n<p>這次漂移出現在代理所執行的自動審查政策內，而不是模型或執行檔。修補層級的版本升級在兩個版本中兩度改變了安全行為。</p>",
+      "evidence": [
+        {
+          "sid": "b5e2211dddab87f3",
+          "title": "codex 0.144.2"
+        },
+        {
+          "sid": "98fe19349686f702",
+          "title": "codex 0.144.3"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-10-langdrift-cross-language-agent-tests",
+      "topic": "model-drift",
+      "date": "2026-07-10",
+      "title": "LangDrift 測試代理行為是否能跨語言維持一致",
+      "theme": "drift-tooling",
+      "html": "<p>Show HN 專案 <strong>LangDrift</strong> 用於跨語言測試 AI 代理。</p>\n<p>它把語言視為代理行為可能漂移的另一個維度，與模型、SDK 和執行環境版本並列。</p>",
+      "evidence": [
+        {
+          "sid": "b44f974428f9863a",
+          "title": "Show HN: LangDrift – test AI agents across languages"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-deptrust-vulnerable-dependency-check",
+      "topic": "model-drift",
+      "date": "2026-07-03",
+      "title": "deptrust 讓程式開發代理檢查套件版本是否有已知漏洞",
+      "theme": "drift-tooling",
+      "html": "<p><strong>deptrust</strong> 可檢查 npm、PyPI、crates.io、Go modules、Maven、GitHub Actions 等套件版本是否有已知漏洞，提供本機 CLI 與 MCP 伺服器兩種形式，直接呼叫公開的套件庫與 OSV API。作者表示，開發它是因為程式碼代理一再建議過時或有漏洞的版本。</p>\n<p>代理對生態系的認知會逐漸過時。在流程中加入驗證工具，可在提出建議時就加以修正。</p>",
+      "evidence": [
+        {
+          "sid": "8db233accb157cb2",
+          "title": "Show HN: CLI that helps AI agents avoid vulnerable dependencies"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-01-triton-drops-windows-and-changes-bf16",
+      "topic": "model-drift",
+      "date": "2026-07-01",
+      "title": "Triton 2.70 停止支援 Windows，並更動其用戶端的 BF16 處理方式",
+      "theme": "serving-runtime-drift",
+      "html": "<p>Triton Inference Server 2.70.0（NGC 26.06）是一個<strong>破壞性版本</strong>：它移除了 Windows 伺服器建置，其 Python 用戶端的 BF16 處理現在也需要 <code>ml_dtypes</code>。</p>\n<p>執行環境的漂移可能是徹底的破壞，而不只是行為上的改變：一次升級就可能移除某個部署目標，或讓從未碰過模型的用戶端程式碼失效。</p>",
+      "evidence": [
+        {
+          "sid": "b78fb2c666f0c2da",
+          "title": "Release 2.70.0 corresponding to NGC container 26.06"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-vllm-deepseek-v4-hardening",
+      "topic": "model-drift",
+      "date": "2026-06-21",
+      "title": "vLLM 0.23 重新設計跨後端的 DeepSeek-V4 serving",
+      "theme": "serving-runtime-drift",
+      "html": "<p>vLLM v0.23.0（200 位貢獻者提交 408 個 commit）對 DeepSeek-V4 再進行一輪<strong>強化與最佳化</strong>：稀疏 MLA 中繼資料與 V3.2 解耦、加入 TRTLLM-gen 注意力核心、為 Mega-MoE 加入 EPLB，以及針對滑動視窗 KV 快取選擇性保留前綴快取。</p>\n<p>這類變更可能在沒有更換模型的情況下影響延遲、吞吐量與取樣行為。推論服務執行環境的升級也應納入同一道迴歸關卡。</p>",
+      "evidence": [
+        {
+          "sid": "435cc52d2f08f897",
+          "title": "vllm v0.23.0"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-sdk-bumps-bundled-cli-near-daily",
+      "topic": "model-drift",
+      "date": "2026-06-21",
+      "title": "Claude Agent SDK 的發布常常只是更新內附的 CLI 版本",
+      "theme": "bundled-cli-bumps",
+      "html": "<p>claude-agent-sdk-python v0.2.106 與 v0.2.110 各自只列出一項變更：<strong>「Updated bundled Claude CLI」</strong>，分別更新到 2.1.185 與 2.1.191。這段期間的一個 CLI 版本 v2.1.190，只自稱是「Bug fixes and reliability improvements」。</p>\n<p>修補層級的 SDK 升級會換掉代理所執行的可執行檔，而兩份變更日誌都沒有說明哪些行為改變了。內建的 CLI 版本應視為需要另外追蹤的相依項目。</p>",
+      "evidence": [
+        {
+          "sid": "0971e4ffff50b51c",
+          "title": "claude-agent-sdk-python v0.2.106"
+        },
+        {
+          "sid": "c69cda5ccda84a51",
+          "title": "claude-agent-sdk-python v0.2.110"
+        },
+        {
+          "sid": "f133907eceb910d7",
+          "title": "claude-code v2.1.190"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-langgraph-cli-compatible-version-ranges",
+      "topic": "model-drift",
+      "date": "2026-06-21",
+      "title": "LangGraph CLI 讓專案可宣告相容的 API 版本範圍",
+      "theme": "drift-tooling",
+      "html": "<p>langgraph-cli 0.4.30 新增對<strong>相容 API 版本範圍</strong>的支援。</p>\n<p>這是營運人員對抗漂移的一個手段：宣告自己測試過的版本，而不是追蹤最新版。整個生態系的預設做法仍是「追蹤最新版」，漂移正是由此而來。</p>",
+      "evidence": [
+        {
+          "sid": "473efa3d40555ca9",
+          "title": "langgraph-cli==0.4.30"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-langgraph-checkpoint-namespace-regression",
+      "topic": "model-drift",
+      "date": "2026-06-21",
+      "title": "LangGraph 1.2.6 修復兩個版本前引入的檢查點迴歸問題",
+      "theme": "regressions-and-reverts",
+      "html": "<p>LangGraph 1.2.6 修正了<strong>巢狀子圖繼承父層 <code>checkpoint_ns</code></strong> 的問題，這是 1.2.3 引入的迴歸。它也會在 v3 串流中止時取消執行中的子圖。</p>\n<p>升級到 1.2.3 至 1.2.5 這段版本區間的使用者，即使沒有改動自己的程式碼，檢查點機制也會損壞。框架的修補版本需要與模型升級相同的迴歸關卡。</p>",
+      "evidence": [
+        {
+          "sid": "1f04aad16ad88e88",
+          "title": "langgraph==1.2.6"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-claude-code-deprecated-model-warning",
+      "topic": "model-drift",
+      "date": "2026-06-21",
+      "title": "當所請求的模型已被淘汰或自動更新時，Claude Code 會發出警告",
+      "theme": "model-and-default-changes",
+      "html": "<p>claude-code v2.1.183 會在<strong>所要求的模型已被棄用，或會自動更新為較新模型</strong>時發出警告，輸出於列印模式的 stderr，也適用於在代理 frontmatter 中設定的模型。同一版本還會在自動模式下阻擋破壞性的 git 指令，以及 <code>terraform</code>/<code>pulumi</code>/<code>cdk destroy</code>，除非使用者明確要求。</p>\n<p>無聲的模型替換因此成為可見的訊號。該執行框架的安全預設值也在同一版本中改變。</p>",
+      "evidence": [
+        {
+          "sid": "860864df5583b9ff",
+          "title": "claude-code v2.1.183"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-12-03-trace-comparison-backbone-swap",
+      "topic": "agent-tracing",
+      "topic_title": "Tracing and trace analysis for agent runs",
+      "date": "2026-12-03",
+      "title": "Diffing a failed run against a successful one recovers 40% of the loss from swapping to a cheaper backbone"
+    }
+  ],
+  "entry_count": 37,
+  "latest_entry_date": "2026-12-02",
+  "solutions": [
+    {
+      "slug": "agent-benchmarks",
+      "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+    },
+    {
+      "slug": "version-pinning",
+      "title": "Version pinning, compatibility ranges, and staged upgrades"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "1e87aa7c9f8c718f",
+      "title": "Frontier LLM behavior changed in 2026"
+    },
+    {
+      "sid": "5e3b6c9f20fc1150",
+      "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
+    },
+    {
+      "sid": "2bb714fbc5927fde",
+      "title": "Potemkin Inference on Openrouter (Venice AI)"
+    },
+    {
+      "sid": "3515c9dc9a088b85",
+      "title": "Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests"
+    },
+    {
+      "sid": "bd45098603528b17",
+      "title": "Replaying an agent run and what it takes"
+    },
+    {
+      "sid": "ce41be6f266f183c",
+      "title": "LLM call is doing more than you think"
+    },
+    {
+      "sid": "72eff2cf25179487",
+      "title": "1 in 4 3rd Party AI Endpoints Underperform Their Advertised Models"
+    },
+    {
+      "sid": "f4e0da7b6fe690cd",
+      "title": "Vercel Data Shows AI Models Have Six-Week Half-Life in Production"
+    },
+    {
+      "sid": "0d0baaa970b0ad95",
+      "title": "Endpoint Candidates: evaluate and promote inference endpoints"
+    },
+    {
+      "sid": "d0e22204dfaa8824",
+      "title": "claude-agent-sdk-python v0.2.153"
+    },
+    {
+      "sid": "0b0904b2f918e9c9",
+      "title": "claude-agent-sdk-python v0.2.155"
+    },
+    {
+      "sid": "4e51f7285ba473b4",
+      "title": "claude-agent-sdk-python v0.2.156"
+    },
+    {
+      "sid": "8f9e2f8ba8bd1533",
+      "title": "claude-code v2.1.276"
+    },
+    {
+      "sid": "2a68cabb6c20de64",
+      "title": "claude-code v2.1.270"
+    },
+    {
+      "sid": "fd9660f034d371fa",
+      "title": "Chronicle: Cut-Point Replay for Regression Testing of LLM Agents"
+    },
+    {
+      "sid": "85b0ca3c45b5c993",
+      "title": "An update on recent Claude Code quality reports"
+    },
+    {
+      "sid": "4da06896adf9ba0d",
+      "title": "claude-agent-sdk-python v0.2.145"
+    },
+    {
+      "sid": "d772d2f5565f338a",
+      "title": "claude-agent-sdk-python v0.2.143"
+    },
+    {
+      "sid": "74046490d599263e",
+      "title": "claude-agent-sdk-python v0.2.144"
+    },
+    {
+      "sid": "b4f997e1a98a7444",
+      "title": "claude-agent-sdk-python v0.2.135"
+    },
+    {
+      "sid": "f6440bc45449dc28",
+      "title": "claude-agent-sdk-python v0.2.136"
+    },
+    {
+      "sid": "2b3857f60a19c4e3",
+      "title": "claude-agent-sdk-python v0.2.138"
+    },
+    {
+      "sid": "7fd901719e073499",
+      "title": "claude-agent-sdk-python v0.2.139"
+    },
+    {
+      "sid": "3395a2bf7d5df457",
+      "title": "Drift – Intent-driven versioning for AI coding agents"
+    },
+    {
+      "sid": "2db97c49b795a2d1",
+      "title": "What We Observe as LLM Behavior Can Be a Side-effect of Inference Backend"
+    },
+    {
+      "sid": "ba2a3cbea388e94b",
+      "title": "claude-code v2.1.221"
+    },
+    {
+      "sid": "b52989abd31085bd",
+      "title": "claude-agent-sdk-python v0.2.130"
+    },
+    {
+      "sid": "1be544292b970eeb",
+      "title": "claude-agent-sdk-python v0.2.131"
+    },
+    {
+      "sid": "e2bff89776f177a1",
+      "title": "codex 0.146.1"
+    },
+    {
+      "sid": "a19f1341e900df0e",
+      "title": "claude-agent-sdk-python v0.2.126"
+    },
+    {
+      "sid": "90726831e1877773",
+      "title": "claude-agent-sdk-python v0.2.127"
+    },
+    {
+      "sid": "228dddec5b6b8ab4",
+      "title": "claude-code v2.1.219"
+    },
+    {
+      "sid": "e04ae87f340863b8",
+      "title": "codex 0.144.6"
+    },
+    {
+      "sid": "8b71b000ca374d14",
+      "title": "claude-agent-sdk-python v0.2.123"
+    },
+    {
+      "sid": "6ffc451084feba44",
+      "title": "claude-agent-sdk-python v0.2.125"
+    },
+    {
+      "sid": "fc682cd69e9ef51b",
+      "title": "claude-agent-sdk-python v0.2.122"
+    },
+    {
+      "sid": "fe9e50bf2d5b21fe",
+      "title": "claude-code v2.1.214"
+    },
+    {
+      "sid": "2832f2f825db2411",
+      "title": "claude-agent-sdk-python v0.2.115"
+    },
+    {
+      "sid": "cac4c9ead20e55a3",
+      "title": "claude-agent-sdk-python v0.2.116"
+    },
+    {
+      "sid": "f0c081fcc40a7583",
+      "title": "claude-agent-sdk-python v0.2.117"
+    },
+    {
+      "sid": "ea8bf0e5641cf4c4",
+      "title": "claude-agent-sdk-python v0.2.118"
+    },
+    {
+      "sid": "2eb4a06e737c3d47",
+      "title": "claude-agent-sdk-python v0.2.119"
+    },
+    {
+      "sid": "f038f32830795715",
+      "title": "claude-agent-sdk-python v0.2.120"
+    },
+    {
+      "sid": "498dbb665652c50c",
+      "title": "Three lessons in accelerating foundation model upgrades"
+    },
+    {
+      "sid": "b5e2211dddab87f3",
+      "title": "codex 0.144.2"
+    },
+    {
+      "sid": "98fe19349686f702",
+      "title": "codex 0.144.3"
+    },
+    {
+      "sid": "b44f974428f9863a",
+      "title": "Show HN: LangDrift – test AI agents across languages"
+    },
+    {
+      "sid": "8db233accb157cb2",
+      "title": "Show HN: CLI that helps AI agents avoid vulnerable dependencies"
+    },
+    {
+      "sid": "b78fb2c666f0c2da",
+      "title": "Release 2.70.0 corresponding to NGC container 26.06"
+    },
+    {
+      "sid": "435cc52d2f08f897",
+      "title": "vllm v0.23.0"
+    },
+    {
+      "sid": "0971e4ffff50b51c",
+      "title": "claude-agent-sdk-python v0.2.106"
+    },
+    {
+      "sid": "c69cda5ccda84a51",
+      "title": "claude-agent-sdk-python v0.2.110"
+    },
+    {
+      "sid": "f133907eceb910d7",
+      "title": "claude-code v2.1.190"
+    },
+    {
+      "sid": "473efa3d40555ca9",
+      "title": "langgraph-cli==0.4.30"
+    },
+    {
+      "sid": "1f04aad16ad88e88",
+      "title": "langgraph==1.2.6"
+    },
+    {
+      "sid": "860864df5583b9ff",
+      "title": "claude-code v2.1.183"
+    }
+  ],
+  "updated": "2026-12-02",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "e481a0224daf162d",
+      "summary": "040b6399d3e0fb9b",
+      "sections[0].html": "4f15e43bc3b03fb1",
+      "sections[1].html": "7844644bf6d7017c",
+      "sections[2].html": "74c94b71841ef3a2",
+      "themes[0].title": "2eb34fcd2ce1b095",
+      "themes[1].title": "badab62b4a98e195",
+      "themes[2].title": "2745e3b294b21f9a",
+      "themes[3].title": "4b15e1eabb993bca",
+      "themes[4].title": "629ecde43a94bb34",
+      "themes[0].summary": "7232d8c591ae3311",
+      "themes[1].summary": "a1e86340db422be7",
+      "themes[2].summary": "e8276444776c45fd",
+      "themes[3].summary": "a7c2d54cddf15962",
+      "themes[4].summary": "9029528a2b0e3317",
+      "entries[0].title": "cb41d20d9ae553cb",
+      "entries[1].title": "5d3f1d2fcd7e02e2",
+      "entries[2].title": "6840a3cfb552a956",
+      "entries[3].title": "53da16775130a311",
+      "entries[4].title": "ea519f7e4f649066",
+      "entries[5].title": "345ce9380723981f",
+      "entries[6].title": "cade5702a4577bbf",
+      "entries[7].title": "8d48fbb1e272c52e",
+      "entries[8].title": "af66e46fb7219d7c",
+      "entries[9].title": "e53dd9081085d0ac",
+      "entries[10].title": "97de652bc1ff71a3",
+      "entries[11].title": "1f1d179f3a183d48",
+      "entries[12].title": "93b8838eda36b9ba",
+      "entries[13].title": "cd6226fe3aeeae83",
+      "entries[14].title": "f02cff5786323418",
+      "entries[15].title": "7e0ea2be1726ef31",
+      "entries[16].title": "5854002dbfff9282",
+      "entries[17].title": "a4439753b61c2215",
+      "entries[18].title": "f152d7bd357adbfb",
+      "entries[19].title": "0256c555fb5d064e",
+      "entries[20].title": "e8ac4fb716f66757",
+      "entries[21].title": "c63a2fb63e72a3ae",
+      "entries[22].title": "2332cd56f1818cdf",
+      "entries[23].title": "f7be551f4db7a902",
+      "entries[24].title": "a136f31b4907092d",
+      "entries[25].title": "229a0b5324421e8b",
+      "entries[26].title": "da815ff2aa127966",
+      "entries[27].title": "b7e2c4103437809b",
+      "entries[28].title": "d69aac99c1397fc3",
+      "entries[29].title": "23139126179cec91",
+      "entries[30].title": "d3be101f03d8b4b0",
+      "entries[31].title": "5b7c8f7a20fc246c",
+      "entries[32].title": "ab67bff975342581",
+      "entries[33].title": "8f4b56c9a249b874",
+      "entries[34].title": "2cffab07f6b474dc",
+      "entries[35].title": "fb23f9bdb35cb3f2",
+      "entries[36].title": "7ca676e71a7e0a56",
+      "entries[0].html": "e2b00a3f0021bb9c",
+      "entries[1].html": "0e6178b9b35c7717",
+      "entries[2].html": "0e90d17c82dde137",
+      "entries[3].html": "87ec72484f66e553",
+      "entries[4].html": "ea5b870fb6929935",
+      "entries[5].html": "13e232ccbc62c785",
+      "entries[6].html": "6dec175a97c0c91b",
+      "entries[7].html": "dd4e7cfc1b37b544",
+      "entries[8].html": "bface4c244b29d71",
+      "entries[9].html": "e02bf16870834bd2",
+      "entries[10].html": "075770824ba5c3ea",
+      "entries[11].html": "4fb3833d527f48bb",
+      "entries[12].html": "9e416f0bb6e456cf",
+      "entries[13].html": "9f8d10719a8cda99",
+      "entries[14].html": "78d72eb011fcb5a2",
+      "entries[15].html": "c46b3acd12ab1a9b",
+      "entries[16].html": "ff163d1fc1f6d716",
+      "entries[17].html": "d0a423288ce77979",
+      "entries[18].html": "da92bd87ddc4cf16",
+      "entries[19].html": "1434872b5ccfba9c",
+      "entries[20].html": "3b283d8139736246",
+      "entries[21].html": "5dd2ca53bb6ebaff",
+      "entries[22].html": "0725b28f650776bc",
+      "entries[23].html": "6c3df9773453032b",
+      "entries[24].html": "9a78e6b8e86a16ae",
+      "entries[25].html": "d14d6fa82a273d6b",
+      "entries[26].html": "8a1bc75c9f2e1f1d",
+      "entries[27].html": "0de7985afab044c2",
+      "entries[28].html": "a6a378abae632489",
+      "entries[29].html": "48bb5bddf37c02f8",
+      "entries[30].html": "9a804dc6769dbe25",
+      "entries[31].html": "3151f66654f79239",
+      "entries[32].html": "1a497ce2909b5fb4",
+      "entries[33].html": "c64de8809b9a9274",
+      "entries[34].html": "2298cf6b43bd3439",
+      "entries[35].html": "7d6ba0b17b12352e",
+      "entries[36].html": "05f1e4ad914a2f54"
+    }
+  }
+}

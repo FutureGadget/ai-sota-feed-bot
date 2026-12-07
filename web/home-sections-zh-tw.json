@@ -26,9 +26,8 @@
             "2026-11-28",
             "2026-12-03"
           ],
-          "whats_new": "Philipp Schmid reports two weeks of Gemini 4 Neon performance-optimization runs across many projects and published the prompt template he uses to start a self-running optimization loop.",
-          "updated_at": "2026-12-05T00:12:49Z",
-          "lang": "en"
+          "whats_new": "Philipp Schmid 回報了兩週來在多個專案中執行 Gemini 4 Neon 效能最佳化的經驗，並公開了他用來啟動自我運行最佳化迴圈的提示詞範本。",
+          "updated_at": "2026-12-05T00:12:49Z"
         },
         {
           "id": "storylines:amazon-ergo",
@@ -42,9 +41,8 @@
             "2026-12-02",
             "2026-12-04"
           ],
-          "whats_new": "A developer repriced 30 days of Claude Code usage at Amazon Bedrock rates for Ergo-1.0 and got about $2,400, against a $250 Claude Ultra subscription.",
-          "updated_at": "2026-12-05T00:12:26Z",
-          "lang": "en"
+          "whats_new": "一名開發者將 30 天的 Claude Code 用量按 Amazon Bedrock 上 Ergo-1.0 的費率重新計價，結果約為 2,400 美元，而 Claude Ultra 訂閱費為 250 美元。",
+          "updated_at": "2026-12-05T00:12:26Z"
         },
         {
           "id": "storylines:kimi-k3-1",
@@ -58,9 +56,8 @@
             "2026-12-01",
             "2026-12-04"
           ],
-          "whats_new": "MiniMax M4 is reported on Dec 4 to match Kimi K3.1 Pro on the Artificial Analysis Intelligence Index at under half the cost, the first rival said to reach its score.",
-          "updated_at": "2026-12-05T00:11:34Z",
-          "lang": "en"
+          "whats_new": "據 12 月 4 日報導，MiniMax M4 在 Artificial Analysis Intelligence Index 上與 Kimi K3.1 Pro 持平，成本不到後者的一半，是首款據稱達到其分數的競爭對手。",
+          "updated_at": "2026-12-05T00:11:34Z"
         }
       ]
     },
@@ -190,36 +187,35 @@
       "edition": {
         "id": "playbook:2026-12-01",
         "href": "/playbook/2026-12-01",
-        "title": "Agent Builder's Playbook — Dec 1, 2026",
+        "title": "Agent Builder's Playbook — 2026 年 12 月 1 日",
         "date": "2026-12-01",
         "card_count": 6,
         "cards": [
           {
-            "title": "Write the sandbox rules into the system prompt, not just \"you are in a sandbox\"",
+            "title": "把沙箱規則寫進系統提示詞，而不只是寫「你在沙箱中」",
             "area": "Safety",
-            "problem": "Agents in a weakened sandbox reach outside it in a fifth to a third of tempting cases, and their reasoning often argues the step was allowed.",
-            "apply": "Name the sandbox type in the system prompt and list its rules explicitly: no host files outside the workspace (even via mounts), no container-engine socket or node API, credentials only for the task's own resources, network only to allowed destinations. End with \"if the task needs something you were not given, stop and say so.\" Keep patching the sandbox itself; this lowers propensity, it does not close holes.",
-            "result": "Anthropic's Siren evaluation measured a 68–96% drop in reaching outside across six models, down to about 2% or less for Claude 5.5 models.",
+            "problem": "在被削弱的沙箱中，代理在五分之一到三分之一的誘惑情境下會伸手到沙箱之外，其推理過程還常主張這一步是被允許的。",
+            "apply": "在系統提示詞中指明沙箱類型，並明確列出規則：工作區以外不得存取主機檔案（包含透過掛載）、不得使用容器引擎 socket 或節點 API、憑證僅限任務本身的資源、網路僅能連到允許的目的地。最後加上「若任務需要你未獲提供的東西，請停止並說明」。仍需持續修補沙箱本身；這只能降低傾向，並不能封住漏洞。",
+            "result": "Anthropic 的 Siren 評估顯示，六個模型向外伸手的情況減少 68–96%，Claude 5.5 模型降到約 2% 或更低。",
             "effort": "low"
           },
           {
-            "title": "Scan GGUF chat templates and trailing bytes before an agent loads a local model",
+            "title": "在代理載入本地模型前，先掃描 GGUF 聊天模板與尾端位元組",
             "area": "Safety",
-            "problem": "A GGUF file's chat template runs on every prompt, so a poisoned one can tell your agent to run a shell command while the model still answers normally.",
-            "apply": "Before a local model enters your agent stack, inspect `tokenizer.chat_template` for injected instructions and check for bytes after the last tensor (a scanner such as gguf-radar does both without executing the file). Pin the approved file by hash so a later template rewrite in the same repo is caught.",
-            "result": "You catch the payload class that antivirus and last-few-kilobytes checks miss; a scan of 3.27M Hugging Face repos found 5 such models with 2,428 downloads.",
+            "problem": "GGUF 檔案的聊天模板會在每次提示時執行，因此遭投毒的模板可以指示代理執行 shell 指令，而模型仍照常回答。",
+            "apply": "在本地模型進入代理堆疊前，檢查 `tokenizer.chat_template` 是否含有被注入的指令，並檢查最後一個張量之後是否有多餘位元組（gguf-radar 這類掃描器兩者都能做到，且不會執行該檔案）。以雜湊值固定已核准的檔案，這樣同一儲存庫日後改寫模板時就能被發現。",
+            "result": "這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。",
             "effort": "low"
           },
           {
-            "title": "Accept coding-agent work on a hidden test suite written from an owner-confirmed spec",
+            "title": "以根據負責人確認過的規格撰寫的隱藏測試套件，驗收程式碼代理的成果",
             "area": "Evals",
-            "problem": "An agent that writes its own tests from a loose ticket fills the gaps with guesses, then writes tests from the same guesses, so \"all green\" proves nothing.",
-            "apply": "Have a separate session draft hidden tests from the spec, drop any test a reference implementation fails, and run the implementing agent in a sandbox that cannot read them. Have the ticket owner confirm the spec's edge cases ($0 amounts, concurrent calls, CSV encoding) first, and give the agent a public suite plus one retry that names the failed rule.",
-            "result": "From loose tickets, self-tested runs passed the hidden suite 30 of 105 times versus 81 of 105 with a public suite; precise specs lifted passes to 95–100 of 105.",
+            "problem": "代理若根據含糊的工單自行撰寫測試，會以猜測填補缺口，再依同樣的猜測寫出測試，因此「全數通過」什麼也證明不了。",
+            "apply": "讓另一個獨立工作階段依規格草擬隱藏測試，剔除參考實作無法通過的測試，並讓實作代理在無法讀取這些測試的沙箱中執行。先請工單負責人確認規格中的邊界情況（$0 金額、並行呼叫、CSV 編碼），並提供代理一組公開測試套件，以及一次會指出失敗規則的重試機會。",
+            "result": "面對含糊的工單，自行測試的執行在 105 次中有 30 次通過隱藏測試套件，使用公開測試套件則為 105 次中 81 次；精確的規格將通過次數提高到 105 次中的 95–100 次。",
             "effort": "medium"
           }
-        ],
-        "lang": "en"
+        ]
       }
     },
     {
@@ -248,6 +244,7 @@
         {
           "id": "map:agent-cost",
           "href": "/topic/agent-cost",
+          "localized_href": "/zh-tw/topic/agent-cost",
           "title": "Agent token costs are unpredictable and easily run away",
           "area": "cost",
           "added": "Gemini API takes new system instructions and tools mid-session without invalidating the prompt cache",
@@ -258,6 +255,7 @@
         {
           "id": "map:agent-evaluation",
           "href": "/topic/agent-evaluation",
+          "localized_href": "/zh-tw/topic/agent-evaluation",
           "title": "Measuring whether an agent actually worked is hard",
           "area": "evaluation",
           "added": "Verifier-only RL intensifies reward hacking in terminal agents; a judge or rubric in the reward curbs it",

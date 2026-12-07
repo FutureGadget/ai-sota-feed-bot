@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/case-study",
   "source_hash": "0ec5235f07c5d37b4823ff8fe772dcc7a89384afc190362aee01243431edd993",
-  "translated_at": "2026-12-06T08:38:32.432041+00:00",
+  "translated_at": "2026-12-07T05:17:47.143976+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "case-study",
@@ -123,72 +123,96 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one story: the seven papers share only the phrase \"case study\" or \"empirical study\" in their titles. They form a loose November run of arXiv work that measures how agents and models actually behave, covering where long-horizon errors enter, what token spend tracks, KV cache reuse, benchmark throttling, web-element hallucination and over-editing coding agents.",
+    "tldr": "這並非單一事件：這七篇論文的共同點只是標題中都有「case study」或「empirical study」。它們屬於 11 月間一批鬆散相關的 arXiv 研究，著眼於衡量代理與模型的實際行為，涵蓋長時程錯誤從何處進入、token 花費反映什麼、KV 快取重用、基準測試節流、網頁元素幻覺，以及過度編輯的程式碼代理。",
     "stale": false,
-    "whats_new": "The newest paper finds that adding a generated helper image to visual question answering lowers mean accuracy by 3.7 points across 13 model pairs, with declines on nine of ten tasks.",
-    "why_it_matters": "The common thread is measurement: several of these papers test whether a number teams already rely on (pass rate, token spend, benchmark score) means what they assume it means.",
-    "take_for_builders": "If you gate coding-agent patches on passing tests alone, add a diff-size or revert-and-retest check, because a passing patch can still carry edits the tests never needed.",
+    "whats_new": "最新論文發現，在視覺問答中加入生成的輔助圖像，會使 13 組模型配對的平均準確率下降 3.7 個百分點，10 項任務中有 9 項出現退步。",
+    "why_it_matters": "這些論文的共通主題是測量：多篇論文檢驗團隊已經依賴的數字（通過率、token 花費、基準測試分數）是否真的代表他們所假設的意義。",
+    "take_for_builders": "若僅以測試是否通過作為程式碼代理修補的把關條件，建議加上 diff 大小或還原後重測的檢查，因為通過測試的修補仍可能包含測試並不需要的修改。",
     "beats": [
       {
-        "kicker": "WHERE AGENTS FAIL",
+        "kicker": "代理在哪裡出錯",
         "tone": "launch",
-        "headline": "Two papers trace agent failures back to their origin",
-        "summary": "One follows long-horizon trajectories to where an error first enters. The other uses mechanistic interpretability on web agents that hallucinate page elements.",
+        "headline": "兩篇論文追溯代理失敗的源頭",
+        "summary": "其中一篇追蹤長時程軌跡，找出錯誤最初進入的位置；另一篇對會幻覺出頁面元素的網頁代理進行機制可解釋性分析。",
         "sids": [
           "94045c979b35ebe7",
           "75db6f155d9769a5"
         ]
       },
       {
-        "kicker": "MEASUREMENT",
+        "kicker": "測量",
         "tone": "rising",
-        "headline": "Token spend and benchmark scores are tested as proxies",
-        "summary": "One links five weeks of engineers' coding-agent token usage to their output. The other asks whether a model can be driven to a target score while looking like a naturally weaker model.",
+        "headline": "以 token 花費與基準測試分數作為代理指標進行檢驗",
+        "summary": "其中一篇將工程師五週的程式碼代理 token 用量與其產出連結起來；另一篇探討能否在看起來像自然較弱模型的情況下，將模型驅動到目標分數。",
         "sids": [
           "77f0b452ecfd74d0",
           "9b791542dc8bb7cc"
         ]
       },
       {
-        "kicker": "INFERENCE",
+        "kicker": "推論",
         "tone": "neutral",
-        "headline": "KV cache reuse across a model update, tested on DeepSeek-V4-Flash",
-        "summary": "An infrastructure outlier in the cluster: it asks what a cached prefix still preserves after the model weights change.",
+        "headline": "模型更新後的 KV 快取重用，以 DeepSeek-V4-Flash 測試",
+        "summary": "這批研究中屬基礎設施的特例：探討模型權重改變後，已快取的前綴還保留了什麼。",
         "sids": [
           "60cf435fff992a90"
         ]
       },
       {
-        "kicker": "OVER-EDITING",
+        "kicker": "過度編輯",
         "tone": "rising",
-        "headline": "Coding agents' unneeded edits measured by revert-and-retest",
-        "summary": "Delta Residue Attribution reverts each patch unit and reruns the tests, across 7,660 Copilot CLI trajectories from 18 models. Any edit the tests do not need counts as over-editing.",
+        "headline": "以還原後重測衡量程式碼代理的不必要修改",
+        "summary": "Delta Residue Attribution 會還原每個修補單元並重新執行測試，涵蓋來自 18 個模型的 7,660 條 Copilot CLI 軌跡。任何測試不需要的修改，都算作過度編輯。",
         "sids": [
           "043f8331a0f789b2"
         ]
       },
       {
-        "kicker": "LATEST",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "A generated helper image lowers visual-reasoning accuracy by 3.7 points",
-        "summary": "Across 13 model pairs, adding a generated image to visual question answering hurt accuracy on nine of ten tasks.",
+        "headline": "生成的輔助圖像使視覺推理準確率下降 3.7 個百分點",
+        "summary": "在 13 組模型配對中，於視覺問答加入生成圖像，使 10 項任務中有 9 項的準確率下降。",
         "sids": [
           "f96de64196c2f4d2"
         ]
       }
     ],
     "open_questions": [
-      "Does the over-edit study report which of the 18 models over-edit least, and by how much?",
-      "Does the token-spend paper find any correlation between spend and merged engineering output?",
-      "Does the DeepSeek-V4-Flash study find any cached state that survives a weight update without degrading outputs?",
-      "Does the long-horizon study name a control that catches errors at the step where they enter?",
-      "Does the image-generation study say what set apart the one task without a decline?"
+      "過度編輯研究是否指出 18 個模型中哪一個過度編輯最少，差距又有多大？",
+      "token 花費論文是否發現花費與合併的工程產出之間存在任何相關性？",
+      "DeepSeek-V4-Flash 研究是否發現有任何快取狀態能在權重更新後仍保留，且不使輸出劣化？",
+      "長時程研究是否提出能在錯誤進入的那一步就攔截的控制機制？",
+      "圖像生成研究是否說明了唯一沒有退步的那項任務有何不同？"
     ],
     "generated_at": "2026-11-28T00:12:43Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "db323eda4a52f457",
+      "editorial.take_for_builders": "d25dbb7e00290594",
+      "editorial.why_it_matters": "936db6a02a173376",
+      "editorial.tldr": "cc4a9e5100991f9a",
+      "editorial.beats[0].kicker": "dbd5494afac33a22",
+      "editorial.beats[1].kicker": "337f53b9317649e9",
+      "editorial.beats[2].kicker": "bc9af82edba3fbee",
+      "editorial.beats[3].kicker": "4e08355f42b3862b",
+      "editorial.beats[4].kicker": "b336adc1bdbaff2c",
+      "editorial.beats[0].headline": "5251f798044e6da4",
+      "editorial.beats[1].headline": "f79cf0733e5c292a",
+      "editorial.beats[2].headline": "02045ca2635496e6",
+      "editorial.beats[3].headline": "f68887439ecb4e9a",
+      "editorial.beats[4].headline": "24a529e6df87f89e",
+      "editorial.beats[0].summary": "29b2a9ce1848a7e0",
+      "editorial.beats[1].summary": "a32255bbb8153726",
+      "editorial.beats[2].summary": "11c0dc51fca114f3",
+      "editorial.beats[3].summary": "4a9c370ffa43ea33",
+      "editorial.beats[4].summary": "1c33020d209a8772",
+      "editorial.open_questions[0]": "d27241ba66201bf0",
+      "editorial.open_questions[1]": "579e3816feb62fac",
+      "editorial.open_questions[2]": "d501579cf2e7bf5e",
+      "editorial.open_questions[3]": "72d33a6b1a158992",
+      "editorial.open_questions[4]": "a0af7bae733880bf",
       "days[0].items[0].editor_note": "c8bcfe3ac84c55ec",
       "days[1].items[0].editor_note": "6d923a27321f8256",
       "days[1].items[1].editor_note": "9507643d8e67d9ae",

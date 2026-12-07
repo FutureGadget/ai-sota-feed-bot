@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/efficient-inference",
   "source_hash": "b9f0f25681341b0e81c02de1a43cec7548937146d34c977089e6fd7a5f19fd4c",
-  "translated_at": "2026-12-06T08:11:03.003995+00:00",
+  "translated_at": "2026-12-07T04:59:15.328102+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "efficient-inference",
@@ -77,42 +77,58 @@
     }
   ],
   "editorial": {
-    "tldr": "On Oct 22 an arXiv agent-systems paper argued that reliable multi-turn agents need better structured reasoning, not just bigger models. Five days later two papers moved the efficiency question into serving mechanics.",
+    "tldr": "22 октября в статье об агентных системах на arXiv утверждалось, что надёжным многоходовым агентам нужно более структурированное рассуждение, а не просто более крупные модели. Спустя пять дней две статьи перенесли вопрос эффективности на уровень механики сервинга.",
     "stale": true,
-    "whats_new": "Two Oct 27 arXiv papers target inference cost directly: CRISP prunes and schedules MoE experts for edge servers, and Metacognitive Decoding tunes diffusion-LM agents' compute and output length.",
-    "why_it_matters": "Inference cost for agents is being attacked at the serving layer (expert-weight movement, decoding length), which affects hardware sizing and latency budgets more than model choice alone.",
-    "take_for_builders": "Treat these as research signals: if you serve MoE models on edge or memory-limited hosts, profile expert-weight movement before sizing hardware, and wait for released code before changing a serving stack.",
+    "whats_new": "Две статьи с arXiv от 27 октября напрямую посвящены стоимости инференса: CRISP прунит и планирует экспертов MoE для периферийных серверов, а Metacognitive Decoding настраивает вычисления и длину вывода у агентов на диффузионных языковых моделях.",
+    "why_it_matters": "Стоимость инференса для агентов снижают на уровне сервинга (перемещение весов экспертов, длина декодирования), и это влияет на выбор оборудования и бюджеты задержки сильнее, чем один лишь выбор модели.",
+    "take_for_builders": "Относиться к ним стоит как к исследовательским сигналам: если вы запускаете модели MoE на периферийных или ограниченных по памяти хостах, до выбора оборудования проверьте профилированием, как перемещаются веса экспертов, а менять стек сервинга имеет смысл только после выхода кода.",
     "status": {
-      "state": "Developing",
+      "state": "Развивается",
       "tone": "rising",
       "changed": "2026-10-27",
-      "detail": "Three research papers, no production releases yet; the thread is about techniques, not shipped tooling."
+      "detail": "Пока только три исследовательские статьи и ни одного релиза в продакшене: тема касается техник, а не готовых инструментов."
     },
     "beats": [
       {
-        "kicker": "FRAMING",
+        "kicker": "КОНТЕКСТ",
         "tone": "launch",
-        "headline": "Reliability through structure, not scale",
-        "summary": "A paper argues multi-turn agents need structure-grounded reasoning rather than larger models.",
+        "headline": "Надёжность за счёт структуры, а не масштаба",
+        "summary": "В статье утверждается, что многоходовым агентам нужно рассуждение, опирающееся на структуру, а не более крупные модели.",
         "sids": []
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Two techniques cut serving cost for MoE and diffusion agents",
-        "summary": "CRISP targets expert-weight movement on memory-constrained edge servers; Metacognitive Decoding adapts where compute goes and how much text diffusion LMs generate.",
+        "headline": "Две техники снижают стоимость сервинга для агентов на MoE и диффузионных моделях",
+        "summary": "CRISP нацелен на перемещение весов экспертов на периферийных серверах с ограниченной памятью; Metacognitive Decoding адаптирует распределение вычислений и объём текста, который генерируют диффузионные языковые модели.",
         "sids": []
       }
     ],
     "open_questions": [
-      "Do CRISP or Metacognitive Decoding release code or serving-framework integrations?",
-      "Do independent benchmarks reproduce the efficiency gains the authors report?",
-      "Does diffusion-LM decoding show up in any production agent runtime?"
+      "Выпустят ли авторы CRISP или Metacognitive Decoding код или интеграции с фреймворками сервинга?",
+      "Подтвердят ли независимые бенчмарки выигрыш в эффективности, о котором заявляют авторы?",
+      "Появится ли декодирование диффузионных языковых моделей в каком-нибудь продакшен-рантайме для агентов?"
     ],
     "generated_at": "2026-10-29T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
-    "fields": {}
+    "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "b7d5e816da0d0c88",
+      "editorial.whats_new": "ad63000db06d5717",
+      "editorial.take_for_builders": "8e4822627fd82c55",
+      "editorial.why_it_matters": "7a0611ab3b37d077",
+      "editorial.tldr": "b5817284c46306cc",
+      "editorial.beats[0].kicker": "cf586464cff88c40",
+      "editorial.beats[1].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "9d896cda5962468f",
+      "editorial.beats[1].headline": "01e2de88ab6d74c1",
+      "editorial.beats[0].summary": "a93a9e53c1b6f3f0",
+      "editorial.beats[1].summary": "333f93cb77f38828",
+      "editorial.open_questions[0]": "bb7ccca5ebfbacdf",
+      "editorial.open_questions[1]": "25dc0ce278bea136",
+      "editorial.open_questions[2]": "dd1dd2fa3f03cf64"
+    }
   }
 }

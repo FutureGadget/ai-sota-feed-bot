@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/knowledge-context",
   "source_hash": "47fe568ca0dbb3ae3bac1e6856229e4617242bbaba0c2f80eda00b0ffbcb7a2a",
-  "translated_at": "2026-12-06T08:14:46.454678+00:00",
+  "translated_at": "2026-12-07T05:00:46.301198+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "knowledge-context",
@@ -221,17 +221,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of mostly arXiv research on agent memory and context, not one event. Since late October, papers have proposed graph and transition-aware memory, while InfoQ and an arXiv paper argued that context should be engineered as infrastructure.",
+    "tldr": "Это неплотная группа преимущественно исследований на arXiv о памяти и контексте агентов, а не одно событие. С конца октября в статьях предлагали графовую память и память с учётом переходов, а InfoQ и одна из статей на arXiv утверждали, что контекст нужно проектировать как инфраструктуру.",
     "stale": false,
-    "whats_new": "Jetriever (Nov 16) ranks stored agent memories by a model's usefulness score for the current question instead of embedding similarity.",
-    "why_it_matters": "Several papers report that similarity-only retrieval misses what agents need: evolving facts, multi-hop links, and memories that do not resemble the query.",
-    "take_for_builders": "Add eval cases where the useful memory does not resemble the query or a fact has changed over time, and check whether your similarity-only retriever misses them before adopting a new memory design.",
+    "whats_new": "Jetriever (16 ноября) ранжирует сохранённые воспоминания агента по оценке полезности, которую модель даёт для текущего вопроса, а не по близости эмбеддингов.",
+    "why_it_matters": "В нескольких работах сообщается, что поиск только по сходству упускает то, что нужно агентам: меняющиеся факты, многошаговые связи и воспоминания, не похожие на запрос.",
+    "take_for_builders": "Добавьте в оценки случаи, когда полезное воспоминание не похоже на запрос или факт со временем изменился, и проверьте, пропускает ли их ретривер, основанный только на сходстве, прежде чем переходить на новую архитектуру памяти.",
     "beats": [
       {
-        "kicker": "STRUCTURED MEMORY",
+        "kicker": "СТРУКТУРИРОВАННАЯ ПАМЯТЬ",
         "tone": "launch",
-        "headline": "Graph and time-aware memory to keep identity and change history",
-        "summary": "Papers model memory as registries, knowledge graphs, and preference transitions instead of flat chunks.",
+        "headline": "Графовая память с учётом времени, сохраняющая идентичность и историю изменений",
+        "summary": "В работах память моделируют как реестры, графы знаний и переходы предпочтений вместо плоских фрагментов.",
         "sids": [
           "e519641640234319",
           "d4ec23da5e445584",
@@ -239,10 +239,10 @@
         ]
       },
       {
-        "kicker": "CONTEXT AS INFRA",
+        "kicker": "КОНТЕКСТ КАК ИНФРАСТРУКТУРА",
         "tone": "rising",
-        "headline": "Context, memory, and knowledge framed as an engineered layer",
-        "summary": "A paper, an InfoQ architecture piece, and a Show HN tool all treat context selection and compression as a system component.",
+        "headline": "Контекст, память и знания как проектируемый слой системы",
+        "summary": "Статья, материал InfoQ об архитектуре и инструмент из Show HN рассматривают отбор и сжатие контекста как компонент системы.",
         "sids": [
           "ce941c554e9fce8e",
           "744a7a52285cfa40",
@@ -250,10 +250,10 @@
         ]
       },
       {
-        "kicker": "RELIABILITY",
+        "kicker": "НАДЁЖНОСТЬ",
         "tone": "neutral",
-        "headline": "Evaluations probe whether models actually reason over retrieved knowledge",
-        "summary": "Work on multi-hop integration, multilingual relational reasoning, false-correction adoption, and private retrieval.",
+        "headline": "Оценки проверяют, действительно ли модели рассуждают над извлечёнными знаниями",
+        "summary": "Работы о многошаговой интеграции знаний, многоязычных рассуждениях над связями, принятии ложных исправлений и приватном поиске.",
         "sids": [
           "1d7852cb09b3031f",
           "63ff637171c98d2c",
@@ -262,10 +262,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Retrieval mechanics move from similarity toward utility",
-        "summary": "Value-indexed traversal, linear-attention memory, distillation into weights, and utility-ranked recall.",
+        "headline": "Механика поиска смещается от сходства к полезности",
+        "summary": "Обход по значению, память на линейном внимании, дистилляция в веса и вспоминание с ранжированием по полезности.",
         "sids": [
           "29a5435531059481",
           "35220abd16206ae7",
@@ -275,16 +275,36 @@
       }
     ],
     "open_questions": [
-      "Does utility-ranked retrieval like Jetriever beat embedding search on a public agent-memory benchmark at comparable cost?",
-      "Will any agent framework or vector store ship graph or transition-aware memory as a default?",
-      "Do the knowledge-integration evaluations (ImplicitHop, KAD) get adopted as standard RAG regression tests?",
-      "Does distilling retrieved knowledge into weights reduce RAG serving cost in a production report?"
+      "Превосходит ли поиск с ранжированием по полезности, как в Jetriever, поиск по эмбеддингам на публичном бенчмарке памяти агентов при сопоставимой стоимости?",
+      "Выпустит ли какой-нибудь агентный фреймворк или векторное хранилище графовую память или память с учётом переходов по умолчанию?",
+      "Станут ли оценки интеграции знаний (ImplicitHop, KAD) стандартными регрессионными тестами для RAG?",
+      "Снижает ли дистилляция извлечённых знаний в веса стоимость сервинга RAG в отчёте о промышленной эксплуатации?"
     ],
     "generated_at": "2026-11-18T00:13:28Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "385595ecedb254f1",
+      "editorial.take_for_builders": "0730d2e73bfbfc58",
+      "editorial.why_it_matters": "c8809c1dd4ecd26e",
+      "editorial.tldr": "f62c7dfe9569a9cb",
+      "editorial.beats[0].kicker": "a67524dc94b932de",
+      "editorial.beats[1].kicker": "ef965f8625cee476",
+      "editorial.beats[2].kicker": "582890f0c8267413",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "0fbe5c80e43bc704",
+      "editorial.beats[1].headline": "84c0045ac7fd8532",
+      "editorial.beats[2].headline": "6709abe187ddd8bb",
+      "editorial.beats[3].headline": "5fe892b9fed33567",
+      "editorial.beats[0].summary": "444c1c1f0334e76a",
+      "editorial.beats[1].summary": "24acecc38544d651",
+      "editorial.beats[2].summary": "090afdf226e9cac3",
+      "editorial.beats[3].summary": "45fc78c1ca3b9d28",
+      "editorial.open_questions[0]": "945914c62f21327e",
+      "editorial.open_questions[1]": "79f6bf1267dd5463",
+      "editorial.open_questions[2]": "ab87e7fbbb108f09",
+      "editorial.open_questions[3]": "8f126bd7899f801c",
       "days[0].items[0].editor_note": "69f3853756a3b98d",
       "days[0].items[1].editor_note": "9aa1d22e5f34542d",
       "days[1].items[0].editor_note": "dd9e74dd3a2f5682",

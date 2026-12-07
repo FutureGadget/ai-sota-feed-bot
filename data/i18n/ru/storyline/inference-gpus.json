@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/inference-gpus",
   "source_hash": "ea6553b661c231ef97bff2115fb28d66ce4d8e8ee9913d6b55d670bbe5e942ff",
-  "translated_at": "2026-12-06T08:13:50.398675+00:00",
+  "translated_at": "2026-12-07T05:00:22.177376+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-gpus",
@@ -65,51 +65,68 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose thread of separate projects about getting more inference out of GPUs, not one event. It began with two Hacker News projects that move LLM serving off a single high-end CUDA stack: a project-maya pull request for mixed CUDA+ROCm inference titled up to 48% faster, and Kindi, billed by its author as the fastest engine for low-cost GPUs.",
+    "tldr": "Это неплотная связка отдельных проектов о том, как получить от GPU больше инференса, а не одно событие. Всё началось с двух проектов на Hacker News, которые уводят сервинг LLM с одного топового стека на CUDA: pull request в project-maya для смешанного инференса на CUDA+ROCm с заголовком «до 48% быстрее» и Kindi, который автор называет самым быстрым движком для недорогих GPU.",
     "stale": false,
-    "whats_new": "Amazon SageMaker AI now monitors generative AI inference endpoints by default, flagging latency drift, idle GPUs, and serving-configuration changes that could improve performance or cut cost.",
-    "why_it_matters": "GPU spend on inference is set by utilization as much as by hardware choice; SageMaker now surfaces idle capacity and latency drift by default, while the alternative-GPU engines in this thread still rest on self-reported speed claims.",
-    "take_for_builders": "On SageMaker, review the new endpoint findings for idle GPUs before you add capacity; elsewhere, rerun your own latency and throughput evals before trusting any alternative-GPU engine, and keep your CUDA serving path as the fallback.",
+    "whats_new": "Amazon SageMaker AI теперь по умолчанию мониторит эндпоинты инференса генеративного ИИ: система отмечает дрейф задержки, простаивающие GPU и изменения конфигурации сервинга, которые могут повысить производительность или снизить затраты.",
+    "why_it_matters": "Расходы на GPU при инференсе определяются не только выбором железа, но и утилизацией. SageMaker теперь по умолчанию показывает простаивающие мощности и дрейф задержки, а движки для альтернативных GPU из этой ветки по-прежнему опираются на заявления об ускорении, сделанные самими авторами.",
+    "take_for_builders": "В SageMaker перед добавлением мощностей стоит изучить новые находки по эндпоинтам о простаивающих GPU. В остальных случаях перед тем, как доверять любому движку для альтернативных GPU, перезапустите собственные оценки задержки и пропускной способности и оставьте путь сервинга на CUDA как запасной.",
     "beats": [
       {
-        "kicker": "MIXED-VENDOR",
+        "kicker": "СМЕШАННЫЕ ВЕНДОРЫ",
         "tone": "launch",
-        "headline": "Dual CUDA+ROCm backend PR claims up to 48% faster mixed-vendor inference",
-        "summary": "An open pull request, not a release; the speedup comes from the PR title alone.",
+        "headline": "PR с двойным бэкендом CUDA+ROCm обещает ускорение смешанного инференса на разных вендорах до 48%",
+        "summary": "Это открытый pull request, а не релиз; ускорение известно только из заголовка PR.",
         "sids": [
           "fed29696ba0516e2"
         ]
       },
       {
-        "kicker": "LOW-COST",
+        "kicker": "НЕДОРОГИЕ GPU",
         "tone": "rising",
-        "headline": "Kindi pitches itself as the fastest engine for low-cost GPUs",
-        "summary": "The angle shifts from GPU vendor to GPU price tier; the speed claim is unverified.",
+        "headline": "Kindi позиционирует себя как самый быстрый движок для недорогих GPU",
+        "summary": "Акцент смещается с производителя GPU на ценовой сегмент GPU; заявление о скорости не проверено.",
         "sids": [
           "1adc84018e934ecd"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "SageMaker AI flags latency drift and idle GPUs on inference endpoints",
-        "summary": "The focus moves from new engines to measuring how well existing GPU endpoints are used.",
+        "headline": "SageMaker AI отмечает дрейф задержки и простаивающие GPU на эндпоинтах инференса",
+        "summary": "Фокус смещается с новых движков на оценку того, насколько эффективно используются существующие GPU-эндпоинты.",
         "sids": [
           "735d1f9416d3ebe2"
         ]
       }
     ],
     "open_questions": [
-      "Does SageMaker's endpoint monitoring cost extra, and can its recommendations be applied automatically or only by hand?",
-      "Does Kindi publish benchmarks naming the GPUs, models, and baseline engines behind its \"fastest\" claim?",
-      "Does the project-maya CUDA+ROCm pull request merge, and what workload and baseline produce the 48% figure?",
-      "Does an independent benchmark compare mixed NVIDIA+AMD inference against a single-vendor setup at equal cost?"
+      "Стоит ли мониторинг эндпоинтов в SageMaker дополнительных денег и можно ли применять его рекомендации автоматически, а не только вручную?",
+      "Публикует ли Kindi бенчмарки с указанием GPU, моделей и базовых движков, на которых основано заявление о «самом быстром» движке?",
+      "Будет ли влит pull request с CUDA+ROCm в project-maya и какая нагрузка и базовый движок дают показатель в 48%?",
+      "Сравнит ли независимый бенчмарк смешанный инференс на NVIDIA+AMD с конфигурацией от одного вендора при равной стоимости?"
     ],
     "generated_at": "2026-11-23T00:12:25Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "cbe75153f53de146",
+      "editorial.take_for_builders": "4e6f92b2ee1ffb5d",
+      "editorial.why_it_matters": "d189c571e3eb73a7",
+      "editorial.tldr": "51d4d456559dfc0c",
+      "editorial.beats[0].kicker": "26170a0bc8e077bf",
+      "editorial.beats[1].kicker": "ed061e0aab55678b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "63c56fa79e89e780",
+      "editorial.beats[1].headline": "e2ff0792f30cb254",
+      "editorial.beats[2].headline": "e1a5944e2c3c0bd5",
+      "editorial.beats[0].summary": "17a4d6ac01392074",
+      "editorial.beats[1].summary": "10760ee8e96b0c27",
+      "editorial.beats[2].summary": "7856f7cf3b79bd43",
+      "editorial.open_questions[0]": "c7078d09bb7ee820",
+      "editorial.open_questions[1]": "4d67999293797f82",
+      "editorial.open_questions[2]": "813bdd57030d8efe",
+      "editorial.open_questions[3]": "6bffe1b1d92d3518",
       "days[0].items[0].editor_note": "8394f930f0d0b4f8",
       "days[1].items[0].editor_note": "677c8956a46a18d3",
       "days[2].items[0].editor_note": "2cab6dc4c4f17387"

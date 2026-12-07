@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/policy-optimization",
   "source_hash": "b22debfbc10dc1286eb42945fbdb10aa80a350192d426820eedda112c9cd021c",
-  "translated_at": "2026-12-06T07:43:45.482720+00:00",
+  "translated_at": "2026-12-07T04:44:46.444130+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "policy-optimization",
@@ -204,22 +204,22 @@
     }
   ],
   "editorial": {
-    "tldr": "ReflectPO (Oct 22) and SOPO (Oct 23) applied policy optimization to long-horizon agents and span-level hallucination detection. By Oct 27-28 papers argued the policy and its harness must be judged together, and Snyk VulnBench 2.0 measured harness policy and cost against deterministic SAST.",
+    "tldr": "ReflectPO(10월 22일)와 SOPO(10월 23일)는 정책 최적화를 장기 과제 에이전트와 스팬 단위 환각 탐지에 적용했다. 10월 27~28일에는 정책과 하니스를 함께 평가해야 한다는 논문들이 나왔고, Snyk VulnBench 2.0은 하니스 정책과 비용을 결정론적 SAST와 비교해 측정했다.",
     "stale": false,
-    "whats_new": "A Nov 5 preprint on learned multi-agent orchestration models higher-order interactions in policy improvement, following Nov 4's PromptOps for LLM-as-a-judge drift and tree-branching TSBPO (Oct 30).",
-    "why_it_matters": "Optimization targets are widening from the model to the orchestrator, the prompt and the judge, so each moving part of an agent stack needs its own regression eval.",
-    "take_for_builders": "Treat these as preprints: wait for code and replication before changing a training pipeline, and rerun agent evals whenever the harness, prompt or judge changes, not only the model.",
+    "whats_new": "11월 5일 공개된 학습형 멀티 에이전트 오케스트레이션 프리프린트는 정책 개선에서 고차 상호작용을 모델링한다. 앞서 11월 4일에는 LLM-as-a-judge 드리프트를 다룬 PromptOps가, 10월 30일에는 트리 분기 방식의 TSBPO가 나왔다.",
+    "why_it_matters": "최적화 대상이 모델에서 오케스트레이터, 프롬프트, judge로 넓어지고 있어, 에이전트 스택의 각 구성 요소마다 별도의 회귀 평가가 필요하다.",
+    "take_for_builders": "이들은 프리프린트로 취급해야 한다. 학습 파이프라인을 바꾸기 전에 코드 공개와 재현을 기다리고, 모델뿐 아니라 하니스, 프롬프트, judge가 바뀔 때마다 에이전트 평가를 다시 실행해야 한다.",
     "status": {
-      "state": "Developing",
+      "state": "진행 중",
       "tone": "rising",
       "changed": "2026-11-05",
-      "detail": "Preprint-only thread: methods span agents, judges and orchestration, with no code or replication reported in these items."
+      "detail": "프리프린트만 있는 스레드: 방법론은 에이전트, judge, 오케스트레이션에 걸쳐 있으며, 이 항목들에는 코드나 재현 결과가 보고되지 않았다."
     },
     "beats": [
       {
-        "kicker": "AGENTS",
+        "kicker": "에이전트",
         "tone": "launch",
-        "headline": "Reflection-guided and multiscale optimization for long-horizon agents and hallucination spans",
+        "headline": "장기 과제 에이전트와 환각 스팬을 위한 리플렉션 기반·멀티스케일 최적화",
         "sids": [
           "9cbcaf295333969d",
           "78e0961a0062764b",
@@ -228,9 +228,9 @@
         ]
       },
       {
-        "kicker": "THE TURN",
+        "kicker": "전환점",
         "tone": "turn",
-        "headline": "Policy and harness are treated as one system",
+        "headline": "정책과 하니스를 하나의 시스템으로 다룬다",
         "sids": [
           "6f21f6e8dedb00a0",
           "594cded7cf1742be",
@@ -239,18 +239,18 @@
         ]
       },
       {
-        "kicker": "BRANCHING",
+        "kicker": "분기",
         "tone": "rising",
-        "headline": "Credit assignment and sampling: tree branching for language agents, GRPO for few-step flow models",
+        "headline": "크레딧 할당과 샘플링: 언어 에이전트용 트리 분기, 소수 스텝 플로 모델용 GRPO",
         "sids": [
           "3e4010b903d1d7e9",
           "65dc6916d3b352f1"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Policy learning moves to judges, translation and multi-agent orchestration",
+        "headline": "정책 학습이 judge, 번역, 멀티 에이전트 오케스트레이션으로 확장된다",
         "sids": [
           "7ae1983bc20b4540",
           "c22d6852787690aa",
@@ -259,16 +259,34 @@
       }
     ],
     "open_questions": [
-      "Do any of these methods publish code or reproducible results on public benchmarks?",
-      "Does VulnBench 2.0 get run by anyone outside Snyk's authors?",
-      "Do harness-aware evaluations change reported rankings of agents versus bare-model scores?",
-      "Does learned orchestration beat hand-written orchestration on an independent multi-agent benchmark?"
+      "이 방법들 중 공개 벤치마크에서 코드나 재현 가능한 결과를 공개하는 것이 있는가?",
+      "Snyk 저자들 외에 VulnBench 2.0을 실행하는 곳이 있는가?",
+      "하니스를 고려한 평가가 모델 단독 점수와 비교해 에이전트 순위를 바꾸는가?",
+      "학습형 오케스트레이션이 독립적인 멀티 에이전트 벤치마크에서 수작업 오케스트레이션을 능가하는가?"
     ],
     "generated_at": "2026-11-07T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "1bc81690ce726ea6",
+      "editorial.whats_new": "893dbb5fd2abeac4",
+      "editorial.take_for_builders": "94297da22e620409",
+      "editorial.why_it_matters": "a2a813080102c563",
+      "editorial.tldr": "1cba955966adc2df",
+      "editorial.beats[0].kicker": "370f346f47cb65d9",
+      "editorial.beats[1].kicker": "ef610c830862d58b",
+      "editorial.beats[2].kicker": "c4f6624585692c95",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "fffb7fff9f307144",
+      "editorial.beats[1].headline": "ede904cbaf2f5eac",
+      "editorial.beats[2].headline": "629dd78a7dda2aa6",
+      "editorial.beats[3].headline": "d4b1f57deaa677d6",
+      "editorial.open_questions[0]": "85380896ea6ee0b6",
+      "editorial.open_questions[1]": "c48c11cc2d237837",
+      "editorial.open_questions[2]": "fc3eece687da2417",
+      "editorial.open_questions[3]": "22066033ff07d8b5",
       "days[0].items[0].editor_note": "b35da8e67f95f4e4",
       "days[1].items[0].editor_note": "572c250f2191983e",
       "days[2].items[0].editor_note": "6823249f9e510f60",

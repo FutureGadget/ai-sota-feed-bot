@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/inference-server",
   "source_hash": "73ace2667ddc7ed1bb311e704bf053cc1c0a27b66b040568fd1831237a895be9",
-  "translated_at": "2026-11-26T05:27:42.110657+00:00",
+  "translated_at": "2026-12-07T04:42:39.624549+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-server",
@@ -28,7 +28,7 @@
           "type": "news",
           "sid": "d5d0815a3aa9b544",
           "published": "2026-11-12T06:19:22+00:00",
-          "editor_note": "취미 개발자용 오픈소스 출발점: 자체 추론 서버를 함께 제공하는 Qwen 추론 트레이스 트레이너."
+          "editor_note": "취미 개발자용 오픈소스 출발점: 자체 추론 서버까지 포함한 Qwen 추론 트레이스 트레이너."
         }
       ]
     },
@@ -44,7 +44,7 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "8da93282dcb219d5",
           "published": "2026-11-13T05:10:32+00:00",
-          "editor_note": "연구 관점: 프라이버시, 비용, 오프라인 사용을 위해 여러 기기에 LLM 추론을 분산하는 로컬 서버."
+          "editor_note": "연구 관점: 프라이버시, 비용, 오프라인 사용을 위해 LLM 추론을 여러 기기에 분산하는 로컬 서버."
         }
       ]
     },
@@ -59,42 +59,62 @@
           "summary_1line": "Explains network design for inference on a few GPU nodes, using a 4-server, 8-GPU example running Llama 3.3 70B with vLLM, and argues that request handling and session count matter more than GPU-to-GPU bandwidth.",
           "sid": "2714f44b3c3e9482",
           "published": "2026-11-25T15:08:38+00:00",
-          "editor_note": "첫 구체적 규모 산정 가이드: vLLM 서버 4대 예시를 들어, 네트워크 설계를 좌우하는 것은 GPU 대역폭이 아니라 세션이라고 주장한다."
+          "editor_note": "첫 구체적 사이징 가이드: vLLM 서버 4대 사례는 GPU 대역폭이 아닌 세션이 네트워크 설계를 좌우한다고 주장한다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a loose thread of three unrelated pieces on running your own LLM inference server, not one developing event. It began with a hobbyist Qwen trainer-plus-server on Show HN (Nov 12) and an arXiv paper on Superfluid, a local server that distributes inference across devices (Nov 13).",
+    "tldr": "직접 운영하는 LLM 추론 서버를 다룬 서로 무관한 세 건을 느슨하게 묶은 것으로, 하나의 전개 중인 사건은 아니다. 11월 12일 Show HN에 올라온 취미 개발자의 Qwen 트레이너 겸 서버와, 11월 13일 공개된 기기 간 추론 분산 로컬 서버 Superfluid의 arXiv 논문에서 시작됐다.",
     "stale": false,
-    "whats_new": "An APNIC post works through a 4-server, 8-GPU vLLM deployment of Llama 3.3 70B and argues request handling and session count, not GPU-to-GPU bandwidth, decide network design at that scale.",
-    "why_it_matters": "For small self-hosted inference fleets, the bottleneck claim shifts sizing effort from interconnect spend toward request routing and concurrency limits.",
-    "take_for_builders": "Before buying faster interconnect for a 2–4 node inference cluster, load-test your real concurrent session count and request mix against the current network first.",
+    "whats_new": "APNIC의 한 게시글이 Llama 3.3 70B를 서버 4대, GPU 8개 규모의 vLLM으로 배포한 사례를 분석하고, 이 규모에서는 GPU 간 대역폭이 아니라 요청 처리와 세션 수가 네트워크 설계를 좌우한다고 주장한다.",
+    "why_it_matters": "소규모 자체 호스팅 추론 환경에서는 병목 주장에 따라 사이징의 초점이 인터커넥트 비용에서 요청 라우팅과 동시성 제한으로 옮겨 간다.",
+    "take_for_builders": "2~4노드 추론 클러스터에서 더 빠른 인터커넥트를 구매하기 전에, 실제 동시 세션 수와 요청 구성을 현재 네트워크에 먼저 부하 테스트해야 한다.",
     "beats": [
       {
-        "kicker": "LOCAL SERVING",
+        "kicker": "로컬 서빙",
         "tone": "launch",
-        "headline": "Self-hosted servers: a Qwen hobby project and the Superfluid paper",
-        "summary": "Two early items frame local serving: one open-source trainer with a bundled server, one research system for spreading a model across local devices.",
+        "headline": "자체 호스팅 서버: Qwen 취미 프로젝트와 Superfluid 논문",
+        "summary": "초기 두 건이 로컬 서빙의 틀을 보여준다. 하나는 서버가 포함된 오픈소스 트레이너, 다른 하나는 모델을 로컬 기기에 분산하는 연구 시스템이다.",
         "sids": [
           "d5d0815a3aa9b544",
           "8da93282dcb219d5"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "지금",
         "tone": "now",
-        "headline": "Few-node GPU inference: network design follows sessions, not bandwidth",
-        "summary": "A worked vLLM example on 8 GPUs across 4 servers moves the thread from single-box serving to small-cluster sizing.",
+        "headline": "소규모 노드 GPU 추론: 네트워크 설계는 대역폭이 아닌 세션을 따른다",
+        "summary": "서버 4대, GPU 8개로 구성한 vLLM 실전 사례가 이 흐름을 단일 장비 서빙에서 소규모 클러스터 사이징으로 넓힌다.",
         "sids": [
           "2714f44b3c3e9482"
         ]
       }
     ],
     "open_questions": [
-      "Does any vLLM or SGLang benchmark confirm that session count outweighs interconnect bandwidth for 70B-class models on 2–4 nodes?",
-      "Does Superfluid release code or measured latency against a single-GPU baseline?"
+      "70B급 모델을 2~4노드에서 돌릴 때 세션 수가 인터커넥트 대역폭보다 중요하다는 점을 확인해 주는 vLLM이나 SGLang 벤치마크가 있는가?",
+      "Superfluid는 코드를 공개하거나 단일 GPU 기준 대비 측정 레이턴시를 제시하는가?"
     ],
     "generated_at": "2026-11-26T00:30:00+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "dc467345f48ad0a7",
+      "editorial.take_for_builders": "21afd324fd11699e",
+      "editorial.why_it_matters": "b9bdf8bb2c160d68",
+      "editorial.tldr": "7e446e8c87cc5d88",
+      "editorial.beats[0].kicker": "f0ab469bb8202522",
+      "editorial.beats[1].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "1ec4c101d324461b",
+      "editorial.beats[1].headline": "d2ff077738a3477d",
+      "editorial.beats[0].summary": "70140488d97d8957",
+      "editorial.beats[1].summary": "7071974c2344ff25",
+      "editorial.open_questions[0]": "39eeb1b4ccb7ce41",
+      "editorial.open_questions[1]": "8268271cabba5316",
+      "days[0].items[0].editor_note": "74ca28d7a6d4c157",
+      "days[1].items[0].editor_note": "d0ed4c03eecd093b",
+      "days[2].items[0].editor_note": "75e98e338183d85c"
+    }
   }
 }

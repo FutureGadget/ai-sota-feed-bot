@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/dflash-speculative-decoding-on-nvidia-blackwell",
   "source_hash": "7c63f5839bc9f4e322aed28649d3f73ec0cb59a37b7339b6ea15e7737319b752",
-  "translated_at": "2026-12-06T08:10:40.418083+00:00",
+  "translated_at": "2026-12-07T04:59:07.081092+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "dflash-speculative-decoding-on-nvidia-blackwell",
@@ -67,16 +67,16 @@
     }
   ],
   "editorial": {
-    "tldr": "Speculative decoding — drafting candidate tokens ahead of the target model to cut serving latency — is a known lever for LLM inference cost. NVIDIA's June 23 developer post introduced DFlash, a speculator built on the target model's own KV projections, claiming up to 15x throughput gains on Blackwell GPUs, and Modal adopted it in production days later with its own open-source speculator models.",
+    "tldr": "Speculative decoding — генерация токенов-кандидатов заранее, до целевой модели, чтобы снизить задержку сервинга — давно известный способ удешевить инференс LLM. В публикации для разработчиков от 23 июня NVIDIA представила DFlash — спекулятор, построенный на KV-проекциях самой целевой модели, и заявила о приросте пропускной способности до 15x на GPU Blackwell. Через несколько дней Modal внедрила его в продакшене со своими опенсорсными моделями-спекуляторами.",
     "stale": false,
-    "whats_new": "vLLM and AMD Quark shipped EAGLE-3 speculative decoding for AMD Instinct GPUs on Jul 13, reporting up to 2.00x throughput for Kimi-K2.5 and 1.79x for MiniMax-M2.5 — the first non-NVIDIA vendor to validate speculative decoding as a production latency lever.",
-    "why_it_matters": "Speculative decoding is no longer an NVIDIA/SGLang-only trick: if you're serving on AMD Instinct, vLLM plus AMD Quark now gives you an off-the-shelf EAGLE-3 path alongside DFlash's Blackwell/SGLang path, so hardware choice no longer forces you to build custom draft models.",
-    "take_for_builders": "Running inference on Blackwell with SGLang? Evaluate the open-source DFlash speculators. On AMD Instinct? vLLM plus AMD Quark now ships EAGLE-3 with reported 1.8–2x throughput gains for Kimi-K2.5/MiniMax-M2.5 — check either path before building custom speculative decoding.",
+    "whats_new": "vLLM и AMD Quark 13 июля выпустили speculative decoding EAGLE-3 для GPU AMD Instinct: заявленный прирост пропускной способности — до 2,00x для Kimi-K2.5 и 1,79x для MiniMax-M2.5. Это первый вендор помимо NVIDIA, подтвердивший, что speculative decoding работает как рычаг снижения задержки в продакшене.",
+    "why_it_matters": "Speculative decoding больше не прерогатива одних лишь NVIDIA и SGLang: при сервинге на AMD Instinct связка vLLM и AMD Quark теперь даёт готовое решение на базе EAGLE-3, а для Blackwell и SGLang есть DFlash. Выбор железа больше не заставляет строить собственные черновые модели.",
+    "take_for_builders": "Запускаете инференс на Blackwell с SGLang? Оцените опенсорсные спекуляторы DFlash. Работаете на AMD Instinct? Связка vLLM и AMD Quark теперь включает EAGLE-3 с заявленным приростом пропускной способности в 1,8–2x для Kimi-K2.5/MiniMax-M2.5. Прежде чем писать собственный speculative decoding, проверьте оба варианта.",
     "status": {
-      "state": "Spreading across hardware vendors",
+      "state": "Распространение на оборудование разных вендоров",
       "tone": "rising",
       "changed": "2026-07-13",
-      "detail": "AMD Instinct gains its own speculative-decoding path (EAGLE-3 via vLLM + AMD Quark), following NVIDIA's DFlash launch and Modal's production adoption on Blackwell.",
+      "detail": "Для AMD Instinct появился собственный путь speculative decoding (EAGLE-3 через vLLM и AMD Quark) — вслед за запуском DFlash от NVIDIA и внедрением Modal в продакшене на Blackwell.",
       "track": [
         {
           "label": "launch",
@@ -100,36 +100,36 @@
     },
     "beats": [
       {
-        "kicker": "LAUNCH",
+        "kicker": "ЗАПУСК",
         "tone": "launch",
-        "headline": "NVIDIA introduces DFlash, claiming up to 15x inference gains on Blackwell",
-        "summary": "DFlash generates draft tokens in parallel using the target model's own KV projections, invented by Jian Chen and collaborators at Z Lab.",
+        "headline": "NVIDIA представила DFlash и заявила о приросте скорости инференса до 15x на Blackwell",
+        "summary": "DFlash параллельно генерирует черновые токены, используя KV-проекции самой целевой модели; метод придумали Jian Chen и коллеги из Z Lab.",
         "sids": [
           "99bd515fd5fd8083"
         ]
       },
       {
-        "kicker": "ADOPTED",
+        "kicker": "ВНЕДРЕНО",
         "tone": "rising",
-        "headline": "Modal ships open-source DFlash speculator models with Z Lab and SGLang",
-        "summary": "Modal reports DFlash as its best-performing speculative-decoding technique, with a Qwen speculator improving over multi-token prediction by 50%+.",
+        "headline": "Modal выпустила опенсорсные модели-спекуляторы DFlash вместе с Z Lab и SGLang",
+        "summary": "Modal называет DFlash самым эффективным из своих методов speculative decoding: спекулятор для Qwen превзошёл multi-token prediction более чем на 50%.",
         "sids": [
           "62173e9d865bdec2"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "AMD Instinct gets its own speculative-decoding path via EAGLE-3 and vLLM",
-        "summary": "AMD Quark trains and quantizes EAGLE-3 draft models served through vLLM on AMD Instinct GPUs, delivering up to 2.00x throughput for Kimi-K2.5 and 1.79x for MiniMax-M2.5.",
+        "headline": "У AMD Instinct появился собственный путь speculative decoding на основе EAGLE-3 и vLLM",
+        "summary": "AMD Quark обучает и квантизует черновые модели EAGLE-3, которые обслуживаются через vLLM на GPU AMD Instinct; прирост пропускной способности — до 2,00x для Kimi-K2.5 и 1,79x для MiniMax-M2.5.",
         "sids": [
           "f0c08e4beff850db"
         ]
       }
     ],
     "open_questions": [
-      "Does DFlash's speedup hold on non-Blackwell GPUs, or is it Blackwell-specific?",
-      "Will DFlash itself get ported to AMD/vLLM, or does EAGLE-3 stay the AMD-side technique?"
+      "Сохраняется ли ускорение DFlash на GPU помимо Blackwell, или оно характерно только для Blackwell?",
+      "Портируют ли сам DFlash на AMD и vLLM, или EAGLE-3 останется основным методом для AMD?"
     ],
     "provenance": {
       "99bd515fd5fd8083": {
@@ -144,6 +144,23 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "f8f557f984b97552",
+      "editorial.status.detail": "b5e9e8b6d8671d29",
+      "editorial.whats_new": "04be9e01b2df7433",
+      "editorial.take_for_builders": "955f95cd8feb78bc",
+      "editorial.why_it_matters": "26f05c81d0eea556",
+      "editorial.tldr": "0450f99ba195d16d",
+      "editorial.beats[0].kicker": "9612769f08f06e72",
+      "editorial.beats[1].kicker": "06d1f9ebb8ffc613",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "2ed30a04312b8c78",
+      "editorial.beats[1].headline": "cafad1029851076d",
+      "editorial.beats[2].headline": "a6b1756f09b79743",
+      "editorial.beats[0].summary": "9ca2fd6103e331ba",
+      "editorial.beats[1].summary": "b9bb131dff871eeb",
+      "editorial.beats[2].summary": "f2296085897b0859",
+      "editorial.open_questions[0]": "d54921fbb1ab7ece",
+      "editorial.open_questions[1]": "9f9e9dd08b6840c5",
       "days[0].items[0].editor_note": "3b96a52f459a6872",
       "days[1].items[0].editor_note": "85cf4d4795a2d37d",
       "days[2].items[0].editor_note": "0629ac9160f0480d"

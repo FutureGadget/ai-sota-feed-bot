@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/continual-learning",
   "source_hash": "4a1dd6328c64e0d323b27ec6df7ee5f766e6a04e0317c1e2398da9a13cae3e8b",
-  "translated_at": "2026-12-06T07:33:50.307643+00:00",
+  "translated_at": "2026-12-07T04:40:34.670779+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "continual-learning",
@@ -104,43 +104,43 @@
     }
   ],
   "editorial": {
-    "tldr": "November's continual-learning papers started with cheaper adapters: RASP (Nov 2) keeps one fixed-size LoRA instead of a branch per session, and a Nov 9 paper shares one prompt across tasks with no rehearsal data. On Nov 18 the thread moved toward deployment, adding specialist vision models to a trained agent's tools and running continual learning on edge devices.",
+    "tldr": "11월의 지속 학습 논문은 더 저렴한 어댑터에서 출발했다. RASP(11월 2일)는 세션마다 브랜치를 만드는 대신 고정 크기 LoRA 하나를 유지하고, 11월 9일 논문은 리허설 데이터 없이 여러 태스크가 프롬프트 하나를 공유한다. 11월 18일에는 흐름이 배포 쪽으로 옮겨가, 학습된 에이전트의 도구에 전문 비전 모델을 추가하고 엣지 디바이스에서 지속 학습을 실행하는 연구가 나왔다.",
     "stale": false,
-    "whats_new": "Nov 19: two papers carry continual learning into reinforcement learning, one choosing replay by policy improvement and the other using grid-cell-inspired successor features as a reusable basis across changing tasks.",
-    "why_it_matters": "Updating a deployed model or agent without retraining or regressions is the cost problem here; fixed-size adapters, incremental tool addition and targeted replay are the candidate mechanisms.",
-    "take_for_builders": "Do not adopt yet; if you add tools or fine-tune adapters on a live agent, rerun the old task evals after each update to catch regressions.",
+    "whats_new": "11월 19일: 논문 두 편이 지속 학습을 강화학습으로 확장한다. 한 편은 정책 개선 정도에 따라 리플레이를 선택하고, 다른 한 편은 격자 세포에서 착안한 successor feature를 변화하는 태스크 전반에서 재사용 가능한 기저로 사용한다.",
+    "why_it_matters": "배포된 모델이나 에이전트를 재학습이나 성능 저하 없이 업데이트하는 것이 핵심 비용 문제다. 고정 크기 어댑터, 점진적 도구 추가, 표적 리플레이가 후보 메커니즘이다.",
+    "take_for_builders": "아직 도입하지 말 것. 운영 중인 에이전트에 도구를 추가하거나 어댑터를 파인튜닝한다면, 업데이트할 때마다 기존 태스크 평가를 다시 실행해 성능 저하를 확인해야 한다.",
     "status": {
-      "state": "Developing · research",
+      "state": "개발 중 · 연구",
       "tone": "rising",
       "changed": "2026-11-19",
-      "detail": "Six arXiv papers in November on a shared theme rather than one event; all research-stage, none shipped in a product or framework."
+      "detail": "11월 arXiv 논문 6편이 단일 사건이 아니라 하나의 공통 주제를 다룬다. 모두 연구 단계이며, 제품이나 프레임워크로 출시된 것은 없다."
     },
     "beats": [
       {
-        "kicker": "ADAPTERS",
+        "kicker": "어댑터",
         "tone": "launch",
-        "headline": "Fixed-cost adapters replace per-task growth",
-        "summary": "Two vision-transformer papers bound parameter cost: one stationary-size LoRA, then one shared prompt with no replay buffer.",
+        "headline": "태스크별 증가 대신 고정 비용 어댑터",
+        "summary": "비전 트랜스포머 논문 두 편이 파라미터 비용에 상한을 둔다. 하나는 크기가 일정한 LoRA, 다른 하나는 리플레이 버퍼 없이 공유하는 단일 프롬프트다.",
         "sids": [
           "d8518666be6b2970",
           "de25d9c4c09e2ab0"
         ]
       },
       {
-        "kicker": "DEPLOYMENT",
+        "kicker": "배포",
         "tone": "rising",
-        "headline": "Continual learning reaches agent tool spaces and edge hardware",
-        "summary": "Incremental tool addition for multimodal agents and an end-to-end edge platform, both on Nov 18.",
+        "headline": "지속 학습, 에이전트 도구 공간과 엣지 하드웨어로 확장",
+        "summary": "멀티모달 에이전트를 위한 점진적 도구 추가와 엔드 투 엔드 엣지 플랫폼. 둘 다 11월 18일에 나왔다.",
         "sids": [
           "3d0b2294ca5ad80c",
           "1efbc276679369d7"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "The thread branches into continual reinforcement learning",
-        "summary": "Two Nov 19 papers target agents whose task changes: replay chosen by policy improvement, and successor features built on a grid-cell basis.",
+        "headline": "흐름이 지속 강화학습으로 갈라진다",
+        "summary": "11월 19일 논문 두 편은 태스크가 바뀌는 에이전트를 겨냥한다. 하나는 정책 개선 정도로 리플레이를 고르고, 다른 하나는 격자 세포 기저 위에 successor feature를 구성한다.",
         "sids": [
           "3e8eb23833610c66",
           "4554d13ae5865101"
@@ -148,16 +148,35 @@
       }
     ],
     "open_questions": [
-      "Does the tool-space extension paper show that adding a specialist model leaves existing tool-use accuracy unchanged?",
-      "Do RASP or the single-prompt method report results beyond vision transformers, on LLMs?",
-      "Does Hypnos release code or report on-device memory and latency figures?",
-      "Do the continual RL papers test on language-model agents, or only on classic RL environments?"
+      "도구 공간 확장 논문은 전문 모델을 추가해도 기존 도구 사용 정확도가 변하지 않는다는 점을 보여주는가?",
+      "RASP나 단일 프롬프트 방식은 비전 트랜스포머를 넘어 LLM에서의 결과도 보고하는가?",
+      "Hypnos는 코드를 공개하거나 온디바이스 메모리와 레이턴시 수치를 보고하는가?",
+      "지속 강화학습 논문들은 언어 모델 에이전트에서 테스트하는가, 아니면 고전적인 강화학습 환경에서만 테스트하는가?"
     ],
     "generated_at": "2026-11-23T00:12:24Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "a286842f109b4c7d",
+      "editorial.status.detail": "abe3fcffab4f7dc1",
+      "editorial.whats_new": "f3235038012a19d8",
+      "editorial.take_for_builders": "0ad718e150eb2058",
+      "editorial.why_it_matters": "95fa9f5e5315bb70",
+      "editorial.tldr": "5393b213d8afd6d4",
+      "editorial.beats[0].kicker": "2f3ca673d780c1ff",
+      "editorial.beats[1].kicker": "feb892b2eb317276",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "658a34c44816de66",
+      "editorial.beats[1].headline": "eee013e98229d7d3",
+      "editorial.beats[2].headline": "f041361856a654d5",
+      "editorial.beats[0].summary": "5ee849b72153e03a",
+      "editorial.beats[1].summary": "afeee0a5b303ce93",
+      "editorial.beats[2].summary": "a40af4b879aa1489",
+      "editorial.open_questions[0]": "fe470558131e6070",
+      "editorial.open_questions[1]": "d09e1e77ed13e934",
+      "editorial.open_questions[2]": "a0575f26da4d424b",
+      "editorial.open_questions[3]": "a3573b602fdbaae3",
       "days[0].items[0].editor_note": "9faee87a10ab9fd9",
       "days[1].items[0].editor_note": "ad1047acdfbb4a43",
       "days[2].items[0].editor_note": "8153e0b9faab52e0",

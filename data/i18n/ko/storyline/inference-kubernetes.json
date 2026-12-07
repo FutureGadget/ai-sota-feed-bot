@@ -2,8 +2,8 @@
   "locale": "ko",
   "source_path": "/storyline/inference-kubernetes",
   "source_hash": "bc262e42d4086c614f9e8a5feede260bb9fe97c77aa7ee19c9b058e83f165ab1",
-  "translated_at": "2026-11-10T04:50:20.725609+00:00",
-  "model": "google-translate-v2",
+  "translated_at": "2026-12-07T04:42:37.998146+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-kubernetes",
   "label": "Inference Kubernetes",
@@ -30,7 +30,7 @@
           "summary_1line": "Kinference is a new open source inference control plane for building scalable inference platforms with vLLM and Kubernetes, providing token rate limiting, tenant usage and cost tracking, intelligent load balancing, an...",
           "sid": "2aca440b2c0823d7",
           "published": "2026-11-04T00:00:00+00:00",
-          "editor_note": "첫 번째 발표: 토큰 속도 제한, 테넌트 사용량 및 비용 추적, vLLM용 로드 밸런싱을 포괄하는 오픈 소스 제어 플레인이 출시되었습니다."
+          "editor_note": "첫 발표: vLLM용 오픈소스 컨트롤 플레인으로, 토큰 레이트 리미팅, 테넌트 사용량 및 비용 추적, 로드 밸런싱을 지원한다."
         }
       ]
     },
@@ -45,7 +45,7 @@
           "summary_1line": "Distributed Inference Benchmarks: [K]Inference vs. Plain Kubernetes",
           "sid": "509ceae27e7b57e7",
           "published": "2026-11-05T19:07:41+00:00",
-          "editor_note": "Hacker News에 Kinference와 일반 Kubernetes를 비교하는 벤치마크 게시물이 공유되었습니다."
+          "editor_note": "Kinference를 기본 Kubernetes와 비교한 벤치마크 글로, Hacker News에 공유됐다."
         }
       ]
     },
@@ -60,53 +60,75 @@
           "summary_1line": "In this episode, Edoardo Vacchi discusses the evolving landscape of WebAssembly on the backend, running Java workloads on GPUs using TornadoVM, and optimizing distributed AI inference using llm-d and vLLM on Kubernete...",
           "sid": "1d4bb99a8acae991",
           "published": "2026-11-09T11:00:00+00:00",
-          "editor_note": "Edoardo Vacchi와 함께 Kubernetes 환경에서 llm-d와 vLLM에 대해 이야기하며 Kinference를 넘어 더 넓은 주제로 확장해 봅니다."
+          "editor_note": "Edoardo Vacchi가 출연해 Kubernetes 위의 llm-d와 vLLM을 다룬 팟캐스트로, 논의를 Kinference 너머로 넓힌다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "On Nov 4 the vLLM project introduced Kinference, an open source inference control plane for vLLM on Kubernetes. A benchmark post comparing it against plain Kubernetes followed a day later.",
+    "tldr": "11월 4일 vLLM 프로젝트는 Kubernetes에서 vLLM을 위한 오픈소스 추론 컨트롤 플레인 Kinference를 공개했다. 하루 뒤에는 이를 기본 Kubernetes와 비교한 벤치마크 글이 올라왔다.",
     "stale": false,
-    "whats_new": "An InfoQ podcast (Nov 9) places llm-d and vLLM on Kubernetes in the wider distributed-inference conversation, alongside WebAssembly on the backend and TornadoVM for Java on GPUs.",
-    "why_it_matters": "Serving LLMs on Kubernetes is moving from generic pod scheduling toward inference-aware control planes (token rate limiting, tenant cost tracking, load balancing), which changes what a platform team builds versus adopts.",
-    "take_for_builders": "If you run vLLM on Kubernetes, read the Kinference benchmark methodology and rerun it on your own traffic mix before replacing your current routing and rate limiting.",
+    "whats_new": "InfoQ 팟캐스트(11월 9일)는 Kubernetes 위의 llm-d와 vLLM을 분산 추론 논의의 큰 흐름 속에 놓고, 백엔드의 WebAssembly, GPU에서 Java를 돌리는 TornadoVM과 함께 다룬다.",
+    "why_it_matters": "Kubernetes에서 LLM을 서빙하는 방식이 범용 파드 스케줄링에서 추론 특화 컨트롤 플레인(토큰 레이트 리미팅, 테넌트별 비용 추적, 로드 밸런싱)으로 옮겨가고 있으며, 이에 따라 플랫폼 팀이 직접 구축할 것과 도입할 것의 기준이 달라진다.",
+    "take_for_builders": "Kubernetes에서 vLLM을 운영한다면 Kinference 벤치마크 방법론을 읽고, 현재의 라우팅과 레이트 리미팅을 교체하기 전에 자체 트래픽 구성으로 다시 실행해 보는 것이 좋다.",
     "status": {
-      "state": "Emerging",
+      "state": "부상 중",
       "tone": "rising",
       "changed": "2026-11-09",
-      "detail": "Inference-aware Kubernetes tooling is getting launch, benchmark and practitioner coverage, but only one benchmark post exists so far."
+      "detail": "추론 특화 Kubernetes 도구가 출시, 벤치마크, 실무자 관점의 글로 다뤄지고 있지만, 벤치마크 글은 아직 하나뿐이다."
     },
     "beats": [
       {
-        "kicker": "LAUNCH",
+        "kicker": "출시",
         "tone": "launch",
-        "headline": "Kinference debuts as an inference control plane for vLLM on Kubernetes",
+        "headline": "Kinference, Kubernetes 위 vLLM용 추론 컨트롤 플레인으로 등장",
         "sids": [
           "2aca440b2c0823d7"
         ]
       },
       {
-        "kicker": "EVIDENCE",
+        "kicker": "근거",
         "tone": "rising",
-        "headline": "Buoyant benchmarks Kinference against plain Kubernetes",
+        "headline": "Buoyant, Kinference를 기본 Kubernetes와 비교한 벤치마크 공개",
         "sids": [
           "509ceae27e7b57e7"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Practitioner view: llm-d and vLLM on Kubernetes, plus Wasm and TornadoVM",
+        "headline": "실무자 관점: Kubernetes 위의 llm-d와 vLLM, 그리고 Wasm과 TornadoVM",
         "sids": [
           "1d4bb99a8acae991"
         ]
       }
     ],
     "open_questions": [
-      "Does an independent benchmark, not from the Kinference or Buoyant side, reproduce the comparison against plain Kubernetes?",
-      "How do Kinference and llm-d compare on features such as load balancing and tenant usage tracking?"
+      "Kinference나 Buoyant와 무관한 독립 벤치마크에서도 기본 Kubernetes와의 비교 결과가 재현되는가?",
+      "로드 밸런싱, 테넌트 사용량 추적 같은 기능 면에서 Kinference와 llm-d는 어떻게 다른가?"
     ],
     "generated_at": "2026-11-10T00:30:00+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.status.state": "96341c76e6335f56",
+      "editorial.status.detail": "dfdb67c5f8147c08",
+      "editorial.whats_new": "079f333612575c91",
+      "editorial.take_for_builders": "83273eda34164ae2",
+      "editorial.why_it_matters": "2519b9e11cb387e5",
+      "editorial.tldr": "259033496293a68b",
+      "editorial.beats[0].kicker": "9612769f08f06e72",
+      "editorial.beats[1].kicker": "c0f115f0523fb9b0",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "5958bbe61ea9a145",
+      "editorial.beats[1].headline": "7d509923831f51a0",
+      "editorial.beats[2].headline": "98c0b441990e2bcb",
+      "editorial.open_questions[0]": "fe870252ba19a25b",
+      "editorial.open_questions[1]": "b0fe7d54a92083ca",
+      "days[0].items[0].editor_note": "4582a437a544fd06",
+      "days[1].items[0].editor_note": "e3137b74bc175bdf",
+      "days[2].items[0].editor_note": "63aab73c780e01de"
+    }
   }
 }

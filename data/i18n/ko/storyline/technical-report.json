@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/technical-report",
   "source_hash": "d77e86cf279292344110108eedfb160fcacc772a864679b103cc1f20422d6df5",
-  "translated_at": "2026-12-02T18:39:22.816936+00:00",
+  "translated_at": "2026-12-07T04:46:13.617154+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "technical-report",
@@ -30,7 +30,7 @@
           "why_it_matters": "Matches feed focus: agent, evaluation.",
           "sid": "b0b6c263afe6d2d0",
           "published": "2026-11-18T15:46:14+00:00",
-          "editor_note": "희소 확산(diffusion) LM으로 스레드를 시작한다. 자기회귀 방식이 표준인 상황에서 다른 디코딩 접근법을 취한다."
+          "editor_note": "자기회귀 방식이 표준인 가운데, 다른 디코딩 방식을 쓰는 희소 디퓨전 LM으로 흐름을 연다."
         }
       ]
     },
@@ -46,7 +46,7 @@
           "why_it_matters": "Matches feed focus: agentic, evaluation.",
           "sid": "df883eb99e24a75f",
           "published": "2026-11-19T16:28:23+00:00",
-          "editor_note": "대형 모델 쪽을 더한다. 에이전트 작업을 겨냥한 501B 희소 MoE로, 1M 토큰 컨텍스트와 비동기 RL 후속 학습을 갖췄다."
+          "editor_note": "대규모 쪽을 더한다. 에이전트 작업을 겨냥한 501B 희소 MoE로, 1M 토큰 컨텍스트와 비동기 RL 사후 학습을 갖췄다."
         }
       ]
     },
@@ -62,7 +62,7 @@
           "why_it_matters": "Matches feed focus: eval.",
           "sid": "8dc412120c61e17c",
           "published": "2026-11-24T18:51:29+00:00",
-          "editor_note": "모델에서 에이전트 메모리로 초점이 옮겨간다. 원본 대화에 대한 어휘 기반 검색을 다루며 벤치마크 점수를 제시한다."
+          "editor_note": "모델에서 에이전트 메모리로 넘어간다. 원본 대화에 대한 어휘 기반 검색과 벤치마크 점수를 다룬다."
         }
       ]
     },
@@ -78,54 +78,81 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "79513807ce2fade2",
           "published": "2026-11-30T17:05:10+00:00",
-          "editor_note": "최신 항목은 언어 모델에서 완전히 벗어나, 플래너와 임바디드 에이전트가 구동하는 휴머노이드 로봇 제어를 다룬다."
+          "editor_note": "최신 항목은 언어 모델을 완전히 벗어나, 플래너와 임바디드 에이전트가 구동하는 휴머노이드 로봇 제어를 다룬다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a loose thread of unrelated arXiv technical reports, not one developing event. It opened Nov 18 with sparse MoE models, the Clover diffusion LM (35B total, 3B active) and Beam (501.3B total, 23.4B active, 1M-token context), then added SAG-Mem-1.0, an agent memory layer built on raw dialogue chunks and a lexical index.",
+    "tldr": "서로 관련 없는 arXiv 기술 보고서가 느슨하게 이어진 흐름이며, 하나의 진행 중인 사건은 아니다. 11월 18일 희소 MoE 모델인 Clover 디퓨전 LM(총 35B, 활성 3B)과 Beam(총 501.3B, 활성 23.4B, 1M 토큰 컨텍스트)으로 시작했고, 이후 원본 대화 청크와 어휘 기반 인덱스로 만든 에이전트 메모리 계층 SAG-Mem-1.0이 추가됐다.",
     "stale": false,
-    "whats_new": "HoloMotion-2's report (Nov 30) targets general-purpose humanoid control, arguing for interfaces that serve teleoperators, motion planners, and high-level embodied agents rather than one rigid tracking format.",
-    "why_it_matters": "The reports span different serving shapes: sparse MoE models up to 501B, a memory layer that skips LLM calls at write time, and now a humanoid control stack meant to take commands from embodied agents.",
-    "take_for_builders": "Treat these as research reads. If you run agent memory, benchmark SAG-Mem's no-LLM chunk-and-index approach against your summarization pipeline on LoCoMo or LongMemEval before paying for write-time LLM calls.",
+    "whats_new": "HoloMotion-2 보고서(11월 30일)는 범용 휴머노이드 제어를 다루며, 하나의 경직된 트래킹 형식 대신 원격 조작자, 모션 플래너, 상위 수준 임바디드 에이전트를 모두 지원하는 인터페이스가 필요하다고 주장한다.",
+    "why_it_matters": "이번 보고서들은 서빙 형태가 서로 다르다. 최대 501B 규모의 희소 MoE 모델, 쓰기 시점에 LLM 호출을 건너뛰는 메모리 계층, 그리고 임바디드 에이전트의 명령을 받도록 설계된 휴머노이드 제어 스택이 그 예다.",
+    "take_for_builders": "이들은 연구 참고용으로 읽자. 에이전트 메모리를 운영한다면 쓰기 시점의 LLM 호출 비용을 부담하기 전에, LLM 없이 청크를 나눠 인덱싱하는 SAG-Mem 방식을 LoCoMo나 LongMemEval에서 기존 요약 파이프라인과 비교해 볼 만하다.",
     "beats": [
       {
-        "kicker": "SPARSE MoE",
+        "kicker": "희소 MoE",
         "tone": "launch",
-        "headline": "Clover and Beam report sparse mixture-of-experts models at two scales",
-        "summary": "Clover is a 35B/3B-active diffusion LM with thinking mode; Beam is a 501.3B/23.4B-active model for coding and agentic tasks with a 1M-token context.",
+        "headline": "Clover와 Beam, 두 가지 규모의 희소 mixture-of-experts 모델 공개",
+        "summary": "Clover는 활성 파라미터 3B, 총 35B의 디퓨전 LM으로 사고 모드를 지원한다. Beam은 활성 23.4B, 총 501.3B 모델로 코딩과 에이전트 작업을 겨냥하며 1M 토큰 컨텍스트를 갖췄다.",
         "sids": [
           "b0b6c263afe6d2d0",
           "df883eb99e24a75f"
         ]
       },
       {
-        "kicker": "AGENT MEMORY",
+        "kicker": "에이전트 메모리",
         "tone": "rising",
-        "headline": "SAG-Mem-1.0: agent memory from raw chunks and a lexical index",
-        "summary": "No LLM processing at write time; reported 83.08 on LoCoMo and 80.20 on LongMemEval.",
+        "headline": "SAG-Mem-1.0: 원본 청크와 어휘 인덱스로 만드는 에이전트 메모리",
+        "summary": "쓰기 시점에 LLM 처리가 없으며, LoCoMo 83.08, LongMemEval 80.20을 기록했다고 보고했다.",
         "sids": [
           "8dc412120c61e17c"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "HoloMotion-2 moves the thread to humanoid control",
-        "summary": "A control interface meant to serve teleoperators, motion planners, and high-level embodied agents.",
+        "headline": "HoloMotion-2, 흐름을 휴머노이드 제어로 옮기다",
+        "summary": "원격 조작자, 모션 플래너, 상위 수준 임바디드 에이전트를 모두 지원하도록 설계된 제어 인터페이스.",
         "sids": [
           "79513807ce2fade2"
         ]
       }
     ],
     "open_questions": [
-      "Are the Clover or Beam weights released under a license that permits commercial use?",
-      "Do mainstream inference servers support Clover's diffusion decoding, or does it need a custom runtime?",
-      "Does Beam's 1M-token context hold up on long-context agentic benchmarks run outside the authors' lab?",
-      "Do SAG-Mem's LoCoMo and LongMemEval scores hold up against LLM-summarized memory baselines under independent replication?",
-      "What command interface does HoloMotion-2 expose to high-level embodied agents, and is its code released?"
+      "Clover나 Beam의 가중치는 상업적 사용을 허용하는 라이선스로 공개됐는가?",
+      "주요 추론 서버가 Clover의 디퓨전 디코딩을 지원하는가, 아니면 별도 런타임이 필요한가?",
+      "Beam의 1M 토큰 컨텍스트는 저자 연구실 밖에서 수행한 장문 컨텍스트 에이전트 벤치마크에서도 유지되는가?",
+      "SAG-Mem의 LoCoMo, LongMemEval 점수는 독립적인 재현에서도 LLM 요약 기반 메모리 베이스라인 대비 유효한가?",
+      "HoloMotion-2는 상위 수준 임바디드 에이전트에 어떤 명령 인터페이스를 제공하며, 코드는 공개됐는가?"
     ],
     "generated_at": "2026-12-02T00:13:38Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "025cfea7e9f0e65f",
+      "editorial.take_for_builders": "f92834b7492440e9",
+      "editorial.why_it_matters": "a3cf226c17dd9c34",
+      "editorial.tldr": "a02b972c22b091d3",
+      "editorial.beats[0].kicker": "ddc2304300883e16",
+      "editorial.beats[1].kicker": "487afdb4f4b3845b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "71a6eb36b113f92d",
+      "editorial.beats[1].headline": "b1c57681b0134805",
+      "editorial.beats[2].headline": "cd33631a42978e67",
+      "editorial.beats[0].summary": "0bb1bdf113d4ce23",
+      "editorial.beats[1].summary": "28d93f084b67dbff",
+      "editorial.beats[2].summary": "5aec59f918df3f81",
+      "editorial.open_questions[0]": "8cfd5e3f37cae566",
+      "editorial.open_questions[1]": "9cce6c628ce79b8b",
+      "editorial.open_questions[2]": "de5c0093224f4b20",
+      "editorial.open_questions[3]": "5942390ad76486db",
+      "editorial.open_questions[4]": "eb4e906b9edcf174",
+      "days[0].items[0].editor_note": "ff289371d9cc940b",
+      "days[1].items[0].editor_note": "6da545244548f825",
+      "days[2].items[0].editor_note": "5f1395980da333d0",
+      "days[3].items[0].editor_note": "af4a64eaaa5904bd"
+    }
   }
 }

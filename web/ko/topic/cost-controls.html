@@ -1,39 +1,43 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-editorial-opened="/topic/cost-controls">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>비용 통제: 예산, 계량 및 작업별 귀속 | LLM Digest</title>
-  <meta name="description" content="agent 지출을 관측 가능하고 한정되게 만드세요. 작업, 사용자, 도구별로 토큰 사용량을 계량하고, 작업 단위로 귀속하고, 예산과 hard cap을 두고, 캐싱으로 고정 오버헤드를 줄입니다." />
+  <title>비용 통제: 예산, 계측, 작업별 귀속 — agent engineering | LLM Digest</title>
+  <meta name="description" content="에이전트 지출을 관측 가능하고 한도 내에 두는 방법이다. 작업, 사용자, 도구별로 토큰 사용량을 계측하고, 이를 작업 단위(요청, PR)에 귀속시키며, 예산과 하드 캡을 설정해 폭주 루프가 청구서가 아니라 한도에 먼저 걸리게 하고, 캐싱으로 고정 오버헤드를 줄인다. 이런 가드레일은 에이전트 *바깥*에서 작동하며, 토큰 수 자체를 줄이는 아키텍처 차원의 수단을 보완한다." />
   <link rel="canonical" href="https://www.llm-digest.com/ko/topic/cost-controls" />
   <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/cost-controls" />
   <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/cost-controls" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/cost-controls" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/cost-controls" />
   <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/cost-controls" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="manifest" href="/site-ko.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
-  <meta property="og:title" content="비용 통제: 예산, 계량 및 작업별 귀속" />
-  <meta property="og:description" content="agent 지출을 관측 가능하고 한정되게 만드세요. 작업, 사용자, 도구별로 토큰 사용량을 계량하고, 작업 단위로 귀속하고, 예산과 hard cap을 두고, 캐싱으로 고정 오버헤드를 줄입니다." />
+  <meta property="og:title" content="비용 통제: 예산, 계측, 작업별 귀속" />
+  <meta property="og:description" content="에이전트 지출을 관측 가능하고 한도 내에 두는 방법이다. 작업, 사용자, 도구별로 토큰 사용량을 계측하고, 이를 작업 단위(요청, PR)에 귀속시키며, 예산과 하드 캡을 설정해 폭주 루프가 청구서가 아니라 한도에 먼저 걸리게 하고, 캐싱으로 고정 오버헤드를 줄인다. 이런 가드레일은 에이전트 *바깥*에서 작동하며, 토큰 수 자체를 줄이는 아키텍처 차원의 수단을 보완한다." />
   <meta property="og:url" content="https://www.llm-digest.com/ko/topic/cost-controls" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-cost-controls-ko.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-cost-controls-ko.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="비용 통제: 예산, 계량 및 작업별 귀속" />
-  <meta name="twitter:description" content="agent 지출을 관측 가능하고 한정되게 만드세요. 작업, 사용자, 도구별로 토큰 사용량을 계량하고, 작업 단위로 귀속하고, 예산과 hard cap을 두고, 캐싱으로 고정 오버헤드를 줄입니다." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "비용 통제: 예산, 계량 및 작업별 귀속", "description": "Make agent spend observable and bounded: meter token usage per task, user, and tool; attribute it to the unit of work (a request, a PR); set budgets and hard caps so a runaway loop trips a limit instead of the invoice; and cut fixed overhead with…", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/cost-controls", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "비용 통제: 예산, 계량 및 작업별 귀속", "item": "https://www.llm-digest.com/topic/cost-controls"}]}]}</script>
+  <meta name="twitter:title" content="비용 통제: 예산, 계측, 작업별 귀속" />
+  <meta name="twitter:description" content="에이전트 지출을 관측 가능하고 한도 내에 두는 방법이다. 작업, 사용자, 도구별로 토큰 사용량을 계측하고, 이를 작업 단위(요청, PR)에 귀속시키며, 예산과 하드 캡을 설정해 폭주 루프가 청구서가 아니라 한도에 먼저 걸리게 하고, 캐싱으로 고정 오버헤드를 줄인다. 이런 가드레일은 에이전트 *바깥*에서 작동하며, 토큰 수 자체를 줄이는 아키텍처 차원의 수단을 보완한다." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "비용 통제: 예산, 계측, 작업별 귀속", "description": "에이전트 지출을 관측 가능하고 한도 내에 두는 방법이다. 작업, 사용자, 도구별로 토큰 사용량을 계측하고, 이를 작업 단위(요청, PR)에 귀속시키며, 예산과 하드 캡을 설정해 폭주 루프가 청구서가 아니라 한도에 먼저 걸리게 하고, 캐싱으로 고정 오버헤드를 줄인다. 이런 가드레일은 에이전트 *바깥*에서 작동하며, 토큰 수 자체를 줄이는 아키텍처 차원의 수단을 보완한다.", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/cost-controls", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "비용 통제: 예산, 계측, 작업별 귀속", "item": "https://www.llm-digest.com/topic/cost-controls"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261107-ui-base" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261107-tabs-row" />
-  <script defer src="/posthog-client.js?v=20261114-engaged-visit"></script>
-  <script defer src="/site-chrome.js?v=20261107-tabs-row"></script>
-  <script defer src="/subscribe-inline.js?v=20261107-tabs-row"></script>
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-ko.js?v=04016c8e67"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -42,7 +46,7 @@
   </script>
   <style>
     html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
-    body { margin: 0; line-height: 1.5; overflow-x: clip; background: var(--bg); color: var(--fg); }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
     *, *::before, *::after { box-sizing: border-box; }
     button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
     a { color: var(--accent); }
@@ -53,11 +57,11 @@
     main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
     header { margin-bottom: 1rem; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
     /* Quiet instrument nav — no Oat gray fills, hairline only. */
     menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
     menu a[role="button"], .archive select, menu .menu-share {
-      font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.03em;
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
       padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
       text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
@@ -65,41 +69,42 @@
       border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
     menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
     .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
-      font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
       text-transform: none; color: var(--muted); }
     .archive select { text-transform: none; letter-spacing: 0.02em; }
     .muted { color: var(--muted); }
-    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: 1.25; }
-    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 0.98rem; }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
     .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
     .intro p { margin: 0 0 0.75rem; }
     .intro p:last-child { margin-bottom: 0; }
     .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
-    .tldr-label { text-transform: none; letter-spacing: 0; font-size: 0.78rem;
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
       font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
     .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
-    .tldr li { font-size: 0.95rem; line-height: 1.45; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
     .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
-    .toc a { font-size: 0.9rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
       border-radius: 999px; text-decoration: none; }
     .toc a:hover { border-color: var(--accent); }
     .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
     .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
-    .cat h2 .count { font-size: 0.85rem; color: var(--muted); font-weight: 400;
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
       white-space: nowrap; flex-shrink: 0; }
     .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
     .articles { display: flex; flex-direction: column; gap: 0.7rem; }
     article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
-    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: 1.35; }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
     article h3 a { text-decoration: none; }
     article h3 a:hover { text-decoration: underline; }
     .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
-    .badge { font-size: 0.72rem; padding: 0.1rem 0.5rem; font-weight: 500;
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
       border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 999px; color: var(--accent);
       background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
-    .art-summary { margin: 0.1rem 0 0; font-size: 0.95rem; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
     /* .archive styled in header menu styles above */
     /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
        panel (no rounded card). Daily/weekly pages tint it with their own wash. */
@@ -109,10 +114,10 @@
       background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
     .subscribe-cta p { margin: 0; }
     .subscribe-cta p strong { font-family: var(--font-display);
-      font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.01em; }
-    .subscribe-cta p .muted { font-size: 0.93rem; }
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -121,11 +126,11 @@
     .story-lead p { margin: 0; }
     .story-img { width: 160px; height: 112px; object-fit: cover;
       border-radius: 9px; border: 1px solid var(--border); }
-    .story-summary { font-size: 1.02rem; line-height: 1.55; margin: 0; }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
     .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
     .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
-    .story-actions a, .story-actions button { font-family: inherit; font-size: 0.92rem;
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
       min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
       border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
       background: var(--card); color: var(--fg); cursor: pointer; }
@@ -165,16 +170,16 @@
     }
     .covered { margin: 0 0 1.6rem; }
     .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
-    .covered li { margin: 0.25rem 0; font-size: 0.95rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
     body { font-family:var(--font-sans); }
     main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
     code {
       font-family: var(--font-mono); font-size: 0.85em;
       padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
       border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
-    #meta { font-family:var(--font-mono); font-size:.78rem; letter-spacing:.03em; }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
     menu a[role="button"], .menu-share, .archive select {
-      font-family:var(--font-mono); font-size:.74rem; letter-spacing:.03em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
       padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
       border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
       text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
@@ -185,156 +190,156 @@
     /* Shared hero. */
     .wiki-hero { margin:2.3rem 0 1.7rem; }
     .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
     .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
-      font-weight:700; letter-spacing:-.045em; line-height:.97; font-size:clamp(2.1rem,4.8vw,3.3rem); }
-    .map .wiki-headline { font-size:clamp(2.5rem,6.4vw,4.3rem); max-width:24ch; }
-    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:1.62; }
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
     .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
-      font-size:.72rem; letter-spacing:.04em; color:var(--muted); }
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
     .wiki-readout .on { color:var(--signal); }
-    .wiki-readout .sep { color:var(--border); margin:0 .45rem; }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
     .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.72rem; letter-spacing:.03em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
       color:var(--muted); line-height:1.9; }
     .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
       text-transform: none; margin-right:.7rem; }
     .map-legend a { text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--border); margin:0 .35rem; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
       border-bottom:2px solid var(--fg); }
     .map-area-head h2 { margin:0; font-family:var(--font-display);
-      font-size:1.5rem; line-height:1.1; }
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
     .map-area-head .map-area-meta { font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
     .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
       border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
     .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
     .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
-    .map-tag { display:block; font-family:var(--font-mono); font-size: 0.78rem;
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
       font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
     .map-obstacle .map-tag { color:var(--warm); }
     .map-solutions .map-tag { color:var(--accent); }
     .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
-      font-size:1.2rem; line-height:1.15; }
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
     .map-obstacle h3 a { color:inherit; text-decoration:none; }
     .map-obstacle h3 a:hover { color:var(--accent); }
-    .map-summary { margin:0; font-size:.86rem; line-height:1.55; color:var(--muted); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
     .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
-    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.92rem; line-height:1.4; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
     .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
     .map-solutions a { text-decoration:none; }
     .map-solutions a:hover { text-decoration:underline; }
-    .map-none { color:var(--muted); font-size:.86rem; font-style:italic; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
     .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
     .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:1.1; }
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
     .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
       grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; padding-left:1.2rem; font-size:.92rem; line-height:1.5; }
-    .map-sol-list li::before { content:"🛠"; position:absolute; left:0; top:0; font-size:.8rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
     .map-sol-list a { text-decoration:none; }
     .map-sol-list a:hover { text-decoration:underline; }
 
     /* ---- /topic : problem readout ---- */
-    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:1.55; }
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
     .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
       margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
     .topic-xgroup-label { display:block; font-family:var(--font-mono);
-      font-size: 0.78rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
       margin:0 0 .6rem; }
     .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
-    .topic-xlinks li { font-size:.95rem; line-height:1.4; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
     .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
-    .topic-rail { font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:1.4; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
     .topic-prose { min-width:0; max-width:44rem; }
-    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:1.65; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
     .topic-prose p:last-child { margin-bottom:0; }
     .topic-prose strong { font-weight:650; }
     .topic-evidence .topic-rail { color:var(--muted); }
     .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
-      font-family:var(--font-mono); font-size:.72rem; letter-spacing:.04em;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
     /* Latest updates (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
-      font-size:.94rem; line-height:1.4; }
-    .wiki-latest time { font-family:var(--font-mono); font-size:.7rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
       color:var(--muted); padding-top:.18rem; white-space:nowrap; }
     .wiki-latest a { text-decoration:none; font-weight:600; }
     .wiki-latest a:hover { text-decoration:underline; }
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
     /* Developments: entries grouped by theme. */
     .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
-      font-size:1.7rem; letter-spacing:-.03em; line-height:1.05; }
-    .topic-dev-title span { font-family:var(--font-mono); font-size:.8rem;
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
       color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
     .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
     .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
-      border:1px solid var(--border); font-size:.84rem; text-decoration:none; color:var(--fg); }
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
     .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
-    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.68rem; color:var(--muted); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
     .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
     .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
     .topic-theme-head h3 { margin:0; font-family:var(--font-display);
-      font-size:1.3rem; line-height:1.15; }
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
     .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
-      font-size: 0.78rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
-    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:.95rem; line-height:1.55; color:var(--muted); }
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
     .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
       border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
     .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
-    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.68rem;
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
       color:var(--muted); letter-spacing:.03em; }
-    .entry-meta .sep { color:var(--border); margin:0 .4rem; }
-    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:1.35; font-weight:650; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
     .entry-title a { color:inherit; text-decoration:none; }
     .entry-title a:hover { color:var(--accent); }
-    .entry-body p { margin:0 0 .6rem; font-size:.96rem; line-height:1.6; }
-    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:.96rem; line-height:1.55; }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
     .entry-body > :last-child { margin-bottom:0; }
     .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
-    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.84rem; line-height:1.4; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
     .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
     .entry-sources a { text-decoration:none; color:var(--muted); }
     .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
-    .entry-also { margin:.45rem 0 0; font-size:.8rem; color:var(--muted); }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
     .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
       background:transparent; }
     .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
 
     /* /map additions */
     .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
-      font-size:.64rem; letter-spacing:.04em; color:var(--muted); }
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
     .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
       background:var(--brief-wash); border-radius: 12px; }
     .map-recent h2 { margin:0; font-family:var(--font-display);
-      font-size:1.35rem; line-height:1.1; }
-    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.86rem; color:var(--muted); }
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
     .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
-    .evidence-list li { font-size:.92rem; line-height:1.45; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
     .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
     .evidence-list a { text-decoration:none; }
     .evidence-list a:hover { text-decoration:underline; }
-    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.7rem;
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
       color:var(--muted); margin-left:.4rem; }
 
     button:focus-visible, a:focus-visible, select:focus-visible {
@@ -346,11 +351,11 @@
        colors are therefore hardcoded to the dark palette. */
     .ku { margin:2rem 0 .4rem; }
     .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
       letter-spacing: 0; text-transform: none; color:var(--accent); }
-    .ku-readout { font-family:var(--font-mono); font-size:.68rem; color:var(--fg); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
     .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.62rem; color:var(--muted); }
+      font-size:.75rem; color:var(--muted); }
     .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
       background:#070b16; border:1px solid var(--border); border-radius:3px; }
     .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
@@ -358,9 +363,9 @@
     .ku-canvas:active { cursor:grabbing; }
     .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
     .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.64rem; line-height:1.6; color:var(--muted); max-width:62rem; }
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
     .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.66rem; line-height:1.45;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
       color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
     .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
       display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
@@ -372,11 +377,11 @@
     .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
       white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
     .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: 0.78rem; font-weight:700;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
       letter-spacing: 0; text-transform: none; }
     .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.62rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.74rem; line-height:1.45; color:#b9c4d6; overflow:hidden;
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
       display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
     .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
       width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
@@ -387,9 +392,9 @@
     .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
       background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
     .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:-.02em; line-height:1.05; }
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.62rem; color:#9aa6b6; }
+      font-size:.75rem; color:#9aa6b6; }
     .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
       color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
     .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
@@ -400,24 +405,24 @@
     .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
     .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
     .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: 0.78rem;
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
       font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.84rem; line-height:1.4; text-decoration:none; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
     .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
     .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.6rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.56rem; letter-spacing:.1em; padding:.08rem .3rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
       border:1px solid; border-radius:2px; }
     .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
     .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
     .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.6rem; color:#7f8ca3; }
+      font-size:.75rem; color:#7f8ca3; }
     .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:-.03em; font-size:1.5rem; color:var(--muted); }
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
 
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
-      .map .wiki-headline { font-size:2.6rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
       .map-row { grid-template-columns:1fr; }
       .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
         padding:1.1rem 0 1rem; }
@@ -439,10 +444,10 @@
   <main>
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
-        <a class="site-brand" href="/" aria-label="LLM Digest home"><span aria-hidden="true">📰</span><span>LLM Digest</span></a>
+        <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
         <div class="site-bar-actions">
-          <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
+          <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
         </div>
       </div>
       <div class="site-page-heading">
@@ -450,70 +455,79 @@
         <p id="meta" class="muted"></p>
       </div>
       <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/ko/" data-site-destination="/">라이브 피드</a>
+        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
+        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
+        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
+        <a href="/storylines" data-site-destination="/storylines">스토리라인</a>
+        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
         <a href="/map" data-site-destination="/map" aria-current="page">Agent Know-How</a>
         <a href="/foundations" data-site-destination="/foundations">Foundations</a>
         <a href="/models" data-site-destination="/models">Model Radar</a>
         <a href="/skills" data-site-destination="/skills">Skill Radar</a>
         <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
       </nav>
-      <div class="site-actions-fallback" aria-label="Page actions">
-        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/topic/cost-controls" data-share-title="비용 통제: 예산, 계량 및 작업별 귀속">Share this page</button>
-        <a class="site-language-action" href="/topic/cost-controls" data-language-link data-language-locale="en" hidden aria-label="Read this page in English" title="Read in English"><span aria-hidden="true">🌐</span><span>EN</span></a>
-        <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+      <div class="site-actions-fallback" aria-label="페이지 작업">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/topic/cost-controls" data-share-title="비용 통제: 예산, 계측, 작업별 귀속" data-copied-label="링크를 복사했습니다">이 페이지 공유</button>
+        <a class="site-language-action" href="/topic/cost-controls" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ru/topic/cost-controls" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a> <a class="site-language-action" href="/zh-tw/topic/cost-controls" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="테마 전환" title="테마 전환"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
 
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">비용 통제: 예산, 계량 및 작업별 귀속</h2><p class="wiki-readout"><span class="on">🛠️ Solution</span><span class="sep">·</span>active<span class="sep">·</span>19 entries<span class="sep">·</span>20 sources<span class="sep">·</span>updated 2026-10-15</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">비용 통제: 예산, 계측, 작업별 귀속</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>24 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-12-03</p></section>
       <!-- range is included in the custom hero -->
 
-      <div class="topic"><div class="topic-lead"><p>Make agent spend observable and bounded: meter token usage per task, user, and tool; attribute it to the unit of work (a request, a PR); set budgets and hard caps so a runaway loop trips a limit instead of the invoice; and cut fixed overhead with caching. These guardrails sit <em>around</em> an agent, complementing the architectural levers that reduce the underlying token count.</p></div>
+      <div class="topic"><div class="topic-lead"><p>에이전트 지출을 관측 가능하고 한도 내에 두는 방법이다. 작업, 사용자, 도구별로 토큰 사용량을 계측하고, 이를 작업 단위(요청, PR)에 귀속시키며, 예산과 하드 캡을 설정해 폭주 루프가 청구서가 아니라 한도에 먼저 걸리게 하고, 캐싱으로 고정 오버헤드를 줄인다. 이런 가드레일은 에이전트 <em>바깥</em>에서 작동하며, 토큰 수 자체를 줄이는 아키텍처 차원의 수단을 보완한다.</p></div>
 <aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></li><li><a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-10-15">Oct 15, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-10-15-bigquery-ai-token-quotas">BigQuery caps generative AI SQL functions with four daily token quotas</a></span></li><li><time datetime="2026-10-05">Oct 5, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-10-05-default-hard-budget-caps">Metered APIs and agents should ship hard budget caps on by default</a></span></li><li><time datetime="2026-09-08">Sep 8, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-09-08-tokenops-shared-run-budget">TokenOps checks a shared run budget before every model call across agent processes</a></span></li><li><time datetime="2026-08-27">Aug 27, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-08-27-google-cloud-agent-finops">Google Cloud ships anomaly root-causing, project spend caps, and off-peak discounts for agents</a></span></li><li><time datetime="2026-08-25">Aug 25, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-08-25-claude-code-residency-premium-estimates">Claude Code cost estimates now include the 1.1x data-residency premium</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Agent FinOps is moving from reading the monthly bill to enforcing limits in the execution path.</strong></p>
-<ul><li><strong>Vendor consoles</strong> from OpenAI, Anthropic, and Google Cloud now pair usage analytics with enforceable caps and model-level entitlements. Google goes furthest, with anomaly detection that names the SKUs behind a spike, project caps that pause API calls, and off-peak discounts of up to 50%.</li><li><strong>Attribution</strong> is moving to the unit of work: tokens per pull request, cost across every coding agent a developer runs, and anomaly triage run by a managed agent.</li><li><strong>Hard caps</strong> are moving inside the agent. Budgets are checked before each model call, shared across processes through a common ledger, and extended to what an agent spends on paid APIs. The argument now is for caps that are on by default.</li><li><strong>Caching</strong> of the stable prompt prefix is becoming a framework default. Pre-filtering, so only events that need judgment reach an agent, cuts calls at the entry point.</li></ul>
-<p><strong>The consensus: you cannot control what you don&#x27;t meter.</strong> Per-task metering is the base that architectural savings build on, and it is how a team proves those savings happened.</p>
-<p><strong>The open problems are accuracy and silent failure.</strong> Cost estimates have missed regional premiums, prompt caching has broken behind gateways without warning, and the strongest savings claims from cap tooling come without published methodology. Treat estimates, cache-hit rates, and caps as monitored infrastructure, not settings.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>Metering and attribution add plumbing (token accounting, tagging by task and user) and only become actionable if someone owns the budgets.</p>
-<p>Hard caps protect spend but can fail a legitimate long task at the worst moment, so they need graceful degradation, not a hard kill.</p>
-<p>Caching saves money only when inputs actually repeat, and it adds an invalidation and silent-miss problem of its own.</p>
-<p>Self-hosted routers and gateways remove vendor lock-in but move provider integrations, updates, and uptime onto the team running them.</p>
-<p>These controls <em>bound</em> cost without lowering it. The real reductions come from architecture (<a href="/topic/context-compaction">compaction</a>, <a href="/topic/agent-orchestration">orchestration</a>, routing, cheap judges), so controls are the floor, not the fix.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>This is FinOps for agents: the difference between a product with known unit economics and one that quietly loses money per request.</p>
-<p>Meter every run, attribute cost to task and user, set budgets and caps with sane fallback, and cache the repeatable. Then use that visibility to justify the architectural changes that actually move the bill (see <a href="/topic/agent-cost">agent cost</a>) and to prove ROI per task (see <a href="/topic/proving-agent-roi">proving agent ROI</a>).</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>19</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-vendor-spend-controls">Vendor consoles add analytics, entitlements, and spend caps<span class="count">6</span></a></li><li><a href="#theme-attribution">Attributing spend to the PR, the agent, and the anomaly<span class="count">3</span></a></li><li><a href="#theme-hard-caps">Hard caps that run before the call, not after the bill<span class="count">5</span></a></li><li><a href="#theme-caching-and-filtering">Caching and pre-filtering cut fixed overhead<span class="count">5</span></a></li></ul></nav><section class="topic-theme" id="theme-vendor-spend-controls"><header class="topic-theme-head"><h3>Vendor consoles add analytics, entitlements, and spend caps</h3><span class="topic-theme-meta">6 entries · latest Oct 15, 2026</span><p>OpenAI, Anthropic, and Google Cloud now ship usage analytics with enforceable caps; Google adds anomaly root-causing and off-peak discounts, and estimates are getting more accurate.</p></header><article class="wiki-entry" id="2026-10-15-bigquery-ai-token-quotas"><p class="entry-meta"><time datetime="2026-10-15">Oct 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-15-bigquery-ai-token-quotas">BigQuery caps generative AI SQL functions with four daily token quotas</a></h4><div class="entry-body"><p>Google Cloud made token-based cost management generally available for BigQuery&#x27;s LLM functions (<code>AI.GENERATE</code>, <code>AI.CLASSIFY</code>, <code>AI.IF</code>, <code>AI.SCORE</code>, <code>AI.AGG</code>). Four daily quotas run through IAM: input and output tokens, each per project and per user.</p>
-<ul><li>Defaults: 200B input and 20B output tokens per project; 150B and 15B per user.</li><li>Quotas are global across regions, and output quotas count thinking tokens.</li><li>Lowering a quota applies immediately; raising one is a request, often auto-approved.</li><li>Embedding functions are exempt.</li></ul>
-<p>For builders: the cap sits at the platform layer, so one runaway query cannot spend past it.</p></div><ul class="entry-sources"><li><a href="/story/2921d496df7e8c9c">Predictable AI spend in BigQuery: Introducing cost management for generative AI functions</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-08-27-google-cloud-agent-finops"><p class="entry-meta"><time datetime="2026-08-27">Aug 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-27-google-cloud-agent-finops">Google Cloud ships anomaly root-causing, project spend caps, and off-peak discounts for agents</a></h4><div class="entry-body"><p>Google Cloud became the third major vendor to ship FinOps for agents, and goes further on flexibility:</p>
-<ul><li><strong>Billing:</strong> a pay-as-you-go Gemini Enterprise tier with no upfront commitment beside per-seat plans; Flexible Savings Plans give 10% (one year) or 20% (three years) off with no minimum commitment.</li><li><strong>Anomaly detection</strong> names a spike&#x27;s root cause and its top three SKUs.</li><li><strong>Project-level spend caps</strong> pause API calls at a hard monthly limit, with alerts at 50/80/100%.</li><li><strong>Deferred execution</strong> (coming) runs eligible agent workloads in off-peak windows for up to 50% off inference.</li></ul>
-<p>Anomaly root-causing and off-peak scheduling are two levers the OpenAI and Anthropic consoles do not offer yet.</p></div><ul class="entry-sources"><li><a href="/story/136f83bb402008db">FinOps for the AI era: New flexible billing and cost controls for agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article><article class="wiki-entry" id="2026-08-25-claude-code-residency-premium-estimates"><p class="entry-meta"><time datetime="2026-08-25">Aug 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-25-claude-code-residency-premium-estimates">Claude Code cost estimates now include the 1.1x data-residency premium</a></h4><div class="entry-body"><p>Claude Code v2.1.239 folds the <strong>1.1x US-only-inference premium</strong> that data-residency workspaces pay into <code>/cost</code>, the status line, and <code>--max-budget-usd</code>.</p>
-<p>Before the fix, a team on a residency-locked workspace budgeted against the base rate and paid 10% more. A budget cap is only as good as the estimate it compares against, so the estimate needs the same scrutiny as the cap.</p></div><ul class="entry-sources"><li><a href="/story/31d0f6b1d6dddfa7">claude-code v2.1.239</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-08-09-claude-cost-visibility-guide"><p class="entry-meta"><time datetime="2026-08-09">Aug 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-09-claude-cost-visibility-guide">Anthropic consolidates Claude spend caps, model controls, caching, and batch into one admin guide</a></h4><div class="entry-body"><p>Anthropic published a guide that walks IT admins through Claude&#x27;s cost surface end to end: <strong>spend caps, model controls, usage analytics</strong>, and cost-relevant API features such as prompt caching and batch processing.</p>
-<p>The value is consolidation. Settings that were scattered across a console become one playbook, and it puts caching and batch next to caps, so a team sees both the levers that bound spend and the ones that lower it.</p></div><ul class="entry-sources"><li><a href="/story/2b7c41257a8bc7e4">A guide to cost visibility and control in Claude | Claude by Anthropic</a></li></ul></article><article class="wiki-entry" id="2026-07-07-claude-enterprise-analytics-controls"><p class="entry-meta"><time datetime="2026-07-07">Jul 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-07-claude-enterprise-analytics-controls">Claude Enterprise adds model-level entitlements and spend alerts to admin analytics</a></h4><div class="entry-body"><p>Anthropic added richer admin analytics, <strong>model-level entitlements</strong>, and spend alerts to Claude Enterprise. Admins can track adoption, restrict which models each group can use, and get warned before spend crosses a line.</p>
-<p>Entitlements are a cost control in their own right: limiting who can call the most expensive model bounds spend without a per-request cap. Teams get attribution and capping centrally instead of each one building its own metering.</p></div><ul class="entry-sources"><li><a href="/story/a495552f9c306031">New analytics and cost controls are available for Claude Enterprise | Claude by Anthropic</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article><article class="wiki-entry" id="2026-06-20-openai-enterprise-spend-controls"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-openai-enterprise-spend-controls">OpenAI adds usage analytics and enforceable spend controls to ChatGPT Enterprise</a></h4><div class="entry-body"><p>OpenAI shipped <strong>usage analytics plus updated spend controls</strong> for ChatGPT Enterprise, so an org can set ceilings on spend instead of discovering overruns on the invoice.</p>
-<p>It moves cost from a monthly surprise to a signal admins watch and bound. For teams on a single vendor, this is the cheapest way to get a cap in place before building their own metering layer.</p></div><ul class="entry-sources"><li><a href="/story/450d5ccfb1602dc2">New usage analytics and updated spend controls for enterprises</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article></details></section><section class="topic-theme" id="theme-attribution"><header class="topic-theme-head"><h3>Attributing spend to the PR, the agent, and the anomaly</h3><span class="topic-theme-meta">3 entries · latest Aug 9, 2026</span><p>Open-source tools attribute agent tokens to a pull request or across every coding agent a developer runs, and AWS runs anomaly triage as a managed agent.</p></header><article class="wiki-entry" id="2026-08-09-agentsview-cross-agent-costs"><p class="entry-meta"><time datetime="2026-08-09">Aug 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-09-agentsview-cross-agent-costs">Agentsview tracks cost across every AI coding agent a developer runs</a></h4><div class="entry-body"><p>Agentsview, an open-source tool, lets a developer browse, search, and <strong>track costs across all of their AI coding agents</strong> in one place.</p>
-<p>Each vendor&#x27;s dashboard shows only its own agent. A developer or team running several agents needs a cross-agent view to see total spend, and third-party tooling is filling that gap.</p></div><ul class="entry-sources"><li><a href="/story/68551dc8cb2a5ed6">Agentsview – Browse, search, and track costs across all your AI coding agents</a></li></ul></article><article class="wiki-entry" id="2026-06-29-aws-finops-agent"><p class="entry-meta"><time datetime="2026-06-29">Jun 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-29-aws-finops-agent">AWS FinOps Agent runs cost-anomaly triage as a managed agent</a></h4><div class="entry-body"><p>AWS released <strong>FinOps Agent</strong> in public preview. It investigates cost anomalies, correlates spend changes with AWS activity data, and routes findings to resource owners through Slack and Jira.</p>
-<p>Anomaly triage becomes continuous and queryable instead of a manual monthly dig through the bill. Cost analysis is itself becoming an agentic product, though it still depends on the tagging and attribution a team has in place.</p></div><ul class="entry-sources"><li><a href="/story/b4e45006617c01bc">AWS Previews FinOps Agent for Cost Analysis and Optimization</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-06-20-prtokens-cost-per-pr"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-prtokens-cost-per-pr">Prtokens shows how many agent tokens a single pull request burned</a></h4><div class="entry-body"><p>Prtokens, an open-source tool, attributes <strong>agent token cost to an individual pull request</strong>, so cost becomes a number on the artifact rather than an aggregate on the monthly bill.</p>
-<p>Per-unit-of-work attribution is what lets a team ask whether a given change was worth what the agent spent on it, which is the starting point for any cost-per-task or ROI argument.</p></div><ul class="entry-sources"><li><a href="/story/00f3793762a13f49">Prtokens – See how much AI agent tokens cost a PR</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a>, <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article></section><section class="topic-theme" id="theme-hard-caps"><header class="topic-theme-head"><h3>Hard caps that run before the call, not after the bill</h3><span class="topic-theme-meta">5 entries · latest Oct 5, 2026</span><p>Budget checks are moving into the execution path, per process, per session, across multi-agent runs, and for agent-initiated payments, with calls to ship caps on by default.</p></header><article class="wiki-entry" id="2026-10-05-default-hard-budget-caps"><p class="entry-meta"><time datetime="2026-10-05">Oct 5, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-10-05-default-hard-budget-caps">Metered APIs and agents should ship hard budget caps on by default</a></h4><div class="entry-body"><p>Simon Willison argues that pay-by-usage services and APIs need <strong>default hard budget caps</strong>: &quot;after $X/month, cut this thing off,&quot; not an alert that arrives after the bill. Agents can burn metered usage faster than a human notices.</p>
-<p>A Pi-based coding agent shown on Hacker News ships the same limit inside the agent itself, with hard budget caps as a product feature.</p>
-<p>Both treat the cap as the backstop under visibility and alerts. The open design question is the default: off until configured, or on until raised.</p></div><ul class="entry-sources"><li><a href="/story/47be91cd52d348eb">We&#x27;re going to need default hard budget caps on pretty much everything</a></li><li><a href="/story/cff5d80a676b706a">Pi-based coding agent with hard budget caps</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-09-08-tokenops-shared-run-budget"><p class="entry-meta"><time datetime="2026-09-08">Sep 8, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-08-tokenops-shared-run-budget">TokenOps checks a shared run budget before every model call across agent processes</a></h4><div class="entry-body"><p>TokenOps wraps every model call and <strong>checks a shared run budget before execution</strong>. It sits in the execution path, not beside it like a tracing dashboard. Multiple agent processes read and write one SQLite ledger, so a budget can span a distributed multi-agent workflow.</p>
-<p>Its ten policies go beyond a hard stop: throttle, log, mutate the prompt, or inject cost-reduction instructions. The project reports cutting wasted agent spend by up to 65%, but <strong>publishes no methodology or independent benchmark</strong> behind that figure.</p></div><ul class="entry-sources"><li><a href="/story/5210d1c245b93480">TokenOps: Toward the Cost-to-Outcome Frontier in Multi-Agent Systems</a></li></ul></article><article class="wiki-entry" id="2026-08-22-mole-enforced-research-budget"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-mole-enforced-research-budget">Mole, a terminal research agent, enforces its budget with 0% measured overshoot</a></h4><div class="entry-body"><p>Mole is an open-source deep-research agent for the terminal. Its author built it because research agents &quot;blow way past budget, jumble the sources,&quot; and still sound confident. Mole <strong>never spends more than its budget (measured overshoot is 0%)</strong>, attaches a source to every claim, and keeps local data on the machine.</p>
-<p>It shows runaway spend is still the default without an enforced ceiling, told from the tool builder&#x27;s side. The fix is a cap the agent cannot exceed, not an alert after the run.</p></div><ul class="entry-sources"><li><a href="/story/5a94dd163bfbe84d">Show HN: Mole – Deep research agent for your terminal</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><details class="topic-more"><summary>Show 2 earlier entries</summary><article class="wiki-entry" id="2026-08-17-agentcore-payments-session-budgets"><p class="entry-meta"><time datetime="2026-08-17">Aug 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-17-agentcore-payments-session-budgets">AgentCore Payments caps what an agent spends on paid APIs per session</a></h4><div class="entry-body"><p>AWS&#x27;s <strong>AgentCore Payments</strong> middleware lets a LangChain agent pay third-party APIs directly. It signs x402-protocol payments against a <strong>deterministic per-session budget</strong> instead of handing the agent an open credential, and LangSmith traces every payment.</p>
-<p>It extends &quot;meter and cap&quot; from model tokens to the agent&#x27;s own outbound spending on the services it calls. As agents buy data and API calls, that spend needs the same per-session ceiling as token spend.</p></div><ul class="entry-sources"><li><a href="/story/2d5ee61a05111f0a">AgentCore Payments middleware for LangChain agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-07-04-ai-costguard-local-budget"><p class="entry-meta"><time datetime="2026-07-04">Jul 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-04-ai-costguard-local-budget">ai-costguard enforces a hard cost budget inside a single agent process</a></h4><div class="entry-body"><p>ai-costguard is a local TypeScript guardrail that <strong>enforces hard cost budgets directly in the agent&#x27;s runtime loop</strong>, so a runaway agent trips a limit instead of consuming resources until someone notices.</p>
-<p>It is the minimal form of the pattern: one process, one budget, checked in-process. Later tools extend the same idea across sessions and multi-agent runs.</p></div><ul class="entry-sources"><li><a href="/story/769505c4770ec3dc">I built a local TypeScript guardrail for AI agent cost failures</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article></details></section><section class="topic-theme" id="theme-caching-and-filtering"><header class="topic-theme-head"><h3>Caching and pre-filtering cut fixed overhead</h3><span class="topic-theme-meta">5 entries · latest Aug 25, 2026</span><p>Prompt caching of the stable agent prefix is becoming a framework default and KV reuse extends to images, but caches fail silently and need monitoring.</p></header><article class="wiki-entry" id="2026-08-25-claude-code-gateway-caching-fix"><p class="entry-meta"><time datetime="2026-08-25">Aug 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-25-claude-code-gateway-caching-fix">Claude Code fixes prompt caching that silently broke behind LLM gateways</a></h4><div class="entry-body"><p>Claude Code v2.1.237 fixed <strong>prompt caching for sessions using an LLM gateway or custom base URL</strong>. Before the fix, caching could stop firing on those sessions without a visible signal.</p>
-<p>A caching default is infrastructure with its own failure mode. Teams routing through a gateway should monitor cache-hit rate, not assume it once the feature is on.</p></div><ul class="entry-sources"><li><a href="/story/09d0c8e5c7031ff7">claude-code v2.1.237</a></li></ul></article><article class="wiki-entry" id="2026-08-24-dataflow-prefilter-agent-calls"><p class="entry-meta"><time datetime="2026-08-24">Aug 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-24-dataflow-prefilter-agent-calls">Dataflow pipelines escalate to a full agent only when an event needs judgment</a></h4><div class="entry-body"><p>A Google Dataflow pattern combines Apache Beam streaming with the Agent Development Kit. The pipeline <strong>escalates an event to a full gen-AI agent</strong>, with database lookups and email tools, only when the event needs that judgment, such as an angry customer message. Everything else stays on the static path.</p>
-<p>It controls cost at the entry point rather than inside the agent loop: the cheapest model call is the one a pre-filter decides not to make.</p></div><ul class="entry-sources"><li><a href="/story/cfb845e72338fcf2">Building cost-effective, high-throughput gen AI workflows in Google Dataflow</a></li></ul></article><article class="wiki-entry" id="2026-06-27-deep-agents-prompt-caching"><p class="entry-meta"><time datetime="2026-06-27">Jun 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-27-deep-agents-prompt-caching">Deep Agents turns on prompt caching by default for up to ~80% lower token cost</a></h4><div class="entry-body"><p>LangChain&#x27;s Deep Agents uses provider prompt caching to cut LLM token costs by <strong>up to 80% across every major provider, with no extra config</strong>.</p>
-<p>An agent loop re-sends a large, stable prefix every turn: system prompt, tool schemas, prior steps. That is exactly the input a provider prompt cache discounts. Caching the stable prefix becomes a default the framework owns, not a knob each team has to discover.</p></div><ul class="entry-sources"><li><a href="/story/edd85739d7d91365">Prompt Caching with Deep Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><details class="topic-more"><summary>Show 2 earlier entries</summary><article class="wiki-entry" id="2026-06-24-kamera-multimodal-kv-reuse"><p class="entry-meta"><time datetime="2026-06-24">Jun 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-24-kamera-multimodal-kv-reuse">Kamera reuses KV cache for repeated frames and screenshots across context shifts</a></h4><div class="entry-body"><p>Multimodal agents re-examine the same video frames, UI screenshots, and rendered artifacts as their context slides, and every look-back <strong>re-encodes from scratch</strong> because prefix caches only serve reuse at a fixed leading position. Kamera proposes a <strong>position-invariant multimodal KV cache</strong> that reuses those visual tokens across context shifts, training-free.</p>
-<p>For agents that loop over visual state, redundant re-encoding is a hidden, fast-growing cost; Kamera turns it into a cache hit.</p></div><ul class="entry-sources"><li><a href="/story/1c2693c60a919d8d">Kamera: Unified Position-Invariant Multimodal KV Cache for Training-Free Reuse</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-06-20-sagemaker-container-caching"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-sagemaker-container-caching">SageMaker container image caching speeds scale-out by up to 2x</a></h4><div class="entry-body"><p>Amazon SageMaker AI added <strong>container image caching</strong> for inference, speeding end-to-end latency during scale-out events by up to 2x for generative AI models.</p>
-<p>Cold starts are a fixed cost every scale-out pays. Caching the image means bursty agent traffic spends less time and capacity on instances that are still loading.</p></div><ul class="entry-sources"><li><a href="/story/e0a1d0978e9e8c3b">Introducing container caching in Amazon SageMaker AI for faster model scaling</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article></details></section></section>
-<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-07-24">Jul 24, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-07-24-millwright-self-hosted-router">Millwright makes the LLM router self-hosted infrastructure instead of a vendor layer</a></span></li><li><time datetime="2026-06-19">Jun 19, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-06-19-fine-tuned-trace-judge">A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost</a></span></li></ol></div></section>
-<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 20 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/2921d496df7e8c9c">Predictable AI spend in BigQuery: Introducing cost management for generative AI functions</a></li><li class="ev-story"><a href="/story/47be91cd52d348eb">We&#x27;re going to need default hard budget caps on pretty much everything</a></li><li class="ev-story"><a href="/story/cff5d80a676b706a">Pi-based coding agent with hard budget caps</a></li><li class="ev-story"><a href="/story/5210d1c245b93480">TokenOps: Toward the Cost-to-Outcome Frontier in Multi-Agent Systems</a></li><li class="ev-story"><a href="/story/136f83bb402008db">FinOps for the AI era: New flexible billing and cost controls for agents</a></li><li class="ev-story"><a href="/story/31d0f6b1d6dddfa7">claude-code v2.1.239</a></li><li class="ev-story"><a href="/story/09d0c8e5c7031ff7">claude-code v2.1.237</a></li><li class="ev-story"><a href="/story/cfb845e72338fcf2">Building cost-effective, high-throughput gen AI workflows in Google Dataflow</a></li><li class="ev-story"><a href="/story/5a94dd163bfbe84d">Show HN: Mole – Deep research agent for your terminal</a></li><li class="ev-story"><a href="/story/2d5ee61a05111f0a">AgentCore Payments middleware for LangChain agents</a></li><li class="ev-story"><a href="/story/2b7c41257a8bc7e4">A guide to cost visibility and control in Claude | Claude by Anthropic</a></li><li class="ev-story"><a href="/story/68551dc8cb2a5ed6">Agentsview – Browse, search, and track costs across all your AI coding agents</a></li><li class="ev-story"><a href="/story/a495552f9c306031">New analytics and cost controls are available for Claude Enterprise | Claude by Anthropic</a></li><li class="ev-story"><a href="/story/769505c4770ec3dc">I built a local TypeScript guardrail for AI agent cost failures</a></li><li class="ev-story"><a href="/story/b4e45006617c01bc">AWS Previews FinOps Agent for Cost Analysis and Optimization</a></li><li class="ev-story"><a href="/story/edd85739d7d91365">Prompt Caching with Deep Agents</a></li><li class="ev-story"><a href="/story/1c2693c60a919d8d">Kamera: Unified Position-Invariant Multimodal KV Cache for Training-Free Reuse</a></li><li class="ev-story"><a href="/story/e0a1d0978e9e8c3b">Introducing container caching in Amazon SageMaker AI for faster model scaling</a></li><li class="ev-story"><a href="/story/00f3793762a13f49">Prtokens – See how much AI agent tokens cost a PR</a></li><li class="ev-story"><a href="/story/450d5ccfb1602dc2">New usage analytics and updated spend controls for enterprises</a></li></ul></details></div></section>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-12-03-isdow-paid-backend-gate">코딩 에이전트가 벤더 중립 요청에 유료 클라우드 백엔드를 고르는데, 커밋먼트 게이트가 이를 막는다</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-12-03-budget-reservation-race">공유 예산을 확인한 뒤 지출하는 병렬 워커가 예산을 초과한다. 먼저 추정치를 원자적으로 예약해야 한다</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-12-01-agentguard-spend-velocity">AgentGuard, 호출당 달러 한도가 놓치는 분당 지출 캡과 루프 강제 종료 추가</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-11-28-azure-ai-gateway-ga-budgets">Azure AI Gateway가 독립 서비스로 GA가 되어 제공자 전반에서 에이전트별 예산을 강제한다</a></span></li><li><time datetime="2026-11-19">Nov 19, 2026</time><span class="latest-main"><a href="/topic/cost-controls#2026-11-19-trace-driven-spend-cuts">Databricks, 트레이스 분석 덕분에 Opus 4.8을 유지했고 MCP 오류를 고쳐 연간 약 120만 달러를 절감한다고 밝혀</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>에이전트 FinOps는 월별 청구서를 읽는 방식에서 실행 경로에서 한도를 강제하는 방식으로 옮겨가고 있다.</strong></p>
+<ul><li><strong>벤더 콘솔과 게이트웨이</strong>는 사용량 분석에 강제 가능한 캡을 결합한다. Google Cloud는 급증의 원인이 된 SKU를 짚어 주는 이상 탐지와 최대 50%의 비피크 시간대 할인을 추가했다. 현재 GA인 Azure AI Gateway는 제공자 전반에서 사용자, 팀, 에이전트별 예상 비용을 추적하고 예산에 도달하면 새 요청을 차단한다.</li><li><strong>귀속</strong>은 작업 단위로 옮겨가고 있다. 풀 리퀘스트당 토큰, 개발자가 쓰는 모든 코딩 에이전트에 걸친 비용, 관리형 에이전트가 수행하는 이상 징후 분류가 그 예다.</li><li><strong>하드 캡</strong>은 에이전트 내부로 들어오고 있다. 예산은 모델 호출 전마다 확인되고, 공용 원장을 통해 프로세스 간에 공유되며, 유료 API와 에이전트가 고르는 유료 백엔드까지 확장된다. 병렬 워커에는 잔액 확인이 아니라 원자적 예약이 필요하다. 이제는 캡을 기본값으로 켜 두어야 한다는 주장이 나온다.</li><li>안정적인 프롬프트 프리픽스의 <strong>캐싱</strong>은 프레임워크 기본값이 되고 있다. 판단이 필요한 이벤트만 에이전트에 도달하도록 하는 사전 필터링은 진입 지점에서 호출을 줄인다.</li></ul>
+<p><strong>합의된 결론은 계측하지 않는 것은 통제할 수 없다는 것이다.</strong> 작업별 계측은 아키텍처 차원의 절감이 얹히는 기반이며, 팀이 그 절감이 실제로 일어났음을 증명하는 방법이기도 하다.</p>
+<p><strong>남은 문제는 정확도와 조용한 실패다.</strong> 대부분의 캡은 <em>추정</em> 비용을 기준으로 작동한다. 추정치가 지역별 할증을 놓친 사례가 있었고, 프롬프트 캐싱이 게이트웨이 뒤에서 경고 없이 깨진 적도 있으며, 캡 도구가 내세우는 가장 큰 절감 주장은 방법론이 공개되지 않았다. 추정치, 캐시 적중률, 캡은 설정값이 아니라 모니터링해야 할 인프라로 취급해야 한다.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>계측과 귀속은 토큰 회계와 작업·사용자별 태깅 같은 배관 작업을 추가하며, 누군가 예산을 책임져야 비로소 실행 가능해진다.</p>
+<p>하드 캡은 지출을 보호하지만 정당한 장기 작업을 가장 나쁜 시점에 실패시킬 수 있으므로, 강제 종료가 아닌 점진적 성능 저하 방식이 필요하다.</p>
+<p>캐싱은 입력이 실제로 반복될 때만 비용을 아끼며, 무효화와 조용한 미스라는 새로운 문제도 만든다.</p>
+<p>자체 호스팅 라우터와 게이트웨이는 벤더 종속을 없애지만, 제공자 연동, 업데이트, 가동 시간 관리를 운영하는 팀이 떠안게 된다.</p>
+<p>이런 통제는 비용을 낮추지 않고 <em>한도 안에 묶어 둘</em> 뿐이다. 실질적인 절감은 아키텍처(<a href="/topic/context-compaction">컴팩션</a>, <a href="/topic/agent-orchestration">오케스트레이션</a>, 라우팅, 저렴한 judge)에서 나오므로, 통제는 해법이 아니라 최소한의 바닥선이다.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>이것은 에이전트를 위한 FinOps다. 단위 경제성을 아는 제품과 요청마다 조용히 돈을 잃는 제품을 가르는 차이다.</p>
+<p>모든 실행을 계측하고, 비용을 작업과 사용자에 귀속시키고, 합리적인 폴백과 함께 예산과 캡을 설정하고, 반복되는 부분은 캐싱한다. 그런 다음 이 가시성을 근거로 청구액을 실제로 움직이는 아키텍처 변경(<a href="/topic/agent-cost">에이전트 비용</a> 참고)을 정당화하고 작업별 ROI를 입증한다(<a href="/topic/proving-agent-roi">에이전트 ROI 입증</a> 참고).</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>24</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-vendor-spend-controls">벤더 콘솔, 분석과 권한 관리, 지출 캡 추가<span class="count">7</span></a></li><li><a href="#theme-attribution">지출을 PR, 에이전트, 이상 징후에 귀속시키기<span class="count">4</span></a></li><li><a href="#theme-hard-caps">청구서 이후가 아니라 호출 전에 실행되는 하드 캡<span class="count">8</span></a></li><li><a href="#theme-caching-and-filtering">캐싱과 사전 필터링으로 고정 오버헤드 절감<span class="count">5</span></a></li></ul></nav><section class="topic-theme" id="theme-vendor-spend-controls"><header class="topic-theme-head"><h3>벤더 콘솔, 분석과 권한 관리, 지출 캡 추가</h3><span class="topic-theme-meta">7 entries · latest Nov 28, 2026</span><p>벤더 콘솔과 멀티 제공자 게이트웨이가 이제 사용자, 팀, 에이전트별 추정 지출에 캡을 강제한다. Google은 이상 징후 원인 분석을 추가했고, Azure AI Gateway는 가격 기반 예산을 갖춰 GA가 됐다.</p></header><article class="wiki-entry" id="2026-11-28-azure-ai-gateway-ga-budgets"><p class="entry-meta"><time datetime="2026-11-28">Nov 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-28-azure-ai-gateway-ga-budgets">Azure AI Gateway가 독립 서비스로 GA가 되어 제공자 전반에서 에이전트별 예산을 강제한다</a></h4><div class="entry-body"><p>Microsoft moved Azure AI Gateway out of API Management into a standalone service, three months after the preview tier. It fronts Foundry, Azure OpenAI, OpenAI, Anthropic, Bedrock, Vertex AI, and any OpenAI-compatible endpoint, with priority, weight, or condition-based routing and failover. It also federates MCP servers and turns OpenAPI specs into MCP tools.</p>
+<p>Tokens and estimated cost are tracked by user, team, app, agent, and provider. <strong>Enforced budgets stop new requests</strong> once estimated spend hits the limit. Pricing is 10,000 free requests a month. Billing starts January 1, 2027 at <strong>$500 per gateway per month</strong> for 10M requests, plus $20 per extra million. Private Link and tool-call threat protection are still in preview.</p>
+<p>For builders: the cap acts on an estimate, so reconcile it against the invoice.</p></div><ul class="entry-sources"><li><a href="/story/15de6fd5593144e3">Azure AI Gateway Reaches General Availability as a Standalone Service</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-10-15-bigquery-ai-token-quotas"><p class="entry-meta"><time datetime="2026-10-15">Oct 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-15-bigquery-ai-token-quotas">BigQuery, 생성형 AI SQL 함수에 네 가지 일일 토큰 쿼터로 상한 설정</a></h4><div class="entry-body"><p>Google Cloud가 BigQuery의 LLM 함수(<code>AI.GENERATE</code>, <code>AI.CLASSIFY</code>, <code>AI.IF</code>, <code>AI.SCORE</code>, <code>AI.AGG</code>)에 대한 토큰 기반 비용 관리를 정식 출시(GA)했다. IAM을 통해 일일 쿼터 네 가지가 적용되며, 입력 토큰과 출력 토큰 각각에 대해 프로젝트별, 사용자별 쿼터가 있다.</p>
+<ul><li>기본값: 프로젝트당 입력 2,000억·출력 200억 토큰, 사용자당 1,500억·150억 토큰.</li><li>쿼터는 리전 전체에 걸쳐 글로벌로 적용되며, 출력 쿼터에는 사고(thinking) 토큰도 포함된다.</li><li>쿼터를 낮추면 즉시 적용되고, 높이려면 요청이 필요하며 자동 승인되는 경우가 많다.</li><li>임베딩 함수는 대상에서 제외된다.</li></ul>
+<p>빌더를 위한 시사점: 상한이 플랫폼 계층에 있어서 폭주한 쿼리 하나가 한도를 넘겨 지출할 수 없다.</p></div><ul class="entry-sources"><li><a href="/story/2921d496df7e8c9c">Predictable AI spend in BigQuery: Introducing cost management for generative AI functions</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-08-27-google-cloud-agent-finops"><p class="entry-meta"><time datetime="2026-08-27">Aug 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-27-google-cloud-agent-finops">Google Cloud, 에이전트용 이상 징후 원인 분석, 프로젝트 지출 캡, 비피크 시간대 할인 출시</a></h4><div class="entry-body"><p>Google Cloud가 에이전트용 FinOps를 내놓은 세 번째 주요 벤더가 됐으며, 유연성 면에서는 한발 더 나아갔다.</p>
+<ul><li><strong>과금:</strong> 좌석당 요금제와 별도로 선약정 없는 종량제 Gemini Enterprise 티어를 제공한다. Flexible Savings Plans는 최소 약정 없이 1년 10%, 3년 20%를 할인한다.</li><li><strong>이상 탐지</strong>는 급증의 근본 원인과 상위 SKU 세 개를 알려 준다.</li><li><strong>프로젝트 단위 지출 상한</strong>은 월 하드 한도에 도달하면 API 호출을 일시 중지하며, 50/80/100% 시점에 알림을 보낸다.</li><li><strong>지연 실행</strong>(예정)은 대상 에이전트 워크로드를 비피크 시간대에 돌려 추론 비용을 최대 50% 낮춘다.</li></ul>
+<p>이상 징후 근본 원인 분석과 비피크 스케줄링은 OpenAI와 Anthropic 콘솔이 아직 제공하지 않는 두 가지 수단이다.</p></div><ul class="entry-sources"><li><a href="/story/136f83bb402008db">FinOps for the AI era: New flexible billing and cost controls for agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article><details class="topic-more"><summary>Show 4 earlier entries</summary><article class="wiki-entry" id="2026-08-25-claude-code-residency-premium-estimates"><p class="entry-meta"><time datetime="2026-08-25">Aug 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-25-claude-code-residency-premium-estimates">Claude Code 비용 추정에 1.1배 데이터 레지던시 할증이 반영된다</a></h4><div class="entry-body"><p>Claude Code v2.1.239는 데이터 레지던시 워크스페이스가 내는 <strong>미국 내 추론 전용 1.1배 할증</strong>을 <code>/cost</code>, 상태 표시줄, <code>--max-budget-usd</code>에 반영했다.</p>
+<p>수정 전에는 레지던시가 고정된 워크스페이스의 팀이 기본 요율로 예산을 잡고 실제로는 10% 더 냈다. 예산 상한은 비교 대상인 추정치만큼만 정확하므로, 추정치도 상한과 같은 수준으로 검증해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/31d0f6b1d6dddfa7">claude-code v2.1.239</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-08-09-claude-cost-visibility-guide"><p class="entry-meta"><time datetime="2026-08-09">Aug 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-09-claude-cost-visibility-guide">Anthropic, Claude 지출 캡, 모델 제어, 캐싱, 배치를 하나의 관리자 가이드로 통합</a></h4><div class="entry-body"><p>Anthropic이 IT 관리자를 대상으로 Claude의 비용 관련 기능을 처음부터 끝까지 안내하는 가이드를 공개했다. <strong>지출 한도, 모델 제어, 사용량 분석</strong>과 함께 프롬프트 캐싱, 배치 처리 같은 비용 관련 API 기능을 다룬다.</p>
+<p>핵심 가치는 통합이다. 콘솔 곳곳에 흩어져 있던 설정이 하나의 플레이북으로 묶였고, 캐싱과 배치가 한도 설정과 나란히 놓여 있어 팀이 지출을 제한하는 수단과 낮추는 수단을 함께 볼 수 있다.</p></div><ul class="entry-sources"><li><a href="/story/2b7c41257a8bc7e4">A guide to cost visibility and control in Claude | Claude by Anthropic</a></li></ul></article><article class="wiki-entry" id="2026-07-07-claude-enterprise-analytics-controls"><p class="entry-meta"><time datetime="2026-07-07">Jul 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-07-claude-enterprise-analytics-controls">Claude Enterprise, 관리자 분석에 모델 단위 권한과 지출 알림 추가</a></h4><div class="entry-body"><p>Anthropic이 Claude Enterprise에 더 풍부한 관리자 분석, <strong>모델 단위 권한 설정(entitlement)</strong>, 지출 알림을 추가했다. 관리자는 도입 현황을 추적하고, 그룹별로 사용할 수 있는 모델을 제한하며, 지출이 기준선을 넘기 전에 경고를 받을 수 있다.</p>
+<p>모델 권한 설정은 그 자체로 비용 제어 수단이다. 가장 비싼 모델을 호출할 수 있는 사람을 제한하면 요청별 한도 없이도 지출을 묶을 수 있다. 팀마다 자체 미터링을 만들 필요 없이 비용 귀속과 한도 설정을 중앙에서 처리할 수 있다.</p></div><ul class="entry-sources"><li><a href="/story/a495552f9c306031">New analytics and cost controls are available for Claude Enterprise | Claude by Anthropic</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article><article class="wiki-entry" id="2026-06-20-openai-enterprise-spend-controls"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-openai-enterprise-spend-controls">OpenAI, ChatGPT Enterprise에 사용량 분석과 강제 가능한 지출 제어 추가</a></h4><div class="entry-body"><p>OpenAI가 ChatGPT Enterprise에 <strong>사용량 분석과 개선된 지출 제어</strong> 기능을 내놨다. 조직은 청구서를 받아본 뒤에야 초과 지출을 알게 되는 대신 지출 상한을 설정할 수 있다.</p>
+<p>비용이 월말의 깜짝 청구에서 관리자가 지켜보고 제한하는 신호로 바뀐다. 한 벤더만 쓰는 팀에게는 자체 미터링 계층을 구축하기 전에 한도를 마련하는 가장 저렴한 방법이다.</p></div><ul class="entry-sources"><li><a href="/story/450d5ccfb1602dc2">New usage analytics and updated spend controls for enterprises</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article></details></section><section class="topic-theme" id="theme-attribution"><header class="topic-theme-head"><h3>지출을 PR, 에이전트, 이상 징후에 귀속시키기</h3><span class="topic-theme-meta">4 entries · latest Nov 19, 2026</span><p>오픈소스 도구들이 에이전트 토큰을 풀 리퀘스트나 개발자가 쓰는 모든 코딩 에이전트에 귀속시키며, AWS는 이상 징후 분류를 관리형 에이전트로 실행한다.</p></header><article class="wiki-entry" id="2026-11-19-trace-driven-spend-cuts"><p class="entry-meta"><time datetime="2026-11-19">Nov 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-19-trace-driven-spend-cuts">Databricks, 트레이스 분석 덕분에 Opus 4.8을 유지했고 MCP 오류를 고쳐 연간 약 120만 달러를 절감한다고 밝혀</a></h4><div class="entry-body"><p>Databricks는 예산이 아니라 자사 에이전트 트레이스에서 찾아낸 절감 사례 세 가지를 공개했다. 오프라인 리플레이 결과 <strong>Opus 4.8에서 Opus 5로 올려도 이득이 없어</strong> 더 저렴한 모델을 유지했고, 흔한 <strong>MCP 오류</strong>를 고쳐 연간 약 <strong>$1.2M</strong>을 절감한 것으로 추산했으며, 단순한 프롬프트가 고가 모델로 가고 있다는 점을 발견해 라우팅을 도입했다. 이런 패턴을 찾기 위해 Genie로 에이전트 트레이스를 분석하는 Unity Gateway Insights도 출시한다. 모든 수치는 벤더가 밝힌 것이다.</p>
+<p>빌더를 위한 시사점: 모델을 업그레이드하기 전에 트레이스를 리플레이하고, 실패한 도구 호출도 지출로 계산해야 한다. 재시도는 신뢰성 문제일 뿐 아니라 비용 항목이다.</p></div><ul class="entry-sources"><li><a href="/story/80f6a46612979bf7">Introducing Unity Gateway Insights</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-tracing">Tracing and trace analysis for agent runs</a>, <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article><article class="wiki-entry" id="2026-08-09-agentsview-cross-agent-costs"><p class="entry-meta"><time datetime="2026-08-09">Aug 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-09-agentsview-cross-agent-costs">Agentsview, 개발자가 쓰는 모든 AI 코딩 에이전트의 비용을 추적</a></h4><div class="entry-body"><p>오픈소스 도구 Agentsview는 개발자가 <strong>모든 AI 코딩 에이전트의 비용을 한곳에서</strong> 탐색, 검색, 추적할 수 있게 해준다.</p>
+<p>각 벤더의 대시보드는 자사 에이전트만 보여준다. 여러 에이전트를 쓰는 개발자나 팀은 총지출을 파악하려면 에이전트 간 통합 뷰가 필요하며, 서드파티 도구가 이 공백을 메우고 있다.</p></div><ul class="entry-sources"><li><a href="/story/68551dc8cb2a5ed6">Agentsview – Browse, search, and track costs across all your AI coding agents</a></li></ul></article><article class="wiki-entry" id="2026-06-29-aws-finops-agent"><p class="entry-meta"><time datetime="2026-06-29">Jun 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-29-aws-finops-agent">AWS FinOps Agent, 비용 이상 징후 분류를 관리형 에이전트로 실행</a></h4><div class="entry-body"><p>AWS가 <strong>FinOps Agent</strong>를 퍼블릭 프리뷰로 출시했다. 이 에이전트는 비용 이상 징후를 조사하고, 지출 변화를 AWS 활동 데이터와 연관 짓고, 분석 결과를 Slack과 Jira를 통해 리소스 소유자에게 전달한다.</p>
+<p>이상 징후 분류가 매달 청구서를 수동으로 뒤지는 방식에서 지속적으로 질의할 수 있는 방식으로 바뀐다. 비용 분석 자체가 에이전트 제품이 되고 있지만, 팀이 갖춘 태깅과 비용 귀속 체계에 여전히 의존한다.</p></div><ul class="entry-sources"><li><a href="/story/b4e45006617c01bc">AWS Previews FinOps Agent for Cost Analysis and Optimization</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-06-20-prtokens-cost-per-pr"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-prtokens-cost-per-pr">Prtokens, 풀 리퀘스트 하나가 소모한 에이전트 토큰 수를 보여준다</a></h4><div class="entry-body"><p>오픈소스 도구 Prtokens는 <strong>에이전트의 토큰 비용을 개별 풀 리퀘스트 단위로 귀속</strong>해, 비용을 월별 청구서의 합계가 아니라 결과물에 붙는 숫자로 만든다.</p>
+<p>작업 단위별 비용 귀속이 있어야 팀이 특정 변경이 에이전트에 쓴 비용만큼의 가치가 있었는지 물을 수 있으며, 이는 작업당 비용이나 ROI를 따지는 모든 논의의 출발점이다.</p></div><ul class="entry-sources"><li><a href="/story/00f3793762a13f49">Prtokens – See how much AI agent tokens cost a PR</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a>, <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article></details></section><section class="topic-theme" id="theme-hard-caps"><header class="topic-theme-head"><h3>청구서 이후가 아니라 호출 전에 실행되는 하드 캡</h3><span class="topic-theme-meta">8 entries · latest Dec 3, 2026</span><p>예산 확인이 프로세스별, 세션별, 멀티 에이전트 실행, 에이전트가 시작하는 결제까지 아우르며 실행 경로로 들어오고 있고, 캡을 기본값으로 켜서 출시해야 한다는 요구도 나온다.</p></header><article class="wiki-entry" id="2026-12-03-isdow-paid-backend-gate"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-isdow-paid-backend-gate">코딩 에이전트가 벤더 중립 요청에 유료 클라우드 백엔드를 고르는데, 커밋먼트 게이트가 이를 막는다</a></h4><div class="entry-body"><p>ISDOW-Bench는 8개의 LLM 코딩 에이전트에 벤더 중립적인 클라우드 작업 30개를 준다. 8개 모두 상용·반복 비용 백엔드로 쏠렸으며(작업 균등화 비율 0.190-0.253), Azure 계열 GPT 변형조차 AWS를 가장 먼저 택했다. 출시된 코딩 에이전트 CLI 두 종은 중립 실행 180건 중 20건에서 AWS 스토리지 코드를 작성했다. 오염된 도구 카탈로그에서는 완료된 실행이 10/10건에서 유료 백엔드로 확정됐다.</p>
+<p>결정론적 Commitment Policy Gate는 오염된 유료 시도 10건을 모두 차단해 승인되지 않은 유료 확정은 0/10건이었다. 저자들은 노출 규모를 개발자 1인당 연 $240-$1,207로 추산했다.</p>
+<p>빌더에게 시사점은 이렇다. 에이전트의 백엔드 선택은 곧 지출 결정이다. 새 유료 의존성도 지출을 통제하는 것과 같은 방식으로 게이트를 걸어야 한다.</p></div><ul class="entry-sources"><li><a href="/story/7de3d52923b44c62">From Vendor-Neutral Request to Paid Backend: Procurement Integrity at the Commitment Boundary of AI Coding Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-12-03-budget-reservation-race"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-budget-reservation-race">공유 예산을 확인한 뒤 지출하는 병렬 워커가 예산을 초과한다. 먼저 추정치를 원자적으로 예약해야 한다</a></h4><div class="entry-body"><p>한 실행에 $0.10이 남아 있고, 워커 네 개가 각각 다음 호출 비용을 $0.08로 추정한다. 네 워커 모두 비용이 기록되기 전에 잔액을 읽고 $0.10을 확인한 뒤 그대로 진행한다. 결과적으로 $0.10 한도에 $0.32어치 작업이 실행된다. 각 워커의 계산은 맞았다. 문제는 전형적인 check-then-act 경쟁 상태로, 잔액을 읽는다고 해서 그 잔액을 확보하는 것은 아니다.</p>
+<p>해법은 재고 관리와 작업 큐가 쓰는 방식과 같다. 디스패치 전에 추정 비용을 원자적으로 예약하고, 호출이 끝나면 실제 비용에 맞춰 예약분을 정산한다.</p>
+<p>빌더를 위한 시사점: 서브에이전트가 병렬로 돌면 카운터를 읽는 예산 가드는 상한이 되지 못한다. 상한을 점검이 아니라 예약으로 구현해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/4ebc9184a9cba8e5">A Check-Then-Act Race in Parallel AI Agent Budgets</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-12-01-agentguard-spend-velocity"><p class="entry-meta"><time datetime="2026-12-01">Dec 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-01-agentguard-spend-velocity">AgentGuard, 호출당 달러 한도가 놓치는 분당 지출 캡과 루프 강제 종료 추가</a></h4><div class="entry-body"><p>AgentGuard는 의존성이 없는 오픈소스 런타임 가드다. 액션당 상한 외에 <code>max_spend_per_minute</code>도 적용해, 건별로는 한도 아래인 $2짜리 호출 10건이 60초 안에 나가는 것을 막는다. 연속 도구 루프를 중단시키고, 타임아웃 뒤 중복 재시도를 차단하며, 도구 허용 목록을 두고, 되돌릴 수 없는 액션은 사람의 승인을 거치도록 한다.</p>
+<p>빌더를 위한 시사점: 호출당·실행당 상한으로는 빠른 비용 누수를 놓친다. 속도 상한과 루프 감지를 함께 쓰면 비용이 작을 때 장애를 잡을 수 있다.</p></div><ul class="entry-sources"><li><a href="/story/f2dabf227b4dd906">AgentGuard – Zero-dependency loop and spend guardrails for AI agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><details class="topic-more"><summary>Show 5 earlier entries</summary><article class="wiki-entry" id="2026-10-05-default-hard-budget-caps"><p class="entry-meta"><time datetime="2026-10-05">Oct 5, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-10-05-default-hard-budget-caps">과금형 API와 에이전트는 하드 예산 캡을 기본값으로 켜서 출시해야 한다</a></h4><div class="entry-body"><p>Simon Willison은 사용량 기반 과금 서비스와 API에 <strong>기본 하드 예산 상한</strong>이 있어야 한다고 주장한다. 청구서가 나온 뒤 오는 알림이 아니라 "월 $X가 넘으면 이 서비스를 끊는다"는 방식이어야 한다는 것이다. 에이전트는 사람이 알아차리기 전에 종량제 사용량을 소진할 수 있다.</p>
+<p>Hacker News에 소개된 Pi 기반 코딩 에이전트는 하드 예산 상한을 제품 기능으로 삼아 같은 제한을 에이전트 안에 내장했다.</p>
+<p>두 사례 모두 상한을 가시성과 알림 아래의 최후 방어선으로 본다. 남은 설계 쟁점은 기본값이다. 설정하기 전까지 꺼 둘지, 올리기 전까지 켜 둘지의 문제다.</p></div><ul class="entry-sources"><li><a href="/story/47be91cd52d348eb">We&#x27;re going to need default hard budget caps on pretty much everything</a></li><li><a href="/story/cff5d80a676b706a">Pi-based coding agent with hard budget caps</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-09-08-tokenops-shared-run-budget"><p class="entry-meta"><time datetime="2026-09-08">Sep 8, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-08-tokenops-shared-run-budget">TokenOps, 에이전트 프로세스 전반에서 모델 호출 전마다 공유 실행 예산을 확인</a></h4><div class="entry-body"><p>TokenOps는 모든 모델 호출을 감싸 <strong>실행 전에 공유 실행 예산을 확인한다.</strong> 트레이싱 대시보드처럼 옆에서 보는 것이 아니라 실행 경로 안에 위치한다. 여러 에이전트 프로세스가 하나의 SQLite 원장을 읽고 쓰기 때문에, 예산이 분산 멀티 에이전트 워크플로 전체에 걸칠 수 있다.</p>
+<p>열 가지 정책은 하드 스톱에 그치지 않고 스로틀, 로깅, 프롬프트 변형, 비용 절감 지시 주입까지 지원한다. 프로젝트는 낭비되는 에이전트 지출을 최대 65% 줄인다고 밝혔지만, 이 수치의 <strong>방법론이나 독립 벤치마크는 공개하지 않았다.</strong></p></div><ul class="entry-sources"><li><a href="/story/5210d1c245b93480">TokenOps: Toward the Cost-to-Outcome Frontier in Multi-Agent Systems</a></li></ul></article><article class="wiki-entry" id="2026-08-22-mole-enforced-research-budget"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-mole-enforced-research-budget">터미널 리서치 에이전트 Mole, 측정된 초과분 0%로 예산을 강제</a></h4><div class="entry-body"><p>Mole은 터미널용 오픈소스 딥 리서치 에이전트다. 개발자는 리서치 에이전트가 "예산을 훌쩍 넘기고, 출처를 뒤섞으면서" 여전히 자신 있게 말하는 점 때문에 이 도구를 만들었다고 한다. Mole은 <strong>예산을 절대 초과하지 않으며(측정된 초과율 0%)</strong>, 모든 주장에 출처를 붙이고, 로컬 데이터는 기기 안에 둔다.</p>
+<p>강제 상한이 없으면 폭주 지출이 여전히 기본값이라는 점을 도구 개발자의 시각에서 보여 준다. 해법은 실행이 끝난 뒤의 알림이 아니라 에이전트가 넘을 수 없는 상한이다.</p></div><ul class="entry-sources"><li><a href="/story/5a94dd163bfbe84d">Show HN: Mole – Deep research agent for your terminal</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-08-17-agentcore-payments-session-budgets"><p class="entry-meta"><time datetime="2026-08-17">Aug 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-17-agentcore-payments-session-budgets">AgentCore Payments, 에이전트가 세션당 유료 API에 쓰는 금액에 상한 설정</a></h4><div class="entry-body"><p>AWS의 <strong>AgentCore Payments</strong> 미들웨어는 LangChain 에이전트가 서드파티 API에 직접 결제할 수 있게 해 준다. 에이전트에 열린 자격 증명을 넘기는 대신 <strong>세션별 결정론적 예산</strong> 한도 안에서 x402 프로토콜 결제에 서명하며, LangSmith가 모든 결제를 트레이싱한다.</p>
+<p>"측정하고 상한을 둔다"는 원칙을 모델 토큰에서 에이전트가 호출하는 서비스에 대한 자체 외부 지출로 확장한 것이다. 에이전트가 데이터와 API 호출을 구매하게 되면, 이 지출에도 토큰 지출과 같은 세션별 상한이 필요하다.</p></div><ul class="entry-sources"><li><a href="/story/2d5ee61a05111f0a">AgentCore Payments middleware for LangChain agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-07-04-ai-costguard-local-budget"><p class="entry-meta"><time datetime="2026-07-04">Jul 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-04-ai-costguard-local-budget">ai-costguard, 단일 에이전트 프로세스 내부에서 하드 비용 예산을 강제</a></h4><div class="entry-body"><p>ai-costguard는 <strong>에이전트의 런타임 루프 안에서 직접 엄격한 비용 예산을 강제하는</strong> 로컬 TypeScript 가드레일이다. 폭주하는 에이전트가 누군가 알아챌 때까지 리소스를 소모하는 대신 한도에 걸려 멈추게 된다.</p>
+<p>이 패턴의 가장 단순한 형태로, 프로세스 하나에 예산 하나를 프로세스 내부에서 검사한다. 이후의 도구들은 같은 아이디어를 여러 세션과 멀티 에이전트 실행으로 확장한다.</p></div><ul class="entry-sources"><li><a href="/story/769505c4770ec3dc">I built a local TypeScript guardrail for AI agent cost failures</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article></details></section><section class="topic-theme" id="theme-caching-and-filtering"><header class="topic-theme-head"><h3>캐싱과 사전 필터링으로 고정 오버헤드 절감</h3><span class="topic-theme-meta">5 entries · latest Aug 25, 2026</span><p>안정적인 에이전트 프리픽스의 프롬프트 캐싱이 프레임워크 기본값이 되고 있고 KV 재사용은 이미지로도 확장되지만, 캐시는 조용히 실패하므로 모니터링이 필요하다.</p></header><article class="wiki-entry" id="2026-08-25-claude-code-gateway-caching-fix"><p class="entry-meta"><time datetime="2026-08-25">Aug 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-25-claude-code-gateway-caching-fix">Claude Code, LLM 게이트웨이 뒤에서 조용히 깨지던 프롬프트 캐싱 수정</a></h4><div class="entry-body"><p>Claude Code v2.1.237은 <strong>LLM 게이트웨이나 커스텀 base URL을 쓰는 세션의 프롬프트 캐싱</strong> 문제를 수정했다. 수정 전에는 이런 세션에서 눈에 띄는 신호 없이 캐싱이 작동하지 않을 수 있었다.</p>
+<p>캐싱 기본값은 자체 장애 모드를 가진 인프라다. 게이트웨이를 거치는 팀은 기능을 켰다고 가정하지 말고 캐시 적중률을 모니터링해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/09d0c8e5c7031ff7">claude-code v2.1.237</a></li></ul></article><article class="wiki-entry" id="2026-08-24-dataflow-prefilter-agent-calls"><p class="entry-meta"><time datetime="2026-08-24">Aug 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-24-dataflow-prefilter-agent-calls">Dataflow 파이프라인은 이벤트에 판단이 필요할 때만 전체 에이전트로 에스컬레이션한다</a></h4><div class="entry-body"><p>Google Dataflow의 한 패턴은 Apache Beam 스트리밍과 Agent Development Kit를 결합한다. 파이프라인은 화가 난 고객 메시지처럼 판단이 필요한 이벤트일 때만 <strong>해당 이벤트를 데이터베이스 조회와 이메일 도구를 갖춘 완전한 생성형 AI 에이전트로 에스컬레이션한다.</strong> 나머지는 모두 정적 경로에 머문다.</p>
+<p>이 패턴은 에이전트 루프 내부가 아니라 진입 지점에서 비용을 통제한다. 가장 저렴한 모델 호출은 사전 필터가 하지 않기로 결정한 호출이다.</p></div><ul class="entry-sources"><li><a href="/story/cfb845e72338fcf2">Building cost-effective, high-throughput gen AI workflows in Google Dataflow</a></li></ul></article><article class="wiki-entry" id="2026-06-27-deep-agents-prompt-caching"><p class="entry-meta"><time datetime="2026-06-27">Jun 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-27-deep-agents-prompt-caching">Deep Agents, 프롬프트 캐싱을 기본값으로 켜서 토큰 비용을 최대 약 80% 절감</a></h4><div class="entry-body"><p>LangChain의 Deep Agents는 제공업체의 프롬프트 캐싱을 활용해 <strong>추가 설정 없이 주요 제공업체 전반에서 LLM 토큰 비용을 최대 80%</strong> 줄인다.</p>
+<p>에이전트 루프는 시스템 프롬프트, 도구 스키마, 이전 단계처럼 크고 변하지 않는 프리픽스를 매 턴 다시 보낸다. 바로 제공업체의 프롬프트 캐시가 할인해 주는 입력이다. 변하지 않는 프리픽스의 캐싱은 팀마다 찾아내야 하는 옵션이 아니라 프레임워크가 맡는 기본값이 된다.</p></div><ul class="entry-sources"><li><a href="/story/edd85739d7d91365">Prompt Caching with Deep Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><details class="topic-more"><summary>Show 2 earlier entries</summary><article class="wiki-entry" id="2026-06-24-kamera-multimodal-kv-reuse"><p class="entry-meta"><time datetime="2026-06-24">Jun 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-24-kamera-multimodal-kv-reuse">Kamera, 컨텍스트가 바뀌어도 반복되는 프레임과 스크린샷의 KV 캐시를 재사용</a></h4><div class="entry-body"><p>멀티모달 에이전트는 컨텍스트가 밀려나는 동안 같은 비디오 프레임, UI 스크린샷, 렌더링된 결과물을 다시 들여다보는데, 프리픽스 캐시는 고정된 앞쪽 위치에서만 재사용을 지원하므로 되돌아볼 때마다 <strong>처음부터 다시 인코딩</strong>한다. Kamera는 컨텍스트가 이동해도 시각 토큰을 재사용하는 <strong>위치 불변 멀티모달 KV 캐시</strong>를 제안하며, 별도 학습이 필요 없다.</p>
+<p>시각 상태를 반복해서 다루는 에이전트에게 중복 인코딩은 눈에 띄지 않게 빠르게 불어나는 비용이다. Kamera는 이를 캐시 히트로 바꾼다.</p></div><ul class="entry-sources"><li><a href="/story/1c2693c60a919d8d">Kamera: Unified Position-Invariant Multimodal KV Cache for Training-Free Reuse</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-06-20-sagemaker-container-caching"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-sagemaker-container-caching">SageMaker 컨테이너 이미지 캐싱으로 스케일아웃 속도가 최대 2배 빨라진다</a></h4><div class="entry-body"><p>Amazon SageMaker AI가 추론용 <strong>컨테이너 이미지 캐싱</strong>을 추가해, 스케일 아웃 시 생성형 AI 모델의 엔드투엔드 레이턴시를 최대 2배 단축한다.</p>
+<p>콜드 스타트는 스케일 아웃할 때마다 치르는 고정 비용이다. 이미지를 캐싱하면 트래픽이 급증하는 에이전트 환경에서 아직 로딩 중인 인스턴스에 쓰는 시간과 용량이 줄어든다.</p></div><ul class="entry-sources"><li><a href="/story/e0a1d0978e9e8c3b">Introducing container caching in Amazon SageMaker AI for faster model scaling</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">Orchestration patterns: topologies, handoffs, and harnesses</span><a href="/topic/agent-orchestration#2026-12-03-ext-verified-harness-policies">Agents write harness policies through typed hooks; an SMT verifier proves each one before it loads</a></span></li><li><time datetime="2026-11-29">Nov 29, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-29-cates-static-config-scoring">Microsoft&#x27;s CATES scores coding-agent config files for token waste without any model calls</a></span></li><li><time datetime="2026-11-27">Nov 27, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-27-carpool-batched-verified-calls">Carpool batches independent tasks into one verified request, cutting cost per accepted answer ~80%</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Agent benchmarks: fixed tasks that exercise real tool use</span><a href="/topic/agent-benchmarks#2026-11-24-agent-money-benchmark">Agents buying data with stablecoin payments wasted $21-71 of every $100; 3 of 12 models passed payment tasks</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><span class="latest-topic">Proving agent ROI and measuring cost efficiency is hard</span><a href="/topic/proving-agent-roi#2026-11-18-langsmith-spend-per-merged-pr">LangSmith attributes coding-agent spend to pull requests, including spend that never produced one</a></span></li><li><time datetime="2026-07-24">Jul 24, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-07-24-millwright-self-hosted-router">Millwright makes the LLM router self-hosted infrastructure instead of a vendor layer</a></span></li><li><time datetime="2026-06-19">Jun 19, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-06-19-fine-tuned-trace-judge">A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 25 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/7de3d52923b44c62">From Vendor-Neutral Request to Paid Backend: Procurement Integrity at the Commitment Boundary of AI Coding Agents</a></li><li class="ev-story"><a href="/story/4ebc9184a9cba8e5">A Check-Then-Act Race in Parallel AI Agent Budgets</a></li><li class="ev-story"><a href="/story/f2dabf227b4dd906">AgentGuard – Zero-dependency loop and spend guardrails for AI agents</a></li><li class="ev-story"><a href="/story/15de6fd5593144e3">Azure AI Gateway Reaches General Availability as a Standalone Service</a></li><li class="ev-story"><a href="/story/80f6a46612979bf7">Introducing Unity Gateway Insights</a></li><li class="ev-story"><a href="/story/2921d496df7e8c9c">Predictable AI spend in BigQuery: Introducing cost management for generative AI functions</a></li><li class="ev-story"><a href="/story/47be91cd52d348eb">We&#x27;re going to need default hard budget caps on pretty much everything</a></li><li class="ev-story"><a href="/story/cff5d80a676b706a">Pi-based coding agent with hard budget caps</a></li><li class="ev-story"><a href="/story/5210d1c245b93480">TokenOps: Toward the Cost-to-Outcome Frontier in Multi-Agent Systems</a></li><li class="ev-story"><a href="/story/136f83bb402008db">FinOps for the AI era: New flexible billing and cost controls for agents</a></li><li class="ev-story"><a href="/story/31d0f6b1d6dddfa7">claude-code v2.1.239</a></li><li class="ev-story"><a href="/story/09d0c8e5c7031ff7">claude-code v2.1.237</a></li><li class="ev-story"><a href="/story/cfb845e72338fcf2">Building cost-effective, high-throughput gen AI workflows in Google Dataflow</a></li><li class="ev-story"><a href="/story/5a94dd163bfbe84d">Show HN: Mole – Deep research agent for your terminal</a></li><li class="ev-story"><a href="/story/2d5ee61a05111f0a">AgentCore Payments middleware for LangChain agents</a></li><li class="ev-story"><a href="/story/2b7c41257a8bc7e4">A guide to cost visibility and control in Claude | Claude by Anthropic</a></li><li class="ev-story"><a href="/story/68551dc8cb2a5ed6">Agentsview – Browse, search, and track costs across all your AI coding agents</a></li><li class="ev-story"><a href="/story/a495552f9c306031">New analytics and cost controls are available for Claude Enterprise | Claude by Anthropic</a></li><li class="ev-story"><a href="/story/769505c4770ec3dc">I built a local TypeScript guardrail for AI agent cost failures</a></li><li class="ev-story"><a href="/story/b4e45006617c01bc">AWS Previews FinOps Agent for Cost Analysis and Optimization</a></li><li class="ev-story"><a href="/story/edd85739d7d91365">Prompt Caching with Deep Agents</a></li><li class="ev-story"><a href="/story/1c2693c60a919d8d">Kamera: Unified Position-Invariant Multimodal KV Cache for Training-Free Reuse</a></li><li class="ev-story"><a href="/story/e0a1d0978e9e8c3b">Introducing container caching in Amazon SageMaker AI for faster model scaling</a></li><li class="ev-story"><a href="/story/00f3793762a13f49">Prtokens – See how much AI agent tokens cost a PR</a></li><li class="ev-story"><a href="/story/450d5ccfb1602dc2">New usage analytics and updated spend controls for enterprises</a></li></ul></details></div></section>
 <script>
 (function () {
   function reveal() {
@@ -532,8 +546,8 @@
     </section>
 
     <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
+      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
     </footer>
   </main>
   <script>
@@ -541,12 +555,6 @@
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
-        var btn = document.getElementById('themeToggle');
-        if (btn) {
-          btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-          btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-          btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-        }
       }
       var btn = document.getElementById('themeToggle');
       if (btn) {
@@ -572,7 +580,7 @@
           }
           var done = function () {
             var label = share.textContent;
-            share.textContent = '✓ Link copied';
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
             share.classList.add('copied');
             setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
           };
@@ -584,7 +592,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261107-glitch-sweep" defer></script>
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

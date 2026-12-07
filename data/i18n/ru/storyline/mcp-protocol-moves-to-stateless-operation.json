@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/mcp-protocol-moves-to-stateless-operation",
   "source_hash": "3a9d780cf58a42354c46c28ca297028b45e502161a16105c0ae6a1b1c1913eae",
-  "translated_at": "2026-12-06T08:15:59.367840+00:00",
+  "translated_at": "2026-12-07T05:01:10.569026+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "mcp-protocol-moves-to-stateless-operation",
@@ -53,16 +53,16 @@
     }
   ],
   "editorial": {
-    "tldr": "MCP's July 28 spec revision drops the initialize handshake and session header that kept agent-to-server connections stateful, replacing them with required method and tool-name headers so any gateway can route calls without parsing JSON bodies. That change turns MCP traffic into ordinary stateless HTTP requests, the kind load balancers and API gateways already know how to scale.",
+    "tldr": "В редакции спецификации MCP от 28 июля убраны рукопожатие initialize и заголовок сессии, которые поддерживали соединения между агентом и сервером с сохранением состояния. Вместо них вводятся обязательные заголовки с именем метода и инструмента, чтобы любой шлюз мог маршрутизировать вызовы без разбора тел JSON. Благодаря этому трафик MCP превращается в обычные HTTP-запросы без состояния, которые балансировщики нагрузки и API-шлюзы уже умеют масштабировать.",
     "stale": false,
-    "whats_new": "InfoQ's Aug 12 follow-up reports developers split over whether shedding session state just turns MCP back into a plain REST API, undercutting the protocol's original pitch as a stateful agent-context layer.",
-    "why_it_matters": "Stateless MCP means platform teams can drop sticky-session routing and put MCP servers behind standard gateways, but they should recheck whether any agent workflow quietly depended on session-scoped context that's now gone.",
-    "take_for_builders": "If you operate an MCP server or gateway, test the stateless mode against your current sticky-session routing before adopting it, and confirm any client code built on the initialize handshake or session header has a migration path.",
+    "whats_new": "По данным InfoQ (материал от 12 августа), разработчики разошлись во мнениях: одни считают, что отказ от состояния сессии превращает MCP обратно в обычный REST API и подрывает исходную идею протокола как слоя контекста для агентов с сохранением состояния.",
+    "why_it_matters": "Stateless MCP позволяет платформенным командам отказаться от маршрутизации с sticky-сессиями и размещать MCP-серверы за стандартными шлюзами, но им стоит перепроверить, не зависел ли какой-либо рабочий процесс агента незаметно от контекста уровня сессии, которого теперь нет.",
+    "take_for_builders": "Тем, кто эксплуатирует MCP-сервер или шлюз, стоит проверить stateless-режим на текущей маршрутизации с sticky-сессиями до перехода на него, а также убедиться, что у клиентского кода, завязанного на рукопожатие initialize или заголовок сессии, есть путь миграции.",
     "status": {
-      "state": "Stateless spec shipped · debated",
+      "state": "Stateless-спецификация выпущена · идут споры",
       "tone": "rising",
       "changed": "2026-08-12",
-      "detail": "The stateless mode is live in the MCP spec; the open fight is whether it leaves MCP meaningfully different from a plain REST API.",
+      "detail": "Stateless-режим уже появился в спецификации MCP; открытым остаётся вопрос, остаётся ли MCP после этого заметно отличным от обычного REST API.",
       "track": [
         {
           "label": "spec change",
@@ -80,28 +80,28 @@
     },
     "beats": [
       {
-        "kicker": "SPEC CHANGE",
+        "kicker": "ИЗМЕНЕНИЕ СПЕЦИФИКАЦИИ",
         "tone": "launch",
-        "headline": "MCP's July 28 spec drops the stateful handshake",
-        "summary": "New Relic's explainer walks through the stateless spec and what it means for agents built on MCP.",
+        "headline": "Спецификация MCP от 28 июля отказывается от рукопожатия с сохранением состояния",
+        "summary": "Разбор от New Relic объясняет stateless-спецификацию и что она значит для агентов на базе MCP.",
         "sids": [
           "793d1e28a9d4d499"
         ]
       },
       {
-        "kicker": "THE DEBATE",
+        "kicker": "ДЕБАТЫ",
         "tone": "turn",
-        "headline": "Developers ask if stateless MCP is just an API again",
-        "summary": "InfoQ covers the same spec change and the community split over whether it erases MCP's distinction from REST.",
+        "headline": "Разработчики спрашивают, не стал ли stateless MCP снова обычным API",
+        "summary": "InfoQ пишет о том же изменении спецификации и о расколе в сообществе: стирает ли оно отличие MCP от REST.",
         "sids": [
           "801edb72737f6642"
         ]
       }
     ],
     "open_questions": [
-      "Will major MCP SDKs and gateways make stateless mode the default, or keep the handshake as an option?",
-      "Does dropping session state break agent memory or context patterns that relied on a persistent MCP session?",
-      "Does the debate settle on a feature that still distinguishes MCP from plain REST/OpenAPI, or does convergence continue?"
+      "Сделают ли крупные SDK и шлюзы для MCP stateless-режим режимом по умолчанию или оставят рукопожатие как опцию?",
+      "Ломает ли отказ от состояния сессии паттерны памяти и контекста агентов, которые опирались на постоянную сессию MCP?",
+      "Найдётся ли в итоге дебатов возможность, которая по-прежнему отличает MCP от обычного REST/OpenAPI, или конвергенция продолжится?"
     ],
     "provenance": {
       "793d1e28a9d4d499": {
@@ -116,6 +116,21 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "2ebae71574221977",
+      "editorial.status.detail": "a33dd1aacf7419ad",
+      "editorial.whats_new": "e431a85e4fe14adf",
+      "editorial.take_for_builders": "39fba63326b5ef59",
+      "editorial.why_it_matters": "1e2bdc55b13f0f78",
+      "editorial.tldr": "be02a090ea96ea8d",
+      "editorial.beats[0].kicker": "a0937cecae70c811",
+      "editorial.beats[1].kicker": "6b0162ca3f40a517",
+      "editorial.beats[0].headline": "6e4550de40a192c0",
+      "editorial.beats[1].headline": "03c1c45112eecd5b",
+      "editorial.beats[0].summary": "970f8bcbe6e6f191",
+      "editorial.beats[1].summary": "5ad9d2ba08ba46c8",
+      "editorial.open_questions[0]": "7e6ffb6f22e05279",
+      "editorial.open_questions[1]": "4f2b3caa8f66cf10",
+      "editorial.open_questions[2]": "81c74da659611f7e",
       "days[0].items[0].editor_note": "c7216da3b6346807",
       "days[1].items[0].editor_note": "be211dfddfe5298d"
     }

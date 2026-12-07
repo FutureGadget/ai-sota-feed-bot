@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ru" data-editorial-opened="/topic/grounding">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ответ агента хорош лишь настолько, насколько хорош найденный материал — и насколько агент может это доказать — agent engineering | LLM Digest</title>
+  <meta name="description" content="Гладкий ответ агента — не то же самое, что обоснованный: модель будет отвечать за пределами того, что реально нашла, если только поиск не был актуальным, не вернул нужный срез и не был достаточно дешёвым — и если что-то не проверяет, что ответ…" />
+  <link rel="canonical" href="https://www.llm-digest.com/ru/topic/grounding" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/grounding" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/grounding" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/grounding" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/grounding" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/grounding" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-ru.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="Ответ агента хорош лишь настолько, насколько хорош найденный материал — и насколько агент может это доказать" />
+  <meta property="og:description" content="Гладкий ответ агента — не то же самое, что обоснованный: модель будет отвечать за пределами того, что реально нашла, если только поиск не был актуальным, не вернул нужный срез и не был достаточно дешёвым — и если что-то не проверяет, что ответ…" />
+  <meta property="og:url" content="https://www.llm-digest.com/ru/topic/grounding" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/topic-grounding-ru.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-grounding-ru.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ответ агента хорош лишь настолько, насколько хорош найденный материал — и насколько агент может это доказать" />
+  <meta name="twitter:description" content="Гладкий ответ агента — не то же самое, что обоснованный: модель будет отвечать за пределами того, что реально нашла, если только поиск не был актуальным, не вернул нужный срез и не был достаточно дешёвым — и если что-то не проверяет, что ответ…" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Ответ агента хорош лишь настолько, насколько хорош найденный материал — и насколько агент может это доказать", "description": "Гладкий ответ агента — не то же самое, что обоснованный: модель будет отвечать за пределами того, что реально нашла, если только поиск не был актуальным, не вернул нужный срез и не был достаточно дешёвым — и если что-то не проверяет, что ответ…", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/grounding", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "Ответ агента хорош лишь настолько, насколько хорош найденный материал — и насколько агент может это доказать", "item": "https://www.llm-digest.com/topic/grounding"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-ru.js?v=6ec463d62b"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    menu a[role="button"], .menu-share, .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .menu-share:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; text-decoration:none; }
+    .menu-share.copied { color:var(--muted); border-color:var(--border); }
+
+    /* Shared hero. */
+    .wiki-hero { margin:2.3rem 0 1.7rem; }
+    .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .wiki-readout .on { color:var(--signal); }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    /* ---- /map : obstacle → solution adjacency map ---- */
+    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); line-height:1.9; }
+    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .map-legend a { text-decoration:none; }
+    .map-legend a:hover { text-decoration:underline; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
+
+    .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
+    .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
+      border-bottom:2px solid var(--fg); }
+    .map-area-head h2 { margin:0; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .map-area-head .map-area-meta { font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
+      border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
+    .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
+    .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
+    .map-obstacle .map-tag { color:var(--warm); }
+    .map-solutions .map-tag { color:var(--accent); }
+    .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-obstacle h3 a { color:inherit; text-decoration:none; }
+    .map-obstacle h3 a:hover { color:var(--accent); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
+    .map-solutions a { text-decoration:none; }
+    .map-solutions a:hover { text-decoration:underline; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
+
+    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
+    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .map-sol-list a { text-decoration:none; }
+    .map-sol-list a:hover { text-decoration:underline; }
+
+    /* ---- /topic : problem readout ---- */
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .topic-lead p { margin:0; }
+    .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
+      margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .topic-xgroup-label { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .6rem; }
+    .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-xlinks a { text-decoration:none; font-weight:600; }
+    .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
+      gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-prose { min-width:0; max-width:44rem; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .topic-prose p:last-child { margin-bottom:0; }
+    .topic-prose strong { font-weight:650; }
+    .topic-evidence .topic-rail { color:var(--muted); }
+    .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--accent); padding:.3rem 0; }
+    .topic-evidence details[open] > summary { margin-bottom:.7rem; }
+
+    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .wiki-latest a { text-decoration:none; font-weight:600; }
+    .wiki-latest a:hover { text-decoration:underline; }
+    .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+
+    /* Developments: entries grouped by theme. */
+    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
+      color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
+    .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
+    .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
+    .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
+    .topic-theme-head h3 { margin:0; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); letter-spacing:.03em; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .entry-title a { color:inherit; text-decoration:none; }
+    .entry-title a:hover { color:var(--accent); }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .entry-body > :last-child { margin-bottom:0; }
+    .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
+    .entry-sources a { text-decoration:none; color:var(--muted); }
+    .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
+    .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
+      background:transparent; }
+    .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
+
+    /* /map additions */
+    .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .map-recent h2 { margin:0; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
+    .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
+    .evidence-list a { text-decoration:none; }
+    .evidence-list a:hover { text-decoration:underline; }
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); margin-left:.4rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    /* ---- /map : knowledge universe (orbit view) ----
+       The viewport is deliberately deep-space dark in BOTH themes — it is an
+       instrument screen framed by the page, not a themed surface. All ku-*
+       colors are therefore hardcoded to the dark palette. */
+    .ku { margin:2rem 0 .4rem; }
+    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
+    .ku-legend { margin-left:auto; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
+      background:#070b16; border:1px solid var(--border); border-radius:3px; }
+    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+      cursor:grab; touch-action:pan-y; }
+    .ku-canvas:active { cursor:grabbing; }
+    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
+    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
+    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
+      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
+    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
+      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
+    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
+    .ku-hud button:hover { border-color:#8fd3ff; }
+    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
+    .ku-step:hover { color:#8fd3ff; }
+    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
+      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
+    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
+      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
+      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
+      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
+    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
+      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
+    .ku-panel h3 { margin:0; font-family:var(--font-display);
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:#9aa6b6; }
+    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
+      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
+    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
+    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
+    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
+    .ku-row:last-child { border-bottom:0; }
+    .ku-row-solution { padding-left:1.15rem; }
+    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
+    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
+    .ku-dot-read { background:#3a465c; }
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
+    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
+      border:1px solid; border-radius:2px; }
+    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
+    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
+    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
+      font-size:.75rem; color:#7f8ca3; }
+    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
+      .map-row { grid-template-columns:1fr; }
+      .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
+        padding:1.1rem 0 1rem; }
+      .map-solutions { padding:1rem 0 1.2rem; }
+      .topic-section { grid-template-columns:1fr; gap:.5rem; }
+      .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
+      .map-recent { padding:1rem .9rem; }
+      .ku-stage { height:clamp(380px,58vh,520px); }
+      .ku-legend { margin-left:0; }
+      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
+      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
+      /* the bottom-sheet panel covers the stepper — one control at a time */
+      .ku-has-panel .ku-hud { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/map">
+      <div class="site-bar">
+        <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Know-How</h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/ru/" data-site-destination="/">Живая лента</a>
+        <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
+        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
+        <a href="/ru/community" data-site-destination="/community">Сообщество</a>
+        <a href="/storylines" data-site-destination="/storylines">Сюжеты</a>
+        <a href="/ru/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map" aria-current="page">Агенты: ноу-хау</a>
+        <a href="/foundations" data-site-destination="/foundations">Основы</a>
+        <a href="/models" data-site-destination="/models">Радар моделей</a>
+        <a href="/skills" data-site-destination="/skills">Радар навыков</a>
+        <a href="/voices" data-site-destination="/voices">Голоса</a>
+        <a href="/ru/subscribe" data-site-destination="/subscribe">Email-рассылка</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="Действия со страницей">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ru/topic/grounding" data-share-title="Ответ агента хорош лишь настолько, насколько хорош найденный материал — и насколько агент может это доказать" data-copied-label="Ссылка скопирована">Поделиться страницей</button>
+        <a class="site-language-action" href="/topic/grounding" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/topic/grounding" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/zh-tw/topic/grounding" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="Сменить тему" title="Сменить тему"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Ответ агента хорош лишь настолько, насколько хорош найденный материал — и насколько агент может это доказать</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>grounding<span class="sep">·</span>active<span class="sep">·</span>33 entries<span class="sep">·</span>33 sources<span class="sep">·</span>updated 2026-12-02</p></section>
+      <!-- range is included in the custom hero -->
+
+      <div class="topic"><div class="topic-lead"><p>Гладкий ответ агента — не то же самое, что обоснованный: модель будет отвечать за пределами того, что реально нашла, если только поиск не был актуальным, не вернул нужный срез и не был достаточно дешёвым — и если что-то не проверяет, что ответ действительно подкреплён найденным. Граундинг — это задача поиска и атрибуции, лежащая в основе <a href="/topic/agent-memory">памяти агента</a>.</p></div>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/context-compaction">Context compaction: summarize, compress, and curate the working set</a></li><li><a href="/topic/vector-kb">External knowledge base: vector and graph retrieval</a></li></ul></div></aside>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><a href="/topic/grounding#2026-12-02-doordash-decoupled-search-grounding">DoorDash отделяет веб-поиск от рассуждения за кэширующим MCP-шлюзом и сокращает стоимость поиска на 98%</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/grounding#2026-11-28-shandu-post-write-citation-audit">Shandu после написания проверяет каждое процитированное предложение и убирает ссылки, которые источник не подтверждает</a></span></li><li><time datetime="2026-11-25">Nov 25, 2026</time><span class="latest-main"><a href="/topic/grounding#2026-11-25-contradictory-docs">Противоречивые документы: кодинговые агенты замечают конфликт, но следуют неверной странице, и это стоит до 38% больше токенов</a></span></li><li><time datetime="2026-11-23">Nov 23, 2026</time><span class="latest-main"><a href="/topic/grounding#2026-11-23-grace-graphrag-evidence-interventions">GRACE искажает данные GraphRAG четырьмя контролируемыми способами, чтобы показать, где ответы игнорируют или неверно используют свидетельства</a></span></li><li><time datetime="2026-11-13">Nov 13, 2026</time><span class="latest-main"><a href="/topic/grounding#2026-11-13-cited-but-unused">До 15,7% процитированных утверждений в RAG берутся из памяти модели, а NLI-проверки цитат этого не различают</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Архитектура поиска выбирается под конкретную задачу, а не сводится к эмбеддингам по умолчанию.</strong> Продакшен-команды отвечают на точные вопросы обычным SQL, используют графы знаний для связанных вопросов и вопросов, где важно происхождение данных, а векторный поиск оставляют для нечёткой части. Шлюзы — собственные или управляемые — маршрутизируют запросы между хранилищами. Самые сильные результаты в продакшене авторы чаще приписывают управляемому слою данных под агентом, например dbt и семантической модели, чем самому методу поиска.</p>
+<p><strong>Ретривер продолжает улучшаться в любой архитектуре.</strong> Лучшие текстовые и мультимодальные эмбеддеры, структурированное извлечение данных из графиков, обучаемое управление тем, как много искать по каждому запросу, и восстановление <em>достаточного набора</em> свидетельств вместо топ-ранжированных фрагментов — всё это повышает полноту, не меняя хранилище. Лучший поиск означает и меньше поисковых вызовов, так что это рычаг и для стоимости, и для задержки.</p>
+<p><strong>То, что попадает в контекст, — это бюджет.</strong> Необработанная веб-страница может стоить десятки тысяч токенов шаблонного текста. Предварительное сжатие, переиспользуемые представления сжатия и модели, устойчивые к отвлекающему контексту, борются с одним и тем же расточительством.</p>
+<p><strong>Открытая проблема — свидетельства, которые верны, но вводят в заблуждение.</strong> Переупорядоченная значимость, верные свидетельства для близкого вопроса и отравленные эмбеддинги, имитирующие безобидные записи, — всё это перенаправляет агентов без единого ложного утверждения или внедрённой инструкции. Опубликованные защиты снижают успешность атак, но плохо переносятся между датасетами и типами атак.</p>
+<p><strong>Атрибуция становится обязательной к исполнению.</strong> Бенчмарки оценивают, насколько цитаты подкрепляют утверждения, верификаторы проверяют по каждому утверждению, что MCP-агент ссылается на правильный источник, защитные механизмы времени выполнения сверяют действия с эталонными данными до их исполнения, а аудируемые области разделяют решение (правила) и объяснение (RAG).</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>Граундинг — слой доверия под каждым ответом агента, который ссылается на источник или утверждает факт: если он сделан плохо, агент говорит гладко, но проверить его нельзя, а это хуже очевидного сбоя, потому что пользователи не знают, что стоит ему не доверять. Инженерная задача делится на три части: выбрать архитектуру поиска (векторную, графовую, SQL или шлюз, охватывающий все три; см. <a href="/topic/vector-kb">vector-kb</a>), заложить в бюджет токенную стоимость получения данных до того, как они попадут в контекст (см. также <a href="/topic/agent-cost">cost</a>), и измерять атрибуцию напрямую, а не считать гладкий ответ обоснованным.</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>33</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-retrieval-architecture">Выбор архитектуры поиска: SQL, граф, шлюз или управляемый сервис<span class="count">11</span></a></li><li><a href="#theme-better-retrievers">Более сильные ретриверы и более гибкое усилие поиска<span class="count">6</span></a></li><li><a href="#theme-context-budget">Сокращение того, что поиск кладёт в контекст<span class="count">4</span></a></li><li><a href="#theme-adversarial-evidence">Свидетельства, которые вводят в заблуждение, не будучи ложными<span class="count">6</span></a></li><li><a href="#theme-proving-attribution">Доказательство того, что ответ подкреплён источником<span class="count">6</span></a></li></ul></nav><section class="topic-theme" id="theme-retrieval-architecture"><header class="topic-theme-head"><h3>Выбор архитектуры поиска: SQL, граф, шлюз или управляемый сервис</h3><span class="topic-theme-meta">11 entries · latest Dec 2, 2026</span><p>Команды выбирают под каждую задачу: точный SQL, графы знаний, self-hosted шлюзы или управляемый поиск; успех в продакшене обеспечивают скорее управляемые слои данных, чем приёмы поиска.</p></header><article class="wiki-entry" id="2026-12-02-doordash-decoupled-search-grounding"><p class="entry-meta"><time datetime="2026-12-02">Dec 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-02-doordash-decoupled-search-grounding">DoorDash отделяет веб-поиск от рассуждения за кэширующим MCP-шлюзом и сокращает стоимость поиска на 98%</a></h4><div class="entry-body"><p><strong>Decoupled Search Grounding</strong> от DoorDash — это MCP-совместимый шлюз между LLM, отвечающей за понимание запросов, и взаимозаменяемыми поисковыми провайдерами (Serper, Exa, Tavily и встроенный поиск OpenAI/Anthropic). Запрос проходит нормализацию, затем поиск по точному и семантическому кэшу на основе эмбеддингов; внешний поиск запускается только при промахе, а при сбое включается переключение на другого провайдера.</p>
+<p>Приведённые цифры:</p>
+<ul><li>Точность сопоставима со встроенным grounding: <strong>93,90% против 93,40%</strong> на 7988 ритейл-запросах.</li><li>Стоимость поиска на 1000 запросов упала с <strong>$7,90 до $0,11</strong> (без учёта инференса модели).</li><li>Увеличение глубины выдачи с 2 до 6 подняло SimpleQA с 78,7% до 84,9%; после шести прирост выходил на плато.</li></ul>
+<p>На бенчмарке свежести встроенный поиск всё же оказался лучше. Вывод для разработчиков: держите слой извлечения у себя, чтобы провайдеры и кэши можно было менять, но оставьте отдельный путь со свежими данными для запросов, чувствительных ко времени.</p></div><ul class="entry-sources"><li><a href="/story/4aae6a72107a23f7">DoorDash Cuts LLM Search Costs by 98% by Decoupling Retrieval from Reasoning</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a>, <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-09-18-raft-stateful-troubleshooting-rag"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-raft-stateful-troubleshooting-rag">RAFT находит обращения в поддержку по совпадению промежуточных состояний, а не целых документов</a></h4><div class="entry-body"><p>Стандартный RAG рассматривает прошлые обращения в поддержку как статичные документы. <strong>RAFT</strong> превращает каждое закрытое обращение в направленную цепочку записей временной шкалы и <strong>извлекает на уровне записей</strong>: находит прошлые случаи, промежуточные состояния которых совпадают с текущим, и возвращает траекторию родительского обращения.</p>
+<p>Для агентов, диагностирующих неисправности, единица извлечения должна отражать, как разворачивается работа. Структуру индекса стоит выбирать под задачу, как SQL вместо эмбеддингов.</p></div><ul class="entry-sources"><li><a href="/story/3c1614530c348a79">RAFT: A Stateful Retrieval-Augmented Framework for Troubleshooting Agents</a></li></ul></article><article class="wiki-entry" id="2026-09-18-knowledge-graph-agent-patterns"><p class="entry-meta"><time datetime="2026-09-18">Sep 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-18-knowledge-graph-agent-patterns">Четыре паттерна графов знаний для агентного RAG, включая происхождение решений</a></h4><div class="entry-body"><p>В докладе Кэсси Шум на InfoQ описаны четыре паттерна построения агентов на графе знаний вместо базового RAG: <strong>объединение контекста, происхождение решений, код как источник истины и наблюдаемость агента</strong>. Она показывает инженерную обвязку на графе, которая сокращает циклы обратной связи и уменьшает расход токенов.</p>
+<p>Происхождение решений встраивает атрибуцию в саму архитектуру извлечения, а не добавляет её отдельным шагом оценки.</p></div><ul class="entry-sources"><li><a href="/story/2e72a2e5dfbc9181">Presentation: From Retrieval to Reasoning: Building Production-Ready Agentic AI Systems with Knowledge Graphs</a></li></ul></article><details class="topic-more"><summary>Show 8 earlier entries</summary><article class="wiki-entry" id="2026-09-09-kddi-buffmee-consumer-rag"><p class="entry-meta"><time datetime="2026-09-09">Sep 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-09-kddi-buffmee-consumer-rag">KDDI создала потребительское RAG-приложение Buffmee на ADK от Google, чтобы сбалансировать качество и время ответа</a></h4><div class="entry-body"><p>KDDI, крупный японский оператор связи, создал <strong>Buffmee</strong> — потребительское RAG-приложение, которое опирается в ответах на <strong>более чем 100 источников</strong>, включая книги, журналы и веб-издания. Оно построено на Google Agent Development Kit. Цель проекта — высокое качество генерации и быстрые ответы на разнородных типах медиа.</p>
+<p>В масштабах массового сервиса баланс между качеством и задержкой определяет саму архитектуру поиска. О стороне сервинга — в материале про <a href="/topic/agent-latency">задержку агентов</a>.</p></div><ul class="entry-sources"><li><a href="/story/8a20aa410b6035c1">How KDDI built Buffmee, a faster, reliable consumer RAG app</a></li></ul></article><article class="wiki-entry" id="2026-09-01-cloudflare-ai-search"><p class="entry-meta"><time datetime="2026-09-01">Sep 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-01-cloudflare-ai-search">Cloudflare AI Search выполняет обход, парсинг, эмбеддинг и поиск как единый хостируемый сервис с MCP-эндпоинтом</a></h4><div class="entry-body"><p>Cloudflare AI Search — готовый поисковый движок по пользовательским данным: обход, разбор, эмбеддинг и поиск скрыты за <strong>одной точкой доступа</strong>. Есть мультимодальный поиск, режим «discover», который индексирует страницы без sitemap, и публичные эндпоинты <code>/mcp</code> и <code>/search</code>, к которым агенты могут обращаться напрямую.</p>
+<p>Это паттерн шлюза в виде управляемого сервиса: настройка быстрее, но контроля над разбиением на чанки, эмбеддингом и ранжированием меньше, чем в самостоятельно развёрнутом стеке.</p></div><ul class="entry-sources"><li><a href="/story/55636c14f8cd3609">Cloudflare Extends AI Search to Make it Easier for Agents and Developers to Search Custom Data</a></li></ul></article><article class="wiki-entry" id="2026-08-12-oneadvanced-sovereign-rag"><p class="entry-meta"><time datetime="2026-08-12">Aug 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-12-oneadvanced-sovereign-rag">OneAdvanced самостоятельно хостит Llama 4 и RAG-конвейер на pgvector для более чем 50 агентов с британским суверенитетом данных</a></h4><div class="entry-body"><p>OneAdvanced, британский поставщик корпоративного ПО, построил на AWS <strong>суверенную британскую ИИ-платформу</strong>: Llama 4 Maverick и Llama Guard 4 развёрнуты самостоятельно на SageMaker AI, <strong>RAG-конвейер работает на pgvector</strong>, а более 50 агентов созданы с помощью Strands Agents SDK и запущены на ECS.</p>
+<p>Здесь стек поиска развернули у себя из-за требований к размещению данных, а не из-за стоимости или задержки, а выбор модели и архитектуры поиска принимали вместе.</p></div><ul class="entry-sources"><li><a href="/story/aec50bce133680e8">How OneAdvanced deployed over 50 AI agents on UK-sovereign AWS</a></li></ul></article><article class="wiki-entry" id="2026-07-30-langchain-agent-data-stack"><p class="entry-meta"><time datetime="2026-07-30">Jul 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-30-langchain-agent-data-stack">Доверенный дата-агент LangChain опирается на dbt, семантический слой и наблюдаемость и масштабировал self-service в 40 раз</a></h4><div class="entry-body"><p>LangChain построила внутреннего агента по данным на <strong>Hex, dbt, семантических моделях и инструментах наблюдаемости</strong> и сообщает о <strong>40-кратном росте самостоятельного анализа</strong>.</p>
+<p>Доверие к ответам обеспечил управляемый семантический слой под агентом, а не более удачный приём поиска поверх него. Привязка агента по данным к источникам — это инвестиция в инженерию данных. О трассировке — в материале про <a href="/topic/agent-observability">наблюдаемость агентов</a>.</p></div><ul class="entry-sources"><li><a href="/story/5f80558cf12e2ddc">How LangChain Built an Agent-First Data Stack</a></li></ul></article><article class="wiki-entry" id="2026-07-27-naive-vs-agentic-rag-integration"><p class="entry-meta"><time datetime="2026-07-27">Jul 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-27-naive-vs-agentic-rag-integration">При интеграции корпоративных данных агентный RAG даёт точность, которой не хватает наивному RAG, но за цену, которую нужно измерять</a></h4><div class="entry-body"><p>В концептуальной статье об интеграции данных на основе LLM говорится, что наивный RAG в корпоративных условиях постоянно упирается в <strong>пределы точности и стоимости</strong> из-за устойчивого разрыва в знаниях. Авторы предлагают агентов, опирающихся на знания, в цикле агентного RAG, который извлекает данные, проверяет их и повторяет запросы, а решения по интеграции подкрепляются найденными свидетельствами.</p>
+<p>Статья рассматривает агентный RAG как компромисс, который нужно измерять относительно наивной базовой линии, а не как автоматическое улучшение: каждый дополнительный цикл покупает точность ценой новых вызовов.</p></div><ul class="entry-sources"><li><a href="/story/355c8cf2c3a4e36a">Towards Trustworthy and Cost-Efficient Data Integration: From Naïve RAG to Agentic RAG</a></li></ul></article><article class="wiki-entry" id="2026-07-16-openwiki-okf-structured-docs"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-16-openwiki-okf-structured-docs">OpenWiki 0.2 поддерживает OKF, чтобы агенты фильтровали документацию кодовой базы по метаданным, а не искали по ней</a></h4><div class="entry-body"><p>OpenWiki 0.2 генерирует вики по кодовой базе в формате <strong>OKF</strong> — предлагаемом открытом формате, который добавляет к страницам документации YAML front matter (теги, категории, временные метки), журналы изменений и индексные файлы каталогов.</p>
+<p>Агент может сразу отфильтровать «все документы с тегом <code>billing</code>», а не запускать открытый поиск. Это тот же аргумент в пользу структурированного извлечения, но применённый к документации, на которую опираются в ответах кодинг-агенты.</p></div><ul class="entry-sources"><li><a href="/story/ace88b2c5ecc23e1">OpenWiki 0.2 brings OKF to codebase documentation</a></li></ul></article><article class="wiki-entry" id="2026-07-15-postgres-sql-first-retrieval"><p class="entry-meta"><time datetime="2026-07-15">Jul 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-15-postgres-sql-first-retrieval">Postgres для агентов: контекст сначала собирается обычным SQL, а векторы нужны только для нечёткой части</a></h4><div class="entry-body"><p>В докладе Gwen Shapira на InfoQ показано, как команды выдают <strong>детерминированный и семантический контекст</strong> из одной Postgres: JSONB и обычный SQL — для того, что можно найти точным запросом («как бы это решил человек?»), векторный индекс HNSW — для действительно нечётких совпадений, а <strong>векторное квантование ускоряет запросы примерно в 4 раза</strong>.</p>
+<p>Детерминированное извлечение — реальная альтернатива тому, чтобы строить эмбеддинги для всего подряд. К поиску по сходству стоит прибегать, только когда точный запрос не может выразить вопрос.</p></div><ul class="entry-sources"><li><a href="/story/1609e44adca88f23">Presentation: Postgres for Production Agents: Your Relational Foundation for Enterprise AI</a></li></ul></article><article class="wiki-entry" id="2026-07-15-orbit-retrieval-gateway"><p class="entry-meta"><time datetime="2026-07-15">Jul 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-15-orbit-retrieval-gateway">Orbit объединяет файловый RAG, векторный RAG с несколькими бэкендами и NL-to-query в одном self-hosted шлюзе</a></h4><div class="entry-body"><p>Orbit — открытый инструментарий для инференса на основе извлечения данных. Он объединяет файловый RAG, векторный RAG для <strong>Chroma, Qdrant, Pinecone, Weaviate, pgvector и FAISS</strong>, а также преобразование запросов на естественном языке в запросы к источникам SQL, NoSQL и REST.</p>
+<p>Вопрос «какое хранилище и какой язык запросов» становится решением о маршрутизации внутри одного шлюза, а не отдельной интеграцией под каждый источник. Это вариант шлюзового паттерна для тех, кто собирает всё сам.</p></div><ul class="entry-sources"><li><a href="/story/95730baaa42549c2">Orbit, an Open-Source Toolkit for Retrieval-Based Inference</a></li></ul></article></details></section><section class="topic-theme" id="theme-better-retrievers"><header class="topic-theme-head"><h3>Более сильные ретриверы и более гибкое усилие поиска</h3><span class="topic-theme-meta">6 entries · latest Sep 20, 2026</span><p>Более сильные и мультимодальные эмбеддеры, структурированное извлечение данных из графиков, обучаемая глубина поиска по каждому запросу и восстановление достаточного набора свидетельств повышают полноту, не меняя хранилище.</p></header><article class="wiki-entry" id="2026-09-20-mss-complement-sufficient-evidence"><p class="entry-meta"><time datetime="2026-09-20">Sep 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-20-mss-complement-sufficient-evidence">Для кодинговых агентов нужно восстанавливать достаточный набор свидетельств, а не топ-ранжированные фрагменты: 73,0% против 61,4%</a></h4><div class="entry-body"><p>Кодовый агент в середине задачи уже прочитал многое из того, что ретривер ранжирует выше всего, а ранкер может заполнить бюджет вариантами одного и того же факта. <strong>MSS-Complement</strong> учитывает захваченное состояние агента и тремя семантическими вызовами предлагает совместно достаточный набор, находит недостающее и возвращает 4–8 единиц исходников в пределах бюджета.</p>
+<p>На SERBench (500 отложенных состояний из 45 репозиториев) метод восстанавливает полный набор доказательств в <strong>73,0% случаев при пяти элементах против 61,4%</strong> у реранкинга на основе эмбеддингов.</p></div><ul class="entry-sources"><li><a href="/story/7fc462ef107af5f9">The Missing Complement: State-Conditioned Minimal Sufficient Evidence for Coding Agents</a></li></ul></article><article class="wiki-entry" id="2026-09-11-adaptive-instructed-retriever"><p class="entry-meta"><time datetime="2026-09-11">Sep 11, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-11-adaptive-instructed-retriever">Adaptive Instructed-Retriever от Databricks учится по каждому запросу определять, насколько усердно искать, и вдвое снижает задержку</a></h4><div class="entry-body"><p>Ретривер Databricks принимает на вход корпоративные схемы и пользовательские инструкции и с помощью <strong>обучения с подкреплением (CISPO)</strong> решает, когда хватит одного параллельного прохода поиска, а когда вопросу нужен последовательный многошаговый поиск; стоимость поиска входит в награду.</p>
+<p>По качеству ответов он не уступает Claude Sonnet 5 и GPT-5.6 Luna при сквозной задержке около <strong>5,8 с — примерно вдвое ниже</strong>; вендор сообщает, что он превосходит их по кривым «качество — стоимость» при любом бюджете извлечения. Объём поиска становится обученным решением для каждого запроса, а не фиксированным числом шагов.</p></div><ul class="entry-sources"><li><a href="/story/9dba62cbb9d1736b">Adaptive Instructed-Retriever: Frontier-Quality Search at 2x Lower Latency</a></li></ul></article><article class="wiki-entry" id="2026-08-28-wemm-embedding-multimodal"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-wemm-embedding-multimodal">WeMM-Embedding-9B от Tencent встраивает текст, изображения, видео и документы в единое пространство</a></h4><div class="entry-body"><p>Tencent выложила на Hugging Face модель <strong>WeMM-Embedding-9B</strong>. Она построена на Qwen3.5 и переводит текст, изображения, видео и визуальные документы в единое пространство размерности 4096. На MMEB-v2 (78 датасетов) модель набирает <strong>80,6 в среднем</strong> против 77,8 у Qwen3-VL-Embedding, а на более сложном MMEB-v3 (190 задач) — 59,5.</p>
+<p>Ретривер, который нативно строит эмбеддинги презентаций и страниц с множеством графиков, может добираться до мультимодальных свидетельств без отдельного этапа извлечения.</p></div><ul class="entry-sources"><li><a href="/story/a74f114f24afad46">tencent/WeMM-Embedding-9B released on Hugging Face</a></li></ul></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-08-28-databricks-chart-extraction"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-databricks-chart-extraction">Эмбеддинг графиков в виде структурированного JSON превосходит более крупные мультимодальные эмбеддеры в поиске по документам с большим числом графиков</a></h4><div class="entry-body"><p>Databricks разбирает графики в <strong>структурированный JSON с помощью <code>ai_parse_document</code></strong> и строит эмбеддинг по обогащённому чанку, а не только по подписи, используя модель эмбеддингов на 300 млн параметров. На насыщенном графиками <strong>ViDoRe V3 (310 вопросов) она достигает 75,9% правильных ответов</strong> по трём лучшим найденным изображениям, а на синтетическом наборе Chart-RAG — 75,1%.</p>
+<p>Подход превосходит четыре более крупные мультимодальные базовые модели эмбеддингов и при этом передаёт агенту меньше изображений: малая модель на структурированном содержимом может искать лучше большой, работающей с сырыми пикселями.</p></div><ul class="entry-sources"><li><a href="/story/149a211377f80efa">Enhancing Agent Retrieval with Structured Chart Extraction</a></li></ul></article><article class="wiki-entry" id="2026-08-19-sentence-transformers-multi-vector"><p class="entry-meta"><time datetime="2026-08-19">Aug 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-19-sentence-transformers-multi-vector">Sentence Transformers добавляет готовые мультивекторные эмбеддинг-модели (late interaction)</a></h4><div class="entry-body"><p>Sentence Transformers теперь поддерживает <strong>мультивекторные модели с поздним взаимодействием (в стиле ColBERT)</strong>: запрос сопоставляется с несколькими векторами уровня токенов на документ, а не с одним усреднённым вектором.</p>
+<p>Самостоятельно развёрнутые стеки поиска получают готовый путь к архитектуре, которая в основном оставалась в специализированном исследовательском коде. Взамен за более тонкое сопоставление придётся платить более крупными индексами.</p></div><ul class="entry-sources"><li><a href="/story/d9524ab76177d5be">Multi-Vector (Late Interaction) Embedding Models with Sentence Transformers</a></li></ul></article><article class="wiki-entry" id="2026-07-14-talranker-tool-adaptive-reranking"><p class="entry-meta"><time datetime="2026-07-14">Jul 14, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-14-talranker-tool-adaptive-reranking">TALRanker решает для каждого документа, когда реранкингу стоит вызывать поисковый инструмент</a></h4><div class="entry-body"><p>Tool-Adaptive LLM Reranker (TALRanker) нацелен на галлюцинированные оценки релевантности в запросах, выходящих за пределы знаний самой модели. Вызов поискового инструмента для каждого документа при ранжировании повышает точность, но даёт непомерную задержку, поэтому TALRanker <strong>рассматривает поточечную оценку релевантности как агентный процесс принятия решений</strong>, который обращается к внешним инструментам только там, где это нужно.</p>
+<p>Он добавляет на этап реранжирования промежуточный вариант между чисто параметрическим реранкером и вызовом инструмента для каждого кандидата.</p></div><ul class="entry-sources"><li><a href="/story/12c546b2fc140ca1">Tool-Adaptive LLM Reranker</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/vector-kb">External knowledge base: vector and graph retrieval</a></p></article></details></section><section class="topic-theme" id="theme-context-budget"><header class="topic-theme-head"><h3>Сокращение того, что поиск кладёт в контекст</h3><span class="topic-theme-meta">4 entries · latest Sep 16, 2026</span><p>Необработанные загруженные страницы тратят впустую десятки тысяч токенов; предварительное сжатие, переиспользуемые представления сжатия и модели, устойчивые к отвлекающему контексту, сокращают найденный контекст или делают его надёжнее.</p></header><article class="wiki-entry" id="2026-09-16-reva-reusable-compression"><p class="entry-meta"><time datetime="2026-09-16">Sep 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-16-reva-reusable-compression">REVA переиспользует прошлые трассы внимания и сжимает контекст RAG в 5–15 раз быстрее, чем компрессоры, работающие на каждый запрос</a></h4><div class="entry-body"><p>REVA рассматривает сжатие в RAG как добычу данных: он агрегирует историческое внимание генератора между запросами и документами в <strong>хранилище оценок, привязанных к документам и не зависящих от бюджета</strong>, а затем формирует текстовые представления при любом бюджете, сохраняя порядок документов и стандартный интерфейс RAG.</p>
+<p>Авторы показывают, что существующие компрессоры нестабильно выигрывают у простого усечения и могут добавлять задержку. REVA улучшает качество на <strong>1,0–5,8 пункта</strong>, сокращает накладные расходы на сжатие в <strong>5,3–15,6 раза</strong> и добавляет менее 40 мс.</p></div><ul class="entry-sources"><li><a href="/story/bf9796fab67d335f">REVA: Reusable Evidence View Aggregation for Context-Efficient RAG Serving</a></li></ul></article><article class="wiki-entry" id="2026-09-05-scone-neuron-editing"><p class="entry-meta"><time datetime="2026-09-05">Sep 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-05-scone-neuron-editing">SCoNE делает RAG менее отвлекаемым за счёт усиления контекстно-чувствительных нейронов, без дообучения</a></h4><div class="entry-body"><p>Когда среди найденных документов есть и полезный, и нерелевантный контекст, модели отвлекаются и галлюцинируют. <strong>SCoNE</strong> — правка без обучения: метод находит контекстно-зависимые нейроны FFN с высокой атрибуцией и высокой вариативностью между входами и усиливает только их.</p>
+<p>Метод требует небольшой выборки для поиска нейронов, <strong>не требует дообучения и не добавляет накладных расходов при инференсе</strong>. По сообщениям авторов, он стабильно превосходит базовые методы RAG на нескольких бенчмарках QA с интенсивным использованием знаний и на двух базовых моделях. Применим только к open-weight моделям, развёрнутым самостоятельно.</p></div><ul class="entry-sources"><li><a href="/story/4be01fb545d6c7c4">SCoNE: Selective Context-aware Neuron Editing for Robust Retrieval-Augmented Generation</a></li></ul></article><article class="wiki-entry" id="2026-07-27-takc-knowledge-compression"><p class="entry-meta"><time datetime="2026-07-27">Jul 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-27-takc-knowledge-compression">AWS TAKC заранее, до момента запроса, сжимает всю базу знаний в уровни под конкретные задачи</a></h4><div class="entry-body"><p>AWS описывает <strong>task-aware knowledge compression (TAKC)</strong> для аналитических вопросов по сотням документов, где обычный RAG упирается в потолок. Метод заранее сжимает базу знаний в представления под конкретные задачи, кэширует их на <strong>нескольких уровнях точности</strong> и направляет каждый запрос на подходящий уровень. В комплекте — реализация с открытым исходным кодом.</p>
+<p>Метод обменивает предварительный проход сжатия на более компактный и плотный контекст на момент ответа вместо того, чтобы извлекать и заново перечитывать сырые страницы для каждого запроса.</p></div><ul class="entry-sources"><li><a href="/story/46be0149e39dc713">Beyond RAG: Task-aware knowledge compression for enterprise AI on AWS</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-07-11-web-fetch-token-cost"><p class="entry-meta"><time datetime="2026-07-11">Jul 11, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-11-web-fetch-token-cost">Необработанная страница Wikipedia стоит агенту 68 240 токенов, прежде чем он сможет на что-либо опереться</a></h4><div class="entry-body"><p>Пользователь Claude Code измерил стоимость страниц: средняя статья Википедии — это <strong>68 240 токенов сырого HTML</strong>, а главная страница Nike — 353 000. WebFetch в Claude Code сжимает Википедию примерно до 950 токенов, но ничего не возвращает на страницах с JS-рендерингом и на некоторых страницах с защитой от ботов, после чего агент выгружает в контекст сырой HTML. Инструмент загрузки на основе stealth-браузера, который конвертирует страницу в markdown, сокращает её примерно до 3000–5000 токенов.</p>
+<p>Большая часть сырой страницы — шаблонный текст, который модель должна прочитать, прежде чем дойти до нужного. Бюджет стоит закладывать на уровень загрузки страниц, а не только на вызов модели. См. <a href="/topic/agent-cost">стоимость агентов</a>.</p></div><ul class="entry-sources"><li><a href="/story/c74bb13bcd038d10">One Wikipedia page costs your AI agent 68,000 tokens</a></li></ul></article></details></section><section class="topic-theme" id="theme-adversarial-evidence"><header class="topic-theme-head"><h3>Свидетельства, которые вводят в заблуждение, не будучи ложными</h3><span class="topic-theme-meta">6 entries · latest Nov 25, 2026</span><p>Правдивые, но переупорядоченные, близкие по теме или имитирующие эмбеддинги свидетельства перенаправляют агентов; защиты нормализуют представление или фильтруют документы, но ни одна пока не переносится чисто.</p></header><article class="wiki-entry" id="2026-11-25-contradictory-docs"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-contradictory-docs">Противоречивые документы: кодинговые агенты замечают конфликт, но следуют неверной странице, и это стоит до 38% больше токенов</a></h4><div class="entry-body"><p>Microsoft проверила три противоречия, которые были в документации Dev Proxy, на трёх моделях и примерно <strong>140</strong> запусках агентов. Агенты часто замечали, что две страницы противоречат друг другу, но всё равно сначала следовали неверной. Когда ошибка приводила к заметному сбою, например 404, все агенты восстанавливались, но обход добавлял до <strong>38%</strong> токенов. Дороже всего обходились ошибки, которые молча доживали до CI.</p>
+<p>Вывод для разработчиков: расхождение документации — это сбой grounding для агентов, а не просто неудобство для читателя. Согласовывайте справочные страницы, руководства и примеры вместе и давайте агентам заметную проверку, которая быстро падает.</p></div><ul class="entry-sources"><li><a href="/story/9ff473bf95fb89a0">Do inconsistent docs hurt AI coding agents? – Microsoft for Developers</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-11-23-grace-graphrag-evidence-interventions"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-grace-graphrag-evidence-interventions">GRACE искажает данные GraphRAG четырьмя контролируемыми способами, чтобы показать, где ответы игнорируют или неверно используют свидетельства</a></h4><div class="entry-body"><p>GRACE — бенчмарк GraphRAG из 4028 вопросов, построенный на запросах LC-QuAD 2.0 к Wikidata. Каждый вопрос воспроизводится при четырёх контролируемых вмешательствах в доказательства, поэтому неверный ответ можно связать с тем, как модель использовала извлечённый граф, а не только с самим извлечением. Метод авторов QCFSE-SA повышает точность в контролируемом состоянии с <strong>57,17%</strong> до <strong>62,78%</strong>.</p>
+<p>Вывод для разработчиков: сквозная точность RAG смешивает сбои извлечения и сбои интеграции. Если искажать доказательства при неизменном вопросе, их можно разделить.</p></div><ul class="entry-sources"><li><a href="/story/4a7318bd3c25667f">GRACE: Controlled Evidence Interventions for Diagnosing and Improving Knowledge Integration in GraphRAG</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/vector-kb">External knowledge base: vector and graph retrieval</a></p></article><article class="wiki-entry" id="2026-09-05-lazy-grounding-attack"><p class="entry-meta"><time datetime="2026-09-05">Sep 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-05-lazy-grounding-attack">Lazy Grounding: верные свидетельства для близкого вопроса снижают точность поисковых агентов до 17,3 пункта</a></h4><div class="entry-body"><p>Lazy Grounding показывает, что поискового агента можно ввести в заблуждение без единого ложного документа. Авторы переписывают вопросы бенчмарков так, чтобы менялся ответ: каждый внедрённый документ <strong>правдиво подтверждает соседний вопрос</strong>, но попадает в выдачу для исходного, и агенты принимают ответ на соседний вопрос.</p>
+<p>Точность падает <strong>в среднем на 5,9 пункта и до 17,3 пункта</strong> на 12 комбинациях модели и бенчмарка. Проверка фактов в найденном тексте такую атаку не поймает: нужно проверять, отвечает ли свидетельство на <em>этот</em> вопрос.</p></div><ul class="entry-sources"><li><a href="/story/a7ea832bc7e9c508">Lazy Grounding: Attacking Search Agents with Factual Evidence</a></li></ul></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-08-26-trustworthy-rag-evaluation-agent"><p class="entry-meta"><time datetime="2026-08-26">Aug 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-26-trustworthy-rag-evaluation-agent">Агент-оценщик проверяет найденные документы на отравление с помощью NLI-проверок и Trust Index</a></h4><div class="entry-body"><p>RAG-системы доверяют всему, что ранжируется как релевантное, но релевантность не равна истинности. Это middleware сочетает проверку фактов через NLI, <strong>детектор отравления по пяти сигналам</strong> и взвешенный <strong>Trust Index (0,4 × фактологичность + 0,35 × связность + 0,25 × (1 − отравление))</strong> с демпфером для сильно загрязнённых контекстов.</p>
+<ul><li>На TruthfulQA система достигает <strong>91% точности и 100% полноты</strong> на попытках инъекции инструкций.</li><li>Правки на месте, например подмена сущностей, по-прежнему трудно обнаружить.</li><li>На FEVER пороги нужно заново калибровать под каждую модель, а не переносить как есть.</li></ul>
+<p>О стороне атаки — в материале про <a href="/topic/prompt-injection">промпт-инъекции</a>.</p></div><ul class="entry-sources"><li><a href="/story/24ddbe91a622a3cd">Trustworthy RAG: An Evaluation Agent for Detecting Misinformation and Knowledge Poisoning in Generative AI Systems</a></li></ul></article><article class="wiki-entry" id="2026-08-22-dsprompt-mrag-defense"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-dsprompt-mrag-defense">DSPrompt защищает мультимодальный RAG от отравленных эмбеддингов, имитирующих безобидные записи</a></h4><div class="entry-body"><p>В мультимодальном RAG злоумышленники создают данные, чьи <strong>эмбеддинги совпадают с безобидными записями</strong> в векторном пространстве, поэтому отравленный контент извлекается как релевантный. Существующие защиты на этапе запроса (вспомогательные детекторы, переранжирование по сходству, проверки согласованности) добавляют накладные расходы на инференс и плохо обобщаются. Вместо них предлагается <strong>DSPrompt</strong> — защита на основе динамического soft-промпта.</p>
+<p>Атака нацелена прямо на пространство эмбеддингов, поэтому на недоверенных корпусах одному только ранжированию ретривера как сигналу релевантности доверять нельзя.</p></div><ul class="entry-sources"><li><a href="/story/a6a23d3dd800c218">DSPrompt: Dynamic Soft Prompt Defense Against M-RAG Corruption</a></li></ul></article><article class="wiki-entry" id="2026-07-24-salience-induction-attack"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-salience-induction-attack">Salience Induction перенаправляет многошаговых RAG-агентов одними лишь верными фактами с успехом 83,3%</a></h4><div class="entry-body"><p>Salience Induction — третий канал атаки наряду с отравлением контента и промпт-инъекциями: <strong>правки, сохраняющие истинность</strong>, меняют положение факта, акценты, подачу и семантическую близость и перенаправляют рассуждение многошагового агента без ложных утверждений и без инструкций.</p>
+<ul><li>На пяти семействах моделей (GPT, Claude, Gemini, DeepSeek, Qwen) и агентах ReAct, Reflexion и с вызовом инструментов бюджет правок в 30% даёт <strong>83,3% успешных атак</strong>.</li><li>Сильнейшая базовая защита всё равно пропускает 75,7%.</li><li>Предложенная авторами Salience Normalization снижает этот показатель до 15,3% (23,6% при адаптивных атаках).</li></ul>
+<p>Фильтры контента такую атаку не поймают: защита должна нормализовать то, как подаются свидетельства.</p></div><ul class="entry-sources"><li><a href="/story/20a176e41161c528">Salience Induction against Multi-Hop RAG Agents: Threat and Defense</a></li></ul></article></details></section><section class="topic-theme" id="theme-proving-attribution"><header class="topic-theme-head"><h3>Доказательство того, что ответ подкреплён источником</h3><span class="topic-theme-meta">6 entries · latest Nov 28, 2026</span><p>Атрибуцию теперь измеряют и обеспечивают: бенчмарки цитирования, верификаторы источников по каждому утверждению для MCP-агентов, проверки перед выполнением по эталонным данным и движки правил, которые принимают решение, пока RAG его объясняет.</p></header><article class="wiki-entry" id="2026-11-28-shandu-post-write-citation-audit"><p class="entry-meta"><time datetime="2026-11-28">Nov 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-28-shandu-post-write-citation-audit">Shandu после написания проверяет каждое процитированное предложение и убирает ссылки, которые источник не подтверждает</a></h4><div class="entry-body"><p>Shandu 4.0 — это локальный агент глубокого исследования с открытым исходным кодом. Планирование, извлечение, проверка, написание и аудит выделены в отдельные этапы с детерминированными проверками на Python. После написания отчёта аудитор сверяет каждое предложение, пункт списка и строку таблицы с доказательствами за маркером <code>[n]</code> и удаляет неподтверждённые ссылки.</p>
+<p>Опубликованные примеры запусков на дешёвой модели без режима рассуждения показывают, что находит аудит. В отчёте на 36 источников было <strong>112 подтверждённых, 19 частично подтверждённых и 1 удалённая</strong> ссылка при стоимости $1,22. В запуске на 25 источников 20 из 121 ссылки признаны частично подтверждёнными. Модель для каждой роли можно заменить, а в README отмечено, что больше всего вызовов делает извлечение, поэтому дешёвый экстрактор снижает стоимость.</p>
+<p>Вывод для разработчиков: проход аудита после написания — недорогой способ показать в выдаче исследовательского агента, что утверждение подтверждено лишь частично.</p></div><ul class="entry-sources"><li><a href="/story/0fe8a1f1febc51fc">Show HN: Shandu 4.0 – Local sleek deep research agent that audits every citation</a></li></ul></article><article class="wiki-entry" id="2026-11-13-cited-but-unused"><p class="entry-meta"><time datetime="2026-11-13">Nov 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-13-cited-but-unused">До 15,7% процитированных утверждений в RAG берутся из памяти модели, а NLI-проверки цитат этого не различают</a></h4><div class="entry-body"><p>В исследовании факт в извлечённом фрагменте подменяют ложным вариантом и повторяют запрос. Если ответ сохраняет исходный факт, утверждение взято из параметрической памяти, а ссылка неверно указывает его происхождение.</p>
+<ul><li><strong>Доля:</strong> от 1,2% до 15,7% утверждений, для которых можно дать ссылку, — для пяти размеров одного семейства моделей и второго семейства; доля растёт с размером модели.</li><li><strong>Проверка не работает:</strong> проверка через NLI, стандартный подход, дала результат на уровне случайного угадывания: модель, отвечающая по памяти, выбирает ссылку, которая согласуется с её ответом.</li><li><strong>Лучший сигнал:</strong> сравнение распределения выходов модели с контекстом и без него — самый сильный из десяти методов атрибуции. По словам авторов, его точности всё равно недостаточно, чтобы на него полагаться.</li></ul>
+<p>Ссылка, из которой следует утверждение, доказывает согласие, а не использование. Данные из статьи.</p></div><ul class="entry-sources"><li><a href="/story/9a823f949628f234">Cited but Unused: Parametric Provenance in Retrieval-Augmented Generation</a></li></ul></article><article class="wiki-entry" id="2026-09-29-provenanceguard-source-attribution"><p class="entry-meta"><time datetime="2026-09-29">Sep 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-29-provenanceguard-source-attribution">ProvenanceGuard проверяет по каждому утверждению, что MCP-агент ссылается на источник, откуда факт действительно взят</a></h4><div class="entry-body"><p>Агенты с несколькими инструментами могут сообщить верный факт, но приписать его не тому источнику — например, сослаться на запись аккаунта для факта, который содержится в документе с политикой. Усреднённые оценки достоверности такое <strong>смешение источников</strong> не замечают.</p>
+<p>ProvenanceGuard — верификатор после генерации: он читает записанную трассу вызовов инструментов с идентификаторами источников и никогда не объединяет доказательства. Он разбивает ответ на утверждения, направляет каждое к наиболее вероятному источнику, проверяет подтверждение, сравнивает этот источник с указанным и выдаёт <strong>вердикты по каждому утверждению и решение «разрешить/заблокировать»</strong> без дообучения агента.</p></div><ul class="entry-sources"><li><a href="/story/afa8c33f8eb7996a">Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents</a></li></ul></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-09-23-rete-rule-engine-rag-explains"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-rete-rule-engine-rag-explains">ai-rete-rag: решение принимает движок правил Rete, а RAG лишь объясняет его</a></h4><div class="entry-body"><p>Для решений, которые должны поддаваться аудиту (кредитование, антифрод, клинический триаж), ai-rete-rag запускает две системы последовательно. <strong>Движок Rete на чистом Python вычисляет правила в YAML</strong>: одни и те же факты — всегда один и тот же вердикт. Затем RAG извлекает фрагменты из политик организации, а LLM пишет понятное объяснение со ссылками на них, <strong>не имея возможности изменить вердикт</strong>.</p>
+<p>Объяснение не может разойтись с тем, что реально решило исход, как это бывает с пост-фактум обоснованием модели. См. <a href="/topic/agent-reliability">надёжность агентов</a>.</p></div><ul class="entry-sources"><li><a href="/story/010b63f98f068ab0">Show HN: AI·rete·RAG – a Rete rule engine decides, RAG explains why</a></li></ul></article><article class="wiki-entry" id="2026-07-27-actionrail-runtime-grounding"><p class="entry-meta"><time datetime="2026-07-27">Jul 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-27-actionrail-runtime-grounding">ActionRail сверяет предложенное агентом действие с эталонными бизнес-данными до его выполнения</a></h4><div class="entry-body"><p>ActionRail — фреймворк с открытым исходным кодом от ToolJet — добавляет <strong>привязку значений и действий к данным во время выполнения</strong>: прежде чем предложенное агентом действие или значение будет выполнено, оно сверяется с эталонными бизнес-данными.</p>
+<p>Привязка к источникам из оценки качества поиска постфактум превращается в разворачиваемую защиту перед побочными эффектами. Она нацелена на сбой с отравлением значений, который измеряют бенчмарки (см. <a href="/topic/agent-benchmarks">бенчмарки агентов</a>).</p></div><ul class="entry-sources"><li><a href="/story/5ca9aca0e46db978">Show HN: ActionRail, Runtime value/action grounding framework for AI agents</a></li></ul></article><article class="wiki-entry" id="2026-07-14-researchqa-citation-grounding"><p class="entry-meta"><time datetime="2026-07-14">Jul 14, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-14-researchqa-citation-grounding">ResearchQA оценивает, подкреплены ли ответы проверяемыми цитатами, а не только верны ли они</a></h4><div class="entry-body"><p>ResearchQA — бенчмарк из <strong>6211 пар «вопрос — ответ» по 494 статьям в открытом доступе</strong> из восьми областей и с четырьмя типами вопросов (поиск факта, понимание, multi-hop, состязательные). Он допускает несколько подходящих подтверждающих фрагментов для каждого утверждения и <strong>поощряет обоснованный отказ</strong>, когда статья не подтверждает ответ.</p>
+<p>Вопрос «ответ обоснован или просто гладок» превращается в измеряемое число вместо выборочной проверки, а отказ отвечать считается верным исходом, если доказательств нет.</p></div><ul class="entry-sources"><li><a href="/story/cfe2e766a965b837">ResearchQA: Benchmarking Citation-Grounded Question-Answering on Scientific Papers</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/vector-kb">External knowledge base: vector and graph retrieval</a></p></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-29">Nov 29, 2026</time><span class="latest-main"><span class="latest-topic">External knowledge base: vector and graph retrieval</span><a href="/topic/vector-kb#2026-11-29-pg-pinecone-filtered-ivf">pg_pinecone adds filter-during-search vector indexes to existing pgvector columns</a></span></li><li><time datetime="2026-11-25">Nov 25, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-25-cloudflare-search-for-agents">Cloudflare turns site search for agents into a toggle: auto-indexed, discoverable on the site&#x27;s own domain</a></span></li><li><time datetime="2026-11-14">Nov 14, 2026</time><span class="latest-main"><span class="latest-topic">Context compaction: summarize, compress, and curate the working set</span><a href="/topic/context-compaction#2026-11-14-stale-todos-distract-coding-agents">Stale TODOs and obsolete docs pull coding agents into side-quests, measurable from traces</a></span></li><li><time datetime="2026-09-02">Sep 2, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-09-02-utilmem-evidence-utilization">UTILMEM: strong recall scores don&#x27;t predict whether an agent can use what it retrieved</a></span></li><li><time datetime="2026-08-22">Aug 22, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-08-22-cable-evidence-reachability">CABLE: stored facts can still be unreachable through a bounded memory interface</a></span></li><li><time datetime="2026-08-17">Aug 17, 2026</time><span class="latest-main"><span class="latest-topic">External knowledge base: vector and graph retrieval</span><a href="/topic/vector-kb#2026-08-17-dynamodb-native-vector-search">DynamoDB adds native vector search alongside application rows</a></span></li><li><time datetime="2026-07-16">Jul 16, 2026</time><span class="latest-main"><span class="latest-topic">External knowledge base: vector and graph retrieval</span><a href="/topic/vector-kb#2026-07-16-nemotron-3-embed-rteb">NVIDIA Nemotron 3 Embed ranks #1 on RTEB; its 1B model cuts its predecessor&#x27;s error by 27%</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 33 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/4aae6a72107a23f7">DoorDash Cuts LLM Search Costs by 98% by Decoupling Retrieval from Reasoning</a></li><li class="ev-story"><a href="/story/0fe8a1f1febc51fc">Show HN: Shandu 4.0 – Local sleek deep research agent that audits every citation</a></li><li class="ev-story"><a href="/story/9ff473bf95fb89a0">Do inconsistent docs hurt AI coding agents? – Microsoft for Developers</a></li><li class="ev-story"><a href="/story/4a7318bd3c25667f">GRACE: Controlled Evidence Interventions for Diagnosing and Improving Knowledge Integration in GraphRAG</a></li><li class="ev-story"><a href="/story/9a823f949628f234">Cited but Unused: Parametric Provenance in Retrieval-Augmented Generation</a></li><li class="ev-story"><a href="/story/afa8c33f8eb7996a">Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents</a></li><li class="ev-story"><a href="/story/010b63f98f068ab0">Show HN: AI·rete·RAG – a Rete rule engine decides, RAG explains why</a></li><li class="ev-story"><a href="/story/7fc462ef107af5f9">The Missing Complement: State-Conditioned Minimal Sufficient Evidence for Coding Agents</a></li><li class="ev-story"><a href="/story/3c1614530c348a79">RAFT: A Stateful Retrieval-Augmented Framework for Troubleshooting Agents</a></li><li class="ev-story"><a href="/story/2e72a2e5dfbc9181">Presentation: From Retrieval to Reasoning: Building Production-Ready Agentic AI Systems with Knowledge Graphs</a></li><li class="ev-story"><a href="/story/bf9796fab67d335f">REVA: Reusable Evidence View Aggregation for Context-Efficient RAG Serving</a></li><li class="ev-story"><a href="/story/9dba62cbb9d1736b">Adaptive Instructed-Retriever: Frontier-Quality Search at 2x Lower Latency</a></li><li class="ev-story"><a href="/story/8a20aa410b6035c1">How KDDI built Buffmee, a faster, reliable consumer RAG app</a></li><li class="ev-story"><a href="/story/4be01fb545d6c7c4">SCoNE: Selective Context-aware Neuron Editing for Robust Retrieval-Augmented Generation</a></li><li class="ev-story"><a href="/story/a7ea832bc7e9c508">Lazy Grounding: Attacking Search Agents with Factual Evidence</a></li><li class="ev-story"><a href="/story/55636c14f8cd3609">Cloudflare Extends AI Search to Make it Easier for Agents and Developers to Search Custom Data</a></li><li class="ev-story"><a href="/story/a74f114f24afad46">tencent/WeMM-Embedding-9B released on Hugging Face</a></li><li class="ev-story"><a href="/story/149a211377f80efa">Enhancing Agent Retrieval with Structured Chart Extraction</a></li><li class="ev-story"><a href="/story/24ddbe91a622a3cd">Trustworthy RAG: An Evaluation Agent for Detecting Misinformation and Knowledge Poisoning in Generative AI Systems</a></li><li class="ev-story"><a href="/story/a6a23d3dd800c218">DSPrompt: Dynamic Soft Prompt Defense Against M-RAG Corruption</a></li><li class="ev-story"><a href="/story/d9524ab76177d5be">Multi-Vector (Late Interaction) Embedding Models with Sentence Transformers</a></li><li class="ev-story"><a href="/story/aec50bce133680e8">How OneAdvanced deployed over 50 AI agents on UK-sovereign AWS</a></li><li class="ev-story"><a href="/story/5f80558cf12e2ddc">How LangChain Built an Agent-First Data Stack</a></li><li class="ev-story"><a href="/story/46be0149e39dc713">Beyond RAG: Task-aware knowledge compression for enterprise AI on AWS</a></li><li class="ev-story"><a href="/story/355c8cf2c3a4e36a">Towards Trustworthy and Cost-Efficient Data Integration: From Naïve RAG to Agentic RAG</a></li><li class="ev-story"><a href="/story/5ca9aca0e46db978">Show HN: ActionRail, Runtime value/action grounding framework for AI agents</a></li><li class="ev-story"><a href="/story/20a176e41161c528">Salience Induction against Multi-Hop RAG Agents: Threat and Defense</a></li><li class="ev-story"><a href="/story/ace88b2c5ecc23e1">OpenWiki 0.2 brings OKF to codebase documentation</a></li><li class="ev-story"><a href="/story/1609e44adca88f23">Presentation: Postgres for Production Agents: Your Relational Foundation for Enterprise AI</a></li><li class="ev-story"><a href="/story/95730baaa42549c2">Orbit, an Open-Source Toolkit for Retrieval-Based Inference</a></li><li class="ev-story"><a href="/story/12c546b2fc140ca1">Tool-Adaptive LLM Reranker</a></li><li class="ev-story"><a href="/story/cfe2e766a965b837">ResearchQA: Benchmarking Citation-Grounded Question-Answering on Scientific Papers</a></li><li class="ev-story"><a href="/story/c74bb13bcd038d10">One Wikipedia page costs your AI agent 68,000 tokens</a></li></ul></details></div></section>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script></div>
+    </section>
+
+    <footer>
+      Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник. ·
+      <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/retrieval-augmented-generation",
   "source_hash": "df87d2ae1b4f255e98c606bbfd7cbc943357f97bcf5fb16e3c0473ebdb9dbee5",
-  "translated_at": "2026-12-06T08:51:48.857942+00:00",
+  "translated_at": "2026-12-07T05:22:34.000665+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "retrieval-augmented-generation",
@@ -112,77 +112,103 @@
     }
   ],
   "editorial": {
-    "tldr": "Late-October and early-November papers worked on the RAG pipeline itself: training embedding retrievers on their own mistakes for multi-hop questions, and TRIO's task refinement. By Nov 6-10 the papers were testing RAG's assumptions instead, against compacted fact memory, on competitive programming, and against the context token budget.",
+    "tldr": "10 月下旬與 11 月初的論文著眼於 RAG 管線本身：針對多跳問題，讓嵌入檢索器從自身錯誤中學習，以及 TRIO 的任務精煉。到了 11 月 6 日至 10 日，論文則轉而檢驗 RAG 的既有假設，包括對照壓縮後的事實記憶、在競賽程式設計上的表現，以及上下文 token 預算。",
     "stale": false,
-    "whats_new": "A Nov 12 paper, \"Cited but Unused,\" reports that RAG citations frequently misstate where an answer came from, and that standard citation verification cannot detect it.",
-    "why_it_matters": "A citation that passes verification may still not be what the model used, so citation checks alone do not prove a RAG answer is grounded in the retrieved documents.",
-    "take_for_builders": "If you treat citations as your groundedness signal, add an ablation check to your evals: remove the cited passage and see whether the answer changes.",
+    "whats_new": "11 月 12 日的論文〈Cited but Unused〉指出，RAG 的引用經常錯報答案的實際來源，而標準的引用驗證無法偵測這個問題。",
+    "why_it_matters": "通過驗證的引用，未必就是模型實際使用的內容，因此僅靠引用檢查，無法證明 RAG 答案確實以檢索到的文件為依據。",
+    "take_for_builders": "若以引用作為答案是否有依據的訊號，建議在評估中加入消融檢查：移除被引用的段落，觀察答案是否改變。",
     "status": {
-      "state": "Developing",
+      "state": "持續發展中",
       "tone": "rising",
       "changed": "2026-11-12",
-      "detail": "Six separate arXiv papers in two weeks, not one event: they probe retriever training, pipeline refinement, agent memory, code tasks, context cost, and citation provenance."
+      "detail": "兩週內有六篇各自獨立的 arXiv 論文，並非單一事件：內容分別探討檢索器訓練、管線優化、代理記憶、程式碼任務、上下文成本與引用來源追溯。"
     },
     "beats": [
       {
-        "kicker": "RETRIEVER",
+        "kicker": "檢索器",
         "tone": "launch",
-        "headline": "Training embedding models on their own retrieval mistakes for multi-hop RAG",
-        "summary": "Multi-hop answers are only reliable if the retriever finds all the evidence.",
+        "headline": "以嵌入模型自身的檢索錯誤進行訓練，用於多跳 RAG",
+        "summary": "多跳問題的答案，必須在檢索器找齊所有證據時才可靠。",
         "sids": [
           "cc7fe353e9f92660"
         ]
       },
       {
-        "kicker": "PIPELINE",
+        "kicker": "管線",
         "tone": "rising",
-        "headline": "TRIO proposes task refinement with individual optimization for RAG",
+        "headline": "TRIO 提出針對 RAG 的任務精煉與個別優化方法",
         "sids": [
           "401ca1e322883a2d"
         ]
       },
       {
-        "kicker": "STRESS TESTS",
+        "kicker": "壓力測試",
         "tone": "rising",
-        "headline": "RAG measured against compacted fact memory and on competitive programming",
-        "summary": "Two Nov 6 papers evaluate where RAG helps instead of proposing a new retriever.",
+        "headline": "RAG 與壓縮後的事實記憶對照，並在競賽程式設計上評測",
+        "summary": "11 月 6 日的兩篇論文評估 RAG 在哪些情境有幫助，而非提出新的檢索器。",
         "sids": [
           "eb1f61303f3e3d57",
           "49e633d61cb9577d"
         ]
       },
       {
-        "kicker": "COST",
+        "kicker": "成本",
         "tone": "neutral",
-        "headline": "OpticalRAG compresses retrieved documents in pixel space to save tokens",
-        "summary": "It targets the token budget, arguing aggressive text compression discards fine-grained detail.",
+        "headline": "OpticalRAG 在像素空間壓縮檢索到的文件，以節省 token",
+        "summary": "該研究針對 token 預算，主張過度壓縮文字會丟失細緻的資訊。",
         "sids": [
           "1eb45d5078fca72b"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "turn",
-        "headline": "\"Cited but Unused\": RAG citations frequently misstate provenance",
-        "summary": "The paper says standard verification cannot detect the mismatch.",
+        "headline": "〈Cited but Unused〉：RAG 引用經常錯報來源出處",
+        "summary": "論文指出，標準驗證無法偵測這種不一致。",
         "sids": [
           "9a823f949628f234"
         ]
       }
     ],
     "open_questions": [
-      "Do the multi-hop retriever gains hold on benchmarks other than those the paper reports?",
-      "Does compacted fact memory beat transcript RAG outside the paper's paired evaluation?",
-      "Will any of these methods ship in a widely used RAG framework?",
-      "Does the citation-provenance gap reproduce across models and RAG stacks beyond those the paper measured?",
-      "Does a practical check emerge that catches a cited-but-unused source in production?",
-      "Does pixel-space compression preserve answer accuracy on documents where exact figures or identifiers matter?"
+      "多跳檢索器的改善，在論文所報告以外的基準測試上是否依然成立？",
+      "在論文的成對評估之外，壓縮後的事實記憶是否仍優於逐字稿 RAG？",
+      "這些方法是否會被納入廣泛使用的 RAG 框架？",
+      "引用來源落差，在論文所測以外的模型與 RAG 技術堆疊中是否同樣出現？",
+      "是否會出現實用的檢查方法，能在正式環境中抓出被引用但未被使用的來源？",
+      "在確切數字或識別碼很重要的文件上，像素空間壓縮是否仍能維持答案準確度？"
     ],
     "generated_at": "2026-11-14T00:12:07Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "d7c1ab593ff558e7",
+      "editorial.whats_new": "a3e6343ec3ea0a6f",
+      "editorial.take_for_builders": "1d4708595876fced",
+      "editorial.why_it_matters": "600cbe44846ea1ae",
+      "editorial.tldr": "340d425c95b4de77",
+      "editorial.beats[0].kicker": "6cf41729fd0bdef0",
+      "editorial.beats[1].kicker": "cb4bc453f9cc5cfe",
+      "editorial.beats[2].kicker": "72b2ab6478a4e6a1",
+      "editorial.beats[3].kicker": "acda47627f691f0d",
+      "editorial.beats[4].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "178ec8afd78bf6f4",
+      "editorial.beats[1].headline": "cf805da85297413a",
+      "editorial.beats[2].headline": "13c0bc9ad18509ad",
+      "editorial.beats[3].headline": "d706229c9001a9f9",
+      "editorial.beats[4].headline": "c321fc67a1d5917c",
+      "editorial.beats[0].summary": "6bd634e71649e527",
+      "editorial.beats[2].summary": "2af14d5ffbf5fb4f",
+      "editorial.beats[3].summary": "725a64a00d1afed0",
+      "editorial.beats[4].summary": "b2522f189c33a8af",
+      "editorial.open_questions[0]": "0604590ac3c98d41",
+      "editorial.open_questions[1]": "6ea1964c9db72597",
+      "editorial.open_questions[2]": "3894fefed59ebc0c",
+      "editorial.open_questions[3]": "ea21ba11ecf4d7c7",
+      "editorial.open_questions[4]": "279179edaa1f5f12",
+      "editorial.open_questions[5]": "27f6aeda52be9c1a",
       "days[0].items[0].editor_note": "8c3690b691b73b6c",
       "days[1].items[0].editor_note": "9b7f7c12d980be5f",
       "days[2].items[0].editor_note": "b2321645f885b03a",

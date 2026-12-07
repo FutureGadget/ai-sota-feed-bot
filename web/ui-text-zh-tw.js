@@ -181,6 +181,7 @@ window.UI = {
   "links": {
     "/": "/zh-tw/",
     "/subscribe": "/zh-tw/subscribe",
+    "/playbook": "/zh-tw/playbook",
     "/daily": "/zh-tw/daily",
     "/weekly": "/zh-tw/weekly",
     "/community": "/zh-tw/community",
@@ -401,6 +402,7 @@ window.UI = {
     "/storyline/skill-evolution": "/zh-tw/storyline/skill-evolution",
     "/storyline/software-development": "/zh-tw/storyline/software-development",
     "/storyline/software-engineers": "/zh-tw/storyline/software-engineers",
+    "/storyline/software-factories": "/zh-tw/storyline/software-factories",
     "/storyline/spatial-reasoning": "/zh-tw/storyline/spatial-reasoning",
     "/storyline/speculative-decoding-2026-11-07": "/zh-tw/storyline/speculative-decoding-2026-11-07",
     "/storyline/speculative-decoding": "/zh-tw/storyline/speculative-decoding",

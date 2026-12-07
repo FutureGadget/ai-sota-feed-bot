@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/activation-steering",
   "source_hash": "ad5ec996cfc99f364816e1b849d0c9d683ecb9593b7ba793c71122ac9858be9e",
-  "translated_at": "2026-12-06T08:05:31.200690+00:00",
+  "translated_at": "2026-12-07T04:57:09.173013+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "activation-steering",
@@ -66,50 +66,66 @@
     }
   ],
   "editorial": {
-    "tldr": "A Nov 13 paper argued that SAE steering applied to every token pushes representations off-distribution and proposed per-token gating that follows the generation trajectory. A Nov 19 paper then recast RL post-training of diffusion transformers as activation steering, tying a costly training step to an inference-time intervention.",
+    "tldr": "В статье от 13 ноября утверждалось, что применение SAE steering к каждому токену уводит представления за пределы распределения, и предлагался пошаговый гейтинг по токенам, учитывающий траекторию генерации. В статье от 19 ноября RL-постобучение диффузионных трансформеров переосмыслили как activation steering, связав дорогой этап обучения с вмешательством на этапе инференса.",
     "stale": false,
-    "whats_new": "A Nov 25 paper, TASK memory, pairs each text memory note with activation steering and a removable knowledge edit, reporting memory-ignoring errors cut to at most 1.5% across ten model-dataset cells on frozen LLMs.",
-    "why_it_matters": "Activation steering is moving from a behavior knob into agent memory, so teams fighting memory hallucination on open-weight models get a no-fine-tuning option beyond better retrieval and prompting.",
-    "take_for_builders": "If your agent ignores or misuses its stored notes on a frozen open-weight model, add a memory-ignoring error rate to your evals now so you can compare TASK-style steering against your current retrieval setup.",
+    "whats_new": "В статье от 25 ноября TASK memory каждую текстовую заметку памяти сочетают с activation steering и обратимой правкой знаний. Авторы сообщают, что на замороженных LLM доля ошибок, связанных с игнорированием памяти, снизилась не более чем до 1,5% в десяти связках «модель — датасет».",
+    "why_it_matters": "Activation steering переходит от настройки поведения к памяти агентов, поэтому команды, которые борются с галлюцинациями памяти на моделях с открытыми весами, получают вариант без дообучения — помимо улучшения поиска и промптов.",
+    "take_for_builders": "Если ваш агент на замороженной модели с открытыми весами игнорирует или неверно использует сохранённые заметки, добавьте в оценки метрику доли ошибок игнорирования памяти — так можно сравнить steering в стиле TASK с текущей схемой поиска.",
     "beats": [
       {
-        "kicker": "REFINEMENT",
+        "kicker": "УТОЧНЕНИЕ",
         "tone": "launch",
-        "headline": "SAE steering moves from every token to trajectory-aware gating",
-        "summary": "Targets the off-distribution drift that always-on steering causes.",
+        "headline": "SAE steering переходит от применения к каждому токену к гейтингу с учётом траектории",
+        "summary": "Устраняет уход за пределы распределения, который вызывает постоянно включённый steering.",
         "sids": [
           "c782cc86916eca79"
         ]
       },
       {
-        "kicker": "REFRAME",
+        "kicker": "ПЕРЕОСМЫСЛЕНИЕ",
         "tone": "turn",
-        "headline": "RL post-training in diffusion transformers recast as activation steering",
+        "headline": "RL-постобучение диффузионных трансформеров переосмыслили как activation steering",
         "sids": [
           "63c5d50779da2bd3"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "TASK memory uses steering plus knowledge edits against memory hallucination",
-        "summary": "Moves steering from output control into how frozen LLMs use stored memories.",
+        "headline": "TASK memory сочетает steering и правки знаний против галлюцинаций памяти",
+        "summary": "Переносит steering из управления выводом в то, как замороженные LLM используют сохранённые воспоминания.",
         "sids": [
           "69a487d02c92b580"
         ]
       }
     ],
     "open_questions": [
-      "How much generation quality does trajectory-aware gating recover compared with steering every token?",
-      "Can a steering vector reproduce the RL post-training gains in diffusion transformers without running RL?",
-      "What latency and storage cost does TASK memory add per stored memory compared with text-only notes?",
-      "Do TASK memory's removable knowledge edits stay isolated when many memories are active at once?"
+      "Насколько гейтинг с учётом траектории улучшает качество генерации по сравнению со steering на каждом токене?",
+      "Может ли steering-вектор воспроизвести эффект RL-постобучения диффузионных трансформеров без запуска RL?",
+      "Какую задержку и какие затраты на хранение TASK memory добавляет на каждое сохранённое воспоминание по сравнению с чисто текстовыми заметками?",
+      "Остаются ли съёмные правки знаний в TASK memory изолированными, когда одновременно активно много воспоминаний?"
     ],
     "generated_at": "2026-11-27T00:12:32Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "ef49ff3817526dc5",
+      "editorial.take_for_builders": "de0c1051f3612fbb",
+      "editorial.why_it_matters": "69b529b76140e1dd",
+      "editorial.tldr": "d7fd45bf2949a7ef",
+      "editorial.beats[0].kicker": "402a82d4f4cb67d5",
+      "editorial.beats[1].kicker": "42d176d789828ace",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "98dd59e136df464f",
+      "editorial.beats[1].headline": "1b81595d4c154923",
+      "editorial.beats[2].headline": "72cfd15813bdae3c",
+      "editorial.beats[0].summary": "5a4bce251c06de1b",
+      "editorial.beats[2].summary": "0a509d1940d51ee0",
+      "editorial.open_questions[0]": "b6db4c11bcbc0886",
+      "editorial.open_questions[1]": "0f833af9a066f75d",
+      "editorial.open_questions[2]": "c565ff2309a22f7a",
+      "editorial.open_questions[3]": "fcc40eed4f3278b1",
       "days[0].items[0].editor_note": "605b9e7ae60a27a8",
       "days[1].items[0].editor_note": "665c4c5deee09b82",
       "days[2].items[0].editor_note": "8b27024afc918a89"

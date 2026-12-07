@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/prompt-injection",
   "source_hash": "50f9db92bce40cf426714e7ac39a92b7bdd036a815c9a744555d635ca3faf947",
-  "translated_at": "2026-12-06T08:50:33.909369+00:00",
+  "translated_at": "2026-12-07T05:22:13.733614+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "prompt-injection",
@@ -142,89 +142,119 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a topic cluster, not one event: early-November papers proposed a runtime defense for tool-using agents and widened injection testing to task tampering and injected reasoning. A Nov 8 paper argued for treating the model as untrusted, and practitioner posts followed with a lawyerspeak guardrail bypass and a case for authorization scoping.",
+    "tldr": "這是一個主題群組，而非單一事件：11 月初的論文提出了工具使用代理的執行期防禦，並將注入測試擴大到任務竄改與注入推理。11 月 8 日的一篇論文主張將模型視為不可信，隨後實務工作者的文章提出以法律用語繞過護欄，並主張限縮授權範圍。",
     "stale": false,
-    "whats_new": "A Nov 23 paper, Conartist, reports adaptive multi-step injection succeeding 32.12% of the time on a 576-instance tool-use benchmark and 66.67% on a Reddit GUI benchmark across five backbone models.",
-    "why_it_matters": "Adaptive, multi-step attacks against computer-using agents land often enough that a text-reading guardrail cannot be the last line; the control that holds is the permission boundary enforced in code around each tool call.",
-    "take_for_builders": "Give each agent task the narrowest credentials it needs and gate high-impact tool calls with deterministic policy or human approval, then add adaptive multi-step, task-tampering, and legal-register cases to your red-team suite.",
+    "whats_new": "11 月 23 日的論文 Conartist 指出，在涵蓋五個骨幹模型的測試中，適應性多步驟注入在 576 個實例的工具使用基準測試上成功率為 32.12%，在 Reddit GUI 基準測試上為 66.67%。",
+    "why_it_matters": "針對電腦操作代理的適應性多步驟攻擊成功率已高到，讀取文字的護欄無法作為最後一道防線；真正有效的控制是在程式碼中、圍繞每次工具呼叫強制執行的權限邊界。",
+    "take_for_builders": "應為每項代理任務配發所需的最小權限憑證，並以確定性政策或人工核准把關高影響力的工具呼叫，再將適應性多步驟、任務竄改與法律文體的案例加入紅隊測試套件。",
     "beats": [
       {
-        "kicker": "RUNTIME DEFENSE",
+        "kicker": "執行期防禦",
         "tone": "launch",
-        "headline": "SPILLWAY separates target admission from sanitization",
-        "summary": "Argues against putting an LLM on the decision that lets an action through, since that decision can itself be manipulated.",
+        "headline": "SPILLWAY 將目標准入與淨化分離",
+        "summary": "主張不應讓 LLM 負責決定是否放行動作，因為這項決定本身也可能被操縱。",
         "sids": [
           "ff6fd9e5c49f2a11"
         ]
       },
       {
-        "kicker": "WIDER ATTACKS",
+        "kicker": "更廣的攻擊",
         "tone": "rising",
-        "headline": "Benchmarks add task tampering and thought injection",
-        "summary": "Attacks move past instruction override: attacker content can alter the outcome of the user's own task, or target a reasoning model's chain-of-thought stage.",
+        "headline": "基準測試加入任務竄改與思維注入",
+        "summary": "攻擊已超越指令覆寫：攻擊者的內容可改變使用者自身任務的結果，或針對推理模型的思維鏈階段。",
         "sids": [
           "8cb3780368901295",
           "83722b13b6167c53"
         ]
       },
       {
-        "kicker": "THE TURN",
+        "kicker": "轉折",
         "tone": "turn",
-        "headline": "Paper frames injection as structural and treats the model as untrusted",
-        "summary": "Compares in-prompt defences (hardened prompts, spotlighting) against deterministic policy enforcement, human approval, and taint tracking, validated on open-weights models.",
+        "headline": "論文將注入視為結構性問題，並將模型視為不可信",
+        "summary": "比較提示詞內防禦（強化提示詞、spotlighting）與確定性政策強制執行、人工核准及污點追蹤，並在開放權重模型上驗證。",
         "sids": [
           "54f1f65b7c731a1b"
         ]
       },
       {
-        "kicker": "FRICTION",
+        "kicker": "摩擦",
         "tone": "alert",
-        "headline": "Practitioner post claims guardrail bypass using lawyerspeak",
-        "summary": "A write-up on defeating agent guardrails with legal-style language, the first non-paper item in the thread.",
+        "headline": "實務工作者文章聲稱以法律用語繞過護欄",
+        "summary": "一篇以法律風格語言擊破代理護欄的文章，是此討論串中第一則非論文內容。",
         "sids": [
           "5b14ba0a321ddbad"
         ]
       },
       {
-        "kicker": "CONTAINMENT",
+        "kicker": "圍堵",
         "tone": "rising",
-        "headline": "Practitioner guidance: scope agent authorization to limit injection damage",
-        "summary": "Stack Builders frames authorization, not detection, as the control that caps what an injected agent can do.",
+        "headline": "實務指引：限縮代理授權範圍以降低注入損害",
+        "summary": "Stack Builders 主張，能限制遭注入代理所能造成損害的控制是授權，而非偵測。",
         "sids": [
           "08a0e8fcc9a87a88"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "當前",
         "tone": "now",
-        "headline": "Conartist automates adaptive multi-step injection against computer-using agents",
-        "summary": "A two-stage adaptive red-teaming framework reports 32.12% attack success on tool use and 66.67% on a Reddit GUI benchmark.",
+        "headline": "Conartist 對電腦操作代理自動化執行適應性多步驟注入",
+        "summary": "一個兩階段的適應性紅隊框架，回報在工具使用上的攻擊成功率為 32.12%，在 Reddit GUI 基準測試上為 66.67%。",
         "sids": [
           "8f913d3c64972156"
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "相關",
         "tone": "neutral",
-        "headline": "FATCAT: hardware fault injection bypasses on-device alignment",
-        "summary": "Not prompt injection: an electromagnetic fault-injection attack on GPU SoCs makes Llama 3.2 1B and Gemma 3 1B fulfill refused requests, clustered here by shared vocabulary.",
+        "headline": "FATCAT：硬體故障注入繞過裝置端對齊",
+        "summary": "並非提示詞注入：這是針對 GPU SoC 的電磁故障注入攻擊，使 Llama 3.2 1B 與 Gemma 3 1B 執行原本被拒絕的請求，因詞彙相近而歸在此群組。",
         "sids": [
           "849440de0b308dcc"
         ]
       }
     ],
     "open_questions": [
-      "Does SPILLWAY's admission/sanitization split keep its robustness in independent evaluation on real agent frameworks?",
-      "Which guardrail products does the lawyerspeak bypass work against, and do their vendors confirm or patch it?",
-      "Do deterministic policy enforcement and taint tracking hold on closed frontier models, beyond the open-weights models the paper validated on?",
-      "How far does Conartist's attack success rate fall against agents that run under deterministic policy enforcement or scoped credentials?",
-      "Do agent frameworks ship per-tool, per-task scoped credentials by default, or is authorization scoping still left to each team?"
+      "SPILLWAY 的准入與淨化分離設計，在真實代理框架的獨立評估中是否仍能維持其穩健性？",
+      "以法律用語繞過護欄的做法對哪些護欄產品有效，其廠商是否確認或修補此問題？",
+      "確定性政策強制執行與污點追蹤，在該論文所驗證的開放權重模型之外，對封閉的前沿模型是否同樣有效？",
+      "面對在確定性政策強制執行或限縮權限憑證下運作的代理，Conartist 的攻擊成功率會下降多少？",
+      "代理框架是否預設提供依工具、依任務限縮的憑證，還是授權範圍的限縮仍由各團隊自行處理？"
     ],
     "generated_at": "2026-11-25T00:30:00Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "7cd3c71655e1af73",
+      "editorial.take_for_builders": "ac2cf30373e71865",
+      "editorial.why_it_matters": "06deb79a86ad07d7",
+      "editorial.tldr": "ace4794ded74f636",
+      "editorial.beats[0].kicker": "5c0692e96145de1a",
+      "editorial.beats[1].kicker": "b06fb876a9f831c5",
+      "editorial.beats[2].kicker": "ef610c830862d58b",
+      "editorial.beats[3].kicker": "d27bf4d962adc8bb",
+      "editorial.beats[4].kicker": "7f7bb49b71521fe4",
+      "editorial.beats[5].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[6].kicker": "53a53835cb87fd7a",
+      "editorial.beats[0].headline": "cf0f5dacb58199a5",
+      "editorial.beats[1].headline": "115a34f64de0649c",
+      "editorial.beats[2].headline": "8db24b00d84946f8",
+      "editorial.beats[3].headline": "871b73878aada734",
+      "editorial.beats[4].headline": "5229954e94321127",
+      "editorial.beats[5].headline": "0c4a6db1e40a2aba",
+      "editorial.beats[6].headline": "f24f3234decc739f",
+      "editorial.beats[0].summary": "dfe2be8e387792c8",
+      "editorial.beats[1].summary": "976ab70a552f299e",
+      "editorial.beats[2].summary": "ee75d3e79ca845ba",
+      "editorial.beats[3].summary": "acd4253e7c057ddc",
+      "editorial.beats[4].summary": "8bc3c9b716b8c7b3",
+      "editorial.beats[5].summary": "fa865e270a0631c4",
+      "editorial.beats[6].summary": "86a482cfd76299a5",
+      "editorial.open_questions[0]": "5696a68907f7e6e1",
+      "editorial.open_questions[1]": "144cdaad4d7b6900",
+      "editorial.open_questions[2]": "355a8e9eaa869d3e",
+      "editorial.open_questions[3]": "f93b139a8629d470",
+      "editorial.open_questions[4]": "a21d5ff376b00f21",
       "days[0].items[0].editor_note": "b7786137592a2b52",
       "days[1].items[0].editor_note": "fedde246a1035dd1",
       "days[2].items[0].editor_note": "d718d70cc12b4ee6",

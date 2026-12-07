@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/same-different",
   "source_hash": "4491660ab35d89b48b2e7c44062c7cb087c0c72c371c601deb87e36c39a4081b",
-  "translated_at": "2026-12-06T08:52:14.219390+00:00",
+  "translated_at": "2026-12-07T05:22:41.444970+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "same-different",
@@ -117,62 +117,82 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is grouped by a shared \"Same X, Different Y\" title pattern, not by one event; what links the items is variance in agent and eval results that does not come from the model. It opened Nov 1-3 with a 17-point gap between agents on one model, an IBM harness comparison, and an arXiv audit of multimodal benchmark graders.",
+    "tldr": "這個討論串是依共同的「Same X, Different Y」標題格式歸類，而非由單一事件構成；各項目的共通點在於代理與評估結果的差異並非來自模型本身。討論串自 11 月 1 日至 3 日展開，起點包括同一模型上不同代理之間 17 分的差距、IBM 的測試框架比較，以及一篇針對多模態基準測試評分器的 arXiv 稽核。",
     "stale": false,
-    "whats_new": "A Nov 19 arXiv paper reports that the design of the numerical scoring scheme affects how reliable LLM-as-a-Judge evaluation is, extending the earlier grader audit from benchmark parsers to judge models.",
-    "why_it_matters": "Harness, error delivery and scoring scheme each move agent scores with the model held fixed, so a model-only comparison can misattribute a gain or regression.",
-    "take_for_builders": "Hold the model fixed and vary the harness, tool-error format and judge scoring scale in your own eval before attributing a score change to the model; treat the 17-point and CUGA figures as blog or vendor results until reproduced.",
+    "whats_new": "一篇 11 月 19 日發表的 arXiv 論文指出，數值評分機制的設計會影響 LLM-as-a-Judge 評估的可靠性，將先前針對基準測試解析器的評分器稽核延伸到評審模型。",
+    "why_it_matters": "在模型固定的情況下，測試框架、錯誤回傳方式與評分機制各自都會改變代理的分數，因此只比較模型的做法可能誤判進步或退步的原因。",
+    "take_for_builders": "在把分數變化歸因於模型之前，應先在自己的評估中固定模型，再變動測試框架（harness）、工具錯誤格式與評審評分尺度；在重現之前，17 分差距與 CUGA 的數字只應視為部落格或廠商公布的結果。",
     "beats": [
       {
-        "kicker": "HARNESS GAP",
+        "kicker": "框架差距",
         "tone": "launch",
-        "headline": "Same model, different harness: a 17-point gap and IBM's CUGA comparison",
-        "summary": "A blog post and an IBM Research post compare agent harnesses wrapped around one model.",
+        "headline": "同一模型，不同測試框架：17 分差距與 IBM 的 CUGA 比較",
+        "summary": "一篇部落格文章與一篇 IBM Research 文章，比較了包覆同一模型的不同代理測試框架。",
         "sids": [
           "b78023b26122d472",
           "b05fd13d79e76b34"
         ]
       },
       {
-        "kicker": "GRADERS",
+        "kicker": "評分器",
         "tone": "alert",
-        "headline": "Multimodal benchmark scoring rules change scores on identical outputs",
-        "summary": "An arXiv audit of the unjustified code that turns free-form answers into right/wrong verdicts.",
+        "headline": "多模態基準測試的評分規則會改變相同輸出的分數",
+        "summary": "一篇 arXiv 稽核，針對將自由形式答案轉為對錯判定、卻缺乏依據的程式碼。",
         "sids": [
           "6b0a48e52ca49e48"
         ]
       },
       {
-        "kicker": "AGENT TESTS",
+        "kicker": "代理測試",
         "tone": "rising",
-        "headline": "Error delivery and multi-agent testbeds probe agent behavior",
-        "summary": "One paper studies how the placement of tool-error feedback changes retry, fix or stop decisions; another releases a supply-chain arena for four LLM agents.",
+        "headline": "錯誤回傳方式與多代理測試平台探究代理行為",
+        "summary": "一篇論文研究工具錯誤回饋的位置如何影響重試、修正或停止的決策；另一篇則釋出供四個 LLM 代理使用的供應鏈競技場。",
         "sids": [
           "41573f419013b0c4",
           "b4c01a00d7072c7f"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "LLM-as-a-Judge scores depend on the numerical scoring scheme",
-        "summary": "An arXiv paper on how scoring-scheme design affects judge reliability.",
+        "headline": "LLM-as-a-Judge 的分數取決於數值評分機制",
+        "summary": "一篇探討評分機制設計如何影響評審可靠性的 arXiv 論文。",
         "sids": [
           "4c7f163e7f53327e"
         ]
       }
     ],
     "open_questions": [
-      "Does the MCP post publish its harness differences, prompts and scoring method so the 17-point gap can be reproduced?",
-      "Does the IBM CUGA post report numbers on a shared benchmark, and can they be rerun?",
-      "Which scoring scale does the LLM-as-a-Judge paper find most stable, and by how much does agreement change?",
-      "Does the error-delivery paper give a recommended place to return tool errors that harness authors can adopt?"
+      "MCP 那篇文章是否公布了測試框架的差異、提示詞與評分方法，使 17 分差距得以重現？",
+      "IBM 的 CUGA 文章是否在共同的基準測試上提供數字，且能否重新執行？",
+      "LLM-as-a-Judge 論文發現哪種評分尺度最穩定，一致性又變動了多少？",
+      "錯誤回傳方式的論文是否提出建議的工具錯誤回傳位置，供測試框架作者採用？"
     ],
     "generated_at": "2026-11-21T00:12:32Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "6bae5fa1cd042a68",
+      "editorial.take_for_builders": "c46c90ca2948e010",
+      "editorial.why_it_matters": "2f1ac45b30535d1e",
+      "editorial.tldr": "c76ad10c76e3ce9f",
+      "editorial.beats[0].kicker": "9bd8bdea267d0a6a",
+      "editorial.beats[1].kicker": "eb37395018466c27",
+      "editorial.beats[2].kicker": "51b892fbf408544b",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "20bb568844d95866",
+      "editorial.beats[1].headline": "1d9919bfc9fbd8a8",
+      "editorial.beats[2].headline": "122ca5d791c8081b",
+      "editorial.beats[3].headline": "765cb35e506a68fa",
+      "editorial.beats[0].summary": "640277b0346541d9",
+      "editorial.beats[1].summary": "2565f56e466f1e07",
+      "editorial.beats[2].summary": "2f4c7ba5de78bbe8",
+      "editorial.beats[3].summary": "1c367e1fc714d549",
+      "editorial.open_questions[0]": "274896015e74933e",
+      "editorial.open_questions[1]": "3f43f51255328983",
+      "editorial.open_questions[2]": "45cec43fac89c16e",
+      "editorial.open_questions[3]": "7b845a805fa35c23",
       "days[0].items[0].editor_note": "bf8742edec92293c",
       "days[1].items[0].editor_note": "6c3fa60d6920b01e",
       "days[2].items[0].editor_note": "8aa1fb739060f97e",

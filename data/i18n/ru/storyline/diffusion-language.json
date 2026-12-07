@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/diffusion-language",
   "source_hash": "20a99797627064411823e47beefb703c0a057ac4c4aa048cbbbea73de69a6071",
-  "translated_at": "2026-12-06T08:10:50.533104+00:00",
+  "translated_at": "2026-12-07T04:59:08.652031+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "diffusion-language",
@@ -150,36 +150,36 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is now a run of independent arXiv papers on diffusion language models, not one event or vendor launch. It opened Nov 3 with hallucination in multimodal dLLMs, moved to which tokens can be committed in parallel (Nov 5), then to block-diffusion inference cost and speculative drafting (Nov 6-10).",
+    "tldr": "Теперь эта тема — серия независимых статей на arXiv о диффузионных языковых моделях, а не одно событие и не релиз одного вендора. Она началась 3 ноября с галлюцинаций в мультимодальных dLLM, затем перешла к вопросу о том, какие токены можно фиксировать параллельно (5 ноября), а после — к стоимости инференса блочной диффузии и спекулятивному черновому декодированию (6–10 ноября).",
     "stale": false,
-    "whats_new": "Two Nov 19 papers attack the denoising step count directly: one calibrates the cheapest schedule per task, model and sampler instead of using one fixed schedule, and dLoop refines latents recurrently to commit more tokens per step.",
-    "why_it_matters": "The open problem for diffusion LMs has shifted from \"can they generate in parallel\" to \"how many denoising steps does a given workload really need\", which is the number that sets their serving latency and cost.",
-    "take_for_builders": "Do not plan capacity around diffusion LMs yet; if you evaluate one, record denoising steps per request and quality per task, because the schedule papers show the cheapest safe step count varies by workload.",
+    "whats_new": "Две статьи от 19 ноября напрямую занимаются числом шагов денойзинга: в одной подбирают самое дешёвое расписание для каждой задачи, модели и сэмплера вместо единого фиксированного, а в другой (dLoop) латенты уточняются рекуррентно, чтобы фиксировать больше токенов за шаг.",
+    "why_it_matters": "Главный открытый вопрос для диффузионных языковых моделей сместился с «могут ли они генерировать параллельно» на «сколько шагов денойзинга реально нужно конкретной нагрузке» — именно это число определяет задержку и стоимость их сервинга.",
+    "take_for_builders": "Пока не стоит планировать мощности под диффузионные языковые модели. Если вы всё же их оцениваете, записывайте число шагов денойзинга на запрос и качество по каждой задаче: статьи о расписаниях показывают, что минимальное безопасное число шагов зависит от нагрузки.",
     "beats": [
       {
-        "kicker": "RELIABILITY",
+        "kicker": "НАДЁЖНОСТЬ",
         "tone": "launch",
-        "headline": "Multimodal diffusion LMs inherit the hallucination problem",
-        "summary": "VIGOR orders mask predictions by visual gain to cut hallucinations in multimodal discrete diffusion LMs.",
+        "headline": "Мультимодальные диффузионные языковые модели наследуют проблему галлюцинаций",
+        "summary": "VIGOR упорядочивает предсказания масок по визуальному приросту, чтобы снизить число галлюцинаций в мультимодальных дискретных диффузионных языковых моделях.",
         "sids": [
           "57b08f9866a26766"
         ]
       },
       {
-        "kicker": "PARALLEL DECODING",
+        "kicker": "ПАРАЛЛЕЛЬНОЕ ДЕКОДИРОВАНИЕ",
         "tone": "rising",
-        "headline": "Which tokens can be committed together without changing the output",
-        "summary": "Two papers replace the independent-sampling shortcut: one measures token coupling directly, the other simulates the continuous-time chain exactly.",
+        "headline": "Какие токены можно фиксировать вместе, не меняя результат",
+        "summary": "Две статьи заменяют упрощение с независимой выборкой: в одной напрямую измеряют связь между токенами, в другой точно симулируют цепь в непрерывном времени.",
         "sids": [
           "0491c6de7a511fb5",
           "2fb1a0f31494270f"
         ]
       },
       {
-        "kicker": "BLOCK DIFFUSION",
+        "kicker": "БЛОЧНАЯ ДИФФУЗИЯ",
         "tone": "rising",
-        "headline": "Block diffusion gets sparse attention, overlapping blocks and draft trees",
-        "summary": "Work targets repeated prefix attention, block-boundary latency, and block-diffusion drafters for speculative decoding of autoregressive models.",
+        "headline": "В блочной диффузии появились разреженное внимание, перекрывающиеся блоки и деревья черновиков",
+        "summary": "Работы посвящены повторному вычислению внимания по префиксу, задержке на границах блоков и блочно-диффузионным черновым моделям для спекулятивного декодирования авторегрессионных моделей.",
         "sids": [
           "5fbc35eb022e4033",
           "0aacbce5f85ac122",
@@ -187,10 +187,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Fewer, better-chosen denoising steps: remasking, adaptive schedules, looped refinement",
-        "summary": "The latest papers decide when to revise a token and how many steps a workload needs, rather than speeding up each step.",
+        "headline": "Меньше шагов денойзинга, но точнее выбранных: повторное маскирование, адаптивные расписания, циклическое уточнение",
+        "summary": "Последние статьи определяют, когда пересматривать токен и сколько шагов нужно нагрузке, вместо того чтобы ускорять каждый отдельный шаг.",
         "sids": [
           "679b2c4e802619e6",
           "cbe67172baf08ac4",
@@ -199,17 +199,38 @@
       }
     ],
     "open_questions": [
-      "Does any inference framework or vendor ship diffusion LLM serving with parallel decoding?",
-      "Do task-calibrated denoising schedules keep quality on agentic and tool-calling workloads, not only the paper's benchmarks?",
-      "Do block-diffusion drafters like DForkTree beat standard autoregressive drafters on end-to-end tokens per second in a production speculative-decoding stack?",
-      "Does learned remasking transfer from Sudoku diagnostics to code and long-form text generation?",
-      "Is there a head-to-head latency and quality comparison of a diffusion LM against a same-size autoregressive model at matched serving cost?"
+      "Есть ли инференс-фреймворк или вендор, который поставляет сервинг диффузионных LLM с параллельным декодированием?",
+      "Сохраняют ли расписания денойзинга, подобранные под задачу, качество на агентных нагрузках и вызовах инструментов, а не только на бенчмарках из статьи?",
+      "Обгоняют ли блочно-диффузионные черновые модели вроде DForkTree стандартные авторегрессионные по сквозной скорости в токенах в секунду в продакшен-стеке спекулятивного декодирования?",
+      "Переносится ли обученное повторное маскирование с диагностики на судоку на генерацию кода и длинных текстов?",
+      "Есть ли прямое сравнение задержки и качества диффузионной языковой модели с авторегрессионной модели того же размера при одинаковой стоимости сервинга?"
     ],
     "generated_at": "2026-11-21T00:12:23Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "00c61dd40c97bd9a",
+      "editorial.take_for_builders": "2785513846c8e7a4",
+      "editorial.why_it_matters": "15cdf8099ff713d8",
+      "editorial.tldr": "6ff66cd68fd679d7",
+      "editorial.beats[0].kicker": "582890f0c8267413",
+      "editorial.beats[1].kicker": "f56ca77888e8e163",
+      "editorial.beats[2].kicker": "c0652019133184f2",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "4b2062f57ecc6c65",
+      "editorial.beats[1].headline": "eeb33ed1326af8d6",
+      "editorial.beats[2].headline": "2ca586eec389018b",
+      "editorial.beats[3].headline": "a5a3a8e7068ac6a6",
+      "editorial.beats[0].summary": "cc5d814f0cf97b59",
+      "editorial.beats[1].summary": "e0b3ea3e37ff3022",
+      "editorial.beats[2].summary": "d4ba6e4733bfc300",
+      "editorial.beats[3].summary": "9b2c60b0f6edd04e",
+      "editorial.open_questions[0]": "a53e9a894d2c4266",
+      "editorial.open_questions[1]": "9d65769f61f1bf96",
+      "editorial.open_questions[2]": "354fd9a405e9ced4",
+      "editorial.open_questions[3]": "668ba8df6f3f88e8",
+      "editorial.open_questions[4]": "7c6affe676ba3b51",
       "days[0].items[0].editor_note": "543355336d73e33f",
       "days[1].items[0].editor_note": "0df66fc4df11d7c4",
       "days[1].items[1].editor_note": "4651e35a31a8fc24",

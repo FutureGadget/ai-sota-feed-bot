@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/anomaly-detection",
   "source_hash": "c231ae3b3fb8e81e0d9191f33e4d0d7d57c0c798f72259a6e49cf9fb57e34b76",
-  "translated_at": "2026-12-06T08:37:12.203346+00:00",
+  "translated_at": "2026-12-07T05:17:21.830232+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "anomaly-detection",
@@ -111,64 +111,86 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is a label, not one event: six unrelated items that share the word \"detection\". It opened with a deepfake-detector explainability paper and a post on evading AI code analysis, moved to log monitoring and a general-purpose anomaly score on Nov 9, then reached agents on Nov 10 with a study of how reliably eval frameworks catch agent failures.",
+    "tldr": "這個討論串只是一個標籤，並非單一事件：六個彼此無關的項目，只因都含有「偵測」一詞而歸在一起。串中最早是一篇深偽偵測器可解釋性的論文，以及一篇關於規避 AI 程式碼分析的貼文；接著在 11 月 9 日談到日誌監控與通用異常分數，11 月 10 日則進入代理領域，研究評估框架偵測代理失敗的可靠程度。",
     "stale": false,
-    "whats_new": "A Nov 13 Google Developers Blog post reports how its Agent Anomaly Detection scores on benchmarks Google did not write, the thread's first vendor write-up on detecting anomalies in agents.",
-    "why_it_matters": "Two engineering questions recur across the items: whether a detector is cheap enough to run where the data lives, and whether it can be trusted once deployed. The two newest items ask the second question of agent tooling, first of eval frameworks and now of a vendor's anomaly detector.",
-    "take_for_builders": "Before adopting an agent anomaly detector, check which benchmarks its vendor reports and whether they resemble your agents' tool traces; read the Nov 10 eval-framework comparison before letting one framework gate a release.",
+    "whats_new": "11 月 13 日 Google Developers Blog 的一篇文章報告了其 Agent Anomaly Detection 在 Google 並非自行撰寫的基準測試上的得分，這是該討論串中第一篇關於偵測代理異常的廠商文章。",
+    "why_it_matters": "這些項目反覆出現兩個工程問題：偵測器是否夠輕量，能在資料所在處執行；以及部署之後是否值得信賴。最新的兩個項目針對代理工具提出第二個問題，先是評估框架，現在則是廠商的異常偵測器。",
+    "take_for_builders": "採用代理異常偵測器之前，應先確認其廠商公布了哪些基準測試，以及這些測試是否與自家代理的工具呼叫軌跡相近；在讓單一框架決定是否放行版本之前，也請先閱讀 11 月 10 日的評估框架比較。",
     "beats": [
       {
-        "kicker": "DETECTOR TRUST",
+        "kicker": "偵測器可信度",
         "tone": "neutral",
-        "headline": "Two items question whether deployed detectors can be trusted",
-        "summary": "One paper compares Grad-CAM faithfulness in centralized versus federated deepfake detection; a Hacker News post catalogs techniques for evading AI source code analysis.",
+        "headline": "兩個項目質疑已部署的偵測器是否值得信賴",
+        "summary": "一篇論文比較集中式與聯邦式深偽偵測中 Grad-CAM 的忠實度；一篇 Hacker News 貼文則整理了規避 AI 原始碼分析的技術。",
         "sids": [
           "3aae7945b66d45c3",
           "d723295579b427cc"
         ]
       },
       {
-        "kicker": "LOGS + SCORING",
+        "kicker": "日誌與評分",
         "tone": "neutral",
-        "headline": "November papers target log monitoring and a new general-purpose anomaly score",
-        "summary": "LogCDM argues large pretrained log models are hard to deploy on monitoring hosts and offers an interpretable graph-drift alternative; Vendi Anomaly Scores proposes an alternative to density, isolation and distance definitions of an anomaly.",
+        "headline": "11 月的論文聚焦日誌監控與新的通用異常分數",
+        "summary": "LogCDM 指出大型預訓練日誌模型難以部署在監控主機上，並提出可解釋的圖漂移替代方案；Vendi Anomaly Scores 則針對以密度、隔離和距離定義異常的做法，提出另一種替代方式。",
         "sids": [
           "d1b93ef36fd4bf1f",
           "79a0f00b03e27450"
         ]
       },
       {
-        "kicker": "AGENT EVALS",
+        "kicker": "代理評估",
         "tone": "rising",
-        "headline": "Failure detection moves up the stack to agent evaluation frameworks",
-        "summary": "A three-phase comparative study tests evaluation frameworks on stability, detection and discovery for LLM-based enterprise analytics agents running multi-tool workflows.",
+        "headline": "失敗偵測上移至代理評估框架",
+        "summary": "一項分三階段的比較研究，針對執行多工具工作流程的 LLM 企業分析代理，測試各評估框架在穩定性、偵測與探索方面的表現。",
         "sids": [
           "d98105b6bf6a1293"
         ]
       },
       {
-        "kicker": "VENDOR BENCHMARKS",
+        "kicker": "廠商基準測試",
         "tone": "now",
-        "headline": "Google scores its Agent Anomaly Detection on third-party benchmarks",
-        "summary": "The post's framing is external validation: results on benchmarks the team did not author. It is a first-party report, and the thread holds no independent replication.",
+        "headline": "Google 以第三方基準測試評量其 Agent Anomaly Detection",
+        "summary": "這篇文章的訴求是外部驗證：結果來自團隊並未自行撰寫的基準測試。但它屬於第一方報告，討論串中也沒有獨立的重現結果。",
         "sids": [
           "d99b7127f7fd99e6"
         ]
       }
     ],
     "open_questions": [
-      "Which third-party benchmarks does Google's Agent Anomaly Detection post use, and has anyone outside Google reproduced the scores?",
-      "Which evaluation framework in the Nov 10 comparison detects multi-tool agent failures most reliably, and are its scores stable across repeated runs?",
-      "Does federated training measurably reduce Grad-CAM faithfulness in deepfake detectors compared with centralized training?",
-      "Does LogCDM match the detection accuracy of BERT-scale or 8B-parameter log models on standard log benchmarks without a GPU at inference time?",
-      "Does Vendi Anomaly Scores hold up on high-dimensional embedding data such as LLM traces, or only on the benchmarks the paper reports?",
-      "Do any of these papers release code an operator could run against production telemetry?"
+      "Google 的 Agent Anomaly Detection 文章使用了哪些第三方基準測試，Google 以外是否有人重現過這些分數？",
+      "11 月 10 日的比較中，哪個評估框架偵測多工具代理失敗最可靠，其分數在重複執行之間是否穩定？",
+      "與集中式訓練相比，聯邦式訓練是否確實會降低深偽偵測器的 Grad-CAM 忠實度？",
+      "LogCDM 在標準日誌基準測試上，能否在推論時不需 GPU 的情況下，達到 BERT 規模或 80 億參數日誌模型的偵測準確率？",
+      "Vendi Anomaly Scores 在 LLM 軌跡這類高維度嵌入資料上是否仍然有效，還是只在論文報告的基準測試上有效？",
+      "這些論文是否有釋出程式碼，讓維運人員能對正式環境的遙測資料執行？"
     ],
     "generated_at": "2026-11-14T00:12:07Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a787efe3e0a4bb0b",
+      "editorial.take_for_builders": "744c1783eed6ca51",
+      "editorial.why_it_matters": "5c38500664070275",
+      "editorial.tldr": "49d9f10c076a7101",
+      "editorial.beats[0].kicker": "235c760abdfa8d57",
+      "editorial.beats[1].kicker": "ea00b869e2e9ee98",
+      "editorial.beats[2].kicker": "623d6c7be4fb0f7a",
+      "editorial.beats[3].kicker": "c7974d0f22a614fa",
+      "editorial.beats[0].headline": "7cfa083fbbea6e40",
+      "editorial.beats[1].headline": "f98cd4e64b8c60b5",
+      "editorial.beats[2].headline": "00d111bfbbfdb30d",
+      "editorial.beats[3].headline": "3de16c3b79ab07c1",
+      "editorial.beats[0].summary": "1b5d90d273195dc8",
+      "editorial.beats[1].summary": "31d7c18243d3a1bd",
+      "editorial.beats[2].summary": "be0eb76e46f50ff3",
+      "editorial.beats[3].summary": "999a1486cbd7feea",
+      "editorial.open_questions[0]": "f81284eb5499e83e",
+      "editorial.open_questions[1]": "257133b2985eb161",
+      "editorial.open_questions[2]": "8bed24c756571d64",
+      "editorial.open_questions[3]": "b7d6d8f7085c9fe1",
+      "editorial.open_questions[4]": "55232d282a72f5b1",
+      "editorial.open_questions[5]": "6855262491963c63",
       "days[0].items[0].editor_note": "b4a7f2c47625988e",
       "days[1].items[0].editor_note": "c39eaa34ddfc7f85",
       "days[2].items[0].editor_note": "30d14e1deff8c7be",

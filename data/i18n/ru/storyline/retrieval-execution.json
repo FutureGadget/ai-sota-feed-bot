@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/retrieval-execution",
   "source_hash": "0684b227582b42eeb2eea4c1011538c8df0d90f2241eac09217289a1f21c5276",
-  "translated_at": "2026-12-06T08:20:31.255697+00:00",
+  "translated_at": "2026-12-07T05:02:53.043724+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "retrieval-execution",
@@ -102,73 +102,96 @@
     }
   ],
   "editorial": {
-    "tldr": "From Oct 3 to Oct 17, papers examined retrieval in agents and on-device LLMs under execution constraints: CPU retrieval scheduling, skill routing, tool retrieval, and agent memory. The shared thread was that retrieval is judged by what happens at run time, not only by semantic match.",
+    "tldr": "С 3 по 17 октября вышли статьи о поиске в агентах и в LLM на устройстве с учётом ограничений исполнения: планирование поиска на CPU, маршрутизация навыков, поиск инструментов и память агента. Общая идея: поиск оценивают по тому, что происходит во время выполнения, а не только по семантическому соответствию.",
     "stale": false,
-    "whats_new": "LangChain's Oct 23 post says its Deep Agents harness fixes clumsy searches, oversized results, and stale data to get the right context in, moving the theme from papers to a shipped harness.",
-    "why_it_matters": "Retrieval for skills, tools, and memory can fail at run time through unavailable tools, latency contention, oversized results, or stale data, so relevance-only scoring is not enough.",
-    "take_for_builders": "Log for each retrieved tool, skill, or memory whether it was available and succeeded at run time, and cap result size, so you can measure the gap these papers and LangChain's post target.",
+    "whats_new": "В публикации от 23 октября LangChain пишет, что её харнесс Deep Agents исправляет неуклюжие поисковые запросы, слишком большие результаты и устаревшие данные, чтобы в контекст попадало нужное. Так тема переходит от статей к работающему харнессу.",
+    "why_it_matters": "Поиск навыков, инструментов и памяти может давать сбои во время выполнения: инструмент недоступен, возникает конкуренция за ресурсы и рост задержки, результаты слишком велики или данные устарели. Поэтому одной оценки релевантности недостаточно.",
+    "take_for_builders": "Для каждого извлечённого инструмента, навыка или элемента памяти стоит логировать, был ли он доступен и успешно ли отработал во время выполнения, а также ограничивать размер результатов. Так можно измерить разрыв, на который нацелены эти статьи и публикация LangChain.",
     "status": {
-      "state": "Developing · research to practice",
+      "state": "Развивается · от исследований к практике",
       "tone": "rising",
       "changed": "2026-10-23",
-      "detail": "Four papers frame retrieval as an execution problem; LangChain's Oct 23 post is the first practitioner write-up in the thread."
+      "detail": "Четыре статьи рассматривают поиск (retrieval) как проблему исполнения; публикация LangChain от 23 октября — первый практический разбор в этой теме."
     },
     "beats": [
       {
-        "kicker": "SYSTEMS",
+        "kicker": "СИСТЕМЫ",
         "tone": "launch",
-        "headline": "PhaseGate schedules CPU retrieval around on-device LLM decoding",
-        "summary": "Concurrent retrieval workers on unified memory raise p95 decode latency.",
+        "headline": "PhaseGate планирует поиск на CPU с учётом декодирования LLM на устройстве",
+        "summary": "Параллельные поисковые воркеры на унифицированной памяти повышают задержку декодирования на уровне p95.",
         "sids": [
           "734c12b48d882553"
         ]
       },
       {
-        "kicker": "SKILLS",
+        "kicker": "НАВЫКИ",
         "tone": "rising",
-        "headline": "Skill-router paper optimizes skill injections for retrieval and execution",
-        "summary": "Covers third-party skills selected dynamically by skill routers.",
+        "headline": "Статья о skill-router оптимизирует внедрение навыков для поиска и исполнения",
+        "summary": "Рассматриваются сторонние навыки, которые динамически выбирают маршрутизаторы навыков.",
         "sids": [
           "8ced9fea396e65fb"
         ]
       },
       {
-        "kicker": "TOOLS",
+        "kicker": "ИНСТРУМЕНТЫ",
         "tone": "rising",
-        "headline": "RATED adds tool availability during execution to tool retrieval",
-        "summary": "Targets methods that optimize semantic relevance but ignore execution-time availability.",
+        "headline": "RATED добавляет в поиск инструментов учёт их доступности во время выполнения",
+        "summary": "Нацелена на методы, которые оптимизируют семантическую релевантность, но игнорируют доступность во время выполнения.",
         "sids": [
           "19b58845c8888d5a"
         ]
       },
       {
-        "kicker": "MEMORY",
+        "kicker": "ПАМЯТЬ",
         "tone": "turn",
-        "headline": "EPGM brings execution provenance to budgeted agent memory retrieval",
+        "headline": "EPGM привносит происхождение исполнения (execution provenance) в поиск по памяти агента с ограниченным бюджетом",
         "sids": [
           "cbef01ba5cb1e9c5"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "LangChain applies retrieval techniques in its Deep Agents harness",
-        "summary": "A practitioner post on search, result size, and stale data.",
+        "headline": "LangChain применяет приёмы поиска в своём харнессе Deep Agents",
+        "summary": "Практический разбор поиска, размера результатов и устаревших данных.",
         "sids": [
           "b0133c74d1515b7b"
         ]
       }
     ],
     "open_questions": [
-      "Do any of the papers report results on a public agent benchmark that others can reproduce?",
-      "Does any skill router or tool-retrieval library adopt execution-aware scoring?",
-      "Does LangChain publish measurements showing how its retrieval changes affect Deep Agents task success or context use?"
+      "Есть ли в этих статьях результаты на публичном бенчмарке для агентов, которые могут воспроизвести другие?",
+      "Применяет ли какой-нибудь маршрутизатор навыков или библиотека поиска инструментов оценку с учётом исполнения?",
+      "Опубликует ли LangChain измерения того, как изменения в поиске влияют на успешность задач или использование контекста в Deep Agents?"
     ],
     "generated_at": "2026-10-24T01:00:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b8d69aa0e71824c2",
+      "editorial.status.detail": "6d0a9413f7f337a1",
+      "editorial.whats_new": "f5f2781eef9e1a76",
+      "editorial.take_for_builders": "c26465102554a2cd",
+      "editorial.why_it_matters": "4f0fdb023cd0e174",
+      "editorial.tldr": "77f39a03e0dc8885",
+      "editorial.beats[0].kicker": "729462c27ffbd84b",
+      "editorial.beats[1].kicker": "463051f456ad180a",
+      "editorial.beats[2].kicker": "48b484e1202f016b",
+      "editorial.beats[3].kicker": "a266fe9c4d1dcf7d",
+      "editorial.beats[4].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "fb6b26999c69a850",
+      "editorial.beats[1].headline": "6aca7a1e17296248",
+      "editorial.beats[2].headline": "21d763aa0755acaf",
+      "editorial.beats[3].headline": "49ead95ec546c500",
+      "editorial.beats[4].headline": "c1fe9f2a86085944",
+      "editorial.beats[0].summary": "ed4cb738d1151864",
+      "editorial.beats[1].summary": "0c25b1fd475d8574",
+      "editorial.beats[2].summary": "07a2c9a0981e24ad",
+      "editorial.beats[4].summary": "2d4a2a93925c7d0b",
+      "editorial.open_questions[0]": "0be89223ee474818",
+      "editorial.open_questions[1]": "acb067b5ba6c5c4b",
+      "editorial.open_questions[2]": "d828c19325f9cff9",
       "days[0].items[0].editor_note": "80271e8cd9cb0fce",
       "days[1].items[0].editor_note": "d95441fafe703409",
       "days[2].items[0].editor_note": "09af417e4f8bac53",

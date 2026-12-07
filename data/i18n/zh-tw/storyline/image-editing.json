@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/image-editing",
   "source_hash": "b48fa07bfce0078840a276843355e9c5f52a943f7294c3f9b6cf1b445adc51d2",
-  "translated_at": "2026-12-06T08:44:50.817774+00:00",
+  "translated_at": "2026-12-07T05:20:06.561208+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "image-editing",
@@ -82,55 +82,70 @@
     }
   ],
   "editorial": {
-    "tldr": "Papers began treating image editing as a serving problem: EditJev routed each request across editing models because per-sample quality varies widely. MoI-Bench then benchmarked on-device editing, and RetryRoute added cost-aware routing for critique-and-retry loops.",
+    "tldr": "論文開始把影像編輯視為服務部署問題：由於單一樣本品質差異很大，EditJev 會將每個請求路由到不同的編輯模型。MoI-Bench 隨後對裝置端編輯進行基準測試，RetryRoute 則為批評與重試迴圈加入了考量成本的路由。",
     "stale": false,
-    "whats_new": "TailSteer (Nov 4) targets multi-turn editing, where small unintended changes accumulate into visual drift even when single-turn quality is strong.",
-    "why_it_matters": "Editing models differ in cost by over an order of magnitude and in per-sample quality, so routing, retry policy and multi-turn drift become reliability and cost levers for any service that edits images.",
-    "take_for_builders": "If you run an edit-and-retry loop, log per-model reject rates and cost per accepted edit now, and cap multi-turn chains or re-anchor to the original image until drift fixes are independently verified.",
+    "whats_new": "TailSteer（11 月 4 日）針對多輪編輯：即使單輪品質表現良好，細微的非預期改動仍會不斷累積，造成視覺漂移。",
+    "why_it_matters": "不同編輯模型的成本相差超過一個數量級，單一樣本的品質也各不相同，因此對任何提供影像編輯的服務而言，路由、重試策略與多輪漂移都成為影響可靠性與成本的關鍵槓桿。",
+    "take_for_builders": "若採用編輯後重試的迴圈，現在就應記錄各模型的拒絕率與每次被接受編輯的成本，並限制多輪編輯鏈的長度，或以原始影像重新錨定，直到漂移修正方法獲得獨立驗證。",
     "beats": [
       {
-        "kicker": "ROUTING",
+        "kicker": "路由",
         "tone": "launch",
-        "headline": "Per-sample variation motivates routing across editing models",
+        "headline": "單一樣本的差異促使業界在多個編輯模型間進行路由",
         "sids": [
           "d1fe1050c29bd1ca"
         ]
       },
       {
-        "kicker": "DEVICES",
+        "kicker": "裝置",
         "tone": "rising",
-        "headline": "MoI-Bench measures image generation and editing on mobile hardware",
+        "headline": "MoI-Bench 衡量行動硬體上的影像生成與編輯表現",
         "sids": [
           "f1594d4deb389b81"
         ]
       },
       {
-        "kicker": "COST",
+        "kicker": "成本",
         "tone": "turn",
-        "headline": "RetryRoute makes routing retry-aware for agentic editing services",
+        "headline": "RetryRoute 讓路由具備重試感知能力，適用於代理式編輯服務",
         "sids": [
           "71f1f68adb68c378"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現在",
         "tone": "now",
-        "headline": "TailSteer attacks drift in multi-turn editing",
+        "headline": "TailSteer 針對多輪編輯中的漂移問題",
         "sids": [
           "ab758b1d2464847a"
         ]
       }
     ],
     "open_questions": [
-      "Do any of these routing or steering methods get reproduced on independent editing benchmarks?",
-      "Will MoI-Bench results show on-device models closing the gap with server-side editors?",
-      "Does TailSteer's drift reduction hold across editing models beyond those it tested?"
+      "這些路由或引導方法是否會在獨立的編輯基準測試上被重現？",
+      "MoI-Bench 的結果是否會顯示裝置端模型正在縮小與伺服器端編輯器的差距？",
+      "TailSteer 的漂移改善效果，在其測試範圍以外的編輯模型上是否依然成立？"
     ],
     "generated_at": "2026-11-06T00:13:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "39cf6ae73606e956",
+      "editorial.take_for_builders": "49bb49568e3ff2ff",
+      "editorial.why_it_matters": "843507695f52e11c",
+      "editorial.tldr": "2e663312293f3a1e",
+      "editorial.beats[0].kicker": "d4dd7103acfbcc87",
+      "editorial.beats[1].kicker": "2899fa3d14ee3713",
+      "editorial.beats[2].kicker": "acda47627f691f0d",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "a7fb491720e3995b",
+      "editorial.beats[1].headline": "94676a0400b559e0",
+      "editorial.beats[2].headline": "d626aa9e7af0ee57",
+      "editorial.beats[3].headline": "0625ef2577631226",
+      "editorial.open_questions[0]": "c7db30adb09ae387",
+      "editorial.open_questions[1]": "bdc8c0c1b9c3472d",
+      "editorial.open_questions[2]": "3fcca2c382efa9cf",
       "days[0].items[0].editor_note": "8ce83d1157375926",
       "days[1].items[0].editor_note": "b39bb00eb0222407",
       "days[2].items[0].editor_note": "7e64878c14e67ed0",

@@ -2,8 +2,8 @@
   "locale": "ko",
   "source_path": "/storyline/moe-inference",
   "source_hash": "7a0235d7b4a1399f6c384f3c460b5ce147deb555488609ae63f680fbe106e363",
-  "translated_at": "2026-11-20T04:23:28.341822+00:00",
-  "model": "google-translate-v2",
+  "translated_at": "2026-12-07T04:43:47.439542+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "moe-inference",
   "label": "MoE Inference",
@@ -30,7 +30,7 @@
           "summary_1line": "Optimizing 124B MoE inference on a single Nvidia DGX Spark",
           "sid": "b836eb939c37ffa5",
           "published": "2026-11-02T04:13:18+00:00",
-          "editor_note": "DGX Spark 하나에 124B MoE 장착하는 방법에 대한 제조사 가이드입니다."
+          "editor_note": "124B MoE를 DGX Spark 한 대에 올리는 방법을 다룬 벤더 가이드."
         }
       ]
     },
@@ -45,7 +45,7 @@
           "summary_1line": "Show HN: MoEShift - Faster large MoE inference with half the RAM",
           "sid": "99fb85f961738c74",
           "published": "2026-11-03T21:17:06+00:00",
-          "editor_note": "한 아마추어 프로젝트 사용자는 맥에서도 절반의 RAM으로 동일한 메모리 성능 향상을 달성했다고 주장합니다."
+          "editor_note": "취미 프로젝트가 Mac에서 RAM을 절반만 쓰고도 같은 메모리 이점을 얻었다고 주장한다."
         }
       ]
     },
@@ -60,7 +60,7 @@
           "summary_1line": "Mixture-of-Experts (MoE) architectures activate only a subset of experts for each token, allowing large language models (LLMs) to scale parameter capacity without a proportional increase in computation per token. However, intermediate data movement and uneven expert loads limit t",
           "sid": "bd35aab13d66f65e",
           "published": "2026-11-13T07:43:04+00:00",
-          "editor_note": "이 문제는 데이터센터 TPU로 옮겨가며, 전문가 부하 불균형이 두 번째 병목 현상으로 작용합니다."
+          "editor_note": "문제를 데이터센터 TPU로 옮기고, 고르지 않은 expert 부하를 두 번째 병목으로 추가한다."
         }
       ]
     },
@@ -75,50 +75,73 @@
           "summary_1line": "180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers",
           "sid": "ec56b5eff9affb1c",
           "published": "2026-11-18T00:00:00+00:00",
-          "editor_note": "180B 대 32GB 비율로 전문가급 스트리밍 기능을 일반 Transformers 에 도입합니다."
+          "editor_note": "180B 모델을 32GB로 돌리는 비율로 expert 스트리밍을 주류 Transformers에 도입한다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a pattern across independent work, not one event: early November brought an NVIDIA post on fitting a 124B MoE onto one DGX Spark and a Show HN project, MoEShift, claiming faster MoE inference with half the RAM. A Nov 13 arXiv paper then took the same data-movement problem to TPUs with a fused kernel that also balances uneven expert loads.",
+    "tldr": "이는 한 번의 사건이 아니라 서로 독립된 작업에서 나타나는 패턴이다. 11월 초에는 124B MoE를 DGX Spark 한 대에 올리는 방법을 다룬 NVIDIA 글이 나왔고, RAM을 절반만 쓰면서 MoE 추론을 더 빠르게 한다고 주장하는 Show HN 프로젝트 MoEShift도 공개됐다. 이어 11월 13일 arXiv 논문은 같은 데이터 이동 문제를 TPU로 가져가, 고르지 않은 expert 부하까지 분산하는 fused 커널을 제시했다.",
     "stale": false,
-    "whats_new": "Hugging Face (Nov 18) describes expert streaming in Transformers that runs a 180B-parameter MoE in 32GB of RAM, the largest model-to-memory ratio in this thread.",
-    "why_it_matters": "MoE serving is bound by moving expert weights, not FLOPs, so memory traffic and expert load balance decide which models fit your hardware and how fast they run.",
-    "take_for_builders": "Before sizing hardware for an MoE, measure peak memory and expert-load traffic with streaming on and off; parameter count alone will mislead you.",
+    "whats_new": "Hugging Face(11월 18일)는 180B 파라미터 MoE를 32GB RAM에서 실행하는 Transformers의 expert streaming을 소개했다. 이 스레드에서 모델 대비 메모리 비율이 가장 크다.",
+    "why_it_matters": "MoE 서빙의 병목은 FLOPs가 아니라 expert 가중치 이동이다. 따라서 메모리 트래픽과 expert 부하 분산이 어떤 모델이 하드웨어에 들어가는지, 얼마나 빠르게 실행되는지를 좌우한다.",
+    "take_for_builders": "MoE에 맞춰 하드웨어 규모를 정하기 전에, 스트리밍을 켠 경우와 끈 경우의 최대 메모리와 expert 로드 트래픽을 측정해야 한다. 파라미터 수만 보면 잘못 판단하기 쉽다.",
     "beats": [
       {
-        "kicker": "SMALL HARDWARE",
+        "kicker": "소형 하드웨어",
         "tone": "launch",
-        "headline": "Large MoEs squeezed onto a DGX Spark and a Mac",
-        "summary": "Two unrelated projects attack the same RAM ceiling on single machines.",
+        "headline": "대형 MoE를 DGX Spark와 Mac에 올리다",
+        "summary": "서로 무관한 두 프로젝트가 단일 머신의 같은 RAM 한계를 공략한다.",
         "sids": [
           "b836eb939c37ffa5",
           "99fb85f961738c74"
         ]
       },
       {
-        "kicker": "KERNELS",
+        "kicker": "커널",
         "tone": "rising",
-        "headline": "Fuse-All kernel targets data movement and expert imbalance on TPUs",
+        "headline": "Fuse-All 커널, TPU의 데이터 이동과 expert 불균형을 겨냥",
         "sids": [
           "bd35aab13d66f65e"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Transformers streams experts: 180B parameters in 32GB of RAM",
+        "headline": "Transformers의 expert 스트리밍: 32GB RAM에서 180B 파라미터",
         "sids": [
           "ec56b5eff9affb1c"
         ]
       }
     ],
     "open_questions": [
-      "What tokens-per-second does Transformers expert streaming reach at 32GB, and on which storage tier?",
-      "Do the DGX Spark and MoEShift results publish RAM and throughput figures others can reproduce?",
-      "Does the Fuse-All kernel's load balancing ship in a public TPU serving stack?"
+      "Transformers expert 스트리밍은 32GB에서 초당 몇 토큰을 처리하며, 어떤 스토리지 계층을 쓰는가?",
+      "DGX Spark와 MoEShift 결과는 다른 사람이 재현할 수 있는 RAM 및 처리량 수치를 공개했는가?",
+      "Fuse-All 커널의 부하 분산 기능은 공개된 TPU 서빙 스택에 포함되는가?"
     ],
     "generated_at": "2026-11-19T00:12:35Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "726bcbc943a3f1ad",
+      "editorial.take_for_builders": "488245306c69b80f",
+      "editorial.why_it_matters": "8202e60c0ef07f84",
+      "editorial.tldr": "d73fcb65a50d9536",
+      "editorial.beats[0].kicker": "7008d1129f1bb1a2",
+      "editorial.beats[1].kicker": "cc80514bec9fd72a",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "701d00aa536787e2",
+      "editorial.beats[1].headline": "378c76f392d2cd9e",
+      "editorial.beats[2].headline": "8aeb747382b2e21d",
+      "editorial.beats[0].summary": "3b1b453b6c2ad478",
+      "editorial.open_questions[0]": "a6341e828479433a",
+      "editorial.open_questions[1]": "204bfb1448d0b40b",
+      "editorial.open_questions[2]": "3a6dc40569365c65",
+      "days[0].items[0].editor_note": "57906bbe659bb42f",
+      "days[1].items[0].editor_note": "f409764c8a25465e",
+      "days[2].items[0].editor_note": "a4e352f46b43496c",
+      "days[3].items[0].editor_note": "3a27528903c3839b"
+    }
   }
 }

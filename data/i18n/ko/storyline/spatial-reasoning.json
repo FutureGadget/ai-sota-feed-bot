@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/spatial-reasoning",
   "source_hash": "931a0fee124a714c9f14a423ac3ad71379df4f91f536eccc2d288c8a8e79060d",
-  "translated_at": "2026-11-25T05:43:03.482201+00:00",
+  "translated_at": "2026-12-07T04:45:56.406812+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "spatial-reasoning",
@@ -30,7 +30,7 @@
           "why_it_matters": "Matches feed focus: eval.",
           "sid": "416b7269a8b3e488",
           "published": "2026-11-20T17:52:02+00:00",
-          "editor_note": "입력을 바꾸는 것으로 스레드를 연다. 스테레오 쌍과 메트릭 3D 추론용 새 벤치마크를 제시한다."
+          "editor_note": "입력을 바꾸는 것으로 흐름을 연다. 스테레오 쌍과 미터 단위 3D 추론을 위한 새 벤치마크를 내놓는다."
         }
       ]
     },
@@ -46,7 +46,7 @@
           "why_it_matters": "Matches feed focus: eval.",
           "sid": "201b4ccaccfdd1ef",
           "published": "2026-11-23T17:02:00+00:00",
-          "editor_note": "새 모델을 학습하는 대신 기존 VLM을 개선하는 학습이 필요 없는(training-free) 방식을 더한다."
+          "editor_note": "새 모델을 학습하는 대신 기존 VLM을 개선하는, 학습이 필요 없는 방법을 더한다."
         },
         {
           "title": "Seeking in Space: Benchmarking Purposeful Active Exploration of Vision-Language Models for Spatial Reasoning",
@@ -57,51 +57,75 @@
           "why_it_matters": "Matches feed focus: evaluation.",
           "sid": "8151cba33f4fca30",
           "published": "2026-11-23T18:55:44+00:00",
-          "editor_note": "정적 이미지에서 능동적 탐색으로 넘어가며, 제한된 메모리를 병목으로 지목한다."
+          "editor_note": "정적 이미지에서 능동 탐색으로 넘어가며, 제한된 메모리를 병목으로 지목한다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "Three arXiv papers in four days attack the same weakness: vision-language models that misjudge depth, distance, and layout. They share a theme rather than one event, starting with StereoVLM, which feeds calibrated stereo image pairs to a VLM for metric 3D reasoning.",
+    "tldr": "나흘 사이 올라온 arXiv 논문 세 편이 깊이, 거리, 배치를 잘못 판단하는 비전-언어 모델의 같은 약점을 겨냥한다. 하나의 사건이라기보다 공통된 주제이며, 그 시작은 보정된 스테레오 이미지 쌍을 VLM에 입력해 미터 단위 3D 추론을 수행하는 StereoVLM이다.",
     "stale": false,
-    "whats_new": "ActSpace-Bench tests whether VLMs explore a scene before answering 994 spatial questions; the strongest models explore purposefully but lose gathered evidence to limited memory.",
-    "why_it_matters": "For agents that act on camera input, the papers point at three levers outside the base model: richer sensor input, extra vision encoders, and memory across exploration steps.",
-    "take_for_builders": "If an agent answers spatial questions from images, log what it saw at each step and check whether the final answer uses it; ActSpace-Bench points at memory, not perception, as the failure point.",
+    "whats_new": "ActSpace-Bench는 VLM이 994개의 공간 질문에 답하기 전에 장면을 탐색하는지 평가한다. 가장 강한 모델들은 목적을 갖고 탐색하지만, 제한된 메모리 때문에 수집한 근거를 잃는다.",
+    "why_it_matters": "카메라 입력으로 행동하는 에이전트의 경우, 논문들은 베이스 모델 밖의 세 가지 요소를 제시한다. 더 풍부한 센서 입력, 추가 비전 인코더, 탐색 단계 전반에 걸친 메모리다.",
+    "take_for_builders": "에이전트가 이미지를 보고 공간 질문에 답한다면, 각 단계에서 본 내용을 로그로 남기고 최종 답이 그 내용을 활용하는지 확인해야 한다. ActSpace-Bench는 실패 지점이 인식이 아니라 메모리라고 짚는다.",
     "beats": [
       {
-        "kicker": "INPUT",
+        "kicker": "입력",
         "tone": "launch",
-        "headline": "StereoVLM adds binocular input for metric depth",
-        "summary": "Trains on calibrated stereo pairs and reports 95.17% depth accuracy on its own Stereo3D-Bench.",
+        "headline": "StereoVLM, 미터 단위 깊이를 위한 양안 입력 추가",
+        "summary": "보정된 스테레오 쌍으로 학습했으며, 자체 구축한 Stereo3D-Bench에서 깊이 정확도 95.17%를 기록했다.",
         "sids": [
           "416b7269a8b3e488"
         ]
       },
       {
-        "kicker": "INFERENCE",
+        "kicker": "추론",
         "tone": "rising",
-        "headline": "LatentParse turns vision-encoder features into a text report",
-        "summary": "Training-free: an analyst VLM reads CLIP, DINOv3 and VGGT features, lifting five VLMs by 0.7-2.4 points.",
+        "headline": "LatentParse, 비전 인코더 특징을 텍스트 리포트로 변환",
+        "summary": "학습이 필요 없는 방식으로, 분석가 역할의 VLM이 CLIP, DINOv3, VGGT 특징을 읽어 VLM 5종의 성능을 0.7~2.4점 끌어올렸다.",
         "sids": [
           "201b4ccaccfdd1ef"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "ActSpace-Bench measures active exploration and finds a memory bottleneck",
-        "summary": "234 episodes in 72 real-scanned indoor scenes; evidence gathered while exploring is lost before the answer.",
+        "headline": "ActSpace-Bench, 능동 탐색을 측정하고 메모리 병목을 확인",
+        "summary": "실제 스캔한 실내 장면 72개에서 234개 에피소드를 구성했으며, 탐색하며 모은 근거가 답변 전에 사라진다.",
         "sids": [
           "8151cba33f4fca30"
         ]
       }
     ],
     "open_questions": [
-      "Does StereoVLM's depth accuracy hold on a benchmark its authors did not build?",
-      "Do LatentParse's 0.7-2.4 point gains justify running an extra analyst VLM and three encoders per query?",
-      "Does adding explicit scene memory close the evidence-loss gap ActSpace-Bench reports?"
+      "StereoVLM의 깊이 정확도는 저자들이 만들지 않은 벤치마크에서도 유지될까?",
+      "LatentParse의 0.7~2.4점 향상은 쿼리마다 분석가 VLM 하나와 인코더 세 개를 추가로 돌릴 만한 가치가 있을까?",
+      "명시적인 장면 메모리를 추가하면 ActSpace-Bench가 보고한 근거 손실 격차를 메울 수 있을까?"
     ],
     "generated_at": "2026-11-25T00:30:00+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "dc4883e4a4cdee03",
+      "editorial.take_for_builders": "88648ac117b60cf6",
+      "editorial.why_it_matters": "cd1442844d9de97f",
+      "editorial.tldr": "e2f694bb46cd1987",
+      "editorial.beats[0].kicker": "f4262548cb993257",
+      "editorial.beats[1].kicker": "bc9af82edba3fbee",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "4a2430f92399de28",
+      "editorial.beats[1].headline": "e88f0c7dd31e25be",
+      "editorial.beats[2].headline": "aa8f21049725453d",
+      "editorial.beats[0].summary": "ef634080387f80da",
+      "editorial.beats[1].summary": "d105820bdb1544b3",
+      "editorial.beats[2].summary": "8d27f95030d43550",
+      "editorial.open_questions[0]": "ceca45bbb0f5f779",
+      "editorial.open_questions[1]": "0ff10265f2be56a0",
+      "editorial.open_questions[2]": "1da860334d593bad",
+      "days[0].items[0].editor_note": "26a0d92946a55d6d",
+      "days[1].items[0].editor_note": "ceb3457c58f1b556",
+      "days[1].items[1].editor_note": "b3439636575be0f2"
+    }
   }
 }

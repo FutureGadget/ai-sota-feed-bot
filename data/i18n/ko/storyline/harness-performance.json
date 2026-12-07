@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/harness-performance",
   "source_hash": "5a6cc045b330a06e6427bfb1ba48a5895bf8e0dbfa656882c812526f8037dabb",
-  "translated_at": "2026-11-26T05:27:38.948792+00:00",
+  "translated_at": "2026-12-07T04:42:26.048824+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "harness-performance",
@@ -31,7 +31,7 @@
           "why_it_matters": "Matches feed focus: harness.",
           "sid": "701a571706ec6c00",
           "published": "2026-11-20T00:00:00+00:00",
-          "editor_note": "출발점: 하니스 적합성을 학습 가능한 속성으로 보며, 토큰은 절반만 쓰고 Terminal-Bench에서 16포인트 향상을 달성했다."
+          "editor_note": "출발점: 하네스 적합도를 학습 가능한 속성으로 보고, 토큰 절반으로 Terminal-Bench 16포인트 향상을 달성했다."
         }
       ]
     },
@@ -47,7 +47,7 @@
           "why_it_matters": "Matches feed focus: agent, harness.",
           "sid": "2a7f0fddd2dac162",
           "published": "2026-11-23T09:13:48+00:00",
-          "editor_note": "레버를 학습에서 오케스트레이션으로 옮긴다. 병렬 에이전트들이 조율 서버를 통해 하나의 저장소를 공유한다."
+          "editor_note": "조정 대상을 학습에서 오케스트레이션으로 옮겼다. 조율 서버를 통해 여러 에이전트가 한 저장소를 공유하며 병렬로 작업한다."
         }
       ]
     },
@@ -63,58 +63,85 @@
           "why_it_matters": "Matches feed focus: agentic, harness, claude code.",
           "sid": "c39c6a595988af5c",
           "published": "2026-11-24T18:34:40+00:00",
-          "editor_note": "모델 라우팅을 세 번째 레버로 추가했으며, 이 스레드에서 보고된 비용 절감폭이 가장 크다."
+          "editor_note": "모델 라우팅을 세 번째 수단으로 추가했으며, 이 논의에서 보고된 비용 절감 폭이 가장 크다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "Hugging Face opened the thread on Nov 20 by training a LoRA adapter that fits a model to its harness, raising Qwen3.8-27B's Terminal-Bench 2.1 pass@1 from 39% to 55% on half the tokens. On Nov 23 Jcode, an open-source Rust harness, shifted the lever to running parallel agents on one repo with a server that coordinates file changes.",
+    "tldr": "Hugging Face는 11월 20일 모델을 하네스에 맞추는 LoRA 어댑터를 학습해, Qwen3.8-27B의 Terminal-Bench 2.1 pass@1을 토큰 절반으로 39%에서 55%로 끌어올리며 논의의 포문을 열었다. 11월 23일 오픈소스 Rust 하네스 Jcode는 파일 변경을 조율하는 서버로 한 저장소에서 에이전트를 병렬 실행하는 쪽으로 초점을 옮겼다.",
     "stale": false,
-    "whats_new": "Delegent, an arXiv harness built on Claude Code, keeps a frontier model in charge and hands easy subtasks to a small local model, reporting 67% lower frontier cost on long-horizon coding and 59% on agentic search.",
-    "why_it_matters": "Three separate teams treat the harness, not the model, as the tuning surface for agent cost and pass rate: adapter training, parallel orchestration, and frontier-to-local delegation.",
-    "take_for_builders": "Before switching models to cut agent cost, benchmark harness changes on your own tasks: log frontier-token spend per subtask and test routing the cheap ones to a local model.",
+    "whats_new": "Claude Code 기반의 arXiv 하네스 Delegent는 프런티어 모델이 전체를 맡고 쉬운 하위 작업은 소형 로컬 모델에 넘기는 방식으로, 장기 코딩에서 프런티어 비용을 67%, 에이전트 검색에서 59% 줄였다고 보고했다.",
+    "why_it_matters": "서로 다른 세 팀이 에이전트 비용과 통과율의 조정 대상으로 모델이 아닌 하네스를 택했다. 어댑터 학습, 병렬 오케스트레이션, 프런티어-로컬 위임이 그 방식이다.",
+    "take_for_builders": "에이전트 비용을 줄이려고 모델을 바꾸기 전에, 자체 과제로 하네스 변경을 벤치마크해 보는 것이 좋다. 하위 작업별 프런티어 토큰 사용량을 기록하고, 저렴한 작업을 로컬 모델로 라우팅해 테스트한다.",
     "status": {
-      "state": "Developing · research claims",
+      "state": "개발 중 · 연구 주장",
       "tone": "rising",
       "changed": "2026-11-24",
-      "detail": "Each result is self-reported by its authors on its own benchmark; no item yet compares the three approaches on a shared task."
+      "detail": "각 결과는 저자들이 자체 벤치마크로 직접 보고한 것이며, 세 접근법을 공통 과제에서 비교한 사례는 아직 없다."
     },
     "beats": [
       {
-        "kicker": "MODEL-SIDE",
+        "kicker": "모델 측",
         "tone": "launch",
-        "headline": "Hugging Face trains a LoRA adapter to fit a model to its harness",
-        "summary": "RL on Qwen3.8-27B with the Pi harness: Terminal-Bench 2.1 pass@1 39% to 55%, average tokens 2.9K to 1.5K.",
+        "headline": "Hugging Face, 모델을 하네스에 맞추는 LoRA 어댑터 학습",
+        "summary": "Pi 하네스로 Qwen3.8-27B에 RL을 적용해 Terminal-Bench 2.1 pass@1이 39%에서 55%로, 평균 토큰이 2.9K에서 1.5K로 감소했다.",
         "sids": [
           "701a571706ec6c00"
         ]
       },
       {
-        "kicker": "ORCHESTRATION",
+        "kicker": "오케스트레이션",
         "tone": "rising",
-        "headline": "Jcode runs parallel coding agents on one repo from a Rust harness",
-        "summary": "A coordinating server notifies agents of file changes and handles messaging between them; no benchmark numbers attached.",
+        "headline": "Jcode, Rust 하네스로 한 저장소에서 코딩 에이전트를 병렬 실행",
+        "summary": "조율 서버가 에이전트에 파일 변경을 알리고 에이전트 간 메시지를 처리한다. 벤치마크 수치는 없다.",
         "sids": [
           "2a7f0fddd2dac162"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Delegent routes easy subtasks from a frontier model to a local one",
-        "summary": "Built on Claude Code; reports 67% lower frontier cost on long-horizon coding and 59% on agentic search.",
+        "headline": "Delegent, 쉬운 하위 작업을 프런티어 모델에서 로컬 모델로 라우팅",
+        "summary": "Claude Code 기반이며, 장기 코딩에서 프런티어 비용을 67%, 에이전트 검색에서 59% 줄였다고 보고했다.",
         "sids": [
           "c39c6a595988af5c"
         ]
       }
     ],
     "open_questions": [
-      "Does a harness adapter trained for Pi keep its Terminal-Bench gain when the same model runs in a different harness?",
-      "Does Delegent's frontier-cost cut hold once local-model latency and hardware cost are counted?",
-      "Does Jcode publish pass-rate or throughput numbers against a single-agent harness?",
-      "Does any independent group reproduce these gains on a shared benchmark such as Terminal-Bench?"
+      "Pi용으로 학습한 하네스 어댑터는 같은 모델을 다른 하네스에서 실행해도 Terminal-Bench 향상을 유지할까?",
+      "로컬 모델의 레이턴시와 하드웨어 비용까지 계산해도 Delegent의 프런티어 비용 절감 효과가 유지될까?",
+      "Jcode는 단일 에이전트 하네스와 비교한 통과율이나 처리량 수치를 공개할까?",
+      "독립적인 그룹이 Terminal-Bench 같은 공통 벤치마크에서 이 향상 효과를 재현할까?"
     ],
     "generated_at": "2026-11-26T00:20:00+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.status.state": "641a9a5964c685d8",
+      "editorial.status.detail": "c985a75b47b826f6",
+      "editorial.whats_new": "808a84c929f92e1f",
+      "editorial.take_for_builders": "118838bc4f0d4814",
+      "editorial.why_it_matters": "22cfb49775b551fc",
+      "editorial.tldr": "b5d6c764bf7d67d2",
+      "editorial.beats[0].kicker": "8ecf274be2c16dde",
+      "editorial.beats[1].kicker": "8b66a0b3ad4e837f",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "8868fee0a1465fbb",
+      "editorial.beats[1].headline": "0873c9d313f64d2e",
+      "editorial.beats[2].headline": "edec91abe72a1007",
+      "editorial.beats[0].summary": "c27fcc723df89ddc",
+      "editorial.beats[1].summary": "e4a0a1f72537bc17",
+      "editorial.beats[2].summary": "826e260e06afeef4",
+      "editorial.open_questions[0]": "8e86a3b252d1157a",
+      "editorial.open_questions[1]": "474635e5c0fb9529",
+      "editorial.open_questions[2]": "52325d34406f43e8",
+      "editorial.open_questions[3]": "584cd00f8a48e328",
+      "days[0].items[0].editor_note": "0498e137908ed31d",
+      "days[1].items[0].editor_note": "4611393fe7332896",
+      "days[2].items[0].editor_note": "7e9150772603b71f"
+    }
   }
 }

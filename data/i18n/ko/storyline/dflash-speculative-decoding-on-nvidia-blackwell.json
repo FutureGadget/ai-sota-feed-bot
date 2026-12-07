@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/dflash-speculative-decoding-on-nvidia-blackwell",
   "source_hash": "7c63f5839bc9f4e322aed28649d3f73ec0cb59a37b7339b6ea15e7737319b752",
-  "translated_at": "2026-12-06T07:38:14.677209+00:00",
+  "translated_at": "2026-12-07T04:41:08.891225+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "dflash-speculative-decoding-on-nvidia-blackwell",
@@ -67,16 +67,16 @@
     }
   ],
   "editorial": {
-    "tldr": "Speculative decoding — drafting candidate tokens ahead of the target model to cut serving latency — is a known lever for LLM inference cost. NVIDIA's June 23 developer post introduced DFlash, a speculator built on the target model's own KV projections, claiming up to 15x throughput gains on Blackwell GPUs, and Modal adopted it in production days later with its own open-source speculator models.",
+    "tldr": "speculative decoding은 타깃 모델보다 앞서 후보 토큰을 초안으로 생성해 서빙 레이턴시를 줄이는 기법으로, LLM 추론 비용을 낮추는 수단으로 알려져 있다. NVIDIA는 6월 23일 개발자 블로그 글에서 타깃 모델 자체의 KV 프로젝션을 기반으로 하는 speculator인 DFlash를 소개하며 Blackwell GPU에서 최대 15배의 처리량 향상을 주장했고, Modal은 며칠 뒤 자체 오픈소스 speculator 모델과 함께 이를 프로덕션에 도입했다.",
     "stale": false,
-    "whats_new": "vLLM and AMD Quark shipped EAGLE-3 speculative decoding for AMD Instinct GPUs on Jul 13, reporting up to 2.00x throughput for Kimi-K2.5 and 1.79x for MiniMax-M2.5 — the first non-NVIDIA vendor to validate speculative decoding as a production latency lever.",
-    "why_it_matters": "Speculative decoding is no longer an NVIDIA/SGLang-only trick: if you're serving on AMD Instinct, vLLM plus AMD Quark now gives you an off-the-shelf EAGLE-3 path alongside DFlash's Blackwell/SGLang path, so hardware choice no longer forces you to build custom draft models.",
-    "take_for_builders": "Running inference on Blackwell with SGLang? Evaluate the open-source DFlash speculators. On AMD Instinct? vLLM plus AMD Quark now ships EAGLE-3 with reported 1.8–2x throughput gains for Kimi-K2.5/MiniMax-M2.5 — check either path before building custom speculative decoding.",
+    "whats_new": "vLLM과 AMD Quark는 7월 13일 AMD Instinct GPU용 EAGLE-3 speculative decoding을 출시했으며, Kimi-K2.5에서 최대 2.00배, MiniMax-M2.5에서 1.79배의 처리량 향상을 보고했다. NVIDIA 외 벤더가 speculative decoding을 프로덕션 레이턴시 개선 수단으로 검증한 첫 사례다.",
+    "why_it_matters": "speculative decoding은 더 이상 NVIDIA/SGLang 전용 기법이 아니다. AMD Instinct에서 서빙한다면 vLLM과 AMD Quark가 DFlash의 Blackwell/SGLang 경로와 나란히 바로 쓸 수 있는 EAGLE-3 경로를 제공하므로, 하드웨어를 고르더라도 커스텀 드래프트 모델을 만들 필요가 없어졌다.",
+    "take_for_builders": "SGLang으로 Blackwell에서 추론을 돌리고 있다면 오픈소스 DFlash speculator를 평가해 볼 만하다. AMD Instinct를 쓴다면 vLLM과 AMD Quark가 이제 EAGLE-3를 제공하며, Kimi-K2.5/MiniMax-M2.5에서 1.8~2배의 처리량 향상이 보고됐다. 자체 speculative decoding을 구축하기 전에 두 경로를 먼저 확인할 필요가 있다.",
     "status": {
-      "state": "Spreading across hardware vendors",
+      "state": "하드웨어 벤더 전반으로 확산",
       "tone": "rising",
       "changed": "2026-07-13",
-      "detail": "AMD Instinct gains its own speculative-decoding path (EAGLE-3 via vLLM + AMD Quark), following NVIDIA's DFlash launch and Modal's production adoption on Blackwell.",
+      "detail": "NVIDIA의 DFlash 공개와 Modal의 Blackwell 프로덕션 도입에 이어, AMD Instinct도 vLLM + AMD Quark 기반 EAGLE-3라는 자체 speculative decoding 경로를 갖췄다.",
       "track": [
         {
           "label": "launch",
@@ -100,36 +100,36 @@
     },
     "beats": [
       {
-        "kicker": "LAUNCH",
+        "kicker": "출시",
         "tone": "launch",
-        "headline": "NVIDIA introduces DFlash, claiming up to 15x inference gains on Blackwell",
-        "summary": "DFlash generates draft tokens in parallel using the target model's own KV projections, invented by Jian Chen and collaborators at Z Lab.",
+        "headline": "NVIDIA, Blackwell에서 최대 15배 추론 성능 향상을 내세운 DFlash 공개",
+        "summary": "DFlash는 타깃 모델 자체의 KV 프로젝션을 사용해 드래프트 토큰을 병렬로 생성하는 방식으로, Z Lab의 Jian Chen과 공동 연구자들이 고안했다.",
         "sids": [
           "99bd515fd5fd8083"
         ]
       },
       {
-        "kicker": "ADOPTED",
+        "kicker": "도입",
         "tone": "rising",
-        "headline": "Modal ships open-source DFlash speculator models with Z Lab and SGLang",
-        "summary": "Modal reports DFlash as its best-performing speculative-decoding technique, with a Qwen speculator improving over multi-token prediction by 50%+.",
+        "headline": "Modal, Z Lab·SGLang과 함께 오픈소스 DFlash speculator 모델 출시",
+        "summary": "Modal은 DFlash를 가장 성능이 좋은 speculative decoding 기법으로 꼽았으며, Qwen speculator가 멀티 토큰 예측 대비 50% 넘게 향상됐다고 밝혔다.",
         "sids": [
           "62173e9d865bdec2"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "AMD Instinct gets its own speculative-decoding path via EAGLE-3 and vLLM",
-        "summary": "AMD Quark trains and quantizes EAGLE-3 draft models served through vLLM on AMD Instinct GPUs, delivering up to 2.00x throughput for Kimi-K2.5 and 1.79x for MiniMax-M2.5.",
+        "headline": "AMD Instinct, EAGLE-3와 vLLM으로 자체 speculative decoding 경로 확보",
+        "summary": "AMD Quark는 AMD Instinct GPU에서 vLLM으로 서빙되는 EAGLE-3 드래프트 모델을 학습하고 양자화하며, Kimi-K2.5에서 최대 2.00배, MiniMax-M2.5에서 1.79배의 처리량을 낸다.",
         "sids": [
           "f0c08e4beff850db"
         ]
       }
     ],
     "open_questions": [
-      "Does DFlash's speedup hold on non-Blackwell GPUs, or is it Blackwell-specific?",
-      "Will DFlash itself get ported to AMD/vLLM, or does EAGLE-3 stay the AMD-side technique?"
+      "DFlash의 속도 향상은 Blackwell이 아닌 GPU에서도 유지될까, 아니면 Blackwell에 국한될까?",
+      "DFlash 자체가 AMD/vLLM으로 포팅될까, 아니면 EAGLE-3가 AMD 측 기법으로 계속 남을까?"
     ],
     "provenance": {
       "99bd515fd5fd8083": {
@@ -144,6 +144,23 @@
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "f8f557f984b97552",
+      "editorial.status.detail": "b5e9e8b6d8671d29",
+      "editorial.whats_new": "04be9e01b2df7433",
+      "editorial.take_for_builders": "955f95cd8feb78bc",
+      "editorial.why_it_matters": "26f05c81d0eea556",
+      "editorial.tldr": "0450f99ba195d16d",
+      "editorial.beats[0].kicker": "9612769f08f06e72",
+      "editorial.beats[1].kicker": "06d1f9ebb8ffc613",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "2ed30a04312b8c78",
+      "editorial.beats[1].headline": "cafad1029851076d",
+      "editorial.beats[2].headline": "a6b1756f09b79743",
+      "editorial.beats[0].summary": "9ca2fd6103e331ba",
+      "editorial.beats[1].summary": "b9bb131dff871eeb",
+      "editorial.beats[2].summary": "f2296085897b0859",
+      "editorial.open_questions[0]": "d54921fbb1ab7ece",
+      "editorial.open_questions[1]": "9f9e9dd08b6840c5",
       "days[0].items[0].editor_note": "3b96a52f459a6872",
       "days[1].items[0].editor_note": "85cf4d4795a2d37d",
       "days[2].items[0].editor_note": "0629ac9160f0480d"

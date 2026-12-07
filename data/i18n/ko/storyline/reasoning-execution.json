@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/reasoning-execution",
   "source_hash": "31a28980d6ff7fa4cee76f2bbc328a5399a02a96a2160c91575ebd2852943b6e",
-  "translated_at": "2026-12-06T07:43:58.151638+00:00",
+  "translated_at": "2026-12-07T04:44:55.039354+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "reasoning-execution",
@@ -69,53 +69,68 @@
     }
   ],
   "editorial": {
-    "tldr": "Two October papers treated the gap between an agent's reasoning and its tool execution as a design surface: speculative execution to cut voice-agent latency, and a Petri-net supervisor to block unsafe calls. A November benchmark then measured where MCP agents fail across that gap.",
+    "tldr": "10월에 나온 두 논문은 에이전트의 추론과 도구 실행 사이의 간극을 설계 대상으로 다뤘다. 하나는 음성 에이전트의 레이턴시를 줄이는 추측 실행(speculative execution)이고, 다른 하나는 안전하지 않은 호출을 차단하는 Petri 넷 슈퍼바이저다. 이어 11월의 한 벤치마크는 이 간극에서 MCP 에이전트가 어디서 실패하는지를 측정했다.",
     "stale": false,
-    "whats_new": "MCPHallu (Nov 5) benchmarks reasoning, execution, and memory hallucinations in MCP agents, shifting the thread from proposed harnesses to measured failure modes.",
-    "why_it_matters": "Agents calling tools across multiple MCP servers fail in distinct ways: wrong plans, wrong calls, wrong recall. Latency tricks and safety gates between reasoning and action both change where those failures surface.",
-    "take_for_builders": "Log reasoning, tool-call, and memory errors separately in your MCP agent evals, and treat the papers' harness and speculation results as unreplicated until you test them on your own tools.",
+    "whats_new": "MCPHallu(11월 5일)는 MCP 에이전트의 추론, 실행, 메모리 환각을 벤치마크해, 스레드의 초점을 제안된 하네스에서 측정된 실패 유형으로 옮겼다.",
+    "why_it_matters": "여러 MCP 서버의 도구를 호출하는 에이전트는 잘못된 계획, 잘못된 호출, 잘못된 기억이라는 서로 다른 방식으로 실패한다. 레이턴시 최적화 기법과 추론·실행 사이의 안전 게이트는 이런 실패가 드러나는 위치를 각각 바꾼다.",
+    "take_for_builders": "MCP 에이전트 평가에서 추론, 도구 호출, 메모리 오류를 따로 기록하고, 논문의 하네스와 추측 실행 결과는 직접 만든 도구로 검증하기 전까지 재현되지 않은 것으로 취급한다.",
     "status": {
-      "state": "Developing",
+      "state": "진행 중",
       "tone": "rising",
       "changed": "2026-11-05",
-      "detail": "Research papers only so far; no production implementation or independent replication in this thread."
+      "detail": "현재까지는 연구 논문뿐이며, 이 스레드에는 프로덕션 구현이나 독립적인 재현 사례가 없다."
     },
     "beats": [
       {
-        "kicker": "SPECULATE",
+        "kicker": "추측 실행",
         "tone": "launch",
-        "headline": "Voice agents start reasoning and calling tools while the user is still speaking",
+        "headline": "음성 에이전트가 사용자가 말하는 도중에 추론과 도구 호출을 시작한다",
         "sids": [
           "52090699e3b64ede"
         ]
       },
       {
-        "kicker": "GUARD",
+        "kicker": "방어",
         "tone": "rising",
-        "headline": "Petri-net supervisor sits between the LLM and its tools to block unsafe execution",
+        "headline": "Petri 넷 슈퍼바이저가 LLM과 도구 사이에 위치해 안전하지 않은 실행을 차단한다",
         "sids": [
           "52c63825356144e3"
         ]
       },
       {
-        "kicker": "MEASURE",
+        "kicker": "측정",
         "tone": "now",
-        "headline": "MCPHallu benchmarks where MCP agents hallucinate",
+        "headline": "MCPHallu, MCP 에이전트가 환각을 일으키는 지점을 벤치마크",
         "sids": [
           "45b80d77d473d30f"
         ]
       }
     ],
     "open_questions": [
-      "Do speculative tool calls in voice agents hold up when the user revises the request mid-sentence?",
-      "Does the Petri-net harness add measurable latency or block legitimate calls in real MCP deployments?",
-      "Which MCPHallu failure category (reasoning, execution, memory) dominates across current models?"
+      "음성 에이전트의 추측 도구 호출은 사용자가 문장 도중에 요청을 바꿔도 유효할까?",
+      "Petri 넷 하네스는 실제 MCP 배포 환경에서 측정 가능한 레이턴시를 추가하거나 정상적인 호출을 차단할까?",
+      "현재 모델 전반에서 MCPHallu의 어느 실패 범주(추론, 실행, 메모리)가 가장 큰 비중을 차지할까?"
     ],
     "generated_at": "2026-11-07T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "48bcc732675207a7",
+      "editorial.whats_new": "0aea60ba3b2df22a",
+      "editorial.take_for_builders": "4c6aad3a58aadf02",
+      "editorial.why_it_matters": "03d5ba40ae823cc1",
+      "editorial.tldr": "2cd9d559410d6ab4",
+      "editorial.beats[0].kicker": "6556e2a2f28057d3",
+      "editorial.beats[1].kicker": "f61b206ce78afa7b",
+      "editorial.beats[2].kicker": "0bb2241e31a9f7eb",
+      "editorial.beats[0].headline": "7dc542b7324ad8c0",
+      "editorial.beats[1].headline": "7dfdc0218353f5a7",
+      "editorial.beats[2].headline": "1980168074fd629f",
+      "editorial.open_questions[0]": "c87242dfb7b146f9",
+      "editorial.open_questions[1]": "68f11afe79105823",
+      "editorial.open_questions[2]": "7b902e450964eedf",
       "days[0].items[0].editor_note": "0370785f5102496f",
       "days[1].items[0].editor_note": "a46872e795789cf3",
       "days[2].items[0].editor_note": "4a7a026389556011"

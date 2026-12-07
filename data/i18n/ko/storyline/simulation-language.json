@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/simulation-language",
   "source_hash": "14477501f50a8e913407986b56fa88702b155e7b6dcaa40bfa190300c1c66c53",
-  "translated_at": "2026-12-06T07:45:09.141988+00:00",
+  "translated_at": "2026-12-07T04:45:49.246385+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "simulation-language",
@@ -68,51 +68,68 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of three arXiv papers that share the word \"simulation\", not one event. The first two covered small language models that imitate shell output without executing the submitted commands, and SpecCTMC, an exact speculative sampler for masked diffusion language models.",
+    "tldr": "\"시뮬레이션\"이라는 단어를 공유하는 arXiv 논문 세 편이 느슨하게 묶인 것일 뿐, 하나의 사건이 아니다. 앞의 두 편은 제출된 명령을 실행하지 않고 셸 출력을 흉내 내는 소형 언어 모델과, 마스크드 디퓨전 언어 모델을 위한 정확한 추측적 샘플러 SpecCTMC를 다뤘다.",
     "stale": false,
-    "whats_new": "LM-SimBench proposes a unified framework, dataset, and benchmark for simulating LLM training performance, aimed at choosing a parallelization strategy without paying for distributed training runs.",
-    "why_it_matters": "Each paper replaces an expensive or risky real run with a cheaper stand-in: a shell that never executes the command, a diffusion sampler that keeps the exact output distribution, and a training-performance simulator.",
-    "take_for_builders": "Treat these as three separate preprints, not a trend. If you are sizing a distributed training job, read LM-SimBench for how it compares simulators before trusting any single simulator's strategy ranking.",
+    "whats_new": "LM-SimBench는 분산 학습을 실제로 돌리는 비용 없이 병렬화 전략을 고를 수 있도록, LLM 학습 성능을 시뮬레이션하는 통합 프레임워크와 데이터셋, 벤치마크를 제안한다.",
+    "why_it_matters": "세 논문 모두 비용이 크거나 위험한 실제 실행을 더 저렴한 대체물로 바꾼다. 명령을 실행하지 않는 셸, 정확한 출력 분포를 유지하는 디퓨전 샘플러, 학습 성능 시뮬레이터가 그것이다.",
+    "take_for_builders": "세 편은 별개의 프리프린트이며 하나의 흐름으로 볼 사안이 아니다. 분산 학습 작업의 규모를 산정한다면, 특정 시뮬레이터 하나가 내놓은 전략 순위를 믿기 전에 LM-SimBench에서 시뮬레이터 간 비교 결과를 읽어볼 만하다.",
     "beats": [
       {
-        "kicker": "SHELL",
+        "kicker": "셸",
         "tone": "neutral",
-        "headline": "Small language models simulate shell output without running the command",
-        "summary": "Full-output decoding makes the model predict recurring utility structure as well as the content that varies, which is the gap template reconstruction targets.",
+        "headline": "소형 언어 모델, 명령을 실행하지 않고 셸 출력을 시뮬레이션",
+        "summary": "전체 출력 디코딩은 달라지는 내용뿐 아니라 반복되는 유틸리티 구조까지 모델이 예측하게 만든다. 템플릿 재구성이 겨냥하는 부분이 바로 이 간극이다.",
         "sids": [
           "054cfd7046ceabc8"
         ]
       },
       {
-        "kicker": "SAMPLING",
+        "kicker": "샘플링",
         "tone": "neutral",
-        "headline": "SpecCTMC targets exact parallel sampling for masked diffusion language models",
-        "summary": "Sampling several tokens independently can break their dependencies and shift the output distribution; exact continuous-time sampling avoids that.",
+        "headline": "SpecCTMC, 마스크드 디퓨전 언어 모델의 정확한 병렬 샘플링 겨냥",
+        "summary": "여러 토큰을 독립적으로 샘플링하면 토큰 간 의존성이 깨져 출력 분포가 달라질 수 있다. 정확한 연속 시간 샘플링은 이를 피한다.",
         "sids": [
           "2fb1a0f31494270f"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "지금",
         "tone": "now",
-        "headline": "LM-SimBench benchmarks simulators of LLM training performance",
-        "summary": "Testing candidate parallelization strategies with real distributed runs is prohibitively expensive at scale, so the paper standardizes how simulators are compared.",
+        "headline": "LM-SimBench, LLM 학습 성능 시뮬레이터를 벤치마킹",
+        "summary": "후보 병렬화 전략을 실제 분산 학습으로 테스트하는 것은 대규모에서는 비용이 지나치게 크다. 이에 이 논문은 시뮬레이터를 비교하는 방식을 표준화한다.",
         "sids": [
           "c4a35e75b732ef4a"
         ]
       }
     ],
     "open_questions": [
-      "How closely do LM-SimBench simulators predict measured distributed-training performance on real clusters?",
-      "Does SpecCTMC's exact speculative sampling reduce wall-clock generation time against standard masked diffusion samplers?",
-      "How often does template-based shell simulation diverge from real command output on utilities outside its templates?",
-      "Do any of the three papers release code or data that an independent team has reproduced?"
+      "LM-SimBench의 시뮬레이터는 실제 클러스터에서 측정된 분산 학습 성능을 얼마나 정확하게 예측하는가?",
+      "SpecCTMC의 정확한 추측적 샘플링은 표준 마스크드 디퓨전 샘플러에 비해 실제 생성 소요 시간을 줄이는가?",
+      "템플릿 기반 셸 시뮬레이션은 템플릿에 없는 유틸리티에서 실제 명령 출력과 얼마나 자주 달라지는가?",
+      "세 논문 중 코드나 데이터를 공개했고 독립된 팀이 재현한 사례가 있는가?"
     ],
     "generated_at": "2026-11-12T00:13:57Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "205173c34fd4630a",
+      "editorial.take_for_builders": "6bb5b87ab79fee85",
+      "editorial.why_it_matters": "0d7c9a9fc4e39636",
+      "editorial.tldr": "5e39b0e60142a939",
+      "editorial.beats[0].kicker": "665d998270647c7a",
+      "editorial.beats[1].kicker": "1fc53d7b6ac4d6c4",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "8dd50dca1be4b26d",
+      "editorial.beats[1].headline": "98a431201f095073",
+      "editorial.beats[2].headline": "855220ef2e56d429",
+      "editorial.beats[0].summary": "070b247b1f373508",
+      "editorial.beats[1].summary": "9d01425333897a57",
+      "editorial.beats[2].summary": "5de8a670b1a21f79",
+      "editorial.open_questions[0]": "7e420ebf6c4b6654",
+      "editorial.open_questions[1]": "5e9a47f651138660",
+      "editorial.open_questions[2]": "f0be327b591f58e3",
+      "editorial.open_questions[3]": "8643505c3d8f265b",
       "days[0].items[0].editor_note": "05c5acbbb99de6aa",
       "days[1].items[0].editor_note": "39bc5373b9d84d9b",
       "days[2].items[0].editor_note": "d78049b55a728bb5"

@@ -1,0 +1,298 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/scalability",
+  "source_hash": "3805205fa19fc7975e122c3b608a7b849a7d8ad0da4e2c01385b69038526913a",
+  "translated_at": "2026-12-07T05:33:00.204317+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "scalability",
+  "kind": "obstacle",
+  "title": "代理基礎設施在並行壓力下崩潰，而不只是負載",
+  "area": "scalability",
+  "status": "active",
+  "summary": "單一代理是部署與服務（serving）問題；一整群代理則是分散式系統問題。每個代理啟動沙箱、占用一個 serving slot 或開啟一個工作階段，都會增加並行且短暫存在的狀態。在代理原生的規模下，最先出問題的是追蹤這些狀態的協調層，而不是原始算力。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>單一代理是部署與服務（serving）問題；一整群代理則是分散式系統問題。每個代理啟動沙箱、占用一個 serving slot 或開啟一個工作階段，都會增加並行且短暫存在的狀態。在代理原生的規模下，最先出問題的是追蹤這些狀態的協調層，而不是原始算力。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>業界共識的解法是移除中央協調器，而不是擴充它。</strong>同樣的做法目前出現在三個層級：</p>\n<ul><li><strong>沙箱排程。</strong>以強一致性狀態為後盾的 Kubernetes 式排程器，會在硬體達到極限之前先遇到瓶頸。可行的設計是讓每個 worker 針對自身資源自行接受或拒絕工作，並將狀態發布到共用串流。Modal 回報以此方式在 60 秒內達成 100 萬個並行沙箱。</li><li><strong>推論服務。</strong>分頁式 KV cache 與緊密打包的不規則（ragged）批次處理，可避免多個並行請求共用一個批次時填充（padding）開銷不斷累加。失敗模式出在共用的快取 slot：兩個程式碼代理共用一個 Ollama slot 時，首個 token 的等待時間中位數為 46 秒，各自使用一個 slot 則只需 1 秒，原因是雙方會互相逐出對方已快取的前綴。</li><li><strong>工具協定。</strong>無狀態 MCP 捨棄工作階段與黏性路由，讓遠端伺服器能像一般無狀態服務一樣擴展。</li></ul>\n<p><strong>密度是第二個槓桿。</strong>平台不再讓沙箱保持暖機狀態，而是暫停閒置的沙箱，並在一秒內恢復；Kubernetes 現在也能將代理工作負載縮減至零。對於訓練與評估叢集，從行程檢查點分叉桌面環境，使每台主機可容納數百個，而不是每個桌面各占一台 VM。</p>\n<p><strong>尚未解決的問題是狀態該放在哪裡。</strong>移除協調器或工作階段，並不會讓狀態消失。重試、冪等性、應用程式狀態與可觀測性，都轉移到平台團隊現在必須負責的層級。有一個 swarm 的 87 GB SQLite 檔案曾讓其 API 停擺，改用 Postgres 後，在 5 倍負載下 p99 從 363 ms 降到 51 ms，代價是中位數變為原來的三倍。多數已公布的數字由廠商自行回報，未經獨立重現。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>並行的失敗方式與吞吐量不同，而且最先出問題的是團隊很少做負載測試的那一層：負責追蹤哪個沙箱、工作階段或 KV cache 頁面屬於哪個代理的排程器或協調器。一個能把單一代理服務好的平台，在上千個代理同時執行時，仍可能垮掉。</p>\n<p>規劃預算時應考量並行狀態（沙箱生命週期、工作階段追蹤、KV cache 准入），而不只是總請求量。相較於讓所有請求都經過單一協調器，更建議採用由各 worker 在本地決策的設計。同一個叢集問題在隔離面的討論，詳見<a href=\"/topic/agent-sandboxing\">代理沙箱化</a>。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "coordinator-free-scheduling",
+      "title": "移除中央協調器，而不是擴充它",
+      "summary": "沙箱排程器與 MCP 協定都捨棄集中式的強一致性協調，讓每個 worker 或請求自行在本地決策，並能水平擴展。",
+      "count": 2
+    },
+    {
+      "key": "concurrent-serving",
+      "title": "同時服務多個代理，且不浪費填充開銷",
+      "summary": "分頁式 KV cache 與緊密打包批次處理，讓多個並行代理共用批次時，首個 token 時間維持平穩；但共用同一個快取 slot 的代理會互相逐出前綴，等待長達數十秒。",
+      "count": 3
+    },
+    {
+      "key": "fleet-density",
+      "title": "針對閒置叢集的沙箱密度與縮減至零",
+      "summary": "平台會暫停閒置沙箱並在一秒內恢復，檢查點分叉則讓每台主機容納數百個桌面；密度數據由廠商自行回報。",
+      "count": 2
+    },
+    {
+      "key": "durable-state",
+      "title": "將代理狀態移入共用的持久儲存",
+      "summary": "當多個行程共用代理狀態時，單一檔案儲存會出現停滯；團隊在引擎一致性測試的把關下改用 Postgres，以較高的中位數延遲換取大幅降低的尾端延遲。",
+      "count": 1
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-11-27-agent-swarm-sqlite-to-postgres",
+      "topic": "scalability",
+      "date": "2026-11-27",
+      "title": "Agent Swarm 在六天內將 2,400 萬筆資料列從 87 GB 的 SQLite 檔案遷移到 Postgres，且移植程式由 swarm 自行撰寫",
+      "theme": "durable-state",
+      "html": "<p>Agent Swarm 的單一 SQLite 檔案已達 87 GB，一條長時間執行的陳述式就可能讓 API 停擺。一個 swarm 將約 2,200 個 SQL 呼叫點移到儲存介面之後，並以契約測試套件與兩種引擎上的端對端測試把關；過程中約等了 250 分鐘，等待四項人工決策。切換時在一筆經驗證的交易中複製了 <strong>24,051,347 筆資料列</strong>，停機時間為 1 小時 49 分鐘。第一個錯誤在兩分鐘後出現：Postgres 的謂詞鎖（predicate-lock）記憶體不足，透過修改設定並重新啟動後解決。在 5 倍負載下，p99 從 363 ms 降到 51 ms，中位數則從 4.7 ms 升至 14.7 ms。</p>\n<p>對開發者而言：多行程共用的代理狀態會超出單一檔案的負荷。遷移前應先建立引擎一致性測試。</p>",
+      "evidence": [
+        {
+          "sid": "6f7987b91e8e3dc8",
+          "title": "We migrated agent-swarm from SQLite to Postgres"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26-criu-forked-desktops",
+      "topic": "scalability",
+      "date": "2026-11-26",
+      "title": "Drums 從 CRIU 檢查點在 139 ms 內分叉出隔離的 Linux 桌面，每台主機可容納數百個",
+      "theme": "fleet-density",
+      "html": "<p>電腦操作代理的訓練需要數千個隔離桌面，通常每個桌面各用一台 VM，擁有自己的核心與開機流程。開源的主機常駐程式 Drums 則改為在一台伺服器上執行數百個隔離的 Linux 桌面。它從 CRIU 檢查點還原這些桌面，並在不重新開機的情況下分叉或重設，據專案表示耗時 <strong>139 ms</strong>。每個回合還會產生一份閘門報告與獎勵稽核。</p>\n<p>對開發者而言：檢查點與分叉讓桌面環境的成本從每台 VM 的開機成本，變成行程還原成本。這會改變單一機器能容納多少平行的 RL 或評估 rollout。密度與隔離方面的說法由專案自行回報；以這種方式執行不受信任的代理前，應先檢查隔離邊界。</p>",
+      "evidence": [
+        {
+          "sid": "415f33463dc26d9a",
+          "title": "Show HN: Fork Linux desktops in 139ms for computer-use agent training"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-sandboxing",
+          "title": "Sandboxing, scoped credentials, and guardrails"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-22-lambda-gpu-shared-model",
+      "topic": "scalability",
+      "date": "2026-11-22",
+      "title": "AWS Lambda 以最多 48 個並行呼叫共用同一份模型副本的方式執行 GPU 推論",
+      "theme": "concurrent-serving",
+      "html": "<p>Lambda Managed Instances 現在可從容器映像檔，在 EC2 G 系列 GPU（G4dn 至 G6e）上執行事件函式。<strong>並行呼叫共用 GPU 記憶體中的單一模型副本，每個執行環境最多 48 個</strong>，擴展依據 GPU 使用率、CPU 使用率與並行數。發布版本時會下載權重並在第一個事件之前預熱引擎，因此省去每次請求的冷啟動。AWS 提供 vLLM 與 SGLang 基礎映像檔，不需撰寫處理常式程式碼；更換模型只需修改設定。</p>\n<p>定價為 EC2 隨需價格，加上 9.75% 的管理費與每百萬次請求 0.20 美元。對開發者而言：事件驅動的代理輔助任務可在不建立叢集的情況下取得 GPU 推論，但成本高於自行執行這些執行個體。</p>",
+      "evidence": [
+        {
+          "sid": "9e6bd2a43844cbfa",
+          "title": "AWS Lambda Now Runs GPU Inference with 48 Concurrent Invocations Sharing One Model per GPU"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-19-ollama-shared-slot-agents",
+      "topic": "scalability",
+      "date": "2026-11-19",
+      "title": "兩個程式碼代理共用一個 Ollama slot 時，首個 token 的等待時間中位數為 46 秒，分開使用則為一秒",
+      "theme": "concurrent-serving",
+      "html": "<p>一項實地測試讓兩個程式碼代理工作階段連到同一台 Ollama 伺服器。共用一個 slot 時，各自等待回應開始的時間<strong>中位數為 46 秒</strong>；各用一個 slot 時，約為<strong>一秒</strong>。伺服器處理的提示詞 token 中，超過一半是重複內容。</p>\n<p>原因出在代理迴圈：每次工具結果都會觸發另一個更長的提示詞，當兩個工作階段在同一個 slot 上輪流執行時，各自會逐出對方已快取的前綴，使伺服器重新預填（prefill）原本已有的歷史內容。混合架構模型更容易失去上下文位置。對於執行本地推論的開發者：在增加硬體之前，應先讓每個並行代理擁有各自的 slot（平行度設定），並衡量前綴重用率，而不只是每秒 token 數。</p>",
+      "evidence": [
+        {
+          "sid": "9521493295c710cd",
+          "title": "Parallel agent requests can slow down an Ollama session"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-03-gke-agent-substrate-density",
+      "topic": "scalability",
+      "date": "2026-10-03",
+      "title": "GKE Agent Substrate 以 10 倍沙箱密度與 500 ms 內恢復為目標，且 GKE 可縮減至零",
+      "theme": "fleet-density",
+      "html": "<p>Google 在 9 月的 AI 基礎設施更新中加入開源的 <strong>GKE Agent Substrate</strong>，目標是支援數百萬個沙箱，密度為標準容器執行環境的 <strong>10 倍</strong>。Google 宣稱恢復時間低於 500 毫秒，每秒可處理超過 500 次暫停／恢復啟用，並提供核心層級與網路層級的隔離。GKE 現在也能原生將工作負載縮減至零，透過支援 KEP-2021 的 HPA 達成。</p>\n<p>以上皆為廠商公布的目標數據。這些數據指向的做法是：暫停閒置的代理沙箱，需要時再依需求恢復，而不是讓它們保持熱待命，如此閒置的沙箱叢集就不再占用容量。</p>",
+      "evidence": [
+        {
+          "sid": "72249bd53d8a5849",
+          "title": "What’s new in AI infrastructure and orchestration in November"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-27-stateless-mcp-no-session-affinity",
+      "topic": "scalability",
+      "date": "2026-09-27",
+      "title": "無狀態 MCP 移除了黏性工作階段，讓遠端 MCP 伺服器能像一般無狀態服務一樣擴展",
+      "theme": "coordinator-free-scheduling",
+      "html": "<p>AWS 詳細說明最新的 MCP 規格如何為遠端 MCP 伺服器移除<strong>協定層級的工作階段、黏性工作階段（sticky session）需求與工作階段儲存</strong>。請求可以各自獨立路由，因此伺服器能在一般的負載平衡器後方水平擴展。</p>\n<p>這與 Modal 在沙箱排程上採取的「移除協調者」做法如出一轍，只是套用在工具呼叫協定上。狀態並不會消失：應用程式狀態、重試、可觀測性與冪等性會轉移到其他層，改由開發者自行負責。完整的協定變更詳見 <a href=\"/topic/mcp\">MCP</a>。</p>",
+      "evidence": [
+        {
+          "sid": "14ca1514017a2ee2",
+          "title": "Stateless MCP Removes Session Affinity Requirements for AWS Server Deployments"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-vllm-metal-packed-batching",
+      "topic": "scalability",
+      "date": "2026-09-23",
+      "title": "vllm-metal 將分頁式 KV cache 與緊密打包批次處理帶到 Apple Silicon，以因應並行代理負載",
+      "theme": "concurrent-serving",
+      "html": "<p>vllm-metal 將 vLLM 的排程器、分頁式 KV cache 與連續批次處理（continuous batching）帶到 Apple Silicon（M1 Pro 至 M5 Pro）。它以<strong>封裝查詢（packed queries）</strong>取代填充式批次處理，將各請求的 token 串接成單一不規則批次，而不是把每個請求填充到相同長度。此版本還新增批次 MTP 與自動的 M5 prefill 加速，並指出在並行代理負載下 TTFT 更為平穩。</p>\n<p>填充的額外開銷會隨著同一批次中的請求數增加而變大，因此這是針對並行處理的修正，而非單純提升原始速度。分頁區塊表讓長度不一的序列能共用記憶體，無須重塑快取，這也使並行負載下的准入控制得以實際運作。</p>",
+      "evidence": [
+        {
+          "sid": "6a60d1242802c6f9",
+          "title": "Announcing vllm-metal: Concurrent Serving on Apple Silicon"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-modal-coordinator-free-sandboxes",
+      "topic": "scalability",
+      "date": "2026-09-23",
+      "title": "Modal 捨棄中央協調，在 60 秒內達成 100 萬個並行沙箱",
+      "theme": "coordinator-free-scheduling",
+      "html": "<p>Modal 在 Kubernetes 式編排遇到上限後，重新打造了沙箱基礎設施：etcd 無法在同一個鍵空間內分片，而排程工作量會隨容器與節點數量成長，因此<strong>協調者先於硬體成為瓶頸</strong>。</p>\n<p>新架構移除了這個協調者。一組水平擴展的排程伺服器負責對請求做負載平衡，每個 worker 根據自身剩餘資源，透過 RPC 接受或拒絕建立沙箱的請求，並將狀態發布到單一 Redis stream，團隊預期該 stream 可支撐超過 10 萬個 worker。公布的結果為：<strong>在 60 秒內建立 100 萬個並行沙箱</strong>，每秒約 5 萬次建立，冷啟動時間中位數低於 0.5 秒。</p>",
+      "evidence": [
+        {
+          "sid": "485666e1560ba32b",
+          "title": "Beyond Kubernetes at Modal: How to Scale 1 Million Concurrent Sandboxes in Seconds"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-28-muxlio-immutable-plan-runs",
+      "topic": "agent-orchestration",
+      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "date": "2026-11-28",
+      "title": "Muxlio compiles an assistant-authored workflow into an immutable plan run by a durable coordinator"
+    },
+    {
+      "id": "2026-11-25-koi-multicloud-planner",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-25",
+      "title": "Koi plans inference deployments across clouds and GPUs by learning from every run: 1.18x goodput, 20% cheaper"
+    },
+    {
+      "id": "2026-07-15-postgres-agent-memory",
+      "topic": "agent-memory",
+      "topic_title": "Agents forget across steps and sessions",
+      "date": "2026-07-15",
+      "title": "Postgres as the agent memory layer: JSONB, HNSW vectors, and row-level locking"
+    }
+  ],
+  "entry_count": 8,
+  "latest_entry_date": "2026-11-27",
+  "solutions": [
+    {
+      "slug": "agent-sandboxing",
+      "title": "Sandboxing, scoped credentials, and guardrails"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "6f7987b91e8e3dc8",
+      "title": "We migrated agent-swarm from SQLite to Postgres"
+    },
+    {
+      "sid": "415f33463dc26d9a",
+      "title": "Show HN: Fork Linux desktops in 139ms for computer-use agent training"
+    },
+    {
+      "sid": "9e6bd2a43844cbfa",
+      "title": "AWS Lambda Now Runs GPU Inference with 48 Concurrent Invocations Sharing One Model per GPU"
+    },
+    {
+      "sid": "9521493295c710cd",
+      "title": "Parallel agent requests can slow down an Ollama session"
+    },
+    {
+      "sid": "72249bd53d8a5849",
+      "title": "What’s new in AI infrastructure and orchestration in November"
+    },
+    {
+      "sid": "14ca1514017a2ee2",
+      "title": "Stateless MCP Removes Session Affinity Requirements for AWS Server Deployments"
+    },
+    {
+      "sid": "6a60d1242802c6f9",
+      "title": "Announcing vllm-metal: Concurrent Serving on Apple Silicon"
+    },
+    {
+      "sid": "485666e1560ba32b",
+      "title": "Beyond Kubernetes at Modal: How to Scale 1 Million Concurrent Sandboxes in Seconds"
+    }
+  ],
+  "updated": "2026-11-27",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "2bd844acc73e4ac2",
+      "summary": "2eca1b574ee3c68e",
+      "sections[0].html": "2187928770a89b4c",
+      "sections[1].html": "c05b008cd3d20b6d",
+      "sections[2].html": "ba4f4995b0d57978",
+      "themes[0].title": "5e9822c45027ab89",
+      "themes[1].title": "fe6847a0d014ee2a",
+      "themes[2].title": "b7c7779ee3e31b9c",
+      "themes[3].title": "955d40b5019586c0",
+      "themes[0].summary": "6bf62048a7e9c499",
+      "themes[1].summary": "21700417d03f856d",
+      "themes[2].summary": "b02e6227a534b691",
+      "themes[3].summary": "1ab1a68a6fce9286",
+      "entries[0].title": "03f03bdfc4916e72",
+      "entries[1].title": "5569e58280def9ed",
+      "entries[2].title": "d64e4a35864ad3cb",
+      "entries[3].title": "c4c8005d8fee93de",
+      "entries[4].title": "7d374ddb2662087c",
+      "entries[5].title": "5d13aedbd1cf8b3b",
+      "entries[6].title": "c893d8ee23264f88",
+      "entries[7].title": "17c45cce8cc51026",
+      "entries[0].html": "dc370fdb7c9d5706",
+      "entries[1].html": "b5170a58aa191a9e",
+      "entries[2].html": "4c2310ce0dcca69e",
+      "entries[3].html": "5fbc70d578717b33",
+      "entries[4].html": "75a7a8c57c65876e",
+      "entries[5].html": "e2545a77e2904191",
+      "entries[6].html": "fc811bfd009f954f",
+      "entries[7].html": "361a6ba8da8e59e4"
+    }
+  }
+}

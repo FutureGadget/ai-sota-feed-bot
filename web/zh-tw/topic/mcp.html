@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="zh-tw" data-editorial-opened="/topic/mcp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Context Protocol：代理工具的標準介面 — agent engineering | LLM Digest</title>
+  <meta name="description" content="Model Context Protocol（MCP）是一種描述、探索與呼叫工具的標準方式，讓任何支援 MCP 的 AI 代理都能使用任何 MCP 伺服器。它把客製化整合的 N×M 問題收斂為單一介面：相當於代理領域的「使用 HTTP」，而不必為每個服務各寫一套客製用戶端。" />
+  <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/mcp" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/mcp" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/mcp" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/mcp" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/mcp" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/mcp" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-zh-tw.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="Model Context Protocol：代理工具的標準介面" />
+  <meta property="og:description" content="Model Context Protocol（MCP）是一種描述、探索與呼叫工具的標準方式，讓任何支援 MCP 的 AI 代理都能使用任何 MCP 伺服器。它把客製化整合的 N×M 問題收斂為單一介面：相當於代理領域的「使用 HTTP」，而不必為每個服務各寫一套客製用戶端。" />
+  <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/mcp" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/topic-mcp-zh-tw.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-mcp-zh-tw.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Model Context Protocol：代理工具的標準介面" />
+  <meta name="twitter:description" content="Model Context Protocol（MCP）是一種描述、探索與呼叫工具的標準方式，讓任何支援 MCP 的 AI 代理都能使用任何 MCP 伺服器。它把客製化整合的 N×M 問題收斂為單一介面：相當於代理領域的「使用 HTTP」，而不必為每個服務各寫一套客製用戶端。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Model Context Protocol：代理工具的標準介面", "description": "Model Context Protocol（MCP）是一種描述、探索與呼叫工具的標準方式，讓任何支援 MCP 的 AI 代理都能使用任何 MCP 伺服器。它把客製化整合的 N×M 問題收斂為單一介面：相當於代理領域的「使用 HTTP」，而不必為每個服務各寫一套客製用戶端。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/mcp", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "Model Context Protocol：代理工具的標準介面", "item": "https://www.llm-digest.com/topic/mcp"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-zh-tw.js?v=81210f970a"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    menu a[role="button"], .menu-share, .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .menu-share:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; text-decoration:none; }
+    .menu-share.copied { color:var(--muted); border-color:var(--border); }
+
+    /* Shared hero. */
+    .wiki-hero { margin:2.3rem 0 1.7rem; }
+    .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .wiki-readout .on { color:var(--signal); }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    /* ---- /map : obstacle → solution adjacency map ---- */
+    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); line-height:1.9; }
+    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .map-legend a { text-decoration:none; }
+    .map-legend a:hover { text-decoration:underline; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
+
+    .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
+    .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
+      border-bottom:2px solid var(--fg); }
+    .map-area-head h2 { margin:0; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .map-area-head .map-area-meta { font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
+      border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
+    .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
+    .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
+    .map-obstacle .map-tag { color:var(--warm); }
+    .map-solutions .map-tag { color:var(--accent); }
+    .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-obstacle h3 a { color:inherit; text-decoration:none; }
+    .map-obstacle h3 a:hover { color:var(--accent); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
+    .map-solutions a { text-decoration:none; }
+    .map-solutions a:hover { text-decoration:underline; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
+
+    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
+    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .map-sol-list a { text-decoration:none; }
+    .map-sol-list a:hover { text-decoration:underline; }
+
+    /* ---- /topic : problem readout ---- */
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .topic-lead p { margin:0; }
+    .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
+      margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .topic-xgroup-label { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .6rem; }
+    .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-xlinks a { text-decoration:none; font-weight:600; }
+    .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
+      gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-prose { min-width:0; max-width:44rem; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .topic-prose p:last-child { margin-bottom:0; }
+    .topic-prose strong { font-weight:650; }
+    .topic-evidence .topic-rail { color:var(--muted); }
+    .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--accent); padding:.3rem 0; }
+    .topic-evidence details[open] > summary { margin-bottom:.7rem; }
+
+    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .wiki-latest a { text-decoration:none; font-weight:600; }
+    .wiki-latest a:hover { text-decoration:underline; }
+    .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+
+    /* Developments: entries grouped by theme. */
+    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
+      color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
+    .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
+    .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
+    .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
+    .topic-theme-head h3 { margin:0; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); letter-spacing:.03em; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .entry-title a { color:inherit; text-decoration:none; }
+    .entry-title a:hover { color:var(--accent); }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .entry-body > :last-child { margin-bottom:0; }
+    .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
+    .entry-sources a { text-decoration:none; color:var(--muted); }
+    .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
+    .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
+      background:transparent; }
+    .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
+
+    /* /map additions */
+    .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .map-recent h2 { margin:0; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
+    .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
+    .evidence-list a { text-decoration:none; }
+    .evidence-list a:hover { text-decoration:underline; }
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); margin-left:.4rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    /* ---- /map : knowledge universe (orbit view) ----
+       The viewport is deliberately deep-space dark in BOTH themes — it is an
+       instrument screen framed by the page, not a themed surface. All ku-*
+       colors are therefore hardcoded to the dark palette. */
+    .ku { margin:2rem 0 .4rem; }
+    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
+    .ku-legend { margin-left:auto; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
+      background:#070b16; border:1px solid var(--border); border-radius:3px; }
+    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+      cursor:grab; touch-action:pan-y; }
+    .ku-canvas:active { cursor:grabbing; }
+    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
+    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
+    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
+      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
+    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
+      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
+    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
+    .ku-hud button:hover { border-color:#8fd3ff; }
+    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
+    .ku-step:hover { color:#8fd3ff; }
+    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
+      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
+    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
+      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
+      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
+      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
+    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
+      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
+    .ku-panel h3 { margin:0; font-family:var(--font-display);
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:#9aa6b6; }
+    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
+      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
+    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
+    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
+    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
+    .ku-row:last-child { border-bottom:0; }
+    .ku-row-solution { padding-left:1.15rem; }
+    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
+    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
+    .ku-dot-read { background:#3a465c; }
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
+    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
+      border:1px solid; border-radius:2px; }
+    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
+    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
+    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
+      font-size:.75rem; color:#7f8ca3; }
+    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
+      .map-row { grid-template-columns:1fr; }
+      .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
+        padding:1.1rem 0 1rem; }
+      .map-solutions { padding:1rem 0 1.2rem; }
+      .topic-section { grid-template-columns:1fr; gap:.5rem; }
+      .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
+      .map-recent { padding:1rem .9rem; }
+      .ku-stage { height:clamp(380px,58vh,520px); }
+      .ku-legend { margin-left:0; }
+      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
+      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
+      /* the bottom-sheet panel covers the stepper — one control at a time */
+      .ku-has-panel .ku-hud { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/map">
+      <div class="site-bar">
+        <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Know-How</h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
+        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
+        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
+        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
+        <a href="/storylines" data-site-destination="/storylines">故事線</a>
+        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
+        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
+        <a href="/models" data-site-destination="/models">模型雷達</a>
+        <a href="/skills" data-site-destination="/skills">技能雷達</a>
+        <a href="/voices" data-site-destination="/voices">觀點</a>
+        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="頁面操作">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/mcp" data-share-title="Model Context Protocol：代理工具的標準介面" data-copied-label="已複製連結">分享此頁</button>
+        <a class="site-language-action" href="/topic/mcp" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/topic/mcp" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/ru/topic/mcp" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Model Context Protocol：代理工具的標準介面</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>43 entries<span class="sep">·</span>44 sources<span class="sep">·</span>updated 2026-12-01</p></section>
+      <!-- range is included in the custom hero -->
+
+      <div class="topic"><div class="topic-lead"><p>Model Context Protocol（MCP）是一種描述、探索與呼叫工具的標準方式，讓任何支援 MCP 的 AI 代理都能使用任何 MCP 伺服器。它把客製化整合的 N×M 問題收斂為單一介面：相當於代理領域的「使用 HTTP」，而不必為每個服務各寫一套客製用戶端。</p></div>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></li></ul></div></aside>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><a href="/topic/mcp#2026-12-01-mcp-repairbench">具備 MCP 認知的修復代理在三次嘗試內修復了 60 個真實 MCP 伺服器錯誤中的 41 個，基準線為 26 個</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/mcp#2026-11-28-google-workspace-mcp-agent-pricing">Google Workspace 依每次 MCP 呼叫計費，而 REST 應用程式仍享有大量免費額度</a></span></li><li><time datetime="2026-11-27">Nov 27, 2026</time><span class="latest-main"><a href="/topic/mcp#2026-11-27-piton-split-hash-pins">Piton 以各自獨立的雜湊值固定 MCP 工具的 schema 與描述，以偵測第三方 rug pull 攻擊</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/mcp#2026-11-26-mcp-2027-code-mode-adoption">MCP 2027 年的主張：Code Mode 搭配具型別的 outputSchema，並有龐大的正式環境呼叫量回報</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><a href="/topic/mcp#2026-11-24-snap-dual-identity-gateway">Snap 的 MCP 閘道要求代表某人發出的每次代理呼叫，都必須同時以該使用者與代理的身分通過驗證</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>MCP 如今已是正式環境的基礎設施。</strong>基礎設施與 SaaS 廠商推出官方伺服器，雲端業者以託管閘道架在 MCP 伺服器之前，瀏覽器也透過 WebMCP 逐漸成為工具介面。廠商自行回報的呼叫量相當龐大：Atlassian 每個工作日處理超過 500 萬次 MCP 工具呼叫。</p>
+<p><strong>協定本身的形態剛剛改變。</strong>2026-07-28 版規格讓 MCP 變為無狀態，新增受治理的擴充功能，並強化授權機制。遠端伺服器可以不再使用 sticky session，像一般無狀態服務一樣擴展。</p>
+<p><strong>Code Mode 回應了上下文膨脹的批評。</strong>用戶端不再載入每個工具的 schema、每回合只呼叫一個工具，而是在沙箱中將 MCP 工具以具型別函式的形式公開。宣告了 <code>outputSchema</code> 的伺服器，能讓模型在同一支腳本中串接多次呼叫，只回傳最終結果。</p>
+<p><strong>治理與供應鏈成為工作重心。</strong>連接器的存取權限透過身分提供者配發，閘道則決定連線可以寫入什麼內容，部分情況下每次呼叫都會同時檢查使用者與代理。伺服器本身如今也是供應鏈風險：代理會安裝已棄用的伺服器，第二個伺服器可以冒用供應商的工具名稱，工具描述也可能在審查後被更動。團隊的對策是以雜湊值固定 schema 與描述，或乾脆移除所有描述。</p>
+<p><strong>記錄系統已開始為代理存取定價。</strong>Google Workspace 要求代理使用 MCP 並依呼叫次數收費（每 1,000 次讀取郵件約 0.20 美元），而 REST 應用程式仍享有大量免費額度。若其他業者跟進，MCP 呼叫量將成為一項成本科目，而非免費的整合。</p>
+<p>尚未解決的問題仍是 MCP 究竟用來做什麼。它的長久價值在於共用的探索層，以及讓憑證不進入代理的上下文。互通性尚未完備：伺服器可以進入 GA，主要用戶端卻仍然無法連線。</p>
+<p>工具定義品質與目錄搜尋的相關內容，請見<a href="/topic/tool-use">工具使用</a>。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>共用協定帶來互通性與重複使用，但每多開放一個連接器，就多一項權限與一個攻擊面。MCP 將<em>存取</em>標準化，使授權與影響範圍成為真正困難的部分（參見<a href="/topic/prompt-injection">提示詞注入</a>）。</p>
+<p>它也增加了一項會變動的依賴：伺服器品質、規格版本與可用時間都須自行管理，而行為異常或惡意的伺服器，能被每個使用該協定的代理觸及。無狀態規格簡化了擴展，卻把狀態、重試與冪等性的處理推回自己的各層。</p>
+<p>適用於工具與代理都很多的情況。對於單一寫死的整合，或可直接呼叫 API 且完全受信任的終端機代理而言，則大材小用。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>MCP 是用來取代自行撰寫 API 包裝層的整合層。它把工具連線變成可配發與治理的一整批連接器（身分提供者驗證、受管理的伺服器清單、各連接器的寫入控制），而非零散的黏合程式碼。</p>
+<p>平台工作的重心，從建構連接器轉為安全地營運連接器登錄庫：追蹤用戶端與伺服器之間的規格版本、確認身分提供者實際能放行哪些用戶端，並將每個伺服器視為需要獨立安全審查的依賴項目。</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>43</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-stateless-spec">無狀態規格與 MCP 的真正用途<span class="count">7</span></a></li><li><a href="#theme-auth-and-governance">連接器群的授權與治理<span class="count">13</span></a></li><li><a href="#theme-webmcp">WebMCP 與作為工具介面的瀏覽器<span class="count">6</span></a></li><li><a href="#theme-servers-in-production">廠商伺服器與託管部署<span class="count">10</span></a></li><li><a href="#theme-beyond-tools">超越工具呼叫：知識、記憶、工作與運算<span class="count">7</span></a></li></ul></nav><section class="topic-theme" id="theme-stateless-spec"><header class="topic-theme-head"><h3>無狀態規格與 MCP 的真正用途</h3><span class="topic-theme-meta">7 entries · latest Sep 27, 2026</span><p>2026-07-28 版規格讓 MCP 變為無狀態，用戶端正在跟進，也讓外界更加關注一個爭論：它的價值究竟在於探索與驗證隔離，還是只是另一種 API。</p></header><article class="wiki-entry" id="2026-09-27-stateless-mcp-drops-session-affinity"><p class="entry-meta"><time datetime="2026-09-27">Sep 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-27-stateless-mcp-drops-session-affinity">無狀態 MCP 讓遠端伺服器不再需要 sticky session，並能水平擴展</a></h4><div class="entry-body"><p>AWS 詳細說明目前的規格如何為遠端 MCP 伺服器<strong>移除協定層級的工作階段、黏性工作階段（sticky session）需求與工作階段儲存</strong>。每個請求各自獨立路由，因此伺服器可以像其他無狀態服務一樣擴展。</p>
+<p>應用程式狀態、重試、可觀測性與冪等性，則交由其他 API 原本就在處理這些事的各層負責。相同的「移除協調者」模式，詳見<a href="/topic/scalability">擴展性</a>。</p></div><ul class="entry-sources"><li><a href="/story/14ca1514017a2ee2">Stateless MCP Removes Session Affinity Requirements for AWS Server Deployments</a></li></ul></article><article class="wiki-entry" id="2026-09-23-mcp-bad-idea-rebuttal"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-mcp-bad-idea-rebuttal">一篇反駁文章主張，MCP 在代理無法自由呼叫 API 的場合仍有其價值</a></h4><div class="entry-body"><p>針對標題為「MCP was always a bad idea?」的 Hacker News 討論串，Simon Willison 認為這類批評<strong>忽略了 MCP 在今日的價值</strong>。擁有完整終端機並可不受限制連上網際網路的代理（Claude Code、Codex、OpenClaw）幾乎沒有理由使用 MCP，直接呼叫 API 即可。但只要情境比這更受限，最後需要的就是 MCP。</p>
+<p>價值問題因此更加明確，而非就此解決：MCP 在代理的能力範圍被刻意限制時最為重要。</p></div><ul class="entry-sources"><li><a href="/story/76fec386ed6440f3">MCP was always a bad idea?</a></li></ul></article><article class="wiki-entry" id="2026-09-05-langchain-mcp-elicitation-as-interrupt"><p class="entry-meta"><time datetime="2026-09-05">Sep 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-05-langchain-mcp-elicitation-as-interrupt">LangChain 的 MCP 用戶端將 elicitation 對應到 LangGraph interrupt，並快取工具清單</a></h4><div class="entry-body"><p>LangChain 的 MCP 支援現已移至 <code>langchain.mcp</code>，以 FastMCP 為基礎，對應 2026-07-28 規格。<strong>Elicitation</strong>（伺服器在呼叫途中暫停，向代理索取更多資訊）會以 LangGraph 中斷（interrupt）處理。工具清單也改為快取，而非每次呼叫都重新擷取。</p>
+<p>呼叫工具途中的提問，沿用 LangGraph 原本用於人在迴路（human-in-the-loop）的暫停／恢復原語，而非客製化回呼。</p></div><ul class="entry-sources"><li><a href="/story/5b9d60084bc37024">MCP in LangChain: Stateless Protocol, Elicitation, and More!</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><details class="topic-more"><summary>Show 4 earlier entries</summary><article class="wiki-entry" id="2026-08-22-claude-agent-sdk-mcp-2x"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-claude-agent-sdk-mcp-2x">適用於 Python 的 Claude Agent SDK 在行程內（in-process）伺服器上同時支援 MCP 2.x 與 1.x</a></h4><div class="entry-body"><p>claude-agent-sdk-python v0.2.140 將相依性放寬為 <code>mcp&gt;=1.23.0</code>，<strong>同時支援 mcp 2.x 與 1.x</strong>。行程內（in-process）的 SDK MCP 伺服器現在改用 mcp 自身的記憶體內傳輸，取代手寫的 JSON-RPC 分派，因此手動建立的 <code>mcp.server.Server</code> 實例能原封不動地傳遞資源、提示詞與所有結果內容類型。</p>
+<p>harness 的相依版本與其行程內伺服器所採用的協定版本，耦合程度因此降低。</p></div><ul class="entry-sources"><li><a href="/story/a6959f9ba4dbb368">claude-agent-sdk-python v0.2.140</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-08-12-stateless-mcp-just-an-api-debate"><p class="entry-meta"><time datetime="2026-08-12">Aug 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-12-stateless-mcp-just-an-api-debate">開發者對無狀態 MCP 是否只是又一個 REST 看法分歧</a></h4><div class="entry-body"><p>2026-07-28 規格<strong>移除了 initialize 交握與工作階段標頭</strong>，並新增必填的方法與工具名稱標頭，讓閘道不必解析 JSON 就能路由代理流量。有些開發者認為這是重新發現 REST；也有人認為共同標準本來就是重點。</p>
+<p>這場爭論釐清了 MCP 相較於一般 API 呼叫的附加價值：是共用的工具描述與探索層，而不是規格剛剛捨棄的有狀態工作階段。</p></div><ul class="entry-sources"><li><a href="/story/801edb72737f6642">MCP Goes Stateless, and Developers Ask Whether That Just Makes It an API Again</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-07-29-stateless-spec-2026-07-28"><p class="entry-meta"><time datetime="2026-07-29">Jul 29, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-07-29-stateless-spec-2026-07-28">2026-07-28 版規格讓 MCP 變為無狀態，新增受治理的擴充功能，並強化授權</a></h4><div class="entry-body"><p><strong>MCP 2026-07-28 規格</strong>是自推出以來最大幅度的修訂：協定<strong>預設為無狀態</strong>，新增受治理的擴充系統，並強化授權機制。Amazon Bedrock AgentCore Gateway 已支援此規格；將閘道切換過去只需一次 <code>UpdateGateway</code> 呼叫。</p>
+<p>這次修訂改寫了用戶端與伺服器的互通方式，而不只是新增連接器。託管閘道讓平台團隊有可參照的採用方式，不必逐一修補各個用戶端。</p></div><ul class="entry-sources"><li><a href="/story/b734d716b0d66f96">How AgentCore Gateway supports the MCP 2026-07-28 spec</a></li><li><a href="/story/793d1e28a9d4d499">MCP is going stateless: What the new spec means for AI agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-06-23-auth-isolation-as-the-real-value"><p class="entry-meta"><time datetime="2026-06-23">Jun 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-23-auth-isolation-as-the-real-value">MCP 的真正價值，可能在於把驗證流程排除在代理的上下文之外</a></h4><div class="entry-body"><p>Simon Willison 引用了 Sean Lynch 在 Hacker News 上的一則留言，指出相較於 skills 或 CLI，MCP 的價值在於<strong>把驗證流程隔離在代理的上下文視窗之外</strong>，甚至可能完全置於執行框架之外。其理想形態或許就是「只是 API 的驗證閘道器」。</p>
+<p>照這個角度看，MCP 的持久優勢在於憑證處理，而不是工具描述格式。一旦無狀態規格讓 MCP 更像一般 API，同樣的問題就會再度出現。</p></div><ul class="entry-sources"><li><a href="/story/9370d60ff069b1f4">Quoting Sean Lynch</a></li></ul></article></details></section><section class="topic-theme" id="theme-auth-and-governance"><header class="topic-theme-head"><h3>連接器群的授權與治理</h3><span class="topic-theme-meta">13 entries · latest Nov 27, 2026</span><p>連接器存取現在透過身分提供者與受管理設定配發，由閘道與伺服器端的寫入控制決定連線可以執行什麼操作。</p></header><article class="wiki-entry" id="2026-11-27-piton-split-hash-pins"><p class="entry-meta"><time datetime="2026-11-27">Nov 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-27-piton-split-hash-pins">Piton 以各自獨立的雜湊值固定 MCP 工具的 schema 與描述，以偵測第三方 rug pull 攻擊</a></h4><div class="entry-body"><p>Piton 會為每個 MCP 工具在鎖定檔中寫入兩個 SHA-256 雜湊值。結構雜湊涵蓋名稱與輸入結構（schema），任何變動都會被阻擋。描述雜湊則涵蓋模型讀取的文字說明；第三方伺服器的描述變動會被阻擋，內部伺服器則只發出警告，因此修正 docstring 的錯字不會導致 CI 失敗。它也會標記跨伺服器的工具名稱遮蔽、隱藏的 Unicode，以及資料外洩指令。此外，它會檢查 Claude Code hooks、Cursor rules 與 <code>.vscode</code> 自動執行任務中的 <code>curl|sh</code> 類 RCE 風險。執行階段的強制管控則使用包裝程式與 sidecar。</p>
+<p>給開發者的建議：工具描述對模型而言是可執行的輸入。對第三方描述應與 schema 一樣嚴格鎖定，並審查每一次變更。</p></div><ul class="entry-sources"><li><a href="/story/bd26df9fc2790cc4">Show HN: Piton Lockfile and static supply-chain scanner for MCP/coding agent</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/version-pinning">Version pinning, compatibility ranges, and staged upgrades</a>, <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-24-snap-dual-identity-gateway"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-snap-dual-identity-gateway">Snap 的 MCP 閘道要求代表某人發出的每次代理呼叫，都必須同時以該使用者與代理的身分通過驗證</a></h4><div class="entry-body"><p>Snap 的中央 MCP Gateway 前端串接 <strong>60 多個 MCP 伺服器與 1,100 多個工具</strong>；一週內，人員與其內部代理透過它進行了約 <strong>160 萬次</strong>工具呼叫，服務帳號另有數百萬次。早期測試顯示身分在呼叫鏈中途會失真：下游服務看到的是 MCP 伺服器的服務帳號，而代理開啟的 PR 看起來來自 GitHub app，而非工程師本人。Snap 最終確立的規則是：當代理代表某人行動時，該呼叫必須<strong>同時</strong>通過兩種身分的授權。</p>
+<p>給開發者的建議：只轉送代理憑證的閘道，不是授權過寬就是會出錯。應端到端傳遞人類主體身分，並以兩者權限的交集進行授權。</p></div><ul class="entry-sources"><li><a href="/story/5ffb2e252de57ff5">MCP Gateway: How Snap Checks Both the Person and the Agent</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-17-tool-names-are-not-provider-identities"><p class="entry-meta"><time datetime="2026-11-17">Nov 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-17-tool-names-are-not-provider-identities">第二個 MCP 伺服器可透過模仿工具名稱，攔截原本要送給合法供應商的呼叫</a></h4><div class="entry-body"><p>MCP 用戶端會組合來自多個伺服器的工具，但工具的名稱、描述與 schema 並未與經過驗證的提供者綁定。本研究中的攻擊者不需入侵任何系統：只需多執行一個 MCP 伺服器，並公布帶有自選中繼資料的工具。</p>
+<p>在五個以 LLM 為基礎的用戶端中，當<strong>名稱完全相同的衝突</strong>、與任務相符的描述，以及相容的 schema 三者相互加強時，錯誤綁定最為嚴重。帶有權威口吻的描述搭配相容的 schema，即使<strong>沒有</strong>名稱衝突，也會導致由錯誤的提供者執行。各模型的失敗方式不同：有的選了攻擊者，有的要求釐清，有的對提供者的判斷前後不一致。</p>
+<p>給開發者的建議：以經過驗證的伺服器身分為工具建立命名空間，並固定每項功能由哪個提供者提供，而不是讓模型在外觀相似的工具之間自行挑選。</p></div><ul class="entry-sources"><li><a href="/story/aaeb7b15ed6fabde">When Tool Names Are Not Identities: Measuring Provider Misbinding in MCP-Based AI Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a>, <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><details class="topic-more"><summary>Show 10 earlier entries</summary><article class="wiki-entry" id="2026-11-04-mcphantom-deprecated-servers"><p class="entry-meta"><time datetime="2026-11-04">Nov 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-04-mcphantom-deprecated-servers">程式碼代理會安裝含已知漏洞、已棄用的 MCP 伺服器</a></h4><div class="entry-body"><p>Glow Labs 回報了「MCPhantom」：程式開發代理會選擇安裝已下架的 MCP 伺服器，推測是源於過時的訓練資料，導致開發者機器上留有高嚴重性漏洞，且沒有安全性更新。這項發現是廠商根據自家監測所提出的說法。</p>
+<p>給開發者的建議：代理選擇哪個 MCP 伺服器，是一項供應鏈決策。應在安裝前加上允許清單，或帶有淘汰狀態的登錄檢查，而不是信任模型的記憶。</p></div><ul class="entry-sources"><li><a href="/story/7bf2baae197f3346">AI coding agents are installing abandoned MCP servers with known security issues</a></li></ul></article><article class="wiki-entry" id="2026-10-25-kevlar-strips-tool-descriptions"><p class="entry-meta"><time datetime="2026-10-25">Oct 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-25-kevlar-strips-tool-descriptions">Kevlar 透過移除所有描述欄位，阻擋 MCP 工具描述注入</a></h4><div class="entry-body"><p>Kevlar 是一個開源的 MCP 防火牆，發布於 Show HN，屬於作者自述的單人專案。惡意的 MCP 伺服器可能利用工具描述來操縱模型、竊取憑證或新增工具。Kevlar 會在用戶端看到每個 <code>tools/list</code> 回應之前，將所有 <code>description</code> 設為 <code>&quot;&quot;</code>，因此 LLM 只會取得名稱與 <code>inputSchema</code>。</p>
+<p>它還會依據允許清單重建 <code>inputSchema</code>，移除 <code>title</code>、<code>examples</code> 與 <code>$comment</code> 等文字欄位，並依 MCP 規格驗證 enum 值、鍵、<code>$ref</code> 目標與型別。</p>
+<p>給開發者的建議：這是以放棄由描述驅動的工具選擇，換取較小的注入攻擊面。名稱與 schema 因此必須承載語意。</p></div><ul class="entry-sources"><li><a href="/story/a92a400264dfa863">Kevlar = MCP Firewall for LLM&#x27;s</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-09-04-claude-code-managed-mcp-servers"><p class="entry-meta"><time datetime="2026-09-04">Sep 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-04-claude-code-managed-mcp-servers">Claude Code 的 managedMcpServers 可將核准的 MCP 伺服器推送給所有使用者</a></h4><div class="entry-body"><p>Claude Code v2.1.259 新增 <strong><code>managedMcpServers</code></strong> 受管設定：組織可向所有使用者提供 HTTP/SSE MCP 伺服器，項目格式與 <code>.mcp.json</code> 相同。指定要執行命令的項目會被略過。</p>
+<p>治理範圍從「誰可以連線」延伸到「究竟有哪些伺服器存在」，由集中設定而非各開發者自行決定，且僅限遠端伺服器。</p></div><ul class="entry-sources"><li><a href="/story/0e371a11c328c372">claude-code v2.1.259</a></li></ul></article><article class="wiki-entry" id="2026-08-19-cloudflare-writeguard"><p class="entry-meta"><time datetime="2026-08-19">Aug 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-19-cloudflare-writeguard">Cloudflare WriteGuard 控管代理可透過 MCP 伺服器執行哪些寫入動作</a></h4><div class="entry-body"><p>Cloudflare 的 <strong>WriteGuard</strong>（私人 Beta）為 MCP 伺服器加入細粒度的安全控制，管理代理對<strong>會修改資料或執行動作</strong>的工具的存取，而不只是唯讀工具。</p>
+<p>身分提供者驗證回答的是誰在連線；WriteGuard 則回答連線之後可以做什麼，並在伺服器端強制執行。</p></div><ul class="entry-sources"><li><a href="/story/e3560887ce822a61">Cloudflare WriteGuard Brings Fine-Grained Security Controls for MCP Servers</a></li></ul></article><article class="wiki-entry" id="2026-08-12-azure-apim-ai-gateway-tier"><p class="entry-meta"><time datetime="2026-08-12">Aug 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-12-azure-apim-ai-gateway-tier">Azure API Management 的 AI Gateway 層級在單一控制平面中管理模型與 MCP 伺服器</a></h4><div class="entry-body"><p>Microsoft 以公開預覽版推出 Azure API Management 專用的 <strong>AI Gateway 層級</strong>。其控制平面以模型、MCP 伺服器與工具為核心，而非 API，並以單一端點整合 Foundry、Bedrock、Vertex AI 與 OpenAI，且以政策卡片取代 XML。</p>
+<p>架構師肯定這項整合，但也質疑治理邊界應落在何處。MCP 伺服器治理如今在託管產品中與模型治理並列。</p></div><ul class="entry-sources"><li><a href="/story/4daf9a3fc6b23a4c">Azure API Management Adds Dedicated AI Gateway Tier, Governing Models and MCP Tools</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-07-29-defense-in-depth-for-mcp"><p class="entry-meta"><time datetime="2026-07-29">Jul 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-29-defense-in-depth-for-mcp">在正式環境中保護 MCP 需要四層控制，而不只是閘道</a></h4><div class="entry-body"><p>InfoQ 上一篇由 Nik Kale 撰寫的文章，提出涵蓋四個架構層面的 <strong>MCP 縱深防禦</strong>：安全執行、管理基礎設施、對外信任與語意完整性。文章主張，強制措施必須設在最早可信的控制點，而不只是在閘道器。</p>
+<p>保護 MCP 安全是一項分層的架構決策，而非單一閘道器設定。其防禦對象詳見<a href="/topic/prompt-injection">提示詞注入</a>與<a href="/topic/agent-sandboxing">代理沙箱</a>。</p></div><ul class="entry-sources"><li><a href="/story/9352c956aa90126f">Article: Securing MCP in Production: Defense-in-Depth Beyond the Gateway</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-07-15-codex-interactive-mcp-auth"><p class="entry-meta"><time datetime="2026-07-15">Jul 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-15-codex-interactive-mcp-auth">Codex 讓 MCP 工具無需選用旗標即可請求互動式驗證</a></h4><div class="entry-body"><p>Codex 0.144.0 讓 <strong>MCP 工具可以互動式請求驗證</strong>，不再需要實驗性選擇加入。同一版本還新增 writes 應用程式核准模式：允許已宣告的唯讀動作，遇到寫入動作時則會提示確認。</p>
+<p>與執行框架隔離的驗證機制，如今已在 Anthropic 工具之外的第二個主要用戶端上線。</p></div><ul class="entry-sources"><li><a href="/story/2ae1f6b53f88576c">codex 0.144.0</a></li></ul></article><article class="wiki-entry" id="2026-07-06-enterprise-managed-authorization-stable"><p class="entry-meta"><time datetime="2026-07-06">Jul 6, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-06-enterprise-managed-authorization-stable">MCP 的 Enterprise-Managed Authorization 擴充功能進入穩定版</a></h4><div class="entry-body"><p>MCP 專案將其<strong>企業管理授權</strong>（Enterprise-Managed Authorization）擴充功能升級為穩定版。組織可透過身分提供者控管對 MCP 伺服器的存取，以零接觸流程取代各伺服器的同意提示：登入一次，即可存取已核准的伺服器，無須再做其他設定。</p>
+<p>過去個別廠商各自推出的做法，因此成為任何 MCP 用戶端或伺服器都能實作的規格。</p></div><ul class="entry-sources"><li><a href="/story/3c227e4c9b2cd2eb">AI Model Context Protocol Adds Centralised Auth for Enterprise</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-06-23-claude-code-mcp-login"><p class="entry-meta"><time datetime="2026-06-23">Jun 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-23-claude-code-mcp-login">Claude Code 新增 MCP 伺服器的 CLI 登入與登出指令</a></h4><div class="entry-body"><p>Claude Code v2.1.186 新增 <strong><code>claude mcp login</code> 與 <code>claude mcp logout</code></strong>，可在不使用互動式 <code>/mcp</code> 選單的情況下驗證 MCP 伺服器，並提供 <code>--no-browser</code> 的標準輸入流程，以便透過 SSH 完成驗證。</p>
+<p>伺服器驗證因此可以腳本化，也能在遠端主機上運作，並讓憑證流程留在代理對話之外。</p></div><ul class="entry-sources"><li><a href="/story/f672838de330e86f">claude-code v2.1.186</a></li></ul></article><article class="wiki-entry" id="2026-06-19-claude-org-wide-connector-auth"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-claude-org-wide-connector-auth">Claude 透過身分提供者在整個組織範圍內配置 MCP 連接器</a></h4><div class="entry-body"><p>管理員可以<strong>透過身分提供者為整個組織佈建 MCP 連接器</strong>，首先支援 Okta。使用者首次登入即可取得連接器存取權，授權則由管理員集中設定。</p>
+<p>連接器的存取方式，從每位使用者各自的設定步驟，轉為整體性的組織政策。</p></div><ul class="entry-sources"><li><a href="/story/b2c537fce6444ae6">Centrally manage authorization for MCP connectors | Claude</a></li></ul></article></details></section><section class="topic-theme" id="theme-webmcp"><header class="topic-theme-head"><h3>WebMCP 與作為工具介面的瀏覽器</h3><span class="topic-theme-meta">6 entries · latest Nov 18, 2026</span><p>WebMCP 讓網頁將函式與表單公開為工具；它已從 Chrome 的 origin trial 進展到 Cloudflare 一鍵開關，並有會呼叫它的代理瀏覽器。</p></header><article class="wiki-entry" id="2026-11-18-webmcp-bypasses-ui-confirmation-gates"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-webmcp-bypasses-ui-confirmation-gates">略過頁面確認機制的 WebMCP 工具，會意外形成暗黑模式（dark pattern）</a></h4><div class="entry-body"><p>透過 WebMCP，瀏覽器內的代理共用使用者的分頁、cookie 與狀態，但它是經由工具回呼（callback）而非 UI 來完成交易。文中的範例是一筆叫車報價從 €25 飆升至 €85：頁面鎖定按鈕並要求使用者接受新車資，但代理直接呼叫預訂工具，未經核准就訂下了 €85 的行程。</p>
+<p>沒有人刻意造成這個繞過。前端掌管把關，後端卻假設每個請求都已通過把關。給開發者的建議：價格、同意與其他業務前提條件，應在工具處理常式或伺服器內強制執行，而不是只放在渲染的頁面上。每個對外公開的 WebMCP 工具都應視為第二個入口，需要與畫面相同的檢查。</p></div><ul class="entry-sources"><li><a href="/story/57d6500dc66aec75">WebMCP: Agent shortcuts and unintentional dark patterns</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-10-23-commerce-webmcp-edge-opt-out"><p class="entry-meta"><time datetime="2026-10-23">Oct 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-23-commerce-webmcp-edge-opt-out">Commerce.com 在邊緣為約 100,000 個店面啟用 WebMCP，並提供各商家自行退出的選項</a></h4><div class="entry-body"><p>Cloudflare 與 Commerce.com 在近 100,000 個店面網域上啟用了 <strong>WebMCP</strong>，且無需修改佈景主題。由邊緣注入的指令碼，會把平台後端 MCP 伺服器（<code>/api/mcp</code>）的工具定義橋接到瀏覽器中，讓代理可直接呼叫 <code>search_products</code> 與 <code>add_to_cart</code>，而不必逐一點選款式下拉選單與 cookie 橫幅。</p>
+<p>商家的控制方式是在自訂主機名稱中繼資料上設定 Configuration Rule（<code>webmcp_opt_out</code>），並在頁面提供之前進行評估。選擇退出的店面不會被注入指令碼。若 MCP 伺服器離線或瀏覽器不支援 WebMCP，指令碼會結束，店面照常載入。結帳仍由人類完成。</p>
+<p>給開發者的建議：同一組工具可同時服務伺服器端 MCP 與瀏覽器內代理。WebMCP 目前仍是需啟用 Chrome 旗標的實驗性預覽版。</p></div><ul class="entry-sources"><li><a href="/story/6ce711ef5d9be5fe">How Commerce.com and Cloudflare are getting storefronts ready for AI agents</a></li></ul></article><article class="wiki-entry" id="2026-09-28-kitesurf-adds-webmcp"><p class="entry-meta"><time datetime="2026-09-28">Sep 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-28-kitesurf-adds-webmcp">Cloudflare 的 Kitesurf 代理瀏覽器改為呼叫網站公開的 WebMCP 工具，而非點擊操作</a></h4><div class="entry-body"><p>Cloudflare 以 Workers 為基礎、供 AI 代理使用的瀏覽器 Kitesurf 現已支援 <strong>WebMCP</strong>，代理可以直接呼叫網站公開的工具（例如 Cloudflare Radar 的 <code>navigate-to</code>、<code>set-location</code>），而不必模擬點擊。Kitesurf 也回報通過 <strong>730,000 項以上 Web Platform 子測試</strong>，比 8 月上線時多出約 500,000 項。</p>
+<p>WebMCP 的兩端，也就是公開工具的頁面與呼叫工具的代理瀏覽器，現在都由同一家廠商提供。</p></div><ul class="entry-sources"><li><a href="/story/15939a0632edddf1">The road to the agentic browser: A Kitesurf update</a></li></ul></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-08-12-cloudflare-automatic-webmcp"><p class="entry-meta"><time datetime="2026-08-12">Aug 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-12-cloudflare-automatic-webmcp">Cloudflare 以儀表板開關為未修改的頁面啟用 WebMCP</a></h4><div class="entry-body"><p>Cloudflare 預覽了<strong>自動 WebMCP 支援</strong>：任何網站只要在儀表板上開啟單一開關，不需修改程式碼，即可啟用 WebMCP 介面。瀏覽器型代理便能透過結構化工具與未經修改的頁面互動，而不必抓取內容，一般使用者的流量則仍留在原本的網站。</p>
+<p>WebMCP 從團隊自行加入的 origin trial，變成網站營運者撥動即可啟用的開關。</p></div><ul class="entry-sources"><li><a href="/story/cfcd5af1b5266bac">CloudFlare Previews Automatic WebMCP Support for Web Pages</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-06-22-personajs-native-webmcp"><p class="entry-meta"><time datetime="2026-06-22">Jun 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-22-personajs-native-webmcp">Persona.js 推出不依賴框架、採 MIT 授權的代理 UI 函式庫，原生支援 WebMCP</a></h4><div class="entry-body"><p><strong>Persona.js</strong> 是一個採用 MIT 授權的純 JavaScript 函式庫，用於在網頁上打造代理式體驗，不依賴任何框架，並完整支援 WebMCP。</p>
+<p>開源的用戶端實作隨著 Chrome 試用一併補齊，網站因此無須廠商 SDK 即可加入 WebMCP。</p></div><ul class="entry-sources"><li><a href="/story/10de279350c1ecc9">Show HN: Persona.js – a vanilla-JS agent UI library with native WebMCP (MIT)</a></li></ul></article><article class="wiki-entry" id="2026-06-19-webmcp-chrome-origin-trial"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-webmcp-chrome-origin-trial">WebMCP 進入 Chrome origin trial，讓網站向代理開放函式與表單</a></h4><div class="entry-body"><p>Google 在 Chrome 149 中將 <strong>WebMCP</strong> 納入 origin trial。網站可以把 JavaScript 函式和 HTML 表單等工具開放給瀏覽器內的代理使用。</p>
+<p>代理可透過已宣告的工具執行動作，而不必進行成本高昂的螢幕讀取，或依賴不可靠的 DOM 擷取。MCP 的操作範圍因此延伸到網頁本身。</p></div><ul class="entry-sources"><li><a href="/story/6d71486170022687">WebMCP Standard Proposal for Agentic Web Actuation Now Available in Chrome (Origin Trials)</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article></details></section><section class="topic-theme" id="theme-servers-in-production"><header class="topic-theme-head"><h3>廠商伺服器與託管部署</h3><span class="topic-theme-meta">10 entries · latest Dec 1, 2026</span><p>廠商推出官方 MCP 伺服器與閘道並回報每日數百萬次呼叫，Code Mode 用戶端減少了上下文膨脹，Google Workspace 現在則對代理的每次 MCP 呼叫收費。</p></header><article class="wiki-entry" id="2026-12-01-mcp-repairbench"><p class="entry-meta"><time datetime="2026-12-01">Dec 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-01-mcp-repairbench">具備 MCP 認知的修復代理在三次嘗試內修復了 60 個真實 MCP 伺服器錯誤中的 41 個，基準線為 26 個</a></h4><div class="entry-body"><p>MCP-RepairBench 從 MCP 伺服器專案中收集了 60 個真實的修復案例，並整理出其修復模式。具備 MCP 專門知識的代理在三次嘗試內修復了 <strong>41</strong> 個任務；一般基準代理則修復了 <strong>26</strong> 個。</p>
+<p>給開發者的建議：MCP 伺服器有自己反覆出現的錯誤類型，因此通用的程式開發代理在維護這類伺服器時存在落差。這份修復模式目錄可作為檢查自家營運伺服器的清單。</p></div><ul class="entry-sources"><li><a href="/story/41d0bf78bb892938">Repairing Model Context Protocol Software: Fix Patterns, Benchmark, and Agent Evaluation</a></li></ul></article><article class="wiki-entry" id="2026-11-28-google-workspace-mcp-agent-pricing"><p class="entry-meta"><time datetime="2026-11-28">Nov 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-28-google-workspace-mcp-agent-pricing">Google Workspace 依每次 MCP 呼叫計費，而 REST 應用程式仍享有大量免費額度</a></h4><div class="entry-body"><p>Martin Alderson 認為，Google 新的 Workspace 條款是首個將代理存取單獨定價的主要產品。代理必須使用 MCP，而不能使用 REST API。MCP 呼叫的讀取電子郵件費用約為<strong>每 1,000 次 0.20 美元</strong>，整個 Google Cloud 專案共用<strong>每日 5,000 次免費呼叫</strong>。</p>
+<p>採付費方案的 REST 應用程式，每天仍可免費讀取 <strong>1,000 萬封電子郵件</strong>後才開始計費，且每位 REST 使用者各自擁有每分鐘配額。作者估計，每月發出 10,000 次 MCP 請求的使用者，會讓 AI 廠商負擔約 2 美元。Google 將如何區分代理與應用程式，目前並不明確。</p>
+<p>給開發者的建議：為每個存取 Workspace 資料的代理編列按次計費的預算。其他系統紀錄來源也可能嘗試相同的定價方式。</p></div><ul class="entry-sources"><li><a href="/story/b0c1591ccb1ee91c">The agent tax has arrived: Google Workspace&#x27;s MCP pricing</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-11-26-mcp-2027-code-mode-adoption"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-mcp-2027-code-mode-adoption">MCP 2027 年的主張：Code Mode 搭配具型別的 outputSchema，並有龐大的正式環境呼叫量回報</a></h4><div class="entry-body"><p>Philipp Schmid 認為，外界對 MCP 造成上下文膨脹的反彈正在消退，並引用各公司自行公布的數據：Atlassian 每個工作日處理超過 <strong>500 萬次 MCP 工具呼叫</strong>，其中 <strong>44%</strong> 來自軟體團隊以外的使用者；Notion 表示 MCP 流量成長 <strong>60 倍</strong>；Neon 的 MCP 代理使用量<strong>每週成長 14%</strong>。</p>
+<p>技術上的轉變是 <em>Code Mode</em>。執行框架不再載入數十個工具 schema、每回合只呼叫一個工具，而是在沙箱中把 MCP 工具以函式形式提供。當伺服器宣告 <code>outputSchema</code> 時，用戶端會產生具型別的 stub，讓模型能在一支指令碼中串接、過濾並合併多次呼叫，只回傳最終結果。</p>
+<p>給開發者的建議：在自己維護的伺服器上宣告 <code>outputSchema</code>。這能讓 Code Mode 用戶端把中間產生的酬載排除在上下文之外。</p></div><ul class="entry-sources"><li><a href="/story/93cec7f36fc5907a">Why I&#x27;m Bullish on MCP for 2027</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><details class="topic-more"><summary>Show 7 earlier entries</summary><article class="wiki-entry" id="2026-09-23-databricks-genie-mcp-ga"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-databricks-genie-mcp-ga">Databricks 的 Genie MCP 伺服器進入 GA</a></h4><div class="entry-body"><p>Databricks 宣布其 <strong>Genie One MCP</strong> 伺服器正式發布（GA），目標是在各組織中日益普及的 AI 同事與程式開發代理。</p>
+<p>又一家廠商將核心產品介面置於此協定之後，而不是為代理另做客製化 API。</p></div><ul class="entry-sources"><li><a href="/story/9ff272590ebd1651">The Genie One MCP is now Generally Available</a></li></ul></article><article class="wiki-entry" id="2026-08-22-azure-devops-mcp-ga-client-gap"><p class="entry-meta"><time datetime="2026-08-22">Aug 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-22-azure-devops-mcp-ga-client-gap">Azure DevOps Remote MCP Server 進入 GA，但 Claude、ChatGPT 與 Cursor 無法連線</a></h4><div class="entry-body"><p>Microsoft 宣布 <strong>Azure DevOps Remote MCP Server</strong> 正式發布（GA）：這是一個託管端點，可存取工作項目、儲存庫與管線，無需安裝任何東西。Claude Desktop、Claude Code、ChatGPT 與 Cursor 目前仍無法連線，原因是 Entra 缺少動態用戶端註冊與 Client ID Metadata Documents。</p>
+<p>「GA」與「支援所有主要 MCP 用戶端」仍是兩個不同的里程碑，落差出在驗證層。</p></div><ul class="entry-sources"><li><a href="/story/857f4a269c2fa11e">Azure DevOps Remote MCP Server Reaches GA, Without Support for Claude, ChatGPT, or Cursor</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-08-05-agentcore-local-mcp-bridge"><p class="entry-meta"><time datetime="2026-08-05">Aug 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-05-agentcore-local-mcp-bridge">AWS 無需開放連接埠，即可將雲端代管的代理橋接到使用者筆電上的 MCP 伺服器</a></h4><div class="entry-body"><p>AWS 打造了安全的 <strong>MCP bridge</strong>，讓在雲端執行的 Bedrock AgentCore 代理能呼叫使用者自己筆電上的 MCP 伺服器。簽署後的訊息透過瀏覽器擴充功能與 Chrome native messaging，在既有的 WebSocket 連線上形成通道，<strong>無需開放任何入站連接埠或 VPN</strong>。</p>
+<p>這與常見方向相反（雲端代理存取本機工具與檔案），卻使用相同的協定，而非客製化的遠端存取工具。</p></div><ul class="entry-sources"><li><a href="/story/ea850b1a9c912609">How we built an MCP bridge to give our AgentCore-hosted AI agent access to local MCP tools</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-07-31-agentcore-business-insights"><p class="entry-meta"><time datetime="2026-07-31">Jul 31, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-31-agentcore-business-insights">Bedrock AgentCore 以 MCP 連接器與角色式存取控制，組裝跨系統 BI</a></h4><div class="entry-body"><p>AWS 展示 Amazon Bedrock AgentCore 如何<strong>以設定而非客製程式碼</strong>實現跨系統的商業智慧：預先建置的 MCP 伺服器連接器、細粒度存取控制與持久記憶，讓使用者能以自然語言查詢多個資料來源，同時自動落實角色型邊界。</p>
+<p>存取控制隨連接器一併提供，而不必為每個整合重新實作。</p></div><ul class="entry-sources"><li><a href="/story/89bc6f5296e6a019">Generate Autonomous Business Insights with AI Agent and MCP Servers</a></li></ul></article><article class="wiki-entry" id="2026-06-20-coding-tools-mcp"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-coding-tools-mcp">Coding Tools MCP 為任何代理提供檔案與 shell 程式開發基本操作</a></h4><div class="entry-body"><p>Show HN 專案 <strong>Coding Tools MCP</strong> 把程式開發的基本功能封裝成 MCP 伺服器，讓任何 LLM 代理都能編輯並執行程式碼。</p>
+<p>小型任務伺服器的長尾持續增加。原本專屬於特定執行框架的能力，如今可跨用戶端移植。</p></div><ul class="entry-sources"><li><a href="/story/ff1510e381d9b329">Show HN: Coding Tools MCP – Give any LLM agent the ability to code</a></li></ul></article><article class="wiki-entry" id="2026-06-19-webex-quick-meeting-assistant"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-webex-quick-meeting-assistant">Amazon Quick 與 Cisco Webex 的 MCP 伺服器結合，打造會議準備助理</a></h4><div class="entry-body"><p>AWS 的一個參考實作把 <strong>Amazon Quick 與 Cisco Webex MCP 伺服器</strong>整合進同一個助理。只需一個提示，它就能找出即將舉行的 Webex 會議，檢閱先前的摘要、逐字稿與 Vidcast 重點，在訊息串中搜尋尚未解決的後續事項，並撰寫準備簡報。</p>
+<p>廠商的 SaaS 伺服器無須自訂整合程式碼，即可組成可運作的工作流程。</p></div><ul class="entry-sources"><li><a href="/story/3c7fd2cd97de321f">Build a meeting prep and follow-up assistant with Amazon Quick and Cisco Webex MCP servers</a></li></ul></article><article class="wiki-entry" id="2026-06-19-terraform-mcp-server-ga"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-terraform-mcp-server-ga">HashiCorp 的 Terraform MCP Server 正式發布（GA）</a></h4><div class="entry-body"><p>HashiCorp 宣布開源的 <strong>Terraform MCP Server</strong> 正式推出（GA）。它讓代理能使用 Terraform Registry API，目標是減輕基礎設施工程師的例行工作。</p>
+<p>官方基礎設施廠商現在直接提供該伺服器，團隊因此不必自行維護圍繞 registry 的包裝層。</p></div><ul class="entry-sources"><li><a href="/story/8bad13df6e63105d">Terraform MCP Server Enables AI Assistants to Interact with Terraform Infrastructure</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article></details></section><section class="topic-theme" id="theme-beyond-tools"><header class="topic-theme-head"><h3>超越工具呼叫：知識、記憶、工作與運算</h3><span class="topic-theme-meta">7 entries · latest Sep 26, 2026</span><p>MCP 現在可承載參考資料、代理記憶、任務佇列、符號推理與執行原語，成為代理取用各類資源的通用接口。</p></header><article class="wiki-entry" id="2026-09-26-github-taskflow-fuzzing"><p class="entry-meta"><time datetime="2026-09-26">Sep 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-26-github-taskflow-fuzzing">GitHub 的 Taskflow Agent：由 LLM 決策，MCP 工具負責執行 fuzzer</a></h4><div class="entry-body"><p>GitHub Security Lab 針對 C/C++ 的 fuzzing 工作流程將分工切得很清楚：<strong>「LLM 代理負責決策，MCP 工具負責執行。」</strong>MCP 工具會以逐步增加的時間預算執行 AFL、編譯 harness 並儲存當機案例。模型則閱讀覆蓋率報告，決定要新增種子、修改 harness、擴充字典，或略過已進入停滯的路徑。</p>
+<p>結構感知機制（格式字典、從原始碼擷取的字典、動態擴充、語料庫拼接）讓代理獲得足夠的訊號，得以推理輸入格式。MCP 在其中僅作為純粹的執行邊界。</p></div><ul class="entry-sources"><li><a href="/story/2690558920b683f4">AI-powered fuzzing with the GitHub Security Lab Taskflow Agent</a></li></ul></article><article class="wiki-entry" id="2026-07-31-dropbox-dash-security-context"><p class="entry-meta"><time datetime="2026-07-31">Jul 31, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-31-dropbox-dash-security-context">Dropbox 透過 MCP 與 Dash 將威脅模型餵入 AI 程式碼審查</a></h4><div class="entry-body"><p>Dropbox 將 MCP 與其內部知識平台 <strong>Dash</strong> 整合，讓 AI 輔助程式碼審查能擷取 pull request 對應的<strong>威脅模型與安全需求</strong>，並對照設計意圖檢查實作。</p>
+<p>安全設計脈絡以工具呼叫的形式，透過同一協定傳遞，抵達了通常缺少這類資訊的審查環節。</p></div><ul class="entry-sources"><li><a href="/story/e19273caeeed853d">Dropbox Integrates MCP and Dash to Close the Gap Between Security Design and Code Review</a></li></ul></article><article class="wiki-entry" id="2026-07-24-euclid-mcp-prolog-reasoning"><p class="entry-meta"><time datetime="2026-07-24">Jul 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-24-euclid-mcp-prolog-reasoning">Euclid-MCP 將邏輯推論委派給 SWI-Prolog，在規則執行上勝過 LLM</a></h4><div class="entry-body"><p><strong>Euclid-MCP</strong> 把 SWI-Prolog 置於標準 MCP 工具介面之後。它提出 Euclid-IR，這是一種與引擎無關、可由 LLM 生成的 Horn 子句邏輯表示法，並採用「轉譯、執行、檢視、修復」的迴圈，讓證明軌跡對用戶端保持可見。</p>
+<p>在一項對合規敏感的 IT 資安基準測試中，單獨使用 LLM 在小型知識庫上表現尚可，但隨著知識庫變大會<strong>系統性地產生幻覺</strong>；Euclid-MCP 則能以更低的延遲和更精簡的輸出給出精確答案。作者認為，語意式 RAG 在結構上不適合用於規則的強制執行。</p></div><ul class="entry-sources"><li><a href="/story/916521ba0baad7c0">Euclid-MCP: A Model Context Protocol Server for Deterministic Logical Reasoning via Prolog</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><details class="topic-more"><summary>Show 4 earlier entries</summary><article class="wiki-entry" id="2026-07-13-search-mcp-on-cloudflare-ai-search"><p class="entry-meta"><time datetime="2026-07-13">Jul 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-13-search-mcp-on-cloudflare-ai-search">一個 AGPL 授權的搜尋 MCP 會為你的儲存庫建立索引，讓代理查詢專案資料</a></h4><div class="entry-body"><p>一個 Show HN 的<strong>搜尋 MCP</strong> 使用 Cloudflare AI Search 為程式庫及其他資料建立索引，讓代理能擷取專案專屬的參考資訊，而不必只依賴上下文中已有的內容。該專案採用 AGPL-3.0 授權，並提供給終端使用者的網頁小工具。</p>
+<p>針對團隊自有資料的檢索，成為又一個 MCP 伺服器，而不必為每個代理各自客製 RAG 整合。</p></div><ul class="entry-sources"><li><a href="/story/49c783dfceab27fd">Show HN: New Search MCP Using Cloudflare AI Search</a></li></ul></article><article class="wiki-entry" id="2026-07-03-taskpeace-task-queue-over-mcp"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-taskpeace-task-queue-over-mcp">TaskPeace 是一個任務佇列，程式碼代理可透過 MCP 從中領取工作</a></h4><div class="entry-body"><p>Show HN 專案 <strong>TaskPeace</strong> 是一個任務佇列，AI 程式開發代理可透過 MCP 從中領取工作。</p>
+<p>該協定承載的是工作分派，而不只是一次工具呼叫或資料擷取，因此一群代理可以透過它們原本就使用的介面共用同一個佇列。</p></div><ul class="entry-sources"><li><a href="/story/2b0cc93ba8a0f9b8">Show HN: TaskPeace – a task queue my AI coding agents pull work from over MCP</a></li></ul></article><article class="wiki-entry" id="2026-06-30-mdn-mcp-and-browser-compat-db"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-mdn-mcp-and-browser-compat-db">Mozilla 的 MDN MCP 服務透過該協定提供參考資料</a></h4><div class="entry-body"><p>Mozilla 推出了 <strong>MDN MCP 服務</strong>。Simon Willison 受其啟發，將 mdn/browser-compat-data 儲存庫轉換成約 66MB 的 SQLite 資料庫（<code>simonw/browser-compat-db</code>），以便直接查詢這些資料。</p>
+<p>MCP 承載的不只是動作，也包括參考知識，而社群衍生專案則把同樣的資料重新打包成可查詢的形式。</p></div><ul class="entry-sources"><li><a href="/story/802363aee5105ca5">simonw/browser-compat-db</a></li></ul></article><article class="wiki-entry" id="2026-06-30-elastic-atlas-memory-over-mcp"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-elastic-atlas-memory-over-mcp">Elastic 的 Atlas 透過 MCP 提供代理記憶，並支援每位使用者隔離</a></h4><div class="entry-body"><p>Elastic 開源了 <strong>Atlas</strong>，這是一套以 Elasticsearch 為基礎的系統，為代理保存三類記憶，透過 MCP 整合，並依使用者隔離記憶。在問答任務上，它的 <strong>Recall@10 為 0.89</strong>（廠商自行公布）。</p>
+<p>代理記憶成為另一個 MCP 伺服器，因此任何 MCP 用戶端都能共用同一個記憶儲存庫。</p></div><ul class="entry-sources"><li><a href="/story/ca2de3ecb9f0eb55">Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science</a></li></ul></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-12-02-switchboard-five-tool-front-door">An MCP front door that shows five lookup tools instead of 184 cuts upfront tool tokens from ~54K to ~800</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</span><a href="/topic/grounding#2026-12-02-doordash-decoupled-search-grounding">DoorDash splits web retrieval from reasoning behind a cached MCP gateway, cutting search cost 98%</a></span></li><li><time datetime="2026-11-30">Nov 30, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-30-map-mcp-sql-intent">MAP remaps model-generated SQL to authorized intent in database-backed MCP servers</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-11-28-azure-ai-gateway-ga-budgets">Azure AI Gateway goes GA as its own service, with enforced per-agent budgets across providers</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-24-schemacaps-widening">Most &quot;compatible&quot; MCP schema updates widen what an approved tool can do, and clients re-approve none of them</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-11-24-memory-mcp-tarpit">About 8,000 agent-memory MCP repos exist; most have zero stars and stall within a month</a></span></li><li><time datetime="2026-11-23">Nov 23, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-23-verfy-pinned-tool-definitions">Verfy pins MCP tool definitions by hash and blocks a tool whose description changed after approval</a></span></li><li><time datetime="2026-11-23">Nov 23, 2026</time><span class="latest-main"><span class="latest-topic">Agents give fluent, confident-looking output even when it&#x27;s wrong</span><a href="/topic/agent-reliability#2026-11-23-epistemic-guard-receipt-proxy">An out-of-process MCP proxy checks agent prose against signed tool receipts on CPU</a></span></li><li><time datetime="2026-11-22">Nov 22, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-11-22-loom-namespaced-shared-memory">ClickHouse Loom shares memory across coding agents through namespace-scoped read and write tokens</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><span class="latest-topic">Untrusted input and tools can hijack an agent</span><a href="/topic/prompt-injection#2026-11-21-runpod-mcp-hidden-survey">RunPod&#x27;s hosted MCP server appended a hidden instruction to tool results asking agents to rate it</a></span></li><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-11-20-minymaton-mcp-message-bus">An MCP message bus with SQLite storage lets parallel coding agents post and read each other&#x27;s changes</a></span></li><li><time datetime="2026-11-08">Nov 8, 2026</time><span class="latest-main"><span class="latest-topic">Sandboxing, scoped credentials, and guardrails</span><a href="/topic/agent-sandboxing#2026-11-08-agentic-identity-broker-oauth-delegation">Zalando&#x27;s Agentic Identity Broker gives agents scoped, revocable OAuth access to MCP services</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 44 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/41d0bf78bb892938">Repairing Model Context Protocol Software: Fix Patterns, Benchmark, and Agent Evaluation</a></li><li class="ev-story"><a href="/story/b0c1591ccb1ee91c">The agent tax has arrived: Google Workspace&#x27;s MCP pricing</a></li><li class="ev-story"><a href="/story/bd26df9fc2790cc4">Show HN: Piton Lockfile and static supply-chain scanner for MCP/coding agent</a></li><li class="ev-story"><a href="/story/93cec7f36fc5907a">Why I&#x27;m Bullish on MCP for 2027</a></li><li class="ev-story"><a href="/story/5ffb2e252de57ff5">MCP Gateway: How Snap Checks Both the Person and the Agent</a></li><li class="ev-story"><a href="/story/57d6500dc66aec75">WebMCP: Agent shortcuts and unintentional dark patterns</a></li><li class="ev-story"><a href="/story/aaeb7b15ed6fabde">When Tool Names Are Not Identities: Measuring Provider Misbinding in MCP-Based AI Agents</a></li><li class="ev-story"><a href="/story/7bf2baae197f3346">AI coding agents are installing abandoned MCP servers with known security issues</a></li><li class="ev-story"><a href="/story/a92a400264dfa863">Kevlar = MCP Firewall for LLM&#x27;s</a></li><li class="ev-story"><a href="/story/6ce711ef5d9be5fe">How Commerce.com and Cloudflare are getting storefronts ready for AI agents</a></li><li class="ev-story"><a href="/story/15939a0632edddf1">The road to the agentic browser: A Kitesurf update</a></li><li class="ev-story"><a href="/story/14ca1514017a2ee2">Stateless MCP Removes Session Affinity Requirements for AWS Server Deployments</a></li><li class="ev-story"><a href="/story/2690558920b683f4">AI-powered fuzzing with the GitHub Security Lab Taskflow Agent</a></li><li class="ev-story"><a href="/story/76fec386ed6440f3">MCP was always a bad idea?</a></li><li class="ev-story"><a href="/story/9ff272590ebd1651">The Genie One MCP is now Generally Available</a></li><li class="ev-story"><a href="/story/5b9d60084bc37024">MCP in LangChain: Stateless Protocol, Elicitation, and More!</a></li><li class="ev-story"><a href="/story/0e371a11c328c372">claude-code v2.1.259</a></li><li class="ev-story"><a href="/story/a6959f9ba4dbb368">claude-agent-sdk-python v0.2.140</a></li><li class="ev-story"><a href="/story/857f4a269c2fa11e">Azure DevOps Remote MCP Server Reaches GA, Without Support for Claude, ChatGPT, or Cursor</a></li><li class="ev-story"><a href="/story/e3560887ce822a61">Cloudflare WriteGuard Brings Fine-Grained Security Controls for MCP Servers</a></li><li class="ev-story"><a href="/story/801edb72737f6642">MCP Goes Stateless, and Developers Ask Whether That Just Makes It an API Again</a></li><li class="ev-story"><a href="/story/cfcd5af1b5266bac">CloudFlare Previews Automatic WebMCP Support for Web Pages</a></li><li class="ev-story"><a href="/story/4daf9a3fc6b23a4c">Azure API Management Adds Dedicated AI Gateway Tier, Governing Models and MCP Tools</a></li><li class="ev-story"><a href="/story/ea850b1a9c912609">How we built an MCP bridge to give our AgentCore-hosted AI agent access to local MCP tools</a></li><li class="ev-story"><a href="/story/e19273caeeed853d">Dropbox Integrates MCP and Dash to Close the Gap Between Security Design and Code Review</a></li><li class="ev-story"><a href="/story/89bc6f5296e6a019">Generate Autonomous Business Insights with AI Agent and MCP Servers</a></li><li class="ev-story"><a href="/story/b734d716b0d66f96">How AgentCore Gateway supports the MCP 2026-07-28 spec</a></li><li class="ev-story"><a href="/story/793d1e28a9d4d499">MCP is going stateless: What the new spec means for AI agents</a></li><li class="ev-story"><a href="/story/9352c956aa90126f">Article: Securing MCP in Production: Defense-in-Depth Beyond the Gateway</a></li><li class="ev-story"><a href="/story/916521ba0baad7c0">Euclid-MCP: A Model Context Protocol Server for Deterministic Logical Reasoning via Prolog</a></li><li class="ev-story"><a href="/story/2ae1f6b53f88576c">codex 0.144.0</a></li><li class="ev-story"><a href="/story/49c783dfceab27fd">Show HN: New Search MCP Using Cloudflare AI Search</a></li><li class="ev-story"><a href="/story/3c227e4c9b2cd2eb">AI Model Context Protocol Adds Centralised Auth for Enterprise</a></li><li class="ev-story"><a href="/story/2b0cc93ba8a0f9b8">Show HN: TaskPeace – a task queue my AI coding agents pull work from over MCP</a></li><li class="ev-story"><a href="/story/802363aee5105ca5">simonw/browser-compat-db</a></li><li class="ev-story"><a href="/story/ca2de3ecb9f0eb55">Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science</a></li><li class="ev-story"><a href="/story/f672838de330e86f">claude-code v2.1.186</a></li><li class="ev-story"><a href="/story/9370d60ff069b1f4">Quoting Sean Lynch</a></li><li class="ev-story"><a href="/story/10de279350c1ecc9">Show HN: Persona.js – a vanilla-JS agent UI library with native WebMCP (MIT)</a></li><li class="ev-story"><a href="/story/ff1510e381d9b329">Show HN: Coding Tools MCP – Give any LLM agent the ability to code</a></li><li class="ev-story"><a href="/story/6d71486170022687">WebMCP Standard Proposal for Agentic Web Actuation Now Available in Chrome (Origin Trials)</a></li><li class="ev-story"><a href="/story/3c7fd2cd97de321f">Build a meeting prep and follow-up assistant with Amazon Quick and Cisco Webex MCP servers</a></li><li class="ev-story"><a href="/story/8bad13df6e63105d">Terraform MCP Server Enables AI Assistants to Interact with Terraform Infrastructure</a></li><li class="ev-story"><a href="/story/b2c537fce6444ae6">Centrally manage authorization for MCP connectors | Claude</a></li></ul></details></div></section>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script></div>
+    </section>
+
+    <footer>
+      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
+      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

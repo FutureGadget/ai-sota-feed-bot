@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/moe-inference",
   "source_hash": "7a0235d7b4a1399f6c384f3c460b5ce147deb555488609ae63f680fbe106e363",
-  "translated_at": "2026-12-06T08:48:04.914543+00:00",
+  "translated_at": "2026-12-07T05:21:15.898314+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "moe-inference",
@@ -81,49 +81,63 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a pattern across independent work, not one event: early November brought an NVIDIA post on fitting a 124B MoE onto one DGX Spark and a Show HN project, MoEShift, claiming faster MoE inference with half the RAM. A Nov 13 arXiv paper then took the same data-movement problem to TPUs with a fused kernel that also balances uneven expert loads.",
+    "tldr": "這是多項獨立工作呈現的趨勢，而非單一事件：11 月初 NVIDIA 發表文章，說明如何將 1,240 億參數的 MoE 放進單一 DGX Spark；Show HN 專案 MoEShift 則宣稱能以一半的 RAM 加速 MoE 推論。11 月 13 日的 arXiv 論文接著針對同一個資料搬移問題，在 TPU 上提出融合核心（fused kernel），同時平衡不均的專家負載。",
     "stale": false,
-    "whats_new": "Hugging Face (Nov 18) describes expert streaming in Transformers that runs a 180B-parameter MoE in 32GB of RAM, the largest model-to-memory ratio in this thread.",
-    "why_it_matters": "MoE serving is bound by moving expert weights, not FLOPs, so memory traffic and expert load balance decide which models fit your hardware and how fast they run.",
-    "take_for_builders": "Before sizing hardware for an MoE, measure peak memory and expert-load traffic with streaming on and off; parameter count alone will mislead you.",
+    "whats_new": "Hugging Face（11 月 18 日）介紹了 Transformers 中的專家串流（expert streaming）功能，可在 32GB RAM 中執行 1,800 億參數的 MoE，是此串討論中模型與記憶體比例最高的案例。",
+    "why_it_matters": "MoE 的部署與服務瓶頸在於搬移專家權重，而非 FLOPs，因此記憶體流量與專家負載平衡，決定了哪些模型能在你的硬體上執行，以及執行速度。",
+    "take_for_builders": "在為 MoE 規劃硬體前，應分別在開啟與關閉串流的情況下，量測尖峰記憶體與專家載入流量；僅看參數量會產生誤判。",
     "beats": [
       {
-        "kicker": "SMALL HARDWARE",
+        "kicker": "小型硬體",
         "tone": "launch",
-        "headline": "Large MoEs squeezed onto a DGX Spark and a Mac",
-        "summary": "Two unrelated projects attack the same RAM ceiling on single machines.",
+        "headline": "大型 MoE 被塞進 DGX Spark 與 Mac",
+        "summary": "兩個互不相關的專案，各自攻克單機上的同一道 RAM 上限。",
         "sids": [
           "b836eb939c37ffa5",
           "99fb85f961738c74"
         ]
       },
       {
-        "kicker": "KERNELS",
+        "kicker": "核心",
         "tone": "rising",
-        "headline": "Fuse-All kernel targets data movement and expert imbalance on TPUs",
+        "headline": "Fuse-All 核心針對 TPU 上的資料搬移與專家負載失衡",
         "sids": [
           "bd35aab13d66f65e"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "Transformers streams experts: 180B parameters in 32GB of RAM",
+        "headline": "Transformers 串流專家：32GB RAM 執行 1,800 億參數",
         "sids": [
           "ec56b5eff9affb1c"
         ]
       }
     ],
     "open_questions": [
-      "What tokens-per-second does Transformers expert streaming reach at 32GB, and on which storage tier?",
-      "Do the DGX Spark and MoEShift results publish RAM and throughput figures others can reproduce?",
-      "Does the Fuse-All kernel's load balancing ship in a public TPU serving stack?"
+      "Transformers 專家串流在 32GB 下能達到多少 tokens-per-second？使用的是哪一層儲存裝置？",
+      "DGX Spark 與 MoEShift 的成果是否公布了他人可重現的 RAM 與吞吐量數據？",
+      "Fuse-All 核心的負載平衡是否已納入公開的 TPU 服務堆疊？"
     ],
     "generated_at": "2026-11-19T00:12:35Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "726bcbc943a3f1ad",
+      "editorial.take_for_builders": "488245306c69b80f",
+      "editorial.why_it_matters": "8202e60c0ef07f84",
+      "editorial.tldr": "d73fcb65a50d9536",
+      "editorial.beats[0].kicker": "7008d1129f1bb1a2",
+      "editorial.beats[1].kicker": "cc80514bec9fd72a",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "701d00aa536787e2",
+      "editorial.beats[1].headline": "378c76f392d2cd9e",
+      "editorial.beats[2].headline": "8aeb747382b2e21d",
+      "editorial.beats[0].summary": "3b1b453b6c2ad478",
+      "editorial.open_questions[0]": "a6341e828479433a",
+      "editorial.open_questions[1]": "204bfb1448d0b40b",
+      "editorial.open_questions[2]": "3a6dc40569365c65",
       "days[0].items[0].editor_note": "57906bbe659bb42f",
       "days[1].items[0].editor_note": "f409764c8a25465e",
       "days[2].items[0].editor_note": "a4e352f46b43496c",

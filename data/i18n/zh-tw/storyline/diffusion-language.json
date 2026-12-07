@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/diffusion-language",
   "source_hash": "20a99797627064411823e47beefb703c0a057ac4c4aa048cbbbea73de69a6071",
-  "translated_at": "2026-12-06T08:42:05.289468+00:00",
+  "translated_at": "2026-12-07T05:19:05.911734+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "diffusion-language",
@@ -150,36 +150,36 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is now a run of independent arXiv papers on diffusion language models, not one event or vendor launch. It opened Nov 3 with hallucination in multimodal dLLMs, moved to which tokens can be committed in parallel (Nov 5), then to block-diffusion inference cost and speculative drafting (Nov 6-10).",
+    "tldr": "這個主題目前是一系列彼此獨立、探討擴散語言模型的 arXiv 論文，並非單一事件或廠商發表。它始於 11 月 3 日探討多模態 dLLM 的幻覺問題，接著轉向哪些 token 可以平行確定（11 月 5 日），再到區塊擴散的推論成本與推測式草稿（11 月 6 日至 10 日）。",
     "stale": false,
-    "whats_new": "Two Nov 19 papers attack the denoising step count directly: one calibrates the cheapest schedule per task, model and sampler instead of using one fixed schedule, and dLoop refines latents recurrently to commit more tokens per step.",
-    "why_it_matters": "The open problem for diffusion LMs has shifted from \"can they generate in parallel\" to \"how many denoising steps does a given workload really need\", which is the number that sets their serving latency and cost.",
-    "take_for_builders": "Do not plan capacity around diffusion LMs yet; if you evaluate one, record denoising steps per request and quality per task, because the schedule papers show the cheapest safe step count varies by workload.",
+    "whats_new": "11 月 19 日的兩篇論文直接處理去噪步數問題：一篇針對每個任務、模型與取樣器校準出成本最低的排程，而非使用單一固定排程；另一篇 dLoop 則以遞迴方式精煉潛在表示，讓每一步能確定更多 token。",
+    "why_it_matters": "擴散式 LM 的待解問題，已從「能否平行生成」轉為「特定工作負載究竟需要多少去噪步數」，而這個數字正是決定其部署與服務延遲及成本的關鍵。",
+    "take_for_builders": "目前不宜以擴散式 LM 為基礎規劃容量；若要評估，建議記錄每個請求的去噪步數與各任務的品質，因為這些排程論文顯示，最低成本且安全的步數會隨工作負載而異。",
     "beats": [
       {
-        "kicker": "RELIABILITY",
+        "kicker": "可靠性",
         "tone": "launch",
-        "headline": "Multimodal diffusion LMs inherit the hallucination problem",
-        "summary": "VIGOR orders mask predictions by visual gain to cut hallucinations in multimodal discrete diffusion LMs.",
+        "headline": "多模態擴散式 LM 同樣有幻覺問題",
+        "summary": "VIGOR 依視覺增益排序遮罩預測，以減少多模態離散擴散式 LM 的幻覺。",
         "sids": [
           "57b08f9866a26766"
         ]
       },
       {
-        "kicker": "PARALLEL DECODING",
+        "kicker": "平行解碼",
         "tone": "rising",
-        "headline": "Which tokens can be committed together without changing the output",
-        "summary": "Two papers replace the independent-sampling shortcut: one measures token coupling directly, the other simulates the continuous-time chain exactly.",
+        "headline": "哪些 token 可以一併確定而不改變輸出",
+        "summary": "兩篇論文取代了獨立取樣的捷徑做法：一篇直接衡量 token 之間的耦合，另一篇則精確模擬連續時間馬可夫鏈。",
         "sids": [
           "0491c6de7a511fb5",
           "2fb1a0f31494270f"
         ]
       },
       {
-        "kicker": "BLOCK DIFFUSION",
+        "kicker": "區塊擴散",
         "tone": "rising",
-        "headline": "Block diffusion gets sparse attention, overlapping blocks and draft trees",
-        "summary": "Work targets repeated prefix attention, block-boundary latency, and block-diffusion drafters for speculative decoding of autoregressive models.",
+        "headline": "區塊擴散加入稀疏注意力、重疊區塊與草稿樹",
+        "summary": "相關研究聚焦於重複前綴注意力、區塊邊界延遲，以及用於自迴歸模型推測式解碼的區塊擴散草稿模型。",
         "sids": [
           "5fbc35eb022e4033",
           "0aacbce5f85ac122",
@@ -187,10 +187,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "Fewer, better-chosen denoising steps: remasking, adaptive schedules, looped refinement",
-        "summary": "The latest papers decide when to revise a token and how many steps a workload needs, rather than speeding up each step.",
+        "headline": "更少、更精準的去噪步數：重新遮罩、自適應排程、迴圈式精煉",
+        "summary": "最新論文著重於判斷何時修正 token，以及工作負載需要多少步數，而非加快每一步的速度。",
         "sids": [
           "679b2c4e802619e6",
           "cbe67172baf08ac4",
@@ -199,17 +199,38 @@
       }
     ],
     "open_questions": [
-      "Does any inference framework or vendor ship diffusion LLM serving with parallel decoding?",
-      "Do task-calibrated denoising schedules keep quality on agentic and tool-calling workloads, not only the paper's benchmarks?",
-      "Do block-diffusion drafters like DForkTree beat standard autoregressive drafters on end-to-end tokens per second in a production speculative-decoding stack?",
-      "Does learned remasking transfer from Sudoku diagnostics to code and long-form text generation?",
-      "Is there a head-to-head latency and quality comparison of a diffusion LM against a same-size autoregressive model at matched serving cost?"
+      "是否有任何推論框架或廠商提供具備平行解碼的擴散式 LLM 部署與服務？",
+      "依任務校準的去噪排程，在代理式與工具呼叫工作負載上是否仍能維持品質，而不僅限於論文中的基準測試？",
+      "像 DForkTree 這樣的區塊擴散草稿模型，在正式環境的推測式解碼堆疊中，端到端每秒 token 數是否優於標準自迴歸草稿模型？",
+      "學習式重新遮罩能否從 Sudoku 診斷任務推廣到程式碼與長篇文字生成？",
+      "是否有在相同部署與服務成本下，將擴散式 LM 與同規模自迴歸模型進行延遲與品質正面比較的研究？"
     ],
     "generated_at": "2026-11-21T00:12:23Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "00c61dd40c97bd9a",
+      "editorial.take_for_builders": "2785513846c8e7a4",
+      "editorial.why_it_matters": "15cdf8099ff713d8",
+      "editorial.tldr": "6ff66cd68fd679d7",
+      "editorial.beats[0].kicker": "582890f0c8267413",
+      "editorial.beats[1].kicker": "f56ca77888e8e163",
+      "editorial.beats[2].kicker": "c0652019133184f2",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "4b2062f57ecc6c65",
+      "editorial.beats[1].headline": "eeb33ed1326af8d6",
+      "editorial.beats[2].headline": "2ca586eec389018b",
+      "editorial.beats[3].headline": "a5a3a8e7068ac6a6",
+      "editorial.beats[0].summary": "cc5d814f0cf97b59",
+      "editorial.beats[1].summary": "e0b3ea3e37ff3022",
+      "editorial.beats[2].summary": "d4ba6e4733bfc300",
+      "editorial.beats[3].summary": "9b2c60b0f6edd04e",
+      "editorial.open_questions[0]": "a53e9a894d2c4266",
+      "editorial.open_questions[1]": "9d65769f61f1bf96",
+      "editorial.open_questions[2]": "354fd9a405e9ced4",
+      "editorial.open_questions[3]": "668ba8df6f3f88e8",
+      "editorial.open_questions[4]": "7c6affe676ba3b51",
       "days[0].items[0].editor_note": "543355336d73e33f",
       "days[1].items[0].editor_note": "0df66fc4df11d7c4",
       "days[1].items[1].editor_note": "4651e35a31a8fc24",

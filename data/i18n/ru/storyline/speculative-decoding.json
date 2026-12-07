@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/speculative-decoding",
   "source_hash": "17e3ad2df39902cebd64dbd7dd7ae7d2becf10e35785ae7ec582115cdccd28f8",
-  "translated_at": "2026-12-06T08:21:41.671803+00:00",
+  "translated_at": "2026-12-07T05:03:27.784743+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding",
@@ -474,17 +474,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This slug used to track speculative decoding; after reclustering it holds 35 unrelated arXiv papers from Nov 9 onward whose only link is \"Large Language Models\" in the title. Read it as a research digest: most papers question how LLMs are evaluated, measure hallucination and uncertainty, or probe safety, with a few on infra such as LM-SimBench and MemOnce.",
+    "tldr": "Раньше этот слаг отслеживал speculative decoding, но после перекластеризации в нём оказались 35 несвязанных статей с arXiv начиная с 9 ноября, единственное общее у которых — «Large Language Models» в заголовке. Читать его стоит как исследовательскую подборку: большинство статей ставят под сомнение способы оценки LLM, измеряют галлюцинации и неопределённость или исследуют безопасность, а несколько посвящены инфраструктуре, например LM-SimBench и MemOnce.",
     "stale": false,
-    "whats_new": "Two more benchmarks landed Nov 25: Merlin-Bench finds 10 frontier LLMs struggle to produce proofs a formal verifier accepts, and VulnSafe scores eight models on 2,050 Chinese relational-safety prompts.",
-    "why_it_matters": "There is no single event here. The useful signal is that eval methodology itself keeps getting challenged (shifting human raters, adaptive users, unvalidated user simulators), which is the layer your agent eval harness depends on.",
-    "take_for_builders": "If your agent evals rely on a user simulator or LLM-as-judge, validate it against a small human-labeled set before trusting a week-over-week regression signal.",
+    "whats_new": "25 ноября вышли ещё два бенчмарка: Merlin-Bench показывает, что 10 передовых LLM с трудом строят доказательства, которые принимает формальный верификатор, а VulnSafe оценивает восемь моделей на 2050 китайских промптах по реляционной безопасности.",
+    "why_it_matters": "Единого события здесь нет. Полезный сигнал в другом: сама методология оценки постоянно подвергается сомнению (меняющиеся асессоры-люди, адаптивные пользователи, непроверенные симуляторы пользователей), а на этом слое держится ваш набор для оценки агентов.",
+    "take_for_builders": "Если ваши оценки агентов опираются на симулятор пользователя или LLM в роли судьи, проверьте его на небольшом наборе с разметкой людьми, прежде чем доверять сигналу о регрессии от недели к неделе.",
     "beats": [
       {
-        "kicker": "APPLIED",
+        "kicker": "ПРИКЛАДНЫЕ ЗАДАЧИ",
         "tone": "neutral",
-        "headline": "LLMs applied to AutoML, fault diagnosis, anomaly detection and program induction",
-        "summary": "Domain papers that use an LLM as a component; little here touches serving or agent infrastructure.",
+        "headline": "LLM в AutoML, диагностике неисправностей, обнаружении аномалий и индукции программ",
+        "summary": "Предметные статьи, где LLM служит одним из компонентов; к сервингу и агентной инфраструктуре почти ничего не относится.",
         "sids": [
           "3b4f703ae0a8f385",
           "5ddb49a19fc35296",
@@ -494,10 +494,10 @@
         ]
       },
       {
-        "kicker": "EVAL METHODS",
+        "kicker": "МЕТОДЫ ОЦЕНКИ",
         "tone": "rising",
-        "headline": "Papers question whether LLM evaluations measure what they claim",
-        "summary": "Human raters getting stricter, users adapting mid-conversation, unvalidated user simulators and name-only knowledge probes each can skew a score.",
+        "headline": "Статьи проверяют, измеряют ли оценки LLM то, что заявляют",
+        "summary": "Исказить результат могут по отдельности: всё более строгие асессоры-люди, пользователи, подстраивающиеся в ходе диалога, непроверенные симуляторы пользователей и проверки знаний только по названиям.",
         "sids": [
           "9c88a41fbb756af3",
           "dcfca63926ea22ea",
@@ -513,10 +513,10 @@
         ]
       },
       {
-        "kicker": "HALLUCINATION",
+        "kicker": "ГАЛЛЮЦИНАЦИИ",
         "tone": "rising",
-        "headline": "Uncertainty, abstention and decoding-time fixes for hallucination",
-        "summary": "Black-box uncertainty estimates, calibrated abstention thresholds, deception probes, and training-free multimodal decoding fixes, capped by a 116-paper survey.",
+        "headline": "Неопределённость, отказ от ответа и исправления галлюцинаций на этапе декодирования",
+        "summary": "Оценки неопределённости для чёрного ящика, калиброванные пороги отказа от ответа, зонды обмана и не требующие обучения исправления мультимодального декодирования; завершает подборку обзор из 116 статей.",
         "sids": [
           "3985de9df0cd2149",
           "0d292c5fdc2bf79f",
@@ -529,10 +529,10 @@
         ]
       },
       {
-        "kicker": "SAFETY",
+        "kicker": "БЕЗОПАСНОСТЬ",
         "tone": "rising",
-        "headline": "Framing attacks, jailbreak detection, malware triage and quantization backdoors",
-        "summary": "Security-side papers: how headline framing sways model judgments, detecting jailbreaks without an extra classifier, and repairing backdoors that only fire after quantization.",
+        "headline": "Атаки через фрейминг, обнаружение джейлбрейков, первичный разбор вредоносного ПО и бэкдоры при квантизации",
+        "summary": "Статьи о безопасности: как формулировка заголовка влияет на суждения модели, обнаружение джейлбрейков без дополнительного классификатора и исправление бэкдоров, срабатывающих только после квантизации.",
         "sids": [
           "501ef39353c40289",
           "8f0034965a63d29c",
@@ -541,10 +541,10 @@
         ]
       },
       {
-        "kicker": "INFRA & TRAINING",
+        "kicker": "ИНФРАСТРУКТУРА И ОБУЧЕНИЕ",
         "tone": "rising",
-        "headline": "Training simulators, memory-compressed long context and population-based RL",
-        "summary": "The platform-relevant slice: LM-SimBench for parallelism simulators, a survey of LLMs for AI infra, MemOnce's compact KV memory, and RL post-training methods for agents.",
+        "headline": "Симуляторы для обучения, длинный контекст со сжатой памятью и RL на основе популяций",
+        "summary": "Часть, важная для платформ: LM-SimBench для симуляторов параллелизма, обзор применения LLM в ИИ-инфраструктуре, компактная KV-память MemOnce и методы RL-посттренинга для агентов.",
         "sids": [
           "c4a35e75b732ef4a",
           "fb7a288ad791ee0d",
@@ -554,9 +554,9 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Merlin-Bench and VulnSafe add verifier-checked proofs and relational safety",
+        "headline": "Merlin-Bench и VulnSafe добавляют доказательства, проверяемые верификатором, и оценку реляционной безопасности",
         "sids": [
           "f3919f64a3d29ec3",
           "5b4989c7a72ddf00"
@@ -564,16 +564,41 @@
       }
     ],
     "open_questions": [
-      "Does MemOnce's reported 1313x smaller memory cache at 1M context hold up in an independent reproduction or open serving stack?",
-      "Do other labs adopt Merlin-Bench's verifier-checked proof protocol for agent evals?",
-      "Does the \"raters got pickier\" finding change how ChatGPT-style regressions are reported or re-tested?",
-      "Will reclustering pull speculative-decoding papers back into this slug, or does it stay a generic LLM-research grab-bag?"
+      "Подтвердится ли заявленное MemOnce сокращение кэша памяти в 1313 раз при контексте в 1M при независимом воспроизведении или в открытом стеке сервинга?",
+      "Примут ли другие лаборатории протокол Merlin-Bench с доказательствами, проверяемыми верификатором, для оценки агентов?",
+      "Изменит ли вывод о том, что «асессоры стали придирчивее», способ описания и повторной проверки регрессий в стиле ChatGPT?",
+      "Вернёт ли перекластеризация статьи о speculative decoding в этот слаг, или он так и останется универсальной подборкой исследований по LLM?"
     ],
     "generated_at": "2026-11-28T00:12:49Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "91d967ba5f95f298",
+      "editorial.take_for_builders": "12f4460743000011",
+      "editorial.why_it_matters": "e0a0b10f5d076df9",
+      "editorial.tldr": "0ac17b3a0110ddeb",
+      "editorial.beats[0].kicker": "79dfd370bb43b580",
+      "editorial.beats[1].kicker": "827a148e1a6b34e0",
+      "editorial.beats[2].kicker": "42a2cbbed8276fb1",
+      "editorial.beats[3].kicker": "8aae1e6d7a9d49d6",
+      "editorial.beats[4].kicker": "9af6d972619a31de",
+      "editorial.beats[5].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "7c673edf3b4a70e8",
+      "editorial.beats[1].headline": "bb952b63ee7bd131",
+      "editorial.beats[2].headline": "8071b777f809001f",
+      "editorial.beats[3].headline": "b008cbe4b1c88ed9",
+      "editorial.beats[4].headline": "664aa6f4c72e3860",
+      "editorial.beats[5].headline": "ef4d7f1e214a983d",
+      "editorial.beats[0].summary": "36452956be2b5989",
+      "editorial.beats[1].summary": "c34612e682225985",
+      "editorial.beats[2].summary": "1e113033ba537ea5",
+      "editorial.beats[3].summary": "4be8427d92b8e6c8",
+      "editorial.beats[4].summary": "60e00dfd5a86a36f",
+      "editorial.open_questions[0]": "b9512f24ca96e961",
+      "editorial.open_questions[1]": "a2c13cf13ce6ec35",
+      "editorial.open_questions[2]": "acadd0b3aca89d41",
+      "editorial.open_questions[3]": "c0f52f240c95eabc",
       "days[0].items[0].editor_note": "c6a27000ae5f252c",
       "days[0].items[1].editor_note": "f73983497bd70a94",
       "days[1].items[0].editor_note": "d7648e7d436dff0e",

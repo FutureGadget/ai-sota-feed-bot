@@ -1,0 +1,872 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/grounding",
+  "source_hash": "0bb5a0e4196c00ebe454f8e76485af57240ef9d8a47bcd4b80b4c7d5f5ab2693",
+  "translated_at": "2026-12-07T05:31:24.536093+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "grounding",
+  "kind": "obstacle",
+  "title": "代理的答案品質，取決於它檢索到什麼，以及能否證明這一點",
+  "area": "grounding",
+  "status": "active",
+  "summary": "流暢的代理回答不等於有依據的回答：除非檢索內容夠新、取對範圍、取得成本夠低，而且有機制檢查答案確實由檢索結果支撐，否則模型會超出實際檢索到的內容作答。依據（grounding）是 [代理記憶](/topic/agent-memory) 底層的檢索與歸因問題。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>流暢的代理回答不等於有依據的回答：除非檢索內容夠新、取對範圍、取得成本夠低，而且有機制檢查答案確實由檢索結果支撐，否則模型會超出實際檢索到的內容作答。依據（grounding）是<a href=\"/topic/agent-memory\">代理記憶</a>底層的檢索與歸因問題。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>檢索架構應依任務個別選擇，而不是預設使用 embedding。</strong>正式環境中的團隊以純 SQL 回答精確問題，以知識圖譜處理關聯性強、重視來源溯源的問題，並把向量搜尋留給模糊的部分。無論是自行代管或託管，閘道都會在各種儲存之間做路由。最強的正式環境成果，多半歸功於代理底層受治理的資料層（例如 dbt 與語意模型），而非檢索方法本身。</p>\n<p><strong>無論採用哪種架構，檢索器都在持續進步。</strong>更好的文字與多模態 embedder、圖表的結構化擷取、由模型學習每次查詢該搜尋多少，以及找回<em>足夠的證據集合</em>而非排名最高的段落，都能在不更動儲存的情況下提升召回率。更好的檢索也意味著更少的搜尋呼叫，因此同時是成本與延遲的調節手段。</p>\n<p><strong>進入上下文的內容是一種預算。</strong>一個原始網頁可能夾帶數萬個 token 的樣板內容。預先壓縮、可重複使用的壓縮檢視，以及針對干擾性上下文強化的模型，都在處理同一種浪費。</p>\n<p><strong>尚未解決的問題是真實但具誤導性的證據。</strong>重新排列的顯著度、針對相近問題的真實證據，以及模仿正常條目的投毒 embedding，都能在沒有任何虛假陳述或注入指令的情況下改變代理的行為。已發表的防禦方法能降低攻擊成功率，但無法順利跨資料集或攻擊類型通用。</p>\n<p><strong>歸因正逐漸變得可強制執行。</strong>基準測試為引用支撐程度評分，驗證器逐項主張檢查 MCP 代理是否引用了正確來源，執行期防護在動作執行前對照事實依據進行檢查，而可稽核的領域則把決策（規則）與解釋（RAG）分開。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>依據（grounding）是每個引用來源或宣稱事實的代理答案底下的信任層：一旦出錯，代理雖然流暢卻無法驗證，這比明顯的失敗更糟，因為使用者不知道該不信任它。工程工作可分為三部分：選擇檢索架構（向量、圖、SQL，或涵蓋三者的閘道；參見 <a href=\"/topic/vector-kb\">vector-kb</a>）、在內容進入上下文前控制擷取的 token 成本（交叉參照<a href=\"/topic/agent-cost\">成本</a>），以及直接衡量歸因，而不是假設流暢的答案就是有依據的答案。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "retrieval-architecture",
+      "title": "選擇檢索架構：SQL、圖、閘道或託管服務",
+      "summary": "團隊依任務在精確 SQL、知識圖譜、自行代管閘道與託管搜尋之間選擇；正式環境的成效更多來自受治理的資料層，而非檢索技巧。",
+      "count": 11
+    },
+    {
+      "key": "better-retrievers",
+      "title": "更好的檢索器與更聰明的搜尋投入",
+      "summary": "更強的多模態 embedder、結構化圖表擷取、學習每次查詢的搜尋深度，以及集合充分性找回，各自都能在不更動儲存的情況下提升召回率。",
+      "count": 6
+    },
+    {
+      "key": "context-budget",
+      "title": "減少檢索放進上下文的內容",
+      "summary": "原始擷取的網頁會浪費數萬個 token；預先壓縮、可重複使用的壓縮檢視，以及抗干擾模型，可縮減或強化檢索到的上下文。",
+      "count": 4
+    },
+    {
+      "key": "adversarial-evidence",
+      "title": "不虛假卻會誤導的證據",
+      "summary": "真實但被重新排序、相近或模仿 embedding 的證據會改變代理行為；防禦方法會將呈現方式正規化或篩查文件，但目前都無法順利通用。",
+      "count": 6
+    },
+    {
+      "key": "proving-attribution",
+      "title": "證明答案有來源支撐",
+      "summary": "歸因如今已能被衡量與強制執行，包括引用基準測試、針對 MCP 代理的逐項主張來源驗證器、執行前對照事實依據的檢查，以及由規則引擎決策、RAG 負責解釋的做法。",
+      "count": 6
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-02-doordash-decoupled-search-grounding",
+      "topic": "grounding",
+      "date": "2026-12-02",
+      "title": "DoorDash 將網頁檢索與推理拆開，置於有快取的 MCP 閘道之後，使搜尋成本降低 98%",
+      "theme": "retrieval-architecture",
+      "html": "<p>DoorDash 的 <strong>Decoupled Search Grounding</strong> 是一個相容 MCP 的閘道，位於其查詢理解 LLM 與可互換的搜尋供應商（Serper、Exa、Tavily，以及 OpenAI/Anthropic 原生搜尋）之間。請求會先經過正規化，再依序進行精確比對與基於嵌入的語意快取查詢；只有在未命中時才會執行外部搜尋，失敗時則切換到其他供應商。</p>\n<p>報告的數據如下：</p>\n<ul><li>準確率與原生 grounding 相當：在 7,988 筆零售查詢上為 <strong>93.90% 對 93.40%</strong>。</li><li>每 1,000 次查詢的搜尋成本從 <strong>7.90 美元降至 0.11 美元</strong>（不含模型推論）。</li><li>檢索深度從 2 提高到 6，使 SimpleQA 從 78.7% 升至 84.9%；超過 6 之後增幅趨於平緩。</li></ul>\n<p>在時效性基準測試上，原生搜尋仍然勝出。對開發者的建議：自行掌控檢索層，讓供應商與快取都能抽換，但要為時效敏感的查詢保留即時搜尋路徑。</p>",
+      "evidence": [
+        {
+          "sid": "4aae6a72107a23f7",
+          "title": "DoorDash Cuts LLM Search Costs by 98% by Decoupling Retrieval from Reasoning"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        },
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28-shandu-post-write-citation-audit",
+      "topic": "grounding",
+      "date": "2026-11-28",
+      "title": "Shandu 在寫作完成後稽核每個引用句，並移除來源不支持的引用",
+      "theme": "proving-attribution",
+      "html": "<p>Shandu 4.0 是一個開源的本機深度研究代理。規劃、檢索、驗證、撰寫與稽核各自為獨立階段，並搭配確定性的 Python 檢查。報告寫成後，稽核器會逐一對照每個引用句、項目符號與表格列背後 <code>[n]</code> 標記所對應的證據，並移除缺乏支持的引用。</p>\n<p>其公開的範例以低成本的非思考模型執行，顯示了稽核能抓出的問題。一份含 36 個來源的報告，引用結果為 <strong>112 筆有支持、19 筆部分支持、1 筆移除</strong>，成本為 1.22 美元。另一次 25 個來源的執行中，121 筆引用有 20 筆被評為部分支持。每個模型角色都可以覆寫；README 指出大多數呼叫來自萃取階段，因此使用便宜的萃取器可降低成本。</p>\n<p>對開發者的建議：撰寫後的稽核流程是一種低成本做法，能讓研究代理輸出中的「部分支持」變得可見。</p>",
+      "evidence": [
+        {
+          "sid": "0fe8a1f1febc51fc",
+          "title": "Show HN: Shandu 4.0 – Local sleek deep research agent that audits every citation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-25-contradictory-docs",
+      "topic": "grounding",
+      "date": "2026-11-25",
+      "title": "文件互相矛盾時：程式碼代理能發現衝突，卻仍依循錯誤的頁面，多耗用最多 38% 的 token",
+      "theme": "adversarial-evidence",
+      "html": "<p>Microsoft 針對 Dev Proxy 文件中實際存在的三處矛盾，以三個模型進行了約 <strong>140</strong> 次代理執行測試。代理經常注意到兩個頁面互相矛盾，卻仍先照著錯誤的那份去做。當錯誤造成明顯故障（例如 404）時，所有代理都能恢復，但繞路會多耗費 <strong>38%</strong> 的 token。真正代價高昂的，是那些直到 CI 才暴露的隱性錯誤。</p>\n<p>對開發者的建議：文件漂移對代理而言是 grounding 失效，不只是讀者的困擾。應一併調和參考頁面、操作指南與範例，並提供一個能快速失敗的可見檢查機制。</p>",
+      "evidence": [
+        {
+          "sid": "9ff473bf95fb89a0",
+          "title": "Do inconsistent docs hurt AI coding agents? – Microsoft for Developers"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-23-grace-graphrag-evidence-interventions",
+      "topic": "grounding",
+      "date": "2026-11-23",
+      "title": "GRACE 以四種受控方式擾動 GraphRAG 證據，以顯示答案在哪些地方忽略或誤用證據",
+      "theme": "adversarial-evidence",
+      "html": "<p>GRACE 是一個包含 4,028 道題目的 GraphRAG 基準測試，題目取自 LC-QuAD 2.0 針對 Wikidata 的查詢。每道題目都會在四種受控的證據干預下重播，因此錯誤答案可追溯到模型如何整合檢索到的圖譜，而不僅僅是檢索本身。作者提出的 QCFSE-SA 方法將受控狀態下的準確率從 <strong>57.17%</strong> 提升至 <strong>62.78%</strong>。</p>\n<p>對開發者的建議：端到端的 RAG 準確率混合了檢索失敗與整合失敗。固定問題、擾動證據，即可將兩者區分開來。</p>",
+      "evidence": [
+        {
+          "sid": "4a7318bd3c25667f",
+          "title": "GRACE: Controlled Evidence Interventions for Diagnosing and Improving Knowledge Integration in GraphRAG"
+        }
+      ],
+      "also": [
+        {
+          "slug": "vector-kb",
+          "title": "External knowledge base: vector and graph retrieval"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-13-cited-but-unused",
+      "topic": "grounding",
+      "date": "2026-11-13",
+      "title": "RAG 中多達 15.7% 的引用主張來自模型記憶，而 NLI 引用檢查無法分辨",
+      "theme": "proving-attribution",
+      "html": "<p>該研究將檢索段落中的某項事實替換為錯誤版本後重新查詢。如果答案仍保留原本的事實，就表示該主張來自參數記憶，而引用錯誤標示了其出處。</p>\n<ul><li><strong>比例：</strong>在同一模型系列的五種規模以及另一個系列中，佔可引用主張的 1.2% 至 15.7%，且隨模型規模增大而上升。</li><li><strong>驗證失效：</strong>標準做法 NLI 檢查的表現等同隨機猜測，因為憑記憶作答的模型會挑選與其輸出一致的引用。</li><li><strong>最佳訊號：</strong>比較模型在有無上下文時的輸出分布，是十種歸因方法中最強的。作者表示，其準確度仍不足以據以採取行動。</li></ul>\n<p>能蘊含主張的引用只能證明兩者一致，不能證明模型真的用到了它。以上為論文所報告的結果。</p>",
+      "evidence": [
+        {
+          "sid": "9a823f949628f234",
+          "title": "Cited but Unused: Parametric Provenance in Retrieval-Augmented Generation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-29-provenanceguard-source-attribution",
+      "topic": "grounding",
+      "date": "2026-09-29",
+      "title": "ProvenanceGuard 逐項主張檢查 MCP 代理引用的來源是否確實是該事實的出處",
+      "theme": "proving-attribution",
+      "html": "<p>多工具代理可能陳述了正確的事實，卻歸因到錯誤的來源，例如某項事實實際記載於政策文件，卻引用帳戶紀錄。彙總式的忠實度分數無法偵測這種<strong>跨來源混淆</strong>。</p>\n<p>ProvenanceGuard 是一個生成後驗證器，它讀取附帶來源 ID 的工具呼叫軌跡，且從不彙總證據。它將答案拆分為各項主張，把每項主張導向最可能的來源，檢查是否有支持，再比對該來源與所引用的來源是否一致，並輸出<strong>逐項主張的判定結果與放行/攔截決策</strong>，無需重新訓練代理。</p>",
+      "evidence": [
+        {
+          "sid": "afa8c33f8eb7996a",
+          "title": "Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-rete-rule-engine-rag-explains",
+      "topic": "grounding",
+      "date": "2026-09-23",
+      "title": "ai-rete-rag：由 Rete 規則引擎做決策，RAG 只負責解釋",
+      "theme": "proving-attribution",
+      "html": "<p>針對必須可稽核的決策（放款、詐欺偵測、臨床分診），ai-rete-rag 以串聯方式執行兩套系統。<strong>純 Python 的 Rete 引擎評估 YAML 規則</strong>：相同的事實，每次都得出相同的判定。接著 RAG 從組織的政策文件中檢索段落，由 LLM 撰寫引用這些段落的白話說明，<strong>且無法更動判定結果</strong>。</p>\n<p>這樣的說明不會像模型的事後解釋那樣，與實際做出決定的依據產生偏差。另見<a href=\"/topic/agent-reliability\">代理可靠性</a>。</p>",
+      "evidence": [
+        {
+          "sid": "010b63f98f068ab0",
+          "title": "Show HN: AI·rete·RAG – a Rete rule engine decides, RAG explains why"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-20-mss-complement-sufficient-evidence",
+      "topic": "grounding",
+      "date": "2026-09-20",
+      "title": "對程式碼代理而言，應找回足夠的證據集合，而非排名最高的段落：73.0% 對 61.4%",
+      "theme": "better-retrievers",
+      "html": "<p>執行任務中途的程式開發代理，往往已讀過檢索器排名最高的大部分內容，而排序器的預算也可能被同一項事實的各種變體占滿。<strong>MSS-Complement</strong> 以代理擷取到的狀態為條件，透過三次語意呼叫，先提出一組共同足夠的集合，找出缺漏之處，再在預算內回傳 4 至 8 個來源單元。</p>\n<p>在 SERBench（來自 45 個程式庫的 500 個保留狀態）上，它在五個項目內取得完整證據集的比例為 <strong>73.0%，相較之下，基於嵌入的重排序為 61.4%</strong>。</p>",
+      "evidence": [
+        {
+          "sid": "7fc462ef107af5f9",
+          "title": "The Missing Complement: State-Conditioned Minimal Sufficient Evidence for Coding Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-raft-stateful-troubleshooting-rag",
+      "topic": "grounding",
+      "date": "2026-09-18",
+      "title": "RAFT 以比對中間狀態而非整份文件的方式檢索支援案例",
+      "theme": "retrieval-architecture",
+      "html": "<p>標準 RAG 將歷史支援案件視為靜態文件。<strong>RAFT</strong> 把每個已結案件抽象化為由時間軸條目組成的有向鏈，並<strong>以條目層級進行檢索</strong>，找出中間狀態與目前案件相符的過往案件，並回傳該案件的完整處理軌跡。</p>\n<p>對疑難排解代理而言，檢索單位應該反映工作實際展開的方式。應依任務選擇索引結構，就像在 SQL 與嵌入之間做選擇一樣。</p>",
+      "evidence": [
+        {
+          "sid": "3c1614530c348a79",
+          "title": "RAFT: A Stateful Retrieval-Augmented Framework for Troubleshooting Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-knowledge-graph-agent-patterns",
+      "topic": "grounding",
+      "date": "2026-09-18",
+      "title": "代理式 RAG 的四種知識圖譜模式，包括決策溯源",
+      "theme": "retrieval-architecture",
+      "html": "<p>Cassie Shum 在 InfoQ 的演講中，提出了以知識圖譜取代基本 RAG 來打造代理的四種模式：<strong>上下文打包、決策溯源、程式碼即事實、代理可見性</strong>。她展示了建構於圖譜之上的工程化框架，可縮短回饋迴圈並減少 token 用量。</p>\n<p>決策溯源將歸因直接納入檢索架構本身，而不是另外附加一個評分步驟。</p>",
+      "evidence": [
+        {
+          "sid": "2e72a2e5dfbc9181",
+          "title": "Presentation: From Retrieval to Reasoning: Building Production-Ready Agentic AI Systems with Knowledge Graphs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-16-reva-reusable-compression",
+      "topic": "grounding",
+      "date": "2026-09-16",
+      "title": "REVA 重複使用過去的注意力軌跡來壓縮 RAG 上下文，速度比逐次查詢的壓縮器快 5 到 15 倍",
+      "theme": "context-budget",
+      "html": "<p>REVA 將 RAG 壓縮視為資料探勘：它把生成器歷來的查詢與文件注意力彙整為<strong>以文件為鍵、與預算無關的分數儲存庫</strong>，然後在任意預算下產出純文字檢視，同時保留文件順序與標準 RAG 介面。</p>\n<p>作者指出，現有壓縮器相較於單純截斷的增益並不穩定，還可能增加延遲。REVA 的品質比它們高出 <strong>1.0 至 5.8 分</strong>，壓縮開銷降低 <strong>5.3 倍至 15.6 倍</strong>，且額外延遲不到 40ms。</p>",
+      "evidence": [
+        {
+          "sid": "bf9796fab67d335f",
+          "title": "REVA: Reusable Evidence View Aggregation for Context-Efficient RAG Serving"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-11-adaptive-instructed-retriever",
+      "topic": "grounding",
+      "date": "2026-09-11",
+      "title": "Databricks 的 Adaptive Instructed-Retriever 依每次查詢學習該搜尋多深，延遲減半",
+      "theme": "better-retrievers",
+      "html": "<p>Databricks 的檢索器以企業 schema 與自訂指示作為輸入，並使用<strong>強化學習（CISPO）</strong>來判斷何時一次平行搜尋就已足夠，何時問題需要循序的多跳搜尋，且搜尋成本已納入獎勵。</p>\n<p>它的答案品質與 Claude Sonnet 5 和 GPT-5.6 Luna 相當，端到端約 <strong>5.8 秒，延遲約為一半</strong>；該廠商並表示，在各種檢索預算下，其品質與成本曲線都優於對手。搜尋投入量因此成為針對每次查詢學習而來的決策，而非固定的步數。</p>",
+      "evidence": [
+        {
+          "sid": "9dba62cbb9d1736b",
+          "title": "Adaptive Instructed-Retriever: Frontier-Quality Search at 2x Lower Latency"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-09-kddi-buffmee-consumer-rag",
+      "topic": "grounding",
+      "date": "2026-09-09",
+      "title": "KDDI 以 Google 的 ADK 打造消費者 RAG 應用 Buffmee，以兼顧品質與回應時間",
+      "theme": "retrieval-architecture",
+      "html": "<p>日本大型電信業者 KDDI 以 Google 的 Agent Development Kit 打造了 <strong>Buffmee</strong>，這是一款消費者端 RAG 應用，回答以書籍、雜誌與網路媒體等<strong>逾 100 個來源</strong>為依據。設計目標是在多種媒體類型之間兼顧高生成品質與快速回應。</p>\n<p>在消費者規模下，品質與延遲之間的取捨預算本身就決定了檢索架構。部署與服務面的內容詳見 <a href=\"/topic/agent-latency\">agent latency</a>。</p>",
+      "evidence": [
+        {
+          "sid": "8a20aa410b6035c1",
+          "title": "How KDDI built Buffmee, a faster, reliable consumer RAG app"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-05-scone-neuron-editing",
+      "topic": "grounding",
+      "date": "2026-09-05",
+      "title": "SCoNE 透過強化對上下文敏感的神經元，讓 RAG 較不易受干擾，且無需微調",
+      "theme": "context-budget",
+      "html": "<p>當檢索到的文件同時混有有用與無關的上下文時，模型容易分心並產生幻覺。<strong>SCoNE</strong> 是一種免訓練的編輯方法：它找出歸因度高且跨輸入變異性高的情境感知 FFN 神經元，並只強化這些神經元。</p>\n<p>該方法只需少量探勘樣本，<strong>不需微調，也沒有推論時的額外負擔</strong>，並在多個知識密集型問答基準測試與兩種骨幹模型上，相較基線 RAG 方法取得一致的提升。此方法僅適用於自行代管的開放權重模型。</p>",
+      "evidence": [
+        {
+          "sid": "4be01fb545d6c7c4",
+          "title": "SCoNE: Selective Context-aware Neuron Editing for Robust Retrieval-Augmented Generation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-05-lazy-grounding-attack",
+      "topic": "grounding",
+      "date": "2026-09-05",
+      "title": "Lazy Grounding：針對相近問題的真實證據，最多可使搜尋代理的準確率下降 17.3 個百分點",
+      "theme": "adversarial-evidence",
+      "html": "<p>Lazy Grounding 顯示，搜尋代理不需要任何虛假文件也可能被誤導。研究使用會改變答案的基準測試問題改寫，每份注入的文件都<strong>如實支持一個相近的問題</strong>，卻會在原問題下被檢索出來，而代理會採用相近問題的答案。</p>\n<p>在 12 種模型與基準測試的組合中，準確率<strong>平均下降 5.9 個百分點，最多下降 17.3 個百分點</strong>。對檢索到的文字做事實查核無法攔截這種攻擊；必須檢查的是證據是否回答了<em>這個</em>問題。</p>",
+      "evidence": [
+        {
+          "sid": "a7ea832bc7e9c508",
+          "title": "Lazy Grounding: Attacking Search Agents with Factual Evidence"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-01-cloudflare-ai-search",
+      "topic": "grounding",
+      "date": "2026-09-01",
+      "title": "Cloudflare AI Search 將爬取、解析、embedding 與檢索整合為單一託管服務，並提供 MCP 端點",
+      "theme": "retrieval-architecture",
+      "html": "<p>Cloudflare AI Search 提供一套針對自訂資料、開箱即用的搜尋引擎：爬取、解析、嵌入與檢索都整合在<strong>單一搜尋端點</strong>之後，並支援多模態搜尋、可為沒有 sitemap 的頁面建立索引的「discover」模式，以及代理可直接查詢的公開 <code>/mcp</code> 與 <code>/search</code> 端點。</p>\n<p>這是把閘道模式做成託管服務：設定更快，但相較自行代管的架構，對分塊、嵌入與排序的掌控較少。</p>",
+      "evidence": [
+        {
+          "sid": "55636c14f8cd3609",
+          "title": "Cloudflare Extends AI Search to Make it Easier for Agents and Developers to Search Custom Data"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-wemm-embedding-multimodal",
+      "topic": "grounding",
+      "date": "2026-08-28",
+      "title": "騰訊的 WeMM-Embedding-9B 將文字、圖片、影片與文件嵌入同一個空間",
+      "theme": "better-retrievers",
+      "html": "<p>Tencent 在 Hugging Face 上發布 <strong>WeMM-Embedding-9B</strong>。該模型以 Qwen3.5 為基礎，可將文字、圖像、影片與視覺文件嵌入同一個 4,096 維空間。它在 MMEB-v2（78 個資料集）上取得<strong>平均 80.6 分</strong>，高於 Qwen3-VL-Embedding 的 77.8 分；在難度更高的 MMEB-v3（190 項任務）上取得 59.5 分。</p>\n<p>能原生嵌入投影片與大量圖表頁面的檢索器，不需額外的擷取步驟就能取得多模態證據。</p>",
+      "evidence": [
+        {
+          "sid": "a74f114f24afad46",
+          "title": "tencent/WeMM-Embedding-9B released on Hugging Face"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-databricks-chart-extraction",
+      "topic": "grounding",
+      "date": "2026-08-28",
+      "title": "將圖表以結構化 JSON 做 embedding，在圖表密集的檢索上勝過更大的多模態 embedder",
+      "theme": "better-retrievers",
+      "html": "<p>Databricks 以 <strong><code>ai_parse_document</code> 將圖表解析為結構化 JSON</strong>，並嵌入這份強化後的區塊，而非只嵌入圖說，使用的是 3 億參數的嵌入模型。在以圖表為主的 <strong>ViDoRe V3（310 個問題）上，以檢索到的前 3 張圖像達到 75.9% 的答案正確率</strong>，在合成的 Chart-RAG 資料集上則為 75.1%。</p>\n<p>它勝過四個較大的多模態嵌入基線，同時傳給代理的圖像更少：以結構化內容搭配小模型，檢索效果可以勝過以原始像素搭配大模型。</p>",
+      "evidence": [
+        {
+          "sid": "149a211377f80efa",
+          "title": "Enhancing Agent Retrieval with Structured Chart Extraction"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-26-trustworthy-rag-evaluation-agent",
+      "topic": "grounding",
+      "date": "2026-08-26",
+      "title": "Evaluation Agent 以 NLI 檢查與 Trust Index 篩查檢索文件是否遭投毒",
+      "theme": "adversarial-evidence",
+      "html": "<p>RAG 系統會信任任何排名為相關的內容，但相關不等於真實。這套中介軟體結合了 NLI 事實查核、<strong>五訊號污染偵測器</strong>，以及加權的 <strong>Trust Index（0.4 事實性 + 0.35 連貫性 + 0.25 (1 - 污染)）</strong>，並對嚴重受污染的上下文設有抑制機制。</p>\n<ul><li>在 TruthfulQA 上，對指令注入攻擊達到 <strong>91% 準確率與 100% 召回率</strong>。</li><li>實體替換等原地修改仍然難以偵測。</li><li>在 FEVER 上，閾值需要針對各模型重新校準，無法原封不動沿用。</li></ul>\n<p>攻擊面的內容詳見 <a href=\"/topic/prompt-injection\">提示詞注入</a>。</p>",
+      "evidence": [
+        {
+          "sid": "24ddbe91a622a3cd",
+          "title": "Trustworthy RAG: An Evaluation Agent for Detecting Misinformation and Knowledge Poisoning in Generative AI Systems"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-dsprompt-mrag-defense",
+      "topic": "grounding",
+      "date": "2026-08-22",
+      "title": "DSPrompt 防禦多模態 RAG 遭到模仿正常條目的投毒 embedding 攻擊",
+      "theme": "adversarial-evidence",
+      "html": "<p>在多模態 RAG 中，攻擊者精心製作的資料，其<strong>嵌入在向量空間中與正常項目對齊</strong>，因此遭污染的內容會被當成相關內容檢索出來。現有的查詢時防禦（輔助偵測器、相似度重新排序、一致性檢查）會增加推論負擔，且泛化能力不佳。<strong>DSPrompt</strong> 則提出一種動態軟提示詞防禦。</p>\n<p>這類攻擊直接針對嵌入空間，因此在不受信任的語料庫上，不能只靠檢索器的排序作為相關性訊號。</p>",
+      "evidence": [
+        {
+          "sid": "a6a23d3dd800c218",
+          "title": "DSPrompt: Dynamic Soft Prompt Defense Against M-RAG Corruption"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-19-sentence-transformers-multi-vector",
+      "topic": "grounding",
+      "date": "2026-08-19",
+      "title": "Sentence Transformers 新增現成可用的多向量（late-interaction）embedding 模型",
+      "theme": "better-retrievers",
+      "html": "<p>Sentence Transformers 現已支援<strong>多向量、後期互動（ColBERT 式）模型</strong>：查詢會與每份文件的多個 token 層級向量比對，而非單一的池化向量。</p>\n<p>自行代管檢索架構的團隊因此有了現成的路徑，可採用這種過去多半侷限於專門研究程式碼的架構。代價是索引會變大，換來更細緻的比對。</p>",
+      "evidence": [
+        {
+          "sid": "d9524ab76177d5be",
+          "title": "Multi-Vector (Late Interaction) Embedding Models with Sentence Transformers"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-12-oneadvanced-sovereign-rag",
+      "topic": "grounding",
+      "date": "2026-08-12",
+      "title": "OneAdvanced 自行代管 Llama 4 與 pgvector RAG 管線，供 50 個以上英國主權代理使用",
+      "theme": "retrieval-architecture",
+      "html": "<p>英國企業軟體供應商 OneAdvanced 在 AWS 上打造了<strong>英國主權 AI 平台</strong>：Llama 4 Maverick 與 Llama Guard 4 自行部署於 SageMaker AI，<strong>RAG 管線建立在 pgvector 上</strong>，並有 50 多個以 Strands Agents SDK 打造、執行於 ECS 的代理。</p>\n<p>在這個案例中，促成自行代管檢索架構的是資料落地要求，而非成本或延遲，且模型選擇與檢索架構是一併決定的。</p>",
+      "evidence": [
+        {
+          "sid": "aec50bce133680e8",
+          "title": "How OneAdvanced deployed over 50 AI agents on UK-sovereign AWS"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-30-langchain-agent-data-stack",
+      "topic": "grounding",
+      "date": "2026-07-30",
+      "title": "LangChain 的可信資料代理建立在 dbt、語意層與可觀測性之上，並將自助服務規模擴大 40 倍",
+      "theme": "retrieval-architecture",
+      "html": "<p>LangChain 以 <strong>Hex、dbt、語意模型與可觀測性工具</strong>打造內部資料代理，並表示<strong>自助分析量成長 40 倍</strong>。</p>\n<p>讓答案值得信賴的，是代理底層受治理的語意層，而不是疊加在上面的更好檢索技巧。為資料代理建立依據，是一項資料工程投資。追蹤面的內容詳見 <a href=\"/topic/agent-observability\">agent observability</a>。</p>",
+      "evidence": [
+        {
+          "sid": "5f80558cf12e2ddc",
+          "title": "How LangChain Built an Agent-First Data Stack"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-27-takc-knowledge-compression",
+      "topic": "grounding",
+      "date": "2026-07-27",
+      "title": "AWS TAKC 在查詢之前，預先將整個知識庫壓縮成針對任務的多個層級",
+      "theme": "context-budget",
+      "html": "<p>AWS 介紹了<strong>任務感知知識壓縮（TAKC）</strong>，用於橫跨數百份文件的分析型問題，這類問題是單純 RAG 的瓶頸所在。它會先將知識庫預先壓縮成特定任務的表示形式，以<strong>多個保真度層級</strong>快取，並將每個查詢路由到合適的層級。文中附有開源實作。</p>\n<p>它以事前的壓縮作業，換取回答時更小、更密集的上下文，而不是每次查詢都檢索並重新閱讀原始頁面。</p>",
+      "evidence": [
+        {
+          "sid": "46be0149e39dc713",
+          "title": "Beyond RAG: Task-aware knowledge compression for enterprise AI on AWS"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-27-naive-vs-agentic-rag-integration",
+      "topic": "grounding",
+      "date": "2026-07-27",
+      "title": "在企業資料整合中，代理式 RAG 換得了陳腔濫調式 RAG 所缺乏的準確度，但成本需要衡量",
+      "theme": "retrieval-architecture",
+      "html": "<p>一篇關於 LLM 驅動資料整合的願景論文指出，由於持續存在的知識落差，單純 RAG 在企業環境中屢屢碰到<strong>準確率與成本的限制</strong>。論文主張採用以知識為基礎的代理，在代理式 RAG 迴圈中進行檢索、檢查與重新查詢，並讓整合決策有檢索到的證據作為支撐。</p>\n<p>論文將代理式 RAG 視為需要與單純基線對照衡量的取捨，而非自動升級：每多一圈迴圈，就是以更多次呼叫換取準確率。</p>",
+      "evidence": [
+        {
+          "sid": "355c8cf2c3a4e36a",
+          "title": "Towards Trustworthy and Cost-Efficient Data Integration: From Naïve RAG to Agentic RAG"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-27-actionrail-runtime-grounding",
+      "topic": "grounding",
+      "date": "2026-07-27",
+      "title": "ActionRail 在代理執行動作前，對照事實依據的商業資料檢查其提議的動作",
+      "theme": "proving-attribution",
+      "html": "<p>ToolJet 推出的開源框架 ActionRail 加入了<strong>執行階段的數值與動作依據驗證</strong>：在代理提出的動作或數值執行之前，會先對照真實的業務資料進行檢查。</p>\n<p>依據驗證從事後的檢索品質評分，轉變為擋在副作用之前、可部署的防護機制，目標是基準測試所衡量的數值污染失效情形（見 <a href=\"/topic/agent-benchmarks\">agent benchmarks</a>）。</p>",
+      "evidence": [
+        {
+          "sid": "5ca9aca0e46db978",
+          "title": "Show HN: ActionRail, Runtime value/action grounding framework for AI agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-salience-induction-attack",
+      "topic": "grounding",
+      "date": "2026-07-24",
+      "title": "Salience Induction 僅用真實事實就能改變多跳 RAG 代理的行為，成功率達 83.3%",
+      "theme": "adversarial-evidence",
+      "html": "<p>Salience Induction 是繼內容污染與提示詞注入之後的第三種攻擊管道：對事實位置、強調、框架與語意鄰近性進行<strong>保持真實的編輯</strong>，無需虛假陳述或指令，就能引導多跳代理的推理方向。</p>\n<ul><li>在五個模型家族（GPT、Claude、Gemini、DeepSeek、Qwen）以及 ReAct、Reflexion 與工具呼叫代理上，30% 的編輯預算可達到 <strong>83.3% 的攻擊成功率</strong>。</li><li>最強的基線防禦仍會放行 75.7%。</li><li>作者提出的 Salience Normalization 將此比例降至 15.3%（在適應性攻擊下為 23.6%）。</li></ul>\n<p>內容過濾器無法攔截這類攻擊；防禦必須對證據的呈現方式進行正規化。</p>",
+      "evidence": [
+        {
+          "sid": "20a176e41161c528",
+          "title": "Salience Induction against Multi-Hop RAG Agents: Threat and Defense"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-16-openwiki-okf-structured-docs",
+      "topic": "grounding",
+      "date": "2026-07-16",
+      "title": "OpenWiki 0.2 採用 OKF，讓代理能依中繼資料篩選程式碼庫文件，而不必搜尋",
+      "theme": "retrieval-architecture",
+      "html": "<p>OpenWiki 0.2 以 <strong>OKF</strong> 產生程式碼庫 wiki。OKF 是一種提議中的開放格式，會在文件頁面加入 YAML front matter（標籤、類別、時間戳記）、變更記錄與目錄索引檔。</p>\n<p>代理可以直接篩選「所有標記為 <code>billing</code> 的文件」，而不必執行開放式搜尋。這是把結構化回想的主張，套用在程式開發代理據以回答問題的文件上。</p>",
+      "evidence": [
+        {
+          "sid": "ace88b2c5ecc23e1",
+          "title": "OpenWiki 0.2 brings OKF to codebase documentation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-15-postgres-sql-first-retrieval",
+      "topic": "grounding",
+      "date": "2026-07-15",
+      "title": "代理用的 Postgres：先以純 SQL 組裝上下文，向量只用於模糊的部分",
+      "theme": "retrieval-architecture",
+      "html": "<p>Gwen Shapira 在 InfoQ 的演講展示了團隊如何用單一 Postgres 提供<strong>確定性與語意上下文</strong>：以 JSONB 和純 SQL 處理可精確查找的內容（「人會怎麼解決這個問題？」），以 HNSW 向量索引處理真正模糊的比對，並透過<strong>向量量化讓查詢速度提升約 4 倍</strong>。</p>\n<p>確定性檢索是取代「全部做 embedding」的可行方案。只有在精確查詢無法表達問題時，才需要使用相似度搜尋。</p>",
+      "evidence": [
+        {
+          "sid": "1609e44adca88f23",
+          "title": "Presentation: Postgres for Production Agents: Your Relational Foundation for Enterprise AI"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-15-orbit-retrieval-gateway",
+      "topic": "grounding",
+      "date": "2026-07-15",
+      "title": "Orbit 將檔案 RAG、多後端向量 RAG 與自然語言轉查詢整合為單一自行代管的閘道",
+      "theme": "retrieval-architecture",
+      "html": "<p>Orbit 是一套用於檢索式推論的開源工具包，整合了檔案 RAG、橫跨 <strong>Chroma、Qdrant、Pinecone、Weaviate、pgvector 與 FAISS</strong> 的向量 RAG，以及針對 SQL、NoSQL 和 REST 資料來源的自然語言轉查詢功能。</p>\n<p>「用哪個儲存庫、哪種查詢語言」變成單一閘道內的路由決策，而不必為每個資料來源各做一套整合。這是閘道模式中自行打造的那一端。</p>",
+      "evidence": [
+        {
+          "sid": "95730baaa42549c2",
+          "title": "Orbit, an Open-Source Toolkit for Retrieval-Based Inference"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-14-talranker-tool-adaptive-reranking",
+      "topic": "grounding",
+      "date": "2026-07-14",
+      "title": "TALRanker 逐份文件決定重新排序時是否該呼叫搜尋工具",
+      "theme": "better-retrievers",
+      "html": "<p>Tool-Adaptive LLM Reranker（TALRanker）針對的是：當查詢超出模型自身知識範圍時，模型會產生幻覺式的相關性判斷。在重排序時對每份文件都呼叫搜尋工具雖然能修正準確度，卻會帶來難以接受的延遲，因此 TALRanker <strong>將逐點相關性評分視為代理式決策流程</strong>，只在必要時才呼叫外部工具。</p>\n<p>它為重排序階段在純參數式重排序器與每個候選項都呼叫工具之間，增加了折衷的選項。</p>",
+      "evidence": [
+        {
+          "sid": "12c546b2fc140ca1",
+          "title": "Tool-Adaptive LLM Reranker"
+        }
+      ],
+      "also": [
+        {
+          "slug": "vector-kb",
+          "title": "External knowledge base: vector and graph retrieval"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-14-researchqa-citation-grounding",
+      "topic": "grounding",
+      "date": "2026-07-14",
+      "title": "ResearchQA 評估答案是否有可驗證的引用支撐，而不只是正確",
+      "theme": "proving-attribution",
+      "html": "<p>ResearchQA 是一項基準測試，包含來自 494 篇開放取用論文的 <strong>6,211 組問答配對</strong>，涵蓋八個領域與四種問題類型（查找、理解、多跳、對抗式）。它允許每項主張有多個有效的佐證段落，並在論文無法支持答案時<strong>獎勵有依據的拒答</strong>。</p>\n<p>「有依據或只是流暢」從抽查變成可量測的數字；在缺乏證據時，拒絕回答也算正確結果。</p>",
+      "evidence": [
+        {
+          "sid": "cfe2e766a965b837",
+          "title": "ResearchQA: Benchmarking Citation-Grounded Question-Answering on Scientific Papers"
+        }
+      ],
+      "also": [
+        {
+          "slug": "vector-kb",
+          "title": "External knowledge base: vector and graph retrieval"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-11-web-fetch-token-cost",
+      "topic": "grounding",
+      "date": "2026-07-11",
+      "title": "一個原始 Wikipedia 頁面會讓代理耗用 68,240 個 token，之後才能開始依據內容作答",
+      "theme": "context-budget",
+      "html": "<p>一位 Claude Code 使用者量測了網頁的成本：一篇維基百科文章平均是 <strong>68,240 個 token 的原始 HTML</strong>，Nike 首頁則有 353,000 個。Claude Code 的 WebFetch 會把維基百科摘要成約 950 個 token，但對 JS 渲染頁面和部分反爬蟲頁面不會回傳任何內容，代理隨後會把原始 HTML 倒進上下文。改用會轉成 markdown 的隱形瀏覽器抓取工具，可將頁面縮減到約 3,000 至 5,000 個 token。</p>\n<p>原始頁面大多是樣板內容，模型得先讀完才能讀到相關部分。應該為抓取層編列預算，而不只是模型呼叫。請參閱 <a href=\"/topic/agent-cost\">agent cost</a>。</p>",
+      "evidence": [
+        {
+          "sid": "c74bb13bcd038d10",
+          "title": "One Wikipedia page costs your AI agent 68,000 tokens"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-29-pg-pinecone-filtered-ivf",
+      "topic": "vector-kb",
+      "topic_title": "External knowledge base: vector and graph retrieval",
+      "date": "2026-11-29",
+      "title": "pg_pinecone adds filter-during-search vector indexes to existing pgvector columns"
+    },
+    {
+      "id": "2026-11-25-cloudflare-search-for-agents",
+      "topic": "tool-use",
+      "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
+      "date": "2026-11-25",
+      "title": "Cloudflare turns site search for agents into a toggle: auto-indexed, discoverable on the site's own domain"
+    },
+    {
+      "id": "2026-11-14-stale-todos-distract-coding-agents",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-11-14",
+      "title": "Stale TODOs and obsolete docs pull coding agents into side-quests, measurable from traces"
+    },
+    {
+      "id": "2026-09-02-utilmem-evidence-utilization",
+      "topic": "agent-memory",
+      "topic_title": "Agents forget across steps and sessions",
+      "date": "2026-09-02",
+      "title": "UTILMEM: strong recall scores don't predict whether an agent can use what it retrieved"
+    },
+    {
+      "id": "2026-08-22-cable-evidence-reachability",
+      "topic": "agent-memory",
+      "topic_title": "Agents forget across steps and sessions",
+      "date": "2026-08-22",
+      "title": "CABLE: stored facts can still be unreachable through a bounded memory interface"
+    },
+    {
+      "id": "2026-08-17-dynamodb-native-vector-search",
+      "topic": "vector-kb",
+      "topic_title": "External knowledge base: vector and graph retrieval",
+      "date": "2026-08-17",
+      "title": "DynamoDB adds native vector search alongside application rows"
+    },
+    {
+      "id": "2026-07-16-nemotron-3-embed-rteb",
+      "topic": "vector-kb",
+      "topic_title": "External knowledge base: vector and graph retrieval",
+      "date": "2026-07-16",
+      "title": "NVIDIA Nemotron 3 Embed ranks #1 on RTEB; its 1B model cuts its predecessor's error by 27%"
+    }
+  ],
+  "entry_count": 33,
+  "latest_entry_date": "2026-12-02",
+  "solutions": [
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
+    },
+    {
+      "slug": "vector-kb",
+      "title": "External knowledge base: vector and graph retrieval"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "4aae6a72107a23f7",
+      "title": "DoorDash Cuts LLM Search Costs by 98% by Decoupling Retrieval from Reasoning"
+    },
+    {
+      "sid": "0fe8a1f1febc51fc",
+      "title": "Show HN: Shandu 4.0 – Local sleek deep research agent that audits every citation"
+    },
+    {
+      "sid": "9ff473bf95fb89a0",
+      "title": "Do inconsistent docs hurt AI coding agents? – Microsoft for Developers"
+    },
+    {
+      "sid": "4a7318bd3c25667f",
+      "title": "GRACE: Controlled Evidence Interventions for Diagnosing and Improving Knowledge Integration in GraphRAG"
+    },
+    {
+      "sid": "9a823f949628f234",
+      "title": "Cited but Unused: Parametric Provenance in Retrieval-Augmented Generation"
+    },
+    {
+      "sid": "afa8c33f8eb7996a",
+      "title": "Getting the Source Right, Not Just the Fact: Source-Aware Verification for MCP Agents"
+    },
+    {
+      "sid": "010b63f98f068ab0",
+      "title": "Show HN: AI·rete·RAG – a Rete rule engine decides, RAG explains why"
+    },
+    {
+      "sid": "7fc462ef107af5f9",
+      "title": "The Missing Complement: State-Conditioned Minimal Sufficient Evidence for Coding Agents"
+    },
+    {
+      "sid": "3c1614530c348a79",
+      "title": "RAFT: A Stateful Retrieval-Augmented Framework for Troubleshooting Agents"
+    },
+    {
+      "sid": "2e72a2e5dfbc9181",
+      "title": "Presentation: From Retrieval to Reasoning: Building Production-Ready Agentic AI Systems with Knowledge Graphs"
+    },
+    {
+      "sid": "bf9796fab67d335f",
+      "title": "REVA: Reusable Evidence View Aggregation for Context-Efficient RAG Serving"
+    },
+    {
+      "sid": "9dba62cbb9d1736b",
+      "title": "Adaptive Instructed-Retriever: Frontier-Quality Search at 2x Lower Latency"
+    },
+    {
+      "sid": "8a20aa410b6035c1",
+      "title": "How KDDI built Buffmee, a faster, reliable consumer RAG app"
+    },
+    {
+      "sid": "4be01fb545d6c7c4",
+      "title": "SCoNE: Selective Context-aware Neuron Editing for Robust Retrieval-Augmented Generation"
+    },
+    {
+      "sid": "a7ea832bc7e9c508",
+      "title": "Lazy Grounding: Attacking Search Agents with Factual Evidence"
+    },
+    {
+      "sid": "55636c14f8cd3609",
+      "title": "Cloudflare Extends AI Search to Make it Easier for Agents and Developers to Search Custom Data"
+    },
+    {
+      "sid": "a74f114f24afad46",
+      "title": "tencent/WeMM-Embedding-9B released on Hugging Face"
+    },
+    {
+      "sid": "149a211377f80efa",
+      "title": "Enhancing Agent Retrieval with Structured Chart Extraction"
+    },
+    {
+      "sid": "24ddbe91a622a3cd",
+      "title": "Trustworthy RAG: An Evaluation Agent for Detecting Misinformation and Knowledge Poisoning in Generative AI Systems"
+    },
+    {
+      "sid": "a6a23d3dd800c218",
+      "title": "DSPrompt: Dynamic Soft Prompt Defense Against M-RAG Corruption"
+    },
+    {
+      "sid": "d9524ab76177d5be",
+      "title": "Multi-Vector (Late Interaction) Embedding Models with Sentence Transformers"
+    },
+    {
+      "sid": "aec50bce133680e8",
+      "title": "How OneAdvanced deployed over 50 AI agents on UK-sovereign AWS"
+    },
+    {
+      "sid": "5f80558cf12e2ddc",
+      "title": "How LangChain Built an Agent-First Data Stack"
+    },
+    {
+      "sid": "46be0149e39dc713",
+      "title": "Beyond RAG: Task-aware knowledge compression for enterprise AI on AWS"
+    },
+    {
+      "sid": "355c8cf2c3a4e36a",
+      "title": "Towards Trustworthy and Cost-Efficient Data Integration: From Naïve RAG to Agentic RAG"
+    },
+    {
+      "sid": "5ca9aca0e46db978",
+      "title": "Show HN: ActionRail, Runtime value/action grounding framework for AI agents"
+    },
+    {
+      "sid": "20a176e41161c528",
+      "title": "Salience Induction against Multi-Hop RAG Agents: Threat and Defense"
+    },
+    {
+      "sid": "ace88b2c5ecc23e1",
+      "title": "OpenWiki 0.2 brings OKF to codebase documentation"
+    },
+    {
+      "sid": "1609e44adca88f23",
+      "title": "Presentation: Postgres for Production Agents: Your Relational Foundation for Enterprise AI"
+    },
+    {
+      "sid": "95730baaa42549c2",
+      "title": "Orbit, an Open-Source Toolkit for Retrieval-Based Inference"
+    },
+    {
+      "sid": "12c546b2fc140ca1",
+      "title": "Tool-Adaptive LLM Reranker"
+    },
+    {
+      "sid": "cfe2e766a965b837",
+      "title": "ResearchQA: Benchmarking Citation-Grounded Question-Answering on Scientific Papers"
+    },
+    {
+      "sid": "c74bb13bcd038d10",
+      "title": "One Wikipedia page costs your AI agent 68,000 tokens"
+    }
+  ],
+  "updated": "2026-12-02",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "5a7188a46442c3d5",
+      "summary": "1452864fb8d91761",
+      "sections[0].html": "9141f5a0d92db9df",
+      "sections[1].html": "ac27aeb2c5b86fa0",
+      "sections[2].html": "753c3cf23ce7df79",
+      "themes[0].title": "b8955cca069882ab",
+      "themes[1].title": "465ba7977ac072ef",
+      "themes[2].title": "d09a6a61131fb32c",
+      "themes[3].title": "ea5251747255b1b3",
+      "themes[4].title": "403f5207f701d2c7",
+      "themes[0].summary": "9ef3e452d9fc39c8",
+      "themes[1].summary": "b52f01450493f002",
+      "themes[2].summary": "66501f7c9ac970bd",
+      "themes[3].summary": "4ca5d5cb2133fb0a",
+      "themes[4].summary": "fbd03ab8795f7d38",
+      "entries[0].title": "df914f94ba21f41c",
+      "entries[1].title": "818f8619b90bbff7",
+      "entries[2].title": "3ea5044440277fa4",
+      "entries[3].title": "9b88c68193ea824b",
+      "entries[4].title": "831f55a0c0002445",
+      "entries[5].title": "4d82b230a4429c92",
+      "entries[6].title": "4aded94e1e9caac0",
+      "entries[7].title": "5859ad68be571edf",
+      "entries[8].title": "8eb6825b841506b8",
+      "entries[9].title": "60a9aeb699672d6a",
+      "entries[10].title": "37846659d5335048",
+      "entries[11].title": "80e364aef748592c",
+      "entries[12].title": "a3d404132831f51e",
+      "entries[13].title": "7289b9300e516c55",
+      "entries[14].title": "ce41d7074e588601",
+      "entries[15].title": "86dfe90e4c6c417f",
+      "entries[16].title": "48b1424bda89e24d",
+      "entries[17].title": "9e61de1228472237",
+      "entries[18].title": "f43d0b6c0e2e1e8a",
+      "entries[19].title": "3451c91f21e7d3c9",
+      "entries[20].title": "bd2b1e43746680e8",
+      "entries[21].title": "6cd7ff5c478328ee",
+      "entries[22].title": "f7fbb77c7c1922c0",
+      "entries[23].title": "d4e5408dd4719aec",
+      "entries[24].title": "07ea7ec1ef579a94",
+      "entries[25].title": "ed0674be215ad806",
+      "entries[26].title": "d6f9928df8c50754",
+      "entries[27].title": "40ea9e5342c4b768",
+      "entries[28].title": "9badcead4a41e3bc",
+      "entries[29].title": "eec6375eb522f0fa",
+      "entries[30].title": "ab3c987f1fb67965",
+      "entries[31].title": "77704c65ca4d6417",
+      "entries[32].title": "6323fe6e0bf8b33d",
+      "entries[0].html": "be91b8d36e88de63",
+      "entries[1].html": "dab8057802b00933",
+      "entries[2].html": "1c439566267b564e",
+      "entries[3].html": "0e5e366e4cdd970c",
+      "entries[4].html": "d8525c7fd076c2bd",
+      "entries[5].html": "028021b55c69ef31",
+      "entries[6].html": "ebbbd25eea584d32",
+      "entries[7].html": "d65d7cee42f8267a",
+      "entries[8].html": "42fdf0b1b575c80e",
+      "entries[9].html": "b39bc876b593017f",
+      "entries[10].html": "1e450b3d0652ad1c",
+      "entries[11].html": "16bf491c43c6c2ec",
+      "entries[12].html": "53fab0c44011b06c",
+      "entries[13].html": "1a7cc7c19667af3a",
+      "entries[14].html": "cbbd753c5b82b739",
+      "entries[15].html": "902a7976f6fd9ce3",
+      "entries[16].html": "9654c8fefc4ec20d",
+      "entries[17].html": "c5008bfca24b3dd0",
+      "entries[18].html": "298982d244ce1acf",
+      "entries[19].html": "4eef6a45a41574f3",
+      "entries[20].html": "549a41759166114f",
+      "entries[21].html": "ffb6c9e1c95fcbbf",
+      "entries[22].html": "4e9b66e3336ac043",
+      "entries[23].html": "9d28959653ec2847",
+      "entries[24].html": "c90f96fe4812d9e5",
+      "entries[25].html": "43338fc720259cdd",
+      "entries[26].html": "dbcd4a92465465eb",
+      "entries[27].html": "bd050e6b6b7f7794",
+      "entries[28].html": "01b3c49f50abc8c4",
+      "entries[29].html": "4d37ce4cf6e4e369",
+      "entries[30].html": "4e839a1b00002731",
+      "entries[31].html": "6124750cc6599c4e",
+      "entries[32].html": "df94c532f7ca4788"
+    }
+  }
+}

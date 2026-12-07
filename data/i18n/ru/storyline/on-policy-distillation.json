@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/on-policy-distillation",
   "source_hash": "b9b8d10f04137006922e952197af58b2360c68ad8540feb94fa730ab7afae406",
-  "translated_at": "2026-12-06T08:18:09.660443+00:00",
+  "translated_at": "2026-12-07T05:02:07.005104+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "on-policy-distillation",
@@ -95,32 +95,32 @@
     }
   ],
   "editorial": {
-    "tldr": "On Nov 8 an arXiv paper measured how much quantized or asynchronous rollout mismatch on-policy distillation (OPD) tolerates. Over Nov 9-10, three papers pushed OPD into agent training: recovering skills lost to best-checkpoint GRPO selection, picking teacher reference trajectories for multi-turn tool use, and training coding-agent file-memory habits.",
+    "tldr": "8 ноября в статье на arXiv измерили, какое рассогласование квантованных или асинхронных роллаутов выдерживает on-policy distillation (OPD). 9–10 ноября три статьи применили OPD к обучению агентов: восстановление навыков, потерянных при выборе лучшего чекпойнта в GRPO, выбор эталонных траекторий учителя для многошагового использования инструментов и обучение кодовых агентов привычкам работы с файловой памятью.",
     "stale": false,
-    "whats_new": "Nov 25: CARE-OPD, an arXiv paper, replays trajectory prefixes during on-policy distillation of long-horizon agents and reports 59.5% on SWE-bench Verified with 45% less training time than asynchronous online OPD.",
-    "why_it_matters": "OPD is becoming a standard agent post-training step, and rollout generation is its dominant cost; CARE-OPD and the mismatch study both target that cost directly.",
-    "take_for_builders": "If you distill long-horizon or coding agents on-policy, benchmark prefix replay against your async online OPD before buying more rollout compute; CARE-OPD's 45% saving is self-reported and unreplicated.",
+    "whats_new": "25 ноября: CARE-OPD, статья на arXiv, воспроизводит префиксы траекторий во время on-policy distillation агентов с длинным горизонтом и сообщает о 59,5% на SWE-bench Verified при сокращении времени обучения на 45% по сравнению с асинхронным онлайн-OPD.",
+    "why_it_matters": "OPD становится стандартным этапом посттренинга агентов, а генерация роллаутов — его основная статья расходов; CARE-OPD и исследование рассогласования нацелены именно на эти затраты.",
+    "take_for_builders": "Если вы дистиллируете агентов с длинным горизонтом или кодовых агентов on-policy, сравните воспроизведение префиксов со своим асинхронным онлайн-OPD, прежде чем закупать больше вычислений для роллаутов: экономия в 45% у CARE-OPD заявлена авторами и не воспроизведена независимо.",
     "status": {
-      "state": "Active research thread",
+      "state": "Активная исследовательская тема",
       "tone": "rising",
       "changed": "2026-11-25",
-      "detail": "A cluster of arXiv papers adapting OPD to agents and cutting its rollout cost; no independent replication yet."
+      "detail": "Группа статей на arXiv адаптирует OPD для агентов и снижает стоимость роллаутов; независимых репликаций пока нет."
     },
     "beats": [
       {
-        "kicker": "ROLLOUT COST",
+        "kicker": "СТОИМОСТЬ РОЛЛАУТОВ",
         "tone": "launch",
-        "headline": "Study tests how much training-inference mismatch OPD tolerates",
-        "summary": "Quantized inference and asynchronous rollouts cut OPD's generation cost but make student samples drift from the trained policy.",
+        "headline": "Исследование проверяет, какое рассогласование обучения и инференса выдерживает OPD",
+        "summary": "Квантованный инференс и асинхронные роллауты снижают стоимость генерации в OPD, но выборки студента начинают отклоняться от обучаемой политики.",
         "sids": [
           "0fc8668945f28662"
         ]
       },
       {
-        "kicker": "AGENT TURN",
+        "kicker": "ХОД АГЕНТА",
         "tone": "turn",
-        "headline": "OPD moves into agent RL, tool-use trajectories, and coding-agent memory",
-        "summary": "Three papers in two days apply OPD to multi-turn agents rather than single-response students.",
+        "headline": "OPD переходит в RL для агентов, траектории использования инструментов и память кодовых агентов",
+        "summary": "Три статьи за два дня применяют OPD к многошаговым агентам, а не к студентам с однократным ответом.",
         "sids": [
           "43d2f07b8fa119c1",
           "9d2ae92f0e830442",
@@ -128,26 +128,45 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "CARE-OPD claims 45% faster agent distillation via prefix replay",
+        "headline": "CARE-OPD заявляет об ускорении дистилляции агентов на 45% благодаря воспроизведению префиксов",
         "sids": [
           "ef3d8c76b471800a"
         ]
       }
     ],
     "open_questions": [
-      "What quantization level or rollout staleness does the mismatch study find safe for OPD students?",
-      "Does any group release code that reproduces Agentic-OPD's capability recovery on a different agent benchmark?",
-      "Does action-sequence alignment for choosing teacher references beat using any successful trajectory on a public tool-use benchmark?",
-      "Does CARE-OPD's 59.5% SWE-bench Verified result and 45% training-time cut hold when a third party reruns it?",
-      "Is prefix replay compatible with quantized rollouts, or do the two cost savings conflict?"
+      "Какой уровень квантования или устаревания роллаутов исследование рассогласования считает безопасным для студентов OPD?",
+      "Опубликует ли какая-нибудь группа код, воспроизводящий восстановление способностей в Agentic-OPD на другом бенчмарке для агентов?",
+      "Превосходит ли выравнивание последовательностей действий при выборе эталонов учителя использование любой успешной траектории на публичном бенчмарке использования инструментов?",
+      "Сохранятся ли результат CARE-OPD в 59,5% на SWE-bench Verified и сокращение времени обучения на 45%, если сторонняя группа повторит эксперимент?",
+      "Совместимо ли воспроизведение префиксов с квантованными роллаутами, или эти два способа экономии конфликтуют?"
     ],
     "generated_at": "2026-11-27T00:12:25Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "8c47094393851466",
+      "editorial.status.detail": "93b617101cf9c5d3",
+      "editorial.whats_new": "baeffde02122c063",
+      "editorial.take_for_builders": "6a8c79566e94b116",
+      "editorial.why_it_matters": "05ab6ec8bb34ca97",
+      "editorial.tldr": "884fe66f3607337a",
+      "editorial.beats[0].kicker": "770abf145bc382af",
+      "editorial.beats[1].kicker": "2499f33b49d41c9b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "7ff72082146887b9",
+      "editorial.beats[1].headline": "1f667411afdb7ccc",
+      "editorial.beats[2].headline": "e6e003b56fd784a6",
+      "editorial.beats[0].summary": "c99368f2c7da9775",
+      "editorial.beats[1].summary": "fdd3c071cc42ca56",
+      "editorial.open_questions[0]": "193ea18eeb4b43f7",
+      "editorial.open_questions[1]": "782e118e069033a2",
+      "editorial.open_questions[2]": "94002afad794e052",
+      "editorial.open_questions[3]": "44517e873223723c",
+      "editorial.open_questions[4]": "1e07a7b6253c33b7",
       "days[0].items[0].editor_note": "76b3cbd82687cbea",
       "days[1].items[0].editor_note": "8a1d99ece2e29f14",
       "days[1].items[1].editor_note": "3f36c11243eed3c3",

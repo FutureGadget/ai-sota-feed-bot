@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/inference-server",
   "source_hash": "73ace2667ddc7ed1bb311e704bf053cc1c0a27b66b040568fd1831237a895be9",
-  "translated_at": "2026-12-06T08:45:22.277777+00:00",
+  "translated_at": "2026-12-07T05:20:17.349388+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-server",
@@ -65,41 +65,53 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose thread of three unrelated pieces on running your own LLM inference server, not one developing event. It began with a hobbyist Qwen trainer-plus-server on Show HN (Nov 12) and an arXiv paper on Superfluid, a local server that distributes inference across devices (Nov 13).",
+    "tldr": "這是一條鬆散的主題串，包含三則彼此無關的內容，主題都是自行架設 LLM 推論伺服器，並非單一的持續發展事件。起點是 11 月 12 日 Show HN 上一個業餘性質的 Qwen 訓練器加伺服器專案，以及 11 月 13 日一篇介紹 Superfluid 的 arXiv 論文，該系統是可將推論分散到多個裝置上的本地伺服器。",
     "stale": false,
-    "whats_new": "An APNIC post works through a 4-server, 8-GPU vLLM deployment of Llama 3.3 70B and argues request handling and session count, not GPU-to-GPU bandwidth, decide network design at that scale.",
-    "why_it_matters": "For small self-hosted inference fleets, the bottleneck claim shifts sizing effort from interconnect spend toward request routing and concurrency limits.",
-    "take_for_builders": "Before buying faster interconnect for a 2–4 node inference cluster, load-test your real concurrent session count and request mix against the current network first.",
+    "whats_new": "APNIC 的一篇文章剖析了以 4 台伺服器、8 張 GPU 部署 Llama 3.3 70B 的 vLLM 環境，並指出在這種規模下，決定網路設計的是請求處理與工作階段數量，而非 GPU 之間的頻寬。",
+    "why_it_matters": "對小型自架推論叢集而言，這項瓶頸論點讓規劃重心從互連設備的投入，轉向請求路由與並行上限。",
+    "take_for_builders": "在為 2 至 4 節點的推論叢集購買更快的互連設備之前，應先以實際的並行工作階段數量與請求組合，對現有網路進行負載測試。",
     "beats": [
       {
-        "kicker": "LOCAL SERVING",
+        "kicker": "本地部署與服務",
         "tone": "launch",
-        "headline": "Self-hosted servers: a Qwen hobby project and the Superfluid paper",
-        "summary": "Two early items frame local serving: one open-source trainer with a bundled server, one research system for spreading a model across local devices.",
+        "headline": "自架伺服器：Qwen 業餘專案與 Superfluid 論文",
+        "summary": "兩則早期內容勾勒出本地服務的樣貌：一個內附伺服器的開源訓練器，以及一套將模型分散到本地裝置的研究系統。",
         "sids": [
           "d5d0815a3aa9b544",
           "8da93282dcb219d5"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "Few-node GPU inference: network design follows sessions, not bandwidth",
-        "summary": "A worked vLLM example on 8 GPUs across 4 servers moves the thread from single-box serving to small-cluster sizing.",
+        "headline": "少量節點的 GPU 推論：網路設計取決於工作階段，而非頻寬",
+        "summary": "一個在 4 台伺服器、共 8 張 GPU 上運行 vLLM 的實作範例，讓這條主題串從單機服務進一步談到小型叢集的規模規劃。",
         "sids": [
           "2714f44b3c3e9482"
         ]
       }
     ],
     "open_questions": [
-      "Does any vLLM or SGLang benchmark confirm that session count outweighs interconnect bandwidth for 70B-class models on 2–4 nodes?",
-      "Does Superfluid release code or measured latency against a single-GPU baseline?"
+      "是否有任何 vLLM 或 SGLang 的基準測試，證實在 2 至 4 個節點上運行 70B 級模型時，工作階段數量比互連頻寬更重要？",
+      "Superfluid 是否會釋出程式碼，或公布與單 GPU 基準相比的實測延遲？"
     ],
     "generated_at": "2026-11-26T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "dc467345f48ad0a7",
+      "editorial.take_for_builders": "21afd324fd11699e",
+      "editorial.why_it_matters": "b9bdf8bb2c160d68",
+      "editorial.tldr": "7e446e8c87cc5d88",
+      "editorial.beats[0].kicker": "f0ab469bb8202522",
+      "editorial.beats[1].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "1ec4c101d324461b",
+      "editorial.beats[1].headline": "d2ff077738a3477d",
+      "editorial.beats[0].summary": "70140488d97d8957",
+      "editorial.beats[1].summary": "7071974c2344ff25",
+      "editorial.open_questions[0]": "39eeb1b4ccb7ce41",
+      "editorial.open_questions[1]": "8268271cabba5316",
       "days[0].items[0].editor_note": "74ca28d7a6d4c157",
       "days[1].items[0].editor_note": "d0ed4c03eecd093b",
       "days[2].items[0].editor_note": "75e98e338183d85c"

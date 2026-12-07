@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/aws-trainium",
   "source_hash": "05320e8ea8457447e423760330c14ae0b7364ab9b2775ddb4fa2a5297362575e",
-  "translated_at": "2026-12-06T08:37:47.856109+00:00",
+  "translated_at": "2026-12-07T05:17:34.973084+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "aws-trainium",
@@ -67,51 +67,68 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a run of related software releases, not one event: AWS is filling the gaps in the Trainium software stack. TorchNeuron came first, a native PyTorch backend unveiled at PyTorch Conference that runs existing PyTorch code on Trainium with little or no change. SGLang-Neuron followed and brought the SGLang serving interface to the chip.",
+    "tldr": "這是一系列相關的軟體發布，而非單一事件：AWS 正在補齊 Trainium 軟體堆疊的缺口。首先登場的是 TorchNeuron，這是在 PyTorch Conference 上發表的原生 PyTorch 後端，現有 PyTorch 程式碼幾乎不需修改即可在 Trainium 上執行。隨後推出的 SGLang-Neuron 則將 SGLang 的服務介面帶到這款晶片上。",
     "stale": false,
-    "whats_new": "RunAnywhere (YC W26) open-sourced TrnRT, a Trainium inference engine it built in three weeks that already serves GLM 5.3 Flash in FP8. It is the first non-AWS serving stack in this thread.",
-    "why_it_matters": "Trainium's main barrier has been the Neuron-specific porting work. Native PyTorch and SGLang support lower that cost, so Trainium becomes a realistic second inference and RL-rollout target next to GPUs.",
-    "take_for_builders": "If you run SGLang or PyTorch on GPUs, benchmark one model on Trainium through the SGLang-Neuron container before you commit to porting it. Keep GPUs as the fallback until you have per-token cost and latency numbers.",
+    "whats_new": "RunAnywhere（YC W26）開源了 TrnRT，這是一套在三週內打造的 Trainium 推論引擎，目前已能以 FP8 部署 GLM 5.3 Flash。這是此討論串中第一個非 AWS 官方的 serving 技術堆疊。",
+    "why_it_matters": "Trainium 的主要障礙一直是針對 Neuron 的移植工作。原生 PyTorch 與 SGLang 支援降低了這項成本，使 Trainium 成為 GPU 之外，推論與 RL rollout 的實際可行的第二選項。",
+    "take_for_builders": "若在 GPU 上執行 SGLang 或 PyTorch，建議在決定移植前，先透過 SGLang-Neuron 容器在 Trainium 上對單一模型進行基準測試。在取得每 token 成本與延遲數據之前，可先保留 GPU 作為備援。",
     "beats": [
       {
-        "kicker": "FRAMEWORK",
+        "kicker": "框架",
         "tone": "launch",
-        "headline": "TorchNeuron: unmodified PyTorch code runs on Trainium",
-        "summary": "AWS's claim is that a native backend removes most of the model porting work.",
+        "headline": "TorchNeuron：未經修改的 PyTorch 程式碼即可在 Trainium 上執行",
+        "summary": "AWS 主張，原生後端可免去大部分模型移植工作。",
         "sids": [
           "9c0e227c170b2b6c"
         ]
       },
       {
-        "kicker": "SERVING",
+        "kicker": "部署與服務",
         "tone": "rising",
-        "headline": "SGLang-Neuron ships as an AWS Deep Learning Container",
-        "summary": "It handles serving and RL rollout generation through the standard SGLang interface.",
+        "headline": "SGLang-Neuron 以 AWS Deep Learning Container 形式推出",
+        "summary": "它透過標準 SGLang 介面處理模型服務與 RL rollout 生成。",
         "sids": [
           "87d176270cb26539"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "A startup open-sources TrnRT, its own Trainium inference engine",
-        "summary": "It is early, three weeks of work, but it shows builders outside AWS targeting the chip.",
+        "headline": "新創公司開源自研的 Trainium 推論引擎 TrnRT",
+        "summary": "專案仍處早期，僅有三週的開發成果，但顯示 AWS 以外的開發者也開始以這款晶片為目標。",
         "sids": [
           "b955388224554f43"
         ]
       }
     ],
     "open_questions": [
-      "Does TorchNeuron cover torch.compile and custom kernels, or only eager-mode ops?",
-      "How do SGLang-Neuron throughput and cost per token on Trainium compare with the same model on H100-class GPUs?",
-      "Will independent benchmarks back TrnRT's GLM 5.3 Flash FP8 serving, and which other models will it add?",
-      "Will vLLM or other mainstream serving stacks get first-class Trainium support?"
+      "TorchNeuron 是否支援 torch.compile 與自訂 kernel，還是僅涵蓋 eager 模式的運算？",
+      "SGLang-Neuron 在 Trainium 上的吞吐量與每 token 成本，與同一模型在 H100 等級 GPU 上相比如何？",
+      "獨立基準測試能否印證 TrnRT 以 FP8 部署 GLM 5.3 Flash 的表現？它還會新增支援哪些模型？",
+      "vLLM 或其他主流 serving 技術堆疊是否會獲得 Trainium 的一級支援？"
     ],
     "generated_at": "2026-11-18T00:13:28Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "6857020cd1023ebb",
+      "editorial.take_for_builders": "2a56a5a55d305518",
+      "editorial.why_it_matters": "5b57f6787de8d3eb",
+      "editorial.tldr": "7f22267fe7786c88",
+      "editorial.beats[0].kicker": "dadd98a6daf3b776",
+      "editorial.beats[1].kicker": "309a54a7cad27fad",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "3cb91211aca22665",
+      "editorial.beats[1].headline": "0caf096cdfed1450",
+      "editorial.beats[2].headline": "b677e2e76b9855c6",
+      "editorial.beats[0].summary": "8632c79490042f56",
+      "editorial.beats[1].summary": "e43c265ad9da154e",
+      "editorial.beats[2].summary": "216300cba0f521ed",
+      "editorial.open_questions[0]": "13d24c851301f5d5",
+      "editorial.open_questions[1]": "d738f13ee7f38b89",
+      "editorial.open_questions[2]": "eb9a0cd5b9bafc42",
+      "editorial.open_questions[3]": "a1444c3f768cc71f",
       "days[0].items[0].editor_note": "4b3c484fa00f8415",
       "days[1].items[0].editor_note": "893f158a4de271ad",
       "days[2].items[0].editor_note": "8c88f37e5f5cc10d"

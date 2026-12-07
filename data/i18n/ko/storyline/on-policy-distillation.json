@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/on-policy-distillation",
   "source_hash": "b9b8d10f04137006922e952197af58b2360c68ad8540feb94fa730ab7afae406",
-  "translated_at": "2026-12-06T07:43:12.255506+00:00",
+  "translated_at": "2026-12-07T04:44:34.180674+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "on-policy-distillation",
@@ -95,32 +95,32 @@
     }
   ],
   "editorial": {
-    "tldr": "On Nov 8 an arXiv paper measured how much quantized or asynchronous rollout mismatch on-policy distillation (OPD) tolerates. Over Nov 9-10, three papers pushed OPD into agent training: recovering skills lost to best-checkpoint GRPO selection, picking teacher reference trajectories for multi-turn tool use, and training coding-agent file-memory habits.",
+    "tldr": "11월 8일 한 arXiv 논문은 온폴리시 디스틸레이션(OPD)이 양자화 또는 비동기 롤아웃의 불일치를 얼마나 허용하는지 측정했다. 11월 9~10일에는 세 편의 논문이 OPD를 에이전트 학습으로 확장했다. 각각 best-checkpoint GRPO 선택 과정에서 잃은 스킬을 복구하는 방법, 멀티턴 툴 사용을 위한 교사 참조 궤적 선택, 코딩 에이전트의 파일 메모리 습관 학습을 다뤘다.",
     "stale": false,
-    "whats_new": "Nov 25: CARE-OPD, an arXiv paper, replays trajectory prefixes during on-policy distillation of long-horizon agents and reports 59.5% on SWE-bench Verified with 45% less training time than asynchronous online OPD.",
-    "why_it_matters": "OPD is becoming a standard agent post-training step, and rollout generation is its dominant cost; CARE-OPD and the mismatch study both target that cost directly.",
-    "take_for_builders": "If you distill long-horizon or coding agents on-policy, benchmark prefix replay against your async online OPD before buying more rollout compute; CARE-OPD's 45% saving is self-reported and unreplicated.",
+    "whats_new": "11월 25일 arXiv 논문 CARE-OPD는 장기 에이전트를 온폴리시 디스틸레이션하는 과정에서 궤적 프리픽스를 재사용(replay)해, SWE-bench Verified 59.5%를 기록하고 비동기 온라인 OPD보다 학습 시간을 45% 줄였다고 보고했다.",
+    "why_it_matters": "OPD는 에이전트 포스트 트레이닝의 표준 단계로 자리 잡고 있고 롤아웃 생성이 가장 큰 비용을 차지한다. CARE-OPD와 불일치 연구 모두 이 비용을 직접 겨냥한다.",
+    "take_for_builders": "장기 수행 에이전트나 코딩 에이전트를 온폴리시로 디스틸레이션한다면, 롤아웃 컴퓨팅을 더 확보하기 전에 프리픽스 replay를 기존 비동기 온라인 OPD와 벤치마크로 비교해 볼 만하다. 다만 CARE-OPD의 45% 절감은 저자들이 직접 보고한 수치이며 재현되지 않았다.",
     "status": {
-      "state": "Active research thread",
+      "state": "활발한 연구 흐름",
       "tone": "rising",
       "changed": "2026-11-25",
-      "detail": "A cluster of arXiv papers adapting OPD to agents and cutting its rollout cost; no independent replication yet."
+      "detail": "OPD를 에이전트에 적용하고 롤아웃 비용을 줄이려는 arXiv 논문들이 잇따르고 있으며, 독립적인 재현 결과는 아직 없다."
     },
     "beats": [
       {
-        "kicker": "ROLLOUT COST",
+        "kicker": "롤아웃 비용",
         "tone": "launch",
-        "headline": "Study tests how much training-inference mismatch OPD tolerates",
-        "summary": "Quantized inference and asynchronous rollouts cut OPD's generation cost but make student samples drift from the trained policy.",
+        "headline": "OPD가 학습-추론 불일치를 얼마나 허용하는지 검증하는 연구",
+        "summary": "양자화 추론과 비동기 롤아웃은 OPD의 생성 비용을 줄이지만, 학생 모델의 샘플이 학습 중인 정책에서 벗어나게 만든다.",
         "sids": [
           "0fc8668945f28662"
         ]
       },
       {
-        "kicker": "AGENT TURN",
+        "kicker": "에이전트 턴",
         "tone": "turn",
-        "headline": "OPD moves into agent RL, tool-use trajectories, and coding-agent memory",
-        "summary": "Three papers in two days apply OPD to multi-turn agents rather than single-response students.",
+        "headline": "OPD, 에이전트 RL·툴 사용 궤적·코딩 에이전트 메모리로 확장",
+        "summary": "이틀 사이 세 편의 논문이 OPD를 단일 응답 학생 모델이 아닌 멀티턴 에이전트에 적용했다.",
         "sids": [
           "43d2f07b8fa119c1",
           "9d2ae92f0e830442",
@@ -128,26 +128,45 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "CARE-OPD claims 45% faster agent distillation via prefix replay",
+        "headline": "CARE-OPD, 프리픽스 replay로 에이전트 디스틸레이션 45% 단축 주장",
         "sids": [
           "ef3d8c76b471800a"
         ]
       }
     ],
     "open_questions": [
-      "What quantization level or rollout staleness does the mismatch study find safe for OPD students?",
-      "Does any group release code that reproduces Agentic-OPD's capability recovery on a different agent benchmark?",
-      "Does action-sequence alignment for choosing teacher references beat using any successful trajectory on a public tool-use benchmark?",
-      "Does CARE-OPD's 59.5% SWE-bench Verified result and 45% training-time cut hold when a third party reruns it?",
-      "Is prefix replay compatible with quantized rollouts, or do the two cost savings conflict?"
+      "불일치 연구는 OPD 학생 모델에 어느 수준의 양자화나 롤아웃 staleness까지 안전하다고 보는가?",
+      "다른 에이전트 벤치마크에서 Agentic-OPD의 역량 복구를 재현하는 코드를 공개하는 그룹이 나올 것인가?",
+      "교사 참조를 고르는 액션 시퀀스 정렬이 공개 툴 사용 벤치마크에서 성공한 아무 궤적이나 쓰는 방식보다 나은가?",
+      "CARE-OPD의 SWE-bench Verified 59.5% 결과와 학습 시간 45% 단축은 제3자가 다시 실행해도 유지되는가?",
+      "프리픽스 replay는 양자화 롤아웃과 함께 쓸 수 있는가, 아니면 두 비용 절감 방식이 충돌하는가?"
     ],
     "generated_at": "2026-11-27T00:12:25Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "8c47094393851466",
+      "editorial.status.detail": "93b617101cf9c5d3",
+      "editorial.whats_new": "baeffde02122c063",
+      "editorial.take_for_builders": "6a8c79566e94b116",
+      "editorial.why_it_matters": "05ab6ec8bb34ca97",
+      "editorial.tldr": "884fe66f3607337a",
+      "editorial.beats[0].kicker": "770abf145bc382af",
+      "editorial.beats[1].kicker": "2499f33b49d41c9b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "7ff72082146887b9",
+      "editorial.beats[1].headline": "1f667411afdb7ccc",
+      "editorial.beats[2].headline": "e6e003b56fd784a6",
+      "editorial.beats[0].summary": "c99368f2c7da9775",
+      "editorial.beats[1].summary": "fdd3c071cc42ca56",
+      "editorial.open_questions[0]": "193ea18eeb4b43f7",
+      "editorial.open_questions[1]": "782e118e069033a2",
+      "editorial.open_questions[2]": "94002afad794e052",
+      "editorial.open_questions[3]": "44517e873223723c",
+      "editorial.open_questions[4]": "1e07a7b6253c33b7",
       "days[0].items[0].editor_note": "76b3cbd82687cbea",
       "days[1].items[0].editor_note": "8a1d99ece2e29f14",
       "days[1].items[1].editor_note": "3f36c11243eed3c3",

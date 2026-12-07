@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/remember-memory",
   "source_hash": "1122b1f7991ffe50160c08a9546831fcab9433a2543a58ba62e817c4246bd4bb",
-  "translated_at": "2026-12-06T08:20:21.439656+00:00",
+  "translated_at": "2026-12-07T05:02:46.285431+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "remember-memory",
@@ -68,50 +68,66 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose grouping of three independent arXiv papers on LLM agent memory, linked by topic rather than one event. It opened on Nov 3 with a paper on choosing which text memories to retrieve, then moved to memory for long-running character dialogue on Nov 12.",
+    "tldr": "Это условная подборка из трёх независимых статей на arXiv о памяти LLM-агентов, объединённых темой, а не одним событием. Первая, от 3 ноября, посвящена выбору текстовых воспоминаний для извлечения, а следующая, от 12 ноября, — памяти для долгих диалогов с персонажем.",
     "stale": false,
-    "whats_new": "A Nov 19 paper reports deployment lessons from agents that distill memory from their own history to avoid repeat procedural failures such as mis-paginating an API or resolving the wrong entity.",
-    "why_it_matters": "Agent memory is shifting from one fixed retrieval step to a design choice about what to store and when to inject it, which affects context cost and repeat-failure rates.",
-    "take_for_builders": "Log your agent's recurring failures (pagination, entity resolution, unprompted answers) before adding a memory layer, so you can measure whether stored lessons actually reduce them.",
+    "whats_new": "В статье от 19 ноября описаны уроки внедрения агентов, которые выделяют память из собственной истории, чтобы не повторять процедурные ошибки — например, неправильную пагинацию API или выбор не той сущности.",
+    "why_it_matters": "Память агентов перестаёт быть одним фиксированным шагом извлечения и становится вопросом проектирования: что сохранять и когда подставлять в контекст. Это влияет на стоимость контекста и частоту повторных сбоев.",
+    "take_for_builders": "Прежде чем добавлять слой памяти, записывайте повторяющиеся сбои агента (пагинация, разрешение сущностей, ответы без запроса), чтобы измерить, действительно ли сохранённые уроки их сокращают.",
     "beats": [
       {
-        "kicker": "RETRIEVAL",
+        "kicker": "ИЗВЛЕЧЕНИЕ",
         "tone": "launch",
-        "headline": "Adaptive selection of extracted text memories",
-        "summary": "Frames production agent memory as a bottleneck built from text key points pulled out of over-limit context.",
+        "headline": "Адаптивный отбор извлечённых текстовых воспоминаний",
+        "summary": "Рассматривает память производственных агентов как узкое место, построенное на текстовых ключевых пунктах, извлечённых из контекста сверх лимита.",
         "sids": [
           "043490c38692d4af"
         ]
       },
       {
-        "kicker": "DIALOGUE",
+        "kicker": "ДИАЛОГ",
         "tone": "rising",
-        "headline": "Mental-state-driven memory for long-term character dialogue",
-        "summary": "Argues passive semantic retrieval misses how shared history shapes a relationship.",
+        "headline": "Память на основе ментальных состояний для долгих диалогов с персонажем",
+        "summary": "Утверждает, что пассивное семантическое извлечение не учитывает, как общая история влияет на отношения.",
         "sids": [
           "f48f97340f1b60b5"
         ]
       },
       {
-        "kicker": "DEPLOYMENT",
+        "kicker": "ВНЕДРЕНИЕ",
         "tone": "now",
-        "headline": "Self-distilled memory targets recurring procedural failures",
-        "summary": "Agents learn from their own trajectories, and the paper asks how much they should keep.",
+        "headline": "Самодистиллированная память против повторяющихся процедурных сбоев",
+        "summary": "Агенты учатся на собственных траекториях, а в статье задаётся вопрос, сколько им стоит хранить.",
         "sids": [
           "32373812989fabcd"
         ]
       }
     ],
     "open_questions": [
-      "Does self-distilled memory reduce repeat failures on public long-horizon agent benchmarks, not just the authors' tasks?",
-      "At what memory size does retrieval start hurting answers instead of helping them?",
-      "Will any agent framework ship adaptive memory selection as a built-in option?"
+      "Сокращает ли самодистиллированная память повторные сбои на публичных бенчмарках агентов с длинным горизонтом, а не только на задачах авторов?",
+      "При каком объёме памяти извлечение начинает вредить ответам, а не помогать?",
+      "Предложит ли какой-нибудь агентный фреймворк адаптивный отбор памяти как встроенную опцию?"
     ],
     "generated_at": "2026-11-21T00:12:20Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "354f52a19a788cfb",
+      "editorial.take_for_builders": "483640b6d15a74d1",
+      "editorial.why_it_matters": "08e92c3cbee77ebb",
+      "editorial.tldr": "eb5f9d39e04d8391",
+      "editorial.beats[0].kicker": "c75ca0bc41766df3",
+      "editorial.beats[1].kicker": "e49c770b949ffc45",
+      "editorial.beats[2].kicker": "feb892b2eb317276",
+      "editorial.beats[0].headline": "1fe2002a2f9955ae",
+      "editorial.beats[1].headline": "4be15bc1e724dabc",
+      "editorial.beats[2].headline": "bcdc9ba6e7f0c6f1",
+      "editorial.beats[0].summary": "65c76acbbcd225b7",
+      "editorial.beats[1].summary": "f43689d0f580b22b",
+      "editorial.beats[2].summary": "b6fd312c46c4e779",
+      "editorial.open_questions[0]": "73c0c22d9c68831f",
+      "editorial.open_questions[1]": "155f2b9f2bcf8b6f",
+      "editorial.open_questions[2]": "dd612116befff4f8",
       "days[0].items[0].editor_note": "ad39d1addaa25a0e",
       "days[1].items[0].editor_note": "cdc7c2ea703b54e9",
       "days[2].items[0].editor_note": "ef9fef5ddd88b023"

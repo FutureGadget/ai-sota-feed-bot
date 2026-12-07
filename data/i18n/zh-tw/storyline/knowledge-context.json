@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/knowledge-context",
   "source_hash": "47fe568ca0dbb3ae3bac1e6856229e4617242bbaba0c2f80eda00b0ffbcb7a2a",
-  "translated_at": "2026-12-06T08:46:12.906250+00:00",
+  "translated_at": "2026-12-07T05:20:40.234656+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "knowledge-context",
@@ -221,17 +221,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of mostly arXiv research on agent memory and context, not one event. Since late October, papers have proposed graph and transition-aware memory, while InfoQ and an arXiv paper argued that context should be engineered as infrastructure.",
+    "tldr": "這是一組鬆散的研究，主要來自 arXiv，內容圍繞代理記憶與上下文，並非單一事件。自 10 月下旬以來，已有論文提出圖結構與具備轉移感知的記憶；InfoQ 與一篇 arXiv 論文則主張，上下文應作為基礎設施來設計。",
     "stale": false,
-    "whats_new": "Jetriever (Nov 16) ranks stored agent memories by a model's usefulness score for the current question instead of embedding similarity.",
-    "why_it_matters": "Several papers report that similarity-only retrieval misses what agents need: evolving facts, multi-hop links, and memories that do not resemble the query.",
-    "take_for_builders": "Add eval cases where the useful memory does not resemble the query or a fact has changed over time, and check whether your similarity-only retriever misses them before adopting a new memory design.",
+    "whats_new": "Jetriever（11 月 16 日）依據模型對當前問題給出的有用性分數，而非嵌入相似度，來排序已儲存的代理記憶。",
+    "why_it_matters": "多篇論文指出，僅依賴相似度的檢索會漏掉代理所需的內容：不斷演變的事實、多跳關聯，以及與查詢不相似的記憶。",
+    "take_for_builders": "可新增評估案例，涵蓋有用記憶與查詢內容不相似，或事實隨時間變動的情況，並在採用新的記憶設計前，檢查僅依賴相似度的檢索器是否會漏掉這些案例。",
     "beats": [
       {
-        "kicker": "STRUCTURED MEMORY",
+        "kicker": "結構化記憶",
         "tone": "launch",
-        "headline": "Graph and time-aware memory to keep identity and change history",
-        "summary": "Papers model memory as registries, knowledge graphs, and preference transitions instead of flat chunks.",
+        "headline": "以圖結構與時間感知記憶保留身分與變更歷程",
+        "summary": "多篇論文將記憶建模為登錄表、知識圖譜與偏好轉移，而非扁平的文字區塊。",
         "sids": [
           "e519641640234319",
           "d4ec23da5e445584",
@@ -239,10 +239,10 @@
         ]
       },
       {
-        "kicker": "CONTEXT AS INFRA",
+        "kicker": "上下文即基礎設施",
         "tone": "rising",
-        "headline": "Context, memory, and knowledge framed as an engineered layer",
-        "summary": "A paper, an InfoQ architecture piece, and a Show HN tool all treat context selection and compression as a system component.",
+        "headline": "將上下文、記憶與知識視為經過設計的一層",
+        "summary": "一篇論文、一篇 InfoQ 架構文章與一個 Show HN 工具，都將上下文選取與壓縮視為系統元件。",
         "sids": [
           "ce941c554e9fce8e",
           "744a7a52285cfa40",
@@ -250,10 +250,10 @@
         ]
       },
       {
-        "kicker": "RELIABILITY",
+        "kicker": "可靠性",
         "tone": "neutral",
-        "headline": "Evaluations probe whether models actually reason over retrieved knowledge",
-        "summary": "Work on multi-hop integration, multilingual relational reasoning, false-correction adoption, and private retrieval.",
+        "headline": "評估檢驗模型是否真的能對檢索到的知識進行推理",
+        "summary": "相關研究涵蓋多跳整合、多語言關係推理、錯誤修正的採納，以及私密檢索。",
         "sids": [
           "1d7852cb09b3031f",
           "63ff637171c98d2c",
@@ -262,10 +262,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "Retrieval mechanics move from similarity toward utility",
-        "summary": "Value-indexed traversal, linear-attention memory, distillation into weights, and utility-ranked recall.",
+        "headline": "檢索機制從相似度轉向效用",
+        "summary": "技術包括以價值為索引的遍歷、線性注意力記憶、蒸餾進權重，以及依效用排序的回憶。",
         "sids": [
           "29a5435531059481",
           "35220abd16206ae7",
@@ -275,16 +275,36 @@
       }
     ],
     "open_questions": [
-      "Does utility-ranked retrieval like Jetriever beat embedding search on a public agent-memory benchmark at comparable cost?",
-      "Will any agent framework or vector store ship graph or transition-aware memory as a default?",
-      "Do the knowledge-integration evaluations (ImplicitHop, KAD) get adopted as standard RAG regression tests?",
-      "Does distilling retrieved knowledge into weights reduce RAG serving cost in a production report?"
+      "像 Jetriever 這類依效用排序的檢索，能否在成本相當的情況下，於公開的代理記憶基準測試中勝過嵌入搜尋？",
+      "是否有任何代理框架或向量資料庫會將圖結構或具轉移感知的記憶作為預設功能推出？",
+      "知識整合評估（ImplicitHop、KAD）是否會被採用為標準的 RAG 回歸測試？",
+      "在實際生產環境的報告中，將檢索到的知識蒸餾進權重，能否降低 RAG 的部署與服務成本？"
     ],
     "generated_at": "2026-11-18T00:13:28Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "385595ecedb254f1",
+      "editorial.take_for_builders": "0730d2e73bfbfc58",
+      "editorial.why_it_matters": "c8809c1dd4ecd26e",
+      "editorial.tldr": "f62c7dfe9569a9cb",
+      "editorial.beats[0].kicker": "a67524dc94b932de",
+      "editorial.beats[1].kicker": "ef965f8625cee476",
+      "editorial.beats[2].kicker": "582890f0c8267413",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "0fbe5c80e43bc704",
+      "editorial.beats[1].headline": "84c0045ac7fd8532",
+      "editorial.beats[2].headline": "6709abe187ddd8bb",
+      "editorial.beats[3].headline": "5fe892b9fed33567",
+      "editorial.beats[0].summary": "444c1c1f0334e76a",
+      "editorial.beats[1].summary": "24acecc38544d651",
+      "editorial.beats[2].summary": "090afdf226e9cac3",
+      "editorial.beats[3].summary": "45fc78c1ca3b9d28",
+      "editorial.open_questions[0]": "945914c62f21327e",
+      "editorial.open_questions[1]": "79f6bf1267dd5463",
+      "editorial.open_questions[2]": "ab87e7fbbb108f09",
+      "editorial.open_questions[3]": "8f126bd7899f801c",
       "days[0].items[0].editor_note": "69f3853756a3b98d",
       "days[0].items[1].editor_note": "9aa1d22e5f34542d",
       "days[1].items[0].editor_note": "dd9e74dd3a2f5682",

@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/benchmarking-multi-agent",
   "source_hash": "e9e217f8a9785c04003027e7a8e4ab2532a5d4bfe64f777c90bb1cad34dfeb40",
-  "translated_at": "2026-12-06T08:07:07.084362+00:00",
+  "translated_at": "2026-12-07T04:57:43.191872+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "benchmarking-multi-agent",
@@ -248,26 +248,26 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a theme thread, not one event: three weeks of mostly arXiv work on what breaks when LLM agents run as a team, starting with WorkflowArena's benchmark for harnesses that spawn worker agents. It split into security against malicious peers, tracing which agent caused a failure, and latent agent-to-agent channels that LatentLens and Chasm found unhelpful or exploitable.",
+    "tldr": "Это тематическая подборка, а не одно событие: три недели работ, в основном на arXiv, о том, что ломается, когда LLM-агенты работают командой. Начинается она с бенчмарка WorkflowArena для обвязок (harness), которые порождают агентов-исполнителей. Работы разделились на безопасность при злонамеренных агентах-партнёрах, поиск агента, из-за которого произошёл сбой, и латентные каналы между агентами, которые LatentLens и Chasm сочли бесполезными или уязвимыми.",
     "stale": false,
-    "whats_new": "Hugging Face (Nov 26) published reproducible recipes for training multi-agent teams, the first about $50 on two H200s, a day after MeterRouter matched the strongest multi-agent system's accuracy at 82% lower cost on five benchmarks.",
-    "why_it_matters": "The thread has moved from what fails in agent teams to what they cost: per-query routing under a dollar budget and cheap team training make cost a tunable you can benchmark, not a fixed overhead of going multi-agent.",
-    "take_for_builders": "Record per-query token cost next to accuracy in your multi-agent evals, and keep KV-cache or latent hand-offs between models behind the same injection guards as text messages until Chasm-style defenses ship.",
+    "whats_new": "Hugging Face (26 ноября) опубликовала воспроизводимые рецепты обучения команд из нескольких агентов; первый обходится примерно в $50 на двух H200. За день до этого MeterRouter на пяти бенчмарках достиг точности сильнейшей мультиагентной системы при стоимости на 82% ниже.",
+    "why_it_matters": "Тема сместилась от того, что ломается в командах агентов, к тому, сколько они стоят: маршрутизация по запросам в рамках долларового бюджета и дешёвое обучение команд делают стоимость настраиваемым параметром, который можно измерять бенчмарками, а не фиксированными накладными расходами мультиагентности.",
+    "take_for_builders": "Фиксируйте в мультиагентных оценках (evals) стоимость токенов на запрос рядом с точностью. Передачу KV-кэша или латентных представлений между моделями защищайте теми же средствами от инъекций, что и текстовые сообщения, пока не появятся защиты уровня Chasm.",
     "beats": [
       {
-        "kicker": "ORCHESTRATION",
+        "kicker": "ОРКЕСТРАЦИЯ",
         "tone": "launch",
-        "headline": "Harnesses that spawn worker agents get an executable benchmark",
-        "summary": "WorkflowArena scores how well LLM multi-agent systems orchestrate executable workflows.",
+        "headline": "У обвязок, порождающих агентов-исполнителей, появился исполняемый бенчмарк",
+        "summary": "WorkflowArena оценивает, насколько хорошо мультиагентные LLM-системы оркестрируют исполняемые рабочие процессы.",
         "sids": [
           "b3a45cba6445f63d"
         ]
       },
       {
-        "kicker": "SECURITY",
+        "kicker": "БЕЗОПАСНОСТЬ",
         "tone": "rising",
-        "headline": "Malicious peers and data leaks become the threat model",
-        "summary": "Private retrieval and inference, an open-source leak tester, secure aggregation rules, and a replanning step hardened against hostile agent feedback.",
+        "headline": "Злонамеренные агенты и утечки данных становятся моделью угроз",
+        "summary": "Приватный поиск и инференс, опенсорсный инструмент для проверки утечек, правила защищённой агрегации и шаг перепланирования, защищённый от враждебной обратной связи агентов.",
         "sids": [
           "a34f1fafb710e628",
           "3debe09eabc6be1b",
@@ -276,10 +276,10 @@
         ]
       },
       {
-        "kicker": "FAILURE",
+        "kicker": "СБОИ",
         "tone": "turn",
-        "headline": "Research shifts to blaming the right agent for a failure",
-        "summary": "Failure attribution, collaboration repair, an error-propagation model, and a benchmark that isolates message routing and tool-call reliability.",
+        "headline": "Исследования смещаются к тому, как назвать виновным правильного агента при сбое",
+        "summary": "Определение причин сбоев, исправление взаимодействия, модель распространения ошибок и бенчмарк, который отдельно проверяет маршрутизацию сообщений и надёжность вызовов инструментов.",
         "sids": [
           "ae75fdfb8dec6766",
           "31fa9cd8fb58d57c",
@@ -288,20 +288,20 @@
         ]
       },
       {
-        "kicker": "LATENT CHANNELS",
+        "kicker": "ЛАТЕНТНЫЕ КАНАЛЫ",
         "tone": "alert",
-        "headline": "Latent agent-to-agent channels: no accuracy win, new attack surface",
-        "summary": "LatentLens finds a latent interface often fails to help and can degrade accuracy; Chasm shows transferred KV caches raise prompt-injection and jailbreak success.",
+        "headline": "Латентные каналы между агентами: выигрыша в точности нет, зато появляется новая поверхность атаки",
+        "summary": "LatentLens обнаружил, что латентный интерфейс часто не помогает и может снижать точность; Chasm показывает, что переданные KV-кэши повышают успешность промпт-инъекций и джейлбрейков.",
         "sids": [
           "badad62bfaefb859",
           "e5cd4c9ff569d569"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "Cost becomes the lever: budget routing and cheap team training",
-        "summary": "MeterRouter builds a per-query collaboration graph under a monetary budget, compute-aware allocation samples a fixed evaluation budget, and Hugging Face ships trainable team recipes.",
+        "headline": "Рычагом становится стоимость: бюджетная маршрутизация и дешёвое обучение команд",
+        "summary": "MeterRouter строит граф взаимодействия агентов для каждого запроса в рамках денежного бюджета, распределение с учётом вычислений семплирует фиксированный бюджет оценки, а Hugging Face выпускает рецепты обучаемых команд.",
         "sids": [
           "ead3084d2f1393dc",
           "851958f4eb1c5d85",
@@ -309,10 +309,10 @@
         ]
       },
       {
-        "kicker": "EDGE",
+        "kicker": "НА ГРАНИЦЕ",
         "tone": "neutral",
-        "headline": "Ranking and recommender papers clustered on shared wording",
-        "summary": "LLM ranking at LinkedIn scale and uncertainty signals for LLM recommenders sit outside the multi-agent theme.",
+        "headline": "Статьи о ранжировании и рекомендательных системах сгруппировались по схожим формулировкам",
+        "summary": "Ранжирование с помощью LLM в масштабе LinkedIn и сигналы неопределённости для LLM-рекомендателей не относятся к мультиагентной теме.",
         "sids": [
           "3449739a151bbd6a",
           "31eff569e0a28590"
@@ -320,18 +320,46 @@
       }
     ],
     "open_questions": [
-      "Does MeterRouter's 82% cost cut hold on workloads outside its five benchmarks and at tighter budgets?",
-      "Does Chasm's target-side cache guard ship as code that KV-cache transfer stacks can adopt?",
-      "Does REPA's error-propagation model hold beyond the three Qwen base models it was evaluated on?",
-      "Do CoLFA or TRACE-MAS ship tooling that attributes failures in production agent traces, not only benchmark logs?",
-      "Does a team trained with the Hugging Face recipe beat a single larger model at equal cost on an outside benchmark?",
-      "Do CypherMAS or WorkflowArena release harnesses that teams adopt for their own regression evals?"
+      "Сохранится ли снижение стоимости на 82%, заявленное для MeterRouter, на нагрузках за пределами его пяти бенчмарков и при более жёстких бюджетах?",
+      "Выйдет ли защита кэша на стороне получателя из Chasm в виде кода, который смогут взять на вооружение стеки передачи KV-кэша?",
+      "Сохранится ли модель распространения ошибок REPA за пределами трёх базовых моделей Qwen, на которых её оценивали?",
+      "Выпустят ли CoLFA или TRACE-MAS инструменты, которые определяют причины сбоев в трассах реальных агентов, а не только в логах бенчмарков?",
+      "Обойдёт ли команда, обученная по рецепту Hugging Face, одну более крупную модель при равной стоимости на внешнем бенчмарке?",
+      "Выпустят ли CypherMAS или WorkflowArena обвязки, которые команды начнут использовать для собственных регрессионных оценок?"
     ],
     "generated_at": "2026-11-28T00:12:29Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "ae5219bd5907c4a5",
+      "editorial.take_for_builders": "01636b9ca5611f35",
+      "editorial.why_it_matters": "6bd5a77398d96402",
+      "editorial.tldr": "953b9144b19b1110",
+      "editorial.beats[0].kicker": "8b66a0b3ad4e837f",
+      "editorial.beats[1].kicker": "c3a409ae6f7ebfb4",
+      "editorial.beats[2].kicker": "3b33f60a6982b586",
+      "editorial.beats[3].kicker": "8a0b3606f63f43a4",
+      "editorial.beats[4].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[5].kicker": "b5833faa1c49a666",
+      "editorial.beats[0].headline": "f07d554afb6a479c",
+      "editorial.beats[1].headline": "c0955cc4036cd2fd",
+      "editorial.beats[2].headline": "db9c949c04b7de7e",
+      "editorial.beats[3].headline": "303997a4a107d106",
+      "editorial.beats[4].headline": "77c4d2cc9108b8fd",
+      "editorial.beats[5].headline": "bc6cc9773bfd053d",
+      "editorial.beats[0].summary": "480ea9264982b4f7",
+      "editorial.beats[1].summary": "1392a242b228c363",
+      "editorial.beats[2].summary": "dcdf891f0d8db899",
+      "editorial.beats[3].summary": "918a4625b1b54261",
+      "editorial.beats[4].summary": "3920cb83ed1801b5",
+      "editorial.beats[5].summary": "5ebf0462b6d35966",
+      "editorial.open_questions[0]": "9888f1603ec5b298",
+      "editorial.open_questions[1]": "77ce8cf2d3742693",
+      "editorial.open_questions[2]": "f98b8192eab36399",
+      "editorial.open_questions[3]": "3c29459cad390bd1",
+      "editorial.open_questions[4]": "d38bab5aa6f53df4",
+      "editorial.open_questions[5]": "dcf12cc5fc253400",
       "days[0].items[0].editor_note": "6a5af40cef975074",
       "days[1].items[0].editor_note": "bad765fb73d25ba0",
       "days[2].items[0].editor_note": "1c65529d16e9fd38",

@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/recursive-self-improvement",
   "source_hash": "381633b78190440f1a8c528d1b52af0f3be65d584c3d3ea00299ea36f75959d4",
-  "translated_at": "2026-12-06T08:51:05.503836+00:00",
+  "translated_at": "2026-12-07T05:22:22.815192+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "recursive-self-improvement",
@@ -144,36 +144,36 @@
     }
   ],
   "editorial": {
-    "tldr": "Early November's recursive self-improvement (RSI) papers had agents rewrite their own harness (prompts, tools, memory, control loop) with the base model frozen, and added a benchmark, a statistical acceptance test, and a multi-agent science version. From Nov 18 the loop moved into the weights: BaseRSI, Piccolo, and test-time TT-RSI each fold self-generated gains back into the model.",
+    "tldr": "11 月初的遞迴式自我改進（RSI）論文讓代理在基礎模型凍結的情況下改寫自己的 harness（提示詞、工具、記憶、控制迴圈），並加入了基準測試、統計驗收測試，以及多代理的科學版本。從 11 月 18 日起，迴圈進入權重層：BaseRSI、Piccolo 與測試時的 TT-RSI 各自把自行產生的增益回饋到模型中。",
     "stale": false,
-    "whats_new": "RSI now has a second science benchmark and its first robotics loop: RecurSciBench (Nov 24) tests whether agents' self-improvement transfers to new tasks, and RoboEvo² (Nov 25) has a coding agent and a VLA policy improve each other.",
-    "why_it_matters": "Self-improving loops now edit harnesses, weights, and robot policies, so the harness and every self-edit become versioned artifacts that need held-out evals, transfer checks, and rollback.",
-    "take_for_builders": "If your agent edits its own prompts, tools, memory, or weights, version every self-edit and gate it on a held-out eval of unseen tasks, with a rollback path, before it reaches production.",
+    "whats_new": "RSI 現在有了第二個科學基準測試，以及第一個機器人迴圈：RecurSciBench（11 月 24 日）測試代理的自我改進能否遷移到新任務，RoboEvo²（11 月 25 日）則讓一個程式碼代理與一個 VLA 策略彼此改進。",
+    "why_it_matters": "自我改進迴圈如今會編輯 harness、權重與機器人策略，因此 harness 與每一次自我編輯都成為需要版本管理的產物，並需要保留評估、遷移檢查與回滾機制。",
+    "take_for_builders": "若代理會編輯自己的提示詞、工具、記憶或權重，應為每次自我編輯建立版本，並在上線前以未見過任務的保留評估作為關卡，同時備妥回滾機制。",
     "beats": [
       {
-        "kicker": "MEASUREMENT",
+        "kicker": "衡量",
         "tone": "launch",
-        "headline": "Harness RSI gets a benchmark and a statistical safety check",
-        "summary": "Flex-RSI scores how well frontier agents improve their own harness; a second paper accepts a self-edit only with statistical evidence that it helps.",
+        "headline": "Harness RSI 有了基準測試與統計安全檢查",
+        "summary": "Flex-RSI 評量前沿代理改進自身 harness 的能力；另一篇論文則要求有統計證據顯示有益，才接受一次自我編輯。",
         "sids": [
           "35be0c1374147cac",
           "89699433fb1b1431"
         ]
       },
       {
-        "kicker": "MULTI-AGENT",
+        "kicker": "多代理",
         "tone": "rising",
-        "headline": "SciMARS applies recursive harness adaptation to multi-agent scientific discovery",
-        "summary": "Analysis, experiment design, and verification agents adapt their shared harness task by task in a closed loop.",
+        "headline": "SciMARS 將遞迴式 harness 調適應用於多代理科學發現",
+        "summary": "分析、實驗設計與驗證代理在封閉迴圈中，逐項任務調整它們共用的 harness。",
         "sids": [
           "04524b2773c6396e"
         ]
       },
       {
-        "kicker": "THE TURN",
+        "kicker": "轉折",
         "tone": "turn",
-        "headline": "RSI moves from the harness back into the model",
-        "summary": "BaseRSI internalizes harness gains without training, Piccolo co-evolves a 0.8B-27B model family with its data, and TT-RSI distills test-time refinements into weights.",
+        "headline": "RSI 從 harness 回到模型本身",
+        "summary": "BaseRSI 無需訓練即可內化 harness 帶來的增益，Piccolo 讓 0.8B 至 27B 的模型家族與其資料共同演化，TT-RSI 則將測試時的精煉結果蒸餾進權重。",
         "sids": [
           "1b4724d33b96f50b",
           "a023d867fd30b5bd",
@@ -181,10 +181,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "Transfer benchmarks and an embodied loop",
-        "summary": "RecurSciBench checks whether self-improvement carries to new science tasks; RoboEvo² co-evolves a robot harness and policy.",
+        "headline": "遷移基準測試與具身迴圈",
+        "summary": "RecurSciBench 檢驗自我改進能否延續到新的科學任務；RoboEvo² 則讓機器人 harness 與策略共同演化。",
         "sids": [
           "32c3fead4c4d14a7",
           "9987c5546ed30517"
@@ -192,17 +192,38 @@
       }
     ],
     "open_questions": [
-      "Does Flex-RSI or RecurSciBench publish per-model scores that show which frontier agents actually gain from self-improvement?",
-      "Do statistical acceptance tests for self-edits hold when the eval distribution shifts after deployment?",
-      "Does BaseRSI's training-free internalization keep its gains on tasks outside the harness it learned from?",
-      "Does TT-RSI's label-free +13.89% gain survive on benchmarks where earlier solutions are often wrong?",
-      "Do RoboEvo²'s simulation gains on LIBERO-PRO and RoboTwin carry over to real robots?"
+      "Flex-RSI 或 RecurSciBench 是否公布各模型的分數，以顯示哪些前沿代理真正能從自我改進中獲益？",
+      "當部署後評估分布發生偏移，自我編輯的統計驗收測試是否仍然有效？",
+      "BaseRSI 無需訓練的內化方式，在其學習來源 harness 之外的任務上，是否仍能保有增益？",
+      "TT-RSI 無需標籤的 +13.89% 增益，在先前解答常有錯誤的基準測試上是否依然成立？",
+      "RoboEvo² 在 LIBERO-PRO 與 RoboTwin 上的模擬增益，能否延伸到真實機器人？"
     ],
     "generated_at": "2026-11-27T00:12:41Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "70815822670d2e0a",
+      "editorial.take_for_builders": "33002f6a931c6d6d",
+      "editorial.why_it_matters": "aa1cd27264ccb08c",
+      "editorial.tldr": "6e10df9f8a43f8ad",
+      "editorial.beats[0].kicker": "337f53b9317649e9",
+      "editorial.beats[1].kicker": "603a06d517a75078",
+      "editorial.beats[2].kicker": "ef610c830862d58b",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "f38c6e30bbea6266",
+      "editorial.beats[1].headline": "d0b2fc2407dd38ce",
+      "editorial.beats[2].headline": "32f0355ddb6693bd",
+      "editorial.beats[3].headline": "b26a4a8f93bf956f",
+      "editorial.beats[0].summary": "f8db92431bcf84bd",
+      "editorial.beats[1].summary": "4ec9ae2898a56bb8",
+      "editorial.beats[2].summary": "3747684cb78ac54f",
+      "editorial.beats[3].summary": "e7d53d0825a3238f",
+      "editorial.open_questions[0]": "08e63287c9ac9e9a",
+      "editorial.open_questions[1]": "18acbbb7c3d5d9c1",
+      "editorial.open_questions[2]": "a922b04a75e04410",
+      "editorial.open_questions[3]": "758e1e1576bb7cac",
+      "editorial.open_questions[4]": "00fccce2f2a47dc0",
       "days[0].items[0].editor_note": "b5f0cf46970d9d0a",
       "days[1].items[0].editor_note": "bb6930be60ce1717",
       "days[2].items[0].editor_note": "9a126cafead29455",

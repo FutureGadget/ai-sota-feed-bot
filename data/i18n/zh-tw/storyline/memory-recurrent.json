@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/memory-recurrent",
   "source_hash": "3b7dce8cad47e86c01222ac84e59c7b7d894d749f149247b3f874c441bb2436b",
-  "translated_at": "2026-12-06T08:47:44.961934+00:00",
+  "translated_at": "2026-12-07T05:21:08.860294+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "memory-recurrent",
@@ -66,50 +66,66 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one event: three unrelated arXiv papers share the words \"recurrent memory\". It opened with the Dynamical Memory Transformer, which pairs attention with selective recurrent memories to keep per-token cost constant instead of growing with the KV cache.",
+    "tldr": "這並非單一事件，而是三篇互不相關的 arXiv 論文都使用了「recurrent memory」一詞。第一篇是 Dynamical Memory Transformer，它將注意力機制與選擇性循環記憶結合，讓每個 token 的成本維持固定，而不是隨 KV-cache 增長。",
     "stale": false,
-    "whats_new": "The latest paper (Nov 16) benchmarks memory capacity of variational quantum recurrent networks for time-series prediction, which is off the LLM-inference path entirely.",
-    "why_it_matters": "Only the first two papers touch the long-context cost problem builders pay for: KV-cache growth versus fixed-size recurrent state in SSM-style models.",
-    "take_for_builders": "No action: treat these as research to watch, and wait for released weights or a long-context eval before changing any KV-cache or model-choice plans.",
+    "whats_new": "最新一篇論文（11 月 16 日）針對時間序列預測，對變分量子循環網路的記憶容量進行基準測試，與 LLM 推論路徑完全無關。",
+    "why_it_matters": "只有前兩篇論文觸及開發者實際承擔的長上下文成本問題：KV-cache 持續增長，與 SSM 類模型採用固定大小循環狀態之間的取捨。",
+    "take_for_builders": "無需採取行動：這些僅屬值得關注的研究，在權重釋出或出現長上下文評估之前，不必更動任何 KV-cache 或模型選擇計畫。",
     "beats": [
       {
-        "kicker": "CONTEXT COST",
+        "kicker": "上下文成本",
         "tone": "launch",
-        "headline": "Dynamical Memory Transformer targets constant-cost attention",
-        "summary": "Hybrid design: keep attention's direct retrieval, but compress history into selective recurrent memories so per-token cost stops scaling with context length.",
+        "headline": "Dynamical Memory Transformer 瞄準固定成本的注意力機制",
+        "summary": "混合式設計：保留注意力機制的直接檢索，同時將歷史壓縮為選擇性循環記憶，使每個 token 的成本不再隨上下文長度增加。",
         "sids": [
           "61e185e423e61214"
         ]
       },
       {
-        "kicker": "THEORY",
+        "kicker": "理論",
         "tone": "rising",
-        "headline": "Representation theory questions diagonal SSM recurrences",
-        "summary": "Examines what linear recurrent memory can represent when implementations make the recurrence diagonal to keep the parallel scan cheap.",
+        "headline": "表示理論檢視對角 SSM 遞迴",
+        "summary": "探討當實作為了讓平行掃描維持低成本而將遞迴設為對角形式時，線性循環記憶所能表示的內容。",
         "sids": [
           "1e587df8b443a929"
         ]
       },
       {
-        "kicker": "TANGENT",
+        "kicker": "旁支",
         "tone": "neutral",
-        "headline": "Quantum recurrent networks benchmarked on time-series memory",
-        "summary": "Shares the vocabulary, not the thread: a quantum ML benchmark with no bearing on LLM serving.",
+        "headline": "量子循環網路在時間序列記憶上的基準測試",
+        "summary": "只是用語相同，主題無關：這是一項量子機器學習基準測試，與 LLM 服務沒有關係。",
         "sids": [
           "46d71c45a0641225"
         ]
       }
     ],
     "open_questions": [
-      "Does the Dynamical Memory Transformer publish long-context retrieval results against a full-KV-cache baseline?",
-      "Does the diagonal-recurrence analysis lead to a concrete non-diagonal SSM variant with a parallel scan of comparable cost?",
-      "Does any inference engine ship support for a selective-recurrent-memory hybrid?"
+      "Dynamical Memory Transformer 是否發布了與完整 KV-cache 基準線對照的長上下文檢索結果？",
+      "對角遞迴的分析是否能導出具體的非對角 SSM 變體，且平行掃描成本相當？",
+      "是否有任何推論引擎支援選擇性循環記憶的混合架構？"
     ],
     "generated_at": "2026-11-18T00:13:28Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "16ebf4c4899105c7",
+      "editorial.take_for_builders": "0a6affb2d41974b8",
+      "editorial.why_it_matters": "3f83c824fbb70097",
+      "editorial.tldr": "ba5b43626e0a8d2b",
+      "editorial.beats[0].kicker": "df3682f6884f473f",
+      "editorial.beats[1].kicker": "abdac08bec83e632",
+      "editorial.beats[2].kicker": "15db86d8bfb0e697",
+      "editorial.beats[0].headline": "072ff8caa8ea24d0",
+      "editorial.beats[1].headline": "f2fa06bb870752ee",
+      "editorial.beats[2].headline": "99396df7e086ffab",
+      "editorial.beats[0].summary": "c819939f956f6246",
+      "editorial.beats[1].summary": "ac5518bc14c51f07",
+      "editorial.beats[2].summary": "bca4afcce55194df",
+      "editorial.open_questions[0]": "e7f7ce0485079fb2",
+      "editorial.open_questions[1]": "636090902ee2d7c3",
+      "editorial.open_questions[2]": "7f9cec0338586a4d",
       "days[0].items[0].editor_note": "11db6ae815c3cd00",
       "days[1].items[0].editor_note": "d26cb8e44b1c0c25",
       "days[2].items[0].editor_note": "149fa828d0c552fc"

@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/stealing-reasoning-traces-from-proprietary-llm-apis",
   "source_hash": "332d50950dfb57e1271acf9a95c5f5527c845b1788262dbf3094726fd290ac11",
-  "translated_at": "2026-12-06T07:45:52.035556+00:00",
+  "translated_at": "2026-12-07T04:46:07.363116+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "stealing-reasoning-traces-from-proprietary-llm-apis",
@@ -51,48 +51,64 @@
     }
   ],
   "editorial": {
-    "tldr": "A paper says Anthropic, OpenAI, and Google all return encrypted chain-of-thought blocks to API clients that can be replayed back to the API to reconstruct the hidden reasoning trace. Simon Willison surfaced the finding on Aug 11 under the vanity domain stolen-thoughts.com.",
+    "tldr": "한 논문은 Anthropic, OpenAI, Google이 모두 암호화된 chain-of-thought 블록을 API 클라이언트에 반환하며, 이를 API에 다시 보내 숨겨진 추론 트레이스를 재구성할 수 있다고 주장한다. Simon Willison이 8월 11일 stolen-thoughts.com이라는 도메인으로 이 발견을 소개했다.",
     "stale": false,
-    "whats_new": "A day later, Latent Space's AINews digest picked up the same finding, framing the technique as an inverse of speculative decoding — extracting hidden reasoning instead of accelerating generation.",
-    "why_it_matters": "If your stack proxies, caches, or logs responses from a reasoning-token API, don't treat the encrypted chain-of-thought blocks as inert — this research says they can be replayed to reconstruct reasoning you never had direct access to.",
-    "take_for_builders": "If you proxy or log responses from Claude, GPT, or Gemini's reasoning-token APIs, audit whether your pipeline retains the encrypted chain-of-thought blocks longer than necessary — this research treats them as replayable, not inert.",
+    "whats_new": "하루 뒤 Latent Space의 AINews 다이제스트도 같은 발견을 다뤘으며, 이 기법을 생성을 가속하는 대신 숨겨진 추론을 추출하는, speculative decoding의 반대 개념으로 설명했다.",
+    "why_it_matters": "추론 토큰 API의 응답을 프록시, 캐싱, 로깅하는 스택이라면 암호화된 chain-of-thought 블록을 무해한 데이터로 취급해서는 안 된다. 이 연구에 따르면 해당 블록을 재생해 직접 접근한 적 없는 추론을 재구성할 수 있다.",
+    "take_for_builders": "Claude, GPT, Gemini의 추론 토큰 API 응답을 프록시하거나 로깅한다면, 파이프라인이 암호화된 chain-of-thought 블록을 필요 이상으로 오래 보관하는지 점검해야 한다. 이 연구는 해당 블록을 무해한 데이터가 아니라 재생(replay) 가능한 데이터로 본다.",
     "status": {
-      "state": "New disclosure",
+      "state": "새로운 공개",
       "tone": "alert",
       "changed": "2026-08-11",
-      "reenable": "no vendor response confirmed yet",
-      "detail": "A side-channel technique for reconstructing encrypted chain-of-thought from three major provider APIs surfaced Aug 11 and is still circulating with no confirmed fix."
+      "reenable": "벤더 측 대응은 아직 확인되지 않음",
+      "detail": "세 주요 제공업체 API에서 암호화된 chain-of-thought를 재구성하는 사이드 채널 기법이 8월 11일 공개됐으며, 확인된 수정 없이 계속 확산되고 있다."
     },
     "beats": [
       {
-        "kicker": "DISCLOSURE",
+        "kicker": "공개",
         "tone": "launch",
-        "headline": "Encrypted reasoning traces can be replayed off Anthropic, OpenAI, and Google APIs",
-        "summary": "A paper reports all three providers return encrypted chain-of-thought blocks to API clients that can later be replayed back to reconstruct the hidden reasoning.",
+        "headline": "Anthropic, OpenAI, Google API에서 암호화된 추론 트레이스를 재생해 빼낼 수 있다",
+        "summary": "한 논문은 세 제공업체 모두 암호화된 chain-of-thought 블록을 API 클라이언트에 반환하며, 이를 나중에 API로 다시 보내 숨겨진 추론을 재구성할 수 있다고 보고한다.",
         "sids": [
           "ae0bb8510d8a9c3c"
         ]
       },
       {
-        "kicker": "PICKUP",
+        "kicker": "후속 보도",
         "tone": "now",
-        "headline": "Latent Space frames the exploit as speculative decoding's dual-use twin",
-        "summary": "The next day's AINews digest describes the technique as functioning like speculative decoding in reverse — extracting reasoning rather than accelerating it.",
+        "headline": "Latent Space, 이 익스플로잇을 speculative decoding의 이중 용도 쌍둥이로 규정",
+        "summary": "다음 날 AINews 다이제스트는 이 기법이 추론을 가속하는 대신 추출한다는 점에서 speculative decoding을 거꾸로 돌린 것처럼 작동한다고 설명했다.",
         "sids": [
           "68b415c71f0bdd55"
         ]
       }
     ],
     "open_questions": [
-      "Which specific API endpoints or SDK versions are affected, and have Anthropic, OpenAI, or Google shipped a fix?",
-      "Does replaying the encrypted blocks recover the full reasoning trace, or only partial/statistical information?",
-      "Is this exploitable by any API caller, or does it require a proxy or intermediary sitting on the request path?"
+      "영향을 받는 API 엔드포인트나 SDK 버전은 구체적으로 무엇이며, Anthropic, OpenAI, Google은 수정을 배포했는가?",
+      "암호화된 블록을 재생하면 전체 추론 트레이스를 복구할 수 있는가, 아니면 부분적이거나 통계적인 정보만 얻을 수 있는가?",
+      "API 호출자라면 누구나 악용할 수 있는가, 아니면 요청 경로 중간에 프록시나 중개자가 있어야 하는가?"
     ],
     "generated_at": "2026-08-13T05:10:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "2ec4b8af94b0d887",
+      "editorial.status.detail": "2fc94b6a0e7d2b52",
+      "editorial.status.reenable": "a5f54b873620d9c0",
+      "editorial.whats_new": "c53bf70e9873dfce",
+      "editorial.take_for_builders": "be8afa24507005e4",
+      "editorial.why_it_matters": "32b7444178574dd0",
+      "editorial.tldr": "16665bc688112679",
+      "editorial.beats[0].kicker": "406aabdc72417520",
+      "editorial.beats[1].kicker": "d1118fdbbef779b1",
+      "editorial.beats[0].headline": "5fc79c22a0ad5445",
+      "editorial.beats[1].headline": "2ea1444c885b2fda",
+      "editorial.beats[0].summary": "6b651b2192a74154",
+      "editorial.beats[1].summary": "31ee20a419ec8658",
+      "editorial.open_questions[0]": "4c7bd058e38d64e6",
+      "editorial.open_questions[1]": "b66d192505906eaa",
+      "editorial.open_questions[2]": "1465dbe3cb9f2aa9",
       "days[0].items[0].editor_note": "7aecfafbd4a73901",
       "days[1].items[0].editor_note": "e5ce76a9ec2e39fa"
     }

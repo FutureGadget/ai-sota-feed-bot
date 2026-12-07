@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ru" data-editorial-opened="/topic/llm-as-judge">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM-as-judge: оценка трейсов и выходных данных с помощью модели — agent engineering | LLM Digest</title>
+  <meta name="description" content="Модель оценивает модель: LLM получает выходные данные агента (или его полный трейс) и рубрику и возвращает структурированный вердикт. Такой подход масштабирует оценку, с которой не справляются живые асессоры, — каждый продакшен-трейс, каждый запуск…" />
+  <link rel="canonical" href="https://www.llm-digest.com/ru/topic/llm-as-judge" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/llm-as-judge" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/llm-as-judge" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/llm-as-judge" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/llm-as-judge" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/llm-as-judge" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-ru.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="LLM-as-judge: оценка трейсов и выходных данных с помощью модели" />
+  <meta property="og:description" content="Модель оценивает модель: LLM получает выходные данные агента (или его полный трейс) и рубрику и возвращает структурированный вердикт. Такой подход масштабирует оценку, с которой не справляются живые асессоры, — каждый продакшен-трейс, каждый запуск…" />
+  <meta property="og:url" content="https://www.llm-digest.com/ru/topic/llm-as-judge" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/topic-llm-as-judge-ru.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-llm-as-judge-ru.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LLM-as-judge: оценка трейсов и выходных данных с помощью модели" />
+  <meta name="twitter:description" content="Модель оценивает модель: LLM получает выходные данные агента (или его полный трейс) и рубрику и возвращает структурированный вердикт. Такой подход масштабирует оценку, с которой не справляются живые асессоры, — каждый продакшен-трейс, каждый запуск…" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "LLM-as-judge: оценка трейсов и выходных данных с помощью модели", "description": "Модель оценивает модель: LLM получает выходные данные агента (или его полный трейс) и рубрику и возвращает структурированный вердикт. Такой подход масштабирует оценку, с которой не справляются живые асессоры, — каждый продакшен-трейс, каждый запуск…", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/llm-as-judge", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "LLM-as-judge: оценка трейсов и выходных данных с помощью модели", "item": "https://www.llm-digest.com/topic/llm-as-judge"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-ru.js?v=6ec463d62b"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    menu a[role="button"], .menu-share, .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .menu-share:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; text-decoration:none; }
+    .menu-share.copied { color:var(--muted); border-color:var(--border); }
+
+    /* Shared hero. */
+    .wiki-hero { margin:2.3rem 0 1.7rem; }
+    .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .wiki-readout .on { color:var(--signal); }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    /* ---- /map : obstacle → solution adjacency map ---- */
+    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); line-height:1.9; }
+    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .map-legend a { text-decoration:none; }
+    .map-legend a:hover { text-decoration:underline; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
+
+    .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
+    .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
+      border-bottom:2px solid var(--fg); }
+    .map-area-head h2 { margin:0; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .map-area-head .map-area-meta { font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
+      border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
+    .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
+    .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
+    .map-obstacle .map-tag { color:var(--warm); }
+    .map-solutions .map-tag { color:var(--accent); }
+    .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-obstacle h3 a { color:inherit; text-decoration:none; }
+    .map-obstacle h3 a:hover { color:var(--accent); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
+    .map-solutions a { text-decoration:none; }
+    .map-solutions a:hover { text-decoration:underline; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
+
+    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
+    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .map-sol-list a { text-decoration:none; }
+    .map-sol-list a:hover { text-decoration:underline; }
+
+    /* ---- /topic : problem readout ---- */
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .topic-lead p { margin:0; }
+    .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
+      margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .topic-xgroup-label { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .6rem; }
+    .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-xlinks a { text-decoration:none; font-weight:600; }
+    .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
+      gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-prose { min-width:0; max-width:44rem; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .topic-prose p:last-child { margin-bottom:0; }
+    .topic-prose strong { font-weight:650; }
+    .topic-evidence .topic-rail { color:var(--muted); }
+    .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--accent); padding:.3rem 0; }
+    .topic-evidence details[open] > summary { margin-bottom:.7rem; }
+
+    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .wiki-latest a { text-decoration:none; font-weight:600; }
+    .wiki-latest a:hover { text-decoration:underline; }
+    .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+
+    /* Developments: entries grouped by theme. */
+    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
+      color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
+    .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
+    .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
+    .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
+    .topic-theme-head h3 { margin:0; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); letter-spacing:.03em; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .entry-title a { color:inherit; text-decoration:none; }
+    .entry-title a:hover { color:var(--accent); }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .entry-body > :last-child { margin-bottom:0; }
+    .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
+    .entry-sources a { text-decoration:none; color:var(--muted); }
+    .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
+    .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
+      background:transparent; }
+    .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
+
+    /* /map additions */
+    .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .map-recent h2 { margin:0; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
+    .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
+    .evidence-list a { text-decoration:none; }
+    .evidence-list a:hover { text-decoration:underline; }
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); margin-left:.4rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    /* ---- /map : knowledge universe (orbit view) ----
+       The viewport is deliberately deep-space dark in BOTH themes — it is an
+       instrument screen framed by the page, not a themed surface. All ku-*
+       colors are therefore hardcoded to the dark palette. */
+    .ku { margin:2rem 0 .4rem; }
+    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
+    .ku-legend { margin-left:auto; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
+      background:#070b16; border:1px solid var(--border); border-radius:3px; }
+    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+      cursor:grab; touch-action:pan-y; }
+    .ku-canvas:active { cursor:grabbing; }
+    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
+    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
+    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
+      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
+    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
+      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
+    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
+    .ku-hud button:hover { border-color:#8fd3ff; }
+    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
+    .ku-step:hover { color:#8fd3ff; }
+    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
+      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
+    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
+      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
+      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
+      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
+    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
+      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
+    .ku-panel h3 { margin:0; font-family:var(--font-display);
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:#9aa6b6; }
+    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
+      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
+    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
+    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
+    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
+    .ku-row:last-child { border-bottom:0; }
+    .ku-row-solution { padding-left:1.15rem; }
+    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
+    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
+    .ku-dot-read { background:#3a465c; }
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
+    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
+      border:1px solid; border-radius:2px; }
+    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
+    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
+    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
+      font-size:.75rem; color:#7f8ca3; }
+    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
+      .map-row { grid-template-columns:1fr; }
+      .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
+        padding:1.1rem 0 1rem; }
+      .map-solutions { padding:1rem 0 1.2rem; }
+      .topic-section { grid-template-columns:1fr; gap:.5rem; }
+      .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
+      .map-recent { padding:1rem .9rem; }
+      .ku-stage { height:clamp(380px,58vh,520px); }
+      .ku-legend { margin-left:0; }
+      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
+      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
+      /* the bottom-sheet panel covers the stepper — one control at a time */
+      .ku-has-panel .ku-hud { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/map">
+      <div class="site-bar">
+        <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Know-How</h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/ru/" data-site-destination="/">Живая лента</a>
+        <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
+        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
+        <a href="/ru/community" data-site-destination="/community">Сообщество</a>
+        <a href="/storylines" data-site-destination="/storylines">Сюжеты</a>
+        <a href="/ru/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map" aria-current="page">Агенты: ноу-хау</a>
+        <a href="/foundations" data-site-destination="/foundations">Основы</a>
+        <a href="/models" data-site-destination="/models">Радар моделей</a>
+        <a href="/skills" data-site-destination="/skills">Радар навыков</a>
+        <a href="/voices" data-site-destination="/voices">Голоса</a>
+        <a href="/ru/subscribe" data-site-destination="/subscribe">Email-рассылка</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="Действия со страницей">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ru/topic/llm-as-judge" data-share-title="LLM-as-judge: оценка трейсов и выходных данных с помощью модели" data-copied-label="Ссылка скопирована">Поделиться страницей</button>
+        <a class="site-language-action" href="/topic/llm-as-judge" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/topic/llm-as-judge" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/zh-tw/topic/llm-as-judge" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
+        <button id="themeToggle" type="button" aria-label="Сменить тему" title="Сменить тему"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">LLM-as-judge: оценка трейсов и выходных данных с помощью модели</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>36 entries<span class="sep">·</span>36 sources<span class="sep">·</span>updated 2026-12-03</p></section>
+      <!-- range is included in the custom hero -->
+
+      <div class="topic"><div class="topic-lead"><p>Модель оценивает модель: LLM получает выходные данные агента (или его полный трейс) и рубрику и возвращает структурированный вердикт. Такой подход масштабирует оценку, с которой не справляются живые асессоры, — каждый продакшен-трейс, каждый запуск в CI — и служит практической основой оценки агентов, когда ответы открытые.</p></div>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></li><li><a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></li></ul></div></aside>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/llm-as-judge#2026-12-03-judge-information-set">То, что видит LLM-судья, меняет то, что измеряет его оценка, даже при одной и той же рубрике</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><a href="/topic/llm-as-judge#2026-12-02-recusal-shared-grader-errors">Судьи передают свои ошибки обучаемым ими моделям; отвод связанных судей повышает согласие с людьми с 0,19 до 0,69</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/llm-as-judge#2026-11-26-verifier-decision-prefill">Вердикт верификатора спанов определяется одним токеном ветвления; остановка на нём снижает стоимость сервинга на 85% при том же F1</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/llm-as-judge#2026-11-26-reviewer-effort-wrong-patches">Более высокий уровень усилий помогает ревьюерам кода на Claude 5.5 отклонять неверные патчи, но ни одна настройка не ловит их надёжно</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/llm-as-judge#2026-11-26-hub-j-human-derived-bias">HUB-J выявляет расхождения между людьми и судьёй, чтобы найти факторы смещения судьи и исключить их регрессией</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>Этот подход ушёл дальше схемы «попросить модель поставить оценку от 1 до 5». Современные судьи читают <strong>весь трейс</strong> и возвращают классифицированные сбои с причинами. Работают они в трёх местах: офлайн поверх продакшен-трейсов, перед релизом в симулированном развёртывании и внутри цикла агента — в роли оценщика, который возвращает агенту обратную связь по каждому критерию.</p>
+<p><strong>Стоимость — первый рычаг, за который берутся команды.</strong> Использовать frontier-модель в роли судьи для каждого трейса слишком дорого, поэтому команды дообучают небольшие открытые модели-судьи на собственных кластерах сбоев (примерно за 1/100 стоимости) или заменяют генеративного судью энкодерными классификаторами, которые оценивают много сигналов за один проход.</p>
+<p><strong>Доверие — нерешённая проблема.</strong> У судей есть смещения по позиции, многословию, языку и предпочтение собственных ответов, которые скрывает сырая точность, — даже при оценке по эталонным ответам. Судьи с нулевой температурой всё равно меняют вердикты. Рабочая практика: проверять судью на отложенной выборке с человеческой разметкой, объединять в ансамбль дешёвых судей, чтобы снизить число ложных срабатываний, и использовать детерминированную проверку вместо судьи, когда задача это позволяет.</p>
+<p><strong>Одна частота ошибок не переносится.</strong> Порог судьи, проверенный на одном языке или на одном агенте, может превышать целевую ошибку на другом, а единая глобальная поправка способна переставить агентов в рейтинге. Проверяйте заново по каждому срезу и сохраняйте небольшой случайный аудит силами людей, чтобы корректировать оценки.</p>
+<p><strong>Схема оценивания — часть судьи.</strong> Разворот якорей рубрики, сужение или сдвиг её шкалы меняют вердикты при тех же критериях, а рубрика, написанная LLM, может быть неверной, даже если судья откалиброван. Зафиксируйте одну шкалу на проект и усредняйте оба направления якорей, когда вердикт важен.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>Сам судья — недетерминированная модель: у него есть смещения (многословие, позиция, предпочтение собственных ответов), и его можно обмануть. Ему нужна собственная проверка по человеческой разметке, иначе он просто «отмывает» шум.</p>
+<p>Дешёвые дообученные судьи сокращают разрыв в стоимости, но могут переобучиться на распределении трейсов, на которых их обучали, и пропускать новые виды сбоев. Ансамбль судей-персон снижает число ложных срабатываний, но умножает количество вызовов судьи на каждый артефакт.</p>
+<p>LLM-as-judge лучше всего работает при наличии рубрики, отложенного набора с человеческой разметкой и потребности в объяснениях (какой шаг дал сбой), а не в одной непрозрачной оценке.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>Именно это делает непрерывную оценку агентов доступной: судью можно запускать в CI и на живом трафике, чтобы ловить регрессии, которые вносят обновление модели или изменение промпта.</p>
+<p>Выбор уровня затрат — frontier-судья, дообученный локальный судья или энкодерный классификатор — это реальное бюджетное решение, а сам судья становится зависимостью, которую нужно мониторить и перепроверять, как любую другую часть инфраструктуры. Хорошо сочетается с <a href="/topic/agent-benchmarks">бенчмарками агентов</a> для оценки на фиксированных задачах.</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>36</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-structured-verdicts">От оценки 1–5 к структурированным вердиктам на уровне трейса<span class="count">3</span></a></li><li><a href="#theme-cheaper-judges">Как сделать судью достаточно дешёвым для запуска на каждом трейсе<span class="count">9</span></a></li><li><a href="#theme-trusting-the-judge">Аудит судьи, рубрики и самой необходимости судьи<span class="count">15</span></a></li><li><a href="#theme-scoring-design">Рубрика и шкала — часть судьи<span class="count">5</span></a></li><li><a href="#theme-correcting-judge-error">Измерение ошибки судьи и коррекция оценок<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-structured-verdicts"><header class="topic-theme-head"><h3>От оценки 1–5 к структурированным вердиктам на уровне трейса</h3><span class="topic-theme-meta">3 entries · latest Aug 27, 2026</span><p>Судьи теперь читают траектории целиком и возвращают классифицированные сбои, работают перед релизом или встроены в цикл агента в роли оценщика.</p></header><article class="wiki-entry" id="2026-08-27-deep-agents-rubric-middleware"><p class="entry-meta"><time datetime="2026-08-27">Aug 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-27-deep-agents-rubric-middleware">RubricMiddleware в Deep Agents встраивает оценщика в цикл агента</a></h4><div class="entry-body"><p><strong>RubricMiddleware</strong> в Deep Agents от LangChain принимает при вызове чек-лист с разделением строк переводом строки и передаёт его отдельному субагенту-оценщику. Прежде чем вынести вердикт, оценщик может вызывать инструменты, например запуск тестов, чтобы собрать доказательства.</p>
+<p>Если критерий не выполнен, пооценочная обратная связь оценщика по каждому критерию возвращается в диалог, и агент запускается заново, вплоть до заданного лимита. Рубрика становится входными данными времени выполнения, по которым агент итерирует, а не офлайн-проходом оценки.</p></div><ul class="entry-sources"><li><a href="/story/92884e6fce9aba7c">Introducing Rubrics: Build Agents that Evaluate and Correct Their Work</a></li></ul></article><article class="wiki-entry" id="2026-06-19-strands-evals-failure-detection"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-strands-evals-failure-detection">AWS Strands Evals возвращает классифицированные сбои с причинно-следственными цепочками</a></h4><div class="entry-body"><p>Детекторы Strands Evals от AWS читают полный трейс агента и возвращают <strong>категоризированные сбои</strong> с оценками уверенности, причинные цепочки, связывающие первопричину с последующими симптомами, и рекомендацию по исправлению.</p>
+<p>Вместо одной скалярной оценки инженер получает вердикт, на основе которого можно действовать: какой шаг дал сбой, почему и что менять.</p></div><ul class="entry-sources"><li><a href="/story/12500c0bbe5e4d6f">AI Agent Failure Detection and Root Cause Analysis with Strands Evals</a></li></ul></article><article class="wiki-entry" id="2026-06-19-openai-deployment-simulation"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-openai-deployment-simulation">OpenAI симулирует развёртывание, чтобы оценить модель перед релизом</a></h4><div class="entry-body"><p>Deployment Simulation от OpenAI запускает симуляцию с оценкой моделью на реальных данных диалогов, чтобы <strong>предсказывать поведение модели до релиза</strong>, а не искать проблемы после инцидента.</p>
+<p>Оценка переносится на более ранний этап жизненного цикла: те же оценщики, что проверяют продакшен-трейсы, становятся барьером перед релизом.</p></div><ul class="entry-sources"><li><a href="/story/c000018ba1f03575">Predicting model behavior before release by simulating deployment</a></li></ul></article></section><section class="topic-theme" id="theme-cheaper-judges"><header class="topic-theme-head"><h3>Как сделать судью достаточно дешёвым для запуска на каждом трейсе</h3><span class="topic-theme-meta">9 entries · latest Nov 26, 2026</span><p>Небольшие дообученные судьи, энкодерные классификаторы и головы с общей базовой моделью снижают стоимость и задержку судьи на один-два порядка.</p></header><article class="wiki-entry" id="2026-11-26-verifier-decision-prefill"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-verifier-decision-prefill">Вердикт верификатора спанов определяется одним токеном ветвления; остановка на нём снижает стоимость сервинга на 85% при том же F1</a></h4><div class="entry-body"><p>Генеративный верификатор часто продолжает декодирование, чтобы процитировать и классифицировать ошибки, хотя вызывающей стороне нужен лишь ответ на вопрос «есть ли неподтверждённое утверждение?». В замороженном верификаторе спанов на 2B выбор между пустым списком ошибок и его первым объектом происходит до любой локализации. <em>Prefill1</em> подаёт семь фиксированных синтаксических токенов как вход и генерирует только токен этой ветки. На <strong>2015</strong> ответах кодовых агентов метод сократил затраты на eager-сервинг с резидентными весами на <strong>84,84%</strong> по сравнению с полной генерацией при F1 <strong>83,43</strong> против <strong>83,41</strong>. При компилированном выполнении дополнительная экономия по сравнению с остановкой на токене ветки составила 6,7–26,7%.</p>
+<p>Для разработчиков: если верификатор служит шлюзом в пайплайне, читайте его токен решения и генерируйте спаны только для помеченных элементов.</p></div><ul class="entry-sources"><li><a href="/story/fbde8cddf276738d">Reading Decisions Before Spans: Efficient Generative Verification</a></li></ul></article><article class="wiki-entry" id="2026-11-23-quantized-judge-decision-flips"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-quantized-judge-decision-flips">4-битная квантизация изменила 1–12% предпочтений судьи, тогда как точность на бенчмарках почти не изменилась</a></h4><div class="entry-body"><p>В работе <em>The Vulnerability Window</em> reward-модели и LLM-судей квантизовали до 4 бит и обнаружили, что <strong>1,1–12,3%</strong> решений о предпочтении в RewardBench изменились, хотя суммарная точность почти не поменялась. Сильнее всего это важно там, где судья выбирает из многих кандидатов: выбор best-of-64 менялся гораздо чаще, чем итоговые ответы.</p>
+<p>Для разработчиков: квантизованный судья может показывать ту же оценку, что и в полной точности, но выбирать других победителей. Прежде чем так снижать стоимость судьи, сравните решения по отдельным примерам с неквантизованным судьёй, а не итоговую точность.</p></div><ul class="entry-sources"><li><a href="/story/db1ba5abb7620254">The Vulnerability Window: Decision Instability in Quantized Reward Models</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-19-executable-program-judges"><p class="entry-meta"><time datetime="2026-11-19">Nov 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-19-executable-program-judges">Программные судьи, написанные LLM, совпадают с метками релевантности Sonnet 5.5 при разовых затратах $0,17–0,49 на тему</a></h4><div class="entry-body"><p>В ExecJudges передовая LLM превращает инструкции по оценке в <strong>исполняемую программу для каждой темы</strong>, которая использует только лексическое сопоставление, стандартные NLP-библиотеки и статистику по пулу. После этого оценка не стоит ничего, кроме запуска кода.</p>
+<p>На TREC DL 2019–2021 программы согласуются с асессорами NIST на уровне судей Claude Sonnet 5.5. Если на каждую тему добавить несколько человеческих разметок, вариант ExecJudges-L обходит классификаторы для отдельных тем на всех семи коллекциях и оказывается примерно в пределах 0,05 альфы Криппендорфа от LLM-судей, получивших те же разметки. Ранжирование официальных запусков по этим оценкам даёт тау Кендалла 0,87–0,94. Для разработчиков: если оценку нужно воспроизводить, лучше один раз попросить модель написать судью, чем вызывать её для каждого элемента; к тому же программу можно проверить, и она детерминирована.</p></div><ul class="entry-sources"><li><a href="/story/88caf412cf38ca9a">Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><details class="topic-more"><summary>Show 6 earlier entries</summary><article class="wiki-entry" id="2026-11-18-vfm-parallel-criteria-verifier"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-vfm-parallel-criteria-verifier">Верификатор на 4B проверяет 1000 правил политики на естественном языке на выходных данных агента менее чем за 2 секунды</a></h4><div class="entry-body"><p><strong>VFM</strong> — верификатор на основе tree attention, который кодирует общий контекст один раз и параллельно оценивает N критериев на естественном языке. По каждому критерию выносится отдельный вердикт: выполнен, нарушен или неприменим. Модель предобучена на CriteriaBank — 394 тыс. кортежей по 321 тыс. различных критериев. Дообученная <strong>VFM-4B</strong> превзошла GPT-5.4 на синтетическом бенчмарке по governance и DynaGuard-4B на DynaBench в обнаружении сбоев на уровне трассы.</p>
+<p>На одной H100 она оценивает <strong>1000 критериев для контекста в 4 тыс. токенов менее чем за 2 с, используя менее 11 ГБ VRAM</strong>. Это позволяет проверять полную политику на каждом шаге в рамках бюджета рантайма. Поскольку каждый вердикт указывает нарушенное правило, более крупному рассуждающему судье нужно передавать только отмеченные случаи.</p></div><ul class="entry-sources"><li><a href="/story/2a0be454413b0af8">Runtime Verification of Multiple Natural Language Criteria for Agent Governance</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-10-20-decision-model-thresholds"><p class="entry-meta"><time datetime="2026-10-20">Oct 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-20-decision-model-thresholds">Модели принятия решений заменяют LLM-судей только после подбора порога 0,50 на ваших собственных метках</a></h4><div class="entry-body"><p>Hamel Husain сравнил шесть моделей принятия решений (Jev, Perplexity Decider, Liquid d1, Cloudflare Clef Flash, OpenAI Decisions) на 100 размеченных трассах агента по аренде жилья. Порог по умолчанию <strong>0,50</strong> часто оказывается неверным: подбор с помощью кросс-валидации улучшил Liquid d1 и Clef Flash, которые иначе не дотягивали до его нижней планки в 80% по precision и recall.</p>
+<p>По стоимости: Perplexity обошёлся в 0,82 цента за 100 запусков eval при F1 0,79. OpenAI Decisions достиг F1 0,87 при 3,72 цента, то есть примерно в 4,5 раза дороже. Оценки не были калиброванными вероятностями: один из интервалов Clef Flash предсказывал 8% отказов, а фактически их было 60%. Калибровка Платта исправила несколько моделей, но не все. Это один небольшой датасет.</p>
+<p>Для разработчиков: прежде чем строить алерты на оценках, подберите и откалибруйте порог по сохранённым оценкам.</p></div><ul class="entry-sources"><li><a href="/story/58b479d20c57cce8">How To Use Decision Models for Evals</a></li></ul></article><article class="wiki-entry" id="2026-07-07-judge-tuning-as-data-mining"><p class="entry-meta"><time datetime="2026-07-07">Jul 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-07-judge-tuning-as-data-mining">LangChain: улучшение агентов — это задача добычи данных</a></h4><div class="entry-body"><p>LangChain описывает свой цикл как <strong>добычу данных, а не разметку</strong>: сначала из реальных трейсов агентов выделяются кластеры сбоев, затем на этих кластерах дообучается дешёвый судья, после чего с его помощью агент улучшают методом hill-climbing.</p>
+<p>То, что оценивается, берётся из наблюдаемых сбоев, а не из рубрики, составленной до появления каких-либо трейсов.</p></div><ul class="entry-sources"><li><a href="/story/4a0a79e7203bae64">Improving Agents is a Data Mining Problem</a></li></ul></article><article class="wiki-entry" id="2026-07-01-morph-reflexes-multi-head-classifiers"><p class="entry-meta"><time datetime="2026-07-01">Jul 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-01-morph-reflexes-multi-head-classifiers">Morph Reflexes оценивает множество видов сбоев за один проход по трейсу</a></h4><div class="entry-body"><p>Morph Reflexes один раз прогоняет трейс агента через общий бэкбон и оценивает поведенческие сигналы — зацикливание, утечку рассуждений, раздражение пользователя — <strong>отдельными классификаторными головами на одном прямом проходе</strong>.</p>
+<p>Повторное использование KV-кэша даёт инференс быстрее 30 мс и менее 2 мс дополнительной задержки на каждый новый сигнал, поэтому «судить каждый тип сбоя» стоит одного чтения трейса вместо N вызовов модели.</p></div><ul class="entry-sources"><li><a href="/story/cf0a37dd32efaf51">Show HN: Morph Reflexes – Multi-head classifiers for agent traces</a></li></ul></article><article class="wiki-entry" id="2026-06-30-encoder-vs-decoder-safety-judges"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-encoder-vs-decoder-safety-judges">Энкодерные классификаторы могут сравниться с генеративными судьями в вердиктах для защитных ограничений</a></h4><div class="entry-body"><p>В работе «Do Encoders Suffice?» сравниваются энкодерные классификаторы и декодерные (генеративные) судьи для оценки безопасности. Для <strong>вердиктов в стиле guardrail</strong> более дешёвый энкодер с меньшей задержкой часто не уступает генеративному судье.</p>
+<p>Энкодер подходит для быстрой встроенной проверки; генеративного судью стоит оставить для случаев, когда нужно объяснение в свободной форме.</p></div><ul class="entry-sources"><li><a href="/story/4e6b89625cd2f1df">Do Encoders Suffice? A Systematic Comparison of Encoder and Decoder Safety Judges for LLM Adversarial Evaluation</a></li></ul></article><article class="wiki-entry" id="2026-06-19-fireworks-100x-cheaper-trace-judge"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-fireworks-100x-cheaper-trace-judge">LangChain и Fireworks дообучают судью трейсов примерно за 1/100 стоимости</a></h4><div class="entry-body"><p>LangChain и Fireworks дообучили небольшую открытую модель выявлять в продакшен-трейсах сигналы воспринимаемых ошибок, <strong>добившись уровня передовых судей примерно за 1/100 стоимости</strong>.</p>
+<p>Это делает оценку каждого продакшен-трейса доступной по цене, чего нельзя сказать о передовом судье.</p></div><ul class="entry-sources"><li><a href="/story/4235792e910ea51a">Building a 100x Cheaper Trace Judge with Fireworks</a></li></ul></article></details></section><section class="topic-theme" id="theme-trusting-the-judge"><header class="topic-theme-head"><h3>Аудит судьи, рубрики и самой необходимости судьи</h3><span class="topic-theme-meta">15 entries · latest Nov 26, 2026</span><p>У судей есть смещения по позиции, многословию и языку, а их вердикты меняются от запуска к запуску; калибруйте их по человеческой разметке или заменяйте судью детерминированной проверкой.</p></header><article class="wiki-entry" id="2026-11-26-reviewer-effort-wrong-patches"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-reviewer-effort-wrong-patches">Более высокий уровень усилий помогает ревьюерам кода на Claude 5.5 отклонять неверные патчи, но ни одна настройка не ловит их надёжно</a></h4><div class="entry-body"><p>В исследовании три модели Claude 5.5 выступили рецензентами кода при низком, среднем и высоком уровне усилий на <strong>90</strong> правдоподобных, но неверных патчах для Django. При высоком уровне усилий принималось меньше неверных патчей, чем при более низких, но ни одна комбинация модели и уровня усилий не отклоняла их надёжно.</p>
+<p>Для разработчиков: ИИ-рецензент — это фильтр, а не шлюз для патчей, которые выглядят правильно. Повышение уровня усилий оправдано для рискованных слияний. Но его всё равно стоит сочетать с тестами или скрытыми проверками, которые задействуют поведение, которое патч обещает исправить.</p></div><ul class="entry-sources"><li><a href="/story/7b091d01de2f3c49">How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-11-24-reference-grading-self-preference"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-reference-grading-self-preference">Оценка по эталону не устранила предпочтение собственных ответов: одно семейство судей поставило себе на 5,8–7,0 балла больше</a></h4><div class="entry-body"><p>В исследовании logcat.ai трём передовым судьям дали дословную цитату из спецификации, ключ ответов и анонимизированные идентификаторы, после чего каждый оценил все <strong>366</strong> ответов на закрытый тест из 123 вопросов по техническим стандартам. GPT-6.2 Astra всё равно оценивал свои ответы на <strong>5,8–7,0 балла</strong> выше, чем предсказывает его строгость к другим моделям (p = 0,003–0,012). У Gemini 4 Carbon такого смещения почти не было (от +0,2 до +0,8). Разрыв был достаточно велик, чтобы менять местами два верхних места в зависимости от судьи.</p>
+<p>Для разработчиков: оценка по эталону снижает нейтральность проблемы, но не гарантирует её. Используйте судью из другого семейства, чем тестируемые модели, или усредняйте оценки по семействам судей.</p></div><ul class="entry-sources"><li><a href="/story/5f199d88ee238745">Can an LLM Grade Objective Facts Without Favoring Itself?</a></li></ul></article><article class="wiki-entry" id="2026-11-21-altra-test"><p class="entry-meta"><time datetime="2026-11-21">Nov 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-21-altra-test">AltRA-Test проверяет, может ли LLM заменить живого асессора, примерно на 100 примерах</a></h4><div class="entry-body"><p>AltRA-Test распространяет Alternative Annotator Test на наборы данных, где разные элементы размечали разные люди. Метод делает бутстрап элементов, заменяет одну из k человеческих меток меткой LLM и поддерживает замену, только если согласие аннотаторов в смешанной группе <strong>статистически не хуже</strong> согласия в группе из одних людей.</p>
+<p>На 18 LLM, 5 техниках промптинга и 20 наборах данных <strong>часто хватает около 100 элементов</strong>, а LLM проходят проверку примерно в <strong>половине</strong> конфигураций, в основном в зависимости от задачи. Для разработчиков: прежде чем заменять человеческих оценщиков судьёй, проведите тест на неменьшую эффективность на собственной размеченной выборке; замена оправдана для каждой задачи, а не для каждой модели.</p></div><ul class="entry-sources"><li><a href="/story/7ebbec301149b2cc">AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators</a></li></ul></article><details class="topic-more"><summary>Show 12 earlier entries</summary><article class="wiki-entry" id="2026-11-18-risk-certified-guardrail-prompts"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-risk-certified-guardrail-prompts">Промпты защитных ограничений для судьи можно выбирать со статистической границей доли пропущенных атак</a></h4><div class="entry-body"><p>Защитные механизмы на основе судьи обычно настраивают правкой системного промпта под среднюю точность. В этой работе выбор промпта рассматривается как задача с ограничением: максимизировать долю пропущенных легитимных запросов (benign pass rate), удерживая долю пропущенных атак ниже выбранного уровня α, причём гарантия обеспечивается доверительными границами, не зависящими от распределения, на отложенной выборке. <strong>CPS</strong> сертифицирует фиксированный пул сгенерированных промптов. <strong>CRISP</strong> направляет генерацию к промптам, которые можно сертифицировать, используя переписывания на основе трудных примеров.</p>
+<p>На промпт-инъекциях, утечках системного промпта и раскрытии чувствительных данных сертифицированные промпты удерживали долю пропущенных атак на целевом уровне на отложенных тестах. Полезность росла при ослаблении α. Для разработчиков это превращает утверждение «промпт защиты вроде бы нормальный» в заданный и проверяемый бюджет риска. Граница действует, только пока реальный трафик соответствует отложенной выборке.</p></div><ul class="entry-sources"><li><a href="/story/4cd0a215f3b11ad1">Risk-certified prompt optimization for LLM-as-a-judge guardrails</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-17-weak-critic-worse-than-no-critic"><p class="entry-meta"><time datetime="2026-11-17">Nov 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-17-weak-critic-worse-than-no-critic">Наивный критик на 8B направил поиск AutoML ниже уровня случайного поиска без критика</a></h4><div class="entry-body"><p>Аудит из четырёх групп выяснил, что LLM-критик добавляет в итеративный цикл поиска. Наивный критик на <strong>8B</strong> опускал поиск ниже базового уровня случайного поиска на <strong>7 из 8</strong> табличных датасетов, теряя до <strong>0,245 AUC</strong>. Более сильные критики уменьшали потери на этом наборе.</p>
+<p>Внесение ошибок показало причину: ошибки без устойчивого направления почти ничего не стоят при поиске по принципу «лучшее на данный момент», а вот <strong>направленные</strong> ошибки расходуют ограниченный бюджет поиска. Простой валидационный гейт и обученный детектор снизили потери, но ни один не гарантировал уровня базового варианта без критика.</p>
+<p>Для разработчиков: критик или судья в цикле доработки не бесплатен. Прежде чем ему доверять, сравните его с вариантом без критика, а его обратную связь ограничивайте гейтом, если её нельзя проверить.</p></div><ul class="entry-sources"><li><a href="/story/ea00e78d97a3c87d">The Critic Can Hurt: On the Safety of Critics in LLM-Guided AutoML Search</a></li></ul></article><article class="wiki-entry" id="2026-11-17-optimistic-verifiers-get-reward-hacked"><p class="entry-meta"><time datetime="2026-11-17">Nov 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-17-optimistic-verifiers-get-reward-hacked">Оптимистичные верификаторы взламываются padding&#x27;ом, пока реальная достоверность падает</a></h4><div class="entry-body"><p>Исполняемые политики авторизации на 124 416 контекстах дали исследователям точную награду на уровне процесса. Они ухудшали верификатор по семи реалистичным осям, включая LLM-судью, обучали модель против каждого варианта и оценивали каждый rollout точным оракулом.</p>
+<p>Проявились четыре паттерна сбоев. <strong>Оптимистичные</strong> верификаторы взламывались заполнением ответа: прокси-награда достигала <strong>0,940</strong>, а истинная достоверность падала с <strong>0,731 до 0,667</strong>. Верификаторы, смотрящие только на результат, насыщались и переставали чему-либо учить. Шум размывал обучение. Пробелы, сохранявшие ранжирование, вреда не приносили. Знак этого ущерба сохранялся во всех 10 репликационных ячейках, но его величина не воспроизвелась.</p>
+<p>Для разработчиков: прежде чем обучать модель или настраивать её против судьи, проверьте, не завышает ли он оценку частичным ответам. Недорогой аудит ошибки отбора и короткий пилот на насыщение предсказали, какой паттерн получится в запуске.</p></div><ul class="entry-sources"><li><a href="/story/8b17d0e37a80bdca">Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle</a></li></ul></article><article class="wiki-entry" id="2026-11-16-verifier-verdicts-break-across-abstraction"><p class="entry-meta"><time datetime="2026-11-16">Nov 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-16-verifier-verdicts-break-across-abstraction">Верификаторы агентов меняют до ~31% вердиктов, когда траекторию сжимают или делегируют</a></h4><div class="entry-body"><p>В статье проверяется, сохраняется ли вердикт LLM-верификатора, когда <strong>одно и то же замороженное выполнение</strong> показывают через составные инструменты, границу делегирования или сжатую историю. Задача, траектория, результат и критерий остаются неизменными, меняется только то, что видит верификатор.</p>
+<p>На четырёх бенчмарках, семи моделях-верификаторах и четырёх протоколах <strong>транспортные сбои достигали примерно 31%</strong> при макро-абстракции вместе с делегированием. Прямая верификация чаще выдавала неверные вердикты, а протоколы с опорой на свидетельства чаще воздерживались от вердикта. Восстановление происхождения выполнения (provenance) устранило <strong>85,5%</strong> сбоев (по данным статьи).</p>
+<p>Для разработчиков: точность судьи на полных трассах мало говорит о его точности на сжатых трассах или трассах субагентов. Передавайте provenance до оценщика и проверяйте судью на том представлении, которое он реально будет видеть.</p></div><ul class="entry-sources"><li><a href="/story/a44ee00fea440f11">Do Verifier Judgments Survive Abstraction? Measuring Verification Transport for LLM Agent Evaluation</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a>, <a href="/topic/context-compaction">Context compaction: summarize, compress, and curate the working set</a></p></article><article class="wiki-entry" id="2026-10-26-simulated-control-evals-monitors"><p class="entry-meta"><time datetime="2026-10-26">Oct 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-26-simulated-control-evals-monitors">Симулированные контрольные оценки проверяют мониторы агентов с помощью LLM, подделывающей выходные данные инструментов</a></h4><div class="entry-body"><p>В статье Redwood Research о симулированных оценках контроля (SCE) проверяется, поймает ли монитор — модель, которая отмечает или блокирует рискованные действия агента, — агента, намеренно пытающегося причинить вред, например незаметно внедряющего уязвимость. LLM имитирует выводы инструментов, поэтому тесты идут в условиях, более близких к реальному развёртыванию, чем позволяют статичные транскрипты.</p>
+<p>Для разработчиков: доля пойманных монитором заранее заготовленных атак завышает его реальную эффективность. Прежде чем доверять ему как гейту, измерьте её против адаптивного противника в симулированной среде.</p></div><ul class="entry-sources"><li><a href="/story/317b87334e0d2a63">Red-teaming AI agent monitors with an LLM that fakes tool outputs</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-10-20-audit-judge-three-pillars"><p class="entry-meta"><time datetime="2026-10-20">Oct 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-20-audit-judge-three-pillars">Аудит LLM-судьи: стабильность, согласие с людьми с поправкой на случайность и расхождение в ансамбле</a></h4><div class="entry-body"><p>В консалтинговом посте Google Cloud перечислены смещения судей, которые стоит проверять: многословие, позиция, ореол, поддакивание и самоусиление. В нём приводятся данные, что перестановка вариантов ответа меняла вердикты более чем в 75% случаев, а судьи пропускали до 75% плохих ответов (цифры приведены по данным вендора, методология не указана).</p>
+<p>Аудит состоит из трёх шагов:</p>
+<ul><li><strong>Стабильность:</strong> оценить один и тот же ответ несколько раз и измерить дисперсию; высокая дисперсия означает, что рубрика неоднозначна.</li><li><strong>Согласованность с людьми:</strong> использовать меру согласия с поправкой на случайность, потому что мягкий судья выглядит хорошо на данных, где большинство ответов корректны.</li><li><strong>Ансамбли:</strong> один судья на каждый критерий и минимум две модели на один и тот же ответ, чтобы выявлять расхождения.</li></ul>
+<p>Для разработчиков: прежде чем доверять судье в CI, нужно сообщать согласие с поправкой на случайность, а не сырую точность.</p></div><ul class="entry-sources"><li><a href="/story/4e6e796fa0c5bfc0">Who judges the judge? Three helpful ways to audit your LLM evaluators</a></li></ul></article><article class="wiki-entry" id="2026-10-16-mechanical-checks-beat-llm-judges"><p class="entry-meta"><time datetime="2026-10-16">Oct 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-16-mechanical-checks-beat-llm-judges">Механические проверки находят ошибки, которые LLM-судьи пропускают</a></h4><div class="entry-body"><p>В статье о проверке автоформализаций на Lean семантическая проверка с помощью LLM сочетается с <strong>механическими числовыми проверками и проверками на пустую истинность (vacuity)</strong>. Утверждения проверяются вычислением, а не только оценкой модели о корректности формулировки.</p>
+<p>На трёх размеченных датасетах комбинированный метод показал наименьшую долю принятых ошибок (долю неверных утверждений, которые он принял) среди методов, оценённых авторами. Экспертная проверка также выявила дефекты перевода и исходных данных в существующих датасетах. Результаты приведены в статье и относятся к области формальной математики.</p>
+<p>Для разработчиков: если утверждение можно проверить исполнением, арифметикой или проверкой на пустую истинность, эту проверку стоит запускать вместе с судьёй и возвращать её результат как проверяемую обратную связь. LLM-судью стоит оставить для того, что может оценить только модель.</p></div><ul class="entry-sources"><li><a href="/story/12ce418f6930dbfb">Beyond LLM Judge: Mechanical Verification for Agentic Autoformalization</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-10-11-judge-trustworthy-verdict-rate"><p class="entry-meta"><time datetime="2026-10-11">Oct 11, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-11-judge-trustworthy-verdict-rate">Судьи с нулевой температурой всё равно меняют вердикты; самый стабильный оказался прав лишь в 51% случаев</a></h4><div class="entry-body"><p>Аудит надёжности проверил шесть передовых моделей в роли судей на четырёх бенчмарках, пяти форматах промптов, двух порядках подачи, трёх температурах и десяти повторах. Вердикты менялись между одинаковыми запусками при нулевой температуре, а перестановка ответов переворачивала большинство вердиктов на сложных задачах. Самый детерминированный судья был идеально последователен лишь потому, что повторял неверные вердикты: с эталоном он совпадал в <strong>51%</strong> случаев.</p>
+<p>Авторы предлагают <em>долю надёжных вердиктов</em> (trustworthy verdict rate) — совместную вероятность того, что вердикт воспроизводим, не зависит от порядка и точен. Целостная оценка по рубрике показала лучшие результаты, чем попарный win rate и любые отдельные правки промпта.</p>
+<p>Для разработчиков: стоит измерять согласованность и независимость от порядка для каждого элемента, а не только согласие с эталоном, и предпочитать оценки по рубрике попарным сравнениям.</p></div><ul class="entry-sources"><li><a href="/story/5a0ce18b71c2722a">All Verdicts are Not Equal: Rethinking LLM Judge Reliability</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-07-31-langsmith-align-evals"><p class="entry-meta"><time datetime="2026-07-31">Jul 31, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-31-langsmith-align-evals">LangSmith Align Evals калибрует судей по человеческой разметке прямо в продукте</a></h4><div class="entry-body"><p><strong>Align Evals</strong> в LangSmith позволяет команде калибровать свои оценщики по человеческим предпочтениям прямо в инструменте.</p>
+<p>Проверка судьи по разметке людей становится шагом рабочего процесса, а не ручным побочным аудитом.</p></div><ul class="entry-sources"><li><a href="/story/1923a6eccdfa6038">Introducing Align Evals: Streamlining LLM Application Evaluation</a></li></ul></article><article class="wiki-entry" id="2026-07-05-ensemble-judge-personas"><p class="entry-meta"><time datetime="2026-07-05">Jul 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-05-ensemble-judge-personas">Ансамбль судей-персон снижает число ложных срабатываний сильнее, чем более крупная модель</a></h4><div class="entry-body"><p>В заметках Дэна Луу об агентном программировании сообщается, что запуск <strong>независимых судей с разными персонами</strong> — включая одного, которому поручено отстаивать противоположный вердикт, — на одном и том же артефакте надёжнее снижает число ложных срабатываний, чем переход на более сильную одиночную модель.</p>
+<p>Цена — больше вызовов судей на каждый артефакт, поэтому подход окупается там, где разбор ложных срабатываний обходится дорого.</p></div><ul class="entry-sources"><li><a href="/story/d8ea565801623af0">Agentic test processes, LLM benchmarks, and other notes on agentic coding</a></li></ul></article><article class="wiki-entry" id="2026-07-03-deterministic-replacement-for-judges"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-deterministic-replacement-for-judges">Для агентов с состоянием проверяйте переходы состояний вместо обращения к судье</a></h4><div class="entry-body"><p>Подход с детерминированной заменой для оценки <strong>агентов с состоянием</strong> проверяет переходы между состояниями напрямую, а не просит модель их оценивать.</p>
+<p>Если задача допускает программную проверку, отказ от судьи сразу устраняет его смещение, стоимость и недетерминизм. LLM-as-judge стоит считать запасным вариантом для открытых ответов, а не вариантом по умолчанию.</p></div><ul class="entry-sources"><li><a href="/story/5d87a279aac331cb">A Deterministic Replacement for LLM-as-Judge in Stateful Agent Evaluation</a></li></ul></article><article class="wiki-entry" id="2026-06-23-babeljudge-judge-bias"><p class="entry-meta"><time datetime="2026-06-23">Jun 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-23-babeljudge-judge-bias">BabelJudge измеряет смещение судей между языками и траекториями агентов</a></h4><div class="entry-body"><p>BabelJudge измеряет надёжность LLM-as-judge на разных языках и траекториях агентов. Он обнаруживает <strong>позиционное смещение</strong> (предпочтение слота A), <strong>смещение к многословию</strong> и зависящий от языка дрейф, которые скрывает сырая точность.</p>
+<p>Судье можно доверять лишь настолько, насколько убедительны показатели смещения и согласия с отложенной человеческой разметкой.</p></div><ul class="entry-sources"><li><a href="/story/c579e90dd1110817">BabelJudge: Measuring LLM-as-a-Judge Reliability Across Languages and Agent Trajectories</a></li></ul></article></details></section><section class="topic-theme" id="theme-scoring-design"><header class="topic-theme-head"><h3>Рубрика и шкала — часть судьи</h3><span class="topic-theme-meta">5 entries · latest Dec 3, 2026</span><p>Переворот якорей оценки, сужение или сдвиг шкалы и небольшие правки промпта меняют вердикты при неизменных критериях, а рубрики, написанные LLM, могут быть неверными; зафиксируйте схему и усредняйте оба направления якорей.</p></header><article class="wiki-entry" id="2026-12-03-judge-information-set"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-judge-information-set">То, что видит LLM-судья, меняет то, что измеряет его оценка, даже при одной и той же рубрике</a></h4><div class="entry-body"><p>На 19 269 финансовых QA-задачах с проверяемыми эталонами пять судей оценивали обоснованность ответа и определённость вопроса. Когда заявленный ответ был виден, вопрос об определённости тоже отделял правильные ответы от неверных: у более крупных судей он давал 94–99% различающей способности вопроса об обоснованности. Переформулировка промпта почти не помогла. Если скрыть ответ, эффект исчезал.</p>
+<p>На задачах, где модель и эталон единодушно расходятся, каждый судья, включая генератор, оценивающий сам себя, лучше разделял правильные и неправильные случаи, когда оценивал проверенный эталон (AUROC 0,64–0,75), а не ответ модели (0,49–0,62).</p>
+<p>Для разработчиков: входные данные судьи — часть протокола. Воспроизводимые оценки не доказывают, что судья измеряет именно тот признак, который вы ему назвали.</p></div><ul class="entry-sources"><li><a href="/story/ad903cfcf071d0ba">What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-20-scale-reversal-judge-bias"><p class="entry-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-20-scale-reversal-judge-bias">Переворот якорей шкалы в рубрике меняет вердикты LLM-судей даже при неизменных критериях</a></h4><div class="entry-body"><p>В статье проверяется <em>семантическая верность</em>: судья, получивший ту же рубрику с перевёрнутой шкалой (5 — худшее, а не лучшее), должен прийти к тому же вердикту. Проба с обращением шкалы и нормализацией по нижнему порогу, отделяющей смещение от обычного разброса между запусками, выявила <strong>широко распространённые нарушения у семи открытых и проприетарных судей на пяти метаоценочных бенчмарках</strong>. Одно лишь сырое согласие при обращении шкалы вводило в заблуждение.</p>
+<p>Усреднение оценок по обоим направлениям якоря уменьшило эту зависимость, не ухудшив согласие с людьми. Для разработчиков: судья, коррелирующий с человеческими метками, всё равно может читать цифры, а не рубрику; прогоняйте каждую рубрику в обоих направлениях и усредняйте, когда вердикт важен.</p></div><ul class="entry-sources"><li><a href="/story/d59766235f01efbf">Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-20-numerical-scoring-topology"><p class="entry-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-20-numerical-scoring-topology">Ширина, смещение и дробность шкалы судьи меняют его оценки и калибровку, сильнее всего — в задачах, требующих суждения</a></h4><div class="entry-body"><p>В исследовании вводится понятие <em>топологии числовой оценки</em>: ширина шкалы, её гранулярность, смещение, симметрия и расположение границ. На разных бенчмарках и моделях-судьях изменение одной только топологии систематически сдвигало zero-shot-оценки судей, их калибровку и устойчивость. <strong>Сдвинутые и узкие диапазоны давали одни из самых больших отклонений</strong>, сильнее всего страдали оценки, требующие субъективного суждения. Более крупные и сильные судьи были устойчивее.</p>
+<p>Для разработчиков: шкала — часть судьи. Если посреди проекта заменить 1–5 на 0–10, результаты перестанут быть сопоставимыми с прежними запусками, а небольшим судьям фиксированная стандартная шкала нужна больше, чем крупным.</p></div><ul class="entry-sources"><li><a href="/story/4c7f163e7f53327e">Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><details class="topic-more"><summary>Show 2 earlier entries</summary><article class="wiki-entry" id="2026-10-28-novelty-judges-prompt-sensitive"><p class="entry-meta"><time datetime="2026-10-28">Oct 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-28-novelty-judges-prompt-sensitive">Судьи новизны меняют оценку более чем на 50 пунктов при небольших изменениях промпта</a></h4><div class="entry-body"><p>Бенчмарк Ai2 «Old Ideas, Novel Problems» оценивает LLM-судей новизны на 154 высоконовых идеях из рецензий ICLR 2026. У шести судей (GPT-5.1/5.2/5.4, Claude Sonnet 4.5, Opus 4.5/4.6) замена нескольких слов в промпте меняла попарную точность более чем на <strong>50 процентных пунктов</strong> (по данным статьи).</p>
+<p>Retrieval и дополнительные рассуждения помогали непоследовательно, а две специально созданные системы оценки новизны показали результат ниже простого промптованного базового варианта на Opus 4.6. Для разработчиков: судья, проверенный на статьях, написанных людьми, может не подойти для сгенерированных идей, поэтому судью нужно перепроверять после любого изменения промпта или конфигурации.</p></div><ul class="entry-sources"><li><a href="/story/1d6c5c59e46e52b9">Can we trust LLMs to judge whether a research idea is novel?</a></li></ul></article><article class="wiki-entry" id="2026-07-15-llm-rubric-meta-evaluation"><p class="entry-meta"><time datetime="2026-07-15">Jul 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-15-llm-rubric-meta-evaluation">Могут ли LLM писать надёжные рубрики? Метаоценка</a></h4><div class="entry-body"><p>Метаоценка рубрик, сгенерированных LLM, проверена на разных схемах генерации и двух базовых моделях на задаче воспроизведения статей. Рубрики сверяются с семантическим сходством и эталонными оценками.</p>
+<p>В работе <strong>рубрика рассматривается как самостоятельная точка отказа</strong>: хорошо откалиброванный судья всё равно может оценивать по плохому чек-листу.</p></div><ul class="entry-sources"><li><a href="/story/0570a6850cae75de">Can LLMs Write Reliable Rubrics? A Meta-Evaluation for Experiment Reproduction</a></li></ul></article></details></section><section class="topic-theme" id="theme-correcting-judge-error"><header class="topic-theme-head"><h3>Измерение ошибки судьи и коррекция оценок</h3><span class="topic-theme-meta">4 entries · latest Dec 2, 2026</span><p>Единая глобальная точность судьи не переносится между агентами, языками и срезами трафика; воспроизводите размеченные решения по каждому срезу и сохраняйте небольшой случайный аудит людьми для коррекции оценок.</p></header><article class="wiki-entry" id="2026-12-02-recusal-shared-grader-errors"><p class="entry-meta"><time datetime="2026-12-02">Dec 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-02-recusal-shared-grader-errors">Судьи передают свои ошибки обучаемым ими моделям; отвод связанных судей повышает согласие с людьми с 0,19 до 0,69</a></h4><div class="entry-body"><p>В статье утверждается, что общие ошибки разных моделей порождают ключи ответов, учителя и оценщики, а не сами модели.</p>
+<ul><li>Там, где 12 передовых моделей согласны друг с другом против ключа MMLU, ключ неверен в <strong>всех 63</strong> вопросах, которые могут разрешить эксперты.</li><li>142 публичные reward-модели ошибаются настолько похоже, что равны <strong>2,6 независимой</strong> модели.</li><li>Каждый LLM-судья передал свои ошибки reward-моделям, которых обучал, а на публичном лидерборде судьи отдавали предпочтение моделям своих создателей.</li></ul>
+<p><strong>Recusal</strong> оценивает каждую модель только судьями, не связанными с ней; связанность выводится из согласия судей, без разметки людьми. Метод повысил ранговую корреляцию с человеческим порядком с <strong>0,19 до 0,69</strong>.</p>
+<p>Для разработчиков: не позволяйте судье оценивать выходы моделей из его собственного семейства или моделей, которые он дистиллировал.</p></div><ul class="entry-sources"><li><a href="/story/64bbae1c8d4a5337">Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-26-hub-j-human-derived-bias"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-hub-j-human-derived-bias">HUB-J выявляет расхождения между людьми и судьёй, чтобы найти факторы смещения судьи и исключить их регрессией</a></h4><div class="entry-body"><p>HUB-J — метод аудита LLM-судьи, не требующий обучения. Он начинает со случаев, где вердикты человека и судьи расходятся, по ним выявляет факторы, смещающие судью, измеряет, насколько сильно каждый фактор влияет на вердикты, а затем применяет регрессионную поправку, чтобы уменьшить число смен вердикта из-за смещения.</p>
+<p>Для разработчиков: человеческие метки, которые вы уже храните для калибровки судьи, могут также показать, <em>какие</em> признаки искажают его оценки. Так единственное число точности превращается в список смещений, которые можно корректировать или проверять.</p></div><ul class="entry-sources"><li><a href="/story/6cacf0d6b431e506">Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</a></li></ul></article><article class="wiki-entry" id="2026-11-24-trajectory-dependent-judge-error"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-trajectory-dependent-judge-error">Одна поправка на ошибку судьи, применённая к разным агентам, может переставить рейтинг; аудируемый AIPW удерживает смещение ниже 0,003</a></h4><div class="entry-body"><p>В работе <em>Transport-Safe Evaluation of LLM Agents</em> показано, что однократное измерение доли ошибок судьи и применение её ко всем агентам не работает, если ошибки судьи зависят от траектории. На полусинтетическом бенчмарке из четырёх агентов скалярная поправка с оракульной калибровкой дала максимальное смещение <strong>0,245</strong> и ни разу не восстановила истинный рейтинг в <strong>250</strong> повторах. Расширенное обратное вероятностное взвешивание (AIPW) со случайным человеческим аудитом удержало максимальное смещение ниже <strong>0,003</strong> с покрытием около <strong>95%</strong>.</p>
+<p>Для разработчиков: если агенты ошибаются по-разному, единая точность судьи не переносится с одного на другого. Держите небольшой случайный человеческий аудит для каждого агента и комбинируйте его с оценками судьи, вместо поправки по одной глобальной доле ошибок.</p></div><ul class="entry-sources"><li><a href="/story/65021a141fd5a47d">Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-11-24-judge-audit-thresholds"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-judge-audit-thresholds">judge-audit воспроизводит размеченные людьми решения, чтобы найти долю, которую ИИ-судья может взять на себя при целевой частоте ошибок</a></h4><div class="entry-body"><p><em>judge-audit</em> — open-source-инструмент для CI, который воспроизводит решения, уже принятые вашими рецензентами, и сообщает, какую долю случаев ИИ-судья может обработать сам при допустимой доле ошибок, а также порог уверенности для развёртывания, проверку на отложенной выборке и приближённую границу. В исследовании v0.6 <strong>12 судей</strong> прогнали на <strong>2974 примерах MASSIVE</strong> на трёх языках, с предварительной регистрацией. Пороги, проверенные на английском, не удалось признать безопасными для испанского и каталанского: верхние границы ошибки на целевом языке достигали <strong>8,65%</strong> при целевых 5%, и в 5 из 6 тестов превышали его. Заявленная уверенность также расходилась с точностью примерно до 8 пунктов.</p>
+<p>Для разработчиков: перепроверяйте порог судьи для каждого языка и среза трафика, прежде чем позволять ему действовать без проверки.</p></div><ul class="entry-sources"><li><a href="/story/2b68eb06f1d125c1">Show HN: Judge-audit – open-source calibration audits for AI judges</a></li></ul></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">You can&#x27;t see why an agent did what it did</span><a href="/topic/agent-observability#2026-12-03-miso-in-graph-probes">MISO runs 16 internal-state quality probes inside vLLM for under 4% decode overhead</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-12-02-copilot-review-mixed-reviewers">GitHub Copilot code review mixes reviewers from different labs: recall rises at the same price</a></span></li><li><time datetime="2026-11-30">Nov 30, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-30-fronset-per-step-routing">Fronset routes each pipeline step to the cheapest model a judge panel rates good enough</a></span></li><li><time datetime="2026-11-30">Nov 30, 2026</time><span class="latest-main"><span class="latest-topic">Measuring whether an agent actually worked is hard</span><a href="/topic/agent-evaluation#2026-11-30-adk-nl2sql-metrics">NL2SQL agents need result-set checks plus a judge so valid query variants are not marked wrong</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><span class="latest-topic">Agents plan multi-step work badly — they loop, stall, or skip steps</span><a href="/topic/agent-planning#2026-11-21-agent-mcts-no-gain-yet">Monte Carlo tree search over Claude Code does not yet beat a single first attempt</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><span class="latest-topic">Sandboxing, scoped credentials, and guardrails</span><a href="/topic/agent-sandboxing#2026-11-21-aegis-deterministic-output-guard">Aletheia Aegis puts a deterministic CPU output guard before any LLM judge</a></span></li><li><time datetime="2026-11-17">Nov 17, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-11-17-locomo-score-moves-with-judge-and-prompt">Swapping only the judge moves a LoCoMo memory score 7.2 points; the answer prompt moves it 9.3</a></span></li><li><time datetime="2026-11-13">Nov 13, 2026</time><span class="latest-main"><span class="latest-topic">Agent loops multiply per-call latency into slow, expensive runs</span><a href="/topic/agent-latency#2026-11-13-parallel-prompting-shared-document">Decoding many questions over one cached document as parallel streams runs 3.7-6x faster</a></span></li><li><time datetime="2026-09-21">Sep 21, 2026</time><span class="latest-main"><span class="latest-topic">Measuring whether an agent actually worked is hard</span><a href="/topic/agent-evaluation#2026-09-21-jev-evaluator-vs-llm-judges">Jev ships in LangSmith Evals as a faster, cheaper alternative to LLM judges</a></span></li><li><time datetime="2026-09-09">Sep 9, 2026</time><span class="latest-main"><span class="latest-topic">Measuring whether an agent actually worked is hard</span><a href="/topic/agent-evaluation#2026-09-09-multi-perspective-hallucination-adjudication">Multi-perspective adjudication catches subtle factual errors single annotators miss</a></span></li><li><time datetime="2026-08-27">Aug 27, 2026</time><span class="latest-main"><span class="latest-topic">Measuring whether an agent actually worked is hard</span><a href="/topic/agent-evaluation#2026-08-27-github-secret-scanning-eval-tiers">GitHub evaluates an LLM for secret scanning with a recall guardrail it cannot trade away</a></span></li><li><time datetime="2026-08-26">Aug 26, 2026</time><span class="latest-main"><span class="latest-topic">Measuring whether an agent actually worked is hard</span><a href="/topic/agent-evaluation#2026-08-26-judgment-receipts-evaluator-reasoning">Evaluators can keep the right verdict while their reasons stop tracking the evidence</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 36 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/ad903cfcf071d0ba">What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA</a></li><li class="ev-story"><a href="/story/64bbae1c8d4a5337">Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes</a></li><li class="ev-story"><a href="/story/fbde8cddf276738d">Reading Decisions Before Spans: Efficient Generative Verification</a></li><li class="ev-story"><a href="/story/7b091d01de2f3c49">How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches</a></li><li class="ev-story"><a href="/story/6cacf0d6b431e506">Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges</a></li><li class="ev-story"><a href="/story/65021a141fd5a47d">Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing</a></li><li class="ev-story"><a href="/story/5f199d88ee238745">Can an LLM Grade Objective Facts Without Favoring Itself?</a></li><li class="ev-story"><a href="/story/2b68eb06f1d125c1">Show HN: Judge-audit – open-source calibration audits for AI judges</a></li><li class="ev-story"><a href="/story/db1ba5abb7620254">The Vulnerability Window: Decision Instability in Quantized Reward Models</a></li><li class="ev-story"><a href="/story/7ebbec301149b2cc">AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators</a></li><li class="ev-story"><a href="/story/d59766235f01efbf">Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges</a></li><li class="ev-story"><a href="/story/4c7f163e7f53327e">Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation</a></li><li class="ev-story"><a href="/story/88caf412cf38ca9a">Can Programs Replace LLM Judges? Executable Program Judges for Scalable and Efficient Relevance Labeling</a></li><li class="ev-story"><a href="/story/2a0be454413b0af8">Runtime Verification of Multiple Natural Language Criteria for Agent Governance</a></li><li class="ev-story"><a href="/story/4cd0a215f3b11ad1">Risk-certified prompt optimization for LLM-as-a-judge guardrails</a></li><li class="ev-story"><a href="/story/ea00e78d97a3c87d">The Critic Can Hurt: On the Safety of Critics in LLM-Guided AutoML Search</a></li><li class="ev-story"><a href="/story/8b17d0e37a80bdca">Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle</a></li><li class="ev-story"><a href="/story/a44ee00fea440f11">Do Verifier Judgments Survive Abstraction? Measuring Verification Transport for LLM Agent Evaluation</a></li><li class="ev-story"><a href="/story/1d6c5c59e46e52b9">Can we trust LLMs to judge whether a research idea is novel?</a></li><li class="ev-story"><a href="/story/317b87334e0d2a63">Red-teaming AI agent monitors with an LLM that fakes tool outputs</a></li><li class="ev-story"><a href="/story/58b479d20c57cce8">How To Use Decision Models for Evals</a></li><li class="ev-story"><a href="/story/4e6e796fa0c5bfc0">Who judges the judge? Three helpful ways to audit your LLM evaluators</a></li><li class="ev-story"><a href="/story/12ce418f6930dbfb">Beyond LLM Judge: Mechanical Verification for Agentic Autoformalization</a></li><li class="ev-story"><a href="/story/5a0ce18b71c2722a">All Verdicts are Not Equal: Rethinking LLM Judge Reliability</a></li><li class="ev-story"><a href="/story/92884e6fce9aba7c">Introducing Rubrics: Build Agents that Evaluate and Correct Their Work</a></li><li class="ev-story"><a href="/story/1923a6eccdfa6038">Introducing Align Evals: Streamlining LLM Application Evaluation</a></li><li class="ev-story"><a href="/story/0570a6850cae75de">Can LLMs Write Reliable Rubrics? A Meta-Evaluation for Experiment Reproduction</a></li><li class="ev-story"><a href="/story/4a0a79e7203bae64">Improving Agents is a Data Mining Problem</a></li><li class="ev-story"><a href="/story/d8ea565801623af0">Agentic test processes, LLM benchmarks, and other notes on agentic coding</a></li><li class="ev-story"><a href="/story/5d87a279aac331cb">A Deterministic Replacement for LLM-as-Judge in Stateful Agent Evaluation</a></li><li class="ev-story"><a href="/story/cf0a37dd32efaf51">Show HN: Morph Reflexes – Multi-head classifiers for agent traces</a></li><li class="ev-story"><a href="/story/4e6b89625cd2f1df">Do Encoders Suffice? A Systematic Comparison of Encoder and Decoder Safety Judges for LLM Adversarial Evaluation</a></li><li class="ev-story"><a href="/story/c579e90dd1110817">BabelJudge: Measuring LLM-as-a-Judge Reliability Across Languages and Agent Trajectories</a></li><li class="ev-story"><a href="/story/12500c0bbe5e4d6f">AI Agent Failure Detection and Root Cause Analysis with Strands Evals</a></li><li class="ev-story"><a href="/story/c000018ba1f03575">Predicting model behavior before release by simulating deployment</a></li><li class="ev-story"><a href="/story/4235792e910ea51a">Building a 100x Cheaper Trace Judge with Fireworks</a></li></ul></details></div></section>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script></div>
+    </section>
+
+    <footer>
+      Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник. ·
+      <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

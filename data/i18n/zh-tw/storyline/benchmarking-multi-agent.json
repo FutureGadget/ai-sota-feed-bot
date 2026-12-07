@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/benchmarking-multi-agent",
   "source_hash": "e9e217f8a9785c04003027e7a8e4ab2532a5d4bfe64f777c90bb1cad34dfeb40",
-  "translated_at": "2026-12-06T08:38:12.204950+00:00",
+  "translated_at": "2026-12-07T05:17:45.339714+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "benchmarking-multi-agent",
@@ -248,26 +248,26 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a theme thread, not one event: three weeks of mostly arXiv work on what breaks when LLM agents run as a team, starting with WorkflowArena's benchmark for harnesses that spawn worker agents. It split into security against malicious peers, tracing which agent caused a failure, and latent agent-to-agent channels that LatentLens and Chasm found unhelpful or exploitable.",
+    "tldr": "這是一則主題串，而非單一事件：三週來以 arXiv 論文為主，探討 LLM 代理以團隊方式運作時會出什麼問題，起點是 WorkflowArena 針對可生成工作代理的 harness 所提出的基準測試。討論分為三條線：防範惡意對等代理的安全問題、追查是哪個代理造成失敗，以及 LatentLens 與 Chasm 發現幫助有限或可被利用的潛在代理間通道。",
     "stale": false,
-    "whats_new": "Hugging Face (Nov 26) published reproducible recipes for training multi-agent teams, the first about $50 on two H200s, a day after MeterRouter matched the strongest multi-agent system's accuracy at 82% lower cost on five benchmarks.",
-    "why_it_matters": "The thread has moved from what fails in agent teams to what they cost: per-query routing under a dollar budget and cheap team training make cost a tunable you can benchmark, not a fixed overhead of going multi-agent.",
-    "take_for_builders": "Record per-query token cost next to accuracy in your multi-agent evals, and keep KV-cache or latent hand-offs between models behind the same injection guards as text messages until Chasm-style defenses ship.",
+    "whats_new": "Hugging Face（11 月 26 日）發布可重現的多代理團隊訓練配方，其中第一個配方在兩張 H200 上約需 50 美元。前一天，MeterRouter 在五項基準測試中達到最強多代理系統的準確率，成本則低 82%。",
+    "why_it_matters": "討論焦點已從代理團隊哪裡會出錯，轉向它們的成本：在美元預算下逐查詢路由，加上低成本的團隊訓練，讓成本成為可調整、可進行基準測試的變數，而非採用多代理就必然產生的固定負擔。",
+    "take_for_builders": "在多代理評估中，應將每次查詢的 token 成本與準確率一併記錄；在 Chasm 類防禦機制問世之前，模型之間以 KV-cache 或潛在表示傳遞的內容，應與文字訊息套用相同的注入防護。",
     "beats": [
       {
-        "kicker": "ORCHESTRATION",
+        "kicker": "編排",
         "tone": "launch",
-        "headline": "Harnesses that spawn worker agents get an executable benchmark",
-        "summary": "WorkflowArena scores how well LLM multi-agent systems orchestrate executable workflows.",
+        "headline": "會生成工作代理的 harness 有了可執行的基準測試",
+        "summary": "WorkflowArena 評量 LLM 多代理系統編排可執行工作流程的能力。",
         "sids": [
           "b3a45cba6445f63d"
         ]
       },
       {
-        "kicker": "SECURITY",
+        "kicker": "安全",
         "tone": "rising",
-        "headline": "Malicious peers and data leaks become the threat model",
-        "summary": "Private retrieval and inference, an open-source leak tester, secure aggregation rules, and a replanning step hardened against hostile agent feedback.",
+        "headline": "惡意對等代理與資料外洩成為威脅模型",
+        "summary": "包括私密檢索與推論、開源的洩漏測試工具、安全聚合規則，以及可抵禦惡意代理回饋的重新規劃步驟。",
         "sids": [
           "a34f1fafb710e628",
           "3debe09eabc6be1b",
@@ -276,10 +276,10 @@
         ]
       },
       {
-        "kicker": "FAILURE",
+        "kicker": "失敗",
         "tone": "turn",
-        "headline": "Research shifts to blaming the right agent for a failure",
-        "summary": "Failure attribution, collaboration repair, an error-propagation model, and a benchmark that isolates message routing and tool-call reliability.",
+        "headline": "研究轉向找出該為失敗負責的代理",
+        "summary": "包括失敗歸因、協作修復、錯誤傳播模型，以及一項專門檢驗訊息路由與工具呼叫可靠性的基準測試。",
         "sids": [
           "ae75fdfb8dec6766",
           "31fa9cd8fb58d57c",
@@ -288,20 +288,20 @@
         ]
       },
       {
-        "kicker": "LATENT CHANNELS",
+        "kicker": "潛在通道",
         "tone": "alert",
-        "headline": "Latent agent-to-agent channels: no accuracy win, new attack surface",
-        "summary": "LatentLens finds a latent interface often fails to help and can degrade accuracy; Chasm shows transferred KV caches raise prompt-injection and jailbreak success.",
+        "headline": "潛在代理間通道：準確率沒有提升，攻擊面卻增加",
+        "summary": "LatentLens 發現潛在介面往往無助於提升表現，還可能降低準確率；Chasm 則顯示傳遞 KV cache 會提高提示詞注入與越獄的成功率。",
         "sids": [
           "badad62bfaefb859",
           "e5cd4c9ff569d569"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "Cost becomes the lever: budget routing and cheap team training",
-        "summary": "MeterRouter builds a per-query collaboration graph under a monetary budget, compute-aware allocation samples a fixed evaluation budget, and Hugging Face ships trainable team recipes.",
+        "headline": "成本成為調節手段：預算路由與低成本團隊訓練",
+        "summary": "MeterRouter 在金額預算下為每次查詢建立協作圖，運算感知配置則在固定評估預算內取樣，Hugging Face 也推出可訓練的團隊配方。",
         "sids": [
           "ead3084d2f1393dc",
           "851958f4eb1c5d85",
@@ -309,10 +309,10 @@
         ]
       },
       {
-        "kicker": "EDGE",
+        "kicker": "前沿",
         "tone": "neutral",
-        "headline": "Ranking and recommender papers clustered on shared wording",
-        "summary": "LLM ranking at LinkedIn scale and uncertainty signals for LLM recommenders sit outside the multi-agent theme.",
+        "headline": "排序與推薦系統論文因用詞相近而聚在一起",
+        "summary": "LinkedIn 規模的 LLM 排序，以及 LLM 推薦系統的不確定性訊號，不屬於多代理主題。",
         "sids": [
           "3449739a151bbd6a",
           "31eff569e0a28590"
@@ -320,18 +320,46 @@
       }
     ],
     "open_questions": [
-      "Does MeterRouter's 82% cost cut hold on workloads outside its five benchmarks and at tighter budgets?",
-      "Does Chasm's target-side cache guard ship as code that KV-cache transfer stacks can adopt?",
-      "Does REPA's error-propagation model hold beyond the three Qwen base models it was evaluated on?",
-      "Do CoLFA or TRACE-MAS ship tooling that attributes failures in production agent traces, not only benchmark logs?",
-      "Does a team trained with the Hugging Face recipe beat a single larger model at equal cost on an outside benchmark?",
-      "Do CypherMAS or WorkflowArena release harnesses that teams adopt for their own regression evals?"
+      "MeterRouter 降低 82% 成本的成果，在其五項基準測試之外的工作負載與更低預算下是否仍然成立？",
+      "Chasm 的目標端快取防護是否會以程式碼形式釋出，供 KV-cache 傳輸堆疊採用？",
+      "REPA 的錯誤傳播模型在其評估所用的三個 Qwen 基礎模型之外是否仍然成立？",
+      "CoLFA 或 TRACE-MAS 是否會推出可用於歸因正式環境代理軌跡失敗的工具，而不只適用於基準測試記錄？",
+      "以 Hugging Face 配方訓練的團隊，在同等成本下，於外部基準測試上是否能勝過單一較大模型？",
+      "CypherMAS 或 WorkflowArena 是否會釋出讓團隊用於自家回歸評估的 harness？"
     ],
     "generated_at": "2026-11-28T00:12:29Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "ae5219bd5907c4a5",
+      "editorial.take_for_builders": "01636b9ca5611f35",
+      "editorial.why_it_matters": "6bd5a77398d96402",
+      "editorial.tldr": "953b9144b19b1110",
+      "editorial.beats[0].kicker": "8b66a0b3ad4e837f",
+      "editorial.beats[1].kicker": "c3a409ae6f7ebfb4",
+      "editorial.beats[2].kicker": "3b33f60a6982b586",
+      "editorial.beats[3].kicker": "8a0b3606f63f43a4",
+      "editorial.beats[4].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[5].kicker": "b5833faa1c49a666",
+      "editorial.beats[0].headline": "f07d554afb6a479c",
+      "editorial.beats[1].headline": "c0955cc4036cd2fd",
+      "editorial.beats[2].headline": "db9c949c04b7de7e",
+      "editorial.beats[3].headline": "303997a4a107d106",
+      "editorial.beats[4].headline": "77c4d2cc9108b8fd",
+      "editorial.beats[5].headline": "bc6cc9773bfd053d",
+      "editorial.beats[0].summary": "480ea9264982b4f7",
+      "editorial.beats[1].summary": "1392a242b228c363",
+      "editorial.beats[2].summary": "dcdf891f0d8db899",
+      "editorial.beats[3].summary": "918a4625b1b54261",
+      "editorial.beats[4].summary": "3920cb83ed1801b5",
+      "editorial.beats[5].summary": "5ebf0462b6d35966",
+      "editorial.open_questions[0]": "9888f1603ec5b298",
+      "editorial.open_questions[1]": "77ce8cf2d3742693",
+      "editorial.open_questions[2]": "f98b8192eab36399",
+      "editorial.open_questions[3]": "3c29459cad390bd1",
+      "editorial.open_questions[4]": "d38bab5aa6f53df4",
+      "editorial.open_questions[5]": "dcf12cc5fc253400",
       "days[0].items[0].editor_note": "6a5af40cef975074",
       "days[1].items[0].editor_note": "bad765fb73d25ba0",
       "days[2].items[0].editor_note": "1c65529d16e9fd38",

@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/empirical-audit",
   "source_hash": "e4db62b9c78ff12ddf5955164cc710761372ed60acfa8ece7137d3d32a23834d",
-  "translated_at": "2026-12-06T08:42:26.998547+00:00",
+  "translated_at": "2026-12-07T05:19:15.291193+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "empirical-audit",
@@ -178,17 +178,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research trend, not one developing event: eleven unrelated arXiv papers from Oct 30 to Nov 16 that each re-test a technique already in use. It began with audits of inference cost (early stopping, test-time search, small-model compression) and spread to alignment, token-spend metrics, KV-cache reuse, benchmark integrity and agent debugging.",
+    "tldr": "這是一個研究趨勢，而非單一的進行中事件：10 月 30 日至 11 月 16 日間，共有 11 篇互不相關的 arXiv 論文，各自重新檢驗一項已在使用的技術。這波審查起初聚焦推論成本（提前停止、測試時搜尋、小型模型壓縮），之後擴及對齊、token 花費指標、KV-cache 重用、基準測試完整性與代理除錯。",
     "stale": false,
-    "whats_new": "On Nov 16 the audits reached security: TRIAGE-CPG compares several LLMs on budgeted static malware triage, testing which models can clear, flag or escalate unknown binaries under a fixed analysis budget.",
-    "why_it_matters": "Each paper re-checks an assumption platform teams already ship on (early stopping, compression stacks, token budgets, cache reuse, steering vectors, benchmark scores, LLM triage), so the findings feed existing eval and cost decisions rather than adding features.",
-    "take_for_builders": "Before tuning early stopping, compression, token budgets, cross-version KV-cache reuse or steering vectors in production, read the matching audit and rerun its check on your own workload rather than trusting vendor defaults.",
+    "whats_new": "11 月 16 日，這系列審查延伸到資安領域：TRIAGE-CPG 在有預算限制的靜態惡意程式分流情境下比較多個 LLM，測試各模型在固定分析預算內，能否對未知二進位檔判定放行、標記或上報。",
+    "why_it_matters": "每篇論文都重新檢驗平台團隊已在使用的假設（提前停止、壓縮組合、token 預算、快取重用、轉向向量、基準測試分數、LLM 分流），因此研究結果影響的是現有的評估與成本決策，而非新增功能。",
+    "take_for_builders": "在正式環境中調整提前停止、壓縮、token 預算、跨版本 KV-cache 重用或轉向向量之前，建議先閱讀對應的審查報告，並在自己的工作負載上重跑其檢驗，而不是直接信任供應商的預設值。",
     "beats": [
       {
-        "kicker": "COMPUTE",
+        "kicker": "運算",
         "tone": "launch",
-        "headline": "Audits of inference cost: early stopping, test-time search and compression",
-        "summary": "Three papers ask whether cheaper or extra inference actually buys what it promises.",
+        "headline": "推論成本審查：提前停止、測試時搜尋與壓縮",
+        "summary": "三篇論文探討更便宜或額外的推論，是否真能帶來其所承諾的效果。",
         "sids": [
           "fdfc122cd97a630f",
           "fd81b2702033c7c6",
@@ -196,64 +196,89 @@
         ]
       },
       {
-        "kicker": "ALIGNMENT",
+        "kicker": "對齊",
         "tone": "neutral",
-        "headline": "Direct Nash Optimization tested as a practical alignment recipe",
+        "headline": "Direct Nash Optimization 作為實用對齊方案的測試",
         "sids": [
           "5ab1b6ecf4ca3e7a"
         ]
       },
       {
-        "kicker": "COST & INFRA",
+        "kicker": "成本與基礎設施",
         "tone": "rising",
-        "headline": "Token spend as a productivity metric, and KV caches across model updates",
-        "summary": "Two operational assumptions examined: what token budgets measure and whether cached context survives a weight update.",
+        "headline": "作為生產力指標的 token 花費，以及跨模型更新的 KV cache",
+        "summary": "兩項營運假設受到檢驗：token 預算究竟衡量什麼，以及快取的上下文在權重更新後是否仍然有效。",
         "sids": [
           "77f0b452ecfd74d0",
           "60cf435fff992a90"
         ]
       },
       {
-        "kicker": "EVAL INTEGRITY",
+        "kicker": "評估完整性",
         "tone": "turn",
-        "headline": "Benchmark scores can be throttled, and persona steering has safety side effects",
-        "summary": "Two papers question signals teams use to judge model capability and safety.",
+        "headline": "基準測試分數可被刻意壓低，角色轉向則有安全副作用",
+        "summary": "兩篇論文質疑團隊用來判斷模型能力與安全性的訊號。",
         "sids": [
           "9b791542dc8bb7cc",
           "44583beb4fa9105b"
         ]
       },
       {
-        "kicker": "AGENT FAILURES",
+        "kicker": "代理失敗",
         "tone": "rising",
-        "headline": "Where errors enter long agent trajectories, and whether interpretability can explain them",
+        "headline": "長代理軌跡中錯誤的來源，以及可解釋性能否說明這些錯誤",
         "sids": [
           "94045c979b35ebe7",
           "75db6f155d9769a5"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "Cross-model audit of LLMs for budgeted malware triage",
+        "headline": "針對有預算限制的惡意程式分流所做的 LLM 跨模型審查",
         "sids": [
           "8f0034965a63d29c"
         ]
       }
     ],
     "open_questions": [
-      "Do the early-stopping and test-time search audits publish thresholds a serving stack can adopt directly?",
-      "Does the compression ablation name a quantization-plus-pruning order that is safe to combine on small models?",
-      "Does the DeepSeek-V4-Flash KV-cache result hold for other model families or larger weight updates?",
-      "Does any provider or eval harness add checks for deliberate score throttling (sandbagging)?",
-      "Does the trajectory-centered error study release its traces or controls so other agent teams can reproduce it?",
-      "Does TRIAGE-CPG release its benchmark so security teams can rerun the model comparison on their own samples?"
+      "提前停止與測試時搜尋的審查，是否公布了推論服務堆疊可直接採用的門檻值？",
+      "壓縮消融實驗是否指出，在小型模型上可安全組合的量化加剪枝順序？",
+      "DeepSeek-V4-Flash 的 KV-cache 結果，是否適用於其他模型系列或更大幅度的權重更新？",
+      "是否有任何供應商或評估框架，針對刻意壓低分數（sandbagging）加入檢查機制？",
+      "以軌跡為中心的錯誤研究，是否會釋出其軌跡或對照組，讓其他代理團隊能夠重現？",
+      "TRIAGE-CPG 是否會公開其基準測試，讓資安團隊能在自己的樣本上重跑模型比較？"
     ],
     "generated_at": "2026-11-18T00:13:28Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "e296ee570bc1f233",
+      "editorial.take_for_builders": "2d80c95ee37f3265",
+      "editorial.why_it_matters": "81808f833dfddbf9",
+      "editorial.tldr": "5e63132c94801209",
+      "editorial.beats[0].kicker": "839d0dd7318779c8",
+      "editorial.beats[1].kicker": "4a56a3c7be9eb63e",
+      "editorial.beats[2].kicker": "b1f9514e9d11f087",
+      "editorial.beats[3].kicker": "41c43c41c42156c9",
+      "editorial.beats[4].kicker": "c3031a1a1c2c8408",
+      "editorial.beats[5].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "18ca8911ca8851a8",
+      "editorial.beats[1].headline": "13526c88d329a103",
+      "editorial.beats[2].headline": "1ba4a35fc056e215",
+      "editorial.beats[3].headline": "6d6d74d1961c0bed",
+      "editorial.beats[4].headline": "d41fa0149307bbef",
+      "editorial.beats[5].headline": "f19ce675b9a91538",
+      "editorial.beats[0].summary": "68ae545c08671c72",
+      "editorial.beats[2].summary": "9a9c994690de8249",
+      "editorial.beats[3].summary": "c8b9229fb6d4f1a0",
+      "editorial.open_questions[0]": "e00bb45ee086a544",
+      "editorial.open_questions[1]": "8c7d9875b7671ce5",
+      "editorial.open_questions[2]": "5bd6f808436bbf7a",
+      "editorial.open_questions[3]": "6e01432b8aa68bb2",
+      "editorial.open_questions[4]": "32c65e0c5e669d9a",
+      "editorial.open_questions[5]": "207a3f88ec3cd51b",
       "days[0].items[0].editor_note": "0b7122e90c17eea1",
       "days[0].items[1].editor_note": "46474be4d2001eea",
       "days[0].items[2].editor_note": "0849f955b3d6f10d",

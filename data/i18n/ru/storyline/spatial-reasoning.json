@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/spatial-reasoning",
   "source_hash": "931a0fee124a714c9f14a423ac3ad71379df4f91f536eccc2d288c8a8e79060d",
-  "translated_at": "2026-12-06T08:21:28.659127+00:00",
+  "translated_at": "2026-12-07T05:03:17.509533+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "spatial-reasoning",
@@ -63,50 +63,66 @@
     }
   ],
   "editorial": {
-    "tldr": "Three arXiv papers in four days attack the same weakness: vision-language models that misjudge depth, distance, and layout. They share a theme rather than one event, starting with StereoVLM, which feeds calibrated stereo image pairs to a VLM for metric 3D reasoning.",
+    "tldr": "Три статьи на arXiv за четыре дня посвящены одной и той же слабости: vision-language-модели неверно оценивают глубину, расстояние и компоновку сцены. Это общая тема, а не единое событие. Первая работа — StereoVLM, которая подаёт в VLM откалиброванные стереопары изображений для метрического 3D-рассуждения.",
     "stale": false,
-    "whats_new": "ActSpace-Bench tests whether VLMs explore a scene before answering 994 spatial questions; the strongest models explore purposefully but lose gathered evidence to limited memory.",
-    "why_it_matters": "For agents that act on camera input, the papers point at three levers outside the base model: richer sensor input, extra vision encoders, and memory across exploration steps.",
-    "take_for_builders": "If an agent answers spatial questions from images, log what it saw at each step and check whether the final answer uses it; ActSpace-Bench points at memory, not perception, as the failure point.",
+    "whats_new": "ActSpace-Bench проверяет, исследуют ли VLM сцену, прежде чем ответить на 994 пространственных вопроса; сильнейшие модели исследуют её целенаправленно, но теряют собранные свидетельства из-за ограниченной памяти.",
+    "why_it_matters": "Для агентов, которые действуют на основе изображения с камеры, статьи указывают на три рычага вне базовой модели: более богатые сенсорные данные, дополнительные визуальные энкодеры и память между шагами исследования.",
+    "take_for_builders": "Если агент отвечает на пространственные вопросы по изображениям, логируйте, что он видел на каждом шаге, и проверяйте, использует ли итоговый ответ эти данные; ActSpace-Bench указывает на память, а не на восприятие, как на точку отказа.",
     "beats": [
       {
-        "kicker": "INPUT",
+        "kicker": "ВХОД",
         "tone": "launch",
-        "headline": "StereoVLM adds binocular input for metric depth",
-        "summary": "Trains on calibrated stereo pairs and reports 95.17% depth accuracy on its own Stereo3D-Bench.",
+        "headline": "StereoVLM добавляет бинокулярный вход для метрической глубины",
+        "summary": "Обучается на откалиброванных стереопарах и показывает точность оценки глубины 95,17% на собственном бенчмарке Stereo3D-Bench.",
         "sids": [
           "416b7269a8b3e488"
         ]
       },
       {
-        "kicker": "INFERENCE",
+        "kicker": "ИНФЕРЕНС",
         "tone": "rising",
-        "headline": "LatentParse turns vision-encoder features into a text report",
-        "summary": "Training-free: an analyst VLM reads CLIP, DINOv3 and VGGT features, lifting five VLMs by 0.7-2.4 points.",
+        "headline": "LatentParse превращает признаки визуального энкодера в текстовый отчёт",
+        "summary": "Без дообучения: VLM-аналитик читает признаки CLIP, DINOv3 и VGGT и повышает результат пяти VLM на 0,7–2,4 пункта.",
         "sids": [
           "201b4ccaccfdd1ef"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "ActSpace-Bench measures active exploration and finds a memory bottleneck",
-        "summary": "234 episodes in 72 real-scanned indoor scenes; evidence gathered while exploring is lost before the answer.",
+        "headline": "ActSpace-Bench измеряет активное исследование и находит узкое место в памяти",
+        "summary": "234 эпизода в 72 реально отсканированных помещениях; свидетельства, собранные при исследовании, теряются до ответа.",
         "sids": [
           "8151cba33f4fca30"
         ]
       }
     ],
     "open_questions": [
-      "Does StereoVLM's depth accuracy hold on a benchmark its authors did not build?",
-      "Do LatentParse's 0.7-2.4 point gains justify running an extra analyst VLM and three encoders per query?",
-      "Does adding explicit scene memory close the evidence-loss gap ActSpace-Bench reports?"
+      "Сохранится ли точность оценки глубины у StereoVLM на бенчмарке, который создали не её авторы?",
+      "Оправдывают ли приросты LatentParse в 0,7–2,4 пункта запуск дополнительной VLM-аналитика и трёх энкодеров на каждый запрос?",
+      "Закроет ли явная память о сцене разрыв из-за потери свидетельств, о котором сообщает ActSpace-Bench?"
     ],
     "generated_at": "2026-11-25T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "dc4883e4a4cdee03",
+      "editorial.take_for_builders": "88648ac117b60cf6",
+      "editorial.why_it_matters": "cd1442844d9de97f",
+      "editorial.tldr": "e2f694bb46cd1987",
+      "editorial.beats[0].kicker": "f4262548cb993257",
+      "editorial.beats[1].kicker": "bc9af82edba3fbee",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "4a2430f92399de28",
+      "editorial.beats[1].headline": "e88f0c7dd31e25be",
+      "editorial.beats[2].headline": "aa8f21049725453d",
+      "editorial.beats[0].summary": "ef634080387f80da",
+      "editorial.beats[1].summary": "d105820bdb1544b3",
+      "editorial.beats[2].summary": "8d27f95030d43550",
+      "editorial.open_questions[0]": "ceca45bbb0f5f779",
+      "editorial.open_questions[1]": "0ff10265f2be56a0",
+      "editorial.open_questions[2]": "1da860334d593bad",
       "days[0].items[0].editor_note": "26a0d92946a55d6d",
       "days[1].items[0].editor_note": "ceb3457c58f1b556",
       "days[1].items[1].editor_note": "b3439636575be0f2"

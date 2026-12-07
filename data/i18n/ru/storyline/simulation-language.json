@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/simulation-language",
   "source_hash": "14477501f50a8e913407986b56fa88702b155e7b6dcaa40bfa190300c1c66c53",
-  "translated_at": "2026-12-06T08:21:13.797925+00:00",
+  "translated_at": "2026-12-07T05:03:12.216841+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "simulation-language",
@@ -68,51 +68,68 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of three arXiv papers that share the word \"simulation\", not one event. The first two covered small language models that imitate shell output without executing the submitted commands, and SpecCTMC, an exact speculative sampler for masked diffusion language models.",
+    "tldr": "Это неплотная группа из трёх статей на arXiv, объединённых словом «симуляция», а не единое событие. Первые две посвящены малым языковым моделям, которые имитируют вывод командной оболочки, не выполняя поданные команды, и SpecCTMC — точному спекулятивному сэмплеру для маскированных диффузионных языковых моделей.",
     "stale": false,
-    "whats_new": "LM-SimBench proposes a unified framework, dataset, and benchmark for simulating LLM training performance, aimed at choosing a parallelization strategy without paying for distributed training runs.",
-    "why_it_matters": "Each paper replaces an expensive or risky real run with a cheaper stand-in: a shell that never executes the command, a diffusion sampler that keeps the exact output distribution, and a training-performance simulator.",
-    "take_for_builders": "Treat these as three separate preprints, not a trend. If you are sizing a distributed training job, read LM-SimBench for how it compares simulators before trusting any single simulator's strategy ranking.",
+    "whats_new": "LM-SimBench предлагает единый фреймворк, датасет и бенчмарк для симуляции производительности обучения LLM, чтобы выбирать стратегию распараллеливания, не оплачивая запуски распределённого обучения.",
+    "why_it_matters": "Каждая статья заменяет дорогой или рискованный реальный запуск более дешёвым аналогом: оболочкой, которая никогда не выполняет команду, диффузионным сэмплером, сохраняющим точное распределение выходов, и симулятором производительности обучения.",
+    "take_for_builders": "Это три отдельных препринта, а не тренд. Если вы планируете распределённое обучение, прочитайте LM-SimBench, чтобы увидеть, как сравниваются симуляторы, прежде чем доверять рейтингу стратегий от какого-либо одного из них.",
     "beats": [
       {
-        "kicker": "SHELL",
+        "kicker": "ОБОЛОЧКА",
         "tone": "neutral",
-        "headline": "Small language models simulate shell output without running the command",
-        "summary": "Full-output decoding makes the model predict recurring utility structure as well as the content that varies, which is the gap template reconstruction targets.",
+        "headline": "Малые языковые модели имитируют вывод командной оболочки, не выполняя команду",
+        "summary": "Декодирование полного вывода заставляет модель предсказывать как повторяющуюся структуру утилит, так и меняющееся содержимое; именно этот разрыв устраняет реконструкция по шаблонам.",
         "sids": [
           "054cfd7046ceabc8"
         ]
       },
       {
-        "kicker": "SAMPLING",
+        "kicker": "СЭМПЛИНГ",
         "tone": "neutral",
-        "headline": "SpecCTMC targets exact parallel sampling for masked diffusion language models",
-        "summary": "Sampling several tokens independently can break their dependencies and shift the output distribution; exact continuous-time sampling avoids that.",
+        "headline": "SpecCTMC нацелен на точный параллельный сэмплинг для маскированных диффузионных языковых моделей",
+        "summary": "Независимый сэмплинг нескольких токенов может нарушить связи между ними и сместить распределение выходов; точный сэмплинг в непрерывном времени этого избегает.",
         "sids": [
           "2fb1a0f31494270f"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "LM-SimBench benchmarks simulators of LLM training performance",
-        "summary": "Testing candidate parallelization strategies with real distributed runs is prohibitively expensive at scale, so the paper standardizes how simulators are compared.",
+        "headline": "LM-SimBench оценивает симуляторы производительности обучения LLM",
+        "summary": "Проверка кандидатов в стратегии распараллеливания на реальных распределённых запусках при больших масштабах непомерно дорога, поэтому статья стандартизирует способ сравнения симуляторов.",
         "sids": [
           "c4a35e75b732ef4a"
         ]
       }
     ],
     "open_questions": [
-      "How closely do LM-SimBench simulators predict measured distributed-training performance on real clusters?",
-      "Does SpecCTMC's exact speculative sampling reduce wall-clock generation time against standard masked diffusion samplers?",
-      "How often does template-based shell simulation diverge from real command output on utilities outside its templates?",
-      "Do any of the three papers release code or data that an independent team has reproduced?"
+      "Насколько точно симуляторы из LM-SimBench предсказывают измеренную производительность распределённого обучения на реальных кластерах?",
+      "Сокращает ли точный спекулятивный сэмплинг SpecCTMC реальное время генерации по сравнению со стандартными сэмплерами для маскированной диффузии?",
+      "Как часто шаблонная симуляция командной оболочки расходится с реальным выводом команд для утилит, не покрытых шаблонами?",
+      "Опубликовала ли хотя бы одна из трёх статей код или данные, которые независимая команда смогла воспроизвести?"
     ],
     "generated_at": "2026-11-12T00:13:57Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "205173c34fd4630a",
+      "editorial.take_for_builders": "6bb5b87ab79fee85",
+      "editorial.why_it_matters": "0d7c9a9fc4e39636",
+      "editorial.tldr": "5e39b0e60142a939",
+      "editorial.beats[0].kicker": "665d998270647c7a",
+      "editorial.beats[1].kicker": "1fc53d7b6ac4d6c4",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "8dd50dca1be4b26d",
+      "editorial.beats[1].headline": "98a431201f095073",
+      "editorial.beats[2].headline": "855220ef2e56d429",
+      "editorial.beats[0].summary": "070b247b1f373508",
+      "editorial.beats[1].summary": "9d01425333897a57",
+      "editorial.beats[2].summary": "5de8a670b1a21f79",
+      "editorial.open_questions[0]": "7e420ebf6c4b6654",
+      "editorial.open_questions[1]": "5e9a47f651138660",
+      "editorial.open_questions[2]": "f0be327b591f58e3",
+      "editorial.open_questions[3]": "8643505c3d8f265b",
       "days[0].items[0].editor_note": "05c5acbbb99de6aa",
       "days[1].items[0].editor_note": "39bc5373b9d84d9b",
       "days[2].items[0].editor_note": "d78049b55a728bb5"

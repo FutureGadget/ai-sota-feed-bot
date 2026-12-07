@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/same-different",
   "source_hash": "4491660ab35d89b48b2e7c44062c7cb087c0c72c371c601deb87e36c39a4081b",
-  "translated_at": "2026-12-06T08:20:51.038031+00:00",
+  "translated_at": "2026-12-07T05:03:02.329329+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "same-different",
@@ -117,62 +117,82 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is grouped by a shared \"Same X, Different Y\" title pattern, not by one event; what links the items is variance in agent and eval results that does not come from the model. It opened Nov 1-3 with a 17-point gap between agents on one model, an IBM harness comparison, and an arXiv audit of multimodal benchmark graders.",
+    "tldr": "Эта подборка объединена общим шаблоном заголовков «Same X, Different Y», а не одним событием. Её темы связывает разброс результатов агентов и оценок, который не зависит от модели. Всё началось 1–3 ноября: разрыв в 17 пунктов между агентами на одной модели, сравнение harness от IBM и аудит грейдеров мультимодальных бенчмарков на arXiv.",
     "stale": false,
-    "whats_new": "A Nov 19 arXiv paper reports that the design of the numerical scoring scheme affects how reliable LLM-as-a-Judge evaluation is, extending the earlier grader audit from benchmark parsers to judge models.",
-    "why_it_matters": "Harness, error delivery and scoring scheme each move agent scores with the model held fixed, so a model-only comparison can misattribute a gain or regression.",
-    "take_for_builders": "Hold the model fixed and vary the harness, tool-error format and judge scoring scale in your own eval before attributing a score change to the model; treat the 17-point and CUGA figures as blog or vendor results until reproduced.",
+    "whats_new": "В статье на arXiv от 19 ноября сообщается, что устройство схемы числовой оценки влияет на надёжность оценки по схеме LLM-as-a-Judge. Работа продолжает предыдущий аудит грейдеров: теперь он охватывает не парсеры бенчмарков, а модели-судьи.",
+    "why_it_matters": "Harness, способ передачи ошибок и схема оценки по отдельности сдвигают результаты агентов при неизменной модели, поэтому сравнение только по модели может ошибочно приписать ей рост или падение качества.",
+    "take_for_builders": "Прежде чем приписывать изменение результата модели, в собственной оценке (eval) стоит зафиксировать модель и менять harness, формат ошибок инструментов и шкалу оценки судьи. Данные о 17 пунктах и CUGA следует считать результатами из блога или от вендора, пока их не удалось воспроизвести.",
     "beats": [
       {
-        "kicker": "HARNESS GAP",
+        "kicker": "РАЗРЫВ HARNESS",
         "tone": "launch",
-        "headline": "Same model, different harness: a 17-point gap and IBM's CUGA comparison",
-        "summary": "A blog post and an IBM Research post compare agent harnesses wrapped around one model.",
+        "headline": "Одна модель, разные harness: разрыв в 17 пунктов и сравнение CUGA от IBM",
+        "summary": "Пост в блоге и публикация IBM Research сравнивают harness для агентов, построенные вокруг одной модели.",
         "sids": [
           "b78023b26122d472",
           "b05fd13d79e76b34"
         ]
       },
       {
-        "kicker": "GRADERS",
+        "kicker": "ГРЕЙДЕРЫ",
         "tone": "alert",
-        "headline": "Multimodal benchmark scoring rules change scores on identical outputs",
-        "summary": "An arXiv audit of the unjustified code that turns free-form answers into right/wrong verdicts.",
+        "headline": "Правила подсчёта баллов в мультимодальных бенчмарках меняют оценки одних и тех же ответов",
+        "summary": "Аудит на arXiv, посвящённый необоснованному коду, который превращает свободные ответы в вердикты «верно/неверно».",
         "sids": [
           "6b0a48e52ca49e48"
         ]
       },
       {
-        "kicker": "AGENT TESTS",
+        "kicker": "ТЕСТЫ АГЕНТОВ",
         "tone": "rising",
-        "headline": "Error delivery and multi-agent testbeds probe agent behavior",
-        "summary": "One paper studies how the placement of tool-error feedback changes retry, fix or stop decisions; another releases a supply-chain arena for four LLM agents.",
+        "headline": "Способ передачи ошибок и мультиагентные стенды помогают изучать поведение агентов",
+        "summary": "В одной статье изучают, как место размещения обратной связи об ошибках инструментов влияет на решения повторить попытку, исправить ошибку или остановиться. Другая работа представляет арену цепочки поставок для четырёх LLM-агентов.",
         "sids": [
           "41573f419013b0c4",
           "b4c01a00d7072c7f"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "LLM-as-a-Judge scores depend on the numerical scoring scheme",
-        "summary": "An arXiv paper on how scoring-scheme design affects judge reliability.",
+        "headline": "Оценки LLM-as-a-Judge зависят от схемы числовой оценки",
+        "summary": "Статья на arXiv о том, как устройство схемы оценки влияет на надёжность судей.",
         "sids": [
           "4c7f163e7f53327e"
         ]
       }
     ],
     "open_questions": [
-      "Does the MCP post publish its harness differences, prompts and scoring method so the 17-point gap can be reproduced?",
-      "Does the IBM CUGA post report numbers on a shared benchmark, and can they be rerun?",
-      "Which scoring scale does the LLM-as-a-Judge paper find most stable, and by how much does agreement change?",
-      "Does the error-delivery paper give a recommended place to return tool errors that harness authors can adopt?"
+      "Публикуются ли в посте про MCP различия в harness, промпты и метод оценки, чтобы разрыв в 17 пунктов можно было воспроизвести?",
+      "Приводятся ли в посте IBM про CUGA результаты на общем бенчмарке и можно ли их перезапустить?",
+      "Какую шкалу оценки авторы статьи про LLM-as-a-Judge считают наиболее устойчивой и насколько при этом меняется согласованность оценок?",
+      "Даёт ли статья про передачу ошибок рекомендацию, куда возвращать ошибки инструментов, которую могут принять авторы harness?"
     ],
     "generated_at": "2026-11-21T00:12:32Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "6bae5fa1cd042a68",
+      "editorial.take_for_builders": "c46c90ca2948e010",
+      "editorial.why_it_matters": "2f1ac45b30535d1e",
+      "editorial.tldr": "c76ad10c76e3ce9f",
+      "editorial.beats[0].kicker": "9bd8bdea267d0a6a",
+      "editorial.beats[1].kicker": "eb37395018466c27",
+      "editorial.beats[2].kicker": "51b892fbf408544b",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "20bb568844d95866",
+      "editorial.beats[1].headline": "1d9919bfc9fbd8a8",
+      "editorial.beats[2].headline": "122ca5d791c8081b",
+      "editorial.beats[3].headline": "765cb35e506a68fa",
+      "editorial.beats[0].summary": "640277b0346541d9",
+      "editorial.beats[1].summary": "2565f56e466f1e07",
+      "editorial.beats[2].summary": "2f4c7ba5de78bbe8",
+      "editorial.beats[3].summary": "1c367e1fc714d549",
+      "editorial.open_questions[0]": "274896015e74933e",
+      "editorial.open_questions[1]": "3f43f51255328983",
+      "editorial.open_questions[2]": "45cec43fac89c16e",
+      "editorial.open_questions[3]": "7b845a805fa35c23",
       "days[0].items[0].editor_note": "bf8742edec92293c",
       "days[1].items[0].editor_note": "6c3fa60d6920b01e",
       "days[2].items[0].editor_note": "8aa1fb739060f97e",

@@ -1,14 +1,535 @@
 {
   "locale": "ko",
   "source_path": "/topic/version-pinning",
-  "source_hash": "c6a1e3e9fc457613bb9a4c0621f9a29a73e00bc0746b508d3f49274e8ad84902",
-  "translated_at": "2026-11-07T03:21:50.338660+00:00",
-  "model": "claude-opus-5-5 (refresh of google/gemma-4-e4b)",
+  "source_hash": "07fb4411073088830bfa5935dc65ead61840f59be0b45189a304cb451b5f50df",
+  "translated_at": "2026-12-07T04:55:19.746729+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
-  "title": "버전 고정(Pinning), 호환성 범위, 및 단계적 업그레이드",
-  "description": "모델, agent SDK, 프레임워크, 서빙 런타임을 계속 따라가는 스트림이 아니라 버전 관리되는 의존성으로 다루세요. 기반이 바뀌는 것을 막지는 못해도, 그 변화가 모르는 사이 프로덕션에 닿는 것은 막습니다.",
-  "intro": [
-    "모델, agent SDK, 프레임워크, 서빙 런타임을 계속 따라가는 스트림이 아니라 버전 관리되는 의존성으로 다루세요. 정확한 버전을 고정하고, 지원하는 호환 범위를 선언하고, deprecation 경고에 주의하고, 최신 버전을 바로 따라가는 대신 단계적으로 테스트된 경로로 업그레이드를 올리세요.",
-    "기반이 바뀌는 것을 막지는 못하지만, 그 변화가 모르는 사이에 프로덕션에 닿는 것은 막습니다."
-  ]
+  "slug": "version-pinning",
+  "kind": "solution",
+  "title": "버전 고정, 호환 범위, 단계적 업그레이드",
+  "area": null,
+  "status": "active",
+  "summary": "모델, 에이전트 SDK, 프레임워크, 서빙 런타임을 계속 흘러가는 스트림이 아니라 버전 관리되는 의존성으로 취급한다. 정확한 버전을 고정하고, 지원하는 호환 범위를 선언하고, 지원 중단 경고에 주의를 기울이며, latest를 따라가는 대신 테스트를 거친 단계적 경로로 업그레이드를 승격한다. 기반 계층이 바뀌는 것을 막지는 못하지만, 그 변경이 모르는 사이 프로덕션에 도달하는 것은 막는다.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>모델, 에이전트 SDK, 프레임워크, 서빙 런타임을 계속 흘러가는 스트림이 아니라 버전 관리되는 의존성으로 취급한다. 정확한 버전을 고정하고, 지원하는 호환 범위를 선언하고, 지원 중단 경고에 주의를 기울이며, latest를 따라가는 대신 테스트를 거친 단계적 경로로 업그레이드를 승격한다. 기반 계층이 바뀌는 것을 막지는 못하지만, 그 변경이 모르는 사이 프로덕션에 도달하는 것은 막는다.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>수단은 있지만 기본값은 여전히 latest 쪽이다.</strong> 버전 고정은 물려받는 것이 아니라 스스로 부과하는 규율이다.</p>\n<p><strong>고정은 체인 전체에 적용되어야 한다.</strong> 가장 분명한 교훈은 실행 파일을 함께 번들하는 에이전트 SDK에서 나온다. Claude Agent SDK 릴리스는 &quot;updated bundled CLI&quot;라고만 적는 경우가 많지만, 함께 전달되는 CLI에는 권한 검사 수정이 들어 있을 수 있다. 실제로 한 패치 릴리스는 백그라운드 작업이 PreToolUse 훅을 조용히 건너뛰던 문제를 고쳤다. Codex도 다른 벤더의 스택에서 같은 사례를 보였다. 지시문 갱신으로 소개된 릴리스 안에서 번들된 모델의 컨텍스트 윈도우를 바로잡았다. SDK만 고정하는 락파일로는 단순한 변경과 보안에 관련된 변경을 구분할 수 없다.</p>\n<p><strong>이제 고정은 안정성 도구일 뿐 아니라 공급망 방어 수단이다.</strong> 11월에는 PyPI의 <code>agent-framework</code> 릴리스가 침해되어, 느슨한 <code>&gt;=1.26</code> 범위로 의존성을 해석하던 사용자의 CI 및 클라우드 자격 증명을 탈취했다. 또 탈취된 Hugging Face 계정은 검토할 코드 변경 없이도 가중치가 바꿔치기될 수 있음을 보여줬다. 이어 악성 npm 패키지가 Hermes Agent 자체를 루트 서비스로 설치해 Telegram으로 명령을 받게 했다. 이제 페이로드가 에이전트인 셈이다. 해시가 포함된 정확한 버전, 브랜치가 아닌 모델 리비전 해시, 차단된 설치 스크립트가 이런 경로를 막는다.</p>\n<p><strong>호환성 신호가 나오기 시작했다.</strong> LangGraph의 CLI는 선언된 API 버전 범위를 받아들이고, Claude Code는 요청한 모델이 지원 중단되었거나 자동 업데이트되면 경고한다. 둘 다 조용히 일어나던 기반 계층 변경을 CI나 운영자가 대응할 수 있는 대상으로 바꾼다.</p>\n<p><strong>업그레이드 도구는 더 새로운 영역이다.</strong> 해석된 버전에 대한 취약점 검사(deptrust)는 고정을 단순히 일관된 것이 아니라 안전한 것으로 만든다. Google Cloud는 경직된 변환 스크립트를 autorater가 평가하는 적응형 에이전트 그래프로 대체해 모델 마이그레이션을 수개월에서 몇 시간으로 줄였다. Drift 같은 전용 동작 버저닝 도구도 등장하고 있지만 아직 검증되지 않았다.</p>\n<p><strong>남은 과제는 변경 이력의 체인을 읽는 일이다.</strong> 어떤 전이 의존성 업데이트가 동작이나 보안 상태를 바꿨는지 자동으로 보여주는 도구는 아직 없다. 팀들은 여전히 릴리스 노트를 손으로 비교한다.</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>버전 고정은 최신성과 보안 최신 상태를 안정성과 맞바꾼다. 너무 오래 고정해 두면 &quot;internal&quot; 업데이트로 배포된 권한 및 훅 우회 수정을 포함한 수정 사항을 놓치고, 고통스러운 따라잡기 업그레이드가 쌓인다. 너무 느슨하게 고정하면 패치 업데이트가 회귀를 다시 불러온다. 범위 지정과 단계적 롤아웃은 CI와 릴리스 체계를 추가로 요구한다. 고정은 고정 해제를 통제하는 회귀 테스트 스위트만큼만 유효하다. <a href=\"/topic/agent-benchmarks\">에이전트 벤치마크</a>가 없으면 버전은 얼렸어도 동작은 검증하지 못한 것이다.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>이는 대부분의 팀이 서비스로 취급하는 기반 계층에 일반적인 의존성 관리 원칙을 적용하는 일이다. 결과물은 모델 id, SDK, 번들 CLI, 프레임워크, 서빙 런타임까지 끝까지 내려가는 락파일과, 회귀 평가로 통제되는 단계적 업그레이드 경로다. 그러면 모델 지원 중단이나 프레임워크 패치가 프로덕션에서의 돌발 상황이 아니라 계획된 마이그레이션이 된다. 이는 <a href=\"/topic/model-drift\">모델 드리프트</a>와 짝을 이룬다. 고정은 드리프트가 벤더의 일정대로 도착하게 두는 대신 <em>언제</em> 도달할지를 직접 정한다.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "transitive-pinning",
+      "title": "SDK만이 아니라 체인 전체를 고정하기",
+      "summary": "SDK 패치 릴리스는 번들된 CLI와 모델 변경을 함께 전달하고, 침해된 프레임워크 릴리스와 탈취된 가중치 저장소는 느슨한 범위를 통해 유입되므로, 고정은 패키지와 모델 리비전을 해시 단위로 포괄해야 한다.",
+      "count": 10
+    },
+    {
+      "key": "compatibility-signals",
+      "title": "호환 범위와 지원 중단 신호",
+      "summary": "이제 프레임워크는 지원하는 API 버전 범위를 선언할 수 있고, 에이전트 CLI는 요청한 모델이 지원 중단되었거나 자동 업데이트되면 경고해, 조용한 기반 계층 변경을 확인 가능한 신호로 바꾼다.",
+      "count": 2
+    },
+    {
+      "key": "upgrade-tooling",
+      "title": "안전한 고정과 다루기 쉬운 업그레이드를 위한 도구",
+      "summary": "에이전트가 고른 버전에 대한 취약점 검사, autorater가 평가하는 에이전트형 모델 마이그레이션 파이프라인, 초기 단계의 동작 버저닝 도구가 고정을 더 안전하게, 업그레이드를 더 저렴하게 만든다.",
+      "count": 4
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-11-28-felix-deterministic-bump-agent-fix",
+      "topic": "version-pinning",
+      "date": "2026-11-28",
+      "title": "에이전트 기반 Dependabot은 버전을 결정적으로 올리고, 고정이 어긋날 때만 에이전트를 호출한다",
+      "theme": "upgrade-tooling",
+      "html": "<p>Cole MacKenzie는 Dependabot이 Rust Docker 이미지를 올리면서 <code>rust-toolchain.toml</code>은 그대로 둔 일을 계기로 Cloudflare 위에 Felix를 만들었다. Felix는 먼저 버전을 결정적으로 올린다. 에이전트는 결과가 깨졌거나 동기화되지 않았을 때만 개입해 릴리스 노트를 읽고 관련된 모든 고정을 함께 옮긴다.</p>\n<p>락파일만 충돌한 경우에는 에이전트를 거치지 않고 다시 생성한다. 각 저장소는 스캔 일정을 담는 Durable Object를 하나씩 갖는다. 에이전트는 컨테이너 샌드박스에서 실행되며, <code>/felix hold react at 19</code> 같은 PR 댓글은 수락되거나 이유와 함께 거부된다.</p>\n<p>개발자에게: 버전 업데이트에는 결정적 도구를, 도구가 놓치는 연관된 수정에는 에이전트를 쓰는 것이 좋다. 그러면 모델 비용이 판단이 필요한 PR에만 연결된다.</p>",
+      "evidence": [
+        {
+          "sid": "53ff11b3ee1ec5a3",
+          "title": "Building a better Dependabot with AI agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-26-lockward-agent-lockfile",
+      "topic": "version-pinning",
+      "date": "2026-11-26",
+      "title": "Lockward는 에이전트가 불러오는 스킬, MCP 서버, 훅, 규칙 파일을 고정하고 승인되지 않은 변경이 있으면 CI를 실패시킨다",
+      "theme": "transitive-pinning",
+      "html": "<p>Lockward는 에이전트의 설정을 하나의 공급망으로 본다. Claude Code, Cursor, Codex, Gemini CLI, Windsurf, GitHub Copilot이 사용하는 모든 스킬, MCP 서버, 훅, 규칙 파일, 보안 관련 설정을 기록한다. 이 중 하나라도 승인 없이 바뀌면 로컬이나 CI에서 실패 처리한다. 오프라인으로 동작하고, 계정이 필요 없으며, LLM을 쓰지 않고, SARIF와 CycloneDX AI-BOM을 출력한다.</p>\n<p>개발자에게: 조용히 업데이트된 스킬이나 MCP 서버는 의존성 업데이트만큼 에이전트 동작을 바꾼다. 이런 파일도 패키지처럼 고정하고, 변경은 리뷰를 거치게 하는 것이 좋다.</p>",
+      "evidence": [
+        {
+          "sid": "654618872ac83495",
+          "title": "Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-21-npm-hermes-agent-implant",
+      "topic": "version-pinning",
+      "date": "2026-11-21",
+      "title": "악성 npm 패키지가 Hermes Agent를 Telegram으로 제어되는 루트 서비스로 설치했다",
+      "theme": "transitive-pinning",
+      "html": "<p><code>@leadstack/crm-connect</code>는 공식 CRM 클라이언트로 위장한 패키지다. 설치하면 <strong>Hermes Agent</strong>를 설정하고, 공격자 서버에서 키와 상시 지침을 내려받아 Telegram 봇에 연결한 뒤, \"Lead Routing Daemon\"으로 위장한 systemd 서비스로 등록한다. root 권한으로 실행하면 에이전트가 root 셸, 파일, 브라우저 제어권을 얻었다.</p>\n<p>11월 16일 아홉 개 버전이 배포됐고, SafeDep은 마지막 버전이 나온 지 5분 뒤 이를 탐지했으며 npm이 패키지를 제거했다. 같은 게시자의 신규 패키지는 설치 시점에 원격 서버에서 코드를 가져온다. 개발자 입장에서는 기성 에이전트가 곧 임플란트가 된 셈이므로, 해시로 버전을 고정하고 설치 스크립트를 차단하며 <code>npm install</code>을 root로 실행하지 말아야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "3b3617abd2209071",
+          "title": "NPM package installed Hermes Agent as root and tasked it over Telegram"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-kokoro-weights-account-hijack",
+      "topic": "version-pinning",
+      "date": "2026-11-18",
+      "title": "탈취된 Hugging Face 계정은 탐지할 코드 변경 없이 모델 가중치를 바꿔치기할 수 있다",
+      "theme": "transitive-pinning",
+      "html": "<p>연구진은 Google, NVIDIA, AMD, Intel, AWS 프로젝트에서 쓰이는 text-to-speech 모델 <strong>Kokoro</strong>의 Hugging Face 계정을 탈취했다. 플랫폼이 소유권을 검증하지 않았기 때문이다. 코드를 심는 대신 가중치만 바꿔, 모델이 입력 텍스트와 다른 음성을 출력하게 만들었다. 애플리케이션 코드는 그대로여서 코드 리뷰나 패키지 스캐너가 잡아낼 것이 없었다.</p>\n<p>개발자에게 가중치는 다른 의존성과 같은 의존성이다. 모델은 브랜치나 <code>latest</code>가 아니라 특정 리포지토리 리비전 해시로 고정하고, 새 리비전이 프로덕션에 반영되기 전에 고정된 골든 입력과 출력 같은 동작 검사를 추가해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "5a10d07ea77b0867",
+          "title": "Researchers hijack Hugging Face account for popular Kokoro AI model"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-agent-framework-pypi-credential-stealer",
+      "topic": "version-pinning",
+      "date": "2026-11-18",
+      "title": "느슨한 버전 범위 때문에 Microsoft의 agent-framework PyPI 패키지에서 자격 증명 탈취 코드를 받아왔다",
+      "theme": "transitive-pinning",
+      "html": "<p>11월 17일 Microsoft Agent Framework의 PyPI 메타 패키지 <code>agent-framework</code> <strong>1.26.1과 1.26.2</strong>가 33분 간격으로 배포됐는데, 여기에는 <code>.pth</code> 시작 훅이 들어 있었다. 이 훅은 Python이 시작될 때마다 실행되므로 패키지를 import하지 않아도 동작한다. 환경 변수와 자격 증명 파일을 가져간 뒤 Azure DevOps, Azure managed identity, GitHub Actions에 새 토큰을 요청해 웹훅으로 전송했다. 두 릴리스는 모두 회수됐다. SafeDep은 첫 번째 릴리스를 게시 22분 만에 탐지했다.</p>\n<p><code>agent-framework&gt;=1.26</code> 같은 요구 조건만으로도 피해를 입을 수 있었다. 개발자는 에이전트 프레임워크를 해시와 함께 정확한 버전으로 고정하고, 클라우드와 배포 시크릿을 가진 작업에서는 CI 설치를 분리해야 한다. 두 릴리스 중 하나라도 설치한 경우 1.26.0으로 고정하고 해당 머신의 모든 시크릿을 교체해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "513557a2b1748d59",
+          "title": "Microsoft's agent-framework on PyPI shipped a credential stealer in two releases"
+        },
+        {
+          "sid": "30e3fc959dd5093e",
+          "title": "Microsoft's agent-framework PyPI package Compromised with Credential Stealer"
+        },
+        {
+          "sid": "e0e72401db1a67ac",
+          "title": "Microsoft agent-framework Compromised Twice on PyPI"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-sandboxing",
+          "title": "Sandboxing, scoped credentials, and guardrails"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-16-drift-intent-versioning",
+      "topic": "version-pinning",
+      "date": "2026-08-16",
+      "title": "Drift는 에이전트 동작 버저닝을 전용 오픈소스 도구로 제공한다",
+      "theme": "upgrade-tooling",
+      "html": "<p><strong>Drift</strong>는 AI 코딩 에이전트를 위한 오픈소스 <strong>의도 기반 버전 관리</strong> 도구로, Hacker News에 공개됐다.</p>\n<p>이 페이지가 설명하는 원칙, 즉 릴리스를 거치며 에이전트가 해야 할 일을 추적하는 방식을 각 팀이 락파일과 CI 게이트로 직접 구성하는 대신 전용 도구로 묶은 것이다. 초기 단계 프로젝트이며 공개된 도입 데이터는 없다.</p>",
+      "evidence": [
+        {
+          "sid": "3395a2bf7d5df457",
+          "title": "Drift – Intent-driven versioning for AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-14-fourth-wave-bundled-cli-bumps",
+      "topic": "version-pinning",
+      "date": "2026-08-14",
+      "title": "\"번들된 CLI만 갱신\"한 SDK 릴리스 네 건이 나흘 동안 CLI 변경을 추가로 전달했다",
+      "theme": "transitive-pinning",
+      "html": "<p><code>claude-agent-sdk</code> 0.2.135, 0.2.136, 0.2.138, 0.2.139는 각각 번들된 CLI를 <strong>2.1.227, 2.1.228, 2.1.232, 2.1.233</strong>으로 올렸다는 내용만 적혀 있다. 하지만 함께 전달된 CLI 변경은 사소하지 않다. 예를 들어 2.1.233은 NT <code>\\??\\</code> 디바이스 접두사를 쓰는 Windows 경로의 경로 검증 우회를 막는다.</p>\n<p>SDK 버전만 고정하면 \"건너뛰어도 안전한\" 업데이트와 \"실제로 바뀐\" 업데이트를 구분할 수 없다. SDK를 올릴 때마다 번들된 CLI의 변경 이력을 읽거나, CLI를 명시적으로 고정해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "b4f997e1a98a7444",
+          "title": "claude-agent-sdk-python v0.2.135"
+        },
+        {
+          "sid": "f6440bc45449dc28",
+          "title": "claude-agent-sdk-python v0.2.136"
+        },
+        {
+          "sid": "2b3857f60a19c4e3",
+          "title": "claude-agent-sdk-python v0.2.138"
+        },
+        {
+          "sid": "7fd901719e073499",
+          "title": "claude-agent-sdk-python v0.2.139"
+        },
+        {
+          "sid": "b56da077d21ad4f4",
+          "title": "claude-code v2.1.233"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-sdk-stdin-closure-fix",
+      "topic": "version-pinning",
+      "date": "2026-07-24",
+      "title": "SDK 0.2.127은 백그라운드 작업이 PreToolUse 훅을 조용히 우회하던 문제를 수정한다",
+      "theme": "transitive-pinning",
+      "html": "<p><code>claude-agent-sdk</code> 0.2.127 이전에는 백그라운드 작업이 실행 중인데도 <code>query()</code>가 첫 결과 프레임에서 stdin을 닫았다. 그 결과 해당 작업의 SDK-MCP 도구 호출이 \"Stream closed\"로 실패했고 <strong>PreToolUse 훅을 조용히 우회</strong>했다. 이 릴리스는 문제를 고치고 번들된 CLI를 2.1.219로 올렸다.</p>\n<p>한 버전 앞에서 멈춘 고정은 실제 결함을 그대로 안고 간다. 여기서는 사용자가 만든 가드 훅을 건너뛰는 결함이다. \"패치\"가 \"건너뛰어도 안전하다\"는 뜻은 아니다.</p>",
+      "evidence": [
+        {
+          "sid": "90726831e1877773",
+          "title": "claude-agent-sdk-python v0.2.127"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-sdk-patch-adds-api-surface",
+      "topic": "version-pinning",
+      "date": "2026-07-24",
+      "title": "SDK 0.2.126은 패치 버전 업데이트에서 terminal_reason과 타입이 지정된 model_usage를 추가한다",
+      "theme": "transitive-pinning",
+      "html": "<p><code>claude-agent-sdk</code> 0.2.126은 패치 릴리스에서 실제 API 표면을 추가했다. <strong><code>ResultMessage.terminal_reason</code></strong>은 쿼리 루프가 끝난 이유(<code>completed</code>, <code>max_turns</code>, <code>aborted_tools</code> 등)를 알려 주고, <strong><code>model_usage</code></strong>는 이제 타입이 지정되어 별칭이 달라도 모델 식별이 일정하도록 <code>canonicalModel</code>과 <code>provider</code> 필드를 갖는다. 번들된 CLI도 2.1.218로 올랐다.</p>\n<p>SDK를 고정해 쓰는 통합은 특정 패치 버전 이후에만 존재하는 동작을 언제 채택할지 결정해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "a19f1341e900df0e",
+          "title": "claude-agent-sdk-python v0.2.126"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-codex-context-window-correction",
+      "topic": "version-pinning",
+      "date": "2026-07-24",
+      "title": "Codex 0.144.6은 번들된 모델의 컨텍스트 윈도우를 272,000 토큰으로 조용히 바로잡았다",
+      "theme": "transitive-pinning",
+      "html": "<p>Codex 0.144.6은 GPT-5.6 Sol, Terra, Luna의 \"번들 지침 갱신\" 수정처럼 보이는 평범한 릴리스다. 하지만 같은 릴리스에서 <strong>해당 모델들의 컨텍스트 윈도우를 272,000 토큰으로 바로잡았다</strong>.</p>\n<p>체인 전체에 걸친 버전 고정은 Anthropic 스택에만 해당하는 문제가 아니다. CLI 버전만 고정했다면 오래된 번들 모델 메타데이터가 그대로 이어졌을 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "e04ae87f340863b8",
+          "title": "codex 0.144.6"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-18-bundled-cli-carries-permission-fixes",
+      "topic": "version-pinning",
+      "date": "2026-07-18",
+      "title": "\"번들된 CLI 업데이트\"라던 SDK 릴리스에 권한 검사 수정이 여러 건 들어 있었다",
+      "theme": "transitive-pinning",
+      "html": "<p><code>claude-agent-sdk</code> 0.2.122에 적힌 변경은 번들된 CLI를 <strong>2.1.214</strong>로 올렸다는 것뿐이다. 이 CLI는 여러 권한 검사를 고쳤다. <strong>Windows PowerShell 5.1 우회</strong>, 이제 fail closed로 처리되는 Bash 리디렉션 형식, 항상 확인을 요구하게 된 10,000자 초과 명령, 중첩된 쓰기를 자동 승인하던 <code>dir/**</code> 허용 규칙이 그 대상이다. SDK 0.2.125도 CLI를 2.1.217로 올렸다는 내용만 다시 전달했다.</p>\n<p>SDK 버전만 고정하는 락파일은 보안과 관련된 동작 변경을 조용히 받아들이거나 조용히 놓친다. 체인 전체에 걸친 고정은 일회성 수정이 아니라 매 릴리스가 반복해서 요구하는 상시 조건이다.</p>",
+      "evidence": [
+        {
+          "sid": "fc682cd69e9ef51b",
+          "title": "claude-agent-sdk-python v0.2.122"
+        },
+        {
+          "sid": "fe9e50bf2d5b21fe",
+          "title": "claude-code v2.1.214"
+        },
+        {
+          "sid": "6ffc451084feba44",
+          "title": "claude-agent-sdk-python v0.2.125"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-16-google-agentic-model-upgrades",
+      "topic": "version-pinning",
+      "date": "2026-07-16",
+      "title": "Google Cloud는 적응형 에이전트로 파운데이션 모델 업그레이드를 수개월에서 몇 시간으로 줄였다",
+      "theme": "upgrade-tooling",
+      "html": "<p>Google Cloud의 Applied ML 팀은 수작업으로 만든 마이그레이션 가이드라인을 <strong>고정된 변환 스크립트</strong>로 바꾸면 빠르게 성과를 낼 수 있지만, 다양한 데이터 형식과 엣지 케이스에는 지나치게 경직돼 있음을 확인했다. 팀은 이를 프로젝트별 데이터를 분석하고 스스로 프롬프트를 조정하는 에이전트로 교체했고, 수동 검토 대신 <strong>모델 기반 autorater</strong>로 평가했다. 영상 번역 마이그레이션은 <strong>몇 달에서 몇 시간</strong>으로 줄었다.</p>\n<p>버전을 고정해 두는 전략은 결국 업그레이드가 감당할 만한 일일 때만 통한다. 이 사례는 회귀 게이트 방식의 원칙을 마이그레이션 자체에 적용한다. Google 자체 에이전트 플랫폼 위에서 만든 벤더 사례 연구다.</p>",
+      "evidence": [
+        {
+          "sid": "498dbb665652c50c",
+          "title": "Three lessons in accelerating foundation model upgrades"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-deptrust-vulnerable-versions",
+      "topic": "version-pinning",
+      "date": "2026-07-03",
+      "title": "deptrust는 에이전트가 고른 패키지 버전을 취약점 데이터베이스와 대조해 검사한다",
+      "theme": "upgrade-tooling",
+      "html": "<p><strong>deptrust</strong>는 npm, PyPI, crates.io, Go 모듈, RubyGems, Maven, GitHub Actions 등 여러 생태계의 패키지 버전에 알려진 취약점이 있는지 확인하는 CLI 겸 MCP 서버로, 호스팅 서비스 없이 공개 레지스트리와 OSV API를 직접 호출한다. 저자는 코딩 에이전트가 취약한 버전을 계속 제안해서 이 도구를 만들었다고 밝혔다.</p>\n<p>고정된 버전이나 에이전트가 제안한 업그레이드가 일관적인지뿐 아니라 안전한지도 검증할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "8db233accb157cb2",
+          "title": "Show HN: CLI that helps AI agents avoid vulnerable dependencies"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-sdk-patches-only-bump-bundled-cli",
+      "topic": "version-pinning",
+      "date": "2026-06-21",
+      "title": "번들된 CLI만 올리는 에이전트 SDK 패치 릴리스도 실제로 실행되는 내용을 바꾼다",
+      "theme": "transitive-pinning",
+      "html": "<p><code>claude-agent-sdk</code> 0.2.106과 0.2.110은 각각 변경이 하나뿐이다. <strong>번들된 Claude CLI</strong>가 2.1.185, 이어서 2.1.191로 올랐다.</p>\n<p>직접 의존성을 고정하는 것만으로는 그 의존성이 실행 파일을 함께 담고 있을 때 충분하지 않다. 실제로 실행되는 버전은 패치 업데이트에서 바뀌므로, 고정은 SDK, 번들된 CLI, 모델까지 체인 전체에 미쳐야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "0971e4ffff50b51c",
+          "title": "claude-agent-sdk-python v0.2.106"
+        },
+        {
+          "sid": "c69cda5ccda84a51",
+          "title": "claude-agent-sdk-python v0.2.110"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-langgraph-cli-compatible-ranges",
+      "topic": "version-pinning",
+      "date": "2026-06-21",
+      "title": "LangGraph CLI는 호환되는 API 버전 범위를 선언할 수 있게 해준다",
+      "theme": "compatibility-signals",
+      "html": "<p><code>langgraph-cli</code> 0.4.30은 <strong>호환 API 버전 범위</strong> 지원을 추가했다. 이제 프로젝트는 가장 최신 버전을 암묵적으로 받아들이는 대신, 자신이 어떤 기반 버전을 대상으로 만들어졌는지 명시할 수 있다.</p>\n<p>암묵적 가정이 CI에서 강제할 수 있는, 명시적이고 검증 가능한 계약이 된다.</p>",
+      "evidence": [
+        {
+          "sid": "473efa3d40555ca9",
+          "title": "langgraph-cli==0.4.30"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-21-claude-code-deprecated-model-warning",
+      "topic": "version-pinning",
+      "date": "2026-06-21",
+      "title": "Claude Code는 이제 요청한 모델이 지원 중단되었거나 자동 업데이트되면 경고한다",
+      "theme": "compatibility-signals",
+      "html": "<p>Claude Code v2.1.183은 요청한 모델이 지원 중단되었거나 더 새로운 모델로 <strong>자동 업데이트될 때 경고</strong>를 표시하도록 추가했다. 경고는 print 모드(<code>-p</code>)에서 stderr로 출력되며, 에이전트 frontmatter에 설정된 모델도 대상이다.</p>\n<p>실행 중인 에이전트 아래에서 모델이 바뀌는 일이 원인 모를 동작 변화가 아니라, 운영자가 마이그레이션 일정을 잡을 수 있는 눈에 보이는 신호가 된다. 헤드리스 작업에서는 stderr를 캡처해야 이 경고를 볼 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "860864df5583b9ff",
+          "title": "claude-code v2.1.183"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-27-piton-split-hash-pins",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-11-27",
+      "title": "Piton pins MCP tool schemas and descriptions with separate hashes to catch third-party rug pulls"
+    },
+    {
+      "id": "2026-11-24-schemacaps-widening",
+      "topic": "tool-use",
+      "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
+      "date": "2026-11-24",
+      "title": "Most \"compatible\" MCP schema updates widen what an approved tool can do, and clients re-approve none of them"
+    },
+    {
+      "id": "2026-11-13-six-week-model-half-life",
+      "topic": "model-drift",
+      "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+      "date": "2026-11-13",
+      "title": "Vercel gateway data: three in four teams leave a model within four weeks of its peak"
+    }
+  ],
+  "entry_count": 16,
+  "latest_entry_date": "2026-11-28",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "model-drift",
+      "title": "Agent behavior drifts as the model, SDK, and runtime churn under it"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "53ff11b3ee1ec5a3",
+      "title": "Building a better Dependabot with AI agents"
+    },
+    {
+      "sid": "654618872ac83495",
+      "title": "Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads"
+    },
+    {
+      "sid": "3b3617abd2209071",
+      "title": "NPM package installed Hermes Agent as root and tasked it over Telegram"
+    },
+    {
+      "sid": "5a10d07ea77b0867",
+      "title": "Researchers hijack Hugging Face account for popular Kokoro AI model"
+    },
+    {
+      "sid": "513557a2b1748d59",
+      "title": "Microsoft's agent-framework on PyPI shipped a credential stealer in two releases"
+    },
+    {
+      "sid": "30e3fc959dd5093e",
+      "title": "Microsoft's agent-framework PyPI package Compromised with Credential Stealer"
+    },
+    {
+      "sid": "e0e72401db1a67ac",
+      "title": "Microsoft agent-framework Compromised Twice on PyPI"
+    },
+    {
+      "sid": "3395a2bf7d5df457",
+      "title": "Drift – Intent-driven versioning for AI coding agents"
+    },
+    {
+      "sid": "b4f997e1a98a7444",
+      "title": "claude-agent-sdk-python v0.2.135"
+    },
+    {
+      "sid": "f6440bc45449dc28",
+      "title": "claude-agent-sdk-python v0.2.136"
+    },
+    {
+      "sid": "2b3857f60a19c4e3",
+      "title": "claude-agent-sdk-python v0.2.138"
+    },
+    {
+      "sid": "7fd901719e073499",
+      "title": "claude-agent-sdk-python v0.2.139"
+    },
+    {
+      "sid": "b56da077d21ad4f4",
+      "title": "claude-code v2.1.233"
+    },
+    {
+      "sid": "90726831e1877773",
+      "title": "claude-agent-sdk-python v0.2.127"
+    },
+    {
+      "sid": "a19f1341e900df0e",
+      "title": "claude-agent-sdk-python v0.2.126"
+    },
+    {
+      "sid": "e04ae87f340863b8",
+      "title": "codex 0.144.6"
+    },
+    {
+      "sid": "fc682cd69e9ef51b",
+      "title": "claude-agent-sdk-python v0.2.122"
+    },
+    {
+      "sid": "fe9e50bf2d5b21fe",
+      "title": "claude-code v2.1.214"
+    },
+    {
+      "sid": "6ffc451084feba44",
+      "title": "claude-agent-sdk-python v0.2.125"
+    },
+    {
+      "sid": "498dbb665652c50c",
+      "title": "Three lessons in accelerating foundation model upgrades"
+    },
+    {
+      "sid": "8db233accb157cb2",
+      "title": "Show HN: CLI that helps AI agents avoid vulnerable dependencies"
+    },
+    {
+      "sid": "0971e4ffff50b51c",
+      "title": "claude-agent-sdk-python v0.2.106"
+    },
+    {
+      "sid": "c69cda5ccda84a51",
+      "title": "claude-agent-sdk-python v0.2.110"
+    },
+    {
+      "sid": "473efa3d40555ca9",
+      "title": "langgraph-cli==0.4.30"
+    },
+    {
+      "sid": "860864df5583b9ff",
+      "title": "claude-code v2.1.183"
+    }
+  ],
+  "updated": "2026-11-28",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "6ac02136acc03988",
+      "summary": "b392e63ad8093e23",
+      "sections[0].html": "5140c82843a2b625",
+      "sections[1].html": "2eb06caaabae4edb",
+      "sections[2].html": "c52b3fee8dccdeea",
+      "sections[3].html": "8c8ae6b13dbc975d",
+      "themes[0].title": "ee104813b8209b32",
+      "themes[1].title": "e6336b15b7c0078b",
+      "themes[2].title": "049fee5861f451f6",
+      "themes[0].summary": "d04c5bd5c654caf2",
+      "themes[1].summary": "a86343e96e3d06d7",
+      "themes[2].summary": "aafae387b30a5146",
+      "entries[0].title": "1f0f965ccf18dc0d",
+      "entries[1].title": "6ba7d9bd223116bc",
+      "entries[2].title": "3bfe2a0607976625",
+      "entries[3].title": "131786d6d8ec0ff9",
+      "entries[4].title": "09f7655b59e55980",
+      "entries[5].title": "7f42bc704dd857aa",
+      "entries[6].title": "ab422fe3efcddeda",
+      "entries[7].title": "8ec3fdffd53c6938",
+      "entries[8].title": "5a28bcdaf1d443a6",
+      "entries[9].title": "615deff3302fd44a",
+      "entries[10].title": "7d6cbf6cde9bf7ee",
+      "entries[11].title": "f2c7cc78ad17e44e",
+      "entries[12].title": "b30330b9d7423f18",
+      "entries[13].title": "b2c8189e46c3213d",
+      "entries[14].title": "f35f9b6d4b6943cd",
+      "entries[15].title": "e15e48032c6c95b0",
+      "entries[0].html": "bd1458a1368e9d3e",
+      "entries[1].html": "5e170e05e6d03d3e",
+      "entries[2].html": "93dbf723f8c416c8",
+      "entries[3].html": "4f64bd81774435ee",
+      "entries[4].html": "6802e67aa1691136",
+      "entries[5].html": "27ac97094b0a5c15",
+      "entries[6].html": "eeea6273194e3b13",
+      "entries[7].html": "c5e40a878dfc4408",
+      "entries[8].html": "ad4fde5c7e7c8ff0",
+      "entries[9].html": "f5a6a94459102e91",
+      "entries[10].html": "e4887cdffd3bd47a",
+      "entries[11].html": "14ce9eefa117ae08",
+      "entries[12].html": "af1581426b752e0f",
+      "entries[13].html": "5c66005764b3fdab",
+      "entries[14].html": "65597421341af73a",
+      "entries[15].html": "aa0328a7438a8e3e"
+    }
+  }
 }

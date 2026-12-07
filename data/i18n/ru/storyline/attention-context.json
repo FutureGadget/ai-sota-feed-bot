@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/attention-context",
   "source_hash": "00138e08425afcd95a9e8b1163253ae6067149bd94c18c2cde7083f7a4837445",
-  "translated_at": "2026-12-06T08:06:27.572980+00:00",
+  "translated_at": "2026-12-07T04:57:26.205741+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "attention-context",
@@ -138,56 +138,56 @@
     }
   ],
   "editorial": {
-    "tldr": "Late-October papers attacked long-context cost from several sides: isolating context in chain of thought, initializing linear-attention memory, and learned sparse attention. By early November the work moved to production sparse attention, TPU kernels and agent-side context compression.",
+    "tldr": "В конце октября в работах стоимость длинного контекста снижали с разных сторон: изолировали контекст в цепочке рассуждений, инициализировали память линейного внимания и обучали разреженное внимание. К началу ноября исследования сместились к промышленному разреженному вниманию, ядрам для TPU и сжатию контекста на стороне агента.",
     "stale": false,
-    "whats_new": "Muir (Nov 5) reworks gated delta-rule linear attention with sensitivity-allocated gating, while QRAE compresses DeepSearch agent context using query-relevant attention entropy.",
-    "why_it_matters": "Long-context cost drives inference spend and latency for agents. Sparse and linear attention variants, plus agent-level context compression, are the levers that decide how much context a deployment can afford.",
-    "take_for_builders": "These are preprints with no shared benchmark, so do not plan around them yet. Track which ones ship in open-weight models or serving stacks, and rerun your long-context retrieval evals before adopting any.",
+    "whats_new": "Muir (5 ноября) переработывает линейное внимание с гейтированным дельта-правилом и распределением гейтов по чувствительности, а QRAE сжимает контекст агентов DeepSearch с помощью энтропии внимания, релевантной запросу.",
+    "why_it_matters": "Стоимость длинного контекста определяет расходы на инференс и задержку для агентов. Разреженное и линейное внимание, а также сжатие контекста на уровне агента — рычаги, которые определяют, какой объём контекста можно себе позволить в продакшене.",
+    "take_for_builders": "Это препринты без общего бенчмарка, поэтому строить на них планы пока рано. Стоит следить, какие из методов появятся в моделях с открытыми весами или в стеках для сервинга, и перед внедрением любого из них заново прогонять оценки (evals) поиска в длинном контексте.",
     "status": {
-      "state": "Developing",
+      "state": "Развивается",
       "tone": "rising",
       "changed": "2026-11-05"
     },
     "beats": [
       {
-        "kicker": "FRAMING",
+        "kicker": "КОНТЕКСТ",
         "tone": "launch",
-        "headline": "Attention leakage in chain of thought",
+        "headline": "Утечка внимания в цепочке рассуждений",
         "sids": [
           "97282ff9b80798e7"
         ]
       },
       {
-        "kicker": "CHEAPER MEMORY",
+        "kicker": "ДЕШЁВАЯ ПАМЯТЬ",
         "tone": "rising",
-        "headline": "Linear and sparse attention target ultra-long context",
-        "summary": "Memory initialization for gated linear attention and latent sparse attention above 1M tokens.",
+        "headline": "Линейное и разреженное внимание для сверхдлинного контекста",
+        "summary": "Инициализация памяти для гейтированного линейного внимания и латентное разреженное внимание на контексте свыше 1 млн токенов.",
         "sids": [
           "35220abd16206ae7",
           "36261eb7a1c4b20b"
         ]
       },
       {
-        "kicker": "PRODUCTION SPARSITY",
+        "kicker": "РАЗРЕЖЕННОСТЬ В ПРОДАКШЕНЕ",
         "tone": "turn",
-        "headline": "DeepSeek Sparse Attention and training-free block indexes",
+        "headline": "DeepSeek Sparse Attention и блочные индексы без дообучения",
         "sids": [
           "2ef0f5e9028f8dae",
           "2d77f36eefa1549d"
         ]
       },
       {
-        "kicker": "HARDWARE",
+        "kicker": "ЖЕЛЕЗО",
         "tone": "rising",
-        "headline": "Gated delta attention co-designed for TPUs",
+        "headline": "Гейтированное дельта-внимание, спроектированное совместно с TPU",
         "sids": [
           "392a1228ae5178b1"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "New gating design and agent context compression",
+        "headline": "Новая схема гейтинга и сжатие контекста агента",
         "sids": [
           "7726cf50890f3ade",
           "50bc93990145bd05"
@@ -195,14 +195,32 @@
       }
     ],
     "open_questions": [
-      "Will any of these linear or sparse attention methods appear in a released open-weight model?",
-      "Do the long-context retrieval gains hold on independent benchmarks?"
+      "Появится ли какой-нибудь из этих методов линейного или разреженного внимания в выпущенной модели с открытыми весами?",
+      "Сохраняется ли выигрыш в поиске по длинному контексту на независимых бенчмарках?"
     ],
     "generated_at": "2026-11-07T00:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.whats_new": "39792146a4651b8c",
+      "editorial.take_for_builders": "73e6ca6f70bbbd17",
+      "editorial.why_it_matters": "35398cbf1d86ed4b",
+      "editorial.tldr": "1f253d4dbd4bed9c",
+      "editorial.beats[0].kicker": "cf586464cff88c40",
+      "editorial.beats[1].kicker": "f607c123d5b23878",
+      "editorial.beats[2].kicker": "5347b221b59b97cd",
+      "editorial.beats[3].kicker": "d944bf6ee9e7a276",
+      "editorial.beats[4].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "71d423140ab09fec",
+      "editorial.beats[1].headline": "a818674984b98ec2",
+      "editorial.beats[2].headline": "d39fb9842f023f0b",
+      "editorial.beats[3].headline": "1006b8d5fd398151",
+      "editorial.beats[4].headline": "26b92208da50a12b",
+      "editorial.beats[1].summary": "6fa91035132718a9",
+      "editorial.open_questions[0]": "3de1ea78bd35ede5",
+      "editorial.open_questions[1]": "e2a420317fa07a45",
       "days[0].items[0].editor_note": "a3a1a061e74e279b",
       "days[1].items[0].editor_note": "db5a2e27793e18ff",
       "days[1].items[1].editor_note": "5356ce373501cec2",

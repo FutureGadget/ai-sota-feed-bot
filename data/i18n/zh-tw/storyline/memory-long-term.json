@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/memory-long-term",
   "source_hash": "841a8fbc4de1b9d72e1a302ac482fca48c07ac66b7ffc30750abce95fc334578",
-  "translated_at": "2026-12-06T08:47:41.184175+00:00",
+  "translated_at": "2026-12-07T05:21:10.188807+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "memory-long-term",
@@ -128,72 +128,96 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a topical cluster of independent long-term-memory work, not one developing event; its August items argued that recall-only evals miss whether an agent uses what it retrieves. Since Oct 27 the focus has moved from recall to upkeep: separating entangled memory types, revising dependent facts, scoring memories per task, sealing provenance, and porting memory across models.",
+    "tldr": "這是一組彼此獨立的長期記憶研究主題，並非單一的持續發展事件；8 月的相關內容指出，僅測召回的評估無法衡量代理是否真正運用所檢索到的內容。自 10 月 27 日以來，焦點已從召回轉向維護：拆分相互糾纏的記憶類型、修訂相依的事實、依任務為記憶評分、封存來源出處，以及跨模型移植記憶。",
     "stale": false,
-    "whats_new": "A Nov 12 arXiv paper proposes mental-state-driven memory for long-term character dialogue, arguing that shared history is the basis of an evolving relationship rather than a repository of facts.",
-    "why_it_matters": "Six of the seven items target what happens after a memory is written: revision when an upstream fact changes, per-task usefulness, provenance, and survival across a model swap. Those are the failure modes a recall benchmark does not exercise.",
-    "take_for_builders": "Add a stale-dependency case to your memory evals: change one upstream fact, then check whether the agent still acts on stored conclusions that depended on it.",
+    "whats_new": "11 月 12 日的一篇 arXiv 論文提出以心理狀態驅動的記憶機制，用於長期角色對話。論文主張，共享的歷史是關係不斷演進的基礎，而不只是事實的儲存庫。",
+    "why_it_matters": "七項內容中有六項聚焦於記憶寫入之後的情況：上游事實變動時的修訂、各任務的實用性、來源出處，以及更換模型後記憶能否延續。這些都是召回基準測試未涵蓋的失敗模式。",
+    "take_for_builders": "建議在記憶評估中加入「過時依賴」案例：更動一項上游事實，再檢查代理是否仍根據依賴該事實的已儲存結論採取行動。",
     "beats": [
       {
-        "kicker": "STRUCTURE",
+        "kicker": "結構",
         "tone": "launch",
-        "headline": "ETAMem separates heterogeneous memory types for conversational agents",
-        "summary": "The paper names information entanglement as a core problem in existing memory systems and proposes decoupling, then aligning, the different kinds of memory.",
+        "headline": "ETAMem 為對話代理分離異質的記憶類型",
+        "summary": "論文指出資訊糾纏是現有記憶系統的核心問題，並提出先解耦、再對齊不同類型的記憶。",
         "sids": [
           "caaf392509c9e434"
         ]
       },
       {
-        "kicker": "REVISION",
+        "kicker": "修訂",
         "tone": "turn",
-        "headline": "A changed fact leaves its downstream consequences stale",
-        "summary": "Dependency-aware state revision treats an update as more than a local edit: what was derived from the old fact has to be revised too.",
+        "headline": "事實變動後，下游結論隨之過時",
+        "summary": "相依感知的狀態修訂不把更新視為單純的局部編輯：由舊事實衍生出的內容也必須一併修訂。",
         "sids": [
           "fd965980a6846281"
         ]
       },
       {
-        "kicker": "MEASUREMENT",
+        "kicker": "衡量",
         "tone": "rising",
-        "headline": "Two papers measure memory by task, not by a single score",
-        "summary": "One scores how useful a stored experience is for a given future task; the other adds a graph-based benchmark for trial-and-error work such as research and software development.",
+        "headline": "兩篇論文依任務衡量記憶，而非只用單一分數",
+        "summary": "其一為特定未來任務評估已儲存經驗的實用程度；另一篇則新增以圖為基礎的基準測試，針對研究與軟體開發等需反覆試錯的工作。",
         "sids": [
           "9cfa80c5232a7be3",
           "fb3e45410f2c29fc"
         ]
       },
       {
-        "kicker": "OWNERSHIP",
+        "kicker": "所有權",
         "tone": "rising",
-        "headline": "Provenance containment and model-portable memory",
-        "summary": "MemSeal, a Show HN project, contains memory by provenance; MIGRO decouples the memory system from the model so accumulated observations and revisions survive a model change.",
+        "headline": "來源出處圍堵與可跨模型移植的記憶",
+        "summary": "Show HN 專案 MemSeal 依來源出處圍堵記憶；MIGRO 則將記憶系統與模型解耦，使累積的觀察與修訂在更換模型後仍得以保留。",
         "sids": [
           "c02384b58f1bad50",
           "7e22bab1b14da71f"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "Character dialogue gets memory driven by mental state",
-        "summary": "The newest paper criticizes mainstream conversational memory as passive and models shared history as part of an evolving relationship.",
+        "headline": "角色對話獲得由心理狀態驅動的記憶",
+        "summary": "最新的論文批評主流對話記憶過於被動，並將共享歷史建模為關係演進的一部分。",
         "sids": [
           "f48f97340f1b60b5"
         ]
       }
     ],
     "open_questions": [
-      "Does dependency-aware state revision report the latency or token cost of propagating one changed fact through dependent memories?",
-      "Do the task-conditioned utility and exploration-task benchmarks report results for widely used vector-store or graph-based memory frameworks, or only research prototypes?",
-      "Does MIGRO show retrieval quality holding when the underlying model is swapped, and across which model families?",
-      "Does MemSeal publish a threat model or any evaluation of its provenance containment against memory-poisoning attempts?",
-      "Does mental-state-driven memory transfer from character dialogue to task-oriented agents?"
+      "相依感知的狀態修訂是否回報了將一項變動的事實傳遞至相依記憶時的延遲或 token 成本？",
+      "任務條件實用性與探索任務基準測試，是否回報了廣泛使用的向量儲存或圖式記憶框架的結果，還是僅限於研究原型？",
+      "MIGRO 是否顯示在更換底層模型後檢索品質仍能維持？涵蓋哪些模型系列？",
+      "MemSeal 是否公布威脅模型，或針對記憶投毒攻擊評估其來源出處圍堵的成效？",
+      "以心理狀態驅動的記憶能否從角色對話遷移到任務導向的代理？"
     ],
     "generated_at": "2026-11-14T00:12:06Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "9d14e868ff7e7d81",
+      "editorial.take_for_builders": "b3a1ceaf6954a9b7",
+      "editorial.why_it_matters": "5bc16589c2f20015",
+      "editorial.tldr": "e9b1f5e332e522a5",
+      "editorial.beats[0].kicker": "bd3642a7f18ed8f9",
+      "editorial.beats[1].kicker": "b7d6d78d896c296b",
+      "editorial.beats[2].kicker": "337f53b9317649e9",
+      "editorial.beats[3].kicker": "4acc8a696c564acb",
+      "editorial.beats[4].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "84d3b566ef0f2c59",
+      "editorial.beats[1].headline": "1161cf0bde0ef1ea",
+      "editorial.beats[2].headline": "623aabc36a3567be",
+      "editorial.beats[3].headline": "d9e7b3cbfa18f1e8",
+      "editorial.beats[4].headline": "6fafb0ebeb3a9906",
+      "editorial.beats[0].summary": "a6cab88e97bd6cac",
+      "editorial.beats[1].summary": "4fa775e254950dd2",
+      "editorial.beats[2].summary": "db2ff94d3c61cddb",
+      "editorial.beats[3].summary": "b0633dc700f2082d",
+      "editorial.beats[4].summary": "02247b28e9f690a8",
+      "editorial.open_questions[0]": "42651416ac77a7d5",
+      "editorial.open_questions[1]": "856dcc6f338d3492",
+      "editorial.open_questions[2]": "4ff03411b0e83578",
+      "editorial.open_questions[3]": "b516915c88bcaa31",
+      "editorial.open_questions[4]": "81bb077a04b6f0eb",
       "days[0].items[0].editor_note": "7da707b69d2e37f5",
       "days[1].items[0].editor_note": "cfd8f7ddb2e5ef11",
       "days[1].items[1].editor_note": "d5825bd8c6a8abc6",

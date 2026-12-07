@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/distributed-inference",
   "source_hash": "4afc2dd828b7a6ca00c2af9578adfd667a04311386f8680ba86775ed98bd9358",
-  "translated_at": "2026-11-22T12:45:03.781112+00:00",
+  "translated_at": "2026-12-07T04:41:18.342139+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "distributed-inference",
@@ -31,7 +31,7 @@
           "summary_1line": "Kinference is a new open source inference control plane for building scalable inference platforms with vLLM and Kubernetes, providing token rate limiting, tenant usage and cost tracking, intelligent load balancing, an...",
           "sid": "2aca440b2c0823d7",
           "published": "2026-11-04T00:00:00+00:00",
-          "editor_note": "핵심 출시: Kubernetes에서 멀티 테넌트 서빙을 위한 vLLM 자체 오픈소스 컨트롤 플레인."
+          "editor_note": "핵심 발표로, Kubernetes에서 멀티 테넌트 서빙을 위한 vLLM 자체 오픈소스 컨트롤 플레인이다."
         }
       ]
     },
@@ -46,7 +46,7 @@
           "summary_1line": "Distributed Inference Benchmarks: [K]Inference vs. Plain Kubernetes",
           "sid": "509ceae27e7b57e7",
           "published": "2026-11-05T19:07:41+00:00",
-          "editor_note": "Buoyant가 Kinference와 일반 Kubernetes를 비교한 첫 서드파티 벤치마크."
+          "editor_note": "Buoyant가 Kinference와 일반 Kubernetes를 비교한 첫 서드파티 벤치마크다."
         }
       ]
     },
@@ -61,7 +61,7 @@
           "summary_1line": "In this episode, Edoardo Vacchi discusses the evolving landscape of WebAssembly on the backend, running Java workloads on GPUs using TornadoVM, and optimizing distributed AI inference using llm-d and vLLM on Kubernete...",
           "sid": "1d4bb99a8acae991",
           "published": "2026-11-09T11:00:00+00:00",
-          "editor_note": "Kubernetes에서 vLLM을 분산 구성하는 또 다른 방법인 llm-d에 대한 실무자 관점의 배경 설명."
+          "editor_note": "Kubernetes에서 분산 vLLM을 구현하는 또 다른 방법으로서 llm-d를 다룬 실무자 관점의 배경 설명이다."
         }
       ]
     },
@@ -77,7 +77,7 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "8da93282dcb219d5",
           "published": "2026-11-13T05:10:32+00:00",
-          "editor_note": "로컬 환경 사례를 다룬 학계의 시각: 로컬에서 서빙하는 하나의 모델을 여러 에이전트가 공유하는 방식."
+          "editor_note": "로컬 환경을 다룬 학계의 시각으로, 여러 에이전트가 로컬에서 서빙되는 하나의 모델을 공유하는 경우를 다룬다."
         }
       ]
     },
@@ -92,41 +92,41 @@
           "summary_1line": "Show HN: Shard – Distributed AI Inference Across Multiple Computers",
           "sid": "7f9324af008a569c",
           "published": "2026-11-17T23:56:20+00:00",
-          "editor_note": "여러 대의 컴퓨터를 묶어 하나의 모델을 실행하는 취미 프로젝트."
+          "editor_note": "여러 컴퓨터를 묶어 모델 하나를 실행하는 취미 프로젝트다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a pattern across independent projects, not one event. It opened with vLLM's Kinference, an open-source control plane for serving vLLM on Kubernetes, plus a third-party benchmark of it against plain Kubernetes, then moved to an InfoQ podcast on llm-d.",
+    "tldr": "하나의 사건이 아니라 서로 독립된 프로젝트들에서 나타나는 패턴이다. 시작은 Kubernetes에서 vLLM을 서빙하기 위한 오픈소스 컨트롤 플레인인 vLLM의 Kinference와 이를 일반 Kubernetes와 비교한 서드파티 벤치마크였고, 이후 llm-d를 다룬 InfoQ 팟캐스트로 이어졌다.",
     "stale": false,
-    "whats_new": "Distributed inference work has moved from datacenter clusters to local hardware: an arXiv paper (Superfluid) on a local server shared by several agents, then a Show HN project (Shard) that splits inference across multiple computers.",
-    "why_it_matters": "Multi-node serving is splitting into two tracks: Kubernetes control planes that add tenant rate limits and cost tracking around vLLM, and local setups that pool your own machines to keep data private and avoid per-token cost.",
-    "take_for_builders": "If you run vLLM on Kubernetes and hand-roll per-tenant rate limits or cost tracking, check Kinference and llm-d before building more, and read the benchmark's setup before trusting its numbers.",
+    "whats_new": "분산 추론 작업이 데이터센터 클러스터에서 로컬 하드웨어로 옮겨 가고 있다. 먼저 여러 에이전트가 공유하는 로컬 서버를 다룬 arXiv 논문(Superfluid)이 나왔고, 이어 추론을 여러 컴퓨터에 나누는 Show HN 프로젝트(Shard)가 공개됐다.",
+    "why_it_matters": "멀티 노드 서빙이 두 갈래로 나뉘고 있다. 한쪽은 vLLM 주변에 테넌트별 속도 제한과 비용 추적을 더하는 Kubernetes 컨트롤 플레인이고, 다른 쪽은 데이터를 비공개로 유지하고 토큰당 비용을 피하려고 자신의 머신을 묶어 쓰는 로컬 구성이다.",
+    "take_for_builders": "Kubernetes에서 vLLM을 운영하며 테넌트별 속도 제한이나 비용 추적을 직접 구현하고 있다면, 더 만들기 전에 Kinference와 llm-d를 확인하고 벤치마크 수치를 믿기 전에 설정부터 읽어볼 만하다.",
     "beats": [
       {
-        "kicker": "CLUSTER",
+        "kicker": "클러스터",
         "tone": "launch",
-        "headline": "vLLM ships Kinference, a Kubernetes control plane, and a benchmark follows",
-        "summary": "Token rate limiting, tenant usage and cost tracking, and load balancing for vLLM, then Buoyant's comparison against plain Kubernetes.",
+        "headline": "vLLM, Kubernetes 컨트롤 플레인 Kinference 공개… 벤치마크도 뒤따라",
+        "summary": "vLLM용 토큰 속도 제한, 테넌트별 사용량·비용 추적, 로드 밸런싱을 제공하며, 이어 Buoyant가 일반 Kubernetes와 비교했다.",
         "sids": [
           "2aca440b2c0823d7",
           "509ceae27e7b57e7"
         ]
       },
       {
-        "kicker": "CONTEXT",
+        "kicker": "컨텍스트",
         "tone": "rising",
-        "headline": "InfoQ podcast covers llm-d and vLLM on Kubernetes",
+        "headline": "InfoQ 팟캐스트, Kubernetes 기반 llm-d와 vLLM 다뤄",
         "sids": [
           "1d4bb99a8acae991"
         ]
       },
       {
-        "kicker": "LOCAL",
+        "kicker": "로컬",
         "tone": "now",
-        "headline": "Research and hobby projects take distributed inference off the cluster",
-        "summary": "Superfluid targets one device shared by several agents; Shard spreads a model across several computers.",
+        "headline": "연구와 취미 프로젝트가 분산 추론을 클러스터 밖으로 가져가다",
+        "summary": "Superfluid는 여러 에이전트가 공유하는 단일 기기를 겨냥하고, Shard는 모델 하나를 여러 컴퓨터에 분산한다.",
         "sids": [
           "8da93282dcb219d5",
           "7f9324af008a569c"
@@ -134,11 +134,37 @@
       }
     ],
     "open_questions": [
-      "Does Buoyant's benchmark show Kinference beating plain Kubernetes on latency or throughput, and under what load?",
-      "Will Kinference and llm-d converge, or stay competing control planes for vLLM on Kubernetes?",
-      "Does Superfluid release code, and how does it schedule several agents on one local model?",
-      "What network bandwidth does Shard need before splitting a model across machines beats running it on one?"
+      "Buoyant의 벤치마크에서 Kinference가 레이턴시나 처리량에서 일반 Kubernetes를 앞서는지, 앞선다면 어떤 부하 조건인지가 관건이다.",
+      "Kinference와 llm-d는 하나로 수렴할까, 아니면 Kubernetes에서 vLLM을 위한 경쟁 컨트롤 플레인으로 남을까?",
+      "Superfluid는 코드를 공개하는지, 그리고 하나의 로컬 모델에서 여러 에이전트를 어떻게 스케줄링하는지가 궁금하다.",
+      "모델을 여러 머신에 나눠 돌리는 쪽이 한 대에서 돌리는 것보다 나으려면 Shard에는 어느 정도의 네트워크 대역폭이 필요할까?"
     ],
     "generated_at": "2026-11-19T00:12:35Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "da90adaa80e6aca3",
+      "editorial.take_for_builders": "fba1bb6ddc9fae3e",
+      "editorial.why_it_matters": "b620465c5b772557",
+      "editorial.tldr": "c0d32a1f5cb2611b",
+      "editorial.beats[0].kicker": "033278922ccddea3",
+      "editorial.beats[1].kicker": "a8bf80b5ebf39d4f",
+      "editorial.beats[2].kicker": "646c19373ac9e27e",
+      "editorial.beats[0].headline": "771620cbe2940685",
+      "editorial.beats[1].headline": "5e8e3e4636cf46e7",
+      "editorial.beats[2].headline": "0cb084571aa92ba5",
+      "editorial.beats[0].summary": "f7da85f972fcf201",
+      "editorial.beats[2].summary": "841018687cbd7c45",
+      "editorial.open_questions[0]": "d004d519ccc2552e",
+      "editorial.open_questions[1]": "f842978da5738aae",
+      "editorial.open_questions[2]": "586c86c2bf3a524c",
+      "editorial.open_questions[3]": "b8c604eca040f156",
+      "days[0].items[0].editor_note": "0f64ed82d34468b4",
+      "days[1].items[0].editor_note": "757094453852504d",
+      "days[2].items[0].editor_note": "dbaa1718a02a51a2",
+      "days[3].items[0].editor_note": "36a5e1652177b074",
+      "days[4].items[0].editor_note": "58c02ff8c3f24fe6"
+    }
   }
 }

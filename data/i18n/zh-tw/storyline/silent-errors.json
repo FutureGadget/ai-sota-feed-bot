@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/silent-errors",
   "source_hash": "a87e76e0c74079d903e2ae7d5f3c096e1532771ed41154585475a6118a3137f0",
-  "translated_at": "2026-12-06T08:52:35.120683+00:00",
+  "translated_at": "2026-12-07T05:22:54.022144+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "silent-errors",
@@ -83,58 +83,76 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research trend, not one developing event: four independent arXiv papers in two weeks study outputs that pass every check and are still wrong. The first two found them in agent leaderboard harnesses and in LLM code repairs after API migrations.",
+    "tldr": "這是一項研究趨勢，而非單一的進行中事件：兩週內有四篇獨立的 arXiv 論文，研究通過所有檢查卻依然錯誤的輸出。前兩篇分別在代理排行榜的評估框架，以及 API 遷移後由 LLM 進行的程式碼修復中發現了這類錯誤。",
     "stale": false,
-    "whats_new": "A Nov 13 companion paper moves from measuring silent errors to catching them: a small model in a browser tab flags clean, well-formed orders that the customer never placed.",
-    "why_it_matters": "Schema validation, clean exits and passing typical-input tests do not catch these errors. Agent evals and LLM-generated code need checks on the meaning of the output, not just its shape.",
-    "take_for_builders": "Add semantic checks to your release gate: test migrated or LLM-repaired code on edge inputs, not only typical ones, and audit eval harness scoring before trusting a leaderboard gap.",
+    "whats_new": "11 月 13 日的一篇配套論文從衡量無聲錯誤進一步轉向攔截這類錯誤：瀏覽器分頁中的小型模型能標記格式正確、結構完整，但顧客從未下過的訂單。",
+    "why_it_matters": "結構描述驗證、正常結束與通過典型輸入測試，都攔不住這類錯誤。代理評估與 LLM 生成的程式碼需要檢查輸出的語意，而不只是輸出的形式。",
+    "take_for_builders": "建議在發布關卡中加入語意檢查：測試已遷移或經 LLM 修復的程式碼時，除了典型輸入，也要涵蓋邊界輸入；在採信排行榜上的差距前，先稽核評估框架的評分方式。",
     "beats": [
       {
-        "kicker": "EVALS",
+        "kicker": "評估",
         "tone": "launch",
-        "headline": "Silent instrument errors reorder a public agent leaderboard",
-        "summary": "A 13-point gap on database-touching airline tasks may reflect the measuring harness, not the agent's general ability.",
+        "headline": "無聲的量測工具錯誤讓公開代理排行榜的名次重新洗牌",
+        "summary": "在涉及資料庫的航空任務上出現的 13 分差距，可能反映的是量測用的評估框架，而非代理的整體能力。",
         "sids": [
           "7dfaaa125cb6bf17"
         ]
       },
       {
-        "kicker": "CODE REPAIR",
+        "kicker": "程式碼修復",
         "tone": "turn",
-        "headline": "LLM repairs after API migrations run cleanly but return wrong results",
-        "summary": "Preregistered study of 73 tasks over 60 documented changes in CPython, Node.js and SQLite; typical-input release checks ship the bad repairs.",
+        "headline": "API 遷移後的 LLM 修復能順利執行，卻回傳錯誤結果",
+        "summary": "這項預先註冊的研究涵蓋 CPython、Node.js 與 SQLite 中 60 項有紀錄的變更、共 73 項任務；以典型輸入進行的發布檢查會放行有問題的修復。",
         "sids": [
           "eb99161271fd6e76"
         ]
       },
       {
-        "kicker": "PARSING",
+        "kicker": "解析",
         "tone": "rising",
-        "headline": "Output format choice controls how often small parsers fail silently",
-        "summary": "Sub-billion fine-tuned models on the PIZZA ordering benchmark emit well-formed but wrong trees at rates that depend on the target format.",
+        "headline": "輸出格式的選擇決定小型解析器無聲失敗的頻率",
+        "summary": "在 PIZZA 訂餐基準測試中，十億參數以下的微調模型會產出格式正確但內容錯誤的樹狀結構，其比例取決於目標格式。",
         "sids": [
           "463947138381fd18"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "Catching well-formed wrong orders with an in-browser language model",
+        "headline": "以瀏覽器內的語言模型攔截格式正確但內容錯誤的訂單",
         "sids": [
           "ecee4c24e69ad111"
         ]
       }
     ],
     "open_questions": [
-      "Do public agent leaderboards re-score entries after correcting the harness errors the Nov 3 paper describes?",
-      "Does the format effect seen on PIZZA hold for larger models or for tool-call JSON in agent loops?",
-      "How many wrong-but-valid outputs does the browser-tab checker miss, and how often does it flag correct orders?"
+      "公開的代理排行榜在修正 11 月 3 日論文所述的評估框架錯誤後，是否會重新計算參賽項目的分數？",
+      "在 PIZZA 上觀察到的格式效應，對較大的模型或代理迴圈中的工具呼叫 JSON 是否同樣成立？",
+      "瀏覽器分頁中的檢查器會漏掉多少格式有效但內容錯誤的輸出，又有多常誤標正確的訂單？"
     ],
     "generated_at": "2026-11-17T00:12:21Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "1b9970d54d89048b",
+      "editorial.take_for_builders": "4cb21b1ac4b49d0c",
+      "editorial.why_it_matters": "d4b4bf9eed66b9b3",
+      "editorial.tldr": "8ed62db7fd8af155",
+      "editorial.beats[0].kicker": "cc7b14f6992c17f8",
+      "editorial.beats[1].kicker": "2d93172380577937",
+      "editorial.beats[2].kicker": "01dbade54265b6dd",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "3a7767061ecdb12a",
+      "editorial.beats[1].headline": "922e82ec75ad1400",
+      "editorial.beats[2].headline": "e00c5348aa9ba1f4",
+      "editorial.beats[3].headline": "fc69326a054e2e80",
+      "editorial.beats[0].summary": "7b73f3431975bd8e",
+      "editorial.beats[1].summary": "c4915f99aeaab3d4",
+      "editorial.beats[2].summary": "71e8bc3bcfa98f50",
+      "editorial.open_questions[0]": "9723ac6d854116b7",
+      "editorial.open_questions[1]": "7dbce4b4af93b1af",
+      "editorial.open_questions[2]": "6c0df5eb24d2c330",
       "days[0].items[0].editor_note": "cde48b283e7cd309",
       "days[1].items[0].editor_note": "4043f471dd215ba1",
       "days[2].items[0].editor_note": "de91900a88a57057",

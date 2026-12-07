@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/inference-gpu",
   "source_hash": "d14d3bcfb8b42ab26adc00868f909f52271e3e2dad868e724b5c68da4f148529",
-  "translated_at": "2026-11-27T05:21:11.075640+00:00",
+  "translated_at": "2026-12-07T04:42:37.322234+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-gpu",
@@ -45,7 +45,7 @@
           "summary_1line": "VindexLLM – Windows Vulkan GPU GGUF LLM inference engine written in Delphi 12",
           "sid": "cd44a088d357479c",
           "published": "2026-11-08T05:25:50+00:00",
-          "editor_note": "로컬 Windows 추론을 다룬 스레드 외부의 커뮤니티 프로젝트로, 키워드만으로 묶였다."
+          "editor_note": "로컬 Windows 추론을 다룬 주제 밖 커뮤니티 프로젝트로, 키워드만 보고 묶였다."
         }
       ]
     },
@@ -60,7 +60,7 @@
           "summary_1line": "The captured page is an InfoQ listing of architecture podcasts and online practitioner events, with no details on AWS Lambda GPU inference.",
           "sid": "9e6bd2a43844cbfa",
           "published": "2026-11-22T06:27:00+00:00",
-          "editor_note": "GPU 공유를 서버리스로 확장한다. GPU 하나당 모델 하나로 최대 48개의 동시 Lambda 호출을 처리한다."
+          "editor_note": "GPU 공유를 서버리스로 확장한다. GPU당 모델 하나가 최대 48개의 동시 Lambda 호출을 처리한다."
         }
       ]
     },
@@ -75,62 +75,92 @@
           "summary_1line": "Explains network design for inference on a few GPU nodes, using a 4-server, 8-GPU example running Llama 3.3 70B with vLLM, and argues that request handling and session count matter more than GPU-to-GPU bandwidth.",
           "sid": "2714f44b3c3e9482",
           "published": "2026-11-25T15:08:38+00:00",
-          "editor_note": "셀프 호스팅 측 사례를 더한다. GPU 서버 4대에서 70B 모델을 돌릴 때 병목이 어디에 있는지 다룬다."
+          "editor_note": "자체 호스팅 쪽 사례를 더한다. 70B 모델을 GPU 서버 4대에서 돌릴 때 병목이 어디에 있는지 다룬다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a loose topic cluster about running inference on GPUs, not one event. Its main thread is AWS adding managed ways to share one GPU: NVIDIA MIG partitions for SageMaker endpoints on Nov 6, then Lambda GPU functions with up to 48 concurrent invocations per model on Nov 22.",
+    "tldr": "이 묶음은 하나의 사건이 아니라 GPU 추론을 다루는 느슨한 주제 클러스터다. 핵심 흐름은 AWS가 GPU 하나를 나눠 쓰는 관리형 방식을 추가한 것으로, 11월 6일에는 SageMaker 엔드포인트용 NVIDIA MIG 파티션이, 11월 22일에는 모델당 최대 48개 동시 호출을 지원하는 Lambda GPU 함수가 나왔다.",
     "stale": false,
-    "whats_new": "An APNIC design guide for self-hosted inference on a few GPU nodes, built on a 4-server, 8-GPU vLLM setup running Llama 3.3 70B, argues that request handling and session count matter more than GPU-to-GPU bandwidth.",
-    "why_it_matters": "Whether you rent shared GPUs from AWS or run a few nodes yourself, utilization now depends on how requests are batched and routed more than on raw interconnect speed.",
-    "take_for_builders": "Before buying faster interconnect for a small self-hosted cluster, load-test request concurrency and session counts on vLLM; for bursty small models, benchmark SageMaker MIG and Lambda GPU first.",
+    "whats_new": "APNIC가 vLLM으로 Llama 3.3 70B를 구동하는 4서버·8GPU 구성을 바탕으로 소규모 GPU 노드용 자체 호스팅 추론 설계 가이드를 내놨다. 가이드는 GPU 간 대역폭보다 요청 처리 방식과 세션 수가 더 중요하다고 주장한다.",
+    "why_it_matters": "AWS에서 공유 GPU를 빌리든 직접 몇 개 노드를 운영하든, 이제 GPU 활용률은 인터커넥트 원시 속도보다 요청을 어떻게 배치(batching)하고 라우팅하느냐에 더 크게 좌우된다.",
+    "take_for_builders": "소규모 자체 호스팅 클러스터용 고속 인터커넥트를 사기 전에 vLLM에서 요청 동시성과 세션 수를 부하 테스트해야 한다. 버스트성 트래픽의 소형 모델이라면 SageMaker MIG와 Lambda GPU를 먼저 벤치마크해 볼 만하다.",
     "beats": [
       {
-        "kicker": "PARTITION",
+        "kicker": "파티션",
         "tone": "launch",
-        "headline": "SageMaker endpoints can split one GPU with NVIDIA MIG",
-        "summary": "Hardware-isolated partitions let one GPU host several models or a right-sized slice for one.",
+        "headline": "SageMaker 엔드포인트, NVIDIA MIG로 GPU 하나 분할 가능",
+        "summary": "하드웨어로 격리된 파티션을 통해 GPU 하나에 여러 모델을 올리거나, 모델 하나에 맞는 크기의 슬라이스를 할당할 수 있다.",
         "sids": [
           "819549b983fd9118"
         ]
       },
       {
-        "kicker": "SIDE NOTE",
+        "kicker": "참고",
         "tone": "neutral",
-        "headline": "Hobby project: a Windows Vulkan GGUF engine written in Delphi",
-        "summary": "A Hacker News item on local inference, unrelated to the managed-service thread.",
+        "headline": "개인 프로젝트: Delphi로 만든 Windows용 Vulkan GGUF 엔진",
+        "summary": "로컬 추론을 다룬 Hacker News 게시물로, 관리형 서비스 흐름과는 관련이 없다.",
         "sids": [
           "cd44a088d357479c"
         ]
       },
       {
-        "kicker": "SERVERLESS",
+        "kicker": "서버리스",
         "tone": "rising",
-        "headline": "Lambda runs GPU inference with 48 concurrent invocations per model",
-        "summary": "Lambda Managed Instances on G-series GPUs share one loaded model across invocations, with vLLM and SGLang base images.",
+        "headline": "Lambda, 모델당 동시 호출 48개로 GPU 추론 실행",
+        "summary": "G 시리즈 GPU의 Lambda Managed Instances는 로드된 모델 하나를 여러 호출이 공유하며, vLLM과 SGLang 베이스 이미지를 제공한다.",
         "sids": [
           "9e6bd2a43844cbfa"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Self-hosted view: network design for a 4-node, 8-GPU vLLM cluster",
-        "summary": "For Llama 3.3 70B on a few servers, the guide puts request handling and session count ahead of GPU-to-GPU bandwidth.",
+        "headline": "자체 호스팅 관점: 4노드·8GPU vLLM 클러스터의 네트워크 설계",
+        "summary": "가이드는 서버 몇 대로 Llama 3.3 70B를 돌릴 때 GPU 간 대역폭보다 요청 처리와 세션 수를 우선해야 한다고 본다.",
         "sids": [
           "2714f44b3c3e9482"
         ]
       }
     ],
     "open_questions": [
-      "Which G-series instance types and regions does Lambda GPU support at launch?",
-      "How does Lambda GPU pricing compare with a SageMaker endpoint on a MIG partition for the same model?",
-      "What cold-start time does a Lambda GPU function show when it loads a model?",
-      "Does SageMaker MIG support cover all MIG profiles, or only a fixed set of partition sizes?",
-      "At what model size or node count does GPU-to-GPU bandwidth become the bottleneck again for a small vLLM cluster?"
+      "Lambda GPU는 출시 시점에 어떤 G 시리즈 인스턴스 유형과 리전을 지원하는가?",
+      "같은 모델 기준으로 Lambda GPU 요금은 MIG 파티션 위의 SageMaker 엔드포인트와 비교해 어떤가?",
+      "Lambda GPU 함수가 모델을 로드할 때 콜드 스타트 시간은 얼마나 되는가?",
+      "SageMaker의 MIG 지원은 모든 MIG 프로파일을 포함하는가, 아니면 정해진 파티션 크기만 지원하는가?",
+      "소규모 vLLM 클러스터에서 GPU 간 대역폭이 다시 병목이 되는 모델 크기나 노드 수는 어느 지점인가?"
     ],
     "generated_at": "2026-11-26T00:20:00Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "b245e173eb59b669",
+      "editorial.take_for_builders": "8b5c6fa4ad249ed7",
+      "editorial.why_it_matters": "468519802f87640e",
+      "editorial.tldr": "a65c3ade57906643",
+      "editorial.beats[0].kicker": "59d5712cd0a93ece",
+      "editorial.beats[1].kicker": "7780ed3b58ca6d0e",
+      "editorial.beats[2].kicker": "a3f7ccb62d6604fc",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "d9992a8e26a67964",
+      "editorial.beats[1].headline": "af0b391a4f3b7fd3",
+      "editorial.beats[2].headline": "3bc22a7e632a8789",
+      "editorial.beats[3].headline": "a36f8281c2179187",
+      "editorial.beats[0].summary": "698c0c3ff67a46dd",
+      "editorial.beats[1].summary": "7b3583f9d8d50a94",
+      "editorial.beats[2].summary": "dcf01e4e6cdaf230",
+      "editorial.beats[3].summary": "49e7bcd618b45c01",
+      "editorial.open_questions[0]": "d2b3b588ae345011",
+      "editorial.open_questions[1]": "2c4558118e41f7f8",
+      "editorial.open_questions[2]": "cc3d5382753b9bc7",
+      "editorial.open_questions[3]": "c499af5935bf2d9a",
+      "editorial.open_questions[4]": "01468fccf21ece0d",
+      "days[0].items[0].editor_note": "f34ba2ed8780ac7f",
+      "days[1].items[0].editor_note": "6aa9ae585145a4a5",
+      "days[2].items[0].editor_note": "2d4935f4d3d1d436",
+      "days[3].items[0].editor_note": "24ace58a32351f92"
+    }
   }
 }

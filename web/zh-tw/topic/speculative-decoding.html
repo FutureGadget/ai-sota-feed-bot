@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-tw" data-editorial-opened="/topic/speculative-decoding">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>推測式解碼：以低成本起草，平行驗證 — agent engineering | LLM Digest</title>
+  <meta name="description" content="先用小型*草稿*模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。" />
+  <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/speculative-decoding" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/speculative-decoding" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/speculative-decoding" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/speculative-decoding" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/speculative-decoding" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/speculative-decoding" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-zh-tw.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="推測式解碼：以低成本起草，平行驗證" />
+  <meta property="og:description" content="先用小型*草稿*模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。" />
+  <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/speculative-decoding" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/topic-speculative-decoding-zh-tw.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-speculative-decoding-zh-tw.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="推測式解碼：以低成本起草，平行驗證" />
+  <meta name="twitter:description" content="先用小型*草稿*模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "推測式解碼：以低成本起草，平行驗證", "description": "先用小型*草稿*模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/speculative-decoding", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "推測式解碼：以低成本起草，平行驗證", "item": "https://www.llm-digest.com/topic/speculative-decoding"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-zh-tw.js?v=81210f970a"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    menu a[role="button"], .menu-share, .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .menu-share:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; text-decoration:none; }
+    .menu-share.copied { color:var(--muted); border-color:var(--border); }
+
+    /* Shared hero. */
+    .wiki-hero { margin:2.3rem 0 1.7rem; }
+    .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .wiki-readout .on { color:var(--signal); }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    /* ---- /map : obstacle → solution adjacency map ---- */
+    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); line-height:1.9; }
+    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .map-legend a { text-decoration:none; }
+    .map-legend a:hover { text-decoration:underline; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
+
+    .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
+    .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
+      border-bottom:2px solid var(--fg); }
+    .map-area-head h2 { margin:0; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .map-area-head .map-area-meta { font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
+      border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
+    .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
+    .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
+    .map-obstacle .map-tag { color:var(--warm); }
+    .map-solutions .map-tag { color:var(--accent); }
+    .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-obstacle h3 a { color:inherit; text-decoration:none; }
+    .map-obstacle h3 a:hover { color:var(--accent); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
+    .map-solutions a { text-decoration:none; }
+    .map-solutions a:hover { text-decoration:underline; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
+
+    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
+    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .map-sol-list a { text-decoration:none; }
+    .map-sol-list a:hover { text-decoration:underline; }
+
+    /* ---- /topic : problem readout ---- */
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .topic-lead p { margin:0; }
+    .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
+      margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .topic-xgroup-label { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .6rem; }
+    .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-xlinks a { text-decoration:none; font-weight:600; }
+    .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
+      gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-prose { min-width:0; max-width:44rem; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .topic-prose p:last-child { margin-bottom:0; }
+    .topic-prose strong { font-weight:650; }
+    .topic-evidence .topic-rail { color:var(--muted); }
+    .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--accent); padding:.3rem 0; }
+    .topic-evidence details[open] > summary { margin-bottom:.7rem; }
+
+    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .wiki-latest a { text-decoration:none; font-weight:600; }
+    .wiki-latest a:hover { text-decoration:underline; }
+    .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+
+    /* Developments: entries grouped by theme. */
+    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
+      color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
+    .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
+    .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
+    .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
+    .topic-theme-head h3 { margin:0; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); letter-spacing:.03em; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .entry-title a { color:inherit; text-decoration:none; }
+    .entry-title a:hover { color:var(--accent); }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .entry-body > :last-child { margin-bottom:0; }
+    .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
+    .entry-sources a { text-decoration:none; color:var(--muted); }
+    .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
+    .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
+      background:transparent; }
+    .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
+
+    /* /map additions */
+    .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .map-recent h2 { margin:0; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
+    .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
+    .evidence-list a { text-decoration:none; }
+    .evidence-list a:hover { text-decoration:underline; }
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); margin-left:.4rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    /* ---- /map : knowledge universe (orbit view) ----
+       The viewport is deliberately deep-space dark in BOTH themes — it is an
+       instrument screen framed by the page, not a themed surface. All ku-*
+       colors are therefore hardcoded to the dark palette. */
+    .ku { margin:2rem 0 .4rem; }
+    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
+    .ku-legend { margin-left:auto; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
+      background:#070b16; border:1px solid var(--border); border-radius:3px; }
+    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+      cursor:grab; touch-action:pan-y; }
+    .ku-canvas:active { cursor:grabbing; }
+    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
+    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
+    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
+      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
+    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
+      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
+    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
+    .ku-hud button:hover { border-color:#8fd3ff; }
+    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
+    .ku-step:hover { color:#8fd3ff; }
+    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
+      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
+    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
+      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
+      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
+      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
+    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
+      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
+    .ku-panel h3 { margin:0; font-family:var(--font-display);
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:#9aa6b6; }
+    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
+      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
+    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
+    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
+    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
+    .ku-row:last-child { border-bottom:0; }
+    .ku-row-solution { padding-left:1.15rem; }
+    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
+    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
+    .ku-dot-read { background:#3a465c; }
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
+    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
+      border:1px solid; border-radius:2px; }
+    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
+    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
+    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
+      font-size:.75rem; color:#7f8ca3; }
+    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
+      .map-row { grid-template-columns:1fr; }
+      .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
+        padding:1.1rem 0 1rem; }
+      .map-solutions { padding:1rem 0 1.2rem; }
+      .topic-section { grid-template-columns:1fr; gap:.5rem; }
+      .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
+      .map-recent { padding:1rem .9rem; }
+      .ku-stage { height:clamp(380px,58vh,520px); }
+      .ku-legend { margin-left:0; }
+      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
+      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
+      /* the bottom-sheet panel covers the stepper — one control at a time */
+      .ku-has-panel .ku-hud { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/map">
+      <div class="site-bar">
+        <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Know-How</h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
+        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
+        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
+        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
+        <a href="/storylines" data-site-destination="/storylines">故事線</a>
+        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
+        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
+        <a href="/models" data-site-destination="/models">模型雷達</a>
+        <a href="/skills" data-site-destination="/skills">技能雷達</a>
+        <a href="/voices" data-site-destination="/voices">觀點</a>
+        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="頁面操作">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/speculative-decoding" data-share-title="推測式解碼：以低成本起草，平行驗證" data-copied-label="已複製連結">分享此頁</button>
+        <a class="site-language-action" href="/topic/speculative-decoding" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/topic/speculative-decoding" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/ru/topic/speculative-decoding" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">推測式解碼：以低成本起草，平行驗證</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>16 sources<span class="sep">·</span>updated 2026-12-04</p></section>
+      <!-- range is included in the custom hero -->
+
+      <div class="topic"><div class="topic-lead"><p>先用小型<em>草稿</em>模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。</p></div>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li></ul></div></aside>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-04-headstart-overlapped-drafting">HeadStart 在當前區塊驗證的同時起草下一個區塊，加速幅度最多再提高 54 個百分點</a></span></li><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-04-budget-decides-drafter">最佳草稿器取決於草稿預算，因此鏈與樹需要分別調校銳利度</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-03-far-not-long-drafters">長輸入下的草稿器接受率會隨與所需文字的距離而崩跌，而非取決於輸入長度</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-03-cadence-speculation-externality">預設的推測式解碼會拖慢四分之一的批次請求；Cadence 為每個請求設定延遲上限</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-01-vllm-suffix-decoding-mrv2">vLLM 將後綴解碼移到 GPU 上，在高負載下仍比不使用推測更快</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>推測式解碼如今已成為開放模型發布內容的一部分。Kimi K3.1 Pro 等兆級參數模型發布時，會一併提供 DSpark 與 DFlash2 草稿模型，vLLM 也在新模型的 day-0 支援中內建推測功能。</p>
+<p><strong>草稿方法依工作負載而定。</strong>原生 MTP head、EAGLE-3、平行草稿器（DFlash、DSpark）以及無需草稿模型的後綴解碼，都能在 NVIDIA 與 AMD 上透過 vLLM 執行。一般加速幅度為 1.6 至 2.9 倍；廠商宣稱最高 15 倍只是上限，不能當作規劃依據。</p>
+<p><strong>接受率是需要調校的指標，而代理的輸出很容易預測。</strong>近期方法無需更大的草稿器即可提高接受率：受文法強制產生的 token 可作為 JSON 與工具呼叫的免費第二份草稿；對草稿器做溫度縮放可再提升最多約 10%；GPU 後綴解碼則利用重複的程式碼與工具輸出，在 256 個並行請求下仍領先一般解碼。最佳設定取決於草稿預算：針對 256 節點樹調校的銳利度，會讓取樣鏈多出 3% 至 7% 的目標模型呼叫，因此應以實際服務的預算對草稿器做基準測試。</p>
+<p><strong>平均吞吐量會掩蓋尾端的效能退步。</strong>在批次中，單一請求的草稿會拉長所有請求的步驟；SGLang 的預設設定讓約四分之一的請求變慢，同時吞吐量提升 13%。為每個請求設定延遲上限，可保留增益並將退步比例降到 1% 以下。</p>
+<p><strong>有損變體帶有安全成本。</strong>放寬接受條件會讓越獄與注入的成功率上升得比效用下降更快，因此無損驗證仍是安全的預設做法。</p>
+<p><strong>尚未解決的問題是代理的長上下文。</strong>草稿器的接受率會隨著與所需文字的距離增加而下降，草稿器的 KV 記憶體也要與目標模型競爭。與目標模型共用快取和稀疏注意力的草稿器，以及草稿器與驗證器看到不同上下文的非對稱方案，是目前的研究方向，尚未成為框架預設。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>Lossless by construction: the full model still verifies every token, so quality is unchanged. The win depends entirely on <strong>acceptance rate</strong>. If draft and target disagree often (out-of-distribution inputs, a poorly matched draft model), you pay for the draft <em>and</em> the verify and can come out slower.</p>
+<p>It costs extra memory and serving complexity: a second model or draft head to host and keep in sync with the target. The speedup is real on decode-bound, long-output work but marginal on short replies or prefill-bound prompts.</p>
+<p>Treat it as a serving-layer knob tuned to the actual workload. Workload characterization (<a href="/topic/agent-latency">agent latency</a>) and speculation are complementary, not alternatives.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>它是少數不需要犧牲品質的延遲優化手段之一：輸出與目標模型單獨產生的結果一致，因此在草稿配對調校完成後，可以放心廣泛啟用。</p>
+<p>對代理流量而言，每個迴圈步驟都要付出同樣的循序解碼成本，所以每次呼叫節省的時間會在整個執行過程中累積。在改用較小的有損模型之前，應先以自己的追蹤紀錄驗證，並在服務儀表板中，於 TTFT 與吞吐量之外加入接受率。</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>16</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-serving-default">將推測式解碼作為正式環境的服務預設<span class="count">4</span></a></li><li><a href="#theme-draft-methods">依模型與加速器挑選並調校草稿方法<span class="count">10</span></a></li><li><a href="#theme-agent-context">針對代理長上下文的推測式解碼<span class="count">2</span></a></li></ul></nav><section class="topic-theme" id="theme-serving-default"><header class="topic-theme-head"><h3>將推測式解碼作為正式環境的服務預設</h3><span class="topic-theme-meta">4 entries · latest Dec 3, 2026</span><p>推測功能現在隨模型一併提供；開放草稿模型與兆級參數模型同步發布，也出現在 vLLM 的 day-0 支援中，因此自行託管的團隊很少需要自己訓練。</p></header><article class="wiki-entry" id="2026-12-03-cadence-speculation-externality"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-cadence-speculation-externality">預設的推測式解碼會拖慢四分之一的批次請求；Cadence 為每個請求設定延遲上限</a></h4><div class="entry-body"><p>在批次處理中，每個請求都要等同一個解碼步驟完成，因此單一請求的草稿 token 會拉長所有請求的步驟時間。只有草稿被接受的請求才能得到回報。在一次包含 112 個請求的步驟中，SGLang 的預設推測解碼使吞吐量比一般解碼提高 13%，但有 <strong>26% 的請求變慢</strong>。</p>
+<p>Cadence 是逐步驟的控制器，會限制每個請求相對於自迴歸解碼的延遲。有餘裕時，它一律為每個請求驗證一個草稿 token，再用預期效益最高的草稿填滿其餘額度。在 Qwen3-32B、每秒 33.8 個請求的條件下，吞吐量比一般解碼提高 1.30 倍，比 SGLang 預設值提高 1.26 倍，並將退步率從 31.4% 降到 0.53%。</p>
+<p>對開發者而言：平均吞吐量會掩蓋尾端的退步。在高負載下開啟推測解碼之前，應先檢查每個請求的延遲。</p></div><ul class="entry-sources"><li><a href="/story/2deaaaed6bfc48e9">Cadence: Regulating the Speculation Externality in LLM Serving</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-12-01-kimi-k31-muse-spark-drafters"><p class="entry-meta"><time datetime="2026-12-01">Dec 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-01-kimi-k31-muse-spark-drafters">Kimi K3.1 Pro 與 Muse Spark Open 在 vLLM 上推出開放的 DSpark 與 DFlash2 草稿模型</a></h4><div class="entry-body"><p>Inferact 與 Red Hat AI 為兩個兆級參數的開放模型 Kimi K3.1 Pro 與 Muse Spark Open 發布了 DSpark 和 DFlash2 草稿模型，並附上評估結果。vLLM 則新增了 KV cache 的調整，讓草稿模型可以採用自己的注意力架構，而不必複製目標模型的架構。</p>
+<p>對開發者而言：自行部署前沿規模的開放模型，已不必再自己訓練草稿模型。無損推測解碼正逐漸成為發布套件的一部分，因此在以原始解碼速度評估部署規模之前，應先確認是否已有公開的草稿模型。</p></div><ul class="entry-sources"><li><a href="/story/7614136c26e5a116">Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open</a></li></ul></article><article class="wiki-entry" id="2026-07-26-vllm-inkling-day0-mtp"><p class="entry-meta"><time datetime="2026-07-26">Jul 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-26-vllm-inkling-day0-mtp">vLLM v0.26.0 將 MTP 推測式解碼納入新模型的 day-0 支援</a></h4><div class="entry-body"><p>vLLM v0.26.0 新增 Inkling 模型系列，首次發布就具備完整支援：基礎模型實作、分段 CUDA graph、LoRA、NVFP4 量化，以及 <strong>MTP=1 推測解碼</strong>。</p>
+<p>推測解碼現在是在模型發布時就納入規劃，而不是之後的最佳化階段才補上。在 vLLM 上採用新模型時，應先確認其推測解碼路徑是否已受支援，再考慮自行建置草稿設定。</p></div><ul class="entry-sources"><li><a href="/story/b811cc97eff4aae9">vllm v0.26.0</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-06-30-modal-decagon-production-latency"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-modal-decagon-production-latency">Modal 與 Decagon 依自身工作負載調校推測式解碼，降低了正式環境的推論延遲</a></h4><div class="entry-body"><p>Modal 與 Decagon 說明了他們如何在正式環境中，透過推測式解碼達到業界最先進（state-of-the-art）的推論延遲，做法是<strong>依據 Decagon 的實際流量調校草稿模型與驗證模型的搭配</strong>，而非採用現成的預設設定。</p>
+<p>這篇文章將推測式解碼定位為可部署的延遲優化手段，讀者可在自己的技術堆疊上重現，而不只是基準測試的結果。對開發者的啟示是，加速幅度取決於工作負載，因此應以自己的追蹤資料實際量測。</p></div><ul class="entry-sources"><li><a href="/story/62173e9d865bdec2">Achieve state-of-the-art inference latencies with speculative decoding</a></li></ul></article></details></section><section class="topic-theme" id="theme-draft-methods"><header class="topic-theme-head"><h3>依模型與加速器挑選並調校草稿方法</h3><span class="topic-theme-meta">10 entries · latest Dec 4, 2026</span><p>草稿方法依工作負載而定，並需按服務預算調校；近期研究針對結構化輸出、校準後的草稿與重複性文字提高接受率，並讓草稿生成與驗證重疊進行。</p></header><article class="wiki-entry" id="2026-12-04-headstart-overlapped-drafting"><p class="entry-meta"><time datetime="2026-12-04">Dec 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-04-headstart-overlapped-drafting">HeadStart 在當前區塊驗證的同時起草下一個區塊，加速幅度最多再提高 54 個百分點</a></h4><div class="entry-body"><p>DFlash 等平行草稿器在起草下一個區塊之前，仍須等待驗證完成。HeadStart 在驗證器的中間層加上一個小型探針，用來預測第一個被拒絕的位置及其修正 token。凍結的草稿器會在單次打包傳遞中，為最可能的幾種結果準備後續內容，並重複使用與最終判定相符的那一個。</p>
+<p>每個被重複使用的提案仍須通過標準驗證，因此貪婪解碼的輸出不變。在單張 H200 上的七組基準測試中，相較於循序起草，AR 正規化加速幅度在 DFlash 上最多提高 54 個百分點，在 DSpark 上提高 44 個百分點。數據為作者自行回報。</p>
+<p>對開發者而言：推測式解碼剩餘的空隙在於草稿與驗證之間的交接。要消除這個空隙，每個目標模型都需要訓練一個專屬探針。</p></div><ul class="entry-sources"><li><a href="/story/c2aa55286cb0c67b">HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding</a></li></ul></article><article class="wiki-entry" id="2026-12-04-budget-decides-drafter"><p class="entry-meta"><time datetime="2026-12-04">Dec 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-04-budget-decides-drafter">最佳草稿器取決於草稿預算，因此鏈與樹需要分別調校銳利度</a></h4><div class="entry-body"><p>論文指出，單一 token 的接受率由總變差決定，而具有 B 個草稿節點的樹，其接受數量約為 log B 除以草稿器在目標模型文字上的交叉熵。因此，單一接受率數值無法跨預算比較草稿器的優劣。</p>
+<p>在 13 個草稿器中，最佳銳利度（機率取冪次）對八 token 的鏈高於對 256 節點的樹。針對樹校準的銳利度，會讓取樣鏈多出 3% 至 7% 的目標模型呼叫。以十則回應進行校準，使三個 Qwen3 與 Gemma 草稿器的樹目標呼叫減少 10% 至 14%。</p>
+<p>在 vLLM 中使用 Llama-3.2-1B 草稿器、溫度 1.5 時，取樣式起草比自迴歸解碼快 1.94 倍，而預設的貪婪起草反而更慢。</p>
+<p>對開發者而言：應以自己的服務預算與取樣溫度對草稿器做基準測試。</p></div><ul class="entry-sources"><li><a href="/story/d526432ebc1d9971">The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding</a></li></ul></article><article class="wiki-entry" id="2026-12-01-vllm-suffix-decoding-mrv2"><p class="entry-meta"><time datetime="2026-12-01">Dec 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-01-vllm-suffix-decoding-mrv2">vLLM 將後綴解碼移到 GPU 上，在高負載下仍比不使用推測更快</a></h4><div class="entry-body"><p>vLLM v0.34.0 在 Model Runner V2 內，以 GPU 搭配非同步排程重新實作了 suffix decoding。這是一種不需草稿模型的推測器，根據重複出現的文字預測 token。它不再需要 Arctic Inference 套件。專案表示，搭配自適應驗證後，在最多 64 個並行請求時，離線吞吐量為舊版的 <strong>1.05–1.22 倍</strong>，在 128–256 個並行請求時為 <strong>1.19–1.33 倍</strong>。舊版在高負載下會落後於一般解碼，新版則仍保持領先。</p>
+<p>對開發者而言：代理工作負載常重複程式碼、JSON 與工具輸出，正是 suffix decoding 發揮效益之處。它現在不需額外模型，在高並行下也不再吃虧。</p></div><ul class="entry-sources"><li><a href="/story/8f8e5493b6b64a5c">Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM&#x27;s Model Runner V2</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><details class="topic-more"><summary>Show 7 earlier entries</summary><article class="wiki-entry" id="2026-11-26-dfly2-shared-sparsity"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-dfly2-shared-sparsity">DFly2 從目標模型自身的 KV 快取與稀疏索引挑選中起草，用於長上下文的推測式解碼</a></h4><div class="entry-body"><p>上下文很長時，草稿模型獨立的 KV cache 成本高昂。DFly2 是區塊平行的草稿模型，本身不保留任何快取：它重用目標模型的 KV cache，以及目標模型逐查詢（per-query）的稀疏注意力選擇。作者指出，它每個步驟接受的 token 數多於 DFlash 與 DSpark 草稿模型。</p>
+<p>對開發者而言：在長代理上下文中，草稿模型的記憶體會與目標模型爭用 KV 空間。草稿模型若共用目標模型的快取與稀疏性，就能省下這項成本，這在每張 GPU 要服務大量長工作階段時最為重要。</p></div><ul class="entry-sources"><li><a href="/story/bb4c90dec13b8ea7">DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target&#x27;s Sparsity</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-11-25-draft-temperature-calibration"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-draft-temperature-calibration">對草稿模型做溫度縮放，可在幾乎零成本下將推測接受長度提升最多約 10%</a></h4><div class="entry-body"><p>當草稿分布與目標分布出現偏差時，推測解碼的速度就會下降。這篇論文對草稿模型套用事後校準，主要採用標準的<strong>溫度縮放</strong>（temperature scaling），並指出在各類任務上，接受長度最多提升約 <strong>10%</strong>，幾乎不增加運算量，也不需重新訓練任何一個模型。</p>
+<p>對開發者而言：在更換或重新訓練草稿模型之前，可先用自己的流量讓它對目標模型做校準。這只是單一參數的擬合。</p></div><ul class="entry-sources"><li><a href="/story/420b2dee4fa3c677">Draft Calibration for Speculative Decoding: Accelerating LLM Serving by Matching Draft and Target Distributions</a></li></ul></article><article class="wiki-entry" id="2026-11-24-grammar-as-draft"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-grammar-as-draft">受文法強制產生的 token 成為第二個草稿器，提高 JSON 與工具呼叫輸出的接受長度</a></h4><div class="entry-body"><p>在結構化輸出下，推測式草稿模型看不到文法，因此不斷提出驗證器會拒絕的無效鍵名與分隔符號。<em>Grammar-as-a-Draft</em> 會把草稿模型的提議與文法引擎本來就能確定的 token 合併，驗證步驟則不需計算 logits 就直接接受這些確定的 token。它不需要新的 kernel，可與 MTP、DFlash 及 n-gram 草稿模型組合使用；作者在 vLLM 以及 TPU v7x 上的 Rust 執行環境中，展示了更長的接受長度與更快的解碼。提交標準化的確定 token 確實會稍微改變輸出分布。</p>
+<p>對開發者而言：工具呼叫與 JSON 回應是代理耗費大量輸出 token 之處，而文法本來就已知其中大部分內容。</p></div><ul class="entry-sources"><li><a href="/story/b6559df505fa2a9e">Grammar-as-a-Draft: More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a>, <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-10-11-securesd-early-token-verification"><p class="entry-meta"><time datetime="2026-10-11">Oct 11, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-11-securesd-early-token-verification">有損推測式解碼讓越獄與注入的成功率上升得比效用損失更快</a></h4><div class="entry-body"><p>一項針對有損推測解碼方法的量測研究發現了安全性與效用的不對稱：推論越快，越獄與提示詞注入的攻擊成功率上升的速度，遠快於效用下降的速度。作者將損失追溯到草稿模型提出的前段 token。</p>
+<p>他們提出的修正方法 <strong>SecureSD</strong>，會對解碼前段位置的草稿 token 採用更嚴格的驗證準則，並指出在維持效率與效用的同時提升了安全性（論文自述，無部署數據）。</p>
+<p>對開發者而言：若為換取吞吐量而啟用有損接受，應針對推測解碼的設定重新執行注入與越獄測試，而不只是測基礎模型。</p></div><ul class="entry-sources"><li><a href="/story/c47efdba3284bb9f">Secure Speculative Decoding for Large Language Models</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a>, <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-08-28-vllm-amd-method-benchmarks"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-vllm-amd-method-benchmarks">vLLM 在 AMD GPU 上對五種草稿方法做基準測試；最佳方法因模型與任務而異</a></h4><div class="entry-body"><p>vLLM 的 AMD Instinct GPU 推測解碼指南，比較了原生 MTP、Gemma 4 搭配的 MTP 檢查點、EAGLE-3、平行草稿的 DFlash，以及 DSpark（DFlash 加上 Markov head）。最佳方案會因模型與基準測試而異：</p>
+<ul><li>Gemma-4-26B：MATH500 上使用 DFlash 達 <strong>2.87 倍</strong>，GSM8K 上使用 Gemma 4 MTP 達 2.74 倍</li><li>Qwen3.5-122B：MATH500 上使用原生 MTP 達 2.20 倍</li><li>Kimi-K2.5：MATH500 上使用 DFlash 達 2.68 倍；Qwen3-8B：GSM8K 上使用 DSpark 達 1.63 倍</li></ul>
+<p>應依工作負載調整 <code>num_speculative_tokens</code>（DFlash 通常在 N=7 附近達到峰值）。除了端到端吞吐量之外，也要觀察平均接受長度與各位置的接受率，以找出得不償失的搭配。</p></div><ul class="entry-sources"><li><a href="/story/b4fa4d7778a6247d">Exploring Speculative Decoding in vLLM on AMD GPUs</a></li></ul></article><article class="wiki-entry" id="2026-07-14-amd-quark-eagle3"><p class="entry-meta"><time datetime="2026-07-14">Jul 14, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-14-amd-quark-eagle3">AMD Quark 在 Instinct GPU 上訓練並部署 EAGLE-3 草稿模型，吞吐量最高可達 2 倍</a></h4><div class="entry-body"><p>AMD 的 Quark 工具組現在可在 Instinct GPU 上，搭配 vLLM 訓練、量化並部署 <strong>EAGLE-3</strong> 草稿模型。AMD 表示，Kimi-K2.5 的吞吐量最高可達 <strong>2.00 倍</strong>，MiniMax-M2.5 則為 1.79 倍。</p>
+<p>草稿與驗證不再綁定單一廠商的晶片。同時使用不同硬體或非 NVIDIA 設備的團隊，可望在兩邊都使用同樣的服務選項，不過草稿模型仍須針對每個目標模型分別訓練。</p></div><ul class="entry-sources"><li><a href="/story/f0c08e4beff850db">EAGLE-3 Speculative Decoding on AMD Instinct GPUs: Training and Serving with vLLM and AMD Quark</a></li></ul></article><article class="wiki-entry" id="2026-06-30-dflash-blackwell-15x"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-dflash-blackwell-15x">NVIDIA 表示，在 Blackwell 上搭配 DFlash 推測式解碼，推論效能最高可提升 15 倍</a></h4><div class="entry-body"><p>NVIDIA 表示，在 Blackwell GPU 上採用 DFlash 後，推論效能<strong>最高可提升 15 倍</strong>。DFlash 是一種推測式解碼方法，可一次平行草擬多個 token，而非逐一產生。</p>
+<p>這個數字是廠商公布的上限，不宜作為規劃依據。真正值得關注的訊號是，加速器廠商如今會針對自家硬體調校草稿與驗證流程，而不再交由服務框架處理。</p></div><ul class="entry-sources"><li><a href="/story/99bd515fd5fd8083">Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer</a></li></ul></article></details></section><section class="topic-theme" id="theme-agent-context"><header class="topic-theme-head"><h3>針對代理長上下文的推測式解碼</h3><span class="topic-theme-meta">2 entries · latest Dec 3, 2026</span><p>草稿器的接受率會隨與所需文字的距離增加而下降；研究方向包括共用快取，以及讓草稿器與驗證器看到不同的上下文。</p></header><article class="wiki-entry" id="2026-12-03-far-not-long-drafters"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-far-not-long-drafters">長輸入下的草稿器接受率會隨與所需文字的距離而崩跌，而非取決於輸入長度</a></h4><div class="entry-body"><p>常用的草稿模型（drafter）在長輸入上接受率下降，但目標模型本身處理這類輸入並無問題。這篇論文發現，下降主要源自距離：只要所需文字落在草稿模型的有效範圍內（即訓練時遇過的最遠距離），接受率就能維持；一旦所需文字位於更前面，接受率便大幅下滑。總輸入長度也會降低接受率，但影響較小。作者在 EAGLE-3 中觀察到這項近距定律（proximity law）。</p>
+<p>對開發者而言：代理的上下文常會參照視窗中很前面的工具輸出或指令。在預期短提示詞的加速效果能延續之前，應先以實際的上下文長度與參照距離對草稿模型做基準測試。</p></div><ul class="entry-sources"><li><a href="/story/5af3f1d86d073758">Far, Not Just Long: What Limits Long-Context Speculative Decoding</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-08-28-asymspec-asymmetric-context"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-asymspec-asymmetric-context">AsymSpec 讓草稿器讀取完整上下文，而驗證器解碼壓縮後的檢視</a></h4><div class="entry-body"><p>AsymSpec 捨棄了草稿模型與驗證器共用相同上下文的假設。輕量草稿模型讀取代理完整、未壓縮的輸入；大型驗證器則根據壓縮後的檢視進行運作。logits 的對比式 δ 融合（contrastive δ-fusion）與感知分歧的接受閘門，讓驗證保持穩定。</p>
+<p>論文指出，相較於完整上下文解碼，可在 1.3-1.7 倍吞吐量與 0.2-0.3 倍運算量下，達到約 <strong>90% 的完整上下文準確率</strong>。這針對的是代理的取捨：為控制成本而壓縮不斷增長的上下文，通常也會犧牲任務準確率。這是研究成果，尚非部署與服務框架的功能。</p></div><ul class="entry-sources"><li><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li></ul></article></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><span class="latest-topic">Agent loops multiply per-call latency into slow, expensive runs</span><a href="/topic/agent-latency#2026-11-21-rigtune-measured-serving-config">Measured serving-config search beat expert vLLM settings by 1.5-2.3x, with a different winner per model</a></span></li><li><time datetime="2026-08-28">Aug 28, 2026</time><span class="latest-main"><span class="latest-topic">Context compaction: summarize, compress, and curate the working set</span><a href="/topic/context-compaction#2026-08-28-asymspec-asymmetric-speculative-decoding">AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 16 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/c2aa55286cb0c67b">HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding</a></li><li class="ev-story"><a href="/story/d526432ebc1d9971">The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding</a></li><li class="ev-story"><a href="/story/5af3f1d86d073758">Far, Not Just Long: What Limits Long-Context Speculative Decoding</a></li><li class="ev-story"><a href="/story/2deaaaed6bfc48e9">Cadence: Regulating the Speculation Externality in LLM Serving</a></li><li class="ev-story"><a href="/story/8f8e5493b6b64a5c">Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM&#x27;s Model Runner V2</a></li><li class="ev-story"><a href="/story/7614136c26e5a116">Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open</a></li><li class="ev-story"><a href="/story/bb4c90dec13b8ea7">DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target&#x27;s Sparsity</a></li><li class="ev-story"><a href="/story/420b2dee4fa3c677">Draft Calibration for Speculative Decoding: Accelerating LLM Serving by Matching Draft and Target Distributions</a></li><li class="ev-story"><a href="/story/b6559df505fa2a9e">Grammar-as-a-Draft: More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs</a></li><li class="ev-story"><a href="/story/c47efdba3284bb9f">Secure Speculative Decoding for Large Language Models</a></li><li class="ev-story"><a href="/story/b4fa4d7778a6247d">Exploring Speculative Decoding in vLLM on AMD GPUs</a></li><li class="ev-story"><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li><li class="ev-story"><a href="/story/b811cc97eff4aae9">vllm v0.26.0</a></li><li class="ev-story"><a href="/story/f0c08e4beff850db">EAGLE-3 Speculative Decoding on AMD Instinct GPUs: Training and Serving with vLLM and AMD Quark</a></li><li class="ev-story"><a href="/story/62173e9d865bdec2">Achieve state-of-the-art inference latencies with speculative decoding</a></li><li class="ev-story"><a href="/story/99bd515fd5fd8083">Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer</a></li></ul></details></div></section>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script></div>
+    </section>
+
+    <footer>
+      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
+      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

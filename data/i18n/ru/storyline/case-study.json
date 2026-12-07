@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/case-study",
   "source_hash": "0ec5235f07c5d37b4823ff8fe772dcc7a89384afc190362aee01243431edd993",
-  "translated_at": "2026-12-06T08:07:24.869509+00:00",
+  "translated_at": "2026-12-07T04:57:47.622106+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "case-study",
@@ -123,72 +123,96 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one story: the seven papers share only the phrase \"case study\" or \"empirical study\" in their titles. They form a loose November run of arXiv work that measures how agents and models actually behave, covering where long-horizon errors enter, what token spend tracks, KV cache reuse, benchmark throttling, web-element hallucination and over-editing coding agents.",
+    "tldr": "Это не одна история: семь статей объединяет лишь словосочетание «case study» или «empirical study» в названиях. Вместе они образуют нестрогую ноябрьскую подборку работ на arXiv, где измеряют, как агенты и модели ведут себя на самом деле: где в длинных цепочках действий возникают ошибки, от чего зависит расход токенов, как переиспользуется KV-кэш, как ограничивают результаты бенчмарков, как возникают галлюцинации веб-элементов и как coding-агенты вносят лишние правки.",
     "stale": false,
-    "whats_new": "The newest paper finds that adding a generated helper image to visual question answering lowers mean accuracy by 3.7 points across 13 model pairs, with declines on nine of ten tasks.",
-    "why_it_matters": "The common thread is measurement: several of these papers test whether a number teams already rely on (pass rate, token spend, benchmark score) means what they assume it means.",
-    "take_for_builders": "If you gate coding-agent patches on passing tests alone, add a diff-size or revert-and-retest check, because a passing patch can still carry edits the tests never needed.",
+    "whats_new": "Новая статья показывает, что добавление сгенерированного вспомогательного изображения в задачи визуальных ответов на вопросы снижает среднюю точность на 3,7 пункта на 13 парах моделей, причём результаты ухудшаются в девяти из десяти задач.",
+    "why_it_matters": "Общая нить — измерение: в нескольких из этих работ проверяют, означает ли то, что команды привыкли считать показателем (доля пройденных тестов, расход токенов, результат бенчмарка), то, что они под ним понимают.",
+    "take_for_builders": "Если патчи coding-агентов принимают только по прохождению тестов, стоит добавить проверку размера диффа или откат с повторным запуском тестов: прошедший тесты патч всё равно может содержать правки, которые тестам не были нужны.",
     "beats": [
       {
-        "kicker": "WHERE AGENTS FAIL",
+        "kicker": "ГДЕ АГЕНТЫ ОШИБАЮТСЯ",
         "tone": "launch",
-        "headline": "Two papers trace agent failures back to their origin",
-        "summary": "One follows long-horizon trajectories to where an error first enters. The other uses mechanistic interpretability on web agents that hallucinate page elements.",
+        "headline": "Две статьи прослеживают сбои агентов до их источника",
+        "summary": "Одна работа прослеживает траектории с длинным горизонтом до места, где впервые появляется ошибка. Другая применяет механистическую интерпретируемость к веб-агентам, которые выдумывают элементы страницы.",
         "sids": [
           "94045c979b35ebe7",
           "75db6f155d9769a5"
         ]
       },
       {
-        "kicker": "MEASUREMENT",
+        "kicker": "ИЗМЕРЕНИЕ",
         "tone": "rising",
-        "headline": "Token spend and benchmark scores are tested as proxies",
-        "summary": "One links five weeks of engineers' coding-agent token usage to their output. The other asks whether a model can be driven to a target score while looking like a naturally weaker model.",
+        "headline": "Расход токенов и результаты бенчмарков проверяют как косвенные показатели",
+        "summary": "Одна работа сопоставляет пять недель расхода токенов на coding-агентов у инженеров с их результатами. Другая спрашивает, можно ли довести модель до заданного балла так, чтобы она выглядела как естественно более слабая.",
         "sids": [
           "77f0b452ecfd74d0",
           "9b791542dc8bb7cc"
         ]
       },
       {
-        "kicker": "INFERENCE",
+        "kicker": "ИНФЕРЕНС",
         "tone": "neutral",
-        "headline": "KV cache reuse across a model update, tested on DeepSeek-V4-Flash",
-        "summary": "An infrastructure outlier in the cluster: it asks what a cached prefix still preserves after the model weights change.",
+        "headline": "Переиспользование KV-кэша после обновления модели, проверенное на DeepSeek-V4-Flash",
+        "summary": "Инфраструктурная работа, выбивающаяся из подборки: в ней выясняют, что сохраняет закэшированный префикс после смены весов модели.",
         "sids": [
           "60cf435fff992a90"
         ]
       },
       {
-        "kicker": "OVER-EDITING",
+        "kicker": "ЛИШНИЕ ПРАВКИ",
         "tone": "rising",
-        "headline": "Coding agents' unneeded edits measured by revert-and-retest",
-        "summary": "Delta Residue Attribution reverts each patch unit and reruns the tests, across 7,660 Copilot CLI trajectories from 18 models. Any edit the tests do not need counts as over-editing.",
+        "headline": "Лишние правки coding-агентов измерили откатом и повторным запуском тестов",
+        "summary": "Метод Delta Residue Attribution откатывает каждую единицу патча и заново запускает тесты на 7660 траекториях Copilot CLI от 18 моделей. Любая правка, которая тестам не нужна, считается лишней.",
         "sids": [
           "043f8331a0f789b2"
         ]
       },
       {
-        "kicker": "LATEST",
+        "kicker": "НОВОЕ",
         "tone": "now",
-        "headline": "A generated helper image lowers visual-reasoning accuracy by 3.7 points",
-        "summary": "Across 13 model pairs, adding a generated image to visual question answering hurt accuracy on nine of ten tasks.",
+        "headline": "Сгенерированное вспомогательное изображение снижает точность визуального рассуждения на 3,7 пункта",
+        "summary": "На 13 парах моделей добавление сгенерированного изображения в задачи визуальных ответов на вопросы ухудшило точность в девяти из десяти задач.",
         "sids": [
           "f96de64196c2f4d2"
         ]
       }
     ],
     "open_questions": [
-      "Does the over-edit study report which of the 18 models over-edit least, and by how much?",
-      "Does the token-spend paper find any correlation between spend and merged engineering output?",
-      "Does the DeepSeek-V4-Flash study find any cached state that survives a weight update without degrading outputs?",
-      "Does the long-horizon study name a control that catches errors at the step where they enter?",
-      "Does the image-generation study say what set apart the one task without a decline?"
+      "Указывает ли исследование лишних правок, какая из 18 моделей вносит их реже всего и насколько?",
+      "Находит ли статья о расходе токенов какую-либо корреляцию между расходом и объёмом влитой инженерной работы?",
+      "Находит ли исследование DeepSeek-V4-Flash какое-либо кэшированное состояние, которое переживает обновление весов без ухудшения выходных данных?",
+      "Называется ли в исследовании длинных цепочек действий контроль, который ловит ошибки на том шаге, где они возникают?",
+      "Объясняет ли исследование генерации изображений, чем отличалась единственная задача, где снижения не было?"
     ],
     "generated_at": "2026-11-28T00:12:43Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "db323eda4a52f457",
+      "editorial.take_for_builders": "d25dbb7e00290594",
+      "editorial.why_it_matters": "936db6a02a173376",
+      "editorial.tldr": "cc4a9e5100991f9a",
+      "editorial.beats[0].kicker": "dbd5494afac33a22",
+      "editorial.beats[1].kicker": "337f53b9317649e9",
+      "editorial.beats[2].kicker": "bc9af82edba3fbee",
+      "editorial.beats[3].kicker": "4e08355f42b3862b",
+      "editorial.beats[4].kicker": "b336adc1bdbaff2c",
+      "editorial.beats[0].headline": "5251f798044e6da4",
+      "editorial.beats[1].headline": "f79cf0733e5c292a",
+      "editorial.beats[2].headline": "02045ca2635496e6",
+      "editorial.beats[3].headline": "f68887439ecb4e9a",
+      "editorial.beats[4].headline": "24a529e6df87f89e",
+      "editorial.beats[0].summary": "29b2a9ce1848a7e0",
+      "editorial.beats[1].summary": "a32255bbb8153726",
+      "editorial.beats[2].summary": "11c0dc51fca114f3",
+      "editorial.beats[3].summary": "4a9c370ffa43ea33",
+      "editorial.beats[4].summary": "1c33020d209a8772",
+      "editorial.open_questions[0]": "d27241ba66201bf0",
+      "editorial.open_questions[1]": "579e3816feb62fac",
+      "editorial.open_questions[2]": "d501579cf2e7bf5e",
+      "editorial.open_questions[3]": "72d33a6b1a158992",
+      "editorial.open_questions[4]": "a0af7bae733880bf",
       "days[0].items[0].editor_note": "c8bcfe3ac84c55ec",
       "days[1].items[0].editor_note": "6d923a27321f8256",
       "days[1].items[1].editor_note": "9507643d8e67d9ae",

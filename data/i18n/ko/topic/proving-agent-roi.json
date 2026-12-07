@@ -1,14 +1,429 @@
 {
   "locale": "ko",
   "source_path": "/topic/proving-agent-roi",
-  "source_hash": "678cb5ec2842649bd4d467fcf8413d2741be3d1c4cd6ae03564e535005d89588",
-  "translated_at": "2026-11-07T03:21:50.338660+00:00",
-  "model": "claude-opus-5-5 (refresh of google/gemma-4-e4b)",
+  "source_hash": "0ff4e0d61928b1549584f107f756ba173529515faa5aabe40b707fd67f3a5088",
+  "translated_at": "2026-12-07T04:53:12.701373+00:00",
+  "model": "claude-sonnet-5-5",
   "review_status": "machine",
-  "title": "에이전트 ROI 입증 및 비용 효율 측정의 어려움",
-  "description": "agent 시스템의 실제 ROI 계산은 시간 절감 측정, 작업별 토큰 사용량 추적, 양자화 모델의 토큰 증가 같은 숨은 비용 반영이 어려워서 막혀 있습니다.",
-  "intro": [
-    "agent 시스템의 실제 투자 수익(ROI)을 계산하기 어려운 이유는 시간 절감을 측정하기 어렵고, 작업별 토큰 사용량을 추적하기 어렵고, 양자화 모델의 토큰 증가 같은 숨은 비용을 반영하기 어렵기 때문입니다.",
-    "플랫폼 엔지니어는 막연한 생산성 주장에서 벗어나, 계측된 작업당 비용 회계와 근거 기반의 성과 측정으로 옮겨 가야 합니다."
-  ]
+  "slug": "proving-agent-roi",
+  "kind": "obstacle",
+  "title": "에이전트 ROI 입증과 비용 효율 측정의 어려움",
+  "area": "cost",
+  "status": "active",
+  "summary": "에이전트 시스템의 실제 투자수익률(ROI)을 계산하기가 어렵다. 시간 절감 효과를 측정하기 어렵고, 작업당 토큰 사용량을 추적하기 어려우며, 양자화 모델의 토큰 인플레이션 같은 숨은 비용도 따져야 하기 때문이다. 플랫폼 엔지니어는 막연한 생산성 주장에서 벗어나, 계측 기반의 작업당 비용 집계와 성과에 대한 근거 기반 측정으로 옮겨가야 한다.",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>에이전트 시스템의 실제 투자수익률(ROI)을 계산하기가 어렵다. 시간 절감 효과를 측정하기 어렵고, 작업당 토큰 사용량을 추적하기 어려우며, 양자화 모델의 토큰 인플레이션 같은 숨은 비용도 따져야 하기 때문이다. 플랫폼 엔지니어는 막연한 생산성 주장에서 벗어나, 계측 기반의 작업당 비용 집계와 성과에 대한 근거 기반 측정으로 옮겨가야 한다.</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>ROI 용어가 '성공한 작업당 비용'으로 수렴하고 있다.</strong> OpenAI의 CFO는 이를 핵심 스코어카드 지표로 제안했고, Anthropic은 구매자에게 리더보드가 아닌 자체 평가(eval)로 확정한 작업당 비용을 기준으로 모델을 고르라고 권한다. ROI를 입증하려면 지출과 성과를 같은 작업 단위에 귀속시켜야 한다.</p>\n<p><strong>이제 어트리뷰션 도구가 그 단위까지 닿는다.</strong> 오픈소스 미터는 토큰을 풀 리퀘스트나 코딩 에이전트에 귀속시킨다. 벤더 콘솔, 셀프 호스팅 게이트웨이, 플랫폼 거버넌스 허브는 사용자와 프로젝트별 지출을 추적하고, 차지백을 깨뜨리는 틈인 태그 없는 지출을 드러낸다.</p>\n<p><strong>비용 측면에는 숨은 함정이 있다.</strong> 토큰당 절감분이 전체 토큰 수에서 사라질 수 있다. 양자화된 추론 모델이 토큰을 더 많이 내놓기 때문이다. 실측 분포를 보면 아무 가치도 사지 못하는 지출이 얼마나 되는지 드러난다. 에이전트 턴 중 프런티어 모델이 필요했던 비율은 약 7%에 불과했고, 중앙 오케스트레이터를 없앴더니 멀티 에이전트 비용이 약 절반으로 줄었다.</p>\n<p><strong>성과 측면은 여전히 대부분 벤더 사례 연구에 머문다.</strong> 보고된 수치로는 엔지니어링 생산성 21% 향상, 전환율 250% 향상이 있으며, 둘 다 벤더가 발표한 단일 고객 수치다. 최초의 광범위한 독립 연구는 반대 방향을 가리킨다. 718개 기업에서 코딩 에이전트는 코드를 약 30% 더 늘렸지만 완료된 작업량은 그대로였고 리뷰에는 49% 더 오래 걸렸다.</p>\n<p><strong>반례가 가장 유용한 데이터 포인트다.</strong> 프런티어 코딩 모델을 약 3,500명의 엔지니어에게 배포하자 전체 코딩 지출이 약 60% 늘었다. 이 모델은 복잡한 작업에는 도움이 되지만 대다수인 중간·낮은 복잡도 작업에는 도움이 되지 않았기 때문이다. 해법은 모델이 효과를 내는 작업으로 사용을 유도하는 예산 티어였다. 사후에 적용한 작업당 비용 어트리뷰션인 셈이다.</p>\n<p><strong>남은 과제는 가치의 단위다.</strong> 이제 지출을 머지된 풀 리퀘스트와 연결할 수 있지만(LangSmith outcomes), 머지된 PR은 리뷰 부담과 리버트를 반영하지 못한다. 리뷰 시간당 출시된 작업량은 아직 아무도 계측하지 않는 지표다.</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>플랫폼 엔지니어는 막연한 생산성 주장만으로 AI 예산을 정당화할 수 없다. 작업당 비용을 추적하고, 대체되는 인력 대비 성과를 측정하며, 토큰 폭주를 막는 계측이 필요하다.</p>\n<p>모델 다운시프트, 라우팅 정책, 양자화를 평가할 때는 토큰당 정가가 아니라 트레이스에서 소비된 전체 토큰 기준으로 비용을 계산해야 한다. 고가 모델은 일괄 배포하지 말고, 먼저 어트리뷰션을 갖춘 뒤 작업 티어별로 도입한다. <a href=\"/topic/cost-controls\">비용 통제</a>와 <a href=\"/topic/agent-cost\">에이전트 비용</a> 참고.</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "per-task-attribution",
+      "title": "사용자, 프로젝트, 세션별 지출 측정",
+      "summary": "세션 단위 미터, 셀프 호스팅 게이트웨이, 플랫폼 거버넌스 허브가 지출 어트리뷰션을 계정 합계보다 더 세분화된 수준으로 끌어내린다. 작업당 비용 분석에 필요한 데이터다.",
+      "count": 4
+    },
+    {
+      "key": "roi-metric",
+      "title": "ROI 지표로 '성공한 작업당 비용'에 수렴",
+      "summary": "재무 부서와 모델 벤더는 이제 ROI와 모델 선택을 토큰당 가격이나 리더보드가 아닌, 워크로드별 평가(eval)로 확정한 성공한 작업당 비용으로 설명한다.",
+      "count": 2
+    },
+    {
+      "key": "outcome-evidence",
+      "title": "성과 사례 연구와 지출을 늘린 롤아웃",
+      "summary": "벤더 사례 연구는 성과를 보고하지만, 3,500명 엔지니어 대상 롤아웃은 지출이 약 60% 늘었고 718개 기업 연구에서는 코드가 30% 늘었으나 출시된 작업량은 그대로였고 리뷰는 49% 느려졌다.",
+      "count": 6
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-11-20-fleet-feature-optimization-ab-lift",
+      "topic": "proving-agent-roi",
+      "date": "2026-11-20",
+      "title": "프로덕션 랭킹 모델용 에이전트형 피처 옵티마이저, A/B 테스트에서 주요 온라인 지표 0.20% 향상",
+      "theme": "outcome-evidence",
+      "html": "<p>이 시스템은 공유 파이프라인 비용과 모델별 QPS 한도 아래에서 프로덕션 랭킹 모델 전체의 피처 선택을 튜닝한다. LLM 에이전트가 교차 피처를 제안하고 10~25회의 비동기 튜닝 트라이얼을 실행하며, <strong>결정론적 도구가 모든 실험을 실행하고 검증한다</strong>. 트리밍 단계는 파이프라인 비용을 예산 내로 유지한다.</p>\n<p>프로덕션 모델 전반에서 예산 내에서 정규화 엔트로피를 평균 0.31% 개선했고, 노이즈를 넘는 성능 저하 없이 파이프라인 비용을 2.3% 줄였으며, 출시 후 A/B 테스트에서 <strong>주요 온라인 지표를 0.20% 끌어올렸다</strong>. 개발자에게 주는 시사점은, 온라인 A/B 결과와 연결된 드문 에이전트 ROI 사례라는 점이다. 에이전트에게 제안할 가설과 이를 측정하는 도구를 준 덕분에 가능했다.</p>",
+      "evidence": [
+        {
+          "sid": "448f3844d5358398",
+          "title": "Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-langsmith-spend-per-merged-pr",
+      "topic": "proving-agent-roi",
+      "date": "2026-11-18",
+      "title": "LangSmith, 코딩 에이전트 지출을 풀 리퀘스트에 귀속시키며 PR로 이어지지 않은 지출도 포함",
+      "theme": "per-task-attribution",
+      "html": "<p>LangSmith가 코딩 에이전트용 <strong>outcomes</strong> 기능을 추가했다. GitHub 풀 리퀘스트와 GitLab 머지 리퀘스트를 이를 만든 트레이스 스레드에 연결하며, Claude Code, Codex 등 여러 제공자를 지원한다. 하나의 스레드가 여러 PR을 열거나 하나의 PR에 여러 스레드가 관여하는 경우도 처리한다. 대시보드는 머지된 PR의 비용과 PR로 이어지지 않은 지출 규모를 보여주며, 팀이 모델을 바꿀 때의 전후 추이도 제공한다.</p>\n<p>개발자 입장에서는 ROI 단위가 사용자당 토큰에서 머지된 변경당 비용으로 옮겨간다. 다만 머지된 PR은 여전히 가치의 증거가 아닌 대리 지표로, 리뷰 부담과 리버트를 반영하지 못한다.</p>",
+      "evidence": [
+        {
+          "sid": "2a783f6259dc0b2d",
+          "title": "LangSmith for Coding Agents: Now track spend by outcome"
+        }
+      ],
+      "also": [
+        {
+          "slug": "cost-controls",
+          "title": "Cost controls: budgets, metering, and per-task attribution"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-18-coding-agents-shift-bottleneck-to-review",
+      "topic": "proving-agent-roi",
+      "date": "2026-11-18",
+      "title": "718개 기업에서 코딩 에이전트가 코드 산출량을 30% 늘렸지만 리뷰 시간은 49% 늘고 출시된 작업량은 그대로",
+      "theme": "outcome-evidence",
+      "html": "<p>Fiona Chen과 James Stratton의 하버드 워킹 페이퍼는 718개 기업을 다룬다. AI 코딩 에이전트를 도입한 기업의 엔지니어들은 코드를 약 <strong>30% 더</strong> 작성했다. 완료된 작업량은 측정 가능할 만큼 늘지 않았고, 코드가 리뷰를 통과하는 데는 <strong>49% 더 오래</strong> 걸렸다. 이 논문은 구직 시장용 논문이며 피어 리뷰가 완료되지 않았다.</p>\n<p>이 결과는 최근 출시되는 PR 단위 어트리뷰션 도구와 맞물린다. 초안 작성은 저렴해졌고 사람의 검토 단계가 병목이 됐다. 에이전트 ROI를 측정하는 개발자는 코드 줄 수나 열린 PR 수가 아니라 머지되고 출시된 작업량과 리뷰 레이턴시를 봐야 한다. 리뷰 부담을 줄이지 못하는 에이전트 투자(위험도 기반 리뷰, 검증 테스트)는 처리량을 바꾸지 못할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "4d189ef1f84f674b",
+          "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-databricks-frontier-rollout-spend",
+      "topic": "proving-agent-roi",
+      "date": "2026-09-18",
+      "title": "Databricks의 프런티어 코딩 모델 롤아웃, 전체 코딩 지출 약 60% 증가",
+      "theme": "outcome-evidence",
+      "html": "<p>Databricks는 프런티어 코딩 모델(뉴스레터 헤드라인 기준 Astra)을 약 <strong>3,500명의 엔지니어에게 배포하자 전체 코딩 지출이 약 60% 늘었다</strong>고 밝혔다. 이 모델은 토큰 효율이 좋다는 평판이 있었음에도 그랬다. 이 모델은 복잡하고 장기적인 작업에는 '분명히' 도움이 되지만, 일상 업무의 대부분인 중간·낮은 복잡도의 코딩은 '크게 개선하지 못할 수 있다'.</p>\n<p>Databricks는 모델이 효과를 내는 작업으로 사용을 유도하는 전용 예산 티어로 대응했다. 이 수치는 뉴스레터에 인용된 임원의 게시글을 통해 간접적으로 공개됐으므로 <strong>감사를 거치지 않은 참고 수치</strong>로 봐야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "3c123bff8ba1a302",
+          "title": "[AINews] Reality Checks on AI News (Yegge shuts down Gas Town, Databricks’ +60% Astra cost)"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-15-langchain-gtm-agent-outcomes",
+      "topic": "proving-agent-roi",
+      "date": "2026-09-15",
+      "title": "LangChain의 GTM 에이전트, 전환율 250% 향상과 담당자당 40시간 절감 보고",
+      "theme": "outcome-evidence",
+      "html": "<p>2025년 12월부터 프로덕션에서 운영 중인 LangChain의 자체 영업 에이전트는 다음과 같은 성과를 보고했다.</p>\n<ul><li>리드에서 검증된 영업 기회로의 전환율 <strong>250% 상승</strong></li><li>영업 담당자 1인당 <strong>월 40시간 절감</strong> (팀 전체 1,320시간)</li><li>일간 활성 사용률 50%, 주간 활성 사용률 86%</li></ul>\n<p>다른 사례 연구와 마찬가지로 벤더가 직접 공개한 단일 고객 사례라는 한계가 있다. 눈여겨볼 부분은 지표 구성이다. 전환율 상승, 절감 시간, 도입률을 함께 보면 생산성 향상 비율 하나보다 많은 것을 알 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "27f2f50d69e9ceef",
+          "title": "How we built LangChain’s GTM Agent"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-10-1password-codex-productivity",
+      "topic": "proving-agent-roi",
+      "date": "2026-09-10",
+      "title": "1Password, Codex로 엔지니어링 생산성 21% 향상 보고",
+      "theme": "outcome-evidence",
+      "html": "<p>1Password는 기존 보안 검토 정책을 유지하면서 Codex를 도입해 <strong>엔지니어링 생산성이 21% 향상됐다</strong>고 밝혔다.</p>\n<p>이는 지출 지표가 아니라 성과 지표다. 또한 <strong>벤더가 공개한 단일 고객 수치</strong>이기도 하다. 하나의 데이터 포인트일 뿐, 팀이 자체 근거를 마련하는 데 필요한 독립적인 작업 단위 계측은 아니다.</p>",
+      "evidence": [
+        {
+          "sid": "a1b72811dd254b50",
+          "title": "1Password increases engineering productivity 21% with Codex"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-databricks-governance-hub",
+      "topic": "proving-agent-roi",
+      "date": "2026-08-28",
+      "title": "Databricks Governance Hub, 사용자별 AI 지출을 예산 대비로 추적",
+      "theme": "per-task-attribution",
+      "html": "<p>Databricks의 <strong>Governance Hub</strong>는 계정 전체 비용 대시보드 위에 AI 전용 뷰를 더했다. Unity AI Gateway를 통해 토큰 소비량과 모델 활동을 추적하고, <strong>사용자별 지출이 예산 임계값을 넘으면 표시하며</strong>, 태그가 없는 지출도 보여준다.</p>\n<p>태그가 없는 지출은 비용 배분(chargeback)을 어렵게 만드는 요인이다. 귀속 단위를 사용자와 프로젝트 수준까지 내리면 계정 전체 합계가 아니라 작업당 비용이라는 관점에 필요한 데이터를 얻을 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "76b9048de1c5767f",
+          "title": "Introducing Governance Hub: Intelligent, account-level governance over your Databricks estate"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-26-anthropic-model-selection-cost-per-task",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-26",
+      "title": "Anthropic, 구매자에게 자체 평가(eval)로 확정한 작업당 비용으로 모델을 고르라고 권고",
+      "theme": "roi-metric",
+      "html": "<p>Anthropic의 모델 선택 가이드는 모델 등급을 <strong>토큰당 비용이 아니라 작업당 비용</strong>으로 비교하고, 리더보드 점수 대신 자사 워크로드에 맞춘 평가(eval)로 최종 선택을 하라고 안내한다.</p>\n<p>모델 선택을 ROI 계산에 포함시킨 셈이다. 토큰당 가격이 저렴해도 더 많은 토큰이나 재시도가 필요하면 작업당 비용은 더 높아질 수 있으며, 어느 쪽인지는 워크로드별 평가로만 확인할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "069dd5549b1700c4",
+          "title": "Claude models explained: choosing the best model for your use case | Claude by Anthropic"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-21-reverse-engineering-is-cheap",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-21",
+      "title": "거의 공짜에 가까운 코드 생성이 어떤 자동화를 만들 가치가 있는지를 바꾼다",
+      "theme": "outcome-evidence",
+      "html": "<p>Simon Willison은 코딩 에이전트로 <strong>문서화되지 않은 스마트홈 기기 API를 리버스 엔지니어링</strong>하고 이를 자동화한 사례를 모았다. 에이전트가 없던 시절에도 가능하긴 했지만 유지보수 위험 때문에 해볼 만한 일은 드물었다. 자동화 코드를 작성하는 비용이 거의 0에 가까워지면, API가 바뀔 때 폐기하고 다시 작성하는 비용도 거의 들지 않는다.</p>\n<p>ROI의 변화는 작업당 비용이 낮아지는 데서 그치지 않는다. 그동안 작업 착수를 가로막던 비용이 사라지면서 만들 가치가 있는 일의 범위가 넓어진다.</p>",
+      "evidence": [
+        {
+          "sid": "b3d901fa5502f189",
+          "title": "Reverse-engineering is cheap now"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-17-openai-cfo-ai-scorecard",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-17",
+      "title": "OpenAI CFO, 성공한 작업당 비용을 핵심 AI ROI 지표로 제안",
+      "theme": "roi-metric",
+      "html": "<p>OpenAI의 CFO 사라 프라이어(Sarah Friar)는 <strong>유용한 작업 산출량, 성공한 작업당 비용, 신뢰성, 컴퓨팅 수익률</strong>의 네 가지 지표로 구성된 실용적인 AI 스코어카드를 제안했다.</p>\n<p>엔지니어들이 주장해 온 작업 단위 귀속을 재무 부서가 밀고 있는 모양새다. 성공한 작업당 비용이 특정 플랫폼 팀의 관행이 아니라 공통의 ROI 언어로 자리 잡고 있음을 시사한다. 다만 컴퓨팅 지출로 이익을 얻는 벤더에서 나온 제안이므로, 중립적인 표준이 아니라 하나의 프레임으로 받아들여야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "c5c5248230951857",
+          "title": "A scorecard for the AI age"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-09-claude-apps-gateway-aws",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-09",
+      "title": "AWS, Claude Code의 접근·비용·정책을 관리하는 셀프 호스팅 컨트롤 플레인 출시",
+      "theme": "per-task-attribution",
+      "html": "<p><strong>Claude apps gateway for AWS</strong>는 조직이 Claude Code와 Claude Desktop의 <strong>접근, 비용, 정책</strong>을 한 곳에서 통제할 수 있게 해주는 자체 호스팅 컨트롤 플레인이다. Amazon Bedrock과 Claude Platform on AWS 위에서 동작한다.</p>\n<p>거버넌스가 벤더의 자체 관리 콘솔을 넘어 조직이 직접 운영하는 인프라로 옮겨간다. 대가는 익숙한 것이다. 귀속과 정책에 대한 통제력이 커지는 대신 운영해야 할 서비스가 하나 늘어난다.</p>",
+      "evidence": [
+        {
+          "sid": "055894614946248f",
+          "title": "Introducing Claude apps gateway for AWS"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-04-agentmeter-coding-agent-costs",
+      "topic": "proving-agent-roi",
+      "date": "2026-07-04",
+      "title": "AgentMeter, AI 코딩 에이전트별 비용을 보고",
+      "theme": "per-task-attribution",
+      "html": "<p>오픈소스 도구 AgentMeter는 개발자에게 <strong>AI 코딩 에이전트가 얼마나 비용을 쓰는지</strong> 알려준다. 토큰 지출을 하나의 제공업체 청구서에 묶어 두지 않고 에이전트별로 나눠 보여준다.</p>\n<p>세션 단위 귀속은 ROI 근거를 만드는 원재료다. 이것이 없으면 확인할 수 있는 숫자는 API 총지출뿐이며, 이를 개별 성과와 대비할 수 없다.</p>",
+      "evidence": [
+        {
+          "sid": "4a5901ff818ec6d5",
+          "title": "Show HN: AgentMeter – Know what your AI coding agents cost"
+        }
+      ],
+      "also": []
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-11-25-ifood-remote-agents-platform",
+      "topic": "agent-orchestration",
+      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "date": "2026-11-25",
+      "title": "iFood turns repo chores across 15,000 repositories into API calls that return merge requests"
+    },
+    {
+      "id": "2026-11-20-five-chores-open-model-downshift",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-20",
+      "title": "Moving four of five routine agent jobs to open models cut a month's bill from $258.53 to $11.04"
+    },
+    {
+      "id": "2026-11-19-trace-driven-spend-cuts",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-11-19",
+      "title": "Databricks says trace analysis kept it on Opus 4.8 and that fixing MCP errors saves about $1.2M a year"
+    },
+    {
+      "id": "2026-08-27-google-cloud-agent-finops",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-08-27",
+      "title": "Google Cloud ships anomaly root-causing, project spend caps, and off-peak discounts for agents"
+    },
+    {
+      "id": "2026-08-12-switchyard-7-percent-frontier",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-08-12",
+      "title": "Only 7% of agent turns needed a frontier model; routing cut cost 74%"
+    },
+    {
+      "id": "2026-07-07-claude-enterprise-analytics-controls",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-07-07",
+      "title": "Claude Enterprise adds model-level entitlements and spend alerts to admin analytics"
+    },
+    {
+      "id": "2026-07-04-ai-costguard-local-budget",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-07-04",
+      "title": "ai-costguard enforces a hard cost budget inside a single agent process"
+    },
+    {
+      "id": "2026-06-26-quantization-token-inflation",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-06-26",
+      "title": "Quantized reasoning models emit more tokens, eating their per-token discount"
+    },
+    {
+      "id": "2026-06-20-prtokens-cost-per-pr",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-06-20",
+      "title": "Prtokens shows how many agent tokens a single pull request burned"
+    },
+    {
+      "id": "2026-06-19-fine-tuned-trace-judge",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-06-19",
+      "title": "A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost"
+    },
+    {
+      "id": "2026-06-19-delm-drops-central-orchestrator",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-06-19",
+      "title": "Stanford's DeLM cuts multi-agent task cost ~50% by dropping the central orchestrator"
+    }
+  ],
+  "entry_count": 12,
+  "latest_entry_date": "2026-11-20",
+  "solutions": [
+    {
+      "slug": "cost-controls",
+      "title": "Cost controls: budgets, metering, and per-task attribution"
+    },
+    {
+      "slug": "llm-as-judge",
+      "title": "LLM-as-judge: model-graded evaluation of traces and outputs"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "448f3844d5358398",
+      "title": "Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models"
+    },
+    {
+      "sid": "2a783f6259dc0b2d",
+      "title": "LangSmith for Coding Agents: Now track spend by outcome"
+    },
+    {
+      "sid": "4d189ef1f84f674b",
+      "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review"
+    },
+    {
+      "sid": "3c123bff8ba1a302",
+      "title": "[AINews] Reality Checks on AI News (Yegge shuts down Gas Town, Databricks’ +60% Astra cost)"
+    },
+    {
+      "sid": "27f2f50d69e9ceef",
+      "title": "How we built LangChain’s GTM Agent"
+    },
+    {
+      "sid": "a1b72811dd254b50",
+      "title": "1Password increases engineering productivity 21% with Codex"
+    },
+    {
+      "sid": "76b9048de1c5767f",
+      "title": "Introducing Governance Hub: Intelligent, account-level governance over your Databricks estate"
+    },
+    {
+      "sid": "069dd5549b1700c4",
+      "title": "Claude models explained: choosing the best model for your use case | Claude by Anthropic"
+    },
+    {
+      "sid": "b3d901fa5502f189",
+      "title": "Reverse-engineering is cheap now"
+    },
+    {
+      "sid": "c5c5248230951857",
+      "title": "A scorecard for the AI age"
+    },
+    {
+      "sid": "055894614946248f",
+      "title": "Introducing Claude apps gateway for AWS"
+    },
+    {
+      "sid": "4a5901ff818ec6d5",
+      "title": "Show HN: AgentMeter – Know what your AI coding agents cost"
+    }
+  ],
+  "updated": "2026-11-20",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "77f42ec640be6a60",
+      "summary": "8670f7e361daddab",
+      "sections[0].html": "e0417673edfd59df",
+      "sections[1].html": "b6ab591fa4016844",
+      "sections[2].html": "13d82a9e14383051",
+      "themes[0].title": "cd6a0782d90aa4f9",
+      "themes[1].title": "a47fd5a71e67dc5b",
+      "themes[2].title": "e78819c59d18a435",
+      "themes[0].summary": "47ec7aa5fb6e4ba2",
+      "themes[1].summary": "642fc916a4cd4914",
+      "themes[2].summary": "b4987ad15da2da67",
+      "entries[0].title": "f5633da6e25de241",
+      "entries[1].title": "545b2a6feaa31bbc",
+      "entries[2].title": "892a0c901027dec6",
+      "entries[3].title": "6b561972cf6e70e8",
+      "entries[4].title": "1422159ecff81f3e",
+      "entries[5].title": "8cc8de18e2396991",
+      "entries[6].title": "d64b98987e5bcef1",
+      "entries[7].title": "dde979aabb896318",
+      "entries[8].title": "5bd003d496127058",
+      "entries[9].title": "58e4aba9a2aa4069",
+      "entries[10].title": "fba80882081d0aa2",
+      "entries[11].title": "d3703f8b4c15d2b6",
+      "entries[0].html": "0425f7a745559667",
+      "entries[1].html": "bb8a9e437bf774b6",
+      "entries[2].html": "8090f8aa7e71bb46",
+      "entries[3].html": "0b7b97af51be4de8",
+      "entries[4].html": "73f3ba8698c27046",
+      "entries[5].html": "4824d03c17b0bbd5",
+      "entries[6].html": "f5ef49fce6cd2563",
+      "entries[7].html": "d07e0b54801dfab6",
+      "entries[8].html": "e97872f4d3eea8b5",
+      "entries[9].html": "b0fc89702f587573",
+      "entries[10].html": "cd11e5609d0ed656",
+      "entries[11].html": "e1e222050d850454"
+    }
+  }
 }

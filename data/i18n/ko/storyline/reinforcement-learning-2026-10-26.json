@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/reinforcement-learning-2026-10-26",
   "source_hash": "b2a7093dff2ec6ade573b07d7dc8d2b3aea509e7315a94dd816a0204bc302c0e",
-  "translated_at": "2026-12-06T07:44:26.319234+00:00",
+  "translated_at": "2026-12-07T04:45:13.739441+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "reinforcement-learning-2026-10-26",
@@ -332,17 +332,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is a topical grouping of 23 arXiv preprints since Oct 27, not one event: what they share is reinforcement learning as a post-training method for LLMs and agents. Most work on one of three problems: what the reward should measure, how to train multi-turn tool-using agents, and how to pay for the rollouts.",
+    "tldr": "이 스레드는 10월 27일 이후 나온 arXiv 프리프린트 23편을 주제별로 묶은 것으로, 하나의 사건이 아니다. 공통점은 LLM과 에이전트의 포스트 트레이닝 방법으로서의 강화학습이다. 대부분 보상이 무엇을 측정해야 하는지, 멀티턴 도구 사용 에이전트를 어떻게 학습시킬지, 롤아웃 비용을 어떻게 감당할지 가운데 하나를 다룬다.",
     "stale": false,
-    "whats_new": "Nov 13 adds AutoRL, a multi-agent system proposed to run the full RL training pipeline itself, and a method that bootstraps multi-agent RL from demonstrations; the Nov 12 StateAlign finding that RL tool-use gains can raise tool hallucination stays the main practical flag.",
-    "why_it_matters": "For teams that post-train their own agents, these papers flag three costs: rollout scheduling as an infrastructure problem, reward design, and RL tool-use gains that can bring more tool hallucination.",
-    "take_for_builders": "Before adding GPUs to an agent RL pipeline, measure how much rollout wall-clock goes to environment execution and padding; after any RL tool-use tune, track tool-hallucination rate alongside task success.",
+    "whats_new": "11월 13일에는 RL 학습 파이프라인 전체를 스스로 실행하도록 제안된 멀티 에이전트 시스템 AutoRL과, 데모에서 멀티 에이전트 RL을 부트스트랩하는 방법이 추가됐다. 11월 12일 StateAlign이 밝힌 RL 도구 사용 성능 향상이 도구 환각을 키울 수 있다는 결과는 여전히 가장 중요한 실무상 경고다.",
+    "why_it_matters": "자체 에이전트를 포스트 트레이닝하는 팀에게 이 논문들은 세 가지 비용을 짚는다. 인프라 문제로서의 롤아웃 스케줄링, 보상 설계, 그리고 도구 환각을 더 늘릴 수 있는 RL 도구 사용 성능 향상이다.",
+    "take_for_builders": "에이전트 RL 파이프라인에 GPU를 늘리기 전에, 롤아웃 실제 소요 시간 중 환경 실행과 패딩이 차지하는 비중을 측정해야 한다. RL로 도구 사용을 튜닝한 뒤에는 작업 성공률과 함께 도구 환각 비율도 추적해야 한다.",
     "beats": [
       {
-        "kicker": "REWARD SIGNAL",
+        "kicker": "보상 신호",
         "tone": "launch",
-        "headline": "Outcome-only rewards draw four papers on calibration, guidance and self-learning",
-        "summary": "These papers change what the policy is rewarded for: matching confidence to correctness, or using the textual feedback and hints a single outcome score discards.",
+        "headline": "결과만 보는 보상을 다룬 논문 4편, 보정·가이던스·자기 학습에 주목",
+        "summary": "이 논문들은 정책이 보상받는 기준을 바꾼다. 확신도를 정답 여부에 맞추거나, 단일 결과 점수가 버리는 텍스트 피드백과 힌트를 활용한다.",
         "sids": [
           "d571e973b6e6916d",
           "9471fde9e20a1e58",
@@ -351,10 +351,10 @@
         ]
       },
       {
-        "kicker": "AGENT TRAINING",
+        "kicker": "에이전트 학습",
         "tone": "rising",
-        "headline": "RL moves onto the agent stack: harnesses, skills, memory and sub-agents",
-        "summary": "Nine papers apply RL to parts of an agent system rather than to a single-turn model; one asks what multi-turn RL actually improves, and one targets the tool hallucination RL can introduce.",
+        "headline": "RL이 에이전트 스택으로 확장: 하니스, 스킬, 메모리, 서브 에이전트",
+        "summary": "논문 9편은 단일 턴 모델이 아니라 에이전트 시스템의 각 부분에 RL을 적용한다. 한 편은 멀티턴 RL이 실제로 무엇을 개선하는지 묻고, 다른 한 편은 RL이 유발할 수 있는 도구 환각을 겨냥한다.",
         "sids": [
           "d448a8af2a653453",
           "29493d021878283c",
@@ -368,29 +368,29 @@
         ]
       },
       {
-        "kicker": "ROLLOUT COST",
+        "kicker": "롤아웃 비용",
         "tone": "turn",
-        "headline": "Two papers treat rollout scheduling as the bottleneck",
-        "summary": "Environment-aware scheduling under a finite rollout budget on Oct 27, and an offline scheduler for asynchronous LLM RL on Nov 6.",
+        "headline": "논문 2편, 롤아웃 스케줄링을 병목으로 지목",
+        "summary": "10월 27일에는 한정된 롤아웃 예산에서의 환경 인식 스케줄링이, 11월 6일에는 비동기 LLM RL용 오프라인 스케줄러가 나왔다.",
         "sids": [
           "02ad246823185a44",
           "4f75e58fea1157aa"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "최신",
         "tone": "now",
-        "headline": "AutoRL proposes agents that run the RL pipeline themselves",
-        "summary": "The newest agent-side entry flips the direction: instead of RL training an agent, a multi-agent system is pitched to carry out the RL training loop.",
+        "headline": "AutoRL, RL 파이프라인을 스스로 실행하는 에이전트 제안",
+        "summary": "가장 최근의 에이전트 관련 논문은 방향을 뒤집는다. RL이 에이전트를 학습시키는 대신, 멀티 에이전트 시스템이 RL 학습 루프를 수행하도록 하자는 제안이다.",
         "sids": [
           "ea7e5e3ff883dd79"
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "관련 주제",
         "tone": "neutral",
-        "headline": "Seven clustered papers sit outside LLM agent post-training",
-        "summary": "Diffusion and flow fine-tuning, classical RL interpretability and theory, world-model memory, and demonstration-bootstrapped multi-agent RL.",
+        "headline": "묶인 논문 7편은 LLM 에이전트 포스트 트레이닝 범위 밖",
+        "summary": "확산 및 플로 모델 파인튜닝, 고전 RL의 해석 가능성과 이론, 월드 모델 메모리, 데모로 부트스트랩하는 멀티 에이전트 RL.",
         "sids": [
           "65dc6916d3b352f1",
           "4e3ef058b96b399d",
@@ -403,18 +403,43 @@
       }
     ],
     "open_questions": [
-      "Do either of the two rollout-scheduling approaches ship as open-source code or get adopted in a public training stack?",
-      "Does an independent group reproduce the finding that multi-turn RL gains depend on sampling breadth and interaction depth?",
-      "Do the confidence-calibration methods for RLVR hold on agent tasks, beyond the reasoning settings they were proposed for?",
-      "Does co-evolving the harness with the policy beat tuning a harness for a fixed policy on a shared public benchmark?",
-      "Does state-aware RL training cut tool hallucination without giving back the task-success gains, on a public multi-turn tool benchmark?",
-      "Does AutoRL report end-to-end runs where its agents produce a trained policy that beats a human-configured RL baseline?"
+      "두 롤아웃 스케줄링 접근법 중 하나라도 오픈소스 코드로 공개되거나 공개 학습 스택에 채택될까?",
+      "멀티턴 RL의 성능 향상이 샘플링 폭과 상호작용 깊이에 좌우된다는 결과를 독립 연구진이 재현할까?",
+      "RLVR용 확신도 보정 방법은 제안된 추론 환경을 넘어 에이전트 작업에서도 유효할까?",
+      "공개 벤치마크에서 하니스를 정책과 함께 공진화시키는 방식이 고정된 정책에 맞춰 하니스를 튜닝하는 방식보다 나을까?",
+      "상태 인식 RL 학습은 공개 멀티턴 도구 벤치마크에서 작업 성공률 향상을 유지하면서 도구 환각을 줄일 수 있을까?",
+      "AutoRL은 에이전트가 학습시킨 정책이 사람이 설정한 RL 베이스라인을 앞서는 엔드투엔드 실행 결과를 보고할까?"
     ],
     "generated_at": "2026-11-17T00:12:26Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a1948e526f889076",
+      "editorial.take_for_builders": "68eea4378b8c43c1",
+      "editorial.why_it_matters": "3ed29fccc6a04463",
+      "editorial.tldr": "dee5dab5fa098556",
+      "editorial.beats[0].kicker": "8d41de7efd81dd9c",
+      "editorial.beats[1].kicker": "d588bd210de5839f",
+      "editorial.beats[2].kicker": "770abf145bc382af",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[4].kicker": "53a53835cb87fd7a",
+      "editorial.beats[0].headline": "9142ee802763632f",
+      "editorial.beats[1].headline": "d620d30b296a2192",
+      "editorial.beats[2].headline": "69f959bafbfc609d",
+      "editorial.beats[3].headline": "b875f10304c84255",
+      "editorial.beats[4].headline": "eb692c3426ebe08b",
+      "editorial.beats[0].summary": "ca1affedef688273",
+      "editorial.beats[1].summary": "fdeba6d1efa301a1",
+      "editorial.beats[2].summary": "15ebe2b60bcbaec2",
+      "editorial.beats[3].summary": "7cdcc843ac8c88d1",
+      "editorial.beats[4].summary": "b0ee6e8889c5f4a4",
+      "editorial.open_questions[0]": "ccfcadddace78123",
+      "editorial.open_questions[1]": "e80c7635fb279874",
+      "editorial.open_questions[2]": "d39954a914c72383",
+      "editorial.open_questions[3]": "e91b52f22817757c",
+      "editorial.open_questions[4]": "21f97eebc7d67212",
+      "editorial.open_questions[5]": "a1e284d830c2c692",
       "days[0].items[0].editor_note": "31b16c56f9bd06e2",
       "days[0].items[1].editor_note": "1c7c06ef0cae02e9",
       "days[1].items[0].editor_note": "f602b4988110fb9a",

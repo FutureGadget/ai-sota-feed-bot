@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/exact-language",
   "source_hash": "217a8a703585f153be533c1adb4d42326cba5ebe7e9b81975fbfc09e8457336f",
-  "translated_at": "2026-12-06T08:43:05.904752+00:00",
+  "translated_at": "2026-12-07T05:19:29.190332+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "exact-language",
@@ -68,49 +68,64 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose grouping, not one event: three unrelated arXiv papers that share a theme of exactness guarantees for language models. It began with SpecCTMC (Nov 5), exact speculative sampling for diffusion LMs, then a study of small models trained under an exact verifier (Nov 16).",
+    "tldr": "這是鬆散的歸類，並非單一事件：三篇互不相關的 arXiv 論文，共同主題是語言模型的精確性保證。起點是 SpecCTMC（11 月 5 日），針對擴散語言模型的精確推測式取樣，其後是一項在精確驗證器下訓練小型模型的研究（11 月 16 日）。",
     "stale": false,
-    "whats_new": "FrontierReplay (Nov 19) proposes exact prefix-cache reuse for hybrid attention/recurrent models, whose in-place state updates normally limit reuse to saved checkpoint positions.",
-    "why_it_matters": "Each paper targets a correctness guarantee platform teams usually trade away for speed: unchanged output distributions, verifiable decisions, and exact cache reuse.",
-    "take_for_builders": "If you serve hybrid attention/recurrent models, check how your prefix cache handles recurrent state before assuming transformer-style hit rates; otherwise treat these as research to watch, not to deploy.",
+    "whats_new": "FrontierReplay（11 月 19 日）提出針對混合注意力／遞迴模型的精確前綴快取重用方法；這類模型的狀態會原地更新，通常只能在已儲存的檢查點位置重用快取。",
+    "why_it_matters": "每篇論文都鎖定平台團隊通常為了速度而犧牲的正確性保證：輸出分布不變、決策可驗證，以及精確的快取重用。",
+    "take_for_builders": "若部署與服務混合注意力／遞迴模型，在預期 Transformer 式的命中率之前，應先確認前綴快取如何處理遞迴狀態；否則這些成果僅宜視為值得關注的研究，不宜直接部署。",
     "beats": [
       {
-        "kicker": "SAMPLING",
+        "kicker": "取樣",
         "tone": "launch",
-        "headline": "SpecCTMC: parallel diffusion-LM decoding without changing the output distribution",
-        "summary": "Exact continuous-time speculative simulation instead of independent multi-token sampling.",
+        "headline": "SpecCTMC：在不改變輸出分布的前提下平行解碼擴散語言模型",
+        "summary": "以精確的連續時間推測式模擬，取代獨立的多 token 取樣。",
         "sids": [
           "2fb1a0f31494270f"
         ]
       },
       {
-        "kicker": "VERIFICATION",
+        "kicker": "驗證",
         "tone": "neutral",
-        "headline": "Small models under an exact verifier learn procedure, not judgment",
+        "headline": "在精確驗證器下，小型模型學到的是流程，而非判斷力",
         "sids": [
           "ce03d967f429d822"
         ]
       },
       {
-        "kicker": "CACHING",
+        "kicker": "快取",
         "tone": "now",
-        "headline": "FrontierReplay: split-free exact prefix caching for hybrid models",
-        "summary": "Targets the gap between coarse state-save grids and wasted reusable prefixes.",
+        "headline": "FrontierReplay：適用於混合模型、無需切分的精確前綴快取",
+        "summary": "針對粗粒度狀態儲存網格與被浪費的可重用前綴之間的落差。",
         "sids": [
           "da45bc7dce4c51b6"
         ]
       }
     ],
     "open_questions": [
-      "Does FrontierReplay ship in an open-source inference server such as vLLM or SGLang?",
-      "What wall-clock speedup does SpecCTMC report over standard masked-diffusion decoding?",
-      "Do exact-verifier results hold for models larger than the small ones studied?"
+      "FrontierReplay 是否會內建於 vLLM 或 SGLang 等開源推論伺服器？",
+      "SpecCTMC 相較於標準遮罩擴散解碼，報告的實際執行時間加速幅度為何？",
+      "精確驗證器的研究結果，對比所研究的小型模型更大的模型是否仍然成立？"
     ],
     "generated_at": "2026-11-21T00:12:20Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "14c00df49761a08b",
+      "editorial.take_for_builders": "33b23cdb74dbd6a3",
+      "editorial.why_it_matters": "86450ca0d80c837d",
+      "editorial.tldr": "8af42255379a2858",
+      "editorial.beats[0].kicker": "1fc53d7b6ac4d6c4",
+      "editorial.beats[1].kicker": "61b46388091b4368",
+      "editorial.beats[2].kicker": "bd4e50f710e00856",
+      "editorial.beats[0].headline": "cfb75d7be1d10f74",
+      "editorial.beats[1].headline": "3d010eb5e21c473d",
+      "editorial.beats[2].headline": "76678b16631c0121",
+      "editorial.beats[0].summary": "9d17fd87f6d69aab",
+      "editorial.beats[2].summary": "5a37d6b1755c98ec",
+      "editorial.open_questions[0]": "2ba081d4957f8688",
+      "editorial.open_questions[1]": "e5a54d6c170e5d17",
+      "editorial.open_questions[2]": "6e57aa42906f5f16",
       "days[0].items[0].editor_note": "abd4faa4c410c5c0",
       "days[1].items[0].editor_note": "fc6180b3cc58e3fd",
       "days[2].items[0].editor_note": "7dd7a60b67cab400"

@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/reinforcement-learning-2026-10-26",
   "source_hash": "b2a7093dff2ec6ade573b07d7dc8d2b3aea509e7315a94dd816a0204bc302c0e",
-  "translated_at": "2026-12-06T08:20:17.389515+00:00",
+  "translated_at": "2026-12-07T05:02:50.126169+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "reinforcement-learning-2026-10-26",
@@ -332,17 +332,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This thread is a topical grouping of 23 arXiv preprints since Oct 27, not one event: what they share is reinforcement learning as a post-training method for LLMs and agents. Most work on one of three problems: what the reward should measure, how to train multi-turn tool-using agents, and how to pay for the rollouts.",
+    "tldr": "Эта тема объединяет 23 препринта на arXiv с 27 октября по тематике, а не относится к одному событию. Общее у них — обучение с подкреплением как метод посттренинга LLM и агентов. Большинство работ посвящено одной из трёх проблем: что должна измерять награда, как обучать агентов, использующих инструменты в многоходовых сценариях, и как оплачивать rollout.",
     "stale": false,
-    "whats_new": "Nov 13 adds AutoRL, a multi-agent system proposed to run the full RL training pipeline itself, and a method that bootstraps multi-agent RL from demonstrations; the Nov 12 StateAlign finding that RL tool-use gains can raise tool hallucination stays the main practical flag.",
-    "why_it_matters": "For teams that post-train their own agents, these papers flag three costs: rollout scheduling as an infrastructure problem, reward design, and RL tool-use gains that can bring more tool hallucination.",
-    "take_for_builders": "Before adding GPUs to an agent RL pipeline, measure how much rollout wall-clock goes to environment execution and padding; after any RL tool-use tune, track tool-hallucination rate alongside task success.",
+    "whats_new": "13 ноября добавились AutoRL — мультиагентная система, которая, по замыслу авторов, должна сама проводить весь пайплайн RL-обучения, — и метод запуска мультиагентного RL на основе демонстраций. Главным практическим предупреждением остаётся результат StateAlign от 12 ноября: прирост от RL в использовании инструментов может усиливать галлюцинации инструментов.",
+    "why_it_matters": "Для команд, которые сами дообучают своих агентов, эти работы выделяют три статьи расходов: планирование rollout как инфраструктурную задачу, проектирование награды и прирост от RL в использовании инструментов, который может усиливать галлюцинации инструментов.",
+    "take_for_builders": "Прежде чем добавлять GPU в пайплайн RL для агентов, стоит измерить, какая доля времени rollout уходит на выполнение в окружении и на паддинг. После любой RL-настройки использования инструментов нужно отслеживать долю галлюцинаций инструментов вместе с успешностью выполнения задач.",
     "beats": [
       {
-        "kicker": "REWARD SIGNAL",
+        "kicker": "СИГНАЛ НАГРАДЫ",
         "tone": "launch",
-        "headline": "Outcome-only rewards draw four papers on calibration, guidance and self-learning",
-        "summary": "These papers change what the policy is rewarded for: matching confidence to correctness, or using the textual feedback and hints a single outcome score discards.",
+        "headline": "Награды только за результат: четыре работы о калибровке, подсказках и самообучении",
+        "summary": "Эти работы меняют то, за что вознаграждается политика: за соответствие уверенности правильности ответа или за использование текстовой обратной связи и подсказок, которые отбрасывает единственная итоговая оценка.",
         "sids": [
           "d571e973b6e6916d",
           "9471fde9e20a1e58",
@@ -351,10 +351,10 @@
         ]
       },
       {
-        "kicker": "AGENT TRAINING",
+        "kicker": "ОБУЧЕНИЕ АГЕНТОВ",
         "tone": "rising",
-        "headline": "RL moves onto the agent stack: harnesses, skills, memory and sub-agents",
-        "summary": "Nine papers apply RL to parts of an agent system rather than to a single-turn model; one asks what multi-turn RL actually improves, and one targets the tool hallucination RL can introduce.",
+        "headline": "RL приходит в агентный стек: обвязки, навыки, память и субагенты",
+        "summary": "Девять работ применяют RL к частям агентной системы, а не к одноходовой модели. Одна из них изучает, что на самом деле улучшает многоходовый RL, другая направлена на галлюцинации инструментов, которые может порождать RL.",
         "sids": [
           "d448a8af2a653453",
           "29493d021878283c",
@@ -368,29 +368,29 @@
         ]
       },
       {
-        "kicker": "ROLLOUT COST",
+        "kicker": "СТОИМОСТЬ ROLLOUT",
         "tone": "turn",
-        "headline": "Two papers treat rollout scheduling as the bottleneck",
-        "summary": "Environment-aware scheduling under a finite rollout budget on Oct 27, and an offline scheduler for asynchronous LLM RL on Nov 6.",
+        "headline": "Две работы считают узким местом планирование rollout",
+        "summary": "Планирование с учётом окружения при конечном бюджете rollout — 27 октября и офлайн-планировщик для асинхронного RL для LLM — 6 ноября.",
         "sids": [
           "02ad246823185a44",
           "4f75e58fea1157aa"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "AutoRL proposes agents that run the RL pipeline themselves",
-        "summary": "The newest agent-side entry flips the direction: instead of RL training an agent, a multi-agent system is pitched to carry out the RL training loop.",
+        "headline": "AutoRL предлагает агентов, которые сами проводят пайплайн RL",
+        "summary": "Новейшая работа по агентам меняет направление: вместо того чтобы обучать агента с помощью RL, предлагается мультиагентная система, которая сама выполняет цикл RL-обучения.",
         "sids": [
           "ea7e5e3ff883dd79"
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "СМЕЖНЫЕ РАБОТЫ",
         "tone": "neutral",
-        "headline": "Seven clustered papers sit outside LLM agent post-training",
-        "summary": "Diffusion and flow fine-tuning, classical RL interpretability and theory, world-model memory, and demonstration-bootstrapped multi-agent RL.",
+        "headline": "Семь работ из подборки не относятся к посттренингу LLM-агентов",
+        "summary": "Дообучение диффузионных моделей и flow-моделей, интерпретируемость и теория классического RL, память в моделях мира и мультиагентный RL, запускаемый на основе демонстраций.",
         "sids": [
           "65dc6916d3b352f1",
           "4e3ef058b96b399d",
@@ -403,18 +403,43 @@
       }
     ],
     "open_questions": [
-      "Do either of the two rollout-scheduling approaches ship as open-source code or get adopted in a public training stack?",
-      "Does an independent group reproduce the finding that multi-turn RL gains depend on sampling breadth and interaction depth?",
-      "Do the confidence-calibration methods for RLVR hold on agent tasks, beyond the reasoning settings they were proposed for?",
-      "Does co-evolving the harness with the policy beat tuning a harness for a fixed policy on a shared public benchmark?",
-      "Does state-aware RL training cut tool hallucination without giving back the task-success gains, on a public multi-turn tool benchmark?",
-      "Does AutoRL report end-to-end runs where its agents produce a trained policy that beats a human-configured RL baseline?"
+      "Появится ли какой-либо из двух подходов к планированию rollout в виде открытого кода или будет ли он принят в публичном стеке обучения?",
+      "Воспроизведёт ли независимая группа вывод о том, что прирост от многоходового RL зависит от широты сэмплирования и глубины взаимодействия?",
+      "Сохранятся ли методы калибровки уверенности для RLVR на агентных задачах, а не только в сценариях рассуждения, для которых их предлагали?",
+      "Превзойдёт ли совместная эволюция обвязки и политики настройку обвязки под фиксированную политику на общем публичном бенчмарке?",
+      "Сократит ли RL-обучение с учётом состояния галлюцинации инструментов, не потеряв прирост успешности задач, на публичном многоходовом бенчмарке инструментов?",
+      "Покажет ли AutoRL сквозные запуски, в которых его агенты получают обученную политику, превосходящую базовый RL, настроенный человеком?"
     ],
     "generated_at": "2026-11-17T00:12:26Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a1948e526f889076",
+      "editorial.take_for_builders": "68eea4378b8c43c1",
+      "editorial.why_it_matters": "3ed29fccc6a04463",
+      "editorial.tldr": "dee5dab5fa098556",
+      "editorial.beats[0].kicker": "8d41de7efd81dd9c",
+      "editorial.beats[1].kicker": "d588bd210de5839f",
+      "editorial.beats[2].kicker": "770abf145bc382af",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[4].kicker": "53a53835cb87fd7a",
+      "editorial.beats[0].headline": "9142ee802763632f",
+      "editorial.beats[1].headline": "d620d30b296a2192",
+      "editorial.beats[2].headline": "69f959bafbfc609d",
+      "editorial.beats[3].headline": "b875f10304c84255",
+      "editorial.beats[4].headline": "eb692c3426ebe08b",
+      "editorial.beats[0].summary": "ca1affedef688273",
+      "editorial.beats[1].summary": "fdeba6d1efa301a1",
+      "editorial.beats[2].summary": "15ebe2b60bcbaec2",
+      "editorial.beats[3].summary": "7cdcc843ac8c88d1",
+      "editorial.beats[4].summary": "b0ee6e8889c5f4a4",
+      "editorial.open_questions[0]": "ccfcadddace78123",
+      "editorial.open_questions[1]": "e80c7635fb279874",
+      "editorial.open_questions[2]": "d39954a914c72383",
+      "editorial.open_questions[3]": "e91b52f22817757c",
+      "editorial.open_questions[4]": "21f97eebc7d67212",
+      "editorial.open_questions[5]": "a1e284d830c2c692",
       "days[0].items[0].editor_note": "31b16c56f9bd06e2",
       "days[0].items[1].editor_note": "1c7c06ef0cae02e9",
       "days[1].items[0].editor_note": "f602b4988110fb9a",

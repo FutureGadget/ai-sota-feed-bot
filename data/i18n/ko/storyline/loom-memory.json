@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/loom-memory",
   "source_hash": "ce3f8df7f469e6d8f02dec01853eda35da1ac080f0c5e2075400e21faee9aca5",
-  "translated_at": "2026-11-23T04:00:55.658506+00:00",
+  "translated_at": "2026-12-07T04:43:29.837057+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "loom-memory",
@@ -29,7 +29,7 @@
           "summary_1line": "Looped Transformers increase effective depth by re-executing shared layers, but three limitations hinder their adoption: memory grows with the loop count, compute can only be adjusted in whole-block steps, and the loop count is hard to change after training. We propose LooM (Loop",
           "sid": "9883de882015971a",
           "published": "2026-11-04T17:52:11+00:00",
-          "editor_note": "이름 충돌: 에이전트 도구가 아니라 루프형 트랜스포머 메모리 논문이다."
+          "editor_note": "이름 충돌: 에이전트 도구가 아니라 루프 트랜스포머 메모리 논문이다."
         }
       ]
     },
@@ -45,7 +45,7 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "63559c70c4da4388",
           "published": "2026-11-17T10:20:15+00:00",
-          "editor_note": "코드베이스와 연결된 에이전트 메모리 도구로서 Loom이 처음 등장했다."
+          "editor_note": "코드베이스에 연결된 에이전트 메모리 도구로서 Loom이 처음 등장했다."
         }
       ]
     },
@@ -67,45 +67,69 @@
     }
   ],
   "editorial": {
-    "tldr": "The thread opened Nov 4 with LooM, an arXiv method that stops memory growing with loop count in looped transformers; it shares only a name with the agent tool. On Nov 17 a Loom agent-memory project reached Hacker News, pitched as memory that keeps up with your code.",
+    "tldr": "이 스레드는 11월 4일 LooM으로 시작됐다. LooM은 루프 트랜스포머에서 루프 횟수에 따라 메모리가 늘어나는 것을 막는 arXiv 논문의 방법으로, 에이전트 도구와는 이름만 같다. 11월 17일에는 코드 변화에 발맞추는 메모리를 내세운 Loom 에이전트 메모리 프로젝트가 Hacker News에 올라왔다.",
     "stale": false,
-    "whats_new": "A Nov 21 Hacker News post pitches Loom as one layer for shared agent memory, document search and code indexing, four days after a Loom post on agent memory that tracks code changes.",
-    "why_it_matters": "Loom bundles three things agent stacks usually run separately (memory store, doc retrieval, code index), so adopting it means trusting one tool to keep all three in sync with a changing repo.",
-    "take_for_builders": "Before wiring Loom into an agent stack, test it on a repo mid-refactor: check that the code index and stored memories drop references to deleted or moved code.",
+    "whats_new": "11월 21일 Hacker News에 Loom을 에이전트 공유 메모리, 문서 검색, 코드 인덱싱을 하나로 묶은 레이어로 소개하는 글이 올라왔다. 코드 변경을 추적하는 에이전트 메모리를 다룬 Loom 글이 올라온 지 나흘 만이다.",
+    "why_it_matters": "Loom은 에이전트 스택에서 보통 따로 운영하는 메모리 저장소, 문서 검색, 코드 인덱스를 하나로 묶었다. 따라서 도입한다는 것은 변화하는 저장소에 맞춰 세 가지를 모두 동기화하는 일을 도구 하나에 맡긴다는 뜻이다.",
+    "take_for_builders": "Loom을 에이전트 스택에 연결하기 전에 리팩터링이 한창인 저장소에서 먼저 테스트해 보는 것이 좋다. 코드 인덱스와 저장된 메모리가 삭제되거나 옮겨진 코드에 대한 참조를 버리는지 확인해야 한다.",
     "beats": [
       {
-        "kicker": "NAME CLASH",
+        "kicker": "이름 충돌",
         "tone": "neutral",
-        "headline": "LooM paper: loop-invariant memory for looped transformers",
-        "summary": "A model-architecture paper on memory and compute in re-executed layers; unrelated to the agent tool.",
+        "headline": "LooM 논문: 루프 트랜스포머를 위한 루프 불변 메모리",
+        "summary": "반복 실행되는 레이어의 메모리와 연산을 다룬 모델 아키텍처 논문으로, 에이전트 도구와는 무관하다.",
         "sids": [
           "9883de882015971a"
         ]
       },
       {
-        "kicker": "LAUNCH",
+        "kicker": "출시",
         "tone": "launch",
-        "headline": "Loom reaches Hacker News as agent memory that keeps up with your code",
+        "headline": "코드 변화에 발맞추는 에이전트 메모리 Loom, Hacker News에 등장",
         "sids": [
           "63559c70c4da4388"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Loom pitched as shared memory plus document search plus code indexing",
-        "summary": "The scope widens from per-agent memory to a shared layer with retrieval and a code index.",
+        "headline": "Loom, 공유 메모리와 문서 검색, 코드 인덱싱을 결합한 도구로 소개",
+        "summary": "범위가 에이전트별 메모리에서 검색과 코드 인덱스를 갖춘 공유 레이어로 넓어졌다.",
         "sids": [
           "e76fa817c2806f1f"
         ]
       }
     ],
     "open_questions": [
-      "Are the Nov 17 and Nov 21 Hacker News posts the same Loom project, or two tools with the same name?",
-      "How does Loom keep its code index and memories current when files are renamed, refactored or deleted?",
-      "Does Loom define what happens when two agents write conflicting entries to shared memory?",
-      "Does Loom run locally, or does shared memory require a hosted backend?"
+      "11월 17일과 11월 21일의 Hacker News 글은 같은 Loom 프로젝트일까, 아니면 이름만 같은 두 도구일까?",
+      "파일 이름 변경, 리팩터링, 삭제가 일어날 때 Loom은 코드 인덱스와 메모리를 어떻게 최신 상태로 유지할까?",
+      "두 에이전트가 공유 메모리에 충돌하는 항목을 쓰면 어떻게 처리할지 Loom이 정해 두고 있을까?",
+      "Loom은 로컬에서 실행될까, 아니면 공유 메모리를 쓰려면 호스팅 백엔드가 필요할까?"
     ],
     "generated_at": "2026-11-22T00:12:43Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "1b01213872789737",
+      "editorial.take_for_builders": "7b8cb33cdf3e66bc",
+      "editorial.why_it_matters": "f1b9e3ae65d09b03",
+      "editorial.tldr": "f641fd2c8d342af8",
+      "editorial.beats[0].kicker": "4a72a144f25e5d1c",
+      "editorial.beats[1].kicker": "9612769f08f06e72",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "4a686b72a4a06ed3",
+      "editorial.beats[1].headline": "abfe0d47f0027199",
+      "editorial.beats[2].headline": "1fd5b7822b8656b7",
+      "editorial.beats[0].summary": "ed7514e74b279a99",
+      "editorial.beats[2].summary": "12f8052d28c6c8c6",
+      "editorial.open_questions[0]": "f02509e0540dda7b",
+      "editorial.open_questions[1]": "84eeacec3be47df6",
+      "editorial.open_questions[2]": "869aaafb73802beb",
+      "editorial.open_questions[3]": "288e14429cc8b3d8",
+      "days[0].items[0].editor_note": "26539d205aa21c7f",
+      "days[1].items[0].editor_note": "ead9898f66ffc9aa",
+      "days[2].items[0].editor_note": "b02539963fdee78b"
+    }
   }
 }

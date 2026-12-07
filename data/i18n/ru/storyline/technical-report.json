@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/technical-report",
   "source_hash": "d77e86cf279292344110108eedfb160fcacc772a864679b103cc1f20422d6df5",
-  "translated_at": "2026-12-06T08:22:07.101241+00:00",
+  "translated_at": "2026-12-07T05:03:34.438461+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "technical-report",
@@ -84,53 +84,71 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose thread of unrelated arXiv technical reports, not one developing event. It opened Nov 18 with sparse MoE models, the Clover diffusion LM (35B total, 3B active) and Beam (501.3B total, 23.4B active, 1M-token context), then added SAG-Mem-1.0, an agent memory layer built on raw dialogue chunks and a lexical index.",
+    "tldr": "Это неплотная цепочка не связанных между собой технических отчётов на arXiv, а не одно развивающееся событие. Она началась 18 нояб. с разреженных MoE-моделей: диффузионной языковой модели Clover (35B всего, 3B активных) и Beam (501,3B всего, 23,4B активных, контекст 1M токенов). Затем добавился SAG-Mem-1.0 — слой памяти агента на основе необработанных фрагментов диалога и лексического индекса.",
     "stale": false,
-    "whats_new": "HoloMotion-2's report (Nov 30) targets general-purpose humanoid control, arguing for interfaces that serve teleoperators, motion planners, and high-level embodied agents rather than one rigid tracking format.",
-    "why_it_matters": "The reports span different serving shapes: sparse MoE models up to 501B, a memory layer that skips LLM calls at write time, and now a humanoid control stack meant to take commands from embodied agents.",
-    "take_for_builders": "Treat these as research reads. If you run agent memory, benchmark SAG-Mem's no-LLM chunk-and-index approach against your summarization pipeline on LoCoMo or LongMemEval before paying for write-time LLM calls.",
+    "whats_new": "В отчёте HoloMotion-2 (30 нояб.) речь идёт об универсальном управлении гуманоидами: авторы выступают за интерфейсы, которые подходят операторам телеуправления, планировщикам движений и высокоуровневым воплощённым агентам, а не за один жёсткий формат трекинга.",
+    "why_it_matters": "Отчёты охватывают разные схемы сервинга: разреженные MoE-модели до 501B, слой памяти, который не вызывает LLM при записи, и теперь стек управления гуманоидом, рассчитанный на команды от воплощённых агентов.",
+    "take_for_builders": "Это исследовательские работы для ознакомления. Если вы используете память агентов, сравните подход SAG-Mem без LLM (нарезка на фрагменты и индексация) со своим конвейером суммаризации на LoCoMo или LongMemEval, прежде чем платить за вызовы LLM при записи.",
     "beats": [
       {
-        "kicker": "SPARSE MoE",
+        "kicker": "РАЗРЕЖЕННЫЕ MoE",
         "tone": "launch",
-        "headline": "Clover and Beam report sparse mixture-of-experts models at two scales",
-        "summary": "Clover is a 35B/3B-active diffusion LM with thinking mode; Beam is a 501.3B/23.4B-active model for coding and agentic tasks with a 1M-token context.",
+        "headline": "Clover и Beam: разреженные модели mixture-of-experts двух масштабов",
+        "summary": "Clover — диффузионная языковая модель 35B с 3B активных параметров и режимом рассуждения; Beam — модель 501,3B с 23,4B активных параметров для программирования и агентных задач с контекстом 1M токенов.",
         "sids": [
           "b0b6c263afe6d2d0",
           "df883eb99e24a75f"
         ]
       },
       {
-        "kicker": "AGENT MEMORY",
+        "kicker": "ПАМЯТЬ АГЕНТА",
         "tone": "rising",
-        "headline": "SAG-Mem-1.0: agent memory from raw chunks and a lexical index",
-        "summary": "No LLM processing at write time; reported 83.08 on LoCoMo and 80.20 on LongMemEval.",
+        "headline": "SAG-Mem-1.0: память агента на необработанных фрагментах и лексическом индексе",
+        "summary": "Без обработки LLM при записи; заявленные результаты — 83,08 на LoCoMo и 80,20 на LongMemEval.",
         "sids": [
           "8dc412120c61e17c"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "HoloMotion-2 moves the thread to humanoid control",
-        "summary": "A control interface meant to serve teleoperators, motion planners, and high-level embodied agents.",
+        "headline": "HoloMotion-2 переводит тему на управление гуманоидами",
+        "summary": "Интерфейс управления, рассчитанный на операторов телеуправления, планировщиков движений и высокоуровневых воплощённых агентов.",
         "sids": [
           "79513807ce2fade2"
         ]
       }
     ],
     "open_questions": [
-      "Are the Clover or Beam weights released under a license that permits commercial use?",
-      "Do mainstream inference servers support Clover's diffusion decoding, or does it need a custom runtime?",
-      "Does Beam's 1M-token context hold up on long-context agentic benchmarks run outside the authors' lab?",
-      "Do SAG-Mem's LoCoMo and LongMemEval scores hold up against LLM-summarized memory baselines under independent replication?",
-      "What command interface does HoloMotion-2 expose to high-level embodied agents, and is its code released?"
+      "Опубликованы ли веса Clover или Beam под лицензией, допускающей коммерческое использование?",
+      "Поддерживают ли популярные серверы инференса диффузионное декодирование Clover или для него нужен собственный рантайм?",
+      "Выдерживает ли контекст Beam в 1M токенов проверку на бенчмарках длинного контекста для агентных задач, запущенных вне лаборатории авторов?",
+      "Подтвердятся ли результаты SAG-Mem на LoCoMo и LongMemEval в сравнении с базовыми решениями памяти на основе суммаризации LLM при независимом воспроизведении?",
+      "Какой интерфейс команд HoloMotion-2 предоставляет высокоуровневым воплощённым агентам и опубликован ли его код?"
     ],
     "generated_at": "2026-12-02T00:13:38Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "025cfea7e9f0e65f",
+      "editorial.take_for_builders": "f92834b7492440e9",
+      "editorial.why_it_matters": "a3cf226c17dd9c34",
+      "editorial.tldr": "a02b972c22b091d3",
+      "editorial.beats[0].kicker": "ddc2304300883e16",
+      "editorial.beats[1].kicker": "487afdb4f4b3845b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "71a6eb36b113f92d",
+      "editorial.beats[1].headline": "b1c57681b0134805",
+      "editorial.beats[2].headline": "cd33631a42978e67",
+      "editorial.beats[0].summary": "0bb1bdf113d4ce23",
+      "editorial.beats[1].summary": "28d93f084b67dbff",
+      "editorial.beats[2].summary": "5aec59f918df3f81",
+      "editorial.open_questions[0]": "8cfd5e3f37cae566",
+      "editorial.open_questions[1]": "9cce6c628ce79b8b",
+      "editorial.open_questions[2]": "de5c0093224f4b20",
+      "editorial.open_questions[3]": "5942390ad76486db",
+      "editorial.open_questions[4]": "eb4e906b9edcf174",
       "days[0].items[0].editor_note": "ff289371d9cc940b",
       "days[1].items[0].editor_note": "6da545244548f825",
       "days[2].items[0].editor_note": "5f1395980da333d0",

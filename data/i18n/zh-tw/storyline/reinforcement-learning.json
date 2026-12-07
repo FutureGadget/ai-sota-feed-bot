@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/reinforcement-learning",
   "source_hash": "d5e7cf1d9fd3746830af044c27d730a27a8fe34080c408d204c4009dd31bf851",
-  "translated_at": "2026-12-06T08:51:29.889571+00:00",
+  "translated_at": "2026-12-07T05:22:32.905352+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "reinforcement-learning",
@@ -818,17 +818,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a theme thread of mostly arXiv papers, not one developing story, and since mid-November it has also absorbed multimodal and robotics papers with no RL step. Its RL core runs from agent-RL methods and rollout cost, through the finding that RL tool-use gains can raise tool hallucination, to late-November work on reward design and credit assignment.",
+    "tldr": "這是一個以 arXiv 論文為主的主題串，並非單一的發展中事件；自 11 月中旬起，也納入了沒有 RL 步驟的多模態與機器人論文。其 RL 核心涵蓋代理 RL 方法與 rollout 成本，以及 RL 工具使用的進步可能提高工具幻覺的發現，直到 11 月下旬關於獎勵設計與信用分配的研究。",
     "stale": false,
-    "whats_new": "Nov 30: Sampler Replay stabilizes RLVR when a quantized or stale sampler drifts from the trainer, and SuffiCE adds a local reward for context-compaction summaries in agentic RL.",
-    "why_it_matters": "If you post-train tool-using agents, this cluster names the costs that decide whether RL pays off: rollout throughput and memory, sampler/trainer mismatch, sparse credit on long runs, and tool hallucination, though nearly every result is author-reported.",
-    "take_for_builders": "If your RL sampler runs a quantized or lagging copy of the policy, log the sampler-versus-trainer logprob gap per step before trusting the run, and score RL-tuned agents on tool-hallucination rate next to task success.",
+    "whats_new": "11 月 30 日：當量化或過時的取樣器（sampler）與訓練器產生偏移時，Sampler Replay 可穩定 RLVR；SuffiCE 則為代理式 RL 中的上下文壓縮摘要加入局部獎勵。",
+    "why_it_matters": "若要對使用工具的代理進行後訓練，這組論文點出了決定 RL 是否划算的幾項成本：rollout 吞吐量與記憶體、取樣器與訓練器不一致、長程任務的稀疏信用分配，以及工具幻覺；不過幾乎所有結果都由作者自行回報。",
+    "take_for_builders": "若 RL 取樣器執行的是量化版或落後的策略副本，在信任訓練結果之前，應逐步記錄取樣器與訓練器之間的 logprob 差距；評估經 RL 調校的代理時，除了任務成功率，也應納入工具幻覺率。",
     "beats": [
       {
-        "kicker": "AGENT RL",
+        "kicker": "代理 RL",
         "tone": "launch",
-        "headline": "RL methods aim at multi-agent systems",
-        "summary": "AutoRL running the training pipeline, imitation-bootstrapped MARL, and SLICR's logic-shaped rewards.",
+        "headline": "RL 方法開始瞄準多代理系統",
+        "summary": "AutoRL 自動執行訓練流程、以模仿學習啟動的 MARL，以及 SLICR 以邏輯塑形的獎勵。",
         "sids": [
           "ea7e5e3ff883dd79",
           "97cfb937ffa2810c",
@@ -836,10 +836,10 @@
         ]
       },
       {
-        "kicker": "TRAINING COST",
+        "kicker": "訓練成本",
         "tone": "rising",
-        "headline": "Rollout and memory cost get attacked from TPU co-design, GPU co-residency, latent simulators and one-GPU training",
-        "summary": "vLLM's TPU v7 speedup, CTRL, latent world-model rollouts, PocketRL's 84% memory cut for 7B RLVR, and single-layer RL updates for VLA robots.",
+        "headline": "rollout 與記憶體成本成為攻關重點，做法包括 TPU 協同設計、GPU 共駐、潛在模擬器與單 GPU 訓練",
+        "summary": "vLLM 在 TPU v7 上的加速、CTRL、潛在世界模型 rollout、PocketRL 為 7B RLVR 減少 84% 記憶體，以及針對 VLA 機器人的單層 RL 更新。",
         "sids": [
           "8ccdea5bc171877c",
           "24ed891a976fe11b",
@@ -849,10 +849,10 @@
         ]
       },
       {
-        "kicker": "RELIABILITY",
+        "kicker": "可靠性",
         "tone": "turn",
-        "headline": "Better task scores can mean more tool hallucination, so papers add state-awareness and stop rules",
-        "summary": "StateAlign, Learn then Bet intervention rules, and safe in-context RL under a cost budget.",
+        "headline": "任務分數提高可能代表工具幻覺增加，因此論文加入狀態感知與停止規則",
+        "summary": "StateAlign、Learn then Bet 介入規則，以及在成本預算下的安全情境內 RL。",
         "sids": [
           "335ccd3caa00e6d5",
           "7d287f2835ce9649",
@@ -860,10 +860,10 @@
         ]
       },
       {
-        "kicker": "OTHER RL",
+        "kicker": "其他 RL",
         "tone": "neutral",
-        "headline": "Classic RL papers ride along: interpretability, document editing, continual learning",
-        "summary": "ReShap, RLDE, policy-improvement-guided replay, and grid cells as spectral successor features.",
+        "headline": "傳統 RL 論文也一併納入：可解釋性、文件編輯、持續學習",
+        "summary": "ReShap、RLDE、由策略改進引導的重放，以及作為頻譜後繼特徵的網格細胞。",
         "sids": [
           "a7b79c5f448ee3b6",
           "ab31cf7efa665033",
@@ -872,10 +872,10 @@
         ]
       },
       {
-        "kicker": "ROBOTICS",
+        "kicker": "機器人",
         "tone": "neutral",
-        "headline": "Robot-learning benchmarks and world models join the thread",
-        "summary": "Benchmarks, world-model studies and small or equivariant robot policies; adjacent to agent RL rather than part of it.",
+        "headline": "機器人學習基準測試與世界模型加入此主題串",
+        "summary": "基準測試、世界模型研究，以及小型或等變機器人策略；與代理 RL 相鄰，但不屬於其中。",
         "sids": [
           "701130a4d1521417",
           "1018b9cf048fca1c",
@@ -892,10 +892,10 @@
         ]
       },
       {
-        "kicker": "ADJACENT",
+        "kicker": "相關領域",
         "tone": "neutral",
-        "headline": "Multi-agent safety and orchestration papers, not RL training",
-        "summary": "A break that appears only in multi-agent systems, error propagation across agents, AgentDoG2 safety models, and verify-loop agent frameworks.",
+        "headline": "多代理安全與編排論文，與 RL 訓練無關",
+        "summary": "僅出現在多代理系統中的故障、跨代理的錯誤傳播、AgentDoG2 安全模型，以及驗證迴圈式代理框架。",
         "sids": [
           "e92a16b627ebc27c",
           "c37bed8786066f0d",
@@ -908,10 +908,10 @@
         ]
       },
       {
-        "kicker": "DRIFT",
+        "kicker": "偏移",
         "tone": "neutral",
-        "headline": "Multimodal agent and benchmark papers pulled in by shared words",
-        "summary": "Visual tools, search agents, memory and perception benchmarks, and inference tricks with no RL training step.",
+        "headline": "因共通字詞而被納入的多模態代理與基準測試論文",
+        "summary": "視覺工具、搜尋代理、記憶與感知基準測試，以及沒有 RL 訓練步驟的推論技巧。",
         "sids": [
           "0fe69ec1eb1a4f14",
           "f90b714a57ce9fe0",
@@ -937,10 +937,10 @@
         ]
       },
       {
-        "kicker": "ATTRIBUTION",
+        "kicker": "歸因",
         "tone": "rising",
-        "headline": "Where RL gains come from in tool-using agents: verified state, data reweighting, role attribution",
-        "summary": "AOVO drops tool-specific rewards, state-verified RL trains tutoring agents against a deterministic checker, and CO-GRAFT splits Search-R1 gains by role.",
+        "headline": "使用工具的代理，其 RL 進步來自何處：經驗證的狀態、資料重新加權、角色歸因",
+        "summary": "AOVO 捨棄針對特定工具的獎勵，state-verified RL 以確定性檢查器訓練教學代理，CO-GRAFT 則依角色拆解 Search-R1 的進步。",
         "sids": [
           "f424b012833cf66e",
           "5b8b87d097096ea4",
@@ -948,10 +948,10 @@
         ]
       },
       {
-        "kicker": "REWARDS",
+        "kicker": "獎勵",
         "tone": "rising",
-        "headline": "New reward signals and mixed-task training, while one paper asks whether RL is needed at all",
-        "summary": "RLCR shared-outcome rewards, RLVB belief-based rewards, Maco-RL mixed-task training, and coding agents that write policies from environment source.",
+        "headline": "新的獎勵訊號與混合任務訓練，同時有一篇論文質疑 RL 是否真有必要",
+        "summary": "RLCR 的共享結果獎勵、RLVB 的信念式獎勵、Maco-RL 的混合任務訓練，以及根據環境原始碼撰寫策略的程式撰寫代理。",
         "sids": [
           "2014efafd28906ec",
           "e8226c13fd91bfc4",
@@ -960,10 +960,10 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "最新",
         "tone": "now",
-        "headline": "Denser credit for long agent runs and a fix for sampler/trainer drift",
-        "summary": "ProCAP splits one delayed outcome into per-decision credit, SuffiCE rewards compaction summaries, and Sampler Replay targets train-inference mismatch.",
+        "headline": "為長程代理執行提供更密集的信用分配，並修正取樣器與訓練器的偏移",
+        "summary": "ProCAP 將單一延遲結果拆成逐決策的信用，SuffiCE 為壓縮摘要提供獎勵，Sampler Replay 則針對訓練與推論不一致的問題。",
         "sids": [
           "1ff4e8cf6ea2275b",
           "771081c5710ded61",
@@ -972,18 +972,58 @@
       }
     ],
     "open_questions": [
-      "Does StateAlign's reduction in tool hallucination hold on tool APIs outside the paper's own benchmarks?",
-      "Does CTRL's 1.11-2.24x throughput over verl's async baselines show up in an independent reproduction?",
-      "If query generation explains at most 15% of Search-R1's RL gain, which role carries the rest, and does the split hold for other search agents?",
-      "Do code-written policies keep matching RL when the environment's source code is unavailable or too large to read?",
-      "Does ProCAP's per-decision credit beat plain GRPO on agent tasks with more than a few dozen steps, at matched rollout budget?",
-      "Does Sampler Replay keep RLVR stable when the sampler runs a quantized model in production-scale training, not only the paper's setups?"
+      "StateAlign 減少工具幻覺的成果，在論文自有基準測試之外的工具 API 上是否依然成立？",
+      "CTRL 相較 verl 非同步基準達到 1.11-2.24 倍吞吐量，獨立重現實驗能否得到相同結果？",
+      "若查詢生成最多只能解釋 Search-R1 的 RL 進步中的 15%，其餘由哪個角色貢獻？這種拆分對其他搜尋代理是否也成立？",
+      "當環境原始碼無法取得或過大而難以閱讀時，由程式碼撰寫的策略是否仍能與 RL 相當？",
+      "在 rollout 預算相同的情況下，ProCAP 的逐決策信用分配，在超過數十步的代理任務上是否優於一般 GRPO？",
+      "在正式規模的訓練中，當取樣器執行量化模型時，Sampler Replay 是否仍能維持 RLVR 穩定，而不僅限於論文中的設定？"
     ],
     "generated_at": "2026-12-02T00:14:38Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "d99ba25f37766095",
+      "editorial.take_for_builders": "e499f42b636c9ab2",
+      "editorial.why_it_matters": "8d807e8a769ad4c0",
+      "editorial.tldr": "d6fba8a0a843c74f",
+      "editorial.beats[0].kicker": "d3b0723337c1da30",
+      "editorial.beats[1].kicker": "18404c45a55e5386",
+      "editorial.beats[2].kicker": "582890f0c8267413",
+      "editorial.beats[3].kicker": "2fd2599fd7489b8d",
+      "editorial.beats[4].kicker": "98a87357856808f5",
+      "editorial.beats[5].kicker": "53a53835cb87fd7a",
+      "editorial.beats[6].kicker": "3470efc4572c7bdb",
+      "editorial.beats[7].kicker": "5ced04e9876f2dd8",
+      "editorial.beats[8].kicker": "0e39d2e701702f7d",
+      "editorial.beats[9].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "367589964f0f3cc8",
+      "editorial.beats[1].headline": "8d2d53b9a71ccc03",
+      "editorial.beats[2].headline": "929a9505c91774e8",
+      "editorial.beats[3].headline": "7727ec772b2f440b",
+      "editorial.beats[4].headline": "a60ca77cada5562c",
+      "editorial.beats[5].headline": "3c7b6009ea90edbc",
+      "editorial.beats[6].headline": "d7fb1f7bc6ff7e9c",
+      "editorial.beats[7].headline": "a05b824b4f1305fb",
+      "editorial.beats[8].headline": "2674be26c3c37fec",
+      "editorial.beats[9].headline": "b3021a0c42e02f04",
+      "editorial.beats[0].summary": "3a8f748ac3e72202",
+      "editorial.beats[1].summary": "ae5ba0d236f79797",
+      "editorial.beats[2].summary": "31e56216d981d5d4",
+      "editorial.beats[3].summary": "2d5404c63871ca4f",
+      "editorial.beats[4].summary": "0f3cd5e55c29e65a",
+      "editorial.beats[5].summary": "65284fb86bad1a03",
+      "editorial.beats[6].summary": "80ff7ee2253753f9",
+      "editorial.beats[7].summary": "a7729619898ca81c",
+      "editorial.beats[8].summary": "b9f73593d99f6a39",
+      "editorial.beats[9].summary": "397fbb274fcd0686",
+      "editorial.open_questions[0]": "feed033ad077b80e",
+      "editorial.open_questions[1]": "5b99d3d4b034b6d7",
+      "editorial.open_questions[2]": "2be74545ad6c9fdd",
+      "editorial.open_questions[3]": "1d241ca5736b5619",
+      "editorial.open_questions[4]": "631dd4748878d2cc",
+      "editorial.open_questions[5]": "726d98c95ce2c72e",
       "days[0].items[0].editor_note": "1da2cbedfc12ed2a",
       "days[1].items[0].editor_note": "2e9fb261c12fd08f",
       "days[1].items[1].editor_note": "579d888dedda274f",

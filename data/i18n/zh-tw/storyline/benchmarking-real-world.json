@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/benchmarking-real-world",
   "source_hash": "731851cf74b0a720ae7b89c6b586ab398b642316ba32249fc45bbf935c8cb4a9",
-  "translated_at": "2026-12-06T08:38:19.753283+00:00",
+  "translated_at": "2026-12-07T05:17:43.684163+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "benchmarking-real-world",
@@ -177,17 +177,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a research trend, not one event: unrelated arXiv papers since Nov 6 each test agents on real sessions, real tools or real fixes instead of standalone tasks. It began with memory poisoning and voice-agent speaker separation, then moved to long-horizon infra work, researcher workspaces, privacy-aware code review (Nov 13) and agentic video (Nov 18).",
+    "tldr": "這是一股研究趨勢，而非單一事件：自 11 月 6 日以來，多篇互不相關的 arXiv 論文都以真實工作階段、真實工具或真實修復來測試代理，而非單獨任務。這波趨勢始於記憶污染與語音代理的說話者分離，接著延伸到長時程基礎設施工作、研究人員工作空間、具隱私意識的程式碼審查（11 月 13 日）以及代理式影片（11 月 18 日）。",
     "stale": false,
-    "whats_new": "μ-Bench (Nov 25) tests voice agents serving several users at once across 800 simulated cases in 20 domains; proprietary agents reach about 62–65% success while open-weight models stay below 20%.",
-    "why_it_matters": "Each paper argues that standalone task scores overstate how agents behave on stateful, multi-party, long-horizon or compliance-sensitive work, and μ-Bench puts a 40-point gap between proprietary and open-weight voice agents on exactly that kind of work.",
-    "take_for_builders": "If you ship a voice agent on an open-weight model, test it on multi-speaker sessions before rollout; if your agents persist memory, add an eval that replays a poisoned instruction across sessions.",
+    "whats_new": "μ-Bench（11 月 25 日）以 20 個領域、800 個模擬案例，測試同時服務多位使用者的語音代理；專有代理的成功率約 62–65%，開放權重模型則低於 20%。",
+    "why_it_matters": "各篇論文都主張，單獨的任務分數會高估代理在有狀態、多方參與、長時程或涉及合規的工作上的表現，而 μ-Bench 顯示，專有與開放權重語音代理在這類工作上相差 40 個百分點。",
+    "take_for_builders": "若在開放權重模型上部署語音代理，上線前應先以多說話者的工作階段進行測試；若代理會保存記憶，則應加入評估，跨工作階段重播遭污染的指令。",
     "beats": [
       {
-        "kicker": "MEMORY",
+        "kicker": "記憶",
         "tone": "launch",
-        "headline": "MemoryDojo shows agent memory is an attack surface",
-        "summary": "Malicious instructions can persist across sessions through memory; companion papers study coordination through shared memory and evolve memory designs as programs.",
+        "headline": "MemoryDojo 顯示代理記憶是一個攻擊面",
+        "summary": "惡意指令可透過記憶跨工作階段留存；相關論文則研究透過共享記憶進行協調，並將記憶設計當作程式來演化。",
         "sids": [
           "138e084674254809",
           "29f0e99816524f78",
@@ -195,20 +195,20 @@
         ]
       },
       {
-        "kicker": "VOICE",
+        "kicker": "語音",
         "tone": "rising",
-        "headline": "Voice-agent benchmarks move past single-turn speech",
-        "summary": "One measures whether speaker embedders isolate the active user from background speech in under a second; Joi-Bench-Task tests task coordination while the user interrupts or redirects.",
+        "headline": "語音代理基準測試不再侷限於單輪語音",
+        "summary": "其中一項研究衡量說話者嵌入模型能否在一秒內，將當前使用者與背景語音區分開來；Joi-Bench-Task 則測試使用者打斷或改變指示時的任務協調能力。",
         "sids": [
           "e15bcaa61f6af9ac",
           "f5f5bfe9b72425ef"
         ]
       },
       {
-        "kicker": "LONG HORIZON",
+        "kicker": "長時程",
         "tone": "rising",
-        "headline": "Infrathon and ARE-bench test agents on sustained real work",
-        "summary": "Agents optimize real AI infrastructure and deliver inside real researcher workspaces; a systems paper cuts batch makespan for running these agent workloads.",
+        "headline": "Infrathon 與 ARE-bench 測試代理的持續性真實工作",
+        "summary": "代理可最佳化真實的 AI 基礎設施，並在真實的研究人員工作空間內完成交付；一篇系統論文則縮短了執行這類代理工作負載的批次完工時間（makespan）。",
         "sids": [
           "23c0753cd928bfa7",
           "d56fa1c78b5794b5",
@@ -216,46 +216,74 @@
         ]
       },
       {
-        "kicker": "CODE REVIEW",
+        "kicker": "程式碼審查",
         "tone": "rising",
-        "headline": "PrivacyPR targets privacy defects in agent code review",
-        "summary": "A dataset linking real privacy fixes to the defects they repaired, aimed at coding agents that review pull requests.",
+        "headline": "PrivacyPR 針對代理程式碼審查中的隱私缺陷",
+        "summary": "一個將真實隱私修復與其所修補缺陷相連結的資料集，目標是審查 pull request 的程式碼代理。",
         "sids": [
           "004673f14a75854b"
         ]
       },
       {
-        "kicker": "VIDEO",
+        "kicker": "影片",
         "tone": "rising",
-        "headline": "VideoACE asks agents to act on high-frame-rate video",
-        "summary": "Scores whether agents interact with a video environment to gather evidence, not just answer questions about clips.",
+        "headline": "VideoACE 要求代理根據高幀率影片採取行動",
+        "summary": "評分重點在於代理是否與影片環境互動以蒐集證據，而不只是回答與影片片段相關的問題。",
         "sids": [
           "52c1ddc39f6c73dc"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "現況",
         "tone": "now",
-        "headline": "μ-Bench: multi-user voice agents, with a wide open-weight gap",
-        "summary": "800 simulated shared-interaction cases across 20 domains and 13 agents; proprietary systems reach about 62–65% success, open-weight models stay below 20%.",
+        "headline": "μ-Bench：多使用者語音代理，開放權重模型差距明顯",
+        "summary": "涵蓋 20 個領域、13 個代理的 800 個模擬共享互動案例；專有系統的成功率約 62–65%，開放權重模型則低於 20%。",
         "sids": [
           "2477e7048eea6d93"
         ]
       }
     ],
     "open_questions": [
-      "Will any of these benchmarks publish a public leaderboard with frontier-model scores?",
-      "Does MemoryDojo show poisoned memory surviving into later sessions for the memory systems teams actually ship?",
-      "Do agents that score well on standalone suites rank lower on Infrathon or ARE-bench, as the authors suggest?",
-      "What share of PrivacyPR's real privacy defects do current coding-agent reviewers catch?",
-      "Does μ-Bench's open-weight gap come from the base model or from the voice-agent scaffolding around it?",
-      "Will the datasets and harnesses be released openly enough to rerun as internal evals?"
+      "這些基準測試是否會公開發布附有前沿模型分數的排行榜？",
+      "對於團隊實際部署的記憶系統，MemoryDojo 是否顯示遭污染的記憶會延續到後續工作階段？",
+      "如作者所言，在單獨測試套件上得分高的代理，在 Infrathon 或 ARE-bench 上的排名是否較低？",
+      "目前的程式碼代理審查工具能抓出 PrivacyPR 中多少比例的真實隱私缺陷？",
+      "μ-Bench 中開放權重模型的差距，是來自基礎模型，還是來自其外圍的語音代理框架？",
+      "這些資料集與測試框架的開放程度，是否足以讓團隊重新執行並作為內部評估？"
     ],
     "generated_at": "2026-11-27T00:12:28Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "6e062a55381a8725",
+      "editorial.take_for_builders": "39a8aeb2db80d625",
+      "editorial.why_it_matters": "21812c2fe5349b11",
+      "editorial.tldr": "ee272e533133a5c0",
+      "editorial.beats[0].kicker": "a266fe9c4d1dcf7d",
+      "editorial.beats[1].kicker": "a430e6d293d0f1d5",
+      "editorial.beats[2].kicker": "a845129f35d141c7",
+      "editorial.beats[3].kicker": "98c5723c8acff03b",
+      "editorial.beats[4].kicker": "65b2f9ec331fc726",
+      "editorial.beats[5].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "c274055fbddc60ee",
+      "editorial.beats[1].headline": "a8ca3e1ebbb48ebd",
+      "editorial.beats[2].headline": "d307f61555765893",
+      "editorial.beats[3].headline": "cd6f87fd200e304d",
+      "editorial.beats[4].headline": "deae3d98196b3085",
+      "editorial.beats[5].headline": "fa1cb84bb0716b7c",
+      "editorial.beats[0].summary": "2e7726ca5a316635",
+      "editorial.beats[1].summary": "b90093e32f078acb",
+      "editorial.beats[2].summary": "0a12c0c1a74b0eb9",
+      "editorial.beats[3].summary": "51b6ed383c62235f",
+      "editorial.beats[4].summary": "2bd1f2cd7f9670c6",
+      "editorial.beats[5].summary": "476e258c961eeac9",
+      "editorial.open_questions[0]": "ad44b806f4801842",
+      "editorial.open_questions[1]": "9d358837b834f3ff",
+      "editorial.open_questions[2]": "8bf165a5cf7055b9",
+      "editorial.open_questions[3]": "98c7da0926e62b9a",
+      "editorial.open_questions[4]": "7db1238ad060fb51",
+      "editorial.open_questions[5]": "d1e688e712ba4942",
       "days[0].items[0].editor_note": "7f635666df111d32",
       "days[0].items[1].editor_note": "06069b1aaca5bff6",
       "days[1].items[0].editor_note": "d79c8659bbd262d3",

@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/learning-adaptive",
   "source_hash": "e382449eccac901eb52eb88f879b738aea18c7ee1b758b4e56e8b604c71d2d7b",
-  "translated_at": "2026-12-06T08:46:53.865953+00:00",
+  "translated_at": "2026-12-07T05:20:46.866224+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "learning-adaptive",
@@ -66,50 +66,66 @@
     }
   ],
   "editorial": {
-    "tldr": "This is not one developing event: three unrelated arXiv papers share the word \"adaptive\" and one idea, spending scarce resources where they help most. LAND (Nov 2) varies Best-of-N draws per input, and ASP (Nov 6) schedules RL rollouts to cut idle GPU time.",
+    "tldr": "這並非單一的進行中事件，而是三篇互不相關的 arXiv 論文，它們都用了「adaptive」一詞，也共享同一個概念：把稀缺資源用在最有效益之處。LAND（11 月 2 日）依各輸入調整 Best-of-N 的取樣次數，ASP（11 月 6 日）則排程 RL rollout 以減少 GPU 閒置時間。",
     "stale": false,
-    "whats_new": "A Nov 9 theory paper shows adaptive quantization keeps TD learning's fast convergence rate even when an agent's updates cross a rate-limited channel.",
-    "why_it_matters": "Each paper targets a different budget: inference samples (LAND), RL-training GPU utilization (ASP), and communication bandwidth (TD quantization); only the first two touch production LLM stacks today.",
-    "take_for_builders": "If you run Best-of-N or async RL, read LAND and ASP for per-input sample budgets and rollout scheduling; treat the TD paper as theory, not a deployment change.",
+    "whats_new": "11 月 9 日發表的一篇理論論文指出，即使代理的更新需經過頻寬受限的通道傳輸，自適應量化仍能維持 TD learning 的快速收斂率。",
+    "why_it_matters": "三篇論文鎖定的預算各不相同：推論取樣次數（LAND）、RL 訓練的 GPU 使用率（ASP），以及通訊頻寬（TD 量化）；目前只有前兩者與正式環境的 LLM 技術堆疊有關。",
+    "take_for_builders": "若使用 Best-of-N 或非同步 RL，可參閱 LAND 與 ASP，了解針對各輸入分配取樣預算與 rollout 排程的做法；TD 論文則屬理論研究，不涉及部署上的改動。",
     "beats": [
       {
-        "kicker": "INFERENCE",
+        "kicker": "推論",
         "tone": "launch",
-        "headline": "LAND learns how many Best-of-N draws each input deserves",
-        "summary": "Fixed-N sampling wastes compute on inputs whose candidate scores barely vary.",
+        "headline": "LAND 學習判斷每個輸入應該抽取多少次 Best-of-N 樣本",
+        "summary": "固定 N 的取樣方式，會把運算資源浪費在候選分數差異極小的輸入上。",
         "sids": [
           "72c9dee23b49167c"
         ]
       },
       {
-        "kicker": "TRAINING",
+        "kicker": "訓練",
         "tone": "rising",
-        "headline": "ASP schedules asynchronous RL rollouts to reduce underutilization",
-        "summary": "Targets padding bubbles and other idle time across multi-instance LLM RL rollouts.",
+        "headline": "ASP 排程非同步 RL rollout 以降低資源使用不足",
+        "summary": "針對多執行個體 LLM RL rollout 中的填充空泡（padding bubble）及其他閒置時間。",
         "sids": [
           "4f75e58fea1157aa"
         ]
       },
       {
-        "kicker": "THEORY",
+        "kicker": "理論",
         "tone": "neutral",
-        "headline": "Adaptive quantization preserves TD-learning rates over rate-limited links",
-        "summary": "Policy evaluation with linear function approximation under a bandwidth constraint.",
+        "headline": "自適應量化可在頻寬受限的連線上維持 TD learning 的收斂率",
+        "summary": "在頻寬限制下，使用線性函數近似進行策略評估。",
         "sids": [
           "ad7659407811cbec"
         ]
       }
     ],
     "open_questions": [
-      "Does LAND publish compute savings against fixed-N Best-of-N on a standard reward-model benchmark?",
-      "Is ASP's scheduler released as code, or integrated into an open RL framework?",
-      "Does the adaptive-quantization result extend beyond linear function approximation?"
+      "LAND 是否在標準獎勵模型基準測試上，公布相較於固定 N 的 Best-of-N 所節省的運算量？",
+      "ASP 的排程器是否以程式碼形式釋出，或已整合進開源 RL 框架？",
+      "自適應量化的結果能否延伸到線性函數近似以外的情況？"
     ],
     "generated_at": "2026-11-11T00:13:33Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a2df3b7925d3ea63",
+      "editorial.take_for_builders": "e97fc73659e4a025",
+      "editorial.why_it_matters": "eba372a54ec4d12c",
+      "editorial.tldr": "f3949b0f869fdddb",
+      "editorial.beats[0].kicker": "bc9af82edba3fbee",
+      "editorial.beats[1].kicker": "25806b3b4fcf4b16",
+      "editorial.beats[2].kicker": "abdac08bec83e632",
+      "editorial.beats[0].headline": "4194d32f9e714b2d",
+      "editorial.beats[1].headline": "f6ac631d535b013b",
+      "editorial.beats[2].headline": "41db31a7621df41e",
+      "editorial.beats[0].summary": "02d7e3b4618d2612",
+      "editorial.beats[1].summary": "430ae7cb2333a1aa",
+      "editorial.beats[2].summary": "9dd2086d02c3b249",
+      "editorial.open_questions[0]": "990c5d17b1c65723",
+      "editorial.open_questions[1]": "d2a8208c3f7b16c8",
+      "editorial.open_questions[2]": "11b8e068dc608633",
       "days[0].items[0].editor_note": "c2d13593b68371d6",
       "days[1].items[0].editor_note": "6c7581fdca3de384",
       "days[2].items[0].editor_note": "076f55a9ec79024c"

@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/uncertainty-quantification",
   "source_hash": "8c409cbd27decab1107a6e4ae6793be3f10eead3e120aa240f81e8a03cfb8f76",
-  "translated_at": "2026-11-26T05:27:48.934182+00:00",
+  "translated_at": "2026-12-07T04:46:21.121532+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "uncertainty-quantification",
@@ -30,7 +30,7 @@
           "summary_1line": "Reliable use of large language models (LLMs) requires uncertainty estimates that separate ambiguity intrinsic to a prompt from genuine knowledge gaps. Bayesian and deep-ensemble methods deliver this aleatoric/epistemi...",
           "sid": "3985de9df0cd2149",
           "published": "2026-11-13T17:26:39+00:00",
-          "editor_note": "API로만 접근 가능한 모델을 위한 블랙박스 방식으로 스레드를 연다. 이 방식은 불확실성을 모호성과 지식 부족으로 나눈다."
+          "editor_note": "API만 쓸 수 있는 모델을 위해 불확실성을 모호성과 지식 부족으로 나누는 블랙박스 방식으로 이 흐름을 연다."
         }
       ]
     },
@@ -46,7 +46,7 @@
           "why_it_matters": "Matches feed focus: evaluation.",
           "sid": "a1b60d2b0521f078",
           "published": "2026-11-18T10:02:38+00:00",
-          "editor_note": "불확실성을 평가 자체에 적용한다. 공개된 집계 수치로 Beta 사전분포를 만들고, 최대 31개의 결과로 이를 갱신한다."
+          "editor_note": "불확실성을 평가로 돌려, 공개된 집계치로 만든 Beta 사전분포를 최대 31개 결과로 갱신한다."
         }
       ]
     },
@@ -62,51 +62,75 @@
           "why_it_matters": "Matches feed focus: evaluation.",
           "sid": "31eff569e0a28590",
           "published": "2026-11-24T17:48:54+00:00",
-          "editor_note": "백본 간 비교를 처음으로 수행한 검증이다. 4개 데이터셋에서 8개 신호를 평가했으며, 방법별 순위는 백본에 따라 달라진다."
+          "editor_note": "백본 간 첫 교차 검증으로, 4개 데이터셋에서 8가지 신호를 비교했고 방법 순위는 백본에 따라 달라졌다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "On Nov 13 an arXiv paper proposed ensemble-of-ensembles uncertainty estimates for black-box LLMs that split prompt ambiguity from knowledge gaps. A Nov 18 paper moved the question to evaluation, estimating benchmark performance from at most 31 revealed outcomes with a Beta prior.",
+    "tldr": "11월 13일 arXiv 논문은 블랙박스 LLM을 위해 프롬프트의 모호성과 지식 부족을 구분하는 앙상블의 앙상블 불확실성 추정 방식을 제안했다. 11월 18일 논문은 질문을 평가로 옮겨, 공개된 결과 최대 31개와 Beta 사전분포로 벤치마크 성능을 추정했다.",
     "stale": false,
-    "whats_new": "A Nov 24 benchmark tested eight uncertainty signals as monitors of LLM recommender rankings on four datasets and found the method ranking changes when the LLM backbone changes.",
-    "why_it_matters": "A confidence signal tuned on one model may not carry over when you swap the backbone, so uncertainty-based routing, abstention, and monitoring need per-model validation.",
-    "take_for_builders": "If you gate, route, or abstain on an uncertainty score, re-check its calibration on your eval set every time you change the underlying model.",
+    "whats_new": "11월 24일 공개된 벤치마크는 4개 데이터셋에서 LLM 추천 모델의 랭킹을 모니터링하는 8가지 불확실성 신호를 테스트했고, LLM 백본이 바뀌면 방법별 순위도 달라진다는 결과를 얻었다.",
+    "why_it_matters": "한 모델에 맞춰 조정한 신뢰도 신호는 백본을 교체하면 그대로 통하지 않을 수 있어, 불확실성 기반 라우팅, 응답 보류, 모니터링은 모델별 검증이 필요하다.",
+    "take_for_builders": "불확실성 점수로 게이팅, 라우팅, 응답 보류(abstain)를 한다면, 기반 모델을 바꿀 때마다 평가 세트에서 캘리브레이션을 다시 확인해야 한다.",
     "beats": [
       {
-        "kicker": "METHOD",
+        "kicker": "방법",
         "tone": "launch",
-        "headline": "Black-box ensembles separate ambiguity from knowledge gaps",
-        "summary": "Brings Bayesian-style aleatoric/epistemic splits to API-only LLMs.",
+        "headline": "블랙박스 앙상블, 모호성과 지식 부족을 구분",
+        "summary": "베이지안 방식의 우연적(aleatoric)/인식적(epistemic) 불확실성 분리를 API만 쓸 수 있는 LLM에 적용한다.",
         "sids": [
           "3985de9df0cd2149"
         ]
       },
       {
-        "kicker": "EVAL COST",
+        "kicker": "평가 비용",
         "tone": "rising",
-        "headline": "Bayesian estimates from 31 outcomes replace large eval runs",
-        "summary": "Applies uncertainty to the eval itself: how sure a small benchmark sample can make you.",
+        "headline": "31개 결과 기반 베이지안 추정이 대규모 평가 실행을 대체",
+        "summary": "불확실성을 평가 자체에 적용해, 작은 벤치마크 표본으로 얼마나 확신할 수 있는지를 따진다.",
         "sids": [
           "a1b60d2b0521f078"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "Uncertainty method rankings shift between LLM backbones",
-        "summary": "A fixed-ranking recommender benchmark shows no single signal wins across models.",
+        "headline": "LLM 백본에 따라 불확실성 방법 순위가 달라진다",
+        "summary": "고정 랭킹 추천 벤치마크에서 모든 모델에 걸쳐 가장 좋은 단일 신호는 없는 것으로 나타났다.",
         "sids": [
           "31eff569e0a28590"
         ]
       }
     ],
     "open_questions": [
-      "Does the backbone-dependent ranking of uncertainty signals also appear outside recommendation tasks?",
-      "Does the ensemble-of-ensembles method stay reliable when evaluated across multiple model backbones?",
-      "Can 31-outcome Bayesian estimates predict agent or tool-use benchmark scores, not only static benchmarks?"
+      "불확실성 신호의 순위가 백본에 따라 달라지는 현상은 추천 이외의 작업에서도 나타날까?",
+      "앙상블의 앙상블 방식은 여러 모델 백본에 걸쳐 평가해도 신뢰도를 유지할까?",
+      "31개 결과 기반 베이지안 추정으로 정적 벤치마크뿐 아니라 에이전트나 도구 사용 벤치마크 점수도 예측할 수 있을까?"
     ],
     "generated_at": "2026-11-26T00:20:00+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "e67afb489c0765eb",
+      "editorial.take_for_builders": "fdd04454493a9c86",
+      "editorial.why_it_matters": "a44ad7a68b887453",
+      "editorial.tldr": "6631d998f778c4dc",
+      "editorial.beats[0].kicker": "05a024367d526a72",
+      "editorial.beats[1].kicker": "9de0582600e3616b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "104e3cd776ae15bb",
+      "editorial.beats[1].headline": "f4e24782234932e6",
+      "editorial.beats[2].headline": "cc7d9e5b5af71ff9",
+      "editorial.beats[0].summary": "61fc1692c5e50c5a",
+      "editorial.beats[1].summary": "78dff2af1c5ea2c8",
+      "editorial.beats[2].summary": "777e94bb05d577fd",
+      "editorial.open_questions[0]": "a23a2f2f743f6575",
+      "editorial.open_questions[1]": "0b73ec66c6f0c33b",
+      "editorial.open_questions[2]": "aee2428d34f8ed20",
+      "days[0].items[0].editor_note": "b3f484c52803fd4a",
+      "days[1].items[0].editor_note": "6a1e3f0258b4f5e0",
+      "days[2].items[0].editor_note": "9de166ca24fae1eb"
+    }
   }
 }

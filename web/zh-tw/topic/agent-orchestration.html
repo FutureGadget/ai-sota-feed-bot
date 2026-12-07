@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-tw" data-editorial-opened="/topic/agent-orchestration">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>編排模式：拓撲、交接與 harness — agent engineering | LLM Digest</title>
+  <meta name="description" content="編排是多代理系統的控制平面：工作如何拆解、由哪個代理負責什麼、代理之間如何交接，以及（若有的話）由誰主導。所選擇的模式（集中式編排器或去中心化、固定圖或依任務動態產生）決定了整個系統的成本、延遲與可靠性上限。" />
+  <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/agent-orchestration" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/agent-orchestration" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/agent-orchestration" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/agent-orchestration" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/agent-orchestration" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/agent-orchestration" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-zh-tw.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="編排模式：拓撲、交接與 harness" />
+  <meta property="og:description" content="編排是多代理系統的控制平面：工作如何拆解、由哪個代理負責什麼、代理之間如何交接，以及（若有的話）由誰主導。所選擇的模式（集中式編排器或去中心化、固定圖或依任務動態產生）決定了整個系統的成本、延遲與可靠性上限。" />
+  <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/agent-orchestration" />
+  <meta property="og:image" content="https://www.llm-digest.com/og/topic-agent-orchestration-zh-tw.png" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-agent-orchestration-zh-tw.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="編排模式：拓撲、交接與 harness" />
+  <meta name="twitter:description" content="編排是多代理系統的控制平面：工作如何拆解、由哪個代理負責什麼、代理之間如何交接，以及（若有的話）由誰主導。所選擇的模式（集中式編排器或去中心化、固定圖或依任務動態產生）決定了整個系統的成本、延遲與可靠性上限。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "編排模式：拓撲、交接與 harness", "description": "編排是多代理系統的控制平面：工作如何拆解、由哪個代理負責什麼、代理之間如何交接，以及（若有的話）由誰主導。所選擇的模式（集中式編排器或去中心化、固定圖或依任務動態產生）決定了整個系統的成本、延遲與可靠性上限。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-orchestration", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "編排模式：拓撲、交接與 harness", "item": "https://www.llm-digest.com/topic/agent-orchestration"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <script defer src="/posthog-client.js?v=20261203-display-mode"></script>
+  <script defer src="/ui-text-zh-tw.js?v=81210f970a"></script>
+  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/subscribe-inline.js?v=20261206-deskcount"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    #meta { font-family:var(--font-mono); font-size:.8125rem; letter-spacing:.03em; }
+    menu a[role="button"], .menu-share, .archive select {
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      padding:.42rem .6rem; min-height:34px; display:inline-flex; align-items:center;
+      border:1px solid var(--border); border-radius: var(--radius-control); background:transparent; color:var(--fg);
+      text-decoration:none; cursor:pointer; transition:border-color .12s ease, color .12s ease; }
+    menu a[role="button"]:hover, .menu-share:hover, .archive select:hover {
+      border-color:var(--accent); color:var(--accent); background:transparent; text-decoration:none; }
+    .menu-share.copied { color:var(--muted); border-color:var(--border); }
+
+    /* Shared hero. */
+    .wiki-hero { margin:2.3rem 0 1.7rem; }
+    .wiki-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .wiki-headline { margin:0; max-width:30ch; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.97, var(--lead-floor, 0)); font-size:calc(clamp(2.1rem,4.8vw,3.3rem) * var(--display-scale, 1)); }
+    .map .wiki-headline { font-size:calc(clamp(2.5rem,6.4vw,4.3rem) * var(--display-scale, 1)); max-width:24ch; }
+    .wiki-thesis { max-width:46rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
+    .wiki-readout { margin:1rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .wiki-readout .on { color:var(--signal); }
+    .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
+
+    /* ---- /map : obstacle → solution adjacency map ---- */
+    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
+      color:var(--muted); line-height:1.9; }
+    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
+      text-transform: none; margin-right:.7rem; }
+    .map-legend a { text-decoration:none; }
+    .map-legend a:hover { text-decoration:underline; }
+    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
+
+    .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
+    .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
+      border-bottom:2px solid var(--fg); }
+    .map-area-head h2 { margin:0; font-family:var(--font-display);
+      font-size:1.5rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .map-area-head .map-area-meta { font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .map-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0;
+      border:0; border-bottom:1px solid var(--border); border-radius:0; padding:0; background:transparent; }
+    .map-obstacle { padding:1.1rem 1.6rem 1.2rem 0; border-right:1px solid var(--border); }
+    .map-solutions { padding:1.1rem 0 1.2rem 1.6rem; }
+    .map-tag { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; margin:0 0 .45rem; }
+    .map-obstacle .map-tag { color:var(--warm); }
+    .map-solutions .map-tag { color:var(--accent); }
+    .map-obstacle h3 { margin:0 0 .35rem; font-family:var(--font-display);
+      font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-obstacle h3 a { color:inherit; text-decoration:none; }
+    .map-obstacle h3 a:hover { color:var(--accent); }
+    .map-summary { margin:0; font-size:.875rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .map-solutions ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .map-solutions li { position:relative; padding-left:1.3rem; font-size:.9375rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .map-solutions li::before { content:"→"; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; }
+    .map-solutions a { text-decoration:none; }
+    .map-solutions a:hover { text-decoration:underline; }
+    .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
+
+    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
+    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
+      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
+    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .map-sol-list a { text-decoration:none; }
+    .map-sol-list a:hover { text-decoration:underline; }
+
+    /* ---- /topic : problem readout ---- */
+    .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .topic-lead p { margin:0; }
+    .topic-xlinks { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.4rem 2rem;
+      margin:1.6rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .topic-xgroup-label { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent);
+      margin:0 0 .6rem; }
+    .topic-xlinks ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-xlinks a { text-decoration:none; font-weight:600; }
+    .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
+      gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
+    .topic-section:first-of-type { border-top:1px solid var(--border); margin-top:1.8rem; }
+    .topic-rail { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); line-height:calc(1.4 + var(--lead, 0)); }
+    .topic-prose { min-width:0; max-width:44rem; }
+    .topic-prose p { margin:0 0 .9rem; font-size:1rem; line-height:calc(1.65 + var(--lead, 0)); }
+    .topic-prose p:last-child { margin-bottom:0; }
+    .topic-prose strong { font-weight:650; }
+    .topic-evidence .topic-rail { color:var(--muted); }
+    .topic-evidence details > summary, .topic-more > summary { cursor:pointer;
+      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.04em;
+      color:var(--accent); padding:.3rem 0; }
+    .topic-evidence details[open] > summary { margin-bottom:.7rem; }
+
+    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+    .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
+      font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .wiki-latest time { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); padding-top:.18rem; white-space:nowrap; }
+    .wiki-latest a { text-decoration:none; font-weight:600; }
+    .wiki-latest a:hover { text-decoration:underline; }
+    .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
+
+    /* Developments: entries grouped by theme. */
+    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
+      font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
+      color:var(--muted); letter-spacing:0; margin-left:.3rem; vertical-align:middle; }
+    .topic-theme-nav ul { margin:0; padding:0 0 1rem; list-style:none; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .topic-theme-nav a { display:inline-flex; align-items:center; gap:.45rem; padding:.36rem .6rem;
+      border:1px solid var(--border); font-size:.875rem; text-decoration:none; color:var(--fg); }
+    .topic-theme-nav a:hover { border-color:var(--accent); color:var(--accent); }
+    .topic-theme-nav .count { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .topic-theme { margin:1.4rem 0 0; scroll-margin-top:5rem; }
+    .topic-theme-head { padding:0 0 .5rem; border-bottom:2px solid var(--fg); }
+    .topic-theme-head h3 { margin:0; font-family:var(--font-display);
+      font-size:1.3rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .topic-theme-meta { display:block; margin:.2rem 0 0; font-family:var(--font-mono);
+      font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .topic-theme-head p { margin:.45rem 0 0; max-width:44rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); color:var(--muted); }
+    .wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0; border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .wiki-entry:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .entry-meta { margin:0 0 .25rem; font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); letter-spacing:.03em; }
+    .entry-meta .sep { color:var(--separator); margin:0 .4rem; }
+    .entry-title { margin:0 0 .45rem; font-size:1.05rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .entry-title a { color:inherit; text-decoration:none; }
+    .entry-title a:hover { color:var(--accent); }
+    .entry-body p { margin:0 0 .6rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .entry-body ul { margin:0 0 .6rem; padding-left:1.2rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .entry-body > :last-child { margin-bottom:0; }
+    .entry-sources { margin:.55rem 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.25rem; }
+    .entry-sources li { position:relative; padding-left:1.1rem; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); }
+    .entry-sources li::before { content:"↗"; position:absolute; left:0; top:0; color:var(--muted); }
+    .entry-sources a { text-decoration:none; color:var(--muted); }
+    .entry-sources a:hover { color:var(--accent); text-decoration:underline; }
+    .entry-also { margin:.45rem 0 0; font-size:.8125rem; color:var(--muted); }
+    .topic-more, .topic-evidence details { margin:.2rem 0 0; padding:0; border:0; border-radius: var(--radius-control);
+      background:transparent; }
+    .topic-more > summary { padding:.8rem 0; }
+    @media (pointer: coarse) { .topic-more > summary, .topic-evidence details > summary { border-block:7px solid transparent; margin-block:-7px; background-clip:padding-box; } }
+
+    /* /map additions */
+    .map-row-meta { margin:.45rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; letter-spacing:.04em; color:var(--muted); }
+    .map-recent { margin:2rem 0 0; padding:1.1rem 1.2rem; border: 1px solid var(--border);
+      background:var(--brief-wash); border-radius: 12px; }
+    .map-recent h2 { margin:0; font-family:var(--font-display);
+      font-size:1.35rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .map-recent-lede { margin:.3rem 0 .9rem; font-size:.875rem; color:var(--muted); }
+    .evidence-list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .evidence-list li { font-size:.9375rem; line-height:calc(1.45 + var(--lead, 0)); }
+    .evidence-list .ev-story a { font-weight:600; text-decoration:none; }
+    .evidence-list a { text-decoration:none; }
+    .evidence-list a:hover { text-decoration:underline; }
+    .evidence-list .ev-kind { font-family:var(--font-mono); font-size:.75rem;
+      color:var(--muted); margin-left:.4rem; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
+
+    /* ---- /map : knowledge universe (orbit view) ----
+       The viewport is deliberately deep-space dark in BOTH themes — it is an
+       instrument screen framed by the page, not a themed surface. All ku-*
+       colors are therefore hardcoded to the dark palette. */
+    .ku { margin:2rem 0 .4rem; }
+    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
+    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
+    .ku-legend { margin-left:auto; font-family:var(--font-mono);
+      font-size:.75rem; color:var(--muted); }
+    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
+      background:#070b16; border:1px solid var(--border); border-radius:3px; }
+    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
+      cursor:grab; touch-action:pan-y; }
+    .ku-canvas:active { cursor:grabbing; }
+    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
+    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
+    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
+      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
+    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
+      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
+    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
+      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
+    .ku-hud button:hover { border-color:#8fd3ff; }
+    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
+    .ku-step:hover { color:#8fd3ff; }
+    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
+      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
+    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
+      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
+      letter-spacing: 0; text-transform: none; }
+    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
+    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
+    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
+      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
+      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
+      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
+    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
+      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
+    .ku-panel h3 { margin:0; font-family:var(--font-display);
+      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
+    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
+      font-size:.75rem; color:#9aa6b6; }
+    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
+      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
+    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
+    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
+    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
+    .ku-row:last-child { border-bottom:0; }
+    .ku-row-solution { padding-left:1.15rem; }
+    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
+    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
+    .ku-dot-read { background:#3a465c; }
+    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
+    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
+    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
+    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
+      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
+    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
+      border:1px solid; border-radius:2px; }
+    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
+    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
+    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
+      font-size:.75rem; color:#7f8ca3; }
+    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
+      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
+
+    @media (max-width:620px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .map .wiki-headline { font-size:calc(2.6rem * var(--display-scale, 1)); }
+      .map-row { grid-template-columns:1fr; }
+      .map-obstacle { border-right:0; border-bottom:1px solid var(--border);
+        padding:1.1rem 0 1rem; }
+      .map-solutions { padding:1rem 0 1.2rem; }
+      .topic-section { grid-template-columns:1fr; gap:.5rem; }
+      .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
+      .map-recent { padding:1rem .9rem; }
+      .ku-stage { height:clamp(380px,58vh,520px); }
+      .ku-legend { margin-left:0; }
+      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
+      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
+      /* the bottom-sheet panel covers the stepper — one control at a time */
+      .ku-has-panel .ku-hud { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/map">
+      <div class="site-bar">
+        <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>Agent Know-How</h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
+        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
+        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
+        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
+        <a href="/storylines" data-site-destination="/storylines">故事線</a>
+        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
+        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
+        <a href="/models" data-site-destination="/models">模型雷達</a>
+        <a href="/skills" data-site-destination="/skills">技能雷達</a>
+        <a href="/voices" data-site-destination="/voices">觀點</a>
+        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="頁面操作">
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/agent-orchestration" data-share-title="編排模式：拓撲、交接與 harness" data-copied-label="已複製連結">分享此頁</button>
+        <a class="site-language-action" href="/topic/agent-orchestration" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a> <a class="site-language-action" href="/ko/topic/agent-orchestration" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a> <a class="site-language-action" href="/ru/topic/agent-orchestration" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+
+    </header>
+
+    <section id="recap">
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">編排模式：拓撲、交接與 harness</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>35 entries<span class="sep">·</span>36 sources<span class="sep">·</span>updated 2026-12-04</p></section>
+      <!-- range is included in the custom hero -->
+
+      <div class="topic"><div class="topic-lead"><p>編排是多代理系統的控制平面：工作如何拆解、由哪個代理負責什麼、代理之間如何交接，以及（若有的話）由誰主導。所選擇的模式（集中式編排器或去中心化、固定圖或依任務動態產生）決定了整個系統的成本、延遲與可靠性上限。</p></div>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></li><li><a href="/topic/agent-planning">Agents plan multi-step work badly — they loop, stall, or skip steps</a></li><li><a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></li></ul></div></aside>
+<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/agent-orchestration#2026-12-04-bitter-lesson-retires-workflows">評論文章：每一代模型都會淘汰為上一代打造的工作流程，因此限制性的 harness 會損害品質</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/agent-orchestration#2026-12-03-ext-verified-harness-policies">代理透過具型別的 hook 撰寫 harness 政策；SMT 驗證器在載入前逐一證明其正確性</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><a href="/topic/agent-orchestration#2026-12-02-freehand-harness-decides-least">Freehand：一個 shell、記憶體與計量器，在前沿模型上勝過官方 harness，成本低 49%</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><a href="/topic/agent-orchestration#2026-12-01-cuga-vakra-harness-config">僅調整 harness，IBM 的 CUGA 在相同模型下於 VAKRA 多跳任務從 19% 提升到 53%</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/agent-orchestration#2026-11-28-muxlio-immutable-plan-runs">Muxlio 將助理撰寫的工作流程編譯成不可變計畫，由持久協調器執行</a></span></li></ol></div></section>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>編排正逐漸趨向<strong>以程式碼撰寫協調邏輯</strong>。Harness 由程式驅動 fan-out（Deep Agents 的動態子代理）、依任務產生 harness，或讓一段單純的腳本同時啟動 Claude Code、Codex 與其他代理。控制流程成為包覆在非確定性代理外的確定性、可測試程式碼。</p>
+<p><strong>Harness 的影響可能比模型更大，而合適的預設組合取決於模型等級。</strong>更換 harness 後，一個開放權重模型的任務完成率從 30% 提升到 81%，Hugging Face 現在也訓練 RL 轉接器，讓模型針對單一 harness 調校。在前沿模型上趨勢則相反：Freehand 只給模型一個 shell、自己的記憶體和成本計量器，在 11 個設定中全數勝過所有官方 harness，成本還低 49%；但在較低階的模型上，規範式 harness 仍然勝出。</p>
+<p><strong>拓撲是一項成本決策。</strong>集中式編排器容易追蹤，但會成為瓶頸；一項研究中，移除它使任務成本降低約 50%。價值在於代理之間的介面契約，而輸出符合 schema 並不代表任務結果正確。</p>
+<p><strong>執行期基礎架構是承重結構。</strong>每個子代理在哪裡執行、看得到什麼狀態，以及工作如何在當機後存續，決定了可靠性。可用做法包括 Postgres 方案（<code>SKIP LOCKED</code> 派送、檢查點、租約）、具備死信狀態的佇列，以及將工作流程編譯成不可變計畫的協調器。復原的粒度也越來越細：只重新執行失敗節點的後代節點，在一項基準測試中復原了所有任務，而整條軌跡重播僅為 55%。</p>
+<p><strong>Harness 正成為託管平台。</strong>Microsoft 的 Agent Framework 與 Foundry Hosted Agents 已正式推出（GA），LangChain 的 Managed Deep Agents 處於 beta，OpenAI 則將 Codex harness 作為服務販售。iFood 等大型內部平台，則把橫跨 15,000 個儲存庫的雜務變成 API 呼叫。</p>
+<p>懸而未決的問題是要自行掌握哪一層。託管執行環境省去了底層雜務，卻把持久狀態、記憶體與評估綁在單一供應商上；由程式碼驅動、不限供應商的編排能保有可攜性，代價是得自行維運基礎架構。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>集中式編排器容易追蹤與除錯，但會限制吞吐量並形成瓶頸；去中心化拓撲可擴展且降低成本，但較難觀測，也可能死結或出現分歧。動態產生的編排能依任務調整，但比固定圖更難預測、更難測試。更多代理與更多協調幾乎總是消耗更多 token 並增加延遲，因此只有在任務確實可拆解、交接成本低且型別明確時，這種模式才划算，否則編排開銷純屬損失。</p>
+<p>託管執行環境省去了佇列、檢查點與沙箱的底層雜務，但會把持久狀態與評估綁定在單一供應商的平台上。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>這是披著 LLM 外衣的分散式系統設計：拓撲選擇、背壓、交接 schema 與故障隔離。可行的做法是預設使用單一代理，只在任務能乾淨拆解時才採用編排；在能追蹤的前提下，優先選擇去中心化或基於契約的交接，而非臃腫的集中式協調器；並在上線前衡量（參見<a href="/topic/agent-benchmarks">代理基準測試</a>），確認多代理版本在成本與可靠性上確實優於單一代理基線。</p></div></section>
+<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>35</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-code-driven">以程式碼撰寫協調邏輯，而非工具呼叫<span class="count">6</span></a></li><li><a href="#theme-orchestrator-tooling">開源編排器與多模型路由器<span class="count">8</span></a></li><li><a href="#theme-runtime-substrate">代理底層的持久執行環境<span class="count">8</span></a></li><li><a href="#theme-harness-choice">選擇 harness：框架、託管執行環境與可攜性<span class="count">13</span></a></li></ul></nav><section class="topic-theme" id="theme-code-driven"><header class="topic-theme-head"><h3>以程式碼撰寫協調邏輯，而非工具呼叫</h3><span class="topic-theme-meta">6 entries · latest Nov 8, 2026</span><p>Harness 現在由程式驅動子代理 fan-out，可依任務動態產生，或以單純的 JavaScript 或 Python 撰寫，因此涵蓋範圍來自控制流程，而且一段腳本即可混用不同供應商的代理。</p></header><article class="wiki-entry" id="2026-11-08-framer-streams-agent-code-execution"><p class="entry-meta"><time datetime="2026-11-08">Nov 8, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-08-framer-streams-agent-code-execution">Framer 的 harness 在代理撰寫的程式碼串流時就執行，工具步驟減少為一半</a></h4><div class="entry-body"><p>Framer 以一種由代理撰寫 JavaScript 程式的 harness，取代原本逐次編輯的 DSL harness。該程式會檢視文件樹並套用數百項變更，無須每個決策都回頭詢問模型。執行階段會把傳入的程式碼編譯成 cell，並在模型仍在生成時就開始執行，因此編輯結果能提早顯示在畫布上。</p>
+<p>當較早的 cell 違反假設時，串流會被中止，以避免後續輸出 token 的費用，錯誤則回傳以便重試。Framer 提出的廠商自報平均數據為：每則訊息的工具步驟減少為 2 分之 1，快取輸入 token 減少 39%，且未測得品質損失，成本最多降低 33%，延遲最多降低 20%。</p>
+<p>對建構者而言：串流執行讓快速失敗（fail-fast）成為一種成本控制手段。</p></div><ul class="entry-sources"><li><a href="/story/c430d9570f8f07c3">Harness 2: executing agent code as it streams</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-07-21-h5i-python-sdk"><p class="entry-meta"><time datetime="2026-07-21">Jul 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-21-h5i-python-sdk">h5i-python 以 Python 程式執行橫跨 Claude Code 與 Codex 的多代理程式開發工作流程</a></h4><div class="entry-body"><p>h5i-python 是 h5i orchestra 引擎的 SDK，可將<strong>跨 Claude Code、Codex 及其他執行環境的多代理程式開發工作流程，定義並執行為一般的 Python 程式</strong>。</p>
+<p>這是 Omegacode 理念在另一種語言上的延伸：協調是可攜的程式碼，而非針對各供應商的整合。</p></div><ul class="entry-sources"><li><a href="/story/4d5ebc5e9dfb5949">Show HN: H5i-Python: Python SDK for Programmable Multi-Agent Orchestration</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-07-10-bytechef-agent-loop-workflow-step"><p class="entry-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-10-bytechef-agent-loop-workflow-step">Bytechef 將完整的代理迴圈嵌入低程式碼工作流程中，作為其中一個步驟</a></h4><div class="entry-body"><p>開源工作流程自動化平台 Bytechef 將完整的代理迴圈（模型呼叫、工具調用、觀察、下一步決策）內嵌為<strong>可拖放的工作流程步驟</strong>，可觸發一般步驟，也可被一般步驟觸發。代理的決策、工具呼叫與人工核准共用同一條稽核軌跡。</p>
+<p>代理與工作流程不再是各自獨立的層級。這是「將協調放進一般程式碼」模式的視覺化建構器版本。</p></div><ul class="entry-sources"><li><a href="/story/d1a43a5f27d69d48">Bytechef open source platform for AI agent orchestration and workflow automation</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-07-05-omegacode-cross-provider-workflows"><p class="entry-meta"><time datetime="2026-07-05">Jul 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-05-omegacode-cross-provider-workflows">Omegacode 在單一 JavaScript 工作流程中混用 Codex、Claude Code、OpenCode 與 pi 代理</a></h4><div class="entry-body"><p>Omegacode 以純 JavaScript 組合 <code>agent()</code>、<code>parallel()</code>、<code>pipeline()</code> 與 <code>phase()</code> 呼叫，且<strong>任何 <code>agent()</code> 呼叫都能在同一份腳本中啟動 Codex、Claude Code、OpenCode 或 pi 代理</strong>。</p>
+<p>其內建模式包括對抗式程式碼審查與模型對決，以供應商組合作為設計槓桿：利用不同模型之間低相關的錯誤，而非依賴單一「最佳」代理。由程式碼驅動的協調不再受限於單一框架。</p></div><ul class="entry-sources"><li><a href="/story/21835f1d1d66cb1d">Omegacode: Code based orchestration for any coding agent</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-06-30-deep-agents-dynamic-subagents"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-deep-agents-dynamic-subagents">Deep Agents 動態子代理由程式碼驅動 fan-out，而非每個 worker 各用一次工具呼叫</a></h4><div class="entry-body"><p>LangChain 在 Deep Agents 中推出的<strong>動態子代理</strong>，改由程式來協調子代理，而不是讓模型為每個工作者各發出一次工具呼叫。涵蓋率由<strong>控制流程保證</strong>：扇出中的每個項目都會有工作者處理，是因為程式碼這樣規定，而不是因為模型記得去呼叫。</p>
+<p>協調層成為包覆在非確定性代理外的一般、確定且可測試的程式碼。</p></div><ul class="entry-sources"><li><a href="/story/f27164f724f79fa3">Introducing Dynamic Subagents in Deep Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-06-19-claude-code-dynamic-workflows"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-claude-code-dynamic-workflows">Claude Code Dynamic Workflows 會為每項任務產生專屬的執行 harness</a></h4><div class="entry-body"><p>Anthropic 說明了 Claude Code <strong>Dynamic Workflows</strong> 背後的協調機制：系統不採用單一固定形態，而是<strong>為每項任務產生客製化的執行框架</strong>，以協調一組子代理。</p>
+<p>控制流程成為模型針對當前工作所撰寫的內容。它能依任務調整，但產生出的框架比固定的圖更難預測與測試，因此需要追蹤執行過程才能除錯。</p></div><ul class="entry-sources"><li><a href="/story/e7f12e82187d72de">Anthropic Explains How Claude Builds Its Own Execution Harnesses</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article></details></section><section class="topic-theme" id="theme-orchestrator-tooling"><header class="topic-theme-head"><h3>開源編排器與多模型路由器</h3><span class="topic-theme-meta">8 entries · latest Nov 25, 2026</span><p>一波開源與廠商編排器能在不同模型間路由步驟，並讓子代理的串接關係可見；多數仍處早期，但價值落在路由與交接層，而非代理本身。</p></header><article class="wiki-entry" id="2026-11-25-ifood-remote-agents-platform"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>2 sources</p><h4 class="entry-title"><a href="#2026-11-25-ifood-remote-agents-platform">iFood 將橫跨 15,000 個儲存庫的雜務轉為會回傳 merge request 的 API 呼叫</a></h4><div class="entry-body"><p>iFood&#x27;s <strong>Remote Agents Platform</strong> handles recurring per-repo work (standards validation, vulnerable-dependency fixes, analyses) across more than <strong>15,000</strong> repositories. A team delegates a task by API; a coding agent runs in a remote sandbox; the result comes back as a merge request for human review. The company says its internal security platform more than <strong>doubled</strong> vulnerabilities fixed after adoption (customer story published by OpenAI).</p>
+<p>For builders: fleet-wide chores are easy one at a time and expensive at scale. A task API with sandboxed execution and merge-request output gives one integration point to govern, review, and meter.</p></div><ul class="entry-sources"><li><a href="/story/89a905d5eae9fa3e">How iFood scales coding agents across 15,000 repositories</a></li><li><a href="/story/8655fa232145e922">How iFood scales coding agents across 15,000 repositories</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/proving-agent-roi">Proving agent ROI and measuring cost efficiency is hard</a></p></article><article class="wiki-entry" id="2026-09-06-hydrafusion-multi-model-routing"><p class="entry-meta"><time datetime="2026-09-06">Sep 6, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-06-hydrafusion-multi-model-routing">GitHub HydraFusion 在不同模型間路由程式開發步驟，離線測試中與 Opus 5 基線相當</a></h4><div class="entry-body"><p>GitHub 的 <strong>Project HydraFusion</strong> 會把程式開發工作流程的每個步驟，路由給該步驟所需的模型。在<strong>受控的離線評估</strong>中，其選擇性工作流程達到或超越 Opus 5 基準，同時降低了預估的工作流程成本。該專案以研究預覽形式在 GitHub Copilot 中提供。</p>
+<p>異質模型協作進入了工程師每天都在使用的工具。相關數字為廠商自報且屬離線評估；成本面向請見 <a href="/topic/agent-cost">agent cost</a>。</p></div><ul class="entry-sources"><li><a href="/story/2ff277e441a4b0da">Project HydraFusion: Frontier quality via multi-model orchestration</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-09-05-intent-open-source"><p class="entry-meta"><time datetime="2026-09-05">Sep 5, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-05-intent-open-source">Intent 開源一款專為數百個平行代理打造的程式開發代理編排器</a></h4><div class="entry-body"><p>Intent 是一款程式開發代理協調器，設計用於在隔離的工作空間中<strong>平行執行數百個代理</strong>，現已開源。Coordinator 代理會把既定意圖轉成規格，專責代理依據規格執行並共享上下文，git 整合則負責提交與審查。</p>
+<p>它瞄準代理數量龐大的情境，在這種情境下，是由規格與工作空間隔離來承擔協調工作，而非小型固定拓撲。</p></div><ul class="entry-sources"><li><a href="/story/77a9df3e7c144125">Intent, a high-scale coding agent orchestrator, is now open source</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><details class="topic-more"><summary>Show 5 earlier entries</summary><article class="wiki-entry" id="2026-08-30-open-session-self-hosted-orchestrator"><p class="entry-meta"><time datetime="2026-08-30">Aug 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-30-open-session-self-hosted-orchestrator">Tella 開源 Open Session，一款可自行託管、不限模型的代理編排器</a></h4><div class="entry-body"><p><strong>Open Session</strong> 是可自行託管、以雲端為基礎的代理協調器，可搭配任何模型，或同時使用多個模型。它最初是 Tella 的內部應用程式，全團隊用於產品開發、客戶支援、營運與資料分析。</p>
+<p>與這波發表的多數產品不同，它在<strong>發布前就已在正式環境中內部試用（dogfooding）</strong>。據稱其動機在於現有工具缺乏適應性。</p></div><ul class="entry-sources"><li><a href="/story/9192364e45f2dc82">Show HN: Open Session, the open-source cloud agent-orchestrator</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-06-29-rondoflow-visual-subagent-wiring"><p class="entry-meta"><time datetime="2026-06-29">Jun 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-29-rondoflow-visual-subagent-wiring">rondoflow 可視覺化串接 Claude Code 子代理</a></h4><div class="entry-body"><p>rondoflow 是一個視覺化協調介面，可用於<strong>手動串接 Claude Code 子代理</strong>。</p>
+<p>它讓交接圖變得可見且可編輯，而不是隱含在提示詞中。這是早期的 Show HN 專案。</p></div><ul class="entry-sources"><li><a href="/story/184459768c3c7f3a">Show HN: Visually orchestrate Claude Code AI agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-06-29-openorb-transparent-multi-agent"><p class="entry-meta"><time datetime="2026-06-29">Jun 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-29-openorb-transparent-multi-agent">OpenOrb 呈現多代理執行中每個代理的作為</a></h4><div class="entry-body"><p>OpenOrb 是一款以透明為優先的多代理工具，會<strong>呈現每個代理的行動</strong>，而不是只回傳最終答案。</p>
+<p>當多代理執行出錯時，首先需要的就是對交接過程的可見性。這是早期的 Show HN 專案。</p></div><ul class="entry-sources"><li><a href="/story/687049f045800948">Show HN: OpenOrb – I built a transparent multi-agent AI tool</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-06-29-kimchi-multi-model-coding-agent"><p class="entry-meta"><time datetime="2026-06-29">Jun 29, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-29-kimchi-multi-model-coding-agent">Kimchi 在終端機程式開發代理中內建多模型路由</a></h4><div class="entry-body"><p>Kimchi 是一款終端機程式開發代理，<strong>內建多模型協調</strong>，會將重構、程式碼生成等不同類型的工作交給不同的模型。</p>
+<p>異質模型協作從手動習慣轉變為代理本身的功能。這是早期開源專案，目前尚無採用數據。</p></div><ul class="entry-sources"><li><a href="/story/ba5ccf9069d7bcf3">Terminal coding agent powered by Kimchi&#x27;s multi-model orchestration</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-06-19-ask-hn-multi-llm-collaboration"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-ask-hn-multi-llm-collaboration">實務工作者希望有能讓各具專長的模型分工協作的框架</a></h4><div class="entry-body"><p>一則 Ask HN 討論串徵求能讓模型真正協作的多 LLM 框架。發文者的分工是：<strong>由 Gemini 負責高層次重構與架構，由 GPT/Claude 負責實作</strong>，並表示目前已手動進行這樣的交接。</p>
+<p>這項需求屬於路由與交接問題，而非模型問題。本頁後續介紹的工具（Kimchi、Omegacode、GitHub 的 HydraFusion）都是對此的回應。</p></div><ul class="entry-sources"><li><a href="/story/f961ee6418699914">Ask HN: Multi-LLM orchestration frameworks that collaborate?</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article></details></section><section class="topic-theme" id="theme-runtime-substrate"><header class="topic-theme-head"><h3>代理底層的持久執行環境</h3><span class="topic-theme-meta">8 entries · latest Nov 28, 2026</span><p>工作區配置、持久佇列、租約與檢查點是承重部分；可選方案從 Postgres 做法到專用核心，以及 Google 類似 Kubernetes 的 AX。</p></header><article class="wiki-entry" id="2026-11-28-muxlio-immutable-plan-runs"><p class="entry-meta"><time datetime="2026-11-28">Nov 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-28-muxlio-immutable-plan-runs">Muxlio 將助理撰寫的工作流程編譯成不可變計畫，由持久協調器執行</a></h4><div class="entry-body"><p>Muxlio 將撰寫與執行分離。Claude、Codex、Cursor 或其他助理負責撰寫工作流程，例如針對每個功能依序進行實作 → 審查 → 測試 → 修正 → 提交。Muxlio 把它編譯成不可變的計畫，並在協調器上執行。各步驟透過轉接器（代理 CLI、遠端 A2A 代理、shell 指令）交給 worker，執行過程可在內附的 UI 或透過 MCP 追蹤。</p>
+<p>該專案將範圍限定在需要相依步驟、驗證、重試或交接的多步驟工作，而非一次性的回答。文件涵蓋持久化執行、產出物儲存、成本核算與 Docker 沙箱。</p>
+<p>對開發者的意義：在執行前凍結計畫，可避免重試時改寫剩餘步驟，也能對照已核准的內容稽核實際執行了什麼。</p></div><ul class="entry-sources"><li><a href="/story/a15674a8bcd4b46d">Muxlio: Durable workflow orchestration for AI agents and tools</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/scalability">Agent infrastructure buckles under concurrency, not just load</a></p></article><article class="wiki-entry" id="2026-11-25-agent-kernel-subgraph-recovery"><p class="entry-meta"><time datetime="2026-11-25">Nov 25, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-25-agent-kernel-subgraph-recovery">Agent-Kernel 只重新執行失敗節點的後代節點：復原率 100%，整條軌跡重播為 55%</a></h4><div class="entry-body"><p>Agent-Kernel 將 Spark 與 Erlang/OTP 的子圖選擇性復原機制移植到 LLM 內容平面。遇到原始例外時，<strong>Sub-Graph Recovery</strong> 會重設失敗節點的後代節點，保留已完成的同層節點，並把各父節點的文字傳入子節點的提示詞，建立在具正式狀態保存保證的持久化基底上，且不需要訓練過的驗證器或規劃器。在 tau-bench、Gaia2、AutomationBench 與 InterruptBench 上共 <strong>14,434</strong> 次執行中，它在預算為 3 的條件下完全復原，而完整重播只達到 <strong>55%</strong>，速度比改造後的 Sherlock 回滾快約 <strong>10 倍</strong>。移除該機制後，成功率降至 <strong>39.4%</strong>；平行結構最高帶來 <strong>12.7 倍</strong>加速。</p>
+<p>對開發者的意義：把一次執行視為任務圖，只重試失敗的子樹，而非整條軌跡。</p></div><ul class="entry-sources"><li><a href="/story/11920e09b3795c97">fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></p></article><article class="wiki-entry" id="2026-11-07-async-agents-responsive-and-productive"><p class="entry-meta"><time datetime="2026-11-07">Nov 7, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-07-async-agents-responsive-and-productive">非同步代理在工作時必須保持回應：LangChain 表示舊有迴圈無法兩者兼顧</a></h4><div class="entry-body"><p>LangChain 主張（廠商文章），面對更大目標的代理需要同時具備兩項特性：<strong>即時回應</strong>，也就是在完整保留先前上下文的情況下立即處理新指令；以及<strong>高產出</strong>，也就是同時推進多項大型任務。該公司認為，多數團隊使用的單一阻塞式代理迴圈無法兼顧兩者，長任務執行期間，代理在完成前無法被呼叫。</p>
+<p>文章將這視為架構變更，而非提示詞變更：背景工作、任務中途引導與進度更新，都需要一個能在單次模型呼叫之外保存狀態的執行階段。</p>
+<p>對建構者而言：若使用者會要求改變執行中代理的方向，在增加更多平行度之前，應先規劃持久狀態、可中斷的執行與狀態回報。</p></div><ul class="entry-sources"><li><a href="/story/9c4184d44164e0d7">Agents Are Going Async</a></li></ul></article><details class="topic-more"><summary>Show 5 earlier entries</summary><article class="wiki-entry" id="2026-09-23-google-ax-agent-orchestrator"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-google-ax-agent-orchestrator">Google 開源 AX，一個類似 Kubernetes 的編排器，將代理作為有狀態的 actor 執行</a></h4><div class="entry-body"><p>Google 的 <strong>AX</strong> 在名為 Agent Substrate 的執行階段上運行自主代理工作負載，該執行階段把<strong>每個代理視為有狀態的 actor</strong>，而非無狀態的請求處理器。它會暫停與恢復任務，以節省資源並降低閒置階段的延遲，並由一個控制平面管理，該控制平面提供類似 Kubernetes 的任務與資源原語。</p>
+<p>代理的排程與生命週期管理以平台形式提供，團隊可整體採用，而不必自行以佇列與租約拼湊。</p></div><ul class="entry-sources"><li><a href="/story/0c87e9548be43d83">Google Open-Sources AX a Kubernetes Style Orchestrator for Autonomous AI Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-09-20-postgres-durable-workflows"><p class="entry-meta"><time datetime="2026-09-20">Sep 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-20-postgres-durable-workflows">僅靠 Postgres 就能為代理工作流程提供恰好一次的派送與當機復原</a></h4><div class="entry-body"><p>InfoQ 一篇文章說明如何在 Postgres 上建構持久工作流程，無須外部協調器：</p>
+<ul><li><code>SELECT ... FOR UPDATE SKIP LOCKED</code> 讓多個 worker 輪詢同一個佇列，同時每一列都只會被<strong>恰好一個 worker</strong> 認領。</li><li>以 <code>(execution_id, step_id)</code> 為主鍵的檢查點資料表，搭配 <code>ON CONFLICT DO NOTHING</code>，使當機後的重新執行成為無操作。</li><li>Worker 會定期更新 <code>lease_expires</code> 時間戳記的心跳；清掃程式會將逾時的執行重新加入佇列。</li><li>休眠與人工核准會以資料列形式保存，重新啟動後仍然存在。</li></ul>
+<p>據稱在 I/O 密集的管線中，單一執行個體每秒可處理數萬個步驟，且建立在多數團隊已在運行的基礎設施上。</p></div><ul class="entry-sources"><li><a href="/story/a1b76774e7222dee">Article: Implementing Durable Workflows on Postgres Without an External Orchestrator</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-09-20-enjambre-durable-swarm-kernel"><p class="entry-meta"><time datetime="2026-09-20">Sep 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-20-enjambre-durable-swarm-kernel">Enjambre 將持久佇列、租約與路由器打包成單一 SQLite 核心，供代理群使用</a></h4><div class="entry-body"><p>Enjambre 是以 SQLite 為基礎、供代理群使用的「核心」：包含具 DAG 相依關係的持久任務佇列、<strong>附冪等鍵的原子認領、自動過期的租約</strong>（存活狀態由心跳時間推算），以及會記錄任務失敗原因的死信狀態。其上還有在代理執行前強制檢查規則的權限閘門，以及依成功率、延遲與成本挑選代理的路由器。MCP 工具（<code>enqueue_task</code>、<code>claim_task</code>、<code>complete_task</code>）讓任何 MCP 用戶端都能驅動該佇列。</p>
+<p>專案仍在非常早期（約十次提交，尚無採用跡象），但它把 Postgres 做法所提供的保證整合成單一可部署單元。</p></div><ul class="entry-sources"><li><a href="/story/7292eba504d2de73">Enjambre – a durable kernel for swarms of AI agents (Python, MCP)</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-08-12-brex-runtime-agnostic-workflows"><p class="entry-meta"><time datetime="2026-08-12">Aug 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-12-brex-runtime-agnostic-workflows">Brex 以相同的代理工作流程程式碼，在正式環境於 Temporal 上執行，評估時則在程序內執行</a></h4><div class="entry-body"><p>Brex 以針對 <code>Steps</code> 介面的純業務函式撰寫工作流程邏輯，並抽換底層執行階段：正式環境使用 <strong>Temporal Cloud</strong>，在 Braintrust、Laminar 或 LangSmith 中進行評估時則使用行程內執行階段。上線的編排程式碼與被評估的是同一份。</p>
+<p>Temporal 執行階段使長時間運行的開戶代理完成率從約 <strong>96% 提高到 99.9%</strong>，且此模式驅動了 Brex 超過半數開戶申請的自動化決策。當執行階段成為可抽換的轉接器，持久性與快速的評估迭代就不必再互相取捨。</p></div><ul class="entry-sources"><li><a href="/story/a2351bb6d35107c3">Article: Runtime-Agnostic AI Workflows: A Pattern for Production Durability and Fast Eval Iteration</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-06-23-workspace-runtime-directories"><p class="entry-meta"><time datetime="2026-06-23">Jun 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-23-workspace-runtime-directories">建構編排函式庫，工作大多落在工作區、執行階段與目錄結構的設計</a></h4><div class="entry-body"><p>一篇關於設計代理協調函式庫的文章指出，關鍵的決策在於<strong>每個子代理在哪裡執行、能看到哪些檔案系統與狀態，以及其輸出如何隔離與收集</strong>，而不是巧妙的代理角色設計。</p>
+<p>協調既是控制流程問題，也同樣是執行環境問題。需為這些底層管線預留預算。</p></div><ul class="entry-sources"><li><a href="/story/296564a4c4e09d02">Workspace, Runtime, and Directories – Designing an Agent Orchestration Library</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article></details></section><section class="topic-theme" id="theme-harness-choice"><header class="topic-theme-head"><h3>選擇 harness：框架、託管執行環境與可攜性</h3><span class="topic-theme-meta">13 entries · latest Dec 4, 2026</span><p>Microsoft、LangChain 與 OpenAI 將 harness 作為託管執行環境販售，而證據顯示最佳 harness 取決於模型等級，極簡 harness 在前沿模型上勝出。</p></header><article class="wiki-entry" id="2026-12-04-bitter-lesson-retires-workflows"><p class="entry-meta"><time datetime="2026-12-04">Dec 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-04-bitter-lesson-retires-workflows">評論文章：每一代模型都會淘汰為上一代打造的工作流程，因此限制性的 harness 會損害品質</a></h4><div class="entry-body"><p>Stanislav Zmiev 認為，計畫模式、規格驅動開發、審查迴圈與「軟體工廠」，各自解決的是某一代模型的弱點，之後卻在模型進步後仍被沿用。他把每種工作流程對應到讓它不再必要的模型，例如 GPT-5.4 不需要計畫模式，也能追蹤很長的任務清單。</p>
+<p>他的佐證屬於二手資料：Dan Luu 讓代理實作 Zstd，測試 26 條測試指示，結果不加任何額外指示的得分遠高於平均；另有 DeepSWE 的測試，近乎裸機的 mini-swe-agent 表現與 Claude Code 和 Codex CLI 相當。</p>
+<p>對開發者的意義：這是個人意見，且僅與此主題下針對前沿模型的實測結果相符。更換模型等級時，應重新測試每一條 harness 規則，並刪除不再有效益的規則。</p></div><ul class="entry-sources"><li><a href="/story/7741a74a0ba64348">The Bitter Lesson Ate Your AI Factory</a></li></ul></article><article class="wiki-entry" id="2026-12-03-ext-verified-harness-policies"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-ext-verified-harness-policies">代理透過具型別的 hook 撰寫 harness 政策；SMT 驗證器在載入前逐一證明其正確性</a></h4><div class="entry-body"><p>UT Austin 的 ext 讓代理透過受限語言中的具型別 hook，自行調校 harness，例如何時壓縮上下文、投入多少推理。任何策略載入前，Z3 驗證器會證明該策略對所有有效輸入都遵守內建規則與營運方規則。它不需修改原始碼即可包裝 Claude Code。</p>
+<p>在 550 多次執行中，ext 記錄到零次違規；在一項 120 萬 token 的任務中，六次執行全都守住 0.30 美元的預算，而 Exo 有兩次超支。在 200K 視窗的稽核任務中，原版 Sonnet 4.6 因壓縮反覆震盪而中止，ext 則拿下 199/204 與 204/204。一套可重複使用的策略，在成本相同下讓 Opus 的程式解題成績從 14/27 提升到 22/27（作者自行回報，程式碼尚未釋出）。</p>
+<p>對開發者的意義：只要 hook 介面窄到足以驗證，自我調校的 harness 就是安全的。</p></div><ul class="entry-sources"><li><a href="/story/93d76462df70b8ca">Agent Harnesses Need Their eBPF</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/context-compaction">Context compaction: summarize, compress, and curate the working set</a>, <a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></p></article><article class="wiki-entry" id="2026-12-02-freehand-harness-decides-least"><p class="entry-meta"><time datetime="2026-12-02">Dec 2, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-02-freehand-harness-decides-least">Freehand：一個 shell、記憶體與計量器，在前沿模型上勝過官方 harness，成本低 49%</a></h4><div class="entry-body"><p>Microsoft&#x27;s <strong>Freehand</strong> harness drops most fixed decisions (task prompts, tool suites, timeouts, threshold compaction) and gives the model a shell, its own memory, and a cost meter. Across five domains and three frontier families, it beat each model&#x27;s first-party harness (Codex, Claude Code, Gemini CLI) in <strong>all 11 settings, by 5.1 points on average at 49% lower cost</strong>. Competing harnesses took 17-62% longer in a side-by-side rerun.</p>
+<p>The result flips for lower-tier models, where the first-party harnesses win again.</p>
+<p>For builders: harness presets are model-tier dependent. Re-test a prescriptive harness when you move to a stronger model instead of assuming its scaffolding still helps.</p></div><ul class="entry-sources"><li><a href="/story/2cea53ca21606176">Freehand: The Bitter Lesson Comes to Agent Harnesses</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a>, <a href="/topic/context-compaction">Context compaction: summarize, compress, and curate the working set</a></p></article><details class="topic-more"><summary>Show 10 earlier entries</summary><article class="wiki-entry" id="2026-12-01-cuga-vakra-harness-config"><p class="entry-meta"><time datetime="2026-12-01">Dec 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-01-cuga-vakra-harness-config">僅調整 harness，IBM 的 CUGA 在相同模型下於 VAKRA 多跳任務從 19% 提升到 53%</a></h4><div class="entry-body"><p>IBM Research 固定使用 GPT-OSS-120B，只更動 CUGA 的 harness：工具選擇、多步驟執行與答案產生。多跳任務成功率從 <strong>19% 升至 52.8%</strong>，且在同一模型上，CUGA 於 VAKRA 的四項能力全面勝過 LangGraph ReAct 代理。這些改動以可重複使用的開源設定選項釋出，而非針對特定基準測試的程式碼。</p>
+<p>對開發者的意義：在花錢升級更大的模型之前，先測試 harness 設定。在這項基準測試上，它們的價值超過多數模型升級。</p></div><ul class="entry-sources"><li><a href="/story/167cc122864d48b1">Harness Engineering Through Configuration: What VAKRA Taught CUGA</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></p></article><article class="wiki-entry" id="2026-11-23-schema-validated-workflow-benchmark"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-schema-validated-workflow-benchmark">六個 Python 技術堆疊執行同一結構化工作流程：輸出符合 schema 並不代表任務正確</a></h4><div class="entry-body"><p>一項基準測試協定讓 PydanticAI、LangGraph、DSPy、CrewAI、Agno 與純 SDK 執行相同的商業工作流程（擷取、合規問答等）。整體 schema 有效率為 0.684，平均自動化品質為 0.638。PydanticAI、LangGraph 與 DSPy 的有效率接近滿分，品質為 <strong>0.91-0.94</strong>；SDK、Agno 與 CrewAI 則明顯較低，其中 CrewAI 出現工作流程崩潰。</p>
+<p>符合 schema 的輸出仍引來許多任務品質標記。作者將結果視為設定層面的發現，而非函式庫功能的證明。對開發者的意義：在自己的評估中，應分開評分可解析性與正確性。</p></div><ul class="entry-sources"><li><a href="/story/81a62c33127d0095">Schema-Validated LLM Workflows: A Benchmark Protocol and Comparative Evaluation Across Six Python Implementations</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-11-20-harness-adapters-rl-per-harness"><p class="entry-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-20-harness-adapters-rl-per-harness">Hugging Face 訓練 RL harness 轉接器，使開放模型針對單一代理 harness 與任務組合調校</a></h4><div class="entry-body"><p>Hugging Face 的 harness-adapters 文章指出，通用模型在任何特定 harness 內，都有未被發揮的準確度與效率。解法是在自己的任務分布上，<em>透過</em>目標 harness 進行強化學習，為該模型與 harness 的組合產生轉接器。文中的實作範例是針對 Terminal-Bench 2.1 調校 Qwen3.8-27B。</p>
+<p>對開發者而言，重點是 harness 與模型的選擇已無法分開考量：針對自家 harness 調適過的開放模型，能以更低成本在自身工作負載上勝過更大的通用模型。代價是轉接器只適用於該 harness，因此更換 harness 就得重新訓練。</p></div><ul class="entry-sources"><li><a href="/story/701a571706ec6c00">Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-11-17-harness-progress-effect-on-small-models"><p class="entry-meta"><time datetime="2026-11-17">Nov 17, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-17-harness-progress-effect-on-small-models">在小型本地模型上，harness 決定一次執行是否會產出內容；85 次空執行仍正常結束</a></h4><div class="entry-body"><p>一項階梯式研究將五種已發行的 harness 與 18 項產出檔案型任務交叉測試，使用從 0.75B 到 4.7B 的開放權重模型，另有一個 35.5B 的基準點。其中一個控制完成判定的 harness Mingbird，在每種規模下的平均值都最高。</p>
+<p>它的優勢來自任務推進，而非完成檢查。停用全部六項可執行檢查，平均值變動最多 0.117，且每個區間都包含零；而移除一條阻擋重複的規則，在 0.75B 時損失 <strong>0.411</strong>。在 357 次可用的執行中，有 <strong>127</strong> 次未留下任何宣告的產出檔案，其中 <strong>85</strong> 次還正常結束。</p>
+<p>對開發者的意義：對小模型而言，打破迴圈的規則比完成閘門更重要。評分應依磁碟上的產出檔案，而非結束狀態。</p></div><ul class="entry-sources"><li><a href="/story/45715d71fbcd02a8">Harness Leverage Across Model Size: A Ladder of Five Local Agent Harnesses from 0.75B to 4.7B</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></p></article><article class="wiki-entry" id="2026-11-04-cuga-harness-30-to-81"><p class="entry-meta"><time datetime="2026-11-04">Nov 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-04-cuga-harness-30-to-81">更換 harness 使一個開放權重模型的任務完成率從 30% 提升到 81%</a></h4><div class="entry-body"><p>IBM Research 讓 CUGA、Hermes 與 Deep Agents 使用同一個開放權重模型，執行 90 項 AppWorld 任務。光是 harness 不同，完成率就從 30% 到 81% 不等（自行執行，由廠商撰寫）。文章並引用另一項分析，指出同一個模型在不同 harness 下的表現從 23% 提高到 52%。</p>
+<p>對建構者而言：市面上已有近 200 種 harness，選擇前應先以自己的任務對兩、三種進行基準測試。CUGA 的訴求還包括由 harness 強制執行的規則與邊界內部署，而這項基準測試並未涵蓋這些部分。</p></div><ul class="entry-sources"><li><a href="/story/b05fd13d79e76b34">Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA?</a></li></ul></article><article class="wiki-entry" id="2026-09-12-openai-agents-api"><p class="entry-meta"><time datetime="2026-09-12">Sep 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-12-openai-agents-api">OpenAI 的 Agents API 將 Codex harness 作為託管雲端代理服務提供</a></h4><div class="entry-body"><p>OpenAI 的 <strong>Agents API</strong> 是由 <strong>Codex harness 驅動</strong>的代管服務，用於建構與啟動雲端代理，編排、長時間運行的工作階段與工具使用皆由平台處理。</p>
+<p>訓練模型的實驗室如今也把 harness 當成執行階段販售，加入 Microsoft 與 LangChain 的行列。這是又一個代管選項，需與 AWS 所提出的可攜性論點一併權衡。</p></div><ul class="entry-sources"><li><a href="/story/b32e9b8471353987">Introducing the Agents API</a></li></ul></article><article class="wiki-entry" id="2026-08-20-aws-multi-agent-without-lock-in"><p class="entry-meta"><time datetime="2026-08-20">Aug 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-20-aws-multi-agent-without-lock-in">AWS：應採用能在多框架、多模型環境中通用的編排模式</a></h4><div class="entry-body"><p>AWS 多代理系列的第二篇文章指出，運行多個代理式系統的組織，本來就處於同時存在多種框架、模型與供應商的<strong>「全面多元」環境</strong>。文章主張採用能在這種組合變動時，讓各系統保持可組合性的模式。</p>
+<p>這與本頁的代管執行階段發表形成對照：各團隊獨立做出的 harness 選擇，一旦系統必須一同擴展，就會變得難以拆解且代價高昂。</p></div><ul class="entry-sources"><li><a href="/story/fc95810347d73a68">Scaling agentic AI: Enterprise patterns without vendor lock-in</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-08-09-managed-deep-agents-beta"><p class="entry-meta"><time datetime="2026-08-09">Aug 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-09-managed-deep-agents-beta">LangChain 的 Managed Deep Agents 將 harness 置於託管的 LangSmith 執行環境上</a></h4><div class="entry-body"><p><strong>Managed Deep Agents</strong> 進入公開測試版：將 Deep Agents harness 部署到代管的 LangSmith 執行階段，提供<strong>持久執行、記憶、沙箱、通道與評估</strong>。</p>
+<p>框架廠商現在為自家 harness 提供周邊的正式環境基礎設施，而不是把部署留給採用者自選的平台（Bedrock、Foundry）。需要權衡這種便利，與有多少資產因此依賴單一廠商的執行階段。</p></div><ul class="entry-sources"><li><a href="/story/b63273fd00b53bf8">Managed Deep Agents is now in public beta</a></li></ul></article><article class="wiki-entry" id="2026-08-03-microsoft-agent-framework-ga"><p class="entry-meta"><time datetime="2026-08-03">Aug 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-03-microsoft-agent-framework-ga">Microsoft Agent Framework harness 與 Foundry Hosted Agents 正式推出（GA）</a></h4><div class="entry-body"><p>Microsoft 的 Agent Framework（包含 Agent Harness、<strong>GitHub Copilot 與 Claude Agent SDK 連接器</strong>，以及編排模式，自 Build 2026 起皆已穩定）現已推出 harness 與 <strong>Foundry Hosted Agents 的正式發行版</strong>。</p>
+<p>這代表從需要自行組裝的 SDK，轉向受治理且有支援的代理執行階段。</p></div><ul class="entry-sources"><li><a href="/story/7f65b3c679e761ab">Microsoft Agent Framework Harness and Hosted Agents Reach General Availability</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article><article class="wiki-entry" id="2026-07-23-langgraph-workflow-fit-guide"><p class="entry-meta"><time datetime="2026-07-23">Jul 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-23-langgraph-workflow-fit-guide">LangGraph 的複雜度在長時間執行的有狀態工作流程中才值得，單純迴圈則不然</a></h4><div class="entry-body"><p>一份實務指南依工作流程的適用性來定位 LangGraph，而非將其視為通用的預設選擇。文中提供三個可執行的範例：<strong>具修復迴圈的 SQL 分析、帶證據把關的 RAG，以及具備中斷與檢查點復原的人工介入政策審查</strong>，說明型別化狀態、條件式路由、重試、中斷、檢查點與追蹤在哪些情境能發揮價值。</p>
+<p>對於較簡單的工作，指南建議採用 ReAct 風格的迴圈、以 schema 為先的工具，或 DSPy。選擇框架時，應依流程的狀態性與長時間執行程度而定。</p></div><ul class="entry-sources"><li><a href="/story/e6a4bc0259ec51da">Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article></details></section></section>
+<section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-12-04-coordinator-over-prompts-leads">A coordinator that prescribes the path makes lead agents hesitant and has them execute untested guesses</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-12-03-preregistered-handoffs">Preregistered tests of 8,000+ workflows find no handoff design that holds up; one agent is cheapest</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><span class="latest-topic">Agent benchmarks: fixed tasks that exercise real tool use</span><a href="/topic/agent-benchmarks#2026-11-26-shellbench-model-over-harness">ShellBench: on everyday tasks, model choice moves pass rates more than harness choice</a></span></li><li><time datetime="2026-11-23">Nov 23, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-11-23-pi-dash-django-to-rust">26 agents ported a 101K-line Django backend to Rust in ten days for about $350, per the vendor</a></span></li><li><time datetime="2026-11-23">Nov 23, 2026</time><span class="latest-main"><span class="latest-topic">Agents give fluent, confident-looking output even when it&#x27;s wrong</span><a href="/topic/agent-reliability#2026-11-23-harness-recovery-reports">Of 128 public reports on 50 agent harnesses, 15% describe full recovery from a failure</a></span></li><li><time datetime="2026-11-19">Nov 19, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-19-pi-adapter-thinking-off">An RL LoRA for Qwen3.8-27B matches max-effort thinking with thinking off at about 4.5x fewer tokens</a></span></li><li><time datetime="2026-11-17">Nov 17, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-17-harness-cost-rank-moves-with-model">Harness cost rank flips with the model, and 64.5% of spend goes to runs that fail</a></span></li><li><time datetime="2026-11-16">Nov 16, 2026</time><span class="latest-main"><span class="latest-topic">Agent benchmarks: fixed tasks that exercise real tool use</span><a href="/topic/agent-benchmarks#2026-11-16-harness-evals-model-held-fixed">Evaluate harness changes like model changes: hold the model fixed and run paired, repeated trials</a></span></li><li><time datetime="2026-11-13">Nov 13, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-11-13-delegation-no-consistent-gain">Delegating search to a sub-agent gives no consistent accuracy gain and hurts on facts the orchestrator lacks</a></span></li><li><time datetime="2026-11-07">Nov 7, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-07-approved-is-not-exactly-once">Human approval is not exactly-once: crash-and-resume replays an approved payment</a></span></li><li><time datetime="2026-09-10">Sep 10, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-09-10-deep-agents-context-modes">Deep Agents context modes let a subagent fork the supervisor&#x27;s context or start isolated</a></span></li><li><time datetime="2026-07-28">Jul 28, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-07-28-market-surveillance-langgraph-strands">AWS market-surveillance reference pairs LangGraph control flow with Strands agents on AgentCore</a></span></li></ol></div></section>
+<section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 36 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/7741a74a0ba64348">The Bitter Lesson Ate Your AI Factory</a></li><li class="ev-story"><a href="/story/93d76462df70b8ca">Agent Harnesses Need Their eBPF</a></li><li class="ev-story"><a href="/story/2cea53ca21606176">Freehand: The Bitter Lesson Comes to Agent Harnesses</a></li><li class="ev-story"><a href="/story/167cc122864d48b1">Harness Engineering Through Configuration: What VAKRA Taught CUGA</a></li><li class="ev-story"><a href="/story/a15674a8bcd4b46d">Muxlio: Durable workflow orchestration for AI agents and tools</a></li><li class="ev-story"><a href="/story/89a905d5eae9fa3e">How iFood scales coding agents across 15,000 repositories</a></li><li class="ev-story"><a href="/story/8655fa232145e922">How iFood scales coding agents across 15,000 repositories</a></li><li class="ev-story"><a href="/story/11920e09b3795c97">fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration</a></li><li class="ev-story"><a href="/story/81a62c33127d0095">Schema-Validated LLM Workflows: A Benchmark Protocol and Comparative Evaluation Across Six Python Implementations</a></li><li class="ev-story"><a href="/story/701a571706ec6c00">Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</a></li><li class="ev-story"><a href="/story/45715d71fbcd02a8">Harness Leverage Across Model Size: A Ladder of Five Local Agent Harnesses from 0.75B to 4.7B</a></li><li class="ev-story"><a href="/story/c430d9570f8f07c3">Harness 2: executing agent code as it streams</a></li><li class="ev-story"><a href="/story/9c4184d44164e0d7">Agents Are Going Async</a></li><li class="ev-story"><a href="/story/b05fd13d79e76b34">Same Model, Different Harness: CUGA, Hermes, and Deep Agents — When to Pick CUGA?</a></li><li class="ev-story"><a href="/story/0c87e9548be43d83">Google Open-Sources AX a Kubernetes Style Orchestrator for Autonomous AI Agents</a></li><li class="ev-story"><a href="/story/a1b76774e7222dee">Article: Implementing Durable Workflows on Postgres Without an External Orchestrator</a></li><li class="ev-story"><a href="/story/7292eba504d2de73">Enjambre – a durable kernel for swarms of AI agents (Python, MCP)</a></li><li class="ev-story"><a href="/story/b32e9b8471353987">Introducing the Agents API</a></li><li class="ev-story"><a href="/story/2ff277e441a4b0da">Project HydraFusion: Frontier quality via multi-model orchestration</a></li><li class="ev-story"><a href="/story/77a9df3e7c144125">Intent, a high-scale coding agent orchestrator, is now open source</a></li><li class="ev-story"><a href="/story/9192364e45f2dc82">Show HN: Open Session, the open-source cloud agent-orchestrator</a></li><li class="ev-story"><a href="/story/fc95810347d73a68">Scaling agentic AI: Enterprise patterns without vendor lock-in</a></li><li class="ev-story"><a href="/story/a2351bb6d35107c3">Article: Runtime-Agnostic AI Workflows: A Pattern for Production Durability and Fast Eval Iteration</a></li><li class="ev-story"><a href="/story/b63273fd00b53bf8">Managed Deep Agents is now in public beta</a></li><li class="ev-story"><a href="/story/7f65b3c679e761ab">Microsoft Agent Framework Harness and Hosted Agents Reach General Availability</a></li><li class="ev-story"><a href="/story/e6a4bc0259ec51da">Graph-Based Agentic AI with LangGraph: Workflow Pathways for Long-Running Stateful Business Processes</a></li><li class="ev-story"><a href="/story/4d5ebc5e9dfb5949">Show HN: H5i-Python: Python SDK for Programmable Multi-Agent Orchestration</a></li><li class="ev-story"><a href="/story/d1a43a5f27d69d48">Bytechef open source platform for AI agent orchestration and workflow automation</a></li><li class="ev-story"><a href="/story/21835f1d1d66cb1d">Omegacode: Code based orchestration for any coding agent</a></li><li class="ev-story"><a href="/story/f27164f724f79fa3">Introducing Dynamic Subagents in Deep Agents</a></li><li class="ev-story"><a href="/story/184459768c3c7f3a">Show HN: Visually orchestrate Claude Code AI agents</a></li><li class="ev-story"><a href="/story/687049f045800948">Show HN: OpenOrb – I built a transparent multi-agent AI tool</a></li><li class="ev-story"><a href="/story/ba5ccf9069d7bcf3">Terminal coding agent powered by Kimchi&#x27;s multi-model orchestration</a></li><li class="ev-story"><a href="/story/296564a4c4e09d02">Workspace, Runtime, and Directories – Designing an Agent Orchestration Library</a></li><li class="ev-story"><a href="/story/e7f12e82187d72de">Anthropic Explains How Claude Builds Its Own Execution Harnesses</a></li><li class="ev-story"><a href="/story/f961ee6418699914">Ask HN: Multi-LLM orchestration frameworks that collaborate?</a></li></ul></details></div></section>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', reveal);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal);
+  else reveal();
+})();
+</script></div>
+    </section>
+
+    <footer>
+      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
+      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

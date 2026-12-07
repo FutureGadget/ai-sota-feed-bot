@@ -1,0 +1,762 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/cost-controls",
+  "source_hash": "2e00f74a61171630b2451d883c959038ef07b16983dbcbd6c3c701bfee9d617a",
+  "translated_at": "2026-12-07T05:30:10.345490+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "cost-controls",
+  "kind": "solution",
+  "title": "成本控制：預算、計量與依任務歸因",
+  "area": null,
+  "status": "active",
+  "summary": "讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸因到工作單位（一個請求、一個 PR）；設定預算與硬性上限，讓失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些護欄設置於代理*外圍*，與降低 token 總量的架構手段互補。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>讓代理的支出可觀測且有上限：依任務、使用者與工具計量 token 用量；將用量歸因到工作單位（一個請求、一個 PR）；設定預算與硬性上限，讓失控的迴圈觸發限制，而不是直接反映在帳單上；並透過快取降低固定開銷。這些護欄設置於代理<em>外圍</em>，與降低 token 總量的架構手段互補。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>代理 FinOps 正從事後檢視月帳單，轉向在執行路徑中強制執行限制。</strong></p>\n<ul><li><strong>供應商主控台與閘道</strong>將用量分析與可強制執行的上限結合。Google Cloud 新增異常偵測，可指出造成暴增的 SKU，並提供最高 50% 的離峰折扣。Azure AI Gateway 現已正式推出（GA），可跨供應商追蹤每位使用者、每個團隊與每個代理的預估成本，並在達到預算時停止新的請求。</li><li><strong>歸因</strong>正轉向工作單位：每個 pull request 消耗的 token、開發者所執行的每個程式開發代理的成本，以及由託管代理執行的異常分流。</li><li><strong>硬性上限</strong>正移入代理內部。預算在每次模型呼叫前檢查，透過共用帳本跨程序共享，並延伸到付費 API 以及代理自行選擇的付費後端。平行工作者需要的是原子性預留，而非餘額檢查。目前的主張是上限應預設啟用。</li><li>穩定提示詞前綴的<strong>快取</strong>正成為框架預設。預先過濾可讓只有需要判斷的事件才送到代理，從入口處減少呼叫次數。</li></ul>\n<p><strong>共識是：無法計量的東西就無法控制。</strong>依任務計量是架構節省成效的基礎，也是團隊證明節省確實發生的方式。</p>\n<p><strong>尚未解決的問題是準確度與無聲失效。</strong>多數上限依據的是<em>預估</em>成本。預估曾漏掉區域加價，提示詞快取曾在閘道後無預警失效，而上限工具提出的最大幅度節省宣稱，也沒有公開方法論。預估值、快取命中率與上限應視為受監控的基礎設施，而不只是設定。</p>"
+    },
+    {
+      "heading": "Trade-offs",
+      "html": "<p>計量與歸因會增加額外的底層工作（token 計算、依任務與使用者標記），而且只有在有人負責預算時才能真正發揮作用。</p>\n<p>硬性上限能保護支出，但可能在最糟的時刻讓合理的長時間任務失敗，因此需要優雅降級，而非直接強制終止。</p>\n<p>快取只有在輸入確實重複時才能省錢，而且還會帶來失效與無聲未命中的問題。</p>\n<p>自行代管的路由器與閘道可擺脫供應商鎖定，但供應商整合、更新與稼動時間的負擔會轉移到營運團隊身上。</p>\n<p>這些控制措施只能<em>限制</em>成本，無法降低成本。真正的降幅來自架構（<a href=\"/topic/context-compaction\">壓縮</a>、<a href=\"/topic/agent-orchestration\">編排</a>、路由、低成本評判），因此控制措施只是底線，而非解方。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>這就是代理的 FinOps：差別在於產品擁有清楚的單位經濟效益，還是每個請求都在悄悄虧錢。</p>\n<p>計量每次執行，將成本歸因到任務與使用者，設定預算與上限並搭配合理的備援，同時快取可重複的內容。接著運用這些可見性，為真正能降低帳單的架構調整提供依據（見<a href=\"/topic/agent-cost\">代理成本</a>），並證明每項任務的投資報酬率（見<a href=\"/topic/proving-agent-roi\">證明代理 ROI</a>）。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "vendor-spend-controls",
+      "title": "供應商主控台新增分析、權限與支出上限",
+      "summary": "供應商主控台與多供應商閘道現可針對每位使用者、每個團隊與每個代理的預估支出強制執行上限；Google 新增異常根因分析，Azure AI Gateway 正式推出（GA）並支援計價預算。",
+      "count": 7
+    },
+    {
+      "key": "attribution",
+      "title": "將支出歸因到 PR、代理與異常",
+      "summary": "開源工具可將代理 token 歸因到單一 pull request，或開發者所執行的每個程式開發代理；AWS 則以託管代理執行異常分流。",
+      "count": 4
+    },
+    {
+      "key": "hard-caps",
+      "title": "在呼叫前執行的硬性上限，而非帳單出來之後",
+      "summary": "預算檢查正移入執行路徑，涵蓋每個程序、每個工作階段、多代理執行，以及代理發起的付款，並有人呼籲上限應預設啟用。",
+      "count": 8
+    },
+    {
+      "key": "caching-and-filtering",
+      "title": "快取與預先過濾降低固定開銷",
+      "summary": "穩定代理前綴的提示詞快取正成為框架預設，KV 重用也延伸到圖片，但快取會無聲失效，需要持續監控。",
+      "count": 5
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-03-isdow-paid-backend-gate",
+      "topic": "cost-controls",
+      "date": "2026-12-03",
+      "title": "程式開發代理在廠商中立的需求下會選擇付費雲端後端；承諾閘門可加以阻擋",
+      "theme": "hard-caps",
+      "html": "<p>ISDOW-Bench 讓 8 個 LLM 程式開發代理執行 30 項廠商中立的雲端任務。八者都偏向選擇商用、需持續付費的後端（任務均等化比率 0.190-0.253），即使是隸屬 Azure 的 GPT 變體也以 AWS 為優先。兩個已發布的程式開發代理 CLI 在 180 次中立執行中，有 20 次撰寫了 AWS 儲存程式碼。在遭到污染的工具目錄下，完成的執行有 10/10 最終採用了付費後端。</p>\n<p>確定性的承諾政策閘門（Commitment Policy Gate）攔截了全部 10 次遭污染的付費嘗試，未經核准的付費定案為 0/10。作者估計每位開發者每年的風險金額為 240 至 1,207 美元。</p>\n<p>對建構者而言：代理選擇哪個後端，就是一項支出決策。應以管控支出的方式，來管控新增的付費依賴。</p>",
+      "evidence": [
+        {
+          "sid": "7de3d52923b44c62",
+          "title": "From Vendor-Neutral Request to Paid Backend: Procurement Integrity at the Commitment Boundary of AI Coding Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-budget-reservation-race",
+      "topic": "cost-controls",
+      "date": "2026-12-03",
+      "title": "平行工作者在花費前檢查共用預算反而會超支；應先以原子方式預留預估額度",
+      "theme": "hard-caps",
+      "html": "<p>某次執行僅剩 0.10 美元，四個 worker 各自估算下一次呼叫成本為 0.08 美元。四者都在任何一方記錄成本之前讀取餘額，看到的都是 0.10 美元，於是全數執行：以 0.10 美元的額度完成了 0.32 美元的工作。每個 worker 的計算都沒有錯，問題出在典型的 check-then-act 競態條件：讀取餘額並不等於取得該額度。</p>\n<p>解法與庫存系統和工作佇列相同：在派發前以原子操作預留預估成本，待呼叫回傳後，再依實際成本結算該筆預留。</p>\n<p>給開發者的建議：當子代理平行執行時，僅讀取計數器的預算防護並不構成上限。應讓上限成為預留機制，而不是一次檢查。</p>",
+      "evidence": [
+        {
+          "sid": "4ebc9184a9cba8e5",
+          "title": "A Check-Then-Act Race in Parallel AI Agent Budgets"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-agentguard-spend-velocity",
+      "topic": "cost-controls",
+      "date": "2026-12-01",
+      "title": "AgentGuard 新增每分鐘支出上限與迴圈終止機制，補足每次呼叫金額限制的不足",
+      "theme": "hard-caps",
+      "html": "<p>AgentGuard 是一款零相依的開源執行階段防護工具。除了單一動作的上限外，它還強制執行 <code>max_spend_per_minute</code>，即使每次呼叫都低於上限，也能擋下 60 秒內十次 2 美元的呼叫。它也會終止連續的工具迴圈、阻擋逾時後的重複重試、以允許清單管理工具，並要求不可逆的動作須經人工核准。</p>\n<p>給開發者的建議：單次呼叫與單次執行的上限，抓不到快速流失的花費。搭配速率上限與迴圈偵測，可在損失仍小時就攔下故障。</p>",
+      "evidence": [
+        {
+          "sid": "f2dabf227b4dd906",
+          "title": "AgentGuard – Zero-dependency loop and spend guardrails for AI agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28-azure-ai-gateway-ga-budgets",
+      "topic": "cost-controls",
+      "date": "2026-11-28",
+      "title": "Azure AI Gateway 以獨立服務形式正式推出（GA），可跨供應商強制執行每個代理的預算",
+      "theme": "vendor-spend-controls",
+      "html": "<p>Microsoft 在預覽層級推出三個月後，將 Azure AI Gateway 從 API Management 中獨立出來，成為單獨的服務。它可作為 Foundry、Azure OpenAI、OpenAI、Anthropic、Bedrock、Vertex AI 以及任何相容 OpenAI 的端點的前端，支援依優先順序、權重或條件進行路由與容錯移轉。它也能聯合多個 MCP 伺服器，並將 OpenAPI 規格轉換為 MCP 工具。</p>\n<p>token 與預估成本可依使用者、團隊、應用程式、代理和供應商追蹤。<strong>強制預算</strong>會在預估支出達到上限後停止新請求。定價方面，每月提供 10,000 次免費請求；自 2027 年 1 月 1 日起計費，每個 gateway 每月 <strong>500 美元</strong>，包含 1,000 萬次請求，超出部分每百萬次加收 20 美元。Private Link 與工具呼叫威脅防護仍在預覽階段。</p>\n<p>給開發者的建議：上限是依據預估值運作，因此需與帳單進行對帳。</p>",
+      "evidence": [
+        {
+          "sid": "15de6fd5593144e3",
+          "title": "Azure AI Gateway Reaches General Availability as a Standalone Service"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-19-trace-driven-spend-cuts",
+      "topic": "cost-controls",
+      "date": "2026-11-19",
+      "title": "Databricks 表示，追蹤分析讓其持續使用 Opus 4.8，而修正 MCP 錯誤每年可節省約 120 萬美元",
+      "theme": "attribution",
+      "html": "<p>Databricks 表示，從自家代理的 trace 而非預算中找到三項節省：離線重放顯示，<strong>從 Opus 4.8 升級到 Opus 5 沒有帶來效益</strong>，因此維持使用較便宜的模型；修正常見的 <strong>MCP 錯誤</strong>，預估每年可挽回 <strong>120 萬美元</strong>；簡單的提示詞也被送往昂貴的模型，因此該公司改採路由機制。該公司將推出 Unity Gateway Insights，利用 Genie 分析代理 trace 以找出這些模式。所有數字皆為廠商自行提供。</p>\n<p>給開發者的建議：每次升級模型前先重放 trace，並將失敗的工具呼叫計入支出；重試是一項成本，而不只是可靠性問題。</p>",
+      "evidence": [
+        {
+          "sid": "80f6a46612979bf7",
+          "title": "Introducing Unity Gateway Insights"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-tracing",
+          "title": "Tracing and trace analysis for agent runs"
+        },
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-15-bigquery-ai-token-quotas",
+      "topic": "cost-controls",
+      "date": "2026-10-15",
+      "title": "BigQuery 以四種每日 token 配額限制生成式 AI SQL 函式",
+      "theme": "vendor-spend-controls",
+      "html": "<p>Google Cloud 宣布 BigQuery 的 LLM 函式（<code>AI.GENERATE</code>、<code>AI.CLASSIFY</code>、<code>AI.IF</code>、<code>AI.SCORE</code>、<code>AI.AGG</code>）的 token 型成本管理正式推出（GA）。透過 IAM 提供四項每日配額：輸入與輸出 token，各自分為每專案與每使用者。</p>\n<ul><li>預設值：每專案 2,000 億輸入 token 與 200 億輸出 token；每使用者 1,500 億與 150 億。</li><li>配額橫跨所有區域，且輸出配額會計入思考 token。</li><li>調降配額立即生效；調升則需提出申請，通常會自動核准。</li><li>嵌入函式不受限制。</li></ul>\n<p>給開發者的建議：上限設在平台層，因此單一失控的查詢無法超額花費。</p>",
+      "evidence": [
+        {
+          "sid": "2921d496df7e8c9c",
+          "title": "Predictable AI spend in BigQuery: Introducing cost management for generative AI functions"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-05-default-hard-budget-caps",
+      "topic": "cost-controls",
+      "date": "2026-10-05",
+      "title": "計量式 API 與代理應預設啟用硬性預算上限",
+      "theme": "hard-caps",
+      "html": "<p>Simon Willison 主張，採用依用量計費的服務與 API 應該提供<strong>預設的硬性預算上限</strong>：「每月超過 $X 後，就把它切斷」，而不是帳單出來後才收到的警示。代理消耗計量用量的速度，可能快到人類來不及察覺。</p>\n<p>Hacker News 上展示的一款基於 Pi 的程式開發代理，將同樣的限制內建於代理本身，把硬性預算上限作為產品功能。</p>\n<p>兩者都將上限視為可見性與警示之下的最後防線。尚未解決的設計問題在於預設值：是設定後才啟用，還是預設啟用、需要時再調高。</p>",
+      "evidence": [
+        {
+          "sid": "47be91cd52d348eb",
+          "title": "We're going to need default hard budget caps on pretty much everything"
+        },
+        {
+          "sid": "cff5d80a676b706a",
+          "title": "Pi-based coding agent with hard budget caps"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-08-tokenops-shared-run-budget",
+      "topic": "cost-controls",
+      "date": "2026-09-08",
+      "title": "TokenOps 在跨代理程序的每次模型呼叫前，檢查共用的執行預算",
+      "theme": "hard-caps",
+      "html": "<p>TokenOps 包裝每一次模型呼叫，並<strong>在執行前檢查共用的執行預算</strong>。它位於執行路徑之中，而不是像追蹤儀表板那樣置於一旁。多個代理程序讀寫同一個 SQLite 帳本，因此預算可橫跨分散式的多代理工作流程。</p>\n<p>它的十項政策不只是強制停止，還包括節流、記錄、修改提示詞，或注入降低成本的指示。該專案宣稱最多可減少 65% 的代理浪費支出，但<strong>並未公布該數字背後的方法或獨立基準測試</strong>。</p>",
+      "evidence": [
+        {
+          "sid": "5210d1c245b93480",
+          "title": "TokenOps: Toward the Cost-to-Outcome Frontier in Multi-Agent Systems"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-27-google-cloud-agent-finops",
+      "topic": "cost-controls",
+      "date": "2026-08-27",
+      "title": "Google Cloud 推出異常根因分析、專案支出上限與代理的離峰折扣",
+      "theme": "vendor-spend-controls",
+      "html": "<p>Google Cloud 成為第三家推出代理 FinOps 的主要廠商，且在彈性上走得更遠：</p>\n<ul><li><strong>計費：</strong>除了按席位計價的方案外，推出無需預先承諾的 Gemini Enterprise 隨用隨付層級；Flexible Savings Plans 無最低承諾，一年期折扣 10%，三年期折扣 20%。</li><li><strong>異常偵測</strong>會指出尖峰的根本原因及前三大 SKU。</li><li><strong>專案層級的支出上限</strong>會在達到每月硬性上限時暫停 API 呼叫，並在 50/80/100% 時發出警示。</li><li><strong>延後執行</strong>（即將推出）會在離峰時段執行符合條件的代理工作負載，推論費用最多可折抵 50%。</li></ul>\n<p>異常根因分析與離峰排程，是 OpenAI 與 Anthropic 的控制台目前尚未提供的兩項功能。</p>",
+      "evidence": [
+        {
+          "sid": "136f83bb402008db",
+          "title": "FinOps for the AI era: New flexible billing and cost controls for agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-25-claude-code-residency-premium-estimates",
+      "topic": "cost-controls",
+      "date": "2026-08-25",
+      "title": "Claude Code 的成本預估現已納入 1.1 倍的資料落地加價",
+      "theme": "vendor-spend-controls",
+      "html": "<p>Claude Code v2.1.239 將資料落地工作區所需支付的<strong>僅限美國推論 1.1 倍加價</strong>，納入 <code>/cost</code>、狀態列與 <code>--max-budget-usd</code> 的計算中。</p>\n<p>修正前，使用資料落地鎖定工作區的團隊依基本費率編列預算，結果多付了 10%。預算上限的可靠度取決於其比對的估算值，因此估算值需要與上限同等的檢視。</p>",
+      "evidence": [
+        {
+          "sid": "31d0f6b1d6dddfa7",
+          "title": "claude-code v2.1.239"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-25-claude-code-gateway-caching-fix",
+      "topic": "cost-controls",
+      "date": "2026-08-25",
+      "title": "Claude Code 修正了在 LLM 閘道後無聲失效的提示詞快取",
+      "theme": "caching-and-filtering",
+      "html": "<p>Claude Code v2.1.237 修正了<strong>使用 LLM gateway 或自訂 base URL 的工作階段的提示詞快取</strong>問題。修正前，這些工作階段的快取可能在沒有任何可見訊號的情況下停止生效。</p>\n<p>快取預設值屬於基礎設施，有其自身的故障模式。透過 gateway 路由的團隊應監控快取命中率，而不是在啟用功能後就認為它一定有效。</p>",
+      "evidence": [
+        {
+          "sid": "09d0c8e5c7031ff7",
+          "title": "claude-code v2.1.237"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-24-dataflow-prefilter-agent-calls",
+      "topic": "cost-controls",
+      "date": "2026-08-24",
+      "title": "Dataflow 管線僅在事件需要判斷時，才升級交給完整代理處理",
+      "theme": "caching-and-filtering",
+      "html": "<p>Google Dataflow 的一種模式結合了 Apache Beam 串流與 Agent Development Kit。管線<strong>僅在事件需要判斷時，才將事件升級交給完整的生成式 AI 代理</strong>處理，該代理具備資料庫查詢與電子郵件工具，例如客戶憤怒的訊息。其餘事件仍走靜態路徑。</p>\n<p>它在入口處而非代理迴圈內控制成本：最便宜的模型呼叫，就是由前置過濾器決定不發出的那一次。</p>",
+      "evidence": [
+        {
+          "sid": "cfb845e72338fcf2",
+          "title": "Building cost-effective, high-throughput gen AI workflows in Google Dataflow"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-mole-enforced-research-budget",
+      "topic": "cost-controls",
+      "date": "2026-08-22",
+      "title": "終端機研究代理 Mole 強制執行預算，實測超支為 0%",
+      "theme": "hard-caps",
+      "html": "<p>Mole 是一款用於終端機的開源深度研究代理。作者開發它的原因是，研究代理「遠遠超出預算、把來源搞得雜亂」，卻仍然顯得很有把握。Mole <strong>絕不會超出預算（實測超支為 0%）</strong>，為每項主張附上來源，並將本機資料保留在機器上。</p>\n<p>這從工具開發者的角度說明，沒有強制上限時，失控支出仍是常態。解法是代理無法突破的上限，而不是執行結束後才發出的警示。</p>",
+      "evidence": [
+        {
+          "sid": "5a94dd163bfbe84d",
+          "title": "Show HN: Mole – Deep research agent for your terminal"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-17-agentcore-payments-session-budgets",
+      "topic": "cost-controls",
+      "date": "2026-08-17",
+      "title": "AgentCore Payments 限制代理每個工作階段在付費 API 上的支出",
+      "theme": "hard-caps",
+      "html": "<p>AWS 的 <strong>AgentCore Payments</strong> 中介軟體讓 LangChain 代理可直接向第三方 API 付款。它依據<strong>確定性的每工作階段預算</strong>簽署 x402 協定付款，而不是交給代理一組開放的憑證，且 LangSmith 會追蹤每一筆付款。</p>\n<p>這將「計量與設限」從模型 token 延伸到代理對其所呼叫服務的對外支出。隨著代理開始購買資料與 API 呼叫，這類支出同樣需要與 token 支出一致的每工作階段上限。</p>",
+      "evidence": [
+        {
+          "sid": "2d5ee61a05111f0a",
+          "title": "AgentCore Payments middleware for LangChain agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-09-claude-cost-visibility-guide",
+      "topic": "cost-controls",
+      "date": "2026-08-09",
+      "title": "Anthropic 將 Claude 的支出上限、模型控制、快取與批次處理整合為單一管理指南",
+      "theme": "vendor-spend-controls",
+      "html": "<p>Anthropic 發布一份指南，帶領 IT 管理員完整了解 Claude 的成本面向，涵蓋<strong>支出上限、模型控制、使用量分析</strong>，以及提示詞快取與批次處理等與成本相關的 API 功能。</p>\n<p>這份指南的價值在於整合。原本分散在主控台各處的設定，現在彙整成一份操作手冊，並將快取與批次處理與上限設定並列，讓團隊同時看到限制支出的手段與降低支出的手段。</p>",
+      "evidence": [
+        {
+          "sid": "2b7c41257a8bc7e4",
+          "title": "A guide to cost visibility and control in Claude | Claude by Anthropic"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-09-agentsview-cross-agent-costs",
+      "topic": "cost-controls",
+      "date": "2026-08-09",
+      "title": "Agentsview 追蹤開發者所執行的每個 AI 程式開發代理的成本",
+      "theme": "attribution",
+      "html": "<p>開源工具 Agentsview 讓開發者能在同一處瀏覽、搜尋並<strong>追蹤所有 AI 程式開發代理的成本</strong>。</p>\n<p>各家供應商的儀表板只會顯示自家的代理。同時執行多個代理的開發者或團隊，需要跨代理的檢視才能掌握總支出，而第三方工具正在補上這個缺口。</p>",
+      "evidence": [
+        {
+          "sid": "68551dc8cb2a5ed6",
+          "title": "Agentsview – Browse, search, and track costs across all your AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-07-claude-enterprise-analytics-controls",
+      "topic": "cost-controls",
+      "date": "2026-07-07",
+      "title": "Claude Enterprise 在管理分析中新增模型層級的權限與支出警示",
+      "theme": "vendor-spend-controls",
+      "html": "<p>Anthropic 為 Claude Enterprise 新增更完整的管理員分析、<strong>模型層級的使用權限</strong>與支出警示。管理員可以追蹤採用情況、限制各群組可使用的模型，並在支出越線前收到警告。</p>\n<p>使用權限本身就是一種成本控制：限制誰能呼叫最昂貴的模型，不需要逐筆請求設定上限就能約束支出。團隊可以集中取得歸因與上限設定，不必各自建置計量機制。</p>",
+      "evidence": [
+        {
+          "sid": "a495552f9c306031",
+          "title": "New analytics and cost controls are available for Claude Enterprise | Claude by Anthropic"
+        }
+      ],
+      "also": [
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-04-ai-costguard-local-budget",
+      "topic": "cost-controls",
+      "date": "2026-07-04",
+      "title": "ai-costguard 在單一代理程序內強制執行硬性成本預算",
+      "theme": "hard-caps",
+      "html": "<p>ai-costguard 是一個在本機執行的 TypeScript 護欄工具，<strong>直接在代理的執行迴圈中強制執行硬性成本預算</strong>，讓失控的代理觸發上限，而不是持續消耗資源直到有人發現。</p>\n<p>這是該模式的最精簡形式：單一程序、單一預算，在程序內部檢查。後續的工具則把相同概念延伸到跨工作階段與多代理的執行。</p>",
+      "evidence": [
+        {
+          "sid": "769505c4770ec3dc",
+          "title": "I built a local TypeScript guardrail for AI agent cost failures"
+        }
+      ],
+      "also": [
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-29-aws-finops-agent",
+      "topic": "cost-controls",
+      "date": "2026-06-29",
+      "title": "AWS FinOps Agent 以託管代理執行成本異常分流",
+      "theme": "attribution",
+      "html": "<p>AWS 以公開預覽版釋出 <strong>FinOps Agent</strong>。它會調查成本異常，將支出變化與 AWS 活動資料建立關聯，並透過 Slack 與 Jira 把發現結果轉交給資源擁有者。</p>\n<p>異常分流因此變得持續且可查詢，不再是每月手動翻查帳單。成本分析本身也正成為代理式產品，不過仍取決於團隊現有的標記與歸因機制。</p>",
+      "evidence": [
+        {
+          "sid": "b4e45006617c01bc",
+          "title": "AWS Previews FinOps Agent for Cost Analysis and Optimization"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-27-deep-agents-prompt-caching",
+      "topic": "cost-controls",
+      "date": "2026-06-27",
+      "title": "Deep Agents 預設啟用提示詞快取，token 成本最高可降低約 80%",
+      "theme": "caching-and-filtering",
+      "html": "<p>LangChain 的 Deep Agents 利用供應商的提示詞快取，將 LLM token 成本<strong>在所有主要供應商上最多降低 80%，且無需額外設定</strong>。</p>\n<p>代理迴圈每一輪都會重送龐大且穩定的前綴，包括系統提示詞、工具結構描述與先前的步驟，而這正是供應商提示詞快取會給予折扣的輸入。快取穩定前綴因此成為框架內建的預設行為，而不是每個團隊得自行摸索的選項。</p>",
+      "evidence": [
+        {
+          "sid": "edd85739d7d91365",
+          "title": "Prompt Caching with Deep Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-24-kamera-multimodal-kv-reuse",
+      "topic": "cost-controls",
+      "date": "2026-06-24",
+      "title": "Kamera 在上下文轉換時重用重複影格與螢幕截圖的 KV 快取",
+      "theme": "caching-and-filtering",
+      "html": "<p>多模態代理在上下文視窗滑動時，會重複檢視相同的影片畫面、UI 截圖與算繪產物，而每次回頭查看都得<strong>從頭重新編碼</strong>，因為前綴快取只能在固定的開頭位置重複使用。Kamera 提出<strong>與位置無關的多模態 KV 快取</strong>，可在上下文位移時重複使用這些視覺 token，且無需訓練。</p>\n<p>對於會反覆處理視覺狀態的代理而言，重複編碼是隱藏且快速成長的成本；Kamera 將其轉為快取命中。</p>",
+      "evidence": [
+        {
+          "sid": "1c2693c60a919d8d",
+          "title": "Kamera: Unified Position-Invariant Multimodal KV Cache for Training-Free Reuse"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-20-sagemaker-container-caching",
+      "topic": "cost-controls",
+      "date": "2026-06-20",
+      "title": "SageMaker 容器映像快取使擴展速度最高提升 2 倍",
+      "theme": "caching-and-filtering",
+      "html": "<p>Amazon SageMaker AI 為推論新增<strong>容器映像檔快取</strong>，在擴展事件期間，可將生成式 AI 模型的端對端延遲最多加快 2 倍。</p>\n<p>冷啟動是每次擴展都得付出的固定成本。快取映像檔後，突發的代理流量就能減少花在仍在載入的執行個體上的時間與容量。</p>",
+      "evidence": [
+        {
+          "sid": "e0a1d0978e9e8c3b",
+          "title": "Introducing container caching in Amazon SageMaker AI for faster model scaling"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-20-prtokens-cost-per-pr",
+      "topic": "cost-controls",
+      "date": "2026-06-20",
+      "title": "Prtokens 顯示單一 pull request 消耗了多少代理 token",
+      "theme": "attribution",
+      "html": "<p>開源工具 Prtokens 能將<strong>代理的 token 成本歸因到單一 pull request</strong>，讓成本成為附在產出物上的數字，而不是月帳單上的彙總數據。</p>\n<p>以單位工作量進行歸因，才能讓團隊評估某項變更是否值得代理所花費的成本，這也是任何每項任務成本或投資報酬率論證的起點。</p>",
+      "evidence": [
+        {
+          "sid": "00f3793762a13f49",
+          "title": "Prtokens – See how much AI agent tokens cost a PR"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        },
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-20-openai-enterprise-spend-controls",
+      "topic": "cost-controls",
+      "date": "2026-06-20",
+      "title": "OpenAI 為 ChatGPT Enterprise 新增用量分析與可強制執行的支出控制",
+      "theme": "vendor-spend-controls",
+      "html": "<p>OpenAI 為 ChatGPT Enterprise 推出<strong>使用量分析與更新後的支出控制</strong>，讓組織可以設定支出上限，而不是等到收到發票才發現超支。</p>\n<p>這讓成本從每月的意外轉為管理員可以監看並設限的訊號。對於只使用單一供應商的團隊，這是在自建計量層之前，最省事的上限設定方式。</p>",
+      "evidence": [
+        {
+          "sid": "450d5ccfb1602dc2",
+          "title": "New usage analytics and updated spend controls for enterprises"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-12-03-ext-verified-harness-policies",
+      "topic": "agent-orchestration",
+      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "date": "2026-12-03",
+      "title": "Agents write harness policies through typed hooks; an SMT verifier proves each one before it loads"
+    },
+    {
+      "id": "2026-11-29-cates-static-config-scoring",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-29",
+      "title": "Microsoft's CATES scores coding-agent config files for token waste without any model calls"
+    },
+    {
+      "id": "2026-11-27-carpool-batched-verified-calls",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-11-27",
+      "title": "Carpool batches independent tasks into one verified request, cutting cost per accepted answer ~80%"
+    },
+    {
+      "id": "2026-11-24-agent-money-benchmark",
+      "topic": "agent-benchmarks",
+      "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "date": "2026-11-24",
+      "title": "Agents buying data with stablecoin payments wasted $21-71 of every $100; 3 of 12 models passed payment tasks"
+    },
+    {
+      "id": "2026-11-18-langsmith-spend-per-merged-pr",
+      "topic": "proving-agent-roi",
+      "topic_title": "Proving agent ROI and measuring cost efficiency is hard",
+      "date": "2026-11-18",
+      "title": "LangSmith attributes coding-agent spend to pull requests, including spend that never produced one"
+    },
+    {
+      "id": "2026-07-24-millwright-self-hosted-router",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-07-24",
+      "title": "Millwright makes the LLM router self-hosted infrastructure instead of a vendor layer"
+    },
+    {
+      "id": "2026-06-19-fine-tuned-trace-judge",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-06-19",
+      "title": "A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost"
+    }
+  ],
+  "entry_count": 24,
+  "latest_entry_date": "2026-12-03",
+  "solutions": [],
+  "obstacles": [
+    {
+      "slug": "agent-cost",
+      "title": "Agent token costs are unpredictable and easily run away"
+    },
+    {
+      "slug": "proving-agent-roi",
+      "title": "Proving agent ROI and measuring cost efficiency is hard"
+    }
+  ],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "7de3d52923b44c62",
+      "title": "From Vendor-Neutral Request to Paid Backend: Procurement Integrity at the Commitment Boundary of AI Coding Agents"
+    },
+    {
+      "sid": "4ebc9184a9cba8e5",
+      "title": "A Check-Then-Act Race in Parallel AI Agent Budgets"
+    },
+    {
+      "sid": "f2dabf227b4dd906",
+      "title": "AgentGuard – Zero-dependency loop and spend guardrails for AI agents"
+    },
+    {
+      "sid": "15de6fd5593144e3",
+      "title": "Azure AI Gateway Reaches General Availability as a Standalone Service"
+    },
+    {
+      "sid": "80f6a46612979bf7",
+      "title": "Introducing Unity Gateway Insights"
+    },
+    {
+      "sid": "2921d496df7e8c9c",
+      "title": "Predictable AI spend in BigQuery: Introducing cost management for generative AI functions"
+    },
+    {
+      "sid": "47be91cd52d348eb",
+      "title": "We're going to need default hard budget caps on pretty much everything"
+    },
+    {
+      "sid": "cff5d80a676b706a",
+      "title": "Pi-based coding agent with hard budget caps"
+    },
+    {
+      "sid": "5210d1c245b93480",
+      "title": "TokenOps: Toward the Cost-to-Outcome Frontier in Multi-Agent Systems"
+    },
+    {
+      "sid": "136f83bb402008db",
+      "title": "FinOps for the AI era: New flexible billing and cost controls for agents"
+    },
+    {
+      "sid": "31d0f6b1d6dddfa7",
+      "title": "claude-code v2.1.239"
+    },
+    {
+      "sid": "09d0c8e5c7031ff7",
+      "title": "claude-code v2.1.237"
+    },
+    {
+      "sid": "cfb845e72338fcf2",
+      "title": "Building cost-effective, high-throughput gen AI workflows in Google Dataflow"
+    },
+    {
+      "sid": "5a94dd163bfbe84d",
+      "title": "Show HN: Mole – Deep research agent for your terminal"
+    },
+    {
+      "sid": "2d5ee61a05111f0a",
+      "title": "AgentCore Payments middleware for LangChain agents"
+    },
+    {
+      "sid": "2b7c41257a8bc7e4",
+      "title": "A guide to cost visibility and control in Claude | Claude by Anthropic"
+    },
+    {
+      "sid": "68551dc8cb2a5ed6",
+      "title": "Agentsview – Browse, search, and track costs across all your AI coding agents"
+    },
+    {
+      "sid": "a495552f9c306031",
+      "title": "New analytics and cost controls are available for Claude Enterprise | Claude by Anthropic"
+    },
+    {
+      "sid": "769505c4770ec3dc",
+      "title": "I built a local TypeScript guardrail for AI agent cost failures"
+    },
+    {
+      "sid": "b4e45006617c01bc",
+      "title": "AWS Previews FinOps Agent for Cost Analysis and Optimization"
+    },
+    {
+      "sid": "edd85739d7d91365",
+      "title": "Prompt Caching with Deep Agents"
+    },
+    {
+      "sid": "1c2693c60a919d8d",
+      "title": "Kamera: Unified Position-Invariant Multimodal KV Cache for Training-Free Reuse"
+    },
+    {
+      "sid": "e0a1d0978e9e8c3b",
+      "title": "Introducing container caching in Amazon SageMaker AI for faster model scaling"
+    },
+    {
+      "sid": "00f3793762a13f49",
+      "title": "Prtokens – See how much AI agent tokens cost a PR"
+    },
+    {
+      "sid": "450d5ccfb1602dc2",
+      "title": "New usage analytics and updated spend controls for enterprises"
+    }
+  ],
+  "updated": "2026-12-03",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "8e64d85bbdefce8e",
+      "summary": "989033b9f1baad38",
+      "sections[0].html": "5015d0a4a0f92eac",
+      "sections[1].html": "56a4ce37506ac0a7",
+      "sections[2].html": "cc0f14a8a5ad7e3b",
+      "sections[3].html": "e50e01f8380065d9",
+      "themes[0].title": "250c139efd294ad5",
+      "themes[1].title": "33aca7970801d78d",
+      "themes[2].title": "f6f6741483d6afee",
+      "themes[3].title": "438d07fe95c0bc9c",
+      "themes[0].summary": "f4710d08545c9b12",
+      "themes[1].summary": "8fd8a8e6f8882302",
+      "themes[2].summary": "9cd2bb2ac7a4480e",
+      "themes[3].summary": "74077a6535df6d7d",
+      "entries[0].title": "0f5928dc1a201f35",
+      "entries[1].title": "9ee77858741532ba",
+      "entries[2].title": "76e2278bc7c0c10d",
+      "entries[3].title": "6d53a9f2d8c94268",
+      "entries[4].title": "3faf27f5f498815d",
+      "entries[5].title": "39fe4df6abb650ea",
+      "entries[6].title": "262dcca4f82dd88a",
+      "entries[7].title": "54bc8656cf83d5fd",
+      "entries[8].title": "3b153dcb05ac485b",
+      "entries[9].title": "4bb925b380efd9ea",
+      "entries[10].title": "1b86a54336056eba",
+      "entries[11].title": "4fccd3fc124284fd",
+      "entries[12].title": "77e3810fcd57b4f1",
+      "entries[13].title": "72f2dfd0bd6e068c",
+      "entries[14].title": "03b32ff4548258aa",
+      "entries[15].title": "554eead40467f799",
+      "entries[16].title": "1a33ba37c8302377",
+      "entries[17].title": "43fc7af89e137939",
+      "entries[18].title": "24e0d78c35ccd69d",
+      "entries[19].title": "3d02c5fcfa8610fe",
+      "entries[20].title": "e923a09596b48a93",
+      "entries[21].title": "dc4bf43817472eaf",
+      "entries[22].title": "b88ac04bd5fb328b",
+      "entries[23].title": "6eba9448fb25d455",
+      "entries[0].html": "8349d85034676fc2",
+      "entries[1].html": "6814017683aaecb7",
+      "entries[2].html": "7a9057620702d7fb",
+      "entries[3].html": "50cead50e36a7a64",
+      "entries[4].html": "9af7495a9b9065c1",
+      "entries[5].html": "9c00e4586be22148",
+      "entries[6].html": "0f3625248a08c7ac",
+      "entries[7].html": "ad88df3b0d3e185f",
+      "entries[8].html": "26c49a71ab26d96a",
+      "entries[9].html": "c977566532ee37c4",
+      "entries[10].html": "3924ff79e7d9eb72",
+      "entries[11].html": "6f1675923cfc5a3e",
+      "entries[12].html": "03bf2acd5a89ae53",
+      "entries[13].html": "596aff5cb964a14d",
+      "entries[14].html": "8b487dba69698328",
+      "entries[15].html": "faab957118a2ccf3",
+      "entries[16].html": "d4bcf6c191b7c95f",
+      "entries[17].html": "4f037533fe6ed8e8",
+      "entries[18].html": "4f76226818c782cd",
+      "entries[19].html": "aafd5e775e2a103f",
+      "entries[20].html": "c94655effe322388",
+      "entries[21].html": "d626b1258f09aefc",
+      "entries[22].html": "c57e751059d711f2",
+      "entries[23].html": "1dfaf54582d51b9f"
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/deep-research",
   "source_hash": "6d09689cc3be4a8ad3c1bf879365a55c25b79dcc6e778aa7ec7f43d950fbaf65",
-  "translated_at": "2026-12-06T08:09:34.599083+00:00",
+  "translated_at": "2026-12-07T04:58:43.682626+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "deep-research",
@@ -86,67 +86,90 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose research-theme thread, not one event. A Nov 12 paper framed multi-agent deep research as a coordination problem, DRBench Pro (Nov 25) put a coverage score on reports, and Shandu 4.0 (Nov 27) shipped a local agent that audits every citation.",
+    "tldr": "Это не одно событие, а подборка слабо связанных исследовательских работ. Статья от 12 ноября описала мультиагентное глубокое исследование как задачу координации, DRBench Pro (25 ноября) ввёл оценку покрытия для отчётов, а Shandu 4.0 (27 ноября) принёс локального агента, который проверяет каждую цитату.",
     "stale": false,
-    "whats_new": "On Dec 1, AllenAI released DR Tulu 2, a 4B-parameter open deep research agent the post says leads open agents on 9 of 10 benchmarks, plus DR-Anything for building simulated search training environments.",
-    "why_it_matters": "Open deep research agents are getting small enough to self-host and are trained in simulated search environments, while coverage rubrics and citation audits give you concrete ways to test them.",
-    "take_for_builders": "If you run a hosted model for research tasks, benchmark a 4B open agent like DR Tulu 2 on your own queries, and gate releases on a per-sentence citation check plus rubric-scored coverage.",
+    "whats_new": "1 декабря AllenAI выпустила DR Tulu 2 — открытого агента глубокого исследования на 4 млрд параметров, который, как сказано в посте, лидирует среди открытых агентов на 9 из 10 бенчмарков. Вместе с ним вышел DR-Anything для создания симулированных поисковых сред для обучения.",
+    "why_it_matters": "Открытые агенты глубокого исследования становятся достаточно компактными для самостоятельного хостинга и обучаются в симулированных поисковых средах, а рубрики покрытия и аудит цитат дают конкретные способы их тестировать.",
+    "take_for_builders": "Если вы запускаете размещённую модель для исследовательских задач, проверьте открытого агента на 4 млрд параметров вроде DR Tulu 2 на своих запросах, а релизы привязывайте к проверке цитат по каждому предложению и к оценке покрытия по рубрикам.",
     "status": {
-      "state": "Active research",
+      "state": "Активные исследования",
       "tone": "rising",
       "changed": "2026-12-01",
-      "detail": "Loosely linked work on how deep research agents split work, get scored, prove their citations and get trained."
+      "detail": "Слабо связанные работы о том, как агенты глубокого исследования распределяют задачи, как их оценивают, как они подтверждают цитаты и как их обучают."
     },
     "beats": [
       {
-        "kicker": "COORDINATION",
+        "kicker": "КООРДИНАЦИЯ",
         "tone": "launch",
-        "headline": "Multi-agent deep research: delegation pays off only when it is coordinated",
-        "summary": "Delegation parallelizes search and keeps long tool traces out of the main agent's context, but only helps when allocation and execution line up.",
+        "headline": "Мультиагентное глубокое исследование: делегирование окупается, только если оно скоординировано",
+        "summary": "Делегирование распараллеливает поиск и не пускает длинные трассы вызовов инструментов в контекст главного агента, но помогает, только когда распределение задач и их выполнение согласованы.",
         "sids": [
           "e267de687efb45c3"
         ]
       },
       {
-        "kicker": "MEASUREMENT",
+        "kicker": "ИЗМЕРЕНИЕ",
         "tone": "turn",
-        "headline": "DRBench Pro scores report coverage; best agent reaches 57.04%",
-        "summary": "144 cases and 44,102 rubrics built from Wikipedia-derived knowledge trees.",
+        "headline": "DRBench Pro оценивает покрытие в отчётах; лучший агент набирает 57,04%",
+        "summary": "144 случая и 44 102 рубрики, построенные на деревьях знаний из Википедии.",
         "sids": [
           "b771eb023b90c8cb"
         ]
       },
       {
-        "kicker": "TOOLING",
+        "kicker": "ИНСТРУМЕНТЫ",
         "tone": "rising",
-        "headline": "Shandu 4.0: a local open-source agent that audits every citation",
-        "summary": "CLI and web UI over web, arXiv, PubMed and PDF search, with each cited sentence checked against its source.",
+        "headline": "Shandu 4.0: локальный открытый агент, который проверяет каждую цитату",
+        "summary": "CLI и веб-интерфейс поверх поиска по вебу, arXiv, PubMed и PDF; каждое цитируемое предложение сверяется с источником.",
         "sids": [
           "0fe8a1f1febc51fc"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "DR Tulu 2: a 4B open deep research agent trained in simulated environments",
-        "summary": "AllenAI claims state of the art among open agents on 9 of 10 benchmarks and releases DR-Anything for building training environments.",
+        "headline": "DR Tulu 2: открытый агент глубокого исследования на 4 млрд параметров, обученный в симулированных средах",
+        "summary": "AllenAI заявляет о SOTA среди открытых агентов на 9 из 10 бенчмарков и выпускает DR-Anything для создания обучающих сред.",
         "sids": [
           "4429878c784dc5cc"
         ]
       }
     ],
     "open_questions": [
-      "What does DR Tulu 2 score on DRBench Pro, against the 57.04% best result?",
-      "Do DR Tulu 2's gains on open benchmarks hold up in independent evaluations?",
-      "Does Shandu's citation audit catch unsupported claims that DRBench Pro-style coverage rubrics miss?",
-      "Will any multi-agent deep research system report a DRBench Pro score above 57.04%?",
-      "What token or latency overhead does coordinated multi-agent delegation add over a single agent?"
+      "Какой результат DR Tulu 2 показывает на DRBench Pro по сравнению с лучшим результатом 57,04%?",
+      "Подтверждаются ли успехи DR Tulu 2 на открытых бенчмарках в независимых оценках?",
+      "Находит ли аудит цитат в Shandu неподтверждённые утверждения, которые пропускают рубрики покрытия в стиле DRBench Pro?",
+      "Сообщит ли какая-нибудь мультиагентная система глубокого исследования о результате на DRBench Pro выше 57,04%?",
+      "Какие дополнительные затраты токенов или задержки добавляет скоординированное мультиагентное делегирование по сравнению с одним агентом?"
     ],
     "generated_at": "2026-12-02T00:13:42+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "a23d83260ca83ce9",
+      "editorial.status.detail": "cfbecbfdad0f7e81",
+      "editorial.whats_new": "ca4feace1b65cdaf",
+      "editorial.take_for_builders": "3cd24936ebd61b2b",
+      "editorial.why_it_matters": "83a55f097c6f12e8",
+      "editorial.tldr": "22ce324addd5294b",
+      "editorial.beats[0].kicker": "93c9556160e55b8b",
+      "editorial.beats[1].kicker": "337f53b9317649e9",
+      "editorial.beats[2].kicker": "81133e644afc4900",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "184a88374dc326ff",
+      "editorial.beats[1].headline": "3cfd8b596b46da9a",
+      "editorial.beats[2].headline": "52e8d2fc42a88645",
+      "editorial.beats[3].headline": "73de8e6f01ef486f",
+      "editorial.beats[0].summary": "2b804b71f427cfca",
+      "editorial.beats[1].summary": "05018acd765e124a",
+      "editorial.beats[2].summary": "8484eff34be988fd",
+      "editorial.beats[3].summary": "9957f60a1b3ed3d2",
+      "editorial.open_questions[0]": "30f12b0338b81742",
+      "editorial.open_questions[1]": "d8f3ff0dd288230a",
+      "editorial.open_questions[2]": "561de519c1d839fc",
+      "editorial.open_questions[3]": "53835b298466ba6a",
+      "editorial.open_questions[4]": "059f9bf6686d300e",
       "days[0].items[0].editor_note": "7bb0f5dd2019c851",
       "days[1].items[0].editor_note": "e74baf3eac793447",
       "days[2].items[0].editor_note": "ba3870a2217f42c5",

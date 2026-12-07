@@ -2,7 +2,7 @@
   "locale": "ru",
   "source_path": "/storyline/benchmarking-inference",
   "source_hash": "b0a27c303cec92484ffa4cc6c8f91ae6f7dfbe1399d5b15872bb99bd1788818d",
-  "translated_at": "2026-12-06T08:06:51.213088+00:00",
+  "translated_at": "2026-12-07T04:57:32.148445+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "benchmarking-inference",
@@ -68,54 +68,70 @@
     }
   ],
   "editorial": {
-    "tldr": "On Sep 8 AWS published GPU-instance benchmarks for small LLM inference on SageMaker AI, comparing G5, G6, G6e and G7 on throughput, latency and cost per token. Sep 24 brought NVIDIA's SWE-Serve, which benchmarks agentic engineering for production inference serving.",
+    "tldr": "8 сентября AWS опубликовала бенчмарки GPU-инстансов для инференса небольших LLM в SageMaker AI: сравнивались G5, G6, G6e и G7 по пропускной способности, задержке и стоимости на токен. 24 сентября NVIDIA представила SWE-Serve — бенчмарк агентной инженерной работы для продакшен-сервинга инференса.",
     "stale": false,
-    "whats_new": "AgentPerfBench (arXiv, Sep 28) proposes a benchmark suite for inference performance of agentic LLMs, arguing that serving engines like vLLM and SGLang are tuned against workloads that don't represent agents.",
-    "why_it_matters": "Serving-engine and hardware choices are made against benchmark workloads, so instance sizing and scheduler tuning based on chat-style traffic may not hold for agent traffic.",
-    "take_for_builders": "Before sizing GPU instances from chat-workload benchmarks, replay your own agent traces (long prefixes, many tool-call turns) through vLLM or SGLang and compare cost per token.",
+    "whats_new": "AgentPerfBench (arXiv, 28 сентября) предлагает набор бенчмарков для оценки производительности инференса агентных LLM. Авторы утверждают, что движки сервинга вроде vLLM и SGLang настраивают под нагрузки, которые не отражают поведение агентов.",
+    "why_it_matters": "Движки сервинга и оборудование выбирают по бенчмарк-нагрузкам, поэтому подбор инстансов и настройка планировщика под чат-трафик могут не подойти для трафика агентов.",
+    "take_for_builders": "Прежде чем подбирать размер GPU-инстансов по бенчмаркам чат-нагрузки, прогоните собственные трейсы агентов (длинные префиксы, много ходов с вызовами инструментов) через vLLM или SGLang и сравните стоимость на токен.",
     "status": {
-      "state": "Developing",
+      "state": "В разработке",
       "tone": "rising",
       "changed": "2026-09-28",
-      "detail": "Three benchmarking efforts in three weeks, moving from instance-level GPU comparisons toward agent-specific serving workloads."
+      "detail": "Три работы по бенчмаркингу за три недели: от сравнения GPU-инстансов к нагрузкам, характерным для сервинга агентов."
     },
     "beats": [
       {
-        "kicker": "BASELINE",
+        "kicker": "БАЗОВЫЙ УРОВЕНЬ",
         "tone": "launch",
-        "headline": "AWS benchmarks Qwen3-Coder-30B and Nemotron-3-Nano-30B across G5, G6, G6e and G7",
-        "summary": "Instance-level comparison of throughput, latency and cost per token for small MoE models.",
+        "headline": "AWS протестировала Qwen3-Coder-30B и Nemotron-3-Nano-30B на G5, G6, G6e и G7",
+        "summary": "Сравнение инстансов по пропускной способности, задержке и стоимости на токен для небольших MoE-моделей.",
         "sids": [
           "8b3a4550ce0344d8"
         ]
       },
       {
-        "kicker": "SERVING",
+        "kicker": "СЕРВИНГ",
         "tone": "rising",
-        "headline": "NVIDIA publishes SWE-Serve for agentic engineering on production inference serving",
+        "headline": "NVIDIA опубликовала SWE-Serve для агентной инженерной работы в продакшен-сервинге инференса",
         "sids": [
           "485a8d96b72d9981"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "СЕЙЧАС",
         "tone": "now",
-        "headline": "AgentPerfBench targets inference performance of agentic LLMs on vLLM and SGLang-style engines",
-        "summary": "Argues serving optimizations are benchmark-driven, so representative agent workloads matter.",
+        "headline": "AgentPerfBench оценивает производительность инференса агентных LLM на движках вроде vLLM и SGLang",
+        "summary": "Авторы утверждают, что оптимизации сервинга ориентированы на бенчмарки, поэтому важны репрезентативные нагрузки агентов.",
         "sids": [
           "8424df2cc3f5d4ac"
         ]
       }
     ],
     "open_questions": [
-      "Do AgentPerfBench results show different engine or hardware rankings than chat-style benchmarks?",
-      "Will AWS repeat its G7 vs G5/G6 comparison with an agentic workload?"
+      "Покажут ли результаты AgentPerfBench иное ранжирование движков и оборудования, чем бенчмарки чат-нагрузки?",
+      "Повторит ли AWS сравнение G7 с G5/G6 на агентной нагрузке?"
     ],
     "generated_at": "2026-09-29T05:30:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "b30e268906d5c578",
+      "editorial.status.detail": "7fce4edfe0685a67",
+      "editorial.whats_new": "667e6f222eb57d42",
+      "editorial.take_for_builders": "9498c22c9e3d7bb8",
+      "editorial.why_it_matters": "5efdc3990f77be79",
+      "editorial.tldr": "74d49664a91b2bec",
+      "editorial.beats[0].kicker": "678bf03b47ad9601",
+      "editorial.beats[1].kicker": "309a54a7cad27fad",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "e9c7d9708886a1af",
+      "editorial.beats[1].headline": "fadf232f6cc7164c",
+      "editorial.beats[2].headline": "20ede2a4ae31da27",
+      "editorial.beats[0].summary": "dfbe6359e867f760",
+      "editorial.beats[2].summary": "7db3e3dc3a1dbf06",
+      "editorial.open_questions[0]": "86bc06bf1b4d8c1d",
+      "editorial.open_questions[1]": "332a19e13b6e65a9",
       "days[0].items[0].editor_note": "033a33e522980b40",
       "days[1].items[0].editor_note": "cba83e48862a0c51",
       "days[2].items[0].editor_note": "c4524bbbb8f0af85"

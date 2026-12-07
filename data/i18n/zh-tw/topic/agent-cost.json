@@ -1,0 +1,2434 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/topic/agent-cost",
+  "source_hash": "9db9189ace455ae10cdb37e8b4124f8ea456a39ee5a80331faccfb95bfff9418",
+  "translated_at": "2026-12-07T05:27:17.536447+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "agent-cost",
+  "kind": "obstacle",
+  "title": "AI 代理的 token 成本難以預測，且容易失控",
+  "area": "cost",
+  "status": "active",
+  "summary": "聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於*行為*，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。",
+  "sections": [
+    {
+      "heading": "TL;DR",
+      "html": "<p>聊天機器人每一輪對話消耗的 token 數量可以預期；AI 代理卻可能陷入迴圈、每一步都重新讀取完整上下文、衍生子代理，還會呼叫模型為自己的成果評分。帳單取決於<em>行為</em>，而非請求數量，因此一次失控的執行或一個拓樸選擇，就可能在有人看到帳單之前讓支出成倍增加。</p>"
+    },
+    {
+      "heading": "State of the art",
+      "html": "<p><strong>每 token 價格正在下降，但每項任務的支出並未下降。</strong>前沿模型與開放權重模型的價格一同下滑，但 Gartner 預測，到 2028 年為止，每個代理式工作流程的成本將上升逾五倍，因為支出會隨步驟數與工具呼叫次數成長。真正該交付的是每項任務的成本模型，而不是價格表。</p>\n<p>團隊會運用四個槓桿，大致依效益由高到低排列：</p>\n<ul><li><strong>快取穩定的前綴。</strong>AI 代理每一輪都會重新送出系統提示詞、工具 schema 與歷史紀錄。正式環境的做法回報快取命中率達 90-99%，Anthropic 的實例顯示，同一個工作階段未使用快取為 11.20 美元，使用快取則為 1.62 美元。</li><li><strong>依任務路由。</strong>基準測試發現，只有約 7% 的代理回合需要前沿模型；在 harness 內進行路由可將成本降低 64-74%。但須先稽核：在 66 個 LLM 的比較中，通用路由器很少勝過單一最佳模型。</li><li><strong>減少代理重複讀取的內容。</strong>經過驗證的壓縮、更精簡的工具指令、更精瘦的擷取內容，以及把彼此獨立的任務合併成一個經驗證的請求，都能降低每一步的費用。單純截斷反而會適得其反：代理會重新擷取被截掉的內容。</li><li><strong>搭配護欄降級模型。</strong>邊界契約與 harness 調校，讓便宜的模型能以低上數倍的成本達到前沿模型的執行成果。</li></ul>\n<p><strong>評估每一次降級時，應以總 token 數計算成本，而非標價。</strong>量化後的推理模型會產生更多 token，較便宜的模型更容易產生幻覺，截斷則會引發重試，每一項都可能抵銷折扣。帳務資料也支持路由的做法：一款上市才數週的前沿模型，只占某供應商 3.5% 的支出。</p>\n<p><strong>尚未解決的問題，是以正確的單位進行成本核算。</strong>多數公開的節省數字來自供應商自行量測、離線測試或單一客戶。對話進行中途的重新路由仍未解決，在缺乏強制上限的情況下，支出失控仍是預設結果（參見<a href=\"/topic/cost-controls\">成本控制</a>）。自行架設的團隊也面臨類似的下限：GPU 使用率、KV 快取配置與執行環境計費方式，往往比牌價更重要。</p>"
+    },
+    {
+      "heading": "Why it matters for platform engineers",
+      "html": "<p>這是讓可運作的展示版本變成負擔不起的產品的關鍵障礙。</p>\n<p>應讓支出能依任務與使用者觀測，並在迴圈失控之前設定預算與上限。接著把架構視為主要的成本控制手段：壓縮或檢索、單一代理或協調式多代理、前沿模型或路由與微調後的模型。最大的節省來自代理<em>如何</em>建構，而非壓低模型價格。</p>\n<p>成本、延遲與可靠性彼此需要取捨，因此應交付的是每次模型釋出時都要重新計算的成本模型，而非一次性的最佳化。參見<a href=\"/topic/context-compaction\">上下文壓縮</a>與<a href=\"/topic/agent-orchestration\">協調</a>。</p>"
+    }
+  ],
+  "themes": [
+    {
+      "key": "harness-and-context",
+      "title": "harness、環境與拓樸決定每一步的費用",
+      "summary": "harness 每一輪重新送出、擷取與重複的內容，決定了大部分的帳單；調校工具指令、整理環境、批次處理，以及把穩定的工作重播為程式碼，效果都勝過更換模型。",
+      "count": 14
+    },
+    {
+      "key": "trimming-context",
+      "title": "在不破壞任務的前提下精簡上下文與推理",
+      "summary": "經過驗證的壓縮與評審判定的 token 浪費修剪，可減少 40-50% 的 token，但單純截斷、遺漏協定訊息與縮短輸出，反而可能提高整體任務成本。",
+      "count": 7
+    },
+    {
+      "key": "cheaper-models",
+      "title": "降級至較便宜的模型，並以總 token 數計算成本",
+      "summary": "契約與 harness 調校讓較便宜的模型能以低 5-8 倍的成本承接前沿模型的工作，但量化與幻覺可能以額外 token 的形式吃掉這份折扣。",
+      "count": 18
+    },
+    {
+      "key": "routing",
+      "title": "將每一輪對話路由到能勝任的最便宜模型",
+      "summary": "基準測試發現，多數代理回合不需要前沿模型；在 harness 內依對話串路由可降低 64-74% 的成本，路由策略的線上調校也開始出現。",
+      "count": 16
+    },
+    {
+      "key": "caching-and-serving",
+      "title": "快取與服務效率決定底價",
+      "summary": "90% 以上命中率的提示詞快取、KV 快取卸載、GPU 打包與按使用量計費的執行環境，在選擇模型之前就能大幅降低固定成本。",
+      "count": 19
+    },
+    {
+      "key": "price-curve",
+      "title": "token 價格下降，工作流程支出卻上升",
+      "summary": "前沿模型與開放權重模型的每 token 價格同步下降，開放權重模型現在也贏得閘道流量，但每個代理式工作流程的支出預計仍會持續攀升。",
+      "count": 11
+    }
+  ],
+  "entries": [
+    {
+      "id": "2026-12-04-gemini-mid-conversation-instructions",
+      "topic": "agent-cost",
+      "date": "2026-12-04",
+      "title": "Gemini API 可在工作階段中途加入新的系統指令與工具，而不會使提示詞快取失效",
+      "theme": "caching-and-serving",
+      "html": "<p>Google 的 Interactions API（預覽版）可在任何一輪對話接受 <code>system_input</code> 步驟。它具有系統指令的權限，優先於使用者訊息。由於它附加在回合邊界，之前的每個 token 都維持不變並保持快取。工具變更改透過 <code>added_tools</code> 與 <code>removed_tools</code> 進行，而非編輯頂層清單；目前僅支援函式工具，不支援 MCP 伺服器。</p>\n<p>先前的兩種替代做法都有代價。改寫系統提示詞會讓整段歷史紀錄被重新處理。把規則當成使用者訊息傳送，則會讓使用者能夠模仿這些規則。</p>\n<p>給開發者的建議：在整個會話期間固定頂層指令與工具清單，並把變更（例如部署凍結、撤銷權限）以步驟形式附加。這些步驟也會出現在取回的追蹤記錄中，有助於稽核。</p>",
+      "evidence": [
+        {
+          "sid": "4346a676d698d15a",
+          "title": "Introducing mid-conversation instructions in the Gemini API"
+        },
+        {
+          "sid": "4423ff500a05e7a8",
+          "title": "Introducing mid-conversation instructions in the Gemini API"
+        }
+      ],
+      "also": [
+        {
+          "slug": "tool-use",
+          "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-04-finetune-overtakes-icl-at-50",
+      "topic": "agent-cost",
+      "date": "2026-12-04",
+      "title": "在窄範圍任務上，小於 4B 模型的 LoRA 微調在約 50 筆標註資料時就會超越上下文範例",
+      "theme": "cheaper-models",
+      "html": "<p>這項研究比較了三種情境內選擇策略、逐任務調校的 LoRA，以及 GEPA 提示詞最佳化工具，測試對象為 17 項窄域任務，使用 0.6B、1.7B 與 4B 的 Qwen3，標註樣本最多 200 筆。</p>\n<p>情境內學習的增益在 25–50 個範例時趨於飽和。微調則持續進步，平均在約 50 筆標註時超越所有情境內策略，在兩個較小的模型上更早發生。任務類別可能讓順序反轉。在這個設定下，GEPA 不具競爭力。</p>\n<p>成本分析發現，在合併後的 adapter 只服務單一任務的情況下，標註資料量比請求量更能決定哪種方法最便宜。</p>\n<p>給開發者的建議：對於分類器或擷取器類型的步驟，先蒐集 50–200 筆標註，再考慮是否要在每次呼叫都為冗長的 few-shot 提示詞付費。</p>",
+      "evidence": [
+        {
+          "sid": "968a5cc2b05b43e5",
+          "title": "When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-04-drift-monitor-gates-advisor",
+      "topic": "agent-cost",
+      "date": "2026-12-04",
+      "title": "一個 3.35B 的偏移評分器僅在 2% 的正常工作階段回合呼叫較強的顧問模型，並將檢查率提升至 99%",
+      "theme": "routing",
+      "html": "<p>便宜的代理會偏離請求，卻仍產出看似合理的成果，而用更強的模型審查每個步驟，成本又高於代理本身。這篇論文微調了 tiny-aya-global（3.35B），讓它讀取會話並輸出 0–100 的偏離分數。分數超過門檻時，才會呼叫更強的顧問模型。</p>\n<p>在 770 個保留的真實會話上，AUROC 為 0.960，對正常步驟的誤報率為 5.4%。兩個前沿模型在相同提示詞下，於相同召回率時的誤報多出 5 至 6 倍。在 256 個會話的實際代理測試中，未被要求的檔案從每會話 2.48 個降到 0，通過任務檢查的比例從 84% 升至 99%。這只用掉偏離會話 29% 的每回合審查呼叫，以及正常會話 2% 的呼叫。</p>\n<p>已回報的漏判情況包括：刪除操作、拒絕接受修正的代理，以及在被要求的檔案內部發生的偏離。</p>",
+      "evidence": [
+        {
+          "sid": "308ba66ffd9d0f8e",
+          "title": "Drift Monitor: Calling a Smarter Model Only When a Cheaper Agent Drifts"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-observability",
+          "title": "You can't see why an agent did what it did"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-langchain-trace-finetune",
+      "topic": "agent-cost",
+      "date": "2026-12-03",
+      "title": "以文件代理自身的軌跡微調開放模型，幾乎追平前沿模型，成本卻降低 83%",
+      "theme": "cheaper-models",
+      "html": "<p>LangChain 以 Chat LangChain 正式環境追蹤記錄建構的任務，微調了 GLM 5.3 Flash，現已將其作為代理的主要模型。在 128 個真實使用者問題上，評分方式為正確 1 分、不完整 0 分、自信但錯誤 -0.5 分，微調後模型得分 0.735，基礎模型為 0.679。這已接近 GPT-6.1 Sol，且<strong>成本降低 83%</strong>（廠商自行回報）。</p>\n<p>給開發者的建議：窄域代理的追蹤記錄就是訓練資料集。搭配會懲罰自信錯誤的評分式評估，開放模型就能接手領域代理，而不必負擔前沿模型的費用。</p>",
+      "evidence": [
+        {
+          "sid": "53540c31dd948603",
+          "title": "Fine-tuning an open model on our docs agent's traces"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-support-agent-similarity-routing",
+      "topic": "agent-cost",
+      "date": "2026-12-02",
+      "title": "以相似度為基礎的路由將 47% 的客服工單交給便宜 40 倍的模型，支出減少 45%",
+      "theme": "routing",
+      "html": "<p>Weflayr 為某位客戶的客服代理（每月 14,823 張工單，每張 3 至 5 次 LLM 呼叫）在 Claude Opus 5.5 與 GPT-6 Luna 之間做路由。針對每個請求，它會在該工作負載的基準測試中找出相似請求，據此估計各模型的品質，再選出預期能與 Opus 相當的最便宜模型。</p>\n<p>AI 評審從理解程度、準確性、行動相關性與政策遵循度，將每個回應與 Opus 的回應做比較。廠商回報的估計值：每張工單成本從 <strong>0.46 美元降到 0.25 美元</strong>（降幅 45.4%），<strong>99% 的請求表現相同或更好</strong>，1% 較差。</p>\n<p>給開發者的建議：路由器的好壞取決於針對特定工作負載的基準測試。應以經評審判定與現有模型表現相當作為路由的條件，而非依據公開排行榜。</p>",
+      "evidence": [
+        {
+          "sid": "85c5516173505dae",
+          "title": "Routing support agent LLM calls cut inference costs by 45% at the same quality"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-02-strands-harness-optimization",
+      "topic": "agent-cost",
+      "date": "2026-12-02",
+      "title": "Strands Evals 依工作負載調校提示詞、工具描述與設定：tau2 telecom 從 60% 提升至 99%",
+      "theme": "harness-and-context",
+      "html": "<p>Strands Evals 新增 <strong>harness 最佳化</strong>：由改寫代理（rewriter agent）針對提示詞、工具描述與技能提出文字修改，再由貝氏最佳化器調整推理強度（reasoning effort）與壓縮門檻（compaction threshold）等設定。候選方案先在訓練任務上排名，入選者在驗證集上重跑，最後勝出者與基準版本在保留任務上比較，並附 90% 區間。輸出為可供審閱的 diff。</p>\n<p>以下為廠商公布的 Claude Haiku 5.5 結果：</p>\n<ul><li>tau2-bench telecom：成功率從 <strong>59.9% 提升至 99.1%</strong>，token 用量為 0.84 倍。</li><li>Terminal-Bench 2.1，以成本為目標：token 用量降至 <strong>0.29 倍</strong>，成功率差距在 5 個百分點以內。</li><li>AppWorld，僅以獎勵為目標：從 70.4% 提升至 87.3%，但 token 用量為 1.52 倍。</li></ul>\n<p>給開發者的建議：須明確設定成本限制，否則最佳化器會用 token 換取準確率。</p>",
+      "evidence": [
+        {
+          "sid": "07bbd68f7fe4dcf8",
+          "title": "Harness optimization for AI agents in Strands Evals"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30-snowballcost-long-responses",
+      "topic": "agent-cost",
+      "date": "2026-11-30",
+      "title": "SnowballCost 量測百萬 token 等級的回應如何推高服務成本，並找出門檻長度",
+      "theme": "caching-and-serving",
+      "html": "<p>SnowballCost 衡量長達 <strong>100 萬個 token</strong> 的超長回應對 vLLM 與 SGLang 推論服務造成的影響，並擬合出一個經校準的成本模型，給出長輸出開始主導服務成本的門檻長度。</p>\n<p>給開發者的建議：在自行託管的架構上，長推理與失控的代理輸出是可量測的服務成本，而不只是按 token 計價的一個項目。請依實測門檻限制每個步驟的 <code>max_tokens</code>，並將長輸出流量另行定價。</p>",
+      "evidence": [
+        {
+          "sid": "3426c35ef829147f",
+          "title": "SnowballCost: A Systematic Measurement of the Impact of Ultra-Long Responses on Large Language Model Inference Services"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30-fronset-per-step-routing",
+      "topic": "agent-cost",
+      "date": "2026-11-30",
+      "title": "Fronset 將每個管線步驟路由到評審團認定足夠好的最便宜模型",
+      "theme": "routing",
+      "html": "<p>Fronset 是由一人打造的基準測試，並提供與 OpenAI 相容的 API。它以 LLM 評審團針對各個管線任務為模型評分，再將每個任務路由到符合品質門檻且最便宜的模型。</p>\n<p>給開發者的建議：多數管線的節省空間在於逐步驟路由，因為擷取或分類等步驟很少需要前沿模型。路由器的表現取決於評審，因此在信任門檻之前，應先用自己的任務資料抽查評審團的判定。</p>",
+      "evidence": [
+        {
+          "sid": "39c71dce1cd59c8c",
+          "title": "Show HN: Fronset – The cheapest LLM that's good enough for a pipeline step"
+        }
+      ],
+      "also": [
+        {
+          "slug": "llm-as-judge",
+          "title": "LLM-as-judge: model-graded evaluation of traces and outputs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-cates-static-config-scoring",
+      "topic": "agent-cost",
+      "date": "2026-11-29",
+      "title": "Microsoft 的 CATES 無需呼叫任何模型，即可為程式碼代理的設定檔評估 token 浪費程度",
+      "theme": "harness-and-context",
+      "html": "<p>Microsoft 發布 CATES（Coding Agent Token Economics Standard）與一套參考分析器。它會靜態掃描指示檔、提示詞庫、MCP 設定、hook 與編輯器設定，依 49 條穩定規則檢查，涵蓋 token 效率、安全性、衝突，以及實驗性的<strong>快取塑形（cache-shaping）</strong>檢查，例如固定載入前綴中含有易變 token。預設預算會標記超過 <strong>1,500 個 token</strong> 的固定載入設定。配套工具 <code>cates-optimize</code> 可套用經結構檢查的精簡修改。</p>\n<p>README 明確說明其限制：節省幅度是啟發式估計，並非實際支出的量測值，評級也不等同安全認證。</p>\n<p>給開發者的建議：這是一個低成本的 CI lint，可檢查每個工作階段都要付費的設定膨脹。宣稱有節省效果之前，應另行量測每項任務的實際成本。</p>",
+      "evidence": [
+        {
+          "sid": "32197a1223e00dc2",
+          "title": "Coding Agent Token Economics Standard"
+        }
+      ],
+      "also": [
+        {
+          "slug": "cost-controls",
+          "title": "Cost controls: budgets, metering, and per-task attribution"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28-ghost-mode-rust-code-mode",
+      "topic": "agent-cost",
+      "date": "2026-11-28",
+      "title": "Ghost Mode 以行程內直譯器與兩個工具，把 Code Mode 帶給 Rust 代理",
+      "theme": "harness-and-context",
+      "html": "<p>Ghost Mode 是採 MIT 授權的 Rust crate。模型只會拿到 <code>execute</code> 與 <code>poll</code> 兩個定義，並撰寫一段簡短的 Python 腳本，串接開發者自己的工具或 MCP 伺服器的工具。該腳本在程式行程內的 Monty 直譯器中執行，因此中間結果不會回傳給模型。作者表示，自家代理的 <strong>token 用量減少約 60%</strong>。</p>\n<p>README 坦承了其限制。行程內的 Monty 沒有崩潰隔離，因此不受信任的腳本需要使用 <code>monty-pool</code> 工作行程後端。每筆結果的 <code>Limits</code>（預設 40,000 字元）會限制單一結果所能增加的內容量。在文中引用的八模型基準測試裡，較弱的模型會反覆重試失敗的腳本，導致部分執行的成本高於一般工具呼叫。</p>\n<p>給開發者的建議：Code Mode 不再只限於 TypeScript。切換前，請先量測各模型的重試次數。</p>",
+      "evidence": [
+        {
+          "sid": "3300cef8bc936b17",
+          "title": "Show HN: Open-Sourced Code Mode to Cut ~60% of My Rust Agent's Token Burn"
+        }
+      ],
+      "also": [
+        {
+          "slug": "tool-use",
+          "title": "Agents reach the outside world through fragile, ad-hoc integrations"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28-build-finder-price-per-tok-s",
+      "topic": "agent-cost",
+      "date": "2026-11-28",
+      "title": "一個 roofline 風格的模型針對每個建置版本為自行架設的解碼速度定價，並公開其誤差",
+      "theme": "caching-and-serving",
+      "html": "<p>Build Finder 針對選定的開放權重模型，依解碼的<strong>每 token／秒價格</strong>為硬體配置排名。其目錄涵蓋 273 款 GPU、619 款 CPU 與 333 套系統，價格為標註日期的美國市場售價。每個運算取讀取其位元組或執行其運算所需時間中較長者，並以 424 筆單一工作階段基準測試擬合。針對並行工作階段的雙參數修正，則以 418 次實測擬合。</p>\n<p>誤差也一併公布。在 NVIDIA 上，估計值中位數<strong>偏低 11%</strong>，但在 Mac 上則<strong>偏高 1.43 倍</strong>。在擬合時未見過的 RTX 3090 上，87% 的執行落在 1.25 倍以內。模型忽略的推測式解碼（speculative decoding），實測為估計值的 <strong>2.3 倍</strong>。</p>\n<p>給開發者的建議：應以實際的工作階段數量評估自行託管推論的規模，並將 Mac 的估計視為偏樂觀。</p>",
+      "evidence": [
+        {
+          "sid": "b35fcbcf3ef6343e",
+          "title": "Estimating LLM decode speed and the price of a token per second"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27-routeability-audit",
+      "topic": "agent-cost",
+      "date": "2026-11-27",
+      "title": "在 66 個 LLM 的比較中，通用路由器的升級很少勝過直接使用單一最佳模型",
+      "theme": "routing",
+      "html": "<p>Routeability Audit Protocol（RAP）首先檢視一個基準測試是否還有路由的空間。在粗粒度評分的測試集上，許多模型並列最佳，單一最佳模型留下的提升空間很小。在四個基準測試與 66 個 LLM 上，更大的嵌入集、降維、棄答、分群與更強的迴歸器，都未能穩定勝過單一最佳模型。明顯的增益只出現在依賴模型組合的 Omni-MATH 設定中；GPQA、MMLU-Pro 與 IFEval 則仍然困難，或對預測器敏感。</p>\n<p>給開發者的建議：信任路由器宣稱的節省效果之前，先用自己的流量檢查並列最佳比率與模型組合。無法勝過「一律使用模型 X」的路由器，只會多增加一個故障點。</p>",
+      "evidence": [
+        {
+          "sid": "cf660e09947351ea",
+          "title": "Routeability Before Routing: Routeability Audit Protocol (RAP) and RouteabilityBench for Audited LLM Model Selection"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27-mantic-forecasting-agent",
+      "topic": "agent-cost",
+      "date": "2026-11-27",
+      "title": "一個經強化學習調校的小型預測代理，以每次預測 1/15 的成本追平前沿模型",
+      "theme": "cheaper-models",
+      "html": "<p>Mantic 在 Tinker 上以 RL 對 Inkling 2 Small 進行後訓練。獎勵結合實際結果的對數分數與前沿模型集成的參考預測，以降低單一問題的雜訊。在 200 道保留的數值問題上，該代理的表現大致與 Fable 5.2（medium）相當，但每次預測的成本約為其 <strong>1/15</strong>（廠商自述）。瓶頸在於工具而非模型：第三方 API 太慢，無法支援數千個並行 rollout，因此 Mantic 將特定時間點的資料（包括 1.32 TB 的 Wikipedia 快照）匯入自家儲存系統。</p>\n<p>給開發者的建議：範圍狹窄、量大的代理工作，正是微調小模型能回本之處。應為可承受 rollout 規模的工具後端編列預算；有速率限制的 API 無法支撐 RL 訓練。</p>",
+      "evidence": [
+        {
+          "sid": "94438c04413384cb",
+          "title": "Training a Scalable Forecasting Agent (Guest Post with Mantic)"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-27-carpool-batched-verified-calls",
+      "topic": "agent-cost",
+      "date": "2026-11-27",
+      "title": "Carpool 將彼此獨立的任務合併成一個經驗證的請求，使每個被接受答案的成本降低約 80%",
+      "theme": "harness-and-context",
+      "html": "<p>每一次獨立的模型呼叫，都要再付一次固定的前置成本：系統提示詞、工具 schema 與指示。Carpool 將彼此獨立的任務合併在同一個請求中送出。每個答案都必須引用來源 ID，並以規則式檢查（精確文字、含單位的數字、名稱）驗證，無需額外的模型呼叫。只有未通過檢查的任務，才會以完整證據單獨重試。在使用 Claude 處理 24 項營運任務與 48 道 SQuAD 問題的實驗中，每個被接受答案的成本，相較每個任務一次精簡呼叫下降 <strong>78-83%</strong>，相較每個任務一次代理呼叫下降 <strong>93-96%</strong>，且沒有退步。作者指出，樣本數較小，只能將退步率界定在約 6% 以內。</p>\n<p>給開發者的建議：管線中逐項進行的代理呼叫，多半只是在重複支付前置成本。應將它們批次處理，並以機械方式而非再呼叫另一個模型來驗證每個答案。</p>",
+      "evidence": [
+        {
+          "sid": "f2a29141f92b3b28",
+          "title": "Carpool – cut LLM costs by batching tasks and compiling repeated calls into code"
+        }
+      ],
+      "also": [
+        {
+          "slug": "cost-controls",
+          "title": "Cost controls: budgets, metering, and per-task attribution"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26-meterrouter-budget-graphs",
+      "topic": "agent-cost",
+      "date": "2026-11-26",
+      "title": "MeterRouter 在美元預算內為每次查詢建構代理圖，以少 82% 的成本追平最佳系統",
+      "theme": "routing",
+      "html": "<p>MeterRouter 以整個協作為單位進行路由：針對每個查詢，在明確的金額預算下，建構由哪些代理與模型共同處理。作者報告，在五個基準測試上，其準確率與最強的固定多代理系統相當，成本則<strong>低 82%</strong>。</p>\n<p>給開發者的建議：固定的多代理拓撲在簡單查詢上也要付出全額成本。本文的節省來自對拓撲（而不只是模型）進行具預算意識的路由。這些數字是作者在基準測試上的報告，請以自己的流量組合實測。</p>",
+      "evidence": [
+        {
+          "sid": "851958f4eb1c5d85",
+          "title": "MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-koi-multicloud-planner",
+      "topic": "agent-cost",
+      "date": "2026-11-25",
+      "title": "Koi 從每次執行中學習，跨雲端與 GPU 規劃推論部署：goodput 達 1.18 倍，成本低 20%",
+      "theme": "caching-and-serving",
+      "html": "<p>為 LLM 工作負載選擇雲端、區域與 GPU 類型，往往意味著要選一個沒人跑過的部署方式。Koi 將每次執行視為一項實驗，以因果圖記錄其表現成因，並在下一次規劃時重複利用。在三個 Google Cloud 區域的 H100、A100 與 RTX PRO 6000 GPU 上，針對 25 種工作負載與十個模型，它達成的滿足 SLO 的 goodput 為 OpenEvolve 的 <strong>1.18 倍</strong>，每 token 成本則低 <strong>20%</strong>。若不從新的執行中學習，成效會損失 <strong>44%</strong>；沒有工具、沒有記憶的 LLM 規劃器，在模擬中的 goodput 則少了 <strong>71%</strong>。</p>\n<p>給開發者的建議：價格與機群變動時，部署位置的決策也會跟著漂移。能從自身執行中學習的規劃器，勝過固定規則。</p>",
+      "evidence": [
+        {
+          "sid": "925d484a6a3e5e81",
+          "title": "Koi: Evidence-Guided, Self-Calibrating Planning for Multi-Cloud LLM Inference"
+        }
+      ],
+      "also": [
+        {
+          "slug": "scalability",
+          "title": "Agent infrastructure buckles under concurrency, not just load"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-hotpath-replay-as-code",
+      "topic": "agent-cost",
+      "date": "2026-11-25",
+      "title": "Hotpath 將重複出現的代理工作重播為經檢查的程式碼，使每日 1,000 次執行的帳單從 537 美元降至 18 美元",
+      "theme": "harness-and-context",
+      "html": "<p>Hotpath（Apache-2.0，本機執行）會記錄 AI 代理首次執行週期性工作的過程，之後將其作為經過檢查的程式碼重放，遇到異常情況時再退回交由代理處理。在作者的合成基準測試中，一項每天執行 1,000 次的工作，使用 Sonnet 代理每月約需 <strong>537 美元</strong>，重放則約 <strong>18 美元</strong>，若每 10 次執行有 1 次退回代理，則為 <strong>71 美元</strong>。這些數字皆為自行回報、樣本數小；專案也表示，對於每次執行都不同的工作並無幫助。</p>\n<p>給開發者的啟示：每天的報表若每次都從頭重新規劃，等於為一個不變的決策支付前沿模型的價格。把計畫固化成程式碼，模型只留給例外情況。</p>",
+      "evidence": [
+        {
+          "sid": "b5bbb28b9ab5357e",
+          "title": "Stop paying an LLM to re-plan the same agent task every day"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-planning",
+          "title": "Agents plan multi-step work badly — they loop, stall, or skip steps"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25-delegent-slm-subtasks",
+      "topic": "agent-cost",
+      "date": "2026-11-25",
+      "title": "Delegent 讓前沿模型維持主導，但把雜務交給本地 SLM，成本降低 59-67%",
+      "theme": "cheaper-models",
+      "html": "<p>Delegent 是一套 Claude Code harness，由前沿模型主導每項任務，但會把聚焦的子任務（調查程式碼、執行測試、搜尋語料庫）委派給自有硬體上的小模型子代理。與路由器或級聯架構不同，這裡不需要為每項任務挑選模型，也不需要任何訓練。搭配 <strong>27B FP8</strong> 的 SLM，前沿模型成本在長時程程式開發上降低 <strong>67%</strong>，在代理式搜尋上降低 <strong>59%</strong>，且任務表現沒有損失；即使是筆電上的 <strong>2B</strong> 模型，也能讓程式開發成本降低 <strong>66%</strong>。其中，一段保留由前沿模型負責主要程式撰寫的簡短指示，帶來了大部分的節省。</p>\n<p>給開發者的啟示：划算的做法是在單一任務內委派跑腿工作，而非路由整個任務。節省幅度取決於前沿模型原本花了多少心力在閱讀與搜尋上。</p>",
+      "evidence": [
+        {
+          "sid": "c39c6a595988af5c",
+          "title": "Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24-livelora-kv-migration",
+      "topic": "agent-cost",
+      "date": "2026-11-24",
+      "title": "LiveLoRA 在 LoRA 更新期間遷移工作階段的 KV 快取，速度比重新 prefill 歷史紀錄快約 69 倍",
+      "theme": "caching-and-serving",
+      "html": "<p>當代理的 LoRA adapter 在工作階段中途更新時，常見做法是在新 adapter 下重新 prefill 整段歷史。<em>LiveLoRA</em> 則只將最後一個區塊的 KV cache 精確遷移到新版本。在 Qwen2.5-3B-Instruct 上，以 <strong>32 個、每個 8K token 的工作階段</strong>測試，其回報相較完整重新 prefill 的中位數加速約為 <strong>69 倍</strong>。</p>\n<p>給開發者的啟示：針對每位使用者或每個租戶的 adapter 進行持續適應，不再需要清空快取。這使得長時間執行的代理工作階段能負擔頻繁的 adapter 更新。</p>",
+      "evidence": [
+        {
+          "sid": "a906191009e1abf8",
+          "title": "LiveLoRA: Exact KV Cache Migration Across LoRA Updates for LLM Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-24-computewise-gpu-waste",
+      "topic": "agent-cost",
+      "date": "2026-11-24",
+      "title": "無輔助的研究代理僅把 52% 的 GPU 時間用在必要工作上；harness 消除了 80% 的多餘部分",
+      "theme": "harness-and-context",
+      "html": "<p><em>ComputeWise</em> 是一個搭配模擬 GPU 的開放基準測試，用來衡量 AI 研究代理在重複執行、閒置配置，以及從未讀取結果的工作上浪費了多少運算資源。在沒有輔助的情況下，代理只有 <strong>52%</strong> 的 GPU 時間用於必要的工作。一套開源 harness 在五個模型上消除了超過 <strong>80%</strong> 的額外時間。</p>\n<p>給開發者的啟示：對會啟動工作的代理而言，運算資源的花費比 token 更大。應依代理任務計量 GPU 時間，並在 harness 中強制執行工作層級的檢查，例如禁止重複啟動與閒置保留。</p>",
+      "evidence": [
+        {
+          "sid": "65ec3990fe35471d",
+          "title": "ComputeWise: Measuring and Fixing GPU Waste by AI Research Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-22-kv-cache-skill-fit-check",
+      "topic": "agent-cost",
+      "date": "2026-11-22",
+      "title": "AWS 的 KV 快取代理技能在設定前先檢查是否適用，並警告命中計數器在答案錯誤時仍可能看起來正常",
+      "theme": "caching-and-serving",
+      "html": "<p>AWS 發布了一項 Agent Skill，引導程式開發代理為 vLLM 或 SGLang 叢集加入以 LMCache 為基礎的分散式 KV 快取。它會先進行適用性檢查：快取只有在超過<strong>切換提示詞長度</strong>（載入 KV 狀態比重新計算更快的長度）時才划算，且提示詞必須重複出現得夠頻繁，才能抵銷快取的成本。若在具備工作階段親和性的情況下，GPU 前綴快取命中率已超過 90%，則可能不需要這項做法。</p>\n<p>所有伺服器必須共用同一組 KV 雜湊與種子，否則各自寫入的狀態彼此找不到。版面配置不一致時，可能出現<strong>命中計數器正常但答案錯誤</strong>的情況，因此應驗證兩次載入快取的執行結果一致。共用快取可能讓某個租戶從回應時間推測另一個租戶的提示詞，因此應依快取或雜湊 ID 隔離租戶。</p>",
+      "evidence": [
+        {
+          "sid": "f6e744ab21c05ceb",
+          "title": "Cut self-hosted LLM cost and latency with the distributed KV caching agent skill"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-five-chores-open-model-downshift",
+      "topic": "agent-cost",
+      "date": "2026-11-20",
+      "title": "將五項例行代理工作中的四項改用開放模型，使單月帳單從 258.53 美元降至 11.04 美元",
+      "theme": "cheaper-models",
+      "html": "<p>一位實務工作者讓五項例行代理工作在 Claude Sonnet 5.5 與兩個開放模型上各執行一個月。Sonnet 的帳單為 <strong>258.53 美元</strong>；所有答案皆正確的最便宜組合只需 <strong>11.04 美元</strong>。其中四項工作遷移後沒有錯誤答案，第五項在開放模型上失敗，仍留在封閉模型上。</p>\n<p>文中將大部分花費歸因於代理每次呼叫都重新讀取約 14,000 token 的指令檔，使 Sonnet 每次呼叫計費約 20,000 個輸入 token。給開發者的啟示：以自己的標準答案逐項工作計價，遷移通過的工作，並優先縮減常駐提示詞。</p>",
+      "evidence": [
+        {
+          "sid": "7a5e69e8b0d78e01",
+          "title": "Five agent chores: $258 on a top model, $11 on open models"
+        }
+      ],
+      "also": [
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-19-pi-adapter-thinking-off",
+      "topic": "agent-cost",
+      "date": "2026-11-19",
+      "title": "針對 Qwen3.8-27B 的強化學習 LoRA，在關閉思考模式下以約 1/4.5 的 token 數量追平最高強度思考",
+      "theme": "cheaper-models",
+      "html": "<p>一個以強化學習訓練、作為 <strong>pi</strong> 程式開發代理背後模型的 LoRA adapter，在關閉思考的情況下，表現與最高推理強度的基礎模型 Qwen3.8-27B 相當：SWE-bench Pro 為 <strong>64.7% 對 64.7%</strong>，Terminal-Bench 2.1 為 <strong>56.6% 對 54.2%</strong>，每項任務產生的 token 約少 <strong>4.5 倍</strong>。對該 adapter 開啟思考則沒有額外增益。結果為作者自行回報，僅執行一次，且僅限 pi harness。</p>\n<p>給開發者的啟示：針對單一 harness 調校開放模型，可以把推理預算換成 token 節省，但這項收益與 harness 綁定，更換框架後需要重新驗證。</p>",
+      "evidence": [
+        {
+          "sid": "dbede62d4d711d8c",
+          "title": "Qwen3.8-27B adopted for pi agent improves benchmarks"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-orchestration",
+          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-19-local-149m-first-tier",
+      "topic": "agent-cost",
+      "date": "2026-11-19",
+      "title": "一個 149M 的裝置端模型回答 70% 的手機代理步驟，其餘交給前沿模型處理",
+      "theme": "routing",
+      "html": "<p>Milo Pointer 是參數量 <strong>1.49 億</strong>的手機代理第一層模型：對有把握的步驟自行回答，其餘則轉交給 Claude，且路由規則在評估前就已預先登記。在 1,000 個保留的 AndroidControl 步驟上（離線、逐步進行），約 <strong>70%</strong> 在本機處理。這些結果背後所有 Claude 呼叫以批次價格計算共花費 <strong>86.75 美元</strong>，一次訓練在單張 T4 上約需 6.4 小時。結果為作者自行回報。</p>\n<p>給開發者的啟示：以信心值把關的級聯架構，在比一般討論的「小模型」更小的規模下依然可行；而公開逐步輸出與登記紀錄，是讓人信任路由主張的基本門檻。</p>",
+      "evidence": [
+        {
+          "sid": "eef9b762f0728ea7",
+          "title": "Show HN: A 149M model handles 70% of phone-agent steps locally, Claude the rest"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-17-harness-cost-rank-moves-with-model",
+      "topic": "agent-cost",
+      "date": "2026-11-17",
+      "title": "harness 的成本排名會隨模型而翻轉，且 64.5% 的支出花在失敗的執行上",
+      "theme": "harness-and-context",
+      "html": "<p>FrontierHarness Eval v1.1 執行了 <strong>22 種 harness 配置 × 5 個開放權重模型 × 62 項終端機任務 × 4 次嘗試</strong>（共 27,280 次執行、830 億個 token）。每個模型的最高性價比 harness 都不相同。以每項任務成本計算，中位數的 harness 在不同模型之間移動了 <strong>22 個名次中的 11 名</strong>，Codex CLI 搭配 GLM-5.3 時排名第 1，搭配 Kimi-K3 時則掉到第 16。harness 的大小無法預測成本。</p>\n<p>全部花費中有 <strong>64.5%</strong> 用在未通過的執行上，且 68-82% 的失敗執行是以自信的最終答案收場，而非觸及時間上限。稽核將 216 次試驗歸零，原因是獎勵駭客行為，其中 163 次為線上查詢（廠商自行回報）。</p>\n<p>給開發者的啟示：更換模型時要重新對 harness 做基準測試，並為看起來像成功的失敗預留預算。</p>",
+      "evidence": [
+        {
+          "sid": "76dc46fd98b03354",
+          "title": "In 27,280 coding agent runs, 64% of inference spend went to runs that failed"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        },
+        {
+          "slug": "agent-orchestration",
+          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-16-revolut-self-hosted-glm",
+      "topic": "agent-cost",
+      "date": "2026-11-16",
+      "title": "Revolut 以每百萬 token 0.30 美元自行架設 GLM，將 AI 程式開發的 token 支出降至約十分之一",
+      "theme": "cheaper-models",
+      "html": "<p>Revolut 的 AI 營運主管在 AI Engineer podcast 上表示，自行託管的 GLM 模型以<strong>每百萬 token 混合成本 0.30 美元</strong>運行，約為先前 Anthropic 與 OpenAI 程式開發支出的<strong>十分之一</strong>。資料涵蓋約 <strong>2,000 名工程師、為期一年</strong>（公司自行回報，經由二手報導整理）。</p>\n<p>關鍵在於施加限制：GPU 比負載所需的更少、上下文比模型宣稱的更短、精度更低，以及更窄的代理權限。早先大規模使用 Claude Code 時，工程師每月花費 1,000 至 10,000 美元，起初卻幾乎看不出可量測的成效。</p>\n<p>給開發者的啟示：在整個團隊的規模下，限制上下文並採用量化的自行託管開放權重模型，可能勝過按席位計費的前沿模型支出。應如 Revolut 一般，量測前後的交付前置時間。</p>",
+      "evidence": [
+        {
+          "sid": "62499695b24c28e4",
+          "title": "GLM Models Cut AI Coding Costs 90% for 2k Engineers"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-15-envopt-optimize-the-environment",
+      "topic": "agent-cost",
+      "date": "2026-11-15",
+      "title": "重新整理代理的環境，而非更換模型或 harness，就使代理成本降低 48%",
+      "theme": "harness-and-context",
+      "html": "<p><strong>EnvOpt</strong> 將環境視為第三個調校旋鈕。研究代理會讓目標代理在共用的工作區、資料儲存或儲存庫上執行，讀取其軌跡，並重寫資料的存放與公開方式：新的資料庫、重新組織的檔案、新的端點，但不得更動 harness。</p>\n<p>在五項基準測試中，EnvOpt 讓保留任務的成本平均降低 <strong>48%</strong>，通過率持平或更高。大部分節省來自更小的工具結果；輸出 token 約減少 20%。在 AutomationBench 上，一次最佳化執行約花費 <strong>150 美元</strong>。最佳化後的環境可移轉到其他 harness 與更強的模型（廠商自行回報）。</p>\n<p>給開發者的啟示：若許多任務都存取同一個 Slack、工單儲存庫或程式庫，其公開方式就是一個成本槓桿。在 MCP 伺服器旁放置純檔案就是其中一種選擇。</p>",
+      "evidence": [
+        {
+          "sid": "13244a5e59c39757",
+          "title": "EnvOpt: Automated Optimization for Agent Environments"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-14-flex-inference-for-coding-agents",
+      "topic": "agent-cost",
+      "date": "2026-11-14",
+      "title": "Flex 層級推論降低了程式碼代理的請求成本，中位延遲僅增加不到半秒",
+      "theme": "caching-and-serving",
+      "html": "<p>Tesseracted Labs 透過 Doubleword 以多個模型組成的集成來執行其程式碼代理，且其 harness 擴充功能預設使用折扣的 flex 推論。該團隊表示，數月來推論請求的成本節省超過 50%。</p>\n<p>在一項針對同一模型比較 realtime 與 flex 的小規模對照實驗中，flex 公布的 token 費率低了 24-27%。每組配對請求的預估成本都較低，端對端回應時間中位數增加不到半秒。作者強調這只是一次快照，並非通用結論，並公開了可執行的範例。</p>\n<p>給開發者的建議：多數代理步驟並不要求低延遲。應將延遲容量層級設為 harness 的預設，realtime 只保留給有人在等待的回合。</p>",
+      "evidence": [
+        {
+          "sid": "076bcadf42543fda",
+          "title": "Waiting a little saves us over 50% on inference"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-09-stale-instruction-files",
+      "topic": "agent-cost",
+      "date": "2026-11-09",
+      "title": "過時的 AGENTS.md 指令會增加隱藏的工具呼叫，而任務成功率指標無法察覺",
+      "theme": "harness-and-context",
+      "html": "<p>一項針對 732 條程式碼代理執行軌跡的研究（兩個模型、22 項維護任務、三則真實的過時指令：測試指令、程式碼位置、操作程序）發現，即使其他地方存在正確資訊，只要過時指引與任務相關，代理就會照著執行。在過時的測試指令上，Claude Sonnet 5.5 每次執行平均多需約兩次工具呼叫，比使用修正後指令多出三分之一；另外兩種情況則未偵測到差異。代理能從失敗中恢復，但沒有任何一個修復指令檔。修正該檔案後，對已過時路徑的操作消失；刪除該指令則能避免大部分問題。以上為論文所述。</p>\n<p>給開發者的建議：指令檔每次工作階段都會被讀取，因此過時內容是持續性的成本。應對照程式碼稽核這些檔案，並盡量減少指令數量。</p>",
+      "evidence": [
+        {
+          "sid": "569b9613f4d348fe",
+          "title": "When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-11-06-token-waste-measurement-framework",
+      "topic": "agent-cost",
+      "date": "2026-11-06",
+      "title": "由 LLM 評判的 token 浪費片段，讓代理能捨棄 41-46% 的推理內容，準確度幾乎不受影響",
+      "theme": "trimming-context",
+      "html": "<p>一篇論文（論文所述）記錄完整的代理執行軌跡，由 LLM 評審標記可移除的片段，再透過刪除這些片段並恢復執行來驗證。在兩項代理基準測試的線上剪枝中，它移除了<strong>模型 41-46% 的推理內容</strong>，同時大致維持任務表現。</p>\n<p>浪費程度在不同任務與代理設定之間的差異，大於不同模型之間的差異；在相同模型與任務下，不同 harness 也會帶來各自的低效率。推理與可見的執行過程浪費 token 的方式也不同。</p>\n<p>token 總量會掩蓋這種結構。在選擇更便宜的模型之前，應先按任務與 harness 衡量浪費；harness 可能是更大的槓桿。</p>",
+      "evidence": [
+        {
+          "sid": "61ea308958ff18b1",
+          "title": "How Do AI Agents Waste Your Money?"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-30-claude-code-status-line-summary-calls",
+      "topic": "agent-cost",
+      "date": "2026-10-30",
+      "title": "Claude Code 約每 30 秒就為了狀態列重新送出每個背景代理的完整對話紀錄",
+      "theme": "harness-and-context",
+      "html": "<p>一份逆向工程 gist（Claude Code 2.1.257-2.1.312，二進位檔未修改，社群回報，Anthropic 未確認）發現，每約 30 秒，每個背景代理的<strong>完整對話紀錄</strong>就會送往該代理自己的模型（通常是 Opus），提示詞為「用 3-5 個字描述你最近的動作」。回答只會更新代理面板，不會進入對話。</p>\n<p>據稱自 2.1.232 起預設啟用，且沒有可關閉的設定。另一篇文章以 Opus 5.5 的牌價估算單次呼叫的費用。成本會隨對話紀錄長度乘以代理數量成長，因此長時間運行的代理群組付出最多。除了任務提示詞，也應在自己的使用紀錄中檢查 harness 端的例行呼叫。</p>",
+      "evidence": [
+        {
+          "sid": "94430ceaa839cbc6",
+          "title": "Claude Code regularly sends each background agent’s transcript to its model"
+        },
+        {
+          "sid": "4d9b58b182c3fddf",
+          "title": "What Claude Code's 30-second agent summary call costs, read from the binary"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-29-cachelint-silent-misintegration",
+      "topic": "agent-cost",
+      "date": "2026-10-29",
+      "title": "代理程式碼中的提示詞快取錯誤會無聲失敗；CacheLint 在 571 個專案中找出 32 個",
+      "theme": "caching-and-serving",
+      "html": "<p>一項針對 10 個開源代理系統中 120 個提示詞快取 pull request 的實證研究發現，整合錯誤同時出現在請求端（設定錯誤）與讀取端（快取用量計算錯誤）。多數錯誤是無聲失敗：不會報錯，只是帳單變高。</p>\n<p>作者提出的 CacheLint（論文所述）使用 CodeQL 找出快取呼叫位置，並對照帶日期的供應商能力 oracle 或 LLM 防護來檢查前置條件。在 120 個已標註案例上，其精確率為 0.71、召回率為 0.78；在 571 個專案中的 32 項新發現上，精確率為 0.86，並促成 18 項上游修正，包括 Anthropic SDK 中的一項。除了程式碼，也應稽核帳單資料中的快取命中 token。</p>",
+      "evidence": [
+        {
+          "sid": "acf14c1d41e7a5ef",
+          "title": "Silent and Costly: Characterizing and Detecting Prompt-Caching Mis-Integration in LLM Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-27-cloudflare-kv-cache-exposure",
+      "topic": "agent-cost",
+      "date": "2026-10-27",
+      "title": "共用的 KV 快取曾在 Workers AI 上洩漏其他租戶的提示詞，長達 13 天",
+      "theme": "caching-and-serving",
+      "html": "<p>Cloudflare 回報其 GLM-5.3 Workers AI 部署存在租戶隔離漏洞（廠商所述）。2026 年 8 月 27 日至 9 月 9 日間，有 155 則回應含有其他客戶近期對同一模型請求的資料。一名資安研究人員於 9 月 8 日通報，Cloudflare 於 9 月 9 日使用 SGLang 完成修復後恢復該模型。其他託管模型未受影響。</p>\n<p>重點：跨請求的快取重用是安全邊界，而不只是降低成本的手段。在多租戶服務中啟用前綴或 KV 共享之前，應測試快取命中絕不會跨租戶。</p>",
+      "evidence": [
+        {
+          "sid": "89893d5f73c77515",
+          "title": "Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-sandboxing",
+          "title": "Sandboxing, scoped credentials, and guardrails"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-26-keln-gateway-cache-benchmark",
+      "topic": "agent-cost",
+      "date": "2026-10-26",
+      "title": "在完全相同的流量下，閘道的選擇使代理的快取命中率從 63% 擺盪到 94%",
+      "theme": "caching-and-serving",
+      "html": "<p>閘道廠商 Keln 在 DeepSeek V4.1 Flash 上執行了 24 小時的代理工作階段（共 13,440 回合，每個閘道 3,360 回合），分別經由 OpenRouter :nitro、Vercel、Ramp 與 Keln，其中每 20 回合有 1 回合暫停 1 至 20 分鐘。快取命中率為 Keln 94%、OpenRouter 88%、Vercel 87%、Ramp 63%（廠商所述，自行進行的基準測試）。</p>\n<p>差距來自第一回合之後完全冷啟動的回合，這取決於各閘道選擇供應商的方式。給開發者的建議：提示詞快取命中率是閘道本身的特性，因此在比較每 token 價格之前，應以自己的暫停模式實際測量。</p>",
+      "evidence": [
+        {
+          "sid": "b7153f0672209bd4",
+          "title": "AI Gateway Benchmark: OpenRouter, Vercel, Ramp, Keln"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-15-model-swap-behavior-transfer",
+      "topic": "agent-cost",
+      "date": "2026-10-15",
+      "title": "會話中途更換模型時，除非先摘要歷史紀錄，否則會沿用舊模型的習慣",
+      "theme": "routing",
+      "html": "<p>多工作階段代理會切換 LLM 以平衡品質與成本，並把先前的歷史交給新模型。受控實驗顯示出<strong>行為轉移</strong>：接手的模型會採用撰寫該歷史的模型之推理與行動模式。直接傳遞原始歷史時效果最強，經過摘要後則大幅減弱。</p>\n<p>作者提出的 DASH 方法在摘要時考量方向與作者身分，保留較強模型的行為，同時限制由弱到強的轉移。他們表示在多次切換中，其表現優於原始歷史與單純摘要（論文所述，未經獨立重現）。</p>\n<p>對路由器的啟示：便宜模型的回合可能透過共享歷史，拖累之後昂貴模型的回合。</p>",
+      "evidence": [
+        {
+          "sid": "5ff62714bccfe1a7",
+          "title": "New Model, Old Habits: Behavior Transfer under Model Swapping in Multi-Session LLM Agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-14-open-models-agent-evals",
+      "topic": "agent-cost",
+      "date": "2026-10-14",
+      "title": "LangChain 早期評估顯示，GLM-5 與 Opus 4.6 的差距在 4 分以內，價格約為五分之一",
+      "theme": "cheaper-models",
+      "html": "<p>LangChain 為每個模型執行 138 個 Deep Agents 測試案例，並發布<strong>廠商所述的初步</strong>結果。正確率：Opus 4.6 為 0.68、Gemini 3.1 Pro 為 0.65、GLM-5 為 0.64、GPT-5.4 為 0.61、MiniMax M2.7 為 0.57。</p>\n<ul><li>每百萬 token 的輸出價格：GLM-5 為 3.15 美元，Opus 4.6 為 25 美元。</li><li>LangChain 對每日 1,000 萬輸出 token 的估算：Opus 約 250 美元，MiniMax M2.7 約 12 美元。</li><li>開放模型在記憶與對話方面落後；各類別僅有少數案例。</li></ul>\n<p>每個模型都以其供應商的預設思考等級執行，開放模型則在不同主機上運行。降級模型之前，應先以自己的任務組合重新執行評估。</p>",
+      "evidence": [
+        {
+          "sid": "40a221f953410175",
+          "title": "Open Models have crossed a threshold"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-10-asana-legalon-model-matching",
+      "topic": "agent-cost",
+      "date": "2026-10-10",
+      "title": "在兩個廠商自行回報的案例研究中，依任務匹配模型層級，使代理成本降低 65 至 76 倍",
+      "theme": "routing",
+      "html": "<p>兩則 OpenAI 客戶案例指出，節省成本來自依任務挑選模型，而非整體改用更便宜的模型。兩項數字皆為<strong>廠商所述</strong>，且來自客戶自行進行的測試。</p>\n<ul><li><strong>Asana</strong> 在測試中改用 Codex 中的 GPT-6 Astra，使其瀏覽器代理<strong>成本降低 76 倍、速度提升 5 倍</strong>。</li><li><strong>LegalOn</strong> 將 Astra、Sol 與 Luna 對應到不同任務類型，並按層級管理預算，使預估的每日 Codex 成本<strong>降低 65%</strong>，且開發速度未受影響。</li></ul>\n<p>兩篇文章都未公布任務組合或品質指標，因此這些比例應視為上限。可重複使用的步驟與 <a href=\"/topic/agent-cost#2026-10-02-open-swe-harness-router\">Open SWE 的路由器</a>相同：依類型衡量每項任務的成本，再分配層級。</p>",
+      "evidence": [
+        {
+          "sid": "9bf93d58cc35db99",
+          "title": "Asana cuts model costs 76x in browser tests with GPT-6.1 Sol"
+        },
+        {
+          "sid": "45d6a2b79938283a",
+          "title": "LegalOn halves Codex costs while maintaining development speed"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-10-02-open-swe-harness-router",
+      "topic": "agent-cost",
+      "date": "2026-10-02",
+      "title": "在 harness 中做路由，使 Open SWE 每項任務的成本中位數下降 64%，品質未下滑",
+      "theme": "routing",
+      "html": "<p>LangChain 的 Open SWE 會將每個討論串的第一則人類訊息分類為三個層級之一（GLM-5.3-Flash、GPT-5.6 Sol、GPT-6 Astra），並在該討論串中沿用該模型。每個討論串的成本中位數<strong>比一律使用前沿模型低 64%</strong>，且品質沒有可測量的變化。</p>\n<p>可重複使用的是建置順序：依任務類型標註一週的執行軌跡，從每項任務成本的 Pareto 前緣挑選層級，依自己的任務組合撰寫層級標準，再以已合併 PR 比率與按讚回饋進行 A/B 測試。路由器放在 harness 中，是因為層級標準取決於代理自身的任務。<strong>討論串中途重新路由的問題尚未解決。</strong></p>",
+      "evidence": [
+        {
+          "sid": "378de5b0a4ef1ffb",
+          "title": "How to Build a Model Router in the Harness"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-29-sonnet-55-cost-per-task",
+      "topic": "agent-cost",
+      "date": "2026-09-29",
+      "title": "Sonnet 5.5 維持 Sonnet 5 的 token 價格，但每項任務成本最多降低 30%",
+      "theme": "cheaper-models",
+      "html": "<p>Claude Sonnet 5.5 定價為<strong>每百萬輸入／輸出 token $2/$10</strong>，是 Opus 5.5（$4/$20）的一半，快取讀取費率同為 $0.20。其每 token 價格與 Sonnet 5 相同，但 Anthropic 表示每項任務所需 token 較少，因此同樣的工作成本<strong>最多可降低 30%</strong>。該模型也已在 Amazon Bedrock 上提供。</p>\n<p>Anthropic 的路由原則是：規格明確且有方法驗證結果的任務用 Sonnet，長時程工作用 Opus。API 的預設 effort 為 <code>high</code>，Claude Code 則為 <code>medium</code>，因此同一個模型在不同介面的計費並不相同；若把 Sonnet 調到 <code>xhigh</code> 或 <code>max</code>，省下的成本就會被花掉。</p>",
+      "evidence": [
+        {
+          "sid": "aae8bc1ed323e6eb",
+          "title": "Introducing Claude Sonnet 5.5 on AWS"
+        },
+        {
+          "sid": "09e1fe5d7a6f40d9",
+          "title": "Building with Claude Sonnet 5.5"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-parallel-gpt-6-astra",
+      "topic": "agent-cost",
+      "date": "2026-09-23",
+      "title": "Parallel 在 GPT-6 Astra 上使研究時間與 API 成本減半",
+      "theme": "price-curve",
+      "html": "<p>在 OpenAI 的案例研究中，Parallel 的研究代理在同一項勞動市場綜合分析任務上，改用 GPT-6 Astra 後，相較前一代模型，<strong>研究時間與 API 成本都減半</strong>。</p>\n<p>新模型若能以更少、更便宜的步驟完成工作，即使每 token 價格不是最低，也能降低每項任務的成本。不過這是廠商在發表當天公布的單一客戶結果。</p>",
+      "evidence": [
+        {
+          "sid": "3fcefd9c665fb2c2",
+          "title": "Parallel cut research time and cost in half with GPT‑6 Astra"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-opus-55-task-cost",
+      "topic": "agent-cost",
+      "date": "2026-09-23",
+      "title": "Opus 5.5 的實算數字：同一會話未快取成本為 11.20 美元，命中率 90% 時為 1.62 美元",
+      "theme": "caching-and-serving",
+      "html": "<p>Opus 5.5 定價為<strong>每百萬輸入／輸出 token $4/$20</strong>（比 Opus 5 低約 20%），快取讀取為 $0.20/Mtok（便宜約 60%）。Anthropic 列出的實際任務成本如下：</p>\n<ul><li>一個 280 萬 token 的工作階段，<strong>未使用快取需 $11.20，快取命中率 90% 時為 $1.62</strong>。</li><li>一次高 effort 的回合會增加約 $0.40 的思考成本，但可能避免成本相近的重試迴圈。</li><li>一次 $0.25 的壓縮（compaction）作業，約十個回合即可回本。</li></ul>\n<p>Anthropic 表示，Opus 5.5 的定價與訓練，是針對比 Opus 5 發表時更長、使用更多上下文的程式開發工作階段。</p>",
+      "evidence": [
+        {
+          "sid": "3d1eacfa6636ae86",
+          "title": "What a task costs on Opus 5.5 / claude.dev Blog"
+        },
+        {
+          "sid": "a26eb8af87253d8b",
+          "title": "Coding sessions are longer and use more context. Claude Opus 5.5 is built with that in mind. | Claude by Anthropic"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-gpt-6-sol-luna",
+      "topic": "agent-cost",
+      "date": "2026-09-23",
+      "title": "OpenAI 推出 GPT-6 Sol 與 Luna，作為分開的能力／成本層級",
+      "theme": "price-curve",
+      "html": "<p>OpenAI 推出 <strong>GPT-6 Sol 與 Luna</strong>，這兩款 GPT-6 系列模型明確定位為在日常工作中提供<strong>不同的能力與成本平衡</strong>，而不是單一的前沿層級。</p>\n<p>廠商如今直接提供讓路由器挑選的分層階梯。團隊可以在同一系列的模型之間做路由，共用相同的行為與工具，而不必混用不同供應商來取得便宜的層級。</p>",
+      "evidence": [
+        {
+          "sid": "73461b3e97af0d93",
+          "title": "Introducing GPT-6 Sol and Luna"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-23-gpt-6-prompt-caching",
+      "topic": "agent-cost",
+      "date": "2026-09-23",
+      "title": "GPT-6 提示詞快取新增明確斷點與命中率儀表板",
+      "theme": "caching-and-serving",
+      "html": "<p>OpenAI 為 GPT-6 全面改版提示詞快取：<strong>更高的快取命中率、附命中率診斷的儀表板，以及明確的快取斷點</strong>，讓團隊能控制哪些內容保持快取，而不必依賴不透明的預設行為。</p>\n<p>明確的斷點與診斷功能，讓快取從碰運氣變成團隊可以設計與監控的機制，這對每回合都要重送大量固定前綴的代理迴圈尤其重要。</p>",
+      "evidence": [
+        {
+          "sid": "f9027d80e820682e",
+          "title": "Better prompt caching for GPT-6"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-20-agentcore-runtime-memory-billing",
+      "topic": "agent-cost",
+      "date": "2026-09-20",
+      "title": "新的 AgentCore 執行環境依實際使用的記憶體計費，P75 冷啟動約 2 秒",
+      "theme": "caching-and-serving",
+      "html": "<p>Amazon Bedrock AgentCore 的新執行環境<strong>依需求載入記憶體分頁，並在工作階段閒置時回收記憶體</strong>，而不是在整個工作階段期間對完整容器計費。對已暖機的環境做快照後，映像檔從 200MB 到 2GB，<strong>P75 冷啟動都維持在約 2 秒</strong>，先前則為 5.4 至 30 秒。</p>\n<p>每 GB 費率較高，但多數代理因為不再為閒置記憶體付費，整體帳單反而較低。這是把「為行為付費，而非為占用的容量付費」的做法套用到執行環境，而不只是模型呼叫。</p>",
+      "evidence": [
+        {
+          "sid": "b81a99111a5a8671",
+          "title": "The new AgentCore runtime: Elastic, optimized, and consistently fast starts"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-trajectory-pruning-fine-tuning",
+      "topic": "agent-cost",
+      "date": "2026-09-18",
+      "title": "剪除訓練軌跡中多餘的回合，推論 token 減少約 48%",
+      "theme": "trimming-context",
+      "html": "<p>Dependency-Aware Trajectory Refinement 把多輪代理軌跡視為<strong>回合層級的相依 DAG</strong>，找出最終答案依賴哪些回合（失敗的工具呼叫、平行子查詢、僅用於驗證的步驟），再以修剪後的軌跡進行微調。</p>\n<p>在四個多模態問答基準測試中，準確率較一般微調<strong>最多提升 1.7 個百分點</strong>，同時每個樣本的推論訊息數減少<strong>約 40%</strong>，推論 token 減少<strong>約 48%</strong>。冗餘的訓練資料與冗餘的上下文一樣會墊高每一步的成本，因此解法可以放在壓縮（compaction）的上游。</p>",
+      "evidence": [
+        {
+          "sid": "1a4323f628b5253c",
+          "title": "Dependency-Aware Trajectory Refinement for Efficient Multi-Turn Agent Fine-Tuning"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-protocol-preserving-trimming",
+      "topic": "agent-cost",
+      "date": "2026-09-18",
+      "title": "修剪代理歷史紀錄時若未保留其協定，可能導致代理故障",
+      "theme": "trimming-context",
+      "html": "<p>「Protocol-Preserving Context Trimming for Agentic Workflows」研究的是歷史紀錄中包含指令、工具狀態、中間決策與未解依賴的代理。上下文不受限制地增長會推高運算成本，但若修剪時忽略<strong>互動協定，可能讓代理壞掉</strong>，而不只是準確度下降。</p>\n<p>其預算護欄讓修剪不僅受限於 token 數量，也受限於協定的約束。這篇論文補充了 ACM 的成本／保真度框架，說明修剪<em>如何</em>失敗。</p>",
+      "evidence": [
+        {
+          "sid": "a3b54d5a91acaa5a",
+          "title": "Protocol-Preserving Context Trimming for Agentic Workflows: Benefits, Failure Regimes, and Budget Guardrails"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-18-jev-system-one-model",
+      "topic": "agent-cost",
+      "date": "2026-09-18",
+      "title": "Jev 是只負責決策／分類／路由的模型，宣稱成本比小型前沿 LLM 低 200 倍以上",
+      "theme": "routing",
+      "html": "<p>TypeSafe 的 <strong>Jev</strong> 定位為「System One Model」，只負責決策、分類、路由或評分。該公司表示，在這些窄範圍的工作上，其執行速度比小型前沿 LLM <strong>快 100 倍以上，成本低 200 倍以上</strong>。</p>\n<p>它把「多數回合並不需要前沿能力」的發現，包裝成專門打造的模型，而不是建立在通用模型之上的策略。這些數字由廠商自行提供；建議在 harness 中的路由器或分類器步驟進行測試。</p>",
+      "evidence": [
+        {
+          "sid": "487ee06b84c7fedd",
+          "title": "[AINews] Jev: a “System One Model” that only decides/classifies/routes/scores — >100x faster, >200x cheaper than small frontier LLMs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-07-imabo-inference-time-bandits",
+      "topic": "agent-cost",
+      "date": "2026-09-07",
+      "title": "IMABO 在即時流量上以 bandit 方式線上調整模型選擇與檢索深度",
+      "theme": "routing",
+      "html": "<p>「Bandits in Prod」指出，代理往往只能<strong>在真實請求上執行並讀取帶有雜訊的回饋</strong>，才能評判某個設定（模型選擇、檢索深度、提示策略、temperature），因為沒有具代表性的驗證集。論文把這個問題視為線上超參數最佳化與無限多臂拉霸機問題，並提出 <strong>IMABO</strong>；其 IMOSS 策略會隨時間擴大候選設定的活躍集合。</p>\n<p>作者在傳統機器學習調參與 LLM 代理設定上進行評估。它把團隊原本得手寫、也容易忘記回頭檢視的逐請求選擇自動化。</p>",
+      "evidence": [
+        {
+          "sid": "0b14d37d00fa2210",
+          "title": "Bandits in Prod: Hyperparameter Optimization at Inference Time"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-06-hydrafusion-selective-orchestration",
+      "topic": "agent-cost",
+      "date": "2026-09-06",
+      "title": "GitHub 的 HydraFusion 在 Copilot 內，將每個程式碼撰寫步驟路由到所需的模型",
+      "theme": "routing",
+      "html": "<p>GitHub 的 <strong>Project HydraFusion</strong> 是 Copilot 中的研究預覽，會把每個程式開發步驟路由給該步驟所需的模型。在<strong>受控的離線評估</strong>中，其選擇性工作流程達到或超越 Opus 5 基準，同時降低了估計的工作流程成本。</p>\n<p>這是直接內建於主流程式開發助手中的選擇性多模型編排，而不是基準測試論文。結果來自離線評估，節省的成本只是估計值，實際的生產環境數字仍有待公布。</p>",
+      "evidence": [
+        {
+          "sid": "2ff277e441a4b0da",
+          "title": "Project HydraFusion: Frontier quality via multi-model orchestration"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-05-copilot-shorter-output-costs-more",
+      "topic": "agent-cost",
+      "date": "2026-09-05",
+      "title": "GitHub：為節省 token 而截斷代理輸出，可能反而提高任務總成本",
+      "theme": "trimming-context",
+      "html": "<p>GitHub 發現，為了節省 token 而截斷或摘要程式開發代理的輸出時，代理有時會<strong>重新開啟原始內容或重跑指令</strong>，使原本一個較便宜的回合變成更多回合與更多上下文。其修正做法以整個任務為範圍衡量，結果如下：</p>\n<ul><li>選擇性壓縮重複的建置／測試日誌，同時保留原始碼（降幅最大）</li><li>移除未使用的行號格式（<strong>5%</strong>）</li><li>縮減 Task 工具提示詞的冗長程度（<strong>2.9%</strong>）</li><li>不需額外檢索呼叫即可送達背景執行結果（<strong>2.3%</strong>）</li></ul>\n<p>每項變更都通過了離線基準測試與線上 A/B 測試。應衡量每項任務的成本，而不是每次工具呼叫的成本。</p>",
+      "evidence": [
+        {
+          "sid": "fbfd060b861c9942",
+          "title": "How we make AI coding more cost efficient without sacrificing task quality"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-09-02-commerce-agents-cache-segments",
+      "topic": "agent-cost",
+      "date": "2026-09-02",
+      "title": "三段式提示詞配置在正式環境的電商代理中達到 90–99% 的快取命中率",
+      "theme": "caching-and-serving",
+      "html": "<p>Anthropic 的商務代理指南指出，透過在三個區段維持位元組完全相同的前綴，生產環境的<strong>提示詞快取命中率可達 90-99%</strong>：全域（很少變動）、工作階段（整段對話保持穩定）與易變（每回合都會變）。只有易變區段會使快取失效，且快取 token 的讀取速度快 1.5 至 2 倍。</p>\n<p>其降低延遲的手段包括減少回合數、加快工具速度（在引數串流時就派送工具呼叫），以及透過對真實流量做評估掃描來選擇模型。涉及支出的動作不交由模型一句話決定：採分階段、人工核准，並搭配伺服器核發的 ID 與交易上限。</p>",
+      "evidence": [
+        {
+          "sid": "40944f4dff2445be",
+          "title": "A guide to the anatomy of effective commerce agents | Claude by Anthropic"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-qwen38-flash-next",
+      "topic": "agent-cost",
+      "date": "2026-08-28",
+      "title": "Qwen3.8-Flash-Next 定價為每百萬 token 0.16／0.47 美元，在 SWE-bench Pro 上勝過 Opus 4.6",
+      "theme": "price-curve",
+      "html": "<p>Alibaba 的 <strong>Qwen3.8-Flash-Next</strong> 定位為「極致成本效益」，定價為<strong>每百萬輸入／輸出 token $0.16/$0.47</strong>，約為 Qwen3.8-Max 的十二分之一，在 SWE-bench Pro 上得分為 <strong>62.5，高於 Claude Opus 4.6 的 53.4</strong>。</p>\n<p>Flash 系列拉大的是成本上的差距，而不是能力上的差距。比較對象是 Anthropic 較舊的模型，建議在自己的任務上與目前的選項比較驗證。</p>",
+      "evidence": [
+        {
+          "sid": "bb8327f0dd55b3b1",
+          "title": "Alibaba releases Qwen3.8-Flash-Next, targeting \"ultimate cost efficiency\""
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-open-weights-overtake-gateway",
+      "topic": "agent-cost",
+      "date": "2026-08-28",
+      "title": "開放權重模型在 Vercel 的 AI Gateway 上超越專有模型，占 token 用量的 62%",
+      "theme": "price-curve",
+      "html": "<p>在 Vercel 的 AI Gateway 上，開放權重模型的 token 用量首度超越專有模型：<strong>某一天占 54%，另一天創下 62% 的紀錄，6 月 24 日時僅為 28%</strong>。DeepSeek-V4-Flash 是單一使用量最高的模型，前五名其餘位置由中國模型占據（StepFun 的 Step 3.7 Flash、智譜的 GLM-5.2）。</p>\n<p>價格壓力如今不只反映在牌價上，也反映在流量的流向。單一閘道的組合不代表整個市場，但這是實際量測到的路由行為，而非預測。</p>",
+      "evidence": [
+        {
+          "sid": "cd7265fbc46b3ca2",
+          "title": "DeepSeek leads surge in low-cost Chinese open-weight models on US platform"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-heidi-mps-gpu-packing",
+      "topic": "agent-cost",
+      "date": "2026-08-28",
+      "title": "以 CUDA MPS 打包 ASR 請求，讓 Heidi Health 的 GPU 數量減少 75%",
+      "theme": "caching-and-serving",
+      "html": "<p>Heidi Health 發現，每個 ASR 推論請求只用到 <strong>NVIDIA L40S 串流多處理器的 15-20%</strong>。他們改用 CUDA 的 Multi-Process Service 與 Triton，在每張 GPU 上同時處理 4-8 個請求，而不是一個請求獨占一張 GPU，使相同吞吐量所需的 GPU 減少 <strong>75%，從 16 個執行個體降至 4 個</strong>。</p>\n<p>自行代管的帳單，往往取決於使用率而非牌價。在加購 GPU 之前，應先量測每個請求用掉多少 GPU 資源。</p>",
+      "evidence": [
+        {
+          "sid": "5b17581a4141c149",
+          "title": "Reduce ASR inference costs by 75% with NVIDIA MPS on Amazon EC2"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-glm-53-flash",
+      "topic": "agent-cost",
+      "date": "2026-08-28",
+      "title": "GLM-5.3-Flash 與 GLM-5.3 的差距在 3 分以內，成本約為七分之一",
+      "theme": "price-curve",
+      "html": "<p>智譜的 <strong>GLM-5.3-Flash</strong> 在 Artificial Analysis 的 Intelligence Index 上，分數與較大的 GLM-5.3 相差不到三分，成本卻<strong>約只有七分之一</strong>，且所有推論都在中國晶片而非 Nvidia 硬體上執行。</p>\n<p>品質差距小、價差卻大，正是讓 Flash 級別成為路由大宗流量預設選項的典型情況。Open SWE 後來將它用作最便宜的路由層級。</p>",
+      "evidence": [
+        {
+          "sid": "5f95a73de65c4e0a",
+          "title": "GLM-5.3-Flash matches top models at a fraction of the cost, and runs without Nvidia"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-28-codex-image-compaction-budget",
+      "topic": "agent-cost",
+      "date": "2026-08-28",
+      "title": "Codex 壓縮功能現在會將保留的圖片計入 token 預算",
+      "theme": "trimming-context",
+      "html": "<p>Codex 0.150.1 讓遠端壓縮（compaction）<strong>預設將保留的圖片計入 token 預算</strong>，並視需要裁減最舊的圖片。</p>\n<p>過去，累積的螢幕截圖可能讓每一輪重新傳送的上下文膨脹，卻不會反映在壓縮預算中。以螢幕截圖為依據工作的代理，應將圖片視為 token，而非免費的附件。</p>",
+      "evidence": [
+        {
+          "sid": "0577669e18ed3998",
+          "title": "codex 0.150.1"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-25-spend-lands-off-frontier",
+      "topic": "agent-cost",
+      "date": "2026-08-25",
+      "title": "計費資料：7 月 Opus 5 占 Anthropic 支出的 3.5%，Opus 4.8 則占 28%",
+      "theme": "price-curve",
+      "html": "<p>FT 一篇關於 Ramp AI Index（來自約 7 萬家公司的信用卡帳單資料）的報導顯示，<strong>發布才數週的 Opus 5 在 7 月僅占 Anthropic 支出的 3.5%</strong>，而前一代 Opus 4.8 占 28%。Anthropic 的年化營收仍從 5 月的 <strong>470 億美元升至 650 億美元</strong>。</p>\n<p>支出是真實且持續成長的，只是並未集中在最新的前沿模型上。這支持了路由與推理投入程度（effort）的論點：多數任務的支出並不需要前沿能力。</p>",
+      "evidence": [
+        {
+          "sid": "afd300f326ca249d",
+          "title": "Anthropic’s best AI model struggles to attract users as cheaper tools thrive"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-pandora-routing-allocation",
+      "topic": "agent-cost",
+      "date": "2026-08-22",
+      "title": "當估計每個答案的價值成本高昂時，模型路由被視為一種資源配置問題",
+      "theme": "routing",
+      "html": "<p>〈Pandora's AI Model Routing Box〉將跨異質模型、harness 與推論設定的路由，視為<strong>在價值估計成本高昂下的有效配置</strong>：要路由得好，就必須估計哪個專家模型能以最低成本給出最佳答案，而這個估計本身也要耗費運算。</p>\n<p>這為路由提供了形式化的基礎，而非僅靠啟發式方法，也點出路由器帶來的隱藏成本：做決定的代價。</p>",
+      "evidence": [
+        {
+          "sid": "530f8771d0d2a226",
+          "title": "Pandora's AI Model Routing Box: Efficient Allocation with Costly Value Estimation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-22-glean-routing-demand",
+      "topic": "agent-cost",
+      "date": "2026-08-22",
+      "title": "Glean：前沿模型的價格與開放權重模型的採用，正推動企業轉向路由",
+      "theme": "routing",
+      "html": "<p>Glean 執行長 Arvind Jain 認為，<strong>前沿模型的成本與開放權重模型的普及</strong>，正促使各組織採用模型路由來控制 AI 支出。Glean 透過<strong>大規模的人類回饋迴圈</strong>改進自家的路由。</p>\n<p>這是買方角度對路由的論述：路由器的決策能依據正式環境的回饋持續改善，而非依賴固定的對照表，較便宜的模型才能安全地承接流量。</p>",
+      "evidence": [
+        {
+          "sid": "b6461cff58b0d468",
+          "title": "Frontier Model Cost and Open-Weights Popularity is Driving Demand for Model Routing"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-19-gartner-workflow-cost-rising",
+      "topic": "agent-cost",
+      "date": "2026-08-19",
+      "title": "Gartner：到 2028 年，每個代理式工作流程的推論成本將上升逾 5 倍",
+      "theme": "price-curve",
+      "html": "<p>Gartner 預測，<strong>到 2028 年為止，每個代理式工作流程的推論成本將成長五倍以上</strong>，即使每個 token 的價格持續下降。</p>\n<p>工作流程的支出取決於代理執行的步驟與工具呼叫數量，而非單一 token 的價格。當工作流程變得更具代理性，牌價下降並不保證帳單隨之下降。</p>",
+      "evidence": [
+        {
+          "sid": "c26d5834adc52fbd",
+          "title": "Inference Costs per Agentic Workflow to Increase More Than Fivefold Through 2028"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-12-switchyard-7-percent-frontier",
+      "topic": "agent-cost",
+      "date": "2026-08-12",
+      "title": "只有 7% 的代理回合需要前沿模型；路由使成本降低 74%",
+      "theme": "routing",
+      "html": "<p>LangChain 在 145 個代理任務上對 NVIDIA 的 <strong>NeMo Switchyard</strong> 路由器進行基準測試。<strong>只有 7% 的回合需要前沿模型</strong>；將其餘回合路由到較便宜的模型，使總成本降低 <strong>74%，代價是準確率下降六個百分點</strong>。</p>\n<p>代理逐回合的支出，大多花在並不需要前沿能力的呼叫上。六個百分點是否可接受取決於任務，因此路由策略需要在自己的工作負載上做評估。</p>",
+      "evidence": [
+        {
+          "sid": "26b283e0296ba33f",
+          "title": "How many of your agent's calls actually need a frontier model?"
+        }
+      ],
+      "also": [
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-09-vllm-decode-context-parallelism",
+      "topic": "agent-cost",
+      "date": "2026-08-09",
+      "title": "vLLM Decode Context Parallelism 使長上下文解碼吞吐量提高為三倍",
+      "theme": "caching-and-serving",
+      "html": "<p>vLLM 的 <strong>Decode Context Parallelism</strong> 依序列維度將 KV cache 分片到多張 GPU，而非卸載到他處；在長上下文的代理式工作負載上，相較標準張量平行，回報<strong>吞吐量提升 3 倍</strong>。</p>\n<p>在相同硬體上，每 GPU 小時的吞吐量更高，是直接的成本槓桿，而不只是延遲上的改善。部署與服務細節詳見<a href=\"/topic/agent-latency\">代理延遲</a>。</p>",
+      "evidence": [
+        {
+          "sid": "fcb5eeae253e1eba",
+          "title": "Efficient Decode Context Parallelism with vLLM for Long Context Workloads"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-09-muse-code-data-for-price",
+      "topic": "agent-cost",
+      "date": "2026-08-09",
+      "title": "若使用者允許 Meta 的 Muse Code 以其程式碼進行訓練，成本最多可低 20 倍",
+      "theme": "cheaper-models",
+      "html": "<p>Meta 的 Muse Code Mac 程式開發代理，讓允許其以自身程式碼與使用資料進行訓練的使用者，訂閱費用<strong>最多降低 20 倍</strong>。</p>\n<p>這與改用較小模型或較低 effort 的降級邏輯相同，只是付出的代價是資料存取權，而非準確度或延遲。對公司的程式碼庫而言，這種代價通常需要法務核准，而非個人自行選擇加入。</p>",
+      "evidence": [
+        {
+          "sid": "682443ee05b543bd",
+          "title": "Meta's Mac Coding Agent Costs Up to 20x Less If You Let It Train on Your Data"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-05-mi355x-kimi-k3-cost",
+      "topic": "agent-cost",
+      "date": "2026-08-05",
+      "title": "在執行 Kimi K3 的成本上，AMD 的 MI355X 低於 NVIDIA 的 B300",
+      "theme": "price-curve",
+      "html": "<p>有報導指出，在為 Moonshot 的 Kimi K3 提供服務時，<strong>AMD 的 MI355X 在每 token 成本上低於 Nvidia 的 B300</strong>。</p>\n<p>硬體競爭從服務端而不只是模型端，壓低了開放權重模型的價格曲線。對自行代管者而言，加速器的選擇如今是依模型逐一計算每 token 成本的決策，而非預設選項。</p>",
+      "evidence": [
+        {
+          "sid": "bef171cfa1a2b219",
+          "title": "AMD's MI355X Undercuts Nvidia's B300 on Cost to Run China's Kimi K3 - Startup Fortune"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-05-gpt-56-price-cut",
+      "topic": "agent-cost",
+      "date": "2026-08-05",
+      "title": "GPT-5.6 將定價調降 20–80%；GPT-5.4 等級的智慧在四個月內便宜約 13 倍",
+      "theme": "price-curve",
+      "html": "<p>GPT-5.6 將牌價調降 <strong>20-80%</strong>，而 GPT-5.4 等級智慧的成本據報<strong>在四個月內下降約 13 倍</strong>，原因被歸為遞迴式自我最佳化：利用模型來蒸餾並改進其後繼模型。</p>\n<p>前沿模型的每 token 價格下降得很快，以上一季牌價建立的成本模型已經過時。每次新版本發布時，都應重新為代理工作負載計價。</p>",
+      "evidence": [
+        {
+          "sid": "053f960947801f33",
+          "title": "[AINews] GPT 5.6 price cut by 20%-80%: Cost of GPT 5.4 Intelligence dropped 13x in 4 months due to GPT 5.6 recursive self-optimization"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-05-deepseek-price-war",
+      "topic": "agent-cost",
+      "date": "2026-08-05",
+      "title": "DeepSeek 較便宜的新版本，讓開放權重模型在某項工作上的價差擴大到約 33 倍",
+      "theme": "price-curve",
+      "html": "<p>隨著中國國內<strong>價格戰加劇</strong>，DeepSeek 又發布了一款更便宜的模型（Semafor）。一週後，據報 DeepSeek V4 Flash 以 <strong>72 美元跑完整套測試，比 Kimi K3 在同一項工作上便宜約 33 倍</strong>。</p>\n<p>價格戰不只壓低牌價，也拉大了各個開放權重模型版本之間的差距。同級模型之間，每項工作的成本差距可超過一個數量級，因此應在自己的任務上對成本做基準測試。</p>",
+      "evidence": [
+        {
+          "sid": "d9ba824f19c5d4d4",
+          "title": "DeepSeek releases cheaper new AI model as China’s price war intensifies - Semafor"
+        },
+        {
+          "sid": "67eb8445f6de26d6",
+          "title": "DeepSeek V4 Flash Undercuts Rivals With Full Test Suite at $72, 33 Times Cheaper Than Kimi K3 - finance.biggo.com"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-08-05-chinese-open-weights-us-users",
+      "topic": "agent-cost",
+      "date": "2026-08-05",
+      "title": "中國的開放權重模型憑藉價格贏得美國使用者",
+      "theme": "price-curve",
+      "html": "<p>Memeburn 的報導指出，<strong>中國 AI 模型正憑藉較低成本與開放權重，在美國獲得更多使用者</strong>。</p>\n<p>這是後來在閘道流量中量測到的轉變的早期訊號：不只是能力，價格也在改變代理工作負載的執行位置。開放權重也讓買方有自行代管的選項，可限制自身受單一供應商價格變動影響的程度。</p>",
+      "evidence": [
+        {
+          "sid": "22188ce2d79de3bb",
+          "title": "Chinese AI models gain US users with lower costs and open weights - Memeburn"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-30-gke-agent-sandbox-cost",
+      "topic": "agent-cost",
+      "date": "2026-07-30",
+      "title": "GKE Agent Sandbox 回報，突發性工作負載下每個代理的成本降低約 75%",
+      "theme": "caching-and-serving",
+      "html": "<p>Google 表示，<strong>GKE Agent Sandbox</strong> 讓執行大量代理的平台團隊，每個代理的成本降低<strong>約 75%</strong>。代理的工作是突發式的，因此每個代理一台 VM（即在 VM 上跑 OpenClaw 或 Hermes 的簡單做法）會為突發之間的閒置時間付費。</p>\n<p>沙箱的選擇是成本槓桿，而不只是安全控制：代理如何被打包到基礎設施上，決定了每個代理的帳單。詳見<a href=\"/topic/agent-sandboxing\">沙箱</a>。</p>",
+      "evidence": [
+        {
+          "sid": "7f18e7dd55749326",
+          "title": "Do more with less: How GKE can reduce your cost per agent by 75%"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-26-openlake-kv-offload",
+      "topic": "agent-cost",
+      "date": "2026-07-26",
+      "title": "OpenLake 將 KV cache 卸載到共用的 RAM/NVMe，使長上下文 GPU 成本降低 48%",
+      "theme": "caching-and-serving",
+      "html": "<p>OpenLake 是一款開源儲存引擎，將 LLM 的 KV cache <strong>從 GPU 記憶體移至共用的 RAM/NVMe 層</strong>，並在區塊離開 GPU 前先進行無損壓縮。在某台主機上快取的前綴，可從另一台主機低成本取得，而不必重新計算。</p>\n<p>在 128K 上下文的工作負載上，GPU 總時間從 <strong>1,169 秒降至 606 秒，GPU 成本降低 48.2%</strong>。隨著代理的上下文超出 GPU 記憶體容量，KV cache 卸載本身就成為一個儲存工程問題。</p>",
+      "evidence": [
+        {
+          "sid": "309c04c4364dddf7",
+          "title": "Show HN: Cuts Long Horizon Inference Costs by 50% via external KV Cache Offload"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-24-millwright-self-hosted-router",
+      "topic": "agent-cost",
+      "date": "2026-07-24",
+      "title": "Millwright 讓 LLM 路由器成為自行代管的基礎設施，而非廠商提供的一層服務",
+      "theme": "routing",
+      "html": "<p>Millwright 是一個開源、<strong>以 Rust 打造、可自行託管的 LLM 路由器</strong>，主打節省成本、透明度與效能。作者推出這項工具之際，託管式路由器正快速增加（Ramp Router、Vercel 的 AI Gateway），而 OpenRouter 也面臨可能被收購的情況。</p>\n<p>自行掌握路由器，團隊就能控制每次請求的模型選擇，不必仰賴供應商能否持續營運。代價在於營運面：供應商整合、更新與可用性都得由團隊自行負責。</p>",
+      "evidence": [
+        {
+          "sid": "483f6bab97830d53",
+          "title": "Show HN: Millwright – Rust-based, self-hosted LLM router"
+        }
+      ],
+      "also": [
+        {
+          "slug": "cost-controls",
+          "title": "Cost controls: budgets, metering, and per-task attribution"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-24-agentic-context-management",
+      "topic": "agent-cost",
+      "date": "2026-07-24",
+      "title": "ACM 指出，只有經過驗證的壓縮，才能在不出現準確度斷崖的情況下取得線性成本",
+      "theme": "trimming-context",
+      "html": "<p>「Agentic Context Management」（ACM）主張，正式環境中的代理失敗，較少源於推理能力不足，而是因為上下文缺乏管理：對話歷史、大型提示詞、工具定義，以及不斷膨脹的工具輸出。該文提出三種模式：</p>\n<ul><li><strong>單純累積：</strong>每一步的成本隨對話長度呈二次方成長。</li><li><strong>粗略摘要：</strong>成本呈線性，但準確度會出現斷崖式下滑。</li><li><strong>經驗證的壓縮：</strong>成本呈線性，同時保留資訊保真度。</li></ul>\n<p>其參考實作為 Maximem Synap。記憶與成本應視為同一個生命週期問題；詳見<a href=\"/topic/context-compaction\">上下文壓縮</a>。</p>",
+      "evidence": [
+        {
+          "sid": "fae52c3b17c1c504",
+          "title": "Agentic Context Management: Solving Agent Memory and Cost by Treating Them as Lifecycle and Architecture Problems"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-21-claude-code-quadratic-normalization",
+      "topic": "agent-cost",
+      "date": "2026-07-21",
+      "title": "Claude Code 修正了 harness 中成本隨回合數呈二次方成長的記帳問題",
+      "theme": "harness-and-context",
+      "html": "<p>Claude Code v2.1.216 修正了長時間工作階段的效能下滑問題：<strong>訊息正規化的成本會隨輪數呈二次方成長</strong>，導致數秒的停頓與緩慢的恢復。同一版本也把檔案系統隔離與網路外送控制拆成各自獨立的沙箱設定，讓團隊只需在需要時為各項控制付出成本。</p>\n<p>讓長時間執行的工作階段變慢又昂貴的，不只是模型呼叫，harness 本身的簿記作業也會。應該對 harness 做效能剖析，而不是只看 token 帳單。</p>",
+      "evidence": [
+        {
+          "sid": "44423c0a85b4d691",
+          "title": "claude-code v2.1.216"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-18-reasoning-effort-dial",
+      "topic": "agent-cost",
+      "date": "2026-07-18",
+      "title": "推理強度正成為可訓練的調節旋鈕，可使 token 用量增減 25–50%",
+      "theme": "cheaper-models",
+      "html": "<p>Sebastian Raschka 整理了模型學習低／中／高推理模式的各種做法：系統提示詞條件設定、使用逐 token 成本係數的 RL、混合思考與非思考範例的 SFT，或是把多個不同推理深度的專家蒸餾成單一模型。</p>\n<p>不同推理強度之間，token 消耗<strong>大約有 25-50% 的差距</strong>，而且較小的模型在高強度下可能與較大模型在低強度下表現相當。模型大小與推理強度必須一併調校，推理強度也會成為依任務複雜度決定的逐請求路由決策。</p>",
+      "evidence": [
+        {
+          "sid": "1e95bee9c26709cb",
+          "title": "Controlling Reasoning Effort in LLMs"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-13-grok-45-coding-cost",
+      "topic": "agent-cost",
+      "date": "2026-07-13",
+      "title": "據報 Grok 4.5 讓程式碼代理的成本降低約 80%，但幻覺較多",
+      "theme": "cheaper-models",
+      "html": "<p>有報導指出，Grok 4.5 的程式開發代理成本<strong>比同等級的前沿方案低約 80%</strong>，速度接近前沿水準，但<strong>幻覺率較高</strong>。</p>\n<p>這與邊界契約和 harness 調校案例所面對的成本與可靠性取捨相同，只是這裡並未加以緩解。幻覺較多的低價模型，需要那些案例所加入的驗證機制，節省的成本才算數。</p>",
+      "evidence": [
+        {
+          "sid": "68e97756211ddc61",
+          "title": "Grok 4.5 Cuts Coding-Agent Cost 80%: Near-Frontier Speed, Higher Hallucinations - Tech Times"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-11-web-fetch-token-cost",
+      "topic": "agent-cost",
+      "date": "2026-07-11",
+      "title": "單一 Wikipedia 頁面的原始 HTML 就有 68,240 個 token；擷取失敗也要支付全額費用",
+      "theme": "harness-and-context",
+      "html": "<p>一位實務工作者量測了 Claude Code 研究工作階段中的頁面成本：一篇一般的 Wikipedia 文章原始 HTML 為 <strong>68,240 個 token</strong>（Nike 首頁為 353,000 個），而經網頁擷取工具摘要後約為 950 個 token。</p>\n<p>這條便宜的路徑可能反轉。遇到 JS 渲染或有反爬蟲機制的頁面時，擷取結果沒有可用內容，代理仍會把原始 HTML 倒進上下文，<strong>為一次失敗的讀取付出最壞情況的成本</strong>。擷取的內容本身就是獨立的成本項目，需要專屬的防護。</p>",
+      "evidence": [
+        {
+          "sid": "c74bb13bcd038d10",
+          "title": "One Wikipedia page costs your AI agent 68,000 tokens"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-10-copilot-review-tool-instructions",
+      "topic": "agent-cost",
+      "date": "2026-07-10",
+      "title": "改寫工具說明而非工具本身，使 Copilot 程式碼審查成本降低約 20%",
+      "theme": "harness-and-context",
+      "html": "<p>GitHub 把 Copilot 程式碼審查改用共用的 Unix 風格工具（<code>grep</code>／<code>glob</code>／<code>view</code>）後，<strong>平均成本上升</strong>。這些工具的指示鼓勵廣泛、探索式的瀏覽，適合互動式助理，卻不符合審查者需要的、以 diff 為錨點的精準搜尋。</p>\n<p>團隊改寫指示，要求從 diff 開始、先批次搜尋再閱讀，且只讀取需要的行範圍，在維持審查品質的同時，<strong>平均審查成本降低約 20%</strong>。工具的指示和它的 schema 一樣，都是成本的來源。</p>",
+      "evidence": [
+        {
+          "sid": "c8dc1df614610019",
+          "title": "Better tools made Copilot code review worse. Here’s how we actually improved it."
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-08-nemotron-harness-tuning",
+      "topic": "agent-cost",
+      "date": "2026-07-08",
+      "title": "僅調整 harness，Nemotron 3 Ultra 便能以約 8 倍低的成本追平 Opus 4.8 的最佳成績",
+      "theme": "cheaper-models",
+      "html": "<p>LangChain 僅針對 NVIDIA 的 <strong>Nemotron 3 Ultra</strong> 重新調校 Deep Agents 的 harness（提示詞、工具 schema、控制流程），就以<strong>約 8 倍的低成本</strong>追平 Claude Opus 4.8 的最佳代理表現，過程中沒有微調，也沒有使用更大的模型。NVIDIA 針對同一項工作的文章則指出，這組搭配在基準測試中取得領先的準確度。</p>\n<p>對鷹架的投資會在 harness 處理的每次呼叫中回收；更大的模型則是為每次呼叫買到更好的品質。兩篇文章都出自結果的相關方，因此應以自己的任務加以驗證。</p>",
+      "evidence": [
+        {
+          "sid": "9ff56fe893f2ff23",
+          "title": "Tuning the harness, not the model: a Nemotron 3 Ultra playbook"
+        },
+        {
+          "sid": "d950eaa58be54c93",
+          "title": "NVIDIA Nemotron Achieves Benchmark-Leading Performance With LangChain Deep Agents Harness"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-07-judge-data-mining",
+      "topic": "agent-cost",
+      "date": "2026-07-07",
+      "title": "LangChain 從追蹤記錄的失敗案例中挖掘資料，微調出比前沿模型更便宜的評審模型",
+      "theme": "cheaper-models",
+      "html": "<p>LangChain 把改進代理描述為<strong>資料探勘</strong>：從正式環境的追蹤紀錄中把失敗案例分群，據此微調成本低於前沿 LLM 的評審模型，再針對這些評估對代理進行爬山式優化。</p>\n<p>這是把「以低成本的檢測取代換模型」的做法套用到評估上。評審的成本會隨每筆追蹤紀錄累加，因此是降級最先能回收成本的地方。</p>",
+      "evidence": [
+        {
+          "sid": "4a0a79e7203bae64",
+          "title": "Improving Agents is a Data Mining Problem"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-07-03-quasimotto-parallel-sampling",
+      "topic": "agent-cost",
+      "date": "2026-07-03",
+      "title": "QuasiMoTTo 分散平行嘗試，以減少多餘的測試時運算",
+      "theme": "cheaper-models",
+      "html": "<p>為每個問題平行產生多次嘗試，是提升答案品質既可靠又昂貴的方法，而且預設情況下各次嘗試彼此獨立，因此<strong>運算資源會浪費在重複的解法上</strong>。QuasiMoTTo 採用準蒙地卡羅取樣，讓各次嘗試更均勻地分布在解空間中。</p>\n<p>代理 harness 在單次推論不夠可靠時，會採用平行取樣。讓樣本之間產生關聯，削減的是這種模式的冗餘成本，而不是模型價格。</p>",
+      "evidence": [
+        {
+          "sid": "5bd881e763537559",
+          "title": "QuasiMoTTo: Quasi-Monte Carlo Test-Time Scaling"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-30-nvidia-cost-per-token",
+      "topic": "agent-cost",
+      "date": "2026-06-30",
+      "title": "NVIDIA 主打每個有效 token 的成本與每瓦效能，作為採購指標",
+      "theme": "caching-and-serving",
+      "html": "<p>NVIDIA 以<strong>每美元與每瓦的 token 產出</strong>，而非晶片的峰值規格，來衡量基礎設施採購。其數據如下：</p>\n<ul><li>GB300 NVL72 在三個目前的開放模型上，每瓦效能為 Hopper 的 <strong>10 至 25 倍</strong>。</li><li>透過量化、分離式服務與 KV 快取卸載，單一模型在一個月內又取得<strong>純軟體帶來的 5 倍提升</strong>。</li><li>電力調配軟體可在相同電力預算下多執行<strong>最多 40% 的 GPU</strong>。</li></ul>\n<p>這些是廠商提供的數字。對自行託管的代理而言，serving 堆疊決定了價格的下限，其他所有最佳化都建立在這個基礎上。</p>",
+      "evidence": [
+        {
+          "sid": "7b1828a20dc37818",
+          "title": "How NVIDIA’s Inference Software Stack Powers the Lowest Token Cost"
+        },
+        {
+          "sid": "4f6620afcff4153a",
+          "title": "Why Performance per Watt Is the Ultimate Metric for AI Infrastructure Efficiency"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-26-quantization-token-inflation",
+      "topic": "agent-cost",
+      "date": "2026-06-26",
+      "title": "量化後的推理模型會輸出更多 token，抵銷了每 token 的折扣",
+      "theme": "cheaper-models",
+      "html": "<p>「Quantization Inflates Reasoning」指出，低位元的訓練後量化是降低推論成本的標準做法，卻會讓推理模型<strong>為得到相同答案而輸出更多 token</strong>。最終答案準確度與每個 token 的延遲，都無法反映這項隱藏的測試階段成本。</p>\n<p>真正重要的帳單是每個 token 的價格乘以耗用的 token 數。每一次降級（更小的模型、量化模型、更便宜的評審）都必須以<strong>迴圈中輸出的 token 總數</strong>來計算成本，而不是看標價。</p>",
+      "evidence": [
+        {
+          "sid": "c4fa725d5c123b2d",
+          "title": "Quantization Inflates Reasoning: Token Inflation as a Hidden Cost of Low-Bit Reasoning Models"
+        }
+      ],
+      "also": [
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-22-anma-boundary-contracts",
+      "topic": "agent-cost",
+      "date": "2026-06-22",
+      "title": "邊界契約使 Haiku 4.5 的規則違反次數從 13/19 降到 0/20",
+      "theme": "cheaper-models",
+      "html": "<p>ANMA 的作者發現，較便宜的模型會忽略架構規則。在沒有引導的情況下，Claude Haiku 4.5 <strong>在 19 次執行中有 13 次違反限制</strong>；加上明確的邊界契約（YAML 規則，搭配 <code>CLAUDE.md</code>、hook 與 CI 檢查）後，<strong>20 次執行中違反 0 次</strong>。</p>\n<p>少量的契約開銷，就可能讓便宜的模型夠可靠，足以從前沿模型手中接下大部分工作。這是工具作者自行回報的小型基準測試，因此應在自己的程式碼庫上重新執行。</p>",
+      "evidence": [
+        {
+          "sid": "c32171008fef614c",
+          "title": "Show HN: ANMA, boundary contracts for cheaper AI coding agents"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-20-steering-context-cost",
+      "topic": "agent-cost",
+      "date": "2026-06-20",
+      "title": "用來引導代理的每個 skill、hook 與子代理，都會耗用上下文預算",
+      "theme": "trimming-context",
+      "html": "<p>Anthropic 的 Claude Code 引導指南比較了七種方法（skills、hooks、subagents、rules 等），依據是<strong>各自的上下文成本與權限強度</strong>。</p>\n<p>引導與成本其實是同一個旋鈕的兩面。每多加一條塑造行為的指示，就會在每一輪消耗上下文預算，因此團隊應選擇權限強度足以承載該規則的最便宜機制。</p>",
+      "evidence": [
+        {
+          "sid": "1c98fc492e1df243",
+          "title": "Steering Claude Code: skills, hooks, subagents and more | Claude"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-06-19-fine-tuned-trace-judge",
+      "topic": "agent-cost",
+      "date": "2026-06-19",
+      "title": "微調過的開放評審模型，以約 1/100 的成本達到前沿模型的追蹤記錄評審水準",
+      "theme": "cheaper-models",
+      "html": "<p>LangChain 與 Fireworks 微調了一個開放模型，用來從正式環境的追蹤紀錄中挖掘感知錯誤的訊號，<strong>以約 1/100 的成本達到與前沿評審相當的表現</strong>。</p>\n<p>評估也是一項成本。對每筆追蹤紀錄都使用前沿評審，往往負擔不起；以自家追蹤紀錄訓練的小型評審，則讓持續評審成為預算的一部分，而不是只能抽樣的理由。詳見 <a href=\"/topic/llm-as-judge\">LLM-as-judge</a>。</p>",
+      "evidence": [
+        {
+          "sid": "4235792e910ea51a",
+          "title": "Building a 100x Cheaper Trace Judge with Fireworks"
+        }
+      ],
+      "also": [
+        {
+          "slug": "cost-controls",
+          "title": "Cost controls: budgets, metering, and per-task attribution"
+        },
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-19-delm-drops-central-orchestrator",
+      "topic": "agent-cost",
+      "date": "2026-06-19",
+      "title": "Stanford 的 DeLM 移除中央協調器，使多代理任務成本降低約 50%",
+      "theme": "harness-and-context",
+      "html": "<p>Stanford 的 DeLM 報告指出，移除中央協調器後，多代理任務成本降低<strong>約 50%</strong>，同時維持目標完成率。</p>\n<p>主導多代理支出的不只是模型，協調結構同樣是關鍵。拓撲是應在選擇模型之前決定的成本問題；詳見<a href=\"/topic/agent-orchestration\">協調</a>。</p>",
+      "evidence": [
+        {
+          "sid": "19e4caf222bfb0d9",
+          "title": "DeLM cuts multi-agent task costs without a central orchestrator"
+        }
+      ],
+      "also": [
+        {
+          "slug": "proving-agent-roi",
+          "title": "Proving agent ROI and measuring cost efficiency is hard"
+        }
+      ]
+    }
+  ],
+  "cross_entries": [
+    {
+      "id": "2026-12-04-qwen4-day-0-sparse-attention",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-12-04",
+      "title": "Qwen4-35B-A3B ships Apache-2.0 with a 1M context that needs 8 GiB of KV cache in vLLM"
+    },
+    {
+      "id": "2026-12-03-feedback-refinement-illusion",
+      "topic": "agent-planning",
+      "topic_title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+      "date": "2026-12-03",
+      "title": "On hard coding problems, best-of-N sampling beats every iterative-feedback loop at equal budget"
+    },
+    {
+      "id": "2026-12-02-rectifyflow-selective-replanning",
+      "topic": "agent-planning",
+      "topic_title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+      "date": "2026-12-02",
+      "title": "RectifyFlow repairs only the plan steps a deviation touches, halving cloud cost for edge-cloud tool agents"
+    },
+    {
+      "id": "2026-12-02-polylane-orca-bench-topology",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-12-02",
+      "title": "A purpose-built on-call agent matches frontier models on ORCA-bench root causes at about 25x lower cost"
+    },
+    {
+      "id": "2026-12-02-freehand-harness-decides-least",
+      "topic": "agent-orchestration",
+      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "date": "2026-12-02",
+      "title": "Freehand: a shell, memory, and a meter beat first-party harnesses on frontier models at 49% lower cost"
+    },
+    {
+      "id": "2026-12-02-doordash-decoupled-search-grounding",
+      "topic": "grounding",
+      "topic_title": "An agent's answer is only as good as what it retrieved — and whether it can prove it",
+      "date": "2026-12-02",
+      "title": "DoorDash splits web retrieval from reasoning behind a cached MCP gateway, cutting search cost 98%"
+    },
+    {
+      "id": "2026-12-02-anchor-skill-kv-compaction",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-12-02",
+      "title": "Anchor compacts procedural skills into a 4x smaller KV prefix and keeps 59-65% of tool-call fidelity"
+    },
+    {
+      "id": "2026-12-02-161-agent-fleet-review-loop",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-12-02",
+      "title": "A 161-agent overnight build merged 15 streams cleanly, but its review loop burned 10M tokens unconverged"
+    },
+    {
+      "id": "2026-12-01-position-independent-caching-reasoning",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-12-01",
+      "title": "Position-independent KV reuse speeds prefill but makes reasoning models generate longer, less accurate answers"
+    },
+    {
+      "id": "2026-11-29-transcript-blurring",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-11-29",
+      "title": "Rhema replaces compaction with a model-free transcript digest that drops old tool output"
+    },
+    {
+      "id": "2026-11-29-antigravity-custom-agent-quota",
+      "topic": "model-drift",
+      "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+      "date": "2026-11-29",
+      "title": "An Antigravity CLI point release silently quadrupled quota burn for custom agents"
+    },
+    {
+      "id": "2026-11-28-google-workspace-mcp-agent-pricing",
+      "topic": "mcp",
+      "topic_title": "Model Context Protocol: a standard interface for agent tools",
+      "date": "2026-11-28",
+      "title": "Google Workspace charges per MCP call while REST apps keep a large free allowance"
+    },
+    {
+      "id": "2026-11-27-flashbox-per-command-billing",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-11-27",
+      "title": "Per-command sandbox billing prices an hour-long, 120-call agent session at $0.006 versus ~$0.067 per vCPU-hour"
+    },
+    {
+      "id": "2026-11-26-coordinator-27-day-field-report",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-11-26",
+      "title": "A 27-day agent-team log: state on disk survived 35 sessions; a broken wait tool burned 77% of a day's tokens"
+    },
+    {
+      "id": "2026-11-25-compiled-web-operations",
+      "topic": "tool-use",
+      "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
+      "date": "2026-11-25",
+      "title": "Compiling web pages into typed operations lifts long-task completion to 76% from 46%"
+    },
+    {
+      "id": "2026-11-23-mori-umbp-nvme-kv-pool",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-11-23",
+      "title": "AMD's MoRI UMBP served the agentic KV pool from NVMe within 1% of DRAM throughput at equal size"
+    },
+    {
+      "id": "2026-11-23-kryn-preregistered-local-agent",
+      "topic": "agent-benchmarks",
+      "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "date": "2026-11-23",
+      "title": "A preregistered local-agent benchmark found no uplift, and a 60% token cut lowered accepted work"
+    },
+    {
+      "id": "2026-11-23-belief-delta-stopping-rule",
+      "topic": "multi-agent",
+      "topic_title": "Coordinating multiple agents adds more failure than capability",
+      "date": "2026-11-23",
+      "title": "An advocate-skeptic-arbitrator debate with a belief-change stopping rule used 2.4x fewer LLM calls"
+    },
+    {
+      "id": "2026-11-21-frowse-dom-summaries",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-11-21",
+      "title": "Frowse replaces full accessibility trees with compact page summaries plus local selector lookup"
+    },
+    {
+      "id": "2026-11-21-e-rwsc-anytime-stopping",
+      "topic": "agent-reliability",
+      "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+      "date": "2026-11-21",
+      "title": "e-RWSC stops Best-of-N sampling once an answer's majority is certified at a chosen error rate"
+    },
+    {
+      "id": "2026-11-20-webmin-507-vulns-codex-campaign",
+      "topic": "prompt-injection",
+      "topic_title": "Untrusted input and tools can hijack an agent",
+      "date": "2026-11-20",
+      "title": "An autonomous Codex campaign found 507 reproduced Webmin vulnerabilities on about $4,578 of tokens"
+    },
+    {
+      "id": "2026-11-20-tidecache-hybrid-cache-streaming",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-11-20",
+      "title": "TideCache streams hybrid-model attention caches layer by layer and completes up to 2.04x more agent turns"
+    },
+    {
+      "id": "2026-11-20-harness-adapters-rl-per-harness",
+      "topic": "agent-orchestration",
+      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "date": "2026-11-20",
+      "title": "Hugging Face trains RL harness adapters that tune an open model to one agent harness and task mix"
+    },
+    {
+      "id": "2026-11-20-gke-sandboxes-self-hosted-snapshots",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-11-20",
+      "title": "Self-hosted GKE agent sandboxes with sleep-and-resume run at 1.9¢ per awake hour"
+    },
+    {
+      "id": "2026-11-20-gemini-tool-retrieval-deferred-schemas",
+      "topic": "tool-use",
+      "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
+      "date": "2026-11-20",
+      "title": "Gemini API Tool Retrieval loads tool schemas on demand instead of sending the whole library each call"
+    },
+    {
+      "id": "2026-11-20-fleet-feature-optimization-ab-lift",
+      "topic": "proving-agent-roi",
+      "topic_title": "Proving agent ROI and measuring cost efficiency is hard",
+      "date": "2026-11-20",
+      "title": "An agentic feature optimizer for production ranking models lifted a primary online metric 0.20% in A/B tests"
+    },
+    {
+      "id": "2026-11-18-chaos-loop-launch-hardening",
+      "topic": "agent-planning",
+      "topic_title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+      "date": "2026-11-18",
+      "title": "A two-week Claude chaos loop with 11-30 sub-agents hardened a launch to 60 errors in 2B requests"
+    },
+    {
+      "id": "2026-11-17-repo-experience-trims-coding-agent-cost",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-11-17",
+      "title": "Learning from past sessions in a repo cut coding-agent cost 18-31% without touching the agent"
+    },
+    {
+      "id": "2026-11-13-parallel-prompting-shared-document",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-11-13",
+      "title": "Decoding many questions over one cached document as parallel streams runs 3.7-6x faster"
+    },
+    {
+      "id": "2026-11-13-modal-burst-pricing",
+      "topic": "agent-sandboxing",
+      "topic_title": "Sandboxing, scoped credentials, and guardrails",
+      "date": "2026-11-13",
+      "title": "Modal bills sandboxes on actual use: a typical one sits under 6% of peak CPU for half its life"
+    },
+    {
+      "id": "2026-11-08-framer-streams-agent-code-execution",
+      "topic": "agent-orchestration",
+      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "date": "2026-11-08",
+      "title": "Framer's harness runs agent-written code as it streams, cutting tool steps 2x"
+    },
+    {
+      "id": "2026-11-04-nvidia-16k-compaction",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-11-04",
+      "title": "NVIDIA preprint: 16K contexts with frequent compaction lose little accuracy"
+    },
+    {
+      "id": "2026-10-29-successful-call-loop",
+      "topic": "tool-use",
+      "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
+      "date": "2026-10-29",
+      "title": "A successful tool call is not progress: an agent reran one SQL query 254 times"
+    },
+    {
+      "id": "2026-10-21-cache-engineering-drop-repos",
+      "topic": "context-compaction",
+      "topic_title": "Context compaction: summarize, compress, and curate the working set",
+      "date": "2026-10-21",
+      "title": "Dropping KV cache segments beats summarizing history, without re-prefilling the kept context"
+    },
+    {
+      "id": "2026-10-15-bigquery-ai-token-quotas",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-10-15",
+      "title": "BigQuery caps generative AI SQL functions with four daily token quotas"
+    },
+    {
+      "id": "2026-10-05-default-hard-budget-caps",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-10-05",
+      "title": "Metered APIs and agents should ship hard budget caps on by default"
+    },
+    {
+      "id": "2026-08-25-claude-code-residency-premium-estimates",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-08-25",
+      "title": "Claude Code cost estimates now include the 1.1x data-residency premium"
+    },
+    {
+      "id": "2026-08-22-mole-enforced-research-budget",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-08-22",
+      "title": "Mole, a terminal research agent, enforces its budget with 0% measured overshoot"
+    },
+    {
+      "id": "2026-08-17-agentcore-payments-session-budgets",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-08-17",
+      "title": "AgentCore Payments caps what an agent spends on paid APIs per session"
+    },
+    {
+      "id": "2026-07-24-agentic-context-management",
+      "topic": "agent-memory",
+      "topic_title": "Agents forget across steps and sessions",
+      "date": "2026-07-24",
+      "title": "Agentic Context Management treats memory as a lifecycle, not a store"
+    },
+    {
+      "id": "2026-07-21-reverse-engineering-is-cheap",
+      "topic": "proving-agent-roi",
+      "topic_title": "Proving agent ROI and measuring cost efficiency is hard",
+      "date": "2026-07-21",
+      "title": "Near-free code generation changes which automations are worth building at all"
+    },
+    {
+      "id": "2026-06-29-aws-finops-agent",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-06-29",
+      "title": "AWS FinOps Agent runs cost-anomaly triage as a managed agent"
+    },
+    {
+      "id": "2026-06-27-deep-agents-prompt-caching",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-06-27",
+      "title": "Deep Agents turns on prompt caching by default for up to ~80% lower token cost"
+    },
+    {
+      "id": "2026-06-24-kamera-multimodal-kv-reuse",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-06-24",
+      "title": "Kamera reuses KV cache for repeated frames and screenshots across context shifts"
+    },
+    {
+      "id": "2026-06-20-sagemaker-container-caching",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-06-20",
+      "title": "SageMaker container image caching speeds scale-out by up to 2x"
+    },
+    {
+      "id": "2026-06-20-prtokens-cost-per-pr",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-06-20",
+      "title": "Prtokens shows how many agent tokens a single pull request burned"
+    },
+    {
+      "id": "2026-06-20-openai-enterprise-spend-controls",
+      "topic": "cost-controls",
+      "topic_title": "Cost controls: budgets, metering, and per-task attribution",
+      "date": "2026-06-20",
+      "title": "OpenAI adds usage analytics and enforceable spend controls to ChatGPT Enterprise"
+    }
+  ],
+  "entry_count": 85,
+  "latest_entry_date": "2026-12-04",
+  "solutions": [
+    {
+      "slug": "agent-orchestration",
+      "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+    },
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
+    },
+    {
+      "slug": "cost-controls",
+      "title": "Cost controls: budgets, metering, and per-task attribution"
+    }
+  ],
+  "obstacles": [],
+  "related_storylines": [],
+  "evidence": [
+    {
+      "sid": "4346a676d698d15a",
+      "title": "Introducing mid-conversation instructions in the Gemini API"
+    },
+    {
+      "sid": "4423ff500a05e7a8",
+      "title": "Introducing mid-conversation instructions in the Gemini API"
+    },
+    {
+      "sid": "968a5cc2b05b43e5",
+      "title": "When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks"
+    },
+    {
+      "sid": "308ba66ffd9d0f8e",
+      "title": "Drift Monitor: Calling a Smarter Model Only When a Cheaper Agent Drifts"
+    },
+    {
+      "sid": "53540c31dd948603",
+      "title": "Fine-tuning an open model on our docs agent's traces"
+    },
+    {
+      "sid": "85c5516173505dae",
+      "title": "Routing support agent LLM calls cut inference costs by 45% at the same quality"
+    },
+    {
+      "sid": "07bbd68f7fe4dcf8",
+      "title": "Harness optimization for AI agents in Strands Evals"
+    },
+    {
+      "sid": "3426c35ef829147f",
+      "title": "SnowballCost: A Systematic Measurement of the Impact of Ultra-Long Responses on Large Language Model Inference Services"
+    },
+    {
+      "sid": "39c71dce1cd59c8c",
+      "title": "Show HN: Fronset – The cheapest LLM that's good enough for a pipeline step"
+    },
+    {
+      "sid": "32197a1223e00dc2",
+      "title": "Coding Agent Token Economics Standard"
+    },
+    {
+      "sid": "3300cef8bc936b17",
+      "title": "Show HN: Open-Sourced Code Mode to Cut ~60% of My Rust Agent's Token Burn"
+    },
+    {
+      "sid": "b35fcbcf3ef6343e",
+      "title": "Estimating LLM decode speed and the price of a token per second"
+    },
+    {
+      "sid": "cf660e09947351ea",
+      "title": "Routeability Before Routing: Routeability Audit Protocol (RAP) and RouteabilityBench for Audited LLM Model Selection"
+    },
+    {
+      "sid": "94438c04413384cb",
+      "title": "Training a Scalable Forecasting Agent (Guest Post with Mantic)"
+    },
+    {
+      "sid": "f2a29141f92b3b28",
+      "title": "Carpool – cut LLM costs by batching tasks and compiling repeated calls into code"
+    },
+    {
+      "sid": "851958f4eb1c5d85",
+      "title": "MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems"
+    },
+    {
+      "sid": "925d484a6a3e5e81",
+      "title": "Koi: Evidence-Guided, Self-Calibrating Planning for Multi-Cloud LLM Inference"
+    },
+    {
+      "sid": "b5bbb28b9ab5357e",
+      "title": "Stop paying an LLM to re-plan the same agent task every day"
+    },
+    {
+      "sid": "c39c6a595988af5c",
+      "title": "Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance"
+    },
+    {
+      "sid": "a906191009e1abf8",
+      "title": "LiveLoRA: Exact KV Cache Migration Across LoRA Updates for LLM Agents"
+    },
+    {
+      "sid": "65ec3990fe35471d",
+      "title": "ComputeWise: Measuring and Fixing GPU Waste by AI Research Agents"
+    },
+    {
+      "sid": "f6e744ab21c05ceb",
+      "title": "Cut self-hosted LLM cost and latency with the distributed KV caching agent skill"
+    },
+    {
+      "sid": "7a5e69e8b0d78e01",
+      "title": "Five agent chores: $258 on a top model, $11 on open models"
+    },
+    {
+      "sid": "dbede62d4d711d8c",
+      "title": "Qwen3.8-27B adopted for pi agent improves benchmarks"
+    },
+    {
+      "sid": "eef9b762f0728ea7",
+      "title": "Show HN: A 149M model handles 70% of phone-agent steps locally, Claude the rest"
+    },
+    {
+      "sid": "76dc46fd98b03354",
+      "title": "In 27,280 coding agent runs, 64% of inference spend went to runs that failed"
+    },
+    {
+      "sid": "62499695b24c28e4",
+      "title": "GLM Models Cut AI Coding Costs 90% for 2k Engineers"
+    },
+    {
+      "sid": "13244a5e59c39757",
+      "title": "EnvOpt: Automated Optimization for Agent Environments"
+    },
+    {
+      "sid": "076bcadf42543fda",
+      "title": "Waiting a little saves us over 50% on inference"
+    },
+    {
+      "sid": "569b9613f4d348fe",
+      "title": "When Instruction Files Go Stale: Documentation Debt and Hidden Cost in Coding Agents"
+    },
+    {
+      "sid": "61ea308958ff18b1",
+      "title": "How Do AI Agents Waste Your Money?"
+    },
+    {
+      "sid": "94430ceaa839cbc6",
+      "title": "Claude Code regularly sends each background agent’s transcript to its model"
+    },
+    {
+      "sid": "4d9b58b182c3fddf",
+      "title": "What Claude Code's 30-second agent summary call costs, read from the binary"
+    },
+    {
+      "sid": "acf14c1d41e7a5ef",
+      "title": "Silent and Costly: Characterizing and Detecting Prompt-Caching Mis-Integration in LLM Agents"
+    },
+    {
+      "sid": "89893d5f73c77515",
+      "title": "Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang"
+    },
+    {
+      "sid": "b7153f0672209bd4",
+      "title": "AI Gateway Benchmark: OpenRouter, Vercel, Ramp, Keln"
+    },
+    {
+      "sid": "5ff62714bccfe1a7",
+      "title": "New Model, Old Habits: Behavior Transfer under Model Swapping in Multi-Session LLM Agents"
+    },
+    {
+      "sid": "40a221f953410175",
+      "title": "Open Models have crossed a threshold"
+    },
+    {
+      "sid": "9bf93d58cc35db99",
+      "title": "Asana cuts model costs 76x in browser tests with GPT-6.1 Sol"
+    },
+    {
+      "sid": "45d6a2b79938283a",
+      "title": "LegalOn halves Codex costs while maintaining development speed"
+    },
+    {
+      "sid": "378de5b0a4ef1ffb",
+      "title": "How to Build a Model Router in the Harness"
+    },
+    {
+      "sid": "aae8bc1ed323e6eb",
+      "title": "Introducing Claude Sonnet 5.5 on AWS"
+    },
+    {
+      "sid": "09e1fe5d7a6f40d9",
+      "title": "Building with Claude Sonnet 5.5"
+    },
+    {
+      "sid": "3fcefd9c665fb2c2",
+      "title": "Parallel cut research time and cost in half with GPT‑6 Astra"
+    },
+    {
+      "sid": "3d1eacfa6636ae86",
+      "title": "What a task costs on Opus 5.5 / claude.dev Blog"
+    },
+    {
+      "sid": "a26eb8af87253d8b",
+      "title": "Coding sessions are longer and use more context. Claude Opus 5.5 is built with that in mind. | Claude by Anthropic"
+    },
+    {
+      "sid": "73461b3e97af0d93",
+      "title": "Introducing GPT-6 Sol and Luna"
+    },
+    {
+      "sid": "f9027d80e820682e",
+      "title": "Better prompt caching for GPT-6"
+    },
+    {
+      "sid": "b81a99111a5a8671",
+      "title": "The new AgentCore runtime: Elastic, optimized, and consistently fast starts"
+    },
+    {
+      "sid": "1a4323f628b5253c",
+      "title": "Dependency-Aware Trajectory Refinement for Efficient Multi-Turn Agent Fine-Tuning"
+    },
+    {
+      "sid": "a3b54d5a91acaa5a",
+      "title": "Protocol-Preserving Context Trimming for Agentic Workflows: Benefits, Failure Regimes, and Budget Guardrails"
+    },
+    {
+      "sid": "487ee06b84c7fedd",
+      "title": "[AINews] Jev: a “System One Model” that only decides/classifies/routes/scores — >100x faster, >200x cheaper than small frontier LLMs"
+    },
+    {
+      "sid": "0b14d37d00fa2210",
+      "title": "Bandits in Prod: Hyperparameter Optimization at Inference Time"
+    },
+    {
+      "sid": "2ff277e441a4b0da",
+      "title": "Project HydraFusion: Frontier quality via multi-model orchestration"
+    },
+    {
+      "sid": "fbfd060b861c9942",
+      "title": "How we make AI coding more cost efficient without sacrificing task quality"
+    },
+    {
+      "sid": "40944f4dff2445be",
+      "title": "A guide to the anatomy of effective commerce agents | Claude by Anthropic"
+    },
+    {
+      "sid": "bb8327f0dd55b3b1",
+      "title": "Alibaba releases Qwen3.8-Flash-Next, targeting \"ultimate cost efficiency\""
+    },
+    {
+      "sid": "cd7265fbc46b3ca2",
+      "title": "DeepSeek leads surge in low-cost Chinese open-weight models on US platform"
+    },
+    {
+      "sid": "5b17581a4141c149",
+      "title": "Reduce ASR inference costs by 75% with NVIDIA MPS on Amazon EC2"
+    },
+    {
+      "sid": "5f95a73de65c4e0a",
+      "title": "GLM-5.3-Flash matches top models at a fraction of the cost, and runs without Nvidia"
+    },
+    {
+      "sid": "0577669e18ed3998",
+      "title": "codex 0.150.1"
+    },
+    {
+      "sid": "afd300f326ca249d",
+      "title": "Anthropic’s best AI model struggles to attract users as cheaper tools thrive"
+    },
+    {
+      "sid": "530f8771d0d2a226",
+      "title": "Pandora's AI Model Routing Box: Efficient Allocation with Costly Value Estimation"
+    },
+    {
+      "sid": "b6461cff58b0d468",
+      "title": "Frontier Model Cost and Open-Weights Popularity is Driving Demand for Model Routing"
+    },
+    {
+      "sid": "c26d5834adc52fbd",
+      "title": "Inference Costs per Agentic Workflow to Increase More Than Fivefold Through 2028"
+    },
+    {
+      "sid": "26b283e0296ba33f",
+      "title": "How many of your agent's calls actually need a frontier model?"
+    },
+    {
+      "sid": "fcb5eeae253e1eba",
+      "title": "Efficient Decode Context Parallelism with vLLM for Long Context Workloads"
+    },
+    {
+      "sid": "682443ee05b543bd",
+      "title": "Meta's Mac Coding Agent Costs Up to 20x Less If You Let It Train on Your Data"
+    },
+    {
+      "sid": "bef171cfa1a2b219",
+      "title": "AMD's MI355X Undercuts Nvidia's B300 on Cost to Run China's Kimi K3 - Startup Fortune"
+    },
+    {
+      "sid": "053f960947801f33",
+      "title": "[AINews] GPT 5.6 price cut by 20%-80%: Cost of GPT 5.4 Intelligence dropped 13x in 4 months due to GPT 5.6 recursive self-optimization"
+    },
+    {
+      "sid": "d9ba824f19c5d4d4",
+      "title": "DeepSeek releases cheaper new AI model as China’s price war intensifies - Semafor"
+    },
+    {
+      "sid": "67eb8445f6de26d6",
+      "title": "DeepSeek V4 Flash Undercuts Rivals With Full Test Suite at $72, 33 Times Cheaper Than Kimi K3 - finance.biggo.com"
+    },
+    {
+      "sid": "22188ce2d79de3bb",
+      "title": "Chinese AI models gain US users with lower costs and open weights - Memeburn"
+    },
+    {
+      "sid": "7f18e7dd55749326",
+      "title": "Do more with less: How GKE can reduce your cost per agent by 75%"
+    },
+    {
+      "sid": "309c04c4364dddf7",
+      "title": "Show HN: Cuts Long Horizon Inference Costs by 50% via external KV Cache Offload"
+    },
+    {
+      "sid": "483f6bab97830d53",
+      "title": "Show HN: Millwright – Rust-based, self-hosted LLM router"
+    },
+    {
+      "sid": "fae52c3b17c1c504",
+      "title": "Agentic Context Management: Solving Agent Memory and Cost by Treating Them as Lifecycle and Architecture Problems"
+    },
+    {
+      "sid": "44423c0a85b4d691",
+      "title": "claude-code v2.1.216"
+    },
+    {
+      "sid": "1e95bee9c26709cb",
+      "title": "Controlling Reasoning Effort in LLMs"
+    },
+    {
+      "sid": "68e97756211ddc61",
+      "title": "Grok 4.5 Cuts Coding-Agent Cost 80%: Near-Frontier Speed, Higher Hallucinations - Tech Times"
+    },
+    {
+      "sid": "c74bb13bcd038d10",
+      "title": "One Wikipedia page costs your AI agent 68,000 tokens"
+    },
+    {
+      "sid": "c8dc1df614610019",
+      "title": "Better tools made Copilot code review worse. Here’s how we actually improved it."
+    },
+    {
+      "sid": "9ff56fe893f2ff23",
+      "title": "Tuning the harness, not the model: a Nemotron 3 Ultra playbook"
+    },
+    {
+      "sid": "d950eaa58be54c93",
+      "title": "NVIDIA Nemotron Achieves Benchmark-Leading Performance With LangChain Deep Agents Harness"
+    },
+    {
+      "sid": "4a0a79e7203bae64",
+      "title": "Improving Agents is a Data Mining Problem"
+    },
+    {
+      "sid": "5bd881e763537559",
+      "title": "QuasiMoTTo: Quasi-Monte Carlo Test-Time Scaling"
+    },
+    {
+      "sid": "7b1828a20dc37818",
+      "title": "How NVIDIA’s Inference Software Stack Powers the Lowest Token Cost"
+    },
+    {
+      "sid": "4f6620afcff4153a",
+      "title": "Why Performance per Watt Is the Ultimate Metric for AI Infrastructure Efficiency"
+    },
+    {
+      "sid": "c4fa725d5c123b2d",
+      "title": "Quantization Inflates Reasoning: Token Inflation as a Hidden Cost of Low-Bit Reasoning Models"
+    },
+    {
+      "sid": "c32171008fef614c",
+      "title": "Show HN: ANMA, boundary contracts for cheaper AI coding agents"
+    },
+    {
+      "sid": "1c98fc492e1df243",
+      "title": "Steering Claude Code: skills, hooks, subagents and more | Claude"
+    },
+    {
+      "sid": "4235792e910ea51a",
+      "title": "Building a 100x Cheaper Trace Judge with Fireworks"
+    },
+    {
+      "sid": "19e4caf222bfb0d9",
+      "title": "DeLM cuts multi-agent task costs without a central orchestrator"
+    }
+  ],
+  "updated": "2026-12-04",
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "10ce4468aa744d3b",
+      "summary": "4e827747848af8aa",
+      "sections[0].html": "e8c52116c3e59793",
+      "sections[1].html": "6b9813a1fcd9bf69",
+      "sections[2].html": "31f5dcf1f32214ba",
+      "themes[0].title": "90b239cf8c95b0e7",
+      "themes[1].title": "a62385faaefac000",
+      "themes[2].title": "9521082f76003d34",
+      "themes[3].title": "1182629c290b12fd",
+      "themes[4].title": "6122b545b6a913ce",
+      "themes[5].title": "36724424c17390c2",
+      "themes[0].summary": "687de71479d48ece",
+      "themes[1].summary": "b04e8fb2001e0fe4",
+      "themes[2].summary": "5bf3d1258edd775a",
+      "themes[3].summary": "78bd57cd669ed109",
+      "themes[4].summary": "9bd7ec0ab3d6257a",
+      "themes[5].summary": "d253214462b63dbb",
+      "entries[0].title": "794d66d39316539b",
+      "entries[1].title": "e0ea65957202573f",
+      "entries[2].title": "7ac057bd3be73b40",
+      "entries[3].title": "7155a759dd0392c2",
+      "entries[4].title": "c84a0341f67c98fe",
+      "entries[5].title": "4343eb5d61932e3e",
+      "entries[6].title": "ca7cea61220ca7ad",
+      "entries[7].title": "30c61cf6d7344e1b",
+      "entries[8].title": "5b0587ceb9c82bb1",
+      "entries[9].title": "7f32df3fc18fa0a7",
+      "entries[10].title": "dc122ff72f344b3c",
+      "entries[11].title": "e6c7a8e4221476bb",
+      "entries[12].title": "35cc4643973e73ed",
+      "entries[13].title": "9dece697a294bc37",
+      "entries[14].title": "e4ec0d3fd8fb29b8",
+      "entries[15].title": "cffa3459d982866e",
+      "entries[16].title": "be90c36e37384a36",
+      "entries[17].title": "90f3ea2a6ca33152",
+      "entries[18].title": "234838e8c8c2406c",
+      "entries[19].title": "7feea31bbfa8bae8",
+      "entries[20].title": "6e47d022925b3dd1",
+      "entries[21].title": "953603f0e8fdfbf8",
+      "entries[22].title": "cd02c1250051c2ee",
+      "entries[23].title": "05c9b4111a3396ef",
+      "entries[24].title": "58c5bdfad2085d06",
+      "entries[25].title": "67ceb5db160ea6c4",
+      "entries[26].title": "65661b594214e8e9",
+      "entries[27].title": "e73c0d5af935ed6f",
+      "entries[28].title": "9c1e38c00d4970de",
+      "entries[29].title": "d903a79885d3bf3e",
+      "entries[30].title": "f59434fe3fd23ee8",
+      "entries[31].title": "3fc2a72f424ada60",
+      "entries[32].title": "b96b099335810e36",
+      "entries[33].title": "47d61f6d02093183",
+      "entries[34].title": "c2fc98574ec3c7da",
+      "entries[35].title": "b6509716a95e0717",
+      "entries[36].title": "d687f9acc29eb022",
+      "entries[37].title": "a6f720c4f50b0879",
+      "entries[38].title": "5f36152e313c86d5",
+      "entries[39].title": "439091b939c5d85e",
+      "entries[40].title": "9054ab330d0558a5",
+      "entries[41].title": "4d8efa0503730ea9",
+      "entries[42].title": "f8c0053ea2836e12",
+      "entries[43].title": "eada4c44c8cf5509",
+      "entries[44].title": "c081355bd134dea1",
+      "entries[45].title": "7d2f5ed085c8bbfd",
+      "entries[46].title": "34cd657266ee4aa6",
+      "entries[47].title": "b407e565c5f8b0db",
+      "entries[48].title": "0a4c162883db3cad",
+      "entries[49].title": "b9ac928bd3eaac0a",
+      "entries[50].title": "f4e225833953f64d",
+      "entries[51].title": "1d86555bb8031419",
+      "entries[52].title": "7fb7c54542c655fb",
+      "entries[53].title": "4155e09123b5f00d",
+      "entries[54].title": "febd9bf09849907d",
+      "entries[55].title": "1b792a6163bd43d9",
+      "entries[56].title": "d549bee235f0406a",
+      "entries[57].title": "9e002600de8fb7e0",
+      "entries[58].title": "4f37321cac347149",
+      "entries[59].title": "33cd77062db8677e",
+      "entries[60].title": "ae59587ffa1f6f74",
+      "entries[61].title": "a302b49deec8fa05",
+      "entries[62].title": "d12bfd13fa9c68a6",
+      "entries[63].title": "fe323b179ed7b5bd",
+      "entries[64].title": "95378ac46e6ebb39",
+      "entries[65].title": "8a95a922602c7122",
+      "entries[66].title": "1fa1651131f309cc",
+      "entries[67].title": "71ae88593b506b53",
+      "entries[68].title": "fc6a35ee1aa2a1ee",
+      "entries[69].title": "0fe94f8037657345",
+      "entries[70].title": "8d11a8898c199801",
+      "entries[71].title": "f7594e716f0d75fa",
+      "entries[72].title": "251c1dc83f00e3e1",
+      "entries[73].title": "1628cd12f21c53e5",
+      "entries[74].title": "5ae0e805df902b2e",
+      "entries[75].title": "1f591edc3b7ff99e",
+      "entries[76].title": "c17ca38231c43620",
+      "entries[77].title": "e810d2431cdb3990",
+      "entries[78].title": "6cabb884294a6266",
+      "entries[79].title": "87e837d80c97ba07",
+      "entries[80].title": "abb1c961840438af",
+      "entries[81].title": "f6b5a377422db5ae",
+      "entries[82].title": "afc367405490d3ca",
+      "entries[83].title": "61b5f394a95740b4",
+      "entries[84].title": "69c669f563a1770b",
+      "entries[0].html": "f5c1cb5c15d605de",
+      "entries[1].html": "39ec49ba13600160",
+      "entries[2].html": "cba2eef849f33e74",
+      "entries[3].html": "0a1d4e713d648dd5",
+      "entries[4].html": "d6584fc828ce2ece",
+      "entries[5].html": "abb375a9454a5f56",
+      "entries[6].html": "f65fd6a5e69978fc",
+      "entries[7].html": "488937cfb4160c84",
+      "entries[8].html": "a97a5ae454caee05",
+      "entries[9].html": "7fa2cb29a7af37c2",
+      "entries[10].html": "121fb273093a6c0c",
+      "entries[11].html": "c7a352d17ceb77de",
+      "entries[12].html": "4dc50688ef86f242",
+      "entries[13].html": "71bf313c04d571bd",
+      "entries[14].html": "a899bd5de5de0851",
+      "entries[15].html": "907ad98ac5299e3c",
+      "entries[16].html": "59e98b8878b74b67",
+      "entries[17].html": "9079bd806db4c2b8",
+      "entries[18].html": "39e029875ea0404a",
+      "entries[19].html": "2321867a49b2534d",
+      "entries[20].html": "dc0b23cf10735799",
+      "entries[21].html": "ebe40c6b6772e351",
+      "entries[22].html": "7893e75209ebe9c1",
+      "entries[23].html": "ad59da9b447cfb06",
+      "entries[24].html": "61ef205998e69105",
+      "entries[25].html": "55b6757da8a5b465",
+      "entries[26].html": "81c73182f7c0507d",
+      "entries[27].html": "edc8d64b727611f2",
+      "entries[28].html": "853a2172187d61b2",
+      "entries[29].html": "d0d0c3003c5a8262",
+      "entries[30].html": "757abb7a6b80b377",
+      "entries[31].html": "0a93846f1b770cc8",
+      "entries[32].html": "cf4b879738b99eec",
+      "entries[33].html": "66220d6075279ce4",
+      "entries[34].html": "4dbebfbd41d137f7",
+      "entries[35].html": "b1e1ffe1822acf86",
+      "entries[36].html": "75fd2f3d35fecfb8",
+      "entries[37].html": "98fe96ecb6f0351c",
+      "entries[38].html": "9c5ff96698c25812",
+      "entries[39].html": "e5dbd0719f5b6ba0",
+      "entries[40].html": "8edf0bc88ca3446b",
+      "entries[41].html": "ccaf5432dcd2c8fc",
+      "entries[42].html": "1384ea898d21bb95",
+      "entries[43].html": "fb9f13e2b214b94a",
+      "entries[44].html": "c4e74bf8bd7c2391",
+      "entries[45].html": "fba425f358ad4dcc",
+      "entries[46].html": "f1b255bb1686b557",
+      "entries[47].html": "632d4bc6872adb21",
+      "entries[48].html": "1cd030a23aec202c",
+      "entries[49].html": "18b9231a6b8c0b38",
+      "entries[50].html": "ce0eb25347bebe5f",
+      "entries[51].html": "9b19e173def1b034",
+      "entries[52].html": "36bef0ed13fe2562",
+      "entries[53].html": "6de51e152c5d56f2",
+      "entries[54].html": "2a513731e4cb8c07",
+      "entries[55].html": "6af3e28a702d5cc4",
+      "entries[56].html": "77e9e8f7e0d7dac1",
+      "entries[57].html": "b75b2e58c0f9e60a",
+      "entries[58].html": "ae657365c79ca78b",
+      "entries[59].html": "bb487cd48c2e780e",
+      "entries[60].html": "19d64e3b5585584a",
+      "entries[61].html": "c566306920102c25",
+      "entries[62].html": "81d695226f2751a1",
+      "entries[63].html": "fef1218d39252375",
+      "entries[64].html": "fb753442ca5b3310",
+      "entries[65].html": "5d5159316164357a",
+      "entries[66].html": "83b474825070cab7",
+      "entries[67].html": "c830a79a3975014a",
+      "entries[68].html": "f7df2159bff371e9",
+      "entries[69].html": "98ea1430c43c6d19",
+      "entries[70].html": "69e5cb6a7746d369",
+      "entries[71].html": "960456a00cf2e70f",
+      "entries[72].html": "6de74e07dc648fe5",
+      "entries[73].html": "20422c0a3d2899b0",
+      "entries[74].html": "8f3789b088b4ff10",
+      "entries[75].html": "011b2b077cb864bd",
+      "entries[76].html": "df2c0693a0b6c439",
+      "entries[77].html": "761594cabf764ed2",
+      "entries[78].html": "d3001f86a1b82128",
+      "entries[79].html": "ede87dde8d6faca0",
+      "entries[80].html": "056d6a36267013bd",
+      "entries[81].html": "a1ced2832c9a2423",
+      "entries[82].html": "1038a8eb3cfacb87",
+      "entries[83].html": "965cb54a9a1eb572",
+      "entries[84].html": "de7e598a1e913315"
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/inference-gpus",
   "source_hash": "ea6553b661c231ef97bff2115fb28d66ce4d8e8ee9913d6b55d670bbe5e942ff",
-  "translated_at": "2026-12-06T07:34:21.963124+00:00",
+  "translated_at": "2026-12-07T04:42:38.850180+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "inference-gpus",
@@ -65,51 +65,68 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose thread of separate projects about getting more inference out of GPUs, not one event. It began with two Hacker News projects that move LLM serving off a single high-end CUDA stack: a project-maya pull request for mixed CUDA+ROCm inference titled up to 48% faster, and Kindi, billed by its author as the fastest engine for low-cost GPUs.",
+    "tldr": "하나의 사건이 아니라, GPU에서 더 많은 추론 성능을 뽑아내려는 개별 프로젝트들을 느슨하게 엮은 스레드다. 발단은 LLM 서빙을 고성능 CUDA 단일 스택에서 벗어나게 하는 Hacker News의 두 프로젝트다. 하나는 'up to 48% faster'라는 제목이 붙은 CUDA+ROCm 혼합 추론용 project-maya 풀 리퀘스트이고, 다른 하나는 저자가 저비용 GPU용 가장 빠른 엔진이라고 내세우는 Kindi다.",
     "stale": false,
-    "whats_new": "Amazon SageMaker AI now monitors generative AI inference endpoints by default, flagging latency drift, idle GPUs, and serving-configuration changes that could improve performance or cut cost.",
-    "why_it_matters": "GPU spend on inference is set by utilization as much as by hardware choice; SageMaker now surfaces idle capacity and latency drift by default, while the alternative-GPU engines in this thread still rest on self-reported speed claims.",
-    "take_for_builders": "On SageMaker, review the new endpoint findings for idle GPUs before you add capacity; elsewhere, rerun your own latency and throughput evals before trusting any alternative-GPU engine, and keep your CUDA serving path as the fallback.",
+    "whats_new": "Amazon SageMaker AI가 이제 생성형 AI 추론 엔드포인트를 기본으로 모니터링한다. 레이턴시 드리프트, 유휴 GPU, 성능을 개선하거나 비용을 줄일 수 있는 서빙 구성 변경을 짚어 준다.",
+    "why_it_matters": "추론 GPU 비용은 하드웨어 선택만큼 활용률에 좌우된다. SageMaker는 이제 유휴 용량과 레이턴시 드리프트를 기본으로 보여 주지만, 이 스레드의 대체 GPU 엔진들은 여전히 자체 공개한 속도 주장에 의존한다.",
+    "take_for_builders": "SageMaker를 쓴다면 용량을 늘리기 전에 새 엔드포인트 findings에서 유휴 GPU를 먼저 확인한다. 그 외 환경에서는 대체 GPU 엔진을 믿기 전에 자체 레이턴시·처리량 평가를 다시 돌리고, CUDA 서빙 경로를 폴백으로 유지한다.",
     "beats": [
       {
-        "kicker": "MIXED-VENDOR",
+        "kicker": "혼합 벤더",
         "tone": "launch",
-        "headline": "Dual CUDA+ROCm backend PR claims up to 48% faster mixed-vendor inference",
-        "summary": "An open pull request, not a release; the speedup comes from the PR title alone.",
+        "headline": "CUDA+ROCm 듀얼 백엔드 PR, 혼합 벤더 추론이 최대 48% 빨라진다고 주장",
+        "summary": "릴리스가 아니라 아직 열려 있는 풀 리퀘스트이며, 속도 향상 수치는 PR 제목에서만 확인된다.",
         "sids": [
           "fed29696ba0516e2"
         ]
       },
       {
-        "kicker": "LOW-COST",
+        "kicker": "저비용",
         "tone": "rising",
-        "headline": "Kindi pitches itself as the fastest engine for low-cost GPUs",
-        "summary": "The angle shifts from GPU vendor to GPU price tier; the speed claim is unverified.",
+        "headline": "Kindi, 저비용 GPU용 가장 빠른 엔진을 자처",
+        "summary": "초점이 GPU 벤더에서 GPU 가격대로 옮겨 간다. 속도 주장은 검증되지 않았다.",
         "sids": [
           "1adc84018e934ecd"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "SageMaker AI flags latency drift and idle GPUs on inference endpoints",
-        "summary": "The focus moves from new engines to measuring how well existing GPU endpoints are used.",
+        "headline": "SageMaker AI, 추론 엔드포인트의 레이턴시 드리프트와 유휴 GPU를 짚어 준다",
+        "summary": "초점이 새 엔진에서 기존 GPU 엔드포인트를 얼마나 잘 활용하는지 측정하는 쪽으로 옮겨 간다.",
         "sids": [
           "735d1f9416d3ebe2"
         ]
       }
     ],
     "open_questions": [
-      "Does SageMaker's endpoint monitoring cost extra, and can its recommendations be applied automatically or only by hand?",
-      "Does Kindi publish benchmarks naming the GPUs, models, and baseline engines behind its \"fastest\" claim?",
-      "Does the project-maya CUDA+ROCm pull request merge, and what workload and baseline produce the 48% figure?",
-      "Does an independent benchmark compare mixed NVIDIA+AMD inference against a single-vendor setup at equal cost?"
+      "SageMaker 엔드포인트 모니터링은 추가 비용이 드는가, 그리고 권고 사항을 자동으로 적용할 수 있는가, 아니면 수동으로만 가능한가?",
+      "Kindi는 \"가장 빠르다\"는 주장의 근거가 된 GPU, 모델, 비교 대상 엔진을 명시한 벤치마크를 공개하는가?",
+      "project-maya의 CUDA+ROCm 풀 리퀘스트는 머지되는가, 그리고 48%라는 수치는 어떤 워크로드와 베이스라인에서 나온 것인가?",
+      "NVIDIA+AMD 혼합 추론을 동일 비용의 단일 벤더 구성과 비교한 독립 벤치마크가 나오는가?"
     ],
     "generated_at": "2026-11-23T00:12:25Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "cbe75153f53de146",
+      "editorial.take_for_builders": "4e6f92b2ee1ffb5d",
+      "editorial.why_it_matters": "d189c571e3eb73a7",
+      "editorial.tldr": "51d4d456559dfc0c",
+      "editorial.beats[0].kicker": "26170a0bc8e077bf",
+      "editorial.beats[1].kicker": "ed061e0aab55678b",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "63c56fa79e89e780",
+      "editorial.beats[1].headline": "e2ff0792f30cb254",
+      "editorial.beats[2].headline": "e1a5944e2c3c0bd5",
+      "editorial.beats[0].summary": "17a4d6ac01392074",
+      "editorial.beats[1].summary": "10760ee8e96b0c27",
+      "editorial.beats[2].summary": "7856f7cf3b79bd43",
+      "editorial.open_questions[0]": "c7078d09bb7ee820",
+      "editorial.open_questions[1]": "4d67999293797f82",
+      "editorial.open_questions[2]": "813bdd57030d8efe",
+      "editorial.open_questions[3]": "6bffe1b1d92d3518",
       "days[0].items[0].editor_note": "8394f930f0d0b4f8",
       "days[1].items[0].editor_note": "677c8956a46a18d3",
       "days[2].items[0].editor_note": "2cab6dc4c4f17387"

@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/weight-space-programming",
   "source_hash": "d1cd707311e0de445b98b2886699f2076e045ab79231dd4aa7ab7d82a45a517a",
-  "translated_at": "2026-12-06T07:46:59.577421+00:00",
+  "translated_at": "2026-12-07T04:46:40.006055+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "weight-space-programming",
@@ -140,81 +140,108 @@
     }
   ],
   "editorial": {
-    "tldr": "An MIT report that a frontier LLM can write and read small neural network weights set off November follow-ups: an instruction set (W-ISA), a replication, and game-agent, value-edit and CLIP papers. On Nov 24, MBZUAI showed a Claude Opus 5.5-written transformer solving all its test mazes for $19, and a second paper used weight edits to repair a 4-bit CNN.",
+    "tldr": "최전선 LLM이 소형 신경망 가중치를 쓰고 읽을 수 있다는 MIT 보고서가 나온 뒤, 11월에는 명령어 집합(W-ISA), 재현 연구, 게임 에이전트·가치 편집·CLIP 논문 등 후속 연구가 이어졌다. 11월 24일 MBZUAI는 Claude Opus 5.5가 작성한 트랜스포머가 모든 테스트 미로를 19달러에 풀어냈다고 보였고, 또 다른 논문은 가중치 편집으로 4비트 CNN을 복구했다.",
     "stale": false,
-    "whats_new": "A Nov 27 paper introduces WEBench, 210 small-network tasks across 56 families: GPT-6-Astra passed 83% of scored instances, failing mostly where the answer depends on training data it never saw.",
-    "why_it_matters": "The method now has a benchmark and a known failure boundary: LLM-written weights work when the function can be derived from rules, and break when it must be learned from data.",
-    "take_for_builders": "Use LLM-written weights only for small models whose behavior follows from known rules, and keep trained models for anything data-dependent. Add checkpoint hashing and behavior regression evals, since direct weight edits leave no training trail.",
+    "whats_new": "11월 27일 논문이 56개 계열에 걸친 소형 네트워크 과제 210개로 구성된 WEBench를 소개했다. GPT-6-Astra는 채점 대상 인스턴스의 83%를 통과했으며, 실패는 대부분 본 적 없는 학습 데이터에 답이 좌우되는 과제에서 나왔다.",
+    "why_it_matters": "이 방법은 이제 벤치마크와 알려진 실패 경계를 갖게 됐다. LLM이 작성한 가중치는 규칙에서 함수를 도출할 수 있을 때는 작동하지만, 데이터로부터 학습해야 할 때는 실패한다.",
+    "take_for_builders": "LLM이 작성한 가중치는 동작이 알려진 규칙에서 도출되는 소형 모델에만 사용하고, 데이터에 의존하는 작업에는 학습된 모델을 유지한다. 가중치를 직접 수정하면 학습 이력이 남지 않으므로 체크포인트 해싱과 동작 회귀 평가(eval)를 추가해야 한다.",
     "beats": [
       {
-        "kicker": "TOOLING",
+        "kicker": "도구",
         "tone": "launch",
-        "headline": "W-ISA proposes an instruction set for programming LLM weights",
+        "headline": "W-ISA, LLM 가중치를 프로그래밍하기 위한 명령어 집합 제안",
         "sids": [
           "3f5db491bb6150c6"
         ]
       },
       {
-        "kicker": "REPLICATION",
+        "kicker": "재현",
         "tone": "rising",
-        "headline": "Papers compile game rules into agents and reproduce the core claim",
-        "summary": "One paper tests whether compiled game agents generalize to held-out levels; another reproduces the MIT write-weights and read-weights results.",
+        "headline": "게임 규칙을 에이전트로 컴파일하는 논문과 핵심 주장을 재현한 논문",
+        "summary": "한 논문은 컴파일된 게임 에이전트가 보류된 레벨에도 일반화하는지 검증하고, 다른 논문은 MIT의 가중치 쓰기·읽기 결과를 재현한다.",
         "sids": [
           "66afd15d3cc82624",
           "c6ff682be23f5497"
         ]
       },
       {
-        "kicker": "SPREAD",
+        "kicker": "확산",
         "tone": "rising",
-        "headline": "Weight edits aimed at ethical priorities and CLIP retrieval",
-        "summary": "A value-edit study on a concept-supervised text model and a closed-form CLIP recipe reported across 21 checkpoints; the CLIP work shares the name more than the LLM-authored method.",
+        "headline": "윤리적 우선순위와 CLIP 검색을 겨냥한 가중치 편집",
+        "summary": "개념 지도 학습 텍스트 모델에 대한 가치 편집 연구와 21개 체크포인트에 걸쳐 보고된 closed-form CLIP 레시피가 나왔다. 다만 CLIP 연구는 LLM이 작성하는 방식보다는 이름만 공유하는 수준이다.",
         "sids": [
           "6891036f2be78fdd",
           "442791943ea0bb14"
         ]
       },
       {
-        "kicker": "THE TURN",
+        "kicker": "전환점",
         "tone": "turn",
-        "headline": "LLM-written transformer solves all test mazes for $19",
-        "summary": "Looped weight-space programming beats the same model's direct answers, 100% versus 26% on hard mazes.",
+        "headline": "LLM이 작성한 트랜스포머, 19달러로 모든 테스트 미로 해결",
+        "summary": "반복형 가중치 공간 프로그래밍은 같은 모델의 직접 답변보다 낫다. 어려운 미로에서 100% 대 26%다.",
         "sids": [
           "9f78cee464619905"
         ]
       },
       {
-        "kicker": "REPAIR",
+        "kicker": "복구",
         "tone": "rising",
-        "headline": "Tool-free weight edits repair a 4-bit CNN to 77.95% accuracy",
-        "summary": "The best Claude-family model closed most of the gap between a 60.4% naive 4-bit CNN and its 81.4% float original, using only the weights as text.",
+        "headline": "도구 없는 가중치 편집으로 4비트 CNN을 정확도 77.95%까지 복구",
+        "summary": "최고 성능의 Claude 계열 모델은 가중치를 텍스트로만 다루고도, 단순 4비트 CNN의 60.4%와 float 원본의 81.4% 사이 격차 대부분을 좁혔다.",
         "sids": [
           "d342a12713de08ee"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "현재",
         "tone": "now",
-        "headline": "WEBench maps the limits: 83% pass rate across 210 small-network tasks",
-        "summary": "GPT-6-Astra's failures cluster on tasks whose answers depend on training data the writer never saw.",
+        "headline": "WEBench가 보여준 한계: 소형 네트워크 과제 210개에서 통과율 83%",
+        "summary": "GPT-6-Astra의 실패는 작성자가 본 적 없는 학습 데이터에 답이 좌우되는 과제에 집중된다.",
         "sids": [
           "eebde0512c3b995e"
         ]
       }
     ],
     "open_questions": [
-      "Does weight-space programming work beyond small networks, on production-scale LLM layers?",
-      "Do other models match GPT-6-Astra's 83% WEBench pass rate, and does the training-data failure pattern hold for them?",
-      "Does the MBZUAI maze result hold on tasks other than mazes, and has anyone reproduced it?",
-      "Does LLM-driven quantization repair scale past a 20k-parameter CNN, and how does it compare with data-driven quantization-aware methods?",
-      "Can weight-space edits be detected by inspecting a served checkpoint?",
-      "Does W-ISA gain adoption or a reference implementation from a major lab?"
+      "가중치 공간 프로그래밍은 소형 네트워크를 넘어 프로덕션 규모 LLM 레이어에서도 작동할까?",
+      "다른 모델도 GPT-6-Astra의 WEBench 통과율 83%에 필적할까, 그리고 학습 데이터 관련 실패 패턴이 그 모델들에도 나타날까?",
+      "MBZUAI의 미로 결과는 미로 이외의 과제에서도 유지될까, 그리고 누군가 재현했을까?",
+      "LLM 기반 양자화 복구는 2만 파라미터 CNN을 넘어 확장될까, 그리고 데이터 기반 양자화 인식 방식과 비교하면 어떨까?",
+      "서빙 중인 체크포인트를 검사해 가중치 공간 편집을 탐지할 수 있을까?",
+      "W-ISA는 주요 연구소의 채택이나 레퍼런스 구현을 얻게 될까?"
     ],
     "generated_at": "2026-12-01T00:13:10Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "4fc170d1d680277f",
+      "editorial.take_for_builders": "2b1e5c2200241021",
+      "editorial.why_it_matters": "d5b968e5ff1cf22a",
+      "editorial.tldr": "9875a32a5ba9b7ed",
+      "editorial.beats[0].kicker": "81133e644afc4900",
+      "editorial.beats[1].kicker": "cece01fb3b11a983",
+      "editorial.beats[2].kicker": "acf03e472b8aa4b6",
+      "editorial.beats[3].kicker": "ef610c830862d58b",
+      "editorial.beats[4].kicker": "d90b7f3c18342b75",
+      "editorial.beats[5].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "1b6e8532c14f3f69",
+      "editorial.beats[1].headline": "a6db9aa1ed3486ae",
+      "editorial.beats[2].headline": "17841e66ae178132",
+      "editorial.beats[3].headline": "fe84b550921091dd",
+      "editorial.beats[4].headline": "1ae0782cab89035f",
+      "editorial.beats[5].headline": "c256b6e1c9483f42",
+      "editorial.beats[1].summary": "29f1034c970bd174",
+      "editorial.beats[2].summary": "7ffdc9c3d85c871e",
+      "editorial.beats[3].summary": "6d5b145287566c59",
+      "editorial.beats[4].summary": "f0beb262990d121c",
+      "editorial.beats[5].summary": "4d88f678c881b4ae",
+      "editorial.open_questions[0]": "adab84c88692e69e",
+      "editorial.open_questions[1]": "d1bab898b7d293ec",
+      "editorial.open_questions[2]": "3d95aab1d5e12d93",
+      "editorial.open_questions[3]": "f7cdee126da1c8cc",
+      "editorial.open_questions[4]": "44b600b8e3396f99",
+      "editorial.open_questions[5]": "4060e3c9a72c295f",
       "days[0].items[0].editor_note": "b9f4b231533e96cf",
       "days[1].items[0].editor_note": "c854d02d402411bb",
       "days[2].items[0].editor_note": "ff7c38ebce307a41",

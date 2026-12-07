@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/routing-inference",
   "source_hash": "d10f7cd536ea6ac00aa8aebb36a514ad7be446be3271583ab5c68cc85feb5331",
-  "translated_at": "2026-11-26T05:27:36.860887+00:00",
+  "translated_at": "2026-12-07T04:45:33.382523+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "routing-inference",
@@ -33,7 +33,7 @@
           "summary_1line": "Supercharging XLA-Based Inference: Announcing the Launch of XLA Serving Engine",
           "sid": "9b6ce22e2f29b264",
           "published": "2026-11-06T15:21:03+00:00",
-          "editor_note": "Google이 XLA 기반 서빙 엔진을 오픈소스로 공개했다. 이번 묶음에서 유일한 신규 서빙 제품이다."
+          "editor_note": "Google이 XLA 기반 서빙 엔진을 오픈소스로 출시했다. 이 묶음에서 유일한 신규 서빙 제품이다."
         },
         {
           "title": "Intent-Aware Caching for Efficient LLM Serving",
@@ -44,7 +44,7 @@
           "why_it_matters": "Matches feed focus: evaluation.",
           "sid": "e5680f897e15540f",
           "published": "2026-11-06T16:56:48+00:00",
-          "editor_note": "첫 번째 KV 캐시 논문. 정확한 프리픽스 일치 대신 대화 의도를 기준으로 프리픽스를 캐싱한다."
+          "editor_note": "첫 KV 캐시 논문: 정확한 프리픽스 일치가 아니라 대화 의도를 기준으로 프리픽스를 캐시한다."
         }
       ]
     },
@@ -60,7 +60,7 @@
           "why_it_matters": "Matches feed focus: agent, eval.",
           "sid": "5bfc543d91bf8d2a",
           "published": "2026-11-08T11:43:34+00:00",
-          "editor_note": "장시간 실행되는 에이전트에서 GPU 메모리를 넘치는 KV 캐시를 겨냥한다. 오프로드된 항목은 가져오기 전에 먼저 검증한다."
+          "editor_note": "장시간 실행되는 에이전트에서 GPU 메모리를 넘치는 KV 캐시를 대상으로, 오프로드된 항목을 가져오기 전에 검증한다."
         }
       ]
     },
@@ -75,7 +75,7 @@
           "summary_1line": "LLM inference has two phases with different bottlenecks: LLM prefill runs once per request and is compute-intensive. Decoding repeats for every output token and is limited by memory bandwidth. To address the challenge...",
           "sid": "adc7ff27af4b9288",
           "published": "2026-11-09T02:03:03+00:00",
-          "editor_note": "단계를 모델별로 나눈다. 큰 모델이 프리필을 맡고 작은 모델이 디코딩을 맡으며, KV 변환으로 둘을 연결한다."
+          "editor_note": "단계를 모델별로 나눈다. 큰 모델이 프리필을, 작은 모델이 디코딩을 맡고, 둘은 KV 변환으로 연결한다."
         }
       ]
     },
@@ -91,7 +91,7 @@
           "why_it_matters": "Matches feed focus: evaluation.",
           "sid": "d7a4f91e59e352a3",
           "published": "2026-11-10T18:32:28+00:00",
-          "editor_note": "VLM용 입력 축소 기법. 시각적 질의응답을 위해 상호 보완적인 크롭과 압축을 함께 사용한다."
+          "editor_note": "VLM 입력 축소: 시각 질의응답을 위한 상호 보완적 크롭과 압축."
         }
       ]
     },
@@ -106,7 +106,7 @@
           "summary_1line": "Scaling has driven the success of large language models (LLM), with sparse mixture-of-experts (MoE) architectures enabling greater parameter capacity without a proportional increase in computation. At large scales, Mo...",
           "sid": "dec4d075135f7b7e",
           "published": "2026-11-17T04:52:41+00:00",
-          "editor_note": "전체 활성화 대신 활성화의 변화량만 보내 MoE 전문가 병렬 처리의 통신량을 줄인다."
+          "editor_note": "전체 활성화 대신 활성화의 변화량을 전송해 MoE expert-parallel 통신을 줄인다."
         },
         {
           "title": "Storing the Gemma 4 K=V Cache Once: Exact Global-KV Memory Savings in a Paged Serving Engine with Unchanged Attention Kernels",
@@ -116,7 +116,7 @@
           "summary_1line": "In the global attention layers of Gemma 4 31B, the value is the normalized key projection, and the key is the value scaled by a fixed weight, with rotary position encoding on one quarter of its dimensions. The Gemma 4 report states that this design reduces the global KV cache by",
           "sid": "a2babe4c488b1701",
           "published": "2026-11-17T16:36:28+00:00",
-          "editor_note": "Gemma 4의 key/value 결합 설계를 활용해 어텐션 커널을 바꾸지 않고 글로벌 KV 캐시를 한 번만 저장한다."
+          "editor_note": "Gemma 4의 key/value 공유(tied) 설계를 활용해 어텐션 커널을 바꾸지 않고 전역 KV 캐시를 한 번만 저장한다."
         }
       ]
     },
@@ -132,7 +132,7 @@
           "why_it_matters": "Matches feed focus: evaluation.",
           "sid": "791a1b16a3fdcbe1",
           "published": "2026-11-18T09:11:43+00:00",
-          "editor_note": "실제 테스트 실행 없이 이기종 엣지 디바이스에서 분산 LLM 서빙을 계획할 수 있게 해 주는 시뮬레이터."
+          "editor_note": "이기종 엣지 디바이스에 걸친 분산 LLM 서빙을 실제 테스트 없이 계획할 수 있게 해 주는 시뮬레이터."
         },
         {
           "title": "How Salesforce is advancing global-scale model serving with cross-Region inference routing in Amazon SageMaker AI",
@@ -142,7 +142,7 @@
           "summary_1line": "Learn how Salesforce uses the cross-Region inference router in Amazon SageMaker AI to turn fragmented Regional capacity into reliable model serving. Salesforce adds capacity securely across Regions and accounts while...",
           "sid": "a272cda257e80f9a",
           "published": "2026-11-18T20:13:18+00:00",
-          "editor_note": "AWS 사례 연구. Salesforce는 SageMaker AI 리전 간 라우팅으로 리전별로 흩어진 용량을 하나로 묶어 활용한다."
+          "editor_note": "AWS 사례 연구: Salesforce가 SageMaker AI의 리전 간 라우팅으로 분산된 리전별 용량을 풀링한다."
         }
       ]
     },
@@ -158,7 +158,7 @@
           "why_it_matters": "Matches feed focus: eval.",
           "sid": "a20d3952433df237",
           "published": "2026-11-19T03:16:18+00:00",
-          "editor_note": "긴 추론 트레이스를 겨냥한 KV 압축. 생성된 토큰 중 중복되고 효용이 낮은 토큰을 제거한다."
+          "editor_note": "긴 추론 트레이스를 겨냥한 KV 압축으로, 중복되고 효용이 낮은 생성 토큰을 제거한다."
         },
         {
           "title": "TideCache: Efficient Hybrid LLM Serving with Transparent Cache Management and Layer-Wise Streaming",
@@ -169,7 +169,7 @@
           "why_it_matters": "Matches feed focus: agent, eval.",
           "sid": "024d4dfaa92472bb",
           "published": "2026-11-19T18:58:31+00:00",
-          "editor_note": "CPU-GPU 슈퍼칩에서의 하이브리드 어텐션 캐시 관리. SGLang으로 구현했고 GB300과 GH200에서 테스트했다."
+          "editor_note": "CPU-GPU 슈퍼칩에서의 하이브리드 어텐션 캐시 관리로, SGLang에 구현해 GB300과 GH200에서 테스트했다."
         }
       ]
     },
@@ -184,7 +184,7 @@
           "summary_1line": "CRAFT is an offline method that abstracts problem-specific details into slots, compresses shared expression templates once, and applies the edits to build shorter chain-of-thought training targets, cutting compressor budget by a median 90.7%.",
           "sid": "1e9cd14ce7d752e8",
           "published": "2026-11-20T15:13:43+00:00",
-          "editor_note": "출력 측 축소 기법. 더 짧은 chain-of-thought 학습 타깃을 만들어 컴프레서 예산을 중앙값 기준 90.7% 줄였다."
+          "editor_note": "출력 측 절감: 더 짧은 chain-of-thought 학습 타깃을 만들어 압축기 예산을 중앙값 기준 90.7% 줄인다."
         }
       ]
     },
@@ -200,23 +200,23 @@
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "f1cc2271c89a756c",
           "published": "2026-11-24T16:54:37+00:00",
-          "editor_note": "최신 항목. 이 스레드에서 처음으로 무손실이면서 엔진을 수정하지 않는 KV 압축이며, LMCache와 비교한 goodput 수치를 제시한다."
+          "editor_note": "최신 항목: 이 스레드에서 처음으로 엔진 수정 없이 무손실 KV 압축을 구현했으며, LMCache 대비 goodput 수치를 제시했다."
         }
       ]
     }
   ],
   "editorial": {
-    "tldr": "This is a theme thread, not one event: 13 items from Nov 6 to Nov 24 that each cut LLM serving cost at a different layer, mostly arXiv papers plus Google's XLA Serving Engine launch and an AWS case study. Through Nov 19 the KV cache was the most-attacked target, ending with RoCoKV and TideCache.",
+    "tldr": "단일 사건이 아니라 주제별 스레드다. 11월 6일부터 24일까지 각기 다른 계층에서 LLM 서빙 비용을 줄이는 13건을 모았으며, 대부분 arXiv 논문이고 Google의 XLA Serving Engine 출시와 AWS 사례 연구가 포함된다. 11월 19일까지는 KV 캐시가 가장 많이 공략된 대상이었고, RoCoKV와 TideCache로 이어졌다.",
     "stale": false,
-    "whats_new": "LoomKV (Nov 24) compresses the KV cache losslessly from GPU memory down to SSD on an unmodified serving engine, storing BF16 KV at 0.71x raw size and reporting 2.7-3.6x raw goodput on the AgentX trace.",
-    "why_it_matters": "KV-cache memory is the dominant serving bottleneck in this thread (7 of 13 items), and LoomKV is the first entry that claims lossless savings without engine changes, so cache tiering may become a drop-in layer rather than a fork.",
-    "take_for_builders": "If you offload KV cache with LMCache or similar, measure goodput as the working set crosses your LRU capacity before adding GPUs; that cliff is where LoomKV claims its gains.",
+    "whats_new": "LoomKV(11월 24일)는 수정하지 않은 서빙 엔진 위에서 GPU 메모리부터 SSD까지 KV 캐시를 무손실로 압축한다. BF16 KV를 원본 대비 0.71배 크기로 저장하며, AgentX 트레이스에서 원본 대비 2.7~3.6배의 goodput을 기록했다고 보고했다.",
+    "why_it_matters": "이 스레드에서는 KV 캐시 메모리가 서빙의 가장 큰 병목이다(13건 중 7건). LoomKV는 엔진 변경 없이 무손실 절감을 내세운 첫 사례여서, 캐시 계층화가 포크가 아니라 바로 끼워 쓰는 계층이 될 가능성이 있다.",
+    "take_for_builders": "LMCache 같은 도구로 KV 캐시를 오프로드한다면, GPU를 늘리기 전에 워킹셋이 LRU 용량을 넘어설 때의 goodput을 먼저 측정해 보는 것이 좋다. LoomKV가 이득을 주장하는 구간이 바로 이 급락 지점이다.",
     "beats": [
       {
-        "kicker": "SERVING",
+        "kicker": "서빙",
         "tone": "neutral",
-        "headline": "Serving stacks: XLA Serving Engine, edge simulation, cross-Region routing",
-        "summary": "Infrastructure that decides where and on what hardware requests run.",
+        "headline": "서빙 스택: XLA Serving Engine, 엣지 시뮬레이션, 리전 간 라우팅",
+        "summary": "요청을 어디에서 어떤 하드웨어로 실행할지 결정하는 인프라.",
         "sids": [
           "9b6ce22e2f29b264",
           "791a1b16a3fdcbe1",
@@ -224,10 +224,10 @@
         ]
       },
       {
-        "kicker": "EFFICIENCY",
+        "kicker": "효율",
         "tone": "neutral",
-        "headline": "Fewer tokens and less traffic: VLM cropping, MoE activation deltas, shorter chain-of-thought",
-        "summary": "Cost cuts outside the cache: smaller visual inputs, compressed expert-parallel communication, and shorter reasoning training targets.",
+        "headline": "더 적은 토큰과 트래픽: VLM 크롭, MoE 활성화 변화량, 더 짧은 chain-of-thought",
+        "summary": "캐시 밖의 비용 절감: 더 작은 시각 입력, 압축된 expert-parallel 통신, 더 짧은 추론 학습 타깃.",
         "sids": [
           "d7a4f91e59e352a3",
           "dec4d075135f7b7e",
@@ -235,10 +235,10 @@
         ]
       },
       {
-        "kicker": "KV CACHE",
+        "kicker": "KV 캐시",
         "tone": "rising",
-        "headline": "The KV cache becomes the main target",
-        "summary": "Six papers attack cache memory: intent-aware prefix reuse, verified compression, prefill/decode KV translation, Gemma 4 shared K=V storage, reasoning-trace compression, and hybrid-model cache streaming in SGLang.",
+        "headline": "KV 캐시가 핵심 공략 대상으로 부상",
+        "summary": "논문 여섯 편이 캐시 메모리를 다룬다. 의도 기반 프리픽스 재사용, 검증된 압축, 프리필/디코드 KV 변환, Gemma 4의 K=V 공유 저장, 추론 트레이스 압축, SGLang의 하이브리드 모델 캐시 스트리밍이다.",
         "sids": [
           "e5680f897e15540f",
           "5bfc543d91bf8d2a",
@@ -249,22 +249,61 @@
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "최신",
         "tone": "now",
-        "headline": "LoomKV: lossless KV compression across GPU, CPU and SSD tiers",
-        "summary": "Stores BF16 KV at 0.71x raw size on an unmodified engine and reports 2.7-3.6x goodput past LMCache's LRU cliff.",
+        "headline": "LoomKV: GPU, CPU, SSD 계층에 걸친 무손실 KV 압축",
+        "summary": "수정하지 않은 엔진에서 BF16 KV를 원본 대비 0.71배 크기로 저장하며, LMCache의 LRU 급락 구간 이후 2.7~3.6배 goodput을 기록했다고 보고했다.",
         "sids": [
           "f1cc2271c89a756c"
         ]
       }
     ],
     "open_questions": [
-      "Do any of the KV-cache methods (RoCoKV, Verify Before You Fetch, BridgeKV, LoomKV) land in vLLM, SGLang or another mainstream serving engine?",
-      "Does LoomKV release code, and do its goodput gains hold on traces other than AgentX?",
-      "Does TideCache's SGLang implementation get merged upstream or released as code?",
-      "Does the Gemma 4 store-K=V-once trick ship in a paged serving engine release, and with what measured memory savings?",
-      "Does Google publish throughput or latency benchmarks for XLA Serving Engine against vLLM on the same hardware?"
+      "KV 캐시 기법들(RoCoKV, Verify Before You Fetch, BridgeKV, LoomKV) 중 vLLM, SGLang 등 주요 서빙 엔진에 반영되는 것이 있을까?",
+      "LoomKV는 코드를 공개할까, 그리고 goodput 향상이 AgentX 이외의 트레이스에서도 유지될까?",
+      "TideCache의 SGLang 구현이 업스트림에 병합되거나 코드로 공개될까?",
+      "Gemma 4의 K=V 한 번만 저장하는 기법이 페이지드 서빙 엔진 릴리스에 포함될까, 포함된다면 실측 메모리 절감은 얼마일까?",
+      "Google은 동일한 하드웨어에서 XLA Serving Engine과 vLLM을 비교한 처리량이나 레이턴시 벤치마크를 공개할까?"
     ],
     "generated_at": "2026-11-26T00:30:00Z"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.whats_new": "14d80048e8adc6b4",
+      "editorial.take_for_builders": "2239830195458d36",
+      "editorial.why_it_matters": "a1d3f6e89c7c5f84",
+      "editorial.tldr": "2f8c726bf2ac0ac7",
+      "editorial.beats[0].kicker": "309a54a7cad27fad",
+      "editorial.beats[1].kicker": "b5be856e52bb792e",
+      "editorial.beats[2].kicker": "1e03ea1f547cd1b6",
+      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "496e377d8e69c081",
+      "editorial.beats[1].headline": "10017ec4d331ac58",
+      "editorial.beats[2].headline": "c1054abb69893a62",
+      "editorial.beats[3].headline": "cbdbe8fec5bc26f5",
+      "editorial.beats[0].summary": "3b2a913c51c9dff6",
+      "editorial.beats[1].summary": "976f4e0a9661861f",
+      "editorial.beats[2].summary": "50c40f4902514219",
+      "editorial.beats[3].summary": "644f0aebb6448467",
+      "editorial.open_questions[0]": "e879bdc1a92f23ae",
+      "editorial.open_questions[1]": "8ed8abfaebfe4d94",
+      "editorial.open_questions[2]": "3df3ef946a57022f",
+      "editorial.open_questions[3]": "a38f521f3bf0eb24",
+      "editorial.open_questions[4]": "f42048980b7e5345",
+      "days[0].items[0].editor_note": "c0bd70bf5ac18a4b",
+      "days[0].items[1].editor_note": "7791b911669af955",
+      "days[1].items[0].editor_note": "bdc39957ce2547f4",
+      "days[2].items[0].editor_note": "7f274f26146c73a6",
+      "days[3].items[0].editor_note": "f8b15d43ba63fe31",
+      "days[4].items[0].editor_note": "7f8d138a6646ccaa",
+      "days[4].items[1].editor_note": "20951b6479171c78",
+      "days[5].items[0].editor_note": "687fdd377b95b1fc",
+      "days[5].items[1].editor_note": "7d55d9b6ff7ada56",
+      "days[6].items[0].editor_note": "6bedbead25006ce9",
+      "days[6].items[1].editor_note": "b887d6c64131283b",
+      "days[7].items[0].editor_note": "6798cd7e8e0351f3",
+      "days[8].items[0].editor_note": "5bad10ce06b521ff"
+    }
   }
 }

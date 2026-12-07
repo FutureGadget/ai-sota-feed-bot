@@ -2,7 +2,7 @@
   "locale": "ko",
   "source_path": "/storyline/serving-vllm",
   "source_hash": "e633c8e4abe955fab935713463dfee7c45e3904c9861f10e91caefb3c5ffb7fc",
-  "translated_at": "2026-12-06T07:45:00.920332+00:00",
+  "translated_at": "2026-12-07T04:45:42.981244+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "serving-vllm",
@@ -65,49 +65,64 @@
     }
   ],
   "editorial": {
-    "tldr": "vLLM shipped a TileRT-powered latency-optimized decode engine that pairs with existing prefill behind one shared serving layer, then an Attention-FFN Disaggregation plugin adding GPU and Ascend NPU backends for MoE serving. Both landed as drop-in additions through the same V1 connector interface, with no changes required to already-running deployments.",
+    "tldr": "vLLM은 기존 프리필과 하나의 공유 서빙 계층에서 함께 동작하는, TileRT 기반의 레이턴시 최적화 디코드 엔진을 내놓았다. 이어 MoE 서빙용으로 GPU와 Ascend NPU 백엔드를 추가하는 Attention-FFN Disaggregation 플러그인도 공개했다. 두 기능 모두 동일한 V1 커넥터 인터페이스를 통한 드롭인 추가 방식이라, 이미 운영 중인 배포를 변경할 필요가 없다.",
     "stale": false,
-    "whats_new": "Netflix disclosed the internals of its in-house LLM serving platform, built on Triton and vLLM — the thread's first large-scale production-adoption proof point after vLLM's July engine upgrades.",
-    "why_it_matters": "These are incremental, drop-in performance levers rather than rewrites — teams already running vLLM can adopt TileRT decode or AFD disaggregation one at a time, and Netflix's disclosure shows the connector model already scales to hyperscaler traffic.",
-    "take_for_builders": "If you're serving MoE or long-context workloads on vLLM, benchmark the AFD plugin and TileRT decode path against your current setup before your next capacity review — both are additive through the V1 connector, so you can pilot without a stack rewrite.",
+    "whats_new": "Netflix가 Triton과 vLLM 기반으로 구축한 자체 LLM 서빙 플랫폼의 내부 구조를 공개했다. 7월 vLLM 엔진 업그레이드 이후 이 스레드에서 처음 나온 대규모 프로덕션 도입 사례다.",
+    "why_it_matters": "이번 변경은 전면 재작성이 아니라 기존 구성에 바로 끼워 넣는 점진적 성능 개선 수단이다. 이미 vLLM을 운영 중인 팀은 TileRT 디코드와 AFD 분리를 하나씩 도입할 수 있고, Netflix의 공개 사례는 커넥터 모델이 하이퍼스케일러 트래픽에서도 확장됨을 보여준다.",
+    "take_for_builders": "vLLM에서 MoE나 롱컨텍스트 워크로드를 서빙 중이라면, 다음 용량 검토 전에 AFD 플러그인과 TileRT 디코드 경로를 현재 구성과 비교해 벤치마크해 볼 만하다. 둘 다 V1 커넥터를 통해 추가하는 방식이라 스택을 다시 짜지 않고도 시범 적용할 수 있다.",
     "beats": [
       {
-        "kicker": "TILERT DECODE",
+        "kicker": "TILERT 디코드",
         "tone": "launch",
-        "headline": "vLLM adds a TileRT-powered latency-optimized decode engine",
-        "summary": "vLLM pairs its existing prefill with a separate TileRT decode engine through the V1 connector interface, coexisting with native decode behind one shared serving layer.",
+        "headline": "vLLM, TileRT 기반 레이턴시 최적화 디코드 엔진 추가",
+        "summary": "vLLM은 V1 커넥터 인터페이스를 통해 기존 프리필을 별도의 TileRT 디코드 엔진과 연결하며, 이 엔진은 하나의 공유 서빙 계층 뒤에서 네이티브 디코드와 공존한다.",
         "sids": [
           "d08095949d6300c2"
         ]
       },
       {
-        "kicker": "MOE DISAGGREGATION",
+        "kicker": "MOE 분리",
         "tone": "rising",
-        "headline": "vLLM ships an AFD plugin, disaggregating attention and FFN for MoE serving",
-        "summary": "The Attention-FFN Disaggregation plugin adds GPU and Ascend NPU backend support with connector-based execution, graph mode, and ubatching for MoE models.",
+        "headline": "vLLM, MoE 서빙을 위해 어텐션과 FFN을 분리하는 AFD 플러그인 공개",
+        "summary": "Attention-FFN Disaggregation 플러그인은 MoE 모델을 위해 커넥터 기반 실행, 그래프 모드, ubatching과 함께 GPU 및 Ascend NPU 백엔드를 지원한다.",
         "sids": [
           "94813f8b6bc86093"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "지금",
         "tone": "now",
-        "headline": "Netflix details its in-house Triton + vLLM serving platform",
-        "summary": "Netflix goes public with how its production LLM serving stack combines Triton and vLLM — the thread's first big real-world adoption signal, not just an engine feature.",
+        "headline": "Netflix, 자체 Triton + vLLM 서빙 플랫폼 상세 공개",
+        "summary": "Netflix가 Triton과 vLLM을 결합한 프로덕션 LLM 서빙 스택을 공개했다. 단순한 엔진 기능이 아니라 이 스레드에서 처음 나온 실제 대규모 도입 신호다.",
         "sids": [
           "64c163bb191bab4e"
         ]
       }
     ],
     "open_questions": [
-      "Does Netflix's in-house platform build on vLLM's TileRT decode and AFD disaggregation upgrades, or run a separate internal stack on top of vLLM?",
-      "Does AFD's Ascend NPU backend and TileRT's decode latency gains hold up on independent benchmarks outside vLLM's own posts?"
+      "Netflix의 자체 플랫폼은 vLLM의 TileRT 디코드와 AFD 분리 업그레이드를 기반으로 하는가, 아니면 vLLM 위에 별도의 내부 스택을 운영하는가?",
+      "AFD의 Ascend NPU 백엔드와 TileRT의 디코드 레이턴시 개선 효과는 vLLM 자체 게시물 밖의 독립 벤치마크에서도 유지될까?"
     ],
     "generated_at": "2026-08-03T00:04:27+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "a34958c30c87112d",
+      "editorial.take_for_builders": "2bf78c45cb75af7f",
+      "editorial.why_it_matters": "e889d6358f3c3742",
+      "editorial.tldr": "732c072ed7037115",
+      "editorial.beats[0].kicker": "b1b6a9f87b293122",
+      "editorial.beats[1].kicker": "341f5b7a59f1a191",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "60b63d455a2403be",
+      "editorial.beats[1].headline": "b0def7499a08c6ee",
+      "editorial.beats[2].headline": "f092ce8f40e55b07",
+      "editorial.beats[0].summary": "7ba98d1c2e56b0d7",
+      "editorial.beats[1].summary": "599c78579e504bc9",
+      "editorial.beats[2].summary": "13a3e392297f01ae",
+      "editorial.open_questions[0]": "b048cb40b3051e22",
+      "editorial.open_questions[1]": "a4e286acf6cf5e92",
       "days[0].items[0].editor_note": "cc228e8e73a86cbd",
       "days[1].items[0].editor_note": "5dcd1286af9d4800",
       "days[2].items[0].editor_note": "4dfc79bb156a375f"

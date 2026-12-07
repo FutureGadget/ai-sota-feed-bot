@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/harness-performance",
   "source_hash": "5a6cc045b330a06e6427bfb1ba48a5895bf8e0dbfa656882c812526f8037dabb",
-  "translated_at": "2026-12-06T08:44:47.210871+00:00",
+  "translated_at": "2026-12-07T05:20:06.022096+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "harness-performance",
@@ -69,57 +69,76 @@
     }
   ],
   "editorial": {
-    "tldr": "Hugging Face opened the thread on Nov 20 by training a LoRA adapter that fits a model to its harness, raising Qwen3.8-27B's Terminal-Bench 2.1 pass@1 from 39% to 55% on half the tokens. On Nov 23 Jcode, an open-source Rust harness, shifted the lever to running parallel agents on one repo with a server that coordinates file changes.",
+    "tldr": "Hugging Face 於 11 月 20 日率先切入，訓練出讓模型貼合其 harness 的 LoRA 轉接器，使 Qwen3.8-27B 在 Terminal-Bench 2.1 的 pass@1 從 39% 提升至 55%，且 token 用量減半。11 月 23 日，開源 Rust harness Jcode 則把著力點轉向在同一個程式庫上平行執行多個代理，並以一個伺服器協調檔案變更。",
     "stale": false,
-    "whats_new": "Delegent, an arXiv harness built on Claude Code, keeps a frontier model in charge and hands easy subtasks to a small local model, reporting 67% lower frontier cost on long-horizon coding and 59% on agentic search.",
-    "why_it_matters": "Three separate teams treat the harness, not the model, as the tuning surface for agent cost and pass rate: adapter training, parallel orchestration, and frontier-to-local delegation.",
-    "take_for_builders": "Before switching models to cut agent cost, benchmark harness changes on your own tasks: log frontier-token spend per subtask and test routing the cheap ones to a local model.",
+    "whats_new": "Delegent 是建構於 Claude Code 之上的 arXiv harness，由前沿模型掌控全局，並把簡單的子任務交給小型本地模型。據其回報，長時程程式開發的前沿模型成本降低 67%，代理式搜尋則降低 59%。",
+    "why_it_matters": "三個獨立團隊都把 harness 而非模型視為調整代理成本與通過率的著力點，分別採用轉接器訓練、平行協調，以及前沿模型到本地模型的委派。",
+    "take_for_builders": "在為了降低代理成本而更換模型之前，建議先在自己的任務上對 harness 的改動做基準測試：記錄每個子任務的前沿模型 token 花費，並測試把低成本子任務路由到本地模型。",
     "status": {
-      "state": "Developing · research claims",
+      "state": "發展中 · 研究主張",
       "tone": "rising",
       "changed": "2026-11-24",
-      "detail": "Each result is self-reported by its authors on its own benchmark; no item yet compares the three approaches on a shared task."
+      "detail": "各項結果皆由作者在各自的基準測試上自行回報；目前尚無項目在共同任務上比較這三種做法。"
     },
     "beats": [
       {
-        "kicker": "MODEL-SIDE",
+        "kicker": "模型端",
         "tone": "launch",
-        "headline": "Hugging Face trains a LoRA adapter to fit a model to its harness",
-        "summary": "RL on Qwen3.8-27B with the Pi harness: Terminal-Bench 2.1 pass@1 39% to 55%, average tokens 2.9K to 1.5K.",
+        "headline": "Hugging Face 訓練 LoRA 轉接器，讓模型貼合其 harness",
+        "summary": "以 Pi harness 對 Qwen3.8-27B 進行 RL：Terminal-Bench 2.1 pass@1 從 39% 升至 55%，平均 token 數從 2.9K 降至 1.5K。",
         "sids": [
           "701a571706ec6c00"
         ]
       },
       {
-        "kicker": "ORCHESTRATION",
+        "kicker": "協調編排",
         "tone": "rising",
-        "headline": "Jcode runs parallel coding agents on one repo from a Rust harness",
-        "summary": "A coordinating server notifies agents of file changes and handles messaging between them; no benchmark numbers attached.",
+        "headline": "Jcode 以 Rust harness 在同一個程式庫上平行執行多個程式開發代理",
+        "summary": "由一個協調伺服器通知各代理檔案變更，並處理代理之間的訊息傳遞；未附基準測試數據。",
         "sids": [
           "2a7f0fddd2dac162"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "目前",
         "tone": "now",
-        "headline": "Delegent routes easy subtasks from a frontier model to a local one",
-        "summary": "Built on Claude Code; reports 67% lower frontier cost on long-horizon coding and 59% on agentic search.",
+        "headline": "Delegent 將簡單子任務從前沿模型路由到本地模型",
+        "summary": "建構於 Claude Code 之上；據報長時程程式開發的前沿模型成本降低 67%，代理式搜尋降低 59%。",
         "sids": [
           "c39c6a595988af5c"
         ]
       }
     ],
     "open_questions": [
-      "Does a harness adapter trained for Pi keep its Terminal-Bench gain when the same model runs in a different harness?",
-      "Does Delegent's frontier-cost cut hold once local-model latency and hardware cost are counted?",
-      "Does Jcode publish pass-rate or throughput numbers against a single-agent harness?",
-      "Does any independent group reproduce these gains on a shared benchmark such as Terminal-Bench?"
+      "為 Pi 訓練的 harness 轉接器，在同一模型改用不同 harness 時，還能保有 Terminal-Bench 上的提升嗎？",
+      "把本地模型的延遲與硬體成本納入計算後，Delegent 的前沿模型成本降幅是否依然成立？",
+      "Jcode 是否會公布相對於單一代理 harness 的通過率或吞吐量數據？",
+      "是否有獨立團隊在 Terminal-Bench 等共同基準測試上重現這些成果？"
     ],
     "generated_at": "2026-11-26T00:20:00+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.status.state": "641a9a5964c685d8",
+      "editorial.status.detail": "c985a75b47b826f6",
+      "editorial.whats_new": "808a84c929f92e1f",
+      "editorial.take_for_builders": "118838bc4f0d4814",
+      "editorial.why_it_matters": "22cfb49775b551fc",
+      "editorial.tldr": "b5d6c764bf7d67d2",
+      "editorial.beats[0].kicker": "8ecf274be2c16dde",
+      "editorial.beats[1].kicker": "8b66a0b3ad4e837f",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "8868fee0a1465fbb",
+      "editorial.beats[1].headline": "0873c9d313f64d2e",
+      "editorial.beats[2].headline": "edec91abe72a1007",
+      "editorial.beats[0].summary": "c27fcc723df89ddc",
+      "editorial.beats[1].summary": "e4a0a1f72537bc17",
+      "editorial.beats[2].summary": "826e260e06afeef4",
+      "editorial.open_questions[0]": "8e86a3b252d1157a",
+      "editorial.open_questions[1]": "474635e5c0fb9529",
+      "editorial.open_questions[2]": "52325d34406f43e8",
+      "editorial.open_questions[3]": "584cd00f8a48e328",
       "days[0].items[0].editor_note": "0498e137908ed31d",
       "days[1].items[0].editor_note": "4611393fe7332896",
       "days[2].items[0].editor_note": "7e9150772603b71f"

@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/activation-steering",
   "source_hash": "ad5ec996cfc99f364816e1b849d0c9d683ecb9593b7ba793c71122ac9858be9e",
-  "translated_at": "2026-12-06T08:36:49.408896+00:00",
+  "translated_at": "2026-12-07T05:17:05.800969+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "activation-steering",
@@ -66,50 +66,66 @@
     }
   ],
   "editorial": {
-    "tldr": "A Nov 13 paper argued that SAE steering applied to every token pushes representations off-distribution and proposed per-token gating that follows the generation trajectory. A Nov 19 paper then recast RL post-training of diffusion transformers as activation steering, tying a costly training step to an inference-time intervention.",
+    "tldr": "11 月 13 日的一篇論文指出，對每個 token 套用 SAE steering 會使表徵偏離分布，並提出依循生成軌跡的逐 token 閘控。11 月 19 日的另一篇論文則將擴散 Transformer 的 RL 後訓練重新詮釋為 activation steering，把成本高昂的訓練步驟與推論階段的干預連結起來。",
     "stale": false,
-    "whats_new": "A Nov 25 paper, TASK memory, pairs each text memory note with activation steering and a removable knowledge edit, reporting memory-ignoring errors cut to at most 1.5% across ten model-dataset cells on frozen LLMs.",
-    "why_it_matters": "Activation steering is moving from a behavior knob into agent memory, so teams fighting memory hallucination on open-weight models get a no-fine-tuning option beyond better retrieval and prompting.",
-    "take_for_builders": "If your agent ignores or misuses its stored notes on a frozen open-weight model, add a memory-ignoring error rate to your evals now so you can compare TASK-style steering against your current retrieval setup.",
+    "whats_new": "11 月 25 日的論文 TASK memory 將每則文字記憶筆記搭配 activation steering 與可移除的知識編輯，並指出在凍結的 LLM 上，十個模型與資料集組合中的忽略記憶錯誤率最多降至 1.5%。",
+    "why_it_matters": "Activation steering 正從行為調節手段延伸到代理記憶，因此在開放權重模型上對抗記憶幻覺的團隊，除了改進檢索與提示詞之外，多了一個免微調的選項。",
+    "take_for_builders": "若代理在凍結的開放權重模型上忽略或誤用已儲存的筆記，建議現在就在評估中加入忽略記憶錯誤率，以便比較 TASK 式 steering 與目前的檢索設定。",
     "beats": [
       {
-        "kicker": "REFINEMENT",
+        "kicker": "精進",
         "tone": "launch",
-        "headline": "SAE steering moves from every token to trajectory-aware gating",
-        "summary": "Targets the off-distribution drift that always-on steering causes.",
+        "headline": "SAE steering 從逐 token 套用轉向軌跡感知閘控",
+        "summary": "針對持續啟用 steering 所造成的偏離分布問題。",
         "sids": [
           "c782cc86916eca79"
         ]
       },
       {
-        "kicker": "REFRAME",
+        "kicker": "重新定義",
         "tone": "turn",
-        "headline": "RL post-training in diffusion transformers recast as activation steering",
+        "headline": "擴散 Transformer 的 RL 後訓練被重新詮釋為 activation steering",
         "sids": [
           "63c5d50779da2bd3"
         ]
       },
       {
-        "kicker": "NOW",
+        "kicker": "當下",
         "tone": "now",
-        "headline": "TASK memory uses steering plus knowledge edits against memory hallucination",
-        "summary": "Moves steering from output control into how frozen LLMs use stored memories.",
+        "headline": "TASK memory 結合 steering 與知識編輯對抗記憶幻覺",
+        "summary": "將 steering 從輸出控制延伸到凍結 LLM 如何運用已儲存的記憶。",
         "sids": [
           "69a487d02c92b580"
         ]
       }
     ],
     "open_questions": [
-      "How much generation quality does trajectory-aware gating recover compared with steering every token?",
-      "Can a steering vector reproduce the RL post-training gains in diffusion transformers without running RL?",
-      "What latency and storage cost does TASK memory add per stored memory compared with text-only notes?",
-      "Do TASK memory's removable knowledge edits stay isolated when many memories are active at once?"
+      "與對每個 token 都做 steering 相比，軌跡感知閘控能挽回多少生成品質？",
+      "steering 向量能否在不執行 RL 的情況下，重現擴散 Transformer 的 RL 後訓練成效？",
+      "與純文字筆記相比，TASK memory 為每則儲存的記憶增加多少延遲與儲存成本？",
+      "當多則記憶同時啟用時，TASK memory 的可移除知識編輯是否仍能保持相互隔離？"
     ],
     "generated_at": "2026-11-27T00:12:32Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "ef49ff3817526dc5",
+      "editorial.take_for_builders": "de0c1051f3612fbb",
+      "editorial.why_it_matters": "69b529b76140e1dd",
+      "editorial.tldr": "d7fd45bf2949a7ef",
+      "editorial.beats[0].kicker": "402a82d4f4cb67d5",
+      "editorial.beats[1].kicker": "42d176d789828ace",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "98dd59e136df464f",
+      "editorial.beats[1].headline": "1b81595d4c154923",
+      "editorial.beats[2].headline": "72cfd15813bdae3c",
+      "editorial.beats[0].summary": "5a4bce251c06de1b",
+      "editorial.beats[2].summary": "0a509d1940d51ee0",
+      "editorial.open_questions[0]": "b6db4c11bcbc0886",
+      "editorial.open_questions[1]": "0f833af9a066f75d",
+      "editorial.open_questions[2]": "c565ff2309a22f7a",
+      "editorial.open_questions[3]": "fcc40eed4f3278b1",
       "days[0].items[0].editor_note": "605b9e7ae60a27a8",
       "days[1].items[0].editor_note": "665c4c5deee09b82",
       "days[2].items[0].editor_note": "8b27024afc918a89"

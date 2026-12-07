@@ -2,7 +2,7 @@
   "locale": "zh-tw",
   "source_path": "/storyline/simulation-language",
   "source_hash": "14477501f50a8e913407986b56fa88702b155e7b6dcaa40bfa190300c1c66c53",
-  "translated_at": "2026-12-06T08:52:39.870716+00:00",
+  "translated_at": "2026-12-07T05:22:54.984849+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "simulation-language",
@@ -68,17 +68,17 @@
     }
   ],
   "editorial": {
-    "tldr": "This is a loose cluster of three arXiv papers that share the word \"simulation\", not one event. The first two covered small language models that imitate shell output without executing the submitted commands, and SpecCTMC, an exact speculative sampler for masked diffusion language models.",
+    "tldr": "這是由三篇共用「模擬」一詞的 arXiv 論文組成的鬆散集合，並非單一事件。前兩篇分別探討模仿 shell 輸出但不執行所提交指令的小型語言模型，以及 SpecCTMC，一種用於遮罩擴散語言模型的精確推測式取樣器。",
     "stale": false,
-    "whats_new": "LM-SimBench proposes a unified framework, dataset, and benchmark for simulating LLM training performance, aimed at choosing a parallelization strategy without paying for distributed training runs.",
-    "why_it_matters": "Each paper replaces an expensive or risky real run with a cheaper stand-in: a shell that never executes the command, a diffusion sampler that keeps the exact output distribution, and a training-performance simulator.",
-    "take_for_builders": "Treat these as three separate preprints, not a trend. If you are sizing a distributed training job, read LM-SimBench for how it compares simulators before trusting any single simulator's strategy ranking.",
+    "whats_new": "LM-SimBench 提出一套統一的框架、資料集與基準測試，用於模擬 LLM 訓練效能，目的是在不必負擔分散式訓練執行成本的情況下，選出並行化策略。",
+    "why_it_matters": "三篇論文都以較便宜或較安全的替代方案取代昂貴或有風險的真實執行：一個從不執行指令的 shell、一個保留精確輸出分布的擴散取樣器，以及一個訓練效能模擬器。",
+    "take_for_builders": "這三篇應視為各自獨立的預印本，而非一種趨勢。若正在評估分散式訓練任務的規模，可先閱讀 LM-SimBench 了解各模擬器的比較結果，再決定是否採信任何單一模擬器的策略排名。",
     "beats": [
       {
         "kicker": "SHELL",
         "tone": "neutral",
-        "headline": "Small language models simulate shell output without running the command",
-        "summary": "Full-output decoding makes the model predict recurring utility structure as well as the content that varies, which is the gap template reconstruction targets.",
+        "headline": "小型語言模型不執行指令即可模擬 shell 輸出",
+        "summary": "完整輸出解碼會讓模型除了預測變動的內容之外，還要預測重複出現的工具程式結構，而範本重建正是針對這個落差。",
         "sids": [
           "054cfd7046ceabc8"
         ]
@@ -86,8 +86,8 @@
       {
         "kicker": "SAMPLING",
         "tone": "neutral",
-        "headline": "SpecCTMC targets exact parallel sampling for masked diffusion language models",
-        "summary": "Sampling several tokens independently can break their dependencies and shift the output distribution; exact continuous-time sampling avoids that.",
+        "headline": "SpecCTMC 針對遮罩擴散語言模型提供精確的平行取樣",
+        "summary": "獨立取樣多個 token 可能破壞它們之間的相依關係，並改變輸出分布；精確的連續時間取樣可避免這個問題。",
         "sids": [
           "2fb1a0f31494270f"
         ]
@@ -95,24 +95,41 @@
       {
         "kicker": "NOW",
         "tone": "now",
-        "headline": "LM-SimBench benchmarks simulators of LLM training performance",
-        "summary": "Testing candidate parallelization strategies with real distributed runs is prohibitively expensive at scale, so the paper standardizes how simulators are compared.",
+        "headline": "LM-SimBench 對 LLM 訓練效能模擬器進行基準測試",
+        "summary": "在大規模下以真實的分散式執行來測試候選並行化策略，成本高得難以負擔，因此該論文將模擬器的比較方式標準化。",
         "sids": [
           "c4a35e75b732ef4a"
         ]
       }
     ],
     "open_questions": [
-      "How closely do LM-SimBench simulators predict measured distributed-training performance on real clusters?",
-      "Does SpecCTMC's exact speculative sampling reduce wall-clock generation time against standard masked diffusion samplers?",
-      "How often does template-based shell simulation diverge from real command output on utilities outside its templates?",
-      "Do any of the three papers release code or data that an independent team has reproduced?"
+      "LM-SimBench 中的各模擬器，對真實叢集上實測的分散式訓練效能預測得有多準確？",
+      "相較於標準的遮罩擴散取樣器，SpecCTMC 的精確推測式取樣是否能縮短實際生成時間？",
+      "對於範本之外的工具程式，以範本為基礎的 shell 模擬與真實指令輸出相差的頻率有多高？",
+      "這三篇論文是否有釋出程式碼或資料，並已由獨立團隊重現？"
     ],
     "generated_at": "2026-11-12T00:13:57Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
+      "editorial.whats_new": "205173c34fd4630a",
+      "editorial.take_for_builders": "6bb5b87ab79fee85",
+      "editorial.why_it_matters": "0d7c9a9fc4e39636",
+      "editorial.tldr": "5e39b0e60142a939",
+      "editorial.beats[0].kicker": "665d998270647c7a",
+      "editorial.beats[1].kicker": "1fc53d7b6ac4d6c4",
+      "editorial.beats[2].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[0].headline": "8dd50dca1be4b26d",
+      "editorial.beats[1].headline": "98a431201f095073",
+      "editorial.beats[2].headline": "855220ef2e56d429",
+      "editorial.beats[0].summary": "070b247b1f373508",
+      "editorial.beats[1].summary": "9d01425333897a57",
+      "editorial.beats[2].summary": "5de8a670b1a21f79",
+      "editorial.open_questions[0]": "7e420ebf6c4b6654",
+      "editorial.open_questions[1]": "5e9a47f651138660",
+      "editorial.open_questions[2]": "f0be327b591f58e3",
+      "editorial.open_questions[3]": "8643505c3d8f265b",
       "days[0].items[0].editor_note": "05c5acbbb99de6aa",
       "days[1].items[0].editor_note": "39bc5373b9d84d9b",
       "days[2].items[0].editor_note": "d78049b55a728bb5"
