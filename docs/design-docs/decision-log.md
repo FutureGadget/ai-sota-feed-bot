@@ -4504,3 +4504,11 @@ content artifacts stay valid either way.
 - **Impact:** Chromium often draws the panel in the first paint (in 2 of 3 local runs on the daily recap). When it paints once before the deferred script runs, as on first visits and on the smaller section pages, the panel lands within a frame or two of first paint (5-25ms locally), not after the catalog request. Removing that last early shift needs the panel in the generated HTML. A reader with an old cached `site-chrome.css` sees the old timing until the zone's browser cache expires (4h). No asset version was bumped, for the same reason as the fixed-bar change: a bump rewrites every generated page.
 - **Rollback:** Revert the commit. The panel goes back to appearing when the catalog arrives.
 
+## 2026-12-08 - Keep the `/updates` filters and place across Back and reload
+
+- **Decision:** `web/nav-updates.js` writes the `/updates` Section and Show choices to the URL with `history.replaceState` (`?section=<key>`, `?show=unread`; the defaults write nothing), and reads both on load. Opening a link from the list saves `scrollY` in the history entry's state (`updatesScrollY`), and the page scrolls back to it after the catalog draws the list. A filter change clears the saved place. The section roots' Latest panels write nothing.
+- **Context:** A reader who chose Storylines (6 updates), opened one and pressed Back got All sections and 334 updates again. A reader 40 rows down the full list came back at the top (`scrollY` 6627 to 0 at 390px). The page already read `?section=` for the section panels' "View all" links, but never wrote it. The list is drawn after `/api/updates` answers, which is too late for the browser's own scroll restore, and mobile browsers often evict the back/forward cache.
+- **Rationale:** The same URL-state pattern as `/models` (2026-12-08). `replaceState` adds no Back steps. The saved place belongs to the history entry, so it applies to Back and reload of that entry and not to a fresh visit.
+- **Impact:** Back, reload and a shared `/updates?section=playbook&show=unread` open the same list at the same place. No asset version was bumped, as in the section-panel change: a bump rewrites every generated page.
+- **Rollback:** Revert the commit. The filters reset to Latest / All sections on every load again.
+

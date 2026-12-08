@@ -16,7 +16,7 @@ const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 const SCRIPT = read('../web/nav-updates.js').replace(/import\('\/editorial-state\.js[^']*'\)/, 'Promise.resolve(globalThis.__reader)');
 
 class Element {
-  constructor(tag) { Object.assign(this, { tag, children: [], dataset: {}, className: '', textContent: '', attrs: {} }); }
+  constructor(tag) { Object.assign(this, { tag, children: [], dataset: {}, className: '', textContent: '', attrs: {}, listeners: {} }); }
   appendChild(child) { this.children.push(child); return child; }
   append(...kids) { this.children.push(...kids); }
   prepend(child) { this.children.unshift(child); }
@@ -30,7 +30,8 @@ class Element {
     return this.find((el) => el !== this && key in el.dataset)[0] || null;
   }
   querySelectorAll() { return []; }
-  addEventListener() {}
+  addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
+  fire(type) { (this.listeners[type] || []).forEach((fn) => fn({ type, target: this })); }
   before(sibling) { this.inserted = sibling; }
   after(sibling) { this.placed = [...(this.placed || []), sibling]; }
   get classList() { return { add: () => {} }; }
@@ -52,8 +53,10 @@ const item = (slug, extra = {}) => ({
 // script fetched and the rows it drew into the desk's Latest updates panel.
 // `pathname` is the page's path, `opened` the data-editorial-opened attribute its
 // HTML carries, `storage` the browser's localStorage (shared across runs to model
-// another tab or a later visit).
-async function runPage({ dictionary = '', catalog, pathname = '/', opened, storage = new Map() }) {
+// another tab or a later visit). `search` is the page's query string, and
+// `archive` gives the page the /updates collection host, and `entry` its
+// history entry's state.
+async function runPage({ dictionary = '', catalog, pathname = '/', search = '', archive = null, entry = null, opened, storage = new Map() }) {
   const fetched = [];
   const chrome = new Element('header');
   let placedAtFetch = null;
@@ -61,11 +64,16 @@ async function runPage({ dictionary = '', catalog, pathname = '/', opened, stora
   const nav = new Element('nav');
   const listeners = { document: {}, window: {} };
   const on = (target) => (type, fn) => { (listeners[target][type] ||= []).push(fn); };
+  const replaced = [];
+  const scrolled = [];
   const context = vm.createContext({
     URL, URLSearchParams, setTimeout, __reader: reader,
     CustomEvent: class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; } },
     fetch: (url) => { fetched.push(url); placedAtFetch = (chrome.placed || []).slice(); return Promise.resolve({ ok: true, json: async () => catalog }); },
-    location: { pathname, search: '' },
+    location: { pathname, search },
+    history: { state: entry, replaceState: (state, title, url) => replaced.push(url) },
+    scrollY: 0,
+    scrollTo: (x, y) => scrolled.push(y),
     matchMedia: () => ({ matches: false }),
     sessionStorage: { getItem: () => null, setItem() {} },
     localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, String(value)) },
@@ -75,7 +83,7 @@ async function runPage({ dictionary = '', catalog, pathname = '/', opened, stora
       createElement: (tag) => new Element(tag),
       querySelector: (selector) => (selector.startsWith('link[') ? new Element('link') : selector === '.site-nav-fallback' ? nav : selector === '.site-chrome' ? chrome : null),
       querySelectorAll: () => [],
-      getElementById: () => null,
+      getElementById: (id) => (id === 'editorialUpdates' ? archive : null),
       addEventListener: on('document'),
       dispatchEvent: (event) => { dispatched.push(event.type); (listeners.document[event.type] || []).forEach((fn) => fn(event)); return true; },
     },
@@ -87,7 +95,7 @@ async function runPage({ dictionary = '', catalog, pathname = '/', opened, stora
   await new Promise((resolve) => setTimeout(resolve, 0));
   const rows = nav.inserted ? nav.inserted.find((el) => el.tag === 'li') : [];
   const fire = (target, type, event = {}) => (listeners[target][type] || []).forEach((fn) => fn({ type, ...event }));
-  return { fetched, rows, storage, dispatched, api: context.llmDigestUpdates, fire, chrome, placedAtFetch };
+  return { fetched, rows, storage, dispatched, api: context.llmDigestUpdates, fire, chrome, placedAtFetch, replaced, scrolled };
 }
 
 const STATE_KEY = 'ai_feed_editorial_state_v2';
@@ -247,4 +255,51 @@ test('a page outside the section roots gets no panel', async () => {
     const page = await runPage({ catalog: catalog(recap('2026-12-07')), pathname });
     assert.equal(page.chrome.placed, undefined, pathname);
   }
+});
+
+test('the /updates filters live in the URL, so Back, reload and a shared link keep them', async () => {
+  const entries = [recap('2026-12-07'), item('kimi'), item('glm')];
+  const titles = (host) => host.find((el) => el.className === 'editorial-title').map((el) => el.href);
+  const controlsOf = (host) => {
+    const [filter, sections] = host.find((el) => el.tag === 'select');
+    return { filter, sections, bar: host.find((el) => el.className === 'editorial-controls')[0] };
+  };
+
+  const archive = new Element('section');
+  const restored = await runPage({ catalog: catalog(...entries), pathname: '/updates', search: '?section=storylines&show=unread', archive });
+  const { filter, sections } = controlsOf(archive);
+  assert.equal(sections.value, 'storylines');
+  assert.equal(filter.value, 'unread');
+  assert.deepEqual(titles(archive), ['/storyline/kimi', '/storyline/glm']);
+  assert.deepEqual(restored.replaced, [], 'opening the page rewrites nothing');
+
+  const fresh = new Element('section');
+  const page = await runPage({ catalog: catalog(...entries), pathname: '/updates', archive: fresh });
+  const picked = controlsOf(fresh);
+  assert.equal(picked.filter.value, 'latest');
+  assert.equal(picked.sections.value, '');
+  picked.sections.value = 'daily';
+  picked.bar.fire('change');
+  picked.filter.value = 'unread';
+  picked.bar.fire('change');
+  assert.deepEqual(titles(fresh), ['/daily/2026-12-07']);
+  picked.sections.value = '';
+  picked.filter.value = 'latest';
+  picked.bar.fire('change');
+  assert.deepEqual(page.replaced, ['/updates?section=daily', '/updates?section=daily&show=unread', '/updates'],
+    'each choice replaces the entry, and the defaults leave a bare /updates');
+});
+
+test('a section panel never writes the URL', async () => {
+  const page = await runPage({ catalog: catalog(recap('2026-12-07')), pathname: '/daily' });
+  const [panel] = page.chrome.placed;
+  panel.find((el) => el.className === 'editorial-controls')[0].fire('change');
+  assert.deepEqual(page.replaced, []);
+});
+
+test('Back to /updates returns to the place the reader left from', async () => {
+  const back = await runPage({ catalog: catalog(item('a')), pathname: '/updates', archive: new Element('section'), entry: { updatesScrollY: 2400 } });
+  assert.deepEqual(back.scrolled, [2400], 'the list is drawn, then the page returns to the saved place');
+  const first = await runPage({ catalog: catalog(item('a')), pathname: '/updates', archive: new Element('section') });
+  assert.deepEqual(first.scrolled, [], 'a first visit stays at the top');
 });
