@@ -1,18 +1,18 @@
 {
   "locale": "ko",
   "source_path": "/storyline/multi-agent-systems",
-  "source_hash": "f90ad56abdc13c526ab3d795b74bd0c4312a1d3ab5defff989a6489d8b747ab5",
-  "translated_at": "2026-12-07T04:44:06.398208+00:00",
+  "source_hash": "2245cc3847ab9773645cc3a25cf1ad4799acbfd7a916e5e4bd5efe1b5a8a0312",
+  "translated_at": "2026-12-08T00:17:39.882597+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "multi-agent-systems",
   "label": "Multi-Agent Systems",
-  "item_count": 17,
+  "item_count": 18,
   "day_count": 11,
   "source_count": 3,
   "first_seen": "2026-11-17T16:49:33+00:00",
   "last_updated": "2026-12-03T21:03:12+00:00",
-  "generated_at": "2026-12-05T00:11:13.846198+00:00",
+  "generated_at": "2026-12-08T00:11:12.660720+00:00",
   "sources": [
     "arxiv_agent_systems_research",
     "huggingface_blog",
@@ -30,8 +30,7 @@
           "summary_1line": "LLM-based multi-agent systems (MAS) rely on not only individual agent behaviors but also the interactions that connect agents, including message exchanges and task dependencies. Existing MAS safeguards mainly perform...",
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "31fa9cd8fb58d57c",
-          "published": "2026-11-17T16:49:33+00:00",
-          "editor_note": "탐지를 넘어 상호작용 수준의 실패를 겨냥하고 수정 방안까지 제시한다."
+          "published": "2026-11-17T16:49:33+00:00"
         }
       ]
     },
@@ -46,8 +45,7 @@
           "summary_1line": "Kaer is a multi-agent framework that protects the orchestrator's replanning step from malicious agent feedback, using abstract failure templates and restricted repair operators; it is evaluated on the new Cintra benchmark against Magentic-One and ControlValve.",
           "why_it_matters": "Matches feed focus: agentic, eval.",
           "sid": "dfde2d652caf6073",
-          "published": "2026-11-18T18:05:47+00:00",
-          "editor_note": "오케스트레이터의 재계획 루프에 보안 검사를 도입한다."
+          "published": "2026-11-18T18:05:47+00:00"
         }
       ]
     },
@@ -225,6 +223,16 @@
           "published": "2026-12-03T06:19:48+00:00"
         },
         {
+          "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+          "url": "http://arxiv.org/abs/2612.06455v1",
+          "source": "arxiv_agent_systems_research",
+          "type": "paper",
+          "summary_1line": "NatureSwarm is an adaptive multi-agent organization that adopts leaderless animal-group coordination mechanisms per task and follows a coordinator only while it responds promptly, tested on teams of up to 1,024 agents.",
+          "why_it_matters": "Matches feed focus: agent.",
+          "sid": "1db23a631dcd4004",
+          "published": "2026-12-03T19:25:19+00:00"
+        },
+        {
           "title": "SWE-sweep enables benchmarking multi-agent systems to an extent that wasn't really possible before. Jeremy built an…",
           "url": "https://x.com/OfirPress/status/2128587636109640129",
           "source": "x_ofirpress",
@@ -247,80 +255,8 @@
       ]
     }
   ],
-  "editorial": {
-    "tldr": "단일 사건이 아니라 느슨하게 묶인 연구 군집이다. 11월 초 논문은 RL 이론, 오케스트레이션 벤치마크, 함께 상주하는 에이전트의 KV 캐시 메모리를 다뤘다. 11월 4일부터는 NIST 신원 원칙부터 CoLFA, AgentLeak까지 멀티 에이전트 시스템의 보안과 실패 원인 추적 쪽으로 연구가 기울었다.",
-    "stale": true,
-    "whats_new": "새 논문 두 편이 진단에서 수리 단계로 나아갔다. TRACE-MAS(11월 17일)는 에이전트 간 협업 실패를 진단하고 복구하며, Kaer(11월 18일)는 실행 도중 계획을 수정하는 오케스트레이터에 보안을 고려한 재계획 기능을 더한다.",
-    "why_it_matters": "멀티 에이전트 스택의 남은 과제는 이제 보안, 디버깅, 비용이다. 에이전트 신원, 데이터 유출, 실패를 일으킨 에이전트의 식별, 복구 방법, 상주 에이전트당 KV 캐시 메모리가 그 대상이다.",
-    "take_for_builders": "어떤 에이전트가 각 메시지와 계획 수정을 만들었는지 로그로 남기고 에이전트별 자격 증명 범위를 제한해야 실패와 유출의 원인을 추적할 수 있다. 복구·재계획 논문은 코드가 공개되고 재현되기 전까지는 연구 단계로 봐야 한다.",
-    "beats": [
-      {
-        "kicker": "오케스트레이션",
-        "tone": "launch",
-        "headline": "개방형 시스템을 위한 RL 이론과, 워커를 생성하는 워크플로용 벤치마크 WorkflowArena",
-        "summary": "부분적으로만 제어 가능한 에이전트를 다룬 이론 논문 한 편과 실행 가능한 오케스트레이션 벤치마크 한 편이 이 흐름의 조율 측면을 받친다.",
-        "sids": []
-      },
-      {
-        "kicker": "신뢰",
-        "tone": "turn",
-        "headline": "NIST 가이드라인부터 오픈소스 유출 테스터까지, 보안과 프라이버시가 핵심 주제로 부상",
-        "summary": "NIST 신원 원칙, 비공개 검색, 악의적 에이전트에 대응하는 보안 집계, AgentLeak은 모두 에이전트 하나가 볼 수 있는 것, 주장할 수 있는 것, 유출할 수 있는 것을 다룬다.",
-        "sids": []
-      },
-      {
-        "kicker": "비용",
-        "tone": "rising",
-        "headline": "메모리와 서빙 비용: 조율형 KV 캐시 양자화, 에이전트가 설계한 서빙, LinkedIn의 증류",
-        "summary": "멀티 에이전트에 특화된 것은 KV 캐시 논문뿐이다. ServerBench와 LinkedIn 발표는 군집화 과정에서 포함된 인접 서빙 연구다.",
-        "sids": []
-      },
-      {
-        "kicker": "현재",
-        "tone": "now",
-        "headline": "실패 원인 추적에서 복구로: CoLFA, TRACE-MAS, Kaer",
-        "summary": "CoLFA는 오류가 난 단계와 에이전트를 지목하고, TRACE-MAS는 협업 실패를 복구하며, Kaer는 작업이 실패하면 보안 제약을 반영해 재계획한다.",
-        "sids": [
-          "31fa9cd8fb58d57c",
-          "dfde2d652caf6073"
-        ]
-      }
-    ],
-    "open_questions": [
-      "오픈소스 에이전트 프레임워크 중 NIST 설계 원칙에 따라 에이전트별 신원을 도입하는 곳이 나올까?",
-      "AgentLeak은 Show HN 공개 이후 실제 프레임워크를 대상으로 한 사용자나 결과 발표를 얻을까?",
-      "WorkflowArena는 다른 논문들이 쓰는 공용 오케스트레이션 벤치마크로 채택될까?",
-      "GPU 하나에 여러 에이전트를 호스팅하는 서빙 엔진에 조율형 KV 캐시 양자화가 탑재될까?",
-      "TRACE-MAS나 Kaer는 기존 오케스트레이션 프레임워크와 연동되는 코드를 공개할까?"
-    ],
-    "generated_at": "2026-11-20T00:12:49Z"
-  },
   "translated_from": {
     "version": 1,
-    "fields": {
-      "editorial.whats_new": "af6fa61bd290d7a5",
-      "editorial.take_for_builders": "19e95c5e824f5b1b",
-      "editorial.why_it_matters": "a23fde86437cbee2",
-      "editorial.tldr": "b11b37ad3c3d8318",
-      "editorial.beats[0].kicker": "8b66a0b3ad4e837f",
-      "editorial.beats[1].kicker": "c7651f4560224a00",
-      "editorial.beats[2].kicker": "acda47627f691f0d",
-      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
-      "editorial.beats[0].headline": "12ac59c64ed920fa",
-      "editorial.beats[1].headline": "1ac6d6b94cab0a84",
-      "editorial.beats[2].headline": "0b434df3b93fdcb2",
-      "editorial.beats[3].headline": "bdeb3a6a51ad8255",
-      "editorial.beats[0].summary": "564e6625b03b6cc1",
-      "editorial.beats[1].summary": "5b05cabb5bcef061",
-      "editorial.beats[2].summary": "8f3702d157c3e8b5",
-      "editorial.beats[3].summary": "8ba16ffb804495b6",
-      "editorial.open_questions[0]": "f554701dae995c58",
-      "editorial.open_questions[1]": "ff18c9b3ea419ee3",
-      "editorial.open_questions[2]": "985a2812934cf6b5",
-      "editorial.open_questions[3]": "a15a244a21daeb52",
-      "editorial.open_questions[4]": "cb6abc8cde224450",
-      "days[0].items[0].editor_note": "d6b5b79d5f3a7063",
-      "days[1].items[0].editor_note": "7fef088c63d1ffa4"
-    }
+    "fields": {}
   }
 }

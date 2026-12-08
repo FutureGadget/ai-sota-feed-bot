@@ -1,18 +1,18 @@
 {
   "locale": "ru",
   "source_path": "/storyline/multi-agent-systems",
-  "source_hash": "f90ad56abdc13c526ab3d795b74bd0c4312a1d3ab5defff989a6489d8b747ab5",
-  "translated_at": "2026-12-07T05:01:45.495222+00:00",
+  "source_hash": "2245cc3847ab9773645cc3a25cf1ad4799acbfd7a916e5e4bd5efe1b5a8a0312",
+  "translated_at": "2026-12-08T00:17:50.088754+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "multi-agent-systems",
   "label": "Multi-Agent Systems",
-  "item_count": 17,
+  "item_count": 18,
   "day_count": 11,
   "source_count": 3,
   "first_seen": "2026-11-17T16:49:33+00:00",
   "last_updated": "2026-12-03T21:03:12+00:00",
-  "generated_at": "2026-12-05T00:11:13.846198+00:00",
+  "generated_at": "2026-12-08T00:11:12.660720+00:00",
   "sources": [
     "arxiv_agent_systems_research",
     "huggingface_blog",
@@ -30,8 +30,7 @@
           "summary_1line": "LLM-based multi-agent systems (MAS) rely on not only individual agent behaviors but also the interactions that connect agents, including message exchanges and task dependencies. Existing MAS safeguards mainly perform...",
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "31fa9cd8fb58d57c",
-          "published": "2026-11-17T16:49:33+00:00",
-          "editor_note": "Выходит за рамки обнаружения: нацелен на сбои на уровне взаимодействия и предлагает способы их исправления."
+          "published": "2026-11-17T16:49:33+00:00"
         }
       ]
     },
@@ -46,8 +45,7 @@
           "summary_1line": "Kaer is a multi-agent framework that protects the orchestrator's replanning step from malicious agent feedback, using abstract failure templates and restricted repair operators; it is evaluated on the new Cintra benchmark against Magentic-One and ControlValve.",
           "why_it_matters": "Matches feed focus: agentic, eval.",
           "sid": "dfde2d652caf6073",
-          "published": "2026-11-18T18:05:47+00:00",
-          "editor_note": "Встраивает проверки безопасности в цикл перепланирования оркестратора."
+          "published": "2026-11-18T18:05:47+00:00"
         }
       ]
     },
@@ -225,6 +223,16 @@
           "published": "2026-12-03T06:19:48+00:00"
         },
         {
+          "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+          "url": "http://arxiv.org/abs/2612.06455v1",
+          "source": "arxiv_agent_systems_research",
+          "type": "paper",
+          "summary_1line": "NatureSwarm is an adaptive multi-agent organization that adopts leaderless animal-group coordination mechanisms per task and follows a coordinator only while it responds promptly, tested on teams of up to 1,024 agents.",
+          "why_it_matters": "Matches feed focus: agent.",
+          "sid": "1db23a631dcd4004",
+          "published": "2026-12-03T19:25:19+00:00"
+        },
+        {
           "title": "SWE-sweep enables benchmarking multi-agent systems to an extent that wasn't really possible before. Jeremy built an…",
           "url": "https://x.com/OfirPress/status/2128587636109640129",
           "source": "x_ofirpress",
@@ -247,80 +255,8 @@
       ]
     }
   ],
-  "editorial": {
-    "tldr": "Это не одно событие, а неоформленный кластер исследований: ранние работы ноября касались теории RL, бенчмарков оркестрации и памяти KV-кэша для совместно размещённых агентов. С 4 ноября акцент сместился на защиту мультиагентных систем и установление причин их сбоев — от принципов идентичности NIST до CoLFA и AgentLeak.",
-    "stale": true,
-    "whats_new": "Две новые работы переходят от диагностики к исправлению: TRACE-MAS (17 ноября) диагностирует и устраняет сбои взаимодействия между агентами, а Kaer (18 ноября) добавляет оркестраторам, которые пересматривают планы по ходу выполнения, перепланирование с учётом безопасности.",
-    "why_it_matters": "Открытые проблемы мультиагентных систем сейчас — их защита, отладка и стоимость: идентичность агента, утечки данных, определение агента, вызвавшего сбой, способы его исправления и память KV-кэша на каждого резидентного агента.",
-    "take_for_builders": "Логируйте, какой агент создал каждое сообщение и каждую правку плана, и ограничивайте область действия учётных данных каждого агента — так можно будет определять источник сбоев и утечек. Работы про исправление и перепланирование стоит считать исследованиями, пока не выпущен код и результаты не воспроизведены.",
-    "beats": [
-      {
-        "kicker": "ОРКЕСТРАЦИЯ",
-        "tone": "launch",
-        "headline": "Теория RL для открытых систем и WorkflowArena — бенчмарк для рабочих процессов, порождающих исполнителей",
-        "summary": "Одна теоретическая работа о частично управляемых агентах и один исполняемый бенчмарк оркестрации составляют основу темы координации.",
-        "sids": []
-      },
-      {
-        "kicker": "ДОВЕРИЕ",
-        "tone": "turn",
-        "headline": "Безопасность и приватность становятся главной темой — от рекомендаций NIST до open-source инструмента для проверки утечек",
-        "summary": "Принципы идентичности NIST, приватное извлечение данных, безопасная агрегация при наличии злонамеренных агентов и AgentLeak нацелены на то, что отдельный агент может увидеть, заявить или раскрыть.",
-        "sids": []
-      },
-      {
-        "kicker": "СТОИМОСТЬ",
-        "tone": "rising",
-        "headline": "Память и стоимость сервинга: согласованная квантизация KV-кэша, сервинг, спроектированный агентами, и дистилляция в LinkedIn",
-        "summary": "Именно к мультиагентным системам относится только работа про KV-кэш; ServerBench и доклад LinkedIn — смежные работы о сервинге, которые попали в кластер при группировке.",
-        "sids": []
-      },
-      {
-        "kicker": "СЕЙЧАС",
-        "tone": "now",
-        "headline": "От установления причин сбоев к их исправлению: CoLFA, TRACE-MAS и Kaer",
-        "summary": "CoLFA указывает ошибочный шаг и агента; TRACE-MAS исправляет сбои взаимодействия; Kaer при сбоях в задачах перепланирует работу с учётом ограничений безопасности.",
-        "sids": [
-          "31fa9cd8fb58d57c",
-          "dfde2d652caf6073"
-        ]
-      }
-    ],
-    "open_questions": [
-      "Примет ли какой-нибудь open-source фреймворк для агентов идентичность каждого агента по принципам проектирования NIST?",
-      "Появятся ли у AgentLeak пользователи или опубликованные результаты на реальных фреймворках помимо запуска на Show HN?",
-      "Станет ли WorkflowArena общим бенчмарком оркестрации, который используют другие работы?",
-      "Появится ли согласованная квантизация KV-кэша в движке сервинга, на одном GPU которого работает несколько агентов?",
-      "Выпустят ли авторы TRACE-MAS или Kaer код, работающий с существующим фреймворком оркестрации?"
-    ],
-    "generated_at": "2026-11-20T00:12:49Z"
-  },
   "translated_from": {
     "version": 1,
-    "fields": {
-      "editorial.whats_new": "af6fa61bd290d7a5",
-      "editorial.take_for_builders": "19e95c5e824f5b1b",
-      "editorial.why_it_matters": "a23fde86437cbee2",
-      "editorial.tldr": "b11b37ad3c3d8318",
-      "editorial.beats[0].kicker": "8b66a0b3ad4e837f",
-      "editorial.beats[1].kicker": "c7651f4560224a00",
-      "editorial.beats[2].kicker": "acda47627f691f0d",
-      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
-      "editorial.beats[0].headline": "12ac59c64ed920fa",
-      "editorial.beats[1].headline": "1ac6d6b94cab0a84",
-      "editorial.beats[2].headline": "0b434df3b93fdcb2",
-      "editorial.beats[3].headline": "bdeb3a6a51ad8255",
-      "editorial.beats[0].summary": "564e6625b03b6cc1",
-      "editorial.beats[1].summary": "5b05cabb5bcef061",
-      "editorial.beats[2].summary": "8f3702d157c3e8b5",
-      "editorial.beats[3].summary": "8ba16ffb804495b6",
-      "editorial.open_questions[0]": "f554701dae995c58",
-      "editorial.open_questions[1]": "ff18c9b3ea419ee3",
-      "editorial.open_questions[2]": "985a2812934cf6b5",
-      "editorial.open_questions[3]": "a15a244a21daeb52",
-      "editorial.open_questions[4]": "cb6abc8cde224450",
-      "days[0].items[0].editor_note": "d6b5b79d5f3a7063",
-      "days[1].items[0].editor_note": "7fef088c63d1ffa4"
-    }
+    "fields": {}
   }
 }

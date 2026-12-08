@@ -1,18 +1,18 @@
 {
   "locale": "zh-tw",
   "source_path": "/storyline/multi-agent-systems",
-  "source_hash": "f90ad56abdc13c526ab3d795b74bd0c4312a1d3ab5defff989a6489d8b747ab5",
-  "translated_at": "2026-12-07T05:21:32.951099+00:00",
+  "source_hash": "2245cc3847ab9773645cc3a25cf1ad4799acbfd7a916e5e4bd5efe1b5a8a0312",
+  "translated_at": "2026-12-08T00:17:57.629420+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "multi-agent-systems",
   "label": "Multi-Agent Systems",
-  "item_count": 17,
+  "item_count": 18,
   "day_count": 11,
   "source_count": 3,
   "first_seen": "2026-11-17T16:49:33+00:00",
   "last_updated": "2026-12-03T21:03:12+00:00",
-  "generated_at": "2026-12-05T00:11:13.846198+00:00",
+  "generated_at": "2026-12-08T00:11:12.660720+00:00",
   "sources": [
     "arxiv_agent_systems_research",
     "huggingface_blog",
@@ -30,8 +30,7 @@
           "summary_1line": "LLM-based multi-agent systems (MAS) rely on not only individual agent behaviors but also the interactions that connect agents, including message exchanges and task dependencies. Existing MAS safeguards mainly perform...",
           "why_it_matters": "Matches feed focus: agent.",
           "sid": "31fa9cd8fb58d57c",
-          "published": "2026-11-17T16:49:33+00:00",
-          "editor_note": "超越偵測：針對互動層級的失敗，並提出修復方案。"
+          "published": "2026-11-17T16:49:33+00:00"
         }
       ]
     },
@@ -46,8 +45,7 @@
           "summary_1line": "Kaer is a multi-agent framework that protects the orchestrator's replanning step from malicious agent feedback, using abstract failure templates and restricted repair operators; it is evaluated on the new Cintra benchmark against Magentic-One and ControlValve.",
           "why_it_matters": "Matches feed focus: agentic, eval.",
           "sid": "dfde2d652caf6073",
-          "published": "2026-11-18T18:05:47+00:00",
-          "editor_note": "將安全檢查納入協調器的重新規劃迴圈。"
+          "published": "2026-11-18T18:05:47+00:00"
         }
       ]
     },
@@ -225,6 +223,16 @@
           "published": "2026-12-03T06:19:48+00:00"
         },
         {
+          "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+          "url": "http://arxiv.org/abs/2612.06455v1",
+          "source": "arxiv_agent_systems_research",
+          "type": "paper",
+          "summary_1line": "NatureSwarm is an adaptive multi-agent organization that adopts leaderless animal-group coordination mechanisms per task and follows a coordinator only while it responds promptly, tested on teams of up to 1,024 agents.",
+          "why_it_matters": "Matches feed focus: agent.",
+          "sid": "1db23a631dcd4004",
+          "published": "2026-12-03T19:25:19+00:00"
+        },
+        {
           "title": "SWE-sweep enables benchmarking multi-agent systems to an extent that wasn't really possible before. Jeremy built an…",
           "url": "https://x.com/OfirPress/status/2128587636109640129",
           "source": "x_ofirpress",
@@ -247,80 +255,8 @@
       ]
     }
   ],
-  "editorial": {
-    "tldr": "這是一個鬆散的研究群集，而非單一事件：11 月上旬的論文涵蓋 RL 理論、協調基準測試，以及共同駐留代理的 KV-cache 記憶體。自 11 月 4 日起，研究重心轉向多代理系統的安全防護與失敗歸因，從 NIST 身分原則到 CoLFA 與 AgentLeak 皆屬此列。",
-    "stale": true,
-    "whats_new": "兩篇新論文從診斷走向修復：TRACE-MAS（11 月 17 日）可診斷並修復代理之間的協作失敗，Kaer（11 月 18 日）則為執行中途修訂計畫的協調器加入具安全意識的重新規劃機制。",
-    "why_it_matters": "多代理技術堆疊目前尚待解決的問題，在於如何確保安全、除錯與負擔成本：包括代理身分、資料洩漏、由哪個代理造成失敗、如何修復，以及每個常駐代理所佔用的 KV-cache 記憶體。",
-    "take_for_builders": "建議記錄每則訊息與每次計畫修訂由哪個代理產生，並限定各代理的憑證範圍，以便追溯失敗與洩漏的原因；在程式碼釋出並經他人重現之前，修復與重新規劃相關論文應視為研究成果。",
-    "beats": [
-      {
-        "kicker": "協調",
-        "tone": "launch",
-        "headline": "開放系統的 RL 理論，以及針對會產生 worker 的工作流程所設計的基準測試 WorkflowArena",
-        "summary": "一篇探討部分可控代理的理論論文，加上一個可執行的協調基準測試，構成這個議題在協作面的核心。",
-        "sids": []
-      },
-      {
-        "kicker": "信任",
-        "tone": "turn",
-        "headline": "安全與隱私成為主要議題，從 NIST 指引到開源的洩漏測試工具",
-        "summary": "NIST 身分原則、私密檢索、對抗惡意代理的安全聚合，以及 AgentLeak，皆針對單一代理能看到、宣稱或洩漏的內容。",
-        "sids": []
-      },
-      {
-        "kicker": "成本",
-        "tone": "rising",
-        "headline": "記憶體與服務成本：協同 KV-cache 量化、由代理設計的服務架構，以及 LinkedIn 的蒸餾",
-        "summary": "只有 KV-cache 論文是專為多代理設計；ServerBench 與 LinkedIn 的演講屬於相鄰的服務領域工作，是分群時一併納入的。",
-        "sids": []
-      },
-      {
-        "kicker": "現況",
-        "tone": "now",
-        "headline": "從歸因失敗到修復失敗：CoLFA、TRACE-MAS 與 Kaer",
-        "summary": "CoLFA 能指出出錯的步驟與代理；TRACE-MAS 負責修復協作失敗；Kaer 則在任務失敗時，依安全限制重新規劃。",
-        "sids": [
-          "31fa9cd8fb58d57c",
-          "dfde2d652caf6073"
-        ]
-      }
-    ],
-    "open_questions": [
-      "是否有任何開源代理框架依循 NIST 的設計原則，採用每個代理各自的身分？",
-      "AgentLeak 在 Show HN 發表之後，是否有更多使用者，或針對真實框架發表的測試結果？",
-      "WorkflowArena 是否會被其他論文採用，成為共用的協調基準測試？",
-      "協同 KV-cache 量化是否會在單一 GPU 代管多個代理的服務引擎中正式推出？",
-      "TRACE-MAS 或 Kaer 是否會釋出可搭配現有協調框架使用的程式碼？"
-    ],
-    "generated_at": "2026-11-20T00:12:49Z"
-  },
   "translated_from": {
     "version": 1,
-    "fields": {
-      "editorial.whats_new": "af6fa61bd290d7a5",
-      "editorial.take_for_builders": "19e95c5e824f5b1b",
-      "editorial.why_it_matters": "a23fde86437cbee2",
-      "editorial.tldr": "b11b37ad3c3d8318",
-      "editorial.beats[0].kicker": "8b66a0b3ad4e837f",
-      "editorial.beats[1].kicker": "c7651f4560224a00",
-      "editorial.beats[2].kicker": "acda47627f691f0d",
-      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
-      "editorial.beats[0].headline": "12ac59c64ed920fa",
-      "editorial.beats[1].headline": "1ac6d6b94cab0a84",
-      "editorial.beats[2].headline": "0b434df3b93fdcb2",
-      "editorial.beats[3].headline": "bdeb3a6a51ad8255",
-      "editorial.beats[0].summary": "564e6625b03b6cc1",
-      "editorial.beats[1].summary": "5b05cabb5bcef061",
-      "editorial.beats[2].summary": "8f3702d157c3e8b5",
-      "editorial.beats[3].summary": "8ba16ffb804495b6",
-      "editorial.open_questions[0]": "f554701dae995c58",
-      "editorial.open_questions[1]": "ff18c9b3ea419ee3",
-      "editorial.open_questions[2]": "985a2812934cf6b5",
-      "editorial.open_questions[3]": "a15a244a21daeb52",
-      "editorial.open_questions[4]": "cb6abc8cde224450",
-      "days[0].items[0].editor_note": "d6b5b79d5f3a7063",
-      "days[1].items[0].editor_note": "7fef088c63d1ffa4"
-    }
+    "fields": {}
   }
 }
