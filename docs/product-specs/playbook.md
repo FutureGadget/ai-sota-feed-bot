@@ -14,7 +14,13 @@ Each card states three things plainly:
 A card may also carry an **area** (Memory, Tool use, Orchestration, Evals,
 Reliability, Cost & latency, Safety, Retrieval — aligned with the
 agent-engineering wiki at `/map`), an **effort** estimate (low/medium/high),
-and a **source** link back to the primary article.
+and a **source** link back to the primary article. The card stores the source
+slug (`hackernews_ai`); the page shows that source's `display_name`
+("Hacker News AI") from `config/sources/*.yaml`, the same name the feed and the
+recap pages show (`render_home.py` embeds the map; a slug no longer in the
+registry is title-cased). Before and after the 2026-12-08 fix:
+
+![Playbook source credit, before and after](../assets/playbook-source-names-2026-12-08/source-credit.jpg)
 
 ## Why it exists
 The product positioning targets **engineers who build and operate AI systems**.
