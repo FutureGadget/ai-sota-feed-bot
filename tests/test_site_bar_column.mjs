@@ -52,9 +52,11 @@ test('the fixed bar pads both sides from the measured column', () => {
 });
 
 test('the column is measured before every switch to fixed', () => {
-  const engage = SCRIPT.slice(SCRIPT.indexOf('if (engage) {'), SCRIPT.indexOf('} else {', SCRIPT.indexOf('if (engage) {')));
-  assert.ok(engage.indexOf('keepFlowColumn()') < engage.indexOf('classList.add("site-bar-fixed")'));
+  // fixBar is the one switch to fixed: engage, resize and the height probe use it.
+  assert.equal(SCRIPT.split('classList.add("site-bar-fixed")').length - 1, 1);
+  const start = SCRIPT.indexOf('const fixBar = () => {');
+  const fixBar = SCRIPT.slice(start, SCRIPT.indexOf('\n    };\n', start));
+  assert.ok(fixBar.indexOf('keepFlowColumn()') < fixBar.indexOf('classList.add("site-bar-fixed")'));
   const refresh = SCRIPT.slice(SCRIPT.indexOf('const refreshFixedSpacer'), SCRIPT.indexOf('window.addEventListener("resize", refreshFixedSpacer'));
-  assert.ok(refresh.indexOf('classList.remove("site-bar-fixed")') < refresh.indexOf('keepFlowColumn()'));
-  assert.ok(refresh.indexOf('keepFlowColumn()') < refresh.lastIndexOf('classList.add("site-bar-fixed")'));
+  assert.ok(refresh.indexOf('unfixBar();') < refresh.search(/(?<!un)fixBar\(\);/));
 });

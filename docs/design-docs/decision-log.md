@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-08 (In-page jumps stop below the fixed bar, and the bar engages without moving the page)
+
+- **Decision:** The root's `scroll-padding-top` is `--site-bar-fixed-height`, the height the site bar has once fixed, which `web/site-chrome.js` measures at load and on resize even while the bar is in flow. `fixBar` reads the in-flow height and column before it writes the spacer and the fixed class.
+- **Context / Problem:** A section link ("In 30 seconds" on the daily and weekly recaps, the Agent Know-How areas, topic themes, "Skip to stories") left the target's heading under the fixed bar: the pages' `scroll-margin-top` of 1rem did not clear a 53-61px bar. Engaging the bar also moved the page 57px on a phone in Chromium: the engage code wrote the spacer, read layout, then fixed the bar, and scroll anchoring corrected for the read it saw.
+- **Options considered:** Raise each page's `scroll-margin-top` (rejected: one value per page template, wrong when the bar's height changes with width or the safe-area inset). `overflow-anchor: none` on the root (rejected: it gives up anchoring for late-loading content, and on the bar alone it did not help).
+- **Rationale:** The bar's own script knows its height; one root rule covers every anchor and focus target on every page with the shared chrome.
+- **Impact:** `web/site-chrome.js`, `web/site-chrome.css`, `tests/test_site_chrome.py`, `tests/test_site_bar_column.mjs`, `docs/product-specs/mobile-site-chrome.md`. `SITE_CHROME_ASSET_VERSION` stays `20261208-sheet`: readers get the change when the cached file expires, and generated pages are untouched. A page's own `scroll-margin-top` now adds to the bar's height (topic themes land 141px down on a phone).
+- **Rollback:** Revert the commit.
+
 ## 2026-12-08 (The Editor's Desk is a native-feeling bottom sheet on phones)
 
 - **Decision:** At 640px and below the Editor's Desk and the iPhone install sheet open as one bottom sheet, built by `createSheet` in `web/site-chrome.js` and shared with `web/install.js` through `globalThis.aiFeedSheet`. It spans the screen, grows to just under the status bar, slides up and down, has a grabber, follows a finger dragged down from its head or from its content at the top, and closes past a quarter of its height or on a flick. Close is an X in a disc named `Close`. Opening focuses the dialog's heading. The Desk's latest updates are a flat group with whole-row links.

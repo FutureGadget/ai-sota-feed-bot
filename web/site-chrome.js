@@ -961,22 +961,45 @@
       const fixed = bar.classList.contains("site-bar-fixed");
       document.documentElement.style.setProperty("--site-bar-offset", fixed ? `${bar.offsetHeight}px` : "0px");
     };
+    // Every read comes before the two writes. A layout read between them saw the
+    // spacer and the in-flow bar together, and the browser's scroll anchoring
+    // moved the page down by the bar's height each time the bar engaged.
+    const fixBar = () => {
+      const flowHeight = bar.offsetHeight;
+      keepFlowColumn();
+      spacer.style.height = `${flowHeight}px`;
+      bar.classList.add("site-bar-fixed");
+    };
+    const unfixBar = () => {
+      bar.classList.remove("site-bar-fixed");
+      spacer.style.height = "";
+    };
+    // Anchor jumps and keyboard focus stop below the fixed bar (the root's
+    // scroll-padding-top in site-chrome.css). A jump from the top of the page
+    // starts while the bar is still in flow, so this is always the height the
+    // bar has once fixed, measured within one frame so nothing paints.
+    const publishFixedHeight = () => {
+      const fixed = bar.classList.contains("site-bar-fixed");
+      if (!fixed) fixBar();
+      root.style.setProperty("--site-bar-fixed-height", `${bar.offsetHeight}px`);
+      if (!fixed) unfixBar();
+    };
     const refreshFixedSpacer = () => {
-      if (!bar.classList.contains("site-bar-fixed")) return;
       cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(() => {
-        if (!bar.classList.contains("site-bar-fixed")) return;
+        if (!bar.classList.contains("site-bar-fixed")) {
+          publishFixedHeight();
+          return;
+        }
         // Measure the bar in its current in-flow responsive layout, then put
         // the fixed class back before the browser paints the resized frame.
-        bar.classList.remove("site-bar-fixed");
-        spacer.style.height = "";
-        const flowHeight = bar.offsetHeight;
-        keepFlowColumn();
-        spacer.style.height = `${flowHeight}px`;
-        bar.classList.add("site-bar-fixed");
+        unfixBar();
+        fixBar();
         publishOffset();
+        publishFixedHeight();
       });
     };
+    publishFixedHeight();
     window.addEventListener("resize", refreshFixedSpacer, { passive: true });
     new IntersectionObserver(
       (entries) => {
@@ -985,14 +1008,8 @@
         // its exit through the top edge means the in-flow bar has been passed.
         const engage = !entry.isIntersecting && entry.boundingClientRect.top < 0;
         if (bar.classList.contains("site-bar-fixed") === engage) return;
-        if (engage) {
-          spacer.style.height = `${bar.offsetHeight}px`;
-          keepFlowColumn();
-          bar.classList.add("site-bar-fixed");
-        } else {
-          bar.classList.remove("site-bar-fixed");
-          spacer.style.height = "";
-        }
+        if (engage) fixBar();
+        else unfixBar();
         publishOffset();
       },
       { rootMargin: "0px" }

@@ -213,6 +213,23 @@ On small widths the floating bar keeps the same single row (the brand may drop
 to its mark); it respects the safe-area inset. Disengaging restores the
 in-flow bar exactly.
 
+Engaging the bar does not move the page: `fixBar` reads the bar's in-flow
+height and column first, then sets the spacer and the fixed class together. A
+layout read between those two writes showed the browser the spacer and the
+in-flow bar at once, and scroll anchoring moved the page down by the bar's
+height (57px on a phone) each time the bar engaged.
+
+An in-page jump (the daily and weekly "In 30 seconds" section links, the
+Agent Know-How areas, topic themes, "Skip to stories") and keyboard focus stop
+below the fixed bar. `site-chrome.js` publishes the height the bar has once
+fixed as `--site-bar-fixed-height`, measured even while it is in flow, and
+`site-chrome.css` makes it the root's `scroll-padding-top`. A page's own
+`scroll-margin-top` adds to it.
+
+| Before: the section heading under the bar | After | After, dark |
+|---|---|---|
+| ![Anchor before](../assets/anchor-offset-2026-12-08/anchor-before-en-light.jpg) | ![Anchor after](../assets/anchor-offset-2026-12-08/anchor-after-en-light.jpg) | ![Anchor after, dark](../assets/anchor-offset-2026-12-08/anchor-after-en-dark.jpg) |
+
 At `480px` and below, a browser-language-matched language shortcut may leave
 too little room for the brand and the three primary actions. Only that language
 shortcut hides while the bar is fixed. It remains available in the original
