@@ -1,43 +1,44 @@
 {
  "date": "2026-12-08",
  "diagnostics": {
-  "admitted": 1,
-  "candidates": 441,
+  "admitted": 2,
+  "candidates": 490,
   "duplicate_url": 13,
-  "items": 53,
-  "keeps": 247,
-  "new": 1,
-  "off_topic": 43,
+  "items": 55,
+  "keeps": 277,
+  "new": 2,
+  "off_topic": 46,
   "prior_story": 41,
   "rejected_gate": {
    "insufficient_evidence": 12,
-   "judge_drop": 37,
-   "off_topic": 43,
-   "score_low": 84
+   "judge_drop": 41,
+   "off_topic": 46,
+   "score_low": 95
   },
   "rejected_quota": {
-   "role_quota": 102,
-   "source_quota": 40
+   "role_quota": 158,
+   "source_quota": 8
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 102,
-   "source_quota:new": 37,
+   "role_quota:new": 157,
+   "role_quota:noise": 1,
+   "source_quota:new": 5,
    "source_quota:noise": 2,
    "source_quota:release": 1
   },
-  "releases": 19,
-  "reviews": 105,
+  "releases": 20,
+  "reviews": 118,
   "role_counts": {
-   "research": 1
+   "community": 2
   },
   "role_quota_exempted": 1,
   "run_candidates": 140,
-  "source_quota_exempted": 2,
-  "stale_story": 19,
+  "source_quota_exempted": 4,
+  "stale_story": 24,
   "stamped_previous_day": 0,
-  "stories": 265,
+  "stories": 296,
   "unjudged": 12,
-  "updated": 6,
+  "updated": 3,
   "written": true
  },
  "items": {
@@ -867,7 +868,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T08:08:32.246844+00:00",
+   "last_seen": "2026-12-08T09:12:05.306282+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.991,
@@ -883,7 +884,7 @@
    "reader_score": 0.0174,
    "release_tier": null,
    "score_at_first_seen": 0.0174,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_analysis",
    "source": "latent_space",
    "source_count": 1,
@@ -1397,6 +1398,70 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:designing memory for ai agents": {
+   "admission_rank": 54,
+   "admitted_at": "2026-12-08T09:12:05.306282+00:00",
+   "also_covered": [],
+   "brief": "Agents that run across sessions need a memory layer, which commonly extracts facts from conversations into a vector database or graph. The article argues that memory matters only when it reaches the model's context, and that since models become less reliable as inputs grow, the goal is to surface the few most relevant items at the right time. It cites Chroma's Context Rot report, which tested 18 models, and Anthropic's memory tool, which reported a 39% improvement over baseline when combined with context editing. It draws on the Princeton CoALA taxonomy, which divides agent memory into working, episodic, semantic and procedural types. The article contends that episodic memory, the raw record of events, is usually discarded even though it is the only direct record, while derived facts are interpretations of it.",
+   "content_excerpt": "Agent memory is a cache over a log. What the research and benchmarks say about agent memory systems, when derived memory is worth building, and how to handle staleness, poisoning, cross-user leaks and deletion in production. Every agent that runs for more than one session needs memory. Without it, the agent starts every conversation from zero: it forgets the user’s preferences, the decision made last week and the bug it already fixed. So teams add a memory layer. Usually that means a pipeline that reads each conversation, asks a model to pull out the facts worth keeping, and stores those facts in a vector database or a graph for later retrieval. An agent’s memory only matters when something from it reaches the model’s context. Context is limited, and filling it carelessly makes the model worse. Chroma’s Context Rot report tested 18 models and found that models don’t use their context uniformly. They get less reliable as the input grows, even on simple tasks. Anthropic describes the goal of context engineering as finding “the smallest possible set of high-signal tokens” for each step. So the job of a memory system isn’t to remember everything. It’s to put the right few things in front of the model at the right time, and to keep everything else retrievable. Anthropic’s memory tool follows this idea. The model reads and writes files in a memory directory that your application stores, and it pulls in only what the current task needs. In Anthropic’s internal evaluation, combining the memory tool with context editing improved performance by 39% over baseline . The question for the rest of this post is what you put in that store, and in what form. “Memory” covers several different things, and mixing them up leads to bad designs. The most widely used taxonomy comes from Princeton’s Cognitive Architectures for Language Agents (CoALA) paper, which borrows from decades of cognitive science. It splits an agent’s memory into working memory and three kinds of long-term memory: episodic, semantic and procedural. Most memory products are semantic memory. They turn episodes into facts like “prefers Postgres” or “billing contact is Ana.” Procedural memory is the instruction files and skills you probably already maintain. Episodic memory is the raw record of what happened, and it’s the one that usually gets thrown away. That’s backwards. Episodic memory is the only kind that’s a direct record of what happened. The facts are an interpretation of it, and the procedures are con",
+   "first_seen": "2026-12-08T09:12:05.306282+00:00",
+   "id": "a7a5bda02fdadd54",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 1.0,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-08T09:11:24.200570+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.92,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.92,
+    "platform_relevant": 0.98,
+    "release_lane": 0.02
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-08T09:12:05.306282+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.96,
+   "published": "Tue, 08 Dec 2026 08:32:35 +0000",
+   "rank_at_first_seen": 54,
+   "reader": {
+    "actionable": 0.39,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.86,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2792,
+   "release_tier": null,
+   "score_at_first_seen": 0.2792,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": -0.006,
+   "story_cluster_id": "b27d2a014c647c7f",
+   "story_key": "story|title:designing memory for ai agents",
+   "summary_1line": "The article argues that agent memory should be treated as a cache over a log, covering when derived memory is worth building and how to handle staleness, poisoning, cross-user leaks and deletion.",
+   "time_decay_factor": 0.991,
+   "title": "Designing Memory for AI Agents",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://p99log.com/designing-memory-for-ai-agents/",
+   "utility": 0.2792,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
+  },
   "story|title:designtaste curated website design inspiration gallery open zero auth mcp server": {
    "admission_rank": 2,
    "admitted_at": "2026-12-08T00:09:57.730979+00:00",
@@ -1420,7 +1485,7 @@
     "release_lane": 0.17
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T08:08:32.246844+00:00",
+   "last_seen": "2026-12-08T09:12:05.306282+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.933,
@@ -1436,7 +1501,7 @@
    "reader_score": 0.2655,
    "release_tier": null,
    "score_at_first_seen": 0.2655,
-   "seen_count": 9,
+   "seen_count": 10,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -2732,7 +2797,7 @@
     "release_lane": 0.23
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T08:08:32.246844+00:00",
+   "last_seen": "2026-12-08T09:12:05.306282+00:00",
    "llm_category": "frontier_product",
    "matched_topics": [],
    "prefilter_score": 1.933,
@@ -2748,7 +2813,7 @@
    "reader_score": 0.0285,
    "release_tier": null,
    "score_at_first_seen": 0.0285,
-   "seen_count": 9,
+   "seen_count": 10,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -2769,6 +2834,70 @@
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
    "why_it_matters": ""
+  },
+  "story|title:what makes api documentation agent ready and what doesn t": {
+   "admission_rank": 55,
+   "admitted_at": "2026-12-08T09:12:05.306282+00:00",
+   "also_covered": [],
+   "brief": "A Bump.sh user ran the afdocs tool against their API docs, and the feedback led Bump.sh to change how it serves documentation to automated clients. The author then tested seven API documentation platforms, publishing the same Train Travel API in default setups on Bump.sh, Mintlify, Fern, ReadMe, Scalar, Redocly and Stoplight. Afdocs 0.24.0 was run on December 3, 2026, producing a weighted Agent Score from 0 to 100 rather than a pass percentage. Findings are grouped into four client jobs, including publishing a complete llms.txt index linked from every page, since agents can arrive at any URL. The author notes that results are a snapshot of one API and seven default setups, and that sampling of up to 50 pages can cause scores to vary between runs.",
+   "content_excerpt": "API docs were originally designed for humans. But things are changing: some API documentation sites now receive more visits from agents than from people. Claude Code, Cursor, Codex and Copilot fetch documentation as they help developers build integrations or debug API calls. When they can’t retrieve useful information, they may give up, look elsewhere, or fall back on potentially outdated knowledge. So here’s a question API teams should be asking: can AI agents easily access and use our documentation? A Bump.sh user recently sent us the results of a test we hadn’t run on their API docs before. They’d used afdocs to check how easily AI agents could access and use their documentation. The report gave us some actionable feedback, so we went through the findings and improved how Bump.sh serves documentation to automated clients . After we shipped those changes, I wanted to see how other API doc tools would perform against the same checks. I tested seven API documentation platforms. Here’s what I found. There is no single way every agent retrieves documentation. Afdocs follows the Agent-Friendly Documentation Spec , which is still a draft, and runs its 28 checks across seven categories using plain HTTP requests. For clarity, I’ve grouped the findings into four jobs an HTTP client needs to do; these are my groupings, not the spec’s category names: I published the public Train Travel API in fresh workspaces on Bump.sh, Mintlify, Fern, ReadMe, Scalar, Redocly and Stoplight, using each default setup. On December 3, 2026, I ran afdocs 0.24.0 against each root, with the same command each time: The Agent Score is a weighted score from 0 to 100, not the percentage of checks passed. The scores below are from that standard run. Afdocs randomly samples up to 50 pages by default, so results can vary between runs when a site has more pages. If the scanner could not discover or reach pages, I inspected the site manually; those observations explain failures but do not change the scores. This is a snapshot of one API and seven default setups, not every agent or the quality of the API content. The --format scorecard flag changes output format, not crawl settings. With that scope in mind, let’s look at the four jobs. Publish a complete llms.txt index and link to it from every page. This Markdown file lives at a predictable URL, briefly describes the docs and links to every page. Agents can arrive at any URL. A client can follow links in a page, but it does not browse a site thro",
+   "first_seen": "2026-12-08T09:12:05.306282+00:00",
+   "id": "737ec748ad901f38",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.49,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-08T09:11:24.200467+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.66,
+   "judge_signals": {
+    "corporate_marketing": 0.13,
+    "keep": 0.66,
+    "platform_relevant": 0.81,
+    "release_lane": 0.04
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-08T09:12:05.306282+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.961,
+   "published": "Tue, 08 Dec 2026 08:32:45 +0000",
+   "rank_at_first_seen": 55,
+   "reader": {
+    "actionable": 0.35,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.94,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2445,
+   "release_tier": null,
+   "score_at_first_seen": 0.2445,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": -0.006,
+   "story_cluster_id": "43c8718e0bee96ea",
+   "story_key": "story|title:what makes api documentation agent ready and what doesn t",
+   "summary_1line": "Afdocs, a checker based on a draft Agent-Friendly Documentation Spec, was used to score seven API documentation platforms on how easily AI agents can retrieve and use their docs.",
+   "time_decay_factor": 0.991,
+   "title": "What makes API documentation agent-ready (and what doesn't)",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://bump.sh/blog/what-makes-api-documentation-agent-ready/",
+   "utility": 0.2445,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:wirebench evaluating ai agents capabilities in reverse engineering black box app": {
    "admission_rank": 15,
@@ -3338,5 +3467,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-08T08:08:32.246844+00:00"
+ "updated_at": "2026-12-08T09:12:05.306282+00:00"
 }

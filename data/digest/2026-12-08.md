@@ -2,140 +2,140 @@
 
 Focus: AI Platform Engineering
 
-## 1. dark-social-attribution: A Claude Code Skill that reconstructs unattributed ("dark social") traffic, branded-search lift, and conversion spikes from indirect...
+## 1. glm-image-skills: 深度复刻图片风格：给 GLM 等视觉大模型的两个看图 Skill：照片视觉身份证（一张图 → 16:9 可视化分析板）+ 图片风格蒸馏（参考图 → 可复用的中文提示词清单板 + 风格档案）。模型看图，脚本画板
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/sarwarner/dark-social-attribution
-- Score: 3.698 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
+- URL: https://github.com/liangdabiao/glm-image-skills
+- Score: 4.206 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 2. MiniMax-M4: Scaling Model Intelligence Under Compute Constraints
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.11484v1
-- Score: 3.764 | Reliability: 1.0
+## 2. When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.11614v1
+- Score: 3.778 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 3. CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.11019v1
+- Score: 3.534 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic, evaluation.
 
-## 3. huashu-douyin-kit: 抖音百宝箱：基于抖音开放CLI的Agent Skill。照妖镜、拆爆款、对标账号、热点、复盘、发布、AI分身
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/alchaincyf/huashu-douyin-kit
-- Score: 3.698 | Reliability: 1.0
+## 4. Designing Memory for AI Agents
+- Type: news | Source: hackernews_ai
+- URL: https://p99log.com/designing-memory-for-ai-agents/
+- Score: 3.455 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 4. Show HN: Run time cost enforcement for AI coding agents – Claude Code and Codex
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/dhanushkumarsivaji/kerf-cli
-- Score: 3.676 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, codex, claude code.
-
-## 5. Longitudinal simulations for evaluating AI health agents
-- Type: news | Source: hackernews_ai
-- URL: https://developers.googleblog.com/evaluating-personal-ai-agents-with-longitudinal-simulation/
-- Score: 3.645 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 6. VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments
+## 5. Outcome-Gated Reread Credit: Zero-Hyperparameter Token-Level Credit Assignment for Grounded RLVR
 - Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.11416v1
-- Score: 3.562 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
+- URL: http://arxiv.org/abs/2612.11646v1
+- Score: 3.335 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 7. Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.11030v1
-- Score: 3.373 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, eval.
-
-## 8. Show HN: AIGP – Open-Source AI Governance Platform
+## 6. What makes API documentation agent-ready (and what doesn't)
 - Type: news | Source: hackernews_ai
-- URL: https://governance.bhanuj.ai
-- Score: 3.253 | Reliability: 1.0
+- URL: https://bump.sh/blog/what-makes-api-documentation-agent-ready/
+- Score: 3.257 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 9. Prediction: this will become critical infrastructure for AI evals.
+## 7. The most important technical skill for FDEs are Evals. Crafting good evals also require product taste and domain…
 - Type: opinion | Source: x_hamelhusain
-- URL: https://x.com/HamelHusain/status/2130003658280751454
-- Score: 3.116 | Reliability: 1.0
+- URL: https://x.com/HamelHusain/status/2130010111536185541
+- Score: 3.041 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 10. AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.998 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 8. Show HN: Invntr – Sandboxed engineering lab and blind AI peer review (Rust)
+- Type: news | Source: hackernews_ai
+- URL: https://invntr.dev
+- Score: 2.894 | Reliability: 1.0
+- Why it matters: 
 
-## 11. Code2LiveDeck: Agentic Generation of Dynamic Presentations
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.11425v1
-- Score: 3.248 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, eval.
+## 9. Code Mode Agents Need More Than a Sandbox | Cornelia Davis, Temporal
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/1jUcunPKFh4
+- Score: 2.764 | Reliability: 0.808
+- Why it matters: Matches feed focus: agent, harness.
 
-## 12. Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.11435v1
-- Score: 3.148 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 13. [AINews] Top 100 Papers of 2026 and  NeurIPS 2026 field report
+## 10. [AINews] Top 100 Papers of 2026 and  NeurIPS 2026 field report
 - Type: news | Source: latent_space
 - URL: https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/
-- Score: 2.7 | Reliability: 1.0
+- Score: 2.576 | Reliability: 1.0
 - Why it matters: 
 
-## 14. multiplayer agents are one of the best features in both grok @bot and @build !
+## 11. Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.11688v1
+- Score: 3.328 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 12. How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.11710v1
+- Score: 3.195 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 13. multiplayer agents are one of the best features in both grok @bot and @build !
 - Type: opinion | Source: x_poteto
 - URL: https://x.com/poteto/status/2130034239722971458
-- Score: 2.643 | Reliability: 1.0
+- Score: 2.527 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 15. How enterprises are scaling agentic work with Gemini 4 Hydrogen and Neon on Google Cloud
-- Type: news | Source: google_cloud_blog
-- URL: https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-hydrogen-and-gemini-4-neon-on-google-cloud/
-- Score: 2.474 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, evaluation, software delivery.
-
-## 16. codex 0.176.0-alpha.40
+## 14. codex 0.176.0-alpha.40
 - Type: release | Source: openai_codex_releases
 - URL: https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.40
-- Score: 2.222 | Reliability: 1.0
+- Score: 2.11 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 17. The unreasonable effectiveness of ticketing systems for agents
+## 15. The unreasonable effectiveness of ticketing systems for agents
 - Type: news | Source: langchain_blog
 - URL: https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents
-- Score: 2.06 | Reliability: 1.0
+- Score: 1.964 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 18. LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data
-- Type: news | Source: databricks_blog
-- URL: https://www.databricks.com/blog/ltap-action-lakebase-postgres-now-supports-real-time-analytics-live-operational-data
-- Score: 1.831 | Reliability: 1.0
-- Why it matters: 
+## 16. DigitalOcean MicroVMs Simplify Agentic Workflows with Isolated, Resumable Virtual Machines
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/digitalocean-microvms/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 1.854 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 19. claude-code v2.1.337
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.337
-- Score: 1.498 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval, claude code.
-
-## 20. Accurate scientific data curation and citation verification with Google Antigravity
+## 17. Accurate scientific data curation and citation verification with Google Antigravity
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
-- Score: 1.244 | Reliability: 1.0
+- Score: 1.47 | Reliability: 1.0
 - Why it matters: 
 
-## 21. vllm v0.35.0
-- Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0
-- Score: 1.078 | Reliability: 1.0
+## 18. Fair and adaptive admission control for multi-tenant systems
+- Type: news | Source: databricks_blog
+- URL: https://www.databricks.com/blog/fair-and-adaptive-admission-control-multi-tenant-systems
+- Score: 1.364 | Reliability: 1.0
 - Why it matters: 
+
+## 19. claude-code v2.1.336
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.336
+- Score: 1.343 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval, claude code.
+
+## 20. Add a knowledge and context layer to Gemini with the Neo4j Agent
+- Type: news | Source: google_cloud_blog
+- URL: https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent/
+- Score: 1.308 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
+
+## 21. v0.35.0rc2: [XPU][CI]Fix (BMG) Qwen3-30B + V1 KV Connector path issue (#71451)
+- Type: release | Source: vllm_releases
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc2
+- Score: 1.089 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
 ## 22. claude-agent-sdk-python v0.2.190
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.190
-- Score: 0.948 | Reliability: 1.0
+- Score: 0.935 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 23. langgraph==1.2.25
+## 23. langgraph-cli==0.4.45
 - Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.2.25
-- Score: 0.927 | Reliability: 1.0
-- Why it matters:
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45
+- Score: 0.797 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.

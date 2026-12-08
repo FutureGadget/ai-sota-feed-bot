@@ -3854,6 +3854,22 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWnNvTXFURFdaOE40THlPLWhzXzRId0dLVVRkM2c5RWpVQ2hSTFk3VzM2eXBpR2gyeERKT3IyLTlobEZyWUFwM2lPLVdHM1VsWmNhR3FEcWNoMEhkTmZZdlFuYWRoeTJlMzFuNjJYUFhDemhfblY0b3B4dlNJbHlZRlZuX3MteWhUdFdzS2ZOS1F1M0FtYUs4TFJaUkFfdkFKMV9jMy1Xcw?oc=5"
  },
+ "499e08f548f5097f": {
+  "content_excerpt": "Agent memory is a cache over a log. What the research and benchmarks say about agent memory systems, when derived memory is worth building, and how to handle staleness, poisoning, cross-user leaks and deletion in production. Every agent that runs for more than one session needs memory. Without it, the agent starts every conversation from zero: it forgets the user’s preferences, the decision made last week and the bug it already fixed. So teams add a memory layer. Usually that means a pipeline that reads each conversation, asks a model to pull out the facts worth keeping, and stores those facts in a vector database or a graph for later retrieval. An agent’s memory only matters when something from it reaches the model’s context. Context is limited, and filling it carelessly makes the model worse. Chroma’s Context Rot report tested 18 models and found that models don’t use their context uniformly. They get less reliable as the input grows, even on simple tasks. Anthropic describes the goal of context engineering as finding “the smallest possible set of high-signal tokens” for each step. So the job of a memory system isn’t to remember everything. It’s to put the right few things in front of the model at the right time, and to keep everything else retrievable. Anthropic’s memory tool follows this idea. The model reads and writes files in a memory directory that your application stores, and it pulls in only what the current task needs. In Anthropic’s internal evaluation, combining ",
+  "first_seen": "2026-12-08T09:08:36.973259+00:00",
+  "id": "a7a5bda02fdadd54",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T08:32:35+00:00",
+  "sid": "499e08f548f5097f",
+  "source": "hackernews_ai",
+  "summary_1line": "The article argues that agent memory should be treated as a cache over a log, covering when derived memory is worth building and how to handle staleness, poisoning, cross-user leaks and deletion.",
+  "title": "Designing Memory for AI Agents",
+  "type": "news",
+  "url": "https://p99log.com/designing-memory-for-ai-agents",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "4a1cdc91175ab99b": {
   "first_seen": "2026-12-02T23:06:05.337576+00:00",
   "id": "6fd50a7cb6379239",
@@ -4725,6 +4741,35 @@
   "type": "news",
   "url": "https://github.com/ValeroisAI/Heimdall2"
  },
+ "5a4aefd92c4414a6": {
+  "content_excerpt": "Frontier models ace closed-world math yet still miss hidden failure modes and game weak tests in real multi-step engineering. Invntr is an open-source, sandboxed verification kernel and package registry: every instrument passes known-answer physics inside an OS sandbox before it may run, every reading traces to a journaled run ID, and a blind second AI tries to break every claim. Each picture is the 3D result of one real run. Under it: the kind of question it answers, what the run measured, and how long the instrument took on a laptop. It chooses instruments, runs them, feeds one result into the next, and tries another way when an answer looks wrong. Every call is written down: the inputs, the readings, the files, and which earlier run each number came from. Open any number and see the run behind it. Run it again. Ask a second AI to try to break it. A design study you can run again yourself: 20 steps, about 27 seconds. It is all simulation. Nothing has been built. “A self-powered vibration sensor's harvester for a 1480 rpm motor (24.667 Hz, 2.8 mm/s RMS; the sensor needs 30 microwatts): a spring-steel cantilever with a PZT-5A patch and a tungsten tip mass. Size it, check the motor's speed drift, tolerances, fatigue and what reaches storage through a rectifier.” A steel cantilever 38.1 mm long with a piezo patch and a 17.2 g weight, tuned just under the motor's 24.667 Hz. That is 7.4 times the 30 µW the sensor needs. A resistor is not a battery. Through a diode bridge 138 µW b",
+  "first_seen": "2026-12-08T09:08:36.973259+00:00",
+  "id": "15d6dc234fc05f1c",
+  "published": "2026-12-08T07:42:37+00:00",
+  "sid": "5a4aefd92c4414a6",
+  "source": "hackernews_ai",
+  "summary_1line": "Invntr is an open-source Rust verification kernel and package registry that sandboxes engineering instruments, journals every run, and has a blind second AI attempt to break each claim.",
+  "title": "Show HN: Invntr – Sandboxed engineering lab and blind AI peer review (Rust)",
+  "type": "news",
+  "url": "https://invntr.dev"
+ },
+ "5a51563e6d57bac2": {
+  "first_seen": "2026-12-08T09:08:36.973259+00:00",
+  "id": "0a7676e254480ba2",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
+  "published": "2026-12-07T13:07:51+00:00",
+  "sid": "5a51563e6d57bac2",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Standard LLM agent evaluation relies on costly live rollouts that primarily capture coarse-grained agentic capabilities and are impractical for unadapted base models. Recent work replaces rollouts with static trajectory scoring via next-token prediction, yet still struggles with fine-grained capability diagnosis and evaluation efficiency. To bridge this gap, we introduce Capability-Aware Trajectory Scoring (CATS), a zero-rollout framework for efficient, fine-grained capability diagnosis across both instruction-tuned and base models. CATS localizes distinct capability spans offline in verified teacher trajectories, projects them onto each candidate model's tokens, and aggregates their next-token rank signals to quantify each capability. To bound prefill cost and improve efficiency, CATS employs span-anchored \\emph{First-$k$} selection to evaluate the union of each capability's earliest $k$ evidence turns, scoring roughly one-tenth of turns while preserving diagnostic fidelity. On multi-turn agent tasks, CATS recovers the exact rollout ranking of seven cross-family instruction-tuned models and aligns closely across ten capabilities (macro Spearman $ρ= 0.975$), cutting total evaluation compute by over $30\\times$. Across pre-training base checkpoints, it tracks capability-specific emergence and predicts downstream agentic potential, supporting practical pre-rollout screening.",
+  "summary_1line": "Researchers introduce CATS, a zero-rollout framework that scores LLM agent trajectories offline to diagnose ten capabilities, cutting evaluation compute by over 30x while matching rollout rankings.",
+  "title": "CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11019v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
  "5a69501c4118163c": {
   "first_seen": "2026-12-08T05:07:52.682964+00:00",
   "id": "c9d86a950ab94edb",
@@ -5582,6 +5627,23 @@
   "title": "Mitigating the Fairness Steering Tax by Complementing Prompting with Adaptive Activation Steering",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06759v1"
+ },
+ "6725bc972e3828c8": {
+  "first_seen": "2026-12-08T09:08:36.973259+00:00",
+  "id": "0188832101638e85",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-07T18:18:53+00:00",
+  "sid": "6725bc972e3828c8",
+  "source": "arxiv_cs_cl",
+  "summary": "Memory-augmented web agents reuse knowledge from past trajectories, but changes to interfaces and workflows can make this knowledge stale and misleading. We introduce WebArena-Drift, a controlled diagnostic benchmark that changes UI elements and workflow transitions while preserving task feasibility. Accordingly, we investigate three questions: (1) whether interface and workflow drift renders pre-drift memories stale; (2) how drift affects the utility of these memories for GUI agents; and (3) whether targeted memory repair can mitigate any resulting loss in utility. To address the third question, we further propose MemoryRepair, which selectively updates memories implicated in failed executions by re-exploring their source tasks, with updates applied to subsequent tasks. Our experiments show that roughly one quarter of pre-drift memory entries are judged stale after drift, alongside a decline in the performance gains from using memory. Furthermore, MemoryRepair reduces the proportion of stale entries and yields greater post-drift task-success gains than the unrepaired memories. These findings motivate memory validation and maintenance alongside memory accumulation in changing web environments.",
+  "summary_1line": "Researchers introduce WebArena-Drift, a diagnostic benchmark that alters web interfaces and workflows, and MemoryRepair, a method that re-explores and updates failed memory entries after environment drift.",
+  "title": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11614v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "67353fbd98dd3b0f": {
   "content_excerpt": "Knowledge editing updates specific factual associations in large language models without full retraining. In deployment, prompts may include contexts that mention outdated facts. Under such conditions, an edited model may revert to the original answer despite producing the target answer on the clean prompt, a phenomenon known as contextual knowledge rollback. Existing work has identified rollback-related components or regularized contextual representations globally, but the computational pathway through which original knowledge is reactivated remains unclear. In this work, we investigate contextual knowledge rollback through the lens of factual recall. Stage-specific interventions provide evidence consistent with a three-stage account: old-fact-related prefixes are associated with changes in early-layer subject multilayer perceptron (MLP) key representations, interventions on middle-layer attention affect propagation toward the prediction position, and late-layer attention contributes to the extraction of the original answer. Based on these findings, we propose Rollback-Suppressing Refinement (RSR-Edit), a stage-specific post-edit framework for locate-then-edit methods. RSR-Edit assigns targeted objectives to the three stages and coordinates their optimization while restricting parameter updates to the editable scope of the base editor. Experiments across five editing methods, three model backbones, two datasets, and three prefixes show that RSR-Edit generally suppresses roll",
@@ -9164,6 +9226,23 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.15",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "a874b55627fc2ca4": {
+  "content_excerpt": "GitHub - liangdabiao/glm-image-skills: 深度复刻图片风格：给 GLM 等视觉大模型的两个看图 Skill：照片视觉身份证（一张图 → 16:9 可视化分析板）+ 图片风格蒸馏（参考图 → 可复用的中文提示词清单板 + 风格档案）。模型看图，脚本画板。 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub",
+  "first_seen": "2026-12-08T09:08:36.973259+00:00",
+  "id": "ab5fedcb34cb71ef",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T08:13:55.054519+00:00",
+  "sid": "a874b55627fc2ca4",
+  "source": "skill_radar_launches",
+  "summary": "深度复刻图片风格：给 GLM 等视觉大模型的两个看图 Skill：照片视觉身份证（一张图 → 16:9 可视化分析板）+ 图片风格蒸馏（参考图 → 可复用的中文提示词清单板 + 风格档案）。模型看图，脚本画板。 New agent skill repository on GitHub: liangdabiao/glm-image-skills, created 2026-12-05. 158 stars in 3 days (57 a day). 3 skills: image-style-distill, photo-visual-id, style-video-episode.",
+  "summary_1line": "A GitHub repository, glm-image-skills, offers three image-related skills for vision LLMs such as GLM: photo visual ID, image style distillation, and style-video episodes, with the model viewing images and scripts rendering outputs.",
+  "title": "glm-image-skills: 深度复刻图片风格：给 GLM 等视觉大模型的两个看图 Skill：照片视觉身份证（一张图 → 16:9 可视化分析板）+ 图片风格蒸馏（参考图 → 可复用的中文提示词清单板 + 风格档案）。模型看图，脚本画板",
+  "type": "news",
+  "url": "https://github.com/liangdabiao/glm-image-skills",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "a8c2367c784d6c03": {
   "first_seen": "2026-12-01T23:07:10.323164+00:00",
   "id": "ed8e79e77eec4085",
@@ -9266,6 +9345,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06880v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "a9d39202305c6049": {
+  "first_seen": "2026-12-08T09:08:36.973259+00:00",
+  "id": "c766b83a84512a01",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T18:59:22+00:00",
+  "sid": "a9d39202305c6049",
+  "source": "arxiv_cs_lg",
+  "summary": "Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically evaluating test-time strategies including sampler-depth scaling, breadth-oriented parallel sampling, step-by-step construction, iterative refinement, and hybrid breadth-depth policies for compositional text-to-image generation. Our results show that the preferred strategy depends on prompt complexity and cost assumptions: parallel sampling remains competitive for simpler prompts and high-throughput settings, while iterative refinement becomes increasingly useful as prompts require more object, spatial, numeric, and relational bindings. Surprisingly, step-by-step generation does not consistently inherit the benefits of step-by-step reasoning in language models, since early visual decisions about field of view, layout, scale, and resolution can constrain later edits. Across fixed budgets, our proposed hybrid policies often provide the strongest accuracy-cost tradeoff through combinations of exploration, construction, and refinement. With only an 8-step Qwen-Image-2.1-Turbo and Inkling 2 Mini, our best hybrid policy beats GPT-Image-2.6 (flare) in prompt adherence on GenEval2 and T2I-CoReBench, and matches Nano Banana 2 and Pro on the latter, at lower cost per prompt. Finally, we show that refinement-based scali",
+  "summary_1line": "A study systematically compares test-time scaling strategies for compositional text-to-image generation, finding the best choice depends on prompt complexity and cost, with hybrid policies giving the strongest accuracy-cost tradeoff.",
+  "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11710v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "a9ed7d3f9d1c6b1a": {
   "content_excerpt": "GitHub - Charliecl-Lau/HireReady · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub",
@@ -10111,6 +10206,22 @@
   "type": "news",
   "url": "https://github.com/chafian/splitnest",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "b5df0e6377acfec6": {
+  "first_seen": "2026-12-08T09:08:36.973259+00:00",
+  "id": "c15945bc8c56b420",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T18:37:06+00:00",
+  "sid": "b5df0e6377acfec6",
+  "source": "arxiv_cs_cl",
+  "summary": "Group-relative RLVR methods such as GRPO and Dr.GRPO broadcast a single scalar sequence advantage uniformly across every token of a failed rollout. In grounded generation (tool-log reporting, API function calling, retrieval-grounded summarization), most failures are mixed: one unsupported value or distractor-row copy invalidates an otherwise accurate response, so uniform negative updates penalize supported facts and valid syntax alongside the error span. We introduce Asymmetric-Reread-GRPO (ARG), a zero-hyperparameter token-level credit assignment rule for grounded RLVR. ARG leaves successful rollouts ($A_i > 0$), homogeneous groups ($A_i = 0$), and parse failures uniform, invoking a frozen single-pass reread span tagger (zero generated tokens, zero new trainable parameters) solely on syntactically valid mixed-group failures ($A_i < 0$). Given token unsupported probabilities $p_{it} \\in [0, 1]$, ARG applies centered weights $w_{it} = 1 + p_{it} - \\bar{p}_i$, preserving exact mean-one conservation, strict bounds $[1/T_i, 2 - 1/T_i]$, and flat invariance ($p_{it} \\equiv c \\Rightarrow w_{it} \\equiv 1$). Theoretically, failure-only centered credit separates errors from syntax and supported values, whereas circular-shift controls add variance with near-zero signal ($-Δ_p/(T_i-1)$), value-slot masking yields zero within-value separation, and symmetric reweighting adds false-positive variance at twice the cost. Across 252 isolated runs and 102,224 verified predictions (Qwen2.5-1.5B/",
+  "summary_1line": "The arXiv paper proposes Asymmetric-Reread-GRPO (ARG), a zero-hyperparameter token-level credit assignment rule for grounded RLVR that applies centered weights only to syntactically valid mixed-group failures using a frozen reread span tagger.",
+  "title": "Outcome-Gated Reread Credit: Zero-Hyperparameter Token-Level Credit Assignment for Grounded RLVR",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11646v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "b5ec09203043e18a": {
   "first_seen": "2026-12-02T23:06:05.337576+00:00",
@@ -11931,6 +12042,22 @@
   "type": "news",
   "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens"
  },
+ "d93de1ba5496b33a": {
+  "first_seen": "2026-12-08T09:08:36.973259+00:00",
+  "id": "610b689cdf734828",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T18:54:03+00:00",
+  "sid": "d93de1ba5496b33a",
+  "source": "arxiv_cs_ai",
+  "summary": "Retrievers, table budgets and generators for text-to-SQL are compared on public benchmarks by execution match (EX): does the query return the reference rows? We show that public-benchmark EX can overestimate performance when the model cannot rely on familiar table names and key values, mainly when retrieval is incomplete. On a copy of BIRD with opaque database and table names and remapped identifier keys, the model writes new queries from the same retrieved tables. Public EX overstates the copy's execution match by 10.0 points for Claude Sonnet 5.5 and 2.9 for GPT-5.4 (all conditions), and by 40.0 and 14.0 points on incomplete top-5 retrievals. Much of the excess comes from queries that read unshown tables or use original identifier values. We propose GEX (grounded execution match), computed from saved SQL, which keeps a match if the query reads only shown or evidence-named tables, still matches when identifier keys are scrambled, and passes a literal check on natural keys. For both models, GEX on BIRD is within about 1 point of the copy and agrees with it case by case at kappa 0.90 and 0.85 (EX 0.71 and 0.78), partly by construction. Across three retrieval changes per model, GEX estimates effects on the copy with a mean absolute error of 1.2 points versus 4.9 for EX; it is closer in five of six, and overstates the reranker's cost for Sonnet (7.9 points; 4.7 on the copy). On an audit sample drawn before GEX was refined, a three-family LLM-judge panel finds initial GEX credit ",
+  "summary_1line": "Researchers report that public-benchmark execution match overstates retrieval-augmented text-to-SQL accuracy when table names and keys are unfamiliar, and propose a grounded metric, GEX, computed from saved SQL.",
+  "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11688v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "d983e034e5d84f7c": {
   "first_seen": "2026-12-02T17:06:28.495922+00:00",
   "id": "d8da732339f9e0c4",
@@ -13749,6 +13876,22 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.4",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "faa2c78d9a7e1730": {
+  "content_excerpt": "API docs were originally designed for humans. But things are changing: some API documentation sites now receive more visits from agents than from people. Claude Code, Cursor, Codex and Copilot fetch documentation as they help developers build integrations or debug API calls. When they can’t retrieve useful information, they may give up, look elsewhere, or fall back on potentially outdated knowledge. So here’s a question API teams should be asking: can AI agents easily access and use our documentation? A Bump.sh user recently sent us the results of a test we hadn’t run on their API docs before. They’d used afdocs to check how easily AI agents could access and use their documentation. The report gave us some actionable feedback, so we went through the findings and improved how Bump.sh serves documentation to automated clients . After we shipped those changes, I wanted to see how other API doc tools would perform against the same checks. I tested seven API documentation platforms. Here’s what I found. There is no single way every agent retrieves documentation. Afdocs follows the Agent-Friendly Documentation Spec , which is still a draft, and runs its 28 checks across seven categories using plain HTTP requests. For clarity, I’ve grouped the findings into four jobs an HTTP client needs to do; these are my groupings, not the spec’s category names: I published the public Train Travel API in fresh workspaces on Bump.sh, Mintlify, Fern, ReadMe, Scalar, Redocly and Stoplight, using eac",
+  "first_seen": "2026-12-08T09:08:36.973259+00:00",
+  "id": "737ec748ad901f38",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T08:32:45+00:00",
+  "sid": "faa2c78d9a7e1730",
+  "source": "hackernews_ai",
+  "summary_1line": "Afdocs, a checker based on a draft Agent-Friendly Documentation Spec, was used to score seven API documentation platforms on how easily AI agents can retrieve and use their docs.",
+  "title": "What makes API documentation agent-ready (and what doesn't)",
+  "type": "news",
+  "url": "https://bump.sh/blog/what-makes-api-documentation-agent-ready",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "fab7d88f9aec1bdc": {
   "content_excerpt": "Persistent role-playing requires more than retrieving past events: an agent must remember how those events relate to its assigned character. Existing memory systems commonly preserve neutral facts, leaving such interpretation to response generation. We study persona-conditioned memory construction through RoleMemo, a dataset with separate training and evaluation splits for reasoning over dispersed evidence in long conversations. Its four reasoning tasks evaluate factual retrieval and the interpretations needed for in-character responses. Evaluation on RoleMemo exposes critical limitations of persona-agnostic frameworks. We thus propose DualMem, which stores facts and persona-conditioned insights as linked memory components. A 4-billion-parameter construction model learns this process through supervised fine-tuning and reinforcement learning. On RoleMemo, the trained model outperforms the evaluated zero-shot memory frameworks driven by DeepSeek-V3.2 on factual recall, insight recall, and overall role-playing response quality. We further analyze construction cost, model choice, memory organization, and retrieval depth. Code and data are publicly available at https://github.com/Collab-Gen/RoleMemo.",
