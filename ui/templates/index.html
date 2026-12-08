@@ -3470,6 +3470,17 @@
       return `
         <article${articleClass ? ` class="${articleClass}"` : ''} data-item-key="${itemId}">
           ${rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
+          <div class="card-main">
+            <div class="card-text">
+              ${frontPage === 'lead' ? `<p class="fp-kicker">${esc(kicker)}</p>` : ''}
+              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url)) : title}</a></h3>
+              ${summary && summaryClass ? `<p class="${summaryClass}"${enAttr}>${summary}</p>` : ''}
+              ${briefId ? `<div class="card-brief" id="${briefId}"${briefOpen ? '' : ' hidden'}>
+                <p>${esc(brief)}</p>
+                <a href="${href}" target="_blank" rel="noopener" data-track="item-link" data-brief-source data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${esc(t('card.briefOriginal'))}<span aria-hidden="true">&nbsp;↗</span></a>
+              </div>` : ''}
+            </div>
+          </div>
           <div class="card-top">
             <div class="card-meta">
               <span class="card-byline${authorBio ? ' has-bio' : ''}"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${authorBio ? `<span class="src-bio">${esc(authorBio)}</span> ` : ''}${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
@@ -3499,17 +3510,6 @@
                   <div class="fb-row ${fbActive ? 'fb-has-voted' : ''}"><span class="fb-label">${fbActive ? FEEDBACK_THANKS : ''}</span><div class="fb-actions">${fbButtons}</div></div>
                 </div>
               </details>
-            </div>
-          </div>
-          <div class="card-main">
-            <div class="card-text">
-              ${frontPage === 'lead' ? `<p class="fp-kicker">${esc(kicker)}</p>` : ''}
-              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url)) : title}</a></h3>
-              ${summary && summaryClass ? `<p class="${summaryClass}"${enAttr}>${summary}</p>` : ''}
-              ${briefId ? `<div class="card-brief" id="${briefId}"${briefOpen ? '' : ' hidden'}>
-                <p>${esc(brief)}</p>
-                <a href="${href}" target="_blank" rel="noopener" data-track="item-link" data-brief-source data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${esc(t('card.briefOriginal'))}<span aria-hidden="true">&nbsp;↗</span></a>
-              </div>` : ''}
             </div>
           </div>
           ${thumb}

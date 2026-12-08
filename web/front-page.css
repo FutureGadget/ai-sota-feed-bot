@@ -89,11 +89,11 @@
   border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; box-shadow:none; }
 #list > article:first-of-type { border-top:0; }
 #list > article.big-story::after { display:none; }
-#list > article .card-main { order:1; gap:0; }
+#list > article .card-main { gap:0; }
 /* Save and more center on the first meta line, however many lines it wraps to.
    The zero-width character gives the actions a baseline at their middle, and
    the card-top baseline alignment puts it on the source line's baseline. */
-#list > article .card-top { order:2; align-items:baseline; margin:.45rem 0 0; padding-right:0; }
+#list > article .card-top { align-items:baseline; margin:.45rem 0 0; padding-right:0; }
 #list > article .rank-no { top:1.55rem; width:2rem; font-family:var(--font-mono);
   font-size:.8125rem; font-weight:500; line-height:1; color:var(--muted); }
 #list > article h3 { margin:0; font-family:var(--font-display); font-size:1.125rem; font-weight:600;
@@ -176,7 +176,7 @@
   #list > article.has-thumb:not(.fp-lead) > .card-main > .card-text { display:contents; }
   #list > article.has-thumb:not(.fp-lead) h3 { grid-area:1 / 1; }
   #list > article.has-thumb:not(.fp-lead) .card-text > :not(h3) { grid-column:1 / -1; }
-  #list > article.has-thumb:not(.fp-lead) > .card-top { grid-row:auto; order:1; }
+  #list > article.has-thumb:not(.fp-lead) > .card-top { grid-row:auto; }
 }
 /* The lead keeps its headline first: the still sits beside the headline,
    under the kicker, and the why line, the brief and the source line run
@@ -188,7 +188,7 @@
 #list > article.fp-lead.has-thumb h3 { grid-area:2 / 1; }
 #list > article.fp-lead.has-thumb > .card-thumb { grid-area:2 / 2; margin-top:.3rem; }
 #list > article.fp-lead.has-thumb .card-text > :not(h3):not(.fp-kicker) { grid-column:1 / -1; }
-#list > article.fp-lead.has-thumb > .card-top { grid-area:auto / 1 / auto / -1; order:1; }
+#list > article.fp-lead.has-thumb > .card-top { grid-area:auto / 1 / auto / -1; }
 @media (max-width:640px) { #list > article.fp-lead.has-thumb { --thumb-w:6rem; } }
 /* The older dark-theme pills outrank the inline override; keep the storyline
    a red link and "New" plain text, as in the light theme. */
