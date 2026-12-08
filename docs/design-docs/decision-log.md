@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-08 (An archive arrow with no edition beyond it reads as disabled in the client shells)
+
+- **Decision:** `web/site-chrome.css` gives `.site-context > a[hidden]` the look of the static pages' `.site-context-disabled` glyph (`--muted`, opacity 0.42) and `pointer-events: none`. `configureDirection` in `web/daily.html`, `web/weekly.html` and `ui/templates/playbook.html` (every language) also drops the arrow's `aria-label` and sets `aria-hidden="true"` when there is no edition in that direction.
+- **Context / Problem:** The shells hide the missing arrow with `hidden` but keep its grid slot on purpose (`scripts/build_ui_css.mjs` makes the preflight `[hidden]` rule non-important for this), so `.site-context > a { display: inline-flex }` kept drawing it. On `/playbook`, which is always the shell, the latest edition showed a full-strength Next arrow that did nothing when tapped, in every language and theme. A screen reader still found a nameless "Next edition" element (axe `aria-prohibited-attr`, serious). The static recap pages already render a dimmed, `aria-hidden` glyph in that slot.
+- **Options considered:** Restore `[hidden] { display: none }` (rejected: the select would widen into the empty column and shift between editions). `visibility: hidden` (rejected: leaves a blank hole where the static pages show a dimmed glyph).
+- **Rationale:** The shells and the static pages now draw the same disabled arrow, and a control that cannot act no longer looks or announces as one.
+- **Impact:** `web/site-chrome.css`, `web/daily.html`, `web/weekly.html`, `ui/templates/playbook.html` and its four generated pages, `tests/test_site_chrome.py`. Arrows with an edition beyond them are unchanged. Before and after at 390px: `docs/assets/archive-arrow-2026-12-08/`.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-08 (The home page's All view writes `?label=all`)
 
 - **Decision:** `syncUrlFromFilters` in `ui/templates/index.html` writes `label=all` when no label is selected, and `readFiltersFromUrl` reads `label=all` as no label. `all` never reaches `/api/feed`.

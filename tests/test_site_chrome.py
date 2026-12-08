@@ -262,6 +262,24 @@ class SiteChromeContractTest(unittest.TestCase):
                 self.assertIn('id="archiveNext"', html)
                 self.assertIn("configureDirection", html)
 
+    def test_an_arrow_with_no_edition_beyond_reads_as_disabled(self) -> None:
+        # The shells keep a hidden arrow in its grid slot. Before this rule the
+        # latest Playbook showed a full-strength Next arrow that did nothing.
+        css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
+        rule = re.search(r"\.site-context > a\[hidden\] \{([^}]*)\}", css)
+        self.assertIsNotNone(rule)
+        self.assertIn("pointer-events: none", rule.group(1))
+        self.assertIn("opacity: 0.42", rule.group(1))
+        for filename in ("daily.html", "weekly.html", "playbook.html", "ko/playbook.html"):
+            with self.subTest(filename=filename):
+                html = (ROOT / "web" / filename).read_text(encoding="utf-8")
+                self.assertRegex(
+                    html,
+                    r"link\.hidden = true;\s*link\.removeAttribute\('href'\);\s*"
+                    r"link\.removeAttribute\('aria-label'\);\s*"
+                    r"link\.setAttribute\('aria-hidden', 'true'\);",
+                )
+
     def test_client_rendered_shells_hold_the_fold_while_loading(self) -> None:
         # Without the reserve the footer paints under a one-line placeholder and
         # the first render shoves it off screen (CLS 0.53-0.74 measured).
