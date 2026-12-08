@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261206-deskcount" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261208-sheet" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -76,7 +76,7 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261206-deskcount"></script>
+  <script defer src="/site-chrome.js?v=20261208-sheet"></script>
   <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
   <style>
     html {
@@ -3742,7 +3742,7 @@
       document.getElementById('meta').textContent = countText;
       setFeedStatus(countText);
       syncViewControls();
-      window.homeSections?.sync();
+      window.aiFeedHomeSections?.sync();
       if (!saved.length) {
         list.innerHTML = q
           ? `<div class="state">${esc(t('saved.noMatch', { q }))}</div>`
@@ -4430,7 +4430,7 @@
         list.classList.remove('feed-updating');
         restoreCardSelection();
       }
-      window.homeSections?.sync();
+      window.aiFeedHomeSections?.sync();
     }
 
     async function run() {
@@ -5167,7 +5167,7 @@
        docs/product-specs/nav-update-indicators.md. -->
   <script src="/nav-updates.js?v=20261206-community" defer></script>
   <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
-  <script type="module" src="/home-sections.js?v=20261207-lesson"></script>
+  <script type="module" src="/home-sections.js?v=20261208-global"></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
     <div class="about-panel">

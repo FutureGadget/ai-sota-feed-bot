@@ -726,9 +726,9 @@ code, kbd, samp, pre {
 }
 
 .site-dialog {
+  --sheet-max-height: min(44rem, calc(100dvh - 1rem));
   width: min(32rem, calc(100vw - 1rem));
-  max-height: calc(100vh - 1rem);
-  max-height: min(44rem, calc(100dvh - 1rem));
+  max-height: var(--sheet-max-height);
   margin: auto auto 0;
   padding: 0;
   border: 1px solid var(--border);
@@ -745,8 +745,7 @@ code, kbd, samp, pre {
 
 .site-dialog-panel {
   display: flex;
-  max-height: calc(100vh - 1rem);
-  max-height: min(44rem, calc(100dvh - 1rem));
+  max-height: var(--sheet-max-height);
   flex-direction: column;
   /* Top padding lives on the sticky head so the title and Close button stay
      pinned while the long destination list scrolls underneath them. */
@@ -774,6 +773,12 @@ code, kbd, samp, pre {
   margin: 0 -1rem;
   padding-left: 1rem;
   padding-right: 1rem;
+  transition: border-color 0.15s;
+}
+
+/* The rule under the head shows once content scrolls beneath it. */
+.site-dialog-panel:not(.is-scrolled) > .site-dialog-head {
+  border-bottom-color: transparent;
 }
 
 .site-dialog-head h2 {
@@ -783,15 +788,46 @@ code, kbd, samp, pre {
   letter-spacing: calc(-0.025em * var(--tight, 1));
 }
 
+/* Focused on open so the dialog has a start point; it is not a control. */
+.site-dialog-head h2:focus {
+  outline: none;
+}
+
+.site-sheet-grabber {
+  display: none;
+}
+
+/* A 30px disc inside a 44px target. */
 .site-dialog-close {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0.4rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -0.4rem -0.45rem -0.4rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
   background: transparent;
-  color: var(--fg);
+  color: var(--muted);
   cursor: pointer;
+}
+
+.site-dialog-close svg {
+  display: block;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.site-dialog-close:hover svg,
+.site-dialog-close:active svg {
+  background: color-mix(in srgb, var(--fg) 14%, transparent);
+  color: var(--fg);
 }
 
 .site-dialog .site-nav-fallback,
@@ -799,6 +835,7 @@ code, kbd, samp, pre {
   display: grid;
   grid-template-columns: 1fr;
   margin: 0;
+  padding: 0;
   border-top: 0;
   border-bottom: 0;
 }
@@ -921,8 +958,7 @@ code, kbd, samp, pre {
 .site-context > a,
 .site-context > button,
 .site-context-disabled,
-.site-context .archive,
-.site-dialog-close {
+.site-context .archive {
   border-radius: var(--radius-control);
   font-family: var(--font-sans);
   font-size: .875rem;
@@ -1071,6 +1107,141 @@ code, kbd, samp, pre {
     margin: auto;
     border-radius: 14px;
   }
+}
+
+/* ---- Phone sheet (createSheet in web/site-chrome.js) --------------------
+   Edge to edge, as tall as the content up to just under the status bar, with
+   a grabber. It slides up on open; .is-closing slides it back down, and
+   .is-dragging lets it follow the finger. */
+@media (max-width: 640px) {
+  .site-dialog {
+    --sheet-max-height: calc(100dvh - max(env(safe-area-inset-top, 0px), 0.75rem) - 0.5rem);
+    width: 100%;
+    max-width: 100%;
+    border-width: 1px 0 0;
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .site-dialog[open] {
+    animation: site-sheet-in 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .site-dialog[open]::backdrop {
+    animation: site-fade-in 0.38s ease-out;
+  }
+
+  .site-dialog.is-closing {
+    animation: site-sheet-out 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .site-dialog.is-closing::backdrop {
+    animation: site-fade-out 0.24s ease-in forwards;
+  }
+
+  .site-dialog.is-dragging {
+    transition: none;
+  }
+
+  .site-dialog-head {
+    padding-top: 1.35rem;
+  }
+
+  .site-sheet-grabber {
+    display: block;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 36px;
+    height: 5px;
+    margin-left: -18px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--fg) 20%, transparent);
+  }
+}
+
+/* Where dvh is unknown the variable is invalid and max-height would be none. */
+@supports not (height: 1dvh) {
+  .site-dialog {
+    --sheet-max-height: calc(100vh - 1rem);
+  }
+}
+
+@keyframes site-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes site-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes site-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes site-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---- The Desk's latest updates (web/nav-updates.js) ---------------------
+   One of the Desk's groups, not a card inside the sheet: the group label,
+   rows inset like the destination links, and the whole row is the link. */
+.site-desk-content > .editorial-panel {
+  margin: 0;
+  padding: 0.8rem 0 0.35rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.site-desk-content > .editorial-panel > .editorial-heading {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font: 550 .8125rem/calc(1.4 + var(--lead, 0)) var(--font-sans);
+}
+
+.site-desk-content .editorial-item {
+  position: relative;
+  padding: 0.7rem 0.55rem;
+  border-top: 0;
+  border-radius: var(--radius-control);
+}
+
+.site-desk-content .editorial-item:hover,
+.site-desk-content .editorial-item:has(.editorial-title:active) {
+  background: var(--card);
+}
+
+.site-desk-content .editorial-meta time {
+  flex-basis: auto;
+}
+
+.site-desk-content .editorial-title {
+  min-height: 0;
+  font-size: .9375rem;
+}
+
+.site-desk-content .editorial-title:hover {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.site-desk-content .editorial-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.site-desk-content .editorial-all {
+  margin-inline-start: 0.55rem;
 }
 
 @media (max-width: 640px) {
@@ -1224,12 +1395,6 @@ code, kbd, samp, pre {
 @media (max-width: 359px) {
   .site-bar {
     flex-wrap: wrap;
-  }
-}
-
-@media (min-width: 641px) {
-  .site-dialog {
-    margin: auto;
   }
 }
 
@@ -1512,8 +1677,7 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
    The Desk group, the Paste card in the Home Screen app, and the copy line at
    the top of the install sheet. */
 .site-desk-content > .site-transfer-group {
-  margin-top: 0.8rem;
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.8rem;
   border-top: 1px solid var(--border);
 }
 
