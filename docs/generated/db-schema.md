@@ -196,7 +196,9 @@ available to each function.
   `judge_error`, model/rubric/judged_at), `reader` when the judge answered the
   reader questions (`job`, `distance`, `measured`, `actionable`, `rubric`; a
   later run without labels keeps it), `desk_fit` when the judge answered the
-  desk questions (`playbook`, `foundations`, `version`; kept the same way),
+  desk questions (`playbook`, `foundations`, `version`; kept the same way; on
+  a past day's row it may come from the one-off backfill
+  `scripts/desk_fit_backfill.py`, the same request and version),
   `prefilter_score`, `source_tune`,
   `type` and `release_tier` (derived with the Stage C rules for items outside
   the edition), `summary` (280 chars), `excerpt` (400 chars), `echo_count`/`source_count`
@@ -250,9 +252,20 @@ available to each function.
   `defaults` plus a `variants` list, per-desk overrides of `gate`,
   `hn_floor`, `wiki_rows`, `order` and `must_consider`; `variants/experiments/`
   holds grids outside the default run. `decisions-2026-12-08.md` (committed):
-  the settled `desk_order` with its evidence and commands. `cache/<desk>/`
+  the settled `desk_order` with its evidence and commands;
+  `decisions-2026-12-08-round2.md` (committed): round 2 of the same rule.
+  `cache/<desk>/`
   (bundle and output pairs from git history) and `runs/<name>/`
   (`report.json`, `report.md`) are gitignored. Offline only.
+- `data/quality/desk_fit_backfill/<name>/` - gitignored state of a desk-fit
+  backfill run (`scripts/desk_fit_backfill.py`; a run reads every other run
+  directory's store and page text and writes only its own): `store.json` (its answers,
+  keyed like `data/processed/desk_fit.json`, 30 days, 50,000 entries;
+  `store-fixture.json` for a fixture run), `cache/evidence.json` (fetched page
+  text and the evidence floor per item, the desk trial's layout),
+  `cache/responses-<provider>/` (raw responses) and `log.jsonl` (one line per
+  batch: `labelled`, `cached`, `failed`, `skipped`, `usd`, `at`). The pool
+  files it stamps are the only output that is committed.
 
 - `data/brief/<YYYY-MM-DD>.json` - the served Brief admission ledger, written
   by `pipeline/brief_ledger.py` after every feed build. Top level:
@@ -683,7 +696,8 @@ Agent-curated concept explanations; markdown is the source of truth and
   `web/foundations/<slug>.html`.
 - `data/foundations/input/` — curator input bundles (candidate stories with
   `cited_in`, judge annotations and `credible`, in the desk order, plus
-  `must_consider`, `desk_order` and `deck_filters`, current concepts with
+  `must_consider` (always `[]`: the desk's `k` is 0), `desk_order` and
+  `deck_filters`, current concepts with
   evidence dates); excluded from deploys.
 
 ## Model Release Radar (`data/models/`)

@@ -35,6 +35,7 @@ try:
     import deck_candidates
     import deck_quality
     import deck_select
+    import desk_fit
     import hn_signal
     import judged_pool
     import reader_rank
@@ -42,16 +43,36 @@ try:
     import traction
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
     if exc.name not in {
-        "deck_bundle", "deck_candidates", "deck_quality", "deck_select", "hn_signal", "judged_pool", "reader_rank",
-        "sources_config", "traction",
+        "deck_bundle", "deck_candidates", "deck_quality", "deck_select", "desk_fit", "hn_signal", "judged_pool",
+        "reader_rank", "sources_config", "traction",
     }:
         raise
     from pipeline import (
-        deck_bundle, deck_candidates, deck_quality, deck_select, hn_signal, judged_pool, reader_rank, sources_config,
-        traction,
+        deck_bundle, deck_candidates, deck_quality, deck_select, desk_fit, hn_signal, judged_pool, reader_rank,
+        sources_config, traction,
     )
 
 DESKS = ("daily", "weekly", "playbook", "foundations", "wiki")
+
+
+def current_fit_version() -> str | None:
+    """The desk-fit question version in ``config/desk_fit.yaml``, or None when it cannot be read."""
+    try:
+        return str(desk_fit.load_config()["version"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def fit_for(row_fit: Any, desk: str, version: str | None) -> float | None:
+    """A pool row's desk-fit answer for ``desk``, only when it was asked with question ``version``.
+
+    Pool days of one window can hold answers to two question versions after the
+    questions change, and their probabilities do not share a scale.
+    """
+    if version is None or not isinstance(row_fit, dict) or row_fit.get("version") != version:
+        return None
+    fit = row_fit.get(desk)
+    return float(fit) if isinstance(fit, (int, float)) and not isinstance(fit, bool) else None
 PARTS = ("judge_score", "reader_score", "desk_fit", "newest")
 BLOCKS = ("gate", "hn_floor", "order", "must_consider")
 GATE_KEYS = ("exclude_categories", "drop_verdicts", "release_exempt", "min_judge_score", "exclude_filed")
@@ -126,10 +147,11 @@ def stamp(
     reader_cfg: dict[str, Any],
     traction_store: dict[str, Any],
     hn_store: dict[str, Any],
+    fit_version: str | None,
 ) -> dict[str, int]:
     """Set ``traction``, the pool row's fields, ``reader``/``reader_score`` and ``credible`` on each row.
 
-    Desk fit goes to the internal ``_desk_fit``. Returns counts for the diagnostics.
+    Desk fit asked with ``fit_version`` goes to the internal ``_desk_fit``. Returns counts for the diagnostics.
     """
     counts = {"labelled": 0, "desk_fit": 0, "credible": 0}
     for article in articles:
@@ -150,9 +172,9 @@ def stamp(
             vouch = reader_rank.vouch_factor(card, reader_cfg)
             article.update(reader_rank.card_fields(labels, article.get("judge_score"), reader_cfg, lag_hours, vouch))
             counts["labelled"] += 1
-        fit = (row.get("desk_fit") or {}).get(desk) if isinstance(row.get("desk_fit"), dict) else None
-        if isinstance(fit, (int, float)) and not isinstance(fit, bool):
-            article["_desk_fit"] = float(fit)
+        fit = fit_for(row.get("desk_fit"), desk, fit_version)
+        if fit is not None:
+            article["_desk_fit"] = fit
             counts["desk_fit"] += 1
         article["credible"] = is_credible(card, reader_cfg)
         counts["credible"] += article["credible"]
@@ -421,6 +443,7 @@ def rank_bundle(
         reader_cfg = reader_cfg if reader_cfg is not None else reader_rank.load_config()
         hn_store = hn_store if hn_store is not None else hn_signal.load_store()
         diag["rubric"] = str(reader_cfg["version"])
+        diag["desk_fit_version"] = fit_version = current_fit_version()
         filters["hn_annotated"] = hn_signal.annotate(articles, hn_store)
         diag["event_groups"] = deck_bundle.annotate_event_groups(articles)
         diag.update(
@@ -431,6 +454,7 @@ def rank_bundle(
                 reader_cfg,
                 traction_store if traction_store is not None else traction.load_store(),
                 hn_store,
+                fit_version,
             )
         )
         rows, removed_by = apply_gate(articles, desk_spec["gate"])

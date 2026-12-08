@@ -21,6 +21,7 @@ import traction  # noqa: E402
 
 CFG = deck_select.load_config()
 SPEC = desk_order.load_config(CFG)
+FIT_VERSION = desk_order.current_fit_version()
 READER = reader_rank.load_config()
 NOW = datetime(2026, 12, 8, 12, 0, tzinfo=timezone.utc)
 EMPTY = {"version": 1, "items": {}}
@@ -57,13 +58,14 @@ class ConfigTest(unittest.TestCase):
             self.assertTrue(factor is None or 0 < factor <= 1)
 
     def test_the_loaded_values_are_the_settled_decisions(self):
-        # data/quality/desk_benchmark/decisions-2026-12-08.md, "Final decisions". A change needs a deliberate edit here.
+        # data/quality/desk_benchmark/decisions-2026-12-08.md, "Final decisions", and decisions-2026-12-08-round2.md
+        # (Foundations must_consider k 0). A change needs a deliberate edit here.
         self.assertEqual(SPEC["judge_floor"], 0.6)
         settled = {
             "daily": ([], [], None, (10, 0.80, False), ["judge_score", "reader_score"], None, (6, True, False)),
             "weekly": (["release_note"], [], None, (0, None, False), ["judge_score", "reader_score"], None, (10, True, False)),
             "playbook": (["business_policy", "off_topic"], ["drop"], None, (0, None, False), ["judge_score", "desk_fit", "newest"], 0.75, (8, False, False)),
-            "foundations": (["frontier_product", "business_policy"], [], 0.65, (10, 0.85, True), ["judge_score", "desk_fit", "newest"], 0.75, (8, True, True)),
+            "foundations": (["frontier_product", "business_policy"], [], 0.65, (10, 0.85, True), ["judge_score", "desk_fit", "newest"], 0.75, (0, True, True)),
             "wiki": (["release_note", "business_policy", "off_topic"], [], None, (10, 0.50, False), ["judge_score", "newest"], 0.9, (8, True, False)),
         }
         for desk, (cats, verdicts, min_score, hn, parts, factor, mc) in settled.items():
@@ -267,6 +269,11 @@ class MustConsiderTest(unittest.TestCase):
         rows = [row(f"https://{i}", credible=True) for i in range(10)]
         self.assertEqual(len(self.pick(rows, k=6)), 6)
 
+    def test_k_0_lists_nothing_for_rows_that_k_8_lists(self):
+        rows = [row(f"https://{i}", credible=True) for i in range(10)]
+        self.assertEqual(len(self.pick(rows, k=8)), 8)
+        self.assertEqual(self.pick(rows, k=0), [])
+
     def test_skips_a_judge_score_under_the_floor_and_lists_an_unjudged_row(self):
         rows = [row("https://low", judge_score=0.59), row("https://none")]
         self.assertEqual(self.pick(rows), ["https://none"])
@@ -310,8 +317,8 @@ class RankBundleTest(unittest.TestCase):
         return desk_order.rank_bundle(desk, rows, NOW, NOW, now=NOW, pool_dir=self.pool, reader_cfg=READER, traction_store=EMPTY, hn_store=EMPTY)
 
     def test_desk_fit_orders_the_playbook_and_never_reaches_the_bundle(self):
-        self.write_pool({"https://fit": {"url": "https://fit", "desk_fit": {"playbook": 0.95, "foundations": 0.1}},
-                         "https://unfit": {"url": "https://unfit", "desk_fit": {"playbook": 0.05}}})
+        self.write_pool({"https://fit": {"url": "https://fit", "desk_fit": {"playbook": 0.95, "foundations": 0.1, "version": FIT_VERSION}},
+                         "https://unfit": {"url": "https://unfit", "desk_fit": {"playbook": 0.05, "version": FIT_VERSION}}})
         rows = [
             row("https://unfit", judge_score=0.7, published=ago(1), source_role="first_party"),
             row("https://fit", judge_score=0.7, published=ago(1), source_role="first_party"),
@@ -320,6 +327,30 @@ class RankBundleTest(unittest.TestCase):
         self.assertEqual(urls(ranked), ["https://fit", "https://unfit"])
         self.assertEqual(diag["desk_fit"], 2)
         self.assertFalse(any("_desk_fit" in r or "desk_fit" in r for r in ranked))
+
+    def test_a_desk_fit_asked_with_another_question_version_is_ignored(self):
+        self.write_pool({"https://old": {"url": "https://old", "desk_fit": {"playbook": 0.99, "version": "desk-fit-v0"}},
+                         "https://cur": {"url": "https://cur", "desk_fit": {"playbook": 0.01, "version": FIT_VERSION}}})
+        rows = [
+            row("https://old", judge_score=0.7, published=ago(1), source_role="first_party"),
+            row("https://cur", judge_score=0.7, published=ago(1), source_role="first_party"),
+        ]
+        ranked, _, diag = self.rank("playbook", rows)
+        self.assertEqual(diag["desk_fit"], 1)
+        self.assertEqual(diag["desk_fit_version"], FIT_VERSION)
+        self.assertIsNone(desk_order.fit_for({"playbook": 0.99, "version": "desk-fit-v0"}, "playbook", FIT_VERSION))
+        self.assertIsNone(desk_order.fit_for({"playbook": 0.99}, "playbook", FIT_VERSION))
+        self.assertIsNone(desk_order.fit_for({"playbook": True, "version": FIT_VERSION}, "playbook", FIT_VERSION))
+        self.assertEqual(desk_order.fit_for({"playbook": 0.01, "version": FIT_VERSION}, "playbook", FIT_VERSION), 0.01)
+
+    def test_an_unreadable_desk_fit_config_drops_the_part_not_the_order(self):
+        self.write_pool({"https://a": {"url": "https://a", "desk_fit": {"playbook": 0.9, "version": FIT_VERSION}}})
+        with patch.object(desk_order.desk_fit, "load_config", side_effect=FileNotFoundError("config/desk_fit.yaml")):
+            ranked, _, diag = self.rank("playbook", [row("https://a", judge_score=0.7, published=ago(1))])
+        self.assertEqual(diag["errors"], [])
+        self.assertIsNone(diag["desk_fit_version"])
+        self.assertEqual(diag["desk_fit"], 0)
+        self.assertEqual(urls(ranked), ["https://a"])
 
     def test_the_pool_row_fills_judge_score_and_story_key(self):
         self.write_pool({"https://a": {"url": "https://a", "judge_score": 0.8, "story_key": "s|a"}})
@@ -381,8 +412,14 @@ class SkillTextTest(unittest.TestCase):
     def test_every_desk_skill_describes_the_desk_order(self):
         for skill in self.SKILLS:
             text = (ROOT / ".agents" / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
-            for phrase in ("desk order", "`credible`", "Read `must_consider` first"):
+            for phrase in ("desk order", "`credible`"):
                 self.assertIn(phrase, text, f"{skill}: {phrase}")
+            if skill == "foundations-curator":
+                # Foundations gets no must_consider list (k 0, decisions-2026-12-08-round2.md).
+                self.assertIn("`must_consider` is always empty on this desk", text, skill)
+                self.assertNotIn("Read `must_consider` first", text, skill)
+            else:
+                self.assertIn("Read `must_consider` first", text, skill)
 
 
 if __name__ == "__main__":

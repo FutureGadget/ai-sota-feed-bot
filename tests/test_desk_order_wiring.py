@@ -7,6 +7,7 @@ builders are covered by ``test_recap_reader_wiring.py``.
 from __future__ import annotations
 
 import contextlib
+import copy
 import importlib
 import io
 import json
@@ -78,7 +79,7 @@ def write_judge(processed: Path) -> None:
 
 def write_pool(root: Path, day: str, desk: str) -> None:
     """Desk fit for every row but the launch; the bundle must not show it."""
-    items = {url: {"url": url, "desk_fit": {desk: 0.9}} for url in (HN_URL, DROP_URL)}
+    items = {url: {"url": url, "desk_fit": {desk: 0.9, "version": desk_order.current_fit_version()}} for url in (HN_URL, DROP_URL)}
     write_json(root / "data" / "quality" / "pool" / f"{day}.json", {"date": day, "items": items})
 
 
@@ -276,13 +277,23 @@ class FoundationsWiringTest(StoreDeskCase, unittest.TestCase):
     def rows_of(self, bundle):
         return bundle["candidate_stories"]
 
-    def test_must_consider_skips_a_cited_story(self):
+    def test_foundations_must_consider_is_empty(self):
+        # k 0 (decisions-2026-12-08-round2.md): the key stays, always a list.
         bundle, stories, _ = self.build()
+        self.assertEqual(bundle["must_consider"], [])
         by_url = {s["url"]: s for s in stories}
         self.assertEqual(by_url[HN_URL]["cited_in"], ["evals"])  # sid1
+        self.assertIn(HN_URL, [s["url"] for s in bundle["candidate_stories"]])
+
+    def test_k_8_would_list_the_same_bundle(self):
+        # The empty list comes from k 0, not from an empty order: k 8 lists rows and skips the cited one.
+        cfg = copy.deepcopy(desk_order.deck_select.load_config())
+        cfg["desk_order"]["desks"]["foundations"]["must_consider"]["k"] = 8
+        with patch.object(desk_order.deck_select, "load_config", return_value=cfg):
+            bundle, _, _ = self.build()
         listed = [p["url"] for p in bundle["must_consider"]]
-        self.assertNotIn(HN_URL, listed)
         self.assertIn(LAUNCH_URL, listed)
+        self.assertNotIn(HN_URL, listed)
 
 
 if __name__ == "__main__":
