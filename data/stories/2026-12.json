@@ -3060,6 +3060,22 @@
   "url": "http://arxiv.org/abs/2612.07273v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "3d57c591b130e026": {
+  "first_seen": "2026-12-08T16:05:45.965274+00:00",
+  "id": "78c511ab4aadb8a8",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T08:56:31+00:00",
+  "sid": "3d57c591b130e026",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Most general-purpose Audio Large Language Models (Audio LLMs) accept only single-channel audio and therefore cannot use inter-channel spatial cues. Existing approaches to spatial audio understanding internalize these cues by feeding dense features extracted from multichannel First-Order Ambisonics (FOA) recordings into the model, at a potential cost to general audio understanding. Spatial measurement can instead be externalized: signal-processing estimators compute quantities such as sound direction directly from FOA recordings and provide their outputs to an unchanged Audio LLM. To reliably measure the queried target, however, such an estimator must operate on a target-informative window in which the queried sound is clear and overlap is limited. We introduce SONATINE, a tool-integrated reasoning framework in which spatial estimators act as tools and the Audio LLM, which receives only the question and the mono channel, specifies a time window as an argument to each tool call. To teach this adaptive window selection and general spatial tool use, we construct SONATINE-15k, a dataset of 14,990 tool-use trajectories, and use it for Supervised Fine-Tuning (SFT), followed by Group Relative Policy Optimization (GRPO). On SO-Bench, our 7B model surpasses all evaluated internalized spatial baselines while using far fewer spatial QA examples, with its largest advantage under heavy source overlap. By externalizing spatial measurement, SONATINE also enables spatial audio understanding i",
+  "summary_1line": "SONATINE is a tool-integrated reasoning framework in which signal-processing spatial estimators run on First-Order Ambisonics audio, letting an unchanged Audio LLM answer spatial questions from a mono channel.",
+  "title": "SONATINE: Spatial Audio Understanding via Tool-Integrated Reasoning in Audio LLMs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.10637v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "3d9a3f844fd2d128": {
   "content_excerpt": "Manta 1.1 is our new visual intelligence model. With this release, you can ask where a scene might be, which street it shows, or whether it fits a particular place. Some scenes give us enough evidence to name a region. Where Ground has references, the details can point to a particular street or building. Each result shows the evidence behind it. “Manta 1.1 took longer than usual. We used Manta 1.0",
   "first_seen": "2026-12-05T21:09:15.335998+00:00",
@@ -6901,6 +6917,23 @@
   "url": "http://arxiv.org/abs/2612.02084v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
+ "7c9b5cd9d49d5e1f": {
+  "content_excerpt": "Release 0.176.0-alpha.43",
+  "first_seen": "2026-12-08T16:05:45.965274+00:00",
+  "id": "a268e7fa64379833",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-08T15:15:52+00:00",
+  "sid": "7c9b5cd9d49d5e1f",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.176.0-alpha.43",
+  "summary_1line": "Release 0.176.0-alpha.43",
+  "title": "codex rust-v0.176.0-alpha.43",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.43",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "7ca393823008289d": {
   "content_excerpt": "Computer graphics separates building a scene from rendering it into pixels, whereas early text-to-video models folded both tasks into one generator. Recent systems are separating them again: what a video contains and how it unfolds are increasingly specified upstream -- through detailed prompts, reference images and clips, or spatial proxies from artists, programs, game engines, and simulators -- leaving the video model to preserve what is specified and fill in the remaining visual detail. We call video models used this way generative renderers, and argue that video generation is shifting from open-ended content invention toward faithful conditional rendering. We organize external inputs along a specification ladder: text prompts (tier 0), subject references (tier 1), combinations of images, clips, audio, and timed text (tier 2), and externally constructed structure (tier 3), supplied as a fixed clip before generation (3a) or streamed from an evolving state (3b). Synthesizing over 340 works and comparing 72 representative systems across tiers 1-3, we examine why this shift is happening now (physics, memory, iteration cost), why completing coarse proxies generatively remains attractive where rasterization requires finished 3D assets, and what separates 2026 systems from 2023 pipelines: persistent programmatic state, native clay references in commercial models, and real-time streaming. We then review interfaces, proxy interpretation, training, streaming, adherence evaluation, a",
   "first_seen": "2026-12-03T00:09:09.705144+00:00",
@@ -9049,6 +9082,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.08280v1"
  },
+ "9f314f75056f502b": {
+  "first_seen": "2026-12-08T16:05:45.965274+00:00",
+  "id": "599160898dd93ac1",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T14:21:55+00:00",
+  "sid": "9f314f75056f502b",
+  "source": "arxiv_cs_cl",
+  "summary": "LLMs are highly capable, yet they may still be imperfect with respect to a variety of success criteria, such as safety, contextual faithfulness, or reasoning. Given such a criterion, we seek to take a capable, trained LLM and tune it to increase its rate of successful responses. Raising this rate requires changing the responses that would fail. Changing a response that would succeed is, in contrast, an unnecessary intervention: it cannot raise the success rate, and it risks properties that the criterion does not measure. We formalize this tradeoff as raising the success probability while controlling the rate of unnecessary interventions, and derive Q-Filtered Decoding (QFD) from this formulation. At each step, QFD removes the candidate tokens whose probability of leading to a successful generation falls below a threshold. With these probabilities known exactly, QFD's threshold determines a lower bound on the probability that it leaves a successful generation of the base model unchanged. In practice, QFD estimates these probabilities for all candidate tokens at once with a single matrix applied to the model's final hidden state, adding at most $0.25\\%$ to its parameters and leaving the base model's weights frozen. QFD achieves a median throughput of $99.7\\%$ of the base model's. On nine task-model pairs covering mathematical reasoning, contextual faithfulness and harmful compliance, QFD at the largest intervention strength we evaluate raises the success rate by $0.02$-$0.21$ w",
+  "summary_1line": "Q-Filtered Decoding (QFD) is a method that tunes a frozen LLM at decoding time by removing candidate tokens whose estimated probability of a successful generation falls below a threshold.",
+  "title": "Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11172v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "9f3c30c6417cd986": {
   "content_excerpt": "Ian J Michel · Side Of My Desk™ LLC · 2 December 2026 · Version 1.0 · DOI 10.5281/zenodo.24632326 Many new tools let one person run several AI coding agents at once. They are often called dashboards. The promise is simple: split the work, and it gets done sooner. We wanted to know what that buys in practice, and what it costs. We tested three such tools for Claude Code, Anthropic’s AI coding tool: the Agent Teams switch built into Claude Code, Gas Town, and Orchestrator.inc. In the Claude Code version we ran, the Agent Teams switch started named background helpers rather than a team with a shared task list; we keep its name because that is the switch we turned on. Plain Claude Code, with no helpers, was the control. Each one got the same job: build three apps from the Web-Bench benchmark at the same time, in one repository. That is 61 tasks, scored by 245 hidden browser tests. Every task also added a line to one shared file, so the tools had to deal with merge conflicts. Every session used Claude Sonnet 5.5, with no person approving anything. We ran the whole set twice, 8 runs in all. Two of the tools finished faster than plain Claude Code. In the second round, Orchestrator.inc took 8.1 minutes and Agent Teams 11.0, against 15.8 for the control. Across both rounds the two were 1.2 to 2.0 times as fast as the control, at 1.2 to 1.6 times the cost. Every setup that finished passed 230 to 236 of the 245 tests, so the pass rate did not tell them apart. Plain Claude Code was the c",
   "first_seen": "2026-12-02T15:07:07.427135+00:00",
@@ -10801,6 +10850,24 @@
   "url": "https://mostlovedproduct.com",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "b79e12ae96f93647": {
+  "content_excerpt": "Say you want a list of events on Luma. Your agent finds a scraper that charges by the result. How much money should you give it when the whole point of running the scraper is to find out how many events there are? At AI Engineer CODE, swyx sat down with Jan Čurn (@jancurn) , cofounder and CEO of Apify. In October alone, Apify paid developers over $2 million , four times what it paid a year earlier. We wanted to know what those developers sell and what changes when an agent picks up the tab. If you can, watch the annotated episode on YouTube . At 11:21 you can see the agent pay for the Luma scraper. Latent Space is read by the people shipping agents, models and infrastructure. Enquire about sponsoring this slot. 00:00 $2 million a month to creators 00:21 Are agents actually buying anything? 01:28 Jira by Atlassian 01:44 Jan Čurn and the MCP application 02:28 What’s an Apify Actor? 04:12 Getting a two-sided marketplace started 04:32 What Apify pays creators 05:30 Why web scraping sells 06:49 Lead generation and automated workflows 08:37 How agents pay for tools 09:21 x402 and the Machine Payments Protocol 10:06 One API key in Claude 11:21 Watch an agent pay for a Luma scraper 12:20 Pricing a job with an unknown cost 13:10 Building a billing system 14:44 Running out of invoice numbers 15:25 The OpenRouter analogy 17:46 Rethinking security 20:22 Designing for agents with MCP and plain text 21:59 The case for smaller engineering events",
+  "first_seen": "2026-12-08T16:05:45.965274+00:00",
+  "id": "c34cfe3e3defd20b",
+  "image_url": "https://i.ytimg.com/vi/RgKcyG61-3Y/maxresdefault.jpg",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-08T16:00:00+00:00",
+  "sid": "b79e12ae96f93647",
+  "source": "latent_space",
+  "summary": "What if the first thing your agent buys is an API call? Say you want a list of events on Luma. Your agent finds a scraper that charges by the result. How much money should you give it when the whole point of running the scraper is to find out how many ...",
+  "summary_1line": "Apify CEO Jan Čurn discusses agentic commerce with swyx, citing over $2 million paid to developers in October, four times the prior year, and how agents pay for tools.",
+  "title": "⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify",
+  "type": "news",
+  "url": "https://latent.space/p/apify",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
  "b7a8d717b74d80fd": {
   "content_excerpt": "As frontier AI technologies dramatically improve their abilities to perform cyber-security and reverse-engineering tasks, it is critical to rigorously and realistically track their capabilities in these domains. Increased agent capabilities in reverse-engineering software binaries will scale black-box vulnerability discovery, which will have dramatic implications on software security at large. In this work, we present WiREBench, a live benchmark derived from popular real-world mobile applications, to measure agents' end-to-end vulnerability discovery and reverse-engineering capabilities. This benchmark, containing 22 protocols and 61 subtasks, evaluates agents' abilities to identify and exploit historical vulnerabilities in binaries' proprietary network cryptography, via black-box reverse-engineering. To resolve these tasks, agents must chain together binary analysis and complex tool use via dynamic application instrumentation. Beyond benchmarking, we ran WiREBench against 228 protocols used across 628 popular real-world applications, identifying and confirming 63 protocol vulnerabilities in them. These results demonstrate WiREBench's utility not just to assess current agent capabilities, but also as a pipeline for reverse-engineering in the real world.",
   "first_seen": "2026-12-08T01:07:37.685677+00:00",
@@ -11482,6 +11549,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06227v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "c35bdb5fc2f579d8": {
+  "first_seen": "2026-12-08T16:05:45.965274+00:00",
+  "id": "46ff8e0e127a69ce",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-07T10:04:05+00:00",
+  "sid": "c35bdb5fc2f579d8",
+  "source": "arxiv_agent_systems_research",
+  "summary": "When an agent in multi-agent systems (MAS) abstains, other agents must judge whether the task cannot be done or the agent cannot do it. Blaming the task wrongly gives up an answerable task, and blaming the agent wrongly keeps the MAS asking until someone fabricates an answer. Existing MAS trust self-reported causes, which mostly blame the task, or count abstentions, so they cannot reduce one error without raising the other. In a heterogeneous MAS, however, who abstained reveals the cause, because agents differ in how often they abstain on answerable tasks. We propose WHOA (WHO Abstained), which profiles each agent on a few labeled tasks with a latent-class model of abstentions and answers. In deployment, each agent computes the posterior that a task is unanswerable from the profiles of the agents who abstained, and decides whether to deliver an answer, abstain or keep asking. We also give theoretical guarantees that using who abstained beats counting abstentions. On MuSiQue, WHOA lowers both errors and outperforms eight baselines in error rate, accuracy and paired accuracy. Code and data are available at https://github.com/zgj19stat/whoa.",
+  "summary_1line": "Researchers propose WHOA, a method that infers whether an abstention in a heterogeneous multi-agent system means a task is unanswerable or an agent lacks ability, tested on MuSiQue.",
+  "title": "Can't Be Done or Can't Do? Attributing Abstention in Decentralized Heterogeneous Multi-Agent Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.10746v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "c36449c36be0ad17": {
   "content_excerpt": "Audit your own Claude Code, OpenAI Codex, Google Gemini / Antigravity, Grok Build, and local open-weights (Pi & Hermes) transcripts and Git repositories for silent model downgrades, weakened tests, stubbed or unwired code, zeroed tensors, fake completion claims, and wasted compute. NERFAudit is a runner-first, strictly symmetric forensic auditing toolkit paired with our 12-month, 6-harness / 7-engine empirical reference benchmark : Outputs summary.json (including by_thread_role main-thread vs. subagent stratification and redirect_and_refusal_billing cost-delta & cache-write telemetry), monthly_usage_normalized.csv , turns.jsonl.gz , an account-separated Codex credits.balance drawdown ledger, and shareable 300-DPI PNG/SVG charts. (Pass any subset of flags; --hermes accepts either a Hermes root directory or a direct .db file, --agy also accepts ~/.gemini/antigravity-cli/brain , and --grok-bot accepts exported Grok Bot JSON/JSONL transcripts or local Grok Bot Desktop persistence caches with an automatic warning when tool calls are absent.) Copy skills/nerf-audit/SKILL.md (retrospective multi-harness audit) and skills/nerf-audit-guard/SKILL.md (live zero-token pre-commit & hook guardrails) into ~/.agents/skills/ (or .claude/skills/ , .codex/skills/ , .gemini/skills/ ) to equip any coding agent. Want to contribute parsers or anonymized community runs? See CONTRIBUTING.md and docs/COMMUNITY_OBSERVATORY.md . NERFAudit v1.1.0 ships a 6-layer deterministic guardrail engine ( <15 ms , ",
