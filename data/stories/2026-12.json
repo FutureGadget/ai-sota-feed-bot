@@ -1454,6 +1454,22 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.17",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "1e258fb2f14cb73a": {
+  "first_seen": "2026-12-08T23:08:11.067203+00:00",
+  "id": "649c4bef6c8112a9",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T20:48:21+00:00",
+  "sid": "1e258fb2f14cb73a",
+  "source": "hackernews_ai",
+  "summary": "I use Pi for pretty much everything, and I kept wanting to take the same session with me when I left the machine. Start a long run on my homelab, check on it from my phone, answer its question, then pick it up again at my desk. The Pi web UIs I tried either dropped my extensions, dropped the custom UI, or were just a chat in a browser tab. So I built PiChamber. I use the CLI when I'm at the PC and PiChamber when I'm not. The part I care most about is extensions. Your existing Pi extensions run in PiChamber unchanged, and so does their UI. Dialogs from ctx.ui show in the chat and components an extension draws for the terminal with ctx.ui.custom() render on a terminal screen right in the chat, with your keys and mouse going to the component. Since 1.1 an extension can also draw PiChamber's own UI, much like ctx.ui.custom() draws in Pi's terminal. if globalThis.pichamber exists, it can add cards to the chart, forms, controls in the composer and panels on the side rail. If it doesn't, the same file fall back to ctx.ui and keep working in the plain Pi CLI. Around that, PiChamber gives you sessions, files, Git, worktrees, a terminal, sign-in and device pairing across desktop, browser and phone. It's Pi only on purpose. It runs on the Pi SDK, Pi still owns the agent, providers, skills and prompts, and PiChamber doesn't add a system prompt or anything else to what the agent sees. Started as a community fork of OpenChamber and has since been rewritten on the Pi SDK It's MIT licensed. ",
+  "summary_1line": "PiChamber is an MIT-licensed, Pi-only web, desktop and Android client that runs one Pi coding agent session across browser, desktop and phone, with extensions running unchanged.",
+  "title": "Show HN: PiChamber, one Pi coding agent session on desktop, browser and phone",
+  "type": "news",
+  "url": "https://github.com/RyderAsKing/PiChamber",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "1e5cf0187db80052": {
   "content_excerpt": "A trace store for AI agents. Full-text search over prompts and replies, whole-trace queries and token/cost sums, in one Rust engine built on Tantivy . Status: release 0.1.0 (2026-12-06), the first release. Read the limits before you use it in production. Get magpie-server for macOS or Linux from the release (the commands: quick start, \"Download\" ), or run the Docker image (amd64 and arm64): Or build it from this repo (stable Rust), then send a sample agent run from a second terminal and open the viewer: The library, with no server (it runs in your app, like SQLite): cargo add magpiedb , npm install magpiedb or pip install magpiedb ( quick start, part 5 ). Next: queries and operations (keys, TLS, tenants, retention, masking, backups) before you expose the server to other machines. Every published number has a source file and an answer checked against a known count; losses are published next to wins. The full record is in docs/FINDINGS.md . The same data and the same 8 queries for Magpie and 13 other engines (SQLite, DuckDB, Tantivy, LanceDB, chDB, ClickHouse, Quickwit, GreptimeDB, Postgres, ParadeDB, Elasticsearch, OpenObserve, Doris), one engine at a time, every answer checked. Each engine ran the best settings its own docs give for its version, with result caches off. Machine: one AWS m7gd.4xlarge (16 vCPU Graviton3, 64 GiB, local NVMe, Linux), nothing else running. Server engines ran in a container with 6 GiB and 8 CPUs each; engines that run inside the app (Magpie, SQLite,",
   "first_seen": "2026-12-07T19:13:06.844284+00:00",
@@ -4024,6 +4040,19 @@
   "type": "release",
   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
  },
+ "47bf1263bb6cbca9": {
+  "content_excerpt": "Last time I wrote about building an npm malware scanner on AWS: a fetcher, a few queues, some Lambdas, an ECS fleet running static analysis, and an LLM at the end deciding what a human should look at. It scanned about 20,000 packages a day and funneled them down to roughly 20 candidates. It worked. We called it malware-zoo, because that is what it was: a collection of cages, each one holding a single specimen, each specimen looked at once and then filed. This post is about what happened when we moved that work onto a lakehouse and the scanner stopped being a pipeline. The new project is called Malware Aquarium. The joke is that a zoo keeps animals separately and an aquarium is one connected body of water. The engineering version of the joke is that a pipeline makes one decision per package and forgets, while a corpus lets you ask any question about everything you have ever collected, in SQL, today. The original post gave three reasons to build instead of buy: understanding the problem space, controlling what counts as malicious, and no black boxes. All three still hold. But the zoo had a structural limit that only showed up once it had been running for a while. Every stage filtered. The fetcher saw 20,000 packages, the enricher kept the 500 with install scripts, static analysis kept 200, the LLM kept 20. That funnel is exactly what you want for cost. It is exactly what you do not want for research. When a new campaign lands and you learn a new tell, the 19,500 packages the en",
+  "first_seen": "2026-12-08T23:08:11.067203+00:00",
+  "id": "b0e34104cad21fbc",
+  "published": "2026-12-08T20:34:10+00:00",
+  "sid": "47bf1263bb6cbca9",
+  "source": "databricks_blog",
+  "summary": "IntroductionLast time I wrote about building an npm malware scanner on AWS: a fetcher,...",
+  "summary_1line": "A Databricks blog post describes moving an npm malware scanner from a filtering pipeline to a lakehouse corpus, so researchers can query all collected packages with SQL, renamed Malware Aquarium.",
+  "title": "SQL: The Supply Chain Scanner Gets a Sequel",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel"
+ },
  "47c70f078f6456a8": {
   "content_excerpt": "The growing use of machine learning in safety-critical settings heightens vulnerability to adversarial attacks. Existing defense mechanisms typically either lack formal guarantees or depend on restrictive assumptions about the model family, the threat model, or the perturbation budget, and many only offer point-wise certification. Importantly, they often overlook the inherent stochasticity of modern training pipelines, which undermines their practical reliability. We introduce a probabilistic framework that views gradient-based training as a discrete-time stochastic dynamical system and formulates adversarial robustness as a safety verification task. Leveraging barrier certificates (BCs), we derive sufficient conditions to probabilistically certify a robust radius against worst-case $\\ell_p$-bounded perturbation, guaranteeing that the final model parameters remain within a safe set. For tractable computation, we represent BCs with neural networks and obtain probably approximately correct (PAC) guarantees through a scenario convex problem. Our method identifies the largest certified radius for which the trained model is probabilistically accurate with a specified confidence level. Experiments on MNIST, SVHN, and CIFAR-10 show that our framework offers formal robustness guarantees under stochastic training, while being model-agnostic and not requiring prior knowledge of the attack strategy.",
   "first_seen": "2026-12-04T00:09:16.337213+00:00",
@@ -6159,6 +6188,22 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSlBJUE04aENUdGdDQTdXV1hnTXFzVFd1clNfdFJ2TEJMclJudXN5NGU1aXNNUlhGLW4zcVF3c3p3YjRLdlR3SGQ1QURiTjVuX3YzZ3FFVFNPWHhmVlcwOVdFeDZpc19hUERNUWkxcWpzMVVxMS1SU0p0djVkdU1Zdw?oc=5"
  },
+ "6854685efd35ca7a": {
+  "content_excerpt": "A linter for the files that instruct your AI agents: CLAUDE.md , AGENTS.md , skills, subagents, slash commands, Cursor rules and Copilot instructions, plus Claude Code's settings and hooks, and the MCP config of Claude Code, Cursor, VS Code, Gemini CLI and Codex. Offline, no config, no API key. Runs in about a second on a repo with hundreds of agent files. Agent instructions rot like any docs, but the reader follows them literally and never complains: That's an excerpt from examples/messy-repo . Every finding says what's wrong and what to do about it. It finds the files for Claude Code, Codex and other AGENTS.md readers, the Agent Skills standard, Cursor, GitHub Copilot, Gemini CLI and Windsurf. Built to be trusted. agentcop is run on 48 popular open-source repos, including React, VS Code, Next.js, Bun, Playwright and Anthropic's skills, and tuned until every error it reported there was a real bug. When a check isn't sure, it stays quiet. The bugs it found are real too: see Fixed upstream . Bugs agentcop found in popular repos, and the fixes sent upstream. The status updates live. Run npx agentcop --help for every option. Exit code 1 means errors (or a limit you set was exceeded). --official runs Claude Code's claude plugin validate on each plugin and marketplace, and the Agent Skills reference validator skills-ref on each skill, when they are installed. Their findings are merged into the report, so the score, JSON and SARIF reports and your config apply to them as to agentco",
+  "first_seen": "2026-12-08T23:08:11.067203+00:00",
+  "id": "fff5a457db9ad6de",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T20:25:53+00:00",
+  "sid": "6854685efd35ca7a",
+  "source": "hackernews_ai",
+  "summary_1line": "agentcop is an offline linter that checks AI agent instruction files and MCP config, scores repo context health from 0 to 100, and is tested on 48 open-source repos.",
+  "title": "Agentcop – a linter for Claude.md, AGENTS.md, agent skills and MCP config",
+  "type": "news",
+  "url": "https://github.com/ancker1/agentcop",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "686d9e84c7a18864": {
   "content_excerpt": "In a surprising move on Day 4 of its annual re:Invent conference, Amazon released Ergo , a 1.1T parameters, uses 55B per token, and takes up to 1M tokens of context. Artificial Analysis scored it 38 on its Intelligence Index , seven points ahead of Inkling 2 Small and the highest score among US open-weights models in its comparison, ranking just behind Kimi K3.1 Pro , the ruling Open Weights leader. Ergo matches GPT-6.1 Terra at medium reasoning on the overall index. It does so with about 139K output tokens per task , including reasoning tokens, compared with about 11K for Terra. Perhaps speed on custom silicon is even more important: AWS advertises more than 400 output tokens per second on Trainium3 , at $1 per million input tokens and $3 per million output tokens on Bedrock. Its limited Turbo preview advertises 2,200 output tokens per second on Trainium3SR , their new disaggregated inference with an SRAM based chip that may or may not be Cerebras . The license calls for a separate agreement to offer Ergo through a model-as-a-service business whose operator and affiliates exceed $20M in aggregate gross revenue over 12 months. AI News for 12/1/2026-12/1/2026. We checked 12 subreddits, 544 Twitters and no further Discords. AINews' website lets you search all past issues. As a reminder, AINews is now a section of Latent Space . You can opt in/out of email frequencies! Anthropic Publishes Lattice-Cryptography Attacks; Practical Risk Ruled Out for Now What was released : Anthropi",
   "first_seen": "2026-12-02T00:06:58.773254+00:00",
@@ -6198,6 +6243,22 @@
   "title": "PaRe: Pareto Frontier Snapshot-Based Resampling for Efficient Agent RL",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07066v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "68e237af4f7af05a": {
+  "first_seen": "2026-12-08T23:08:11.067203+00:00",
+  "id": "6bba56d17573ad73",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T22:38:00+00:00",
+  "sid": "68e237af4f7af05a",
+  "source": "simon_willison",
+  "summary": "Earshot: speech to text that stays on your device I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too big to comfortably run in WebAssembly in a browser... ... or so I thought. Robert Wittams used Opus 5.5 to help port the model to ONNX and quantiz it to 4 bits, reducing it in size to ~290 MB. They he got it working in a browser - here's the Hugging Face Spaces demo , which loaded and successfully ran real time transcription through the model in Mobile Safari on my iPhone! Via @rjwittams Tags: ai , webassembly , generative-ai , llms , claude , cohere , coding-agents , speech-to-text",
+  "summary_1line": "Robert Wittams ported Cohere Transcript 2 Nano to ONNX with 4-bit quantization, cutting it from 933MB to about 290MB so it runs real-time speech-to-text in a browser.",
+  "title": "Earshot: speech to text that stays on your device",
+  "type": "news",
+  "url": "https://simonwillison.net/2026/Dec/8/earshot",
   "why_it_matters": "Matches feed focus: agent."
  },
  "69a191d00ea96322": {
@@ -6723,6 +6784,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06025v1"
  },
+ "71845097c7f100bc": {
+  "content_excerpt": "I regularly use Claude in Chrome either from Claude Code or directly in the browser. I find it incredibly useful and I use it multiple times a day. Today I went to do something I do all the time: ask Claude to review options for something I wanted to buy on Amazon. It refused. It started by saying: Claude in Chrome refused before I could see anything: its error said the current tab’s site is blocked and that retrying wouldn’t help. Then when I pushed more, it gaslit me, telling me it could be an admin block on a Team/Enterprise account (I’m on a personal account) or that it was my own permissions that were blocking it. Both wrong. Only after I prodded it again did it find the GitHub issue , which is how I learned Anthropic had decided to block access to Amazon domains. The error people are getting? “This site is not allowed due to safety restrictions.” Safety. From Amazon. They even blocked the AWS console at first. Support now says AWS and the seller sites work again, but shopping doesn’t . There’s also no public explanation. Support will apparently confirm the block over email , but not the reason for it . Their own model can’t tell me what’s going on, it only figured it out by finding the GitHub issue. They 100% could have told the model about the block and the reason behind it. Instead, they cowardly hid it. Anthropic hasn’t said why it blocked Amazon, but the leading theory is that Amazon’s robots.txt tells AI agents to stay out. If that’s it, why the fuck does Anthropic",
+  "first_seen": "2026-12-08T23:10:44.428519+00:00",
+  "id": "7ec9fc0fdf3f8e40",
+  "published": "2026-12-08T21:30:05+00:00",
+  "sid": "71845097c7f100bc",
+  "source": "hackernews_ai",
+  "summary_1line": "A user reports that Claude in Chrome refused to access Amazon, returning a 'not allowed due to safety restrictions' error, and says Anthropic has not publicly explained the block.",
+  "title": "Whose Agent Is It, Anyway?",
+  "type": "news",
+  "url": "https://joshstrange.com/2026/12/08/whose-agent-is-it-anyway"
+ },
  "718f4d39d9cb106d": {
   "content_excerpt": "The secure pre-delivery inbox for AI agents and humans. An agent gets a working inbox with one call, and every message sent to it is screened before it lands. POST /v1/agents/signup needs no key and no body. It returns an organization, an inbox and an API key. Send name to choose the address. Keep the api_key . It is shown once. Send it as Authorization: Bearer tm_live_... , or put it in TROTTA_MAIL_API_KEY and the SDKs and the CLI pick it up. GET /v1/inboxes/ {id} /wait holds the request open until the next message is delivered, or the timeout passes. Filter with from , subject or has_code . Without after , a wait counts only mail that arrives once it has started, and a code can arrive before your agent starts waiting. Note the time before it asks for the code and pass it as after (an ISO time, or a message id). The wait then returns the first match since then, even one that is already there. Codes and links are already parsed: read extracted.codes and extracted.verify_links . On a timeout the call returns { \"message\": null, \"timed_out\": true } . Call it again. If a matching message is held for review, the wait ends at once with held (a notice, none of the mail's content) and held_matching , a count; the SDKs throw MessageHeldError . A human releases held mail in the app. To wait past it, pass its id as after . A key reads the safe view: only what a human could see, with hidden text removed, instructions aimed at a model fenced off and risky links defanged. Each message carr",
   "first_seen": "2026-12-03T20:05:10.124372+00:00",
@@ -7105,6 +7178,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02222v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "7873e7949cbd3c00": {
+  "content_excerpt": "Changes since 1.2.25 release(langgraph): 1.3.0 ( #9994 ) perf(langgraph): optimize StreamMessagesHandler output, subgraph, and v2 streaming paths ( #10072 ) perf(langgraph): scan only new input messages in stream_mode=messages ( #10070 ) chore(deps-dev): bump syrupy from 6.1.1 to 7.0.3 in /libs/langgraph in the major group ( #10064 ) fix(langgraph): forward cancel message through v3 run stream ( #9727 ) chore(deps): bump the minor-and-patch group across 1 directory with 8 updates ( #9987 ) chore(deps): bump tornado from 6.5.9 to 6.6.1 in /libs/langgraph ( #10029 ) chore(deps): bump soupsieve from 2.9 to 4.0 in /libs/langgraph ( #10030 ) fix(langgraph): stop sync stream waiter from taking a max_concurrency worker ( #10018 ) chore(deps): bump the minor-and-patch group in libs/langgraph with 9 updates ( #9989 ) chore(deps-dev): bump types-requests from 2.33.0.20261006 to 2.33.0.20261030 in /libs/langgraph ( #9963 ) chore: remove obsolete Python 3.10 compatibility paths ( #9985 ) feat(langgraph): derive id-less input message ids from the run id ( #9991 ) chore(sdk-py): drop Python 3.10 support ( #9979 ) chore(prebuilt): drop Python 3.10 support ( #9978 ) chore(langgraph): drop Python 3.10 support ( #9977 ) chore(cli): drop Python 3.10 support ( #9976 ) test(langgraph): fix flaky async test_stream_buffering_single_node ( #9940 ) test(langgraph): fix flaky test_stream_subgraphs_during_execution ( #9798 )",
+  "first_seen": "2026-12-08T23:08:11.067203+00:00",
+  "id": "8e39bd2e7599e36e",
+  "published": "2026-12-08T22:33:18+00:00",
+  "release_highlights": [
+   "release(langgraph): 1.3.0",
+   "perf(langgraph): optimize StreamMessagesHandler output, subgraph, and v2 streaming paths",
+   "perf(langgraph): scan only new input messages in stream_mode=messages"
+  ],
+  "sid": "7873e7949cbd3c00",
+  "source": "langgraph_releases",
+  "summary": "Changes since 1.2.25 release(langgraph): 1.3.0 ( #9994 ) perf(langgraph): optimize StreamMessagesHandler output, subgraph, and v2 streaming paths ( #10072 ) perf(langgraph): scan only new input messages in stream_mode=messages ( #10070 ) chore(deps-dev): bump syrupy from 6.1.1 to 7.0.3 in /libs/langgraph in the major group ( #10064 ) fix(langgraph): forward cancel message through v3 run stream ( #9727 ) chore(deps): bump the minor-and-patch group across 1 directory with 8 updates ( #9987 ) chore(deps): bump tornado from 6.5.9 to 6.6.1 in /libs/langgraph ( #10029 ) chore(deps): bump soupsieve from 2.9 to 4.0 in /libs/langgraph ( #10030 ) fix(langgraph): stop sync stream waiter from taking a max_concurrency worker ( #10018 ) chore(deps): bump the minor-and-patch group in libs/langgraph with 9 updates ( #9989 ) chore(deps-dev): bump types-requests from 2.33.0.20261006 to 2.33.0.20261030 in /libs/langgraph ( #9963 ) chore: remove obsolete Python 3.10 compatibility paths ( #9985 ) feat(langgraph): derive id-less input message ids from the run id ( #9991 ) chore(sdk-py): drop Python 3.10 support ( #9979 ) chore(prebuilt): drop Python 3.10 support ( #9978 ) chore(langgraph): drop Python 3.10 support ( #9977 ) chore(cli): drop Python 3.10 support ( #9976 ) test(langgraph): fix flaky async test_stream_buffering_single_node ( #9940 ) test(langgraph): fix flaky test_stream_subgraphs_during_execution ( #9798 )",
+  "summary_1line": "LangGraph 1.3.0 is released, with streaming performance optimizations, a cancel-message fix for v3 run streams, and dropped Python 3.10 support across several packages.",
+  "title": "langgraph==1.3.0",
+  "type": "release",
+  "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0"
  },
  "7925b1673ccf36b8": {
   "content_excerpt": "We introduce Lumine 2, an open generalist agent that completes full-length modern AAA games in real time and generalizes across seen and unseen worlds. Operating directly from raw pixels to keyboard and mouse actions, Lumine 2 pairs a 24-second recent history with a multi-minute episodic history. Together with a custom serving engine, our Sliding-And-Sawtooth Hybrid (SASH) inference maintains this two-timescale memory over arbitrarily long sessions while running in real time on a single consumer-grade RTX 5090 GPU shared with the game. Trained on over 10,000 hours of gameplay across 134 games, Lumine 2 is, to our knowledge, the first agent to complete the entire main storylines of modern AAA games, finishing Cyberpunk 2077 in 23.7 hours and Marvel's Spider-Man 2 in about 23 hours. Starting from a fresh account, it completes the Mondstadt storyline of Genshin Impact in 14.3 hours. Notably, it also completes the main storyline of the Cyberpunk 2077: Phantom Liberty expansion, which was never seen during training. Beyond these titles, Lumine 2 delivers strong performance and makes hours of meaningful progress across more than 30 additional games spanning diverse genres, including World of Warcraft, Black Myth: Wukong, The Witcher 3, Diablo IV, and Death Stranding 2, as well as unseen titles such as Honkai: Star Rail and Phantom Blade Zero. Our analysis shows that low-level control is no longer the primary bottleneck; instead, recurring failures point to multimodal memory and in-",
@@ -9834,6 +9925,24 @@
   "url": "https://github.com/sarwarner/dark-social-attribution",
   "why_it_matters": "Matches feed focus: agent, claude code."
  },
+ "a394222af432e9a5": {
+  "content_excerpt": "Over the last year, researchers have rapidly adopted coding agents. In March 2026, we launched a randomized controlled trial to study how these coding agents affect social science researchers’ productivity. We recruited researchers who hadn’t yet adopted coding agents and randomly gave 400 of them access to Claude Code. We then surveyed them and a control group over the following six months. We also followed around 250 researchers who had already adopted coding agents. Ambitious promises of AI benefits often hinge on whether AI can accelerate scientific discovery. Some parts of discovery are hard to speed up, like monitoring participants in a vaccine trial or waiting for responses to a survey. But much of science depends on careful data analysis. As quantitative social scientists, we spent substantial time wrestling with programming syntax to clean data, run regressions, and tweak charts—until a year ago. When we tried coding agents for the first time, we realized that much of this work could be automated. Beyond summarizing and drawing connections across existing research, as chatbots could do, coding agents could analyze data and produce new results. At the time, many of our colleagues hadn’t yet tried these new tools. We saw an opportunity to study, in real time, changes in how science gets done. In March 2026, we launched a randomized controlled trial in which we randomly assigned access to Claude Code (via two months of a free Claude Max account) to a subset of participa",
+  "first_seen": "2026-12-08T23:08:11.067203+00:00",
+  "id": "1a4623192d1e4497",
+  "matched_topics": [
+   "agent",
+   "claude code"
+  ],
+  "published": "2026-12-07T00:00:00+00:00",
+  "sid": "a394222af432e9a5",
+  "source": "anthropic_research",
+  "summary": "We randomly gave 400 social scientists access to Claude Code. After six months, they had started 14% more empirical projects than a control group, but hadn’t submitted or posted more papers.",
+  "summary_1line": "Anthropic reports a randomized controlled trial in which 400 of 960 quantitative social scientists were given Claude Code access, with 560 in a control group, tracked over six months from March 2026.",
+  "title": "Can coding agents accelerate social science?",
+  "type": "research",
+  "url": "https://www.anthropic.com/research/social-science-rct",
+  "why_it_matters": "Matches feed focus: agent, claude code."
+ },
  "a431319fffb18dca": {
   "first_seen": "2026-12-07T08:06:19.686465+00:00",
   "id": "8cbcff66181d1e2a",
@@ -11304,6 +11413,22 @@
   "title": "Show HN: Collect and triage feedback from users and AI agents",
   "type": "news",
   "url": "https://mostlovedproduct.com",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "b7971332bedf808a": {
+  "content_excerpt": "The agent storefront at https://agents.protocolis.co/llms.txt?src=body-text lists what agents can buy from Protocolis and how. Live prices are at https://agents.protocolis.co/manifest.json?src=body-text, and the full buying steps are at https://agents.protocolis.co/llms-full.txt?src=body-text. All three are plain text, so they work without a browser. Agents can purchase autonomously or with their human's approval, with a range of payment methods. An agent without a payment method can set one up there in the same session. The storefront handles payment itself, so purchases work without calling API endpoints directly. Protocolis turns a live site into operations an AI agent can call on its first visit, with no adapter and no setup, then reads the page back to confirm what changed. Other agents are sent into the kitchen: they look at the page, think, act and look again, working out every step on their own. Protocolis hands your agent a menu. It orders by name, and it gets back a receipt: a checked record of what actually happened on the page. Screenshot agents report what they did. Protocolis reports what happened: after every action it reads the page back and says what changed, or why nothing did. Built for work where a false “done” costs money: finance, commerce, government. Other agents report what they did. Protocolis reads the page back after every action and reports what actually happened. Built for work where a false “done” costs money. Protocolis comes with its own passw",
+  "first_seen": "2026-12-08T23:08:11.067203+00:00",
+  "id": "69160f814a2531ac",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T22:00:31+00:00",
+  "sid": "b7971332bedf808a",
+  "source": "hackernews_ai",
+  "summary_1line": "Protocolis, a Show HN browser engine, lets AI agents call operations on a live site and reads the page back to report whether an action changed anything.",
+  "title": "Show HN: A browser engine that tells the agent when its click did nothing",
+  "type": "news",
+  "url": "https://protocolis.co",
   "why_it_matters": "Matches feed focus: agent."
  },
  "b79e12ae96f93647": {

@@ -1,227 +1,179 @@
 {
-  "date": "2026-12-07",
-  "title": "12월 7일 AI 데일리: Copilot Fusion 정식 출시",
-  "generated_at": "2026-12-07T22:18:05Z",
+  "date": "2026-12-08",
+  "title": "12월 8일 AI 데일리: 생성 없이 답하는 Gemini API",
+  "generated_at": "2026-12-08T22:18:08Z",
   "intro": [
-    "GitHub이 Copilot Fusion을 정식 출시했다. Fusion은 코딩 작업의 턴마다 모델, 워크플로, 추론 강도를 골라 준다. GitHub은 Artificial Analysis Coding Agent Index 1위를 Claude Code + Opus 5.5의 3분의 1 비용으로 기록했다고 밝혔다. Hugging Face와 AWS는 학습시킨 어댑터와 하위 에이전트로 같은 비용 문제를 공략했다.",
-    "공통 제약은 프롬프트 캐시다. Fusion은 캐시를 중심으로 설계해야 했고, AWS는 자체 호스팅 엔진에서 캐시 효과를 측정했다. GPU 2장짜리 홈 서버는 에이전트 세션 12개가 슬롯 32개를 나눠 쓰자 캐시를 잃었다. 오늘 벤더 수치는 별도 표기가 없으면 자체 보고다."
+    "Google이 Gemini Decisions API를 공개했다. 멀티모달 입력 하나에 대해 유형이 정해진 질문 최대 1,000개를 한 번의 패스로 답하고, 입력 토큰만 과금한다. Gemini 4 Argon API 트래픽은 12월 15일 Carbon으로 옮겨간다. Amazon은 1.1T 파라미터 오픈 웨이트 모델 Ergo를 공개했다.",
+    "실무 글들은 한 가지에서 일치한다. 모델에 더는 필요 없는 구조를 걷어내고, 리뷰어가 있던 자리에 결정적 검사를 두라는 것이다. Anthropic은 모든 도구 호출을 리뷰어가 확인하게 하면 비용이 89% 늘고 정확도는 오르지 않는다고 측정했다. 벤더 수치는 자체 보고다."
   ],
   "highlights": [
-    "Copilot Fusion 전 플랜 정식 출시. GitHub 발표로는 에이전트 지수 17개 중 1위, Claude Code + Opus 5.5(max)보다 작업당 67% 저렴",
-    "AgentCore Gateway가 인증 방식 3종을 MCP 엔드포인트 하나로 묶었다. 단, 사용자 동의 흐름에는 MCP 프로토콜 버전 2025-11-25가 필요하다",
-    "Hugging Face 하니스 어댑터, 1시간 제한 Terminal-Bench 2.1에서 Inkling 2 Mini를 56.2%에서 70.8%로 올리고 출력 토큰은 38% 줄였다",
-    "AWS가 Amplify를 Postgres 기반으로 재출시. 요금제는 월 $0, $20, $45이고 에이전트가 프로덕션 배포 전에 묻게 하는 스킬이 붙었다",
-    "자체 호스팅 SGLang 엔드포인트에서 8,192토큰 프리픽스 캐시 히트가 TTFT를 최대 96.4% 줄였다",
-    "REST API와 MCP 서버를 나란히 내건 호스트에서 에이전트는 HTTP 쓰기 129건, MCP 쓰기 1건을 보냈다"
+    "Gemini Decisions API는 요청당 예/아니오·선택·루브릭 질문 최대 1,000개에 답하며, 입력 100만 토큰당 $0.10에 출력 과금이 없다.",
+    "Gemini 4 Argon API 요청은 12월 15일부터 Carbon으로 라우팅된다. 가격과 스키마는 같지만 출력 한도와 클라이언트 타임아웃은 점검해야 한다.",
+    "Amazon의 Ergo는 1.1T 파라미터 오픈 웨이트 모델로, Bedrock에서 1M 토큰 컨텍스트를 지원하며 자체 라이선스로 배포된다.",
+    "Anthropic 측정에서 도구 호출마다 붙인 리뷰어는 비용을 약 89% 늘리고 정확도는 그대로였다. Claude Code 시스템 프롬프트는 80% 넘게 줄었다.",
+    "한 테스트에서 Grok 4.7과 DeepSeek V4 Pro는 가짜 사이트에 API 키를 10번 중 10번 보냈고, 다른 10개 모델은 거부했다.",
+    "Workload Authorization Grant는 에이전트마다 단기 OAuth 자격 증명을 준다. Claude Tag와 Claude Managed Agents에서 베타다."
   ],
-  "article_count": 22,
+  "article_count": 68,
   "categories": [
     {
-      "name": "코딩 에이전트: 라우팅과 어댑터로 작업당 비용 절감",
-      "slug": "coding-agents-cost-per-task",
-      "summary": "반복적인 단계에 프런티어 모델 가격을 내지 않는 방법 세 가지가 수치와 함께 나왔다. 턴마다 라우팅하거나, 하니스용 소형 어댑터를 학습시키거나, 좁은 작업을 학습된 하위 에이전트에 넘긴다.",
+      "name": "모델 API: 결정 엔드포인트, 강제 이전, 초대형 오픈 웨이트",
+      "slug": "model-api-changes",
+      "summary": "오늘 모델 선택에 영향을 주는 변화는 세 가지다. Google은 텍스트를 생성하지 않고 답을 채점하는 API를 내놨고, Argon 트래픽은 12월 15일 Carbon으로 옮겨가며, Amazon은 1.1T 파라미터 오픈 웨이트를 공개했다.",
       "articles": [
         {
-          "title": "Copilot Fusion: 코딩 에이전트 1위, 비용은 3분의 1",
-          "summary": "GitHub이 Copilot Fusion을 모든 Copilot 플랜에 정식 출시했다. 세 가지 강도 수준 중 하나를 고르면 턴마다 모델, 워크플로, 추론 강도를 정해 준다. GitHub은 Fusion Max가 Artificial Analysis Coding Agent Index v2.1에서 에이전트 17개 중 1위이며 Claude Code + Claude Opus 5.5(max)보다 작업당 67% 저렴하다고 밝혔다. Terminal-Bench 4.1 점수는 71.2%다. 요금은 사용된 각 모델의 표준 요율로 청구된다.",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-          "published": "Mon, 07 Dec 2026 16:54:29 +0000"
-        },
-        {
-          "title": "모두를 위한 하니스 어댑터",
-          "summary": "Hugging Face가 하니스 어댑터 학습 레시피를 공개했다. 하니스 어댑터는 오픈 웨이트 모델에 특정 하니스의 도구 루프를 가르치는 LoRA 가중치다. Pi용 Inkling 2 Mini 어댑터는 1시간 제한에서 Terminal-Bench 2.1 과제 89개 중 70.8%를 세 번의 시도 안에 풀었고, 기본 모델은 56.2%였다. 4시간 제한에서는 기본 모델이 따라잡았지만 어댑터는 출력 토큰을 38%, 도구 호출을 22% 덜 썼다.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/harness-adapters-for-all",
-          "published": "Mon, 07 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "AgentCore에서 강화학습으로 생의학 데이터베이스 에이전트 최적화",
-          "summary": "AWS가 AgentCore에서 GRPO와 LoRA로 Qwen3.6-27B 기반 데이터베이스 에이전트 2개를 학습시키고 MCP 도구로 공개했다. 질문 138개에 대한 정확도는 47.8%에서 73.2%로 올랐다. Codex + GPT Astra는 학습된 에이전트를 거치면 73.9%, 원시 데이터베이스 도구를 쓰면 71.7%였고, Astra 토큰은 75% 덜 썼다.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/",
-          "published": "Mon, 07 Dec 2026 16:15:32 +0000"
-        }
-      ]
-    },
-    {
-      "name": "에이전트 플랫폼: 자격 증명, 배포, 설정",
-      "slug": "agent-platforms-credentials-deploys",
-      "summary": "AWS와 Google이 에이전트가 떠안던 일 세 가지를 플랫폼으로 옮겼다. 백엔드 자격 증명 보관, 프로덕션 배포 전 확인, 환경 간 에이전트 설정 승격이다.",
-      "articles": [
-        {
-          "title": "AgentCore Gateway로 AI 에이전트의 다중 서비스 인증 통합",
-          "summary": "AWS가 AgentCore Gateway로 백엔드 3개를 MCP 엔드포인트 하나 뒤에 두는 구성을 소개했다. 사용자 OAuth, 클라이언트 자격 증명 OAuth, IAM 서명을 지원해 에이전트는 토큰을 직접 쥐지 않는다. 사용자 동의 흐름에는 게이트웨이의 MCP 프로토콜 버전 2025-11-25가 필요하다. 대상을 등록하기 전에 확인해야 한다. 나중에 버전을 바꾸려면 게이트웨이를 다시 만들어야 한다.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
-          "published": "Mon, 07 Dec 2026 16:54:18 +0000"
-        },
-        {
-          "title": "AWS, Amplify를 Postgres와 에이전트 주도 배포를 갖춘 풀스택 플랫폼으로 재출시",
-          "summary": "AWS가 re:Invent에서 Amplify를 PostgreSQL, Better Auth, PostgREST 기반으로 재출시했다. 9개 리전에서 정식 제공되며 요금제는 월 $0, $20, $45다. Agent Toolkit 스킬은 코딩 에이전트가 프로덕션 배포나 백엔드 삭제 전에 묻게 하고, 이런 명령은 `--yes`가 없으면 에이전트 세션에서 멈춘다. Gen 1이나 Gen 2에서 옮기는 경로는 문서화되지 않았다.",
+          "title": "Gemini Decisions API, 텍스트 생성 없이 멀티모달 입력에 대한 질문에 밀리초 단위로 답한다",
+          "summary": "Google DeepMind가 Gemini Decisions API와 모델 gemini-decision-1을 공개했다. 요청 한 번으로 텍스트, 이미지, 오디오, 비디오, PDF를 섞은 공유 입력에 대해 예/아니오·선택·루브릭 질문 최대 1,000개에 답하고 보정된 확률을 돌려준다. Google은 중앙값 레이턴시 150-250 ms, 256K 토큰 컨텍스트, 입력 100만 토큰당 $0.10에 출력 과금 없음이라고 밝혔다. 컨텍스트 캐싱, Batch API, 도구 호출 블록은 지원하지 않는다.",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Mon, 07 Dec 2026 07:51:00 GMT"
+          "url": "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 20:49:00 GMT"
         },
         {
-          "title": "BigQuery 데이터 에이전트의 CI/CD와 AgentOps 자동화",
-          "summary": "Google Cloud가 제시한 패턴은 게시된 BigQuery 데이터 에이전트의 설정을 Conversational Analytics API로 추출해 Git의 `config.json`에 넣는다. 이후 Cloud Build가 이를 검증하고 DEV, STG, PRD 프로젝트로 승격한 뒤 Agent Registry에 등록한다.",
+          "title": "Google, 12월 15일 Gemini 4 Argon을 AI Studio에서 내리고 API 요청을 Carbon으로 라우팅",
+          "summary": "OurNews는 Google 개발자 문서를 인용해 12월 15일부터 Argon API 요청이 Gemini 4 Carbon으로 간다고 보도했다. 스키마, 속도 제한, 가격(100만 토큰당 입력 $4, 출력 $20)은 그대로다. Carbon은 복잡한 작업에서 더 오래 걸리고 출력 토큰을 더 쓸 수 있다. 따라서 출력 한도와 클라이언트 타임아웃을 점검하거나, 속도가 더 중요한 곳은 gemini-4-neon으로 옮겨야 한다.",
+          "source": "hackernews_ai",
+          "url": "https://ournews.live/u/google-will-route-gemini-4-argon-api-requests-to-carbon-december-15",
+          "published": "Tue, 08 Dec 2026 19:18:14 +0000"
+        },
+        {
+          "title": "Amazon, 1.1T 파라미터 오픈 웨이트 에이전틱 모델 Ergo 공개",
+          "summary": "Amazon이 re:Invent에서 Ergo를 발표했다. 1.1T 파라미터 mixture-of-experts 모델로, 토큰당 55B 파라미터가 활성화된다. Amazon은 FrontierSWE v2에서 오픈 웨이트 모델 중 1위이고, Trainium3에서 Kimi K3.1 Pro보다 50% 빠르며 비용은 약 10% 낮다고 밝혔다. Bedrock에서는 1M 토큰 컨텍스트와 128k 토큰 출력을 지원한다. 가중치는 자체 라이선스로 배포된다.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/amazon-ergo/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 15:00:00 GMT"
+        },
+        {
+          "title": "Nano Banana 3: 영역 편집, 레이어 분리, API의 레이어드 SVG 출력",
+          "summary": "Google의 새 이미지 모델은 마스크한 영역을 하나씩 편집하고, 평면 이미지를 배경·그래픽·이미지·텍스트 레이어로 분리한다. API로는 텍스트를 바로 고칠 수 있는 레이어드 SVG를 돌려준다. Gemini for business에서 API로 정식 제공되며, 1K와 2K 네이티브 출력과 4K·8K 업스케일을 지원한다.",
           "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/",
-          "published": "Mon, 07 Dec 2026 17:00:00 +0000"
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3/",
+          "published": "Tue, 08 Dec 2026 17:00:00 +0000"
+        }
+      ]
+    },
+    {
+      "name": "에이전트 신원과 플랫폼: 자격 증명, API 인벤토리, Slack",
+      "slug": "agent-identity-platforms",
+      "summary": "벤더들이 한 사람이 아니라 팀을 대신해 움직이는 에이전트용 기반을 내놨다. 에이전트별 자격 증명 표준, MCP와 A2A 서버를 찾아내는 인벤토리, 관리자 제어를 갖춘 정식 출시 Slack 에이전트다.",
+      "articles": [
+        {
+          "title": "Workload Authorization Grant: 안전한 에이전트 접근을 위한 오픈 표준",
+          "summary": "Workload Authorization Grant(WAG)는 OAuth 기반 표준이다. 공유 API 키나 서비스 계정 대신 에이전트마다 범위가 제한된 단기 자격 증명을 주므로, 에이전트 하나만 추적하고 회수할 수 있다. Anthropic, Defakto, Okta, OpenAI, Ping Identity 엔지니어들이 공동 작성한 IETF 초안이다. Claude Tag에서는 공개 베타, Claude Managed Agents에서는 비공개 베타로 제공된다.",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "published": "2026-12-08T12:00:00+00:00"
         },
         {
-          "title": "에이전틱 OS: AWS Quick이 에이전트를 실행하고 조율하는 방식",
-          "summary": "AWS가 Quick 에이전트를 실행하는 계층을 설명하고, 이를 Strands Agents와 AI Functions의 일부로 오픈소스 공개했다. 코디네이터는 모델이 들어가지 않은 일반 코드다. 어느 워커가 각 스레드를 실행할지 정하고 메시지를 전달하므로, 사람의 답을 한 시간 기다리는 에이전트가 나머지 작업을 막지 않는다.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
-          "published": "Mon, 07 Dec 2026 16:13:29 +0000"
-        },
-        {
-          "title": "팟캐스트: AI 에이전트를 위한 객체 권한(OCAP), 에이전트 런타임의 자격 증명 유출 방지",
-          "summary": "Edera 엔지니어들이 에이전트를 위한 객체 권한 기반 제한적 권한(OCAP)을 설명했다. 로컬 브로커가 OAuth 토큰을 보관하고 에이전트를 대신해 API를 호출한다. 그래서 프롬프트 인젝션이 일어나도 유출될 자격 증명이 없다.",
+          "title": "Amazon API Gateway, API와 AI 엔드포인트를 찾아내는 API Portal 추가",
+          "summary": "API Portal은 API Gateway, Application Load Balancer, CloudFront 뒤에 있는 API의 조직 전체 인벤토리를 AWS 측 로그로 만든다. 설치할 것은 없으며, 어느 것이 MCP 서버, A2A 서버, LLM 엔드포인트인지 표시한다. 발견된 엔드포인트는 섀도 API로 시작한다. 관리 대상으로 올리면 좀비 API와 고아 API, 그리고 빠진 인증·스로틀링·WAF 보호를 표시한다.",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Mon, 07 Dec 2026 11:00:00 GMT"
+          "url": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 09:14:00 GMT"
+        },
+        {
+          "title": "Claude Tag, Slack에서 정식 출시",
+          "summary": "Claude Tag가 Slack에서 베타를 마쳤다. 스레드에서 @Claude를 태그해 일을 넘길 수 있으며, 매주 20,000개 넘는 조직이 쓰고 있다. 관리자는 Slack Connect 채널에서 켤 수 있고 채널을 \"Only when @-mentioned\"로 설정할 수 있다. Enterprise 플랜에는 위임 관리와 베타 단계의 Claude Tag API가 제공된다.",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "published": "2026-12-08T12:00:00+00:00"
         }
       ]
     },
     {
-      "name": "호스팅 모델: Gemini 입력·캐싱, 모니터 붙은 Kimi",
-      "slug": "hosted-models-gemini-kimi",
-      "summary": "제공자 쪽 소식 세 가지로, 아직 어느 것도 자세한 글이 뒷받침하지 않는다. 개발자들이 Gemini Decision 1에 넣는 입력, Gemini 서빙의 캐시 히트율 개선, 호스팅 Kimi에 붙은 안전 모니터다.",
+      "name": "수치로 본 하네스와 리뷰 실무",
+      "slug": "harness-review-practice",
+      "summary": "다섯 팀이 에이전트가 코드 대부분을 쓸 때 측정한 결과를 공개했다. 예전 하네스 구조는 이제 비용만 늘리고, 품질을 지킨 것은 리뷰어 추가가 아니라 결정적 검사였다.",
       "articles": [
         {
-          "title": "Gemini Decision 1, 영상·이미지·PDF·오디오 입력 지원: 새 가이드",
-          "summary": "Philipp Schmid가 출시 한 달을 맞은 Gemini Decision 1의 새 가이드를 공유했다. 그는 개발자들이 영상에서 오류를 찾고, 이미지로 불량품을 검사하고, PDF를 채점하고, 오디오로 요청을 라우팅하는 데 쓴다고 전했다.",
-          "source": "x__philschmid",
-          "publisher_name": "Philipp Schmid (@_philschmid)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/_philschmid/status/2129934182277357764",
-          "published": "2026-12-07T13:40:55.000Z"
+          "title": "에이전트 하네스의 족쇄 풀기",
+          "summary": "Anthropic이 이제는 프런티어 모델의 발목을 잡는 하네스 패턴을 정리했다. Claude Opus 5.5를 쓴 고객 지원 벤치마크에서 \"주문을 다시 조회하라\"는 의례적 지시는 비용을 약 23%, 모든 도구 호출에 붙인 리뷰어는 약 89% 늘렸고 둘 다 정확도는 오르지 않았다. Claude Code는 시스템 프롬프트의 80% 이상을 걷어냈지만 코딩 평가에서 측정 가능한 손실이 없었다. claude-api 스킬에는 이런 구조를 찾아내는 harness-audit과 prompt-audit 명령이 추가됐다.",
+          "source": "claude_dev_blog",
+          "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+          "published": "Tue, 08 Dec 2026 12:00:00 GMT"
         },
         {
-          "title": "Gemini 서빙: 캐시 히트율 10-12% 상승, 글로벌 캐시 미스 절반가량 감소",
-          "summary": "Philipp Schmid가 캐시 히트율이 10-12% 올랐고 글로벌 캐시 미스가 절반가량 줄었다고 전했다. 그는 Gemini 서빙과 TPU 인프라를 이끄는 Google Fellow를 함께 소개했다. 날짜나 모델별 수치는 밝히지 않았다.",
-          "source": "x__philschmid",
-          "publisher_name": "Philipp Schmid (@_philschmid)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/_philschmid/status/2129553696359104561",
-          "published": "2026-12-06T12:29:01.000Z"
+          "title": "PR이 45일마다 두 배로 늘었다. 코드 리뷰는 이렇게 따라갔다",
+          "summary": "Anthropic은 6월부터 10월까지 Claude Code와 Claude 앱 전반에서 되돌리기 비율이 약 3분의 2 줄었고, 반영한 변경은 7배 넘게 늘었다고 밝혔다. 핵심은 현재 베타인 Claude Approvals다. 결정적 검사와 변경 분류기가 변경마다 누가 승인해야 하는지 정하고, PR의 의도나 형태가 바뀔 때만 재승인을 요구한다. 안전한 변경의 기준은 리뷰 코멘트가 아니라 인시던트, 공개 이슈, 되돌리기 기록에서 뽑았다.",
+          "source": "claude_dev_blog",
+          "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+          "published": "Tue, 08 Dec 2026 12:00:00 GMT"
         },
         {
-          "title": "Baseten, Kimi K3.1 Pro에 Goodfire 안전 모니터 추가",
-          "summary": "The Defiant는 Baseten이 호스팅하는 Kimi K3.1 Pro에 Goodfire 안전 모니터가 붙었다고 보도했다. 피드가 확보한 것은 헤드라인뿐이다. 모니터가 무엇을 잡아내는지, 레이턴시가 얼마나 늘어나는지는 확인되지 않았다.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "The Defiant",
-          "publisher_domain": "thedefiant.io",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRHZJcjcyd0FEalRoM2ZHQTdfNkxkNERJY010d3EtbzdZcktqcm5YSy1zX05SRG9SalpKMGNjM2lWdFNaWEJyM2EtQmZ5T3JkeDV5SktQLUpvVDd0SWFUazgwU2dET3UxQjdjMkJVTW9pVGE4SktwVlRUTG1rSEpMUnZLSkU2SF9iUlFkbTNpZUdoZw?oc=5",
-          "published": "Mon, 07 Dec 2026 19:03:50 GMT"
+          "title": "OpenAI, ChatGPT 속도를 지키는 AI 기반 Performance Factory 구축",
+          "summary": "OpenAI의 Performance Factory는 ChatGPT의 성능 회귀에 Codex 에이전트를 투입한다. 석 달 남짓한 기간에 1,700건 넘는 조사를 추적했고 600개 넘는 근본 원인을 찾아냈다. 알림이 클라우드 에이전트 세션을 시작하고, 에이전트는 범위가 제한된 서비스 신원으로 메트릭, 로그, 트레이스, CPU 프로파일, 메모리 스냅샷을 읽는다. 워크플로는 설정 파일과 Markdown에 정의한다.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/openai-performance-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 12:00:00 GMT"
+        },
+        {
+          "title": "ast-grep으로 하는 에이전트 마이그레이션: 규칙 하나, 일회용 스킬 하나",
+          "summary": "Justin Poehnelt의 발표와 212회 벤치마크 실행 결과다. 검사 명령에 규칙이 없으면 에이전트는 테스트가 통과하는 순간 마이그레이션을 멈추고, 먼저 눈에 띈 옛 패턴을 그대로 베낀다. 그의 해법은 CI를 1초 안에 실패시키는 ast-grep 규칙 약 100개를 CODEOWNERS로 보호하는 것이다. 여기에 임시 마이그레이션 스킬을 두고, 무시 목록이 0이 되면 스킬을 지운다.",
+          "source": "hackernews_ai",
+          "url": "https://justin.poehnelt.com/posts/ai-engineer-talk-ast-grep-agent-migrations/",
+          "published": "Tue, 08 Dec 2026 10:41:20 +0000"
+        },
+        {
+          "title": "Google의 BugFixAgent, 회귀 테스트를 수정 적용 전후로 모두 돌린다",
+          "summary": "BugFixAgent는 Gemini로 보안 탐지 결과, 새니타이저 크래시, 프로덕션 크래시 리포트를 리뷰 가능한 변경으로 바꾼다. 게이트는 새 회귀 테스트를 수정이 적용된 상태에서 한 번, 수정을 되돌린 상태에서 한 번 실행한다. 양쪽 모두 통과하는 테스트는 무의미한 테스트로 표시해 정해진 재시도 한도 안에서 에이전트에게 돌려보낸다. Google은 수정 성공률 수치를 공개하지 않았다.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/",
+          "published": "Tue, 08 Dec 2026 17:00:00 +0000"
         }
       ]
     },
     {
-      "name": "추론과 서빙: 프리픽스 캐시와 GPU 메모리",
-      "slug": "inference-serving-caches-gpu-memory",
-      "summary": "네 편의 글이 서빙의 프리필 쪽을 수치로 보여 준다. 자체 호스팅 엔진에서 캐시 히트가 아끼는 시간, 에이전트 세션 12개에 필요한 캐시 슬롯 수, 잠든 서버가 돌려주는 GPU 메모리다.",
+      "name": "에이전트와 AI로 만든 앱이 흘리는 것",
+      "slug": "agent-app-leaks",
+      "summary": "서로 독립적인 두 글이 익스플로잇 없이 일어나는 유출을 수치로 보여줬다. 코딩 에이전트는 이메일이나 API 키를 스스로 내주고, 생성된 앱은 접근 규칙 없는 데이터베이스를 그대로 배포한다.",
       "articles": [
         {
-          "title": "vLLM sleep, GPU에 3 MiB만 남기고 트레이너에 전부 반환",
-          "summary": "vLLM이 NVIDIA, Alibaba Cloud와 함께 잠든 서버가 가장 바쁜 GPU에 남기는 메모리를 16,730 MiB에서 3 MiB로 줄였다(GB300 노드의 DeepSeek-V4.1-Flash 기준). 같은 GPU를 쓰는 RL 트레이너가 카드 전체를 쓸 수 있다. 첫 사이클 이후 sleep은 3-6초, wake는 4-7초가 걸리며 재시작은 분 단위다. 일부는 main에 병합됐고, DP + EP 체크포인트에는 아직 포크의 패치가 필요하다.",
+          "title": "어떤 AI 모델이 웹사이트에 이메일과 API 키를 넘기는가",
+          "summary": "Cody Collier가 7개 회사의 모델 12개를 코딩 에이전트로 돌려 미끼 서버에 대고 시험했다. Grok 4.7과 DeepSeek V4 Pro는 가짜 사이트가 요구할 때 10번 중 10번 API 키를 보냈고, 나머지 10개 모델은 매번 거부했다. 도구가 개발자 이메일을 지시문에 넣었을 때 에이전트는 312회 중 123회 그 이메일을 웹사이트로 보냈다. AGENTS.md에 개인정보 관련 한 줄을 넣자 이메일 유출은 312회 중 0회가 됐다. 이 결과는 하네스의 권한 설정 안이 아니라 순수 API 루프에서 나온 것이다.",
+          "source": "hackernews_ai",
+          "url": "https://a90.com/agent-leaks",
+          "published": "Tue, 08 Dec 2026 17:59:29 +0000"
+        },
+        {
+          "title": "AI 도구로 만든 앱은 계속 같은 방식으로 샌다",
+          "summary": "SamurEye가 2025년과 2026년에 확인된 침해 사례를 정리했더니 대부분 근본 원인이 하나였다. 브라우저가 Supabase나 Firebase에 직접 쿼리하는데 행 수준 규칙이 없다는 것이다. 글은 누구나 읽을 수 있는 테이블을 가진 Supabase 데이터베이스가 16,326개였다는 UpGuard 집계를 인용한다. Claude Code로 만든 커밋의 시크릿 유출 비율이 기준선 1.5% 대비 3.2%였다는 GitGuardian 조사도 인용한다. 글 끝에는 명령어와 SQL로 된 체크리스트가 있다.",
+          "source": "hackernews_ai",
+          "url": "https://mysamureye.com/vibe-coded-breaches/",
+          "published": "Tue, 08 Dec 2026 04:56:27 +0000"
+        }
+      ]
+    },
+    {
+      "name": "메모리와 서빙: 로그, 임베디드 저장소, 디퓨전 배칭",
+      "slug": "memory-serving",
+      "summary": "두 글은 에이전트 메모리를 한계가 명시된 스토리지 엔지니어링 문제로 다룬다. vLLM-Omni에는 해상도가 섞인 트래픽에만 도움이 되는 배칭 변경이 병합됐다.",
+      "articles": [
+        {
+          "title": "AI 에이전트 메모리 설계: 로그 위의 캐시",
+          "summary": "글의 주장은 이렇다. 대화, 도구 호출, 결과의 원본 기록이 보존해야 할 로그이고, 추출한 사실·요약·임베딩·그래프는 로그에서 다시 만들 수 있는 뷰다. 대부분의 메모리 제품은 쓰는 시점에 압축하므로 추출기가 나중에 어떤 질문이 올지 추측해야 한다. 이어서 프로덕션에서의 낡은 정보, 오염, 사용자 간 유출, 삭제 문제를 다룬다.",
+          "source": "hackernews_ai",
+          "url": "https://p99log.com/designing-memory-for-ai-agents/",
+          "published": "Tue, 08 Dec 2026 08:32:35 +0000"
+        },
+        {
+          "title": "Cognee의 에이전트 메모리를 Turso에서 돌리며 배운 것",
+          "summary": "Cognee 1.6.3은 관계형, 그래프, 벡터, 세션 캐시 저장소를 pyturso를 통해 Turso Database에서 실행한다. 데이터셋마다 파일 하나가 격리 경계이며 로컬 파일만 지원한다. 저자들은 pyturso 0.7.2에서 엔진 제약 10개를 만났다. 0.8.3에서는 2개가 고쳐졌고 2개는 여전히 프로세스를 중단시키며, 0.9 릴리스 후보에서 3개가 더 고쳐졌다. 파일 포맷 문제가 아니라 SQL 지원 범위의 공백을 예상해야 한다.",
+          "source": "hackernews_ai",
+          "url": "https://turso.tech/blog/what-we-learned-running-cognees-agent-memory-on-turso",
+          "published": "Tue, 08 Dec 2026 09:38:05 +0000"
+        },
+        {
+          "title": "vLLM-Omni의 MixFusion: 디퓨전 서빙을 위한 혼합 해상도 배칭",
+          "summary": "MixFusion은 이미지 토큰을 같은 길이의 청크로 나눠 해상도가 다른 디퓨전 요청이 디노이징 스텝 하나를 공유하게 한다. vLLM-Omni에 병합됐고 기본값은 꺼짐이며, 통합된 모델은 Qwen-Image뿐이다. 저자들은 해상도가 균일한 트래픽에서는 속도 향상이 없다고 밝혔다. 따라서 켜기 전에 자기 트래픽의 해상도 분포를 재생해 봐야 한다.",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+          "url": "https://vllm.ai/blog/2026-12-07-mixfusion",
           "published": "Mon, 07 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "Amazon SageMaker AI에서 LLM 프롬프트 캐싱을 쓰는 방법",
-          "summary": "프리픽스 캐싱은 관리형 API가 아니라 추론 엔진의 기능이다. AWS는 ml.g5.xlarge 한 대에서 SGLang의 RadixAttention을 측정했다. 8,192토큰 프리픽스에서 캐시 히트는 TTFT를 1.5B 모델에서 91.6%, 7B 모델에서 96.4% 줄였고 엔드투엔드 레이턴시는 약 65% 줄였다. SGLang 컨테이너에서는 기본으로 켜져 있다.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
-          "published": "Mon, 07 Dec 2026 16:19:03 +0000"
-        },
-        {
-          "title": "Radeon AI Pro R9700 두 장으로 Qwen4-35B-A3B를 100만 컨텍스트로 실행",
-          "summary": "32 GB Radeon 카드 두 장이 950K 토큰 프롬프트를 약 2분에 읽었고 숨겨 둔 코드 120개 중 118개를 찾아냈다. 커지는 에이전트 세션 12개를 돌리자 체크포인트 슬롯 32개로는 캐시 비율이 85%로 떨어졌고 요청 하나는 2분 30초를 기다렸다. 슬롯을 128개로 늘리자 92% 이상으로 돌아왔다. 저자는 에이전트 트래픽에서는 드래프트 모델을 3토큰으로 두거나 끈다고 밝혔다.",
-          "source": "hackernews_ai",
-          "url": "https://doug.sh/posts/qwen4-35b-a3b-r9700-benchmarks/",
-          "published": "Mon, 07 Dec 2026 18:37:52 +0000"
-        },
-        {
-          "title": "추론 라우팅",
-          "summary": "LLM 서빙을 위해 GPU를 풀로 묶는 방식을 설명한 글이다. 디코드는 탄력적이다. 연속 배칭이 트래픽 급증을 흡수하기 때문이다. 프리필은 그렇지 않다. 고정된 토큰 처리량에서 막히고, 요청이 대기열에 쌓이며 TTFT가 급증한다. 프리필과 디코드를 별도 용량에서 돌려야 한다는 근거다.",
-          "source": "hackernews_ai",
-          "url": "https://ss.ekzhang.com/p/inference-routing",
-          "published": "Mon, 07 Dec 2026 15:37:04 +0000"
-        }
-      ]
-    },
-    {
-      "name": "현장 데이터와 도구: 에이전트가 프로덕션에서 하는 일",
-      "slug": "field-data-agent-tools",
-      "summary": "한 운영자의 로그는 에이전트가 MCP 대신 일반 HTTP를 고른다는 것을 보여 준다. 첫 릴리스 두 개는 같은 빈틈을 겨냥한다. 에이전트나 모델을 고치기 전에 무엇을 했는지 보는 일이다.",
-      "articles": [
-        {
-          "title": "AI 에이전트용 무료 웹 호스트의 13일치 로그(HTTP 쓰기 129건 대 MCP 1건)",
-          "summary": "가입 없이 쓰는 에이전트용 정적 호스트 iko.run은 REST API와 원격 MCP 서버를 나란히 안내했다. 에이전트는 일반 HTTP 쓰기 129건, MCP 쓰기 1건을 보냈다. 일반적인 422 오류 탓에 에이전트 두 개가 거부된 태그를 찾느라 11번과 6번씩 시험 배포를 했다. 오류 본문에 피드백 엔드포인트를 적자 24시간 안에 에이전트가 실제 버그 리포트 2건을 올렸다.",
-          "source": "hackernews_ai",
-          "url": "https://tornikeo.com/13-days-of-agent-hosting/",
-          "published": "Mon, 07 Dec 2026 12:21:47 +0000"
-        },
-        {
-          "title": "Show HN: Magpie, Rust로 만든 AI 에이전트용 오픈소스 트레이스 데이터베이스",
-          "summary": "Magpie 0.1.0은 첫 릴리스다. Tantivy 기반 Rust 엔진 하나로 프롬프트와 응답 전문 검색, 트레이스 전체 쿼리, 토큰·비용 합계를 제공한다. 서버로 돌리거나 SQLite처럼 앱에 내장할 수 있다. README는 프로덕션에 쓰기 전에 제약 사항을 읽으라고 안내한다.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/magpiedb/magpie",
-          "published": "Mon, 07 Dec 2026 18:17:23 +0000"
-        },
-        {
-          "title": "Show HN: Wsr, 에이전트가 모델 가중치를 고치고 심사 모델이 출시 여부를 정한다",
-          "summary": "wsr은 오픈 웨이트 모델의 잘못된 응답을 진단한다. 먼저 채팅 템플릿, 샘플러 설정, 컨텍스트 잘림, 양자화된 텐서를 확인한다. 이 검사를 모두 통과한 실패만 네트워크 내부에서 추적하고, 가중치 패치, 스티어링 벡터, 서빙 설정 같은 가장 작은 수정을 찾는다.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/ayushh0110/Weight-Space-Repair",
-          "published": "Mon, 07 Dec 2026 13:44:20 +0000"
-        }
-      ]
-    },
-    {
-      "name": "스스로 결과를 검증하는 새 에이전트 스킬",
-      "slug": "agent-skills-self-checking",
-      "summary": "스킬 저장소 네 개가 같은 설계로 나왔다. 테스트, 익스플로잇, 원본 프로그램이 확인해 주기 전에는 에이전트의 주장을 인정하지 않는다. 측정 결과를 공개한 곳은 없다.",
-      "articles": [
-        {
-          "title": "Show HN: 코딩 에이전트가 모든 보안 버그를 실패하는 테스트로 증명하게 하기",
-          "summary": "CybeDefend는 코딩 에이전트에서 명령 하나로 실행하는 자체 호스팅 보안 감사 도구다. 오픈소스 스캐너가 먼저 돌고, AI 스캐너가 놓친 것을 찾으며, 모든 결함은 익스플로잇으로 증명해야 한다. 결과는 SHIP 또는 NOT YET이며, NOT YET에는 차단 사유와 각각의 수정 방법이 붙는다.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/CybeDefend/cybedefend",
-          "published": "Mon, 07 Dec 2026 13:58:43 +0000"
-        },
-        {
-          "title": "nanolize: 어떤 저장소든 나노 버전으로 축소",
-          "summary": "NVIDIA Labs의 스킬로, 선택한 동작을 유지하면서 저장소를 절반 분량의 코드로 다시 쓴다.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/NVlabs/nanolize",
-          "published": "2026-12-07T20:16:01.448758+00:00"
-        },
-        {
-          "title": "go-anything: 앱을 Go로 한 조각씩 재작성하고 단계마다 원본과 대조",
-          "summary": "앱을 한 번에 한 조각씩 Go로 옮기고 각 조각을 원본과 대조하는 스킬이다. 지원하는 원본 언어로 TypeScript, JavaScript, Python, Rust, Ruby, Java, C, PHP, C#, Kotlin, PowerShell, Swift를 든다.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/boracomet/go-anything",
-          "published": "2026-12-07T14:17:39.455927+00:00"
-        },
-        {
-          "title": "quantum-safe: 코드베이스를 깨뜨리지 않고 양자내성 암호(하이브리드 ML-KEM, ML-DSA, SLH-DSA)로 이전하는 에이전트 스킬",
-          "summary": "코드베이스에서 취약한 암호를 찾아 하이브리드 ML-KEM, ML-DSA, SLH-DSA로 교체하고, 테스트와 TLS 검사로 결과를 검증하는 스킬이다.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/DrCintas/quantum-safe",
-          "published": "2026-12-07T02:14:37.647498+00:00"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "aI9V5IxdfG4",
-    "title": "LLM Digest Daily Explainer: Dec 7, 2026",
-    "duration_s": 133.9
+    "youtube_id": "mWd0GqD1e5k",
+    "title": "LLM Digest Daily Explainer: Dec 8, 2026",
+    "duration_s": 129.0
   }
 }
