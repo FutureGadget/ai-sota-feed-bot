@@ -2428,22 +2428,24 @@
         setDateRangeDays(valid ? days : 1);
       }
 
-      const labels = p.getAll('label').flatMap((v) => String(v).split(','));
+      const labels = p.getAll('label').flatMap((v) => String(v).split(',')).map(normalizeLabel).filter(Boolean);
       // No labels in the URL → fall back to the reader's pinned defaults, or the
       // finishable "Brief" lens (everything except releases) when nothing is
       // pinned. A share landing clears filters so pinned topics / the Brief lens
-      // can't hide the very story the reader came for.
+      // can't hide the very story the reader came for. ?label=all is the All
+      // view, which has no label to write.
       const fallbackLabels = pendingSharedItemUrl
         ? []
         : (pinnedLabelsState.length ? pinnedLabelsState : DEFAULT_SECTION_LABELS);
-      setSelectedLabels(labels.some((l) => normalizeLabel(l)) ? labels : fallbackLabels);
+      setSelectedLabels(labels.length ? labels.filter((l) => l !== ALL_VIEW_LABEL) : fallbackLabels);
     }
 
     function syncUrlFromFilters() {
       const p = new URLSearchParams();
       if (viewState === 'saved') p.set('view', 'saved');
       if (searchQueryState.trim()) p.set('q', searchQueryState.trim());
-      for (const l of getSelectedLabels()) p.append('label', l);
+      const labels = getSelectedLabels();
+      for (const l of labels.length ? labels : [ALL_VIEW_LABEL]) p.append('label', l);
 
       if (customRangeState.from || customRangeState.to) {
         if (customRangeState.from) p.set('from', customRangeState.from);
@@ -2506,6 +2508,8 @@
 
     // The homepage default when the reader hasn't pinned their own topics.
     const DEFAULT_SECTION_LABELS = ['brief'];
+    // The All view in the URL. A URL without a label means the default view.
+    const ALL_VIEW_LABEL = 'all';
 
     // Display labels for the per-card format badge (it.type). Now that Papers
     // folded into Research, this badge is the only paper/research/release signal,

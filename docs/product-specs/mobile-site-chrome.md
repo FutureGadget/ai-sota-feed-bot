@@ -132,6 +132,14 @@ they do not move into Editor's Desk.
 Unavailable previous/next directions are natively disabled or omitted. Context
 changes preserve their existing URL and history behavior.
 
+Every live-feed view writes its own URL, so a reload, a shared link or Back
+opens the view the reader left: `?label=brief`, `?label=all`,
+`?label=<section>` for a More view, and `?view=saved`. A URL with no label
+opens the reader's pinned topics, or Brief when nothing is pinned. Before
+2026-12-08, All wrote no label and came back as Brief:
+
+![Home at 390px after choosing All, leaving and pressing Back](../assets/all-view-url-2026-12-08/home-390-back.jpg)
+
 ## Shared responsive structure
 
 All pages use the same semantic hierarchy:

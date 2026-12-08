@@ -69,7 +69,48 @@ function pageViews(file) {
   };
 }
 
+// The page's URL writer and reader with the real view and label functions, so a
+// view can be written to the address bar and read back as a reload would.
+function pageUrl(file) {
+  const source = fs.readFileSync(new URL(file, ROOT), 'utf8');
+  const context = vm.createContext({ URLSearchParams });
+  vm.runInContext(uiRuntime(source), context);
+  vm.runInContext(`
+    ${['FEED_VIEWS', 'LABEL_VIEWS', 'SECTION_VALUES', 'DEFAULT_SECTION_LABELS', 'ALL_VIEW_LABEL'].map((name) => extractConst(source, name)).join('\n')}
+    const FEEDBACK_SIGNAL_SET = new Set();
+    let viewState = 'feed', limitState = '200', searchQueryState = '', presetDaysState = '1';
+    let customRangeState = { from: '', to: '' };
+    let pendingSharedItemUrl = '', landingUtmSource = '', pendingFeedbackSignal = '';
+    let pinnedLabelsState = [];
+    let selectedLabelsState = new Set();
+    window.location = { search: '', pathname: '/' };
+    const history = { replaceState: (_state, _title, url) => { window.location.search = url.startsWith('?') ? url : ''; } };
+    const document = { getElementById: () => null };
+    const setSearchVisible = () => {}, syncRangeSelect = () => {}, renderSelectedLabelsChips = () => {}, syncViewControls = () => {};
+    const setFeedStatus = () => {}, refreshFeed = () => {};
+    const setDateRangeDays = (days) => { presetDaysState = String(days); };
+    ${['normalizeLabel', 'getSelectedLabels', 'setSelectedLabels', 'activeSection', 'currentViewKey', 'selectView', 'readFiltersFromUrl', 'syncUrlFromFilters'].map((name) => extractFunction(source, name)).join('\n')}
+    globalThis.url = {
+      choose: (key) => { selectView(key); syncUrlFromFilters(); return window.location.search; },
+      reload: () => { viewState = 'feed'; selectedLabelsState = new Set(); readFiltersFromUrl(); return currentViewKey(); },
+      pin: (labels) => { pinnedLabelsState = labels; },
+    };
+  `, context);
+  return context.url;
+}
+
 for (const [code, file] of PAGES) {
+  test(`${code}: every view survives a reload of the URL it writes`, () => {
+    for (const key of VIEWS_BEFORE) {
+      for (const pinned of [[], ['research']]) {
+        const url = pageUrl(file);
+        url.pin(pinned);
+        const search = url.choose(key);
+        assert.equal(url.reload(), key, `${key} (pinned ${pinned}) wrote ${search}`);
+      }
+    }
+  });
+
   test(`${code}: every view the old tab bar offered is a tab or a More option`, () => {
     const views = pageViews(file);
     const shown = views.shown();

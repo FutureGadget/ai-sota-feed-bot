@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-08 (The home page's All view writes `?label=all`)
+
+- **Decision:** `syncUrlFromFilters` in `ui/templates/index.html` writes `label=all` when no label is selected, and `readFiltersFromUrl` reads `label=all` as no label. `all` never reaches `/api/feed`.
+- **Context / Problem:** All has no label, so its URL was the bare `/` (or `/?days=7`). A URL without a label opens the default view, Brief (or the reader's pinned topics), so a reload, a shared link or Back after leaving the page put an All reader on Brief, every language and both widths. The view switch uses `history.replaceState`, so returning to the page is the common way to reload it.
+- **Options considered:** Make an empty selection the default (rejected: Brief is the product's default view). Keep the view in `localStorage` (rejected: it would override shared links, and the URL already carries every other view).
+- **Rationale:** The URL is how every other view survives a reload; All was the one view it could not express.
+- **Impact:** `ui/templates/index.html` and the four generated home pages, `tests/test_home_feed_views.mjs`, `docs/product-specs/mobile-site-chrome.md`. Old `/` and `/?days=` links still open Brief.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-08 (Client-rendered shells hold the fold while they load)
 
 - **Decision:** The initial placeholder of `/storylines` (`web/storyline.html`), `/models` (`web/models.html`) and `/playbook` (`ui/templates/playbook.html`, every language) is `class="state state-loading"`, and each page's own style block adds `section:has(> .state-loading) { min-height:100vh; }`.
