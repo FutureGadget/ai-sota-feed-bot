@@ -1,46 +1,43 @@
 {
  "date": "2026-12-08",
  "diagnostics": {
-  "admitted": 5,
-  "candidates": 643,
+  "admitted": 3,
+  "candidates": 651,
   "duplicate_url": 17,
-  "items": 95,
-  "keeps": 351,
-  "new": 5,
+  "items": 98,
+  "keeps": 356,
+  "new": 3,
   "off_topic": 65,
-  "prior_story": 48,
+  "prior_story": 49,
   "rejected_gate": {
    "insufficient_evidence": 24,
    "judge_drop": 50,
    "off_topic": 65,
-   "score_low": 125
+   "score_low": 128
   },
   "rejected_quota": {
-   "role_quota": 184,
-   "source_quota": 11
+   "role_quota": 196
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 183,
-   "role_quota:noise": 1,
-   "source_quota:new": 7,
-   "source_quota:noise": 3,
-   "source_quota:release": 1
+   "role_quota:new": 191,
+   "role_quota:noise": 4,
+   "role_quota:release": 1
   },
   "releases": 30,
-  "reviews": 153,
+  "reviews": 156,
   "role_counts": {
    "community": 1,
-   "default": 1,
-   "first_party": 3
+   "first_party": 1,
+   "practitioner": 1
   },
   "role_quota_exempted": 8,
   "run_candidates": 140,
   "source_quota_exempted": 13,
   "stale_story": 31,
   "stamped_previous_day": 0,
-  "stories": 379,
+  "stories": 384,
   "unjudged": 24,
-  "updated": 11,
+  "updated": 13,
   "written": true
  },
  "items": {
@@ -374,7 +371,7 @@
     "release_lane": 0.07
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "codex"
@@ -392,7 +389,7 @@
    "reader_score": 0.1858,
    "release_tier": null,
    "score_at_first_seen": 0.1858,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "frontier_official",
    "source": "openai_blog",
    "source_count": 1,
@@ -462,7 +459,7 @@
    "time_decay_factor": 0.993,
    "title": "codex rust-v0.176.0-alpha.38",
    "traction": {
-    "github_stars": 137645
+    "github_stars": 137657
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.38",
@@ -523,7 +520,7 @@
    "time_decay_factor": 0.998,
    "title": "codex rust-v0.176.0-alpha.39",
    "traction": {
-    "github_stars": 137645
+    "github_stars": 137657
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.39",
@@ -584,7 +581,7 @@
    "time_decay_factor": 0.996,
    "title": "codex rust-v0.176.0-alpha.40",
    "traction": {
-    "github_stars": 137645
+    "github_stars": 137657
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.40",
@@ -645,7 +642,7 @@
    "time_decay_factor": 0.992,
    "title": "codex rust-v0.176.0-alpha.41",
    "traction": {
-    "github_stars": 137645
+    "github_stars": 137657
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.41",
@@ -828,7 +825,7 @@
    "time_decay_factor": 0.995,
    "title": "codex rust-v0.176.0-alpha.44",
    "traction": {
-    "github_stars": 137645
+    "github_stars": 137657
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.44",
@@ -897,6 +894,63 @@
    "utility": 0.0231,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
+   "why_it_matters": ""
+  },
+  "model:gemini|title:gemini decisions api answers questions on multimodal inputs in milliseconds with": {
+   "admission_rank": 96,
+   "admitted_at": "2026-12-08T21:10:54.379218+00:00",
+   "also_covered": [],
+   "brief": "Google DeepMind introduced the Gemini Decisions API and the gemini-decision-1 model, which score candidate answers in a single forward pass rather than generating text, and return calibrated probabilities with a confidence score. Google reports median end-to-end latency of 150–250 ms, a 256K-token context window, and pricing of $0.10 per million input tokens with no output-token charges, with the shared input billed once regardless of question count. The API supports three question types: yes/no, choice with 2 to 255 options, and score against an ordered rubric. Questions are evaluated independently and cannot see each other, and the API lacks context caching, the Batch API, and support for conversation-history or tool-call blocks, so developers must serialize multi-turn context as text and use the Interactions API for generated text or tool calls.",
+   "content_excerpt": "InfoQ Homepage News Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text Google DeepMind has recently introduced the Gemini Decisions API and its underlying model, Gemini Decision 1 ( gemini-decision-1 ), which answers up to 1,000 yes/no, choice, and rubric questions in one request, all evaluated against a shared input that can mix text, images, audio, video, and PDFs. Rather than generating text token by token, the model scores candidate answers in a single forward pass and returns calibrated probabilities with a confidence score. Google reports median end-to-end latency of 150–250 ms across multimodal inputs and contexts up to 16K tokens, and the model is billed only for input tokens. The Decisions API targets bounded choices such as tool selection, model routing, policy checks, and context grading, where application code needs a value it can act on rather than an explanation. The shared input and all questions must fit within a 256K-token context window . On those contexts, Google also reports median model compute of 50–100 ms and latency that stays nearly flat between 1 and 100 questions per request. Pricing is $0.10 per million input tokens with no output-token charges, and the shared input is billed once regardless of question count. Google also claims it is nearly 5x cheaper than Gemini 3.5 Flash-Lite and has the lowest calibration error in its benchmarks. The Gemini Decisions API documentation defines three question types. A yes/no question ( noul in the API) returns the probability that a condition holds; a choice question selects one of 2 to 255 options and returns a probability for each option; and a score question rates the input against an ordered rubric, returning a probability-weighted average of the rubric levels. Questions are evaluated independently and cannot see one another, so for decisions that depend on another answer, the documentation suggests a follow-up request or asking both questions and ignoring the answer that isn't needed. The Gemini Decisions API does not support context caching or the Batch API, and it does not accept conversation-history or tool-call blocks, so multi-turn context must be serialized as text. For generated text, extraction, or tool calls, Google directs developers to the Interactions API . Google says several of its own products already use the API: Gemini Notebook routes queries between models with up to 40% lower latency for everyday requests, the rapid canva",
+   "first_seen": "2026-12-08T21:10:54.379218+00:00",
+   "id": "721868e349582204",
+   "image_url": "https://res.infoq.com/news/2026/12/gemini-decisions-api/en/headerimage/generatedHeaderImage-1796703211159.jpg",
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.99,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-08T21:10:18.523110+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.95,
+   "judge_signals": {
+    "corporate_marketing": 0.02,
+    "keep": 0.95,
+    "platform_relevant": 0.95,
+    "release_lane": 0.14
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.996,
+   "published": "Tue, 08 Dec 2026 20:49:00 GMT",
+   "rank_at_first_seen": 96,
+   "reader": {
+    "actionable": 0.69,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.9,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.8239,
+   "release_tier": null,
+   "score_at_first_seen": 0.8239,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "infoq_ai_ml",
+   "source_count": 1,
+   "source_role": "practitioner",
+   "source_tune": 0.0,
+   "story_cluster_id": "9b48dc776dd5f679",
+   "story_key": "model:gemini|title:gemini decisions api answers questions on multimodal inputs in milliseconds with",
+   "summary_1line": "Google DeepMind has released the Gemini Decisions API and its model gemini-decision-1, which returns calibrated probabilities for up to 1,000 yes/no, choice, or rubric questions over one shared multimodal input without generating text.",
+   "time_decay_factor": 0.996,
+   "title": "Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text",
+   "type": "news",
+   "url": "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "utility": 0.8239,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
    "why_it_matters": ""
   },
   "model:gemini|title:google to pull gemini argon from ai studio route its api reqs to carbon 15 dec": {
@@ -1558,7 +1612,7 @@
    "time_decay_factor": null,
    "title": "Show HN: Agent Capsule – Commit interoperable context, migrate across harnesses",
    "traction": {
-    "github_stars": 41,
+    "github_stars": 51,
     "hn_comments": 0,
     "hn_points": 1
    },
@@ -2078,7 +2132,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.966,
@@ -2094,7 +2148,7 @@
    "reader_score": 0.3645,
    "release_tier": null,
    "score_at_first_seen": 0.3645,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "cloud_platform_updates",
    "source": "google_cloud_blog",
    "source_count": 1,
@@ -2136,7 +2190,7 @@
     "release_lane": 0.06
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -2154,7 +2208,7 @@
    "reader_score": 0.1223,
    "release_tier": null,
    "score_at_first_seen": 0.1223,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_analysis",
    "source": "langchain_blog",
    "source_count": 1,
@@ -3103,6 +3157,64 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:get transcripts in seconds with the new amazon transcribe synchronous api": {
+   "admission_rank": 97,
+   "admitted_at": "2026-12-08T21:10:54.379218+00:00",
+   "also_covered": [],
+   "brief": "Amazon Transcribe introduced the TranscribeAudio synchronous API on November 20, 2026, to provide transcripts in one request and response, with no job to start, no status to poll, and no connection to keep open. It uses the same transcription engine as batch transcription and suits interactive applications that already have the full recording, such as voicemails, support call recordings, and push-to-talk or voice-note flows. The API supports word-level timestamps, smart formatting, language selection or identification, speaker diarization, channel identification, custom vocabulary, vocabulary filtering, and PII redaction in one call, and custom vocabularies and filters can be sent with the request itself. Audio is limited to 1 hour, so longer files or bulk processing should use batch transcription, while streaming remains the choice when the agent must respond while the user is still speaking.",
+   "content_excerpt": "Before November 20, 2026, you had two options for transcription of recorded audio with Amazon Transcribe service. Batch transcription is built for throughput: you upload audio to Amazon Simple Storage Service (Amazon S3), start a transcription job, and poll for completion or wait for a notification. Streaming transcription is built for live audio: you open a persistent connection and send audio in chunks as it’s captured. On November 20, 2026, we introduced the Amazon Transcribe synchronous API, TranscribeAudio . There’s no job to start, no status to poll, and no connection to keep open. You get transcripts back in a single response using the same transcription engine as Amazon Transcribe batch transcription, along with the Amazon Transcribe features you already use. The synchronous API fills the gap between the batch and stream for interactive applications that already have the whole file. With the new Amazon Transcribe synchronous API, you send a complete audio file in one request and get the full transcript back in a single response within seconds. Many speech applications work with audio that’s already recorded: a voicemail, a recorded support call, a video clip, or a voice note a user just uploaded. These applications need the transcript right away, while the user is still waiting. In this post, we show when to use the synchronous API, what it supports, and how to make your first request. We also show how to move an existing batch workload to it. Choose the API based on how your audio arrives and how quickly you need the result: For voice applications, use the synchronous API when you capture the complete user turn before you process it, as in push-to-talk, voice notes, and turn-based assistants. Use streaming transcription when the agent must react while the user is still speaking, such as barge-in or full-duplex conversations. The synchronous API supports these Amazon Transcribe features in a single request and response: The synchronous API gives you a full transcript with word-level timestamps, smart formatting, language selection or identification, speaker diarization, channel identification, custom vocabulary, vocabulary filtering, and PII redaction, all in one request. Because you can send custom vocabularies and vocabulary filters with the request, you don’t need a separate setup step before your first call. The synchronous API accepts audio up to 1 hour. For longer audio, or for bulk processing, use batch transcription. For best accuracy, use",
+   "first_seen": "2026-12-08T21:10:54.379218+00:00",
+   "id": "20cfd051314a3572",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.98,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2026-12-08T21:10:18.522944+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.8,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.8,
+    "platform_relevant": 0.93,
+    "release_lane": 0.22
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
+   "llm_category": "frontier_product",
+   "matched_topics": [],
+   "prefilter_score": 1.996,
+   "published": "Tue, 08 Dec 2026 21:02:36 +0000",
+   "rank_at_first_seen": 97,
+   "reader": {
+    "actionable": 0.59,
+    "distance": "far",
+    "job": "changed",
+    "measured": 0.05,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.1431,
+   "release_tier": null,
+   "score_at_first_seen": 0.1431,
+   "seen_count": 1,
+   "slot": "vendor_general_updates",
+   "source": "aws_ml_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_summary_1line": "Amazon Transcribe now offers a synchronous transcription API, TranscribeAudio. Send a complete audio file in one request and get the full transcript back in a single response within seconds, with batch-level accuracy and no job to start, no status to poll, and no streaming connec",
+   "source_tune": null,
+   "story_cluster_id": "09a808dd14c22fc4",
+   "story_key": "story|title:get transcripts in seconds with the new amazon transcribe synchronous api",
+   "summary_1line": "Amazon Transcribe adds a synchronous TranscribeAudio API that returns a full transcript in a single response for complete audio files up to 1 hour, with no job or polling.",
+   "time_decay_factor": null,
+   "title": "Get transcripts in seconds with the new Amazon Transcribe synchronous API",
+   "type": "news",
+   "url": "https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/",
+   "utility": 0.1431,
+   "utility_basis": "reader",
+   "v2_slot": "vendor_general_updates",
+   "why_it_matters": ""
+  },
   "story|title:good writing with or without an agent": {
    "admission_rank": 58,
    "admitted_at": "2026-12-08T10:08:36.461128+00:00",
@@ -3246,7 +3358,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.991,
@@ -3262,7 +3374,7 @@
    "reader_score": 0.2283,
    "release_tier": null,
    "score_at_first_seen": 0.2283,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "vendor_general_updates",
    "source": "aws_ml_blog",
    "source_count": 1,
@@ -3455,7 +3567,7 @@
    "time_decay_factor": 0.987,
    "title": "jolteon: Pure-Rust/WASM zero-dependency headless 3D renderer with opt-in Apple Metal 3 HW-BVH + MetalSR/MetalRR",
    "traction": {
-    "github_stars": 162
+    "github_stars": 166
    },
    "type": "news",
    "url": "https://github.com/wrong-nebula/jolteon",
@@ -3613,7 +3725,7 @@
     "release_lane": 0.15
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.968,
@@ -3629,7 +3741,7 @@
    "reader_score": 0.2424,
    "release_tier": null,
    "score_at_first_seen": 0.2424,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "cloud_platform_updates",
    "source": "cloudflare_blog",
    "source_count": 1,
@@ -3733,7 +3845,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agentic",
@@ -3753,7 +3865,7 @@
    "reader_score": 0.2731,
    "release_tier": null,
    "score_at_first_seen": 0.2731,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "video_watch",
    "source": "ai_native_dev",
    "source_count": 1,
@@ -3951,7 +4063,7 @@
    "title": "Show HN: Ooz – Run AI agents like Docker containers, fork them like Git commits",
    "traction": {
     "github_stars": 8,
-    "hn_comments": 1,
+    "hn_comments": 2,
     "hn_points": 3
    },
    "type": "news",
@@ -4049,7 +4161,7 @@
     "release_lane": 0.06
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "claude code"
@@ -4067,7 +4179,7 @@
    "reader_score": 0.4732,
    "release_tier": null,
    "score_at_first_seen": 0.4732,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "frontier_official",
    "source": "claude_dev_blog",
    "source_count": 1,
@@ -4108,7 +4220,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -4126,7 +4238,7 @@
    "reader_score": 0.0219,
    "release_tier": null,
    "score_at_first_seen": 0.0219,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "vendor_general_updates",
    "source": "nvidia_blog",
    "source_count": 1,
@@ -4205,6 +4317,73 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:self hosted agent runtime for products without infrastructure overhead": {
+   "admission_rank": 98,
+   "admitted_at": "2026-12-08T21:10:54.379218+00:00",
+   "also_covered": [],
+   "brief": "The creators built Dispach because no existing option offered an HTTP API that runs a full agent stack with a collaborative environment where agents and people work together. Dispach is a lightweight runtime that users can call via an API or SDK, so they do not have to design or operate the backend or cloud infrastructure it runs on. It uses a silo-based architecture, which lets teams add team-specific features. The authors also studied a containment floor, benchmarked their harness against other agent harnesses on different models, and published the results in an arXiv paper with the benchmark in the repository. They have released the project as open source and say they are seeking outside feedback on their work.",
+   "content_excerpt": "",
+   "first_seen": "2026-12-08T21:10:54.379218+00:00",
+   "id": "ad0f870a77c8a235",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.82,
+   "judge_evidence_chars": 2030,
+   "judge_judged_at": "2026-12-08T18:06:54.939685+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.72,
+   "judge_signals": {
+    "corporate_marketing": 0.13,
+    "keep": 0.72,
+    "platform_relevant": 0.98,
+    "release_lane": 0.11
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-08T18:07:28.495436+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "harness",
+    "eval"
+   ],
+   "prefilter_score": 1.935,
+   "published": "Tue, 08 Dec 2026 17:02:46 +0000",
+   "rank_at_first_seen": 98,
+   "reader": {
+    "actionable": 0.46,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.39,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1309,
+   "release_tier": null,
+   "score_at_first_seen": 0.1309,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "48cfa4d7bb03baeb",
+   "story_key": "story|title:self hosted agent runtime for products without infrastructure overhead",
+   "summary_1line": "Dispach is a self-hosted, open-source agent runtime callable over HTTP or an SDK, built for products needing agents and collaborative team spaces without managing backend infrastructure.",
+   "time_decay_factor": 0.985,
+   "title": "Show HN: Self-hosted agent runtime for products without infrastructure overhead",
+   "traction": {
+    "github_stars": 2,
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/blivius/dispach",
+   "utility": 0.1309,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent, harness, eval."
+  },
   "story|title:specter3 embeddings for scientific search and patent retrieval": {
    "admission_rank": 95,
    "admitted_at": "2026-12-08T20:10:10.705713+00:00",
@@ -4228,7 +4407,7 @@
     "release_lane": 0.26
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "research",
    "matched_topics": [
     "eval"
@@ -4246,7 +4425,7 @@
    "reader_score": 0.2046,
    "release_tier": null,
    "score_at_first_seen": 0.2046,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "huggingface_blog",
    "source_count": 1,
@@ -4381,7 +4560,7 @@
    "time_decay_factor": 0.992,
    "title": "Show HN: StackX – Local CLI to audit, fix, and sync AI coding configs",
    "traction": {
-    "github_stars": 3,
+    "github_stars": 4,
     "hn_comments": 0,
     "hn_points": 1
    },
@@ -4443,8 +4622,8 @@
    "time_decay_factor": null,
    "title": "State of AI 2026 by OpenRouter",
    "traction": {
-    "hn_comments": 7,
-    "hn_points": 26
+    "hn_comments": 68,
+    "hn_points": 185
    },
    "type": "news",
    "url": "https://openrouter.ai/state-of-ai/2026",
@@ -4662,7 +4841,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agentic"
@@ -4680,7 +4859,7 @@
    "reader_score": 0.3444,
    "release_tier": null,
    "score_at_first_seen": 0.3444,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "practitioner_analysis",
    "source": "latent_space",
    "source_count": 1,
@@ -4721,7 +4900,7 @@
     "release_lane": 0.1
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -4741,7 +4920,7 @@
    "reader_score": 0.3978,
    "release_tier": null,
    "score_at_first_seen": 0.3978,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -4754,7 +4933,7 @@
    "title": "Unhobbling Agent Harnesses",
    "traction": {
     "hn_comments": 0,
-    "hn_points": 1
+    "hn_points": 3
    },
    "type": "news",
    "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
@@ -4914,7 +5093,7 @@
     "release_lane": 0.23
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T20:10:10.705713+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "frontier_product",
    "matched_topics": [],
    "prefilter_score": 1.933,
@@ -4930,7 +5109,7 @@
    "reader_score": 0.0285,
    "release_tier": null,
    "score_at_first_seen": 0.0285,
-   "seen_count": 21,
+   "seen_count": 22,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -5229,7 +5408,7 @@
     "release_lane": 0.29
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-08T19:07:31.984062+00:00",
+   "last_seen": "2026-12-08T21:10:54.379218+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.982,
@@ -5245,7 +5424,7 @@
    "reader_score": 0.7183,
    "release_tier": null,
    "score_at_first_seen": 0.7183,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -5258,7 +5437,7 @@
    "title": "Workload Authorization Grant: an open standard for secure agent access",
    "traction": {
     "hn_comments": 0,
-    "hn_points": 2
+    "hn_points": 3
    },
    "type": "news",
    "url": "https://claude.com/resources/articles/workload-authorization-grant",
@@ -5891,5 +6070,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-08T20:10:10.705713+00:00"
+ "updated_at": "2026-12-08T21:10:54.379218+00:00"
 }
