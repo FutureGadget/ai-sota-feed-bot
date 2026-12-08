@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-08 (The Model Release Radar list keeps its controls in the URL)
+
+- **Decision:** `web/models.html` reads Order by, Frontier only and Show all from `?sort=`, `?frontier=1` and `?all=1` (`readListState`) and writes them back with `history.replaceState` on every draw (`listStateSearch`). The default state writes no parameter, and other parameters and the hash are kept.
+- **Context / Problem:** The three controls lived only in local variables. A reader who ordered `/models` by price, opened the full list, opened a model and pressed Back (or reloaded) got the top 30 by intelligence again at the top of the page, so the place they were comparing from was gone, and the list could not be shared or bookmarked. The browser's back/forward cache can hide this on desktop Chrome, but mobile browsers evict it often and a reload or a shared link never has it.
+- **Options considered:** `sessionStorage` (rejected: a shared link or a new tab would not carry the view, and the home page already uses the URL for its views). `history.pushState` per change (rejected: every toggle would become a Back step).
+- **Rationale:** The URL is the one place that a reload, Back and a shared link all read, the same choice as the home page's `?label=all`.
+- **Impact:** `web/models.html`, `tests/test_models_surface.py` (round-trip and default tests that run the page's functions in Node), the spec's "Presentation and frontier". Before and after at 390px: `docs/assets/models-list-state-2026-12-08/`.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-08 (A static page's edition picker names the edition on screen after Back)
 
 - **Decision:** `PAGE_JS` in `pipeline/render_static_pages.py` adds a `pageshow` listener that selects the `#archive` option marked `selected` in the page's markup.

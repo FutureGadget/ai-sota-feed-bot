@@ -469,6 +469,28 @@
       return { distinctCount: distinct.length, scopedCount: scoped.length, frontierCount, visible };
     }
 
+    // The list's controls live in the URL (?sort=, ?frontier=1, ?all=1), so a
+    // reload, Back and a shared link reopen the list the reader left. The
+    // default state writes no parameter; an unknown sort key reads as default.
+    function readListState(search, sortOptions, defaultSort) {
+      const params = new URLSearchParams(search);
+      return {
+        sort: sortOptions.find((o) => o.key === params.get('sort')) || defaultSort,
+        frontierOnly: params.get('frontier') === '1',
+        showingAll: params.get('all') === '1',
+      };
+    }
+
+    function listStateSearch(search, state, defaultSort) {
+      const params = new URLSearchParams(search);
+      const put = (name, value) => (value ? params.set(name, value) : params.delete(name));
+      put('sort', state.sort.key === defaultSort.key ? '' : state.sort.key);
+      put('frontier', state.frontierOnly ? '1' : '');
+      put('all', state.showingAll ? '1' : '');
+      const query = params.toString();
+      return query ? `?${query}` : '';
+    }
+
     // ---- ranked list rows ----
     function renderRow(m, rank, activeSort) {
       const isFrontier = isOnFrontier(m, activeSort.frontierMetric);
@@ -614,14 +636,21 @@
       document.getElementById('jsonLink').href = '/models-data.json';
 
       const aaAvailable = aaIndexAvailable(models);
-      let activeSort = aaAvailable ? SORT_OPTIONS[0] : FALLBACK_SORT;
-      let frontierOnly = false;
-      let showingAll = false;
+      const defaultSort = aaAvailable ? SORT_OPTIONS[0] : FALLBACK_SORT;
+      let { sort: activeSort, frontierOnly, showingAll } =
+        readListState(location.search, aaAvailable ? SORT_OPTIONS : [], defaultSort);
 
       const root = document.getElementById('radar');
 
       function draw() {
-        const view = buildView(models, activeSort, frontierOnly, showingAll);
+        let view = buildView(models, activeSort, frontierOnly, showingAll);
+        // The toggle is hidden when nothing is on the frontier; never leave its filter on.
+        if (frontierOnly && !view.frontierCount) {
+          frontierOnly = false;
+          view = buildView(models, activeSort, frontierOnly, showingAll);
+        }
+        const search = listStateSearch(location.search, { sort: activeSort, frontierOnly, showingAll }, defaultSort);
+        if (search !== location.search) history.replaceState(history.state, '', location.pathname + search + location.hash);
 
         const metaParts = [`${view.distinctCount} models tracked`];
         if (frontierOnly) metaParts.push(`${view.frontierCount} on the frontier`);
