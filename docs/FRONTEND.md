@@ -39,7 +39,8 @@ links.
 - Shared JavaScript moves existing semantic nodes into native dialogs; it does
   not create the only copy of a link or action.
 - Never add horizontal scrolling to global navigation or page actions.
-- A client-rendered shell (`/storylines`, `/models`, `/playbook`) marks its
+- A client-rendered shell (`/storylines`, `/models`, `/playbook`,
+  `/playbook/lab/<slug>`) marks its
   initial placeholder `class="state state-loading"` and reserves the fold with
   `section:has(> .state-loading) { min-height:100vh; }`, so the footer never
   paints under a one-line "Loading…" and jumps when the first render lands
@@ -47,6 +48,7 @@ links.
   keep plain `.state`. While the API was pending, before and after:
   ![Storylines, 1280px](assets/shell-loading-2026-12-08/storylines-1280.jpg)
   ![Playbook, 390px dark](assets/shell-loading-2026-12-08/playbook-390-dark.jpg)
+  ![Skill Lab record, 1280px](assets/shell-loading-2026-12-08/skill-lab-1280.jpg)
 - Generated pages are changed only through `pipeline/render_static_pages.py`.
   The home page in every language is changed only through
   `ui/templates/index.html` and `config/ui/<code>.json`
