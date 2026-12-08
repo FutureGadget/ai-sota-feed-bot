@@ -1,0 +1,201 @@
+# Experiment 2: wiki flattening, must_consider and filed stories, judge_score floors.
+defaults:
+  only: [wiki]
+variants:
+- {name: flat-story, wiki_rows: story}
+- {name: flat-area, wiki_rows: area}
+- name: mc-judge-withfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: judge_score}
+  must_consider: {rule: reader, exclude_filed: false}
+- name: mc-judge-exfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: judge_score}
+  must_consider: {rule: reader, exclude_filed: true}
+- name: mc-judge-top-withfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: judge_score}
+  must_consider: {rule: top}
+- name: mc-judge-top-exfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: judge_score}
+  must_consider: {rule: top, exclude_filed: true}
+- name: mc-reader-plain-withfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+  must_consider: {rule: reader, exclude_filed: false}
+- name: mc-reader-plain-exfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+  must_consider: {rule: reader, exclude_filed: true}
+- name: mc-reader-plain-top-withfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+  must_consider: {rule: top}
+- name: mc-reader-plain-top-exfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+  must_consider: {rule: top, exclude_filed: true}
+- name: mc-reader-prod-withfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: reader_score, vouch: 0.5, then: newest}
+  must_consider: {rule: reader, exclude_filed: false}
+- name: mc-reader-prod-exfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: reader_score, vouch: 0.5, then: newest}
+  must_consider: {rule: reader, exclude_filed: true}
+- name: mc-reader-prod-top-withfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: reader_score, vouch: 0.5, then: newest}
+  must_consider: {rule: top}
+- name: mc-reader-prod-top-exfiled
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+  order: {by: reader_score, vouch: 0.5, then: newest}
+  must_consider: {rule: top, exclude_filed: true}
+- name: gated-floor0.50-shipped
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.5
+  order: {by: shipped}
+- name: gated-floor0.50-judge
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.5
+  order: {by: judge_score}
+- name: gated-floor0.50-newest
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.5
+  order: {by: newest}
+- name: gated-floor0.55-shipped
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.55
+  order: {by: shipped}
+- name: gated-floor0.55-judge
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.55
+  order: {by: judge_score}
+- name: gated-floor0.55-newest
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.55
+  order: {by: newest}
+- name: gated-floor0.60-shipped
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.6
+  order: {by: shipped}
+- name: gated-floor0.60-judge
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.6
+  order: {by: judge_score}
+- name: gated-floor0.60-newest
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.6
+  order: {by: newest}
+- name: gated-floor0.65-shipped
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.65
+  order: {by: shipped}
+- name: gated-floor0.65-judge
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.65
+  order: {by: judge_score}
+- name: gated-floor0.65-newest
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.65
+  order: {by: newest}
+- name: gated-floor0.70-shipped
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.7
+  order: {by: shipped}
+- name: gated-floor0.70-judge
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.7
+  order: {by: judge_score}
+- name: gated-floor0.70-newest
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+    min_judge_score: 0.7
+  order: {by: newest}
+- name: gated-nofloor-shipped
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+  order: {by: shipped}
+- name: gated-nofloor-judge
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+  order: {by: judge_score}
+- name: gated-nofloor-newest
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [release_note, business_policy, off_topic]
+    exclude_filed: true
+  order: {by: newest}

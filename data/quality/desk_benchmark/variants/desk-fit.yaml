@@ -1,0 +1,12 @@
+# Orders that read a live trial's desk_fit answers (run --trial). Without a
+# trial no row has a desk_fit score, every row falls to `then`, and the order
+# is judge_score.
+defaults:
+  must_consider: {rule: top}
+variants:
+  - name: order-desk-fit
+    description: desk_fit from the trial, rows without one by judge_score.
+    order: {by: desk_fit, then: judge_score}
+  - name: order-desk-fit-judge
+    description: Mean of the within-bundle percentiles of desk_fit and judge_score.
+    order: {by: combo, weights: {desk_fit: 1, judge_score: 1}}

@@ -1,0 +1,32 @@
+# Orders over the bundle as shipped (no gate). must_consider is the top of the
+# order under the retired deck_reader rules: labelled, not noise, judge score at
+# least desk_order.judge_floor, reader_score at least 0.35, one per event and
+# per X account.
+defaults:
+  must_consider: {rule: reader}
+variants:
+  - name: order-newest
+    description: Newest first.
+    order: {by: newest}
+  - name: order-judge
+    description: judge_score, unjudged rows last in bundle order.
+    order: {by: judge_score}
+  - name: order-reader-v050
+    description: reader_score as production computes it (vouch 0.5, stale factor), unlabelled rows newest first.
+    order: {by: reader_score, vouch: 0.5, then: newest}
+  - name: order-reader-v075
+    description: reader_score with an unvouched story at 0.75.
+    order: {by: reader_score, vouch: 0.75, then: newest}
+  - name: order-reader-v100
+    description: reader_score with the vouch factor off.
+    order: {by: reader_score, vouch: 1.0, then: newest}
+  - name: order-reader-plain
+    description: reader_score with the vouch and stale factors off, unlabelled rows by judge_score.
+    order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+  - name: order-combo
+    description: Mean of the within-bundle percentiles of judge_score and reader_score (vouch 0.5).
+    order: {by: combo, vouch: 0.5, weights: {judge_score: 1, reader_score: 1}}
+  - name: mc-reader-credible
+    description: Production reader order; must_consider takes only credible rows.
+    order: {by: reader_score, vouch: 0.5, then: newest}
+    must_consider: {require_credible: true}

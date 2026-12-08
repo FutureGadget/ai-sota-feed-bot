@@ -1,0 +1,243 @@
+# Experiment 3: orders on the rows with reader labels (lab-) and on whole bundles (all-).
+# The wiki rows are gated as in wiki.yaml so filed stories do not count.
+defaults:
+  desks:
+    wiki:
+      gate:
+        drop_verdicts: [drop]
+        exclude_categories: [release_note, business_policy, off_topic]
+        exclude_filed: true
+variants:
+- name: lab-newest
+  order: {by: newest}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-judge
+  order: {by: judge_score}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-judge-mccred
+  order: {by: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-reader-v050
+  order: {by: reader_score, vouch: 0.5, then: judge_score}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-reader-v050-mccred
+  order: {by: reader_score, vouch: 0.5, then: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-reader-v075
+  order: {by: reader_score, vouch: 0.75, then: judge_score}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-reader-v075-mccred
+  order: {by: reader_score, vouch: 0.75, then: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-reader-v100
+  order: {by: reader_score, vouch: 1.0, then: judge_score}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-reader-v100-mccred
+  order: {by: reader_score, vouch: 1.0, then: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-reader-v100-nostale
+  order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-reader-v100-nostale-mccred
+  order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+reader-v050
+  order:
+    by: combo
+    vouch: 0.5
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+reader-v050-mccred
+  order:
+    by: combo
+    vouch: 0.5
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+reader-v100
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+reader-v100-mccred
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-judge2+reader-v100
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 2, reader_score: 1}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-judge2+reader-v100-mccred
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 2, reader_score: 1}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+reader-v100-nostale
+  order:
+    by: combo
+    vouch: 1.0
+    stale: false
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+reader-v100-nostale-mccred
+  order:
+    by: combo
+    vouch: 1.0
+    stale: false
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+newest
+  order:
+    by: combo
+    weights: {judge_score: 1, newest: 1}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+newest-mccred
+  order:
+    by: combo
+    weights: {judge_score: 1, newest: 1}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+reader-v100+newest
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 1, reader_score: 1, newest: 1}
+  must_consider: {rule: reader}
+  gate: {drop_unlabelled: true}
+- name: lab-judge+reader-v100+newest-mccred
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 1, reader_score: 1, newest: 1}
+  must_consider: {rule: reader, require_credible: true}
+  gate: {drop_unlabelled: true}
+- name: all-newest
+  order: {by: newest}
+  must_consider: {rule: reader}
+- name: all-judge
+  order: {by: judge_score}
+  must_consider: {rule: reader}
+- name: all-judge-mccred
+  order: {by: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-reader-v050
+  order: {by: reader_score, vouch: 0.5, then: judge_score}
+  must_consider: {rule: reader}
+- name: all-reader-v050-mccred
+  order: {by: reader_score, vouch: 0.5, then: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-reader-v075
+  order: {by: reader_score, vouch: 0.75, then: judge_score}
+  must_consider: {rule: reader}
+- name: all-reader-v075-mccred
+  order: {by: reader_score, vouch: 0.75, then: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-reader-v100
+  order: {by: reader_score, vouch: 1.0, then: judge_score}
+  must_consider: {rule: reader}
+- name: all-reader-v100-mccred
+  order: {by: reader_score, vouch: 1.0, then: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-reader-v100-nostale
+  order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+  must_consider: {rule: reader}
+- name: all-reader-v100-nostale-mccred
+  order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-judge+reader-v050
+  order:
+    by: combo
+    vouch: 0.5
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader}
+- name: all-judge+reader-v050-mccred
+  order:
+    by: combo
+    vouch: 0.5
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-judge+reader-v100
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader}
+- name: all-judge+reader-v100-mccred
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-judge2+reader-v100
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 2, reader_score: 1}
+  must_consider: {rule: reader}
+- name: all-judge2+reader-v100-mccred
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 2, reader_score: 1}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-judge+reader-v100-nostale
+  order:
+    by: combo
+    vouch: 1.0
+    stale: false
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader}
+- name: all-judge+reader-v100-nostale-mccred
+  order:
+    by: combo
+    vouch: 1.0
+    stale: false
+    weights: {judge_score: 1, reader_score: 1}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-judge+newest
+  order:
+    by: combo
+    weights: {judge_score: 1, newest: 1}
+  must_consider: {rule: reader}
+- name: all-judge+newest-mccred
+  order:
+    by: combo
+    weights: {judge_score: 1, newest: 1}
+  must_consider: {rule: reader, require_credible: true}
+- name: all-judge+reader-v100+newest
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 1, reader_score: 1, newest: 1}
+  must_consider: {rule: reader}
+- name: all-judge+reader-v100+newest-mccred
+  order:
+    by: combo
+    vouch: 1.0
+    weights: {judge_score: 1, reader_score: 1, newest: 1}
+  must_consider: {rule: reader, require_credible: true}

@@ -1,0 +1,14 @@
+# The Hacker News vote floor over the bundle as shipped (no gate): a community
+# story with a known vote count under min_points leaves the bundle once it is
+# min_age_hours old at the bundle's build time (deck_bundle.apply_hn_floor).
+# Points come from the row or from the HN store at the pair's commit.
+variants:
+  - name: hn-floor-10
+    description: Under 10 points once 12 hours old.
+    hn_floor: {min_points: 10, min_age_hours: 12}
+  - name: hn-floor-10-no-young
+    description: Under 10 points at any age.
+    hn_floor: {min_points: 10, min_age_hours: 0}
+  - name: hn-floor-30
+    description: Under 30 points once 12 hours old.
+    hn_floor: {min_points: 30, min_age_hours: 12}

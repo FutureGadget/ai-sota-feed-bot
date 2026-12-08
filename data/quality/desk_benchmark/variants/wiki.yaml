@@ -1,0 +1,29 @@
+# The wiki desk: one row per area copy against one per story, rows already
+# filed under a topic, and the orders the 2026-12-07 bundle was measured with.
+# The gated variants drop judged drops, release notes, business news,
+# off-topic rows and filed rows.
+defaults:
+  only: [wiki]
+  gate: {drop_verdicts: [drop], exclude_categories: [release_note, business_policy, off_topic], exclude_filed: true}
+variants:
+  - name: wiki-area-copies
+    description: As shipped, one row per area copy (no gate).
+    wiki_rows: area
+    gate: {drop_verdicts: [], exclude_categories: [], exclude_filed: false}
+  - name: wiki-gated-shipped
+    description: Gated, in bundle order.
+  - name: wiki-gated-judge
+    description: Gated, by judge_score.
+    order: {by: judge_score}
+  - name: wiki-gated-reader-prod
+    description: Gated, by reader_score as production computes it (vouch 0.5, stale factor), unlabelled newest first.
+    order: {by: reader_score, vouch: 0.5, then: newest}
+    must_consider: {rule: reader, exclude_filed: true}
+  - name: wiki-gated-reader-plain
+    description: Gated, by reader_score with the vouch and stale factors off, unlabelled by judge_score.
+    order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+    must_consider: {rule: reader, exclude_filed: true}
+  - name: wiki-gated-reader-plain-credible
+    description: wiki-gated-reader-plain; must_consider takes only credible rows.
+    order: {by: reader_score, vouch: 1.0, stale: false, then: judge_score}
+    must_consider: {rule: reader, exclude_filed: true, require_credible: true}

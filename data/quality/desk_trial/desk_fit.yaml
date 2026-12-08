@@ -1,0 +1,68 @@
+# Desk-fit questions for the live Jev desk trial (scripts/desk_jev_trial.py).
+#
+# One yes/no (`noul`) question per editor desk, asked about every trial row in
+# a request of its own, with the reader request's settings (model, state,
+# timeouts) and the same evidence the gate reads. The answer is the judge's
+# probability of yes, from 0 to 1. Nothing in the feed or the desks reads
+# these answers: they are a trial, scored offline against what each desk's
+# agent published from the same rows.
+#
+# Shape follows config/reader_rank.yaml `labels`: `asks` is the question,
+# `names_reader: true` opens it with the `reader` sentence below. The question
+# id sent to Jev is `desk_<name>`. Each question must be answerable from the
+# item's own text: it names what the text has to show, not what the agent
+# would do with it.
+#
+# Drafted from each desk's lens:
+#   playbook     .agents/skills/playbook/SKILL.md, docs/product-specs/playbook.md
+#   foundations  .agents/skills/foundations-curator/SKILL.md, docs/product-specs/foundations.md
+#   wiki         .agents/skills/wiki-curator/SKILL.md, docs/product-specs/agent-wiki.md,
+#                config/wiki_schema.md (obstacle areas)
+#
+# `version` is part of the trial's answer cache key, together with a hash of
+# the question wording, so a wording change asks again with or without a new
+# version. Raise it when the meaning of a question changes.
+version: desk-fit-v1
+
+reader: >-
+  The reader is an engineer who builds and operates AI agents: orchestration,
+  tool use, evals, memory, retrieval, cost and latency, reliability and
+  safety.
+
+questions:
+  playbook:
+    type: noul
+    names_reader: true
+    asks: >-
+      Does the item describe one concrete technique that reader could apply to
+      their own agent, such as a specific change to a prompt, tool definition,
+      harness, retrieval step, eval, memory, cost control or safety check, and
+      state the result it gave or is expected to give? Answer yes only when the
+      text names both the change and its result. Answer no for company or
+      funding news, a launch or release with no technique, framework churn,
+      prompt tip lists, opinion with no method, and research whose method a
+      builder cannot apply to their own system.
+  foundations:
+    type: noul
+    names_reader: true
+    asks: >-
+      Does the item give evidence about how a mechanism in LLM or agent systems
+      works and why, such as how models use long context, how retrieval,
+      tool calling, planning, memory or sampling behave, or what an evaluation
+      actually measures? Answer yes for a controlled study, a measured result
+      with a stated method, a production postmortem that explains the cause,
+      or official documentation of the behavior. Answer no for announcements,
+      setup or how-to steps that do not explain why, opinion, and news.
+  wiki:
+    type: noul
+    names_reader: true
+    asks: >-
+      Does the item show a specific obstacle that agents hit when built or run
+      in production, or a solution to one, with its mechanism or a number?
+      Obstacles include unreliable or unfaithful output, forgetting and context
+      limits, weak planning or loops, fragile tool calls, poor grounding or
+      retrieval, hard evaluation, multi-agent coordination, cost blowups,
+      latency, debugging and tracing gaps, prompt injection and permissions,
+      error recovery, scaling, human approval and steering, and regressions
+      after a model upgrade. Answer no for general AI news, a launch that names
+      no problem it solves, business news, and version bumps.
