@@ -91,6 +91,21 @@ const quote = (inner) => `
     <div data-testid="tweetText"><span>Quoted words.</span></div>
     ${inner}
   </div>`;
+const cover = '<div data-testid="article-cover-image"><img alt="" src="data:,"></div>';
+const articleQuote = (id, tweet) => `
+  <div tabindex="0" role="link" id="quote-${id}">
+    ${names('Quoted Person', 'quoted')}
+    <time datetime="2026-11-03T08:00:00.000Z">Nov 3</time>
+    <div>${cover}</div>
+    <div><span>Article title</span></div><div><span>Article preview.</span></div>
+  </div>${tweet ? `<script>document.getElementById('quote-${id}')['__reactFiber$test'] =
+    {memoizedProps: {quotingTweet: {}, tweet: ${JSON.stringify(tweet)}}, return: null};</script>` : ''}`;
+const ownArticle = (id) => cell(`
+  <article data-testid="tweet" role="article">
+    ${names('Tester', 'tester')}
+    ${time('tester', id, '2026-12-04T09:00:00.000Z')}
+    <div role="link">${cover}<div><span>My article title</span></div></div>
+  </article>`);
 const media = (testid, label, inner) =>
   `<div data-testid="${testid}"><a href="https://t.co/abc" role="link" target="_blank"${label ? ` aria-label="${label}"` : ''}>
      <div aria-label="Image"><img alt="" src="data:,"></div>${inner}</a></div>`;
@@ -135,6 +150,10 @@ const profile = [
   post(16, 'Native video.', '<div data-testid="videoComponent"><div data-testid="videoPlayer"><video></video></div></div>'),
   post(17, 'A reply in a thread.'),
   cell('<a href="/tester/status/99" role="link"><span>Show this thread</span></a>'),
+  post(18, 'My take on my article.', articleQuote(18,
+    { id_str: '555', user: { screen_name: 'quoted' }, article: { title: 'Article title', preview_text: 'Article preview.' } })),
+  post(19, 'Quoting an article the page has no data for.', articleQuote(19, null)),
+  ownArticle(20),
 ].join('\n');
 
 const reply = cell(`<article data-testid="tweet" role="article">${names('Someone', 'someoneelse')}
@@ -208,11 +227,17 @@ try {
   for (const [id, link] of Object.entries(expectedLinks)) {
     assert.deepEqual(byId[id].link, link, `link card shape ${id}: ${shapes[id][0]}`);
   }
-  for (const id of ['10', '11', '12', '13', '14', '15', '16', '17']) {
+  for (const id of ['10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20']) {
     assert.equal(byId[id].link, undefined, `post ${id} has no link of its own`);
   }
   assert.equal(byId['10'].kind, 'quote');
   assert.equal(byId['10'].quoted.author, 'Quoted Person');
+  assert.deepEqual([byId['18'].kind, byId['18'].text, byId['18'].quoted], ['quote', 'My take on my article.',
+    { text: 'Article title\nArticle preview.', url: 'https://x.com/quoted/status/555', handle: 'quoted', author: 'Quoted Person' }],
+    'a quote of an X Article keeps its own text and quotes the article title and preview');
+  assert.deepEqual([byId['19'].kind, byId['19'].quoted], ['post', undefined],
+    'a quote of an X Article without page data is kept as a plain post');
+  assert.deepEqual([byId['20'].kind, byId['20'].text], ['article', ''], 'an X Article of the account is still an article');
 
   assert.deepEqual(summary.threads, [status(11), status(12)], 'threads: a link in the post and a link in the next cell');
 
