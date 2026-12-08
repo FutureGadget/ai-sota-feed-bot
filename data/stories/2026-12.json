@@ -1551,6 +1551,23 @@
   "url": "http://arxiv.org/abs/2612.02421v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "21556794d85cdb21": {
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "fe90237d2c2d7e0f",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-07T18:50:24+00:00",
+  "sid": "21556794d85cdb21",
+  "source": "arxiv_cs_cl",
+  "summary": "Beyond scaling individual model capacity, we investigate scaling intelligence through learned organization, coordination, and collective adaptation. Multi-agent language model systems typically communicate by decoding internal representations into language and re-encoding the resulting messages. We hypothesize that a learned latent communication medium can improve this information-computation trade-off by integrating distributed evidence in a persistent representation and directly modulating agent computation. We introduce HIVE (Hierarchical Intelligence via Emergence), an architecture for collectively adaptive language models in which a persistent probabilistic latent graph assimilates distributed experience and generates distinct SALM-style adaptations of individual observation and policy networks. The graph decouples the number of latent nodes from the number of agents and permits heterogeneous backbones, directed communication and shared uncertainty. We derive the unrestricted joint law and its independent first-order, fixed-connectivity and deterministic specializations, and develop Bayesian filtering, sequential importance sampling, variational learning and joint policy optimization. Shared graph uncertainty can induce action dependence even under conditionally independent policies. HIVE provides a framework for studying distributed memory, latent communication and collective adaptation. This is an architectural and mathematical preprint; empirical evaluation is ongoing",
+  "summary_1line": "HIVE is a preprint proposing a persistent probabilistic latent graph that serves as a learned communication medium for cooperative multi-agent language models, with no empirical evaluation yet.",
+  "title": "HIVE: Graph-Valued Probabilistic Latent Memory for Cooperative Multi-Agent Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11675v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "21c35184af689860": {
   "first_seen": "2026-12-04T19:08:32.619661+00:00",
   "id": "31dc30cbbf5e3cd9",
@@ -6427,6 +6444,22 @@
   "url": "https://www.padar.ai",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "7561cb71995e5948": {
+  "content_excerpt": "All four of Cognee's stores now run on Turso Database, the open-source Rust rewrite of SQLite, with one database file per dataset. Here's how it works, and the engine limits we found and retested on 0.8 and 0.9. In short: Cognee's four stores (relational, graph, vector, session cache) can now all run on Turso Database through pyturso . The turso provider is new: the old one ran on stock SQLite and libSQL. The new one runs on the Turso engine only, local files only. Every dataset gets its own graph file and vector file. Isolation is the file boundary. Writes default to WAL. TURSO_JOURNAL_MODE=mvcc makes graph and vector writes concurrent, with retries. Ten engine findings shaped the adapters on pyturso 0.7.2. On 0.8.3 two are fixed, one is half fixed, five are unchanged and two still abort the process. The 0.9 release candidates already fix three of those, and two more are filed upstream. Cognee keeps an agent's memory in four stores: a relational database for users, datasets and pipeline runs, a graph database for the knowledge graph, a vector database for embeddings, and a session cache for the conversational layer. The defaults are SQLite, Ladybug and LanceDB: all embedded, all local files. Since the new turso provider shipped in Cognee 1.6.3, all four can run on one engine instead: Turso Database, the Rust rewrite of SQLite , through its Python bindings, pyturso . This post shows what runs where, walks through a reproducible local run, explains how writes behave in Turso's",
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "c0191a70c362be8a",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T09:38:05+00:00",
+  "sid": "7561cb71995e5948",
+  "source": "hackernews_ai",
+  "summary_1line": "Cognee now runs all four of its memory stores on Turso Database, the Rust SQLite rewrite, via the pyturso bindings, with one database file per dataset and engine limits tested on pyturso 0.7.2, 0.8 and 0.9.",
+  "title": "What we learned running Cognee's agent memory on Turso",
+  "type": "news",
+  "url": "https://turso.tech/blog/what-we-learned-running-cognees-agent-memory-on-turso",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "75633ffca4197294": {
   "content_excerpt": "Release 0.175.0-alpha.5",
   "first_seen": "2026-12-02T11:06:41.168977+00:00",
@@ -7042,6 +7075,22 @@
   "type": "opinion",
   "url": "https://x.com/dexhorthy/status/2130044688296214741",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "831e4f7651b61ac2": {
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "ba7ff82c2199201a",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-07T18:06:52+00:00",
+  "sid": "831e4f7651b61ac2",
+  "source": "arxiv_cs_ai",
+  "summary": "A streaming video assistant must decide when to speak proactively, and remember what it has seen in the past in a memory-efficient manner. Learning when to speak or remain silent requires dense and fine-grained temporal annotation. To this end, we propose two complementary synthetic data generation pipelines which enable proactive behaviour when used as pre-finetuning: MIRAPIX turns existing image-text datasets into synthetic image streams whose answers and reply times are exact by construction, without the need for reannotation; MIRAVID uses VLMs to generate multi-turn dialogues for the full length of real videos with a modular ``narrate-then-discuss'' approach. To handle long contexts while keeping memory costs low, we convert existing VLMs to ingest the visual stream via cross-attention such that videos are attended one frame at a time; image tokens are thus never stored in the KV cache. We show that the model still carries past visual information through structural text tokens that tag every frame, such as the timestamps. Finally, we propose a standardized evaluation protocol for streaming models, unifying recent benchmarks while being more consistent with real deployment conditions. Our model family, MIRAGE, sets a new state of the art among streaming models on proactive and temporal grounding benchmarks, and is highly competitive on video understanding, across backbones from 0.8B to 9B parameters, while memory stays low over long streams.",
+  "summary_1line": "Researchers present MIRAGE, a family of streaming video models from 0.8B to 9B parameters, trained with two synthetic data pipelines to decide when to speak proactively.",
+  "title": "MIRAGE: Unlocking Proactive Video Understanding from Image Streams",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11602v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "832c34f38b1a7f34": {
   "content_excerpt": "Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results. Furthermore, answer-only grading misses such failures in the execution process. Therefore, we address this with WebRelay, a plan-first, phrase-last synthesis framework that locks cross-site routes, deliverables, and trajectory-checkable requirements over a 517-site typed information-flow graph before a language model chooses entities and phrases goals, yielding 3,549 tasks. From this pool, we curate LH-LiveWeb, 100 human-audited live-web tasks across 100 distinct hosts with page-grounded, drift-tolerant answer keys, evaluated across artifact, process, and answer layers from recorded trajectories and screenshots. To unify execution, training, and evaluation, we develop BrowseHarness, an integrated browser infrastructure that pairs consistent live interaction with grounding gates filtering covert execution shortcuts from teacher trajectories. On LH-LiveWeb, seven frontier models achieve 45.0% to 70.0% strict success, averaging 56.7%, whereas answer-only grading overstates performance by 18 to 33 percentage points. Comparing four agent harnesses across the same five frontier models reveals a performance spread of nearly 20 points, with BrowseHarness ranking highest in mean delivery and performing on",
@@ -7751,6 +7800,22 @@
   "url": "http://arxiv.org/abs/2612.09581v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "8e748a5c5a1c47e5": {
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "39c11d251d053c53",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-07T18:30:18+00:00",
+  "sid": "8e748a5c5a1c47e5",
+  "source": "arxiv_llm_reliability",
+  "summary": "Prior work on evaluating factuality in summarization has largely treated hallucinations as binary property, where content is either supported by the reference or it is not. However, modern LLMs increasingly generate summaries that go beyond the literal source, including inferences and implicatures that are only partially grounded in it. The factual severity of such content can vary widely---from benign reasonable inferences to consequential distortions, and a binary label cannot distinguish between the two. We therefore propose a framework for quantifying hallucination severity along two interpretable dimensions: implausibility (how unreasonable a span is given the source or general knowledge) and impact (its potential to mislead or cause harm if assumed true). Applying this framework to obtain annotations on model generations across domains, we find that many hallucinations are both plausible and benign, indicating that not all hallucinations are harmful. We further show that severity-aware evaluation can lead to different model rankings by favoring models that generate benign hallucinations over those producing more detrimental errors, a distinction that conventional evaluation settings fail to capture. Finally, we evaluate LLMs as judges both in detecting hallucinations and rating their severity. While LLM span detection is weak in absolute terms, their severity ratings moderately align with human judgments, suggesting they could assist with fine-grained span annotations. ",
+  "summary_1line": "The paper proposes scoring LLM summary hallucinations on implausibility and impact rather than as binary errors, and releases its annotated dataset on Hugging Face.",
+  "title": "Many Benign Errors are Better than A Few Severe Ones: Evaluating Hallucination Severity",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11636v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "8ead47076cc5f446": {
   "content_excerpt": "Large language models (LLMs) can explain software repositories, generate documentation, implement features, and repair defects. Coding agents let LLMs discover repository context through tool calls; each tool call and its result are appended to the next request, so the request size grows with every tool call. However, for many tasks the relevant evidence is known in advance, and leaving the LLM to decide how to build the context may lead to spending extra tokens on parts unrelated to the task or, even worse, producing the wrong context. We present Mega-Prompt, an open-source tool that assembles task-specific context from a declarative JSON configuration into an inspectable bundle. The bundle can be submitted as a single request (Prompt Mode) or used as the starting context of an iterative tool-using loop (Agent Mode). We compared both modes with two coding agents, OpenCode and pi, using four LLMs in nine open-source repositories for three common tasks: documenting a repository, adding a feature, and fixing a bug. We recorded every request, tool call, and token count, and assessed each result with acceptance checks and LLM-assisted quality scores. In Prompt Mode, Mega-Prompt used about three to fifteen times fewer transmitted tokens than the coding agents on documentation, and its documents were accepted in at least eight of nine runs with every LLM and rated about as well. In Agent Mode, Mega-Prompt matched OpenCode and pi on the code tasks. It made the fewest requests of the",
   "first_seen": "2026-12-08T02:05:07.649709+00:00",
@@ -7939,13 +8004,18 @@
   "first_seen": "2026-12-07T16:12:43.953116+00:00",
   "id": "6208b726979bb01b",
   "image_url": "https://i.ytimg.com/vi/uw44gm-LCzU/hq720.jpg",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-07T15:02:22+00:00",
   "sid": "91fc275c5f95db7d",
   "source": "ai_native_dev",
+  "summary": "Implementation is becoming free, and taste is becoming the expensive part. Steve Yegge, creator of Gas Town, shares what he's learned running dozens of agents in his own software factory to rebuild a decades-old online game: why the mechanical factory layer is starting to look the same everywhere, why the creative 'entourage' layer on top is a pet you have to grow yourself, and the surprising drama of managing long-lived agent personas. Recorded at AI DevCon New York 2026. What we cover: – Pets vs cattle, and why it's happening again with factories – Running a factory on 22 Claude Max accounts as a glimpse of the future – The mechanical factory layer vs the creative entourage layer – What happens when your factory overwhelms everyone around you – Agent personas, office drama and accidental 'case law' – Why taste becomes the bottleneck when implementation is free Chapters: 00:00:00 - Introduction: pets versus cattle 00:01:40 - Living in the future on 22 Claude Max accounts 00:03:54 - What goes into a factory 00:07:53 - Wheelhouse: a factory grown into a game 00:10:40 - Agent employees and chiefs of staff 00:14:04 - The entourage layer, and agent drama 00:18:47 - How one comment can break your factory 00:22:12 - Why grow a factory this way? 00:23:41 - Implementation is free, taste is expensive 00:27:47 - Q&A Register now for AI DevCon London 2027, June 7–9 at The Brewery, Moorgate: https://tessl.co/c3e Try Tessl today and build a software factory you can trust: https://tessl.co",
   "summary_1line": "Steve Yegge, creator of Gas Town, presents a talk at AI DevCon New York 2026 on running dozens of AI agents in a software factory to rebuild a decades-old online game.",
   "title": "Steve Yegge: The Future of AI-Powered Factories | Gas Town",
   "type": "video",
-  "url": "https://youtu.be/uw44gm-LCzU"
+  "url": "https://youtu.be/uw44gm-LCzU",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "92195b5b104c61f7": {
   "content_excerpt": "Every six months, a new frontier model turns half of a multi-agent framework into dead weight. Auditing Sikemux exposed thousands of lines of Rust trying to out-think the model: an English cue-word memory engine, background LLM summarizers, compiled orchestrator prompts, fixed character caps slicing rules mid-word, and 70 upfront MCP tools. We deleted that scaffolding and rebuilt around a bare-minimum agent kernel : deterministic OS primitives in Rust, with cognition left to plain Markdown and editable skills. Below are the measurements that actually moved the needle (Apple Silicon, macOS APFS, tiktoken o200k_base ) and the traps they exposed. One law unifies all three: cognitive scaffolding written in code depreciates every six months, while OS physics and security invariants appreciate with every model jump. Because the kernel owns thread logs and workspace state, Claude Code, Codex, and Gemini stay swappable drivers. See the agent kernel docs and chats guide . Folding tool families into multiplexed tools cut our direct MCP catalog by 62.9% (70 down to 26 tools), exposing a trap that hits most MCP redesigns: Takeaway: Never pair multiplexed families with eager loading. Keep cold actions behind a lazy index, and move role playbooks into on-demand Markdown skills, cutting our orchestrator prompt by 84.9% (1,009 to 152 tokens). Our deleted memory stack paired background LLM summarizers with a heuristic contradiction detector using English stop-words, cue lists, and Jaccard sim",
@@ -8124,6 +8194,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.08565v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "94a71c9d94ad065b": {
+  "content_excerpt": "Release 0.176.0-alpha.41",
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "63dfac72c2a30945",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-08T10:17:36+00:00",
+  "sid": "94a71c9d94ad065b",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.176.0-alpha.41",
+  "summary_1line": "Release 0.176.0-alpha.41",
+  "title": "codex rust-v0.176.0-alpha.41",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.41",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "953735a2eaa91525": {
   "first_seen": "2026-12-03T10:07:57.715808+00:00",
@@ -9222,6 +9309,22 @@
   "type": "news",
   "url": "https://aconcan.io/blog/ralph-in-a-box"
  },
+ "a819291344d935bd": {
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "19443f767c43a4db",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T18:10:42+00:00",
+  "sid": "a819291344d935bd",
+  "source": "arxiv_cs_ai",
+  "summary": "Recent Universal Multimodal Embedding (UME) models have extended representation learning to diverse, instruction-following retrieval tasks. However, existing models still behave like specialists: they rely on a fixed instruction per task and perform well on certain benchmarks and instructions while lagging on others. We introduce AnyContrast, a general-purpose Mixture-of-Experts (MoE) embedder that, following the instruction of each task, unifies bi-encoder retrieval and Jev-style decision making (choosing among options listed in the prompt). Since tasks vary widely in label structure and in-batch false-negative rates, a single loss with uniform negative sampling is poorly suited to unified training; our task-dependent contrastive learning adapts both the loss and the negative sampling to each task's label structure. Trained on only 38M samples, AnyContrast achieves state-of-the-art or competitive results across a broad suite of benchmarks, including multimodal and text retrieval (MMEB-V2, MMEB-V3, MTEB, MVEB, RTEB, MRMR), world-model, vision-language-action (VLA) and fine-grained visual tasks (such as object-intervention, robot-episode and masklet retrieval), and Jev-style decision making (JEVBench, MMLU-Pro, MMMU-Pro).",
+  "summary_1line": "AnyContrast is a general-purpose Mixture-of-Experts embedder that follows per-task instructions to unify bi-encoder retrieval and option-choosing decision making, trained on 38M samples.",
+  "title": "AnyContrast: Representing Anything with General-Purpose Contrastive Supervision",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11604v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "a82b824d57a565c2": {
   "content_excerpt": "GitHub - NVlabs/nanolize: Nanolize any repository into a nano one. Half the code, and preserve all (selected) behaviors. Discord: https://discord.com/invite/dfVuTAB4GD · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Pa",
   "first_seen": "2026-12-07T23:07:34.741731+00:00",
@@ -10107,6 +10210,23 @@
   "type": "news",
   "url": "https://ellmgate.ai"
  },
+ "b324e2c6100a62e0": {
+  "content_excerpt": "Figure 1. These three otherwise compatible requests form three ordinary resolution groups or one MixFusion group within a denoising forward. Colors track the original samples in this grouping schematic. MixFusion lets compatible diffusion requests of different resolutions share a denoising step: one update of their images during generation. The batching machinery is shared across models; Qwen-Image is the current model integration. MixFusion is disabled by default. For this article, we ran new experiments on a single H200: The most promising workload is mixed-resolution traffic that ordinary batching splits into small groups. Start with a replay of the service's actual resolution mix, especially if large-image latency matters. For uniform-resolution traffic, ordinary batching remains a useful baseline: our homogeneous control gained no speed. An image-generation service may receive a square cover, a landscape illustration, and a portrait poster at the same time. The requests share model weights, but different image grids divide them into small execution groups. MixFusion divides image-token sequences into equal-length chunks to share token-wise computation, then restores each sample's complete text-and-image sequence at attention boundaries. The implementation is vLLM-Omni PR #6711 , measured at f56cd71 and merged as 24e8572 . The PPoPP 2026 paper MixFusion: A Patch-Level Parallel Serving System for Mixed-Resolution Diffusion Models studies a broader system with SLO-aware sch",
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "7df07752f85c3e62",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T00:00:00+00:00",
+  "sid": "b324e2c6100a62e0",
+  "source": "vllm_blog",
+  "summary": "MixFusion separates reusable mixed-resolution batching machinery from model adaptation in vLLM-Omni. We explain the shared abstractions and evaluate the current Qwen-Image integration.",
+  "summary_1line": "vLLM-Omni's MixFusion, merged as commit 24e8572 from PR #6711, lets diffusion requests of different resolutions share denoising steps; it is disabled by default and Qwen-Image is the current integration.",
+  "title": "MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-07-mixfusion",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "b3660b60a8aeb927": {
   "first_seen": "2026-12-07T08:06:19.686465+00:00",
   "id": "599faad75699d115",
@@ -10134,6 +10254,23 @@
   "type": "news",
   "url": "https://github.com/arsentev-ai/arsguard",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "b3c907cb6e32ac86": {
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "f4ffd132984b9da7",
+  "matched_topics": [
+   "agent",
+   "claude code"
+  ],
+  "published": "2026-12-08T10:33:52+00:00",
+  "sid": "b3c907cb6e32ac86",
+  "source": "hackernews_ai",
+  "summary": "Hey HN, I built StackX (`npx stackx doctor`) after realizing my own AI coding setups across Cursor and Claude Code were silently burning 30k+ tokens per turn and feeding stale file paths to the model. Most teams accumulate `.cursorrules`, `.cursor/rules/ .mdc`, `CLAUDE.md`, `AGENTS.md`, `SKILL.md`, and `.mcp.json` files over time. Three things go wrong fast: 1. Context bloat: A handful of always-on MCP servers quietly eat 15–40k tokens before you even type a prompt. 2. Rule drift: You rename a file or remove an npm script, and `CLAUDE.md` / `.cursorrules` keeps pointing the agent to paths that no longer exist. 3. Secret & hygiene leaks: Hardcoded keys inside `mcp.json`, unpinned `npx -y` servers, or contradictory rules (`npm` vs `pnpm`) across editors. What `stackx` (MIT, Node 18+, zero telemetry, zero network calls) does in .mdc` synced from one source file. Repo: https://github.com/nisarg1212/StackX Docs / Demo: https://stackxapp.com/cli npm: https://www.npmjs.com/package/stackx Would love feedback on what checks feel most useful or noisy in your real repos.",
+  "summary_1line": "StackX is an MIT-licensed, local Node 18+ CLI that audits AI coding configs for context bloat, stale paths, and secret or hygiene issues, with zero telemetry or network calls.",
+  "title": "Show HN: StackX – Local CLI to audit, fix, and sync AI coding configs",
+  "type": "news",
+  "url": "https://github.com/nisarg1212/StackX",
+  "why_it_matters": "Matches feed focus: agent, claude code."
  },
  "b3d5e8ab10b955b4": {
   "content_excerpt": "Werkbank is a benchmark for language models that you serve yourself. Through any OpenAI-compatible chat-completions endpoint it hands the model 57 tasks with tools, checks the outcome of each one and records what every solved task cost in time and tokens. It is for people who run models on hardware of their own and want to know how well one setup (model, quantization, engine, context, hardware and thinking setting) works as an agent. The result page at the end of a series. This one shows made-up numbers: a scripted test endpoint replayed prepared answers, so it measures no model. One command installs Werkbank on its first call and then starts the guided start: The first call runs ./install.sh . It checks the prerequisites and names any missing one with its fix, builds .venv inside the checkout from lock files that pin every package by hash, pulls the pinned container image and checks both. It needs no administrator rights, writes files only inside the checkout (apart from pip's download cache and Docker's image store) and can run again safely. Later calls start directly. Installation has the options, the same steps by hand and the installation from a release archive without git. Each task is a prompt, a set of tools, a deterministic environment and an automatic check of the outcome: the final state, the submitted code or the final answer. Code that the model writes runs only in containers. This version has 57 tasks in eight categories: The task list names every task with its ",
@@ -11200,6 +11337,22 @@
   "title": "Amazon API Gateway Adds API Portal to Discover APIs and AI Endpoints",
   "type": "news",
   "url": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+ },
+ "c6cbfd8c40e7e8d6": {
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "7b29baf6c52a798b",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-07T18:24:20+00:00",
+  "sid": "c6cbfd8c40e7e8d6",
+  "source": "arxiv_cs_lg",
+  "summary": "Offline reinforcement learning trains an agent from a fixed record of past experience. When part of that record must later be deleted, the target is the agent that retraining on the remaining data alone would produce. Retraining is expensive, so recent unlearning methods adjust the existing agent instead. Most offline agents learn a value estimate, which predicts future reward, and a policy, which selects actions. These methods lower the value of the trajectories being deleted, the forget set, and treat this decrease, which we call value suppression, as evidence that deletion is working. We ask whether value suppression is reliable evidence of deletion. We compare it with retraining on the retained data in two settings, a fixed-feature linear value model whose retained-data refit is exact, and standard deep offline reinforcement learning benchmarks. Reaching the deletion target does not require value suppression. Retraining raises the forget-set value in 127 of 352 deletion requests under the exact linear refit and in 3 of 6 deep settings. Value suppression is also not sufficient to show that behavior has changed, because we reproduce the same suppression while leaving the policy unchanged. In a larger deletion that removes 44% of the training trajectories, an existing unlearning method suppresses value about 25% more than retraining does, yet closes only 8-19% of the gap between its actions and those of the retrained agent. Training only on the retained data, with no forget-",
+  "summary_1line": "The paper argues that suppressing the value of deleted trajectories in offline reinforcement learning does not reliably show that unlearning has reached the retrained-agent target.",
+  "title": "Value Suppression Is Not Evidence of Deletion: Auditing Offline RL Unlearning Against Retained-Data Retraining",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11626v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "c7892c7b614ffc4c": {
   "content_excerpt": "Visually grounded Chain-of-Thought (CoT) grounds the intermediate reasoning steps of Vision-Language Models (VLMs) in visual evidence to advance Visual Question Answering (VQA). However, current approaches focus on either tight step-evidence binding structure or actionable evidence acquisition, failing to integrate them. Although leveraging their complementarity is promising, we further identify two critical challenges for such integration: (i) Evidence Insufficiency, where stepwise binding could instead amplify reasoning hallucination when evidence sufficiency cannot be ensured; and (ii) Step Hallucination, where the risk of hallucination accumulates despite the presence of high-quality evidence. Accordingly, we propose SAVE-CoT, a training-free visually grounded CoT framework that treats each step as a pending \"claim\" that must be verified with sufficient evidence. SAVE-CoT comprises (1) Iterative Evidence Evaluation (IEE) that evaluates and refines the evidence sufficiency, theoretically rejecting noisy evidence; (2) Rigorous Step Verification (RSV) that examines the validity of each pending step, theoretically suppressing the cumulative hallucinations; and (3) Stepwise Verified Binding (SVB) that interleaves each verified step with sufficient evidence to integrate the complementary strengths. Experiments across five VQA benchmarks, four backbones, and a variety of metrics confirm that SAVE-CoT significantly outperforms the baselines across different aspects.",
@@ -13937,6 +14090,22 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.4",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "fa5e272eb15ea456": {
+  "content_excerpt": "The recording from my AI Engineer Code Summit talk, “One Rule, One Throwaway Skill: Agent Migrations with ast-grep,” is up. For the interactive deck, see One Rule, One Throwaway Skill . For the full data from all 212 benchmark runs, read Finishing Agent Migrations with ast-grep . “A migration can compile, pass tests, and still leave two incompatible ways of doing everything.” “Pick one way in your codebase to do something” ( 1:16 ). Ban everything else with static analysis, then move the rest over. A half-migrated repo is harder to maintain than one you never touched, because both humans and agents run into two conflicting ways to do the same thing ( 9:48 ). Moving TypeScript to Effect felt like filling in a missing standard library: “It’s almost entirely a new kind of standard library in a way for JavaScript” ( 2:56 ). Reaching that consistent structure took static checks on agent output to catch swallowed errors and deprecated patterns instead of stopping at green tests ( 4:47 ). Once those checks are in place, “there’s no reason not to finish the migrations [with agents]” ( 10:13 ). I have around a hundred ast-grep rules in my monorepo now. They fail CI in under a second ( 6:11 ), giving immediate feedback instead of waiting on a stochastic code review agent or paying for full-model re-runs ( 22:25 ). Keep a shrinking ast-grep ignore list alongside a throwaway migration skill in the repo. “Whenever you’re at the end of your code for the week and you have extra tokens avail",
+  "first_seen": "2026-12-08T11:05:11.489588+00:00",
+  "id": "495b64d1dbe249eb",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T10:41:20+00:00",
+  "sid": "fa5e272eb15ea456",
+  "source": "hackernews_ai",
+  "summary_1line": "The author describes a talk and companion materials on migrating codebases with agents, using ast-grep static-analysis rules and a temporary migration skill, with data from 212 benchmark runs.",
+  "title": "Agent Migrations with AST-Grep",
+  "type": "news",
+  "url": "https://justin.poehnelt.com/posts/ai-engineer-talk-ast-grep-agent-migrations",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "faa2c78d9a7e1730": {
   "content_excerpt": "API docs were originally designed for humans. But things are changing: some API documentation sites now receive more visits from agents than from people. Claude Code, Cursor, Codex and Copilot fetch documentation as they help developers build integrations or debug API calls. When they can’t retrieve useful information, they may give up, look elsewhere, or fall back on potentially outdated knowledge. So here’s a question API teams should be asking: can AI agents easily access and use our documentation? A Bump.sh user recently sent us the results of a test we hadn’t run on their API docs before. They’d used afdocs to check how easily AI agents could access and use their documentation. The report gave us some actionable feedback, so we went through the findings and improved how Bump.sh serves documentation to automated clients . After we shipped those changes, I wanted to see how other API doc tools would perform against the same checks. I tested seven API documentation platforms. Here’s what I found. There is no single way every agent retrieves documentation. Afdocs follows the Agent-Friendly Documentation Spec , which is still a draft, and runs its 28 checks across seven categories using plain HTTP requests. For clarity, I’ve grouped the findings into four jobs an HTTP client needs to do; these are my groupings, not the spec’s category names: I published the public Train Travel API in fresh workspaces on Bump.sh, Mintlify, Fern, ReadMe, Scalar, Redocly and Stoplight, using eac",

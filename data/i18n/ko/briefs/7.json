@@ -54,6 +54,11 @@
   "brief_source": "2df9265995ad1abb",
   "written_at": "2026-12-07T13:09:29.140949+00:00"
  },
+ "7561cb71995e5948": {
+  "brief": "Cognee는 관계형, 그래프, 벡터, 세션 캐시라는 네 가지 저장소를 모두 Turso Database(SQLite의 Rust 재작성 버전) 위에서 pyturso로 실행할 수 있게 했다. 새 turso 프로바이더는 Cognee 1.6.3에 포함됐으며, 기존 SQLite·libSQL 기반 구현과 달리 Turso 엔진과 로컬 파일만 지원한다. 데이터셋마다 그래프 파일과 벡터 파일을 따로 두어 파일 경계로 격리하고, 쓰기는 기본적으로 WAL을 쓰며 TURSO_JOURNAL_MODE=mvcc를 지정하면 재시도와 함께 그래프·벡터 쓰기가 동시에 이루어진다. pyturso 0.7.2에서 확인한 엔진 문제 10건이 어댑터 설계에 영향을 줬고, 0.8.3에서는 2건이 해결되고 1건이 부분 해결됐으며 5건은 그대로이고 2건은 여전히 프로세스를 중단시킨다. 0.9 릴리스 후보에서는 이 중 3건이 수정됐고 2건은 upstream에 보고된 상태다.",
+  "brief_source": "d34046096fa8129f",
+  "written_at": "2026-12-08T11:07:39.820357+00:00"
+ },
  "7614136c26e5a116": {
   "brief": "대규모 언어 모델은 토큰을 하나씩 생성하기 때문에 한 세션에서 수백만 번의 디코딩 단계를 거치며, Kimi K3.1이나 Muse Spark Open 같은 초대형 모델은 그때마다 수조 개 파라미터를 통과한다. 추측 디코딩은 작은 드래프트 모델이 여러 토큰을 미리 제안하면 큰 모델이 한 번의 순전파로 병렬 검증하는 방식이며, 수용된 토큰은 같은 분포에서 나오므로 손실이 없다. Inferact와 Red Hat AI Speculators 팀은 오픈소스 Speculators 프로젝트를 통해 Kimi K3.1 Pro DSpark와 Muse Spark Open DFlash2 두 드래프트 모델을 공동 개발했다. DSpark는 병렬 드래프팅 백본에 Markov 헤드와 신뢰도 헤드를 결합했고, DFlash2는 로컬 동적 컨볼루션과 후보 선택기를 추가했다. Kimi K3.1 Pro DSpark는 토큰 7개를 제안했을 때 GSM8K에서 수용 길이 5.566, SPEED-Bench 코딩에서 4.16을 기록했으며, InferenceX AgentX 벤치마크에서 B300 GPU 24개로 동시성 64일 때 초당 출력 토큰 3,064개를 냈다.",
   "brief_source": "346ead87fc7072af",

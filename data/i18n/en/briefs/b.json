@@ -54,10 +54,20 @@
   "brief_source": "318d09663d25538d",
   "written_at": "2026-12-07T01:09:43.794213+00:00"
  },
+ "b324e2c6100a62e0": {
+  "brief": "vLLM-Omni has added MixFusion, which lets diffusion image requests of different resolutions run together in the same denoising step instead of being split into separate groups by image size. Ordinary batching keys on height, width and resolution, so identical model weights still fall into small groups when requests differ in size. MixFusion splits image-token sequences into equal-length chunks so the token-wise computation can be shared, then restores each sample's full text-and-image sequence at attention boundaries. The change is in PR #6711, measured at commit f56cd71 and merged as 24e8572, and the batching code is shared across models with Qwen-Image as the current integration. Engineers see the largest benefit on mixed-resolution traffic, and the authors report no speedup for uniform-resolution traffic, so they should replay their own resolution mix before enabling it, since the feature is off by default.",
+  "brief_source": "fd952791f7f70254",
+  "written_at": "2026-12-08T11:07:17.437458+00:00"
+ },
  "b3c61b738a070ddb": {
   "brief": "Evgenii Arsentev released ArsGuard, an open-source detector for indirect prompt injections, which are hidden instructions aimed at AI agents inside emails, web pages, documents and tool outputs. On an independent test of native texts it caught 98.8% of English injections against 60% for ProtectAI v2, 99.7% of Spanish against 86%, and 99.7% of Russian against 37%. Its false alarm rate on ordinary user messages is 0.9%, compared with 10.8% for ProtectAI v2. The tool is free for commercial use under MIT, runs locally without API calls, and works as a Python library, a command line tool whose exit code 1 can gate a pipeline, and a Model Context Protocol server with check_text and check_texts tools. Engineers can use a threshold of 0.99 for fewer false alarms at slightly lower recall, and the model's 1.1 GB download happens on the first check.",
   "brief_source": "ce54388db0da7af5",
   "written_at": "2026-12-04T23:10:40.492506+00:00"
+ },
+ "b3c907cb6e32ac86": {
+  "brief": "The author built StackX after finding that their Cursor and Claude Code setups were consuming over 30k tokens per turn and pointing the model at stale file paths. The tool runs via `npx stackx doctor` and checks config files such as .cursorrules, .cursor/rules/*.mdc, CLAUDE.md, AGENTS.md, SKILL.md, and .mcp.json. It targets three problems: always-on MCP servers that consume 15 to 40k tokens before a prompt, rules referencing renamed files or removed npm scripts, and leaks such as hardcoded keys in mcp.json, unpinned `npx -y` servers, or conflicting package-manager rules across editors. The post also says StackX can sync rules into .mdc files from a single source file. The author is asking users which checks feel most useful or noisy in real repositories.",
+  "brief_source": "7e5a3dc828b7d860",
+  "written_at": "2026-12-08T11:07:15.484000+00:00"
  },
  "b3d5e8ab10b955b4": {
   "brief": "Werkbank tests how well a self-hosted language model works as an agent, covering the model, quantization, engine, context, hardware and thinking setting together. It sends 57 tasks in eight categories to any OpenAI-compatible chat-completions endpoint, checks each outcome automatically, and records what every solved task cost in time and tokens. Code written by the model runs only in containers, and fixed token and time budgets mean a slower setup solves fewer tasks. Installation is a single ./install.sh that builds a pinned virtual environment and pulls a pinned container image without needing administrator rights. The benchmark offers Quick, Normal and Full run modes, with Full adding 11 harder tasks aimed at the strongest large local models. The sample result page shows made-up numbers from a scripted test endpoint, so it measures no real model.",

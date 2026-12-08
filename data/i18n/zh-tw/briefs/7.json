@@ -54,6 +54,11 @@
   "brief_source": "2df9265995ad1abb",
   "written_at": "2026-12-07T13:09:42.781615+00:00"
  },
+ "7561cb71995e5948": {
+  "brief": "Cognee 自 1.6.3 版起提供新的 turso provider，讓關聯式、圖、向量與工作階段快取四個儲存層，都能透過 pyturso 執行於 Turso Database 上。新 provider 僅支援 Turso 引擎與本機檔案，每個資料集擁有獨立的圖檔案與向量檔案，以檔案邊界作為隔離方式。寫入預設採用 WAL，設定 TURSO_JOURNAL_MODE=mvcc 後，圖與向量寫入可並行並搭配重試。文章列出在 pyturso 0.7.2 上發現的十項引擎問題：0.8.3 修正了其中兩項、部分修正一項，五項不變，兩項仍會使程序中止；0.9 候選版已修正其中三項，另有兩項已回報上游。作者指出檔案格式未造成問題，問題出在 SQL 語法支援的少數環節。",
+  "brief_source": "d34046096fa8129f",
+  "written_at": "2026-12-08T11:08:12.958811+00:00"
+ },
  "7614136c26e5a116": {
   "brief": "Inferact 與 Red Hat AI Speculators 團隊合作，為 Kimi K3.1 Pro 與 Muse Spark Open 推出兩款草稿模型 DSpark 與 DFlash2，用於加速推測式解碼。推測式解碼由小模型預先草擬多個 token，再由大模型在一次前向傳遞中平行驗證，且被接受的 token 與原分布一致，因此不會損失品質。DSpark 結合平行草擬骨幹、捕捉 token 間依賴的 Markov head，以及預測接受機率的 confidence head；DFlash2 則在骨幹中加入區域動態卷積與候選選擇器。Kimi K3.1 Pro 的 DSpark 檢查點每次前向傳遞提出 7 個 token，在 GSM8K 的接受長度為 5.566，在 SPEED-Bench coding 為 4.16。在 InferenceX 的 AgentX 基準測試中，搭配 vLLM 與 NVIDIA Dynamo，使用 24 張 NVIDIA B300 GPU 時達到每秒 3,064 個輸出 token；使用 72 張時最高達每秒 19,371 個。",
   "brief_source": "346ead87fc7072af",

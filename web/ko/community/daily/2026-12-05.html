@@ -339,7 +339,15 @@ FLYX는 5090에서 Qwen3.8-27B 565.5 tok/s임
         });
       }
       var sel = document.getElementById('archive');
-      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+      if (sel) {
+        sel.addEventListener('change', function () { window.location.href = sel.value; });
+        // Back restores the edition the reader picked to leave; name this page's again.
+        window.addEventListener('pageshow', function () {
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].defaultSelected) { sel.selectedIndex = i; return; }
+          }
+        });
+      }
 
       // Share this page: native share sheet when available, clipboard fallback.
       // The canonical URL is the durable landing target, so shares keep working.

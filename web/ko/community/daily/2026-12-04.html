@@ -339,7 +339,15 @@ DeepSWE 트레이스 하나 보고 그 벤치마크가 뭘 재는지 생각이 �
         });
       }
       var sel = document.getElementById('archive');
-      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+      if (sel) {
+        sel.addEventListener('change', function () { window.location.href = sel.value; });
+        // Back restores the edition the reader picked to leave; name this page's again.
+        window.addEventListener('pageshow', function () {
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].defaultSelected) { sel.selectedIndex = i; return; }
+          }
+        });
+      }
 
       // Share this page: native share sheet when available, clipboard fallback.
       // The canonical URL is the durable landing target, so shares keep working.

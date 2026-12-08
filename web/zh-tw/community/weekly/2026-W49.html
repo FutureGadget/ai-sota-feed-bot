@@ -318,7 +318,15 @@ Mir2k 把 Windows RAT 藏在檔案尾巴，再汙染 chat template，讓模型�
         });
       }
       var sel = document.getElementById('archive');
-      if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+      if (sel) {
+        sel.addEventListener('change', function () { window.location.href = sel.value; });
+        // Back restores the edition the reader picked to leave; name this page's again.
+        window.addEventListener('pageshow', function () {
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].defaultSelected) { sel.selectedIndex = i; return; }
+          }
+        });
+      }
 
       // Share this page: native share sheet when available, clipboard fallback.
       // The canonical URL is the durable landing target, so shares keep working.
