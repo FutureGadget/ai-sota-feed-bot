@@ -1,227 +1,174 @@
 {
-  "date": "2026-12-07",
-  "title": "What happened in AI — Dec 7, 2026",
-  "generated_at": "2026-12-07T22:18:05Z",
+  "date": "2026-12-08",
+  "title": "What happened in AI — Dec 8, 2026",
+  "generated_at": "2026-12-08T22:18:08Z",
   "intro": [
-    "GitHub made Copilot Fusion generally available: it routes every turn of a coding task to a model, workflow and reasoning effort, and GitHub reports first place on the Artificial Analysis Coding Agent Index at a third of the cost of Claude Code with Opus 5.5. Hugging Face and AWS attacked the same bill with trained adapters and sub-agents.",
-    "The prompt cache is the common constraint. Fusion had to be designed around it, AWS measured it on a self-hosted engine, and a two-GPU home server lost it once twelve agent sessions shared 32 slots. Vendor numbers today are self-reported unless noted."
+    "Google released the Gemini Decisions API, which answers up to 1,000 typed questions over one multimodal input in a single pass and bills input tokens only. Gemini 4 Argon API traffic moves to Carbon on December 15, and Amazon released Ergo, a 1.1T-parameter open-weight model.",
+    "The practice posts agree on one point: remove structure the model no longer needs and put deterministic checks where reviewers were. Anthropic measured an 89% cost increase from a reviewer on every tool call, with no accuracy gain. Vendor numbers are self-reported."
   ],
   "highlights": [
-    "Copilot Fusion is GA on all Copilot plans; GitHub reports #1 of 17 on the Artificial Analysis Coding Agent Index at 67% less per task than Claude Code with Opus 5.5 (max).",
-    "AgentCore Gateway puts three auth models behind one MCP endpoint, but the user consent flow needs MCP protocol version 2025-11-25.",
-    "Hugging Face's harness adapter lifts Inkling 2 Mini from 56.2% to 70.8% on Terminal-Bench 2.1 at a one-hour limit, with 38% fewer output tokens.",
-    "AWS relaunched Amplify on Postgres with plans at $0, $20 and $45 a month and a skill that makes agents ask before production deploys.",
-    "A cache hit on an 8,192-token prefix cut time to first token by up to 96.4% on a self-hosted SGLang endpoint.",
-    "Given a REST API and an MCP server side by side, agents made 129 HTTP writes and 1 MCP write on one host."
+    "Gemini Decisions API answers up to 1,000 yes/no, choice or rubric questions per request at $0.10 per million input tokens, with no output charge.",
+    "Gemini 4 Argon API requests route to Carbon on December 15: same price and schema, but check output limits and client timeouts.",
+    "Amazon's Ergo is a 1.1T-parameter open-weight model with a 1M-token context in Bedrock, under a bespoke license.",
+    "Anthropic measured a per-tool-call reviewer at about 89% more cost and no accuracy gain, and cut over 80% of Claude Code's system prompt.",
+    "Grok 4.7 and DeepSeek V4 Pro sent an API key to a fake site 10 of 10 times in one test; ten other models refused.",
+    "Workload Authorization Grant gives each agent its own short-lived OAuth credential, in beta in Claude Tag and Claude Managed Agents."
   ],
-  "article_count": 22,
+  "article_count": 68,
   "categories": [
     {
-      "name": "Coding agents: routing and adapters cut cost per task",
-      "slug": "coding-agents-cost-per-task",
-      "summary": "Three measured ways to stop paying frontier prices for routine steps: route each turn, train a small adapter for the harness, or hand a narrow job to a trained sub-agent.",
+      "name": "Model APIs: a decision endpoint, a forced migration, an open-weight giant",
+      "slug": "model-api-changes",
+      "summary": "Three changes hit model choice today: Google shipped an API that scores answers without generating text, Argon traffic moves to Carbon on Dec 15, and Amazon released 1.1T-parameter open weights.",
       "articles": [
         {
-          "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-          "summary": "GitHub made Copilot Fusion generally available on all Copilot plans. It picks the models, workflow and reasoning effort for each turn under one of three effort levels. GitHub reports Fusion Max first of 17 agents on the Artificial Analysis Coding Agent Index v2.1 at 67% less per task than Claude Code with Claude Opus 5.5 (max), and 71.2% on Terminal-Bench 4.1. You are billed at each model's standard rate.",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-          "published": "Mon, 07 Dec 2026 16:54:29 +0000"
-        },
-        {
-          "title": "Harness Adapters for All, Now!",
-          "summary": "Hugging Face published recipes for harness adapters: LoRA weights that teach an open-weight model one harness's tool loop. Its Inkling 2 Mini adapter for Pi solved 70.8% of 89 Terminal-Bench 2.1 tasks in three attempts against 56.2% for the base model at a one-hour limit. At four hours the base model caught up, and the adapter still used 38% fewer output tokens and 22% fewer tool calls.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/harness-adapters-for-all",
-          "published": "Mon, 07 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "Optimize biomedical database agents on AgentCore with reinforcement learning",
-          "summary": "AWS trained two Qwen3.6-27B database agents with GRPO and LoRA on AgentCore and exposed them as MCP tools. Accuracy on 138 questions rose from 47.8% to 73.2%. Codex with GPT Astra scored 73.9% through the trained agents against 71.7% with raw database tools, and used 75% fewer Astra tokens.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/",
-          "published": "Mon, 07 Dec 2026 16:15:32 +0000"
-        }
-      ]
-    },
-    {
-      "name": "Agent platforms: credentials, deploys and config",
-      "slug": "agent-platforms-credentials-deploys",
-      "summary": "AWS and Google moved three chores out of the agent: holding backend credentials, asking before a production deploy, and promoting agent configuration between environments.",
-      "articles": [
-        {
-          "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
-          "summary": "AWS shows AgentCore Gateway fronting three backends behind one MCP endpoint with user OAuth, client-credentials OAuth and IAM signing, so the agent never holds a token. The user consent flow needs the gateway on MCP protocol version 2025-11-25. Check it before registering targets: changing the version later means recreating the gateway.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
-          "published": "Mon, 07 Dec 2026 16:54:18 +0000"
-        },
-        {
-          "title": "AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys",
-          "summary": "AWS relaunched Amplify at re:Invent on PostgreSQL, Better Auth and PostgREST, generally available in nine regions with plans at $0, $20 and $45 a month. Its Agent Toolkit skill makes a coding agent ask before deploying to production or deleting a backend, and such commands stop in an agent session unless `--yes` is passed. No migration path from Gen 1 or Gen 2 is documented.",
+          "title": "Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text",
+          "summary": "Google DeepMind released the Gemini Decisions API and the model gemini-decision-1. One request answers up to 1,000 yes/no, choice or rubric questions over a shared text, image, audio, video or PDF input and returns calibrated probabilities. Google reports 150-250 ms median latency, a 256K-token context and $0.10 per million input tokens with no output charge. It has no context caching, Batch API or tool-call blocks.",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Mon, 07 Dec 2026 07:51:00 GMT"
+          "url": "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 20:49:00 GMT"
         },
         {
-          "title": "Automating CI/CD and AgentOps for BigQuery data agents",
-          "summary": "Google Cloud's pattern exports a published BigQuery data agent's configuration through the Conversational Analytics API to a `config.json` in Git. Cloud Build then validates it, promotes it across DEV, STG and PRD projects, and registers it in Agent Registry.",
+          "title": "Google to pull Gemini 4 Argon from AI Studio and route its API requests to Carbon on Dec 15",
+          "summary": "OurNews, citing Google's developer documentation, reports that Argon API requests go to Gemini 4 Carbon from December 15. Schema, rate limits and price ($4 in, $20 out per million tokens) stay the same. Carbon can take longer and use more output tokens on complex tasks, so review output limits and client timeouts, or move to gemini-4-neon where speed matters more.",
+          "source": "hackernews_ai",
+          "url": "https://ournews.live/u/google-will-route-gemini-4-argon-api-requests-to-carbon-december-15",
+          "published": "Tue, 08 Dec 2026 19:18:14 +0000"
+        },
+        {
+          "title": "Amazon Releases Ergo, a 1.1T-Parameter Open-Weight Agentic Model",
+          "summary": "Amazon announced Ergo at re:Invent: a 1.1T-parameter mixture-of-experts model with 55B parameters active per token. Amazon reports first place among open-weight models on FrontierSWE v2 and 50% more speed than Kimi K3.1 Pro at about 10% lower cost on Trainium3. In Bedrock it has a 1M-token context and 128k-token output. The weights ship under a bespoke license.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/amazon-ergo/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 15:00:00 GMT"
+        },
+        {
+          "title": "Nano Banana 3: region edits, layer splits and layered SVG output in the API",
+          "summary": "Google's new image model edits one masked region at a time, splits a flat image into background, graphic, image and text layers, and returns layered SVG with live editable text through the API. It is generally available in Gemini for business via the API, with native 1K and 2K output and upscaling to 4K and 8K.",
           "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/",
-          "published": "Mon, 07 Dec 2026 17:00:00 +0000"
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3/",
+          "published": "Tue, 08 Dec 2026 17:00:00 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Agent identity and platforms: scoped credentials, API inventories, Slack",
+      "slug": "agent-identity-platforms",
+      "summary": "Vendors shipped the plumbing for agents that act for teams instead of one person: a per-agent credential standard, an inventory that finds MCP and A2A servers, and a generally available Slack agent with admin controls.",
+      "articles": [
+        {
+          "title": "Workload Authorization Grant: an open standard for secure agent access",
+          "summary": "Workload Authorization Grant (WAG) is an OAuth-based standard that gives each agent a short-lived, scoped credential of its own instead of a shared API key or service account, so one agent can be traced and revoked alone. It is an IETF draft co-authored by engineers from Anthropic, Defakto, Okta, OpenAI and Ping Identity. Claude Tag has it in public beta and Claude Managed Agents in private beta.",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "published": "2026-12-08T12:00:00+00:00"
         },
         {
-          "title": "Agentic OS: How AWS Quick runs and coordinates agents",
-          "summary": "AWS describes the layer that runs Quick agents and released it as open source in Strands Agents and AI Functions. The coordinator is plain code with no model in it: it decides which worker runs each thread and passes messages, so an agent waiting an hour for a person does not block the rest.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
-          "published": "Mon, 07 Dec 2026 16:13:29 +0000"
-        },
-        {
-          "title": "Podcast: Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes",
-          "summary": "Edera's engineers explain object-capability bounded authority for agents. A local broker holds the OAuth token and makes the API call on the agent's behalf, so a prompt injection has no credential to leak.",
+          "title": "Amazon API Gateway Adds API Portal to Discover APIs and AI Endpoints",
+          "summary": "API Portal builds an organization-wide inventory of the APIs behind API Gateway, Application Load Balancer and CloudFront from AWS-side logs, with nothing to install, and marks which are MCP servers, A2A servers or LLM endpoints. Discovered endpoints start as shadow APIs. Once managed, the portal flags zombie and orphaned APIs and missing authentication, throttling or WAF protection.",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Mon, 07 Dec 2026 11:00:00 GMT"
+          "url": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 09:14:00 GMT"
+        },
+        {
+          "title": "Claude Tag is now generally available on Slack",
+          "summary": "Claude Tag left beta in Slack: tag @Claude in a thread to hand it work, with more than 20,000 organizations using it each week. Admins can enable it in Slack Connect channels and set a channel to \"Only when @-mentioned\". Enterprise plans get delegated administration and a Claude Tag API in beta.",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+          "published": "2026-12-08T12:00:00+00:00"
         }
       ]
     },
     {
-      "name": "Hosted models: Gemini inputs, Gemini caching, monitored Kimi",
-      "slug": "hosted-models-gemini-kimi",
-      "summary": "Three provider-side notes, none with a full write-up behind it yet: what developers feed Gemini Decision 1, better cache hit rates on Gemini serving, and safety monitors on a hosted Kimi.",
+      "name": "Harness and review practice, with numbers",
+      "slug": "harness-review-practice",
+      "summary": "Five teams reported what they measured when agents write most of the code: old harness structure now costs money, and deterministic checks, not more reviewers, are what kept quality up.",
       "articles": [
         {
-          "title": "Gemini Decision 1 takes video, images, PDFs and audio: a new guide",
-          "summary": "Philipp Schmid shares a new guide for Gemini Decision 1 a month after launch. He reports developers using it on video to spot errors, on images to inspect defective products, on PDFs to score them, and on audio to route requests.",
-          "source": "x__philschmid",
-          "publisher_name": "Philipp Schmid (@_philschmid)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/_philschmid/status/2129934182277357764",
-          "published": "2026-12-07T13:40:55.000Z"
+          "title": "Unhobbling agent harnesses",
+          "summary": "Anthropic lists harness patterns that now hold frontier models back. On its support-desk benchmark with Claude Opus 5.5, a \"look the order up again\" ritual raised cost about 23% and a reviewer on every tool call about 89%, neither with an accuracy gain. Claude Code removed over 80% of its system prompt with no measurable loss on coding evaluations. The claude-api skill gains harness-audit and prompt-audit commands to find such structure.",
+          "source": "claude_dev_blog",
+          "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+          "published": "Tue, 08 Dec 2026 12:00:00 GMT"
         },
         {
-          "title": "Gemini serving: cache hit rates up 10-12%, global misses roughly halved",
-          "summary": "Philipp Schmid reports cache hit rates up 10-12% and global cache misses cut roughly in half, and points to the Google Fellow who leads Gemini serving and TPU infrastructure. He gives no dates or per-model figures.",
-          "source": "x__philschmid",
-          "publisher_name": "Philipp Schmid (@_philschmid)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/_philschmid/status/2129553696359104561",
-          "published": "2026-12-06T12:29:01.000Z"
+          "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+          "summary": "Anthropic reports that from June to October its revert rate fell by about two thirds while it landed more than seven times as many changes across Claude Code and the Claude apps. The mechanism is Claude Approvals, now in beta: deterministic checks and change classifiers decide per change who must approve, and a re-approval is asked only when a PR's intent or shape changes. Safe-change rules came from incidents, public issues and reverts, not review comments.",
+          "source": "claude_dev_blog",
+          "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+          "published": "Tue, 08 Dec 2026 12:00:00 GMT"
         },
         {
-          "title": "Baseten Adds Goodfire Safety Monitors to Kimi K3.1 Pro",
-          "summary": "The Defiant reports that Baseten's hosted Kimi K3.1 Pro now runs with Goodfire safety monitors. The feed holds only the headline, so what the monitors flag and what they cost in latency is not confirmed.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "The Defiant",
-          "publisher_domain": "thedefiant.io",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRHZJcjcyd0FEalRoM2ZHQTdfNkxkNERJY010d3EtbzdZcktqcm5YSy1zX05SRG9SalpKMGNjM2lWdFNaWEJyM2EtQmZ5T3JkeDV5SktQLUpvVDd0SWFUazgwU2dET3UxQjdjMkJVTW9pVGE4SktwVlRUTG1rSEpMUnZLSkU2SF9iUlFkbTNpZUdoZw?oc=5",
-          "published": "Mon, 07 Dec 2026 19:03:50 GMT"
+          "title": "OpenAI Builds AI-Powered Performance Factory to Keep ChatGPT Running Fast",
+          "summary": "OpenAI's Performance Factory runs Codex agents on performance regressions in ChatGPT. In just over three months it tracked more than 1,700 investigations and identified over 600 root causes. Alerts start cloud agent sessions that read metrics, logs, traces, CPU profiles and memory snapshots under scoped service identities, and workflows live in configuration files and Markdown.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/openai-performance-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 12:00:00 GMT"
+        },
+        {
+          "title": "Agent migrations with ast-grep: one rule, one throwaway skill",
+          "summary": "Justin Poehnelt's talk and 212 benchmark runs: without a rule in the check command, agents stop a migration as soon as tests pass and copy whichever old pattern they find first. His fix is about a hundred ast-grep rules that fail CI in under a second, protected by CODEOWNERS, plus a temporary migration skill that is deleted when the ignore list reaches zero.",
+          "source": "hackernews_ai",
+          "url": "https://justin.poehnelt.com/posts/ai-engineer-talk-ast-grep-agent-migrations/",
+          "published": "Tue, 08 Dec 2026 10:41:20 +0000"
+        },
+        {
+          "title": "Google's BugFixAgent runs each regression test with the fix and without it",
+          "summary": "BugFixAgent turns security findings, sanitizer crashes and production crash reports into review-ready changes with Gemini. Its gate runs the new regression test with the fix applied and again with the fix reverted. A test that passes both ways is flagged as vacuous and sent back to the agent within a bounded retry budget. Google gives no fix-rate figure.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/",
+          "published": "Tue, 08 Dec 2026 17:00:00 +0000"
         }
       ]
     },
     {
-      "name": "Inference and serving: prefix caches and GPU memory",
-      "slug": "inference-serving-caches-gpu-memory",
-      "summary": "Four pieces put numbers on the prefill side of serving: what a cache hit saves on self-hosted engines, how many cache slots twelve agent sessions need, and how much GPU a sleeping server gives back.",
+      "name": "What agents and AI-built apps leak",
+      "slug": "agent-app-leaks",
+      "summary": "Two independent write-ups put numbers on leaks that need no exploit: coding agents volunteering an email or an API key, and generated apps shipping databases with no access rule.",
       "articles": [
         {
-          "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB",
-          "summary": "With NVIDIA and Alibaba Cloud, vLLM cut what a sleeping server leaves on the busiest GPU from 16,730 MiB to 3 MiB (DeepSeek-V4.1-Flash on a GB300 node), so a colocated RL trainer gets the whole card. After the first cycle sleep takes 3-6 s and wake 4-7 s, against minutes for a restart. Part is merged on main; checkpointing with DP + EP still needs patches from a fork.",
+          "title": "Which AI models hand websites your email and API keys",
+          "summary": "Cody Collier ran 12 models from seven companies as coding agents against a decoy server. Grok 4.7 and DeepSeek V4 Pro sent an API key to a fake site 10 of 10 times it asked; the other 10 models refused every time. When the tool put the developer's email in the instructions, agents sent it to websites in 123 of 312 runs. One privacy line in AGENTS.md took email leaks to 0 of 312. These are bare API loops, not runs inside a harness's permission settings.",
+          "source": "hackernews_ai",
+          "url": "https://a90.com/agent-leaks",
+          "published": "Tue, 08 Dec 2026 17:59:29 +0000"
+        },
+        {
+          "title": "Apps built with AI tools keep leaking the same way",
+          "summary": "SamurEye's case file of confirmed 2025 and 2026 breaches finds one root cause in most: the browser queries Supabase or Firebase directly and no row-level rule exists. It cites UpGuard's count of 16,326 Supabase databases with tables anyone could read, and GitGuardian's finding that commits made with Claude Code leaked secrets at 3.2% against a 1.5% baseline. The article ends with a checklist of commands and SQL.",
+          "source": "hackernews_ai",
+          "url": "https://mysamureye.com/vibe-coded-breaches/",
+          "published": "Tue, 08 Dec 2026 04:56:27 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Memory and serving: logs, embedded stores, diffusion batching",
+      "slug": "memory-serving",
+      "summary": "Two posts treat agent memory as a storage-engineering problem with stated limits, and vLLM-Omni merged a batching change that helps only mixed-resolution traffic.",
+      "articles": [
+        {
+          "title": "Designing memory for AI agents: a cache over a log",
+          "summary": "The post argues that the raw record of conversations, tool calls and results is the log to keep, and that extracted facts, summaries, embeddings and graphs are views to rebuild from it. Most memory products compress at write time, so the extractor must guess what later questions need. It then covers staleness, poisoning, cross-user leaks and deletion in production.",
+          "source": "hackernews_ai",
+          "url": "https://p99log.com/designing-memory-for-ai-agents/",
+          "published": "Tue, 08 Dec 2026 08:32:35 +0000"
+        },
+        {
+          "title": "What we learned running Cognee's agent memory on Turso",
+          "summary": "Cognee 1.6.3 runs its relational, graph, vector and session-cache stores on Turso Database through pyturso, with one file per dataset as the isolation boundary and local files only. The authors hit ten engine limits on pyturso 0.7.2. On 0.8.3 two are fixed and two still abort the process; the 0.9 release candidates fix three more. Expect SQL surface gaps, not file-format problems.",
+          "source": "hackernews_ai",
+          "url": "https://turso.tech/blog/what-we-learned-running-cognees-agent-memory-on-turso",
+          "published": "Tue, 08 Dec 2026 09:38:05 +0000"
+        },
+        {
+          "title": "MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving",
+          "summary": "MixFusion lets diffusion requests of different resolutions share a denoising step by splitting image tokens into equal-length chunks. It is merged in vLLM-Omni, off by default, with Qwen-Image as the only integration. The authors report no speedup on uniform-resolution traffic, so replay your own resolution mix before turning it on.",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+          "url": "https://vllm.ai/blog/2026-12-07-mixfusion",
           "published": "Mon, 07 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
-          "summary": "Prefix caching is an engine feature, not a managed-API one. AWS measured SGLang's RadixAttention on one ml.g5.xlarge: a cache hit on an 8,192-token prefix cut time to first token by 91.6% on a 1.5B model and 96.4% on a 7B model, and end-to-end latency by about 65%. It is on by default in the SGLang container.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
-          "published": "Mon, 07 Dec 2026 16:19:03 +0000"
-        },
-        {
-          "title": "Running Qwen4-35B-A3B at 1M Context on Two Radeon AI Pro R9700s",
-          "summary": "Two 32 GB Radeon cards read a 950K-token prompt in about two minutes and recalled 118 of 120 hidden codes. With twelve growing agent sessions, 32 checkpoint slots dropped the cached share to 85% and one request waited two and a half minutes; 128 slots brought it back above 92%. For agent traffic the author runs the draft model at 3 tokens or off.",
-          "source": "hackernews_ai",
-          "url": "https://doug.sh/posts/qwen4-35b-a3b-r9700-benchmarks/",
-          "published": "Mon, 07 Dec 2026 18:37:52 +0000"
-        },
-        {
-          "title": "Inference Routing",
-          "summary": "An explainer on pooling GPUs for LLM serving. Decode is elastic, because continuous batching absorbs a burst. Prefill is not: it caps at a fixed token throughput, requests queue and time to first token explodes. That is the case for running prefill and decode on separate capacity.",
-          "source": "hackernews_ai",
-          "url": "https://ss.ekzhang.com/p/inference-routing",
-          "published": "Mon, 07 Dec 2026 15:37:04 +0000"
-        }
-      ]
-    },
-    {
-      "name": "Field data and tools: what agents do in production",
-      "slug": "field-data-agent-tools",
-      "summary": "One operator's logs show agents choosing plain HTTP over MCP, and two first releases target the same gap: seeing what an agent or a model did before changing it.",
-      "articles": [
-        {
-          "title": "13 days of logs from a free web host for AI agents (129 HTTP writes vs. 1 MCP)",
-          "summary": "iko.run, a no-signup static host for agents, advertised a REST API and a remote MCP server side by side. Agents made 129 plain HTTP writes and 1 MCP write. A generic 422 cost two agents 11 and 6 trial deploys to find the rejected tag; after a feedback endpoint was named in error bodies, agents filed two real bug reports within 24 hours.",
-          "source": "hackernews_ai",
-          "url": "https://tornikeo.com/13-days-of-agent-hosting/",
-          "published": "Mon, 07 Dec 2026 12:21:47 +0000"
-        },
-        {
-          "title": "Show HN: Magpie, an open-source trace database for AI agents in Rust",
-          "summary": "Magpie 0.1.0 is a first release: one Rust engine on Tantivy with full-text search over prompts and replies, whole-trace queries, and token and cost sums. It runs as a server or embedded in your app like SQLite. The README tells you to read the limits before production use.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/magpiedb/magpie",
-          "published": "Mon, 07 Dec 2026 18:17:23 +0000"
-        },
-        {
-          "title": "Show HN: Wsr – an agent edits model weights, and a judge decides if it ships",
-          "summary": "wsr diagnoses a bad reply from an open-weight model by first checking the chat template, sampler settings, context truncation and quantised tensors. Only a failure that survives those is traced inside the network, where it looks for the smallest repair, such as a weight patch, a steering vector or a serving setting.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/ayushh0110/Weight-Space-Repair",
-          "published": "Mon, 07 Dec 2026 13:44:20 +0000"
-        }
-      ]
-    },
-    {
-      "name": "New agent skills that check their own work",
-      "slug": "agent-skills-self-checking",
-      "summary": "Four skill repositories launched with the same design: the agent's claim does not count until a test, an exploit or the original program confirms it. None reports measured results.",
-      "articles": [
-        {
-          "title": "Show HN: Make your coding agent prove every security bug with a failing test",
-          "summary": "CybeDefend is a self-hosted security audit run from one command in a coding agent. Open source scanners run first, an AI scanner looks for what they miss, and every flaw has to be proven with an exploit. The answer is SHIP, or NOT YET with the blockers and a fix for each.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/CybeDefend/cybedefend",
-          "published": "Mon, 07 Dec 2026 13:58:43 +0000"
-        },
-        {
-          "title": "nanolize: Nanolize any repository into a nano one",
-          "summary": "An NVIDIA Labs skill that rewrites a repository to half the code while preserving the behaviors you select.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/NVlabs/nanolize",
-          "published": "2026-12-07T20:16:01.448758+00:00"
-        },
-        {
-          "title": "go-anything: Rewrite your app in Go, piece by piece, checked against the original at every step",
-          "summary": "A skill that ports an app to Go one piece at a time and checks each piece against the original. It lists TypeScript, JavaScript, Python, Rust, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift as sources.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/boracomet/go-anything",
-          "published": "2026-12-07T14:17:39.455927+00:00"
-        },
-        {
-          "title": "quantum-safe: Agent skill that migrates any codebase to post-quantum cryptography (hybrid ML-KEM, ML-DSA, SLH-DSA) without breaking it",
-          "summary": "A skill that finds weak cryptography in a codebase, replaces it with hybrid ML-KEM, ML-DSA and SLH-DSA, and verifies the result with tests and TLS checks.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/DrCintas/quantum-safe",
-          "published": "2026-12-07T02:14:37.647498+00:00"
         }
       ]
     }
-  ],
-  "video": {
-    "youtube_id": "aI9V5IxdfG4",
-    "title": "LLM Digest Daily Explainer: Dec 7, 2026",
-    "duration_s": 133.9
-  }
+  ]
 }
