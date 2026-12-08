@@ -21,6 +21,14 @@ reader what changed. This catalog covers future publications automatically.
 - Daily, Weekly, Storylines, Playbook, Agent Know-How, Foundations and
   Community section roots have a collapsed Latest area with Latest / Unread controls and a
   section-filtered link to `/updates`. Detail pages retain their reading layout.
+  `web/nav-updates.js` mounts this area, closed, as soon as it runs, before
+  `/api/updates` answers, and fills it when the catalog arrives; its box is
+  styled in `site-chrome.css`, which every page loads in its head, so the page
+  below it never moves when the catalog arrives
+  ([before](../assets/section-panel-2026-12-08/daily-before-light.jpg),
+  [after](../assets/section-panel-2026-12-08/daily-after-light.jpg),
+  [after, dark](../assets/section-panel-2026-12-08/daily-after-dark.jpg)). If the
+  catalog fails, the area stays and says updates are unavailable.
 - Navigation badges count fresh new/updated **items**, including published
   Skill Lab records under Playbook. The Desk count sums these item counts.
 

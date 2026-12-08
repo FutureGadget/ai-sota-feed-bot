@@ -188,18 +188,22 @@
     controls.addEventListener('change', function () { renderCollection(host, section, limit, placement); });
     renderCollection(host, section, limit, placement);
   }
+  function currentSection() { return ROUTE[location.pathname.replace(/\/+$/, '') || '/']; }
+  // Mounted closed, before the catalog loads, so the page never moves when it arrives.
+  function mountSectionPanel() {
+    var section = currentSection();
+    var chrome = document.querySelector('.site-chrome');
+    if (!section || !chrome || sectionPanel) return;
+    sectionPanel = node('details', 'editorial-panel editorial-section');
+    sectionPanel.appendChild(node('summary', '', tr('updates.latestIn', 'Latest in {section}', { section: LABELS[section] })));
+    chrome.after(sectionPanel);
+  }
   function renderSections() {
-    var path = location.pathname.replace(/\/+$/, '') || '/';
-    var section = ROUTE[path];
-    if (section && !sectionPanel) {
-      var chrome = document.querySelector('.site-chrome');
-      if (chrome) {
-        sectionPanel = node('details', 'editorial-panel editorial-section');
-        sectionPanel.appendChild(node('summary', '', tr('updates.latestIn', 'Latest in {section}', { section: LABELS[section] })));
-        collection(sectionPanel, section, 3, 'section');
-        sectionPanel.appendChild(viewAll(section));
-        chrome.after(sectionPanel);
-      }
+    if (sectionPanel && !sectionPanel.dataset.filled) {
+      sectionPanel.dataset.filled = '1';
+      var section = currentSection();
+      collection(sectionPanel, section, 3, 'section');
+      sectionPanel.appendChild(viewAll(section));
     }
     var archive = document.getElementById('editorialUpdates');
     if (archive && !archive.querySelector('[data-editorial-filter]')) {
@@ -267,6 +271,7 @@
       style.href = '/editorial-updates.css?v=20261205-glitch';
       document.head.appendChild(style);
     }
+    mountSectionPanel();
     state.promise = Promise.all([
       import('/editorial-state.js?v=20261206-community'),
       fetch('/api/updates' + localeQuery(), { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; })
@@ -279,8 +284,13 @@
       markOpened(document.documentElement.dataset.editorialOpened);
       renderDesk(); renderSections(); announce();
     }).catch(function () {
+      var unavailable = tr('updates.unavailable', 'Updates are temporarily unavailable. Browse the Editor’s Desk sections or reload to try again.');
       var archive = document.getElementById('editorialUpdates');
-      if (archive) archive.textContent = tr('updates.unavailable', 'Updates are temporarily unavailable. Browse the Editor’s Desk sections or reload to try again.');
+      if (archive) archive.textContent = unavailable;
+      if (sectionPanel && !sectionPanel.dataset.filled) {
+        sectionPanel.dataset.filled = '1';
+        sectionPanel.appendChild(node('p', 'editorial-empty', unavailable));
+      }
     });
   }
 

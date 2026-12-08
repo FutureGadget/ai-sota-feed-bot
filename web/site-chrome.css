@@ -1196,6 +1196,35 @@ html {
   }
 }
 
+/* ---- A section's "Latest in ..." panel (web/nav-updates.js) -------------
+   The script mounts the panel under the site chrome as soon as it runs, before
+   /api/updates answers. Its box is styled here, in the stylesheet every page
+   loads in its head, so the page below it never moves. */
+.editorial-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1rem;
+  margin: 0.65rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--card, var(--bg));
+  color: var(--fg);
+}
+
+.editorial-section summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  font: 600 .9375rem/calc(1.5 + var(--lead, 0)) var(--font-sans);
+}
+
+@media (max-width: 640px) {
+  .editorial-panel {
+    padding: 0.75rem;
+  }
+}
+
 /* ---- The Desk's latest updates (web/nav-updates.js) ---------------------
    One of the Desk's groups, not a card inside the sheet: the group label,
    rows inset like the destination links, and the whole row is the link. */
