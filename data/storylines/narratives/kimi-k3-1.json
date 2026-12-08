@@ -1,91 +1,68 @@
 {
   "slug": "kimi-k3-1",
-  "generated_at": "2026-12-05T00:11:34Z",
-  "covers_last_updated": "2026-12-04T20:36:09+00:00",
+  "generated_at": "2026-12-08T00:12:30Z",
+  "covers_last_updated": "2026-12-07T19:03:50+00:00",
   "covers_member_sids": [
-    "afb6a3de4e8f985d",
     "7614136c26e5a116",
     "14b3074091ee4d11",
-    "bfef905a384f4a6c"
+    "bfef905a384f4a6c",
+    "44b596d7d340b52f"
   ],
   "coherent": true,
-  "tldr": "Moonshot published the full Kimi K3.1 Pro weights on Hugging Face on Nov 2 after third-party hosts had already added endpoints, and vLLM, Huawei Ascend and Moore Threads shipped day-zero support. By mid-November Alibaba's cheaper Qwen4-Max was reported as failing to overtake it, and on Dec 1 Inferact and Red Hat AI released a speculative decoding draft model for it.",
-  "whats_new": "MiniMax M4 is reported on Dec 4 to match Kimi K3.1 Pro on the Artificial Analysis Intelligence Index at under half the cost, the first rival said to reach its score.",
-  "why_it_matters": "Kimi K3.1 Pro is the model other Chinese labs now price against, so its cost per unit of capability is moving from two sides: a cheaper rival at the same index score, and a draft model that speeds up self-hosted decoding in vLLM.",
+  "tldr": "Moonshot published the full Kimi K3.1 Pro weights on Hugging Face on Nov 2, and on Dec 1 Inferact and Red Hat AI released DSpark, a speculative decoding draft model for it in vLLM. On Dec 4 MiniMax M4 was reported to match K3.1 Pro on the Artificial Analysis Intelligence Index at under half the cost.",
+  "whats_new": "Baseten has added Goodfire safety monitors to its hosted Kimi K3.1 Pro, per a Dec 7 report from The Defiant that gives no further detail.",
+  "why_it_matters": "K3.1 Pro is now an open-weight model with a growing hosted layer around it: a vLLM draft model for faster self-hosted decoding, and a hosted endpoint that adds third-party safety monitoring.",
   "status": {
-    "state": "Open weights · matched on price-performance",
-    "tone": "turn",
-    "changed": "2026-12-04",
-    "detail": "The weights and serving stack are established; the newest reports are about a rival matching K3.1 Pro's index score for less, and none of them is a Moonshot announcement.",
+    "state": "Open weights · hosted add-ons growing",
+    "tone": "rising",
+    "changed": "2026-12-07",
+    "detail": "The model is matched on price-performance by MiniMax M4, while hosts and tooling vendors keep adding serving and safety features around it; none of the newest reports is a Moonshot announcement.",
     "track": [
-      {
-        "label": "Hosted only",
-        "detail": "Oct 28–Nov 1",
-        "tone": "launch",
-        "weight": 10
-      },
-      {
-        "label": "Open weights, unbeaten",
-        "detail": "Nov 2–Dec 3",
-        "tone": "rising",
-        "weight": 80
-      },
-      {
-        "label": "Matched by MiniMax M4",
-        "detail": "Dec 4 → now",
-        "tone": "now",
-        "weight": 10
-      }
+      { "label": "Open weights, unbeaten", "detail": "Nov 2–Dec 3", "tone": "rising", "weight": 70 },
+      { "label": "Matched by MiniMax M4", "detail": "Dec 4–6", "tone": "turn", "weight": 15 },
+      { "label": "Safety monitors on Baseten", "detail": "Dec 7 → now", "tone": "now", "weight": 15 }
     ]
   },
   "provenance": {
-    "bfef905a384f4a6c": {
-      "status_update": true
-    }
+    "bfef905a384f4a6c": { "status_update": true },
+    "44b596d7d340b52f": { "status_update": true }
   },
   "beats": [
-    {
-      "kicker": "REFERENCE POINT",
-      "tone": "rising",
-      "headline": "Qwen4-Max fails to overtake Kimi K3.1 Pro despite a lower price",
-      "summary": "Wccftech frames K3.1 Pro as the bar Alibaba's same-size MoE missed; the item gives no benchmark numbers.",
-      "sids": [
-        "afb6a3de4e8f985d"
-      ]
-    },
     {
       "kicker": "SERVING STACK",
       "tone": "rising",
       "headline": "Inferact and Red Hat AI ship DSpark, a speculative decoding draft model for K3.1 Pro",
       "summary": "The vLLM post reports a 5.566 acceptance length on GSM8K for the Kimi checkpoint.",
-      "sids": [
-        "7614136c26e5a116"
-      ]
+      "sids": ["7614136c26e5a116"]
     },
     {
       "kicker": "THE TURN",
       "tone": "turn",
       "headline": "MiniMax M4 reportedly matches K3.1 Pro's index score at under half the cost",
       "summary": "Both Dec 4 items come from Crypto Briefing; the one crediting K3.1 Pro with matching a US model in 93 days names neither the model nor the benchmark.",
-      "sids": [
-        "14b3074091ee4d11",
-        "bfef905a384f4a6c"
-      ]
+      "sids": ["14b3074091ee4d11", "bfef905a384f4a6c"]
+    },
+    {
+      "kicker": "NOW",
+      "tone": "now",
+      "headline": "Baseten adds Goodfire safety monitors to hosted K3.1 Pro",
+      "summary": "The report names the host and the monitoring vendor but not what the monitors detect or what they cost.",
+      "sids": ["44b596d7d340b52f"]
     }
   ],
   "open_questions": [
-    "What are the conditions on commercial use in the Kimi K3.1 Pro licence?",
-    "Do independent coding and agent benchmarks confirm K3.1 Pro ahead of Qwen4-Max?",
-    "Does Moonshot ship a smaller K3.1 checkpoint that fits commodity serving hardware?",
+    "What do the Goodfire monitors on Baseten detect or block, and do they add latency or cost per request?",
     "Does Artificial Analysis itself list MiniMax M4 level with K3.1 Pro, and is the cost figure API price or cost to run the index?",
     "Which US model and which benchmark is the 93-day claim based on?",
-    "What end-to-end throughput gain does DSpark give K3.1 Pro in vLLM on production workloads?"
+    "What end-to-end throughput gain does DSpark give K3.1 Pro in vLLM on production workloads?",
+    "What are the conditions on commercial use in the Kimi K3.1 Pro licence?",
+    "Does Moonshot ship a smaller K3.1 checkpoint that fits commodity serving hardware?"
   ],
-  "take_for_builders": "If you self-host Kimi K3.1 Pro on vLLM, benchmark the DSpark draft model on your own prompts before enabling it; if you buy it hosted, wait for the Artificial Analysis listing before repricing against MiniMax M4.",
+  "take_for_builders": "If you buy K3.1 Pro hosted and need runtime safety monitoring, ask Baseten what the Goodfire monitors check before relying on them; if you self-host on vLLM, benchmark DSpark on your own prompts before enabling it.",
   "day_captions": {
-    "afb6a3de4e8f985d": "Rival comparison: Qwen4-Max is cheaper but does not beat K3.1 Pro.",
     "7614136c26e5a116": "First speculative decoding draft model for K3.1 Pro, with a measured acceptance length.",
     "14b3074091ee4d11": "Unsourced catch-up claim: no model or benchmark is named.",
-    "bfef905a384f4a6c": "First report of a rival matching K3.1 Pro's index score, at a lower cost."
+    "bfef905a384f4a6c": "First report of a rival matching K3.1 Pro's index score, at a lower cost.",
+    "44b596d7d340b52f": "A host adds third-party safety monitoring to K3.1 Pro, the first safety item in the thread."
   }
 }
