@@ -1,8 +1,8 @@
 {
   "locale": "ru",
   "source_path": "/topic/speculative-decoding",
-  "source_hash": "c55474ffcc4991e2cf487d62e275b769e213925e59617db5372a7efbe4463097",
-  "translated_at": "2026-12-07T17:41:40.191897+00:00",
+  "source_hash": "14ed9c9a8603ec8e774831e43dd6f8030db89e8150749f42be8166c654abf58f",
+  "translated_at": "2026-12-08T18:14:29.761879+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding",
@@ -40,7 +40,7 @@
       "key": "draft-methods",
       "title": "Выбор и настройка метода черновой генерации под модель и ускоритель",
       "summary": "Метод черновой генерации выбирают под нагрузку и настраивают под бюджет сервинга; недавние работы повышают принятие для структурированного вывода, калиброванных черновиков и повторяющегося текста, а также совмещают генерацию черновика с проверкой.",
-      "count": 10
+      "count": 11
     },
     {
       "key": "agent-context",
@@ -50,6 +50,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-08-loopmax-looped-self-draft",
+      "topic": "speculative-decoding",
+      "date": "2026-12-08",
+      "title": "Циклические трансформеры могут генерировать черновик с помощью собственных неглубоких циклов: заявленное ускорение декодирования достигает 9,9 раза",
+      "theme": "draft-methods",
+      "html": "<p>LoopMax — это спекулятивное декодирование для циклических трансформеров (looped transformers), которые повторно используют один и тот же стек блоков на разной рекуррентной глубине и платят за это задержкой декодирования. Отдельная черновая модель не нужна: собственные веса целевой модели и KV-кэш префикса последнего цикла позволяют параллельно генерировать несколько токенов черновика на малой глубине, а один проход на полной глубине проверяет сразу несколько блоков черновика.</p>\n<p>На трёх циклических моделях и семи бенчмарках авторы статьи сообщают о среднем ускорении в 9,9 раза: это в 1,9 раза больше, чем у DFlash, и в 2,8 раза больше, чем у LoopSpec. Средняя длина принятого фрагмента превышает 16 токенов. Это цифры, заявленные авторами.</p>\n<p>Для команд, которые запускают циклическую модель в сервинге, черновик не требует ни дополнительных весов, ни обучения, поэтому исчезает конкуренция за память, которую создаёт вторая модель.</p>",
+      "evidence": [
+        {
+          "sid": "1b5da3b0ee3bb085",
+          "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-12-04-headstart-overlapped-drafting",
       "topic": "speculative-decoding",
@@ -345,8 +365,8 @@
       "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
   ],
-  "entry_count": 16,
-  "latest_entry_date": "2026-12-04",
+  "entry_count": 17,
+  "latest_entry_date": "2026-12-08",
   "solutions": [],
   "obstacles": [
     {
@@ -356,6 +376,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "1b5da3b0ee3bb085",
+      "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers"
+    },
     {
       "sid": "c2aa55286cb0c67b",
       "title": "HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding"
@@ -421,7 +445,7 @@
       "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer"
     }
   ],
-  "updated": "2026-12-04",
+  "updated": "2026-12-08",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -437,38 +461,40 @@
       "themes[0].summary": "5f1d32f11a2712ff",
       "themes[1].summary": "b733e8d75ab03f92",
       "themes[2].summary": "708dfc705e432f6c",
-      "entries[0].title": "8f468708c02850e4",
-      "entries[1].title": "6783d7709584c5d8",
-      "entries[2].title": "1fc3691a21303493",
-      "entries[3].title": "5f63fb6e74be55e8",
-      "entries[4].title": "cbcdc34654afa11d",
-      "entries[5].title": "5048d3b03508b1b6",
-      "entries[6].title": "ff547024d15ba5c0",
-      "entries[7].title": "00e67a641d7c01ad",
-      "entries[8].title": "6b858545729e9e66",
-      "entries[9].title": "884373db7ae802fd",
-      "entries[10].title": "8786d4700d45fb03",
-      "entries[11].title": "847fcf1f6c75beaf",
-      "entries[12].title": "698d8a312f7bef40",
-      "entries[13].title": "081a45f0d217dca2",
-      "entries[14].title": "909deed84a90da5f",
-      "entries[15].title": "28ea3bff58eb937e",
-      "entries[0].html": "a67145966007023f",
-      "entries[1].html": "7998ec6fae5bbc62",
-      "entries[2].html": "ac1294f595d9ac55",
-      "entries[3].html": "02a1b193af52b87a",
-      "entries[4].html": "bd97e675647dcf72",
-      "entries[5].html": "0a371213ac7e6062",
-      "entries[6].html": "26f94245c0544a9b",
-      "entries[7].html": "edd675e2697b8ed6",
-      "entries[8].html": "0c7b5494eadf61b8",
-      "entries[9].html": "901cc06da10ce725",
-      "entries[10].html": "7248515bfb6a7c8a",
-      "entries[11].html": "31c0999f044eab59",
-      "entries[12].html": "e153e831966b557a",
-      "entries[13].html": "ceab62c6000fff65",
-      "entries[14].html": "b178d4a726c93220",
-      "entries[15].html": "3eaaa91fbb2f27ec"
+      "entries[0].title": "e0b8e41f1ab81edf",
+      "entries[1].title": "8f468708c02850e4",
+      "entries[2].title": "6783d7709584c5d8",
+      "entries[3].title": "1fc3691a21303493",
+      "entries[4].title": "5f63fb6e74be55e8",
+      "entries[5].title": "cbcdc34654afa11d",
+      "entries[6].title": "5048d3b03508b1b6",
+      "entries[7].title": "ff547024d15ba5c0",
+      "entries[8].title": "00e67a641d7c01ad",
+      "entries[9].title": "6b858545729e9e66",
+      "entries[10].title": "884373db7ae802fd",
+      "entries[11].title": "8786d4700d45fb03",
+      "entries[12].title": "847fcf1f6c75beaf",
+      "entries[13].title": "698d8a312f7bef40",
+      "entries[14].title": "081a45f0d217dca2",
+      "entries[15].title": "909deed84a90da5f",
+      "entries[16].title": "28ea3bff58eb937e",
+      "entries[0].html": "3c27682775928b1f",
+      "entries[1].html": "a67145966007023f",
+      "entries[2].html": "7998ec6fae5bbc62",
+      "entries[3].html": "ac1294f595d9ac55",
+      "entries[4].html": "02a1b193af52b87a",
+      "entries[5].html": "bd97e675647dcf72",
+      "entries[6].html": "0a371213ac7e6062",
+      "entries[7].html": "26f94245c0544a9b",
+      "entries[8].html": "edd675e2697b8ed6",
+      "entries[9].html": "0c7b5494eadf61b8",
+      "entries[10].html": "901cc06da10ce725",
+      "entries[11].html": "7248515bfb6a7c8a",
+      "entries[12].html": "31c0999f044eab59",
+      "entries[13].html": "e153e831966b557a",
+      "entries[14].html": "ceab62c6000fff65",
+      "entries[15].html": "b178d4a726c93220",
+      "entries[16].html": "3eaaa91fbb2f27ec"
     }
   }
 }

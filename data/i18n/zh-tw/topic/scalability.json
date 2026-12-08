@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/scalability",
-  "source_hash": "dfa314cb175039e28f0269f7d01e85bfb02fbad48cd15b35c6f6b987a1b07ea5",
-  "translated_at": "2026-12-07T19:20:06.692627+00:00",
+  "source_hash": "6773a982d5cf76e133706b908bd28186438b77223c2d592e9017a398d854d561",
+  "translated_at": "2026-12-08T18:15:06.028415+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "scalability",
@@ -18,7 +18,7 @@
     },
     {
       "heading": "State of the art",
-      "html": "<p><strong>業界共識的解法是移除中央協調器，而不是擴充它。</strong>同樣的做法目前出現在三個層級：</p>\n<ul><li><strong>沙箱排程。</strong>以強一致性狀態為後盾的 Kubernetes 式排程器，會在硬體達到極限之前先遇到瓶頸。可行的設計是讓每個 worker 針對自身資源自行接受或拒絕工作，並將狀態發布到共用串流。Modal 回報以此方式在 60 秒內達成 100 萬個並行沙箱。</li><li><strong>推論服務。</strong>分頁式 KV cache 與緊密打包的不規則（ragged）批次處理，可避免多個並行請求共用一個批次時填充（padding）開銷不斷累加。失敗模式出在共用的快取 slot：兩個程式碼代理共用一個 Ollama slot 時，首個 token 的等待時間中位數為 46 秒，各自使用一個 slot 則只需 1 秒，原因是雙方會互相逐出對方已快取的前綴。</li><li><strong>工具協定。</strong>無狀態 MCP 捨棄工作階段與黏性路由，讓遠端伺服器能像一般無狀態服務一樣擴展。</li></ul>\n<p><strong>密度是第二個槓桿。</strong>平台不再讓沙箱保持暖機狀態，而是暫停閒置的沙箱，並在一秒內恢復；Kubernetes 現在也能將代理工作負載縮減至零。對於訓練與評估叢集，從行程檢查點分叉桌面環境，使每台主機可容納數百個，而不是每個桌面各占一台 VM。</p>\n<p><strong>尚未解決的問題是狀態該放在哪裡。</strong>移除協調器或工作階段，並不會讓狀態消失。重試、冪等性、應用程式狀態與可觀測性，都轉移到平台團隊現在必須負責的層級。有一個 swarm 的 87 GB SQLite 檔案曾讓其 API 停擺，改用 Postgres 後，在 5 倍負載下 p99 從 363 ms 降到 51 ms，代價是中位數變為原來的三倍。多數已公布的數字由廠商自行回報，未經獨立重現。</p>"
+      "html": "<p><strong>業界的共識解法是移除中央協調者，而非擴充它。</strong>同樣的做法如今出現在三個層級：</p>\n<ul><li><strong>沙箱排程。</strong>以強一致性狀態為後盾的 Kubernetes 式排程器，在硬體達到極限之前就先撞上瓶頸。可行的設計是讓每個 worker 依自身資源自行決定接受或拒絕工作，並將狀態發布到共用串流。Modal 回報以這種方式在 60 秒內啟動 100 萬個並行沙箱。</li><li><strong>推論部署與服務。</strong>分頁式 KV cache 與緊密打包的不規則批次處理（ragged batching），可避免多個並行請求共用同一批次時填充（padding）開銷不斷累積。失敗模式出在共用的快取槽：兩個程式開發代理共用一個 Ollama 槽時，首個 token 的等待時間中位數為 46 秒；各自使用一個槽則只需 1 秒，原因是雙方會互相逐出對方已快取的前綴。</li><li><strong>工具協定。</strong>無狀態 MCP 捨棄工作階段與黏性路由，讓遠端伺服器能像一般無狀態服務一樣擴展。</li></ul>\n<p><strong>密度是第二個槓桿。</strong>平台不再讓沙箱持續保持暖機狀態，而是暫停閒置的沙箱，並在 1 秒內恢復；Kubernetes 現在也能將代理工作負載縮減到零。對於訓練與評估叢集，從程序檢查點分叉桌面環境，使每台主機可容納數百個，而不是每個桌面各用一台 VM。同樣的檢查點技巧也適用於 GPU：休眠中的 vLLM 伺服器每張卡僅佔用 3 MiB，並在 4 至 7 秒內喚醒，重啟則需要數分鐘。</p>\n<p><strong>尚未解決的問題是狀態該放哪裡。</strong>移除協調者或工作階段，並不會讓狀態消失。重試、冪等性、應用程式狀態與可觀測性，都轉移到平台團隊現在必須負責的層級。某個 swarm 的 87 GB SQLite 檔案曾使其 API 停滯，改用 Postgres 後，在 5 倍負載下 p99 從 363 ms 降到 51 ms，但中位數變為三倍。已公開的數據大多由廠商自行回報，並未經獨立重現。</p>"
     },
     {
       "heading": "Why it matters for platform engineers",
@@ -41,8 +41,8 @@
     {
       "key": "fleet-density",
       "title": "針對閒置叢集的沙箱密度與縮減至零",
-      "summary": "平台會暫停閒置沙箱並在一秒內恢復，檢查點分叉則讓每台主機容納數百個桌面；密度數據由廠商自行回報。",
-      "count": 2
+      "summary": "平台會暫停閒置沙箱並在 1 秒內恢復，檢查點分叉讓每台主機可容納數百個桌面環境，休眠中的 vLLM 伺服器現在則能把整張 GPU 讓給同機部署的訓練程式；密度相關說法皆由廠商自行回報。",
+      "count": 3
     },
     {
       "key": "durable-state",
@@ -52,6 +52,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-08-vllm-sleep-checkpoint",
+      "topic": "scalability",
+      "date": "2026-12-08",
+      "title": "vLLM 休眠後每張 GPU 僅佔用 3 MiB，同機部署的訓練程式可使用整張卡",
+      "theme": "fleet-density",
+      "html": "<p>vLLM 與 NVIDIA 和 Alibaba Cloud 合作，將休眠中伺服器在負載最高的 GPU 上所佔用的記憶體，從 16,730 MiB 降到 3 MiB（DeepSeek-V4.1-Flash、DP4EP4、單一 GB300 節點）。Level-1 休眠原本就會把權重移到主機記憶體；其餘的降幅來自在 API 伺服器中捨棄 CUDA context，並透過 CUDA 驅動程式將每個 worker 剩餘的 GPU 狀態檢查點存到主機 RAM。</p>\n<p>首次循環之後，休眠需 3 至 6 秒，喚醒需 4 至 7 秒。重啟則需要 135 至 175 秒載入權重，再加上 79 至 118 秒重新擷取 CUDA graph。</p>\n<p>對訓練程式的助益有限：能放進 micro-batch 2 帶來 6% 至 7% 的 tokens/s 提升，再釋放更多記憶體的增益不到 1%。搭配 DP+EP 的檢查點功能仍需要某個 fork 的修補，以及尚未合併的 NCCL PR。</p>",
+      "evidence": [
+        {
+          "sid": "acaf7f17f3ed1766",
+          "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-11-27-agent-swarm-sqlite-to-postgres",
       "topic": "scalability",
@@ -223,8 +243,8 @@
       "title": "Postgres as the agent memory layer: JSONB, HNSW vectors, and row-level locking"
     }
   ],
-  "entry_count": 8,
-  "latest_entry_date": "2026-11-27",
+  "entry_count": 9,
+  "latest_entry_date": "2026-12-08",
   "solutions": [
     {
       "slug": "agent-sandboxing",
@@ -234,6 +254,10 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "acaf7f17f3ed1766",
+      "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB"
+    },
     {
       "sid": "6f7987b91e8e3dc8",
       "title": "We migrated agent-swarm from SQLite to Postgres"
@@ -267,14 +291,14 @@
       "title": "Beyond Kubernetes at Modal: How to Scale 1 Million Concurrent Sandboxes in Seconds"
     }
   ],
-  "updated": "2026-11-27",
+  "updated": "2026-12-08",
   "translated_from": {
     "version": 1,
     "fields": {
       "title": "2bd844acc73e4ac2",
       "summary": "2eca1b574ee3c68e",
       "sections[0].html": "2187928770a89b4c",
-      "sections[1].html": "c05b008cd3d20b6d",
+      "sections[1].html": "e3c8a92625de560a",
       "sections[2].html": "ba4f4995b0d57978",
       "themes[0].title": "5e9822c45027ab89",
       "themes[1].title": "fe6847a0d014ee2a",
@@ -282,24 +306,26 @@
       "themes[3].title": "955d40b5019586c0",
       "themes[0].summary": "6bf62048a7e9c499",
       "themes[1].summary": "21700417d03f856d",
-      "themes[2].summary": "b02e6227a534b691",
+      "themes[2].summary": "8e1a64c7d4deef29",
       "themes[3].summary": "1ab1a68a6fce9286",
-      "entries[0].title": "03f03bdfc4916e72",
-      "entries[1].title": "5569e58280def9ed",
-      "entries[2].title": "d64e4a35864ad3cb",
-      "entries[3].title": "c4c8005d8fee93de",
-      "entries[4].title": "7d374ddb2662087c",
-      "entries[5].title": "5d13aedbd1cf8b3b",
-      "entries[6].title": "c893d8ee23264f88",
-      "entries[7].title": "17c45cce8cc51026",
-      "entries[0].html": "dc370fdb7c9d5706",
-      "entries[1].html": "b5170a58aa191a9e",
-      "entries[2].html": "4c2310ce0dcca69e",
-      "entries[3].html": "5fbc70d578717b33",
-      "entries[4].html": "75a7a8c57c65876e",
-      "entries[5].html": "e2545a77e2904191",
-      "entries[6].html": "fc811bfd009f954f",
-      "entries[7].html": "361a6ba8da8e59e4"
+      "entries[0].title": "85022d06c82e8706",
+      "entries[1].title": "03f03bdfc4916e72",
+      "entries[2].title": "5569e58280def9ed",
+      "entries[3].title": "d64e4a35864ad3cb",
+      "entries[4].title": "c4c8005d8fee93de",
+      "entries[5].title": "7d374ddb2662087c",
+      "entries[6].title": "5d13aedbd1cf8b3b",
+      "entries[7].title": "c893d8ee23264f88",
+      "entries[8].title": "17c45cce8cc51026",
+      "entries[0].html": "ac258502957fb8d0",
+      "entries[1].html": "dc370fdb7c9d5706",
+      "entries[2].html": "b5170a58aa191a9e",
+      "entries[3].html": "4c2310ce0dcca69e",
+      "entries[4].html": "5fbc70d578717b33",
+      "entries[5].html": "75a7a8c57c65876e",
+      "entries[6].html": "e2545a77e2904191",
+      "entries[7].html": "fc811bfd009f954f",
+      "entries[8].html": "361a6ba8da8e59e4"
     }
   }
 }

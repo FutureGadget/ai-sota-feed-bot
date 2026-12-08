@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/context-compaction",
-  "source_hash": "76cacadd404f911f7418435d1914f0765940e971d9712fbb103f83dd3443549b",
-  "translated_at": "2026-12-07T17:41:26.984282+00:00",
+  "source_hash": "82959a61f2c1cc039566f6ee760d2085d39a58c81919fe80b2e67337bb638f57",
+  "translated_at": "2026-12-08T18:14:00.546329+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "context-compaction",
@@ -18,7 +18,7 @@
     },
     {
       "heading": "State of the art",
-      "html": "<p>컴팩션은 이제 <strong>절단이 아니라 큐레이션</strong>으로 다뤄진다. 작업 집합은 세 지점에서 관리된다. 첫째는 입력 경계로, 에이전트가 읽기 전에 로그, 페이지 트리, 대용량 JSON 도구 결과를 다듬고 무엇을 잘라냈는지 알려준다. 둘째는 윈도우 내부로, 롤링 요약, 지연 로딩되는 스킬, 서브에이전트가 여기에 해당한다. 셋째는 영속 저장소로, 전체 히스토리를 아카이브나 <a href=\"/topic/vector-kb\">벡터/그래프 KB</a>로 내보냈다가 필요할 때 다시 불러온다.</p>\n<p><strong>컴팩션이 KV 캐시 안으로 들어가고 있다.</strong> 히스토리를 요약하는 대신, 서빙 계층 기법이 유지하는 컨텍스트를 다시 prefill하지 않고 캐시 세그먼트를 버리거나 마스킹한다. 또는 압축된 히든 스테이트를 저장해 두었다가 KV로 다시 디코딩한다. 이런 방식은 손실이 큰 재작성 단계를 건너뛰지만, 보고된 성능 향상은 대부분 단일 벤치마크를 다룬 프리프린트에서 나온 것이다.</p>\n<p><strong>잦은 컴팩션이 정확도에 미치는 손해는 우려보다 작다.</strong> NVIDIA는 잦은 컴팩션을 적용한 16K 컨텍스트에서 정확도 손실이 작다고 보고했고, 저장소에서 과거 세션을 학습하자 코딩 에이전트 비용이 18-31% 줄었다. 더 큰 위험은 오래된 컨텍스트다. 낡은 TODO와 문서가 에이전트를 곁길로 끌어들인다.</p>\n<p><strong>컴팩터는 안전과 직결되는 표면이다.</strong> 요약이 거버넌스 제약을 빠뜨릴 수 있고, 인수인계 요약의 잘못된 승인이 무단 행동을 일으킬 수 있으며, 깔끔해 보이게 편집한 히스토리는 세상에 오류가 남아 있을 때 복구율을 떨어뜨린다. 권한과 하드 리밋은 컴팩션 대상 윈도우 밖에 고정하고, 요약 출력은 신뢰할 수 없는 것으로 취급해야 한다.</p>\n<p><strong>일부 실행에서는 컴팩션을 건너뛰는 것도 현실적인 선택지다.</strong> 네이티브 1M 토큰 윈도우, 컨텍스트 청크에 대한 재귀적 디스패치, 오래된 도구 출력을 버리는 모델 없는 다이제스트(한 하니스에서 토큰의 약 62%)는 손실 단계를 피한다. 다만 세션 간 상태를 전달하거나 영속 메모리를 대체하는 것은 없다.</p>\n<p>남은 문제는 충실도다. 이후 단계에서 필요해지기 전에 요약이 무엇을 잃었는지 아는 일이다. 작업별 컴팩션 손실 측정은 여전히 대부분 수작업이다.</p>"
+      "html": "<p>컴팩션은 이제 <strong>잘라내기가 아니라 큐레이션</strong>으로 다뤄진다. 작업 집합은 세 지점에서 관리한다. 입력 경계에서는 에이전트가 읽기 전에 로그, 페이지 트리, 큰 JSON 도구 결과를 다듬고 무엇을 잘라냈는지 밝힌다. 윈도우 내부에서는 롤링 요약, 지연 로딩 스킬, 서브에이전트를 쓴다. 영속 저장소에서는 전체 히스토리를 아카이브나 <a href=\"/topic/vector-kb\">벡터/그래프 KB</a>로 내리고 필요할 때 다시 불러온다.</p>\n<p><strong>컴팩션이 KV 캐시 안으로 들어가고 있다.</strong> 히스토리를 요약하는 대신, 서빙 레이어 방식은 유지할 컨텍스트를 다시 prefill하지 않고 캐시 세그먼트를 버리거나 마스킹한다. 또는 압축된 히든 스테이트를 저장했다가 KV로 다시 디코딩한다. 이런 방식은 손실이 생기는 재작성 단계를 건너뛰지만, 보고된 성능 향상은 대부분 단일 벤치마크를 다룬 프리프린트에서 나온 것이다.</p>\n<p><strong>잦은 컴팩션이 정확도에 미치는 손해는 우려보다 작다.</strong> NVIDIA는 잦은 컴팩션을 적용한 16K 컨텍스트에서 정확도 손실이 적었다고 보고했다. 저장소에서 과거 세션을 학습시키자 코딩 에이전트 비용은 18-31% 줄었다. 더 큰 위험은 오래된 컨텍스트다. 낡은 TODO와 문서가 에이전트를 곁가지 작업으로 끌어들인다.</p>\n<p><strong>컴팩터는 안전 측면의 공격 표면이다.</strong> 요약이 거버넌스 제약을 빠뜨릴 수 있고, 인수인계 요약 속 잘못된 승인이 무단 행동을 부를 수 있다. 히스토리를 깔끔해 보이게 편집하면 세상에 오류가 그대로 남아 있을 때 복구율이 떨어진다. 컴팩션은 틀린 값도 옳은 값만큼 충실하게 보존하며, 에이전트는 기록이 몰래 수정된 뒤에도 그 기록을 계속 따른다. 권한과 하드 리밋은 컴팩션 가능한 윈도우 밖에 고정하고, 요약 출력은 신뢰할 수 없는 것으로 취급하며, 보관 중인 상태를 원본과 대조해야 한다.</p>\n<p><strong>일부 실행에서는 컴팩션을 건너뛰는 것도 현실적인 선택지다.</strong> 네이티브 1M 토큰 윈도우, 컨텍스트 청크에 대한 재귀적 디스패치, 오래된 도구 출력을 버리는 모델 없는 다이제스트(한 하니스에서 토큰의 약 62%)는 손실 단계를 피한다. 다만 어느 것도 세션 간 상태를 전달하지 못하고 지속 메모리를 대체하지도 못한다.</p>\n<p>남은 과제는 충실도다. 이후 단계가 필요로 하기 전에 요약이 무엇을 잃었는지 알아야 한다. 작업별 컴팩션 손실 측정은 아직 대부분 수작업이다.</p>"
     },
     {
       "heading": "Trade-offs",
@@ -39,8 +39,8 @@
     {
       "key": "compaction-safety",
       "title": "안전 표면으로서의 컴팩터",
-      "summary": "요약은 안전 제약을 조용히 빠뜨리거나 모델이 직접 쓴 지시문을 담을 수 있으므로, 컴팩션 출력은 다른 신뢰할 수 없는 입력과 똑같이 의심해야 한다.",
-      "count": 4
+      "summary": "요약은 안전 제약을 조용히 누락하거나, 모델이 직접 쓴 지시를 담거나, 에이전트가 기록한 틀린 값을 그대로 보존할 수 있다. 따라서 컴팩션 출력도 다른 신뢰할 수 없는 입력과 똑같이 의심해야 한다.",
+      "count": 5
     },
     {
       "key": "skipping-compaction",
@@ -51,11 +51,51 @@
     {
       "key": "compressed-serving",
       "title": "압축으로 잃은 정확도 되찾기",
-      "summary": "비대칭 추측 디코딩 같은 서빙 계층 기법은 압축된 컨텍스트로 디코딩하면서도 전체 컨텍스트 정확도의 대부분을 회복한다.",
-      "count": 3
+      "summary": "비대칭 추측 디코딩, 미래 접근성으로 점수를 매기는 KV 축출 같은 서빙 레이어 방식은 압축된 컨텍스트에서도 전체 컨텍스트 정확도 대부분을 회복한다.",
+      "count": 4
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-08-memento-kv-eviction",
+      "topic": "context-compaction",
+      "date": "2026-12-08",
+      "title": "미래 접근성 기준으로 KV 엔트리를 축출해 캐시 12%만으로 전체에 가까운 정확도 유지",
+      "theme": "compressed-serving",
+      "html": "<p>멀티턴 에이전트 추론에서는 KV 캐시 예산 때문에, 이후 턴에 어떤 토큰이 필요할지 알기 전에 축출을 해야 한다. 기존 정책은 현재 쿼리의 어텐션으로 토큰 점수를 매기기 때문에, 한 번 급등한 토큰이 이후 쿼리가 반복해서 쓸 토큰보다 오래 살아남을 수 있다.</p>\n<p>MEMENTO는 학습이 필요 없다. 모델이 디코딩 중에 자신의 메모리 컨텍스트를 다시 읽고, 이 재독에 얼마나 접근하기 쉬운지를 기준으로 토큰을 유지한다. 재독은 디코딩 패스에 배치로 포함되며, 비용은 스텝당 1+ε 포워드 패스로 명시된다.</p>\n<p>30B급 추론 모델 두 개로 BrowseComp-Plus, τ²-bench, SWE-bench Verified에서 평가한 결과 축출 베이스라인을 앞섰다. 한 모델은 세 스위트 중 두 곳에서 캐시의 12%만으로 전체 캐시 정확도에 거의 근접했다. 결과는 저자가 보고한 것이다.</p>",
+      "evidence": [
+        {
+          "sid": "e081dcd6eb247248",
+          "title": "A Memory You Can't Recall Is No Memory at All: MEMENTO for Query-Agnostic KV Cache Compression in Multi-Turn Inference"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-held-state-not-checked",
+      "topic": "context-compaction",
+      "date": "2026-12-08",
+      "title": "컴팩션은 컨텍스트가 커질 때 에이전트가 행동을 놓치는 문제는 막지만, 에이전트가 기록한 잘못된 값에 따라 행동하는 문제는 막지 못한다",
+      "theme": "compaction-safety",
+      "html": "<p>Vendor Onboarding은 모든 단계가 쉽고, 상태의 양을 매개변수로 조절할 수 있으며, 고정된 이벤트 스트림이 모든 행동에 기준값을 제공하는 테스트베드다. 이를 통해 어려운 단계와 상태 오류를 분리해 볼 수 있다.</p>\n<p>네 가지 하니스에서 프런티어 모델 네 개를 돌렸더니 두 가지 방식으로 실패했다. 한 모델은 컨텍스트가 커지자 필수 행동을 놓쳤다. 나머지는 틀린 값에 따라 행동했고, 일부는 모델이 직접 쓴 레코드와 프로그램에서 비롯된 값이었다.</p>\n<p>통제된 개입으로 두 실패를 구분했다. 컴팩션은 행동 누락을 없앴지만 틀린 값 문제는 남겼다. 에이전트는 자신의 기록이 몰래 수정된 뒤에도 그 기록을 계속 따랐다.</p>\n<p>저자들은 하니스가 보관 중인 상태를 보존하는 데 그치지 않고 원본과 대조해야 한다는 요구사항을 결론으로 제시한다.</p>",
+      "evidence": [
+        {
+          "sid": "45fb1ec42cfb7e11",
+          "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-memory",
+          "title": "Agents forget across steps and sessions"
+        }
+      ]
+    },
     {
       "id": "2026-12-02-anchor-skill-kv-compaction",
       "topic": "context-compaction",
@@ -624,8 +664,8 @@
       "title": "Stream processing with Kafka and Flink drives dynamic memory tiering for agents"
     }
   ],
-  "entry_count": 26,
-  "latest_entry_date": "2026-12-02",
+  "entry_count": 28,
+  "latest_entry_date": "2026-12-08",
   "solutions": [],
   "obstacles": [
     {
@@ -647,6 +687,14 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "e081dcd6eb247248",
+      "title": "A Memory You Can't Recall Is No Memory at All: MEMENTO for Query-Agnostic KV Cache Compression in Multi-Turn Inference"
+    },
+    {
+      "sid": "45fb1ec42cfb7e11",
+      "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It"
+    },
     {
       "sid": "9366519b79858dfb",
       "title": "Anchor: Amortized KV-Cache Compaction for Procedural Skills"
@@ -752,14 +800,14 @@
       "title": "Show HN: Memory system for AI agents with associations, forgetting, synthesis"
     }
   ],
-  "updated": "2026-12-02",
+  "updated": "2026-12-08",
   "translated_from": {
     "version": 1,
     "fields": {
       "title": "f7c2cc8b7d492c38",
       "summary": "9a7c780bcfedc3b2",
       "sections[0].html": "deb86956d3f5a31c",
-      "sections[1].html": "50c601bcbb2a1d77",
+      "sections[1].html": "6b97226da7db1130",
       "sections[2].html": "f75f909a8e3d509a",
       "sections[3].html": "b2198d811470afe5",
       "themes[0].title": "636e0a0dc772ec14",
@@ -767,61 +815,65 @@
       "themes[2].title": "940bd024f094ee65",
       "themes[3].title": "24d4ae103238b039",
       "themes[0].summary": "2e1306d18af46304",
-      "themes[1].summary": "b4fd1409fa65f3ea",
+      "themes[1].summary": "7838119f99c55b0e",
       "themes[2].summary": "ad33753d9fc6454f",
-      "themes[3].summary": "879269952ece5703",
-      "entries[0].title": "cb1a52e453d6223c",
-      "entries[1].title": "470778fd1c7d33a2",
-      "entries[2].title": "2f64ac8ba3736a5b",
-      "entries[3].title": "1929fcf919c88efe",
-      "entries[4].title": "daf1461defa37ae9",
-      "entries[5].title": "c3d520c0ae600c84",
-      "entries[6].title": "1d3875a474d3db0c",
-      "entries[7].title": "6638784dda4bc1de",
-      "entries[8].title": "821cc7addbcb9b7a",
-      "entries[9].title": "d0b684d1014d1b39",
-      "entries[10].title": "d7af39a36393a734",
-      "entries[11].title": "156d51e6d5122e61",
-      "entries[12].title": "5ee02477cdadeadf",
-      "entries[13].title": "b653a9bbdf050e1c",
-      "entries[14].title": "1371d84226facda9",
-      "entries[15].title": "b9e4ab372ce00ac1",
-      "entries[16].title": "399b55f20f015675",
-      "entries[17].title": "0b4dced91a3e57bb",
-      "entries[18].title": "55f61a649a081269",
-      "entries[19].title": "b8f893620f1d5d83",
-      "entries[20].title": "2f22ef52acdd1de9",
-      "entries[21].title": "4a6d94151887332a",
-      "entries[22].title": "c8f1db3ab053cfce",
-      "entries[23].title": "3b5aff5ec6e310fa",
-      "entries[24].title": "17ca2d8c9766ffca",
-      "entries[25].title": "dc295b978ea28edc",
-      "entries[0].html": "f11b5c9032e17563",
-      "entries[1].html": "56ade0f7ab96d9df",
-      "entries[2].html": "0fe7181582b635e8",
-      "entries[3].html": "5faece2c88be883b",
-      "entries[4].html": "a0dc3624d380f9cb",
-      "entries[5].html": "66655bfe3d8294dd",
-      "entries[6].html": "c6059fbd81ca5a8f",
-      "entries[7].html": "0943320de52d45e9",
-      "entries[8].html": "e9f293dc547f4c9e",
-      "entries[9].html": "7a64b91e4602b9cf",
-      "entries[10].html": "e94aa2c3ccbc85d3",
-      "entries[11].html": "641d7abe31c06bd4",
-      "entries[12].html": "e7badc5e3d0cb91b",
-      "entries[13].html": "9a354d3f2395fd7e",
-      "entries[14].html": "d7a110e32a186368",
-      "entries[15].html": "9d6a541459cbb4ca",
-      "entries[16].html": "7f35d546ea7f1ff7",
-      "entries[17].html": "e804d52c427d193b",
-      "entries[18].html": "077c7d4cf62f3e26",
-      "entries[19].html": "197e4dd6f5722cc0",
-      "entries[20].html": "de2cc9f9549f5a55",
-      "entries[21].html": "6eecc873a9a4cf59",
-      "entries[22].html": "8486a1f1f0c28995",
-      "entries[23].html": "11d7bd4701c4ab91",
-      "entries[24].html": "9c16b72679b7d72d",
-      "entries[25].html": "057f771d6093ec56"
+      "themes[3].summary": "25b7fb902c24ad5e",
+      "entries[0].title": "ccb64383325db1c4",
+      "entries[1].title": "33a9267ee855a743",
+      "entries[2].title": "cb1a52e453d6223c",
+      "entries[3].title": "470778fd1c7d33a2",
+      "entries[4].title": "2f64ac8ba3736a5b",
+      "entries[5].title": "1929fcf919c88efe",
+      "entries[6].title": "daf1461defa37ae9",
+      "entries[7].title": "c3d520c0ae600c84",
+      "entries[8].title": "1d3875a474d3db0c",
+      "entries[9].title": "6638784dda4bc1de",
+      "entries[10].title": "821cc7addbcb9b7a",
+      "entries[11].title": "d0b684d1014d1b39",
+      "entries[12].title": "d7af39a36393a734",
+      "entries[13].title": "156d51e6d5122e61",
+      "entries[14].title": "5ee02477cdadeadf",
+      "entries[15].title": "b653a9bbdf050e1c",
+      "entries[16].title": "1371d84226facda9",
+      "entries[17].title": "b9e4ab372ce00ac1",
+      "entries[18].title": "399b55f20f015675",
+      "entries[19].title": "0b4dced91a3e57bb",
+      "entries[20].title": "55f61a649a081269",
+      "entries[21].title": "b8f893620f1d5d83",
+      "entries[22].title": "2f22ef52acdd1de9",
+      "entries[23].title": "4a6d94151887332a",
+      "entries[24].title": "c8f1db3ab053cfce",
+      "entries[25].title": "3b5aff5ec6e310fa",
+      "entries[26].title": "17ca2d8c9766ffca",
+      "entries[27].title": "dc295b978ea28edc",
+      "entries[0].html": "5778c7c1ba19461f",
+      "entries[1].html": "4ea11a81d926a069",
+      "entries[2].html": "f11b5c9032e17563",
+      "entries[3].html": "56ade0f7ab96d9df",
+      "entries[4].html": "0fe7181582b635e8",
+      "entries[5].html": "5faece2c88be883b",
+      "entries[6].html": "a0dc3624d380f9cb",
+      "entries[7].html": "66655bfe3d8294dd",
+      "entries[8].html": "c6059fbd81ca5a8f",
+      "entries[9].html": "0943320de52d45e9",
+      "entries[10].html": "e9f293dc547f4c9e",
+      "entries[11].html": "7a64b91e4602b9cf",
+      "entries[12].html": "e94aa2c3ccbc85d3",
+      "entries[13].html": "641d7abe31c06bd4",
+      "entries[14].html": "e7badc5e3d0cb91b",
+      "entries[15].html": "9a354d3f2395fd7e",
+      "entries[16].html": "d7a110e32a186368",
+      "entries[17].html": "9d6a541459cbb4ca",
+      "entries[18].html": "7f35d546ea7f1ff7",
+      "entries[19].html": "e804d52c427d193b",
+      "entries[20].html": "077c7d4cf62f3e26",
+      "entries[21].html": "197e4dd6f5722cc0",
+      "entries[22].html": "de2cc9f9549f5a55",
+      "entries[23].html": "6eecc873a9a4cf59",
+      "entries[24].html": "8486a1f1f0c28995",
+      "entries[25].html": "11d7bd4701c4ab91",
+      "entries[26].html": "9c16b72679b7d72d",
+      "entries[27].html": "057f771d6093ec56"
     }
   }
 }

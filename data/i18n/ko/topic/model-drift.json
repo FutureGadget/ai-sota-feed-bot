@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/model-drift",
-  "source_hash": "f8961ce182d188c2f7b00a3209e66a6df44c3b5b43786f4e3980b73c24e832f8",
-  "translated_at": "2026-12-07T04:52:31.231238+00:00",
+  "source_hash": "deeb7e4d4dbdd105d17f90827c2e3358311f2fa0602f07d92b13adb084aeef0d",
+  "translated_at": "2026-12-08T18:13:52.427624+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "model-drift",
@@ -48,16 +48,51 @@
       "key": "serving-runtime-drift",
       "title": "드리프트의 원인으로서의 서빙 런타임",
       "summary": "추론 런타임 업그레이드와 제공자 선택은 레이턴시, 샘플링, 정확도를 바꾼다. 호스팅되는 오픈 웨이트 엔드포인트 4개 중 약 1개는 참조 배포보다 낮은 점수를 받는다.",
-      "count": 6
+      "count": 7
     },
     {
       "key": "drift-tooling",
       "title": "드리프트에 대비해 고정, 테스트, 재생하는 도구",
       "summary": "버전 범위, 의도 기반 버전 관리, 교차 언어 테스트, 특정 지점 재생이 등장하고 있지만, 생태계 전반의 기본 자세는 여전히 \"최신 버전 추적\"이다.",
-      "count": 7
+      "count": 8
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-08-translated-safety-probes",
+      "topic": "model-drift",
+      "date": "2026-12-08",
+      "title": "활성화 프로브 모니터를 새 모델로 옮기려면 라벨 없는 대화 수백 건으로 회귀 모델을 맞추면 된다",
+      "theme": "drift-tooling",
+      "html": "<p>모델 활성화에 대한 선형 탐지기는 유해 콘텐츠, 프롬프트 인젝션, 페르소나 드리프트를 저렴하게 포착하지만, 각 탐지기는 학습에 쓴 모델에서만 작동한다. 모델을 업그레이드하면 모든 탐지기를 다시 학습해야 하며, 라벨이 붙은 텍스트가 비공개이거나 이미 사라진 경우도 있다.</p>\n<p>이 논문은 탐지기를 새 모델로 옮기는 방법을 제안한다. 라벨 없는 일반 대화 수백 건으로 기존 모델과 새 모델의 활성화 사이에 릿지 회귀를 맞추면 기존 탐지기를 각각 변환할 수 있다. 5개 계열 8개 모델과 7가지 행동을 대상으로 한 실험에서, 옮긴 탐지기는 라벨 데이터 전체로 다시 학습한 탐지기와 AUROC 기준 약 0.02 이내의 차이를 보였다.</p>\n<p>변환기를 만드는 비용은 탐지기 5개를 재학습하는 비용과 비슷해서, 그보다 많은 탐지기를 운영하는 팀에서 이득이 된다. 활성화를 읽을 수 있는 경우, 즉 자체 호스팅 모델에만 적용된다.</p>",
+      "evidence": [
+        {
+          "sid": "b8681c4d1c3f4317",
+          "title": "Keeping Safety Monitors When the Model Changes"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-one-character-model-equality-test",
+      "topic": "model-drift",
+      "date": "2026-12-08",
+      "title": "응답당 한 글자만 받는 테스트로 API가 광고한 모델을 실제로 서빙하는지 감사할 수 있다",
+      "theme": "serving-runtime-drift",
+      "html": "<p>서드파티 모델 API 사용자는 서빙되는 모델이 광고된 모델이 맞는지 직접 확인할 근거를 거의 갖지 못한다. 기존 블랙박스 동일성 테스트는 많은 쿼리, 긴 생성, 또는 비용이 큰 쿼리 최적화 단계를 필요로 한다.</p>\n<p>이 논문의 테스트는 검증 대상 엔드포인트와 신뢰할 수 있는 기준 모델에 고정된 알파벳에서 기호 하나를 출력하도록 여러 번 요청한다. 두 경험적 분포는 짝지은 순열 검정을 통한 total variation distance로 비교한다. 저자들은 같은 모델 쌍과 다른 모델 쌍에서 통계적 검정력 대비 비용을 평가했으며, 기존 방법보다 훨씬 낮은 비용으로 강력한 탐지 성능을 보였다고 보고한다. 초록에는 구체적인 수치가 없다.</p>\n<p>프로브 한 번에 출력 토큰 하나만 과금되므로, 제공업체를 대상으로 정기적으로 실행할 만큼 비용이 낮다. 다만 신뢰할 수 있는 기준 배포가 필요하다.</p>",
+      "evidence": [
+        {
+          "sid": "b066ca1cc1b4bbef",
+          "title": "One Character at a Time: Frustratingly Simple and Cost-Efficient Black-Box Model Equality Testing"
+        }
+      ],
+      "also": []
+    },
     {
       "id": "2026-12-02-frontier-bash-dialects-2026",
       "topic": "model-drift",
@@ -743,8 +778,8 @@
       "title": "Diffing a failed run against a successful one recovers 40% of the loss from swapping to a cheaper backbone"
     }
   ],
-  "entry_count": 37,
-  "latest_entry_date": "2026-12-02",
+  "entry_count": 39,
+  "latest_entry_date": "2026-12-08",
   "solutions": [
     {
       "slug": "agent-benchmarks",
@@ -758,6 +793,14 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "b8681c4d1c3f4317",
+      "title": "Keeping Safety Monitors When the Model Changes"
+    },
+    {
+      "sid": "b066ca1cc1b4bbef",
+      "title": "One Character at a Time: Frustratingly Simple and Cost-Efficient Black-Box Model Equality Testing"
+    },
     {
       "sid": "1e87aa7c9f8c718f",
       "title": "Frontier LLM behavior changed in 2026"
@@ -983,7 +1026,7 @@
       "title": "claude-code v2.1.183"
     }
   ],
-  "updated": "2026-12-02",
+  "updated": "2026-12-08",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -1002,80 +1045,84 @@
       "themes[2].summary": "e8276444776c45fd",
       "themes[3].summary": "a7c2d54cddf15962",
       "themes[4].summary": "9029528a2b0e3317",
-      "entries[0].title": "cb41d20d9ae553cb",
-      "entries[1].title": "5d3f1d2fcd7e02e2",
-      "entries[2].title": "6840a3cfb552a956",
-      "entries[3].title": "53da16775130a311",
-      "entries[4].title": "ea519f7e4f649066",
-      "entries[5].title": "345ce9380723981f",
-      "entries[6].title": "cade5702a4577bbf",
-      "entries[7].title": "8d48fbb1e272c52e",
-      "entries[8].title": "af66e46fb7219d7c",
-      "entries[9].title": "e53dd9081085d0ac",
-      "entries[10].title": "97de652bc1ff71a3",
-      "entries[11].title": "1f1d179f3a183d48",
-      "entries[12].title": "93b8838eda36b9ba",
-      "entries[13].title": "cd6226fe3aeeae83",
-      "entries[14].title": "f02cff5786323418",
-      "entries[15].title": "7e0ea2be1726ef31",
-      "entries[16].title": "5854002dbfff9282",
-      "entries[17].title": "a4439753b61c2215",
-      "entries[18].title": "f152d7bd357adbfb",
-      "entries[19].title": "0256c555fb5d064e",
-      "entries[20].title": "e8ac4fb716f66757",
-      "entries[21].title": "c63a2fb63e72a3ae",
-      "entries[22].title": "2332cd56f1818cdf",
-      "entries[23].title": "f7be551f4db7a902",
-      "entries[24].title": "a136f31b4907092d",
-      "entries[25].title": "229a0b5324421e8b",
-      "entries[26].title": "da815ff2aa127966",
-      "entries[27].title": "b7e2c4103437809b",
-      "entries[28].title": "d69aac99c1397fc3",
-      "entries[29].title": "23139126179cec91",
-      "entries[30].title": "d3be101f03d8b4b0",
-      "entries[31].title": "5b7c8f7a20fc246c",
-      "entries[32].title": "ab67bff975342581",
-      "entries[33].title": "8f4b56c9a249b874",
-      "entries[34].title": "2cffab07f6b474dc",
-      "entries[35].title": "fb23f9bdb35cb3f2",
-      "entries[36].title": "7ca676e71a7e0a56",
-      "entries[0].html": "e2b00a3f0021bb9c",
-      "entries[1].html": "0e6178b9b35c7717",
-      "entries[2].html": "0e90d17c82dde137",
-      "entries[3].html": "87ec72484f66e553",
-      "entries[4].html": "ea5b870fb6929935",
-      "entries[5].html": "13e232ccbc62c785",
-      "entries[6].html": "6dec175a97c0c91b",
-      "entries[7].html": "dd4e7cfc1b37b544",
-      "entries[8].html": "bface4c244b29d71",
-      "entries[9].html": "e02bf16870834bd2",
-      "entries[10].html": "075770824ba5c3ea",
-      "entries[11].html": "4fb3833d527f48bb",
-      "entries[12].html": "9e416f0bb6e456cf",
-      "entries[13].html": "9f8d10719a8cda99",
-      "entries[14].html": "78d72eb011fcb5a2",
-      "entries[15].html": "c46b3acd12ab1a9b",
-      "entries[16].html": "ff163d1fc1f6d716",
-      "entries[17].html": "d0a423288ce77979",
-      "entries[18].html": "da92bd87ddc4cf16",
-      "entries[19].html": "1434872b5ccfba9c",
-      "entries[20].html": "3b283d8139736246",
-      "entries[21].html": "5dd2ca53bb6ebaff",
-      "entries[22].html": "0725b28f650776bc",
-      "entries[23].html": "6c3df9773453032b",
-      "entries[24].html": "9a78e6b8e86a16ae",
-      "entries[25].html": "d14d6fa82a273d6b",
-      "entries[26].html": "8a1bc75c9f2e1f1d",
-      "entries[27].html": "0de7985afab044c2",
-      "entries[28].html": "a6a378abae632489",
-      "entries[29].html": "48bb5bddf37c02f8",
-      "entries[30].html": "9a804dc6769dbe25",
-      "entries[31].html": "3151f66654f79239",
-      "entries[32].html": "1a497ce2909b5fb4",
-      "entries[33].html": "c64de8809b9a9274",
-      "entries[34].html": "2298cf6b43bd3439",
-      "entries[35].html": "7d6ba0b17b12352e",
-      "entries[36].html": "05f1e4ad914a2f54"
+      "entries[0].title": "67de8685b32f86dc",
+      "entries[1].title": "7702f43b2d70187a",
+      "entries[2].title": "cb41d20d9ae553cb",
+      "entries[3].title": "5d3f1d2fcd7e02e2",
+      "entries[4].title": "6840a3cfb552a956",
+      "entries[5].title": "53da16775130a311",
+      "entries[6].title": "ea519f7e4f649066",
+      "entries[7].title": "345ce9380723981f",
+      "entries[8].title": "cade5702a4577bbf",
+      "entries[9].title": "8d48fbb1e272c52e",
+      "entries[10].title": "af66e46fb7219d7c",
+      "entries[11].title": "e53dd9081085d0ac",
+      "entries[12].title": "97de652bc1ff71a3",
+      "entries[13].title": "1f1d179f3a183d48",
+      "entries[14].title": "93b8838eda36b9ba",
+      "entries[15].title": "cd6226fe3aeeae83",
+      "entries[16].title": "f02cff5786323418",
+      "entries[17].title": "7e0ea2be1726ef31",
+      "entries[18].title": "5854002dbfff9282",
+      "entries[19].title": "a4439753b61c2215",
+      "entries[20].title": "f152d7bd357adbfb",
+      "entries[21].title": "0256c555fb5d064e",
+      "entries[22].title": "e8ac4fb716f66757",
+      "entries[23].title": "c63a2fb63e72a3ae",
+      "entries[24].title": "2332cd56f1818cdf",
+      "entries[25].title": "f7be551f4db7a902",
+      "entries[26].title": "a136f31b4907092d",
+      "entries[27].title": "229a0b5324421e8b",
+      "entries[28].title": "da815ff2aa127966",
+      "entries[29].title": "b7e2c4103437809b",
+      "entries[30].title": "d69aac99c1397fc3",
+      "entries[31].title": "23139126179cec91",
+      "entries[32].title": "d3be101f03d8b4b0",
+      "entries[33].title": "5b7c8f7a20fc246c",
+      "entries[34].title": "ab67bff975342581",
+      "entries[35].title": "8f4b56c9a249b874",
+      "entries[36].title": "2cffab07f6b474dc",
+      "entries[37].title": "fb23f9bdb35cb3f2",
+      "entries[38].title": "7ca676e71a7e0a56",
+      "entries[0].html": "b811dcbf2041d2a5",
+      "entries[1].html": "fecd4223c7d06267",
+      "entries[2].html": "e2b00a3f0021bb9c",
+      "entries[3].html": "0e6178b9b35c7717",
+      "entries[4].html": "0e90d17c82dde137",
+      "entries[5].html": "87ec72484f66e553",
+      "entries[6].html": "ea5b870fb6929935",
+      "entries[7].html": "13e232ccbc62c785",
+      "entries[8].html": "6dec175a97c0c91b",
+      "entries[9].html": "dd4e7cfc1b37b544",
+      "entries[10].html": "bface4c244b29d71",
+      "entries[11].html": "e02bf16870834bd2",
+      "entries[12].html": "075770824ba5c3ea",
+      "entries[13].html": "4fb3833d527f48bb",
+      "entries[14].html": "9e416f0bb6e456cf",
+      "entries[15].html": "9f8d10719a8cda99",
+      "entries[16].html": "78d72eb011fcb5a2",
+      "entries[17].html": "c46b3acd12ab1a9b",
+      "entries[18].html": "ff163d1fc1f6d716",
+      "entries[19].html": "d0a423288ce77979",
+      "entries[20].html": "da92bd87ddc4cf16",
+      "entries[21].html": "1434872b5ccfba9c",
+      "entries[22].html": "3b283d8139736246",
+      "entries[23].html": "5dd2ca53bb6ebaff",
+      "entries[24].html": "0725b28f650776bc",
+      "entries[25].html": "6c3df9773453032b",
+      "entries[26].html": "9a78e6b8e86a16ae",
+      "entries[27].html": "d14d6fa82a273d6b",
+      "entries[28].html": "8a1bc75c9f2e1f1d",
+      "entries[29].html": "0de7985afab044c2",
+      "entries[30].html": "a6a378abae632489",
+      "entries[31].html": "48bb5bddf37c02f8",
+      "entries[32].html": "9a804dc6769dbe25",
+      "entries[33].html": "3151f66654f79239",
+      "entries[34].html": "1a497ce2909b5fb4",
+      "entries[35].html": "c64de8809b9a9274",
+      "entries[36].html": "2298cf6b43bd3439",
+      "entries[37].html": "7d6ba0b17b12352e",
+      "entries[38].html": "05f1e4ad914a2f54"
     }
   }
 }

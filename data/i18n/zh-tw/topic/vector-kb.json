@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/vector-kb",
-  "source_hash": "932275dba418afa910c76c8055549ef8cc2798e570d87c18a235e1365bea0cdb",
-  "translated_at": "2026-12-07T19:20:12.541104+00:00",
+  "source_hash": "0fa60cd8ad9187742c42fd1f2195b8d3a6585d67879331d76d3179a39c8426f8",
+  "translated_at": "2026-12-08T18:15:05.198287+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "vector-kb",
@@ -40,7 +40,7 @@
       "key": "datastores-you-run",
       "title": "在已在運行的資料儲存上做檢索",
       "summary": "Valkey、Elasticsearch、AlloyDB、DynamoDB 與 Postgres 擴充套件現在都兼作向量層，並在搜尋時套用過濾以支援多租戶，省去獨立的向量資料庫及其同步作業。",
-      "count": 7
+      "count": 8
     },
     {
       "key": "recall-quality",
@@ -56,6 +56,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-08-databricks-batch-ann-join",
+      "topic": "vector-kb",
+      "date": "2026-12-08",
+      "title": "Databricks 為 SQL 向量 join 加入 ANN 索引，用於 lakehouse 資料表的批次查詢",
+      "theme": "datastores-you-run",
+      "html": "<p>Databricks 推出 Vector Optimization 測試版。只需一條 SQL 陳述式，即可在嵌入欄位上啟用索引，之後 <code>APPROX NEAREST BY</code> join 會搜尋該索引，而不再將每個查詢向量與每個候選向量逐一比對。Databricks 表示，在十億筆向量的資料表上進行批次搜尋，速度提升超過 20 倍（廠商自行公布的數據）。</p>\n<p>索引以非同步方式建立，並隨資料表變動持續維護；新附加的資料列在建立索引之前也會被搜尋到。</p>\n<p>其目標是服務型向量資料庫不擅長處理的批次工作，例如實體解析、微調資料去重，以及對大型分類體系進行標記。文中的範例是在每晚附加資料之前，剔除與現有訓練範例高度重複的已解決客服工單。</p>",
+      "evidence": [
+        {
+          "sid": "9549cdcf2202c719",
+          "title": "Accelerating Vector Search in the Lakehouse with Vector Optimization"
+        }
+      ],
+      "also": []
+    },
     {
       "id": "2026-12-01-milvus-unauthenticated-takeover",
       "topic": "vector-kb",
@@ -364,6 +379,13 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-08-cognee-turso-four-stores",
+      "topic": "agent-memory",
+      "topic_title": "Agents forget across steps and sessions",
+      "date": "2026-12-08",
+      "title": "Cognee runs all four memory stores on one embedded engine, with a file per dataset and listed limits"
+    },
+    {
       "id": "2026-12-07-markdown-git-knowledge-store",
       "topic": "agent-memory",
       "topic_title": "Agents forget across steps and sessions",
@@ -413,8 +435,8 @@
       "title": "Similarity search misses logically relevant memories; Root Memories benchmarks the gap"
     }
   ],
-  "entry_count": 19,
-  "latest_entry_date": "2026-12-01",
+  "entry_count": 20,
+  "latest_entry_date": "2026-12-08",
   "solutions": [],
   "obstacles": [
     {
@@ -428,6 +450,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "9549cdcf2202c719",
+      "title": "Accelerating Vector Search in the Lakehouse with Vector Optimization"
+    },
     {
       "sid": "d5061255abe37077",
       "title": "AI infrastructure security: Taking over a vector database without credentials"
@@ -505,7 +531,7 @@
       "title": "Agent Memory Systems and Knowledge Graphs: Letta, Mem0, Graphiti, and Cognee"
     }
   ],
-  "updated": "2026-12-01",
+  "updated": "2026-12-08",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -523,44 +549,46 @@
       "themes[1].summary": "0b4b5c5838f8e0f3",
       "themes[2].summary": "5a794341200a3089",
       "themes[3].summary": "70ccc009e33848a4",
-      "entries[0].title": "fcf6ce7f112576a9",
-      "entries[1].title": "ee52e3efe5da0f39",
-      "entries[2].title": "1f5ec51863faa4c1",
-      "entries[3].title": "6af01d89c996c525",
-      "entries[4].title": "eb97c5188d72f140",
-      "entries[5].title": "7656c5b3c87ad1e0",
-      "entries[6].title": "ef44a7f4e7e5afdc",
-      "entries[7].title": "2c430233de237f79",
-      "entries[8].title": "66ce420b3b4085db",
-      "entries[9].title": "e3678ddf8855764e",
-      "entries[10].title": "3c66f8a5bea110fa",
-      "entries[11].title": "184d147fb1f460b7",
-      "entries[12].title": "309a62dfa41d9454",
-      "entries[13].title": "14b4ffc7d1807167",
-      "entries[14].title": "ea13c3562160250b",
-      "entries[15].title": "4830bad2d1bb8472",
-      "entries[16].title": "d3f43bff3c1f7602",
-      "entries[17].title": "5256b9b6c15c7ddf",
-      "entries[18].title": "493818d62a20c849",
-      "entries[0].html": "daa56b4738f41a9e",
-      "entries[1].html": "0de72ffdff928fcd",
-      "entries[2].html": "53432000a5d500be",
-      "entries[3].html": "ce503224f3b0a982",
-      "entries[4].html": "644da3929e06d266",
-      "entries[5].html": "07108f84661cb259",
-      "entries[6].html": "f41ea76483644b69",
-      "entries[7].html": "760c1c1cfce4eb87",
-      "entries[8].html": "ae70e69a39731f8c",
-      "entries[9].html": "f196534f4773fc81",
-      "entries[10].html": "104238b70f099a83",
-      "entries[11].html": "bf0bd2e92e4821f8",
-      "entries[12].html": "1e9c84a227f482bf",
-      "entries[13].html": "5e018bfa123e7ecb",
-      "entries[14].html": "688949637488b8a9",
-      "entries[15].html": "22824d265440a2a7",
-      "entries[16].html": "047dbb7f13141d18",
-      "entries[17].html": "fe5c1d7544a5d461",
-      "entries[18].html": "9ff75a817d9559cf"
+      "entries[0].title": "67407b7469685d9c",
+      "entries[1].title": "fcf6ce7f112576a9",
+      "entries[2].title": "ee52e3efe5da0f39",
+      "entries[3].title": "1f5ec51863faa4c1",
+      "entries[4].title": "6af01d89c996c525",
+      "entries[5].title": "eb97c5188d72f140",
+      "entries[6].title": "7656c5b3c87ad1e0",
+      "entries[7].title": "ef44a7f4e7e5afdc",
+      "entries[8].title": "2c430233de237f79",
+      "entries[9].title": "66ce420b3b4085db",
+      "entries[10].title": "e3678ddf8855764e",
+      "entries[11].title": "3c66f8a5bea110fa",
+      "entries[12].title": "184d147fb1f460b7",
+      "entries[13].title": "309a62dfa41d9454",
+      "entries[14].title": "14b4ffc7d1807167",
+      "entries[15].title": "ea13c3562160250b",
+      "entries[16].title": "4830bad2d1bb8472",
+      "entries[17].title": "d3f43bff3c1f7602",
+      "entries[18].title": "5256b9b6c15c7ddf",
+      "entries[19].title": "493818d62a20c849",
+      "entries[0].html": "14f218b4ee8e6ef1",
+      "entries[1].html": "daa56b4738f41a9e",
+      "entries[2].html": "0de72ffdff928fcd",
+      "entries[3].html": "53432000a5d500be",
+      "entries[4].html": "ce503224f3b0a982",
+      "entries[5].html": "644da3929e06d266",
+      "entries[6].html": "07108f84661cb259",
+      "entries[7].html": "f41ea76483644b69",
+      "entries[8].html": "760c1c1cfce4eb87",
+      "entries[9].html": "ae70e69a39731f8c",
+      "entries[10].html": "f196534f4773fc81",
+      "entries[11].html": "104238b70f099a83",
+      "entries[12].html": "bf0bd2e92e4821f8",
+      "entries[13].html": "1e9c84a227f482bf",
+      "entries[14].html": "5e018bfa123e7ecb",
+      "entries[15].html": "688949637488b8a9",
+      "entries[16].html": "22824d265440a2a7",
+      "entries[17].html": "047dbb7f13141d18",
+      "entries[18].html": "fe5c1d7544a5d461",
+      "entries[19].html": "9ff75a817d9559cf"
     }
   }
 }
