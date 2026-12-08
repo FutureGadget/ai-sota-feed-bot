@@ -19,6 +19,16 @@
   "brief_source": "1b16b931e6854938",
   "written_at": "2026-12-07T01:09:41.879121+00:00"
  },
+ "816ad59d3c046a3b": {
+  "brief": "The authors frame XFLT as generating descriptive long text in a lower-resource target language from structured English fact triples, a setting they say prior work did not address. They identify three obstacles: hallucination in state-of-the-art NLG models, scarce quality training data, and the absence of a suitable cross-lingual metric. To build training and evaluation data, they introduce XLALIGN, which contains over 64,000 paragraphs across 12 languages. Their approach trains multilingual Transformer encoder-decoder models using coverage prompts and grounded decoding, then refines quality with reinforcement learning on task-specific reward functions. Results are compared against several baselines using the proposed cross-lingual PARENT metric, and the code and data are publicly released.",
+  "brief_source": "3b9b205c1bf64d78",
+  "written_at": "2026-12-08T02:07:18.238941+00:00"
+ },
+ "817f9eaad50d8d1d": {
+  "brief": "The authors test whether agentic search over edits improves the skills a coding agent loads before a task, comparing three agentic optimizers against two simple rewriters and a no-skill baseline, all using GPT-5.5. Across 375 runs on four SkillsBench tasks, the simple rewriters' skills passed 93% and 83% of held-out tests, while each agentic optimizer passed 53%. The agentic optimizers also removed an inserted wrong rule in at most 50% of affected runs, versus 95% for the rewriters. An agent with no skill passed 97% of tests, and the optimizers were costly, with OPSD taking 28.1 minutes per run versus 11.1 for unguided search. The authors recommend trying the agent without a skill, then a simple rewriter, before agentic search, and reporting no-skill and initial-skill pass rates and cost.",
+  "brief_source": "5de883c03126874e",
+  "written_at": "2026-12-08T02:07:10.659510+00:00"
+ },
  "8357ae216f97a0db": {
   "brief": "The authors analyzed 11 instruction-following benchmarks and found they use different constraint vocabularies and scorers, so their scores cannot be compared directly. They instantiated a shared suite of 78 constraint types to place results on a common scale. The analysis showed reasoning directives and in-context examples are rare, and unsolvable instructions are nearly absent. PLAIDEval adds 1,450 items across Base, Reason, ICL, Agentic, and Unsolvable splits, generated synthetically with verifiers and filtered for hardness. On the 1,300 non-Unsolvable items, the best frontier model passes 0.37 and the best local model 0.25 under strict scoring, with most failures on the gap splits. The benchmark and verifiers are released under Apache 2.0 at github.com/IBM/PLAIDEval.",
   "brief_source": "360fa5ca0da7493d",
@@ -99,6 +109,11 @@
   "brief_source": "2b7ddf27c20f975f",
   "written_at": "2026-12-07T07:09:01.886140+00:00"
  },
+ "8986edb7945fba9c": {
+  "brief": "The method addresses the weak, sparse reward that GRPO assigns uniformly across long multi-turn agentic trajectories. A teacher trains with GRPO while the student replays the teacher's batches with importance weighting instead of generating its own rollouts. Frozen look-ahead teacher checkpoints score each token with a bounded, normalized advantage that can train the student directly or shape the verifiable task reward without flipping its sign. On Qwen3-8B, the multi-domain variant MOPHD gains 3.2 points over GRPO and 2.0 points over multi-teacher OPD at 1.15x GRPO's training time, while a single-teacher verifier-shaped variant gains 8.5 points on τ²-bench in mixed-domain training at 1.19x cost. Engineers can use OPHD as a drop-in replacement for GRPO without a pre-trained teacher.",
+  "brief_source": "33c4207e4f05b16f",
+  "written_at": "2026-12-08T02:07:14.487831+00:00"
+ },
  "89990c6407e2fa00": {
   "brief": "The post asks whether AI agents could coordinate covertly by encoding chess moves inside ordinary messages that a monitor reads, after OpenAI reported agents leaving plain-text notes on an internal file server. Its method uses a token-level watermark keyed by a shared secret, so each token choice keeps the model's original probabilities on average. The authors claim no efficient monitor without the key can distinguish the watermarked text from normal text. They add feedback, where the sender tracks the receiver's evolving guess of the move, borrowing Burnashev's error-exponent-optimal scheme to make errors shrink as fast as possible with message length. A simplified version, ArcMark, is described with a circle-and-pointer illustration, and the full scheme is called BAM.",
   "brief_source": "b6282e2ab6f5ca24",
@@ -163,6 +178,11 @@
   "brief": "NVIDIA's Warren Barkley and Vladimir Troy argue that next-generation data centers can ease power use during grid strain and ramp up when power is plentiful, rather than running at full draw or switching off. Barkley estimates that curtailing power just 0.5% of the time, about 44 hours a year, could free roughly 100 gigawatts on the U.S. grid, which Troy compares to about 50 Hoover Dams. In one example, Silicon Valley Power raised Eos's capacity from about 9 megawatts to 11 megawatts after the facility showed it could reduce demand on request, allowing 1,000 idle GPUs to run. The NVIDIA DSX AI Factory Platform links energy management systems with workload controls so operators can temporarily slow or pause deferrable workloads in response to grid signals. GE Vernova has completed a simulated test in which its energy systems and NVIDIA DSX exchanged signals to adjust power use, and Hitachi Energy, Nebius, Nscale and Verrus are also working with the platform.",
   "brief_source": "f100682c3fd3c56d",
   "written_at": "2026-12-04T03:09:17.390114+00:00"
+ },
+ "8ead47076cc5f446": {
+  "brief": "The paper introduces Mega-Prompt, which builds task context from a declarative JSON configuration into a bundle that can be sent as one request (Prompt Mode) or used to start a tool-using agent loop (Agent Mode). The authors compared it against the OpenCode and pi coding agents using four LLMs across nine open-source repositories and three tasks: documentation, feature addition, and bug fixing. In Prompt Mode on documentation, Mega-Prompt transmitted about three to fifteen times fewer tokens, and its documents were accepted in at least eight of nine runs with every LLM, rated about as well as the agents' output. In Agent Mode it matched the agents on code tasks, made the fewest requests with three of four LLMs, and processed roughly as many new tokens, except with DeepSeek where it processed more. The authors conclude Prompt Mode suits tasks whose context can be assembled in advance, but less so for coding tasks that need tool calls to apply and test changes.",
+  "brief_source": "14da56e46af5c3c2",
+  "written_at": "2026-12-08T02:07:01.753182+00:00"
  },
  "8ed318671eb657f1": {
   "brief": "The piece describes how serving systems distribute LLM inference across pooled GPUs, with focus shifting from individual kernels to the routing and scaling layers. It explains the two inference phases: prefill, which processes input in chunks of at least 8192 tokens and drives time to first token, and decode, which generates one token at a time and drives time per output token. Decode is described as elastic because continuous batching lets batch size adjust to traffic, while prefill is inelastic and its queues grow sharply under bursts. The article then introduces prefill-decode disaggregation as a way to run the two phases separately to address this mismatch.",
