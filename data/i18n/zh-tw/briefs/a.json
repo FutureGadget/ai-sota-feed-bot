@@ -119,6 +119,11 @@
   "brief_source": "58cea7c6aa42dcc3",
   "written_at": "2026-12-07T14:13:07.603619+00:00"
  },
+ "adb11d28a2b533cb": {
+  "brief": "CMoE（Column-wise Mixture of Experts）針對多加速器平台上 LLM 推論的運算與資料搬移成本而設計，在注意力層與前饋層引入粗粒度結構化稀疏性。前饋層的每個權重矩陣按欄切分給 E 個專家，路由器為每個輸入 token 啟用其中 k 個，使運算與權重資料搬移降為 k/E；多頭注意力層同樣加入路由器，並把注意力頭視為專家。CMoE 還提出 logit 偏置技術，促使路由器在連續 token 間重複選擇相同專家，進一步降低資料搬移量。實驗使用 1B 參數的 LLaMA 2 與 Falcon，在 50% 與 75% 稀疏度下，運算與資料搬移都有所節省，對困惑度的影響不大；模型規模在 250M 至 13B 參數之間變動時，這些效益與端到端推論加速依然成立。",
+  "brief_source": "9fc20ff7172dd68e",
+  "written_at": "2026-12-08T05:10:54.569820+00:00"
+ },
  "af6f245f558be2b2": {
   "brief": "Varun Mohan 在 Google DeepMind 負責 Google Antigravity，過去幾週他的團隊在 Antigravity 中推出 Gemini 4 Neon、Hydrogen 與 Carbon，以及 Orchestrator、/swarm 和 Remote Agents 等代理式新功能。這些功能讓開發者在 Antigravity 桌面應用程式、CLI 與 IDE 擴充套件中，執行長時程的程式開發、測試與多代理工作流程，並協調 Gemini 4 模型負責規劃、執行與測試。Mohan 表示，他用 Antigravity 來建構與監控 Antigravity 本身，該產品也能執行自身並迭代自己的 harness 與產品體驗，同時協助他分析使用者回饋資料。他指出，工程師現在能將橫跨整個程式庫的複雜任務交給子代理處理，思考方式從逐行撰寫轉為任務層級。透過 Plugin Marketplace，代理可跨 50 多種開發者工具、雲端服務與 MCP 伺服器取得上下文。",
   "brief_source": "05726db82a23d943",

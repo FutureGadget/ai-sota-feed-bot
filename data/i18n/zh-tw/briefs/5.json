@@ -94,6 +94,11 @@
   "brief_source": "526b4828537e8429",
   "written_at": "2026-12-04T14:09:19.270176+00:00"
  },
+ "5d30dee453361fcd": {
+  "brief": "改進本身已相當強的提示詞，比從零發掘提示詞更困難：增益細微、提升空間有限，且標註成本高昂，在法律等專業領域尤其如此。研究提出 epsilon-Pareto 配對選擇，僅在某個提示詞變體於 F1_PASS 與 F1_FAIL 兩項指標上同時嚴格優於另一個時，才納入訓練配對，藉此排除一類表現提升以另一類下降為代價的模糊配對。作者推導出偏好訊號的封閉形式 SNR，並指出在平衡評估池、epsilon=0.02、批次大小 B=48 的假設下，只要種子提示詞夠強（F1_FAIL >= 0.59），120 筆平衡標註資料即足以進行穩健對齊。研究以 SimPO 訓練 seq2seq 改寫器 Qwen3-4B-Instruct，並在真實的法律引用誤述任務上評估，使用領域專家設計的種子提示詞與商用 LLM 執行器。結果顯示，Macro-F1 相對種子提示詞平均提升 7.6%，最高提升 14.8%，F1_FAIL 最高提升 17.6%；由於該任務屬專有資料，僅報告相對變化。此外，將改寫器套用於 GEPA 最佳化後的提示詞可進一步提升表現，顯示此方法與現有自動提示詞最佳化流程具互補性。",
+  "brief_source": "e5c063706f5c5806",
+  "written_at": "2026-12-08T05:10:54.569820+00:00"
+ },
  "5db8e32bd8020191": {
   "brief": "這是一個以純 C 與 Cell SPU intrinsics 從零寫成的裸機風格 LLM 推論引擎，目標硬體為 2006 年的 Sony PlayStation 3（Cell Broadband Engine，1 個 PowerPC PPE 加 6 個 SPE，可用 XDR DRAM 為 215 MiB）。使用的模型是 HuggingFaceTB/SmolLM2-135M-Instruct，採用 4 位元 block-32 量化與 MAX_SEQ=512 的 Q8 KV 快取，並相容 .cbin v1 格式。作為對照，作者在 PS3 上原生編譯上游 llama.cpp 並使用 AltiVec 量化；預設 n_threads=4 時僅 0.23 tok/s，n_threads=2 時最佳為 1.10 tok/s。作者在執行中的 PS3 桌面環境以 --bench 7 量測，表示乾淨執行時 B=1 可達 154.5–155.2 tok/s，prefill 為 288–289.5 tok/s。",
   "brief_source": "55a258e8966ac32d",
