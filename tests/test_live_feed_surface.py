@@ -250,8 +250,15 @@ class LiveFeedSurfaceTest(unittest.TestCase):
 
     def test_editorial_rows_clamp_to_their_container(self) -> None:
         css = (ROOT / "web" / "editorial-updates.css").read_text(encoding="utf-8")
-        self.assertIn("min-width:0; max-width:100%", css)
         self.assertIn("overflow-wrap:anywhere", css)
+        # The panel box lives in the head-loaded chrome stylesheet: nav-updates.js
+        # mounts the section panel before its own stylesheet loads.
+        chrome = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
+        panel = chrome[chrome.index("\n.editorial-panel {"):]
+        panel = panel[: panel.index("}")]
+        self.assertIn("min-width: 0;", panel)
+        self.assertIn("max-width: 100%;", panel)
+        self.assertNotRegex(css, r"(?m)^\.editorial-panel \{")
         self.assertNotIn("overflow-x:auto", css)
 
     def test_feed_inserts_anchor_to_story_rank_not_card_index(self) -> None:

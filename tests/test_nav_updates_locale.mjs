@@ -22,10 +22,17 @@ class Element {
   prepend(child) { this.children.unshift(child); }
   replaceChildren(...kids) { this.children = kids; }
   setAttribute(key, value) { this.attrs[key] = String(value); }
-  querySelector() { return null; }
+  // Only the [data-*] selectors the script asks its own panels for.
+  querySelector(selector) {
+    const match = /^\[data-([a-z-]+)\]$/.exec(selector);
+    if (!match) return null;
+    const key = match[1].replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+    return this.find((el) => el !== this && key in el.dataset)[0] || null;
+  }
   querySelectorAll() { return []; }
   addEventListener() {}
   before(sibling) { this.inserted = sibling; }
+  after(sibling) { this.placed = [...(this.placed || []), sibling]; }
   get classList() { return { add: () => {} }; }
   find(predicate, out = []) {
     if (predicate(this)) out.push(this);
@@ -48,6 +55,8 @@ const item = (slug, extra = {}) => ({
 // another tab or a later visit).
 async function runPage({ dictionary = '', catalog, pathname = '/', opened, storage = new Map() }) {
   const fetched = [];
+  const chrome = new Element('header');
+  let placedAtFetch = null;
   const dispatched = [];
   const nav = new Element('nav');
   const listeners = { document: {}, window: {} };
@@ -55,7 +64,7 @@ async function runPage({ dictionary = '', catalog, pathname = '/', opened, stora
   const context = vm.createContext({
     URL, URLSearchParams, setTimeout, __reader: reader,
     CustomEvent: class { constructor(type, init = {}) { this.type = type; this.detail = init.detail; } },
-    fetch: (url) => { fetched.push(url); return Promise.resolve({ ok: true, json: async () => catalog }); },
+    fetch: (url) => { fetched.push(url); placedAtFetch = (chrome.placed || []).slice(); return Promise.resolve({ ok: true, json: async () => catalog }); },
     location: { pathname, search: '' },
     matchMedia: () => ({ matches: false }),
     sessionStorage: { getItem: () => null, setItem() {} },
@@ -64,7 +73,7 @@ async function runPage({ dictionary = '', catalog, pathname = '/', opened, stora
     document: {
       readyState: 'complete', head: new Element('head'), documentElement: { dataset: opened ? { editorialOpened: opened } : {} },
       createElement: (tag) => new Element(tag),
-      querySelector: (selector) => (selector.startsWith('link[') ? new Element('link') : selector === '.site-nav-fallback' ? nav : null),
+      querySelector: (selector) => (selector.startsWith('link[') ? new Element('link') : selector === '.site-nav-fallback' ? nav : selector === '.site-chrome' ? chrome : null),
       querySelectorAll: () => [],
       getElementById: () => null,
       addEventListener: on('document'),
@@ -78,7 +87,7 @@ async function runPage({ dictionary = '', catalog, pathname = '/', opened, stora
   await new Promise((resolve) => setTimeout(resolve, 0));
   const rows = nav.inserted ? nav.inserted.find((el) => el.tag === 'li') : [];
   const fire = (target, type, event = {}) => (listeners[target][type] || []).forEach((fn) => fn({ type, ...event }));
-  return { fetched, rows, storage, dispatched, api: context.llmDigestUpdates, fire };
+  return { fetched, rows, storage, dispatched, api: context.llmDigestUpdates, fire, chrome, placedAtFetch };
 }
 
 const STATE_KEY = 'ai_feed_editorial_state_v2';
@@ -209,4 +218,33 @@ test('status() is null until the catalog loads', async () => {
   const page = await runPage({ catalog: null });
   assert.equal(page.api.status(item('a').id), null);
   assert.deepEqual(page.dispatched, []);
+});
+
+const recap = (date) => item('r', { id: `daily:${date}`, section: 'daily', section_label: 'Daily recap', href: `/daily/${date}` });
+
+test('a section page mounts its Latest panel before the catalog loads and fills it in place', async () => {
+  // The page below the panel must not move when /api/updates answers.
+  const page = await runPage({ catalog: catalog(recap('2026-12-07'), item('other')), pathname: '/daily' });
+  assert.equal(page.placedAtFetch.length, 1, 'the panel is under the chrome before the catalog is asked for');
+  const [panel] = page.placedAtFetch;
+  assert.deepEqual(page.chrome.placed, [panel], 'the catalog fills that panel; nothing else is inserted');
+  assert.equal(panel.tag, 'details');
+  assert.equal(panel.children[0].textContent, 'Latest in Daily recap');
+  assert.deepEqual(panel.find((el) => el.className === 'editorial-title').map((el) => el.href), ['/daily/2026-12-07']);
+  assert.equal(panel.find((el) => el.className === 'editorial-all')[0].href, '/updates?section=daily');
+});
+
+test('when the catalog fails, the mounted panel stays and says so', async () => {
+  const page = await runPage({ catalog: null, pathname: '/daily' });
+  const [panel] = page.chrome.placed;
+  assert.equal(page.chrome.placed.length, 1);
+  assert.equal(panel.find((el) => el.className === 'editorial-empty')[0].textContent,
+    'Updates are temporarily unavailable. Browse the Editor’s Desk sections or reload to try again.');
+});
+
+test('a page outside the section roots gets no panel', async () => {
+  for (const pathname of ['/', '/daily/2026-12-07', '/story/0001057cafdd5edc']) {
+    const page = await runPage({ catalog: catalog(recap('2026-12-07')), pathname });
+    assert.equal(page.chrome.placed, undefined, pathname);
+  }
 });
