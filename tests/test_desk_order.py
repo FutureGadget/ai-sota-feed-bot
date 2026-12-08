@@ -57,13 +57,14 @@ class ConfigTest(unittest.TestCase):
             self.assertTrue(factor is None or 0 < factor <= 1)
 
     def test_the_loaded_values_are_the_settled_decisions(self):
-        # data/quality/desk_benchmark/decisions-2026-12-08.md, "Final decisions". A change needs a deliberate edit here.
+        # data/quality/desk_benchmark/decisions-2026-12-08.md, "Final decisions", and decisions-2026-12-08-round2.md
+        # (Foundations must_consider k 0). A change needs a deliberate edit here.
         self.assertEqual(SPEC["judge_floor"], 0.6)
         settled = {
             "daily": ([], [], None, (10, 0.80, False), ["judge_score", "reader_score"], None, (6, True, False)),
             "weekly": (["release_note"], [], None, (0, None, False), ["judge_score", "reader_score"], None, (10, True, False)),
             "playbook": (["business_policy", "off_topic"], ["drop"], None, (0, None, False), ["judge_score", "desk_fit", "newest"], 0.75, (8, False, False)),
-            "foundations": (["frontier_product", "business_policy"], [], 0.65, (10, 0.85, True), ["judge_score", "desk_fit", "newest"], 0.75, (8, True, True)),
+            "foundations": (["frontier_product", "business_policy"], [], 0.65, (10, 0.85, True), ["judge_score", "desk_fit", "newest"], 0.75, (0, True, True)),
             "wiki": (["release_note", "business_policy", "off_topic"], [], None, (10, 0.50, False), ["judge_score", "newest"], 0.9, (8, True, False)),
         }
         for desk, (cats, verdicts, min_score, hn, parts, factor, mc) in settled.items():
@@ -267,6 +268,11 @@ class MustConsiderTest(unittest.TestCase):
         rows = [row(f"https://{i}", credible=True) for i in range(10)]
         self.assertEqual(len(self.pick(rows, k=6)), 6)
 
+    def test_k_0_lists_nothing_for_rows_that_k_8_lists(self):
+        rows = [row(f"https://{i}", credible=True) for i in range(10)]
+        self.assertEqual(len(self.pick(rows, k=8)), 8)
+        self.assertEqual(self.pick(rows, k=0), [])
+
     def test_skips_a_judge_score_under_the_floor_and_lists_an_unjudged_row(self):
         rows = [row("https://low", judge_score=0.59), row("https://none")]
         self.assertEqual(self.pick(rows), ["https://none"])
@@ -381,8 +387,14 @@ class SkillTextTest(unittest.TestCase):
     def test_every_desk_skill_describes_the_desk_order(self):
         for skill in self.SKILLS:
             text = (ROOT / ".agents" / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
-            for phrase in ("desk order", "`credible`", "Read `must_consider` first"):
+            for phrase in ("desk order", "`credible`"):
                 self.assertIn(phrase, text, f"{skill}: {phrase}")
+            if skill == "foundations-curator":
+                # Foundations gets no must_consider list (k 0, decisions-2026-12-08-round2.md).
+                self.assertIn("`must_consider` is always empty on this desk", text, skill)
+                self.assertNotIn("Read `must_consider` first", text, skill)
+            else:
+                self.assertIn("Read `must_consider` first", text, skill)
 
 
 if __name__ == "__main__":

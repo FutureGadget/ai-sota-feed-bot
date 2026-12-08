@@ -115,3 +115,75 @@ fit starts at 0% production coverage.
   "Desk replay"
 - Code: `pipeline/desk_order.py`, `pipeline/desk_fit.py`, `config/decks.yaml`
   `desk_order`, `config/desk_fit.yaml`, `config/judge.yaml` `desk_fit`
+
+## Round 2 (started 2026-12-08, after #751 merged)
+
+Round 1 shipped one desk order per desk. This round tests what it left
+weak, with the same replay, the same trial answers and the same measures.
+
+### What is tested
+
+1. **Partial desk-fit coverage.** Production starts with no desk-fit answers
+   and fills over 7 to 14 days, so newer rows score on three parts and older
+   rows on two. Replay simulated coverage ramps by row age and compare
+   missing-part rules (skip the part, as shipped, or score it at the median).
+   Then backfill desk fit for the retained judged pool.
+2. **Reader labels as desk parts.** `actionable` (Playbook) and `measured`
+   (Foundations, wiki) are already asked every hour. Test them as order parts
+   and in combinations with the shipped parts.
+3. **Foundations.** Its order gain has a CI that includes 0 and its
+   must_consider precision is 1 to 8%. Test concept and cluster cue matches,
+   paper type, the reader labels above, and must_consider variants (other K,
+   other credibility requirements, none).
+4. **Credibility of `search` and `launch` rows.** Both count as credible under
+   the vouch rule; search is the quarantined second-hand lane. Test cite rates
+   by role and the effect of requiring a vouch for them on the desks and on
+   the Brief (`scripts/feed_replay.py rank`).
+5. **Duplicate titles.** Collapse exact-title duplicates to one row.
+
+### Decision rule (fixed before the round 2 results)
+
+- **A new order replaces a shipped one** only when its paired AUC gain over
+  the shipped production order has a 95% CI above 0 (paired bundle
+  bootstrap), the top-30 credible share stays at or above the shipped order's
+  with both build-time and looked-up traction, no citation is lost, and
+  leave-one-bundle-out picks it in at least 8 of 10 folds. Playbook is
+  decided on its `pre_judge` slice.
+- **A must_consider rule replaces a shipped one** when its paired precision
+  gain has a CI above 0 and its credible share holds. A desk whose shipped
+  list is no more precise than the desk's base cite rate (CI overlaps it)
+  gets no must_consider unless a variant clears that bar.
+- **The missing-part rule** is the one with the highest mean AUC over the
+  simulated ramps, provided it is no worse at full coverage (paired CI not
+  below 0).
+- **A credibility rule change** is judged by cite rates, not by the credible
+  share it redefines. It ships when the rows it stops counting as credible
+  are cited less often than the rows still counted (CI excludes 0), the desk
+  orders lose no AUC (paired CI not below 0), and the Brief replay passes its
+  ship gates.
+- **Duplicate collapse** ships when it loses no citation.
+- Anything that fails its bar stays as shipped; the round reports it.
+
+### Results (settled 2026-12-08)
+
+Two things change; everything else stays as shipped. Record, tables and
+commands: `data/quality/desk_benchmark/decisions-2026-12-08-round2.md`;
+decision log, "2026-12-08, round 2".
+
+| # | change tested | outcome |
+|---|---|---|
+| 1a | missing desk fit at the median instead of skipped | stays (skip): median minus skip on the partial ramps is -0.001 [-0.011, +0.011] on Playbook `pre_judge` and -0.005 on Foundations |
+| 1b | missing desk fit imputed | not shipped: not a candidate of the rule |
+| 1c | desk-fit backfill of the retained pool | ran 2026-12-08 with `scripts/desk_fit_backfill.py`: 2026-11-26..12-07, 6,167 rows stamped, 0 failed, $0.16; desk fit covers 99 to 100% of judged rows on those days |
+| 2 | reader labels as Playbook and wiki order parts | stays: 0 of 104 candidates pass on each desk |
+| 3a | new Foundations order parts | stays: 0 of 524 candidates pass |
+| 3b | Foundations `must_consider` | **changes to `k: 0`**: with build-time traction the list is 1 of 80 cited, +0.6 pp [-0.8, +3.2] over the base rate, and no variant clears |
+| 3c | daily, weekly, Playbook, wiki `must_consider` | stays: every list clears its base rate |
+| 4a | `search` rows need a vouch | stays: fails Brief gates 1 and 4 on the default period |
+| 4b | `launch` rows need a vouch | stays: no change with looked-up traction |
+| 5 | collapse exact-title duplicates | stays: loses up to 3 weekly and 2 wiki citations |
+
+Open items for round 3: retest Foundations `must_consider` on 10 bundles
+built after 2026-12-06, pre-register a missing-part rule like impute, and
+the owner's question whether Brief gates 1 and 4 read "no worse than
+baseline".

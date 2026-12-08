@@ -102,7 +102,8 @@ pages, and committing the JSON *is* publishing. Every editor-desk bundle
 `desk_order.rank_bundle`: a per-desk gate, Hacker News floor and order
 (daily/weekly by `judge_score` + `reader_score`; Playbook/Foundations by
 `judge_score` + desk fit + recency; wiki by `judge_score` + recency; not-credible
-rows lowered on the last three), and `must_consider`, the top of that order.
+rows lowered on the last three), and `must_consider`, the top of that order
+(Foundations gets none).
 The agent still chooses the cards (`docs/product-specs/desk-order.md`). The **Playbook**
 (`.agents/skills/playbook/` → `/playbook`) follows the same shape — the agent
 writes dated editions of actionable problem→apply→result cards to
@@ -729,6 +730,13 @@ See `docs/status/home-section-metrics.md`.
   reader and desk-fit questions for every row of chosen desk bundles, plus a
   traction lookup, for `desk_replay.py --trial`; runbook
   `docs/how-to/jev-quality-benchmark.md`, "Desk trial"),
+  `desk_fit_backfill.py` (one-off, owner-run: stamps the production desk-fit
+  answers onto the gate-scored rows of past judged pool days, today-13 to
+  today-1 only, with its own gitignored store under
+  `data/quality/desk_fit_backfill/` and never the hourly
+  `data/processed/desk_fit.json`; `estimate` makes no call, `run` needs
+  `--max-usd`; runbook `docs/how-to/jev-quality-benchmark.md`, "Desk-fit
+  backfill"),
   `reader_label_trial.py` (asks live Jev the reader questions for the
   2026-12-05 reference Brief and compares the answers with the labels on
   record; runbook `docs/how-to/jev-quality-benchmark.md`, "Reader labels"),
@@ -871,8 +879,11 @@ See `docs/status/home-section-metrics.md`.
   `data/quality/deck_benchmark/labels/` holds committed owner grades for the
   deck selector benchmark (`runs/` reports are gitignored);
   `data/quality/desk_benchmark/variants/` holds the committed desk replay
-  variant files and `decisions-2026-12-08.md`, the settled desk order and its
-  evidence (`cache/` pairs and `runs/` reports are gitignored);
+  variant files, `decisions-2026-12-08.md`, the settled desk order and its
+  evidence, and `decisions-2026-12-08-round2.md`, its second round (`cache/`
+  pairs and `runs/` reports are gitignored);
+  `data/quality/desk_fit_backfill/<name>/` is the gitignored store, fetched
+  text and batch log of a desk-fit backfill run;
   `data/quality/desk_trial/<name>/` holds committed results of a live desk
   trial (`answers.json`, `report.md`, `traction.json`; `cache/` and the
   rebuildable `rows.json` are gitignored) and `desk_trial/desk_fit.yaml` the questions it asked;
@@ -1095,8 +1106,8 @@ the reader order, `lib/reader-order.js`; spec
   served Brief.
 - **A desk bundle's order is measured, so replay before you change it.**
   `config/decks.yaml` `desk_order` was settled against what each desk's agent
-  cited (`data/quality/desk_benchmark/decisions-2026-12-08.md`) and
-  `tests/test_desk_order.py` pins it. Run `scripts/desk_replay.py run
+  cited (`data/quality/desk_benchmark/decisions-2026-12-08.md` and
+  `decisions-2026-12-08-round2.md`) and `tests/test_desk_order.py` pins it. Run `scripts/desk_replay.py run
   --variant production` and the changed variant side by side first. Every
   desk names its own gate and HN floor: there is no default, because the old
   default floor silently cost the wiki 27 of 165 citations. Desk fit is an

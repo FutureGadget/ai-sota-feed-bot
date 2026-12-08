@@ -65,8 +65,9 @@ release:
 
 # The desk order of the five editor-desk input bundles (pipeline/desk_order.py):
 # per desk, the gate, the Hacker News floor, the order and must_consider.
-# Settled in data/quality/desk_benchmark/decisions-2026-12-08.md. Every desk
-# needs an entry; a missing one is a config error.
+# Settled in data/quality/desk_benchmark/decisions-2026-12-08.md and
+# decisions-2026-12-08-round2.md. Every desk needs an entry; a missing one is
+# a config error.
 #
 # gate           removes a row whose judge_category is in exclude_categories,
 #                a filed row (exclude_filed), a verdict in drop_verdicts, or a
@@ -78,7 +79,7 @@ release:
 #                exempt_judge; min_points 0 turns it off
 # order          the mean of the within-bundle percentiles of the parts a row
 #                has; credibility multiplies a row that is not credible
-# must_consider  the first k rows of the order, one per event
+# must_consider  the first k rows of the order, one per event; k 0 gives no list
 # reason_at      a measured or actionable probability at or above this names
 #                it in a daily or weekly must_consider entry's reasons
 desk_order:
@@ -105,7 +106,8 @@ desk_order:
       gate: {exclude_categories: [frontier_product, business_policy], drop_verdicts: [], release_exempt: false, min_judge_score: 0.65, exclude_filed: false}
       hn_floor: {min_points: 10, min_age_hours: 12, exempt_publisher: true, exempt_judge: 0.85}
       order: {parts: [judge_score, desk_fit, newest], credibility: 0.75}
-      must_consider: {k: 8, require_credible: true, exclude_filed: true}
+      # k 0: no list (round 2, data/quality/desk_benchmark/decisions-2026-12-08-round2.md).
+      must_consider: {k: 0, require_credible: true, exclude_filed: true}
     wiki:
       rows: story
       gate: {exclude_categories: [release_note, business_policy, off_topic], drop_verdicts: [], release_exempt: false, min_judge_score: null, exclude_filed: true}

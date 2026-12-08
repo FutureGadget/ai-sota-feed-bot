@@ -589,3 +589,87 @@ store, because the vouch check counts numbers only. A failed read goes to
 `errors` and is read again on the next run; a count already read never is.
 The run saves every 25 requests, so it can be stopped and started again. It
 prints the coverage per field and the rows past each vouch threshold.
+
+## Desk-fit backfill
+
+The hourly desk-fit pass (`pipeline/desk_fit.py`) answers only the items of
+the day's run, so the judged pool days before it shipped have no `desk_fit`,
+and the Playbook and Foundations orders run on judge score and recency until
+the pass has covered their windows (7 and 14 days). `scripts/desk_fit_backfill.py`
+stamps those days once, with the production request
+(`desk_fit.apply` with `desk_fit.request_config`). Decision:
+`data/quality/desk_benchmark/decisions-2026-12-08-round2.md`, "1c".
+
+Rules the script enforces:
+
+- It writes only `data/quality/pool/<day>.json` from today-13 to today-1
+  (UTC), and checks the range again right before each file is written.
+  Today's file is the hourly run's; the file at today-14 is the next prune's.
+  The default range is today-12 to today-1. A file that left the range during
+  the run is skipped with `desk_fit_backfill_skip day=<d> reason=bot_owned|prune_edge`.
+- It changes only the `desk_fit` field of gate-scored rows with no
+  `desk_fit` of the current `config/desk_fit.yaml` version, so the diff is the
+  `desk_fit` lines (same writer as the hourly run, `judged_pool.write_pool_file`).
+- Its answers go to `data/quality/desk_fit_backfill/<name>/store.json`
+  (gitignored), never to the hourly `data/processed/desk_fit.json`; it stops
+  before any call when the two are the same path.
+- Each item is built the way the desk trial builds its rows (above, "The
+  evidence"): the raw item cut at the judge's state size, the page text the
+  gate's fetch reads, and the gate's evidence floor. The pool row's
+  400-character `excerpt` is never sent.
+
+`OPENROUTER_API_KEY` is set only in an interactive shell on the owner's Mac.
+Run on `main` after `git pull --rebase origin main`:
+
+```bash
+# 1. Rows, items and a cost range (no Jev call, no fetch, writes nothing).
+zsh -ic 'cd /Users/danu/myhome/repos/ai-sota-feed-bot && .venv/bin/python scripts/desk_fit_backfill.py estimate'
+
+# 2. Fetch, ask and stamp. --max-usd is required.
+zsh -ic 'cd /Users/danu/myhome/repos/ai-sota-feed-bot && .venv/bin/python scripts/desk_fit_backfill.py run --max-usd 0.30'
+
+# 3. Stage only the pool files the run listed, never `git add data`.
+git add data/quality/pool/<day>.json ...
+git commit -m "chore(data): backfill desk fit for pool days <since>..<until>"
+git pull --rebase origin main && git push origin HEAD:main   # before the printed push_before
+```
+
+`run` prints one line,
+`desk_fit_backfill days= rows= unique= thin= cached= labelled= failed= skipped= stamped= files= usd= budget_stop=`,
+then the files it wrote and `push_before=<next 00:00 UTC>`. `skipped` counts
+the items it did not ask (the budget or the time budget). Each batch of up to
+200 items reserves every request's worst case (its estimate for every
+attempt) and meters the cost the API reported, so the spend stays under
+`--max-usd`. `log.jsonl` in the state directory has one line per batch.
+
+A run can be stopped and started again: answered items come from its store
+with no call, stamped rows are skipped and an unchanged file is not written.
+A run also reads the answers and saved page text of every other run directory
+of the same provider, so a rerun under another `--name`, or on the next UTC
+day (whose default name is that day), asks and fetches nothing twice.
+If it stops on budget, run it again with the rest of the budget. If the push
+misses `push_before`, undo the local commit and restore the pool files
+(`git reset --keep HEAD~1 && git checkout -- data/quality/pool`), pull, run
+`run` again with the first run's range (`--since <since> --until <until>` from
+its `days=`; no calls) and stage only the files it lists then.
+
+`--max-usd` must be a positive, finite amount. `--since`/`--until` set the
+range inside the limits, `--name` the state
+directory (default the start date), `--no-fetch` asks every item on its own
+text, `--workers` (8) the concurrent requests. To check the path without the
+key, `--provider fixture` answers through the production client with the HTTP
+call replaced; it keeps its answers in `store-fixture.json` and writes no pool
+file (`dry_run=true`):
+
+```bash
+.venv/bin/python scripts/desk_fit_backfill.py run --name scratch-fixture --provider fixture --no-fetch --max-usd 1
+```
+
+On 2026-12-08, `estimate` counted 6,195 rows to stamp (3,807 items) over
+2026-11-26..2026-12-07, 1,294 items under the evidence floor on their own
+text, and $0.093 to $0.192 for the other 2,513 (measured on the worktree's
+pool files with
+`.venv/bin/python scripts/desk_fit_backfill.py estimate --name estimate-check`;
+the range closes once `run` has fetched). After the push, the hourly pass asks
+again any backfilled item that shows up in a later run, because its store has
+no entry for it.

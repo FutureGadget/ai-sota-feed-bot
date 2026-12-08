@@ -216,7 +216,11 @@ what ships. Its numbers on the 10 pairs per desk, with the live trial and the
 traction lookup, are in `data/quality/desk_benchmark/decisions-2026-12-08.md`
 ("The settled spec replayed end to end"); they reproduce exactly except AUC in
 the fourth decimal, because the replay rounds `reader_score` to 4 decimals as
-the Brief stores it.
+the Brief stores it. Since round 2
+(`data/quality/desk_benchmark/decisions-2026-12-08-round2.md`) Foundations has
+`k: 0`, so its row shows `MC n` 0 and `MC prec` `-` and its other numbers are
+unchanged (AUC 0.853, top-30 credible share 81% with the live trial and the
+traction lookup).
 
 **Check a rebuilt bundle.** After a change to a desk builder, rebuild the
 newest bundle of each desk for the window of its newest committed bundle (the

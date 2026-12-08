@@ -111,7 +111,7 @@ reports judged coverage.
 - `judge_score` is an input to the order, not a filter you apply. Never skip a row for its score alone. An unjudged row is not weak.
 - The order uses the judge's answer to whether a row fits this desk; the bundle does not show it.
 - `credible` is true when the source needs no outside vouch, the URL is a known publisher's own site, or outside pickup (HN points, GitHub stars, Hugging Face upvotes, venue acceptance) reached the site's threshold. When two rows tell the same story, cite the credible one. Do not skip a relevant row only because it is not credible: a new paper usually is not yet.
-- Read `must_consider` first: the first 8 credible rows of the order with `judge_score` >= 0.6 or unjudged that no concept cites, one per event. Give each entry a concept update or evidence entry unless it is off the audience lens, already covered, or lacks the evidence tier a concept page needs. List each skipped entry with a one-line reason in your final run report.
+- `must_consider` is always empty on this desk. Read `candidate_stories` from the top.
 
 ### 2. Decide whether to edit
 
