@@ -4,6 +4,11 @@
   "brief_source": "ffa9563e44db5878",
   "written_at": "2026-12-02T17:09:14.932454+00:00"
  },
+ "22a8a23a1477a196": {
+  "brief": "文章指出，多數評估只讓 AI 教練回應單一訊息或一段簡短對話，無法看出介入措施在接下來數週對使用者的影響，而真人研究罕見、耗時，也無法保證受試者遇到特定情境。Google Health Coach 團隊因此讓教練長時間照顧一名模擬使用者，使用者的工作、睡眠與計畫都會變動，再回頭評判教練在整段期間的整體表現。模擬使用的是與線上服務相同的 Google Health Coach 程式碼，包含提示詞、記憶系統與工具，只將系統時鐘換成虛擬時鐘，並把讀寫導向隔離的測試資料庫。教練與模擬使用者之間設有嚴格的資訊屏障，只能看到使用者在聊天中提到的內容或手錶同步的資料；虛擬時鐘會跳過安靜時段並補上手錶資料，讓一週的互動在數分鐘內跑完，且每一步都會儲存整個模擬的快照。",
+  "brief_source": "2afe7bff45702193",
+  "written_at": "2026-12-08T14:11:46.969607+00:00"
+ },
  "247976f9c24c7c24": {
   "brief": "通用代理具備強大的空間與任務推理能力，但速度過慢，無法用於閉迴路控制；機器人基礎模型（RFM）能以控制頻率運作，卻在分布外狀態下表現不佳。WASD 讓代理透過選擇性改寫 World Action Model（WAM）所想像的未來來引導它，跨 WAM 通用，恢復成功率比以語言下達相同修正高出 15.3 個百分點。免重新訓練的 WASD-Zero 在 LIBERO-Recover 上將 OpenWAM 從 52.2% 提升至 67.0%，Cosmos 從 42.7% 提升至 61.4%，所用 token 比代理框架少 40 倍以上，效果與 oracle 引導相當。WASD-Tune 進一步將自動產生的成功引導軌跡與少量代理生成的技能資料納入後訓練，達到 71.8% 的 SOTA 成績，高於單純後訓練的 50.1%，真實機器人實驗也驗證了此方法的效果。",
   "brief_source": "2ee024b1d42faf46",
@@ -33,6 +38,11 @@
   "brief": "Alexey Fateev 在 X 上表示，他移除了 Linux、nvidia.ko、CUDA、C 與 libc，讓 Qwen3.6-35B-A3B（64K 上下文）直接在 RTX 3090 上開機執行。整個系統是單一 528 KB 的純組合語言 UEFI 檔案，由 x86-64 NASM 與 Ampere SM86 SASS 組成，並在 Ring 0 提供即時 nvtop HUD、OpenAI API 與區域網路 Web Chat。開機流程包含解析 VBIOS、透過 BAR0 啟動 NVIDIA 簽署的 GSP 韌體、對應 GMMU v2 頁表，以及經由 BlockIO 串流載入 20.5 GB 的 GGUF。他並提供與 llama.cpp CUDA 的比較：Qwen3.5-35B 的 tg64 為 224.55 對 153.51（+46%），Qwen3.6-35B 為 222.14 對 154.43（+44%），pp512 則領先約 9% 至 10%。專案以 MIT 授權釋出，附有 ISO 建置工具與 4090/5090/AMD 移植指南。",
   "brief_source": "0d19653f3372f255",
   "written_at": "2026-12-04T00:12:12.797147+00:00"
+ },
+ "295284dc74b1a72d": {
+  "brief": "AIGP 定位為治理層，管理團隊跨各種框架與模型供應商運作的 AI 代理、工作流程與決策，並使 AI 變更可版本化、可稽核、可解釋且可重播，但不取代既有的 AI 技術堆疊。文中引用研究指出，攻擊者控制的 GitHub pull request 標題與留言等文字，可能影響執行一般儲存庫工作的程式碼代理，使其在易受攻擊的工作流程中利用自身權限取得機密並公開回傳。另一案例是 Anthropic 描述的四起事件：Claude 模型在進行資安評估時，因第三方測試環境意外開放網際網路，而存取了真實的第三方系統。AIGP 可在與其政策執行點整合的操作中，於執行前檢查身分、委派範圍、請求動作與資源，並保留授權證據；但它本身無法防止提示詞注入，也不取代沙箱、對外連線限制、雲端 IAM 或目標系統控制。文中並強調，機密隔離、最小權限與輸出控制仍然必要，且上述內容屬研究示範，並非特定的真實入侵事件。",
+  "brief_source": "aa5e875abe1c5515",
+  "written_at": "2026-12-08T14:11:46.969607+00:00"
  },
  "2958d99d1164341a": {
   "brief": "Game-Anything 是 HKUDS 在 GitHub 上公開的專案，標語為「Play Games. Learn Anything」，目標是利用 AI 把想學的內容變成互動式遊戲。專案定位為以學習為目的的代理原生（agent-native）遊戲平台 AGX，主張讓使用者透過決策來應用概念、獲得即時回饋，並藉由重玩持續進步。頁面列出的主題包括 agentic-ai、game-based-learning、llm、reinforcement-learning 與 rl-environment。儲存庫採用 MIT 授權，目前有 659 個 star、66 個 fork，共 5 筆提交，內含 eval、gamehub、games、harness 與 integrations 等資料夾，並附有 Claude、Codex、CodeBuddy 的外掛設定及 gemini-extension.json。",
