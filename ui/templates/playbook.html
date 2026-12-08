@@ -191,6 +191,8 @@
 
     .state { padding:2.2rem 1rem; text-align:center; color:var(--muted);
       border:1px solid var(--border); margin:1.7rem 0 0; }
+    /* Hold the fold until the first render so the footer never paints above it. */
+    section:has(> .state-loading) { min-height:100vh; }
     footer { margin-top:2.2rem; padding-top:.9rem; border-top:1px solid var(--border);
       color:var(--muted); font-size:.875rem; }
 
@@ -260,7 +262,7 @@
     </header>
 
     <section id="edition">
-      <div class="state" role="status" aria-live="polite">{{t:playbook.loading}}</div>
+      <div class="state state-loading" role="status" aria-live="polite">{{t:playbook.loading}}</div>
     </section>
 
     <footer>

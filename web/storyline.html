@@ -173,6 +173,8 @@
     .sl-card.tone-now::before { background:var(--t-now); }
     .sl-card.tone-alert::before, .sl-card.tone-turn::before { background:var(--t-turn); }
     .state { padding: 2rem 1rem; text-align: center; color: var(--muted); }
+    /* Hold the fold until the first render so the footer never paints above it. */
+    section:has(> .state-loading) { min-height:100vh; }
     button:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent);
       outline-offset: 3px; }
     @media (max-width: 560px) {
@@ -252,7 +254,7 @@
     </header>
 
     <section id="content" aria-live="polite">
-      <div class="state">Loading storylines…</div>
+      <div class="state state-loading">Loading storylines…</div>
     </section>
 
     <footer>
