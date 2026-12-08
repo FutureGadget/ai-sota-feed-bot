@@ -238,6 +238,17 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertIn("if (!d.contains(e.target)) d.open = false;", panels)
         self.assertIn("initCardMorePanels();", self.html)
 
+    def test_card_tab_order_follows_the_reading_order(self) -> None:
+        # Tab and screen-reader order is DOM order: the headline, then the
+        # source line with save and more. A CSS `order` that swaps them puts
+        # focus on save before the headline it belongs to.
+        card = self.html.split("function cardHtml(", 1)[1].split("function matchesQuery(", 1)[0]
+        self.assertLess(card.index('<div class="card-main">'), card.index('<div class="card-top">'))
+        css = (ROOT / "web" / "front-page.css").read_text(encoding="utf-8")
+        for rule in re.findall(r"[^{}]*\.card-(?:main|top)\s*\{[^}]*\}", css):
+            with self.subTest(rule=rule.strip()[:80]):
+                self.assertNotRegex(rule, r"(?<![\w-])order\s*:")
+
     def test_default_brief_shows_no_filter_chips(self) -> None:
         chips = _extract_js_function(self.html, "renderSelectedLabelsChips")
         self.assertIn("if (sameLabels(labels, DEFAULT_SECTION_LABELS)) {", chips)
