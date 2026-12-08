@@ -347,6 +347,21 @@
       return AREA_LABELS[a.toLowerCase()] || a;
     }
 
+    // A card credits its source by slug; readers see the source's display_name,
+    // the same name the feed and the recap pages show.
+    const SOURCE_NAMES = {{var:source_names}};
+    const SOURCE_ACRONYMS = new Set(['ai', 'ml', 'llm', 'aws', 'api', 'sdk', 'gpu']);
+    function sourceDisplayName(slug) {
+      const s = String(slug || '').trim();
+      if (!s) return t('source.unknown');
+      if (SOURCE_NAMES[s]) return SOURCE_NAMES[s];
+      // A slug no longer in the registry (a removed source in old data).
+      return s.split(/[_\s]+/)
+        .filter(Boolean)
+        .map((w) => SOURCE_ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' ');
+    }
+
     const EFFORT_LABELS = { low: t('playbook.effortLow'), medium: t('playbook.effortMedium'), high: t('playbook.effortHigh') };
 
     // Effort as an honest 3-segment meter (low=1, medium=2, high=3), not a
@@ -363,7 +378,7 @@
 
     function renderRecord(c) {
       const href = safeUrl(c.source_url || c.topic_url || c.url);
-      const sourceLabel = c.source || (href !== '#' ? t('playbook.sourceFallback') : '');
+      const sourceLabel = c.source ? sourceDisplayName(c.source) : (href !== '#' ? t('playbook.sourceFallback') : '');
       return `
         <article class="pb-record">
           <div class="pb-rail">
