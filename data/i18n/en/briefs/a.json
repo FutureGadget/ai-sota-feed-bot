@@ -124,6 +124,11 @@
   "brief_source": "158194f62af108e9",
   "written_at": "2026-12-08T06:07:30.200513+00:00"
  },
+ "aa09e4830182a400": {
+  "brief": "Odyssey released Odyssey-2 Max, which needs 6x more floating-point operations per generation step than Odyssey-2 Pro and ran at only 6.3 FPS on H100 GPUs, below the 16 FPS target. A straight lift-and-shift to P6-B200 instances reached 10.0 FPS, a 1.6x gain over the H100 baseline, far short of the 2.3x increase the B200's half-precision dense compute specifications suggest. Odyssey and AWS Forward Deployed Engineering split the migration into two phases, and this post covers Phase 1: profiling the baseline, finding where performance was lost, and applying optimizations. The authors say migrations to newer GPUs often capture only a fraction of the available speedup, and that unrealized performance raises cost per generated frame.",
+  "brief_source": "8c22359401401fb6",
+  "written_at": "2026-12-08T22:07:45.800423+00:00"
+ },
  "aa17fc0b4338dc59": {
   "brief": "The course is organized as levels that move from GPU hardware and matrix-multiply kernels to the KV cache and a full serving engine run at scale. Chapter 6.1 walks through a naive matmul kernel measured on an RTX 3050 Laptop GPU, which runs about 60 times slower than cuBLAS, and explains the cause and how to close the gap. A central point is that single-user token decoding is memory-bound, so speed tracks memory bandwidth rather than TFLOPS, and adding users is nearly free until the ridge point. The material also shows that at long context the KV cache can exceed the model weights, for example 17 GB for one 128K-token Mistral 7B user against 14.5 GB of weights. The course ends with batching and routing, including sending a conversation back to the replica holding its KV cache to skip re-running the prefix.",
   "brief_source": "5ee7e249bf4ce4a7",
