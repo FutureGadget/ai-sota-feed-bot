@@ -140,8 +140,9 @@ class ModelsSurfaceTest(unittest.TestCase):
         self.assertIn("function collapseVariants", self.html)
         self.assertIn("function buildView", self.html)
         # buildView's default scope is the full distinct catalog, not a
-        # frontier-filtered subset - frontierOnly is an opt-in toggle.
-        self.assertIn("let frontierOnly = false;", self.html)
+        # frontier-filtered subset - frontierOnly is an opt-in toggle, on only
+        # when the URL says so (see the list-state tests below).
+        self.assertIn("frontierOnly: params.get('frontier') === '1'", self.html)
 
     def test_frontier_membership_is_badged(self) -> None:
         self.assertIn("function isOnFrontier", self.html)
@@ -198,7 +199,7 @@ class ModelsSurfaceTest(unittest.TestCase):
 
     def test_full_list_is_opt_in_not_default(self) -> None:
         self.assertIn("Show all", self.html)
-        self.assertIn("showingAll = false", self.html)
+        self.assertIn("showingAll: params.get('all') === '1'", self.html)
         self.assertIn('id="toggleAll"', self.html)
         # The cap toggle only renders when there is actually more to show -
         # data-driven, same "a control earns its place" philosophy as the
@@ -475,6 +476,42 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
         """)
         self.assertTrue(result["cappedIsCap"])
         self.assertEqual(result["allLen"], 40)
+
+    # ---- list state in the URL (reload, Back, shared link) ----
+
+    def test_every_list_state_survives_the_url_it_writes(self) -> None:
+        result = self._run("""
+          const def = SORT_OPTIONS[0];
+          const out = [];
+          for (const sort of SORT_OPTIONS) for (const frontierOnly of [false, true]) for (const showingAll of [false, true]) {
+            const search = listStateSearch('?utm_source=x', { sort, frontierOnly, showingAll }, def);
+            const back = readListState(search, SORT_OPTIONS, def);
+            out.push({ search, ok: back.sort.key === sort.key && back.frontierOnly === frontierOnly && back.showingAll === showingAll });
+          }
+          console.log(JSON.stringify(out));
+        """)
+        self.assertEqual(len(result), 8)
+        self.assertTrue(all(r["ok"] for r in result), result)
+        self.assertIn("?utm_source=x", [r["search"] for r in result])
+        self.assertIn("?utm_source=x&sort=price_blended_per_1m&frontier=1&all=1", [r["search"] for r in result])
+
+    def test_default_list_state_writes_no_parameter_and_unknown_sort_reads_as_default(self) -> None:
+        result = self._run("""
+          const def = SORT_OPTIONS[0];
+          console.log(JSON.stringify({
+            bare: listStateSearch('', { sort: def, frontierOnly: false, showingAll: false }, def),
+            unknown: readListState('?sort=nope&all=yes', SORT_OPTIONS, def),
+            noAa: readListState('?sort=price_blended_per_1m', [], FALLBACK_SORT).sort.key,
+            fresh: readListState('', SORT_OPTIONS, def),
+          }));
+        """)
+        self.assertEqual(result["bare"], "")
+        self.assertEqual(result["unknown"]["sort"]["key"], "aa_intelligence_index")
+        self.assertFalse(result["unknown"]["showingAll"])
+        self.assertEqual(result["noAa"], "arena_elo_coding")
+        self.assertEqual(result["fresh"]["sort"]["key"], "aa_intelligence_index")
+        self.assertFalse(result["fresh"]["frontierOnly"])
+        self.assertFalse(result["fresh"]["showingAll"])
 
     # ---- variant collapse ----
 

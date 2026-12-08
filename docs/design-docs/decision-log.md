@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-08 (The Model Release Radar list keeps its controls in the URL)
+
+- **Decision:** `web/models.html` reads Order by, Frontier only and Show all from `?sort=`, `?frontier=1` and `?all=1` (`readListState`) and writes them back with `history.replaceState` on every draw (`listStateSearch`). The default state writes no parameter, and other parameters and the hash are kept.
+- **Context / Problem:** The three controls lived only in local variables. A reader who ordered `/models` by price, opened the full list, opened a model and pressed Back (or reloaded) got the top 30 by intelligence again at the top of the page, so the place they were comparing from was gone, and the list could not be shared or bookmarked. The browser's back/forward cache can hide this on desktop Chrome, but mobile browsers evict it often and a reload or a shared link never has it.
+- **Options considered:** `sessionStorage` (rejected: a shared link or a new tab would not carry the view, and the home page already uses the URL for its views). `history.pushState` per change (rejected: every toggle would become a Back step).
+- **Rationale:** The URL is the one place that a reload, Back and a shared link all read, the same choice as the home page's `?label=all`.
+- **Impact:** `web/models.html`, `tests/test_models_surface.py` (round-trip and default tests that run the page's functions in Node), the spec's "Presentation and frontier". Before and after at 390px: `docs/assets/models-list-state-2026-12-08/`.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-08, round 2 (Foundations gets no must_consider list, and a one-off desk-fit backfill)
 
 - **Decision:** `config/decks.yaml` `desk_order.desks.foundations.must_consider` becomes `{k: 0, require_credible: true, exclude_filed: true}`: the Foundations bundle carries `"must_consider": []` and its skill says the list is always empty and to read `candidate_stories` from the top. A new owner-run script, `scripts/desk_fit_backfill.py`, stamps the production desk-fit answers (`desk_fit.apply` with `desk_fit.request_config`, `desk-fit-v1`) onto the gate-scored rows of the retained judged pool days today-13 to today-1, with its own gitignored store, never the hourly `data/processed/desk_fit.json`. `judged_pool._atomic_write` is renamed `write_pool_file` and is the one pool writer for `record_run` and the backfill. Everything else round 2 tested stays as shipped: (1a) a missing desk fit stays skipped, not scored at the median; (1b) an imputed desk fit does not ship; (2) the reader labels `actionable` and `measured` do not join the Playbook or wiki orders (0 of 104 candidates pass on each desk); (3a) no new Foundations order part (0 of 524 pass); (3c) the daily, weekly, Playbook and wiki lists stay; (4a) `search` rows stay credible; (4b) `launch` rows stay credible; (5) exact-title duplicates are not collapsed.

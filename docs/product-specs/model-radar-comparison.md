@@ -119,6 +119,14 @@ with one-hour writes. An uncached workload costs $4.50.
 
 ## Presentation and frontier
 
+The ranked list's three controls are in the URL, so a reload, Back from a
+model page and a shared link all open the list the reader left:
+`?sort=price_blended_per_1m` (the default intelligence order writes nothing),
+`?frontier=1` for Frontier only and `?all=1` for Show all. An unknown sort
+key reads as the default order, and `frontier=1` is ignored when no model is
+on the frontier. The page updates the URL with `history.replaceState`, so the
+controls add no history entries.
+
 The ranked list labels input rates explicitly. The old $4 Sonnet
 value was a 3:1 input/output blend; it is retained only where explicitly labeled
 as a blended rate. Each detail page shows the five separate rates, provider,
