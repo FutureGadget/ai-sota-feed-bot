@@ -840,7 +840,7 @@ export function mount(host) {
     render();
   });
 
-  window.homeSections = { sync };
+  window.aiFeedHomeSections = { sync };
   Promise.resolve(host.payload).then((loaded) => {
     payload = parsePayload(loaded);
     render();
