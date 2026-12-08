@@ -110,6 +110,13 @@ def fetch_item(item_id: str, timeout: float = 10.0) -> dict[str, Any] | None:
     return data if isinstance(data, dict) else None
 
 
+def story_counts(data: dict[str, Any] | None) -> dict[str, int] | None:
+    """``points`` and ``comments`` of a live HN item, or None for a missing, deleted or dead one."""
+    if not data or data.get("deleted") or data.get("dead"):
+        return None
+    return {"points": int(data.get("score") or 0), "comments": int(data.get("descendants") or 0)}
+
+
 def refresh(
     store: dict[str, Any],
     raw_items: Iterable[dict[str, Any]],
@@ -142,12 +149,12 @@ def refresh(
             data = fetch(key)
         except Exception:  # one unreachable item must not stop the rest
             data = None
-        if not data or data.get("deleted") or data.get("dead"):
+        counts = story_counts(data)
+        if counts is None:
             stats["failed"] += 1
             continue
         entry = items[key]
-        entry["points"] = int(data.get("score") or 0)
-        entry["comments"] = int(data.get("descendants") or 0)
+        entry.update(counts)
         if data.get("time"):
             entry["posted_at"] = datetime.fromtimestamp(int(data["time"]), tz=timezone.utc).isoformat()
         entry["checked_at"] = now.isoformat()

@@ -92,6 +92,12 @@ Jev gate + category (pipeline/editorial_judge.py, config/judge.yaml)
     at half until its `traction` reaches a threshold
     (`docs/product-specs/live-feed.md`, "Reader labels";
     `docs/product-specs/reader-order.md`)
+  - desk fit (`pipeline/desk_fit.py`): after the reader pass, one more request
+    per gate-scored item asks the Playbook and Foundations desk questions
+    (`config/desk_fit.yaml`), with its own store
+    (`data/processed/desk_fit.json`). The answers ride on the item and its
+    judged pool row as `desk_fit`. Ranking does not read them; only the
+    Playbook and Foundations desk orders do (`docs/product-specs/desk-order.md`)
   - `run_ranking(pool_sink=...)` hands the post-judge pool to the caller;
     after the run snapshot, `pipeline/judged_pool.py` merges it with the
     edition into data/quality/pool/<run-date>.json (committed, 14 days,

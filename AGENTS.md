@@ -22,6 +22,8 @@ pipeline/build_digest.py               -> data/processed/latest.json + data/dige
    (pipeline/judge.py + pipeline/editorial_judge.py; incremental no-delta skip)
    after the gate, pipeline/reader_labels.py asks Jev the reader questions
    (labels that order the Brief; own request and store; fail-open)
+   then pipeline/desk_fit.py asks the Playbook and Foundations desk-fit questions
+   (an input to those desk orders; own request and store; fail-open)
    then pipeline/summaries.py: Haiku summary_1line + brief per edition + ledger card
    (cache data/processed/summaries.json; shared USD ledger; fail-open)
 pipeline/brief_ledger.py               -> data/brief/<date>.json (24h admission ledger)
@@ -95,10 +97,13 @@ Daily/weekly recaps are produced by **agent routines** (Claude Code), not
 workflows: `.agents/skills/daily-summary/` and `.agents/skills/weekly-summary/`
 build an input bundle, the agent writes `data/daily/<date>.json` /
 `data/weekly/<week>.json`, the index builder validates + re-renders static
-pages, and committing the JSON *is* publishing. The bundles follow the Brief's
-reader ranking (`pipeline/deck_reader.py`): articles arrive by
-`reader_score` with their reader labels, `must_consider` is the top of that
-order, and the agent still chooses the cards. The **Playbook**
+pages, and committing the JSON *is* publishing. Every editor-desk bundle
+(daily, weekly, Playbook, Foundations, wiki) goes through one call,
+`desk_order.rank_bundle`: a per-desk gate, Hacker News floor and order
+(daily/weekly by `judge_score` + `reader_score`; Playbook/Foundations by
+`judge_score` + desk fit + recency; wiki by `judge_score` + recency; not-credible
+rows lowered on the last three), and `must_consider`, the top of that order.
+The agent still chooses the cards (`docs/product-specs/desk-order.md`). The **Playbook**
 (`.agents/skills/playbook/` → `/playbook`) follows the same shape — the agent
 writes dated editions of actionable problem→apply→result cards to
 `data/playbook/<date>.json`, validated by `build_playbook_index.py` (no static
@@ -209,6 +214,14 @@ See `docs/status/home-section-metrics.md`.
     and attaches `reader` to the item. Fail-open, one `reader_labels ...` log
     line per build, switch `reader_labels.enabled` in `config/judge.yaml`. The
     gate's scores, cache keys and store are the same with it on or off
+  - `desk_fit.py` - desk-fit pass after the reader pass, shaped like it (shares
+    `reader_labels.ask_judged`): one request per gate-scored item with the
+    Playbook and Foundations yes/no questions (`config/desk_fit.yaml`), its own
+    store (`data/processed/desk_fit.json`), and `desk_fit: {playbook,
+    foundations, version}` on the item and its judged pool row. Read only by
+    `desk_order` as an order input; never shown in a bundle. Fail-open, one
+    `desk_fit ...` log line per build, switch `desk_fit.enabled` in
+    `config/judge.yaml`
   - `reader_rank.py` - pure functions for the reader ranking that orders the
     Brief: label validation, the judge questions built from the config,
     `reader_score` (label weights, judge term, stale-on-arrival factor, and
@@ -219,9 +232,10 @@ See `docs/status/home-section-metrics.md`.
     `data/processed/editorial.json`. Spec:
     `docs/product-specs/live-feed.md`, "Reader labels"
   - `deck_quality.py` - joins the committed judge artifacts into the five
-    editor-deck input bundles, attaches verdict/category/score, filters known
-    drops, and supplies judge category hints. `deck_admits` is the one place
-    that decides news-deck eligibility by source role, not slot type
+    editor-deck input bundles, attaches verdict/category/score, and supplies
+    judge category hints (the bundles' gate is `desk_order`; `is_dropped` is
+    left to the deck selector). `deck_admits` is the one place that decides
+    news-deck eligibility by source role, not slot type
   - `judged_pool.py` - after each edition build, merges the whole post-judge
     Stage A pool (judged and unjudged) with edition membership into the
     committed per-day `data/quality/pool/<run-date>.json`; offline input for
@@ -241,26 +255,22 @@ See `docs/status/home-section-metrics.md`.
     `annotate_event_groups` tags articles naming the same model+version with
     `event_group`. Adds candidates only; the recap agent still chooses. Also owns the bundle
     window walk shared by both recap builders (late arrivals: items first seen
-    after the previous bundle was built) and the Hacker News vote floor
-    (`floor_hn`, applied by all five desk builders)
-  - `deck_reader.py` - the reader order of the daily and weekly recap
-    bundles: joins each article to its judged pool row and to the traction
-    stores (`traction`), sets `reader` and `reader_score` with
-    `reader_rank.card_fields` and the article's vouch factor (the Brief
-    ledger's function; the traction comes from the store the hourly run
-    fills, never from the network), orders by `reader_score` (unlabelled last, newest first) and
-    lists `must_consider` from the top (no `noise`, the reader judge floor,
-    one per `event_group`/`story_key` and per X account; sizes in
-    `config/decks.yaml` `reader_order`). `rank_bundle` is the one call both
-    recap builders make; fails open
-  - `deck_importance.py` - importance packet for the Playbook, wiki and
-    Foundations desks (`config/importance.yaml`): groups the window's raw, run and pool items into
-    events (the feed's clustering plus `model|version` anchors), then scores
-    each article by distinct publishers, first-party launch, HN points and
-    daily-recap days (never `judge_score`); `annotate`, `rank` and a per-deck
-    `must_consider` list. `rank_bundle` is the one call those three desk
-    bundle builders make (ranked articles, `must_consider`, `importance` diagnostics;
-    fails open). Spec: `docs/product-specs/deck-importance.md`
+    after the previous bundle was built) and `apply_hn_floor`, the vote floor
+    `desk_order` applies with each desk's settings
+  - `desk_order.py` - the desk order of the five editor-desk bundles
+    (`config/decks.yaml` `desk_order`, one entry per desk, a missing one is a
+    config error). `rank_bundle` is the one call every desk builder makes:
+    stamp (`traction` from the stores, the judged pool row's `reader`, desk fit,
+    `judge_score` and `story_key`, `reader`/`reader_score` with
+    `reader_rank.card_fields`, and `credible`, the site's vouch rule), gate
+    (judge category, filed, verdict, judge floor; release exemption), HN floor
+    (`deck_bundle.apply_hn_floor` with known-publisher and judge-score
+    exemptions), order (mean of within-bundle percentiles of the desk's parts,
+    a missing part skipped, a not-credible row times the desk's factor) and
+    `must_consider` (first `k`, judge floor 0.6, one per event). Never goes to
+    the network; fails open (newest first, `[]`, the error in `desk_order`).
+    Settled by replay (`data/quality/desk_benchmark/decisions-2026-12-08.md`);
+    spec `docs/product-specs/desk-order.md`
   - `recap_mix.py` - source-role caps on the cards a published recap chose
     (`config/decks.yaml` `decks.<deck>.recap`); both recap `validate_recap`s
     call it, so the index builders reject a recap over the cap
@@ -644,10 +654,17 @@ See `docs/status/home-section-metrics.md`.
     seen-memory edition caps, and `brief_top_band` (research cap and lead
     rule for the Brief lens of a calendar date range; kept equal to
     `ranking.yaml` `top_band_constraints` by `tests/test_brief_top_band.py`)
-  - `decks.yaml` - deck selector weights, unjudged priors, release-tier
-    scores, story-collapse switch, and per-deck budget/min_utility/source,
-    role and category caps (daily, weekly), plus the published recap's
-    per-role card caps (`recap`)
+  - `decks.yaml` - `desk_order` (per desk: gate, HN floor, order parts and
+    credibility factor, `must_consider`; plus the shared `judge_floor` and
+    `reason_at`; pinned by `tests/test_desk_order.py`), deck selector weights,
+    unjudged priors, release-tier scores, story-collapse switch, per-deck
+    budget/min_utility/source, role and category caps (daily, weekly), pool
+    additions (`bundle`), plus the published recap's per-role card caps (`recap`)
+  - `desk_fit.yaml` - the desk-fit questions (`desk-fit-v1`): the reader
+    sentence and one `noul` question each for Playbook and Foundations, word
+    for word the 2026-12-08 trial's (`data/quality/desk_trial/desk_fit.yaml`,
+    which also holds the unshipped wiki question). `config/judge.yaml`
+    `desk_fit` holds the switch, the request budget and the store path
   - `brief.yaml` - served-Brief admission ledger: release/review/unjudged
     and opinion gates, the release tier utilities, and the flood-guard quotas
     (daily; per role and per source per six hours, both skipping `changed`
@@ -667,7 +684,8 @@ See `docs/status/home-section-metrics.md`.
     (`/api/v1/systemone`, Jev `noul` probability) or direct TypeSafe Decisions,
     feed-quality-v3 rubric, `rubrics.opinion` (opinion-quality-v1, the X-post
     question with a filler gate), evidence floor (300 chars, releases
-    exempt), thresholds, cache, and context budget
+    exempt), thresholds, cache, context budget, and the `reader_labels` and
+    `desk_fit` pass settings
   - `reader_rank.yaml` - the reader ranking that orders the Brief: the reader
     sentence, the four judge questions (`job`, `distance`, `measured`,
     `actionable`) with label weights, the score terms, the stale-on-arrival
@@ -702,6 +720,15 @@ See `docs/status/home-section-metrics.md`.
   `git_commit_runtime.sh` (data-only commits),
   `git_commit_code.sh` (code/docs commits), `deck_replay.py` (deck selector
   replay against published recaps, label packets, labeled metrics),
+  `desk_replay.py` (replays gate, order and must_consider variants over the
+  five editor desks' committed bundles from git history, scored against what
+  each desk's agent cited; optional live-trial overlay; runbook
+  `docs/how-to/deck-selector-benchmark.md`, "Desk replay"; `--variant
+  production` replays `config/decks.yaml` `desk_order`, `check` asserts a
+  rebuilt bundle against it), `desk_jev_trial.py` (asks live Jev the gate,
+  reader and desk-fit questions for every row of chosen desk bundles, plus a
+  traction lookup, for `desk_replay.py --trial`; runbook
+  `docs/how-to/jev-quality-benchmark.md`, "Desk trial"),
   `reader_label_trial.py` (asks live Jev the reader questions for the
   2026-12-05 reference Brief and compares the answers with the labels on
   record; runbook `docs/how-to/jev-quality-benchmark.md`, "Reader labels"),
@@ -819,6 +846,8 @@ See `docs/status/home-section-metrics.md`.
   judge store keyed by identity + rubric + evidence bucket, pruned to 14 days /
   6000 entries), `reader_labels.json` (the judge's answers to the reader
   questions, keyed and pruned the same way; offline, not in R2),
+  `desk_fit.json` (the judge's desk-fit answers, keyed and pruned the same
+  way; offline, not in R2),
   `traction.json` (GitHub stars, Hugging Face upvotes and arXiv venue
   acceptance by card or recap-candidate URL with a `checked_at` per signal, 10-day retention;
   offline, not in R2), `hn_signal.json` (HN
@@ -827,8 +856,8 @@ See `docs/status/home-section-metrics.md`.
   composition numbers shared with the APIs), `runs/`, `runs_index.json`.
   `pipeline/deck_quality.py` joins `classified.json` + `judgments.json` onto
   the five editor-deck input bundles (daily, weekly, playbook, wiki,
-  foundations), attaches the judge fields, filters known drops, and uses
-  judge categories as the starting `category_hint`.
+  foundations), attaches the judge fields, and uses judge categories as the
+  starting `category_hint`; `pipeline/desk_order.py` gates and orders them.
 - `data/quality/feed_benchmark/runs/` - generated `feed_replay.py` reports
   (`report.json`, `report.md`; a `rank-<name>/` run also holds its replayed
   `ledger/`); gitignored, never read at request time.
@@ -841,6 +870,12 @@ See `docs/status/home-section-metrics.md`.
   judged pool with edition membership (14-day retention) for deck selection;
   `data/quality/deck_benchmark/labels/` holds committed owner grades for the
   deck selector benchmark (`runs/` reports are gitignored);
+  `data/quality/desk_benchmark/variants/` holds the committed desk replay
+  variant files and `decisions-2026-12-08.md`, the settled desk order and its
+  evidence (`cache/` pairs and `runs/` reports are gitignored);
+  `data/quality/desk_trial/<name>/` holds committed results of a live desk
+  trial (`answers.json`, `report.md`, `traction.json`; `cache/` and the
+  rebuildable `rows.json` are gitignored) and `desk_trial/desk_fit.yaml` the questions it asked;
   `data/quality/reader_trial/<name>/` holds committed results of a live
   reader-label trial (labels per card and a report, no raw API response).
   Offline only; not in the R2 allowlist and never read by an API
@@ -1058,6 +1093,16 @@ the reader order, `lib/reader-order.js`; spec
   (`pipeline/brief_replay.py`) has no traction history, so it scores every
   open-route card as unvouched; compare replays with each other, not with the
   served Brief.
+- **A desk bundle's order is measured, so replay before you change it.**
+  `config/decks.yaml` `desk_order` was settled against what each desk's agent
+  cited (`data/quality/desk_benchmark/decisions-2026-12-08.md`) and
+  `tests/test_desk_order.py` pins it. Run `scripts/desk_replay.py run
+  --variant production` and the changed variant side by side first. Every
+  desk names its own gate and HN floor: there is no default, because the old
+  default floor silently cost the wiki 27 of 165 citations. Desk fit is an
+  order input only; never write it into a bundle or tell an agent to use a
+  score as a relevance hint (the Playbook agent leaned on `judge_score` from
+  2026-10-25 to 12-03, which biased its own benchmark).
 - **The deploy publishes `data/wiki/index.json` and the Foundations index as
   committed** (`scripts/build_site.py` does not compile them). Compiled at
   deploy they took story titles and storyline labels from stores the hourly

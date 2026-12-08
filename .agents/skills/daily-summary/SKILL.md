@@ -33,7 +33,6 @@ python .agents/skills/daily-summary/scripts/build_daily_input.py
 #                              but still in the feed; OFF by default)
 #   --no-prior-dedup          (don't exclude articles already in an earlier
 #                              day's recap; dedup is ON by default)
-#   --include-dropped         (debugging: keep judge-dropped items)
 #   --no-pool                 (skip judged keeps that never reached a feed
 #                              edition; added by default)
 ```
@@ -55,10 +54,9 @@ repeats a prior day:
 The bundle also joins the Jev classification from
 `data/processed/classified.json` and `data/processed/judgments.json`. Each
 article carries `judge_verdict`, `judge_category`, `judge_score`, and
-`judge_category_confidence` when it was judged. Known `drop` items and
-non-keep `off_topic` items are excluded; release items and release notes are
-exempt, and unjudged items stay. The bundle's `quality` field reports judged
-coverage. Use `--include-dropped` only for debugging.
+`judge_category_confidence` when it was judged. `deck_filters` records what
+the desk gate and the Hacker News floor removed. The bundle's `quality` field
+reports judged coverage.
 
 By default only `news`-type items are bundled (papers/releases are better
 served by the live feed and add little to a daily narrative). The bundle's
@@ -84,7 +82,8 @@ Read `data/daily/input/latest.json`. Each entry in `articles[]` has:
 `summary_source` (`content_excerpt` when the judge fetched the page, else
 `summary_1line`/`summary`), and the judge fields when the item was judged:
 `judge_verdict`, `judge_category`, `judge_score`,
-`judge_category_confidence`, and `deck_category`. Two more optional fields:
+`judge_category_confidence`, and `deck_category`. Every article carries
+`credible` (see "Desk order"). Two more optional fields:
 `from_pool: true` marks a Jev-judged keep that the bundle's feed editions
 did not include; treat it like any other article. Articles that share an
 `event_group` (e.g. `kimi|3.1`) name the same model release: do not write two
@@ -98,7 +97,7 @@ substance, never to pick a story on points alone. The bundle also carries
 when additions ran, `pool_additions` (`pool_additions.added` counts the
 `from_pool` articles).
 
-**Reader order.**
+**Reader.**
 - Write for one reader: an engineer who uses AI agent tools every day (coding agents, agent SDKs, MCP servers, model APIs) or builds such tools. Choose cards by the reader's three questions:
   1. What changed in a model, API or tool the reader can use?
   2. What did someone run or measure, and what do they report?
@@ -111,10 +110,13 @@ when additions ran, `pool_additions` (`pool_additions.added` counts the
   - `reader.stale`, when present: the feed first saw the story long after it was published, and the score was cut by this factor.
   - `reader_score`: the score the Brief ranks by, built from those labels and `judge_score`.
   - `story_key`: the feed's story id. Articles that share one are the same story.
-- `articles[]` arrives ordered by `reader_score`, highest first. Articles without `reader` follow, newest first. Judge those yourself.
-- Read `must_consider` first. It can be short or empty on a quiet day; do not fill it yourself. Its `reasons` say in words why each entry ranks there. Give each entry a card unless it is off the audience lens or already covered. List each skipped entry with a one-line reason in your final run report.
 - Give a `noise` article a card only when you judge the label wrong.
-- `judge_score` is a junk filter, not a rank.
+
+**Desk order.**
+- `articles[]` arrives in the desk order, most useful first, built from `judge_score` and `reader_score`. Read from the top. Read every row you consider in full; the position is a reading order, not a verdict.
+- `judge_score` is an input to the order, not a filter you apply. Never skip a row for its score alone. An unjudged row is not weak.
+- `credible` is true when the source needs no outside vouch, the URL is a known publisher's own site, or outside pickup (HN points, GitHub stars, Hugging Face upvotes, venue acceptance) reached the site's threshold. When two rows tell the same story, cite the credible one. Do not skip a relevant row only because it is not credible: a new paper usually is not yet.
+- Read `must_consider` first: the first 6 credible rows of the order with `judge_score` >= 0.6, one per event. It can be short or empty; do not fill it yourself. An entry's `reasons` say in words what its reader labels found. Give each entry a card unless it is off the audience lens, already covered, or lacks the evidence the desk needs. List each skipped entry with a one-line reason in your final run report.
 
 Write `data/daily/<date>.json` (e.g. `data/daily/2026-06-07.json`):
 ```json

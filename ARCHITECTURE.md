@@ -15,7 +15,10 @@ Sources (RSS/sitemap/arXiv/GitHub releases)
       pipeline/reader_labels.py asks Jev the reader questions for the gated
       items, answers stored in data/processed/reader_labels.json, and the
       Brief ledger stamps reader + reader_score on its cards; reader_score is
-      the card's admission utility and orders the served Brief)
+      the card's admission utility and orders the served Brief; then
+      pipeline/desk_fit.py asks the Playbook and Foundations desk-fit
+      questions, answers stored in data/processed/desk_fit.json and kept on
+      the judged pool row as an input to those desk orders)
    -> pipeline/brief_ledger.py         (data/brief/<date>.json: the 24h Brief's
                                         admission ledger)
    -> pipeline/traction.py refresh     (after the edition build: GitHub stars,
@@ -44,8 +47,13 @@ Editor-deck selection (offline / behind --selector, docs/how-to/deck-selector-be
                                  (pipeline/mincostflow.py) -> shortlist + bench
    pipeline/deck_bundle.py       recap bundles (on by default): append judged keeps no edition held
                                  (from_pool) and tag same-release articles (event_group)
+   pipeline/desk_order.py        every editor-desk bundle (daily, weekly, Playbook, Foundations, wiki):
+                                 stamp from the stores, per-desk gate, HN floor, order, must_consider
+                                 (config/decks.yaml desk_order; docs/product-specs/desk-order.md)
    scripts/deck_replay.py        funnel, published-vs-selector replay, label packets, metrics
                                  (pipeline/deck_metrics.py: must-cover recall@K, alpha-nDCG@K)
+   scripts/desk_replay.py        desk order variants against what each desk's agent cited;
+                                 --variant production, check <rebuilt bundle>
    -> data/digest/YYYY-MM-DD.md
 
 Reader-facing derivatives (built from the durable story store):

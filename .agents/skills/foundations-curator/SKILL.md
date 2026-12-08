@@ -91,7 +91,6 @@ The end should turn that explanation into design and testing guidance.
 
 ```bash
 python .agents/skills/foundations-curator/scripts/build_foundations_input.py --days 14
-#   --include-dropped    keep judge-dropped stories (debugging only)
 ```
 
 Read `data/foundations/input/latest.json`. It includes recent candidate stories
@@ -100,17 +99,19 @@ their evidence and newest `added` date, related wiki topics, and Playbook card
 references.
 
 Candidates are joined to the Jev classification from
-`data/processed/classified.json` and `data/processed/judgments.json`. Known
-`drop` stories and non-keep `off_topic` stories are excluded, and routine
-release notes are dropped even when the feed's release lane would exempt
-them. Each story carries `judge_verdict`, `judge_category`, `judge_score`,
-and `judge_category_confidence` when judged. The bundle's `quality` field
+`data/processed/classified.json` and `data/processed/judgments.json`. Each
+story carries `judge_verdict`, `judge_category`, `judge_score`, and
+`judge_category_confidence` when judged, and `credible`; it may carry
+`traction`, `hn_points` and `hn_comments`. `deck_filters` records what the
+desk gate and the Hacker News floor removed. The bundle's `quality` field
 reports judged coverage.
 
-**Importance order.**
-- `candidate_stories` arrives ranked by `importance.score`, highest first. Each article's `importance.reasons` says why it ranks there.
-- Read `must_consider` first. Give each entry a concept update or evidence entry unless it is off the audience lens, already cited (`cited_in`), or lacks the evidence tier a concept page needs. List each skipped entry with a one-line reason in your final run report.
-- `judge_score` is a junk filter, not a rank. An unjudged first-party post is not weak.
+**Desk order.**
+- `candidate_stories` arrives in the desk order, most useful first, built from `judge_score`, the judge's desk-fit answer (not shown) and recency, with not-credible rows lowered. Read from the top. Read every row you consider in full; the position is a reading order, not a verdict.
+- `judge_score` is an input to the order, not a filter you apply. Never skip a row for its score alone. An unjudged row is not weak.
+- The order uses the judge's answer to whether a row fits this desk; the bundle does not show it.
+- `credible` is true when the source needs no outside vouch, the URL is a known publisher's own site, or outside pickup (HN points, GitHub stars, Hugging Face upvotes, venue acceptance) reached the site's threshold. When two rows tell the same story, cite the credible one. Do not skip a relevant row only because it is not credible: a new paper usually is not yet.
+- Read `must_consider` first: the first 8 credible rows of the order with `judge_score` >= 0.6 or unjudged that no concept cites, one per event. Give each entry a concept update or evidence entry unless it is off the audience lens, already covered, or lacks the evidence tier a concept page needs. List each skipped entry with a one-line reason in your final run report.
 
 ### 2. Decide whether to edit
 

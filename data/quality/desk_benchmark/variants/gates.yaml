@@ -1,0 +1,31 @@
+# Gates over the bundle as shipped. The category lists are the off-desk
+# judge categories of each desk: news desks drop only off_topic, the
+# knowledge desks also drop launches, release notes and business news. The
+# verdict rule removes a judged drop; release_exempt keeps a release row the
+# verdict or the floor would remove.
+defaults:
+  gate: {drop_verdicts: [drop], release_exempt: false, exclude_categories: [off_topic]}
+  desks:
+    playbook: {gate: {exclude_categories: [frontier_product, release_note, business_policy, off_topic]}}
+    foundations: {gate: {exclude_categories: [frontier_product, release_note, business_policy, off_topic]}}
+    wiki: {gate: {exclude_categories: [release_note, business_policy, off_topic]}}
+variants:
+  - name: gate-category
+    description: Off-desk categories and judged drops, no release exemption.
+  - name: gate-category-release-exempt
+    description: gate-category, keeping release rows the verdict rule would drop.
+    gate: {release_exempt: true}
+  - name: gate-category-floor
+    description: gate-category plus a judge_score floor (Playbook 0.80, Foundations 0.70, wiki 0.60); unjudged rows stay.
+    desks:
+      playbook: {gate: {min_judge_score: 0.80}}
+      foundations: {gate: {min_judge_score: 0.70}}
+      wiki: {gate: {min_judge_score: 0.60}}
+  - name: gate-category-floor-judge-order
+    description: gate-category-floor, ordered by judge_score.
+    order: {by: judge_score}
+    must_consider: {rule: reader}
+    desks:
+      playbook: {gate: {min_judge_score: 0.80}}
+      foundations: {gate: {min_judge_score: 0.70}}
+      wiki: {gate: {min_judge_score: 0.60}}

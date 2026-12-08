@@ -28,17 +28,14 @@ try:
     import deck_candidates
     import deck_quality
     import deck_select
-    import hn_signal
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"deck_candidates", "deck_quality", "deck_select", "hn_signal"}:
+    if exc.name not in {"deck_candidates", "deck_quality", "deck_select"}:
         raise
-    from pipeline import deck_candidates, deck_quality, deck_select, hn_signal
+    from pipeline import deck_candidates, deck_quality, deck_select
 
 # An item published before the window can still be a late arrival when it was
 # published at most this many days before the window start.
 LATE_LOOKBACK_DAYS = 3
-HN_MIN_AGE_HOURS = 12
-HN_MIN_POINTS = 10
 RECAP_DECKS = ("daily", "weekly")
 _BUNDLE_ID_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}|\d{4}-W\d{2})$")
 
@@ -52,8 +49,6 @@ def bundle_config(deck: str, cfg: dict[str, Any] | None = None) -> dict[str, Any
         "max_additions": int(spec.get("max_additions", 0) or 0),
         "max_by_type": {str(k): int(v) for k, v in (spec.get("max_by_type") or {}).items()},
         "pool_exclude_roles": {str(r) for r in (spec.get("pool_exclude_roles") or [])},
-        "hn_min_points": int(spec.get("hn_min_points", HN_MIN_POINTS) or 0),
-        "hn_min_age_hours": float(spec.get("hn_min_age_hours", HN_MIN_AGE_HOURS)),
     }
 
 
@@ -182,18 +177,12 @@ def pool_additions(
 
 
 def prepare_articles(
-    deck: str,
-    articles: list[dict[str, Any]],
-    types: set[str] | None,
-    now: datetime,
-    *,
-    cfg: dict[str, Any] | None = None,
-    hn_store: dict[str, Any] | None = None,
+    articles: list[dict[str, Any]], types: set[str] | None
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Deck eligibility, source role and the Hacker News floor for a bundle.
+    """Deck eligibility and source role for a recap bundle.
 
-    Order matters: the floor reads ``hn_points``, so HN reads are joined first.
-    Returns (articles, diagnostics for the bundle).
+    Returns (articles, ``{"types_dropped"}`` for the bundle's ``deck_filters``).
+    The gate and the Hacker News floor run in ``desk_order.rank_bundle``.
     """
     articles, types_dropped = deck_quality.filter_deck_types(articles, types)
     for article in articles:
@@ -201,35 +190,7 @@ def prepare_articles(
             role = deck_quality.resolve_role(article)
             if role != "default":
                 article["source_role"] = role
-    articles, hn_diag = floor_hn(deck, articles, now, cfg=cfg, hn_store=hn_store)
-    return articles, {"types_dropped": types_dropped, **hn_diag}
-
-
-def floor_hn(
-    deck: str,
-    articles: list[dict[str, Any]],
-    now: datetime,
-    *,
-    cfg: dict[str, Any] | None = None,
-    hn_store: dict[str, Any] | None = None,
-) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Join Hacker News votes onto ``articles``, then apply the vote floor.
-
-    Every desk calls this (the recap builders through ``prepare_articles``).
-    A deck with no entry in ``config/decks.yaml`` reads the defaults.
-    Returns (articles, ``{"hn_annotated", "hn_floor"}`` for the bundle).
-    """
-    spec = bundle_config(deck, cfg)
-    annotated = hn_signal.annotate(articles, hn_store)
-    kept, dropped = apply_hn_floor(articles, spec["hn_min_points"], spec["hn_min_age_hours"], now)
-    return kept, {
-        "hn_annotated": annotated,
-        "hn_floor": {
-            "min_points": spec["hn_min_points"],
-            "min_age_hours": spec["hn_min_age_hours"],
-            "dropped": dropped,
-        },
-    }
+    return articles, {"types_dropped": types_dropped}
 
 
 def apply_hn_floor(
@@ -313,7 +274,6 @@ def collect_window_articles(
     load_json: Callable[[Path, Any], Any],
     require_published_in_window: bool,
     exclude_urls: set[str] | None,
-    include_dropped: bool,
     late_after: datetime | None = None,
     exclude_marks: set[tuple[str, datetime]] | None = None,
 ) -> list[dict[str, Any]]:
@@ -371,8 +331,6 @@ def collect_window_articles(
                 and first_seen[key] > late_after
             )
             if not (by_window or by_late):
-                continue
-            if not include_dropped and quality.is_dropped(cleaned):
                 continue
             if exclude_urls and norm_url(cleaned["url"]) in exclude_urls:
                 continue

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the wiki-curator ingest bundle: recent stories grouped by obstacle area.
+"""Build the wiki-curator ingest bundle: recent stories in the desk order.
 
-Reads the durable story store, keeps the last N days, and buckets each story
-under the obstacle `area`s whose keywords it matches (a story can land in
-several). Each story carries `filed_in` — the topics whose page or entries
-already cite it — so the curator files only what is genuinely new. Also emits
-the current topic list with each topic's themes and entry counts.
+Reads the durable story store, keeps the last N days, and lists each story
+whose text matches at least one obstacle area once, with `areas`, every area
+whose keywords it matches. Stories a topic page or entry already cites are
+gated out (`desk_order.rank_bundle`), so the curator sees only what is new.
+Also emits the current topic list with each topic's themes and entry counts.
 
 `--slug S` adds a `focus` dossier for one topic: its themes, its entries, and
 every source it cites (title, url, source, dates, summary), for rewriting the
@@ -27,8 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "pipeline"))
-import deck_bundle  # noqa: E402
-import deck_importance  # noqa: E402
+import desk_order  # noqa: E402
 from deck_quality import deck_summary, load_quality_index, quality_summary  # noqa: E402
 from story_store import load_store, parse_dt  # noqa: E402
 
@@ -188,11 +187,6 @@ def main() -> None:
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--slug", default="")
     ap.add_argument("--out", default=str(INPUT_DIR / "latest.json"))
-    ap.add_argument(
-        "--include-dropped",
-        action="store_true",
-        help="Keep stories the Jev gate marked drop/off-topic (debugging only).",
-    )
     args = ap.parse_args()
 
     topics = collect_topics()
@@ -201,13 +195,10 @@ def main() -> None:
     cutoff = now - timedelta(days=args.days)
     store = load_store()
     quality = load_quality_index(ROOT / "data" / "processed")
-    candidates: list[tuple[str, dict, list[str]]] = []
+    candidates: list[dict] = []
     for sid, rec in store.items():
         dt = parse_dt(rec.get("published") or rec.get("first_seen"))
         if dt and dt < cutoff:
-            continue
-        row = story_row(sid, rec, quality)
-        if not args.include_dropped and quality.is_dropped(row, exempt_releases=False):
             continue
         blob = (
             f"{rec.get('title', '')} "
@@ -216,26 +207,19 @@ def main() -> None:
         )
         areas = areas_for(blob)
         if areas:
-            candidates.append((sid, row, areas))
+            row = story_row(sid, rec, quality)
+            row["areas"] = areas
+            row["filed_in"] = filed.get(sid, [])
+            candidates.append(row)
 
-    # Old low-vote HN stories leave first, then every story is ranked once; each
-    # area keeps that order.
-    floored, deck_filters = deck_bundle.floor_hn("wiki", [row for _, row, _ in candidates], now)
-    kept = {id(row) for row in floored}
-    candidates = [c for c in candidates if id(c[1]) in kept]
-    ranked, must_consider, importance = deck_importance.rank_bundle(
-        "wiki", [row for _, row, _ in candidates], cutoff, now, root=ROOT
+    stories, must_consider, order_diag = desk_order.rank_bundle(
+        "wiki", candidates, cutoff, now, now=now, pool_dir=ROOT / "data" / "quality" / "pool"
     )
-    by_row = {id(row): (sid, areas) for sid, row, areas in candidates}
-    by_area: dict[str, list[dict]] = {}
-    seen_rows: dict[str, dict] = {}
-    for row in ranked:
-        sid, areas = by_row[id(row)]
-        for area in areas:
-            area_row = dict(row)
-            area_row["filed_in"] = filed.get(sid, [])
-            by_area.setdefault(area, []).append(area_row)
-        seen_rows[sid] = row
+    for row in stories:
+        # The gate removed every filed story; when it failed open, the rest keep their filed_in.
+        if not row["filed_in"]:
+            del row["filed_in"]
+    deck_filters = order_diag.pop("deck_filters")
 
     focus = None
     if args.slug:
@@ -248,22 +232,20 @@ def main() -> None:
         "generated_at": now.isoformat(),
         "window_days": args.days,
         "must_consider": must_consider,
-        "importance": importance,
+        "desk_order": order_diag,
         "deck_filters": deck_filters,
         "topics": [{k: v for k, v in t.items() if not k.startswith("_")} for t in topics],
-        "stories_by_area": by_area,
+        "stories": stories,
         "focus": focus,
-        "quality": quality_summary(list(seen_rows.values())),
-        "judge_drop_filter": not args.include_dropped,
+        "quality": quality_summary(stories),
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(bundle, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    n_stories = sum(len(v) for v in by_area.values())
-    n_new = sum(1 for v in by_area.values() for r in v if not r["filed_in"])
+    n_areas = len({area for row in stories for area in row["areas"]})
     print(
-        f"wiki input: {len(topics)} topics, {n_stories} story-matches ({n_new} unfiled) across "
-        f"{len(by_area)} areas (last {args.days}d)"
+        f"wiki input: {len(topics)} topics, {len(stories)} unfiled stories across "
+        f"{n_areas} areas (last {args.days}d)"
         + (f", focus={args.slug} ({len(focus['sources'])} sources)" if focus else "")
         + f" -> {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}"
     )

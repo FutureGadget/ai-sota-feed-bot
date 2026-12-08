@@ -30,10 +30,9 @@ from playbook_common import (
     date_id,
     deck_quality_summary,
     edition_card_urls,
-    floor_hn,
     fmt_day,
     judge_category_hint,
-    rank_by_importance,
+    rank_desk,
     write_json,
 )
 
@@ -65,12 +64,6 @@ def main() -> None:
         help="Do not exclude articles already cited in an earlier edition "
         "(default: exclude them to avoid cross-edition duplicates).",
     )
-    ap.add_argument(
-        "--include-dropped",
-        action="store_true",
-        help="Keep items the Jev gate marked drop/off-topic (debugging only; "
-        "release items are always exempt).",
-    )
     args = ap.parse_args()
 
     types_raw = args.types.strip().lower()
@@ -92,13 +85,12 @@ def main() -> None:
         end_dt,
         require_published_in_window=not args.keep_carryover,
         exclude_urls=exclude_urls,
-        include_dropped=args.include_dropped,
     )
     if include_types is not None:
         articles = [a for a in articles if a.get("type") in include_types]
     now = datetime.now(timezone.utc)
-    articles, deck_filters = floor_hn(articles, now)
-    articles, must_consider, importance_diag = rank_by_importance(articles, start_dt, end_dt)
+    articles, must_consider, order_diag = rank_desk(articles, start_dt, end_dt, now)
+    deck_filters = order_diag.pop("deck_filters")
 
     bundle = {
         "date": day,
@@ -116,11 +108,10 @@ def main() -> None:
         "area_hints": AREAS,
         "article_count": len(articles),
         "must_consider": must_consider,
-        "importance": importance_diag,
+        "desk_order": order_diag,
         "deck_filters": deck_filters,
         "judge_category_hint": judge_category_hint(articles),
         "quality": deck_quality_summary(articles),
-        "judge_drop_filter": not args.include_dropped,
         "articles": articles,
     }
 

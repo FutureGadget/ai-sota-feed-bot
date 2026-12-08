@@ -330,16 +330,18 @@ class HnFloorMixin:
         for slug, points in (("hn-old-low", 3), ("hn-old-high", 25), ("hn-young-low", 3)):
             self.add_hn_points(f"https://example.com/{slug}", points)
 
-    def test_old_low_vote_hn_is_dropped_and_the_rest_kept(self):
+    def test_the_desk_hn_floor_decides_on_old_low_vote_hn(self):
+        # Daily keeps the floor; weekly turned it off (config/decks.yaml desk_order).
         self.scenario()
         bundle = self.run_builder()
         urls = self.urls(bundle)
-        self.assertNotIn("https://example.com/hn-old-low", urls)
+        floored = self.kind == "daily"
+        self.assertEqual("https://example.com/hn-old-low" in urls, not floored)
         self.assertIn("https://example.com/hn-old-high", urls)
         self.assertIn("https://example.com/hn-young-low", urls)  # too young to judge
         self.assertIn("https://example.com/hn-no-read", urls)  # no stored read
         self.assertIn("https://example.com/first-party", urls)
-        self.assertEqual(bundle["deck_filters"]["hn_floor"]["dropped"], 1)
+        self.assertEqual(bundle["deck_filters"]["hn_floor"]["dropped"], 1 if floored else 0)
         points = {a["url"]: a.get("hn_points") for a in bundle["articles"]}
         self.assertEqual(points["https://example.com/hn-old-high"], 25)
 

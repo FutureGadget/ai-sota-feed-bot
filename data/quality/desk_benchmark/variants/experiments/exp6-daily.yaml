@@ -1,0 +1,110 @@
+# Experiment 6: daily gates, floors and orders against the shipped order.
+defaults:
+  only: [daily]
+variants:
+- {name: shipped}
+- name: offtopic
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    release_exempt: false
+- name: offtopic-exempt
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    release_exempt: true
+- name: cat4
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [frontier_product, release_note, business_policy, off_topic]
+    release_exempt: false
+- name: cat4-exempt
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [frontier_product, release_note, business_policy, off_topic]
+    release_exempt: true
+- name: floor0.30
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.3
+- name: floor0.30-exempt
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.3
+    release_exempt: true
+- name: floor0.40
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.4
+- name: floor0.40-exempt
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.4
+    release_exempt: true
+- name: floor0.50
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.5
+- name: floor0.50-exempt
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.5
+    release_exempt: true
+- name: floor0.55
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.55
+- name: floor0.55-exempt
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.55
+    release_exempt: true
+- name: floor0.60
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.6
+- name: floor0.60-exempt
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.6
+    release_exempt: true
+- name: floor0.65
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.65
+- name: floor0.65-exempt
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.65
+    release_exempt: true
+- name: floor0.70
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.7
+- name: floor0.70-exempt
+  gate:
+    drop_verdicts: [drop]
+    exclude_categories: [off_topic]
+    min_judge_score: 0.7
+    release_exempt: true
+- name: order-judge
+  order: {by: judge_score}
+- name: order-newest
+  order: {by: newest}
+- name: order-reader-v050
+  order: {by: reader_score, vouch: 0.5, then: judge_score}
+- name: order-reader-v100
+  order: {by: reader_score, vouch: 1.0, then: judge_score}

@@ -105,6 +105,8 @@ class ReaderPassCase(unittest.TestCase):
             **cfg["reader_labels"], "enabled": True, **reader,
             "store": {"path": str(directory / "reader_labels.json"), "ttl_days": 14, "max_entries": 6000},
         }
+        # build_digest chains the desk-fit pass after this one; keep its store out of the repo.
+        cfg["desk_fit"] = {**cfg["desk_fit"], "store": {"path": str(directory / "desk_fit.json"), "ttl_days": 14, "max_entries": 6000}}
         return cfg
 
     def gate(self, items, cfg=None, directory=None):
