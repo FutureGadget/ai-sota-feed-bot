@@ -546,7 +546,8 @@ class ParityTest(unittest.TestCase):
                     cfg=cfg, reader_cfg=READER, traction_store=traction_store, hn_store=hn_store,
                 )
                 self.assertEqual(diag["errors"], [])
-                self.assertTrue(picks)
+                # Foundations has k 0 (decisions-2026-12-08-round2.md); every other desk lists rows here.
+                self.assertEqual(bool(picks), desk != "foundations")
                 key = {"foundations": "candidate_stories", "wiki": "stories"}.get(desk, "articles")
                 # Shuffled, so the replay has to order the rows itself.
                 bundle = {"generated_at": NOW, "must_consider": picks, key: list(reversed(ranked))}
@@ -578,6 +579,40 @@ class ParityTest(unittest.TestCase):
         shuffled = {**bundle, "stories": list(reversed(ranked))}
         results = {name: ok for name, _, ok in dr.check_bundle("wiki", shuffled, cited, pool, READER, cfg)}
         self.assertFalse(results["order_matches"])
+
+
+class NoMustConsiderTest(unittest.TestCase):
+    """Foundations has no must_consider list (k 0, decisions-2026-12-08-round2.md)."""
+
+    def test_the_production_variant_replays_foundations_with_no_list(self):
+        cfg = deck_select.load_config()
+        variant = dr.production_variant(cfg, READER)
+        self.assertEqual(dr.resolve(variant, "foundations")["must_consider"]["k"], 0)
+        pair = make_pair([row(1, judge_score=0.9), row(2, judge_score=0.8), row(3, judge_score=0.7)], [1], desk="foundations")
+        prepared = dr.prepare(pair, {}, READER)
+        result = dr.replay_bundle(prepared, dr.resolve(variant, "foundations"), dr.desk_defaults("foundations", cfg), READER)
+        self.assertEqual(result["mc_size"], 0)
+        metrics = dr.summarize([result], [0], dr.u_matrix([result]))
+        self.assertIsNone(metrics["mc_precision"])
+        self.assertEqual(metrics["mc_size"], 0)
+        self.assertEqual(metrics["auc"], 1.0)
+
+    def test_check_passes_a_foundations_bundle_with_an_empty_list(self):
+        cfg = deck_select.load_config()
+        now = dr.deck_candidates.parse_ts(NOW)
+        with tempfile.TemporaryDirectory() as tmp:
+            pool_dir = Path(tmp)
+            (pool_dir / "2026-12-08.json").write_text(json.dumps({"items": fixture_pool()}), encoding="utf-8")
+            ranked, picks, _ = desk_order.rank_bundle(
+                "foundations", fixture_rows(), now, now, now=now, pool_dir=pool_dir, cfg=cfg, reader_cfg=READER,
+                traction_store={"version": 1, "items": {}}, hn_store={"version": 1, "items": {}},
+            )
+            pool = judged_pool.load_pool_days(["2026-12-08"], pool_dir=pool_dir)
+        self.assertEqual(picks, [])
+        bundle = {"generated_at": NOW, "must_consider": [], "candidate_stories": ranked}
+        results = {name: (value, ok) for name, value, ok in dr.check_bundle("foundations", bundle, [], pool, READER, cfg)}
+        self.assertEqual(results["must_consider_matches"], (True, True))
+        self.assertTrue(results["order_matches"][1])
 
 
 if __name__ == "__main__":

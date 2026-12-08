@@ -195,7 +195,9 @@ def _read(path: Path) -> dict[str, Any]:
     return data if isinstance(data, dict) else {}
 
 
-def _atomic_write(path: Path, payload: dict[str, Any]) -> None:
+def write_pool_file(path: Path, payload: dict[str, Any]) -> None:
+    """Write a pool file atomically, in the one format every writer uses (the hourly run and
+    ``scripts/desk_fit_backfill.py``), so a rewrite changes only the lines whose values changed."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".pool-", suffix=".json")
     try:
@@ -282,7 +284,7 @@ def record_run(
         pool = _read(path)
         pool.setdefault("date", day)
         merge_run(pool, candidates or [], edition, stamp)
-        _atomic_write(path, pool)
+        write_pool_file(path, pool)
         rows = pool["items"].values()
         diag.update(
             {

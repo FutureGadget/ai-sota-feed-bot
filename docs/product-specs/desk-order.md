@@ -11,7 +11,10 @@ order is a reading order, not a verdict.
 The owner settled the rules on 2026-12-08 by a fixed decision rule over a
 replay of 50 committed bundles and a live Jev trial
 (`data/quality/desk_benchmark/decisions-2026-12-08.md`; decision log,
-2026-12-08). They replace the reader order of the recap bundles
+2026-12-08). Round 2 of the same day kept every rule but one: Foundations
+gets no `must_consider` list
+(`data/quality/desk_benchmark/decisions-2026-12-08-round2.md`; decision log,
+2026-12-08, round 2). They replace the reader order of the recap bundles
 (`deck_reader.py`) and the importance packet of the knowledge desks
 (`deck_importance.py`), both deleted.
 
@@ -22,10 +25,10 @@ replay of 50 committed bundles and a live Jev trial
 | daily | none | 10 points at 12 h, exempt `judge_score` >= 0.80 | `judge_score` + `reader_score` | first 6, credible only |
 | weekly | exclude `release_note` | off | `judge_score` + `reader_score` | first 10, credible only |
 | Playbook | verdict `drop` (releases exempt); exclude `business_policy`, `off_topic` | off | `judge_score` + desk fit + newest, not credible x0.75 | first 8 |
-| Foundations | exclude `frontier_product`, `business_policy`; `judge_score` floor 0.65 | 10 points at 12 h, exempt known publisher or `judge_score` >= 0.85 | `judge_score` + desk fit + newest, not credible x0.75 | first 8, credible only, not cited by a concept |
+| Foundations | exclude `frontier_product`, `business_policy`; `judge_score` floor 0.65 | 10 points at 12 h, exempt known publisher or `judge_score` >= 0.85 | `judge_score` + desk fit + newest, not credible x0.75 | none (`k: 0`) |
 | wiki | filed stories; exclude `release_note`, `business_policy`, `off_topic` | 10 points at 12 h, exempt `judge_score` >= 0.50 | `judge_score` + newest, not credible x0.9 | first 8, credible only |
 
-Every `must_consider` also skips a row with `judge_score` under 0.6
+Every list also skips a row with `judge_score` under 0.6
 (`desk_order.judge_floor`; an unjudged row can be listed) and lists one entry
 per event.
 
@@ -112,6 +115,13 @@ credible; `exclude_filed` is on and a Foundations concept already cites it
 (`cited_in`); or it shares an event with an earlier entry (same
 `event_group`, `story_key` or URL, and for an X post the same account).
 
+A desk with `k: 0` gets no list: its bundle carries `"must_consider": []`
+(Foundations, round 2). Its shipped list of 8 was no more precise than the
+desk's base cite rate on the replay with build-time traction (1 of 80 listed
+rows cited), and no variant cleared that bar. Foundations keeps
+`require_credible` and `exclude_filed`, so turning the list back on is
+`k: 8`.
+
 An entry is `{url, title, source, judge_category, credible}`. On daily and
 weekly a labelled entry adds `reasons`, the reader labels in words: the job,
 the distance, and "with measured results" or "actionable this week" when that
@@ -150,9 +160,15 @@ item describe one concrete technique a builder could apply, with its result
 (Playbook), and does it give evidence about how a mechanism in LLM or agent
 systems works and why (Foundations). The answer is the judge's probability of
 yes per desk, kept on the item and its judged pool row as
-`desk_fit: {playbook, foundations, version}`. Answers are stored in
+`desk_fit: {playbook, foundations, version}`. The order reads a row's answer
+only when its `version` equals the one in `config/desk_fit.yaml`, so a window
+that spans a question change never mixes two scales; with that file unreadable
+the part is skipped and the order runs on its other parts. Answers are stored in
 `data/processed/desk_fit.json` (14 days, 6,000 entries), so an item is asked
-once. The pass fails open: switched off (`config/judge.yaml`
+once. A one-off backfill (`scripts/desk_fit_backfill.py`) can stamp the same
+request's answers onto past pool days the hourly run no longer writes; it
+keeps its answers in its own store and never writes the hourly one
+(`docs/how-to/jev-quality-benchmark.md`, "Desk-fit backfill"). The pass fails open: switched off (`config/judge.yaml`
 `desk_fit.enabled`), no key, a failed request or an unusable answer leaves
 the item without `desk_fit`, and the order skips that part. The build logs
 `desk_fit labelled= cached= failed= skipped= judged= store_entries= seconds= reason=`.
@@ -176,11 +192,13 @@ cited stories, recall at 30, the citations the gate and floor lose, and the
 credible share of the top 30 and of `must_consider`
 (`docs/how-to/deck-selector-benchmark.md`, "Desk replay"). After a builder
 change, rebuild one bundle per desk and run `scripts/desk_replay.py check` on
-it. The 2026-12-08 decision rule is in
-`docs/exec-plans/active/2026-12-08-editor-desk-jev.md`; a change that does not
-follow it needs its own decision log entry.
+it. The decision rules of round 1 and round 2 are in
+`docs/exec-plans/active/2026-12-08-editor-desk-jev.md`, and their results in
+`data/quality/desk_benchmark/decisions-2026-12-08.md` and
+`data/quality/desk_benchmark/decisions-2026-12-08-round2.md`; a change that
+does not follow them needs its own decision log entry.
 
-`tests/test_desk_order.py` pins the config to the 2026-12-08 values, so a
+`tests/test_desk_order.py` pins the config to the settled values, so a
 change to `desk_order` needs a deliberate test edit.
 
 ## Tests
@@ -196,4 +214,9 @@ change to `desk_order` needs a deliberate test edit.
 - `tests/test_desk_fit.py`: the desk-fit request, store, fail-open, and that
   the gate's and the reader pass's outputs are unchanged with it on or off.
 - `tests/test_desk_replay.py`: the `production` variant equals
-  `desk_order` on a fixture bundle of every desk (the parity test).
+  `desk_order` on a fixture bundle of every desk (the parity test), and a
+  Foundations replay and `check` with `k: 0` give an empty list.
+- `tests/test_desk_fit_backfill.py`: the backfill's day range and a clock
+  crossing midnight, its own store, the production request, the evidence it
+  sends, that stamping changes only `desk_fit`, the budget stop and a resume
+  with no call.
