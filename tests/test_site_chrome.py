@@ -141,6 +141,24 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertIn("> .site-language-code", narrow)
         self.assertIn(".site-bar.site-bar-fixed .site-bar-language-action {\n    display: none;", narrow)
 
+    def test_fixed_bar_neither_covers_anchor_targets_nor_moves_the_page(self) -> None:
+        css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
+        js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
+
+        # A jump to a section ("In 30 seconds", the map's areas) stopped with
+        # its heading under the fixed bar.
+        self.assertIn("\nhtml {\n  scroll-padding-top: var(--site-bar-fixed-height, 0px);\n}", css)
+        self.assertIn('root.style.setProperty("--site-bar-fixed-height"', js)
+        self.assertIn("publishFixedHeight();\n    window.addEventListener(\"resize\"", js)
+
+        # Engaging the bar reads layout before either write. A read between the
+        # spacer and the fixed class let scroll anchoring move the page 57px.
+        fix_bar = js.split("const fixBar = () => {", 1)[1].split("};", 1)[0]
+        last_read = max(fix_bar.index("bar.offsetHeight"), fix_bar.index("keepFlowColumn()"))
+        first_write = min(fix_bar.index("spacer.style.height"), fix_bar.index('bar.classList.add("site-bar-fixed")'))
+        self.assertLess(last_read, first_write)
+        self.assertIn("if (engage) fixBar();", js)
+
     def test_every_hand_written_shell_uses_shared_chrome(self) -> None:
         for filename in SHELLS:
             with self.subTest(filename=filename):
