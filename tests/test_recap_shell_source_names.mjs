@@ -33,6 +33,8 @@ async function renderShell(page, recap) {
     },
     addEventListener() {},
     createElement: element,
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
   };
   const json = (body) => ({ ok: true, status: 200, json: async () => body });
   const fetch = async (url) => {
