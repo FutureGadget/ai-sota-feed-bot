@@ -352,6 +352,10 @@
         max-width: none !important;
       }
     }
+    /* A mouse cannot swipe: show the chapter strip's scrollbar. */
+    @media (pointer:fine) {
+      .toc-links { scrollbar-width: thin; scrollbar-color: var(--border) transparent; padding-bottom: 4px; }
+    }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
       .recap-video { display:grid; grid-template-columns:minmax(14rem,.7fr) minmax(0,1.3fr); gap:1.4rem 2.2rem;
       align-items:center; margin:0 0 1.6rem; padding:0 0 1.5rem; border-bottom:1px solid var(--border); }
@@ -691,6 +695,21 @@
         btn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
       });
 
+      // Keep the active or focused chapter inside the scrolling strip.
+      function revealChip(a) {
+        const strip = a.parentElement;
+        const s = strip.getBoundingClientRect();
+        const r = a.getBoundingClientRect();
+        if (r.left < s.left || r.width > s.width) strip.scrollLeft += r.left - s.left - 8;
+        else if (r.right > s.right) strip.scrollLeft += r.right - s.right + 8;
+      }
+      const tocStrip = document.querySelector('.toc-links');
+      if (tocStrip) {
+        tocStrip.addEventListener('focusin', (e) => {
+          if (e.target.matches('a')) revealChip(e.target);
+        });
+      }
+
       // Highlight active category in sticky nav
       if (window.IntersectionObserver) {
         const observer = new IntersectionObserver((entries) => {
@@ -700,6 +719,7 @@
               document.querySelectorAll('.toc-links a').forEach(a => {
                 if (a.getAttribute('href') === '#' + id) {
                   a.classList.add('active');
+                  revealChip(a);
                 } else {
                   a.classList.remove('active');
                 }

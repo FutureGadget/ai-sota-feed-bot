@@ -34,6 +34,18 @@ class WeeklyRecapSurfaceTest(unittest.TestCase):
         self.assertIn(".playbook-takeaway", css)
         self.assertIn("@media (prefers-reduced-motion:reduce)", css)
 
+    def test_chapter_strip_is_reachable_without_swiping(self) -> None:
+        # The strip scrolls sideways; a mouse needs its scrollbar, and the
+        # chapter being read or focused must scroll into the strip.
+        for name, source in (
+            ("shell", self.html),
+            ("static", render.WEEKLY_RECAP_CSS + render.WEEKLY_RECAP_JS),
+        ):
+            with self.subTest(name):
+                self.assertRegex(source, r"@media \(pointer:fine\) \{\s*\.toc-links \{ scrollbar-width: thin;")
+                self.assertIn("tocStrip.addEventListener('focusin'", source)
+                self.assertRegex(source, r"a\.classList\.add\('active'\);\s*revealChip\(a\);")
+
     def test_shell_renders_capped_playbook_takeaways(self) -> None:
         self.assertIn("renderPlaybookTakeaway", self.html)
         self.assertIn("PLAYBOOK_CAP = 5", self.html)

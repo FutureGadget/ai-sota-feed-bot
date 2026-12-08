@@ -2471,6 +2471,10 @@ WEEKLY_RECAP_CSS = RECAP_VIDEO_CSS + """\
       .cat { padding-left:1rem; }
       .articles { grid-template-columns:1fr; }
     }
+    /* A mouse cannot swipe: show the chapter strip's scrollbar. */
+    @media (pointer:fine) {
+      .toc-links { scrollbar-width: thin; scrollbar-color: var(--border) transparent; padding-bottom: 4px; }
+    }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
 """ + RECAP_READABLE_CSS
 
@@ -2515,6 +2519,20 @@ WEEKLY_RECAP_JS = """
     });
   }
 
+  function revealChip(a) {
+    const strip = a.parentElement;
+    const s = strip.getBoundingClientRect();
+    const r = a.getBoundingClientRect();
+    if (r.left < s.left || r.width > s.width) strip.scrollLeft += r.left - s.left - 8;
+    else if (r.right > s.right) strip.scrollLeft += r.right - s.right + 8;
+  }
+  const tocStrip = document.querySelector('.toc-links');
+  if (tocStrip) {
+    tocStrip.addEventListener('focusin', (e) => {
+      if (e.target.matches('a')) revealChip(e.target);
+    });
+  }
+
   if (window.IntersectionObserver) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -2523,6 +2541,7 @@ WEEKLY_RECAP_JS = """
           document.querySelectorAll('.toc-links a').forEach(a => {
             if (a.getAttribute('href') === '#' + id) {
               a.classList.add('active');
+              revealChip(a);
             } else {
               a.classList.remove('active');
             }

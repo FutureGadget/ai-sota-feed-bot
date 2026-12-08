@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-08 (The weekly recap's chapter strip is reachable with a mouse and follows the reader)
+
+- **Decision:** Under `@media (pointer:fine)` the weekly `.toc-links` strip shows a thin scrollbar (`scrollbar-width: thin`, `--border` thumb). `revealChip` scrolls the strip so the chapter that just became active, or a chapter link that takes keyboard focus, is fully inside it, aligned to its start when it is wider than the strip. The change is in `WEEKLY_RECAP_CSS`/`WEEKLY_RECAP_JS` (`pipeline/render_static_pages.py`) and the `web/weekly.html` shell. Touch devices keep the swipe-only strip.
+- **Context / Problem:** The strip is a one-line horizontal scroller with its scrollbar hidden (`scrollbar-width: none`). Chapter titles run 40-50 characters, so at 1280px only 2-4 of a week's 6 chapters were fully visible, and a mouse wheel cannot scroll sideways: the rest of the week's chapter navigation was out of reach with no sign it existed. The scroll-spy highlighted the chapter being read, but the strip never moved, so from chapter 4 on the highlight sat off screen at both widths. A Tab into the third chapter left it behind the Detailed/Scan toggle.
+- **Options considered:** Wrap the chapters onto several lines (rejected: the strip is sticky, and two or three rows would cover more of the page on every scroll). Turn the vertical wheel into sideways scroll (rejected: it hijacks the page's scroll while the pointer is over the bar). Arrow buttons at the edges (rejected: more markup and state than a scrollbar the browser already provides).
+- **Rationale:** A mouse reader gets the scroller's native affordance, and every reader sees where they are in the week.
+- **Impact:** Every `web/weekly/` page and its localized copies, `web/weekly.html`, `tests/test_weekly_recap_surface.py`, and the shell stub in `tests/test_recap_shell_source_names.mjs`, which now has `querySelector`. Before and after: `docs/assets/weekly-chapter-strip-2026-12-08/`.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-08 (An archive arrow with no edition beyond it reads as disabled in the client shells)
 
 - **Decision:** `web/site-chrome.css` gives `.site-context > a[hidden]` the look of the static pages' `.site-context-disabled` glyph (`--muted`, opacity 0.42) and `pointer-events: none`. `configureDirection` in `web/daily.html`, `web/weekly.html` and `ui/templates/playbook.html` (every language) also drops the arrow's `aria-label` and sets `aria-hidden="true"` when there is no edition in that direction.
