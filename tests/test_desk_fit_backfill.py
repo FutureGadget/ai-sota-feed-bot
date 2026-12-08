@@ -349,6 +349,34 @@ class BudgetAndResumeTest(BackfillCase):
         self.assertEqual(path.read_bytes(), stamped)
         self.assertEqual((line["cached"], line["labelled"], line["stamped"]), ("2", "0", "2"))
 
+    def test_a_failed_fetch_is_fetched_again_by_the_next_run(self):
+        # A fetch that failed or timed out saved a record with no page text under the floor.
+        for second_name in ("a", "b"):
+            with self.subTest(second_name=second_name):
+                self.setUp()
+                path = self.write_pool("2026-12-01", {url(1): pool_row(1, summary="A teaser under the floor.")})
+                original = path.read_bytes()
+                online = False
+
+                def fetch(items, **_settings):
+                    self.fetched.append(items)
+                    return {item["url"]: LONG for item in items} if online else {}
+
+                self.fetch_map = fetch
+                first = self.run_line(self.main("run", "--max-usd", "1", "--name", "a"))
+                self.assertEqual((first["thin"], first["labelled"]), ("1", "0"))
+                online = True
+                line = self.run_line(self.main("run", "--max-usd", "1", "--name", second_name))
+                self.assertEqual(len(self.fetched), 2)
+                self.assertEqual(self.asked_urls(), {url(1)})
+                self.assertEqual((line["thin"], line["labelled"], line["stamped"]), ("0", "1", "1"))
+                self.assertEqual(self.items(path)[url(1)]["desk_fit"]["version"], VERSION)
+                self.fetched.clear()
+                path.write_bytes(original)  # the runbook's reset of an unpushed commit
+                line = self.run_line(self.main("run", "--max-usd", "1", "--name", "c"))
+                self.assertEqual(self.fetched, [])  # the page text the second run saved is not fetched again
+                self.assertEqual((line["thin"], line["cached"], line["stamped"]), ("0", "1", "1"))
+
     def test_a_fixture_answer_is_never_reused_by_a_real_run(self):
         path = self.write_pool("2026-12-01", {url(1): pool_row(1)})
         self.main("run", "--max-usd", "1", "--name", "fake", "--provider", "fixture", provider="fixture")

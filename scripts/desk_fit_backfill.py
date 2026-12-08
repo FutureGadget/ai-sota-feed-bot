@@ -23,6 +23,8 @@ Rules:
   call when the two paths are the same. A run also reads the answers and the
   saved page text of every other run directory of the same provider, so a
   stopped run resumes with no repeated call under any ``--name`` or on any day.
+  A row whose saved record has no page text and is under the floor (a failed
+  or timed-out fetch) is fetched again.
 - Each item is built the way the 2026-12-08 desk trial built its rows
   (``scripts/desk_jev_trial.py``): the raw item the collector stored, cut at
   the judge's state size, and the page text the gate's fetch reads, under the
@@ -233,11 +235,14 @@ def store_paths(directory: Path, provider: str) -> list[Path]:
 
 
 def saved_evidence(directory: Path) -> dict[str, dict[str, Any]]:
-    """The page text every run has saved, this run's last, so a rerun fetches nothing twice."""
+    """The page text every run has saved, this run's last, so a rerun fetches nothing twice.
+
+    A record under the evidence floor with no page text is left out: it is what a
+    failed or timed-out fetch leaves, so its row is fetched again."""
     out: dict[str, dict[str, Any]] = {}
     for run_dir in [*other_runs(directory), directory]:
         out.update(desk_jev_trial.Trial(run_dir).load_evidence())
-    return out
+    return {key: record for key, record in out.items() if record.get("sufficient") or record.get("content_excerpt")}
 
 
 def answers_from_store(items: dict[str, dict[str, Any]], paths: list[Path], request_cfg: dict[str, Any], fit_cfg: dict[str, Any]) -> dict[str, dict[str, float]]:
@@ -508,8 +513,8 @@ def main(
     if args.command == "estimate" or args.no_fetch:
         evidence = desk_jev_trial.offline_evidence(saved, rows, production)
     else:
-        if saved.keys() - trial.load_evidence().keys():
-            trial.save_evidence(saved)  # gather_evidence reads this run's file; another run's pages are not fetched again
+        if saved != trial.load_evidence():
+            trial.save_evidence(saved)  # gather_evidence reads this run's file: another run's pages are not fetched again, a failed fetch is
         evidence = desk_jev_trial.gather_evidence(trial, rows, production, fetch_map=fetch_map)
     items, thin = judge_items(rows, evidence, targets.by_key)
     paths = store_paths(directory, provider_name)

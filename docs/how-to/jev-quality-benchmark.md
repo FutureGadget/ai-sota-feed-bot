@@ -646,7 +646,9 @@ A run can be stopped and started again: answered items come from its store
 with no call, stamped rows are skipped and an unchanged file is not written.
 A run also reads the answers and saved page text of every other run directory
 of the same provider, so a rerun under another `--name`, or on the next UTC
-day (whose default name is that day), asks and fetches nothing twice.
+day (whose default name is that day), asks and fetches nothing twice. A
+saved page record with no text that is under the evidence floor is what a
+failed or timed-out fetch leaves, so the next run fetches that row again.
 If it stops on budget, run it again with the rest of the budget. If the push
 misses `push_before`, undo the local commit and restore the pool files
 (`git reset --keep HEAD~1 && git checkout -- data/quality/pool`), pull, run

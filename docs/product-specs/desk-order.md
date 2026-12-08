@@ -160,7 +160,10 @@ item describe one concrete technique a builder could apply, with its result
 (Playbook), and does it give evidence about how a mechanism in LLM or agent
 systems works and why (Foundations). The answer is the judge's probability of
 yes per desk, kept on the item and its judged pool row as
-`desk_fit: {playbook, foundations, version}`. Answers are stored in
+`desk_fit: {playbook, foundations, version}`. The order reads a row's answer
+only when its `version` equals the one in `config/desk_fit.yaml`, so a window
+that spans a question change never mixes two scales; with that file unreadable
+the part is skipped and the order runs on its other parts. Answers are stored in
 `data/processed/desk_fit.json` (14 days, 6,000 entries), so an item is asked
 once. A one-off backfill (`scripts/desk_fit_backfill.py`) can stamp the same
 request's answers onto past pool days the hourly run no longer writes; it

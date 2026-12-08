@@ -552,6 +552,7 @@ def prepare(
     """The pair's rows with the trial overlay and the later traction ``lookups`` applied, and the
     fields every variant reads (``_`` keys)."""
     desk = pair["desk"]
+    fit_version = desk_order.current_fit_version()
     rows = []
     overlay = Counter()
     for index, raw in enumerate(pair["rows"]):
@@ -571,8 +572,8 @@ def prepare(
             overlay["reader"] += 1
             labels_raw = answer["reader"]
         fit = (answer.get("desk_fit") or {}).get(desk)
-        if fit is None and isinstance(pool.get("desk_fit"), dict):
-            fit = pool["desk_fit"].get(desk)
+        if fit is None:
+            fit = desk_order.fit_for(pool.get("desk_fit"), desk, fit_version)
         if fit is not None:
             overlay["desk_fit"] += 1
         known = {**(pair["traction"].get(url) or {}), **(row.get("traction") if isinstance(row.get("traction"), dict) else {})}

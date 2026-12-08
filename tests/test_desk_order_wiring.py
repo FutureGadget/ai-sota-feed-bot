@@ -79,7 +79,7 @@ def write_judge(processed: Path) -> None:
 
 def write_pool(root: Path, day: str, desk: str) -> None:
     """Desk fit for every row but the launch; the bundle must not show it."""
-    items = {url: {"url": url, "desk_fit": {desk: 0.9}} for url in (HN_URL, DROP_URL)}
+    items = {url: {"url": url, "desk_fit": {desk: 0.9, "version": desk_order.current_fit_version()}} for url in (HN_URL, DROP_URL)}
     write_json(root / "data" / "quality" / "pool" / f"{day}.json", {"date": day, "items": items})
 
 
