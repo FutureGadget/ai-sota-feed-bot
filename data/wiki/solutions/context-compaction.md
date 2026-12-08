@@ -6,20 +6,20 @@ status: active
 obstacles: [agent-memory]
 related_storylines: []
 evidence: []
-updated: 2026-11-29
+updated: 2026-12-08
 themes:
   - key: curating-the-working-set
     title: Curating what stays in context
     summary: Compaction is becoming one step in a curation discipline that trims tool output at the input boundary, consolidates stored memory, and loads instructions only when needed.
   - key: compaction-safety
     title: The compactor as a safety surface
-    summary: Summaries can silently drop safety constraints or carry instructions the model wrote itself, so compaction output needs the same distrust as any untrusted input.
+    summary: Summaries can silently drop safety constraints, carry instructions the model wrote itself, or preserve wrong values the agent recorded, so compaction output needs the same distrust as any untrusted input.
   - key: skipping-compaction
     title: Skipping compaction with bigger windows, dispatch, or digests
     summary: 1M-token windows, sub-agent fan-out, and model-free digests that drop old tool output let long runs avoid LLM compaction, but none carries memory across sessions.
   - key: compressed-serving
     title: Buying back accuracy lost to compression
-    summary: Serving-layer tricks such as asymmetric speculative decoding recover most full-context accuracy while still decoding from a compressed context.
+    summary: Serving-layer methods such as asymmetric speculative decoding and KV eviction scored by future accessibility recover most full-context accuracy from a compressed context.
 ---
 
 ## TL;DR
@@ -50,8 +50,10 @@ bigger hazard: obsolete TODOs and docs pull agents into side-quests.
 **The compactor is a safety surface.** Summaries can drop governance
 constraints, a false approval in a handoff summary can cause unauthorized
 actions, and a history edited to look clean lowers recovery when the world
-still holds the error. Pin permissions and hard limits outside the
-compactible window and treat summary output as untrusted.
+still holds the error. Compaction also preserves wrong values as faithfully
+as right ones, and agents keep following a record after it is silently
+edited. Pin permissions and hard limits outside the compactible window,
+treat summary output as untrusted, and check held state against its source.
 
 **Skipping compaction is a real option for some runs.** Native 1M-token
 windows, recursive dispatch over context chunks, and model-free digests that

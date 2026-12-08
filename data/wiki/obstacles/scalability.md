@@ -8,7 +8,7 @@ solutions: [agent-sandboxing]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-11-27
+updated: 2026-12-08
 themes:
   - key: coordinator-free-scheduling
     title: Removing the central coordinator instead of scaling it
@@ -18,7 +18,7 @@ themes:
     summary: Paged KV caches and packed batching keep time to first token flat as concurrent agents share a batch, but agents sharing one cache slot evict each other's prefixes and wait tens of seconds.
   - key: fleet-density
     title: Sandbox density and scale-to-zero for idle fleets
-    summary: Platforms suspend idle sandboxes and resume them in under a second, and checkpoint forking packs hundreds of desktops per host; density claims are vendor-reported.
+    summary: Platforms suspend idle sandboxes and resume them in under a second, checkpoint forking packs hundreds of desktops per host, and a sleeping vLLM server now hands a co-located trainer the whole GPU; density claims are vendor-reported.
   - key: durable-state
     title: Moving agent state into a shared durable store
     summary: Single-file stores stall once several processes share agent state; teams move to Postgres behind engine-parity tests and pay higher median latency for a much lower tail.
@@ -51,6 +51,8 @@ same move now shows up at three layers:
 suspend idle ones and resume them in under a second, and Kubernetes can now
 scale agent workloads to zero. For training and eval fleets, forking desktops
 from process checkpoints packs hundreds per host instead of one VM each.
+The same checkpoint trick applies to GPUs: a sleeping vLLM server holds 3 MiB
+per card and wakes in 4-7 seconds, against minutes for a restart.
 
 **The open problem is where the state goes.** Removing the coordinator or the
 session does not remove the state. Retries, idempotency, application state,

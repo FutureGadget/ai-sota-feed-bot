@@ -7,22 +7,22 @@ Schema: `config/wiki_schema.md`.
 ## Obstacles by area
 
 ### reliability
-- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (58 entries, updated 2026-12-07)
+- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (60 entries, updated 2026-12-08)
   → solutions: agent-sandboxing
-  - theme `deterministic-boundaries` — Deterministic boundaries around the model (10)
+  - theme `deterministic-boundaries` — Deterministic boundaries around the model (11)
   - theme `execution-and-identity` — Agent identity, durable execution, and spend guards (5)
   - theme `hallucination-containment` — Containing hallucination during and after generation (12)
-  - theme `verifying-the-work` — Proving the work instead of trusting "done" (16)
+  - theme `verifying-the-work` — Proving the work instead of trusting "done" (17)
   - theme `merge-gates` — Merge gates, receipts, and review routing for agent PRs (7)
   - theme `consistency-and-autonomy` — Consistency, autonomy limits, and the human role (8)
 
 ### memory
-- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (101 entries, updated 2026-12-07)
+- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (104 entries, updated 2026-12-08)
   → solutions: context-compaction, vector-kb
   - theme `architectures` — Tiered and lifecycle memory architectures (19)
-  - theme `local-first-stores` — Build vs. buy: managed services and developer-owned stores (20)
+  - theme `local-first-stores` — Build vs. buy: managed services and developer-owned stores (21)
   - theme `shared-memory` — Sharing memory across agents, isolating it between users (12)
-  - theme `recall-and-curation` — What to write, when to revoke, how to recall (22)
+  - theme `recall-and-curation` — What to write, when to revoke, how to recall (24)
   - theme `memory-integrity` — Poisoned, hidden, and sycophantic memory (17)
   - theme `measuring-memory` — Benchmarks and leaderboards for memory (11)
 
@@ -36,11 +36,11 @@ Schema: `config/wiki_schema.md`.
   - theme `measuring-planning` — Benchmarks for loops and long-horizon procedures (4)
 
 ### tool-use
-- [tool-use](obstacles/tool-use.md) — Agents reach the outside world through fragile, ad-hoc integrations (51 entries, updated 2026-12-07)
+- [tool-use](obstacles/tool-use.md) — Agents reach the outside world through fragile, ad-hoc integrations (52 entries, updated 2026-12-08)
   → solutions: mcp
   - theme `agent-native-surfaces` — Exposing existing systems as agent-callable tools (8)
   - theme `discovery-and-definitions` — Tool discovery and definition quality at scale (11)
-  - theme `calling-reliability` — Making the calling loop reliable (16)
+  - theme `calling-reliability` — Making the calling loop reliable (17)
   - theme `guarding-the-call` — Checking and governing tool calls before they run (11)
   - theme `production-runtimes` — Running tool-calling agents in production (5)
 
@@ -54,9 +54,9 @@ Schema: `config/wiki_schema.md`.
   - theme `proving-attribution` — Proving the answer is backed by its source (6)
 
 ### evaluation
-- [agent-evaluation](obstacles/agent-evaluation.md) — Measuring whether an agent actually worked is hard (133 entries, updated 2026-12-07)
+- [agent-evaluation](obstacles/agent-evaluation.md) — Measuring whether an agent actually worked is hard (134 entries, updated 2026-12-08)
   → solutions: agent-benchmarks, llm-as-judge
-  - theme `grading-trajectories` — Grading the trajectory, and checking the grader (24)
+  - theme `grading-trajectories` — Grading the trajectory, and checking the grader (25)
   - theme `score-validity` — Benchmark scores are noisier and less valid than they look (20)
   - theme `gaming-and-containment` — Gamed metrics, leaky eval sandboxes, and who audits the evaluator (18)
   - theme `coding-benchmarks` — Coding-agent benchmarks beyond "the tests pass" (21)
@@ -64,22 +64,22 @@ Schema: `config/wiki_schema.md`.
   - theme `eval-in-production` — Evals as a production workflow: mined from traces, gated in CI (29)
 
 ### multi-agent
-- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (69 entries, updated 2026-12-07)
+- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (71 entries, updated 2026-12-08)
   → solutions: agent-benchmarks, agent-orchestration, agent-tracing
   - theme `when-it-pays` — When extra agents beat one agent (8)
-  - theme `topology-and-roles` — Topology, role allocation, and message flow (11)
+  - theme `topology-and-roles` — Topology, role allocation, and message flow (12)
   - theme `production-evidence` — Production deployments and what they report (17)
   - theme `parallel-coding-agents` — Keeping parallel coding agents from colliding (8)
-  - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (17)
+  - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (18)
   - theme `shared-context` — What each agent gets to see (8)
 
 ### cost
-- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (87 entries, updated 2026-12-07)
+- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (90 entries, updated 2026-12-08)
   → solutions: agent-orchestration, context-compaction, cost-controls
-  - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (14)
+  - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (15)
   - theme `trimming-context` — Trimming context and reasoning without breaking the task (7)
-  - theme `cheaper-models` — Downshifting to cheaper models, costed on total tokens (18)
-  - theme `routing` — Routing each turn to the cheapest model that can handle it (17)
+  - theme `cheaper-models` — Downshifting to cheaper models, costed on total tokens (19)
+  - theme `routing` — Routing each turn to the cheapest model that can handle it (18)
   - theme `caching-and-serving` — Caching and serving efficiency set the floor price (20)
   - theme `price-curve` — Falling token prices, rising workflow spend (11)
 - [proving-agent-roi](obstacles/proving-agent-roi.md) — Proving agent ROI and measuring cost efficiency is hard (12 entries, updated 2026-11-20)
@@ -99,18 +99,18 @@ Schema: `config/wiki_schema.md`.
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (8)
 
 ### observability
-- [agent-observability](obstacles/agent-observability.md) — You can't see why an agent did what it did (33 entries, updated 2026-12-03)
+- [agent-observability](obstacles/agent-observability.md) — You can't see why an agent did what it did (34 entries, updated 2026-12-08)
   → solutions: agent-tracing
   - theme `trace-capture` — Capturing the full trajectory (7)
   - theme `reading-traces` — Making traces readable and analyzable (8)
-  - theme `agentic-rca` — Agents doing root-cause analysis and on-call (9)
+  - theme `agentic-rca` — Agents doing root-cause analysis and on-call (10)
   - theme `telemetry-ownership` — Where agent telemetry lives (3)
   - theme `monitoring-limits` — When the trace is not enough (6)
 
 ### security
-- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (89 entries, updated 2026-12-07)
+- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (90 entries, updated 2026-12-08)
   → solutions: agent-sandboxing
-  - theme `injection-paths` — New paths for injected instructions (18)
+  - theme `injection-paths` — New paths for injected instructions (19)
   - theme `model-defenses` — Guardrail models, model hardening, and how defenses are measured (18)
   - theme `harness-controls` — Permissions, approvals, and sandboxes in the agent harness (17)
   - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (17)
@@ -118,28 +118,28 @@ Schema: `config/wiki_schema.md`.
   - theme `offensive-cyber` — Frontier cyber models and weaponized agents (11)
 
 ### scalability
-- [scalability](obstacles/scalability.md) — Agent infrastructure buckles under concurrency, not just load (8 entries, updated 2026-11-27)
+- [scalability](obstacles/scalability.md) — Agent infrastructure buckles under concurrency, not just load (9 entries, updated 2026-12-08)
   → solutions: agent-sandboxing
   - theme `coordinator-free-scheduling` — Removing the central coordinator instead of scaling it (2)
   - theme `concurrent-serving` — Serving many agents at once without padding waste (3)
-  - theme `fleet-density` — Sandbox density and scale-to-zero for idle fleets (2)
+  - theme `fleet-density` — Sandbox density and scale-to-zero for idle fleets (3)
   - theme `durable-state` — Moving agent state into a shared durable store (1)
 
 ### drift
-- [model-drift](obstacles/model-drift.md) — Agent behavior drifts as the model, SDK, and runtime churn under it (37 entries, updated 2026-12-02)
+- [model-drift](obstacles/model-drift.md) — Agent behavior drifts as the model, SDK, and runtime churn under it (39 entries, updated 2026-12-08)
   → solutions: agent-benchmarks, version-pinning
   - theme `bundled-cli-bumps` — SDK bumps that hide what changed underneath (11)
   - theme `regressions-and-reverts` — Regressions shipped and rolled back in point releases (5)
   - theme `model-and-default-changes` — Models, defaults, and prompts that change under you (8)
-  - theme `serving-runtime-drift` — The serving runtime as a drift source (6)
-  - theme `drift-tooling` — Tools to pin, test, and replay against drift (7)
+  - theme `serving-runtime-drift` — The serving runtime as a drift source (7)
+  - theme `drift-tooling` — Tools to pin, test, and replay against drift (8)
 
 ## Solutions
-- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (83 entries, updated 2026-12-07)
-  - theme `trusting-the-score` — What a score measures: graders, leaks, and noise (15)
+- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (85 entries, updated 2026-12-08)
+  - theme `trusting-the-score` — What a score measures: graders, leaks, and noise (16)
   - theme `harness-effects` — The harness and execution contract move the score (9)
   - theme `own-workload` — Benchmarking on your own tools and real work (15)
-  - theme `domain-suites` — Domain-specific suites mined from real work (18)
+  - theme `domain-suites` — Domain-specific suites mined from real work (19)
   - theme `adversarial-and-security` — Adversarial tools, poisoned inputs, and security (13)
   - theme `long-horizon-and-subsystems` — Long horizons and subsystem diagnostics (13)
 - [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (36 entries, updated 2026-12-07)
@@ -147,8 +147,8 @@ Schema: `config/wiki_schema.md`.
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (8)
   - theme `runtime-substrate` — The durable runtime underneath the agents (8)
   - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (14)
-- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (96 entries, updated 2026-12-07)
-  - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (13)
+- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (97 entries, updated 2026-12-08)
+  - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (14)
   - theme `permission-policy` — Scoping what the agent may do (16)
   - theme `local-sandboxes` — Local sandboxes and tool-call supervisors (17)
   - theme `managed-platforms` — Managed and self-hosted sandbox platforms (18)
@@ -158,11 +158,11 @@ Schema: `config/wiki_schema.md`.
   - theme `capture` — Capturing the run: zero-config SDKs, platform spans, new modalities (4)
   - theme `storage` — Storing and searching traces at fleet scale (4)
   - theme `diagnosis` — Reading and diagnosing traces (9)
-- [context-compaction](solutions/context-compaction.md) — Context compaction: summarize, compress, and curate the working set (26 entries, updated 2026-12-02)
+- [context-compaction](solutions/context-compaction.md) — Context compaction: summarize, compress, and curate the working set (28 entries, updated 2026-12-08)
   - theme `curating-the-working-set` — Curating what stays in context (13)
-  - theme `compaction-safety` — The compactor as a safety surface (4)
+  - theme `compaction-safety` — The compactor as a safety surface (5)
   - theme `skipping-compaction` — Skipping compaction with bigger windows, dispatch, or digests (6)
-  - theme `compressed-serving` — Buying back accuracy lost to compression (3)
+  - theme `compressed-serving` — Buying back accuracy lost to compression (4)
 - [cost-controls](solutions/cost-controls.md) — Cost controls: budgets, metering, and per-task attribution (25 entries, updated 2026-12-07)
   - theme `vendor-spend-controls` — Vendor consoles add analytics, entitlements, and spend caps (7)
   - theme `attribution` — Attributing spend to the PR, the agent, and the anomaly (4)
@@ -174,19 +174,19 @@ Schema: `config/wiki_schema.md`.
   - theme `trusting-the-judge` — Auditing the judge, the rubric, and whether you need one (15)
   - theme `scoring-design` — The rubric and scale are part of the judge (5)
   - theme `correcting-judge-error` — Measuring judge error and correcting scores for it (4)
-- [mcp](solutions/mcp.md) — Model Context Protocol: a standard interface for agent tools (44 entries, updated 2026-12-07)
+- [mcp](solutions/mcp.md) — Model Context Protocol: a standard interface for agent tools (45 entries, updated 2026-12-08)
   - theme `stateless-spec` — The stateless spec and what MCP is actually for (7)
-  - theme `auth-and-governance` — Authorization and governance of connector fleets (14)
+  - theme `auth-and-governance` — Authorization and governance of connector fleets (15)
   - theme `webmcp` — WebMCP and the browser as a tool surface (6)
   - theme `servers-in-production` — Vendor servers and hosted deployments (10)
   - theme `beyond-tools` — Beyond tool calls - knowledge, memory, work, and computation (7)
-- [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (16 entries, updated 2026-12-04)
+- [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (17 entries, updated 2026-12-08)
   - theme `serving-default` — Speculation as a production serving default (4)
-  - theme `draft-methods` — Picking and tuning the draft method per model and accelerator (10)
+  - theme `draft-methods` — Picking and tuning the draft method per model and accelerator (11)
   - theme `agent-context` — Speculation for long agent contexts (2)
-- [vector-kb](solutions/vector-kb.md) — External knowledge base: vector and graph retrieval (19 entries, updated 2026-12-01)
+- [vector-kb](solutions/vector-kb.md) — External knowledge base: vector and graph retrieval (20 entries, updated 2026-12-08)
   - theme `hybrid-and-graph` — Beyond top-k vectors: hybrid retrieval and knowledge graphs (4)
-  - theme `datastores-you-run` — Retrieval on the datastore you already operate (7)
+  - theme `datastores-you-run` — Retrieval on the datastore you already operate (8)
   - theme `recall-quality` — Recall is won in embeddings and ranking, not the store (4)
   - theme `beyond-vectors` — Structured and non-vector memory designs (4)
 - [version-pinning](solutions/version-pinning.md) — Version pinning, compatibility ranges, and staged upgrades (16 entries, updated 2026-11-28)
