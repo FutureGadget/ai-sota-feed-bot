@@ -18,6 +18,11 @@ reader what changed. This catalog covers future publications automatically.
 - `/updates` lists the complete published catalog with Latest / Unread and
   section filters. There is no arbitrary API result cap that could silently
   omit an unread item. An empty Unread list says the reader is caught up.
+  Both filters live in the URL (`?section=<key>` and `?show=unread`; the
+  defaults write nothing, unknown values read as the defaults), replaced in
+  place as the reader changes them, so Back, reload and a shared link open the
+  same list. Opening a link from the list saves the scroll position in the
+  history entry, and the page returns to it once the catalog has drawn the list.
 - Daily, Weekly, Storylines, Playbook, Agent Know-How, Foundations and
   Community section roots have a collapsed Latest area with Latest / Unread controls and a
   section-filtered link to `/updates`. Detail pages retain their reading layout.

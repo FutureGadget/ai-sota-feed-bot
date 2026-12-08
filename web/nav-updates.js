@@ -166,7 +166,29 @@
     if (!selected.length) result.appendChild(node('p', 'editorial-empty', filter === 'unread' ? tr('updates.emptyUnread', 'You’re caught up here. Browse Latest to revisit an article.') : tr('updates.emptyLatest', 'No published updates yet.')));
     host.querySelector('[data-editorial-count]').textContent = filter === 'unread' ? tr('updates.countUnread', '{n} unopened items', { n: selected.length }) : tr('updates.countLatest', '{n} updates', { n: selected.length });
   }
+  // The /updates filters live in its URL, so Back, reload and a shared link keep them.
+  function keepInUrl(section, filter) {
+    var params = new URLSearchParams(location.search);
+    if (section) params.set('section', section); else params.delete('section');
+    if (filter === 'unread') params.set('show', 'unread'); else params.delete('show');
+    var search = params.toString();
+    // A new choice starts at the top of its list.
+    var entry = Object.assign({}, history.state); delete entry.updatesScrollY;
+    try { history.replaceState(entry, '', location.pathname + (search ? '?' + search : '') + (location.hash || '')); } catch (e) {}
+  }
+  // The list draws after the catalog loads, too late for the browser's own
+  // scroll restore on Back, so the entry keeps the place a reader left from.
+  function keepPlace(archive) {
+    archive.addEventListener('click', function (event) {
+      if (!event.target.closest || !event.target.closest('a[href]')) return;
+      try { history.replaceState(Object.assign({}, history.state, { updatesScrollY: Math.round(scrollY) }), ''); } catch (e) {}
+    });
+    var y = history.state && history.state.updatesScrollY;
+    if (y > 0 && !scrollY) scrollTo(0, y);
+  }
   function collection(host, section, limit, placement) {
+    var query = new URLSearchParams(location.search);
+    var sections = null;
     var controls = node('div', 'editorial-controls');
     var label = node('label', '', tr('updates.filterShow', 'Show') + ' ');
     var select = node('select');
@@ -175,17 +197,21 @@
     label.appendChild(select); controls.appendChild(label);
     if (!section) {
       var sectionLabel = node('label', '', tr('updates.sectionLabel', 'Section') + ' ');
-      var sections = node('select'); sections.dataset.editorialSection = '';
+      sections = node('select'); sections.dataset.editorialSection = '';
       var all = node('option', '', tr('updates.allSections', 'All sections')); all.value = ''; sections.appendChild(all);
       Object.keys(LABELS).forEach(function (key) { var o = node('option', '', LABELS[key]); o.value = key; sections.appendChild(o); });
-      var querySection = new URLSearchParams(location.search).get('section');
+      var querySection = query.get('section');
       sections.value = LABELS[querySection] ? querySection : '';
+      select.value = query.get('show') === 'unread' ? 'unread' : 'latest';
       sectionLabel.appendChild(sections); controls.appendChild(sectionLabel);
     }
     var count = node('p', 'editorial-meta'); count.dataset.editorialCount = ''; count.setAttribute('role', 'status');
     var result = node('div'); result.dataset.editorialResults = '';
     host.append(controls, count, result);
-    controls.addEventListener('change', function () { renderCollection(host, section, limit, placement); });
+    controls.addEventListener('change', function () {
+      if (sections) keepInUrl(sections.value, select.value);
+      renderCollection(host, section, limit, placement);
+    });
     renderCollection(host, section, limit, placement);
   }
   function currentSection() { return ROUTE[location.pathname.replace(/\/+$/, '') || '/']; }
@@ -208,6 +234,7 @@
     var archive = document.getElementById('editorialUpdates');
     if (archive && !archive.querySelector('[data-editorial-filter]')) {
       archive.replaceChildren(); collection(archive, '', Infinity, 'updates');
+      keepPlace(archive);
     }
   }
   function markOpened(href) {
