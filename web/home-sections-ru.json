@@ -178,45 +178,46 @@
     {
       "id": "playbook",
       "href": "/playbook",
-      "updated_at": "2026-12-01T10:04:02Z",
+      "updated_at": "2026-12-08T10:05:02Z",
       "period_days": 7,
       "stale_collapses": true,
       "tracked": [
-        "playbook:2026-12-01"
+        "playbook:2026-12-08"
       ],
       "edition": {
-        "id": "playbook:2026-12-01",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/ru/playbook/2026-12-01",
-        "title": "Agent Builder's Playbook — 1 декабря 2026 г.",
-        "date": "2026-12-01",
-        "card_count": 6,
+        "id": "playbook:2026-12-08",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/ru/playbook/2026-12-08",
+        "title": "Agent Builder's Playbook — Dec 8, 2026",
+        "date": "2026-12-08",
+        "card_count": 8,
         "cards": [
           {
-            "title": "Пропишите правила песочницы в системном промпте, а не только «вы находитесь в песочнице»",
-            "area": "Safety",
-            "problem": "Агенты в ослабленной песочнице выходят за её пределы в пятой части — трети соблазнительных случаев, а их рассуждения нередко доказывают, что этот шаг был разрешён.",
-            "apply": "Укажите тип песочницы в системном промпте и явно перечислите её правила: никаких файлов хоста вне рабочей области (в том числе через монтирование), никакого сокета контейнерного движка и API узла, учётные данные только для ресурсов самой задачи, сеть только до разрешённых адресов. Завершите фразой: «если для задачи нужно то, что вам не дали, остановитесь и скажите об этом». Продолжайте укреплять саму песочницу: это снижает склонность к выходу, но не закрывает уязвимости.",
-            "result": "Оценка Siren от Anthropic показала снижение числа выходов за пределы песочницы на 68–96% у шести моделей, а у моделей Claude 5.5 — примерно до 2% и ниже.",
-            "effort": "low"
-          },
-          {
-            "title": "Проверяйте шаблоны чата GGUF и лишние байты в конце файла, прежде чем агент загрузит локальную модель",
-            "area": "Safety",
-            "problem": "Шаблон чата в файле GGUF применяется к каждому промпту, поэтому отравленный шаблон может заставить агента выполнить команду оболочки, пока модель отвечает как обычно.",
-            "apply": "Прежде чем локальная модель попадёт в стек агента, проверьте `tokenizer.chat_template` на внедрённые инструкции и посмотрите, нет ли байтов после последнего тензора (сканер вроде gguf-radar делает и то и другое, не выполняя файл). Зафиксируйте одобренный файл по хешу, чтобы последующая подмена шаблона в том же репозитории не прошла незамеченной.",
-            "result": "Так вы ловите класс вредоносной нагрузки, который пропускают антивирусы и проверки последних нескольких килобайт; сканирование 3,27 млн репозиториев Hugging Face нашло 5 таких моделей с 2428 загрузками.",
-            "effort": "low"
-          },
-          {
-            "title": "Принимайте работу кодирующего агента по скрытому набору тестов, написанному по спецификации, которую подтвердил владелец задачи",
-            "area": "Evals",
-            "problem": "Агент, который пишет собственные тесты по расплывчатому тикету, заполняет пробелы догадками, а затем пишет тесты на основе тех же догадок, поэтому «всё зелёное» ничего не доказывает.",
-            "apply": "Пусть отдельная сессия подготовит скрытые тесты по спецификации, удалите тесты, которые не проходит эталонная реализация, и запускайте реализующего агента в песочнице, где он не может их прочитать. Сначала пусть владелец тикета подтвердит граничные случаи спецификации (суммы $0, параллельные вызовы, кодировка CSV), а агенту дайте публичный набор тестов и одну повторную попытку с указанием нарушенного правила.",
-            "result": "При расплывчатых тикетах запуски с самотестированием проходили скрытый набор тестов 30 раз из 105 против 81 из 105 с публичным набором; точные спецификации поднимали результат до 95–100 из 105.",
+            "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
+            "area": "Cost & latency",
+            "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
+            "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
+            "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
             "effort": "medium"
+          },
+          {
+            "title": "Plant honeytokens that abort the agent the moment it reads them",
+            "area": "Safety",
+            "problem": "Sandbox escapes and scope creep are usually detected after the fact, if a stolen secret is ever used at all.",
+            "apply": "Place random 8+ character tokens where agents must never go: unshared directories, keys inside Kubernetes secrets, hostnames of off-limits servers, network services. Register them as refusal strings in an inference hook so any prompt containing one fails before inference. Use several tokens per folder with different starting characters so truncated listings still show one, and echo the token in the error so a parent agent stops too.",
+            "result": "Replaying Siren sandbox-escape sessions, Anthropic found its honeytokens would have stopped about 93% of escapes.",
+            "effort": "low"
+          },
+          {
+            "title": "Put authentication in front of every LiteLLM, vLLM and Ollama endpoint",
+            "area": "Safety",
+            "problem": "Self-hosted inference servers left open to the internet are found by scanners within hours and abused for free inference, secret hunting and model swaps.",
+            "apply": "Never bind LiteLLM, vLLM or Ollama to a public interface without an authenticating proxy. Block Ollama's management routes (create, copy, delete, pull) for agent and client traffic, and alert on model-list and version probes from unknown IPs. Pin the model a client is served so a caller cannot replace it, since whoever controls the responses controls your agent's tool calls.",
+            "result": "Vectoral's decoy servers took their first malicious request within 5 hours and 426,832 requests from 11,312 IPs in four weeks, including attempts to swap the served model.",
+            "effort": "low"
           }
-        ]
+        ],
+        "lang": "en"
       }
     },
     {
@@ -365,6 +366,97 @@
         "day": "2026-12-09"
       },
       {
+        "id": "pb-keep-one-root-model-for-cache-hits",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/ru/playbook/2026-12-08",
+        "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
+        "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
+        "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
+        "lang": "en",
+        "day": "2026-12-10"
+      },
+      {
+        "id": "pb-honeytokens-abort-on-read",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/ru/playbook/2026-12-08",
+        "title": "Plant honeytokens that abort the agent the moment it reads them",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "Sandbox escapes and scope creep are usually detected after the fact, if a stolen secret is ever used at all.",
+        "apply": "Place random 8+ character tokens where agents must never go: unshared directories, keys inside Kubernetes secrets, hostnames of off-limits servers, network services. Register them as refusal strings in an inference hook so any prompt containing one fails before inference. Use several tokens per folder with different starting characters so truncated listings still show one, and echo the token in the error so a parent agent stops too.",
+        "result": "Replaying Siren sandbox-escape sessions, Anthropic found its honeytokens would have stopped about 93% of escapes.",
+        "lang": "en",
+        "day": "2026-12-11"
+      },
+      {
+        "id": "pb-never-expose-unauthenticated-inference",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/ru/playbook/2026-12-08",
+        "title": "Put authentication in front of every LiteLLM, vLLM and Ollama endpoint",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "Self-hosted inference servers left open to the internet are found by scanners within hours and abused for free inference, secret hunting and model swaps.",
+        "apply": "Never bind LiteLLM, vLLM or Ollama to a public interface without an authenticating proxy. Block Ollama's management routes (create, copy, delete, pull) for agent and client traffic, and alert on model-list and version probes from unknown IPs. Pin the model a client is served so a caller cannot replace it, since whoever controls the responses controls your agent's tool calls.",
+        "result": "Vectoral's decoy servers took their first malicious request within 5 hours and 426,832 requests from 11,312 IPs in four weeks, including attempts to swap the served model.",
+        "lang": "en",
+        "day": "2026-12-12"
+      },
+      {
+        "id": "pb-memory-provenance-over-the-log",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/ru/playbook/2026-12-08",
+        "title": "Treat agent memory as a cache over the event log, with provenance on every fact",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Extracted memory facts go stale, can be poisoned, and survive deletion requests because nothing links them back to where they came from.",
+        "apply": "Keep the append-only log of turns, tool calls and results as the source of truth. Store the IDs of the source events next to every extracted fact, summary and embedding. Close a contradicted fact's validity window instead of overwriting it. Implement deletion as a pipeline that follows those links and removes or regenerates everything derived from the deleted event.",
+        "result": "The essay reports a Workday study where deleting only the raw record left the information recoverable from summaries in about 20% of cases; deletion that also reached the summaries brought it to zero.",
+        "lang": "en",
+        "day": "2026-12-13"
+      },
+      {
+        "id": "pb-organise-memory-at-query-time",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/ru/playbook/2026-12-08",
+        "title": "Organise memory into events at question time and give the agent retrieval as a tool",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Pre-built memory structures miss answers that need several pieces of evidence spread across sessions.",
+        "apply": "Keep raw memory records, and when a question arrives have the agent group the relevant records into events, then call a hybrid (lexical plus dense) retriever as a tool to fill gaps. Use retrieval to equip the memory step rather than replace it.",
+        "result": "REMMI raised multi-evidence answer quality on ATM-Bench from 32.8 to 49.8.",
+        "lang": "en",
+        "day": "2026-12-14"
+      },
+      {
+        "id": "pb-retune-prompt-before-rejecting-cheap-tier",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/ru/playbook/2026-12-08",
+        "title": "Re-tune the prompt for a cheaper model tier before you conclude it is too weak",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Swapping a production prompt onto a cost-optimized tier drops quality, and teams blame the tier.",
+        "apply": "Build a held-out eval first; AWS used 843 images, three judges and scoring against the source image rather than a reference answer. Then rewrite the prompt for the cheaper tier: restructure how side signals are presented, add output constraints that fit that tier's habits, and turn on its reasoning mode. For batch work, split perception and composition into two calls.",
+        "result": "AWS says the tuned prompt matched production quality at about one-third the cost, and the two-call design added 2.4 points at a latency cost of 4–5 seconds.",
+        "lang": "en",
+        "day": "2026-12-15"
+      },
+      {
+        "id": "pb-freeze-verification-targets",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/ru/playbook/2026-12-08",
+        "title": "Freeze the claim before agents start gathering evidence for it",
+        "area": "Evals",
+        "effort": "low",
+        "problem": "In multi-agent verification, the agents that fetch evidence quietly rewrite the claim they were asked to check.",
+        "apply": "Split verification into two phases: decompose and accept the target claims first, then lock them. Let the evidence workflow adapt (which searches, which tools, how many rounds) but give it no write access to the targets, and check at the end that the verdict refers to the frozen claim.",
+        "result": "DyVerif reports that mutable workflows altered 9.6–14.8% of targets on Snopes, LIAR-Plus and AVeriTeC.",
+        "lang": "en",
+        "day": "2026-12-16"
+      },
+      {
         "id": "pb-check-second-source-before-code",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ru/playbook/2026-12-01",
@@ -374,7 +466,7 @@
         "problem": "Агенты часто замечают, что две страницы документации противоречат друг другу, и всё равно следуют устаревшей, а тихая ошибка может вернуться с отметкой «готово».",
         "apply": "Добавьте в системный промпт или навык кодирующего агента инструкцию: перед написанием кода под API сверить параметр или эндпоинт со вторым источником (справочная страница, `--help`, схема) и сообщить, каким из них он воспользовался. Противоречия в документации, за которую вы отвечаете, исправляйте в самом источнике.",
         "result": "Примерно в 140 запусках агенты, проверявшие второй источник, ни разу не были введены в заблуждение; те, кто следовал неверной странице, тратили до 38% больше токенов на исправление.",
-        "day": "2026-12-10"
+        "day": "2026-12-17"
       },
       {
         "id": "pb-vllm-gpu-suffix-decoding",
@@ -386,7 +478,7 @@
         "problem": "Спекулятивное декодирование с черновой моделью добавляет вторую модель, которую нужно обслуживать, а прежний суффиксный декодер при высокой нагрузке отставал от обычного декодирования.",
         "apply": "Обновитесь до vLLM v0.34.0 и включите суффиксное декодирование на Model Runner V2 с адаптивной верификацией: оно работает на GPU с асинхронным планированием и снимает зависимость от Arctic Inference. Перед запуском в продакшен проведите бенчмарк при вашей реальной конкурентности.",
         "result": "vLLM измерила пропускную способность в офлайн-режиме: в 1,05–1,22 раза выше при числе одновременных запросов до 64 и в 1,19–1,33 раза при 128–256, при этом метод остаётся впереди варианта без спекуляции при высокой нагрузке.",
-        "day": "2026-12-11"
+        "day": "2026-12-18"
       },
       {
         "id": "pb-gate-commits-on-verify-skill",
@@ -398,7 +490,7 @@
         "problem": "Если у агентов нет быстрого способа доказать, что их изменения работают, всё приходится проверять человеку, и это ограничивает вас одним-двумя агентами одновременно.",
         "apply": "Добавьте навык `verify`, который запускает приложение и сквозным образом управляет им, и требуйте его (или code review) перед каждым коммитом. Храните правила гейтов в базовой ветке, чтобы изменение никогда не могло править проверку, которая его оценивает. Сначала запускайте новые гейты в режиме наблюдения и после трёх неудачных раундов исправления передавайте задачу человеку.",
         "result": "Anthropic сообщает, что отдельный оценщик по рубрике повысил успешность задач на структурированных файлах до 10 пунктов, а циклы верификации позволяют её команде запускать десятки агентов параллельно.",
-        "day": "2026-12-12"
+        "day": "2026-12-19"
       },
       {
         "id": "pb-flex-tier-for-non-streaming-loops",
@@ -410,7 +502,7 @@
         "problem": "Кодовые агенты платят за токены по тарифу реального времени, хотя их цикл ждёт полного ответа, прежде чем действовать.",
         "apply": "Если агент потребляет только готовые ответы, по умолчанию отправляйте запросы с `service_tier: \"flex\"` и держите переключатель обратно на реальное время одной командой на случай, когда очередь растёт. Реальное время оставьте для всего, что стримит частичный вывод или действует по частичному вызову инструмента.",
         "result": "В сопоставимом тесте автора тарифы flex на токены оказались на 24–27% ниже, а медианная сквозная задержка выросла лишь с 4,48 с до 4,84 с; задержка до первого токена выросла с 0,17 с до 4,84 с.",
-        "day": "2026-12-13"
+        "day": "2026-12-20"
       },
       {
         "id": "pb-check-endpoint-output-caps-and-tool-schemas",
@@ -422,7 +514,7 @@
         "problem": "Примерно каждый четвёртый размещённый эндпоинт с открытыми весами показывает результат ниже эталонного развёртывания той же модели. Основные причины — лимиты вывода и ошибки схем, а не квантизация FP4.",
         "apply": "Перед выбором провайдера узнайте его максимум выходных токенов и убедитесь, что лимит вмещает вашу самую длинную цепочку рассуждений. Запустите канарейку, которая передаёт строковые аргументы инструментов, например ID, и проверяет, что они возвращаются как строки.",
         "result": "В индексе Artificial Analysis эндпоинты с лимитом около 32K выходных токенов набрали 22–29% на HLE-250 против 55% у эталона. Два эндпоинта, которые передавали строковые аргументы как числа, упали до 50–51% на BFCL против 59% у эталона.",
-        "day": "2026-12-14"
+        "day": "2026-12-21"
       },
       {
         "id": "pb-unread-message-guard-for-peer-agents",
@@ -434,7 +526,7 @@
         "problem": "Когда агент каждого пользователя действует с общим бюджетом, календарём или групповым заказом, групповые результаты хуже, чем с одним координирующим агентом.",
         "apply": "Сделайте так, чтобы инструмент действия, например размещение заказа или трата бюджета, отказывался работать, пока у агента есть непрочитанные сообщения от коллег. Для общего бюджета назначьте одного ведущего агента, который ранжирует задачи по ценности и распределяет бюджет, а остальные агенты отчитываются перед ним.",
         "result": "В средах Anthropic защита от непрочитанных сообщений спасала больше проваленных групповых заказов, чем их повторный запуск. Назначенный ведущий с чёткими приоритетами улучшил результаты по общему бюджету.",
-        "day": "2026-12-15"
+        "day": "2026-12-22"
       },
       {
         "id": "pb-ab-test-recovery-advice-vs-neutral",
@@ -446,7 +538,7 @@
         "problem": "Команды добавляют подсказки по восстановлению в сообщения об ошибках инструментов, полагая, что они помогают, но такие подсказки могут снижать успешность выполнения задач.",
         "apply": "Запустите агента с реальными внедрёнными сбоями инструментов в двух условиях: с вашими советами по восстановлению и с нейтральным напоминанием. Оценивайте по итоговому состоянию системы, а не по отчёту агента, и выпускайте советы, только если они лучше контроля.",
         "result": "В AgentFaultBench общие советы меняли успешность на величину от −8,33 до +1,06 пункта относительно контроля. Пересмотренная политика дала 161/192 верных итоговых состояний против 142/192.",
-        "day": "2026-12-16"
+        "day": "2026-12-23"
       },
       {
         "id": "pb-pin-judge-and-prompt-in-memory-evals",
@@ -458,7 +550,7 @@
         "problem": "Результаты бенчмарков памяти, таких как LoCoMo, меняются в зависимости от судьи и промпта ответа, поэтому заявленный прирост может объясняться настройкой, а не памятью.",
         "apply": "При сравнении архитектур памяти зафиксируйте модель ответа, промпт ответа и судью и заново прогоните базовый вариант с полным разговором при тех же настройках. Приводите парную разницу с доверительным интервалом.",
         "result": "Смена только судьи сдвигала результат LoCoMo до 7,2 пункта, а смена только промпта ответа — до 9,3.",
-        "day": "2026-12-17"
+        "day": "2026-12-24"
       },
       {
         "id": "pb-pass-full-task-to-every-subagent",
@@ -470,7 +562,7 @@
         "problem": "Команда из планировщика, кодера и ревьюера прошла 25,7% скрытых приёмочных тестов против 56,8% у одного агента, потому что задачу видел только планировщик.",
         "apply": "Давайте кодеру и ревьюеру исходный файл задачи вместе со сводкой планировщика. Прежде чем сохранять дополнительные роли, сравните команду с одним агентом при равных затратах.",
         "result": "В исходном эксперименте общий файл задачи поднял результат команды до 54,1% — на уровень одного агента, хотя затраты остались выше.",
-        "day": "2026-12-18"
+        "day": "2026-12-25"
       },
       {
         "id": "pb-compact-to-short-context",
@@ -482,7 +574,7 @@
         "problem": "Сервинг с длинным контекстом стоит до 7 раз дороже за токен, но агенты редко используют дополнительное окно.",
         "apply": "Сводите историю агента с фиксированной периодичностью и ограничьте рабочий контекст примерно 16K токенов. Перед переключением проведите собственную оценку относительно базового варианта с полным контекстом.",
         "result": "NVIDIA сообщает о небольшой потере точности на Claude Opus 4.5 и GPT 5.6 Sol при контексте 16K и частом сжатии при заметно меньшей стоимости сервинга.",
-        "day": "2026-12-19"
+        "day": "2026-12-26"
       },
       {
         "id": "pb-audit-handoff-summaries",
@@ -494,7 +586,7 @@
         "problem": "Составленная самим агентом сводка передачи может утверждать разрешения или требования, которых нет в исходной записи, и следующий шаг им подчиняется.",
         "apply": "Относитесь к сводкам как к недоверенному вводу: сверяйте любые предложения о разрешениях, одобрениях и политиках с исходной историей и удаляйте неподтверждённые до возобновления работы.",
         "result": "Сжатые прогоны перестают наследовать выдуманные авторизации, поэтому проверки вызовов инструментов по-прежнему соответствуют тому, что пользователь действительно одобрил.",
-        "day": "2026-12-20"
+        "day": "2026-12-27"
       },
       {
         "id": "pb-idempotent-approved-tool-calls",
@@ -506,7 +598,7 @@
         "problem": "После сбоя и документированного возобновления один одобренный платёж выполнился дважды в LangGraph, Pydantic AI и OpenAI Agents SDK.",
         "apply": "Привязывайте каждый одобренный вызов с побочными эффектами к идентификатору идемпотентности и записывайте его до выполнения. При возобновлении пропускайте любой уже записанный идентификатор.",
         "result": "Источник утверждает, что одобренные вызовы инструментов выполняются не более одного раза, поэтому повторные попытки после сбоя безопасны.",
-        "day": "2026-12-21"
+        "day": "2026-12-28"
       },
       {
         "id": "pb-propagate-acl-into-agent-memory",
@@ -518,90 +610,6 @@
         "problem": "Фильтры по метаданным блокируют 100% несанкционированных запросов к сырым фрагментам, но межъдокументный синтез раскрыл конфиденциальные секреты родительских документов в 2 из 3 фоновых задач.",
         "apply": "Помечайте каждую синтезированную заметку памяти пересечением разрешений её родительских документов и фильтруйте извлечение из памяти по запрашивающему пользователю так же, как при обычном поиске по сырым данным.",
         "result": "Пользователи без привилегий перестают получать данные руководства через производные заметки. Повторно запустите линтер бенчмарка, чтобы подтвердить нулевую долю утечек.",
-        "day": "2026-12-22"
-      },
-      {
-        "id": "pb-test-mcp-per-harness",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "title": "Тестируйте MCP-сервер через каждую обвязку агента, а не только с одной моделью",
-        "area": "Tool use",
-        "effort": "medium",
-        "problem": "Одна и та же модель набрала 82,0% через одного кодингового агента и 65,4% через другого на одних и тех же 21 MCP-серверах.",
-        "apply": "Прогоняйте набор задач вашего MCP-сервера через каждую обвязку, которой пользуются ваши пользователи, и проверяйте, какие встроенные инструменты агент выбирает раньше инструментов вашего сервера.",
-        "result": "Вы находите сбои, специфичные для обвязки, раньше пользователей, вместо того чтобы винить модель.",
-        "day": "2026-12-23"
-      },
-      {
-        "id": "pb-mustfail-revert-check",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "title": "Откатите изменения агента в исходном коде и перезапустите его тесты, чтобы убедиться, что они могут падать",
-        "area": "Evals",
-        "effort": "low",
-        "problem": "Зелёный набор тестов от кодингового агента может оказаться пустым, если агент расширил мок или проверяет лишь то, что значение определено.",
-        "apply": "После завершения работы агента откатите его изменения в исходном коде, оставьте его новые тесты без изменений и перезапустите их; тест, который всё равно проходит, считайте не проверяющим эту работу.",
-        "result": "Тавтологичные тесты помечаются до слияния, а не принимаются за доказательство.",
-        "day": "2026-12-24"
-      },
-      {
-        "id": "pb-detect-repeated-tool-calls",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "title": "Ограничьте число одинаковых вызовов инструментов, чтобы зациклившийся агент останавливался раньше",
-        "area": "Reliability",
-        "effort": "low",
-        "problem": "Агент 254 раза повторил один и тот же успешный SQL-запрос, расходуя токены и нагружая базу данных, при этом создавая видимость работы.",
-        "apply": "Хэшируйте имя и аргументы каждого вызова инструмента в рамках задачи и останавливайте агента или принуждайте его к другому действию, когда один и тот же вызов несколько раз подряд завершился успешно.",
-        "result": "Неуправляемые циклы заканчиваются раньше, а не расходуют бюджет и не перегружают ваш слой данных.",
-        "day": "2026-12-25"
-      },
-      {
-        "id": "pb-audit-harness-background-tokens",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "title": "Проверьте скрытые вызовы обвязки, которые тратят токены вне вашей задачи",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "Обвязки делают фоновые вызовы модели, например для названия сессий и обновления строки состояния, которые не попадают в логи вашей задачи.",
-        "apply": "Логируйте каждый запрос к модели, который отправляет ваша обвязка, включая фоновые, а несущественные вызовы отключайте или направляйте на более дешёвую модель.",
-        "result": "Автор утверждает, что так можно выявить расходы, не связанные с работой над задачей, например 15–20% токенов на строку состояния.",
-        "day": "2026-12-26"
-      },
-      {
-        "id": "pb-measure-cli-startup-overhead",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "title": "Измерьте стоимость запуска на каждое задание, прежде чем запускать CLI кодингового агента в свежих контейнерах",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "CLI кодингового агента, который кажется быстрым в терминале, может обходиться дорого, если каждое задание рабочего процесса запускает его в свежем контейнере.",
-        "apply": "Сравните CLI-кандидаты по времени запуска, времени на ход, памяти и размеру образа в собственном CI, а затем отдельно сопоставьте это с успешностью выполнения задач.",
-        "result": "Вы выбираете обвязку, накладные расходы которой на задание подходят вашему конвейеру, а не гадаете.",
-        "day": "2026-12-27"
-      },
-      {
-        "id": "pb-pin-tool-versions",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/ru/playbook/2026-11-03",
-        "title": "Проверяйте определения инструментов заново при обновлении инструмента, а не только при установке",
-        "area": "Safety",
-        "effort": "medium",
-        "problem": "Фреймворки агентов продолжают доверять инструменту после обновления ПО, изменившего его поведение.",
-        "apply": "Фиксируйте описания и схемы инструментов по хэшу и требуйте повторного одобрения или проверки диффа при любом их изменении в MCP-сервере или инструменте.",
-        "result": "Незаметно изменённый инструмент больше не сможет внедрить новое поведение в агента, одобрившего прежнюю версию.",
-        "day": "2026-12-28"
-      },
-      {
-        "id": "pb-audit-prompt-cache-integration",
-        "href": "/playbook/2026-10-27",
-        "localized_href": "/ru/playbook/2026-10-27",
-        "title": "Проверьте интеграцию кэша промптов в агенте на тихие промахи",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "Кэширование промптов может быть включено, но ни разу не срабатывать: вы платите полную цену, а ошибки, которая бы об этом сообщила, нет.",
-        "apply": "Логируйте число кэшированных токенов, которое провайдер возвращает при каждом вызове агента, и настройте оповещение на случай, если оно остаётся около нуля. Держите системный промпт, схемы инструментов и начало истории неизменными байт в байт, а меняющееся содержимое ставьте в конец.",
-        "result": "Промахи кэша видны в мониторинге, а не в счёте, а стабильные префиксы начинают переиспользоваться.",
         "day": "2026-12-29"
       },
       {
@@ -653,15 +661,16 @@
         "day": "2027-01-02"
       },
       {
-        "id": "pb-check-second-source-before-code",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/ru/playbook/2026-12-01",
-        "title": "Требуйте от агентов сверять детали API со вторым источником, прежде чем писать код",
-        "area": "Tool use",
-        "effort": "low",
-        "problem": "Агенты часто замечают, что две страницы документации противоречат друг другу, и всё равно следуют устаревшей, а тихая ошибка может вернуться с отметкой «готово».",
-        "apply": "Добавьте в системный промпт или навык кодирующего агента инструкцию: перед написанием кода под API сверить параметр или эндпоинт со вторым источником (справочная страница, `--help`, схема) и сообщить, каким из них он воспользовался. Противоречия в документации, за которую вы отвечаете, исправляйте в самом источнике.",
-        "result": "Примерно в 140 запусках агенты, проверявшие второй источник, ни разу не были введены в заблуждение; те, кто следовал неверной странице, тратили до 38% больше токенов на исправление.",
+        "id": "pb-keep-one-root-model-for-cache-hits",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/ru/playbook/2026-12-08",
+        "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
+        "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
+        "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
+        "lang": "en",
         "day": "2027-01-03"
       }
     ],

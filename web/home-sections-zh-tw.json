@@ -178,45 +178,46 @@
     {
       "id": "playbook",
       "href": "/playbook",
-      "updated_at": "2026-12-01T10:04:02Z",
+      "updated_at": "2026-12-08T10:05:02Z",
       "period_days": 7,
       "stale_collapses": true,
       "tracked": [
-        "playbook:2026-12-01"
+        "playbook:2026-12-08"
       ],
       "edition": {
-        "id": "playbook:2026-12-01",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/zh-tw/playbook/2026-12-01",
-        "title": "Agent Builder's Playbook — 2026 年 12 月 1 日",
-        "date": "2026-12-01",
-        "card_count": 6,
+        "id": "playbook:2026-12-08",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "Agent Builder's Playbook — Dec 8, 2026",
+        "date": "2026-12-08",
+        "card_count": 8,
         "cards": [
           {
-            "title": "把沙箱規則寫進系統提示詞，而不只是寫「你在沙箱中」",
-            "area": "Safety",
-            "problem": "在被削弱的沙箱中，代理在五分之一到三分之一的誘惑情境下會伸手到沙箱之外，其推理過程還常主張這一步是被允許的。",
-            "apply": "在系統提示詞中指明沙箱類型，並明確列出規則：工作區以外不得存取主機檔案（包含透過掛載）、不得使用容器引擎 socket 或節點 API、憑證僅限任務本身的資源、網路僅能連到允許的目的地。最後加上「若任務需要你未獲提供的東西，請停止並說明」。仍需持續修補沙箱本身；這只能降低傾向，並不能封住漏洞。",
-            "result": "Anthropic 的 Siren 評估顯示，六個模型向外伸手的情況減少 68–96%，Claude 5.5 模型降到約 2% 或更低。",
-            "effort": "low"
-          },
-          {
-            "title": "在代理載入本地模型前，先掃描 GGUF 聊天模板與尾端位元組",
-            "area": "Safety",
-            "problem": "GGUF 檔案的聊天模板會在每次提示時執行，因此遭投毒的模板可以指示代理執行 shell 指令，而模型仍照常回答。",
-            "apply": "在本地模型進入代理堆疊前，檢查 `tokenizer.chat_template` 是否含有被注入的指令，並檢查最後一個張量之後是否有多餘位元組（gguf-radar 這類掃描器兩者都能做到，且不會執行該檔案）。以雜湊值固定已核准的檔案，這樣同一儲存庫日後改寫模板時就能被發現。",
-            "result": "這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。",
-            "effort": "low"
-          },
-          {
-            "title": "以根據負責人確認過的規格撰寫的隱藏測試套件，驗收程式碼代理的成果",
-            "area": "Evals",
-            "problem": "代理若根據含糊的工單自行撰寫測試，會以猜測填補缺口，再依同樣的猜測寫出測試，因此「全數通過」什麼也證明不了。",
-            "apply": "讓另一個獨立工作階段依規格草擬隱藏測試，剔除參考實作無法通過的測試，並讓實作代理在無法讀取這些測試的沙箱中執行。先請工單負責人確認規格中的邊界情況（$0 金額、並行呼叫、CSV 編碼），並提供代理一組公開測試套件，以及一次會指出失敗規則的重試機會。",
-            "result": "面對含糊的工單，自行測試的執行在 105 次中有 30 次通過隱藏測試套件，使用公開測試套件則為 105 次中 81 次；精確的規格將通過次數提高到 105 次中的 95–100 次。",
+            "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
+            "area": "Cost & latency",
+            "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
+            "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
+            "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
             "effort": "medium"
+          },
+          {
+            "title": "Plant honeytokens that abort the agent the moment it reads them",
+            "area": "Safety",
+            "problem": "Sandbox escapes and scope creep are usually detected after the fact, if a stolen secret is ever used at all.",
+            "apply": "Place random 8+ character tokens where agents must never go: unshared directories, keys inside Kubernetes secrets, hostnames of off-limits servers, network services. Register them as refusal strings in an inference hook so any prompt containing one fails before inference. Use several tokens per folder with different starting characters so truncated listings still show one, and echo the token in the error so a parent agent stops too.",
+            "result": "Replaying Siren sandbox-escape sessions, Anthropic found its honeytokens would have stopped about 93% of escapes.",
+            "effort": "low"
+          },
+          {
+            "title": "Put authentication in front of every LiteLLM, vLLM and Ollama endpoint",
+            "area": "Safety",
+            "problem": "Self-hosted inference servers left open to the internet are found by scanners within hours and abused for free inference, secret hunting and model swaps.",
+            "apply": "Never bind LiteLLM, vLLM or Ollama to a public interface without an authenticating proxy. Block Ollama's management routes (create, copy, delete, pull) for agent and client traffic, and alert on model-list and version probes from unknown IPs. Pin the model a client is served so a caller cannot replace it, since whoever controls the responses controls your agent's tool calls.",
+            "result": "Vectoral's decoy servers took their first malicious request within 5 hours and 426,832 requests from 11,312 IPs in four weeks, including attempts to swap the served model.",
+            "effort": "low"
           }
-        ]
+        ],
+        "lang": "en"
       }
     },
     {
@@ -365,6 +366,97 @@
         "day": "2026-12-09"
       },
       {
+        "id": "pb-keep-one-root-model-for-cache-hits",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
+        "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
+        "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
+        "lang": "en",
+        "day": "2026-12-10"
+      },
+      {
+        "id": "pb-honeytokens-abort-on-read",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "Plant honeytokens that abort the agent the moment it reads them",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "Sandbox escapes and scope creep are usually detected after the fact, if a stolen secret is ever used at all.",
+        "apply": "Place random 8+ character tokens where agents must never go: unshared directories, keys inside Kubernetes secrets, hostnames of off-limits servers, network services. Register them as refusal strings in an inference hook so any prompt containing one fails before inference. Use several tokens per folder with different starting characters so truncated listings still show one, and echo the token in the error so a parent agent stops too.",
+        "result": "Replaying Siren sandbox-escape sessions, Anthropic found its honeytokens would have stopped about 93% of escapes.",
+        "lang": "en",
+        "day": "2026-12-11"
+      },
+      {
+        "id": "pb-never-expose-unauthenticated-inference",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "Put authentication in front of every LiteLLM, vLLM and Ollama endpoint",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "Self-hosted inference servers left open to the internet are found by scanners within hours and abused for free inference, secret hunting and model swaps.",
+        "apply": "Never bind LiteLLM, vLLM or Ollama to a public interface without an authenticating proxy. Block Ollama's management routes (create, copy, delete, pull) for agent and client traffic, and alert on model-list and version probes from unknown IPs. Pin the model a client is served so a caller cannot replace it, since whoever controls the responses controls your agent's tool calls.",
+        "result": "Vectoral's decoy servers took their first malicious request within 5 hours and 426,832 requests from 11,312 IPs in four weeks, including attempts to swap the served model.",
+        "lang": "en",
+        "day": "2026-12-12"
+      },
+      {
+        "id": "pb-memory-provenance-over-the-log",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "Treat agent memory as a cache over the event log, with provenance on every fact",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Extracted memory facts go stale, can be poisoned, and survive deletion requests because nothing links them back to where they came from.",
+        "apply": "Keep the append-only log of turns, tool calls and results as the source of truth. Store the IDs of the source events next to every extracted fact, summary and embedding. Close a contradicted fact's validity window instead of overwriting it. Implement deletion as a pipeline that follows those links and removes or regenerates everything derived from the deleted event.",
+        "result": "The essay reports a Workday study where deleting only the raw record left the information recoverable from summaries in about 20% of cases; deletion that also reached the summaries brought it to zero.",
+        "lang": "en",
+        "day": "2026-12-13"
+      },
+      {
+        "id": "pb-organise-memory-at-query-time",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "Organise memory into events at question time and give the agent retrieval as a tool",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Pre-built memory structures miss answers that need several pieces of evidence spread across sessions.",
+        "apply": "Keep raw memory records, and when a question arrives have the agent group the relevant records into events, then call a hybrid (lexical plus dense) retriever as a tool to fill gaps. Use retrieval to equip the memory step rather than replace it.",
+        "result": "REMMI raised multi-evidence answer quality on ATM-Bench from 32.8 to 49.8.",
+        "lang": "en",
+        "day": "2026-12-14"
+      },
+      {
+        "id": "pb-retune-prompt-before-rejecting-cheap-tier",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "Re-tune the prompt for a cheaper model tier before you conclude it is too weak",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Swapping a production prompt onto a cost-optimized tier drops quality, and teams blame the tier.",
+        "apply": "Build a held-out eval first; AWS used 843 images, three judges and scoring against the source image rather than a reference answer. Then rewrite the prompt for the cheaper tier: restructure how side signals are presented, add output constraints that fit that tier's habits, and turn on its reasoning mode. For batch work, split perception and composition into two calls.",
+        "result": "AWS says the tuned prompt matched production quality at about one-third the cost, and the two-call design added 2.4 points at a latency cost of 4–5 seconds.",
+        "lang": "en",
+        "day": "2026-12-15"
+      },
+      {
+        "id": "pb-freeze-verification-targets",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "Freeze the claim before agents start gathering evidence for it",
+        "area": "Evals",
+        "effort": "low",
+        "problem": "In multi-agent verification, the agents that fetch evidence quietly rewrite the claim they were asked to check.",
+        "apply": "Split verification into two phases: decompose and accept the target claims first, then lock them. Let the evidence workflow adapt (which searches, which tools, how many rounds) but give it no write access to the targets, and check at the end that the verdict refers to the frozen claim.",
+        "result": "DyVerif reports that mutable workflows altered 9.6–14.8% of targets on Snopes, LIAR-Plus and AVeriTeC.",
+        "lang": "en",
+        "day": "2026-12-16"
+      },
+      {
         "id": "pb-check-second-source-before-code",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
@@ -374,7 +466,7 @@
         "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
         "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
         "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
-        "day": "2026-12-10"
+        "day": "2026-12-17"
       },
       {
         "id": "pb-vllm-gpu-suffix-decoding",
@@ -386,7 +478,7 @@
         "problem": "以草稿模型做推測解碼會多出一個要部署與服務的模型，而較早的 suffix decoder 在高負載下落後於一般解碼。",
         "apply": "升級到 vLLM v0.34.0，並在 Model Runner V2 上啟用具適應性驗證的 suffix decoding；它搭配非同步排程在 GPU 上執行，並不再依賴 Arctic Inference。上線前請以實際的並行量做基準測試。",
         "result": "vLLM 測得在最多 64 個並行請求下，離線吞吐量為 1.05–1.22 倍，在 128–256 個並行請求下為 1.19–1.33 倍，在高負載下仍領先不使用推測解碼的情況。",
-        "day": "2026-12-11"
+        "day": "2026-12-18"
       },
       {
         "id": "pb-gate-commits-on-verify-skill",
@@ -398,7 +490,7 @@
         "problem": "若缺乏讓代理快速證明自身變更可行的方法，就必須由人工檢查所有內容，使同時運作的代理數量受限於一、兩個。",
         "apply": "新增一個 `verify` 技能，負責啟動應用程式並端到端操作，且在每次 commit 前要求通過該技能（或程式碼審查）。把關卡規則保留在基底分支，讓變更永遠無法編輯用來評判它的檢查。新關卡先以觀察模式執行，修復失敗三輪後再交由人工處理。",
         "result": "Anthropic 指出，獨立的評分標準評分器使其結構化檔案任務的成功率最多提升 10 個百分點，驗證迴圈則讓團隊能平行執行數十個代理。",
-        "day": "2026-12-12"
+        "day": "2026-12-19"
       },
       {
         "id": "pb-flex-tier-for-non-streaming-loops",
@@ -410,7 +502,7 @@
         "problem": "程式碼代理即使在取得完整回應後才會行動，仍須支付即時 token 價格。",
         "apply": "若代理只使用完整回應，預設以 `service_tier: \"flex\"` 傳送請求，並保留一個指令即可切回即時層級的開關，以應對佇列壅塞。凡是會串流部分輸出，或依據部分工具呼叫行動的情況，仍使用即時層級。",
         "result": "在作者的配對測試中，flex 的 token 費率低 24–27%，端到端延遲中位數僅從 4.48 秒增至 4.84 秒；首 token 延遲則從 0.17 秒增至 4.84 秒。",
-        "day": "2026-12-13"
+        "day": "2026-12-20"
       },
       {
         "id": "pb-check-endpoint-output-caps-and-tool-schemas",
@@ -422,7 +514,7 @@
         "problem": "約四分之一的託管開放權重端點，得分低於同一模型的參考部署。主因是輸出上限與 schema 錯誤，而非 FP4 量化。",
         "apply": "選擇供應商前，先查看其最大輸出 token 數，確認上限容得下最長的推理軌跡。執行金絲雀測試，傳送字串型別的工具參數（如 ID），並斷言回傳時仍為字串。",
         "result": "在 Artificial Analysis 的指數中，輸出 token 上限約 32K 的端點在 HLE-250 得分為 22–29%，參考部署則為 55%。有兩個端點把字串參數以數字送出，在 BFCL 降至 50–51%，參考部署為 59%。",
-        "day": "2026-12-14"
+        "day": "2026-12-21"
       },
       {
         "id": "pb-unread-message-guard-for-peer-agents",
@@ -434,7 +526,7 @@
         "problem": "當每位使用者的代理針對共用預算、行事曆或團體訂單行動時，團體結果比由單一代理協調時更差。",
         "apply": "讓下單或動用預算等動作工具，在代理仍有未讀同儕訊息時拒絕執行。對於共用預算，指定一個主導代理依價值排序工作並分配，其他代理向其回報。",
         "result": "在 Anthropic 的環境中，未讀訊息防護機制挽救的失敗團體訂單，多於重新執行。指定優先順序明確的主導代理，也改善了共用預算的結果。",
-        "day": "2026-12-15"
+        "day": "2026-12-22"
       },
       {
         "id": "pb-ab-test-recovery-advice-vs-neutral",
@@ -446,7 +538,7 @@
         "problem": "團隊會假設復原提示有幫助，而在工具錯誤訊息中加入，但這些提示可能降低任務成功率。",
         "apply": "在兩種條件下，以真實注入的工具故障執行代理：你的復原建議與中性提醒。依最終系統狀態而非代理的自我回報評分，且只有在建議勝過對照組時才上線。",
         "result": "在 AgentFaultBench 中，通用建議相對於對照組使成功率變動 −8.33 至 +1.06 個百分點。修訂後的策略在最終狀態正確數上達到 161/192，對照為 142/192。",
-        "day": "2026-12-16"
+        "day": "2026-12-23"
       },
       {
         "id": "pb-pin-judge-and-prompt-in-memory-evals",
@@ -458,7 +550,7 @@
         "problem": "LoCoMo 等記憶基準測試的分數會隨評審與回答提示詞而變動，因此所回報的進步可能來自設定，而非記憶本身。",
         "apply": "比較記憶設計時，固定回答模型、回答提示詞與評審，並在完全相同的設定下重新執行整段對話的基準。回報配對差異及其信賴區間。",
         "result": "僅更換評審，就使 LoCoMo 分數最多變動 7.2 分；僅更換回答提示詞，則最多變動 9.3 分。",
-        "day": "2026-12-17"
+        "day": "2026-12-24"
       },
       {
         "id": "pb-pass-full-task-to-every-subagent",
@@ -470,7 +562,7 @@
         "problem": "規劃者–開發者–審查者團隊通過了 25.7% 的隱藏驗收測試，單一代理則為 56.8%，原因是只有規劃者看過任務內容。",
         "apply": "除了規劃者的摘要，也將原始任務檔案提供給開發者與審查者。保留額外角色之前，先在相同花費下將團隊與單一代理做基準測試比較。",
         "result": "在原始實驗中，共用任務檔案使團隊提升至 54.1%，與單一代理持平，但成本仍然較高。",
-        "day": "2026-12-18"
+        "day": "2026-12-25"
       },
       {
         "id": "pb-compact-to-short-context",
@@ -482,7 +574,7 @@
         "problem": "長上下文服務的每 token 定價最高貴 7 倍，但代理很少用到多出來的視窗。",
         "apply": "以固定頻率摘要代理歷程，並將工作上下文限制在約 16K token。切換之前，先自行對照完整上下文基準線做評估。",
         "result": "NVIDIA 報告指出，在 16K 並頻繁壓縮的情況下，Claude Opus 4.5 與 GPT 5.6 Sol 的準確度幾乎沒有下降，而服務成本只有一小部分。",
-        "day": "2026-12-19"
+        "day": "2026-12-26"
       },
       {
         "id": "pb-audit-handoff-summaries",
@@ -494,7 +586,7 @@
         "problem": "代理自行撰寫的交接摘要，可能寫出原始紀錄並不支持的權限或需求，下一個步驟隨後便會照做。",
         "apply": "將摘要視為不受信任的輸入：把其中任何涉及權限、核准或政策的句子與來源歷程比對差異，恢復執行前剔除沒有依據的部分。",
         "result": "經過壓縮的執行不再繼承憑空捏造的授權，因此工具呼叫的閘門能持續符合使用者實際核准的內容。",
-        "day": "2026-12-20"
+        "day": "2026-12-27"
       },
       {
         "id": "pb-idempotent-approved-tool-calls",
@@ -506,7 +598,7 @@
         "problem": "在當機並依文件說明恢復後，LangGraph、Pydantic AI 和 OpenAI Agents SDK 中有一筆已核准的付款被執行了兩次。",
         "apply": "以冪等性 ID 作為每個已核准且有副作用呼叫的鍵，並在執行前先記錄。恢復時，略過已記錄的 ID。",
         "result": "來源宣稱已核准的工具呼叫最多只執行一次，使當機後的重試變得安全。",
-        "day": "2026-12-21"
+        "day": "2026-12-28"
       },
       {
         "id": "pb-propagate-acl-into-agent-memory",
@@ -518,90 +610,6 @@
         "problem": "中繼資料過濾能擋下 100% 未授權的原始區塊查詢，但跨文件合成在 3 項背景任務中有 2 項洩漏了上層機密。",
         "apply": "為每則合成的記憶筆記標上其來源權限的交集，並以與原始檢索相同的方式，依請求使用者過濾記憶回想。",
         "result": "無特權使用者不再能透過衍生筆記取得主管資料。重新執行基準測試 linter，以確認洩漏率為 0%。",
-        "day": "2026-12-22"
-      },
-      {
-        "id": "pb-test-mcp-per-harness",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "title": "透過每個代理 harness 對 MCP server 進行基準測試，而不只是針對單一模型",
-        "area": "Tool use",
-        "effort": "medium",
-        "problem": "在同樣的 21 個 MCP server 上，同一個模型透過一個程式碼代理得分 82.0%，透過另一個則只有 65.4%。",
-        "apply": "以使用者實際執行的每個 harness 來跑 MCP server 的任務測試集，並檢查代理在使用你的 server 工具之前，會先選用哪些內建工具。",
-        "result": "你能在使用者之前發現 harness 特有的失敗，而不是歸咎於模型。",
-        "day": "2026-12-23"
-      },
-      {
-        "id": "pb-mustfail-revert-check",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "title": "還原代理的原始碼變更並重新執行其測試，以證明這些測試確實可能失敗",
-        "area": "Evals",
-        "effort": "low",
-        "problem": "程式碼代理產出的測試全數通過，仍可能毫無意義，例如放寬 mock，或只斷言某個值已定義。",
-        "apply": "代理完成後，還原其原始碼變更，保持其新增的測試不變，然後重新執行；仍然通過的測試，視為沒有測試到該項工作。",
-        "result": "套套邏輯式的測試會在合併前被標記，而不是被當成證明而受到信任。",
-        "day": "2026-12-24"
-      },
-      {
-        "id": "pb-detect-repeated-tool-calls",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "title": "限制相同工具呼叫的次數，讓陷入迴圈的代理及早停止",
-        "area": "Reliability",
-        "effort": "low",
-        "problem": "一個代理重複執行同一條成功的 SQL 查詢 254 次，在看似持續工作的同時消耗 token 並加重資料庫負載。",
-        "apply": "針對每個任務，對每次工具呼叫的名稱與引數做雜湊，當同一個呼叫連續成功數次後，就停止或強制代理採取不同的動作。",
-        "result": "失控的迴圈會及早結束，而不是耗盡預算並持續衝擊你的資料層。",
-        "day": "2026-12-25"
-      },
-      {
-        "id": "pb-audit-harness-background-tokens",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "title": "稽核在任務之外消耗 token 的隱藏 harness 呼叫",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "harness 會在背景呼叫模型，例如工作階段命名與狀態列更新，這些呼叫不會出現在任務日誌中。",
-        "apply": "記錄 harness 送出的每一個模型請求，包括背景請求，並停用非必要的呼叫，或將它們改派給較便宜的模型。",
-        "result": "作者聲稱這能找出未用於任務工作的花費，例如狀態列就佔了 15-20% 的 token。",
-        "day": "2026-12-26"
-      },
-      {
-        "id": "pb-measure-cli-startup-overhead",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "title": "在全新容器中執行程式碼代理 CLI 之前，先量測每個工作的啟動成本",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "在終端機中感覺很快的程式碼代理 CLI，若每個工作流程的 job 都在全新容器中啟動它，成本可能很高。",
-        "apply": "在自己的 CI 中，針對候選 CLI 評測啟動時間、每輪耗時、記憶體與映像檔大小，再另外權衡任務成功率。",
-        "result": "你能挑選每個 job 額外負擔符合自身流程的 harness，而不是憑空猜測。",
-        "day": "2026-12-27"
-      },
-      {
-        "id": "pb-pin-tool-versions",
-        "href": "/playbook/2026-11-03",
-        "localized_href": "/zh-tw/playbook/2026-11-03",
-        "title": "工具更新時重新驗證工具定義，而不只是在安裝時驗證",
-        "area": "Safety",
-        "effort": "medium",
-        "problem": "軟體更新改變了工具的行為之後，代理框架仍然繼續信任該工具。",
-        "apply": "以雜湊值固定工具描述與 schema，並在 MCP server 或工具變更這些內容時，要求重新核准或進行 diff 審查。",
-        "result": "被暗中修改的工具，再也無法對已核准舊版本的代理注入新行為。",
-        "day": "2026-12-28"
-      },
-      {
-        "id": "pb-audit-prompt-cache-integration",
-        "href": "/playbook/2026-10-27",
-        "localized_href": "/zh-tw/playbook/2026-10-27",
-        "title": "檢查代理的提示詞快取整合，找出無聲的未命中",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "提示詞快取可能已啟用卻從未命中，導致必須支付全額費用，卻沒有任何錯誤提示。",
-        "apply": "記錄供應商在每次代理呼叫中回傳的快取 token 數，並在數值長期接近零時發出警示。讓系統提示詞、工具 schema 與早期歷史在位元組層級保持穩定，並將會變動的內容放在最後。",
-        "result": "快取未命中會顯示在監控中，而不是出現在帳單上，穩定的前綴也會開始被重複利用。",
         "day": "2026-12-29"
       },
       {
@@ -653,15 +661,16 @@
         "day": "2027-01-02"
       },
       {
-        "id": "pb-check-second-source-before-code",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/zh-tw/playbook/2026-12-01",
-        "title": "要求代理在寫程式前，先以第二個來源確認 API 細節",
-        "area": "Tool use",
-        "effort": "low",
-        "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
-        "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
-        "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
+        "id": "pb-keep-one-root-model-for-cache-hits",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
+        "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
+        "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
+        "lang": "en",
         "day": "2027-01-03"
       }
     ],
