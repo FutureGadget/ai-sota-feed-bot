@@ -29,10 +29,20 @@
   "brief_source": "fc22066a8db786b0",
   "written_at": "2026-12-03T23:12:16.712361+00:00"
  },
+ "b27122dc247bc094": {
+  "brief": "The benchmark draws 109 enterprise data units from Power BI projects, SQLite databases, relational databases, and multi-domain data lakes, each paired with an executable gold ontology. It tests three linked tasks: constructing an ontology from raw data, answering 311 audited analytical questions with it, and refining it after execution failures. Across 1,308 construction runs and 9,641 downstream attempts, human-verified gold ontologies raised every solver by 8.2 to 13.2 points over raw data at negligible compute cost. Automatically built ontologies scored at most 0.59 on the objective metric and gave no significant downstream gain, with negative transfer when physical quality or join precision was low. General-purpose coding agents beat dedicated ontology builders in every configuration by parsing raw files, checking data invariants, and self-checking outputs. Repair gains from failed training questions did not generalize to held-out questions, so engineers should not expect repaired ontologies to transfer beyond the units they were fixed on.",
+  "brief_source": "0eacf842cc446d82",
+  "written_at": "2026-12-08T06:07:34.183721+00:00"
+ },
  "b287b425c8ccadee": {
   "brief": "The paper targets two failure modes in applying GRPO to emotion reasoning: reasoning that disagrees with the final answer, and reasoning that is logically coherent but factually wrong. Its central mechanism scales the consistency reward quadratically by classification evidence, so coherence earns credit only in proportion to correctness. Free-text reasoning is first compressed into causally grounded intermediate states, and process self-consistency is measured on the continuous valence-arousal manifold, with a peak penalty that discourages unwarranted certainty. The authors report state-of-the-art emotion recognition on multiple benchmarks with competitive reasoning quality, and ablations indicate that the correctness gate and the peak penalty each help on imbalance-sensitive metrics. For engineers, the method needs no separate reward model or verifier, so it can be added to an existing GRPO training pipeline.",
   "brief_source": "300d43dc7f53a624",
   "written_at": "2026-12-07T02:09:43.886986+00:00"
+ },
+ "b29d49d08655f1d3": {
+  "brief": "The paper proposes BenchCT, which uses confidential VMs to meet four goals at once: keeping benchmarks out of training data, confirming the benchmark ran as described, recording every benchmark tested, and letting the public verify scores without trusting the evaluator. It introduces a model authority, analogous to a certificate authority, that issues publicly verifiable performance certificates without exposing model weights or benchmark contents. The model authority must pre-register every analysis before benchmarking begins, and each certificate is written to an append-only log so the public can detect cherry-picking and other gaming. The authors evaluated Qwen2.5-7B, Llama-3.1-8B, and Mistral-7B on MMLU, HumanEval, and SWE-bench Lite, running each on identical hardware inside and outside the confidential VM. Runtime overhead was 7.9-32.1%, which the authors attribute most likely to their CPU-only inference, and benchmark scores were unchanged.",
+  "brief_source": "98cbc51519cd967b",
+  "written_at": "2026-12-08T06:07:42.563365+00:00"
  },
  "b2d6305c222b4df8": {
   "brief": "The AutoCua project, an open-source computer use agent ecosystem released under the MIT license, reports scoring 99.84% accuracy on the WebVoyager browser agent benchmark. The run used Gemini 4 for the agent and GPT 5.5 as the official judge. The authors say this exceeds the previous highest recorded result, which they attribute to browser control combined with the fable model. They have submitted a pull request to add the result to the Steel leaderboard, and the benchmark code and all agent trajectories are published on GitHub for inspection.",

@@ -4,6 +4,11 @@
   "brief_source": "20557b0ac6a52dda",
   "written_at": "2026-12-06T09:24:36.928626+00:00"
  },
+ "e081dcd6eb247248": {
+  "brief": "The paper addresses multi-turn agentic inference, where a fixed KV cache budget forces eviction of entries before it is known whether later turns will need them. It argues that the useful entries are those future queries will attend to, whereas existing policies rely on static heuristics or current-query attention, which can keep tokens that are later inaccessible. MEMENTO measures accessibility directly by letting the model reread its memory context, batching this rereading into the decoding forward pass at a cost of only 1+ε forward passes per step. The authors report a geometric analysis showing that retained tokens are accessible to more future queries and yield lower expected attention-output error at the same budget. On BrowseComp-Plus, τ²-bench, and SWE-bench Verified with two 30B-scale reasoning models, MEMENTO outperforms eviction baselines, and with Muse-Glimmer-30B it nearly matches full-cache accuracy on BrowseComp-Plus and SWE-bench Verified using as little as 12% of the full-attention KV cache.",
+  "brief_source": "ce27978df66aa8b2",
+  "written_at": "2026-12-08T06:07:40.821424+00:00"
+ },
  "e19e28c6bc33cec9": {
   "brief": "The pi-tva-toolbox adds session-tree tools to the pi terminal coding agent, where each session is a tree of branches viewable with /tree. The tools let users rewind a session to its first message, fork one point into several labeled branches, forget selected turns on the active branch, and fork a branch into a different working directory. The package requires pi 1.x and Node 22.19 or later, and the extensions collect no telemetry, though parallel questions in /fork-off use the user's configured model provider. The repository is structured as an umbrella npm package that bundles four independently versioned extensions plus a shared library, and a pack test checks that the bundled paths match. Engineers can load only some extensions through the settings object form, and path-installing a checkout lets edits take effect without copying files.",
   "brief_source": "edaee830609b2632",

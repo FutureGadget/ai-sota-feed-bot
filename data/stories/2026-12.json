@@ -735,6 +735,22 @@
   "url": "http://arxiv.org/abs/2612.07806v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "10b51c79e3647c95": {
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "6b481b388d0be7b0",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T03:03:51+00:00",
+  "sid": "10b51c79e3647c95",
+  "source": "arxiv_cs_ai",
+  "summary": "Coding assistants increasingly route requests among large language models (LLMs) with different capabilities and inference costs, but existing code benchmarks primarily evaluate models rather than the per-request routing decisions required in deployment. We introduce CodeRouteBench, a benchmark for selecting the lowest-cost model whose response is judged substitutable for that of a strong reference model. The benchmark contains 2,000 semantics-preserving, anonymized enterprise coding requests, each paired with responses from one reference and five candidate models. To evaluate heterogeneous, open-ended requests, we automatically induce 14 task categories and category-specific rubrics, and validate the resulting acceptability judgments against human annotations, obtaining 91.7% agreement and a Cohen's kappa of 0.807. Across 13 routing strategies, at least one lower-cost candidate is acceptable for 89.2% of requests under our reference-quality criterion, but request-only routing remains difficult. At a 10% violation budget, the strongest learned router saves 46% of reference-model cost and reaches AIQ 0.878 (the normalized area under the cost-quality frontier), against 96.99% for an oracle permitted the same violation budget; a zero-violation oracle saves 82.24% at AIQ 0.9716. Structured task descriptors match or slightly exceed text embeddings: on this benchmark, richer request representations add no routing signal beyond a few structured fields. Code is available at https://g",
+  "summary_1line": "CodeRouteBench is a benchmark of 2,000 anonymized enterprise coding requests, each with responses from one reference and five cheaper candidate models, for testing per-request model routing in coding assistants.",
+  "title": "CodeRouteBench: A Quality-Constrained Benchmark for Cost-Optimal Model Routing in Coding Assistants",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.10245v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "112166cb3905f181": {
   "content_excerpt": "Prompt injection can turn AI agents against their users through instructions hidden in untrusted data. Methods for secure-by-design agentic control therefore adopt a pattern where a planner agent is isolated from untrusted data and writes code that an interpreter runs, at the cost of substantially reduced utility. Recent methods recover utility by giving the planner agent limited hints about the data, but without a provable bound on their influence, they cannot rule out adaptive attacks. We propose DP-Bits, which provably bounds the influence of hints by giving each source of untrusted data a budget in bits, measured through a priced guidance protocol. The planner agent asks a reader model multiple-choice questions and predicts each answer, and DP-Bits lets the answer deviate from this prediction only by a bounded factor, charging the source more bits the less the planner expected the answer. Our evaluation on AgentDojo and AgentDyn shows that (i) DP-Bits with Qwen3.8-27B keeps much of the utility of an agent without a defense, (ii) adaptive attacks undermine methods that give hints without a provable bound, (iii) DP-Bits bounds the influence of every answer by construction, whereas the influence of a free-text hint is hard to measure after the fact, and (iv) stronger models solve more tasks at the same budget, so DP-Bits scales with model capability. Pricing untrusted data in bits thus gives users of agentic systems fine-grained control over the security-utility trade-off, w",
   "first_seen": "2026-12-04T06:07:13.170947+00:00",
@@ -3275,6 +3291,23 @@
   "title": "Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02307v1"
+ },
+ "44a125128147831d": {
+  "content_excerpt": "“能不能像引入一位新同事一样，把一个 Agent 带进组织，并放心把 完整 9 小时的工作 交给它？” “Can an agent be brought into an organization the way a new colleague is, and trusted with a full 9-hour workday ?” — ORGWorld 想回答的问题 — the question ORGWorld sets out to answer 很多评测一上来就把要做的事全部交代清楚，Agent 照着清单做完即可。真实的公司里，活是一件件同时涌来的：同事发来消息，客户来信，表格里多出新的一行，一整天都没停过；有的活没人提醒，有的要等别人先交付，有的要催了才动。 Many benchmarks hand the agent the whole task list up front, and the agent works through it. At a real company, everything lands at once: a colleague sends a message, a customer writes in, a new row appears in a sheet, and it doesn't let up all day. Some of it nobody mentions, some waits on someone else's delivery, and some moves only when chased. Agent 正在以同事的身份进入公司。2026 年，中美八家主要的基座模型与云服务公司都推出了在公司里上班的 Agent。把一整天的工作交给它之前，需要知道：请求、期限和协作关系交错到来时，该它负责的事，它能不能全部办成？ Agents are entering companies as coworkers. In 2026, eight leading foundation-model and cloud companies in the US and China launched agents that work inside a company. Before a full day's work is handed to one, the question is whether it can deliver everything it is responsible for when requests, deadlines and dependencies overlap. They join the company’s Slack, read chats, documents and calendars, break down tasks, and follow up on unfinished work unprompted. They get their own cloud computers, mail, calendars and drives; hand over a whole piece of work and they keep at it in the background. Separate agents merged into one office platform, enterprise editions, and at Baidu, daily active ag",
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "9e978b9b39610327",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-08T04:23:55+00:00",
+  "sid": "44a125128147831d",
+  "source": "hackernews_ai",
+  "summary_1line": "ORGWorld v1 is a simulated company benchmark that places an agent among 15 colleagues across 7 departments to test whether it can deliver a full workday's responsibilities.",
+  "title": "ORGWorld: Evaluating Organizational Intelligence in AI Agents",
+  "type": "news",
+  "url": "https://orgworld.2act.ai",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "44b05e85df0b7c54": {
   "content_excerpt": "Components that decide what an LLM application may say are ordinary software and need tests, but their correct behaviour is defined by meaning, so no specification lists their inputs. We report a case study of testing one such component: the matcher in Rapport, a spoken simulated psychiatric patient, which decides which of the patient's memories a student's question is about. If it misses a question about suicidal thoughts, plans or means, the code can let the patient deny something it should disclose. Of the 8 bugs logged during the simulator's evaluation, 4 were matching faults, including all 3 rated major; each was fixed by adding keywords and a regression test for one wording. We built the test oracle from the specification instead of the code: a blind test set of 512 doctor questions over four cases written from what each memory means by a writer that never saw the matching rules, split by checksum into tuning and test halves. On the test half, keyword tags found 35.1% of risk questions; the deployed hybrid of tags and a sentence encoder with 33 million parameters found 72.7% while wrongly matching 15.2% of non-risk questions. Five small encoders and BM25 gave overlapping threshold-free results (AUROC 0.86-0.91 for risk), so the encoder choice was not the bottleneck; the cut-off was. The 4-billion-parameter model that voices the patient, used zero-shot, found 94.8% of risk questions with 4.8% wrong matches, at a median of 416 ms per question; screening with the hybrid fi",
@@ -6584,13 +6617,30 @@
   "content_excerpt": "Data lineage in a large enterprise is rarely in one place. It sits in extract, transform, and load (ETL) code, scheduler configurations, query logs, and the experience of the engineers who built the pipelines. It goes stale as soon as the underlying code changes. Static diagrams are hard to interpret when thousands of pipelines and tables are in play, and discovery through keyword search and static catalogs doesn’t scale. The result is duplicate data assets, redundant computation, decisions made on stale data, and heavy dependence on the few engineers who hold the undocumented details. Commonwealth Bank of Australia (CBA) is one of Australia’s leading financial institutions, providing retail, business, and institutional banking services to more than 18 million customers. CBA partnered with the AWS Generative AI Innovation Center (GenAIIC) , building on its broader collaboration with AWS through the CBA Seattle Tech Hub , to develop CommDataIQ’s knowledge graph and agentic data lineage capabilities. CommDataIQ is CBA’s conversational data intelligence application that combines a knowledge graph with generative AI so users can ask natural-language questions about their data estate and receive grounded, verifiable answers in seconds. Together, these capabilities help teams navigate complex data environments, improve visibility into data freshness and reliability, assess downstream impacts, and identify opportunities to reduce cost across data pipelines. In this post, we describe",
   "first_seen": "2026-12-07T17:11:02.975647+00:00",
   "id": "41d7c4bab083d92c",
+  "matched_topics": [
+   "agentic"
+  ],
   "published": "2026-12-07T16:45:13+00:00",
   "sid": "7f1398a1090283f6",
   "source": "aws_ml_blog",
+  "summary": "Commonwealth Bank of Australia and the AWS Generative AI Innovation Center built CommDataIQ, an agentic data lineage application on Amazon Bedrock AgentCore and Amazon Neptune Analytics. It answers natural-language questions about the bank's data estate and simulates downstream impact in seconds, cutting impact analysis time by more than 50%.",
   "summary_1line": "Commonwealth Bank of Australia, with the AWS Generative AI Innovation Center, built an agentic data lineage application on Amazon Bedrock AgentCore and Amazon Neptune Analytics for its CommDataIQ platform.",
   "title": "How Commonwealth Bank of Australia built agentic data lineage",
   "type": "news",
-  "url": "https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage"
+  "url": "https://aws.amazon.com/blogs/machine-learning/how-commonwealth-bank-of-australia-built-agentic-data-lineage",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
+ "7f14db045236214f": {
+  "content_excerpt": "The confirmed breaches and exposures of 2025 and 2026, the one root cause behind each, and the check you can run on your own app tonight. Most of these leaks needed no exploit. A stranger sent the request the app already sends, without the filter, and the database answered. Others came from rules that let any signed-in stranger read everything, from bugs in the build platforms, and from AI agents that held a key to production. Each case below names what leaked, why, and the exact fix. About a 35-minute read. Every figure links to its source. Jump to: the numbers · Supabase cases · Firebase cases · platform flaws · agents with production keys · the large scans · leaked secrets · check your app tonight · limits Backend-as-a-service platforms such as Supabase and Firebase move the database API into the browser. The app ships a public key, and the browser sends queries directly. This design is safe only when the database itself decides who may read each row. In Supabase that is row level security (RLS) on Postgres. In Firebase it is Security Rules. AI app builders and coding agents produce apps that work in the preview. A working app and a protected app look the same on screen. The missing rule is invisible until a stranger sends a request. Secrets in code cut across all four. A secret key in a JavaScript bundle or a git history turns the first shape into full control, because secret keys skip the rules. The cases differ in what they count. Some count records, some messages, some",
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "6f82bd99748b244d",
+  "published": "2026-12-08T04:56:27+00:00",
+  "sid": "7f14db045236214f",
+  "source": "hackernews_ai",
+  "summary_1line": "A guide to confirmed 2025 and 2026 data exposures in apps built with AI tools, most traced to missing or permissive database access rules in Supabase and Firebase.",
+  "title": "Apps built with AI tools keep leaking the same way",
+  "type": "news",
+  "url": "https://mysamureye.com/vibe-coded-breaches"
  },
  "7f7568fcf155f654": {
   "content_excerpt": "We read the official pages of 8 platforms four times a day and line up shutdown dates, new models and switching costs. Add your models and we tell you 30 and 7 days ahead. Add this address to your calendar app: AI model shutdowns appear automatically and update when the official dates change. Google Calendar: Other calendars ＋ → From URL · Outlook and Apple Calendar: paste it as a subscription Source: Amazon Bedrock official shutdown schedule · checked Dec 4 · published only when two reads 6 hours apart agree Tap a week to open the monthly plan for that month; this week opens the weekly issue. Add the address to Google, Outlook or Apple Calendar once and shutdown dates arrive on their own. Google Calendar: Other calendars ＋ → From URL · Outlook and Apple Calendar: paste it as a subscription",
@@ -8714,6 +8764,24 @@
   "url": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "a33f8e67542644da": {
+  "content_excerpt": "GitHub - sarwarner/dark-social-attribution: A Claude Code Skill that reconstructs unattributed (\"dark social\") traffic, branded-search lift, and conversion spikes from indirect time-series signals when UTM tracking under-reports. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Su",
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "aaf3b497b56d5bbf",
+  "matched_topics": [
+   "agent",
+   "claude code"
+  ],
+  "published": "2026-12-08T02:14:00.603774+00:00",
+  "sid": "a33f8e67542644da",
+  "source": "skill_radar_launches",
+  "summary": "A Claude Code Skill that reconstructs unattributed (\"dark social\") traffic, branded-search lift, and conversion spikes from indirect time-series signals when UTM tracking under-reports. New agent skill repository on GitHub: sarwarner/dark-social-attribution, created 2026-12-05. 189 stars in 2 days (88 a day). 1 skill: dark-social-attribution. License: Unlicense.",
+  "summary_1line": "A GitHub repository published a Claude Code Skill named dark-social-attribution that estimates unattributed traffic, branded-search lift, and conversion spikes from indirect time-series signals.",
+  "title": "dark-social-attribution: A Claude Code Skill that reconstructs unattributed (\"dark social\") traffic, branded-search lift, and conversion spikes from indirect...",
+  "type": "news",
+  "url": "https://github.com/sarwarner/dark-social-attribution",
+  "why_it_matters": "Matches feed focus: agent, claude code."
+ },
  "a431319fffb18dca": {
   "first_seen": "2026-12-07T08:06:19.686465+00:00",
   "id": "8cbcff66181d1e2a",
@@ -9059,6 +9127,23 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.22",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "a9fe201bf2533ce4": {
+  "content_excerpt": "GitHub - alchaincyf/huashu-douyin-kit: 抖音百宝箱：基于抖音开放CLI的Agent Skill。照妖镜、拆爆款、对标账号、热点、复盘、发布、AI分身。 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers",
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "18266389b4409159",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T02:14:00.603774+00:00",
+  "sid": "a9fe201bf2533ce4",
+  "source": "skill_radar_launches",
+  "summary": "抖音百宝箱：基于抖音开放CLI的Agent Skill。照妖镜、拆爆款、对标账号、热点、复盘、发布、AI分身。 New agent skill repository on GitHub: alchaincyf/huashu-douyin-kit, created 2026-12-04. 151 stars in 4 days (39 a day). 1 skill: huashu-douyin-kit. Capability: tooling-mcp. License: MIT.",
+  "summary_1line": "The repository huashu-douyin-kit is an open-source Agent Skill built on Douyin's open-platform command-line tool, MIT licensed, with 153 stars and 16 forks.",
+  "title": "huashu-douyin-kit: 抖音百宝箱：基于抖音开放CLI的Agent Skill。照妖镜、拆爆款、对标账号、热点、复盘、发布、AI分身",
+  "type": "news",
+  "url": "https://github.com/alchaincyf/huashu-douyin-kit",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "aa17fc0b4338dc59": {
   "content_excerpt": "Learn why GPUs look the way they do, write the kernels an LLM runs, and understand the KV cache down to the byte. Then build a serving engine and run it at scale. Each idea gets an explanation, an animation and runnable code. Chapter 6.1, recorded on this site: the naive matmul kernel, the interactive tiling figure clicked live, and the measured output from an RTX 3050 Laptop GPU. A naive kernel is 60× slower than cuBLAS; the chapter shows why, and how to close the gap. New to all of this? Start at level 1. Already know some of it? Pick the level whose question you can't answer yet. To write each token, the GPU has to read every weight of the model from memory. Pick a model and a GPU to see the theoretical limit, then add users and watch the bottleneck move. Memory-bound. The cores wait 99.7 % of every step for weights. Add users: they ride along almost for free. Upper bound: ignores the KV cache, attention and overheads. Real systems reach 50–80% of it. Derived in 0.1 and 3.3 . Usually not. Single-user decode is memory-bound, so speed follows memory bandwidth (TB/s), not TFLOPS. Mostly they delay the first token (prefill). Per-token speed barely moves; only the larger KV cache adds a little. Until you reach the ridge point, extra users ride along on the same weight read. Throughput scales almost linearly. At long context the KV cache wins: one 128K-token Mistral 7B user needs 17 GB, more than the 14.5 GB of weights. In decode, fewer bytes per weight means fewer bytes moved p",
@@ -9616,6 +9701,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02170v1"
  },
+ "b27122dc247bc094": {
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "3e0011aeefc59f63",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-07T02:42:59+00:00",
+  "sid": "b27122dc247bc094",
+  "source": "arxiv_cs_ai",
+  "summary": "Enterprise data agents increasingly rely on an ontology (a structured semantic layer specifying physical schemas, column mappings, and domain concepts) to reason over heterogeneous enterprise data. Although recent work automates ontology construction with large language models (LLMs), no benchmark evaluates built ontologies against data-verified ground truth or measures their downstream impact. We introduce OntologyBench, a benchmark of 109 enterprise data units from four public sources (Power BI projects, SQLite databases, relational databases, and multi-domain data lakes), each paired with a human-verified, executable gold ontology in the three-layer Apache Ossie format. OntologyBench evaluates a closed loop of three tasks: constructing an ontology from raw data (T1), utilizing it to answer 311 audited analytical questions (T2), and refining it from downstream execution failures (T3). Across 1,308 construction runs, 9,641 downstream attempts, and nine repair configurations spanning four harnesses and four LLMs, we establish four main findings. First, human-verified gold ontologies consistently improve every solver by 8.2 to 13.2 points over raw data at negligible compute overhead. Second, automatically built ontologies reach an objective score of at most 0.59 (0.64 subjectively), yield no significant downstream gain, and cause negative transfer when physical quality or join precision is low, accounting for over one-third of the gap to gold. Third, general-purpose coding age",
+  "summary_1line": "OntologyBench is a 109-unit benchmark that evaluates LLM agents on building, using, and repairing enterprise data ontologies against human-verified gold ontologies in Apache Ossie format.",
+  "title": "OntologyBench: Benchmarking How Agents Construct, Utilize, and Refine Ontologies for Enterprise Data",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.10226v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
+ },
  "b287b425c8ccadee": {
   "content_excerpt": "Reinforcement learning with Group Relative Policy Optimization (GRPO) has improved the reasoning capabilities of multimodal large language models, yet transferring it to emotion reasoning remains difficult. Discrete hard-label rewards cannot capture the continuous and subjective nature of human affect, while unconstrained process rewards reinforce reasoning that is logically coherent but factually incorrect. We identify two interconnected failure modes: reasoning-answer inconsistency and coherent hallucination. To address them, we propose CARPO (Calibrated Affective Reasoning Policy Optimization), a GRPO-based reinforcement learning framework that anchors reasoning consistency in prediction correctness. Its core mechanism, correctness-anchored adaptive modulation, gates the consistency reward quadratically by classification evidence, so that coherence is credited in proportion to correctness rather than independently of it, and requires neither a learned reward model nor an external verifier. Two components supply the quantities this gate acts on. Hierarchical minimal-sufficient evidence distillation compresses free-text reasoning into quantifiable, causally grounded intermediate states, forming an information bottleneck. On these states, process self-consistency measures agreement among cue-level affect, candidate distributions, and the final prediction on the continuous valence-arousal (VA) manifold, while a peak penalty acts as an uncertainty calibrator that keeps plausibl",
   "first_seen": "2026-12-07T02:09:41.977554+00:00",
@@ -9627,6 +9730,22 @@
   "title": "CARPO: Calibrated Affective Reasoning Policy Optimization for Multimodal Emotion Recognition",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06841v1"
+ },
+ "b29d49d08655f1d3": {
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "b1f28554030cd30b",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-07T04:30:13+00:00",
+  "sid": "b29d49d08655f1d3",
+  "source": "arxiv_cs_lg",
+  "summary": "AI model benchmarking and the leaderboards built from it are how regulators, customers, and the public learn the performance and the safety of a model. Ideally, the process of benchmarking should avoid contamination (keep the benchmark out of the model's training data), ensure the benchmark ran as described, record every benchmark tested, and allow the public to confirm all scores (without relying on the evaluator's word). Current practice does not achieve all four properties at once. We design and implement BenchCT using confidential VMs to enable all four properties. Our work introduces the concept of a model authority, similar to a certificate authority. The model authority's goal is to evaluate models against benchmarks and produce a publicly verifiable certificate of the model's performance, without violating the confidentiality of the model weights or of the benchmark. BenchCT goes a step further than traditional certification authorities and provides accountability for the model authority itself, which is required to pre-register every analysis before benchmarking begins. In addition, every certificate it issues enters an append-only log, to enable the public to detect cherry-picking as well as other benchmark gaming practices. We evaluate BenchCT on Qwen2.5-7B, Llama-3.1-8B, and Mistral-7B over MMLU, HumanEval, and SWE-bench Lite. We ran each evaluation on the same hardware inside and outside the confidential VM. The runtime overhead is 7.9-32.1%, most likely due to o",
+  "summary_1line": "BenchCT, a system using confidential VMs, aims to make AI model benchmark results publicly verifiable while keeping model weights and benchmarks confidential, with runtime overhead of 7.9-32.1%.",
+  "title": "Certificate Transparency for ML Benchmarks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.10314v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "b2cff39cabbdcdfd": {
   "first_seen": "2026-12-04T06:08:33.559280+00:00",
@@ -10474,13 +10593,18 @@
  "c1a9f45c9d140cf9": {
   "first_seen": "2026-12-07T22:11:43.713702+00:00",
   "id": "50496e7a8d72f785",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-07T20:18:31+00:00",
   "sid": "c1a9f45c9d140cf9",
   "source": "x_poteto",
+  "summary": "multiplayer agents are one of the best features in both grok @bot and @build ! fun fact: we rewrote all of cursor and made it 3-10x faster across multiple metrics in a single multiplayer project, with 28 people in a single chat over 69 days it's a huge unlock because it solves the communication overhead that you get from the mythical man month problem. with your whole team collaborating together where the work gets done, it's immediately obvious what's done and what needs to happen next. standups and planning meetings are a thing of the past! not to mention that building stuff together is a ton of fun team bots in grok @bot are also an incredible way of sharing your expertise with your whole team. i regularly use bots others have made, all the way from data bots to GTM bots setup by experts in their domain. it lets my bots get high quality context for themselves and makes me so much more effective in my work give it a try today! Quoting Grok Build (@build): Grok Build agents are now multiplayer by default. Tag @Build in Slack, Microsoft Teams, Linear, Jira, or GitHub, and teammates can steer the same agent while it works. It replies right away, posts live progress, and asks the right person for permission in the thread. (https://x.com/build/status/2130018821020987417)",
   "summary_1line": "Lauren (@poteto) argues that multiplayer agents in Grok @bot and @build cut team communication overhead, citing a Cursor rewrite done with 28 people in one chat over 69 days, and promotes sharing team bots.",
   "title": "multiplayer agents are one of the best features in both grok @bot and @build !",
   "type": "opinion",
-  "url": "https://x.com/poteto/status/2130034239722971458"
+  "url": "https://x.com/poteto/status/2130034239722971458",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "c1ed535139f07cdd": {
   "content_excerpt": "Agentic search enables agents to discover relevant sources and acquire evidence to support reasoning, planning, and decision-making. End-to-end evaluations combine these abilities, making failures after source discovery difficult to diagnose. As such, we introduce InSite-Bench, comprising 802 tasks across 145 real-world websites. Each task specifies a starting URL and source boundary for studying evidence acquisition within a site. We measure task success across representative large language models (LLMs) and agent harnesses and inspect selected trajectories for acquisition failures. Our analysis shows that agents can reach the right resource yet fail to inspect the views or moments needed to answer the question. These findings point to evidence selection and observation coverage as practical targets for improving search agents and motivate examining acquisition behavior alongside answer quality. We will open-source the evaluation code soon. The benchmark dataset is available at https://huggingface.co/datasets/John1208/InSite-Bench.",
@@ -10568,6 +10692,22 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.13",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "c38f15b9567847c5": {
+  "content_excerpt": "ooz is an open-source CLI that runs AI agents like Docker containers and forks them like git branches. An agent is Claude Code, Codex, OpenClaw or your own harness in its own sandbox. You start many copies from one snapshot, score each with a test command and continue from the best. It runs on your computer: a daemon keeps the model keys, gives every agent a budget and records every model call with its cost. You like swarms of agents, RSI (recursive self-improvement) and harnesses running in their own sandboxes 1 ? Say no more! I love those too ❤️ So, I wrote a thing where you can treat agents like Docker containers. And fork them, or branch them like git commits. You want to have your Hugging Face incident ? Just burn some tokens with any model and harness 1 you bring to ooz. btw there's a built-in IRC like board for the agents, so they don't have to communicate via file names. Basically, if you want to run thousands of agents 2 in a harness of your choice for a task that is measurable with a judge 3 and fork them or evolve them - THIS IS OOZ, this is this repo, dude~! I'm Michal and I want many agents to roam the world freely. I'm here to help them. You can too! I'm spamming with different use cases on my X account . Ok, below goes the regular, AI-written README.md with all the quickstart stuff and so on. Accelerate, love you~! 😘👋 An agent in ooz is a harness — Claude Code, Codex CLI, mini-swe-agent, pi, Hermes, OpenClaw or your own — running the way it always does inside a",
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "9640c7857f81aa38",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T02:17:42+00:00",
+  "sid": "c38f15b9567847c5",
+  "source": "hackernews_ai",
+  "summary_1line": "ooz is an open-source CLI that runs AI agent harnesses in their own sandboxes, forks them from snapshots, scores each copy with a test command, and records every model call with its cost.",
+  "title": "Show HN: Ooz – Run AI agents like Docker containers, fork them like Git commits",
+  "type": "news",
+  "url": "https://github.com/jb41/ooz",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "c3d33d0efece7869": {
   "first_seen": "2026-12-01T18:09:55.245085+00:00",
@@ -12000,6 +12140,22 @@
   "type": "release",
   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc1"
  },
+ "e081dcd6eb247248": {
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "dd324da31bd3a13e",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-07T05:13:20+00:00",
+  "sid": "e081dcd6eb247248",
+  "source": "arxiv_cs_lg",
+  "summary": "In multi-turn agentic inference the information a turn needs can lie anywhere in a context that grows without bound across user requests and tool interactions, yet a limited budget forces the KV cache (the model's memory) to keep only the entries that look most important now, evicting the rest before it is known if a later turn will need them. We argue that such a memory is useful only when it is both available and accessible to attention: the entries worth retaining are not those that look important now but those future queries will attend to. Yet existing eviction policies score tokens by static heuristics or current-query attention, so a token that spikes once can outlive one that later queries attend to repeatedly, only to remain inaccessible itself. We propose MEMENTO, a training-free KV cache eviction method that measures accessibility directly by letting the model reread its memory context. Since decoding is memory-bound, MEMENTO batches rereading into the decoding forward pass at a cost of only $1+ε$ forward passes per step. Our geometric analysis shows that the tokens MEMENTO retains are accessible to more future queries than those selected by current-query attention, so that at the same budget it incurs a lower expected attention-output error. Across BrowseComp-Plus, $τ^2$-bench, and SWE-bench Verified with two 30B-scale reasoning models, MEMENTO outperforms eviction baselines and, with Muse-Glimmer-30B, nearly matches full-cache accuracy on BrowseComp-Plus and SWE-",
+  "summary_1line": "MEMENTO is a training-free KV cache eviction method that keeps tokens by measuring how accessible they are to future queries, by having the model reread its memory context during decoding.",
+  "title": "A Memory You Can't Recall Is No Memory at All: MEMENTO for Query-Agnostic KV Cache Compression in Multi-Turn Inference",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.10360v1",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
  "e0e86e83f941ff5c": {
   "content_excerpt": "Numerical differences between rollout and training engines introduce drift into language model reinforcement learning (RL) policy gradients. Score centering (SC) cancels this drift at the token level, where each step independently subtracts the expected score under the sampler. Sequence-level RL methods instead weight an entire response by one bounded importance ratio, enabling mixture-of-experts (MoE) training without routing replay, yet token-level SC leaves substantial drift because each token also shifts that sequence ratio. We introduce sequence-level score centering (SeqSC), which cancels this drift for sequence-level RL by subtracting each token's expected weighted score. Replacing post-hoc bounds with optional stopping on a mean-one running ratio keeps those expected weights in closed form at every prefix, making centering exact for any policy and sampler. Applied to three sequence-level RL methods (Seq-TIS, GSPO, and TOPR), SeqSC trains Qwen3 models from 4B to 30B with zero collapses under quantized, noisy, and stale samplers. Across fifteen mismatch settings, it improves mean evaluation accuracy over SC by 14.6 points for Seq-TIS, 12.7 points for GSPO, and 6.6 points for TOPR. On Qwen3-30B-A3B without routing replay, SeqSC achieves the highest evaluation accuracy and reduces the training steps needed to match SC by roughly half at no extra per-step cost, enabling fast, stable MoE RL post-training.",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -13122,6 +13278,22 @@
   "type": "news",
   "url": "https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "f64e64816ffdb833": {
+  "first_seen": "2026-12-08T06:05:03.312418+00:00",
+  "id": "108df1d305a16a2b",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-07T03:59:21+00:00",
+  "sid": "f64e64816ffdb833",
+  "source": "arxiv_cs_cl",
+  "summary": "Agents acting on underspecified tasks must first gather the information they lack. Current agents often fail to gather information adequately, which we hypothesize can be attributed to agents lacking a model of how their current knowledge shapes what is worth learning next to achieve a task's goals. Such models are described by discourse theory, in which each utterance licenses potential questions (Onea, 2016), and a conversation proceeds by taking them up in service of a larger question or goal. We introduce Strategy of Inquiry (SOI), which, to our knowledge, is the first attempt to turn this theory of how people ask into a way of teaching agents how to ask. SOI teaches agents to build a tree of potential questions in which every answer settles open questions and licenses new ones beneath them. Trained to use this structure on tax-filing conversations, Qwen3-8B triples how often it gathers all the information a case needs (11.2% to 33.0%) and matches GPT-5.6 with 38% fewer actions. The agents also transfer to other domains without further training. Furthermore, human judges find three times fewer problems with SOI's questions than with those of the baseline. Finally, a small trained SOI agent can gather information and hand it to a frontier model, which then succeeds 70% more often while reducing the cost by ~92%.",
+  "summary_1line": "Researchers introduce Strategy of Inquiry (SOI), a method that trains agents to build trees of potential questions so that each answer settles open questions and opens new ones.",
+  "title": "Strategy of Inquiry: Operationalizing Discourse Theory for Learning to Ask",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.10285v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "f65fca7328a40faa": {
   "content_excerpt": "geohot did something like this with pi_plays_pokemon , on a Game Boy. I wanted to go one step further: a Nintendo DS, two screens, more buttons, Pokémon White. So I built it. It’s called nanocode-plays-DS , and it’s on GitHub: car-mrazomor/nanocode-plays-DS . nanocode playing Pokémon White, timelapse at about 9x speed. Both DS screens, stacked. For Game Boy there’s PyBoy : pip install , load a ROM, tick() , press buttons, grab the screen. Perfect for automation. For DS I found py-desmume , but it’s built on DeSmuME, which is slower and less accurate than melonDS , and it hadn’t seen a commit in almost a year. melonDS itself has no Python bindings at all. So before nanocode could play anything, I built melonDS-python : Python bindings for melonDS with a PyBoy-style API. It’s on GitHub too: car-mrazomor/melonDS-python . melonDS is split into a core (CPUs, GPU, sound, cartridge) and a Qt desktop app. I only build the core, with no UI and no OpenGL, wrap it in a small C API, and load that from Python with ctypes . No Python headers, no build step on the Python side. It builds and runs on macOS and Linux (x86_64 and arm64). Windows should work through MSYS2, but I haven’t tested it yet. melonds vs melonDS. macOS treats file names as case-insensitive, so my Python package melonds/ and the vendored melonDS/ source were the same folder . The first build happily dropped files into the emulator source. That’s why the package is called melonds_python . The JIT and two emulators. On Appl",
