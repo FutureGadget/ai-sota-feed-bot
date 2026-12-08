@@ -111,22 +111,23 @@ For each account in the plan:
        const old = new Date(published) <= new Date(since);
        if (old && (i > 0 || xw.kept.length)) xw.stop = true;
        if (old) return;
+       const quote = [...a.querySelectorAll('div[role="link"]')].find(d => d.querySelector('time'));
+       const inQuote = el => !!quote && quote.contains(el);
        const texts = a.querySelectorAll('[data-testid="tweetText"]');
-       const isArticle = !!a.querySelector('[data-testid="article-cover-image"]');
+       const isArticle = [...a.querySelectorAll('[data-testid="article-cover-image"]')].some(e => !inQuote(e));
        const text = read(texts[0]);
        if (!text && !isArticle) return;
        const post = {handle, url, text, published,
          author: (a.querySelector('[data-testid="User-Name"] span') || {}).innerText || '',
          kind: isArticle ? 'article' : 'post'};
-       const quote = [...a.querySelectorAll('div[role="link"]')].find(d => d.querySelector('time'));
-       const inQuote = el => !!quote && quote.contains(el);
-       if (texts[1] && quote) {
+       const qt = quote ? quoted(quote) : null;
+       const qArticle = qt && qt.article && qt.article.title ? qt.article : null;
+       if (quote && (texts[1] || qArticle)) {
          const qLink = [...quote.querySelectorAll('a')].find(x => /\/status\/\d+/.test(x.href));
-         const qt = quoted(quote);
          const qUser = qt && qt.user && qt.user.screen_name;
          let qUrl = qLink ? clean(qLink.href) : null;
          if (!qUrl && qUser && qt.id_str) qUrl = `https://x.com/${qUser}/status/${qt.id_str}`;
-         let qText = read(texts[1]);
+         let qText = texts[1] ? read(texts[1]) : [qArticle.title, qArticle.preview_text].filter(Boolean).join('\n');
          const note = qt && qt.note_tweet && qt.note_tweet.text;
          if (note && note.length > qText.length) {
            qText = note;
@@ -200,7 +201,9 @@ For each account in the plan:
    text. A quote card has no link and is cut off on every page, so the
    snippet reads the quoted post's URL and full text from the card's page
    data; if that data is missing, it keeps the visible text with
-   `url: null`.
+   `url: null`. A post that quotes an X Article is a quote, not an
+   article. Its `quoted.text` is the article's title and preview from the
+   card's page data. Without that data, the post is kept as a plain post.
 3. If `stop` is false, scroll down with `computer` (`scroll`, down), wait 2
    seconds, and rerun the same snippet. It remembers what it read until the
    next `navigate`. Stop after 5 scrolls.
