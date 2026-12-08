@@ -156,6 +156,8 @@
 
     .state { padding:2.2rem 1rem; text-align:center; color:var(--muted);
       border:1px solid var(--border); margin:1.7rem 0 0; }
+    /* Hold the fold until the first render so the footer never paints above it. */
+    section:has(> .state-loading) { min-height:100vh; }
     footer { margin-top:2.2rem; padding-top:.9rem; border-top:1px solid var(--border);
       color:var(--muted); font-size:.875rem; }
 
@@ -227,7 +229,7 @@
     <p class="mr-release-callout"><a href="/models/compare"><strong>Compare cost and intelligence →</strong></a><br>Explore the Pareto frontier with input, output, cache-read and cache-write prices.</p>
 
     <section id="radar" aria-live="polite">
-      <div class="state">Loading the model radar…</div>
+      <div class="state state-loading">Loading the model radar…</div>
     </section>
 
     <footer>

@@ -262,6 +262,24 @@ class SiteChromeContractTest(unittest.TestCase):
                 self.assertIn('id="archiveNext"', html)
                 self.assertIn("configureDirection", html)
 
+    def test_client_rendered_shells_hold_the_fold_while_loading(self) -> None:
+        # Without the reserve the footer paints under a one-line placeholder and
+        # the first render shoves it off screen (CLS 0.53-0.74 measured).
+        shells = {
+            "storyline.html": "content",
+            "models.html": "radar",
+            "playbook.html": "edition",
+            "ko/playbook.html": "edition",
+        }
+        for filename, section in shells.items():
+            with self.subTest(filename=filename):
+                html = (ROOT / "web" / filename).read_text(encoding="utf-8")
+                self.assertIn("section:has(> .state-loading) { min-height:100vh; }", html)
+                self.assertRegex(
+                    html,
+                    rf'<section id="{section}"[^>]*>\s*<div class="state state-loading"',
+                )
+
     def test_generated_page_uses_shared_chrome(self) -> None:
         html = render.render_page(
             title="Test",
