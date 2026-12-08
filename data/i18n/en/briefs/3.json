@@ -14,6 +14,11 @@
   "brief_source": "53909464b6f3a009",
   "written_at": "2026-12-04T08:07:40.057562+00:00"
  },
+ "30e081a5c6494e95": {
+  "brief": "The authors study methods that compress a Transformer's KV cache by keeping some past tokens and adding a compact compensation for the discarded ones. They report that learned compensations help only when all compressed layers are calibrated jointly against the full model's predictions, and give no gain when fitted layer by layer. Their CalKV method corrects the discarded tokens' mean key and value with two small networks, and an adapter that sees no document statistics matches its performance on both models tested. A small, significant additional gain comes from the document's own statistics, larger on Qwen3-8B than on Qwen3-0.6B and not larger on Qwen3-14B. On Qwen3-8B without re-tuning, CalKV lowers loss on long-context-dependent tokens by 0.26 nats for RazorAttention at 25% cache, rising to 0.32 nats at 32K tokens, and adds 1.2-1.8 points on RULER for RazorAttention and CAKE. The gains also carry over to KVzip and to Llama-3.1-8B and Llama-3.2-1B.",
+  "brief_source": "b6e63074d923a6ce",
+  "written_at": "2026-12-08T17:09:56.373799+00:00"
+ },
  "30ed6e256f3fcc9b": {
   "brief": "The authors present MINDI, a training framework that jointly optimizes instance discrimination and semantic knowledge distillation so a single visual backbone learns both object-level and category-level features. Evaluated on six benchmarks (COCO, PASCAL VOC, Cityscapes, ADE20K, LVIS, and iSAID), it separates individual objects better while retaining competitive semantic quality. MINDI-L/16 raises instance ARI over the original DINOv3-L/16 by 20.7 points on LVIS novel, a set of 1,124 categories unseen during MINDI supervision. The frozen features support instance segmentation through a non-parametric procedure, with no learned downstream decoder or gradient-based adaptation. Code is promised to be released publicly.",
   "brief_source": "0730258aaf0f8ad9",

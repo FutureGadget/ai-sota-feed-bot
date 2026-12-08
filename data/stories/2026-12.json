@@ -919,6 +919,18 @@
   "type": "news",
   "url": "https://github.com/kana-ai/edgar"
  },
+ "1330751bcfa088b9": {
+  "content_excerpt": "Lay a sequence along a spiral, one turn per natural cycle (a day, a week, a paragraph). Each token then has two kinds of neighbors: the tokens just before it along the spiral , and the tokens at the same phase in earlier turns along its spoke . Orb attention looks only at those, plus a few learned global hub slots: Each head can use its own period P , so one layer can hold several spoke systems at",
+  "first_seen": "2026-12-08T17:09:58.070076+00:00",
+  "id": "fb22525fbf94ba34",
+  "published": "2026-12-08T06:38:29+00:00",
+  "sid": "1330751bcfa088b9",
+  "source": "hackernews_ai",
+  "summary_1line": "Orb attention arranges a token sequence along a spiral with one turn per natural cycle, letting each token attend to nearby predecessors and same-phase tokens from earlier turns.",
+  "title": "New Attention Mechanism for AI",
+  "type": "news",
+  "url": "https://github.com/richardbigegapersonal/orb-attention"
+ },
  "1337e6b788766846": {
   "content_excerpt": "Release 0.176.0-alpha.2",
   "first_seen": "2026-12-04T04:06:04.036609+00:00",
@@ -2542,6 +2554,18 @@
   "url": "http://arxiv.org/abs/2612.06122v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "30e081a5c6494e95": {
+  "first_seen": "2026-12-08T17:06:28.467344+00:00",
+  "id": "dd035e6a860370a7",
+  "published": "2026-12-07T18:22:13+00:00",
+  "sid": "30e081a5c6494e95",
+  "source": "arxiv_cs_cl",
+  "summary": "Methods that compress the key-value (KV) cache of a pretrained Transformer keep some past tokens and discard the rest, and many add a compact compensation for the discarded tokens, such as their mean key and value. Training-free compensations help little, and the learned ones we designed help only if all compressed layers are calibrated together against the full model's predictions; fitted layer by layer, they give no gain. We ask what such a calibration repairs. Our compensation, CalKV, corrects the discarded tokens' mean key and value with two small networks. Given another document's statistics instead of its own, it keeps 82-92% of its gain, and an adapter of the same size that sees no statistics matches it on both models we tested. What joint calibration repairs is therefore mostly a systematic shift that does not depend on the discarded content, which explains why a recurrent state that stores 65 times more does no better; the document's own statistics add a small, significant part, larger on Qwen3-8B than on Qwen3-0.6B and no larger on Qwen3-14B. The repair is cheap and applies broadly. On Qwen3-8B, without re-tuning, CalKV lowers the loss on tokens that depend on long context by 0.26 nats for RazorAttention at 25% of the cache, a gain that replicates on a fresh held-out set registered in advance and reaches 0.32 nats at 32K tokens, adds 1.2-1.8 points on RULER for RazorAttention and CAKE, improves KVzip, the strongest selector we tested, and carries over to Llama-3.1-8",
+  "summary_1line": "The paper examines why learned compensation for discarded tokens in compressed KV caches helps only under joint calibration, and finds the repair is mostly a content-independent systematic shift.",
+  "title": "What Learned KV-Cache Compensation Actually Repairs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11620v1"
+ },
  "30ed6e256f3fcc9b": {
   "first_seen": "2026-12-04T11:07:30.509942+00:00",
   "id": "4a6765e5f7c26fd3",
@@ -4072,6 +4096,22 @@
   "title": "JoyTwin: Acting While Thinking in Real-Time 3D Games",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07498v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "4bbbe693705877d1": {
+  "first_seen": "2026-12-08T17:06:28.467344+00:00",
+  "id": "4c2c344ec2d36d12",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-07T17:34:03+00:00",
+  "sid": "4bbbe693705877d1",
+  "source": "arxiv_agent_systems_research",
+  "summary": "From factory scheduling to robot fleets, many AI systems rely on autonomous agents that pursue individual preferences while competing for limited resources. Their success depends not only on how well agents coordinate, but also on the alternatives they generate before coordination begins. Poor alternatives can force inefficient outcomes or make feasible coordination impossible, regardless of the coordination method used. We introduce Compass, an innovative decentralized planning-coordination refinement framework that addresses this overlooked limitation. Agents first optimize their selections from alternatives derived from an earlier optimization process, ensuring that a high-performing feasible solution remains available. Coordination outcomes then guide agents to refine their alternatives and improve subsequent selections. Furthermore, Compass improves decentralized coordination approaches by permitting temporary constraint violations during exploration, preventing the refinement cycle from repeatedly reverting to its current feasible reference. Experiments on scheduling and routing problems show that the novel interplay of iterative refinement and temporary constraint violations produces significant performance improvements. The results further suggest a general direction for multi-objective, multi-agent optimization in which planning and coordination jointly evolve the decision spaces.",
+  "summary_1line": "Researchers introduce Compass, a decentralized framework in which agents refine their alternatives through coordination feedback and permit temporary constraint violations, with experiments reported on scheduling and routing problems.",
+  "title": "Decentralized Planning-Coordination Refinement via Exploration of Temporary Constraint Violations",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11549v1",
   "why_it_matters": "Matches feed focus: agent."
  },
  "4be7607258af0ddd": {
@@ -5834,6 +5874,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06759v1"
  },
+ "65af496f60cfb736": {
+  "content_excerpt": "For the past few years, most of the work of building agents has gone into getting a model to do a sufficient job at a given task. Models and harnesses are now good enough that we can push agents to do more: to work on loftier goals rather than one-off tasks. We're calling this new category of agents persistent agents , which: The hardest part of building agents has always been getting them to behave the way you want them to. Because persistent agents are more autonomous, you can't simply specify exact behavior without stripping away that autonomy. Instead, it helps to look at their behavior through three lenses: In this white paper, we'll discuss how the industry has advanced to the persistent agent architecture, the core characteristics that define agents in this new category, and how LangSmith , the platform for agent engineering, is uniquely suited to help teams design, observe, and govern how these agents behave. Since the release of ChatGPT four years ago, there have been a few notable step changes that broadened what work could be done with LLMs: Throughout this paper we'll refer back to these examples and how they embody the characteristics of persistent agents. We've seen four pillars emerge that help to define persistent agents. Many of these characteristics played important roles in previous eras of agents, but persistent agents bundle them for more autonomous capabilities. Most agents work on one-off tasks and stop when the task is done. Persistent agents work towa",
+  "first_seen": "2026-12-08T17:06:28.467344+00:00",
+  "id": "9489603b702b3405",
+  "image_url": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18366e2465b77aad20a9ad_persistent-agents-cover-a-v5.png",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T16:45:00+00:00",
+  "sid": "65af496f60cfb736",
+  "source": "langchain_blog",
+  "summary": "Persistent agents work toward goals, stay always on, improve over time, and span teams and tools. Learn how to design, observe, and govern their behavior.",
+  "summary_1line": "LangChain's blog introduces 'persistent agents', a new category of agents that work toward ongoing goals rather than one-off tasks, and outlines four defining pillars.",
+  "title": "Building Persistent Agents",
+  "type": "news",
+  "url": "https://www.langchain.com/blog/building-persistent-agents",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "6725bc972e3828c8": {
   "first_seen": "2026-12-08T09:08:36.973259+00:00",
   "id": "0188832101638e85",
@@ -6122,6 +6180,24 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.15",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "6cad49a270ff9675": {
+  "content_excerpt": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Perplexity’s agents run on NVIDIA GPUs in the cloud and, through Portable Computer, locally on NVIDIA DGX Spark, RTX Spark PCs and RTX GPUs, with NVIDIA Nemotron powering multi-model orchestration and the on-device agent. For enterprises, each layer handles a distinct part of the job: generating answers, choosing where work runs and controlling what an agent can access. Orchestrating and running models at scale requires high-throughput, low-latency infrastructure across both the data center and the desktop. Perplexity uses NVIDIA technology for each: Perplexity is a member of the Nemotron Coalition and a contributor to the upcoming NVIDIA Nemotron 4 model family , announced at NVIDIA GTC Washington, D.C. Also announced at the event, Perplexity is harnessing OpenShell secure runtime to enforce isolated sandbox execution and policy governance for Perplexity Portable Computer on Windows. OpenShell establishes strict boundaries around file-system and network access, ensuring agent interactions with enterprise systems remain secure, auditable and compliant. Following an internal pilot, which ran more than two million sessions averaging 15 agent actions each, teams across worldwide field operations, GeForce business planning, autonomous vehicle engineering and IT are using Perplexity Computer to turn multi-step resear",
+  "first_seen": "2026-12-08T17:06:28.467344+00:00",
+  "id": "ad0458397bb7903d",
+  "image_url": "https://blogs.nvidia.com/wp-content/uploads/2026/12/logo-lockup-social-perplexity-press-1920x1080-6050229-r3.png",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T16:12:03+00:00",
+  "sid": "6cad49a270ff9675",
+  "source": "nvidia_blog",
+  "summary": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Inside NVIDIA, Perplexity’s agent platform helps teams work faster and more accurately by connecting internal knowledge with outside research, from field operations and executive strategy to cookie compliance and operations automation. Following […]",
+  "summary_1line": "Perplexity extends its Perplexity Computer agents to local machines, running on NVIDIA GPUs in the cloud and on NVIDIA DGX Spark, RTX Spark PCs and RTX GPUs with Nemotron models.",
+  "title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+  "type": "news",
+  "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "6cc649b4455bf284": {
   "content_excerpt": "Arrumo AI Video Editor: a free, open-source desktop app where an AI agent writes, designs, voices and cuts your videos, and you approve every step. Describe the video. An AI agent writes, designs, voices and cuts it in your brand. You approve every step. Every video on our channel is made entirely in Arrumo: the agent wrote the script, designed the animations, voiced and cut it, and wrote the titl",
