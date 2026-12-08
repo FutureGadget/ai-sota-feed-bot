@@ -322,6 +322,178 @@
     }
   } catch {}
 
+  // ------------------------------------------------------------------- sheet
+  // The one modal of the Editor's Desk and the iPhone install sheet
+  // (web/install.js, through globalThis.aiFeedSheet). At phone width it is a
+  // bottom sheet: it slides up, slides back down to close, and follows a finger
+  // dragged down from its head, or from its content scrolled to the top.
+  const phoneSheet = globalThis.matchMedia?.("(max-width: 640px)");
+  const reducedMotion = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const CLOSE_ICON =
+    '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  const createSheet = ({ className, title }) => {
+    const dialog = document.createElement("dialog");
+    dialog.className = `site-dialog ${className}`;
+    const panel = document.createElement("div");
+    panel.className = "site-dialog-panel";
+    const head = document.createElement("div");
+    head.className = "site-dialog-head";
+    const grabber = document.createElement("span");
+    grabber.className = "site-sheet-grabber";
+    grabber.setAttribute("aria-hidden", "true");
+    const heading = document.createElement("h2");
+    heading.id = `site-dialog-${className}`;
+    heading.tabIndex = -1;
+    heading.textContent = title;
+    dialog.setAttribute("aria-labelledby", heading.id);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "site-dialog-close";
+    close.setAttribute("aria-label", tr("common.close", "Close"));
+    close.innerHTML = CLOSE_ICON;
+    head.append(grabber, heading, close);
+    panel.append(head);
+    dialog.append(panel);
+    document.body.append(dialog);
+
+    // The desk can be taller than the panel (latest updates plus every
+    // destination). macOS hides overlay scrollbars, so without a hint the cut
+    // menu reads as broken; fade the bottom edge while there is more to scroll.
+    const syncScrollHint = () => {
+      const scrollable = panel.scrollHeight > panel.clientHeight + 2;
+      panel.classList.toggle("is-scrollable", scrollable);
+      panel.classList.toggle("is-scrolled", panel.scrollTop > 0);
+      panel.classList.toggle(
+        "at-scroll-end",
+        panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2
+      );
+    };
+    panel.addEventListener("scroll", syncScrollHint, { passive: true });
+
+    let scrollY = 0;
+    let closing = null;
+    let slide = null;
+    let drag = null;
+    const open = () => {
+      scrollY = window.scrollY;
+      dialog.showModal();
+      root.classList.add("site-dialog-open");
+      window.addEventListener("resize", syncScrollHint, { passive: true });
+      // The title, not Close: WebKit rings a button focused after a tap.
+      heading.focus({ preventScroll: true });
+      requestAnimationFrame(syncScrollHint);
+    };
+    const shut = () => {
+      if (!dialog.open) return Promise.resolve();
+      closing ||= new Promise((resolve) => {
+        dialog.addEventListener("close", resolve, { once: true });
+        if (!phoneSheet?.matches || reducedMotion?.matches) {
+          dialog.close();
+          return;
+        }
+        // The backdrop's fade ends on the dialog too; wait for the sheet's.
+        const onEnd = (event) => {
+          if (event.animationName === "site-sheet-out") dialog.close();
+        };
+        slide = { onEnd, timer: setTimeout(() => dialog.close(), 400) };
+        dialog.addEventListener("animationend", onEnd);
+        dialog.classList.add("is-closing");
+      });
+      return closing;
+    };
+    close.addEventListener("click", shut);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) shut();
+    });
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      shut();
+    });
+    const settle = () => {
+      drag = null;
+      dialog.classList.remove("is-dragging");
+      dialog.style.removeProperty("transform");
+    };
+    // Any close, including one the browser makes without the slide (a second
+    // Escape), ends the slide, or its timer would close the sheet reopened.
+    dialog.addEventListener("close", () => {
+      if (slide) {
+        clearTimeout(slide.timer);
+        dialog.removeEventListener("animationend", slide.onEnd);
+        slide = null;
+      }
+      closing = null;
+      settle();
+      dialog.classList.remove("is-closing");
+      root.classList.remove("site-dialog-open");
+      window.removeEventListener("resize", syncScrollHint);
+      window.scrollTo(0, scrollY);
+    });
+
+    // Once WebKit scrolls for a touch, the page can no longer cancel its moves,
+    // so a move down from the top is held from the start; the sheet follows only
+    // past DRAG_SLOP, so a tap that drifts does not nudge it. Any move up is a
+    // scroll. A second finger puts the sheet back.
+    const DRAG_SLOP = 6;
+    dialog.addEventListener(
+      "touchstart",
+      (event) => {
+        if (drag?.moving) {
+          settle();
+          return;
+        }
+        drag = null;
+        if (!phoneSheet?.matches || closing || event.touches.length !== 1) return;
+        const fromHead = head.contains(event.target) && !close.contains(event.target);
+        if (!fromHead && panel.scrollTop > 0) return;
+        drag = { fromHead, startY: event.touches[0].clientY, lastY: 0, lastT: 0, speed: 0, offset: 0, moving: false };
+      },
+      { passive: true }
+    );
+    dialog.addEventListener(
+      "touchmove",
+      (event) => {
+        if (!drag) return;
+        const y = event.touches[0].clientY;
+        if (!drag.moving) {
+          const dy = y - drag.startY;
+          if (!event.cancelable || dy < 0 || (!drag.fromHead && panel.scrollTop > 0)) {
+            drag = null;
+            return;
+          }
+          event.preventDefault();
+          if (dy < DRAG_SLOP) return;
+          Object.assign(drag, { moving: true, startY: y, lastY: y, lastT: event.timeStamp });
+          dialog.classList.add("is-dragging");
+          return;
+        }
+        event.preventDefault();
+        drag.speed = (y - drag.lastY) / Math.max(1, event.timeStamp - drag.lastT);
+        drag.lastY = y;
+        drag.lastT = event.timeStamp;
+        drag.offset = Math.max(0, y - drag.startY);
+        dialog.style.transform = `translateY(${drag.offset}px)`;
+      },
+      { passive: false }
+    );
+    const release = () => {
+      if (!drag?.moving) {
+        drag = null;
+        return;
+      }
+      const { offset, speed } = drag;
+      dialog.classList.remove("is-dragging");
+      drag = null;
+      if (offset > dialog.offsetHeight / 4 || (offset > 32 && speed > 0.5)) shut();
+      else dialog.style.removeProperty("transform");
+    };
+    dialog.addEventListener("touchend", release);
+    dialog.addEventListener("touchcancel", release);
+
+    return { dialog, panel, open, shut };
+  };
+  globalThis.aiFeedSheet = createSheet;
+
   const chrome = document.querySelector(".site-chrome");
   const nav = chrome?.querySelector(".site-nav-fallback");
   const actions = chrome?.querySelector(".site-actions-fallback");
@@ -606,71 +778,6 @@
   };
   groupNavigation();
 
-  const createDialog = ({ className, title, trigger, content }) => {
-    const dialog = document.createElement("dialog");
-    dialog.className = `site-dialog ${className}`;
-    const panel = document.createElement("div");
-    panel.className = "site-dialog-panel";
-    const head = document.createElement("div");
-    head.className = "site-dialog-head";
-    const heading = document.createElement("h2");
-    const headingId = `site-dialog-${className}`;
-    heading.id = headingId;
-    heading.textContent = title;
-    dialog.setAttribute("aria-labelledby", headingId);
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "site-dialog-close";
-    close.textContent = tr("common.close", "Close");
-    head.append(heading, close);
-    panel.append(head, content);
-    dialog.append(panel);
-    document.body.append(dialog);
-
-    // The desk can be taller than the panel (latest updates plus every
-    // destination). macOS hides overlay scrollbars, so without a hint the cut
-    // menu reads as broken; fade the bottom edge while there is more to scroll.
-    const syncScrollHint = () => {
-      const scrollable = panel.scrollHeight > panel.clientHeight + 2;
-      panel.classList.toggle("is-scrollable", scrollable);
-      panel.classList.toggle(
-        "at-scroll-end",
-        panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2
-      );
-    };
-    panel.addEventListener("scroll", syncScrollHint, { passive: true });
-    window.addEventListener("resize", syncScrollHint, { passive: true });
-    requestAnimationFrame(syncScrollHint);
-
-    trigger.setAttribute("aria-haspopup", "dialog");
-    trigger.setAttribute("aria-expanded", "false");
-
-    let scrollY = 0;
-    const open = () => {
-      scrollY = window.scrollY;
-      trigger.setAttribute("aria-expanded", "true");
-      dialog.showModal();
-      root.classList.add("site-dialog-open");
-      close.focus();
-      requestAnimationFrame(syncScrollHint);
-    };
-    const shut = () => {
-      if (dialog.open) dialog.close();
-    };
-    trigger.addEventListener("click", open);
-    close.addEventListener("click", shut);
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) shut();
-    });
-    dialog.addEventListener("close", () => {
-      root.classList.remove("site-dialog-open");
-      window.scrollTo(0, scrollY);
-      trigger.setAttribute("aria-expanded", "false");
-      trigger.focus();
-    });
-    return dialog;
-  };
-
   const deskContent = document.createElement("div");
   deskContent.className = "site-desk-content";
   deskContent.append(nav);
@@ -769,19 +876,19 @@
   globalThis.aiFeedInstall.onChange(syncInstallRow);
   deskContent.prepend(installRow);
 
-  const deskDialog = createDialog({
-    className: "site-browse-dialog",
-    title: tr("chrome.desk", "Editor's Desk"),
-    trigger: browseButton,
-    content: deskContent,
+  const desk = createSheet({ className: "site-browse-dialog", title: tr("chrome.desk", "Editor's Desk") });
+  desk.panel.append(deskContent);
+  browseButton.setAttribute("aria-haspopup", "dialog");
+  browseButton.setAttribute("aria-expanded", "false");
+  desk.dialog.addEventListener("close", () => {
+    browseButton.setAttribute("aria-expanded", "false");
+    browseButton.focus();
   });
 
-  const closeDesk = () =>
-    new Promise((resolve) => {
-      deskDialog.addEventListener("close", resolve, { once: true });
-      deskDialog.close();
-    });
+  const closeDesk = desk.shut;
   browseButton.addEventListener("click", () => {
+    browseButton.setAttribute("aria-expanded", "true");
+    desk.open();
     if (!installRow.hidden) globalThis.aiFeedInstall.shown("desk");
     if (pushSupport !== "none") {
       loadPush().then(

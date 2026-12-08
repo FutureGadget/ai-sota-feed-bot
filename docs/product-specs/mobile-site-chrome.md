@@ -228,8 +228,10 @@ text zoom requires it.
 Required behavior:
 
 - Use a native `<dialog>` when practical, with a robust fallback.
-- Provide a visible `Editor's Desk` heading and visible `Close` button.
-- Move focus into the dialog when it opens.
+- Provide a visible `Editor's Desk` heading and a visible close button: an X
+  in a disc, whose accessible name is `Close` in the page's language.
+- Move focus to the dialog's heading when it opens. Focusing Close after a tap
+  drew WebKit's focus ring around it; Tab reaches Close from the heading.
 - Keep focus within the dialog while open.
 - Close on Escape, Close, or backdrop interaction.
 - Restore focus to the Editor's Desk button after closing.
@@ -240,6 +242,28 @@ Required behavior:
 - Do not require drag or swipe gestures.
 - Respect `prefers-reduced-motion`.
 - Do not nest another disclosure inside Editor's Desk.
+
+At 640px and below, the dialog is a bottom sheet in the browser and in the
+Home Screen app alike (`createSheet` in `web/site-chrome.js`, which the install
+sheet in `web/install.js` also uses):
+
+- It spans the screen's width, grows with its content up to just under the
+  status bar (`env(safe-area-inset-top)`), and shows a grabber at the top.
+- It slides up when it opens and back down when it closes, by any of the ways
+  above. With reduced motion it appears and closes at once.
+- It follows a finger dragged down from its head, or from its content when the
+  content is scrolled to the top. Released past a quarter of its height, or
+  flicked down faster than 0.5px a millisecond, it closes; otherwise it goes
+  back. A drag that starts up, or on scrolled content, scrolls the content.
+- The rule under the head shows only while content is scrolled beneath it.
+
+Inside the Desk, the latest updates are one of its groups, not a card: the
+same muted group label, rows inset like the destination links, and each row
+tappable as a whole. A row's section, status and date share one line.
+
+| Before (Home Screen app, 2026-12-07) | After | After, dark |
+|---|---|---|
+| ![Desk before](../assets/desk-sheet-2026-12-08/desk-app-before-en-light.jpg) | ![Desk after](../assets/desk-sheet-2026-12-08/desk-app-after-en-light.jpg) | ![Desk after, dark](../assets/desk-sheet-2026-12-08/desk-app-after-en-dark.jpg) |
 
 Editor's Desk contains ordinary navigation links, not ARIA tabs. Each full
 destination row is tappable and includes a short purpose line. Settings/actions

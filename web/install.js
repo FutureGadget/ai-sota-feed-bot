@@ -123,19 +123,17 @@ export function openInstallSheet({ browser = "safari", version = safariVersion(n
   if (existing?.open) return existing;
   existing?.remove();
 
-  const dialog = el("dialog", "site-dialog site-install-dialog");
-  const panel = el("div", "site-dialog-panel");
-  const head = el("div", "site-dialog-head");
-  const heading = el("h2", "", tr("install.title", "Put LLM Digest on your Home Screen"));
-  heading.id = "site-dialog-site-install-dialog";
-  dialog.setAttribute("aria-labelledby", heading.id);
-  const close = el("button", "site-dialog-close", tr("common.close", "Close"));
-  close.type = "button";
-  head.append(heading, close);
-
+  // A page loaded before a deploy runs the older site-chrome.js, which has no
+  // shared sheet; the reload brings the one this file needs.
+  if (typeof globalThis.aiFeedSheet !== "function") {
+    location.reload();
+    return null;
+  }
+  const sheet = globalThis.aiFeedSheet({ className: "site-install-dialog", title: tr("install.title", "Put LLM Digest on your Home Screen") });
+  const { dialog, panel } = sheet;
   const body = el("div", "site-install");
   const list = el("ol", "site-install-steps");
-  panel.append(head, body);
+  panel.append(body);
   if (copy) {
     const slot = el("div", "site-transfer-slot site-install-copy");
     body.append(slot);
@@ -145,8 +143,6 @@ export function openInstallSheet({ browser = "safari", version = safariVersion(n
     );
   }
   body.append(list);
-  dialog.append(panel);
-  document.body.append(dialog);
 
   for (const step of sheetSteps({ browser, version })) {
     const item = el("li");
@@ -157,20 +153,7 @@ export function openInstallSheet({ browser = "safari", version = safariVersion(n
     list.append(item);
   }
 
-  const root = document.documentElement;
-  const shut = () => {
-    if (dialog.open) dialog.close();
-  };
-  close.addEventListener("click", shut);
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) shut();
-  });
-  dialog.addEventListener("close", () => {
-    root.classList.remove("site-dialog-open");
-    dialog.remove();
-  });
-  dialog.showModal();
-  root.classList.add("site-dialog-open");
-  close.focus();
+  dialog.addEventListener("close", () => dialog.remove());
+  sheet.open();
   return dialog;
 }
