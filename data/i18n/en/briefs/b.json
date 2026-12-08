@@ -109,6 +109,11 @@
   "brief_source": "336037b053fa2a47",
   "written_at": "2026-12-04T23:10:38.691137+00:00"
  },
+ "b8681c4d1c3f4317": {
+  "brief": "The study tests whether linear activation detectors for safety behaviours such as harmful content, prompt injection and persona drift can be carried over to a different model. A ridge regression between the old and new models' activations, fit on a few hundred unlabelled user chats, converts each existing detector for the new model. Across eight models from five families and seven behaviours, a moved detector reaches within about 0.02 AUROC of one retrained on all labelled texts, and the translator costs roughly as much as five retrained detectors. With some labelled texts for the new model, refitting the moved detector beats training from scratch on those same texts. Detectors trained only on English also flag these behaviours in seven other languages, and this holds after they are moved.",
+  "brief_source": "1b120832a56d6e75",
+  "written_at": "2026-12-08T13:10:17.806930+00:00"
+ },
  "b8e046f8f19eeeee": {
   "brief": "Ahmad, Kim and Le Van, from the alphaXiv team, were interviewed for Latent Space ahead of NeurIPS in Sydney and asked which 2026 papers they would revisit. Their picks include Recursive Language Models, which lets a model break up long prompts and spend more compute on hard sections, and Finetuning with Sampling, which reshapes expert examples to be closer to the model's own outputs. The team also highlights DFlash, a diffusion-based token drafter, paired with DSpark, which adjusts verification as server load rises. Two looped-transformer papers, Fixed-Point Reasoners and How Much Is One Recurrence Worth?, examine when to stop looping and how much capacity a reused layer adds. The interview also covers LeJEPA, MiMo-V2.6, and a call for a major version bump for DeepSeek-V4.1-Flash, citing its causal encoder–decoder and much smaller KV cache.",
   "brief_source": "df21f5697cd5d724",
@@ -174,6 +179,11 @@
   "brief_source": "80f340a71ad22ba9",
   "written_at": "2026-12-04T05:08:51.402590+00:00"
  },
+ "bde9b678a7c1fa51": {
+  "brief": "The study edits the deciding value at the end of a queried record chain, which flips the correct binary answer, to probe what confidence scores can reveal. In eleven of twelve open models ranging from 7B to 763B parameters, most correct answers beyond one hop are lucky, yet confidence still ranks them above their wrong counterparts with AUROC between 0.59 and 0.72. A second edit to chain ends the question did not ask about shows that much of this signal is pooled across the page rather than specific to the question, and the pooled part shrinks to at most 0.35 of its six-end size as chain ends grow from 6 to 36. On Wikipedia date comparisons, confidence carries a weaker signal in ten of eleven models when people are reached through a film than when the question names them. Under explicit error and escalation costs, even the best confidence threshold recovers a median of 3% of the gain of an oracle router, at most 23%, so engineers using confidence gates to decide when to spend more computation should not expect large savings from threshold recalibration alone.",
+  "brief_source": "f02c4ad0956df0ee",
+  "written_at": "2026-12-08T13:10:19.907159+00:00"
+ },
  "be3f4c69479bd8b5": {
   "brief": "The project applies three memory-hygiene practices to coding agents: provenance on every fact, contradiction checks when new information conflicts with old, and a librarian that prunes stale material. It reads Claude Code's folders under ~/.claude/projects, including memory notes, session transcripts, prompt history, skills and MCP configuration. Its tool catalog groups an agent's tools by user intent and uses measured usage to reveal unused tools that can be removed. Nothing changes a file during checks; memory changes only through explicit commands that log a reason and can be undone. For harnesses that cannot run shell commands, it offers five read-only MCP tools (recall, note, check_before_write, find_tool, library_status), which the documentation says should be registered only when needed.",
   "brief_source": "0cccd4f88807b916",
@@ -193,6 +203,11 @@
   "brief": "Nacra is a lightweight control plane that manages the execution of interactive agent environments across heterogeneous compute and sandboxes, decoupled from GPU serving and training. It uses a single control-plane service with an append-only, hash-chained event log, serving both human operators through CLI and HTTP and AI coding agents through MCP under server-enforced permissions and human-only approval gates. Placement, qualification, and reward-hacking audits are delegated to user-written CEL policies and LLM judges, and infrastructure faults, voided exploits, and stale runs are guaranteed to never carry numeric rewards. In the reported tests, a single process sustained 344 trials per minute, passed a 2,144-call authorization audit with zero mismatches, cut rollout storage by 5.6x, and shipped built-in adapters for Harbor, OpenEnv, and NeMo Gym.",
   "brief_source": "76dc172187cf5bad",
   "written_at": "2026-12-07T03:07:55.597472+00:00"
+ },
+ "bf46cb52dca4b69f": {
+  "brief": "The authors show that a selector can pass a public audit while its lowest possible correctness among all audit-matching selectors is zero, even when its score is well calibrated and its AUROC approaches one. They characterize this correctness floor on fixed candidate pools and give a failure-capacity criterion for when it is zero, computed with min-cost flow. Committing the served batch before a hidden random fingerprint is drawn blocks coordinated cross-prompt changes but not within-prompt changes that preserve each prompt's record. In experiments on five cached domains and six fresh generators, detection and correctness rank selectors in opposite orders. On 60 held-out batches, a test-label-free batch optimizer inside a 60-coordinate 95% acceptance region passes every batch with a median correctness drop of 7.2 points, while frozen selection rules pass 0 and 13 of 60.",
+  "brief_source": "20f58b1713f5ac77",
+  "written_at": "2026-12-08T13:10:23.157499+00:00"
  },
  "bf5f7c2f59680b59": {
   "brief": "Leaderboards compress many systems into one automatic score, which makes close comparisons fragile when the scoring oracle is weak, the sample is finite, or contamination is possible. RankCert turns stated audit, contamination and finite-sample bounds into clean-performance intervals, certified partial orders, and deployment gates with false discovery rate control. The framework certifies only the decisions that survive these budgets and abstains on the rest, treating no-go decisions as valid outputs. In experiments on several code, instruction-following and judge-based leaderboards, coarse tier structure was certified while closely scored pairs generally were not, though some deployment-relevant conclusions stayed certifiable throughout.",
