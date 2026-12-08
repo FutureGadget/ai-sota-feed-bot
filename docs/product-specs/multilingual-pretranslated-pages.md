@@ -127,8 +127,9 @@ before missing.
 `config/locales.json`, one after another, with at most 400 pages and 30 minutes
 per language. It runs after each push that changes the English of a storyline,
 topic, concept or Playbook edition, and daily at 23:30 UTC. A changed page so
-shows its English for about the time a run and a deploy take, where it waited
-up to 24 hours for the nightly run until 2026-12-08. Storylines, foundations
+shows its English for about the time a run and a deploy take (14 minutes from
+the storyline routine's push to the live translation on 2026-12-08), where it
+waited up to 24 hours for the nightly run until then. Storylines, foundations
 and topics are durable and always eligible, so a new language catches up on
 them within about three runs.
 Stories are eligible only within 2 days of publication, so the archive of about
