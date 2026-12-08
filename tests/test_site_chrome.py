@@ -288,6 +288,7 @@ class SiteChromeContractTest(unittest.TestCase):
             "models.html": "radar",
             "playbook.html": "edition",
             "ko/playbook.html": "edition",
+            "playbook-lab.html": "labRecord",
         }
         for filename, section in shells.items():
             with self.subTest(filename=filename):
