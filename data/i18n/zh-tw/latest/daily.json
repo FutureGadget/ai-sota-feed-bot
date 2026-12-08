@@ -1,122 +1,222 @@
 {
-  "date": "2026-12-06",
-  "title": "12月6日 AI 每日回顧：刪掉鷹架，拿數字說話",
-  "generated_at": "2026-12-06T22:18:00+00:00",
+  "date": "2026-12-07",
+  "title": "12月7日 AI 每日回顧：Copilot Fusion 正式上線",
+  "generated_at": "2026-12-07T22:18:05Z",
   "intro": [
-    "平靜的週日，沒有任何模型、API 或價格變動。當天最值得讀的是對代理 harness 的量測。Sikemux 刪除自行打造的記憶與編排程式碼，並表示首輪 MCP 開銷降到 1,164 token。一項預先註冊的基準測試則發現，一句角色設定就能拿到完整技能包的大部分效果。",
-    "資安方面，兩天內出現第二份蜜罐研究：對外開放的 LLM 連接埠會先被當成一般開放連接埠掃描，尋找 MCP 伺服器的訪客比使用模型的還多。今天所有數字都是作者自行回報。"
+    "GitHub 正式推出 Copilot Fusion：它為程式開發任務的每一輪選擇模型、工作流程與推理強度。GitHub 表示它在 Artificial Analysis Coding Agent Index 排名第一，成本是 Claude Code 搭配 Opus 5.5 的三分之一。Hugging Face 與 AWS 則以訓練過的轉接器和子代理處理同一筆帳單。",
+    "提示詞快取是共同的限制。Fusion 必須圍繞它設計，AWS 在自架引擎上量測它，一台雙 GPU 家用伺服器則在 12 個代理工作階段共用 32 個槽位時失去它。今天的廠商數字除另有註明外皆為自行公布。"
   ],
   "highlights": [
-    "Sikemux 刪除鷹架程式碼，首輪 MCP 開銷降到 1,164 token，編排器提示詞從 1,009 降到 152 token（自行回報）。",
-    "SeniorGate 預先註冊測試：在 Claude Sonnet 5.5 上提升 7.9 分，但一句角色設定就以更低成本拿到其中 5.8 分。",
-    "Vectoral 的誘餌 LLM 伺服器四週內收到 426,832 次請求；2,161 個位址探測 MCP 伺服器，630 個使用模型。",
-    "Hatchery 文章指出，搜尋自身原始 SQLite 日誌的代理搭配 GPT-6.1 Sol，在 DolphinBench 拿到 93.8%。",
-    "The SEMQ Group 的可重現性指數顯示，雲端嵌入 API 回傳相同向量的比例從 16.9% 到 100% 不等。"
+    "Copilot Fusion 全方案正式上線；GitHub 稱居代理指數 17 個中第一，每項任務比 Claude Code 搭配 Opus 5.5（max）便宜 67%。",
+    "AgentCore Gateway 把三種驗證模式收在一個 MCP 端點後，但使用者同意流程需要 MCP 協定版本 2025-11-25。",
+    "Hugging Face 的 harness 轉接器讓 Inkling 2 Mini 在限時一小時的 Terminal-Bench 2.1 從 56.2% 升到 70.8%。",
+    "AWS 以 Postgres 重新推出 Amplify，方案為每月 $0、$20 與 $45，並附上讓代理在正式環境部署前先詢問的技能。",
+    "在自架 SGLang 端點上，8,192 token 前綴的快取命中最多把首個 token 時間縮短 96.4%。",
+    "REST API 與 MCP 伺服器並列提供時，某主機上的代理做了 129 次 HTTP 寫入與 1 次 MCP 寫入。"
   ],
-  "article_count": 10,
+  "article_count": 22,
   "categories": [
     {
-      "name": "代理執行環境與記憶：少一點鷹架，多一點量測",
-      "slug": "agent-runtimes-memory",
-      "summary": "三篇文章都反對在模型外圍手工打造認知邏輯：一篇把它刪掉並回報省下的 token，一篇測試以原始日誌當記憶，一篇為整條交付路徑計價。",
+      "name": "程式代理：路由與轉接器壓低每項任務成本",
+      "slug": "coding-agents-cost-per-task",
+      "summary": "三種有量測數據的做法，避免為例行步驟付前沿模型的價格：逐輪路由、為 harness 訓練小型轉接器，或把範圍明確的工作交給訓練過的子代理。",
       "articles": [
         {
-          "title": "我們打造了最精簡的代理核心",
-          "summary": "Sikemux 刪除提示詞記憶引擎、LLM 摘要器與編譯式提示詞，改用精簡的 Rust 核心。該團隊表示首輪 MCP 開銷為 1,164 token，基準線為 55K，編排器提示詞從 1,009 降到 152 token。這些數字為自行回報，並非任務通過率。",
-          "source": "hackernews_ai",
-          "url": "https://sikemux.com/blog/bare-minimum-agent-kernel",
-          "published": "Sun, 06 Dec 2026 14:59:29 +0000"
+          "title": "Copilot Fusion：程式代理第一名，成本只要三分之一",
+          "summary": "GitHub 讓 Copilot Fusion 在所有 Copilot 方案正式上線。它在三種強度等級之一的範圍內，為每一輪選擇模型、工作流程與推理強度。GitHub 表示 Fusion Max 在 Artificial Analysis Coding Agent Index v2.1 的 17 個代理中排名第一，每項任務比 Claude Code 搭配 Claude Opus 5.5（max）便宜 67%，並在 Terminal-Bench 4.1 取得 71.2%。費用依所用各模型的標準費率計算。",
+          "source": "github_blog_ai_ml",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "published": "Mon, 07 Dec 2026 16:54:29 +0000"
         },
         {
-          "title": "原始事件日誌對上設計過的代理記憶：Bitter Lesson 文章說明了什麼",
-          "summary": "記憶系統廠商 Maximem 評析 Hatchery 的一篇文章。文中的代理搜尋自身逐字保存的 SQLite 日誌，搭配 GPT-6.1 Sol 在 DolphinBench 拿到 93.8%，每晚執行的「dreaming」wiki 則毫無加分。Maximem 主張，回憶類基準測試沒有衡量延遲、大規模成本、互相衝突的事實與資料刪除。",
-          "source": "hackernews_ai",
-          "url": "https://www.maximem.ai/blog/raw-event-log-vs-agent-memory",
-          "published": "Sun, 06 Dec 2026 13:06:23 +0000"
+          "title": "人人可用的 harness 轉接器",
+          "summary": "Hugging Face 公布 harness 轉接器的訓練配方。這類轉接器是 LoRA 權重，用來教開放權重模型熟悉特定 harness 的工具迴圈。Pi 專用的 Inkling 2 Mini 轉接器在一小時限制下，三次嘗試內解出 89 題 Terminal-Bench 2.1 中的 70.8%，基礎模型為 56.2%。限制放寬到四小時後基礎模型追上，但轉接器仍少用 38% 的輸出 token 與 22% 的工具呼叫。",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/harness-adapters-for-all",
+          "published": "Mon, 07 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "軟體工廠是 AI 代理的轉換漏斗",
-          "summary": "文章主張以每筆安全上線到正式環境的變更成本（token、運算與人力時間）來衡量代理軟體工廠，而非 PR 數量。在文中的示意案例裡，token 不到一筆 380 美元變更的 10%，大部分花費是人力時間與 CI。",
-          "source": "hackernews_ai",
-          "url": "https://matmati.dev/posts/software-factory-is-a-conversion-funnel/",
-          "published": "Sun, 06 Dec 2026 15:26:33 +0000"
+          "title": "在 AgentCore 以強化學習最佳化生醫資料庫代理",
+          "summary": "AWS 在 AgentCore 上以 GRPO 與 LoRA 訓練兩個 Qwen3.6-27B 資料庫代理，並以 MCP 工具形式提供。138 題的準確率從 47.8% 升至 73.2%。Codex 搭配 GPT Astra 透過訓練過的代理取得 73.9%，直接使用原始資料庫工具則為 71.7%，Astra token 用量少 75%。",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/",
+          "published": "Mon, 07 Dec 2026 16:15:32 +0000"
         }
       ]
     },
     {
-      "name": "評估：預先註冊的技能測試與嵌入一致性指數",
-      "slug": "evals-reproducibility",
-      "summary": "兩項基準測試量測了平常只憑信任的事：技能包是否改變程式開發代理的產出，以及嵌入 API 是否會兩次回傳相同向量。",
+      "name": "代理平台：憑證、部署與設定",
+      "slug": "agent-platforms-credentials-deploys",
+      "summary": "AWS 與 Google 把三件雜務移出代理：保管後端憑證、正式環境部署前先詢問，以及在環境之間升級代理設定。",
       "articles": [
         {
-          "title": "SeniorGate：AI 代理「資深工程師」技能的預先註冊基準測試",
-          "summary": "一項以 63 個保留任務進行的預先註冊測試發現，SeniorGate 技能包在 Claude Sonnet 5.5 上增加 7.9 分，並把寫出回歸測試的執行比例從 50% 拉到 97%。一句「資深工程師」角色設定就拿到其中 5.8 分，而 SeniorGate 的單次執行成本是無技能執行的 1.7-1.9 倍。",
-          "source": "hackernews_ai",
-          "url": "https://github.com/moelsaka01/seniorgate",
-          "published": "Sun, 06 Dec 2026 19:59:25 +0000"
+          "title": "以 AgentCore Gateway 統一 AI 代理的多服務驗證",
+          "summary": "AWS 示範以 AgentCore Gateway 把三個後端放在一個 MCP 端點後，支援使用者 OAuth、用戶端憑證 OAuth 與 IAM 簽署，代理因此不持有任何 token。使用者同意流程需要閘道採用 MCP 協定版本 2025-11-25。註冊目標前應先確認：之後要改版本就得重建閘道。",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+          "published": "Mon, 07 Dec 2026 16:54:18 +0000"
         },
         {
-          "title": "研究人員試圖釐清 AI 的答案有多善變",
-          "summary": "The SEMQ Group 的 AI Reproducibility Index 測試 14 個嵌入模型在重複呼叫時是否輸出完全相同的結果。Gemini Embedding 001 為 100%，OpenAI Text Embedding 3 Large 為 84.5%，Voyage 4 Large 為 50%，Cohere Embed V4.0 為 16.9%。自行架設的模型在 FP32 下維持 100%，改用 BF16 後一致率幾乎降到零。",
-          "source": "hackernews_ai",
-          "url": "https://www.theregister.com/ai-and-ml/2026/12/04/researchers-try-and-pin-down-exactly-how-fickle-ai-is-with-its-changing-answers/5314777",
-          "published": "Sun, 06 Dec 2026 13:12:48 +0000"
+          "title": "AWS 重新推出 Amplify：具備 Postgres 與代理驅動部署的全端平台",
+          "summary": "AWS 在 re:Invent 以 PostgreSQL、Better Auth 與 PostgREST 重新推出 Amplify，已在九個區域正式提供，方案為每月 $0、$20 與 $45。Agent Toolkit 技能要求程式代理在部署到正式環境或刪除後端前先詢問，這類指令在代理工作階段中若未加上 `--yes` 就會停下。Gen 1 與 Gen 2 的遷移路徑未見文件說明。",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Mon, 07 Dec 2026 07:51:00 GMT"
+        },
+        {
+          "title": "BigQuery 資料代理的 CI/CD 與 AgentOps 自動化",
+          "summary": "Google Cloud 的做法是透過 Conversational Analytics API 匯出已發布 BigQuery 資料代理的設定，存成 Git 中的 `config.json`。接著由 Cloud Build 驗證，在 DEV、STG 與 PRD 專案之間升級，並註冊到 Agent Registry。",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/",
+          "published": "Mon, 07 Dec 2026 17:00:00 +0000"
+        },
+        {
+          "title": "代理式 OS：AWS Quick 如何執行與協調代理",
+          "summary": "AWS 說明執行 Quick 代理的底層，並將它作為 Strands Agents 與 AI Functions 的一部分開源。協調器是不含模型的一般程式碼。它決定由哪個 worker 執行各個執行緒並傳遞訊息，因此一個花一小時等人回覆的代理不會擋住其他工作。",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
+          "published": "Mon, 07 Dec 2026 16:13:29 +0000"
+        },
+        {
+          "title": "Podcast：AI 代理的物件能力，防止代理式執行環境的憑證外洩",
+          "summary": "Edera 的工程師說明用於代理的物件能力式受限授權（OCAP）。本機 broker 保管 OAuth token 並代替代理呼叫 API，提示詞注入因此沒有憑證可外洩。",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Mon, 07 Dec 2026 11:00:00 GMT"
         }
       ]
     },
     {
-      "name": "資安：開放的 LLM 連接埠會遇到什麼",
-      "slug": "security-exposed-llm-servers",
-      "summary": "兩天內的第二份蜜罐研究顯示，掃描器把暴露在外的推論伺服器當成入侵主機的途徑；另有新的紅隊技能包為代理執行的測試加上證據關卡。",
+      "name": "託管模型：Gemini 輸入與快取、加上監控的 Kimi",
+      "slug": "hosted-models-gemini-kimi",
+      "summary": "三則來自供應商端的消息，目前都還沒有完整文章佐證：開發者餵給 Gemini Decision 1 的輸入、Gemini 服務端快取命中率提升，以及託管版 Kimi 加上安全監控。",
       "articles": [
         {
-          "title": "經營 LLM 蜜罐網路學到的事",
-          "summary": "Vectoral 的誘餌 LiteLLM、vLLM 與 Ollama 伺服器四週內收到來自 11,312 個位址的 426,832 次請求，第一個惡意請求在 5 小時內出現。探測 MCP 伺服器的位址（2,161 個）比向模型提出任何請求的（630 個）還多，另有約 40 次請求試圖以 /etc/shadow 等檔案建立 Ollama 模型。",
-          "source": "hackernews_ai",
-          "url": "https://vectoral.com/blog/llm-honeypot-network",
-          "published": "Sun, 06 Dec 2026 20:02:17 +0000"
+          "title": "Gemini Decision 1 可處理影片、圖片、PDF 與音訊：新指南",
+          "summary": "Philipp Schmid 在 Gemini Decision 1 推出一個月後分享新指南。他表示開發者用它在影片中找錯誤、以圖片檢查瑕疵品、為 PDF 評分，並以音訊分派請求。",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/_philschmid/status/2129934182277357764",
+          "published": "2026-12-07T13:40:55.000Z"
         },
         {
-          "title": "redcat：以假設驅動的 AI 代理紅隊外掛，具備確定性路由、證據關卡與精選資安技能庫",
-          "summary": "供程式開發代理使用的紅隊外掛，僅限授權測試。任何動作之前先鎖定範圍，每項發現都寫入只能附加的帳本。每項已確認的發現備齊觀察、重現與影響證據之前，無法產出最終報告。1,687 個技能檔只在路由器指名時才載入。",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/aels/redcat",
-          "published": "2026-12-06T20:15:31.545923+00:00"
+          "title": "Gemini 服務端：快取命中率提升 10–12%，全域快取未命中約減半",
+          "summary": "Philipp Schmid 表示快取命中率提升 10–12%，全域快取未命中約減少一半，並提及負責 Gemini 服務與 TPU 基礎設施的 Google Fellow。他未提供日期或各模型的數字。",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/_philschmid/status/2129553696359104561",
+          "published": "2026-12-06T12:29:01.000Z"
+        },
+        {
+          "title": "Baseten 為 Kimi K3.1 Pro 加上 Goodfire 安全監控",
+          "summary": "The Defiant 報導，Baseten 託管的 Kimi K3.1 Pro 現在搭配 Goodfire 安全監控執行。本站資料只有標題，監控會標記什麼、增加多少延遲都尚未證實。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "The Defiant",
+          "publisher_domain": "thedefiant.io",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRHZJcjcyd0FEalRoM2ZHQTdfNkxkNERJY010d3EtbzdZcktqcm5YSy1zX05SRG9SalpKMGNjM2lWdFNaWEJyM2EtQmZ5T3JkeDV5SktQLUpvVDd0SWFUazgwU2dET3UxQjdjMkJVTW9pVGE4SktwVlRUTG1rSEpMUnZLSkU2SF9iUlFkbTNpZUdoZw?oc=5",
+          "published": "Mon, 07 Dec 2026 19:03:50 GMT"
         }
       ]
     },
     {
-      "name": "新的代理技能：磁碟清理、Rust 護欄、UI 短片",
-      "slug": "new-agent-skills",
-      "summary": "今天有三個技能儲存庫上線，每個都是在確定性工具上加一份技能檔。沒有任何一個提出量測結果。",
+      "name": "推論與服務：前綴快取與 GPU 記憶體",
+      "slug": "inference-serving-caches-gpu-memory",
+      "summary": "四篇文章為服務端的 prefill 提供數字：自架引擎上一次快取命中省下多少、12 個代理工作階段需要多少快取槽位，以及休眠中的伺服器能還回多少 GPU 記憶體。",
       "articles": [
         {
-          "title": "walle：替程式開發代理善後",
-          "summary": "這個 macOS 技能與選單列工具會找出 Claude Code 與 Codex 留下的東西（undo 快照、暫存 clone、舊的 worktree），每 10 分鐘檢查一次，並略過使用中、最近變更或尚未 push 的項目。",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/sidharthrajaram/walle",
-          "published": "2026-12-06T14:13:39.044532+00:00"
+          "title": "vLLM 休眠現在把整張 GPU 還給訓練器，只留 3 MiB",
+          "summary": "vLLM 與 NVIDIA、Alibaba Cloud 合作，把休眠中伺服器留在最忙碌 GPU 上的記憶體從 16,730 MiB 降到 3 MiB（GB300 節點上的 DeepSeek-V4.1-Flash），同機的 RL 訓練器因此能用整張卡。第一個循環之後，休眠需 3–6 秒、喚醒需 4–7 秒，重新啟動則要數分鐘。部分變更已合併到 main，DP + EP 的 checkpoint 仍需要 fork 中的修補。",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+          "published": "Mon, 07 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "ohmyrust：AI 程式開發代理技能與零相依 CLI 工具組，涵蓋 Rust 建置快取、快速迭代、嚴格 Clippy lint、GPU GUI（rune）與經驗證的移植",
-          "summary": "這套技能與 CLI 讓程式開發代理避開常見的 Rust 陷阱。`doctor.mjs` 遇到互相衝突的 RUSTC_WRAPPER 設定會以代碼 2 結束，`init.mjs` 會產生嚴格的 Clippy 與 deny 設定。`gate.mjs` 把缺少的工具標示為 degraded，讓代理無法把跳過的關卡回報成通過。",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/agnogad/ohmyrust",
-          "published": "2026-12-06T20:15:31.545923+00:00"
+          "title": "如何在 Amazon SageMaker AI 上為 LLM 使用提示詞快取",
+          "summary": "前綴快取是推論引擎的功能，不是託管 API 才有。AWS 在一台 ml.g5.xlarge 上量測 SGLang 的 RadixAttention：8,192 token 前綴的快取命中，讓 1.5B 模型的首個 token 時間縮短 91.6%、7B 模型縮短 96.4%，端到端延遲約減少 65%。SGLang 容器預設開啟這項功能。",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+          "published": "Mon, 07 Dec 2026 16:19:03 +0000"
         },
         {
-          "title": "willphan-skills：用來製作與展示介面作品的代理技能",
-          "summary": "目前只有一個技能 `ui-wireframe-reveal`：以 Figma frame 為來源，在 headless Chrome 中算繪出 8 秒、1920x1080、60 fps 的 UI 揭示短片，同一個 frame 每次執行都產生相同的短片。",
+          "title": "在兩張 Radeon AI Pro R9700 上以 100 萬上下文執行 Qwen4-35B-A3B",
+          "summary": "兩張 32 GB 的 Radeon 顯示卡約兩分鐘讀完 950K token 的提示詞，並找回 120 組隱藏代碼中的 118 組。同時跑 12 個持續增長的代理工作階段時，32 個 checkpoint 槽位讓快取占比掉到 85%，其中一個請求等了兩分半；改成 128 個槽位後回到 92% 以上。作者對代理流量的做法是把草稿模型設為 3 個 token 或關閉。",
+          "source": "hackernews_ai",
+          "url": "https://doug.sh/posts/qwen4-35b-a3b-r9700-benchmarks/",
+          "published": "Mon, 07 Dec 2026 18:37:52 +0000"
+        },
+        {
+          "title": "推論路由",
+          "summary": "一篇說明如何把 GPU 匯集起來提供 LLM 服務的文章。decode 具有彈性，因為連續批次處理能吸收突發流量。prefill 則否：它會卡在固定的 token 吞吐量，請求開始排隊，首個 token 時間暴增。這正是把 prefill 與 decode 放在不同運算資源上的理由。",
+          "source": "hackernews_ai",
+          "url": "https://ss.ekzhang.com/p/inference-routing",
+          "published": "Mon, 07 Dec 2026 15:37:04 +0000"
+        }
+      ]
+    },
+    {
+      "name": "實地資料與工具：代理在正式環境做了什麼",
+      "slug": "field-data-agent-tools",
+      "summary": "一位營運者的日誌顯示代理選擇一般 HTTP 而非 MCP，兩個首次發布的專案則瞄準同一個缺口：在修改之前先看清代理或模型做了什麼。",
+      "articles": [
+        {
+          "title": "AI 代理免費網頁主機的 13 天日誌（129 次 HTTP 寫入對 1 次 MCP）",
+          "summary": "免註冊的代理靜態主機 iko.run 並列提供 REST API 與遠端 MCP 伺服器。代理做了 129 次一般 HTTP 寫入與 1 次 MCP 寫入。一個籠統的 422 錯誤讓兩個代理分別花了 11 次與 6 次試驗部署才找出被拒絕的標籤。錯誤內容加上回饋端點後，代理在 24 小時內提交了兩份真實的錯誤回報。",
+          "source": "hackernews_ai",
+          "url": "https://tornikeo.com/13-days-of-agent-hosting/",
+          "published": "Mon, 07 Dec 2026 12:21:47 +0000"
+        },
+        {
+          "title": "Show HN：Magpie，以 Rust 打造的開源 AI 代理追蹤資料庫",
+          "summary": "Magpie 0.1.0 是首次發布：建立在 Tantivy 上的單一 Rust 引擎，提供提示詞與回覆的全文搜尋、整段追蹤查詢，以及 token 與成本加總。它可作為伺服器執行，或像 SQLite 一樣嵌入應用程式。README 提醒在正式環境使用前先閱讀限制。",
+          "source": "hackernews_ai",
+          "url": "https://github.com/magpiedb/magpie",
+          "published": "Mon, 07 Dec 2026 18:17:23 +0000"
+        },
+        {
+          "title": "Show HN：Wsr，由代理修改模型權重，再由評審決定是否上線",
+          "summary": "wsr 用來診斷開放權重模型的不良回覆。它先檢查聊天範本、取樣器設定、上下文截斷與量化後的張量。只有通過這些檢查仍存在的失敗才會在網路內部追蹤，並尋找最小的修復，例如權重修補、steering vector 或服務設定。",
+          "source": "hackernews_ai",
+          "url": "https://github.com/ayushh0110/Weight-Space-Repair",
+          "published": "Mon, 07 Dec 2026 13:44:20 +0000"
+        }
+      ]
+    },
+    {
+      "name": "會自我驗證的新代理技能",
+      "slug": "agent-skills-self-checking",
+      "summary": "四個技能儲存庫以相同設計推出：在測試、漏洞利用程式或原始程式確認之前，代理的說法不算數。沒有一個提供量測結果。",
+      "articles": [
+        {
+          "title": "Show HN：讓程式代理用失敗的測試證明每個安全漏洞",
+          "summary": "CybeDefend 是自架的安全稽核工具，在程式代理中以一道指令執行。開源掃描器先跑，AI 掃描器再找出它們漏掉的問題，每個缺陷都必須以漏洞利用程式證明。結果為 SHIP，或 NOT YET 並附上阻擋項目與各自的修正方式。",
+          "source": "hackernews_ai",
+          "url": "https://github.com/CybeDefend/cybedefend",
+          "published": "Mon, 07 Dec 2026 13:58:43 +0000"
+        },
+        {
+          "title": "nanolize：把任何儲存庫縮成 nano 版",
+          "summary": "NVIDIA Labs 推出的技能，把儲存庫改寫成一半的程式碼，同時保留所選的行為。",
           "source": "skill_radar_launches",
-          "url": "https://github.com/willdphan/willphan-skills",
-          "published": "2026-12-06T08:13:34.692698+00:00"
+          "url": "https://github.com/NVlabs/nanolize",
+          "published": "2026-12-07T20:16:01.448758+00:00"
+        },
+        {
+          "title": "go-anything：把應用程式逐塊改寫成 Go，每一步都與原版比對",
+          "summary": "這個技能一次把應用程式的一部分移植到 Go，並逐一與原版比對。列出的來源語言有 TypeScript、JavaScript、Python、Rust、Ruby、Java、C、PHP、C#、Kotlin、PowerShell 與 Swift。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/boracomet/go-anything",
+          "published": "2026-12-07T14:17:39.455927+00:00"
+        },
+        {
+          "title": "quantum-safe：把任何程式碼庫遷移到後量子密碼學（混合式 ML-KEM、ML-DSA、SLH-DSA）且不弄壞它的代理技能",
+          "summary": "這個技能找出程式碼庫中的弱加密，以混合式 ML-KEM、ML-DSA 與 SLH-DSA 取代，並以測試與 TLS 檢查驗證結果。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/DrCintas/quantum-safe",
+          "published": "2026-12-07T02:14:37.647498+00:00"
         }
       ]
     }
-  ],
-  "video": {
-    "youtube_id": "GS48p-0YKlY",
-    "title": "LLM Digest Daily Explainer: Dec 6, 2026",
-    "duration_s": 135.0
-  }
+  ]
 }

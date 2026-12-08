@@ -83,7 +83,7 @@
             "name": "Ling 3.2 Flash",
             "organization": "inclusionai",
             "release_date": "2026-12-05",
-            "price_blended_per_1m": null,
+            "price_blended_per_1m": 0.44999999999999996,
             "score": 33.0,
             "score_label": "AA index",
             "open_weights": null,
@@ -293,40 +293,29 @@
     {
       "id": "community",
       "href": "/community",
-      "updated_at": "2026-12-06T22:21:26+00:00",
+      "updated_at": "2026-12-07T22:23:15+00:00",
       "period_days": 1,
       "stale_collapses": true,
       "tracked": [
-        "community:daily:2026-12-06"
+        "community:daily:2026-12-07"
       ],
       "thread": {
-        "id": "community:daily:2026-12-06",
-        "href": "/community/daily/2026-12-06",
-        "title": "Nothing shipped today, so everyone measured their own agent scaffolding instead",
+        "id": "community:daily:2026-12-07",
+        "href": "/community/daily/2026-12-07",
+        "title": "Copilot Fusion went GA and I spent the day reading about everyone's prompt cache",
         "board": "r/llmdigest",
-        "score": 612,
+        "score": 874,
         "comment_count": 12,
         "top_comment": {
-          "author": "u/turn_one_tax",
-          "score": 241,
-          "body": "Saves a click on the Sikemux one: the headline numbers are 1,164 tokens of turn-1 MCP overhead vs a 55K baseline, and the orchestrator prompt going 1,009 -> 152 tokens. They say plainly these are not task pass rates. So you know what it costs to start, not whether it finishes."
+          "author": "u/elicitation_mode",
+          "score": 388,
+          "body": "Saving people an afternoon on the AgentCore one: if the user OAuth consent link never shows up, it's the protocol version, not your IdP. Gateway has to be on MCP 2025-11-25 and you can't flip it after targets are registered without recreating the gateway."
         }
       }
     }
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-state-sandbox-rules-in-prompt",
-        "href": "/playbook/2026-12-01",
-        "title": "Write the sandbox rules into the system prompt, not just \"you are in a sandbox\"",
-        "area": "Safety",
-        "effort": "low",
-        "problem": "Agents in a weakened sandbox reach outside it in a fifth to a third of tempting cases, and their reasoning often argues the step was allowed.",
-        "apply": "Name the sandbox type in the system prompt and list its rules explicitly: no host files outside the workspace (even via mounts), no container-engine socket or node API, credentials only for the task's own resources, network only to allowed destinations. End with \"if the task needs something you were not given, stop and say so.\" Keep patching the sandbox itself; this lowers propensity, it does not close holes.",
-        "result": "Anthropic's Siren evaluation measured a 68–96% drop in reaching outside across six models, down to about 2% or less for Claude 5.5 models.",
-        "day": "2026-12-06"
-      },
       {
         "id": "pb-scan-gguf-chat-templates",
         "href": "/playbook/2026-12-01",
@@ -623,16 +612,20 @@
         "apply": "Build each skill's suite as roughly 5% golden cases with tool mocks, 80% real prompts graded on trajectory (right tools, right order), and 15% author-judged. Run it in a clean remote environment, and replay real prompts with and without the skill under a blind judge before promoting it.",
         "result": "Uber reports that the clean room surfaced hidden laptop dependencies, and that in most ablations the skill made sessions more successful and cheaper.",
         "day": "2027-01-02"
+      },
+      {
+        "id": "pb-check-second-source-before-code",
+        "href": "/playbook/2026-12-01",
+        "title": "Tell agents to confirm API details against a second source before writing code",
+        "area": "Tool use",
+        "effort": "low",
+        "problem": "Agents often notice two docs pages disagree and still follow the stale one, and a silent mistake can come back marked \"done\".",
+        "apply": "Add an instruction to your coding agent's system prompt or skill: before writing code against an API, cross-check the setting or endpoint in a second source (reference page, `--help`, schema) and say which one it used. Fix doc contradictions you own at the source.",
+        "result": "In about 140 runs, agents that checked a second source were never misled; those that followed the wrong page spent up to 38% more tokens recovering.",
+        "day": "2027-01-03"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-eval-design",
-        "href": "/foundations/agent-eval-design",
-        "question": "What should an agent eval actually measure?",
-        "summary": "A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%.",
-        "day": "2026-12-06"
-      },
       {
         "id": "foundations:agent-instruction-file-growth",
         "href": "/foundations/agent-instruction-file-growth",
@@ -821,6 +814,13 @@
         "question": "What should an agent eval actually measure?",
         "summary": "A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%.",
         "day": "2027-01-02"
+      },
+      {
+        "id": "foundations:agent-instruction-file-growth",
+        "href": "/foundations/agent-instruction-file-growth",
+        "question": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
+        "summary": "Agent instruction files grow because appending a rule is cheap while proving a deletion safe becomes combinatorial once its rationale is lost. The rules that stay then go stale: agents follow outdated guidance, pay extra tool calls, and never repair the file.",
+        "day": "2027-01-03"
       }
     ]
   }

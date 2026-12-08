@@ -86,7 +86,7 @@
             "name": "Ling 3.2 Flash",
             "organization": "inclusionai",
             "release_date": "2026-12-05",
-            "price_blended_per_1m": null,
+            "price_blended_per_1m": 0.44999999999999996,
             "score": 33.0,
             "score_label": "AA index",
             "open_weights": null,
@@ -304,42 +304,30 @@
     {
       "id": "community",
       "href": "/community",
-      "updated_at": "2026-12-06T22:21:26+00:00",
+      "updated_at": "2026-12-07T22:23:15+00:00",
       "period_days": 1,
       "stale_collapses": true,
       "tracked": [
-        "community:daily:2026-12-06"
+        "community:daily:2026-12-07"
       ],
       "thread": {
-        "id": "community:daily:2026-12-06",
-        "href": "/community/daily/2026-12-06",
-        "localized_href": "/zh-tw/community/daily/2026-12-06",
-        "title": "[心得] 今天零發布，大家都在量自己的鷹架",
+        "id": "community:daily:2026-12-07",
+        "href": "/community/daily/2026-12-07",
+        "localized_href": "/zh-tw/community/daily/2026-12-07",
+        "title": "[心得] Copilot Fusion 正式上線，今天其實都在講快取",
         "board": "LLM_Digest 板",
-        "score": 33,
+        "score": 41,
         "comment_count": 12,
         "top_comment": {
-          "author": "mcptax88",
+          "author": "oauth3lo",
           "score": null,
-          "body": "幫省一次點擊：Sikemux 重點是首輪 MCP 1,164 token（基準線 55K），提示詞 1,009 變 152。任務通過率他們自己說沒量。"
+          "body": "幫用 AgentCore 的省一個下午：使用者 OAuth 同意連結沒跳出來，不是 IdP 的問題，是協定版本。閘道要 MCP 2025-11-25，註冊目標之後要改只能重建閘道。先確認再註冊。"
         }
       }
     }
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-state-sandbox-rules-in-prompt",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/zh-tw/playbook/2026-12-01",
-        "title": "把沙箱規則寫進系統提示詞，而不只是寫「你在沙箱中」",
-        "area": "Safety",
-        "effort": "low",
-        "problem": "在被削弱的沙箱中，代理在五分之一到三分之一的誘惑情境下會伸手到沙箱之外，其推理過程還常主張這一步是被允許的。",
-        "apply": "在系統提示詞中指明沙箱類型，並明確列出規則：工作區以外不得存取主機檔案（包含透過掛載）、不得使用容器引擎 socket 或節點 API、憑證僅限任務本身的資源、網路僅能連到允許的目的地。最後加上「若任務需要你未獲提供的東西，請停止並說明」。仍需持續修補沙箱本身；這只能降低傾向，並不能封住漏洞。",
-        "result": "Anthropic 的 Siren 評估顯示，六個模型向外伸手的情況減少 68–96%，Claude 5.5 模型降到約 2% 或更低。",
-        "day": "2026-12-06"
-      },
       {
         "id": "pb-scan-gguf-chat-templates",
         "href": "/playbook/2026-12-01",
@@ -663,17 +651,21 @@
         "apply": "每項技能的測試套件約由 5% 附工具模擬的黃金案例、80% 依軌跡（工具正確、順序正確）評分的真實提示詞，以及 15% 由作者判斷的案例組成。在乾淨的遠端環境中執行，並在升級技能前，以盲評裁判重播有無該技能的真實提示詞。",
         "result": "Uber 表示，乾淨環境找出了隱藏的筆電相依項目，且在多數消融實驗中，該技能讓工作階段更成功也更便宜。",
         "day": "2027-01-02"
+      },
+      {
+        "id": "pb-check-second-source-before-code",
+        "href": "/playbook/2026-12-01",
+        "localized_href": "/zh-tw/playbook/2026-12-01",
+        "title": "要求代理在寫程式前，先以第二個來源確認 API 細節",
+        "area": "Tool use",
+        "effort": "low",
+        "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
+        "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
+        "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
+        "day": "2027-01-03"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-eval-design",
-        "href": "/foundations/agent-eval-design",
-        "localized_href": "/zh-tw/foundations/agent-eval-design",
-        "question": "代理評估究竟該衡量什麼？",
-        "summary": "有用的代理評估不只對輸出評分，也要評估執行軌跡；評分器的成本要配合檢查頻率，每種設定要重複執行，而且評估本身要像代理一樣嚴格審查：修正一項評估後，分數從 42% 升到 95%。",
-        "day": "2026-12-06"
-      },
       {
         "id": "foundations:agent-instruction-file-growth",
         "href": "/foundations/agent-instruction-file-growth",
@@ -889,6 +881,14 @@
         "question": "代理評估究竟該衡量什麼？",
         "summary": "有用的代理評估不只對輸出評分，也要評估執行軌跡；評分器的成本要配合檢查頻率，每種設定要重複執行，而且評估本身要像代理一樣嚴格審查：修正一項評估後，分數從 42% 升到 95%。",
         "day": "2027-01-02"
+      },
+      {
+        "id": "foundations:agent-instruction-file-growth",
+        "href": "/foundations/agent-instruction-file-growth",
+        "localized_href": "/zh-tw/foundations/agent-instruction-file-growth",
+        "question": "為什麼 CLAUDE.md（或 AGENTS.md）只會變長，從不縮短？",
+        "summary": "代理指令檔之所以持續膨脹，是因為新增一條規則的成本很低，而一旦失去原本的理由，要證明刪除某條規則是安全的，就會變成組合爆炸的問題。留下來的規則隨後逐漸過時：代理仍會遵循過時的指引、多耗費工具呼叫，且從不修復該檔案。",
+        "day": "2027-01-03"
       }
     ]
   }
