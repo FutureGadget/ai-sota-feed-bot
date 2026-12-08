@@ -37,7 +37,7 @@ from daily_common import (
     recap_article_marks,
     recap_article_urls,
     recap_articles,
-    rank_by_reader,
+    rank_desk,
     record_skipped_date,
     runs_through,
     write_json,
@@ -90,12 +90,6 @@ def main() -> None:
         help="Also run the deck selector over the judged candidate pool and add "
         "its ranked shortlist and bench as `selection` (articles are unchanged).",
     )
-    ap.add_argument(
-        "--include-dropped",
-        action="store_true",
-        help="Keep items the Jev gate marked drop/off-topic (debugging only; "
-        "release items are always exempt).",
-    )
     args = ap.parse_args()
 
     types_raw = args.types.strip().lower()
@@ -140,18 +134,18 @@ def main() -> None:
         end_dt,
         require_published_in_window=not args.keep_carryover,  # #1
         exclude_urls=exclude_urls,
-        include_dropped=args.include_dropped,
         late_after=late_after,
         exclude_marks=recap_article_marks(recapped),
     )
     read_through = runs_through(end_dt)
     now = datetime.now(timezone.utc)
-    articles, deck_filters = prepare_articles(articles, include_types, now)
+    articles, deck_filters = prepare_articles(articles, include_types)
     articles, pool_diag = add_pool_articles(
         articles, start_d, end_d, include_types, exclude_urls, enabled=False if args.no_pool else None
     )
 
-    articles, must_consider, reader_diag = rank_by_reader(articles, start_dt, end_dt)
+    articles, must_consider, order_diag = rank_desk(articles, start_dt, end_dt, now)
+    deck_filters.update(order_diag.pop("deck_filters"))
 
     # The judge categories replace the single type-based "Industry News"
     # bucket when an item was judged. The agent still owns the final grouping.
@@ -168,15 +162,13 @@ def main() -> None:
         "prior_recap_urls": len(exclude_urls),
         "article_count": len(articles),
         "must_consider": must_consider,
-        "reader_order": reader_diag,
+        "desk_order": order_diag,
         "late_arrivals": sum(1 for a in articles if a.get("late_arrival")),
         "late_arrival_cutoff": late_after.isoformat() if late_after else None,
         "runs_through": read_through.isoformat() if read_through else None,
         "category_hint": category_hint,
         "judge_category_hint": judge_category_hint(articles),
         "quality": deck_quality_summary(articles),
-        "judge_drop_filter": not args.include_dropped,
-        "hn_signal_annotated": deck_filters["hn_annotated"],
         "deck_filters": deck_filters,
         "articles": articles,
     }

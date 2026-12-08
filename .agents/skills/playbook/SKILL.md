@@ -45,7 +45,6 @@ python .agents/skills/playbook/scripts/build_playbook_input.py
 #   --types all            (default: news,opinion,release,research,paper)
 #   --keep-carryover       (include items published before the window)
 #   --no-prior-dedup       (include items already cited in an earlier edition)
-#   --include-dropped      (debugging: keep judge-dropped items)
 ```
 This writes `data/playbook/input/latest.json` (and `input/<date>.json`) — the
 window's unique, deduped articles. **This is your reading material.** Items
@@ -53,13 +52,11 @@ already cited in an earlier edition are dropped by default so editions don't
 repeat learnings.
 
 The bundle also joins the Jev classification from
-`data/processed/classified.json` and `data/processed/judgments.json`. Known
-`drop` items and non-keep `off_topic` items are excluded; release items and
-release notes are exempt, and unjudged items stay. Each article carries
-`judge_verdict`, `judge_category`, `judge_score`,
+`data/processed/classified.json` and `data/processed/judgments.json`. Each
+article carries `judge_verdict`, `judge_category`, `judge_score`,
 `judge_category_confidence`, `deck_category`, and `summary_source` when it
-was judged. The bundle also carries `judge_category_hint` and `quality`.
-Use `--include-dropped` only for debugging.
+was judged. `deck_filters` records what the desk gate removed. The bundle
+also carries `judge_category_hint` and `quality`.
 
 ### 2. Check the edition isn't already published (dedup)
 The **unique key for an edition is its date id** (`YYYY-MM-DD`) — the `date`
@@ -75,14 +72,17 @@ Read `data/playbook/input/latest.json`. Each entry in `articles[]` has `title`,
 `url` (original source link), `source`, `type`, `summary`, `published`,
 `source_sid`, plus the judge fields when the item was judged:
 `judge_verdict`, `judge_category`, `judge_score`,
-`judge_category_confidence`, `deck_category`, and `summary_source`. The bundle
-also carries `date`, `range_label`, `article_count`, `area_hints`,
+`judge_category_confidence`, `deck_category`, and `summary_source`. Every
+article carries `credible`, and may carry `traction`, `hn_points` and
+`hn_comments`. The bundle also carries `date`, `range_label`, `article_count`, `area_hints`,
 `judge_category_hint`, and `quality` (judged coverage and verdict mix).
 
-**Importance order.**
-- `articles[]` arrives ranked by `importance.score`, highest first. Each article's `importance.reasons` says why it ranks there.
-- Read `must_consider` first. Give each entry a card unless it is off the audience lens, already covered, or lacks the evidence a problem, apply, result card needs. List each skipped entry with a one-line reason in your final run report.
-- `judge_score` is a junk filter, not a rank. An unjudged first-party post is not weak.
+**Desk order.**
+- `articles[]` arrives in the desk order, most useful first, built from `judge_score`, the judge's desk-fit answer (not shown) and recency, with not-credible rows lowered. Read from the top. Read every row you consider in full; the position is a reading order, not a verdict.
+- `judge_score` is an input to the order, not a filter you apply. Never skip a row for its score alone. An unjudged row is not weak.
+- The order uses the judge's answer to whether a row fits this desk; the bundle does not show it.
+- `credible` is true when the source needs no outside vouch, the URL is a known publisher's own site, or outside pickup (HN points, GitHub stars, Hugging Face upvotes, venue acceptance) reached the site's threshold. When two rows tell the same story, cite the credible one. Do not skip a relevant row only because it is not credible: a new paper usually is not yet.
+- Read `must_consider` first: the first 8 rows of the order with `judge_score` >= 0.6 or unjudged, one per event. Give each entry a card unless it is off the audience lens, already covered, or lacks the evidence a problem, apply, result card needs. List each skipped entry with a one-line reason in your final run report.
 
 Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
 ```json
@@ -134,9 +134,8 @@ Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
   `area` (use the `area_hints` — Memory, Tool use, Orchestration, Evals,
   Reliability, Cost & latency, Safety, Retrieval), `effort` (`low`/`medium`/
   `high`), `published`, `tags`.
-- Use `judge_category` as a relevance hint when choosing
-  which articles can yield a card; the card's `area` still comes from the
-  agent-engineering takeaway, not from the judge category.
+- The card's `area` comes from the agent-engineering takeaway in the text,
+  not from `judge_category`.
 - Keep `card_count` equal to the number of entries in `cards` — update it
   whenever cards are added or removed.
 - **`apply` is the heart of the card** — it must be something the reader can do,

@@ -322,7 +322,7 @@ agent SDKs, MCP servers, model APIs) or builds such tools.
   route, not a known publisher's site). `cards` counts the ledger URLs and
   `recap` the extra pool URLs. Pool rows are not written back; the recap
   bundle reads their numbers from `traction.json` when it is built
-  (`pipeline/deck_reader.py`) and never goes to the network. A story is
+  (`pipeline/desk_order.py`) and never goes to the network. A story is
   looked up only while it is in that two-day pool, so a weekly recap scores
   an early-week story with the numbers it had when the feed last saw it.
 - **Stamped once.** The Brief ledger computes the two fields when it admits a

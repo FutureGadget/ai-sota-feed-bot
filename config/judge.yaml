@@ -146,6 +146,24 @@ reader_labels:
     ttl_days: 14
     max_entries: 6000
 
+# Desk fit (an input to the Playbook and Foundations desk orders). After the
+# reader pass, the same model answers the questions in config/desk_fit.yaml
+# for every item the gate scored, one request per item with the reader
+# request's settings. Answers are kept in their own store, keyed like the
+# reader store. Fail-open: an item without an answer has no `desk_fit`, and
+# the desk order skips that part. `enabled: false` turns the pass off.
+# The store's 14 days match the judged pool's retention.
+desk_fit:
+  enabled: true
+  max_workers: 12
+  time_budget_seconds: 120
+  request_timeout_seconds: 20
+  request_max_retries: 1
+  store:
+    path: data/processed/desk_fit.json
+    ttl_days: 14
+    max_entries: 6000
+
 version: feed-quality-v3
 question_id: is_substantive_platform_content
 type: noul

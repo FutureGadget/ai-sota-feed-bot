@@ -126,9 +126,9 @@ available to each function.
   `published`, `judge_score`, `judge_verdict`, `judge_evidence_chars`,
   `judge_category`, `judge_category_confidence`). `pipeline/deck_quality.py` joins this file and
   `judgments.json` onto the five editor-deck input bundles, attaches the
-  judge fields, filters known drops (release items and release notes are
-  exempt for decks with a release lane), and uses the judge category as the
-  bundle's starting `category_hint` when an item was judged.
+  judge fields, and uses the judge category as the bundle's starting
+  `category_hint` when an item was judged. Which judged rows a bundle keeps is
+  the desk gate's call (`pipeline/desk_order.py`).
 - `data/processed/editorial.json` — deterministic editorial-policy artifact
   read by `api/feed.js` and `api/rss.js`: `source_roles` (source -> role),
   `caps` (per-source caps by role), `role_totals` (cross-source totals),
@@ -153,6 +153,14 @@ available to each function.
   Pruned to `reader_labels.store.ttl_days` (14) and `max_entries` (6000) in
   `config/judge.yaml`, and rewritten only when a build adds or prunes an
   entry. Not in the R2 allowlist and never read by an API.
+- `data/processed/desk_fit.json` - durable store of the judge's desk-fit
+  answers (`pipeline/desk_fit.py`), keyed like `reader_labels.json` (item
+  identity + model + `config/desk_fit.yaml` version + question wording +
+  evidence bucket). Each entry holds `desk_fit` (`playbook`, `foundations`:
+  the probability of yes, 0 to 1), `version`, `model`, `evidence_chars`, the
+  item's `url`, `title` and `source`, and `judge_judged_at`. Pruned to
+  `desk_fit.store.ttl_days` (14) and `max_entries` (6000) in
+  `config/judge.yaml`. Not in the R2 allowlist and never read by an API.
 - `data/processed/runs/<Y>/<M>/<run_id>.json` + `runs_index.json`
   — per-run history (retention ~45d)
 - `data/quality/benchmark/` — offline Jev/decision-model benchmark:
@@ -187,7 +195,9 @@ available to each function.
   `judge_category_confidence`, `judge_signals`, `judge_evidence_chars`,
   `judge_error`, model/rubric/judged_at), `reader` when the judge answered the
   reader questions (`job`, `distance`, `measured`, `actionable`, `rubric`; a
-  later run without labels keeps it), `prefilter_score`, `source_tune`,
+  later run without labels keeps it), `desk_fit` when the judge answered the
+  desk questions (`playbook`, `foundations`, `version`; kept the same way),
+  `prefilter_score`, `source_tune`,
   `type` and `release_tier` (derived with the Stage C rules for items outside
   the edition), `summary` (280 chars), `excerpt` (400 chars), `echo_count`/`source_count`
   for clustered stories, `summary_1line`, `why_it_matters`, `llm_category`,
@@ -215,6 +225,34 @@ available to each function.
   reference card) and `report.{md,json}` (label distributions, the distance
   of labels and scores from the reference, stability across rounds). No raw
   API response is stored. Offline only.
+- `data/quality/desk_trial/<name>/` - committed results of a live Jev desk
+  trial (`scripts/desk_jev_trial.py`). `rows.json` (gitignored; `select`
+  rebuilds it from git history): `bundles` (keyed
+  `<desk>/<id>`: `ref` commit or `worktree`, `date`, `path`, `rows`) and
+  `rows` keyed by normalized URL (`url`, `title`, `source`, `source_role`,
+  `type`, `published`, `summary`, optional `content_excerpt`,
+  `evidence_complete`, `transcript_url`, `video_id`, plus `bundles` and
+  `evidence_from` `raw`/`bundle`). `answers.json`: `name`, `created_at`,
+  `rubrics` (`gate`, `reader`, `desk_fit`) and `rows` keyed by normalized URL,
+  each with `gate` (`score`, `verdict`, `category`), `reader` (`job`,
+  `distance`, `measured`, `actionable`, `rubric`), `desk_fit` (probability per
+  desk), `evidence_chars` and `error`; a null block was not asked or not
+  answered. `report.md` summarizes it. `traction.json`: `checked_at`, `rows`
+  keyed by normalized URL with the counts that apply to the URL
+  (`hn_points`, `hn_comments`, `github_stars`, `hf_upvotes`, `arxiv_accepted`
+  0 or 1; null is a read of nothing known) and `errors` (the failed reads by
+  field, read again on the next run). `data/quality/desk_trial/desk_fit.yaml`
+  holds the desk questions; `config/desk_fit.yaml` ships its `playbook` and
+  `foundations` questions word for word. `<name>/cache/` (answer log, fetched
+  text, raw responses) is gitignored. Offline only.
+- `data/quality/desk_benchmark/` - the desk replay (`scripts/desk_replay.py`).
+  `variants/*.yaml` (committed): replay variants, one mapping with `name` or
+  `defaults` plus a `variants` list, per-desk overrides of `gate`,
+  `hn_floor`, `wiki_rows`, `order` and `must_consider`; `variants/experiments/`
+  holds grids outside the default run. `decisions-2026-12-08.md` (committed):
+  the settled `desk_order` with its evidence and commands. `cache/<desk>/`
+  (bundle and output pairs from git history) and `runs/<name>/`
+  (`report.json`, `report.md`) are gitignored. Offline only.
 
 - `data/brief/<YYYY-MM-DD>.json` - the served Brief admission ledger, written
   by `pipeline/brief_ledger.py` after every feed build. Top level:
@@ -383,37 +421,40 @@ accumulated ranked pool (calendar ranges):
   echoed as `late_arrival_cutoff`), `runs_through` (`run_at` of the newest run
   snapshot the bundle read; a bundle without it is cut at `generated_at`) and
   `deck_filters` (`types_dropped`, `hn_annotated`, and `hn_floor` with
-  `min_points`, `min_age_hours`, `dropped`). The `news` type admits by source
+  `min_points`, `min_age_hours`, `exempt_publisher`, `exempt_judge`,
+  `dropped`, `exempted`, and `gate` with `removed_by`, counts by
+  `category:<c>`, `filed`, `verdict:<v>` and `floor`). The `news` type admits by source
   role (`deck_quality.deck_admits`), so first-party posts typed `research` or
-  `release` are in. Both recap bundles follow the reader ranking
-  (`pipeline/deck_reader.py`): an article whose judged pool row
-  (`data/quality/pool/<date>.json`) carries reader labels gets `reader`
-  (`job`, `distance`, `measured`, `actionable`, `rubric`, and `stale` and
-  `vouch` when under 1) and `reader_score`, computed as on a Brief ledger
-  card with the vouch factor of the article's `source_role` and `traction`,
-  plus the row's `story_key` and, when it had none, the row's `judge_score`.
-  An article the stores know carries `traction` as a Brief card does: the
-  hourly traction run looks up every recap candidate that needs a vouch while
-  it is in today's or yesterday's pool, and the builders read only the store.
-  `articles` are ordered by `reader_score`, then newest first, with unlabelled
-  articles after the labelled ones, newest first. `must_consider` lists the
-  top of that order (`{url, title, source, reader_score, reasons}`: labelled,
-  `job` not `noise`, judge score at least `config/reader_rank.yaml`
-  `composition.judge_floor` or unjudged, one per `event_group` or `story_key`,
-  one per X account; sizes in `config/decks.yaml` `reader_order`). The
-  `reader_order` block reports `rubric`, `labelled`, `unlabelled`,
-  `event_groups`, `pool_days`, `errors` and `build_seconds`. When the join
-  fails, `must_consider` is `[]`, articles carry no reader fields and come
-  newest first, and `reader_order.errors` says why. The Playbook, wiki and
-  Foundations bundles carry `must_consider` from the importance packet
-  (`{url, title, source, score, reasons}`, one per event, best first) and an
-  `importance` block (`items`, `events`, `errors`, `build_seconds`,
-  `config_version`, `window`); each of their articles carries an `importance`
-  packet (`score`, `publishers`, `first_party`, `launch`, `hn_points`,
-  `recap_days`, `event_id`, `reasons`) and is ordered by `importance.score`,
-  then newest first (`pipeline/deck_importance.py`). When the index fails,
-  `must_consider` is `[]`, articles have no `importance` and keep their old
-  order, and `importance.errors` says why. Input bundles also carry the joined judge fields described above, a
+  `release` are in. All five desk bundles (daily, weekly, Playbook,
+  Foundations, wiki) are gated and ordered by `pipeline/desk_order.py`
+  (`config/decks.yaml` `desk_order`; `docs/product-specs/desk-order.md`).
+  Every row carries `credible` (bool, the site's vouch rule: a source role
+  outside `score.vouch.roles`, a URL on a `score.vouch.publishers` site, or a
+  `traction` number at its threshold) and, when the stores know them,
+  `traction` (as on a Brief card: the hourly traction run looks up every recap
+  candidate that needs a vouch while it is in today's or yesterday's pool, and
+  the builders read only the store), `hn_points` and `hn_comments`. A row whose
+  judged pool row (`data/quality/pool/<date>.json`) has them takes its
+  `story_key` and, when it had none, its `judge_score`. On daily and weekly a
+  row whose pool row carries reader labels also gets `reader` (`job`,
+  `distance`, `measured`, `actionable`, `rubric`, and `stale` and `vouch` when
+  under 1) and `reader_score`, computed as on a Brief ledger card. Desk fit is
+  joined from the pool row as an order input and never written into a bundle.
+  Rows are in the desk order: the mean of the within-bundle percentiles of the
+  desk's parts (daily and weekly `judge_score` and `reader_score`; Playbook
+  and Foundations `judge_score`, desk fit and recency; wiki `judge_score` and
+  recency), times the desk's factor for a row that is not credible, ties
+  newest first; rows with no part last, newest first. `must_consider` lists
+  the top of that order (`{url, title, source, judge_category, credible}`,
+  plus `reasons` on a labelled daily or weekly entry: first `k` rows with a
+  score, `judge_score` at least `desk_order.judge_floor` or unjudged, credible
+  where the desk requires it, one per `event_group`, `story_key` or URL and
+  per X account). The `desk_order` block reports `desk`, `pool_days`,
+  `rows_in`, `rows_out`, `rubric`, `event_groups`, `labelled`, `desk_fit`,
+  `credible`, `order` (`parts`, `credibility`), `errors` and
+  `build_seconds`. When the step fails, `must_consider` is `[]`, rows carry no
+  stamped fields and come newest first, and `desk_order.errors` says why.
+  Input bundles also carry the joined judge fields described above, a
   `summary_source`, `deck_category`, `judge_category_hint`, and a `quality`
   audit block. By default (`config/decks.yaml` `decks.<deck>.bundle`, off
   with `--no-pool`) the builders append judged keeps for the window that no
@@ -473,8 +514,8 @@ accumulated ranked pool (calendar ranges):
   must name a topic in `data/wiki/index.json`. `index.json` +
   `latest.json` rebuilt by `.agents/skills/playbook/scripts/build_playbook_index.py`;
   `input/` holds the article bundles the agent reads (excluded from deploys;
-  they carry `must_consider`, `importance` and `deck_filters` as the recap
-  bundles do). Served at `/playbook` via `/api/playbook`
+  they carry `must_consider`, `desk_order` and `deck_filters` as the recap
+  bundles do; rows carry no `reader` fields). Served at `/playbook` via `/api/playbook`
 - `data/playbook/source-index.json` — deterministic lookup keyed by durable
   story `source_sid`. Contains only validated source-backed cards plus their
   edition id; consumed by static and dynamic daily/weekly recap renderers.
@@ -613,10 +654,12 @@ Source of truth is markdown; `index.json` is the only file served/bundled.
 - `data/wiki/index.md` — human catalog, generated by `build_wiki.py` (do not
   hand-edit). `data/wiki/log.md` — append-only activity log (one short line per
   curator run). `data/wiki/input/latest.json` — `wiki-curator` ingest bundle
-  (recent stories grouped by obstacle area with `filed_in`, judge annotations,
-  and an optional per-topic `focus` dossier; excluded from deploys). Stories
-  carry `importance` and every area list is ordered by it; the bundle adds
-  `must_consider`, `importance` and `deck_filters` (HN floor).
+  (`stories`: one row per recent story whose text matches an obstacle area,
+  with `areas`, every matching area in `AREA_CUES` order, judge annotations
+  and `credible`, in the desk order; stories a topic already cites are gated
+  out, so rows have no `filed_in` unless the order failed open; plus `topics`,
+  an optional per-topic `focus` dossier, `quality`, `must_consider`,
+  `desk_order` and `deck_filters`; excluded from deploys).
 
 ## Agent Builder Foundations (`data/foundations/`)
 Agent-curated concept explanations; markdown is the source of truth and
@@ -639,8 +682,8 @@ Agent-curated concept explanations; markdown is the source of truth and
   `/api/foundations` and rendered to `web/foundations.html` +
   `web/foundations/<slug>.html`.
 - `data/foundations/input/` — curator input bundles (candidate stories with
-  `cited_in`, judge annotations, `importance` and importance order, plus
-  `must_consider`, `importance` and `deck_filters`, current concepts with
+  `cited_in`, judge annotations and `credible`, in the desk order, plus
+  `must_consider`, `desk_order` and `deck_filters`, current concepts with
   evidence dates); excluded from deploys.
 
 ## Model Release Radar (`data/models/`)

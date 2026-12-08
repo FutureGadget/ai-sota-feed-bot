@@ -237,7 +237,6 @@ def collect_week_articles(
     *,
     require_published_in_window: bool = True,
     exclude_urls: set[str] | None = None,
-    include_dropped: bool = False,
     late_after: datetime | None = None,
     exclude_marks: set | None = None,
 ) -> list[dict[str, Any]]:
@@ -255,9 +254,6 @@ def collect_week_articles(
       published this week, not merely still being collected this week.
     - ``exclude_urls``: drop any article whose URL already appeared in a
       previously published recap (see :func:`recap_article_urls`).
-
-    Known judge drops are removed unless ``include_dropped`` is set. Release
-    items and release notes are exempt, and unjudged items pass through.
 
     ``late_after`` is the newest run the previous bundle read. An article published
     up to three days before ``start`` that no run carried until after it is
@@ -278,7 +274,6 @@ def collect_week_articles(
         load_json=load_json,
         require_published_in_window=require_published_in_window,
         exclude_urls=exclude_urls,
-        include_dropped=include_dropped,
         late_after=late_after,
         exclude_marks=exclude_marks,
     )
@@ -384,27 +379,27 @@ def deck_selection(deck: str, start, end, include_types, exclude_urls) -> dict[s
     return deck_select.build_selection(deck, start, end, types=include_types, exclude_urls=exclude_urls)
 
 
-def prepare_articles(articles, include_types, now):
-    """Deck eligibility by source role, HN votes and the HN floor.
+def prepare_articles(articles, include_types):
+    """Deck eligibility by source role (``deck_bundle.prepare_articles``).
 
-    Returns (articles, diagnostics); see ``deck_bundle.prepare_articles``.
+    Returns (articles, diagnostics).
     """
     _deck_quality()  # puts pipeline/ on sys.path
     import deck_bundle
 
-    return deck_bundle.prepare_articles("weekly", articles, include_types, now)
+    return deck_bundle.prepare_articles(articles, include_types)
 
 
-def rank_by_reader(articles, start, end):
-    """Order the bundle by the reader ranking (``deck_reader.rank_bundle``).
+def rank_desk(articles, start, end, now):
+    """Stamp, gate, HN floor, the desk order and ``must_consider`` (``desk_order.rank_bundle``).
 
     Returns (articles, must_consider, diagnostics). Fails open on any error but
     a missing module.
     """
     _deck_quality()  # puts pipeline/ on sys.path
-    import deck_reader
+    import desk_order
 
-    return deck_reader.rank_bundle("weekly", articles, start, end, pool_dir=ROOT / "data" / "quality" / "pool")
+    return desk_order.rank_bundle("weekly", articles, start, end, now=now, pool_dir=ROOT / "data" / "quality" / "pool")
 
 
 def previous_bundle_cutoff(bundle_id: str):

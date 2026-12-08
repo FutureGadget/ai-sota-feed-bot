@@ -248,10 +248,10 @@ class CollectorIntegrationTest(unittest.TestCase):
         module.PROCESSED_RUNS_INDEX = self.processed / "runs_index.json"
         return module
 
-    def test_daily_collector_joins_and_filters(self) -> None:
+    def test_daily_collector_joins_and_keeps_judge_drops_for_the_desk_gate(self) -> None:
         daily = self._load("daily_common", ".agents/skills/daily-summary/scripts/daily_common.py")
         articles = daily.collect_day_articles(START, END)
-        self.assertEqual({a["id"] for a in articles}, {"b", "d", "e", "f"})
+        self.assertEqual({a["id"] for a in articles}, {"a", "b", "c", "d", "e", "f"})
 
         by_id = {a["id"]: a for a in articles}
         self.assertEqual(by_id["e"]["summary"], "Fetched article text with the actual mechanism.")
@@ -260,21 +260,15 @@ class CollectorIntegrationTest(unittest.TestCase):
         self.assertEqual(by_id["e"]["deck_category"], "Inference & serving")
         self.assertEqual(by_id["d"]["summary_source"], "summary_1line")
         self.assertNotIn("judge_verdict", by_id["d"])
-
-        everything = daily.collect_day_articles(START, END, include_dropped=True)
-        self.assertEqual({a["id"] for a in everything}, {"a", "b", "c", "d", "e", "f"})
+        self.assertEqual(by_id["a"]["judge_verdict"], "drop")
 
     def test_weekly_and_playbook_collectors_use_the_same_rules(self) -> None:
         weekly = self._load("weekly_common", ".agents/skills/weekly-summary/scripts/weekly_common.py")
         playbook = self._load("playbook_common", ".agents/skills/playbook/scripts/playbook_common.py")
         for collector in (weekly.collect_week_articles, playbook.collect_articles):
-            self.assertEqual({a["id"] for a in collector(START, END)}, {"b", "d", "e", "f"})
-            self.assertEqual(
-                {a["id"] for a in collector(START, END, include_dropped=True)},
-                {"a", "b", "c", "d", "e", "f"},
-            )
+            self.assertEqual({a["id"] for a in collector(START, END)}, {"a", "b", "c", "d", "e", "f"})
 
-    def test_wiki_and_foundations_helpers_drop_routine_release_notes(self) -> None:
+    def test_wiki_and_foundations_rows_carry_the_judge_fields(self) -> None:
         wiki = load_module(
             ROOT / ".agents/skills/wiki-curator/scripts/build_wiki_input.py",
             "build_wiki_input_deck_test",
@@ -286,7 +280,6 @@ class CollectorIntegrationTest(unittest.TestCase):
         index = dq.load_quality_index(self.processed)
 
         wiki_row = wiki.story_row("b", {"url": "https://example.com/release", "title": "Release"}, index)
-        self.assertTrue(index.is_dropped(wiki_row, exempt_releases=False))
         self.assertEqual(wiki_row["judge_category"], "release_note")
 
         store = {

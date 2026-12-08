@@ -175,8 +175,12 @@ def _count(data: Any, field: str) -> int | None:
     return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0 else None
 
 
+def github_token() -> str | None:
+    return os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+
+
 def fetch_github_stars(repo: str) -> int | None:
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    token = github_token()
     headers = {"Authorization": f"Bearer {token}"} if token else {}
     return _count(_get_json(f"https://api.github.com/repos/{repo}", headers), "stargazers_count")
 

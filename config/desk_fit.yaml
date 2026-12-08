@@ -1,0 +1,49 @@
+# Desk-fit questions: does an item fit the Playbook or the Foundations desk?
+#
+# pipeline/desk_fit.py asks them after the reader pass, in one request per
+# item the gate scored, with the reader request's settings and the evidence
+# the gate read. The answer is the judge's probability of yes, from 0 to 1,
+# kept on the item and its judged pool row as `desk_fit`. pipeline/desk_order.py
+# reads it as one part of the Playbook and Foundations orders; the desk
+# bundles never show it. config/judge.yaml `desk_fit` holds the switch, the
+# request budget and the store.
+#
+# `asks` is the question, `names_reader: true` opens it with the `reader`
+# sentence below. The question id sent to the judge is `desk_<name>`. The
+# wording is the 2026-12-08 trial's (data/quality/desk_trial/desk_fit.yaml),
+# word for word; tests/test_desk_fit.py keeps the two equal.
+#
+# `version` and a hash of the wording are part of the store key, so a wording
+# change asks again with or without a new version. Raise it when the meaning
+# of a question changes.
+version: desk-fit-v1
+
+reader: >-
+  The reader is an engineer who builds and operates AI agents: orchestration,
+  tool use, evals, memory, retrieval, cost and latency, reliability and
+  safety.
+
+questions:
+  playbook:
+    type: noul
+    names_reader: true
+    asks: >-
+      Does the item describe one concrete technique that reader could apply to
+      their own agent, such as a specific change to a prompt, tool definition,
+      harness, retrieval step, eval, memory, cost control or safety check, and
+      state the result it gave or is expected to give? Answer yes only when the
+      text names both the change and its result. Answer no for company or
+      funding news, a launch or release with no technique, framework churn,
+      prompt tip lists, opinion with no method, and research whose method a
+      builder cannot apply to their own system.
+  foundations:
+    type: noul
+    names_reader: true
+    asks: >-
+      Does the item give evidence about how a mechanism in LLM or agent systems
+      works and why, such as how models use long context, how retrieval,
+      tool calling, planning, memory or sampling behave, or what an evaluation
+      actually measures? Answer yes for a controlled study, a measured result
+      with a stated method, a production postmortem that explains the cause,
+      or official documentation of the behavior. Answer no for announcements,
+      setup or how-to steps that do not explain why, opinion, and news.

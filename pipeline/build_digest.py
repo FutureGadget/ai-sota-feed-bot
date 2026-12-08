@@ -15,6 +15,7 @@ from dateutil import parser as dt_parser
 
 from brief_ledger import record_run as record_brief_ledger
 from content_fetch import build_content_map
+import desk_fit
 from editorial import apply_pre_ranking, write_editorial_artifact
 from editorial_judge import apply_judge
 from judged_pool import record_run as record_judged_pool
@@ -816,7 +817,7 @@ def run():
             profile,
             load_llm_cfg(),
             source_health,
-            judge_fn=reader_labels.after_gate(apply_judge),
+            judge_fn=desk_fit.after_gate(reader_labels.after_gate(apply_judge)),
             pool_sink=judged_pool_candidates.extend,
         )
         ranking_diag["editorial"] = editorial_diag
@@ -842,6 +843,7 @@ def run():
             f"reason={judge_diag.get('reason', 'ok')}"
         )
         print(reader_labels.log_line(judge_diag.get("reader_labels")))
+        print(desk_fit.log_line(judge_diag.get("desk_fit")))
 
         # Haiku one-sentence summaries replace teasers that echo the title or
         # open mid-thought. Optional: with no credentials or budget the items

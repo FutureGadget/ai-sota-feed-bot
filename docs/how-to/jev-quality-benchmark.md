@@ -398,3 +398,194 @@ detail, claim, none) and `use` (apply, inform, curio) and got "numbers" and
 `actionable` is compressed, so it separates cards less than `job` and
 `distance` do. A `distance` flip between runs is rare and costly: core against
 adjacent changes a score by 45%.
+
+## Desk trial
+
+`scripts/desk_jev_trial.py` asks live Jev three question sets about every row
+the editor desks read (daily, weekly, Playbook, Foundations, wiki input
+bundles), so `scripts/desk_replay.py --trial` can score gates and orders
+against what each desk's agent published from the same rows. It writes:
+
+- `data/quality/desk_trial/<name>/rows.json`: the rows, one per normalized URL
+  (`judged_pool.normalize_url`), with the text the judge reads and the bundles
+  each row came from.
+- `data/quality/desk_trial/<name>/answers.json`: one block per question set
+  per row, in the format the replay reads (below).
+- `data/quality/desk_trial/<name>/report.md`: counts, errors, label
+  distributions and the spend.
+- `data/quality/desk_trial/<name>/traction.json`: each row's outside pickup
+  as read on the day of the trial (below). It asks Jev nothing.
+
+`data/quality/desk_trial/<name>/cache/` holds the answer log, the fetched page
+text and the raw API responses. It is gitignored, and so is `rows.json`,
+which copies article text and which `select` rebuilds from git history.
+Commit `answers.json`, `report.md` and `traction.json`.
+
+### The question sets
+
+| Set | Request | Answer block |
+|---|---|---|
+| `gate` | The production gate: `config/judge.yaml` through `judge.OpenRouterSystemOneProvider`, with the rubric overlay per item type (an X post gets `opinion-quality-v1`) | `{"score", "verdict", "category"}` |
+| `reader` | The production reader request: `reader_labels.request_config` | `{"job", "distance", "measured", "actionable", "rubric"}` |
+| `desk_fit` | The production desk-fit request (`desk_fit.request_config`: the reader request's model and state, the `config/judge.yaml` `desk_fit` timeouts) with one yes or no question per desk from `data/quality/desk_trial/desk_fit.yaml` | `{"playbook", "foundations", "wiki"}`, each the probability of yes |
+
+The desk questions come from each desk's skill and product spec: Playbook
+asks for one concrete technique with a stated result, Foundations for evidence
+about how a mechanism in LLM or agent systems works and why, and the wiki for
+a specific obstacle agents hit or a solution to one. Each asks only what the
+item's own text can show. The Playbook and Foundations questions won their
+desk orders in the 2026-12-08 trial and ship word for word in
+`config/desk_fit.yaml`, asked hourly by `pipeline/desk_fit.py`
+(`tests/test_desk_fit.py` keeps the two files equal). The wiki question did
+not ship. Edit the wording in `desk_fit.yaml`; a wording change asks again
+on the next trial run. Change the Playbook or Foundations wording in both
+files at once, and only after a replay with the new answers shows the win.
+
+The 2026-12-08 trial (`data/quality/desk_trial/2026-12-08/`: 4,849 rows from
+50 bundles, $0.92) settled the desk order; the decisions and every number
+are in `data/quality/desk_benchmark/decisions-2026-12-08.md`, the product
+contract in `docs/product-specs/desk-order.md`.
+
+### The evidence
+
+A row's text is what the feed build judged, not the bundle's 600-character
+copy:
+
+- `select` joins each row to the raw item the collector stored. The hourly
+  collector rewrites `data/raw/<day>/items.json`, so most arXiv and Hacker
+  News items are only in an earlier commit of the day file. `select` reads the
+  working-tree files first, then the history of the day files around the
+  row's `published` day. The build's mechanical enrichment runs on the raw
+  item (Hacker News boilerplate is stripped). A row with no raw item keeps the
+  bundle's summary, and `report.md` counts those rows.
+- `evidence` (or the start of `run`) fetches page text with
+  `content_fetch.build_paragraph_map` and the gate's `content_fetch` settings.
+  It skips X posts (their own text is the whole post) and the items the
+  fetcher always skips (arXiv papers, GitHub releases, search results, videos
+  with no transcript).
+- A row under the gate's 300-character evidence floor is not asked any of the
+  three sets. Its `answers.json` entry has every block null and
+  `error: "insufficient_evidence"`. Release rows are exempt from the floor, as
+  in the feed.
+
+Three differences from the feed build:
+
+- The trial never reads `data/processed/judgments.json`. Every answer is new.
+- `verdict` is the verdict for the score. The build's batch cap on drops
+  (`ranking.max_drop_share`) is not applied.
+- `source_role` is the role the build stamps today (`editorial.source_role`).
+  Bundles from before 2026-10-27 carry no role.
+
+### Run it
+
+`OPENROUTER_API_KEY` is set only in an interactive shell on the owner's Mac.
+Only `run` needs it. Start a shell for that command with single quotes, and
+never print the key.
+
+```bash
+# 1. Rows: merge bundles into one trial. Each call adds to rows.json.
+python3 scripts/desk_jev_trial.py select --name <name> --desk playbook --until 2026-10-26 --last 5
+python3 scripts/desk_jev_trial.py select --name <name> --desk foundations --last 10
+python3 scripts/desk_jev_trial.py select --name <name> --desk wiki --last 3
+python3 scripts/desk_jev_trial.py select --name <name> --desk weekly --last 5
+
+# 2. Evidence: fetch page text (no Jev call). Saved after each batch of 80 rows.
+python3 scripts/desk_jev_trial.py evidence --name <name>
+
+# 3. Cost: request count and estimated USD per set (no call).
+python3 scripts/desk_jev_trial.py estimate --name <name>
+
+# 4. Ask. --max-usd is required.
+zsh -ic 'cd /path/to/ai-sota-feed-bot && python3 scripts/desk_jev_trial.py run --name <name> --max-usd 1.00'
+
+# 5. Rebuild answers.json and report.md from the cache (no call).
+python3 scripts/desk_jev_trial.py report --name <name>
+
+# 6. Outside pickup: HN points, GitHub stars, HF upvotes, venue acceptance (no Jev call).
+python3 scripts/desk_jev_trial.py traction --name <name>
+```
+
+`--sets gate,reader` limits a command to some of the sets. `--desk playbook`
+limits `evidence`, `estimate` and `run` to the rows from one desk's bundles,
+and `--limit 50` to a sample of 50 rows, spread over every source by a hash
+order. Use a small `--limit` first and read `report.md` before a full run.
+
+Before `evidence` has run, `estimate` prints a range: low asks each row on its
+own text, high gives every row the 2,500-character excerpt a fetch can add.
+After `evidence`, it prints one number. The estimate is the payload size in
+JSON characters, divided by 3.5 characters a token, at $0.042 per million
+input tokens. Both recorded Jev runs match that rate (the 2026-10-24 gate
+benchmark and the 2026-12-05 reader trial), and the reader trial's payloads
+average 3.5 characters a token. `estimate` also prints the cost at the
+recorded per-request rates. There is no recorded run of the desk questions.
+
+`run` sends a request only while the spend so far, plus the worst case of the
+requests in flight, plus its own worst case stays within `--max-usd`. The worst
+case is every attempt of the request at its estimate. The spend is the cost the
+API reported, or the estimate when it reported none.
+
+A run can be stopped and started again. Each answer is logged as it arrives,
+keyed by row, set, rubric version and a hash of the question wording. A rerun
+asks only what has no answer, so a failed request is asked again and an
+answered one never is. Each request is retried twice with backoff (2 then 4
+seconds; `--retries`, `--backoff`), on top of the client's own retries. Then the
+error goes on the row's `error`, and the other sets keep their answers. Eight
+requests run at once (`--workers`).
+
+To check the harness without the key or the network, use the fixture
+provider. It answers through the production client with only the HTTP call
+replaced, and `report.md` marks its answers as synthetic. A trial keeps one
+provider, so use a scratch name:
+
+```bash
+python3 scripts/desk_jev_trial.py run --name scratch-fixture --provider fixture --no-fetch --max-usd 1
+```
+
+### answers.json
+
+```json
+{"name": "<name>", "created_at": "<iso>",
+ "rubrics": {"gate": "feed-quality-v3;opinion:opinion-quality-v1", "reader": "reader-v1", "desk_fit": "desk-fit-v1"},
+ "rows": {"<normalized url>": {
+   "gate": {"score": 0.82, "verdict": "keep", "category": "agent_engineering"},
+   "reader": {"job": "proven", "distance": "core", "measured": 0.91, "actionable": 0.42, "rubric": "reader-v1"},
+   "desk_fit": {"playbook": 0.71, "foundations": 0.33, "wiki": 0.64},
+   "evidence_chars": 2500, "error": null}}}
+```
+
+A null block was not asked (a set left out, the budget, the evidence floor)
+or not answered (`error` says why). `answers.json` covers every row in
+`rows.json`, so a run with `--desk` or `--limit` leaves the other rows null.
+
+### traction.json
+
+The replay counts a row from an open route (`community`, `research`,
+`aggregator`) as credible when its outside pickup passes a vouch threshold
+(`config/reader_rank.yaml` `score.vouch.signals`). The traction and HN
+stores keep ten days, so a bundle older than that has no pickup on record.
+`traction` reads it again for every row:
+
+- GitHub stars, Hugging Face upvotes and venue acceptance with the fetchers,
+  URL parsing, batch sizes and request spacing of `pipeline/traction.py`
+  (`SIGNALS`). Without `GITHUB_TOKEN` or `GH_TOKEN`, stars come from
+  `gh api graphql`, 100 repositories a query, because unauthenticated REST
+  allows 60 requests an hour.
+- Hacker News points and comments with `hn_signal.fetch_item`, for a row
+  from the Hacker News source and for any other row whose URL the Hacker News
+  collector carried, as `traction.card_traction` joins them. The item id is in
+  the raw item's comments link, so `traction` looks it up in the raw day files
+  the way `select` does.
+
+```json
+{"checked_at": "<iso>",
+ "rows": {"<normalized url>": {"hf_upvotes": 12, "arxiv_accepted": 0}},
+ "errors": {"<normalized url>": {"github_stars": "RuntimeError: ..."}}}
+```
+
+A row holds only the counts that apply to its URL. A null count is a read of
+nothing known: no Hugging Face page, a repository GitHub does not resolve, a
+dead or deleted HN story. `arxiv_accepted` is 0 or 1, as in the traction
+store, because the vouch check counts numbers only. A failed read goes to
+`errors` and is read again on the next run; a count already read never is.
+The run saves every 25 requests, so it can be stopped and started again. It
+prints the coverage per field and the rows past each vouch threshold.

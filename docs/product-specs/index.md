@@ -23,7 +23,7 @@
 - [Weekly explainer video](weekly-video.md)
 - [Watchlist](watchlist.md)
 - [Move reading data](reader-data-transfer.md)
-- [Deck importance packet](deck-importance.md)
+- [Desk order](desk-order.md)
 - [Home Screen install](home-screen-install.md)
 - [Push notifications](push-notifications.md)
 - [Reader order](reader-order.md)

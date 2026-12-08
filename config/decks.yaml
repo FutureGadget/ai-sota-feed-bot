@@ -63,21 +63,55 @@ release:
   minor: 0.2
   unknown: 0.3
 
-# The reader order of the daily and weekly recap bundles
-# (pipeline/deck_reader.py): `articles` by reader_score, and `must_consider`
-# the top of that order. The judge floor for must_consider is
-# config/reader_rank.yaml composition.judge_floor.
+# The desk order of the five editor-desk input bundles (pipeline/desk_order.py):
+# per desk, the gate, the Hacker News floor, the order and must_consider.
+# Settled in data/quality/desk_benchmark/decisions-2026-12-08.md. Every desk
+# needs an entry; a missing one is a config error.
 #
-# must_consider  entries per deck
+# gate           removes a row whose judge_category is in exclude_categories,
+#                a filed row (exclude_filed), a verdict in drop_verdicts, or a
+#                judge_score under min_judge_score; release_exempt keeps
+#                releases out of the last two. An unjudged row always stays.
+# hn_floor       removes a community row under min_points once it is
+#                min_age_hours old, unless its URL is on a known publisher's
+#                site (exempt_publisher) or its judge_score is at least
+#                exempt_judge; min_points 0 turns it off
+# order          the mean of the within-bundle percentiles of the parts a row
+#                has; credibility multiplies a row that is not credible
+# must_consider  the first k rows of the order, one per event
 # reason_at      a measured or actionable probability at or above this names
-#                it in an entry's reasons
-reader_order:
-  must_consider: {daily: 6, weekly: 10}
-  # A story under this reader_score is never listed. On the approved trial day
-  # (2026-12-05) the twelfth Brief seat scored 0.35 and the launches of a quiet
-  # day scored 0.22 to 0.25.
-  must_consider_min_score: 0.35
+#                it in a daily or weekly must_consider entry's reasons
+desk_order:
+  # must_consider never lists a row with judge_score under this (unjudged rows can be listed).
+  judge_floor: 0.6
   reason_at: 0.5
+  desks:
+    daily:
+      gate: {exclude_categories: [], drop_verdicts: [], release_exempt: false, min_judge_score: null, exclude_filed: false}
+      hn_floor: {min_points: 10, min_age_hours: 12, exempt_publisher: false, exempt_judge: 0.80}
+      order: {parts: [judge_score, reader_score], credibility: null}
+      must_consider: {k: 6, require_credible: true, exclude_filed: false}
+    weekly:
+      gate: {exclude_categories: [release_note], drop_verdicts: [], release_exempt: false, min_judge_score: null, exclude_filed: false}
+      hn_floor: {min_points: 0}
+      order: {parts: [judge_score, reader_score], credibility: null}
+      must_consider: {k: 10, require_credible: true, exclude_filed: false}
+    playbook:
+      gate: {exclude_categories: [business_policy, off_topic], drop_verdicts: [drop], release_exempt: true, min_judge_score: null, exclude_filed: false}
+      hn_floor: {min_points: 0}
+      order: {parts: [judge_score, desk_fit, newest], credibility: 0.75}
+      must_consider: {k: 8, require_credible: false, exclude_filed: false}
+    foundations:
+      gate: {exclude_categories: [frontier_product, business_policy], drop_verdicts: [], release_exempt: false, min_judge_score: 0.65, exclude_filed: false}
+      hn_floor: {min_points: 10, min_age_hours: 12, exempt_publisher: true, exempt_judge: 0.85}
+      order: {parts: [judge_score, desk_fit, newest], credibility: 0.75}
+      must_consider: {k: 8, require_credible: true, exclude_filed: true}
+    wiki:
+      rows: story
+      gate: {exclude_categories: [release_note, business_policy, off_topic], drop_verdicts: [], release_exempt: false, min_judge_score: null, exclude_filed: true}
+      hn_floor: {min_points: 10, min_age_hours: 12, exempt_publisher: false, exempt_judge: 0.50}
+      order: {parts: [judge_score, newest], credibility: 0.9}
+      must_consider: {k: 8, require_credible: true, exclude_filed: false}
 
 decks:
   daily:
@@ -86,9 +120,7 @@ decks:
     # include (pipeline/deck_bundle.py). The caps bound input size; when they
     # bind, higher Jev score wins, then newer. pool_exclude_roles keeps whole
     # source roles out of the additions (the pool is 97% Hacker News).
-    # hn_min_points drops Hacker News stories with a stored vote count under
-    # the floor once they are 12 hours old (hn_min_age_hours); 0 turns it off.
-    bundle: {pool_additions: true, verdicts: [keep], max_additions: 40, pool_exclude_roles: [community], hn_min_points: 10}
+    bundle: {pool_additions: true, verdicts: [keep], max_additions: 40, pool_exclude_roles: [community]}
     # Caps on the cards the recap agent chooses, checked by the index builder
     # (pipeline/recap_mix.py). The bundle stays uncapped so the agent ranks
     # every candidate; recaps dated before `since` are not checked.
@@ -116,7 +148,7 @@ decks:
     types: [news, release, research, paper]
     # Published weeklies carry 34-42 cards; keep the reading material close to
     # that so added papers do not swamp it.
-    bundle: {pool_additions: true, verdicts: [keep], max_additions: 40, max_by_type: {paper: 15, research: 5}, pool_exclude_roles: [community], hn_min_points: 10}
+    bundle: {pool_additions: true, verdicts: [keep], max_additions: 40, max_by_type: {paper: 15, research: 5}, pool_exclude_roles: [community]}
     recap: {max_cards_by_role: {community: 12}, since: "2026-W48"}
     # Published weekly recaps carry 34-42 cards.
     budget: 40

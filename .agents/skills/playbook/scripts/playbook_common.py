@@ -211,13 +211,11 @@ def collect_articles(
     *,
     require_published_in_window: bool = True,
     exclude_urls: set[str] | None = None,
-    include_dropped: bool = False,
 ) -> list[dict[str, Any]]:
     """Deduped list of unique articles seen in [start, end], newest-first.
 
     Walks the processed run snapshots, dedupes by URL (falling back to id), and
-    keeps the richest copy. Mirrors the daily recap collector. Known judge
-    drops are removed unless ``include_dropped`` is set.
+    keeps the richest copy. Mirrors the daily recap collector.
     """
     index = load_json(PROCESSED_RUNS_INDEX, [])
     if not isinstance(index, list):
@@ -248,8 +246,6 @@ def collect_articles(
                 pub = parse_ts(cleaned.get("published"))
                 if pub is None or pub < start or pub > end:
                     continue
-            if not include_dropped and quality.is_dropped(cleaned):
-                continue
             if exclude_urls and norm_url(cleaned["url"]) in exclude_urls:
                 continue
             prev = by_key.get(key)
@@ -264,27 +260,16 @@ def collect_articles(
     return articles
 
 
-def rank_by_importance(articles, start, end):
-    """Rank the bundle by importance (``deck_importance.rank_bundle``).
+def rank_desk(articles, start, end, now):
+    """Stamp, gate, HN floor, the desk order and ``must_consider`` (``desk_order.rank_bundle``).
 
     Returns (articles, must_consider, diagnostics). Fails open on any error but
     a missing module.
     """
     _deck_quality()  # puts pipeline/ on sys.path
-    import deck_importance
+    import desk_order
 
-    return deck_importance.rank_bundle("playbook", articles, start, end, root=ROOT)
-
-
-def floor_hn(articles, now):
-    """Join HN votes and drop old low-vote stories (``deck_bundle.floor_hn``).
-
-    Returns (articles, ``{"hn_annotated", "hn_floor"}``).
-    """
-    _deck_quality()  # puts pipeline/ on sys.path
-    import deck_bundle
-
-    return deck_bundle.floor_hn("playbook", articles, now)
+    return desk_order.rank_bundle("playbook", articles, start, end, now=now, pool_dir=ROOT / "data" / "quality" / "pool")
 
 
 def day_window(day_id: str) -> tuple[datetime, datetime]:

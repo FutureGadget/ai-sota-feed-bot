@@ -215,16 +215,26 @@ def _check_publishers(publishers: list[Any]) -> None:
         seen.add(domain)
 
 
-def _known_publisher(url: Any, publishers: list[str]) -> bool:
+def known_publisher(url: Any, publishers: list[str]) -> bool:
+    """True when ``url`` is on one of ``publishers`` (``score.vouch.publishers``) or a subdomain of one."""
     host = (urlsplit(str(url or "").strip()).hostname or "").rstrip(".").lower()
     return bool(host) and any(host == domain or host.endswith("." + domain) for domain in publishers)
+
+
+def traction_vouches(traction: Any, cfg: dict[str, Any]) -> bool:
+    """True when any ``traction`` signal is at or above its threshold in ``score.vouch.signals``."""
+    traction = traction if isinstance(traction, dict) else {}
+    return any(
+        _number(traction.get(signal)) and traction[signal] >= threshold
+        for signal, threshold in cfg["score"]["vouch"]["signals"].items()
+    )
 
 
 def needs_vouch(card: dict[str, Any], cfg: dict[str, Any]) -> bool:
     """True when only ``traction`` can lift the card's vouch factor: its ``source_role`` is in
     ``score.vouch.roles`` and its ``url`` is not on a known publisher's own site."""
     vouch = cfg["score"]["vouch"]
-    return str(card.get("source_role") or "") in vouch["roles"] and not _known_publisher(card.get("url"), vouch["publishers"])
+    return str(card.get("source_role") or "") in vouch["roles"] and not known_publisher(card.get("url"), vouch["publishers"])
 
 
 def vouch_factor(card: dict[str, Any], cfg: dict[str, Any]) -> float:
@@ -236,15 +246,9 @@ def vouch_factor(card: dict[str, Any], cfg: dict[str, Any]) -> float:
     ``traction`` signal at or above its threshold in ``score.vouch.signals``.
     Without one the factor is ``score.vouch.unvouched``.
     """
-    if not needs_vouch(card, cfg):
+    if not needs_vouch(card, cfg) or traction_vouches(card.get("traction"), cfg):
         return 1.0
-    vouch = cfg["score"]["vouch"]
-    traction = card.get("traction") if isinstance(card.get("traction"), dict) else {}
-    for signal, threshold in vouch["signals"].items():
-        value = traction.get(signal)
-        if _number(value) and value >= threshold:
-            return 1.0
-    return float(vouch["unvouched"])
+    return float(cfg["score"]["vouch"]["unvouched"])
 
 
 def _score(labels: Labels, judge_score: float | None, cfg: dict[str, Any], stale: float, vouch: float) -> float:
