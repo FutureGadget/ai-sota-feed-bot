@@ -39,6 +39,11 @@
   "brief_source": "12ad03dd1223528e",
   "written_at": "2026-12-06T09:32:46.316058+00:00"
  },
+ "e882eaae837a7526": {
+  "brief": "這項研究提出 ChemFlowAgent，一個以 LangGraph 為基礎、可檢視的工作流程，用來從自然語言需求生成 IDAES 化工流程模擬。Planner 會把需求轉成結構化且可機器檢查的 Process Specification，明確呈現單元操作與物流的拓撲；系統另有取材自官方 IDAES 儲存庫可執行範例的技能庫，提供單元建構與初始化的可重用模式。各階段驗證器檢查執行結果，Debug Agent 則判斷失敗源自計畫、Process Specification 或生成的程式碼，並針對對應的產物進行修復。作者同時推出 ChemFlowBench，包含由化工專家撰寫的 340 個不重複的流程模擬需求。在要求 IDAES 成功執行、求解器收斂、官方 IDAES 單元模型清單非空且 SVG 有效的嚴格評估下，ChemFlowAgent 解決 296 個案例（87.06%），比 mini-SWE-agent 高出 25.59 個百分點。",
+  "brief_source": "bc20ebc9c66ee80c",
+  "written_at": "2026-12-08T03:09:20.328573+00:00"
+ },
  "e8c2c5cace64b1f2": {
   "brief": "Databricks 提出 Lake Transactional/Analytical Processing（LTAP）架構，由 Lakebase Postgres 與 Lakehouse//RT 驅動，目標是在不犧牲一致性、新鮮度與應用程式效能的前提下，對即時交易資料進行分析。文中指出，分析查詢平均可快 18 倍以上，複雜查詢可快 100 倍以上，且不影響 OLTP 效能，同時將 TCO 降低 60%。傳統做法是透過管線把資料複製到 OLAP 系統，這會增加運算成本與維運負擔、使資料延遲約 5 分鐘以上，也可能繞過資料治理。LTAP 在資料湖的分離式儲存上保留單一份資料，讓不同引擎各自獨立處理同一份資料；Databricks 並強調它有別於 HTAP，後者在單一新引擎內整合兩種工作負載，分析與交易會互相競爭資源。目前已釋出的關鍵功能，是讓 Lakehouse//RT 直接在 Lakebase Postgres 儲存層上執行分析查詢。",
   "brief_source": "d82954bbd48c1d1c",

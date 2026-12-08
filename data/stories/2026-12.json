@@ -310,6 +310,18 @@
   "url": "https://x.com/poteto/status/2128595523787431957",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "07318072e55ac259": {
+  "content_excerpt": "Existing LLM-agent collusion detectors mainly look at what agents say, relying on an LLM judge to rate how coordinated their messages or reasoning sound. Antitrust law faces a similar problem. US courts give the most weight to exchanged assurances of common action, while EU law presumes that firms act on what they discussed. We ask whether LLM collusion detectors can distinguish coordination that changes behavior from coordination that is just a conversation. We introduce two control conditions based on the double-auction market of Agrawal et al. (2025). In talk without action, GPT-4.1 sellers exchange messages as usual, but pricing decisions are made by separate calls that never see those messages. Although the sellers agree to keep prices high, the resulting prices look much like the comms-off runs (mean \\$86.83). In harm without agreement, sellers can't message, but every seller privately gets the same incentive to keep high margins. Even without coordination, prices increase to a mean of \\$95.73. We pre-registered five detector families and scored them on 12 games and 75 released runs. A message judge using the published rubric flags all 6 talk-without-action games. A detector that measures how closely ask prices follow the discussed price performs even worse, ranking talk without action above real coordination (AUROC 0.32). The price screen and a moderate reasoning-judge threshold both flag all 6 harm-without-agreement games. Among the individual signals, only the strict",
+  "first_seen": "2026-12-08T03:07:50.848186+00:00",
+  "id": "371751b904eedfea",
+  "published": "2026-12-05T06:54:19+00:00",
+  "sid": "07318072e55ac259",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "The paper tests whether LLM collusion detectors can separate coordination that changes pricing from talk alone, using two controls in a GPT-4.1 double-auction market and 75 released runs.",
+  "title": "Talk Is Not Coordination: Testing LLM-Collusion Detectors Against a Causal Control",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.08633v1"
+ },
  "0790fb0fbe10fd3f": {
   "content_excerpt": "ISH ( I solated S tate H arness) is an unconstrained, protocol-driven execution harness for AI agents and durable workflows. The name draws inspiration from the classical Sanskrit root īś ( ईश् ), meaning “to govern, command, or master” — reflecting sovereign authority and precise execution control over LLMs, tools, subagents, and environments without forcing model-driven agents into a fixed workflow. Deterministic pipelines are available through the separate, unified DurableWorkflow primitive. The shared Rust workspace provides execution and state operations. Six language SDKs expose those operations through typed APIs and host-runtime adapters. Build or install the SDK for your language, configure OPENAI_API_KEY , and create an agent. The examples below use the same model and prompt. See the SDK installation guide for package coordinates and native-library requirements. See the SDK guide , the Python , TypeScript , Go , C# , Java , and C ABI READMEs, and the documentation site . The conformance guide describes the checked contracts and limits. Benchmark methodology and reports are maintained in the ISH benchmarks repository . The command serves the Control Plane API. ish-server logs , inspect , workflows , inspect-workflow , and memories provide SQLite inspection. An optional static asset directory can be served at / with --ui-dir or ISH_STUDIO_UI_DIR ; the server works headlessly without it. See the Control Plane guide . Runnable examples for all six languages are maintain",
   "first_seen": "2026-12-04T08:06:07.096034+00:00",
@@ -818,6 +830,24 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.2",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "141348233962bed3": {
+  "content_excerpt": "Agent harnesses typically keep a failed tool call and its error message in the conversation, assuming that the error acts as corrective feedback. Prior work on models of up to 1.7B parameters found that this record instead makes the failed call more likely to recur. We test this from 0.36B to 8B parameters with 15 locally served open-weight models from five families, a 96-task agent benchmark with injected failures for which resending a call is either incorrect (invalid arguments, missing records, correctable errors) or correct (temporary outages), and six harness conditions that differ only in how a failure is shown. Over 8,593 graded episodes, exact repetition after failures where it is incorrect ranged from 0% to 70% by model and followed family more closely than size: at about 1.7B, SmolLM2 repeated 38% of such failures and Qwen 0%. Invalid-argument calls accounted for 87% of these repeats. Models that rarely repeated stopped instead; only 22.4% of outages were retried. A teacher-forced probability replay on six models showed that the record raised the probability of the failed call up to 1.5B and lowered it from 3B, but did not predict observed repetition (Spearman $ρ= -0.34$, $p = 0.53$). Removing the failed call reduced pooled repetition by 5.0 points (95% CI 1.2 to 8.6) and loops from 22.6% to 14.9%, but raised repetition for Llama 3.1 8B from 21% to 61%. Replacing the error text with a generic message reduced success by 9.6 points (Holm-corrected p < 0.001); a no-rep",
+  "first_seen": "2026-12-08T03:05:32.465514+00:00",
+  "id": "b21ebf347e7736ee",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-05T07:27:30+00:00",
+  "sid": "141348233962bed3",
+  "source": "arxiv_cs_ai",
+  "summary": "Agent harnesses typically keep a failed tool call and its error message in the conversation, assuming that the error acts as corrective feedback. Prior work on models of up to 1.7B parameters found that this record instead makes the failed call more likely to recur. We test this from 0.36B to 8B parameters with 15 locally served open-weight models from five families, a 96-task agent benchmark with injected failures for which resending a call is either incorrect (invalid arguments, missing records, correctable errors) or correct (temporary outages), and six harness conditions that differ only in how a failure is shown. Over 8,593 graded episodes, exact repetition after failures where it is incorrect ranged from 0% to 70% by model and followed family more closely than size: at about 1.7B, SmolLM2 repeated 38% of such failures and Qwen 0%. Invalid-argument calls accounted for 87% of these repeats. Models that rarely repeated stopped instead; only 22.4% of outages were retried. A teacher-forced probability replay on six models showed that the record raised the probability of the failed call up to 1.5B and lowered it from 3B, but did not predict observed repetition (Spearman $ρ= -0.34$, $p = 0.53$). Removing the failed call reduced pooled repetition by 5.0 points (95% CI 1.2 to 8.6) and loops from 22.6% to 14.9%, but raised repetition for Llama 3.1 8B from 21% to 61%. Replacing the error text with a generic message reduced success by 9.6 points (Holm-corrected p < 0.001); a no-rep",
+  "summary_1line": "A study of 15 local open-weight models from 0.36B to 8B parameters finds that exact repetition of failed tool calls, where resending is incorrect, ranges from 0% to 70%, tracking model family more than size.",
+  "title": "Retry, Repeat or Quit: What Small Local Agents Do After a Tool Call Fails",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.08648v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "142045e5af38ba3b": {
   "content_excerpt": "Generate SVGs on your Mac, then edit individual layers in the browser. Click a shape to recolor, move, rotate, stretch or skew it. You can also type the same edit as a command. Generation runs on Metal with BF16, Q8 or mixed Q4 weights through the workbench , CLI or local HTTP service . On a 16 GB Apple M5, all three weights decoded fastest on the toy rocket in the benchmarks below. BF16 110.53 tok/s · Q8 141.87 tok/s · mixed Q4 155.45 tok/s . Generate. Watch the BF16 model draw the strawberry hamster, with the input, vector preview and SVG source side by side. Edit. The Q8 drawing appears layer by layer. Then the editor turns the sun into a crescent, lights the harbor windows and adds a fourth sail. The text field shows each edit. Full edit recording (MP4) · Original PNG · Daylight SVG · Moonlit SVG Choose Riviera regatta to edit the daytime drawing or Moonlit regatta · edited to start with the night scene. Click a sail to select its outline. Drag to move it, use Scale / stretch , Rotate or Skew to change its shape, or type Recolor main-sail to ivory . Each gesture updates the text command below the canvas. Undo steps back one edit. I ran these conversions on a 16 GB Apple M5 with the weights loaded and greedy decoding. Each thumbnail opens the original PNG or generated SVG. tok/s measures decoding after the first token, TTFT includes image encoding and prompt processing, and TPOT is the average time per subsequent token. The Q8 rocket and the quantized frog and chart result",
   "first_seen": "2026-12-03T12:07:35.960889+00:00",
@@ -1045,6 +1075,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.05996v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
+ "17aca5f6f6bb1f3d": {
+  "content_excerpt": "GitHub - wrong-nebula/jolteon: Pure-Rust/WASM zero-dependency headless 3D renderer with opt-in Apple Metal 3 HW-BVH + MetalSR/MetalRR · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe G",
+  "first_seen": "2026-12-08T03:05:32.465514+00:00",
+  "id": "b696324716ee2724",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T02:14:00.603774+00:00",
+  "sid": "17aca5f6f6bb1f3d",
+  "source": "skill_radar_launches",
+  "summary": "Pure-Rust/WASM zero-dependency headless 3D renderer with opt-in Apple Metal 3 HW-BVH + MetalSR/MetalRR New agent skill repository on GitHub: wrong-nebula/jolteon, created 2026-12-04. 151 stars in 4 days (41 a day). 1 skill: jolteon. License: MIT.",
+  "summary_1line": "Jolteon is a public, MIT-licensed Rust headless 3D renderer with a zero-dependency CPU build and opt-in Apple Metal 3 hardware BVH support, aimed at AI agents.",
+  "title": "jolteon: Pure-Rust/WASM zero-dependency headless 3D renderer with opt-in Apple Metal 3 HW-BVH + MetalSR/MetalRR",
+  "type": "news",
+  "url": "https://github.com/wrong-nebula/jolteon",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "17e28a7cfa09f3a2": {
   "first_seen": "2026-12-04T14:06:53.962481+00:00",
@@ -1678,6 +1725,23 @@
   "url": "https://x.com/badlogicgames/status/2128557504137146501",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "27253249b1789ca7": {
+  "content_excerpt": "Release 0.176.0-alpha.39",
+  "first_seen": "2026-12-08T03:05:32.465514+00:00",
+  "id": "61637e1b4b0965a5",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-08T02:57:12+00:00",
+  "sid": "27253249b1789ca7",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.176.0-alpha.39",
+  "summary_1line": "Release 0.176.0-alpha.39",
+  "title": "codex rust-v0.176.0-alpha.39",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.39",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "27b3b461a8c08cb3": {
   "first_seen": "2026-12-03T22:08:12.935613+00:00",
   "id": "24e672a5f5418fa2",
@@ -2113,6 +2177,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06014v1",
   "why_it_matters": "Matches feed focus: agentic."
+ },
+ "2ea458efc0c78bf5": {
+  "content_excerpt": "Human players in cooperative games often rely on conventions: reusable patterns of play that coordinate well when used by the whole team, but can fail otherwise. Evaluating agents in this setting is difficult because human demonstration datasets are usually unlabeled: trajectories do not identify which player, group, or convention produced them. As a result, standard proxy-based evaluations can miss important population diversity. In particular, proxy bots produced by regularised self-play around a pooled behavioural cloning policy can remain concentrated around a single dominant mode of play. We introduce a pipeline for recovering and evaluating this hidden convention diversity from unlabeled demonstrations. Our method first learns latent convention structure from the dataset, then selects a compact set of distinct but plausible conventions, and finally reconstructs each selected convention into a high-performing playable proxy using KL-regularised PPO. A key practical challenge is that KL-regularised PPO is sensitive to the KL penalty, which is often tuned using online interaction. We provide an empirical offline calibration procedure for choosing the requested KL target in the PPO+KL reconstruction settings studied here. On Hanabi, we find that the BC-derived proxy suite is highly concentrated, and that the relative ordering of agents changes when evaluation uses the latent proxy suite instead.",
+  "first_seen": "2026-12-08T03:07:50.848186+00:00",
+  "id": "f90f5c423c35ddb4",
+  "published": "2026-12-05T07:26:25+00:00",
+  "sid": "2ea458efc0c78bf5",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Researchers present a pipeline that recovers hidden convention diversity from unlabeled human Hanabi demonstrations and builds playable proxy agents for evaluating cooperative AI teammates.",
+  "title": "Ad-Hoc Teamwork from Human Demonstrations",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.08646v1"
  },
  "2eb18276f2360093": {
   "content_excerpt": "Query rewriting is one of the techniques used by database developers and administrators to tune the performance of poorly performing SQL queries. We have developed an LLM-based query tuning tool for Microsoft SQL Server that takes as input a query, tuning constraints such as minimum required improvement and time budget, and automatically recommends semantically equivalent query rewrites that improve the execution time of the query. The software tool is incorporated as an extension to SQL Server Management Studio (SSMS). Our demonstration highlights two important capabilities. First, while LLMs have the ability to generate promising candidate rewrites for the given query, they cannot guarantee semantic equivalence of a query rewrite. We use a technique we developed for verifying semantic equivalence of two queries, which leverages the built-in capabilities of Microsoft SQL Server's query optimizer. Second, we judiciously use the given time budget by adopting an anytime tuning algorithm and employing optimizations that help short-circuit the expensive steps of verification and execution for each candidate rewrite. To the best of our knowledge this is the first tool of its kind that enables DBAs and application developers to safely operationalize LLM-based query rewriting.",
@@ -3282,6 +3358,18 @@
   "type": "news",
   "url": "https://github.com/NeelM0906/Mference"
  },
+ "4560170f298fa277": {
+  "content_excerpt": "World action models (WAMs) use the rich representations of video-pretrained world models for robot control, but existing methods typically rely on large action experts and dense world--action interactions. Through feature interventions across three representative WAM formulations, we find that selectively retaining approximately one quarter of the most action-sensitive world features preserves closed-loop performance close to full access. Based on this observation, we propose RAPID-WAM with a lightweight world--action interface that uses task-conditioned queries to read and compress representations from multiple world-model depths into compact control conditions before action decoding. RAPID-WAM outperforms the corresponding Fast-WAM baselines across action-only, inverse-dynamics, and joint world--action formulations and achieves state-of-the-art performance on multiple robot manipulation benchmarks. In the default action-only setting, RAPID-WAM reduces the world-condition representation delivered to action decoding by $11{,}760\\times$, improves LIBERO-Plus success from 49.7% to 70.7%, and achieves a $4.53\\times$ speedup in end-to-end policy inference.",
+  "first_seen": "2026-12-08T03:07:50.848186+00:00",
+  "id": "beebaec398ccda8c",
+  "published": "2026-12-05T06:48:06+00:00",
+  "sid": "4560170f298fa277",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "World action models (WAMs) use the rich representations of video-pretrained world models for robot control, but existing methods typically rely on large action experts and dense world--action interactions. Through feature interventions across three representative WAM formulations",
+  "title": "RAPID-WAM: Rethinking the World-Action Interface for Compact Action Decoding",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.08628v1"
+ },
  "4575470df61ebcd7": {
   "content_excerpt": "InfoQ Homepage News DigitalOcean MicroVMs Simplify Agentic Workflows with Isolated, Resumable Virtual Machines DigitalOcean MicroVMs, now generally available , provide fast, isolated, on-demand virtual machines designed for AI agents, coding platforms, and other workloads requiring secure compute environments that can be paused and resumed without incurring idle compute charges. DigitalOcean vice-president of product Omair Gillani explained that MicroVMs address the specific requirements of agentic systems , freeing developers from having to build and maintain the underlying infrastructure themselves: AI agents work in bursts, but traditional infrastructure wasn’t built for that. MicroVMs provide the fast startup, pause/resume, and isolation needed to support these workloads. DigitalOcean says MicroVMs are suited for several use cases, including AI coding-agent execution environments, sandboxes for untrusted code, evaluation and reinforcement learning environments, CI/CD runners, pull-request preview environments, and on-demand isolated compute for agent sessions. MicroVMs provide hardware-virtualized isolation powered by Firecracker , an open-source virtualization technology aimed at creating and managing secure, multi-tenant container and function-based services. Using Firecracker, each session runs with its own kernel, with the main benefit of keeping untrusted code or runaway processes strictly isolated from the host and other workloads. When an agent running inside a Mic",
   "first_seen": "2026-12-03T13:07:53.906484+00:00",
@@ -3396,6 +3484,23 @@
   "title": "Honeypots that hack the hacking agent back",
   "type": "news",
   "url": "https://github.com/NebuSec/ArtexPot",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "46e5ca78b6b5f533": {
+  "content_excerpt": "GitHub - shengshu-ai/Vidu-S3: The open-source repository for Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Un",
+  "first_seen": "2026-12-08T03:05:32.465514+00:00",
+  "id": "36a966960eb76b0d",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T02:14:00.603774+00:00",
+  "sid": "46e5ca78b6b5f533",
+  "source": "skill_radar_launches",
+  "summary": "The open-source repository for Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming. New agent skill repository on GitHub: shengshu-ai/Vidu-S3, created 2026-12-07. 214 stars in 1 days (214 a day). 2 skills: s3-avatar-prompt-writing, s3-editing-prompt-writing. License: NOASSERTION.",
+  "summary_1line": "Shengshu AI has published the open-source Vidu-S3 repository on GitHub, described as covering real-time interaction, editing, and code-driven gaming.",
+  "title": "Vidu-S3: The open-source repository for Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+  "type": "news",
+  "url": "https://github.com/shengshu-ai/Vidu-S3",
   "why_it_matters": "Matches feed focus: agent."
  },
  "47149a0936f31cbb": {
@@ -5155,6 +5260,18 @@
   "url": "https://github.com/csa7mdm/mizan",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "65201cff03b1542b": {
+  "content_excerpt": "Long-context inference with large language models (LLMs) incurs substantial latency and memory costs. Attention-based prompt compression offers a training-free solution by retaining tokens with high attention scores. However, it implicitly assumes that attention scores faithfully reflect token importance. Through controlled experiments, we identify two failure modes that violate this assumption. First, attention scores are strongly biased toward tokens favored by position or local structure. Second, tokens in the same phrase are not treated equally, which causes phrase fragmentation. Further analysis reveals substantial query-agnostic attention variation associated with position and intrinsic token properties. Based on these observations, we propose \\textbf{D}ebiased \\textbf{A}ttention-based \\textbf{P}rompt \\textbf{C}ompression (\\textbf{DAPC}), a training-free framework that addresses both failure modes. The first component, Contrast-based Attention Debiasing (CAD), constructs a task-agnostic negative query to suppress shared background attention and emphasize task-relevant signal. The second component, Anchor2Span (A2S), treats high-scoring tokens as approximate phrase boundaries and expands them into candidate spans, lifting the extraction granularity from individual tokens to coherent phrases. Together, CAD and A2S mitigate attention bias and the associated phrase fragmentation. Experiments on LongBench, InfiniteBench, and DenseNeedle demonstrate consistent improvements ov",
+  "first_seen": "2026-12-08T03:07:50.848186+00:00",
+  "id": "31df2d7f6a0243f4",
+  "published": "2026-12-05T06:37:53+00:00",
+  "sid": "65201cff03b1542b",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "The paper proposes DAPC, a training-free prompt compression method that corrects position and token-property biases in attention scores, tested on LongBench, InfiniteBench, and DenseNeedle.",
+  "title": "DAPC: Efficient Prompt Compression with Debiased Attention for Long-Context Transformer Inference",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.08622v1"
+ },
  "6559ab5fb6320396": {
   "first_seen": "2026-12-02T11:06:41.168977+00:00",
   "id": "26e54667121ed497",
@@ -6488,6 +6605,23 @@
   "title": "XFLT: Exploring Techniques for Generating Cross Lingual Factually Grounded Long Text",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.08513v1"
+ },
+ "8170416b6d40d8d1": {
+  "first_seen": "2026-12-08T03:05:32.465514+00:00",
+  "id": "f66c24a17d90609d",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-05T18:00:04+00:00",
+  "sid": "8170416b6d40d8d1",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Personal AI assistants must connect a user's everyday experience with their preferences, evolving circumstances, and immediate needs. Existing benchmarks evaluate personalized assistants on chat histories, synthetic profiles, or short recordings rather than on months of real-world experience. We collect LifeAtlas, a dataset of more than 180k multimodal life records, including photos, audio transcripts, locations, and assistant chats, from more than 150 users over up to three months. On top of it, we build LifeTrail, a benchmark of over 1,300 multiple-choice questions spanning 16 tasks in four capabilities: personalization, memory, proactive assistance, and multimodal grounding. An agentic pipeline expands human-written seed questions into grounded questions, and every benchmark question passes cross-model validation and human review. We evaluate memory systems and retrieval methods with three answer models. Memory systems that consolidate the history perform best, yet every setting remains at least 15 points below gold evidence, which makes retrieving the relevant records the main bottleneck of personal agent systems. Agentic RAG improves factual recall over reranked multimodal RAG but lowers accuracy on personalization and updated facts. Proactive inference remains difficult even with gold evidence, and higher reasoning effort brings the largest gains on these questions. We further benchmark 22 frontier models on the challenging LifeTrail-Hard under varying reasoning effort ",
+  "summary_1line": "Researchers introduce LifeTrail, a benchmark of over 1,300 multiple-choice questions across 16 tasks, built on LifeAtlas, a dataset of more than 180k multimodal life records from 150+ users over up to three months.",
+  "title": "LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.09085v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "817f9eaad50d8d1d": {
   "content_excerpt": "Skill optimizers use run feedback to refine the instructions and scripts a coding agent loads before a task. Agentic search over edits is expected to outperform a single rewrite. Yet whether this search helps remains unclear, since evaluations start from a reasonable initial skill that hides the edit's contribution. We compare three agentic optimizers (unguided, teacher-guided OPSD, and learned edit selection) with two simple rewriters and an agent with no skill, all using GPT-5.5. In 375 runs on four SkillsBench tasks, three with held-out items, optimizers start from an empty skill or one with an inserted wrong rule or instruction. The simple rewriters' skills pass 93% and 83% of held-out tests, while each agentic optimizer passes 53% and removes the wrong rule in at most 50% of affected runs (vs. 95% for rewriters). With no skill, the agent passes 97%, and GPT-5.5, GPT-6 Sol, and GPT-6 Astra solve three of four original tasks, while GPT-5.1 passes 15% of runs. OPSD takes 28.1 minutes per run (vs. 11.1 for unguided search) without an extra pass. Our findings suggest trying the agent without a skill, then a simple rewriter, before agentic search, and reporting no-skill and initial-skill pass rates and cost.",
@@ -9181,6 +9315,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04920v1"
  },
+ "b0b9b2a37474c93d": {
+  "first_seen": "2026-12-08T03:05:32.465514+00:00",
+  "id": "b9564a112a5b876a",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-05T18:10:39+00:00",
+  "sid": "b0b9b2a37474c93d",
+  "source": "arxiv_llm_reliability",
+  "summary": "Knowledge graph (KG)-to-text generation is commonly evaluated on sentence-level benchmarks, where large language models (LLMs) obtain strong reference-based scores. However, such evaluations provide limited evidence that long-form outputs remain faithful to larger input graphs. This work introduces LAGRANGE-Doc and WikiDocKG, two document-level KG-to-text benchmarks for evaluating grounded long-form generation. We compare prompting, fact-by-fact verbalization, factuality-guided reranking, and fine-tuning, and observe a consistent mismatch between reference similarity and graph-grounded factual consistency. Fine-tuning improves reference-based metrics, including BLEU, BERTScore, and BLEURT, but can decrease factual consistency when reference texts contain information unsupported by the input graph. By contrast, fact-by-fact generation and factuality-guided candidate selection improve graph faithfulness, although often with lower reference-similarity scores. These results show that strong reference-based performance does not necessarily imply faithful graph verbalization at document scale. Together, the proposed benchmarks and findings motivate evaluation protocols that jointly assess reference similarity and factual consistency with respect to the input graph.",
+  "summary_1line": "Introduces LAGRANGE-Doc and WikiDocKG, two document-level benchmarks showing that reference-based scores for KG-to-text generation do not reliably indicate faithfulness to the input graph.",
+  "title": "Long-Form Knowledge Graph-to-Text Generation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.09093v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "b0d356da6082b4f9": {
   "first_seen": "2026-12-02T22:07:20.490142+00:00",
   "id": "ae72d3b95603a984",
@@ -10398,6 +10548,22 @@
   "type": "research",
   "url": "https://huggingface.co/blog/allenai/molmo3"
  },
+ "c879e52b03d9628b": {
+  "first_seen": "2026-12-08T03:05:32.465514+00:00",
+  "id": "2f6373a940b9bf30",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-05T16:12:30+00:00",
+  "sid": "c879e52b03d9628b",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Agentic workflow orchestration has emerged as a promising paradigm for improving LLM-based multi-agent systems, yet adapting workflow topology to individual queries remains challenging. Existing workflow search methods commonly optimize reusable structures at the dataset level, while query-adaptive orchestration must balance flexible topology modification with the constraints required for reliable execution. We propose MorphFlow, a reinforcement learning-based framework that treats workflow orchestration as Test-Time Topology Optimization over executable directed acyclic graphs. The key idea is validity-aware graph morphing. Rather than building workflows from scratch, MorphFlow refines existing graphs through typed atomic edit operations, with executability enforced by validity-aware screening and final-candidate selection. A compact masked Dueling-DQN policy is trained offline from execution feedback and paired with a population of high-performing graphs, forming a reusable topology prior. For inference, MorphFlow starts from this prior and performs a small number of graph-editing steps under a task-specific optimization trigger, using execution signals to select the final workflow. MorphFlow achieves 80.64% average performance across five benchmarks, outperforming all compared baselines. Its 3.48 MB trainable editing policy requires no LLM calls during graph rollout and can be reused without retraining across heterogeneous execution backbones, while remaining on the accura",
+  "summary_1line": "MorphFlow is a reinforcement learning framework that adapts LLM agent workflow graphs per query by applying typed edit operations, reporting 80.64% average performance across five benchmarks.",
+  "title": "MorphFlow: Dynamic Test-Time Topology Optimization for Agentic Workflow Orchestration",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.09006v1",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
  "c95a423707908c26": {
   "content_excerpt": "In hierarchical top-$p$ sampling, grouping the same $d$ answers into different trees changes the draw distribution. For $p>1-1/d$, peeling off the most probable remaining answer keeps every answer reachable under any tree and minimizes model-expected single-draw accuracy. The threshold is sharp for $d\\ge3$. Count potential survivors through the first rank whose weight reaches a fraction $p$ of the remaining mass. At $p=.90$, any menu size qualifies when at most nine answers can survive. In either regime, a tree that drops a survivor beats the chain on one draw but loses on all sufficiently large budgets for a gold answer sampled independently from the model. Averaged equally across the two four-choice benchmarks, the observed gold hit rate favored the controls at one draw and first favored the chain at three.",
   "first_seen": "2026-12-04T02:07:52.614573+00:00",
@@ -11524,6 +11690,18 @@
   "type": "research",
   "url": "https://www.anthropic.com/research/finding-logic-bugs"
  },
+ "def7eb389155e581": {
+  "content_excerpt": "AI-text localization must combine a semantic sentence decision with token-level generation evidence, although the two signals use different representations and resolutions. FoundationLoc keeps a frozen semantic sentence logit as the output anchor and learns a contextual additive correction from surprisal, entropy, and rank traces produced by a causal language model. The traces stay on the causal model's native token grid until deterministic pooling to sentence units; no token-to-token alignment between foundations is required. Zero-initializing the residual head makes the initial region logit equal to the semantic logit, while shared context also predicts boundaries. On VisualNews, FoundationLoc reaches 0.8947 sentence AP, improving ordered-depth hidden fusion by 0.0151 AP (95% CI: 0.0129 to 0.0173). Without fitting on the target domain, the pre-specified AdaLoc-Qwen configuration reaches 0.8230 AP on the scientific-domain DAGPap24 benchmark. Evaluating all nine combinations of three semantic anchors and three causal language models shows gains on both datasets.",
+  "first_seen": "2026-12-08T03:07:50.848186+00:00",
+  "id": "ae6154674c65386f",
+  "published": "2026-12-05T06:50:07+00:00",
+  "sid": "def7eb389155e581",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "FoundationLoc fuses a frozen semantic sentence logit with surprisal, entropy, and rank traces from a causal language model to localize AI-generated text, reaching 0.8947 sentence AP on VisualNews.",
+  "title": "FoundationLoc: Decision-Anchored Output-Space Fusion of Heterogeneous Foundations for AI-Text Localization",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.08630v1"
+ },
  "df0bdd0dfd53896d": {
   "content_excerpt": "GitHub - sfumato-ai/tela: Bare-metal C++20/CUDA inference engine for MiniMax-H3 — +81% faster than ComfyUI, 6 GB VRAM streaming, native 4–16 MP stills, FL2VA & decoder-free pi-H3 1.5 (v0.4.1) · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub",
   "first_seen": "2026-12-04T15:07:51.355358+00:00",
@@ -11949,6 +12127,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.18",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "e882eaae837a7526": {
+  "content_excerpt": "Constructing reliable chemical-process simulations from natural-language requirements requires coordinated decisions about flowsheet topology, thermodynamic models, degrees of freedom, and numerical initialization. Prior text-to-simulation agents have introduced debugging loops, but systems built around proprietary process simulators primarily repair models through external execution feedback. Because the intended flowsheet and intermediate modeling decisions remain implicit, failures are difficult to attribute systematically to planning, specification, or implementation decisions. We present ChemFlowAgent, a LangGraph-based, inspectable workflow for generating IDAES simulations. A Planner translates each request into a structured, machine-checkable Process Specification that explicitly represents the intended unit-operation and stream topology. An IDAES skill library, developed from executable examples in the official IDAES repository, provides reusable patterns for unit construction and initialization. Stage-specific validators examine execution outcomes, while a validation-routed Debug Agent attributes failures to the plan, Process Specification, or generated code and directs repair to the corresponding artifact. We also introduce ChemFlowBench, a benchmark comprising 340 unique natural-language process-simulation requests written by chemical engineering experts. Under a strict evaluation requiring successful IDAES execution, solver convergence, a non-empty official IDAES ",
+  "first_seen": "2026-12-08T03:07:50.848186+00:00",
+  "id": "76a7b106c4929d60",
+  "published": "2026-12-05T06:55:20+00:00",
+  "sid": "e882eaae837a7526",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "ChemFlowAgent is a LangGraph-based workflow that generates executable IDAES chemical process simulations from natural-language requests, solving 296 of 340 benchmark cases (87.06%) under strict evaluation.",
+  "title": "ChemFlowAgent: Expert-Audited, Skill-Grounded Multi-Agent Generation of Executable IDAES Chemical Process Simulations",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.08634v1"
  },
  "e8c2c5cace64b1f2": {
   "content_excerpt": "Organizations want to run real-time analytics on live transactional data without sacrificing consistency, freshness or application performance. Historically, this hasn't been possible without overly complex, expensive systems. Now, with the Lake Transactional/Analytical Processing (LTAP) architecture , powered by Lakebase Postgres and Lakehouse//RT, analytical queries on live operational data can run over 18x faster on average and over 100x faster for complex queries. All this happens without impacting OLTP performance and while reducing TCO by 60%. Previously, engineering teams offloaded analytical queries to OLAP systems, keeping them separate from the transactional system by copying and transferring data using pipelines. This approach increases compute costs, creates operational overhead, delays data availability for analytics (~5 minutes or more) and potentially bypasses data governance. These limitations are no longer acceptable. Organizations need to run subsecond analytical queries on their operational data as soon as it’s available for real-time reporting, fraud detection, ad hoc investigation, and agentic AI use cases. Relying on brittle pipelines, regardless of how fast they can move data, isn’t the answer. They need consistent governance across every use case, so agents operate within guardrails and data isn't misused. After introducing Lakebase Postgres, we realized that its foundation enables a new type of data processing architecture that addresses these limitat",

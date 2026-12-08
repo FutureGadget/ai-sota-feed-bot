@@ -54,6 +54,11 @@
   "brief_source": "e4a2476af08ade6f",
   "written_at": "2026-12-06T17:10:36.846418+00:00"
  },
+ "65201cff03b1542b": {
+  "brief": "Attention-based prompt compression keeps tokens with high attention scores, but the authors show these scores are skewed by token position and local structure. They also find that tokens within one phrase receive unequal scores, which splits phrases apart during compression. DAPC addresses this with two training-free components: Contrast-based Attention Debiasing, which subtracts shared background attention using a task-agnostic negative query, and Anchor2Span, which expands high-scoring anchor tokens into whole candidate phrases. Reported results on LongBench, InfiniteBench, and DenseNeedle show consistent gains over standard attention-based compression, with code available on GitHub.",
+  "brief_source": "642164d952fff1c5",
+  "written_at": "2026-12-08T03:07:55.824983+00:00"
+ },
  "6576f8822230a4ff": {
   "brief": "The quackle team set out to have an assistant connect to their MCP server and then configure itself by saving its name, asking its person setup questions, and enabling notifications. Muse, Meta's assistant, flagged these steps as prompt injection, refused tools the person had not requested, and never received the instructions. The team first used a personal link in the form mcp.quackle.io/u/ followed by a secret, then moved to OAuth with a shared connector address, where one approval covers chat, scheduled runs and hooks. OAuth brought a bug in which a reconnect that refreshed the token several times left only the latest access token valid, so the one just issued returned a 401. Because an MCP server cannot push messages into a chat, the team had to decide how to wake each assistant, and the answer depended on whether the assistant's machine keeps running while idle. Muse's machine does not sleep and can run hooks that wake it, so the team built a cheap polling endpoint, GET /d/, instead of push.",
   "brief_source": "bd52f038768fb74a",

@@ -134,6 +134,11 @@
   "brief_source": "2075cfbe41eeaa29",
   "written_at": "2026-12-02T18:08:47.127964+00:00"
  },
+ "def7eb389155e581": {
+  "brief": "FoundationLoc 針對 AI 文字定位問題，結合語意層級的句子判斷與 token 層級的生成證據。它以凍結的語意句子 logit 作為輸出錨點，並從因果語言模型的 surprisal、entropy 和 rank 軌跡學習情境式的加性修正。這些軌跡維持在因果模型原生的 token 網格上，再以確定性方式彙整為句子單位，因此不需要不同基礎模型之間的 token 對齊。殘差頭採用零初始化，使初始區域 logit 等同語意 logit，同時共用的上下文也用於預測邊界。在 VisualNews 上，FoundationLoc 的句子 AP 達 0.8947，比有序深度隱藏層融合高出 0.0151 AP；未在目標領域上擬合的 AdaLoc-Qwen 設定，在科學領域的 DAGPap24 基準測試上達到 0.8230 AP。三種語意錨點與三種因果語言模型共九種組合的評估，在兩個資料集上都顯示出增益。",
+  "brief_source": "51ee19e502b3377f",
+  "written_at": "2026-12-08T03:09:20.328573+00:00"
+ },
  "df0bdd0dfd53896d": {
   "brief": "sfumato-ai/tela 是 GitHub 上的開源專案，為 MiniMax-H3 模型家族打造的 C++20 與 CUDA 推論引擎，不依賴 Python，以單一執行檔提供服務。專案說明稱其比 ComfyUI 快 81%，支援 6 GB VRAM 串流與原生 4–16 MP 靜態影像，涵蓋 Ref2VA、FL2VA、MiniMax-H3-Image 與 pi-H3。它提供固定的 CLI 參數、常駐 HTTP 伺服器和代理技能，目標是讓 AI 代理直接執行程式碼，而非手動連接節點圖。Hugging Face 上提供預先校準的權重，包括 11.8 GB 的通用版 MiniMax-H3-INT4，以及 12.8 GB 的 Blackwell 專用 MiniMax-H3-NVFP4。目前版本為 v0.4.1，儲存庫有 261 顆星、22 個 fork。",
   "brief_source": "9616a72692701e92",
