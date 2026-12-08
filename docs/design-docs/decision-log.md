@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-08 (A static page's edition picker names the edition on screen after Back)
+
+- **Decision:** `PAGE_JS` in `pipeline/render_static_pages.py` adds a `pageshow` listener that selects the `#archive` option marked `selected` in the page's markup.
+- **Context / Problem:** A reader who picks another edition from the picker on a static daily or weekly recap and then presses Back sees the page they left, but Chrome restores the picker to the option they picked to leave (the back/forward cache keeps it, and form restoration does the same without it). The picker named the wrong edition, and picking that edition again fired no `change`, so the picker could not open it. Every `web/daily/` and `web/weekly/` page in every language did this; the client shells already set the picker from the URL.
+- **Options considered:** `autocomplete="off"` on the select (rejected: the back/forward cache restores the live DOM, not form state, so it still keeps the stale choice).
+- **Rationale:** The page's markup already says which edition it is; `pageshow` fires on every show, cached or not.
+- **Impact:** Every generated static page carries `PAGE_JS`; the hourly feed run re-renders them. `tests/test_static_archive_picker.mjs` runs the script and fails without the listener.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-08 (The weekly recap's chapter strip is reachable with a mouse and follows the reader)
 
 - **Decision:** Under `@media (pointer:fine)` the weekly `.toc-links` strip shows a thin scrollbar (`scrollbar-width: thin`, `--border` thumb). `revealChip` scrolls the strip so the chapter that just became active, or a chapter link that takes keyboard focus, is fully inside it, aligned to its start when it is wider than the strip. The change is in `WEEKLY_RECAP_CSS`/`WEEKLY_RECAP_JS` (`pipeline/render_static_pages.py`) and the `web/weekly.html` shell. Touch devices keep the swipe-only strip.
