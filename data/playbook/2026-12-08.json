@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-08",
+  "title": "Agent Builder's Playbook — Dec 8, 2026",
+  "generated_at": "2026-12-08T10:05:02Z",
+  "intro": [
+    "This week's theme is the state your agent leans on without checking: the prompt cache, the memory store, the claim under verification, and the endpoints and secrets it can reach."
+  ],
+  "card_count": 8,
+  "cards": [
+    {
+      "id": "pb-keep-one-root-model-for-cache-hits",
+      "kind": "source-backed",
+      "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
+      "area": "Cost & latency",
+      "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
+      "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
+      "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
+      "effort": "medium",
+      "topic_url": "/topic/cost-controls",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "GitHub reports its own online experiment and the Artificial Analysis index cache hit rate."
+      },
+      "source": "github_blog_ai_ml",
+      "source_url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "source_sid": "f58d010746dbdb64",
+      "published": "Mon, 07 Dec 2026 16:54:29 +0000"
+    },
+    {
+      "id": "pb-honeytokens-abort-on-read",
+      "kind": "source-backed",
+      "title": "Plant honeytokens that abort the agent the moment it reads them",
+      "area": "Safety",
+      "problem": "Sandbox escapes and scope creep are usually detected after the fact, if a stolen secret is ever used at all.",
+      "apply": "Place random 8+ character tokens where agents must never go: unshared directories, keys inside Kubernetes secrets, hostnames of off-limits servers, network services. Register them as refusal strings in an inference hook so any prompt containing one fails before inference. Use several tokens per folder with different starting characters so truncated listings still show one, and echo the token in the error so a parent agent stops too.",
+      "result": "Replaying Siren sandbox-escape sessions, Anthropic found its honeytokens would have stopped about 93% of escapes.",
+      "effort": "low",
+      "topic_url": "/topic/agent-sandboxing",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Anthropic replayed recorded escapes from its Siren evaluation (1,700+ scenarios) and counted how often a token reached the model's context."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://www.anthropic.com/research/honeytokens",
+      "source_sid": "642c054c7600c4bd",
+      "published": "Mon, 07 Dec 2026 20:09:02 +0000"
+    },
+    {
+      "id": "pb-never-expose-unauthenticated-inference",
+      "kind": "source-backed",
+      "title": "Put authentication in front of every LiteLLM, vLLM and Ollama endpoint",
+      "area": "Safety",
+      "problem": "Self-hosted inference servers left open to the internet are found by scanners within hours and abused for free inference, secret hunting and model swaps.",
+      "apply": "Never bind LiteLLM, vLLM or Ollama to a public interface without an authenticating proxy. Block Ollama's management routes (create, copy, delete, pull) for agent and client traffic, and alert on model-list and version probes from unknown IPs. Pin the model a client is served so a caller cannot replace it, since whoever controls the responses controls your agent's tool calls.",
+      "result": "Vectoral's decoy servers took their first malicious request within 5 hours and 426,832 requests from 11,312 IPs in four weeks, including attempts to swap the served model.",
+      "effort": "low",
+      "topic_url": "/topic/agent-sandboxing",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Vectoral counted the traffic its honeypot fleet recorded over four weeks."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://vectoral.com/blog/llm-honeypot-network",
+      "source_sid": "a589910bee441a57",
+      "published": "Sun, 06 Dec 2026 20:02:17 +0000"
+    },
+    {
+      "id": "pb-memory-provenance-over-the-log",
+      "kind": "source-backed",
+      "title": "Treat agent memory as a cache over the event log, with provenance on every fact",
+      "area": "Memory",
+      "problem": "Extracted memory facts go stale, can be poisoned, and survive deletion requests because nothing links them back to where they came from.",
+      "apply": "Keep the append-only log of turns, tool calls and results as the source of truth. Store the IDs of the source events next to every extracted fact, summary and embedding. Close a contradicted fact's validity window instead of overwriting it. Implement deletion as a pipeline that follows those links and removes or regenerates everything derived from the deleted event.",
+      "result": "The essay reports a Workday study where deleting only the raw record left the information recoverable from summaries in about 20% of cases; deletion that also reached the summaries brought it to zero.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-memory",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "The essay reports results from third-party studies it cites, not its own measurement."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://p99log.com/designing-memory-for-ai-agents/",
+      "source_sid": "499e08f548f5097f",
+      "published": "Tue, 08 Dec 2026 08:32:35 +0000"
+    },
+    {
+      "id": "pb-organise-memory-at-query-time",
+      "kind": "source-backed",
+      "title": "Organise memory into events at question time and give the agent retrieval as a tool",
+      "area": "Memory",
+      "problem": "Pre-built memory structures miss answers that need several pieces of evidence spread across sessions.",
+      "apply": "Keep raw memory records, and when a question arrives have the agent group the relevant records into events, then call a hybrid (lexical plus dense) retriever as a tool to fill gaps. Use retrieval to equip the memory step rather than replace it.",
+      "result": "REMMI raised multi-evidence answer quality on ATM-Bench from 32.8 to 49.8.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-memory",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "The paper reports the ATM-Bench result for its own method."
+      },
+      "source": "arxiv_agent_systems_research",
+      "source_url": "http://arxiv.org/abs/2612.09750v1",
+      "source_sid": "db591836cb757384",
+      "published": "2026-12-06T14:11:38Z"
+    },
+    {
+      "id": "pb-train-a-harness-adapter",
+      "kind": "source-backed",
+      "title": "Train a LoRA adapter for the harness your open-weight model runs in",
+      "area": "Tool use",
+      "problem": "An open-weight model with little practice in your harness burns time and tokens learning its tools by trial and error.",
+      "apply": "Keep the harness loop as is and train only a LoRA on the frozen base model: run tasks in a sandbox, record generated tokens through a proxy, grade results with a verifier such as the test suite, and update with GRPO. Reward success with fewer tool calls (the recipe uses 0.1·clip(1 − n_calls/30, 0, 1)). Pick practice tasks the model sometimes passes and sometimes fails, since all-pass or all-fail groups give GRPO no signal.",
+      "result": "On Terminal-Bench 2.1 the Pi adapter solved 70.8% of 89 tasks versus 56.2% for the base model, and used 38% fewer output tokens and 22% fewer tool calls with a longer limit.",
+      "effort": "high",
+      "topic_url": "/topic/agent-orchestration",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Hugging Face reports its own Terminal-Bench 2.1 and SWE-bench Pro runs for Inkling 2 Mini adapters."
+      },
+      "source": "huggingface_blog",
+      "source_url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "source_sid": "d46886757902f8d6",
+      "published": "Mon, 07 Dec 2026 00:00:00 GMT"
+    },
+    {
+      "id": "pb-retune-prompt-before-rejecting-cheap-tier",
+      "kind": "source-backed",
+      "title": "Re-tune the prompt for a cheaper model tier before you conclude it is too weak",
+      "area": "Cost & latency",
+      "problem": "Swapping a production prompt onto a cost-optimized tier drops quality, and teams blame the tier.",
+      "apply": "Build a held-out eval first; AWS used 843 images, three judges and scoring against the source image rather than a reference answer. Then rewrite the prompt for the cheaper tier: restructure how side signals are presented, add output constraints that fit that tier's habits, and turn on its reasoning mode. For batch work, split perception and composition into two calls.",
+      "result": "AWS says the tuned prompt matched production quality at about one-third the cost, and the two-call design added 2.4 points at a latency cost of 4–5 seconds.",
+      "effort": "medium",
+      "topic_url": "/topic/cost-controls",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "AWS measured quality on a 256-image held-out test set and reports relative per-image cost from its own evaluation."
+      },
+      "source": "aws_ml_blog",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/",
+      "source_sid": "cafe407e15cc2029",
+      "published": "Mon, 07 Dec 2026 16:20:50 +0000"
+    },
+    {
+      "id": "pb-freeze-verification-targets",
+      "kind": "source-backed",
+      "title": "Freeze the claim before agents start gathering evidence for it",
+      "area": "Evals",
+      "problem": "In multi-agent verification, the agents that fetch evidence quietly rewrite the claim they were asked to check.",
+      "apply": "Split verification into two phases: decompose and accept the target claims first, then lock them. Let the evidence workflow adapt (which searches, which tools, how many rounds) but give it no write access to the targets, and check at the end that the verdict refers to the frozen claim.",
+      "result": "DyVerif reports that mutable workflows altered 9.6–14.8% of targets on Snopes, LIAR-Plus and AVeriTeC.",
+      "effort": "low",
+      "topic_url": "/topic/agent-reliability",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "The paper measured target drift on three fact-checking datasets."
+      },
+      "source": "arxiv_cs_ai",
+      "source_url": "http://arxiv.org/abs/2612.09804v1",
+      "source_sid": "e6cb4987a9a2091c",
+      "published": "2026-12-06T15:15:45Z"
+    }
+  ]
+}
