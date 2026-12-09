@@ -97,7 +97,7 @@ only slugs and a time.
 moves with a merge `kind`; `NOT_TRANSFERRED` lists every other key with the
 reason. `tests/test_reader_transfer_registry.py` scans every hand-edited page
 and script (including `web/*/*.js` and `web/*.mjs`, and keys held in a
-`...KEY = '...'` constant or a `storageKey:` option) and fails when a storage key
+`...KEY = '...'` constant or a `storageKey:` or `homeKey:` option) and fails when a storage key
 in the code is in neither, so a new key forces a decision.
 
 | kind | join |

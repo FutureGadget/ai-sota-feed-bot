@@ -1,45 +1,30 @@
 /*
- * Bubble Buddy — a portable, modular 3D mascot (WebGL / Three.js).
+ * Bubble Buddy - a portable, modular 3D mascot (WebGL / Three.js).
  *
  * A genuinely 3D cute-and-intelligent character (a glossy, bespectacled blue
  * bubble with an idea-antenna) that hops in at random intervals, wobbles like
- * jelly, watches the pointer, and tucks away again. Decorative and defensive: any failure (no WebGL, missing
- * local asset, etc.) silently no-ops so the host page is never affected.
+ * jelly, watches the pointer, and tucks away again. The floating buddy can be
+ * picked up and put down anywhere, or on a page component, where it sits and
+ * reacts to it (placement.js, stage.js). Decorative and defensive: any failure
+ * (no WebGL, missing local asset, etc.) silently no-ops so the host page is
+ * never affected.
  *
- * ── Portability ────────────────────────────────────────────────────────────
- * Three ways to use it — pick whichever fits:
+ * Usage (see README.md):
+ *   1. Drop-in: <script type="module" src="/mascot/mascot.js"></script>
+ *      floats one buddy in the bottom-right corner (92x114 below 640px).
+ *      window.BubbleBuddyConfig = {...} before import tweaks it; = false opts out.
+ *   2. Declarative: each [data-bubble-buddy] element gets its own buddy.
+ *   3. Programmatic: createBubbleBuddy({ mount, position, ... }).appearNow().
  *
- * 1. Drop-in (zero config). Import the module; a default mascot floats in the
- *    bottom-right corner (smaller and purely decorative below 640px unless the
- *    caller sets width/height/interactive itself):
- *        <script type="module" src="/mascot/mascot.js"></script>
- *    Tweak the default via a global BEFORE import, or opt out with `false`:
- *        <script>window.BubbleBuddyConfig = { position: 'bottom-left' };</script>
- *        <script>window.BubbleBuddyConfig = false;</script>  // no auto mascot
- *
- * 2. Declarative — place it ANYWHERE by dropping an anchor element. Each
- *    `[data-bubble-buddy]` on the page gets its own mascot filling that box:
- *        <div data-bubble-buddy style="width:160px;height:200px"></div>
- *        <div data-bubble-buddy data-position="top-right" data-width="120"
- *             data-tips="Hi there|Welcome!"></div>
- *    Supported data-* attrs: position, width, height, offset-x, offset-y,
- *    z-index, interactive, autostart, dismissible, storage-key, first-delay,
- *    gap-min, gap-max, dwell-min, dwell-max, tips ("a|b|c"), aria-label.
- *
- * 3. Programmatic — full control via the factory:
- *        import { createBubbleBuddy } from '/mascot/mascot.js';
- *        const buddy = createBubbleBuddy({ mount: '#hero', position: 'fill' });
- *        buddy.appearNow();  // also: .start() .stop() .hide() .destroy()
- *    `window.BubbleBuddy.create(opts)` is the same factory for non-module use.
- *
- * ── Performance contract ───────────────────────────────────────────────────
- *   - Three.js is dynamically imported (shared across instances) only on the
- *     FIRST appearance, so it costs nothing on initial page load.
- *   - The render loop runs only while a buddy is on screen; fully parked
- *     (no rAF, no GPU) between appearances and while the tab is hidden.
- *   - Caps pixel ratio, tiny canvas, fixed/absolute overlay (zero CLS).
+ * Performance contract:
+ *   - Three.js is imported (once, shared) only on the first appearance.
+ *   - The render loop, and every per-frame perch read, runs only while a buddy
+ *     is on screen; parked between appearances and while the tab is hidden.
+ *   - Fixed/absolute overlay: no layout shift, no page style changes.
  *   - Skips itself under prefers-reduced-motion and remembers a dismissal.
  */
+import { gesture, REST } from './placement.js';
+import { createStage } from './stage.js';
 
 const DEFAULT_THREE_URL = '/mascot/vendor/three.module.min.js';
 
@@ -49,11 +34,20 @@ const DEFAULT_TIPS = [
   'Fresh digest is up!', 'No doomscroll here.',
 ];
 
+// What counts as a component to sit on; placement.js and stage.js add the
+// size, edge, headroom and dialog rules. No `a[href]` or `h3`: a feed
+// headline is an h3 link, and a drop there means the story row around it.
+const DEFAULT_PERCH = [
+  '[data-buddy-perch]', 'article', 'section', 'aside', 'details', 'figure', 'table',
+  'nav', 'header', 'footer', 'form', 'button', '[role="button"]', 'input', 'select',
+  'textarea', 'img', 'video', 'h1', 'h2', 'li', '.card',
+].join(',');
+
 const DEFAULTS = {
   mount: null,                 // Element | CSS selector | null (→ document.body)
   position: 'bottom-right',    // bottom-right | bottom-left | top-right | top-left | fill
   offsetX: 18, offsetY: 14,    // px (or any CSS length, e.g. a calc() with env(safe-area-*))
-  width: 150, height: 185,     // px (ignored for 'fill' — fills the mount)
+  width: 150, height: 185,     // px (ignored for 'fill' - fills the mount)
   zIndex: 60,
   interactive: true,           // poke-to-react + dismiss ×; false → pointer-events:none decoration
   autostart: true,             // schedule random appearances on its own
@@ -68,6 +62,9 @@ const DEFAULTS = {
   colors: null,                // partial palette override, e.g. { spark: '#ff5577' }
   threeUrl: DEFAULT_THREE_URL,
   ariaLabel: 'Bubble, the mascot',
+  draggable: true,             // floating + interactive only: pick it up and put it down
+  perch: DEFAULT_PERCH,        // CSS selector of components it can sit on; false: never perch
+  homeKey: 'bubbleBuddyHome',  // localStorage key for where the reader put it
 };
 
 // Motion and framing, in scene units (the body is about 1 unit in radius) and ms.
@@ -77,6 +74,27 @@ const ARM_X = 0.98;              // shoulder pivot, just inside the body's side
 const HOP_MS = 460, HOP_HEIGHT = 0.3, REACT_MS = 1100;
 const LOOK_REACH_PX = 360;       // pointer distance at which the eyes are turned all the way
 const LOOK_HOLD_MS = 3500;       // how long the eyes stay on a pointer that stopped moving
+const DISMISS_PEEK_MS = 4000;    // touch: how long the × stays after a tap or a drop
+const KEY_STEP = 24, KEY_STEP_BIG = 96;
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+const POINTER_EVENTS = { pointerdown: 'down', pointermove: 'move', pointerup: 'up', pointercancel: 'cancel', lostpointercapture: 'cancel' };
+const KEY_DROP_QUIET_MS = 800;   // arrow keys auto-repeat: one keyboard drop once they go quiet
+
+/**
+ * The page and the buddy talk through two events on `document`, so the module
+ * needs nothing from the page's scripts.
+ *
+ *   REACT_EVENT, page -> buddy:  detail { name: 'cheer', summon?: boolean }
+ *     Plays a PAGE_REACTIONS entry while the buddy is on screen. `summon: true`
+ *     also brings a hidden, started, undismissed buddy on screen first.
+ *   USAGE_EVENT, buddy -> page:  detail { type, placement, pointerType, perch }
+ *     type:        'poke' | 'drop' | 'dismiss' (reader actions only)
+ *     placement:   'home' | 'perched' | null (anchored instances)
+ *     pointerType: 'mouse' | 'touch' | 'pen' | 'keyboard' | null (unknown)
+ *     perch:       lowercase tag name of the component it sits on, else null
+ */
+export const REACT_EVENT = 'bubblebuddy:react';
+export const USAGE_EVENT = 'bubblebuddy';
 
 // --- shared, cross-instance Three.js loader (imported at most once) ----------
 let THREE = null;
@@ -107,28 +125,45 @@ function now() { return performance.now(); }
 export function createBubbleBuddy(userOpts = {}) {
   const opts = Object.assign({}, DEFAULTS, userOpts);
 
-  // per-instance state (was module-level in the old singleton)
+  // per-instance state
   let renderer, scene, camera, buddy, rig, envTarget, pop = [];
-  let container, canvas, tip, dismissBtn;
+  let container, canvas, tip, hit, dismissBtn, stage = null;
   let raf = 0, lastTip = -1, lastFrame = 0;
   let state = 'hidden';          // hidden | entering | idle | leaving
   let stateAt = 0, dwell = 0, scheduleTimer = 0;
-  let blinkAt = 0, blinking = 0, blinkAgain = false, reactUntil = 0;
-  // Expression: `joy` eases 0..1 through a poke reaction, `wobble` is the jelly
-  // spring every landing and poke kicks, `look` is where the eyes point.
-  let joy = 0, wobble = 0, wobbleV = 0, hopAt = 0;
+  let blinkAt = 0, blinking = 0, blinkAgain = false, extraBlinks = 0, reactUntil = 0;
+  // Expression channels, each eased 0..1: `joy` through a poke, `carry` while
+  // held, `alert` (wide eyes, brows up) while held or surprised, `glow` while
+  // focus is inside its perch. `wobble` is the jelly spring every landing and
+  // poke kicks, `tilt` the spring that swings it with the carry velocity,
+  // `lean` the gaze pull of a scroll, `look` where the eyes point.
+  let joy = 0, carry = 0, alert = 0, glow = 0;
+  let wobble = 0, wobbleV = 0, tilt = 0, tiltV = 0, lean = 0, hopAt = 0;
+  let surpriseUntil = 0, flashAt = -Infinity, focusInPerch = false;
   const look = { x: 0, y: 0 };
   const pointer = { x: 0, y: 0, at: -Infinity };
-  let visHandler = null, scrollHandler = null, intentHandler = null, lastScrollT = 0;
-  let started = false, destroyed = false, wired = false;
+  // The reader's hand on the buddy: the gesture reducer's state, the grab
+  // offset inside the box, the carry's horizontal velocity (px/s) and the
+  // feet point the stage last reported.
+  let g = REST, grab = null, carryVX = 0, lastMove = null, feet = null, peekTimer = 0, keyDropTimer = 0;
+  let summoned = null;           // the page reaction a summon plays once the buddy is idle
+  let fig = null;                // on-screen figure metrics in px, from the scene
+  let listeners = [];
+  let lastScrollT = 0, lastScrollY = 0;
+  let started = false, destroyed = false, wired = false, floating = false, draggable = false;
   let themeObserver = null, sizeObserver = null;
 
   const TIPS = (opts.tips && opts.tips.length) ? opts.tips : DEFAULT_TIPS;
   const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const HOVER_INTENT = opts.interactive && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const FINE_POINTER = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const isDismissed = () => {
     try { return sessionStorage.getItem(opts.storageKey) === 'off'; } catch { return false; }
   };
+  const onScreen = () => state !== 'hidden' && state !== 'leaving' && !!rig;
+  function on(target, type, fn, o) {
+    target.addEventListener(type, fn, o);
+    listeners.push(() => target.removeEventListener(type, fn, o));
+  }
 
   // ---------------------------------------------------------------------------
   // Theme-aware palette (brand defaults; `opts.colors` overrides any key)
@@ -146,7 +181,7 @@ export function createBubbleBuddy(userOpts = {}) {
   }
 
   // ---------------------------------------------------------------------------
-  // DOM scaffolding — positioned per `mount` + `position`
+  // DOM scaffolding - positioned per `mount` + `position`
   // ---------------------------------------------------------------------------
   function resolveMount() {
     let m = opts.mount;
@@ -162,61 +197,36 @@ export function createBubbleBuddy(userOpts = {}) {
     const mountEl = resolveMount();
     const toBody = mountEl === document.body;
     const fill = opts.position === 'fill';
-    const directPointer = opts.interactive && !HOVER_INTENT;
+    floating = toBody && !fill;
+    draggable = opts.interactive && opts.draggable && floating;
 
+    // Only the hit button takes pointer input; the rest of the box lets the
+    // page below keep its taps and scrolls.
     container = document.createElement('div');
     container.className = 'bubble-buddy';
-    container.setAttribute('aria-hidden', 'true');
-    if (opts.interactive) container.removeAttribute('aria-hidden');
-    container.style.cssText = [
-      `pointer-events:${directPointer ? 'auto' : 'none'}`, 'display:none',
-      `z-index:${opts.zIndex}`,
-    ].join(';');
-    container.style.position = toBody ? 'fixed' : 'absolute';
-    if (!toBody && getComputedStyle(mountEl).position === 'static') mountEl.style.position = 'relative';
-
+    if (!opts.interactive) container.setAttribute('aria-hidden', 'true');
+    container.style.cssText = ['pointer-events:none', 'display:none', `z-index:${opts.zIndex}`].join(';');
     if (fill) {
+      container.style.position = toBody ? 'fixed' : 'absolute';
       container.style.inset = '0';
       container.style.width = '100%';
       container.style.height = '100%';
     } else {
       container.style.width = opts.width + 'px';
       container.style.height = opts.height + 'px';
-      const vert = opts.position.includes('top') ? 'top' : 'bottom';
-      const horz = opts.position.includes('left') ? 'left' : 'right';
-      container.style[vert] = cssLen(opts.offsetY);
-      // Horizontal anchoring: when floating fixed-to-viewport (toBody), iOS
-      // Safari opens a phantom horizontal scroll gutter for `position: fixed`
-      // elements anchored with `right` (made worse by `user-scalable=no`). The
-      // mascot then parks itself in that blank space on the right. Anchor with
-      // a left-side calc instead. CSS keeps it synced to viewport changes and
-      // preserves env(safe-area-inset-right) instead of reducing it to a number.
-      if (toBody && horz === 'right') {
-        container.style.right = 'auto';
-        container.style.left = `max(0px, calc(100% - ${opts.width}px - ${cssLen(opts.offsetX)}))`;
-      } else {
-        container.style[horz] = cssLen(opts.offsetX);
+    }
+    if (!toBody) {
+      container.style.position = 'absolute';
+      if (getComputedStyle(mountEl).position === 'static') mountEl.style.position = 'relative';
+      if (!fill) {
+        container.style[opts.position.includes('top') ? 'top' : 'bottom'] = cssLen(opts.offsetY);
+        container.style[opts.position.includes('left') ? 'left' : 'right'] = cssLen(opts.offsetX);
       }
     }
 
     canvas = document.createElement('canvas');
-    canvas.style.cssText = [
-      'width:100%', 'height:100%', 'display:block',
-      // Fine pointers use hover intent below. Touch-only interactive buddies
-      // need direct pointer events because they never emit pointermove first.
-      `pointer-events:${directPointer ? 'auto' : 'none'}`,
-    ].join(';');
-    if (opts.interactive) {
-      canvas.setAttribute('role', 'button');
-      canvas.setAttribute('tabindex', '0');
-      canvas.setAttribute('aria-label', `Poke ${opts.ariaLabel}`);
-      const holdMascotForFocus = () => {
-        if (state !== 'leaving') return;
-        dwell = rand(opts.dwellMin, opts.dwellMax);
-        setState('idle');
-      };
-      container.addEventListener('focusin', holdMascotForFocus);
-    }
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText = 'width:100%;height:100%;display:block;pointer-events:none';
     container.appendChild(canvas);
 
     tip = document.createElement('div');
@@ -230,53 +240,241 @@ export function createBubbleBuddy(userOpts = {}) {
     ].join(';');
     container.appendChild(tip);
 
-    if (opts.dismissible && opts.interactive) {
-      dismissBtn = document.createElement('button');
-      dismissBtn.textContent = '×';
-      dismissBtn.title = 'Hide the mascot for now';
-      dismissBtn.setAttribute('aria-label', 'Hide the mascot');
-      dismissBtn.style.cssText = [
-        'position:absolute', 'right:2px', 'top:2px', 'width:20px', 'height:20px',
-        'border:none', 'border-radius:50%', 'background:var(--card,#fff)', 'color:var(--muted,#6b7280)',
-        'font:700 14px/1 system-ui', 'cursor:pointer', 'pointer-events:auto',
-        'box-shadow:0 1px 5px rgba(0,0,0,.18)', `opacity:${HOVER_INTENT ? 0 : 1}`, 'transition:opacity .15s ease', 'padding:0',
-      ].join(';');
-      if (HOVER_INTENT) {
-        const showDismiss = () => {
-          dismissBtn.style.opacity = '1';
-        };
-        const hideDismiss = () => {
-          if (!container.contains(document.activeElement)) dismissBtn.style.opacity = '0';
-        };
-        const hideDismissAfterFocus = (event) => {
-          if (!container.contains(event.relatedTarget)) dismissBtn.style.opacity = '0';
-        };
-        container.addEventListener('mouseenter', showDismiss);
-        container.addEventListener('mouseleave', hideDismiss);
-        container.addEventListener('focusin', showDismiss);
-        container.addEventListener('focusout', hideDismissAfterFocus);
-      }
-      dismissBtn.addEventListener('click', dismiss);
-      container.appendChild(dismissBtn);
-    }
-
-    if (opts.interactive) {
-      canvas.addEventListener('click', onPoke);
-      canvas.addEventListener('keydown', onPokeKeydown);
-    }
+    if (opts.interactive) buildHit();
+    if (opts.dismissible && opts.interactive) buildDismiss();
     mountEl.appendChild(container);
+    if (floating) {
+      stage = createStage({ container, opts, size: figure, react });
+      stage.home();
+    }
 
-    // Live re-tint on theme flips.
-    themeObserver = new MutationObserver(() => { if (buddy) applyPalette(); });
+    themeObserver = new MutationObserver(() => {
+      if (!buddy) return;
+      applyPalette();
+      react('theme', document.documentElement.getAttribute('data-theme') === 'dark');
+    });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
+
+  // The one pointer target: a transparent button over the body's silhouette
+  // (sized by layoutFigure), so a scroll that starts beside the body still
+  // scrolls the page.
+  function buildHit() {
+    hit = document.createElement('button');
+    hit.type = 'button';
+    hit.className = 'bubble-buddy-hit';
+    hit.setAttribute('aria-label', draggable
+      ? `Poke ${opts.ariaLabel}. Arrow keys move it, Home puts it back in the corner.`
+      : `Poke ${opts.ariaLabel}`);
+    hit.style.cssText = [
+      'position:absolute', 'left:15%', 'top:28%', 'width:70%', 'height:56%',
+      'margin:0', 'padding:0', 'border:0', 'border-radius:50%', 'background:transparent',
+      'outline:none', 'pointer-events:auto', `touch-action:${draggable ? 'none' : 'manipulation'}`,
+      'user-select:none', '-webkit-user-select:none', '-webkit-touch-callout:none',
+      '-webkit-tap-highlight-color:transparent', `cursor:${draggable ? 'grab' : 'pointer'}`,
+    ].join(';');
+    for (const type of Object.keys(POINTER_EVENTS)) hit.addEventListener(type, onHitPointer);
+    hit.addEventListener('keydown', onHitKey);
+    hit.addEventListener('focus', () => {
+      if (hit.matches(':focus-visible')) hit.style.boxShadow = '0 0 0 2px var(--bg,#fff), 0 0 0 4px var(--accent,#d0262d)';
+    });
+    hit.addEventListener('blur', () => { hit.style.boxShadow = 'none'; });
+    container.appendChild(hit);
+    container.addEventListener('focusin', stayOnScreen);
+  }
+
+  function stayOnScreen() {
+    if (state !== 'leaving') return;
+    dwell = rand(opts.dwellMin, opts.dwellMax);
+    setState('idle');
+  }
+
+  // A 32px tap area around the 20px ×.
+  function buildDismiss() {
+    dismissBtn = document.createElement('button');
+    dismissBtn.type = 'button';
+    dismissBtn.title = 'Hide the mascot for now';
+    dismissBtn.setAttribute('aria-label', 'Hide the mascot');
+    dismissBtn.style.cssText = [
+      'position:absolute', 'right:0', 'top:0', 'width:32px', 'height:32px', 'margin:0', 'padding:0',
+      'border:none', 'background:transparent', 'cursor:pointer', 'pointer-events:auto',
+      'opacity:0', 'transition:opacity .15s ease', '-webkit-tap-highlight-color:transparent',
+    ].join(';');
+    const face = document.createElement('span');
+    face.textContent = '×';
+    face.setAttribute('aria-hidden', 'true');
+    face.style.cssText = [
+      'position:absolute', 'right:2px', 'top:2px', 'width:20px', 'height:20px', 'border-radius:50%',
+      'display:flex', 'align-items:center', 'justify-content:center',
+      'background:var(--card,#fff)', 'color:var(--muted,#6b7280)', 'font:700 14px/1 system-ui',
+      'box-shadow:0 1px 5px rgba(0,0,0,.18)',
+    ].join(';');
+    dismissBtn.appendChild(face);
+    // A click with detail 0 is the keyboard activating the button; older
+    // Safari sends pointer clicks with no pointer type.
+    dismissBtn.addEventListener('click', (e) => { report('dismiss', e.pointerType || (e.detail === 0 ? 'keyboard' : null)); dismiss(); });
+    const show = () => { clearTimeout(peekTimer); dismissBtn.style.opacity = '1'; };
+    const hideSoon = (ms) => {
+      clearTimeout(peekTimer);
+      peekTimer = setTimeout(() => {
+        if (container && !container.contains(document.activeElement)) dismissBtn.style.opacity = '0';
+      }, ms);
+    };
+    // Fine pointer: while hovering the body or the ×, with a grace period to
+    // cross the gap between them. Touch: a few seconds after a tap or a drop.
+    if (FINE_POINTER) {
+      for (const el of [hit, dismissBtn]) {
+        el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(); });
+        el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hideSoon(500); });
+      }
+    }
+    container.addEventListener('focusin', show);
+    container.addEventListener('focusout', (e) => { if (!container.contains(e.relatedTarget)) hideSoon(0); });
+    peekDismiss = (pointerType) => { if (pointerType !== 'mouse') { show(); hideSoon(DISMISS_PEEK_MS); } };
+    container.appendChild(dismissBtn);
+  }
+  let peekDismiss = () => {};
 
   function dismiss() {
     try { sessionStorage.setItem(opts.storageKey, 'off'); } catch {}
     clearTimeout(scheduleTimer);
     stopLoop();
     if (container) container.style.display = 'none';
-    state = 'hidden';
+    setState('hidden');
+  }
+
+  // Tells the page what the reader did. A throwing listener never reaches the buddy.
+  function report(type, pointerType) {
+    const p = stage ? stage.placement : null;
+    const detail = {
+      type,
+      placement: p ? p.kind : null,
+      pointerType,
+      perch: p && p.kind === 'perched' ? p.el.tagName.toLowerCase() : null,
+    };
+    try { document.dispatchEvent(new CustomEvent(USAGE_EVENT, { detail })); } catch {}
+  }
+
+  // ---------------------------------------------------------------------------
+  // The reader's hand: gestures, keyboard, reactions
+  // ---------------------------------------------------------------------------
+  function onHitPointer(e) {
+    if (e.type === 'pointerdown') {
+      if (state === 'hidden' || state === 'leaving') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      try { hit.setPointerCapture(e.pointerId); } catch {}
+    }
+    const ev = { type: POINTER_EVENTS[e.type], id: e.pointerId, x: e.clientX, y: e.clientY, pointerType: e.pointerType };
+    const pressed = g;
+    const r = gesture(g, ev, { draggable });
+    g = r.g;
+    if (r.effect) GESTURE_EFFECTS[r.effect](e, pressed);
+  }
+
+  function onCarryKey(e) {
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    const id = g.id;
+    const r = gesture(g, { type: 'escape' });
+    g = r.g;
+    if (r.effect) GESTURE_EFFECTS[r.effect](e);
+    try { hit.releasePointerCapture(id); } catch {}
+  }
+
+  function moveCarry(e) {
+    const t = now(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const x = clamp(e.clientX - grab.dx, 0, Math.max(0, vw - opts.width));
+    const y = clamp(e.clientY - grab.dy, 0, Math.max(0, vh - opts.height));
+    if (lastMove && t > lastMove.t) carryVX += (((x - lastMove.x) / (t - lastMove.t)) * 1000 - carryVX) * 0.35;
+    lastMove = { x, t };
+    feet = stage.carry(x, y);
+  }
+
+  function endCarry(placed) {
+    document.removeEventListener('keydown', onCarryKey, true);
+    hit.style.cursor = 'grab';
+    grab = lastMove = null;
+    if (placed === 'home') wobbleV -= 1.8;
+    if (state === 'idle') setState('idle');
+  }
+
+  const GESTURE_EFFECTS = {
+    tap: (e) => { onPoke(e.pointerType); peekDismiss(e.pointerType); },
+    // Held by the point first pressed, so the buddy catches up with the pointer.
+    pickup: (e, pressed) => {
+      const r = container.getBoundingClientRect();
+      grab = { dx: pressed.x0 - r.left, dy: pressed.y0 - r.top };
+      carryVX = 0;
+      stage.pickUp();
+      hit.style.cursor = 'grabbing';
+      if (dismissBtn) { clearTimeout(peekTimer); dismissBtn.style.opacity = '0'; }
+      document.addEventListener('keydown', onCarryKey, true);
+      moveCarry(e);
+    },
+    move: moveCarry,
+    drop: (e) => { moveCarry(e); endCarry(stage.drop(feet)); report('drop', e.pointerType); peekDismiss(e.pointerType); },
+    'drop-in-place': () => { stage.dropInPlace(); endCarry('home'); },
+    revert: () => { stage.revert(); endCarry('revert'); },
+  };
+
+  function onHitKey(e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPoke('keyboard'); return; }
+    if (!draggable || g.kind !== 'rest') return;
+    const arrow = ARROWS[e.key];
+    if (arrow) {
+      const step = e.shiftKey ? KEY_STEP_BIG : KEY_STEP;
+      stage.nudge(arrow[0] * step, arrow[1] * step);
+    } else if (e.key === 'Home') {
+      stage.resetHome();
+    } else return;
+    e.preventDefault();
+    if (state === 'idle') setState('idle');
+    clearTimeout(keyDropTimer);
+    keyDropTimer = setTimeout(() => report('drop', 'keyboard'), KEY_DROP_QUIET_MS);
+  }
+
+  // What the page may ask for (REACT_EVENT). Kept apart from REACTIONS, which
+  // are the buddy's own and change freely.
+  const PAGE_REACTIONS = { cheer };
+
+  function onReact(e) {
+    const d = e.detail;
+    if (!d || typeof d !== 'object' || !Object.hasOwn(PAGE_REACTIONS, d.name)) return;
+    const play = PAGE_REACTIONS[d.name];
+    if (onScreen()) { play(); return; }
+    if (d.summon !== true) return;
+    if (state === 'leaving') { stayOnScreen(); play(); return; }
+    // Everything a scheduled appearance respects, plus the scroll deferral in
+    // appear(). The pending scheduled appearance is replaced, not added to:
+    // after this one leaves, the normal gap applies.
+    if (!started || destroyed || (opts.dismissible && isDismissed())) return;
+    summoned = play;
+    clearTimeout(scheduleTimer);
+    appear();
+  }
+
+  // Ambient and perch reactions. None summons the buddy: each runs only while
+  // it is on screen, and none says an English sentence (the site ships in
+  // several languages and the mascot has no dictionary).
+  const REACTIONS = {
+    theme: (dark) => {
+      blinking = now(); extraBlinks = 1; flashAt = now();
+      showTip(dark ? '🌙' : '☀️');
+    },
+    scroll: (dy) => {
+      wobbleV -= clamp(dy * 0.004, -0.35, 0.35);
+      lean = clamp(lean + dy * 0.01, -1, 1);
+    },
+    press: () => { const t = now(); hopAt = t; reactUntil = Math.max(reactUntil, t + 520); wobbleV += 1.4; },
+    focus: (inside) => { focusInPerch = inside; },
+    type: () => { wobbleV += 0.7; },
+    fall: () => { surpriseUntil = now() + 1000; wobbleV += 1.2; },
+  };
+  function react(name, arg) {
+    if (name === 'focus') REACTIONS.focus(arg);
+    else if (onScreen()) REACTIONS[name](arg);
   }
 
   // ---------------------------------------------------------------------------
@@ -638,28 +836,45 @@ export function createBubbleBuddy(userOpts = {}) {
   function wireLifecycleListeners() {
     if (wired) return;
     wired = true;
-    visHandler = () => { if (document.hidden) stopLoop(); else if (state !== 'hidden') startLoop(); };
-    document.addEventListener('visibilitychange', visHandler);
-    scrollHandler = () => { lastScrollT = now(); };
-    document.addEventListener('scroll', scrollHandler, { passive: true, capture: true });
-    if (HOVER_INTENT) {
-      intentHandler = (e) => {
-        if (!container || destroyed) return;
-        const visible = container.style.display !== 'none';
-        let inside = false;
-        if (visible) {
-          const r = container.getBoundingClientRect();
-          inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-          pointer.x = clamp((e.clientX - (r.left + r.width / 2)) / LOOK_REACH_PX, -1, 1);
-          pointer.y = clamp((r.top + r.height * 0.45 - e.clientY) / LOOK_REACH_PX, -1, 1);
-          pointer.at = now();
-        }
-        const pe = inside ? 'auto' : 'none';
-        container.style.pointerEvents = pe;
-        canvas.style.pointerEvents = pe;
-      };
-      document.addEventListener('pointermove', intentHandler, { passive: true });
-    }
+    on(document, 'visibilitychange', () => { if (document.hidden) stopLoop(); else if (state !== 'hidden') startLoop(); });
+    lastScrollY = window.scrollY;
+    on(document, 'scroll', () => {
+      lastScrollT = now();
+      const y = window.scrollY, dy = y - lastScrollY;
+      lastScrollY = y;
+      if (dy) react('scroll', dy);
+    }, { passive: true, capture: true });
+    if (!opts.interactive) return;
+    // The eyes follow a fine pointer, and glance at any tap or click so touch
+    // readers get eye contact too.
+    const glance = (e) => {
+      if (!container || container.style.display === 'none') return;
+      const r = container.getBoundingClientRect();
+      pointer.x = clamp((e.clientX - (r.left + r.width / 2)) / LOOK_REACH_PX, -1, 1);
+      pointer.y = clamp((r.top + r.height * 0.45 - e.clientY) / LOOK_REACH_PX, -1, 1);
+      pointer.at = now();
+    };
+    if (FINE_POINTER) on(document, 'pointermove', glance, { passive: true });
+    on(document, 'pointerdown', glance, { passive: true, capture: true });
+  }
+
+  // Where the figure is inside its box, in px: the feet line, the body's width
+  // and the hit ellipse. Projected from the scene at rest, so it holds at any
+  // box size.
+  function layoutFigure(w, h) {
+    const px = (x, y, z) => {
+      const v = new THREE.Vector3(x, y, z).project(camera);
+      return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h };
+    };
+    const c = px(0, 0, 0), top = px(0, BODY.height, 0), bottom = px(0, -BODY.height, 0);
+    const rx = px(BODY.width * girth(-0.5), 0, 0).x - c.x;
+    fig = { width: w, height: h, feet: px(0, FLOOR_Y, 0.28).y, body: rx * 2 };
+    if (hit) Object.assign(hit.style, {
+      left: c.x - rx + 'px', top: top.y + 'px', width: rx * 2 + 'px', height: bottom.y - top.y + 'px',
+    });
+  }
+  function figure() {
+    return fig || { width: opts.width, height: opts.height, feet: opts.height * 0.9, body: opts.width * 0.75 };
   }
 
   async function ensureScene() {
@@ -680,6 +895,8 @@ export function createBubbleBuddy(userOpts = {}) {
       camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
       camera.position.set(0, 0.94, 6.1);
       camera.lookAt(0, 0.42, 0);
+      camera.updateMatrixWorld();
+      layoutFigure(w, h);
 
       buildStudio();
       const key = new THREE.DirectionalLight(0xffffff, 1.0); key.position.set(-2.5, 4, 4.5); scene.add(key);
@@ -699,6 +916,7 @@ export function createBubbleBuddy(userOpts = {}) {
       if (!cw || !ch) return;
       renderer.setSize(cw, ch, false);
       camera.aspect = cw / ch; camera.updateProjectionMatrix();
+      layoutFigure(cw, ch);
     });
     sizeObserver.observe(container);
 
@@ -712,10 +930,14 @@ export function createBubbleBuddy(userOpts = {}) {
     if (destroyed) return;
     wireLifecycleListeners();
     if (document.hidden) { scheduleTimer = setTimeout(appear, 8000); return; }
-    if (deferForScroll && now() - lastScrollT < 1500) { scheduleTimer = setTimeout(appear, 6000); return; }
+    // A summoned cheer belongs to the moment the reader stopped, so it retries
+    // as soon as the scroll can have settled.
+    if (deferForScroll && now() - lastScrollT < 1500) { scheduleTimer = setTimeout(appear, summoned ? 1500 : 6000); return; }
     const ok = await ensureScene();
-    if (!ok || destroyed) return; // give up quietly — no retries, no noise
+    if (!ok || destroyed) return; // give up quietly - no retries, no noise
+    if (state !== 'hidden') return; // a summon and a scheduled appearance raced
     container.style.display = 'block';
+    if (stage) stage.prepare();
     applyPalette();
     dwell = rand(opts.dwellMin, opts.dwellMax);
     setState('entering');
@@ -723,7 +945,17 @@ export function createBubbleBuddy(userOpts = {}) {
     startLoop();
   }
 
-  function setState(s) { state = s; stateAt = now(); }
+  // The perch scrolled away: no exit animation for a buddy nobody can see.
+  function vanish() {
+    container.style.display = 'none';
+    stopLoop(); setState('hidden');
+    if (opts.autostart) scheduleNext();
+  }
+
+  function setState(s) {
+    state = s; stateAt = now();
+    if (s === 'hidden') summoned = null;
+  }
 
   function scheduleNext() {
     clearTimeout(scheduleTimer);
@@ -733,34 +965,44 @@ export function createBubbleBuddy(userOpts = {}) {
   function startLoop() { if (!raf && !destroyed) { lastFrame = 0; raf = requestAnimationFrame(tick); } }
   function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
-  function onPoke() {
-    if (state === 'hidden' || state === 'leaving') return;
+  function onPoke(pointerType) {
+    if (!onScreen()) return;
+    cheer();
+    showTip();
+    report('poke', pointerType);
+  }
+
+  // Hop, happy eyes and a sparkle burst: a poke without its tip.
+  function cheer() {
     const t = now();
     reactUntil = t + REACT_MS;
     hopAt = t;
     wobbleV += 2;
     spawnPop();
-    showTip();
   }
 
-  function onPokeKeydown(event) {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    onPoke();
-  }
-
-  function showTip() {
-    if (!TIPS.length) return;
-    let i = Math.floor(Math.random() * TIPS.length);
-    if (i === lastTip && TIPS.length > 1) i = (i + 1) % TIPS.length;
-    lastTip = i;
-    tip.textContent = TIPS[i];
+  // Shows `text`, or a random tip. The bubble shifts to stay inside the
+  // viewport and empties once faded, so it never widens the page.
+  function showTip(text) {
+    if (!text) {
+      if (!TIPS.length) return;
+      let i = Math.floor(Math.random() * TIPS.length);
+      if (i === lastTip && TIPS.length > 1) i = (i + 1) % TIPS.length;
+      lastTip = i;
+      text = TIPS[i];
+    }
+    tip.textContent = text;
+    const box = container.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    const left = box.left + box.width / 2 - tip.offsetWidth / 2;
+    const shift = Math.max(6 - left, 0) + Math.min(vw - 6 - (left + tip.offsetWidth), 0);
+    const at = (scale) => `translate(calc(-50% + ${shift}px),-100%) scale(${scale})`;
     tip.style.opacity = '1';
-    tip.style.transform = 'translate(-50%,-100%) scale(1)';
+    tip.style.transform = at(1);
     clearTimeout(tip._t);
     tip._t = setTimeout(() => {
       tip.style.opacity = '0';
-      tip.style.transform = 'translate(-50%,-100%) scale(.8)';
+      tip.style.transform = at(0.8);
+      tip._t = setTimeout(() => { tip.textContent = ''; tip.style.transform = 'translate(-50%,-100%) scale(.8)'; }, 220);
     }, 2600);
   }
 
@@ -784,6 +1026,15 @@ export function createBubbleBuddy(userOpts = {}) {
     const dt = Math.min((t - lastFrame) / 1000, 1 / 30);
     lastFrame = t;
     const ph = t / 1000;
+    const carrying = g.kind === 'carrying';
+
+    if (stage) {
+      const moved = stage.frame(t);
+      if (moved === 'offscreen') { vanish(); return; }
+      if (moved === 'fell') react('fall');
+      if (moved === 'landed') wobbleV -= 2.4;
+    }
+    const perched = !!stage && stage.placement.kind === 'perched';
 
     // Lifecycle: how far it has grown, and how far below the floor it still is.
     let grow = 1, sunk = 0;
@@ -791,7 +1042,10 @@ export function createBubbleBuddy(userOpts = {}) {
       const k = Math.min((t - stateAt) / opts.enterMs, 1);
       grow = easeOutCubic(k);
       sunk = 1 - grow;
-      if (k >= 1) { setState('idle'); wobbleV -= 1.6; }
+      if (k >= 1) {
+        setState('idle'); wobbleV -= 1.6;
+        if (summoned) { summoned(); summoned = null; }
+      }
     } else if (state === 'leaving') {
       const k = Math.min((t - stateAt) / opts.leaveMs, 1);
       grow = 1 - easeInCubic(k);
@@ -803,13 +1057,19 @@ export function createBubbleBuddy(userOpts = {}) {
         return;
       }
     } else if (state === 'idle') {
-      const focusHeld = opts.interactive
-        && container.contains(document.activeElement);
-      if (t - stateAt > dwell && !focusHeld) setState('leaving');
+      const held = carrying || (opts.interactive && container.contains(document.activeElement));
+      if (t - stateAt > dwell && !held) setState('leaving');
     }
     grow = Math.max(0.001, grow);
 
-    joy += ((t < reactUntil ? 1 : 0) - joy) * (1 - Math.exp(-dt * 16));
+    const ease = (rate) => 1 - Math.exp(-dt * rate);
+    joy += ((t < reactUntil ? 1 : 0) - joy) * ease(16);
+    carry += ((carrying ? 1 : 0) - carry) * ease(14);
+    alert += ((carrying || t < surpriseUntil ? 1 : 0) - alert) * ease(12);
+    glow += ((focusInPerch ? 1 : 0) - glow) * ease(8);
+    lean *= Math.exp(-dt * 3);
+    if (!carrying) carryVX *= Math.exp(-dt * 8);
+    const flash = Math.exp(-(t - flashAt) / 260);
 
     // A poke is a hop; the landing kicks the wobble spring.
     let hop = 0;
@@ -823,23 +1083,29 @@ export function createBubbleBuddy(userOpts = {}) {
     // with the feet kept on the floor.
     wobbleV += (-190 * wobble - 9 * wobbleV) * dt;
     wobble += wobbleV * dt;
+    // Held: it swings against the direction it is carried, on its own spring.
+    const tiltTo = clamp(-carryVX / 1600, -0.5, 0.5) * carry;
+    tiltV += (-120 * (tilt - tiltTo) - 11 * tiltV) * dt;
+    tilt += tiltV * dt;
     const breathe = Math.sin(ph * 2.1) * 0.014;
     const tall = 1 + wobble + breathe, wide = 1 - wobble * 0.55 - breathe * 0.6;
-    buddy.scale.set(grow * wide, grow * tall, grow * wide);
-    buddy.position.y = hop - sunk * 1.5 + Math.sin(ph * 1.6) * 0.025 - BODY.height * (1 - tall);
+    const lift = grow * (1 + carry * 0.08);
+    buddy.scale.set(lift * wide, lift * tall, lift * wide);
+    buddy.position.y = hop - sunk * 1.5 + Math.sin(ph * 1.6) * 0.025 - BODY.height * (1 - tall) + carry * 0.12;
 
-    // Eyes follow a recent pointer, else wander; the head turns a little after them.
+    // Eyes follow a recent pointer, else wander (down at its perch); a scroll
+    // pulls them its way; the head turns a little after them.
     const tracking = t - pointer.at < LOOK_HOLD_MS;
-    const gazeX = tracking ? pointer.x : Math.sin(ph * 0.5) * 0.4;
-    const gazeY = tracking ? pointer.y : Math.sin(ph * 0.37) * 0.22;
-    const settle = 1 - Math.exp(-dt * 7);
-    look.x += (gazeX * (1 - joy) - look.x) * settle;
-    look.y += (gazeY * (1 - joy) - look.y) * settle;
+    const gazeX = tracking ? pointer.x : Math.sin(ph * 0.5) * (perched ? 0.2 : 0.4);
+    const gazeY = (tracking ? pointer.y : perched ? -0.7 + Math.sin(ph * 0.37) * 0.1 : Math.sin(ph * 0.37) * 0.22) - lean * 0.6;
+    const settle = ease(7);
+    look.x += (clamp(gazeX, -1, 1) * (1 - joy) - look.x) * settle;
+    look.y += (clamp(gazeY, -1, 1) * (1 - joy) - look.y) * settle;
     rig.eyeU.uLook.value.set(look.x, look.y);
     buddy.rotation.set(
       FACE_CAMERA - look.y * 0.14,
       Math.sin(ph * 0.7) * 0.08 + look.x * 0.3,
-      Math.sin(ph * 1.1) * 0.045 - look.x * 0.05,
+      Math.sin(ph * 1.1) * 0.045 - look.x * 0.05 + tilt,
     );
 
     // Blink (now and then twice); a poke swaps in the happy "^ ^" eyes.
@@ -849,36 +1115,45 @@ export function createBubbleBuddy(userOpts = {}) {
       const bk = (t - blinking) / 130;
       if (bk >= 1) {
         blinking = 0;
-        blinkAgain = !blinkAgain && Math.random() < 0.25;
-        blinkAt = t + (blinkAgain ? 150 : rand(2200, 5200));
+        if (extraBlinks > 0) { extraBlinks--; blinkAt = t + 120; } else {
+          blinkAgain = !blinkAgain && Math.random() < 0.25;
+          blinkAt = t + (blinkAgain ? 150 : rand(2200, 5200));
+        }
       } else lid = Math.abs(Math.cos(bk * Math.PI));
     }
     const happy = sstep(0.25, 0.75, joy);
+    const eyeWide = 1 + alert * 0.16;
     for (let i = 0; i < rig.eyes.length; i++) {
       const eye = rig.eyes[i], smile = rig.smiles[i];
       const open = lid * (1 - happy);
       eye.visible = happy <= 0.5 && open > 0.06;
-      eye.scale.y = eye.userData.ry * Math.max(open, 0.06);
+      eye.scale.y = eye.userData.ry * eyeWide * Math.max(open, 0.06);
       smile.visible = happy > 0.5;
       smile.scale.setScalar(0.6 + 0.4 * happy);
     }
     rig.bodyU.uJoy.value = joy;
-    for (const brow of rig.brows) brow.position.y = brow.userData.baseY + joy * 0.07 + Math.sin(ph * 1.5) * 0.008;
+    for (const brow of rig.brows) brow.position.y = brow.userData.baseY + joy * 0.07 + alert * 0.08 + Math.sin(ph * 1.5) * 0.008;
 
     for (const arm of rig.arms) {
       const side = arm.userData.side;
-      arm.rotation.z = side * (joy * (0.95 + Math.sin(ph * 20) * 0.25) + Math.sin(ph * 1.9 + side) * 0.06);
-      arm.position.x = side * (ARM_X + joy * 0.05);
+      const up = Math.max(joy, carry * 0.6);
+      arm.rotation.z = side * (up * (0.95 + Math.sin(ph * (carrying ? 12 : 20)) * 0.25) + Math.sin(ph * 1.9 + side) * 0.06);
+      arm.position.x = side * (ARM_X + up * 0.05);
     }
-    for (const foot of rig.feet) foot.position.y = foot.userData.baseY - hop * 0.2;
+    for (const foot of rig.feet) {
+      const dangle = carry * (0.1 + Math.sin(ph * 9 + foot.position.x * 4) * 0.04);
+      foot.position.y = foot.userData.baseY - hop * 0.2 - dangle;
+    }
 
-    // Antenna: sways, whips with the wobble, and the bulb brightens on a poke.
-    rig.antenna.rotation.z = -0.06 + Math.sin(ph * 1.3) * 0.05 + clamp(wobbleV * 0.06, -0.3, 0.3);
+    // Antenna: sways, whips with the wobble and the carry swing; the bulb
+    // brightens on a poke, while focus is in its perch, and flashes on a theme flip.
+    rig.antenna.rotation.z = -0.06 + Math.sin(ph * 1.3) * 0.05 + clamp(wobbleV * 0.06 - tiltV * 0.08, -0.45, 0.45) - tilt * 0.8;
     const pulse = Math.sin(ph * 3) * 0.06;
-    rig.bulb.scale.setScalar(1 + pulse + joy * 0.22);
-    rig.bulb.material.emissiveIntensity = 0.3 + joy * 0.35;
-    rig.halo.scale.setScalar(0.5 + pulse + joy * 0.3);
-    rig.halo.material.opacity = 0.6 + joy * 0.4;
+    const shine = Math.max(joy, glow * 0.8, flash);
+    rig.bulb.scale.setScalar(1 + pulse + shine * 0.22);
+    rig.bulb.material.emissiveIntensity = 0.3 + shine * 0.45;
+    rig.halo.scale.setScalar(0.5 + pulse + shine * 0.3);
+    rig.halo.material.opacity = 0.6 + shine * 0.4;
 
     // Each bubble fades in by the feet, rises past one side, fades out overhead.
     for (const b of rig.bubbles) {
@@ -898,8 +1173,9 @@ export function createBubbleBuddy(userOpts = {}) {
       if (d.star) b.material.opacity = fade; else b.material.uniforms.uOpacity.value = fade;
     }
 
+    // Off the ground while held, so the contact shadow fades.
     rig.shadow.scale.set(grow * (2.2 - hop * 0.8), grow * (1.05 - hop * 0.4), 1);
-    rig.shadow.material.uniforms.uOpacity.value = (0.36 - hop * 0.4) * (1 - sunk);
+    rig.shadow.material.uniforms.uOpacity.value = (0.36 - hop * 0.4) * (1 - sunk) * (1 - carry);
 
     renderer.render(scene, camera);
     if (state !== 'hidden' && !document.hidden) raf = requestAnimationFrame(tick);
@@ -925,10 +1201,11 @@ export function createBubbleBuddy(userOpts = {}) {
   function destroy() {
     if (destroyed) return;
     destroyed = true;
-    clearTimeout(scheduleTimer); stopLoop();
-    if (visHandler) document.removeEventListener('visibilitychange', visHandler);
-    if (scrollHandler) document.removeEventListener('scroll', scrollHandler, true);
-    if (intentHandler) document.removeEventListener('pointermove', intentHandler);
+    clearTimeout(scheduleTimer); clearTimeout(peekTimer); clearTimeout(keyDropTimer); stopLoop();
+    document.removeEventListener('keydown', onCarryKey, true);
+    for (const off of listeners) off();
+    listeners = [];
+    if (stage) stage.destroy();
     if (themeObserver) themeObserver.disconnect();
     if (sizeObserver) sizeObserver.disconnect();
     if (scene) scene.traverse((o) => {
@@ -938,7 +1215,7 @@ export function createBubbleBuddy(userOpts = {}) {
     if (rig) for (const res of [rig.haloTex, rig.starTex, rig.bubbleMat, rig.starMat, envTarget]) res.dispose();
     if (renderer) { renderer.dispose(); if (renderer.forceContextLoss) renderer.forceContextLoss(); }
     if (container && container.parentNode) container.parentNode.removeChild(container);
-    renderer = scene = camera = buddy = rig = envTarget = container = canvas = null;
+    renderer = scene = camera = buddy = rig = envTarget = container = canvas = hit = stage = null;
     pop = [];
   }
 
@@ -950,16 +1227,19 @@ export function createBubbleBuddy(userOpts = {}) {
     /** Cancel the schedule and park the render loop (keeps the scene for reuse). */
     stop,
     /** Gracefully retreat off-screen if currently visible. */
-    hide: () => { if (state === 'idle' || state === 'entering') setState('leaving'); return api; },
+    hide: () => { if ((state === 'idle' || state === 'entering') && g.kind !== 'carrying') setState('leaving'); return api; },
     /** Tear everything down: DOM, GPU resources, listeners. */
     destroy,
     /** Current lifecycle state: 'hidden' | 'entering' | 'idle' | 'leaving'. */
     getState: () => state,
+    /** Where the floating buddy stands: 'home' | 'carried' | 'perched' (null for anchored instances). */
+    getPlacement: () => (stage ? stage.placement.kind : null),
     /** The root container element (or null before first appearance / after destroy). */
     get el() { return container; },
     options: opts,
   };
 
+  on(document, REACT_EVENT, onReact);
   if (opts.autostart) start();
   return api;
 }
@@ -991,10 +1271,10 @@ function readDataOpts(el) {
   return o;
 }
 
-// Small-viewport drop-in default: a 150px interactive overlay crowds a
-// 320-640px reading column and its tap area sits over the feed's scroll path,
-// so scale the buddy down and make it purely decorative. Readers who sized or
-// configured their mascot explicitly keep exactly what they asked for.
+// Small-viewport drop-in default: a 150px buddy crowds a 320-640px reading
+// column, so scale it down. It stays interactive: only its body takes touches,
+// so a scroll that starts beside it still scrolls the page. Readers who sized
+// their mascot explicitly keep exactly what they asked for.
 const MOBILE_BUDDY_DEFAULTS = {
   width: 92,
   height: 114,
@@ -1020,9 +1300,8 @@ function autoMount() {
   } else if (window.BubbleBuddyConfig !== false) {
     // No anchors → the classic single floating mascot (configurable / opt-out).
     const cfg = Object.assign({}, window.BubbleBuddyConfig || {});
-    if (matchMedia('(max-width: 640px)').matches
-        && cfg.width === undefined && cfg.height === undefined && cfg.interactive === undefined) {
-      Object.assign(cfg, MOBILE_BUDDY_DEFAULTS, { interactive: false });
+    if (matchMedia('(max-width: 640px)').matches && cfg.width === undefined && cfg.height === undefined) {
+      Object.assign(cfg, MOBILE_BUDDY_DEFAULTS);
     }
     instances.push(createBubbleBuddy(cfg));
   }

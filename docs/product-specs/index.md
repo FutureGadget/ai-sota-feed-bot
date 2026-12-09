@@ -28,3 +28,4 @@
 - [Push notifications](push-notifications.md)
 - [Reader order](reader-order.md)
 - [Home sections](home-sections.md)
+- [Mascot](mascot.md)

@@ -34,6 +34,13 @@ This runbook describes how to enable PostHog for `ai-sota-feed-bot`, verify inge
     `url`, `external`, `path`, `section`, `position`). The home feed's
     `item-link` is not included: it stays `click`, which `auto_tune.py` reads
     for source CTR.
+  - `mascot_poke`, `mascot_drop`, `mascot_dismiss` (the reader poked the
+    mascot, put it down after a carry or a keyboard move, or pressed its `×`;
+    sent from the mascot's `bubblebuddy` event, `docs/product-specs/mascot.md`;
+    properties `placement` (`home`, `perched`, or null for an anchored
+    mascot), `pointer_type` (`mouse`, `touch`, `pen`, `keyboard`), `perch`
+    (the lowercase tag name of the component it sits on, else null), `path`).
+    Appearances and the mascot's own reactions send nothing.
 - Every event carries the super property `profile_state`: `fresh` when the
   browser had no reader id before the page loaded, `returning` when it did
   (or arrived from an email `rid=` link), `unknown` when storage is blocked.
