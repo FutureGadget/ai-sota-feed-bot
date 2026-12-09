@@ -10,18 +10,14 @@ schema_version: 1
 
 discovery:
   # Momentum sweep: catches viral repos that carry zero topics, e.g.
-  # Nutlope/hallmark (44k stars, 0 topics). GitHub caps search results at 1000
-  # per query, so the same query is split into star bands and each band is
-  # enumerated completely.
+  # Nutlope/hallmark (44k stars, 0 topics). Returns every repo created after
+  # created_after with at least min_stars. GitHub returns at most 1,000 results
+  # per query, so the collector splits the star range until each part fits.
+  # Measured 2026-12-10: fixed bands missed the lower part of each band
+  # (stars:800..1999 held 3,271 repos), and google/anneal (2,357 stars) with it.
   momentum:
     created_after: "2026-01-01"
     min_stars: 800
-    bands:
-      - "stars:800..1999"
-      - "stars:2000..4999"
-      - "stars:5000..19999"
-      - "stars:>=20000"
-    max_pages_per_band: 10
 
   # Topic sweep: finds small-and-heavily-tagged repos (pstack: 12-20 topics,
   # 3.3k stars). Not the backbone.
@@ -61,15 +57,10 @@ discovery:
   # measured 2026-12-04, the Game Agent Skill repo (35 stars a day) ranked
   # below the 600 fastest new repos, 43 of which carried a skill. A candidate
   # without a skill is not stored and is not re-fetched until it is pushed
-  # (data/skills/launch_checked.json). The bands start at launches.min_stars and
-  # keep each query under the 1,000-result cap (1,239 repos on 2026-12-04, at
-  # most 684 in one band). max_candidates is a runaway guard, fastest first.
+  # (data/skills/launch_checked.json). The sweep returns every repo created
+  # inside launches.max_age_days with launches.min_stars (1,239 repos on
+  # 2026-12-04). max_candidates is a runaway guard, fastest first.
   launch:
-    bands:
-      - "stars:150..299"
-      - "stars:300..999"
-      - "stars:>=1000"
-    max_pages_per_band: 10
     max_candidates: 1500
 
   # Hand-picked seeds. Candidates only, never admissions.

@@ -11,8 +11,11 @@ mistakes cannot come back silently:
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -442,20 +445,38 @@ def test_shelf_hysteresis_stops_flapping():
 
 def test_discovery_queries_cover_every_channel():
     cfg = cs.load_config()
-    queries = cs.discovery_queries(cfg, ["pstack"])
-    channels = {channel for channel, _ in queries}
-    assert channels == {"momentum", "topic", "family"}
-    momentum = [query for channel, query in queries if channel == "momentum"]
-    assert all("created:>" in query and "stars:" in query for query in momentum), "bands keep each query under the 1000-result cap"
-    assert any("topic:agent-skills" in query for _, query in queries)
-    assert any("pstack in:name" in query for _, query in queries)
+    sweeps = cs.discovery_queries(cfg, ["pstack"], now=NOW)
+    assert {sweep.channel for sweep in sweeps} == {"launch", "momentum", "topic", "family"}
+    momentum = [sweep for sweep in sweeps if sweep.channel == "momentum"]
+    assert momentum == [cs.Sweep("momentum", f"created:>{cfg['discovery']['momentum']['created_after']}",
+                                 cfg["discovery"]["momentum"]["min_stars"])]
+    assert any("topic:agent-skills" in sweep.query and sweep.min_stars is None for sweep in sweeps)
+    assert any("pstack in:name" in sweep.query for sweep in sweeps)
 
 
-def test_discovery_bands_do_not_overlap():
-    cfg = cs.load_config()
-    bands = (cfg["discovery"]["momentum"]["bands"])
-    assert len(bands) == len(set(bands))
-    assert any(">=" in band for band in bands), "the top band must be open-ended"
+def _stars_item(name, stars):
+    return {"full_name": name, "stargazers_count": stars}
+
+
+def test_star_floor_enumeration_returns_every_repo_past_the_search_cap():
+    repos = [_stars_item(f"low/r{index}", 800 + index) for index in range(2500)]
+    repos += [_stars_item(f"top/r{index}", 50000 + 37 * index) for index in range(1100)]
+    repos += [_stars_item("under/floor", 799)]
+    client = FakeGitHub(search={"created:>": repos})
+    found = cs.enumerate_star_floor(client, "created:>2026-01-01", 800)
+    names = [item["full_name"] for item in found]
+    assert len(names) == len(set(names)) == 3600, "every repo once, including the 1,100 in the open top range"
+    assert "under/floor" not in names
+    assert "low/r0" in names, "the floor repo is the one a top-1,000 read loses first"
+
+
+def test_an_unsplittable_range_over_the_cap_is_logged_as_truncated():
+    client = FakeGitHub(search={"created:>": [_stars_item(f"same/r{index}", 800) for index in range(1200)]})
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        found = cs.enumerate_star_floor(client, "created:>2026-01-01", 800)
+    assert len(found) == 1000
+    assert 'skills_search_truncated query="created:>2026-01-01 stars:800..800" total=1200' in out.getvalue()
 
 
 # --------------------------------------------------------------------------- #
@@ -610,8 +631,16 @@ def _search_item(name, stars, age_days, fork=False, archived=False):
     }
 
 
+STARS_QUALIFIER = re.compile(r"\s*stars:(>=)?(\d+)(?:\.\.(\d+))?")
+
+
 class FakeGitHub:
-    """Serves search results, repo metadata and trees; counts every call."""
+    """Serves search results, repo metadata and trees; counts every call.
+
+    Search behaves like GitHub's: ``search`` maps a query prefix to its repos,
+    the ``stars:`` qualifier filters them, ``total_count`` is the full match
+    count, and nothing past the 1,000th result is ever returned.
+    """
 
     def __init__(self, search=None, repos=None, trees=None):
         self.search = search or {}
@@ -621,9 +650,21 @@ class FakeGitHub:
         self.requests_made = 0
         self.not_modified = 0
 
-    def search_repos(self, query, max_pages=3, per_page=100):
-        self.calls.append(("search", query, max_pages))
-        return [item for prefix, items in self.search.items() if query.startswith(prefix) for item in items]
+    def search_page(self, query, page, per_page=100):
+        self.calls.append(("search", query, page))
+        match = STARS_QUALIFIER.search(query)
+        base = STARS_QUALIFIER.sub("", query).strip()
+        items = [item for prefix, items in self.search.items() if base.startswith(prefix) for item in items]
+        if match:
+            lo = int(match.group(2))
+            hi = None if match.group(1) or match.group(3) is None else int(match.group(3))
+            items = [item for item in items
+                     if item["stargazers_count"] >= lo and (hi is None or item["stargazers_count"] <= hi)]
+        items.sort(key=lambda item: -item["stargazers_count"])
+        start = (page - 1) * per_page
+        if start >= 1000:
+            return None
+        return {"total_count": len(items), "items": items[start:min(start + per_page, 1000)]}
 
     def repo(self, full_name):
         self.calls.append(("repo", full_name))
@@ -644,19 +685,13 @@ def _launch_cfg(**launches):
     return cfg
 
 
-def test_launch_queries_cover_the_detector_age_window_in_bands():
+def test_launch_sweep_covers_the_detector_age_window_from_its_star_floor():
     cfg = cs.load_config()
-    queries = [query for channel, query in cs.discovery_queries(cfg, now=NOW) if channel == "launch"]
+    sweeps = [sweep for sweep in cs.discovery_queries(cfg, now=NOW) if sweep.channel == "launch"]
     since = (NOW.date() - timedelta(days=cfg["launches"]["max_age_days"])).isoformat()
-    assert queries == [f"created:>{since} {band}" for band in cfg["discovery"]["launch"]["bands"]]
-    assert not [c for c, _ in cs.discovery_queries(cfg) if c == "launch"], "no clock, no dated query"
-
-
-def test_launch_bands_start_at_the_detector_star_floor():
-    cfg = cs.load_config()
-    bands = cfg["discovery"]["launch"]["bands"]
-    assert bands[0].startswith(f"stars:{cfg['launches']['min_stars']}.."), "a repo the detector could flag is never unsearched"
-    assert bands[-1].startswith("stars:>="), "the top band must be open-ended"
+    assert sweeps == [cs.Sweep("launch", f"created:>{since}", cfg["launches"]["min_stars"])], \
+        "a repo the detector could flag is never unsearched"
+    assert not [s for s in cs.discovery_queries(cfg) if s.channel == "launch"], "no clock, no dated query"
 
 
 def test_launch_channel_checks_every_young_repo_past_the_star_floor():
@@ -678,10 +713,7 @@ def test_launch_channel_checks_every_young_repo_past_the_star_floor():
     pool = cs.candidate_pool(client, cfg, now=NOW)
     assert set(pool) == {"fast/new", "mid/new"}
     assert all(entry["channels"] == {"launch"} and entry["item"] for entry in pool.values())
-    assert client.calls == [
-        ("search", query, cfg["discovery"]["launch"]["max_pages_per_band"])
-        for _, query in cs.discovery_queries(cfg, now=NOW)
-    ], "discovery is one search per band and no per-repo call"
+    assert all(call[0] == "search" for call in client.calls), "discovery makes no per-repo call"
 
 
 class LaunchCollectTest(unittest.TestCase):

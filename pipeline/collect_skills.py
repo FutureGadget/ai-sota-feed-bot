@@ -34,7 +34,7 @@ import time
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Iterable, NamedTuple
 
 import requests
 import yaml
@@ -47,6 +47,8 @@ ETAG_PATH = ROOT / "data" / "cache" / "skills_etags.json"
 # Bump whenever the inventory shape changes: cached tree payloads are reused on
 # a 304, so a schema bump must invalidate them or old fields survive forever.
 SCHEMA_VERSION = 3
+SEARCH_RESULT_CAP = 1000
+SEARCH_PAGE_SIZE = 100
 
 # Layout segments observed in the wild. A skill vendored per harness produces one
 # SKILL.md per segment, which is why copies are metadata and not rows.
@@ -304,28 +306,79 @@ class GitHubClient:
         tree = payload.get("tree")
         return tree if isinstance(tree, list) else None
 
-    def search_repos(self, query: str, max_pages: int = 3, per_page: int = 100) -> list[dict[str, Any]]:
-        """Enumerate a repo-search query, tolerated against the 1,000 cap."""
-        out: list[dict[str, Any]] = []
-        seen: set[str] = set()
-        for page in range(1, max_pages + 1):
-            payload, _ = self.get(
-                "/search/repositories",
-                params={"q": query, "sort": "stars", "order": "desc", "per_page": per_page, "page": page},
-                kind="search",
-                conditional=False,
-            )
-            if not isinstance(payload, dict):
-                break
-            items = payload.get("items") or []
-            for item in items:
-                name = item.get("full_name")
-                if name and name not in seen:
-                    seen.add(name)
-                    out.append(item)
-            if len(items) < per_page:
-                break
-        return out
+    def search_page(self, query: str, page: int, per_page: int = SEARCH_PAGE_SIZE) -> dict[str, Any] | None:
+        """One page of a repo search: ``{"total_count", "items"}``, or None on failure."""
+        payload, _ = self.get(
+            "/search/repositories",
+            params={"q": query, "sort": "stars", "order": "desc", "per_page": per_page, "page": page},
+            kind="search",
+            conditional=False,
+        )
+        return payload if isinstance(payload, dict) else None
+
+
+def search_pages(
+    client: GitHubClient, query: str, max_pages: int, first: dict[str, Any] | None = None
+) -> list[dict[str, Any]]:
+    """Items of the first ``max_pages`` pages of a query, each repo once.
+
+    ``first`` is page 1 when the caller already fetched it.
+    """
+    out: dict[str, dict[str, Any]] = {}
+    for page in range(1, max_pages + 1):
+        payload = first if page == 1 and first is not None else client.search_page(query, page)
+        if payload is None:
+            break
+        items = payload.get("items") or []
+        for item in items:
+            name = item.get("full_name")
+            if name:
+                out.setdefault(name, item)
+        if len(items) < SEARCH_PAGE_SIZE:
+            break
+    return list(out.values())
+
+
+def star_qualifier(lo: int, hi: int | None) -> str:
+    return f"stars:>={lo}" if hi is None else f"stars:{lo}..{hi}"
+
+
+def split_star_range(lo: int, hi: int | None) -> tuple[tuple[int, int | None], tuple[int, int | None]]:
+    """Halve a star range. The open top doubles instead, because star counts
+    are long-tailed: most repos sit just above the floor."""
+    if hi is None:
+        mid = max(2 * lo, lo + 1)
+        return (lo, mid - 1), (mid, None)
+    mid = (lo + hi) // 2
+    return (lo, mid), (mid + 1, hi)
+
+
+def enumerate_star_floor(client: GitHubClient, base: str, min_stars: int) -> list[dict[str, Any]]:
+    """Every repo matching ``base`` with at least ``min_stars``.
+
+    GitHub returns at most 1,000 results per query and says nothing when it
+    stops, so a range whose ``total_count`` is over the cap is split until each
+    part fits. Measured 2026-12-10: hand-written bands silently dropped the
+    lower part of each band (``stars:800..1999`` held 3,271 repos).
+    """
+    found: dict[str, dict[str, Any]] = {}
+    ranges: list[tuple[int, int | None]] = [(int(min_stars), None)]
+    while ranges:
+        lo, hi = ranges.pop()
+        query = f"{base} {star_qualifier(lo, hi)}"
+        first = client.search_page(query, 1)
+        if first is None:
+            continue
+        total = int(first.get("total_count") or 0)
+        if total > SEARCH_RESULT_CAP:
+            if hi is None or lo < hi:
+                ranges.extend(split_star_range(lo, hi))
+                continue
+            print(f'skills_search_truncated query="{query}" total={total}')
+        pages = math.ceil(min(total, SEARCH_RESULT_CAP) / SEARCH_PAGE_SIZE)
+        for item in search_pages(client, query, max(pages, 1), first=first):
+            found.setdefault(item["full_name"], item)
+    return sorted(found.values(), key=lambda item: (-int(item.get("stargazers_count") or 0), item["full_name"]))
 
 
 # --------------------------------------------------------------------------- #
@@ -837,35 +890,44 @@ def strict_ports(
 # --------------------------------------------------------------------------- #
 
 
+class Sweep(NamedTuple):
+    """One discovery search.
+
+    With ``min_stars`` the sweep returns every repo matching ``query`` at or
+    above that floor (``enumerate_star_floor``). Without it the query already
+    names its own star filter and only its first pages are read.
+    """
+
+    channel: str
+    query: str
+    min_stars: int | None = None
+
+
 def discovery_queries(
     cfg: dict[str, Any], family_names: Iterable[str] = (), now: datetime | None = None
-) -> list[tuple[str, str]]:
-    """``(channel, query)`` pairs. Every channel is best-effort recall."""
+) -> list[Sweep]:
+    """Every channel is best-effort recall; a repo needs only one."""
     discovery = cfg.get("discovery") or {}
-    queries: list[tuple[str, str]] = []
+    sweeps: list[Sweep] = []
 
-    launch = discovery.get("launch") or {}
-    if now is not None and launch.get("bands"):
+    if now is not None:
         # The detector's own age window: a repo older than that cannot be a launch.
-        max_age = int((cfg.get("launches") or {}).get("max_age_days", 14))
-        since = (now.date() - timedelta(days=max_age)).isoformat()
-        for band in launch["bands"]:
-            queries.append(("launch", f"created:>{since} {band}"))
+        launches = cfg.get("launches") or {}
+        since = (now.date() - timedelta(days=int(launches.get("max_age_days", 14)))).isoformat()
+        sweeps.append(Sweep("launch", f"created:>{since}", int(launches.get("min_stars", 150))))
 
     momentum = discovery.get("momentum") or {}
-    since = momentum.get("created_after")
-    for band in momentum.get("bands") or []:
-        queries.append(("momentum", f"created:>{since} {band}"))
-    if not momentum.get("bands") and since:
-        queries.append(("momentum", f"created:>{since} stars:>={int(momentum.get('min_stars', 300))}"))
+    if momentum.get("created_after"):
+        sweeps.append(Sweep("momentum", f"created:>{momentum['created_after']}",
+                            int(momentum.get("min_stars", 800))))
 
     for topic in discovery.get("topics") or []:
-        queries.append(("topic", f"topic:{topic} stars:>={int(discovery.get('topic_min_stars', 20))}"))
+        sweeps.append(Sweep("topic", f"topic:{topic} stars:>={int(discovery.get('topic_min_stars', 20))}"))
 
     for name in dict.fromkeys(family_names):
         if len(name) >= 4:
-            queries.append(("family", f"{name} in:name"))
-    return queries
+            sweeps.append(Sweep("family", f"{name} in:name"))
+    return sweeps
 
 
 def stars_per_day(stars: int, created_at: str | None, now: datetime) -> float:
@@ -916,10 +978,8 @@ def candidate_pool(
 ) -> dict[str, dict[str, Any]]:
     discovery = cfg.get("discovery") or {}
     pages = {
-        "momentum": int((discovery.get("momentum") or {}).get("max_pages_per_band", 10)),
         "topic": int(discovery.get("max_pages_per_topic", 3)),
         "family": int((discovery.get("family") or {}).get("max_pages", 3)),
-        "launch": int((discovery.get("launch") or {}).get("max_pages_per_band", 10)),
     }
     pool: dict[str, dict[str, Any]] = {}
 
@@ -930,8 +990,11 @@ def candidate_pool(
         return entry
 
     launch_items: list[dict[str, Any]] = []
-    for channel, query in discovery_queries(cfg, family_names, now=now):
-        items = client.search_repos(query, max_pages=pages.get(channel, 3))
+    for channel, query, min_stars in discovery_queries(cfg, family_names, now=now):
+        if min_stars is None:
+            items = search_pages(client, query, pages.get(channel, 3))
+        else:
+            items = enumerate_star_floor(client, query, min_stars)
         if channel == "launch":
             launch_items.extend(items)
             continue
