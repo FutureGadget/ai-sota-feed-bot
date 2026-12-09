@@ -30,6 +30,11 @@ discovery:
   # distribution mechanism (pstack has 25 named repos).
   family:
     max_pages: 3
+    # Measured 2026-12-09 without a floor: 455 of the 520 repos this sweep
+    # alone added had under 20 stars, mostly re-uploads of a big collection
+    # (one family got 65 such "ports"), and they held 51,374 of the census's
+    # 111,945 skill rows. Same floor as topic_min_stars.
+    min_stars: 20
     min_shared_skills: 0.30
     min_skills_to_compare: 3
     max_created_gap_days: 450

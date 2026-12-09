@@ -885,10 +885,12 @@ def discovery_queries(
         sweeps.append(PagedSweep(
             "topic", f"topic:{topic} stars:>={int(discovery.get('topic_min_stars', 20))}", topic_pages))
 
-    family_pages = int((discovery.get("family") or {}).get("max_pages", 3))
+    family = discovery.get("family") or {}
     for name in dict.fromkeys(family_names):
         if len(name) >= 4:
-            sweeps.append(PagedSweep("family", f"{name} in:name", family_pages))
+            sweeps.append(PagedSweep(
+                "family", f"{name} in:name stars:>={int(family.get('min_stars', 20))}",
+                int(family.get("max_pages", 3))))
     return sweeps
 
 

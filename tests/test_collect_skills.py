@@ -453,7 +453,9 @@ def test_discovery_queries_cover_every_channel():
     paged = [sweep for sweep in sweeps if isinstance(sweep, cs.PagedSweep)]
     assert {sweep.channel for sweep in paged} == {"topic", "family"}
     assert any("topic:agent-skills" in sweep.query for sweep in paged)
-    assert any("pstack in:name" in sweep.query for sweep in paged)
+    family = [sweep.query for sweep in paged if sweep.channel == "family"]
+    assert family == [f"pstack in:name stars:>={cfg['discovery']['family']['min_stars']}"], \
+        "an unstarred re-upload of a collection is not a port"
 
 
 def _stars_item(name, stars):
