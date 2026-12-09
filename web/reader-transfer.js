@@ -75,6 +75,7 @@ export const NOT_TRANSFERRED = {
   ai_feed_push_card_dismissed_v1: "per-app dismissal of the notifications card",
   ai_feed_home_section_views_v1: "per-browser once-a-day view log for analytics",
   bubbleBuddy: "per-session mascot dismissal (sessionStorage)",
+  bubbleBuddyHome: "this device's mascot position (its screen size differs)",
 };
 
 export const CARD_DISMISSED_KEY = "ai_feed_transfer_card_dismissed_v1";

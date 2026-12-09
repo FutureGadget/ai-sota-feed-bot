@@ -6,52 +6,70 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+MASCOT = ROOT / "web" / "mascot"
 
 
 class MascotSurfaceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.source = (ROOT / "web" / "mascot" / "mascot.js").read_text(encoding="utf-8")
+        cls.source = (MASCOT / "mascot.js").read_text(encoding="utf-8")
+        cls.stage = (MASCOT / "stage.js").read_text(encoding="utf-8")
 
-    def test_right_anchor_keeps_css_safe_area_expression(self) -> None:
-        self.assertIn(
-            "calc(100% - ${opts.width}px - ${cssLen(opts.offsetX)})",
-            self.source,
-        )
-        self.assertNotIn("const offsetXPx", self.source)
+    def test_only_the_hit_button_takes_pointer_input(self) -> None:
+        self.assertIn("['pointer-events:none', 'display:none'", self.source)
+        self.assertIn("canvas.style.cssText = 'width:100%;height:100%;display:block;pointer-events:none';", self.source)
+        hit = self.source[self.source.index("function buildHit()"):self.source.index("function holdForFocus()")]
+        self.assertIn("hit = document.createElement('button');", hit)
+        self.assertIn("'pointer-events:auto'", hit)
+        self.assertIn("`touch-action:${draggable ? 'none' : 'manipulation'}`", hit)
+        self.assertIn("'border-radius:50%'", hit)
+        self.assertIn("setPointerCapture", self.source)
+        self.assertNotIn("HOVER_INTENT", self.source)
+
+    def test_mobile_drop_in_default_stays_interactive(self) -> None:
+        mount = self.source[self.source.index("function autoMount()"):]
+        self.assertIn("Object.assign(cfg, MOBILE_BUDDY_DEFAULTS);", mount)
+        self.assertNotIn("interactive: false", mount)
+
+    def test_the_floating_buddy_is_never_anchored_with_right(self) -> None:
+        # The only write to `right` is the reset to 'auto'.
+        self.assertEqual(len(re.findall(r"\.right\s*=", self.stage)), 1)
+        self.assertIn("s.left = s.top = s.right = s.bottom = 'auto';", self.stage)
+        self.assertIn("calc(100% - ${opts.width}px - ${cssLen(opts.offsetX)})", self.stage)
+        self.assertIn("calc(100% - ${w}px - ${home.x}px)", self.stage)
+
+    def test_keyboard_pokes_moves_and_resets(self) -> None:
+        keys = self.source[self.source.index("function onHitKey(e)"):]
+        self.assertIn("e.key === 'Enter' || e.key === ' '", keys)
+        self.assertIn("stage.nudge(arrow[0] * step, arrow[1] * step);", keys)
+        self.assertIn("e.key === 'Home'", keys)
+        self.assertIn("const KEY_STEP = 24, KEY_STEP_BIG = 96;", self.source)
+        self.assertIn("Arrow keys move it, Home puts it back in the corner.", self.source)
+
+    def test_no_auto_leave_while_carried_or_focused(self) -> None:
+        self.assertIn("const held = carrying || (opts.interactive && container.contains(document.activeElement));", self.source)
+        self.assertIn("if (t - stateAt > dwell && !held) setState('leaving');", self.source)
+        self.assertIn("container.addEventListener('focusin', holdForFocus);", self.source)
+
+    def test_perch_listeners_are_passive_and_never_cancel_the_page(self) -> None:
+        listen = self.stage[self.stage.index("function listen(el)"):self.stage.index("function stopListening()")]
+        self.assertIn("const o = { passive: true };", listen)
+        self.assertNotIn("preventDefault", listen)
+        self.assertNotIn("stopPropagation", listen)
 
     def test_scroll_lifecycle_is_wired_before_the_first_appearance(self) -> None:
-        self.assertIn("function wireLifecycleListeners()", self.source)
         start_at = self.source.index("function start()")
         wire_at = self.source.index("wireLifecycleListeners();", start_at)
         boot_at = self.source.index("const boot =", start_at)
         self.assertLess(wire_at, boot_at)
 
-    def test_interactive_touch_devices_receive_direct_pointer_events(self) -> None:
-        self.assertIn(
-            "const HOVER_INTENT = opts.interactive && matchMedia('(hover: hover) and (pointer: fine)').matches;",
-            self.source,
-        )
-        self.assertIn("const directPointer = opts.interactive && !HOVER_INTENT;", self.source)
-        self.assertIn("`pointer-events:${directPointer ? 'auto' : 'none'}`", self.source)
-
-    def test_interactive_mascot_is_keyboard_and_screen_reader_accessible(self) -> None:
-        self.assertIn("container.removeAttribute('aria-hidden');", self.source)
-        self.assertIn("canvas.setAttribute('role', 'button');", self.source)
-        self.assertIn("canvas.setAttribute('tabindex', '0');", self.source)
-        self.assertIn("canvas.addEventListener('keydown', onPokeKeydown);", self.source)
-        self.assertIn("container.addEventListener('focusin', showDismiss);", self.source)
-        self.assertIn("container.contains(document.activeElement)", self.source)
-
-    def test_mascot_does_not_auto_hide_while_it_contains_focus(self) -> None:
-        self.assertIn("const focusHeld = opts.interactive", self.source)
-        self.assertIn("if (t - stateAt > dwell && !focusHeld)", self.source)
-        self.assertIn("container.addEventListener('focusin', holdMascotForFocus);", self.source)
-
     def test_appear_now_bypasses_scroll_deferral(self) -> None:
-        self.assertIn("async function appear({ deferForScroll = true } = {})", self.source)
         self.assertIn("if (deferForScroll && now() - lastScrollT < 1500)", self.source)
         self.assertIn("appear({ deferForScroll: false });", self.source)
+
+    def test_new_reactions_say_no_english(self) -> None:
+        reactions = self.source[self.source.index("const REACTIONS = {"):self.source.index("function react(name, arg)")]
+        self.assertEqual(re.findall(r"showTip\(([^)]*)\)", reactions), ["dark ? '🌙' : '☀️'"])
 
     def test_both_themes_define_exactly_the_colors_the_character_uses(self) -> None:
         start = self.source.index("function palette()")
@@ -61,6 +79,10 @@ class MascotSurfaceTest(unittest.TestCase):
         used = set(re.findall(r"\bp\.(\w+)\)", scene))
         self.assertEqual(dark, light)
         self.assertEqual(used, light)
+
+    def test_no_em_dash_in_the_mascot(self) -> None:
+        for path in MASCOT.glob("*.*"):
+            self.assertNotIn("—", path.read_text(encoding="utf-8"), path.name)
 
 
 if __name__ == "__main__":
