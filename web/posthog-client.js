@@ -5,6 +5,7 @@
   var scrollDepthStarted = false;
   var engagementStarted = false;
   var linkTrackingStarted = false;
+  var mascotTrackingStarted = false;
   var engagedVisit = false;
   var engagedCallbacks = [];
   // `data-track` values the static recap, story and storyline pages put on
@@ -288,6 +289,35 @@
     doc.addEventListener('auxclick', onClick, true);
   }
 
+  // The mascot's usage events (web/mascot/mascot.js USAGE_EVENT), by detail type.
+  var MASCOT_EVENTS = {
+    poke: 'mascot_poke',
+    drop: 'mascot_drop',
+    dismiss: 'mascot_dismiss',
+  };
+
+  function shortString(value) {
+    return typeof value === 'string' && value ? value.slice(0, 32) : null;
+  }
+
+  function startMascotTracking() {
+    if (mascotTrackingStarted) return;
+    mascotTrackingStarted = true;
+    var doc = window.document;
+    if (!doc || !doc.addEventListener) return;
+    doc.addEventListener('bubblebuddy', function (event) {
+      var detail = event && event.detail;
+      if (!detail || typeof detail !== 'object') return;
+      if (!Object.prototype.hasOwnProperty.call(MASCOT_EVENTS, detail.type)) return;
+      capture(MASCOT_EVENTS[detail.type], {
+        placement: shortString(detail.placement),
+        pointer_type: shortString(detail.pointerType),
+        perch: shortString(detail.perch),
+        path: window.location.pathname,
+      });
+    });
+  }
+
   function installPostHogSnippet() {
     !(function (t, e) {
       var o, n, p, r;
@@ -420,5 +450,6 @@
 
   startEngagementTracking();
   startLinkTracking();
+  startMascotTracking();
   init();
 })();
