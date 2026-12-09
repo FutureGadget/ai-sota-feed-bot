@@ -24,6 +24,11 @@
   "brief_source": "4a7529bb22fe75d2",
   "written_at": "2026-12-07T17:11:02.866832+00:00"
  },
+ "d272099cb017d9b1": {
+  "brief": "OpenCola is a coding agent designed for LLMs running on the user's own computer rather than on a remote API. It detects a local inference engine automatically, checking llama.cpp on port 8080, Ollama on 11434, LM Studio on 1234 and vLLM on 8000, and uses whichever model is loaded. The project is distributed as prebuilt binaries for Linux, macOS and Windows on x86_64 and ARM64, with SHA256SUMS files provided for verification. Its quest mode runs an objective in short cycles to keep context small, and each session is logged to .opencola/transcripts/ with timing data that the opencola audit command summarises. A machine-readable line protocol, opencola --ocp, lets another coding agent drive and tune it.",
+  "brief_source": "1732ae8135898438",
+  "written_at": "2026-12-09T17:08:08.189309+00:00"
+ },
  "d2a540f774e7c722": {
   "brief": "A 120-neuron tripwire was written directly into the weights of Qwen3.8-27B with no training, reading the refusal direction at several layers. If that direction falls below a natural floor, the model emits an end-of-answer token. The author reports that with the tripwire the model scores 53/70 on MMLU-Pro versus 52/70 without it. After abliteration, the tripwire model answers none of the 653 harmful requests and leaves all 250 safe XSTest prompts blank, while ordinary abliterated Qwen unlocks 253 harmful requests. The tripwire trips on any removal of the refusal direction, so it also silences harmless requests, making it a guard against tampering rather than a harm classifier.",
   "brief_source": "5c30bb26bce514e2",
@@ -158,6 +163,11 @@
   "brief": "Amazon Transcribe introduced the TranscribeAudio synchronous API on November 20, 2026, to provide transcripts in one request and response, with no job to start, no status to poll, and no connection to keep open. It uses the same transcription engine as batch transcription and suits interactive applications that already have the full recording, such as voicemails, support call recordings, and push-to-talk or voice-note flows. The API supports word-level timestamps, smart formatting, language selection or identification, speaker diarization, channel identification, custom vocabulary, vocabulary filtering, and PII redaction in one call, and custom vocabularies and filters can be sent with the request itself. Audio is limited to 1 hour, so longer files or bulk processing should use batch transcription, while streaming remains the choice when the agent must respond while the user is still speaking.",
   "brief_source": "c5acd877b4f75064",
   "written_at": "2026-12-08T21:10:56.948408+00:00"
+ },
+ "dbd98f86d833e3b2": {
+  "brief": "The author uses omniAgent to combine context from Slack threads, Linear issues, GitHub implementation history, and local repositories in one conversation before proposing a plan. For larger coding work, omniAgent follows a multi-agent task-instruction file that governs how work is investigated, planned, divided, implemented, and checked. It can delegate bounded tasks to Claude CLI agents on the user's computer, capped at four concurrent worker sessions and preferably fewer, then inspect their results and merge the work. The coordinating agent remains responsible for architecture, integration, verification, and cleanup rather than accepting a worker's claim of success. The workflow depends on the user configuring the relevant CLI tools, authentication, permissions, and instructions, since it is not launched automatically on a fresh install.",
+  "brief_source": "a2162245e6f6a289",
+  "written_at": "2026-12-09T17:08:21.041776+00:00"
  },
  "dc0f11a089b69870": {
   "brief": "Researchers introduced HalluFDB, a benchmark of 2,000 samples in English and Chinese covering semantic content, acoustic perception, interaction behavior, and safety, with 500 attack-control pairs per language. The evaluation aligns transcripts with interaction timelines, checks claims against only the evidence available when the model speaks, and separately scores whether the model speaks, stops, or stays silent at the right moments. Ten models were tested, six open-source and four commercial, and hallucination rates were high, averaging 73.33% for English acoustic perception and 68.10% for Chinese semantic scenarios. Even on matched controls answered correctly, models hallucinated on 56.28% of English attacks. In multi-speaker interaction, the top content model reached only 20% response accuracy and average silence accuracy was 1.33%, indicating that engineers building full-duplex systems cannot rely on correct turn-taking to imply grounded answers.",
