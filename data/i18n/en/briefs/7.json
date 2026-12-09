@@ -14,6 +14,11 @@
   "brief_source": "6d9efd70a751bd42",
   "written_at": "2026-12-03T23:12:55.179812+00:00"
  },
+ "709097a36a3b20c1": {
+  "brief": "The authors study cutting inference cost in Mixture-of-Experts language models by reducing the number of experts used at test time, without retraining. They test three contemporary MoE models across 100 languages and five downstream tasks, finding that performance holds up down to 75% of retained experts. Below that, retention collapses sharply, and the gap between low-resource and high-resource languages widens. The authors attribute this to renormalization over the surviving expert weights, which inflates the MoE contribution to the residual stream and hurts low-resource languages more because their residual norms are smaller. They propose two training-free, latency-free fixes: a grid-searched global scalar on the MoE layer output, and a parameter-free per-token correction of expert weights derived from routing, which substantially improve retention and shrink the gap.",
+  "brief_source": "5a527e365eb6a273",
+  "written_at": "2026-12-09T10:08:50.894100+00:00"
+ },
  "70981b142849c3d9": {
   "brief": "Datadog released PG Proxy, a PostgreSQL proxy and transaction-level connection pooler written in Go, to replace a stack of PgBouncer, HAProxy, and Envoy that it previously used separately. Clients keep one proxy endpoint and database name while the backend destination can change, and named prepared statements stay usable across connection reassignments because the pooler prepares each client's statements on the backend assigned for each transaction. Unlike PgBouncer's single-threaded model, each instance can use multiple CPU cores, and Datadog reports more than 1,000 messages per second per core. With dynamic routing enabled, read-only transactions can go to replicas while writes stay on the primary, with clients opting in per connection through a startup option. Datadog says its internal load-shedding and Database Monitoring hooks are not included in the open-source release.",
   "brief_source": "c62243994b00a536",
