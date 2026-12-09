@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-10 (A failed CJK font install no longer stops the feed run or a deploy)
+
+- **Decision:** `feed-full-publish.yml` and `deploy-cloudflare.yml` install `fonts-nanum` and `fonts-noto-cjk` through `scripts/install_cjk_fonts.sh`. It tries `apt-get update` and the install three times, then exits 0 either way, logging `cjk_fonts_installed=true|false` and a workflow warning on failure.
+- **Context / Problem:** The 2026-12-09 21:01 UTC feed run failed at "Install CJK fonts" with `E: Unable to locate package fonts-nanum`. On that runner `apt-get update` read only the Microsoft package source, skipped the Ubuntu mirror list, and exited 0. A deploy 12 minutes later on the same runner image (`ubuntu-26.04` 20261207.23.1) read the mirror list and passed, so the fault was one machine, not the image. The step was inline in both workflows with no retry, so one bad package source stopped the hourly feed.
+- **Options considered:** Retry only and still fail (rejected: a machine that never reads the source fails every attempt, and the fonts are optional). Vendor Noto Sans CJK (not now: tens of megabytes for one language's share cards). Pin the runner image (rejected: hosted runners cannot pin an image version).
+- **Rationale:** `pipeline/og_cards.py` already degrades: Hangul uses the vendored Nanum Gothic, and a Chinese card without Noto keeps its committed image. The pipeline should not be stricter than the code it prepares for.
+- **Impact:** `scripts/install_cjk_fonts.sh` (new), both workflows, `tests/test_install_cjk_fonts.py` (new, runs the script against a fake `sudo`), `tests/test_self_hosted_runner_config.py`, `docs/how-to/add-ui-text.md`. In a run without the fonts, new Chinese share cards are not redrawn; the warning and the log line say so.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-10 (The Skill Radar reads every repo above its star floors)
 
 - **Decision:** `pipeline/collect_skills.py` reads the momentum and launch sweeps completely: `enumerate_star_floor` splits the star range whenever GitHub reports more than 1,000 matches, and a search ends on an empty page or the reported total, never on a short page. The census (`data/skills/repos.json`) holds only repos with a skill; a repo without one is remembered in `data/skills/checked.json` by its `pushed_at`, for every channel. A tree is read only when the repo was pushed since its last read (`inventory_pushed_at` on a census repo). `discovery.max_tree_requests_per_run` (2,500) replaces `max_repos_per_run` (1,200) and the launch `max_candidates`: census repos first, then launch candidates, then repos never checked, then re-checks. The family sweep gets a 20-star floor (`discovery.family.min_stars`). The star bands, the tree ETag cache, `launch_checked.json` and `data/cache/skills_etags.json` are gone. `SCHEMA_VERSION` is 4.

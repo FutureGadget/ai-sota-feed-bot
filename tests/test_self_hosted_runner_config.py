@@ -36,7 +36,7 @@ class HostedRunnerConfigTest(unittest.TestCase):
             workflow,
         )
         self.assertNotIn("inputs.runner", workflow)
-        self.assertIn("sudo apt-get install -y fonts-nanum", workflow)
+        self.assertIn("bash scripts/install_cjk_fonts.sh", workflow)
         self.assertIn("github.ref != 'refs/heads/main'", workflow)
         self.assertIn("Publishing is only allowed from main", workflow)
         self.assertIn(
