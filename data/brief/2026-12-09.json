@@ -1,42 +1,42 @@
 {
  "date": "2026-12-09",
  "diagnostics": {
-  "admitted": 6,
-  "candidates": 373,
+  "admitted": 3,
+  "candidates": 393,
   "duplicate_url": 4,
-  "items": 51,
-  "keeps": 197,
-  "new": 6,
-  "off_topic": 31,
-  "prior_story": 48,
+  "items": 54,
+  "keeps": 208,
+  "new": 3,
+  "off_topic": 32,
+  "prior_story": 50,
   "rejected_gate": {
-   "insufficient_evidence": 9,
-   "judge_drop": 35,
-   "off_topic": 31,
-   "score_low": 89
+   "insufficient_evidence": 13,
+   "judge_drop": 36,
+   "off_topic": 32,
+   "score_low": 92
   },
   "rejected_quota": {
-   "role_quota": 34,
-   "source_quota": 67
+   "role_quota": 98,
+   "source_quota": 9
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 34,
-   "source_quota:new": 67
+   "role_quota:new": 98,
+   "source_quota:new": 9
   },
   "releases": 12,
-  "reviews": 104,
+  "reviews": 108,
   "role_counts": {
-   "community": 4,
-   "research": 2
+   "community": 1,
+   "launch": 2
   },
   "role_quota_exempted": 0,
   "run_candidates": 140,
-  "source_quota_exempted": 3,
+  "source_quota_exempted": 4,
   "stale_story": 8,
   "stamped_previous_day": 0,
-  "stories": 209,
-  "unjudged": 9,
-  "updated": 4,
+  "stories": 220,
+  "unjudged": 13,
+  "updated": 2,
   "written": true
  },
  "items": {
@@ -1429,7 +1429,7 @@
     "platform_relevant": 0.98
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T08:09:45.859295+00:00",
+   "last_seen": "2026-12-09T09:10:15.415871+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.262,
@@ -1446,7 +1446,7 @@
    "reader_score": 0.1649,
    "release_tier": null,
    "score_at_first_seen": 0.1649,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "practitioner_posts",
    "source": "x_googlecloudtech",
    "source_count": 1,
@@ -2285,6 +2285,71 @@
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|title:replacing pi with kopi building a custom coding agent harness in go": {
+   "admission_rank": 52,
+   "admitted_at": "2026-12-09T09:10:15.415871+00:00",
+   "also_covered": [],
+   "brief": "After two months of extending pi, the author built Kopi, a coding agent on PiG, Michael Kinsy's Go port of pi, because the harness was easier to shape into the behaviour they wanted. The author's plan-mode extension grew to about 9,000 lines plus 17,700 lines of tests and used a policy broker on a Unix socket so that pi-subagents child processes shared the same mode and approvals. Making it work meant overriding pi and its plugins in 14 places, backed by 140 pins and tests that regex-match installed code, and the pi version changed about ten times in two months with no signal when an upgrade broke something. Of the 14 overrides, 8 concerned the TUI and 6 did not, and the worst involved plugins starting runs on their own, which pi handles by swallowing errors from before_agent_start, leading the author to replace one of pi's private methods. The author now prefers to own the harness rather than keep depending on pi's internals.",
+   "content_excerpt": "Two months ago I replaced Codex with pi . This week pi went the same way. It's been replaced by Kopi, a coding agent I wrote on top of PiG, Michael Kinsy's Go port of pi. The joke about coding agents these days is that the job is sending a prompt, going for a coffee, and coming back to click approve. Kopi is named after the middle step. I don't even drink coffee. What I liked was the idea of a harness I could extend like Neovim, and doing that is how I found out which interactions I cared about. Subagents, plan mode and permissions could each be added on their own. How they worked together was left to me. Plan mode is a good example. The plan-mode extensions I looked at, pi's own example included, block edits in the session they run in. Mine also had to cover pi-subagents' children, which can run as their own pi processes, so my extension ran a policy broker on a Unix socket that every child connected to for its mode and approvals. Looking like one tool took the same kind of work. My extension redrew each plugin's rows to match. By November my extension was around 9,000 lines, with another 17,700 lines of tests. Doing it my way meant leaning on undocumented behaviour in pi and its plugins in 14 places, and the pi version moved about ten times in two months. Nothing told me when an upgrade broke one, so the only way to know was to check. I ended up with 140 pins, tests that read the installed code and regex-match the exact lines each override relied on. It worked, but every pi upgrade turned into a job of its own. Twice in October a pi release also broke pi-subagents until it caught up. Building all of that on pi is how I worked out what I want from a harness, and by now I'd rather own it. Pi has an SDK, so the obvious question is why I didn't use it, keep pi's agent, write my own TUI in Node and drop the overrides. So I went through the 14 and sorted them. 8 were the TUI: the editor, pending messages, hidden reasoning, the working row and so on. Owning the TUI would have made those go away. The other 6 had nothing to do with the TUI. The AgentSession one is the worst of them. Plugins could start runs on their own, such as pi-subagents waking the main agent when a child finished, so the extension checked every run before it began. Pi swallows any error thrown from a before_agent_start handler, so instead of blocking a run there, the extension replaced one of pi's private methods. Calling ctx.abort() from the handler comes close, but compaction has already r",
+   "first_seen": "2026-12-09T09:10:15.415871+00:00",
+   "id": "49af9543dc3e6183",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 1.0,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-09T09:09:34.124996+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.89,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.89,
+    "platform_relevant": 0.98,
+    "release_lane": 0.07
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T09:10:15.415871+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "harness"
+   ],
+   "prefilter_score": 1.9,
+   "published": "Wed, 09 Dec 2026 07:28:03 +0000",
+   "rank_at_first_seen": 52,
+   "reader": {
+    "actionable": 0.33,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.84,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2602,
+   "release_tier": null,
+   "score_at_first_seen": 0.2602,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": -0.006,
+   "story_cluster_id": "af6f0eb1e89bd5b9",
+   "story_key": "story|title:replacing pi with kopi building a custom coding agent harness in go",
+   "summary_1line": "The author replaces the pi coding agent with Kopi, a custom harness built on PiG, a Go port of pi, after finding that extending pi relied on undocumented behaviour and frequent upgrades broke it.",
+   "time_decay_factor": 0.976,
+   "title": "Replacing Pi with Kopi: Building a custom coding agent harness in Go",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://blow.sg/blog/kopi",
+   "utility": 0.2602,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent, harness."
+  },
   "story|title:reprogramming kernels for rubin": {
    "admission_rank": 16,
    "admitted_at": "2026-12-09T01:09:58.383574+00:00",
@@ -2647,6 +2712,69 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:threejs cinematic skill for agents give an ai agent a picture get a real time ci": {
+   "admission_rank": 53,
+   "admitted_at": "2026-12-09T09:10:15.415871+00:00",
+   "also_covered": [],
+   "brief": "The repository offers an open agent skill that lets coding agents like Claude and Codex generate a real-time cinematic three.js scene from a single input picture. It is released under the MIT license and is tagged for GLSL, post-processing and volumetric clouds, among other WebGL topics. The project includes a full 64-second trailer example called last-autumn-on-earth, which is provided in the example folder. The repository has 173 stars and 21 forks, and it has one open issue and two commits at the time of the page capture.",
+   "content_excerpt": "GitHub - michaelheina/threejs-cinematic-skill-for-agents: Give an AI agent a picture, get a real-time cinematic three.js scene. An open skill for Claude, Codex and other coding agents + a full 64 s trailer example. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricing Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert michaelheina threejs-cinematic-skill-for-agents Repository navigation Code Issues 1 ( 1 ) Pull requests Actions Projects Security and quality Insights More items threejs-cinematic-skill-for-agents Public Notifications You must be signed in to change notification settings Fork 21 ( 21 ) Star 173 ( 173 ) You must be signed in to star a repository About Give an AI agent a picture, get a real-time cinematic three.js scene. An open skill for Claude, Codex and other coding agents + a full 64 s trailer example. www.michaelheina.com/lab/last-autumn-on-earth/ Topics agent-skills ai-agents cinematic claude codex glsl post-processing threejs volumetric-clouds webgl Resources Readme MIT license Activity Stars 173 stars Watchers 0 watching Forks 21 forks Report repository main Branches Tags Go to file Code Open more actions menu Latest commit History 2 Commits 2 Commits Folders and files Name Name Last commit message Last commit date docs/ images docs/ images example/ last-autumn-on-earth example/ last-autumn-on-earth skills/ threejs-cinematic-scenes skills/ threejs-cinematic-scenes .gitignore .gitignore AGENTS.md AGENTS.md CLAUDE.md CLAUDE.md LICENSE LICENSE README.md README.md View all files Repository files navigation README MIT license More items Three.js Cinematic Skill for Agents Give an AI agent a picture — get back a real-time cinematic scene in three.js. An open skill for coding agents (Claude, Codex, Cursor and others) that turns a reference image into a scene that reads as filmed through a cine lens , not rendered by a game engine: film-lens post chain, golden-hour atmosphere, volumetric clouds and god rays, weathered hero materials, camera language, shots cut to music, sound, testing and a frame-by-frame 4K render. ▶ Live demo: michaelheina.com/lab/last-autumn-on-earth — a 64-second trailer rendered live in your browser (use a laptop or desktop with a decent GPU; works on phones too). 🎬 Watch the trailer: 1080p MP4, 71 s with the end card — the same page rendered offline frame by frame in",
+   "first_seen": "2026-12-09T09:10:15.415871+00:00",
+   "id": "c949705ba7d37b91",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.82,
+   "judge_evidence_chars": 4000,
+   "judge_judged_at": "2026-12-09T09:09:34.124548+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.52,
+   "judge_signals": {
+    "corporate_marketing": 0.14,
+    "keep": 0.52,
+    "platform_relevant": 0.89,
+    "release_lane": 0.16
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T09:10:15.415871+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "codex"
+   ],
+   "prefilter_score": 1.984,
+   "published": "2026-12-09T08:16:44.471748+00:00",
+   "rank_at_first_seen": 53,
+   "reader": {
+    "actionable": 0.66,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.18,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.2233,
+   "release_tier": null,
+   "score_at_first_seen": 0.2233,
+   "seen_count": 1,
+   "slot": "skill_launches",
+   "source": "skill_radar_launches",
+   "source_count": 1,
+   "source_role": "launch",
+   "source_tune": 0.0,
+   "story_cluster_id": "151c27fef20b8f99",
+   "story_key": "story|title:threejs cinematic skill for agents give an ai agent a picture get a real time ci",
+   "summary_1line": "An open MIT-licensed skill for coding agents such as Claude and Codex turns a picture into a real-time cinematic three.js scene, with a 64-second trailer as an example.",
+   "time_decay_factor": 0.987,
+   "title": "threejs-cinematic-skill-for-agents: Give an AI agent a picture, get a real-time cinematic three.js scene",
+   "traction": {
+    "github_stars": 173
+   },
+   "type": "news",
+   "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
+   "utility": 0.2233,
+   "utility_basis": "reader",
+   "v2_slot": "skill_launches",
+   "why_it_matters": "Matches feed focus: agent, codex."
+  },
   "story|title:towards a new topological stopping criterion for neural networks using ricci flo": {
    "admission_rank": 15,
    "admitted_at": "2026-12-09T01:09:58.383574+00:00",
@@ -2955,6 +3083,70 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:wrap anything agent skill that turns any data into wrapped style year in review": {
+   "admission_rank": 54,
+   "admitted_at": "2026-12-09T09:10:15.415871+00:00",
+   "also_covered": [],
+   "brief": "Butter-Creatives has released wrap-anything, an open-source agent skill on GitHub under the MIT license that generates year-in-review videos in the style of Spotify Wrapped from any input data. The repository lists support for Claude Code, Codex, and Cursor, and its topics point to p5.js and shaders, indicating the video output is built with creative-coding techniques. The project had 270 stars and 50 forks at the time of the page capture, with one open pull request and 28 commits on the main branch. Engineers who use these agents can add the skill to generate such videos directly from their own datasets, and the accompanying examples folder and skills directory show how it is structured.",
+   "content_excerpt": "GitHub - Butter-Creatives/wrap-anything: Agent skill that turns any data into Wrapped-style year-in-review videos. Works with Claude Code, Codex, Cursor. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricing Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert Butter-Creatives wrap-anything Repository navigation Code Issues Pull requests 1 ( 1 ) Actions Projects Security and quality Insights More items wrap-anything Public Notifications You must be signed in to change notification settings Fork 50 ( 50 ) Star 270 ( 270 ) You must be signed in to star a repository About Agent skill that turns any data into Wrapped-style year-in-review videos. Works with Claude Code, Codex, Cursor. www.butter.video/dashboard/wrap-anything Topics agent-skills claude-code creative-coding p5js shaders spotify-wrapped Resources Readme MIT license Activity Custom properties Stars 270 stars Watchers 0 watching Forks 50 forks Report repository main Branches Tags Go to file Code Open more actions menu Latest commit History 28 Commits 28 Commits Folders and files Name Name Last commit message Last commit date examples examples skills/ wrap-anything skills/ wrap-anything .gitignore .gitignore LICENSE LICENSE README.md README.md View all files Repository files navigation README MIT license More items Wrap Anything An agent skill for making Wrapped-style year-in-review videos. Turn your own data into a vertical, animated recap in the style of Spotify Wrapped with any agent that supports skills. Tip Reach out to Butter if you want to create Wrapped videos at scale for your business! Overview Wrap Anything turns a coding agent into a Wrapped video maker. Give it your data (a CSV or JSON export, a list of favorites, photos and clips) and it will: Pick a style: a direct parody of Spotify Wrapped, or a custom look Plan the scenes: intro, big counts, spotlights on your top items, rankings, archetypes, facts, transitions and an end card Write the whole video as a single p5.js sketch, with colors, fonts and text in constants you can edit Give you a page to preview it and an export button that records it as a 1080x1920, 60fps video The skill is a playbook ( SKILL.md ) plus a project template with the export code, and reference sketches from the 2024, 2025, and 2026 styles for the agent to draw from. Examples Make your own version of Spotify's",
+   "first_seen": "2026-12-09T09:10:15.415871+00:00",
+   "id": "a1d98daf10e9e567",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.69,
+   "judge_evidence_chars": 4000,
+   "judge_judged_at": "2026-12-09T09:09:34.124638+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.56,
+   "judge_signals": {
+    "corporate_marketing": 0.2,
+    "keep": 0.56,
+    "platform_relevant": 0.89,
+    "release_lane": 0.18
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T09:10:15.415871+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "codex",
+    "claude code"
+   ],
+   "prefilter_score": 1.984,
+   "published": "2026-12-09T08:16:44.471748+00:00",
+   "rank_at_first_seen": 54,
+   "reader": {
+    "actionable": 0.69,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.07,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.2116,
+   "release_tier": null,
+   "score_at_first_seen": 0.2116,
+   "seen_count": 1,
+   "slot": "skill_launches",
+   "source": "skill_radar_launches",
+   "source_count": 1,
+   "source_role": "launch",
+   "source_tune": 0.0,
+   "story_cluster_id": "e33956360acd5059",
+   "story_key": "story|title:wrap anything agent skill that turns any data into wrapped style year in review",
+   "summary_1line": "wrap-anything is an MIT-licensed agent skill, published as a GitHub repository by Butter-Creatives, that turns arbitrary data into Wrapped-style year-in-review videos for Claude Code, Codex, and Cursor.",
+   "time_decay_factor": 0.987,
+   "title": "wrap-anything: Agent skill that turns any data into Wrapped-style year-in-review videos",
+   "traction": {
+    "github_stars": 270
+   },
+   "type": "news",
+   "url": "https://github.com/Butter-Creatives/wrap-anything",
+   "utility": 0.2116,
+   "utility_basis": "reader",
+   "v2_slot": "skill_launches",
+   "why_it_matters": "Matches feed focus: agent, codex, claude code."
+  },
   "story|variant:image|title:hierarchical capability diagnosis threshold free diagnosis of multimodal llms fr": {
    "admission_rank": 21,
    "admitted_at": "2026-12-09T02:09:53.508545+00:00",
@@ -3098,7 +3290,7 @@
     "platform_relevant": 0.93
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T08:09:45.859295+00:00",
+   "last_seen": "2026-12-09T09:10:15.415871+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.763,
@@ -3115,7 +3307,7 @@
    "reader_score": 0.6996,
    "release_tier": null,
    "score_at_first_seen": 0.6996,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "practitioner_posts",
    "source": "x_googlecloudtech",
    "source_count": 1,
@@ -3198,5 +3390,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-09T08:09:45.859295+00:00"
+ "updated_at": "2026-12-09T09:10:15.415871+00:00"
 }
