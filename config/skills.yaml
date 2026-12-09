@@ -50,20 +50,16 @@ discovery:
                 open, anything, understand, career, taste, claude, codex, plugins, plugin,
                 hub, list, kit, docs, md, ai, app, collection, curated]
 
-  # New-repo sweep for launch detection (`launches` below). Every other channel
-  # needs stars a new repo does not have yet: momentum starts at 800 and topics
-  # are often missing. The search cannot ask for SKILL.md, so every repo created
-  # inside `launches.max_age_days` with `launches.min_stars` is tree-checked:
-  # measured 2026-12-04, the Game Agent Skill repo (35 stars a day) ranked
-  # below the 600 fastest new repos, 43 of which carried a skill. A candidate
-  # without a skill is not stored and is not re-fetched until it is pushed
-  # (data/skills/launch_checked.json). The sweep returns every repo created
-  # inside launches.max_age_days with launches.min_stars (1,239 repos on
-  # 2026-12-04). max_candidates is a runaway guard, fastest first.
-  launch:
-    max_candidates: 1500
+  # The launch sweep (for `launches` below) has no settings here: it returns
+  # every repo created inside launches.max_age_days with launches.min_stars
+  # (1,239 repos on 2026-12-04). Every other channel needs stars a new repo
+  # does not have yet. Measured 2026-12-04: the Game Agent Skill repo (35
+  # stars a day) ranked below the 600 fastest new repos, 43 of which carried a
+  # skill, so every launch candidate is tree-checked, not only the fastest.
 
-  # Hand-picked seeds. Candidates only, never admissions.
+  # Hand-picked seeds. Candidates only, never admissions. A seed no search
+  # returns costs one metadata request; every other repo's metadata is its
+  # search result.
   seed_repos:
     - anthropics/skills
     - obra/superpowers
@@ -74,8 +70,16 @@ discovery:
     - addyosmani/agent-skills
     - vercel-labs/agent-skills
 
-  # Hard ceilings so a 6h run cannot run away.
-  max_repos_per_run: 1200
+  # The census (data/skills/repos.json) holds only repos with at least one
+  # skill, from any channel. A repo some channel returned that has no skill is
+  # remembered in data/skills/checked.json by its pushed_at. A tree is fetched
+  # only when a repo's pushed_at differs from the push it was last inventoried
+  # or checked at, so steady-state cost is the repos pushed since the last run.
+  # When more trees are due than max_tree_requests_per_run, they are fetched
+  # members first, then launch candidates, then never-checked candidates, then
+  # candidates pushed since their check (stars descending inside each), and
+  # the rest are due again next run. `--limit N` overrides the budget.
+  max_tree_requests_per_run: 2500
   max_skills_per_repo: 400
   # Committed census is metadata only (never SKILL.md bodies). Retention keeps
   # it from growing forever: a repo unseen for this long is dropped, and daily
