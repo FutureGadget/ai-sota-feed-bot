@@ -926,7 +926,10 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
   repos: {"<owner>/<repo>": {...}}}`. Repo fields: `{id, full_name, owner,
   description, stars, forks, open_issues, created_at, pushed_at, archived, fork,
   license, topics, default_branch, first_seen, discovered_via, skill_files,
-  unique_skills, layouts, truncated, inventory_at, skills: [...]}`.
+  unique_skills, layouts, truncated, inventory_at, inventory_pushed_at,
+  skills: [...]}`. Only repos with at least one skill are stored.
+  `inventory_pushed_at` is the `pushed_at` the tree was last read at; the
+  collector reads the tree again only when `pushed_at` differs from it.
   `skill_files` counts raw `SKILL.md` paths; `unique_skills` counts distinct
   skills after collapsing per-harness vendored copies (one skill was vendored 15
   times, once per harness dir); `discovered_via` records which sweeps found the
@@ -968,14 +971,15 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
   pass. Retention: records older than `launches.retention_days` (90, always
   longer than the 14-day age window) are pruned. Read by the collector's
   `skill_launches` source (`skill_radar_launches`), never by an API.
-- `data/skills/launch_checked.json` - `{"<owner>/<repo>": "<pushed_at>"}` for
-  this run's launch candidates whose tree had no `SKILL.md`. The next run skips
-  the tree request for a candidate whose `pushed_at` is unchanged. Rewritten
-  each run with only the current candidates, so it never outgrows the 14-day
-  window.
+- `data/skills/checked.json` - `{"<owner>/<repo>": "<pushed_at>"}` for the
+  repos a sweep returned this run whose tree had no `SKILL.md`, from every
+  channel. The next run skips the tree request for a repo whose `pushed_at` is
+  unchanged. Rewritten each run with only the repos the sweeps returned, so it
+  never outgrows them. Replaced `launch_checked.json` (launch candidates only)
+  on 2026-12-10.
 
 `data/skills/repos.json`, `families.json`, `history/`, `state.json`,
-`launches.json`, `launch_checked.json`, and the capability cache are not
+`launches.json`, `checked.json`, and the capability cache are not
 published to R2. The build reads
 `latest.json`; the one served file is `web/skills-data.json` (66 KB).
 
