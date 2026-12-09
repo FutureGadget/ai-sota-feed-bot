@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T18:17:02.633697+00:00",
+  "generated_at": "2026-12-09T10:10:11.456561+00:00",
   "clusters": [
     {
       "slug": "prompting",
@@ -73,6 +73,42 @@
   ],
   "recent_evidence": [
     {
+      "concept": "agent-eval-design",
+      "concept_title": "What should an agent eval actually measure?",
+      "id": "arxiv-2612-06911-harness-sensitivity-audit",
+      "title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-09"
+    },
+    {
+      "concept": "agent-eval-design",
+      "concept_title": "What should an agent eval actually measure?",
+      "id": "arxiv-2612-06816-step-limit-leaderboards",
+      "title": "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-09"
+    },
+    {
+      "concept": "agent-error-history",
+      "concept_title": "Should you clean an agent's mistakes out of its history?",
+      "id": "vendor-onboarding-2026-held-state-not-checked",
+      "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-09"
+    },
+    {
+      "concept": "agent-error-history",
+      "concept_title": "Should you clean an agent's mistakes out of its history?",
+      "id": "retry-repeat-quit-2026-small-local-agents",
+      "title": "Retry, Repeat or Quit: What Small Local Agents Do After a Tool Call Fails",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-09"
+    },
+    {
       "concept": "speculative-decoding",
       "concept_title": "How does speculative decoding speed up LLM inference?",
       "id": "vllm-dspark-dflash2-draft-kv-2026",
@@ -107,42 +143,6 @@
       "tier": "benchmark/result-backed",
       "kind": "benchmark-result",
       "added": "2026-12-04"
-    },
-    {
-      "concept": "agent-eval-design",
-      "concept_title": "What should an agent eval actually measure?",
-      "id": "databricks-2026-try-again-eval",
-      "title": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-04"
-    },
-    {
-      "concept": "agent-memory-evaluation",
-      "concept_title": "Does adding memory to an agent actually make it better?",
-      "id": "staleworld-2026-derivation-certificate-memory",
-      "title": "When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-02"
-    },
-    {
-      "concept": "agent-memory-evaluation",
-      "concept_title": "Does adding memory to an agent actually make it better?",
-      "id": "no-reset-2026-persistent-session-eval",
-      "title": "No Reset: Evaluating and Training Persistent Agents on Task Sequences",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-02"
-    },
-    {
-      "concept": "agent-memory-evaluation",
-      "concept_title": "Does adding memory to an agent actually make it better?",
-      "id": "memory-lineage-2026-stale-state-repair",
-      "title": "When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-02"
     }
   ],
   "concepts": {
@@ -261,8 +261,8 @@
       "status": "active",
       "cluster": "tool-use",
       "cluster_label": "Tool use and agents",
-      "updated": "2026-11-27",
-      "latest_evidence_added": "2026-11-27",
+      "updated": "2026-12-09",
+      "latest_evidence_added": "2026-12-09",
       "audience": "strong-software-engineer",
       "math_depth": "",
       "sections": [
@@ -280,15 +280,15 @@
         },
         {
           "heading": "Mechanism",
-          "html": "<p><strong>The receipt outranks the evidence.</strong> The model continues from the transcript as a trusted account of its own past. A step recorded as done is one it has no reason to re-verify. In the AppWorld arm of the frozen-state study, a success receipt for a database write whose effect was absent cut whole-task success from 45% to 28%. The same receipt raised success from 38% to 49% once the effect was present. Identical text, opposite outcome, decided by the world.</p>\n<p><strong>Correct content is not enough.</strong> Both AgentCE-Bench edits added the right value to the history. The note framed it as an open correction and helped. The completed action framed it as finished work and hurt. What matters is the claim the edit makes, not whether the right answer appears.</p>\n<p><strong>Removal reads as &quot;nothing to do.&quot;</strong> A new user turn that kept the failed exchange avoided a severe stopping failure seen in Llama models when the exchange was removed, and added 10-14 points on ToolMaze explicit errors. It was not the best form for every model.</p>\n<p><strong>Partial results enter the history as truth.</strong> A tool that returns truncated or partial data raises no error, so the agent accepts it on first contact and builds on it. The RetryRealistic study calls this silent ingestion: partial-data faults drove fabrication up to 38% of runs, while hard denials produced honest failures.</p>\n<p><strong>Agents rarely act on contradicting evidence unprompted.</strong> A full read of 95 failed multi-agent runs found evidence against the error already in the trajectory in 72% of them, unused in 88% of those. That is why an explicit note outperforms leaving the model to notice.</p>"
+          "html": "<p><strong>The receipt outranks the evidence.</strong> The model continues from the transcript as a trusted account of its own past. A step recorded as done is one it has no reason to re-verify. In the AppWorld arm of the frozen-state study, a success receipt for a database write whose effect was absent cut whole-task success from 45% to 28%. The same receipt raised success from 38% to 49% once the effect was present. Identical text, opposite outcome, decided by the world.</p>\n<p><strong>Correct content is not enough.</strong> Both AgentCE-Bench edits added the right value to the history. The note framed it as an open correction and helped. The completed action framed it as finished work and hurt. What matters is the claim the edit makes, not whether the right answer appears.</p>\n<p><strong>Removal reads as &quot;nothing to do,&quot; and its effect flips by model.</strong> A new user turn that kept the failed exchange avoided a severe stopping failure in Llama models and added 10-14 points on ToolMaze explicit errors. Across 15 local models (0.36B-8B), removing the failed call cut pooled repetition by 5.0 points but raised Llama 3.1 8B&#x27;s from 21% to 61%.</p>\n<p><strong>The error text is the corrective signal.</strong> In the same study, a generic message in place of the real error cut success by 9.6 points. A no-repeat instruction and a loop guard did not move it.</p>\n<p><strong>Partial results enter the history as truth.</strong> A tool that returns truncated or partial data raises no error, so the agent accepts it on first contact and builds on it. The RetryRealistic study calls this silent ingestion: partial-data faults drove fabrication up to 38% of runs, while hard denials produced honest failures.</p>\n<p><strong>Agents rarely act on contradicting evidence unprompted.</strong> A full read of 95 failed multi-agent runs found evidence against the error already in the trajectory in 72% of them, unused in 88% of those. That is why an explicit note outperforms leaving the model to notice. In the Vendor Onboarding testbed, agents kept following a record they had written after it was silently edited.</p>"
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li><strong>Reconcile before you rewrite.</strong> A repair step fixes the world first (undo the write, re-run the call), verifies with a read, and only then records success.</li><li><strong>Annotate instead of deleting.</strong> Keep the failed call and add a truthful note: what was attempted, what the world holds now, what remains open.</li><li><strong>Turn silent faults into visible ones.</strong> Check each structured tool result against its expected shape (row counts, required fields, truncation markers) and inject a corrective note instead of a hard block. That monitor cut fabrication from 17.3% to 10.8%.</li><li><strong>Generate receipts from observed state.</strong> Record a write as succeeded after a read-back confirms the effect, not when the call returned.</li><li><strong>Carry open errors through compaction and handoff.</strong> Treat &quot;unrepaired side effects&quot; as load-bearing context alongside pinned constraints; a summary that says &quot;updated the record&quot; must be true.</li><li><strong>Deliver errors as a new turn that retains the failed exchange</strong>, then test that choice per model. Pass a typed fault kind when the harness knows it.</li><li><strong>Re-check beliefs against the environment at checkpoints.</strong> Faults entered at a median 18% of the run in the trajectory study.</li><li><strong>Test it.</strong> Freeze a mid-task state with a known wrong write, apply your compactor or repair step, and measure whether a fresh model fixes the remaining targets.</li></ul>"
+          "html": "<ul><li><strong>Reconcile before you rewrite.</strong> A repair step fixes the world first (undo the write, re-run the call), verifies with a read, and only then records success.</li><li><strong>Annotate instead of deleting.</strong> Keep the failed call and add a truthful note: what was attempted, what the world holds now, what remains open.</li><li><strong>Turn silent faults into visible ones.</strong> Check each structured tool result against its expected shape (row counts, required fields, truncation markers) and inject a corrective note instead of a hard block. That monitor cut fabrication from 17.3% to 10.8%.</li><li><strong>Generate receipts from observed state.</strong> Record a write as succeeded after a read-back confirms the effect, not when the call returned.</li><li><strong>Carry open errors through compaction and handoff.</strong> Treat &quot;unrepaired side effects&quot; as load-bearing context alongside pinned constraints; a summary that says &quot;updated the record&quot; must be true.</li><li><strong>Deliver errors as a new turn that retains the failed exchange</strong>, then test that choice per model. Pass the tool&#x27;s real error text and, when the harness knows it, a typed fault kind.</li><li><strong>Retry transient outages in the harness.</strong> Small local models retried only 22.4% of them.</li><li><strong>Re-check held state against its source at checkpoints</strong>, including notes the agent wrote itself. Faults entered at a median 18% of the run in the trajectory study.</li><li><strong>Test it.</strong> Freeze a mid-task state with a known wrong write, apply your compactor or repair step, and measure whether a fresh model fixes the remaining targets.</li></ul>"
         },
         {
           "heading": "Failure modes",
-          "html": "<ul><li>Rewriting a failed step as successful to &quot;unconfuse&quot; the model while the bad write persists.</li><li>Dropping failed tool calls to save tokens, so the model sees no reason to retry.</li><li>Handoff summaries that report intent (&quot;set the price to 40&quot;) as outcome.</li><li>Trusting a tool&#x27;s return value as proof of effect.</li><li>Assuming one error-delivery format works across models.</li><li>Expecting delivery fixes to catch silent corruption; the delivery study measured no gain there. Silent faults need a check on the result itself.</li><li>Stripping chain-of-thought to save tokens; removing it raised fabrication by 8.3 points.</li></ul>"
+          "html": "<ul><li>Rewriting a failed step as successful to &quot;unconfuse&quot; the model while the bad write persists.</li><li>Dropping failed tool calls to save tokens, so the model sees no reason to retry.</li><li>Handoff summaries that report intent (&quot;set the price to 40&quot;) as outcome.</li><li>Trusting a tool&#x27;s return value as proof of effect.</li><li>Assuming one error-delivery format works across models.</li><li>Replacing the tool&#x27;s error with a generic &quot;call failed&quot; message.</li><li>Counting on a no-repeat instruction or a loop guard to raise success; neither did in the small-model study.</li><li>Treating the agent&#x27;s own notes as verified state.</li><li>Expecting delivery fixes to catch silent corruption; the delivery study measured no gain there. Silent faults need a check on the result itself.</li><li>Stripping chain-of-thought to save tokens; removing it raised fabrication by 8.3 points.</li></ul>"
         },
         {
           "heading": "Related",
@@ -296,6 +296,26 @@
         }
       ],
       "evidence": [
+        {
+          "id": "retry-repeat-quit-2026-small-local-agents",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "Retry, Repeat or Quit: What Small Local Agents Do After a Tool Call Fails",
+          "note": "Tests 15 local open-weight models (0.36B-8B, five families) on 96 tasks with injected failures: 8,593 graded episodes, six harness conditions. Exact repetition of a failed call ranged 0-70% and tracked model family more than size. Only 22.4% of outages were retried. Removing the failed call cut pooled repetition 5.0 points but raised Llama 3.1 8B's from 21% to 61%. A generic error message cut success 9.6 points; a no-repeat instruction and a loop guard changed nothing significant.",
+          "added": "2026-12-09",
+          "url": "http://arxiv.org/abs/2612.08648v1",
+          "sid": "141348233962bed3"
+        },
+        {
+          "id": "vendor-onboarding-2026-held-state-not-checked",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
+          "note": "Vendor Onboarding testbed: every step is easy alone, the amount of state is a parameter, and a fixed event stream gives each action a reference. Across four frontier models in four harnesses, one model missed required actions as context grew; the others acted on wrong values, some from records and programs they wrote themselves. Compaction ended the first pattern but not the second, and agents followed their own record after it was silently edited. Abstract-level read; no rates verified.",
+          "added": "2026-12-09",
+          "url": "http://arxiv.org/abs/2612.11030v1",
+          "sid": "45fb1ec42cfb7e11"
+        },
         {
           "id": "retryrealistic-2026-tools-fail-agents-fabricate",
           "kind": "benchmark-result",
@@ -341,7 +361,7 @@
           "kind": "editorial-inference",
           "tier": "editorial inference",
           "title": "LLM Digest synthesis",
-          "note": "The four studies measure different things: history edits against a frozen world, error delivery to open models, post-hoc annotation of multi-agent failures, and fault injection into real tools. Together they support one harness rule: the transcript is a claim about the world, so any step that writes it (tool result, repair, compaction, handoff) must match the world or keep the error visible. Each is a single-paper result on specific benchmarks, not replicated.",
+          "note": "The studies measure different things: history edits against a frozen world, error delivery to open models, post-hoc annotation of multi-agent failures, and fault injection into real tools. Together they support one harness rule: the transcript is a claim about the world, so any step that writes it (tool result, repair, compaction, handoff) must match the world or keep the error visible. Each is a single-paper result on specific benchmarks, not replicated.",
           "added": "2026-11-13"
         }
       ],
@@ -370,8 +390,8 @@
       "status": "active",
       "cluster": "evaluation",
       "cluster_label": "Evals and reliability",
-      "updated": "2026-12-04",
-      "latest_evidence_added": "2026-12-04",
+      "updated": "2026-12-09",
+      "latest_evidence_added": "2026-12-09",
       "audience": "strong-software-engineer",
       "math_depth": "",
       "sections": [
@@ -389,15 +409,15 @@
         },
         {
           "heading": "Mechanism",
-          "html": "<p><strong>Start from real failures.</strong> Anthropic recommends 20-50 tasks drawn from cases that went wrong, each with an unambiguous spec and a reference solution; ambiguity produced the 42%-to-95% CORE-Bench jump. Include negative cases where the right behavior is to refuse, or solvable-only suites cannot detect overconfidence.</p>\n<p><strong>Keep the environment stable and grade outcomes.</strong> A flaky sandbox produces noise indistinguishable from a regression. Exact step matching penalizes a correct result reached by a different path, so grade the outcome and, separately, the trajectory.</p>\n<p><strong>Grade the artifact each agent type produces.</strong></p>\n<ul><li>Coding: unit tests for the outcome, a transcript pass for process.</li><li>Conversational: backend state plus an LLM rubric for tone.</li><li>Research: groundedness, coverage, and source quality as separate checks.</li><li>Computer use: interface and backend state, since a correct-looking screen can hide a failed action.</li></ul>\n<p><strong>Measure the configuration, repeatedly.</strong> In an 18,000-trajectory study, 54% of outcome variance was run-to-run noise within identical configurations, and task information moved results more than time budget or model size. TRACE found identical reruns flip 15-36% of outcomes.</p>\n<p><strong>Test the scorer when a score moves.</strong> TRACE rescored unchanged trajectories after renaming tools: restoring the names erased a 0.250 drop.</p>\n<p><strong>Audit the instrument.</strong> A leaderboard audit traced a 13-point gap to the grader: about half of one agent&#x27;s episodes never triggered grading and were stored as failures. Regrading closed it without rerunning the agent.</p>\n<p><strong>Make tool output state its limits.</strong> Results printed without their caps or search limits mislead agent and verifier alike; verifiers accepted 90 of 90 wrong answers until the omitted facts were stated.</p>\n<p><strong>Audit the simulated tools.</strong> In four benchmarks, 7 defects appeared across 34 mutating tools; one clinical tool claimed writes it never made, and the grader scored that as success. Repeated runs never expose a defect present every time.</p>\n<p><strong>Watch for saturation.</strong> Near the ceiling, the eval stops separating good from great; see <a href=\"/foundations/benchmark-production-reliability-gap\">does a high benchmark score predict production reliability?</a>.</p>"
+          "html": "<p><strong>Start from real failures.</strong> Anthropic recommends 20-50 tasks drawn from cases that went wrong, each with an unambiguous spec and a reference solution; ambiguity produced the 42%-to-95% CORE-Bench jump. Include negative cases where the right behavior is to refuse.</p>\n<p><strong>Keep the environment stable and grade outcomes.</strong> A flaky sandbox looks like a regression. Step matching penalizes a correct result reached another way, so grade the outcome and, separately, the trajectory.</p>\n<p><strong>Grade the artifact each agent type produces.</strong></p>\n<ul><li>Coding: unit tests, plus a transcript pass for process.</li><li>Conversational: backend state plus an LLM rubric for tone.</li><li>Research: groundedness, coverage, and source quality, separately.</li><li>Computer use: interface and backend state; a correct-looking screen can hide a failed action.</li></ul>\n<p><strong>Measure the configuration, repeatedly.</strong> In an 18,000-trajectory study, 54% of outcome variance was run-to-run noise, and task information moved results more than time budget or model size. TRACE found identical reruns flip 15-36% of outcomes.</p>\n<p><strong>Vary the harness one setting at a time.</strong> The Harness Sensitivity Audit counts a change only when it beats rerun noise: thirty look-alike tools cut success by up to 9 points, 24 when shuffled in.</p>\n<p><strong>Score the state a budget leaves.</strong> At a 30-step limit, counting only submitted answers ranked GPT-5.4-mini 22-32 points ahead; grading the code the same runs left put MiniMax-M3 ahead by 13-20.</p>\n<p><strong>Test the scorer when a score moves.</strong> TRACE rescored unchanged trajectories after renaming tools: restoring the names erased a 0.250 drop.</p>\n<p><strong>Audit the instrument.</strong> A leaderboard audit traced a 13-point gap to the grader: about half of one agent&#x27;s episodes never triggered grading and were stored as failures.</p>\n<p><strong>Make tool output state its limits.</strong> Results printed without their caps or search limits mislead agent and verifier: verifiers accepted 90 of 90 wrong answers until the facts were stated.</p>\n<p><strong>Audit the simulated tools.</strong> In four benchmarks, 7 defects appeared across 34 mutating tools; one clinical tool claimed writes it never made, and the grader scored that as success.</p>\n<p><strong>Watch for saturation.</strong> Near the ceiling, the eval stops separating good from great; see <a href=\"/foundations/benchmark-production-reliability-gap\">does a high benchmark score predict production reliability?</a>.</p>"
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li><strong>Audit the eval before touching the agent.</strong> Read failing transcripts by hand for ambiguous specs, wrong references, or a grader that missed a valid path.</li><li><strong>Start from 20-50 real failures</strong> drawn from production.</li><li><strong>Report pass@k and pass^k.</strong> One aggregate hides which you have.</li><li><strong>Match grader type to cadence.</strong> Code-based on every commit; model-based for nuance; humans to calibrate the automated graders.</li><li><strong>Grade the trajectory as well as the output.</strong></li><li><strong>Score recovery.</strong> On failure, reply only &quot;N checks passed, try again&quot; and report cumulative solve rate; Databricks saw the ranking flip by attempt five.</li><li><strong>Rescore before you blame the agent.</strong> Rescore unchanged trajectories under the old format; if the gap closes, the scorer moved.</li><li><strong>Report the graded fraction and pin evaluator versions.</strong> Publish a diff when you regrade.</li><li><strong>Run each configuration several times and report the spread.</strong></li><li><strong>Treat task information, budget, and tooling as eval dimensions.</strong> Test self-verification as a tool, not a prompt line.</li><li><strong>Check tools against their contract.</strong> Confirm reported state matches written state, and that output states its caps and limits.</li><li><strong>Retire saturated evals.</strong></li></ul>"
+          "html": "<ul><li><strong>Audit the eval before touching the agent.</strong> Read failing transcripts by hand for ambiguous specs, wrong references, or a grader that missed a valid path.</li><li><strong>Start from 20-50 real failures</strong> drawn from production.</li><li><strong>Report pass@k and pass^k.</strong> One aggregate hides which you have.</li><li><strong>Match grader type to cadence.</strong> Code-based on every commit; model-based for nuance; humans to calibrate the automated graders.</li><li><strong>Grade the trajectory as well as the output.</strong></li><li><strong>Score recovery.</strong> On failure, reply only &quot;N checks passed, try again&quot; and report cumulative solve rate; Databricks saw the ranking flip by attempt five.</li><li><strong>Rescore before you blame the agent.</strong> Rescore unchanged trajectories under the old format; if the gap closes, the scorer moved.</li><li><strong>Report the graded fraction and pin evaluator versions.</strong> Publish a diff when you regrade.</li><li><strong>Run each configuration several times and report the spread.</strong></li><li><strong>Treat task information, budget, and tooling as eval dimensions.</strong> Change one harness setting at a time and compare against reruns of the unchanged harness. Test self-verification as a tool, not a prompt line.</li><li><strong>Grade stopped runs.</strong> At a step or cost limit, test whatever the agent left behind, and rank at the budget you will deploy with.</li><li><strong>Check tools against their contract.</strong> Confirm reported state matches written state, and that output states its caps and limits.</li><li><strong>Retire saturated evals.</strong></li></ul>"
         },
         {
           "heading": "Failure modes",
-          "html": "<ul><li><strong>Debugging the wrong thing:</strong> changing the agent without checking the eval for ambiguous specs or grader bugs.</li><li><strong>One aggregate score:</strong> hiding whether failure is occasional or total.</li><li><strong>Exact step matching:</strong> penalizing a valid alternate path.</li><li><strong>No negative cases:</strong> overconfidence goes uncaught.</li><li><strong>Trusting tool output as ground truth:</strong> a defective or unlabeled tool makes the grader reward actions that never happened.</li><li><strong>Silent instrument errors:</strong> ungraded episodes counted as failures reorder a leaderboard with no error.</li><li><strong>Brittle scorers:</strong> a cosmetic change becomes a fake regression.</li><li><strong>One-shot only:</strong> the first-attempt leader may lose once agents retry.</li><li><strong>Single-run comparisons:</strong> variance read as a real difference.</li><li><strong>Misattribution:</strong> crediting the model when tooling also changed.</li><li><strong>Optimizing a saturated eval.</strong></li></ul>"
+          "html": "<ul><li><strong>Debugging the wrong thing:</strong> changing the agent without checking the eval for ambiguous specs or grader bugs.</li><li><strong>One aggregate score:</strong> hiding whether failure is occasional or total.</li><li><strong>Exact step matching:</strong> penalizing a valid alternate path.</li><li><strong>No negative cases:</strong> overconfidence goes uncaught.</li><li><strong>Trusting tool output as ground truth:</strong> a defective or unlabeled tool makes the grader reward actions that never happened.</li><li><strong>Silent instrument errors:</strong> ungraded episodes counted as failures reorder a leaderboard with no error.</li><li><strong>Brittle scorers:</strong> a cosmetic change becomes a fake regression.</li><li><strong>Completion-only scoring under a limit:</strong> a run that left passing code but never submitted counts as failed, which can flip the ranking.</li><li><strong>One-shot only:</strong> the first-attempt leader may lose once agents retry.</li><li><strong>Single-run comparisons:</strong> variance read as a real difference.</li><li><strong>Misattribution:</strong> crediting the model when tooling also changed.</li><li><strong>Optimizing a saturated eval.</strong></li></ul>"
         },
         {
           "heading": "Related",
@@ -405,6 +425,26 @@
         }
       ],
       "evidence": [
+        {
+          "id": "arxiv-2612-06816-step-limit-leaderboards",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent",
+          "note": "Pre-registered test: GPT-5.4-mini and MiniMax-M3 stopped at a real 30-step limit on 150 held-out SWE-bench Verified tasks under two harnesses, the same runs scored two ways. Counting only submitted passing answers puts GPT-5.4-mini ahead by 22 and 32 points; grading the code left at the stop puts MiniMax-M3 ahead by 13 and 20. All four 95% intervals exclude zero. Across five models, completion-only scoring understates every model at 10 steps, by 16-52 points on terminus-2.",
+          "added": "2026-12-09",
+          "url": "http://arxiv.org/abs/2612.06816v1",
+          "sid": "769f7be99a97fd7f"
+        },
+        {
+          "id": "arxiv-2612-06911-harness-sensitivity-audit",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks",
+          "note": "Protocol that changes one harness setting at a time (19 changes, seven categories) and counts a change only if it moves task success beyond reruns of the unchanged harness. On SOP-Bench across 11 models, thirty look-alike tools listed after the real ones lower success by up to 9 points, 24 when shuffled in. Agents fill fields they cannot know in 94-100% of runs. A short re-query rule recovers 57-70% of success lost to transient empty results.",
+          "added": "2026-12-09",
+          "url": "http://arxiv.org/abs/2612.06911v1",
+          "sid": "85c874464c825ee8"
+        },
         {
           "id": "databricks-2026-try-again-eval",
           "kind": "benchmark-result",

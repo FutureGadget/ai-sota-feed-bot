@@ -5,12 +5,26 @@ question: "What should an agent eval actually measure?"
 summary: "A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%."
 status: active
 cluster: evaluation
-updated: 2026-12-04
+updated: 2026-12-09
 audience: "strong-software-engineer"
 related_topics: [agent-evaluation, agent-benchmarks]
 related_playbook_cards: []
 related_storylines: []
 evidence:
+  - id: arxiv-2612-06816-step-limit-leaderboards
+    kind: benchmark-result
+    title: "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent"
+    url: "http://arxiv.org/abs/2612.06816v1"
+    sid: "769f7be99a97fd7f"
+    added: 2026-12-09
+    note: "Pre-registered test: GPT-5.4-mini and MiniMax-M3 stopped at a real 30-step limit on 150 held-out SWE-bench Verified tasks under two harnesses, the same runs scored two ways. Counting only submitted passing answers puts GPT-5.4-mini ahead by 22 and 32 points; grading the code left at the stop puts MiniMax-M3 ahead by 13 and 20. All four 95% intervals exclude zero. Across five models, completion-only scoring understates every model at 10 steps, by 16-52 points on terminus-2."
+  - id: arxiv-2612-06911-harness-sensitivity-audit
+    kind: benchmark-result
+    title: "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks"
+    url: "http://arxiv.org/abs/2612.06911v1"
+    sid: "85c874464c825ee8"
+    added: 2026-12-09
+    note: "Protocol that changes one harness setting at a time (19 changes, seven categories) and counts a change only if it moves task success beyond reruns of the unchanged harness. On SOP-Bench across 11 models, thirty look-alike tools listed after the real ones lower success by up to 9 points, 24 when shuffled in. Agents fill fields they cannot know in 94-100% of runs. A short re-query rule recovers 57-70% of success lost to transient empty results."
   - id: anthropic-2026-demystifying-agent-evals
     kind: primary-doc
     title: "Demystifying evals for AI agents"
@@ -90,26 +104,30 @@ Treat an eval as software with the usual failure surface: bugs, ambiguous specs,
 - **The unit under test is the system.** Task information, tools, budget, and model all move the score, so a result describes the configuration, not the model alone.
 
 ## Mechanism
-**Start from real failures.** Anthropic recommends 20-50 tasks drawn from cases that went wrong, each with an unambiguous spec and a reference solution; ambiguity produced the 42%-to-95% CORE-Bench jump. Include negative cases where the right behavior is to refuse, or solvable-only suites cannot detect overconfidence.
+**Start from real failures.** Anthropic recommends 20-50 tasks drawn from cases that went wrong, each with an unambiguous spec and a reference solution; ambiguity produced the 42%-to-95% CORE-Bench jump. Include negative cases where the right behavior is to refuse.
 
-**Keep the environment stable and grade outcomes.** A flaky sandbox produces noise indistinguishable from a regression. Exact step matching penalizes a correct result reached by a different path, so grade the outcome and, separately, the trajectory.
+**Keep the environment stable and grade outcomes.** A flaky sandbox looks like a regression. Step matching penalizes a correct result reached another way, so grade the outcome and, separately, the trajectory.
 
 **Grade the artifact each agent type produces.**
 
-- Coding: unit tests for the outcome, a transcript pass for process.
+- Coding: unit tests, plus a transcript pass for process.
 - Conversational: backend state plus an LLM rubric for tone.
-- Research: groundedness, coverage, and source quality as separate checks.
-- Computer use: interface and backend state, since a correct-looking screen can hide a failed action.
+- Research: groundedness, coverage, and source quality, separately.
+- Computer use: interface and backend state; a correct-looking screen can hide a failed action.
 
-**Measure the configuration, repeatedly.** In an 18,000-trajectory study, 54% of outcome variance was run-to-run noise within identical configurations, and task information moved results more than time budget or model size. TRACE found identical reruns flip 15-36% of outcomes.
+**Measure the configuration, repeatedly.** In an 18,000-trajectory study, 54% of outcome variance was run-to-run noise, and task information moved results more than time budget or model size. TRACE found identical reruns flip 15-36% of outcomes.
+
+**Vary the harness one setting at a time.** The Harness Sensitivity Audit counts a change only when it beats rerun noise: thirty look-alike tools cut success by up to 9 points, 24 when shuffled in.
+
+**Score the state a budget leaves.** At a 30-step limit, counting only submitted answers ranked GPT-5.4-mini 22-32 points ahead; grading the code the same runs left put MiniMax-M3 ahead by 13-20.
 
 **Test the scorer when a score moves.** TRACE rescored unchanged trajectories after renaming tools: restoring the names erased a 0.250 drop.
 
-**Audit the instrument.** A leaderboard audit traced a 13-point gap to the grader: about half of one agent's episodes never triggered grading and were stored as failures. Regrading closed it without rerunning the agent.
+**Audit the instrument.** A leaderboard audit traced a 13-point gap to the grader: about half of one agent's episodes never triggered grading and were stored as failures.
 
-**Make tool output state its limits.** Results printed without their caps or search limits mislead agent and verifier alike; verifiers accepted 90 of 90 wrong answers until the omitted facts were stated.
+**Make tool output state its limits.** Results printed without their caps or search limits mislead agent and verifier: verifiers accepted 90 of 90 wrong answers until the facts were stated.
 
-**Audit the simulated tools.** In four benchmarks, 7 defects appeared across 34 mutating tools; one clinical tool claimed writes it never made, and the grader scored that as success. Repeated runs never expose a defect present every time.
+**Audit the simulated tools.** In four benchmarks, 7 defects appeared across 34 mutating tools; one clinical tool claimed writes it never made, and the grader scored that as success.
 
 **Watch for saturation.** Near the ceiling, the eval stops separating good from great; see [does a high benchmark score predict production reliability?](/foundations/benchmark-production-reliability-gap).
 
@@ -123,7 +141,8 @@ Treat an eval as software with the usual failure surface: bugs, ambiguous specs,
 - **Rescore before you blame the agent.** Rescore unchanged trajectories under the old format; if the gap closes, the scorer moved.
 - **Report the graded fraction and pin evaluator versions.** Publish a diff when you regrade.
 - **Run each configuration several times and report the spread.**
-- **Treat task information, budget, and tooling as eval dimensions.** Test self-verification as a tool, not a prompt line.
+- **Treat task information, budget, and tooling as eval dimensions.** Change one harness setting at a time and compare against reruns of the unchanged harness. Test self-verification as a tool, not a prompt line.
+- **Grade stopped runs.** At a step or cost limit, test whatever the agent left behind, and rank at the budget you will deploy with.
 - **Check tools against their contract.** Confirm reported state matches written state, and that output states its caps and limits.
 - **Retire saturated evals.**
 
@@ -135,6 +154,7 @@ Treat an eval as software with the usual failure surface: bugs, ambiguous specs,
 - **Trusting tool output as ground truth:** a defective or unlabeled tool makes the grader reward actions that never happened.
 - **Silent instrument errors:** ungraded episodes counted as failures reorder a leaderboard with no error.
 - **Brittle scorers:** a cosmetic change becomes a fake regression.
+- **Completion-only scoring under a limit:** a run that left passing code but never submitted counts as failed, which can flip the ranking.
 - **One-shot only:** the first-attempt leader may lose once agents retry.
 - **Single-run comparisons:** variance read as a real difference.
 - **Misattribution:** crediting the model when tooling also changed.

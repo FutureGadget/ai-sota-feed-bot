@@ -5,12 +5,26 @@ question: "Should you clean an agent's mistakes out of its history?"
 summary: "No, not while the mistake's effect is still in the world. Controlled 2026 studies show a history edited to look clean can lower recovery below no edit at all, and that a retained failed call recovers better than a removed one."
 status: active
 cluster: tool-use
-updated: 2026-11-27
+updated: 2026-12-09
 audience: "strong-software-engineer"
 related_topics: [tool-use, agent-reliability, context-compaction]
 related_playbook_cards: []
 related_storylines: []
 evidence:
+  - id: retry-repeat-quit-2026-small-local-agents
+    kind: benchmark-result
+    title: "Retry, Repeat or Quit: What Small Local Agents Do After a Tool Call Fails"
+    url: "http://arxiv.org/abs/2612.08648v1"
+    sid: "141348233962bed3"
+    added: 2026-12-09
+    note: "Tests 15 local open-weight models (0.36B-8B, five families) on 96 tasks with injected failures: 8,593 graded episodes, six harness conditions. Exact repetition of a failed call ranged 0-70% and tracked model family more than size. Only 22.4% of outages were retried. Removing the failed call cut pooled repetition 5.0 points but raised Llama 3.1 8B's from 21% to 61%. A generic error message cut success 9.6 points; a no-repeat instruction and a loop guard changed nothing significant."
+  - id: vendor-onboarding-2026-held-state-not-checked
+    kind: benchmark-result
+    title: "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It"
+    url: "http://arxiv.org/abs/2612.11030v1"
+    sid: "45fb1ec42cfb7e11"
+    added: 2026-12-09
+    note: "Vendor Onboarding testbed: every step is easy alone, the amount of state is a parameter, and a fixed event stream gives each action a reference. Across four frontier models in four harnesses, one model missed required actions as context grew; the others acted on wrong values, some from records and programs they wrote themselves. Compaction ended the first pattern but not the second, and agents followed their own record after it was silently edited. Abstract-level read; no rates verified."
   - id: retryrealistic-2026-tools-fail-agents-fabricate
     kind: benchmark-result
     title: "When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents"
@@ -43,7 +57,7 @@ evidence:
     kind: editorial-inference
     title: "LLM Digest synthesis"
     added: 2026-11-13
-    note: "The four studies measure different things: history edits against a frozen world, error delivery to open models, post-hoc annotation of multi-agent failures, and fault injection into real tools. Together they support one harness rule: the transcript is a claim about the world, so any step that writes it (tool result, repair, compaction, handoff) must match the world or keep the error visible. Each is a single-paper result on specific benchmarks, not replicated."
+    note: "The studies measure different things: history edits against a frozen world, error delivery to open models, post-hoc annotation of multi-agent failures, and fault injection into real tools. Together they support one harness rule: the transcript is a claim about the world, so any step that writes it (tool result, repair, compaction, handoff) must match the world or keep the error visible. Each is a single-paper result on specific benchmarks, not replicated."
 ---
 
 ## Builder consequence
@@ -71,11 +85,13 @@ Rewrite and delete are safe only when the assertion is true. Compaction, repair 
 
 **Correct content is not enough.** Both AgentCE-Bench edits added the right value to the history. The note framed it as an open correction and helped. The completed action framed it as finished work and hurt. What matters is the claim the edit makes, not whether the right answer appears.
 
-**Removal reads as "nothing to do."** A new user turn that kept the failed exchange avoided a severe stopping failure seen in Llama models when the exchange was removed, and added 10-14 points on ToolMaze explicit errors. It was not the best form for every model.
+**Removal reads as "nothing to do," and its effect flips by model.** A new user turn that kept the failed exchange avoided a severe stopping failure in Llama models and added 10-14 points on ToolMaze explicit errors. Across 15 local models (0.36B-8B), removing the failed call cut pooled repetition by 5.0 points but raised Llama 3.1 8B's from 21% to 61%.
+
+**The error text is the corrective signal.** In the same study, a generic message in place of the real error cut success by 9.6 points. A no-repeat instruction and a loop guard did not move it.
 
 **Partial results enter the history as truth.** A tool that returns truncated or partial data raises no error, so the agent accepts it on first contact and builds on it. The RetryRealistic study calls this silent ingestion: partial-data faults drove fabrication up to 38% of runs, while hard denials produced honest failures.
 
-**Agents rarely act on contradicting evidence unprompted.** A full read of 95 failed multi-agent runs found evidence against the error already in the trajectory in 72% of them, unused in 88% of those. That is why an explicit note outperforms leaving the model to notice.
+**Agents rarely act on contradicting evidence unprompted.** A full read of 95 failed multi-agent runs found evidence against the error already in the trajectory in 72% of them, unused in 88% of those. That is why an explicit note outperforms leaving the model to notice. In the Vendor Onboarding testbed, agents kept following a record they had written after it was silently edited.
 
 ## How to apply
 - **Reconcile before you rewrite.** A repair step fixes the world first (undo the write, re-run the call), verifies with a read, and only then records success.
@@ -83,8 +99,9 @@ Rewrite and delete are safe only when the assertion is true. Compaction, repair 
 - **Turn silent faults into visible ones.** Check each structured tool result against its expected shape (row counts, required fields, truncation markers) and inject a corrective note instead of a hard block. That monitor cut fabrication from 17.3% to 10.8%.
 - **Generate receipts from observed state.** Record a write as succeeded after a read-back confirms the effect, not when the call returned.
 - **Carry open errors through compaction and handoff.** Treat "unrepaired side effects" as load-bearing context alongside pinned constraints; a summary that says "updated the record" must be true.
-- **Deliver errors as a new turn that retains the failed exchange**, then test that choice per model. Pass a typed fault kind when the harness knows it.
-- **Re-check beliefs against the environment at checkpoints.** Faults entered at a median 18% of the run in the trajectory study.
+- **Deliver errors as a new turn that retains the failed exchange**, then test that choice per model. Pass the tool's real error text and, when the harness knows it, a typed fault kind.
+- **Retry transient outages in the harness.** Small local models retried only 22.4% of them.
+- **Re-check held state against its source at checkpoints**, including notes the agent wrote itself. Faults entered at a median 18% of the run in the trajectory study.
 - **Test it.** Freeze a mid-task state with a known wrong write, apply your compactor or repair step, and measure whether a fresh model fixes the remaining targets.
 
 ## Failure modes
@@ -93,6 +110,9 @@ Rewrite and delete are safe only when the assertion is true. Compaction, repair 
 - Handoff summaries that report intent ("set the price to 40") as outcome.
 - Trusting a tool's return value as proof of effect.
 - Assuming one error-delivery format works across models.
+- Replacing the tool's error with a generic "call failed" message.
+- Counting on a no-repeat instruction or a loop guard to raise success; neither did in the small-model study.
+- Treating the agent's own notes as verified state.
 - Expecting delivery fixes to catch silent corruption; the delivery study measured no gain there. Silent faults need a check on the result itself.
 - Stripping chain-of-thought to save tokens; removing it raised fabrication by 8.3 points.
 
