@@ -59,6 +59,11 @@
   "brief_source": "40f974e9cdd04ce2",
   "written_at": "2026-12-07T20:11:15.158985+00:00"
  },
+ "f23a8d6c60f5d967": {
+  "brief": "Hugging Face는 Hub에 Docker 등 OCI 이미지를 올릴 수 있는 새 저장소 유형 Container Repos를 도입했다. 이미지는 cr.hf.co 레지스트리에서 제공되며 Xet 백엔드에 저장되고, 계정 설정에서 기능을 켜면 모델·데이터셋·Spaces와 같은 멤버, 역할, 공개 범위, 액세스 토큰을 공유하며 조직의 Hub 스토리지 용량에 포함된다. 권장 클라이언트 hf containers는 레이어를 압축하지 않은 채 Xet에 저장해 변경된 청크만 업로드하고 여러 연결로 내려받는다. 문서의 예시에 따르면 2GB 레이어에서 100MB 의존성만 바뀌면 약 100MB만 전송될 수 있다. Hugging Face 엔지니어 Célina Hanouti는 SGLang 이미지 pull이 Docker Hub의 121.2초 대비 66.5초였다고 밝혔다. 대신 레이어 다이제스트가 docker push와 달라지고 스토리지를 더 쓰며, 다이제스트 고정이나 서명이 필요하면 --preserve-digests 옵션을 쓸 수 있으나 이 경우 변경된 레이어는 전체가 업로드된다. Docker, Podman, Kubernetes 등 모든 OCI 클라이언트로도 push와 pull이 가능하다.",
+  "brief_source": "b802d1f9f45b3f5c",
+  "written_at": "2026-12-09T18:10:54.197367+00:00"
+ },
  "f2dabf227b4dd906": {
   "brief": "AgentGuard는 금액 상한만으로는 막지 못하는 조용한 실패로부터 프로덕션 AI 에이전트를 보호하는, 의존성 없는 런타임 안전장치다. 분당 지출 상한(max_spend_per_minute), 도구 허용 목록(allowed_tools), 같은 도구의 연속 호출을 막는 루프 감지(max_consecutive_repeats), 실제 부작용 없이 정책 검사를 거쳐 예상 지출 영수증을 내놓는 드라이런 모드를 제공한다. send, pay, delete 같은 되돌릴 수 없는 작업은 콜백이나 웹훅으로 사람이 승인할 때까지 멈추며, (action, args, kwargs)를 해시해 API 타임아웃 뒤 중복 결제나 중복 이메일을 막는다. 또한 verify_fn으로 실행 후 결과를 검증하고, 사전 비용 추정과 사후 실제 비용 정산을 지원하며, OpenAI 도구 호출 검증, 감사 로그, Slack/Discord 알림도 갖췄다. 분산 Redis 멱등성, SOC2 로그, RBAC를 위한 엔터프라이즈 대기 명단과 750달러짜리 유료 설정 지원 세션도 안내한다.",
   "brief_source": "0b4e907cd3d23d17",

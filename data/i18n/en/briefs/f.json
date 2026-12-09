@@ -69,6 +69,11 @@
   "brief_source": "a6954633147826ff",
   "written_at": "2026-12-07T15:07:16.371033+00:00"
  },
+ "f23a8d6c60f5d967": {
+  "brief": "Hugging Face now lets personal and organization accounts host Docker and other OCI images as a repository type on the Hub, reached at cr.hf.co, with the feature enabled in account settings. Images share the same members, roles, visibility, access tokens, and storage quota as models and datasets. The recommended hf containers client stores layers uncompressed on Xet, so a push transfers only changed chunks; a documented example shows about 100 MB sent for a 100 MB change inside a 2 GB layer, versus a full re-upload with docker push. Hugging Face reports an SGLang image pulling in 66.5 seconds with the client compared with 121.2 seconds from Docker Hub. The tradeoff is different layer digests and higher storage use, so teams that pin or sign by digest can use --preserve-digests, which uploads changed layers in full and requires decompression on pull.",
+  "brief_source": "b802d1f9f45b3f5c",
+  "written_at": "2026-12-09T18:10:34.777623+00:00"
+ },
  "f24a872bd16d2802": {
   "brief": "The team behind a Kafka copilot keeps its agent knowledge as markdown files in git instead of a database, because git already provides the versioning, review, and governance properties a knowledge store needs, which a database would require rebuilding. They enforce two rules to prevent the store from becoming unmanageable: relation types are drawn from a closed list such as ownedBy, consumes, and supersedes, and the text itself is the source of truth, so any index or graph is derived and can be rebuilt. The post notes that Netflix's ontology team reached a similar conclusion at far larger scale, keeping its ontology as code reviewed through pull requests and writing a diff-friendly text copy on every harvest that aided debugging. According to the authors, a database becomes worthwhile only once the corpus outgrows git, and for operational runbooks and a few thousand entities git is simpler, safer, and easier to test.",
   "brief_source": "7bc4041cd9c06d68",
