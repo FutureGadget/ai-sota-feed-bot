@@ -1,20 +1,21 @@
 {
   "locale": "ru",
   "source_path": "/storyline/amazon-ergo",
-  "source_hash": "ca589090a39723a1c0b7aca2c7279f8a78a4fdbe77671f227fa8cfd043220771",
-  "translated_at": "2026-12-08T00:17:50.081060+00:00",
+  "source_hash": "b734f8d16ed4302167a44f1d15e321e542a0e2137d64390a3503fb7dbf0e0e14",
+  "translated_at": "2026-12-09T00:17:59.117708+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "amazon-ergo",
   "label": "Amazon Ergo",
-  "item_count": 5,
-  "day_count": 3,
-  "source_count": 4,
+  "item_count": 6,
+  "day_count": 4,
+  "source_count": 5,
   "first_seen": "2026-12-01T00:00:00+00:00",
-  "last_updated": "2026-12-04T04:16:28+00:00",
-  "generated_at": "2026-12-08T00:12:24.375865+00:00",
+  "last_updated": "2026-12-08T15:00:00+00:00",
+  "generated_at": "2026-12-09T00:12:40.975579+00:00",
   "sources": [
     "hackernews_ai",
+    "infoq_ai_ml",
     "latent_space",
     "search_cn_open_weight_labs",
     "vllm_blog"
@@ -84,19 +85,35 @@
           "editor_note": "Первое сравнение стоимости: 30 дней использования Claude Code, пересчитанные по тарифам Ergo-1.0 в Bedrock, обошлись бы примерно в $2400 против подписки за $250."
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "items": [
+        {
+          "title": "Amazon Releases Ergo, a 1.1T-Parameter Open-Weight Agentic Model",
+          "url": "https://www.infoq.com/news/2026/12/amazon-ergo/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "infoq_ai_ml",
+          "type": "release",
+          "summary_1line": "Amazon released Ergo, a 1.1T-parameter open-weight mixture-of-experts model with 55B active parameters per token, announced at re:Invent and available in Bedrock on Trainium3 hardware.",
+          "why_it_matters": "Matches feed focus: agentic.",
+          "sid": "11a44669a962ea2a",
+          "published": "2026-12-08T15:00:00+00:00",
+          "editor_note": "Добавляет контекст re:Invent, позиционирование модели как агентной и сведения о том, что Bedrock запускает Ergo на оборудовании Trainium3."
+        }
+      ]
     }
   ],
   "editorial": {
-    "tldr": "1 декабря Amazon выпустила Ergo — модель с открытыми весами на основе разреженной MoE, примерно с 1,1 трлн общих и 55 млрд активных параметров, а также более быстрый чип для инференса. vLLM в первый же день выпустила рецепты сервинга для узлов 8x B300, 8x H200 и GB200/GB300. Через день Latent Space назвал Ergo новым лидером среди американских моделей с открытыми весами и задался вопросом, превосходит ли она Thinky.",
+    "tldr": "1 декабря Amazon выпустила Ergo — sparse MoE-модель с открытыми весами, у которой около 1,1 трлн параметров всего и 55 млрд активных, — вместе с более быстрым чипом для инференса. Команда vLLM сразу, в день выхода, представила рецепты сервинга для узлов 8x B300, 8x H200 и GB200/GB300. 4 декабря разработчик пересчитал 30 дней использования Claude Code по тарифам Bedrock для Ergo-1.0 и получил около $2400 против $250 за подписку Claude Ultra.",
     "stale": false,
-    "whats_new": "Разработчик пересчитал 30 дней использования Claude Code по тарифам Amazon Bedrock для Ergo-1.0 и получил около $2400 против подписки Claude Ultra за $250.",
-    "why_it_matters": "У Ergo теперь есть хостинговая цена в Bedrock в дополнение к открытым весам, а первое сравнение стоимости показывает, что посуточная оплата за токены для интенсивной нагрузки кодингового агента примерно в 10 раз выше фиксированной подписки. Для самостоятельного хостинга по-прежнему нужен целый узел с 8 GPU B300/H200 или лотки GB200/GB300.",
+    "whats_new": "По материалу InfoQ от 8 декабря, Ergo анонсировали на re:Invent, а Bedrock запускает модель на оборудовании Trainium3. Модель на 1,1 трлн параметров издание описывает как агентную.",
+    "why_it_matters": "У облачного варианта теперь есть конкретная аппаратная платформа: Bedrock запускает Ergo на собственных чипах Amazon Trainium3, тогда как для самостоятельного хостинга по-прежнему нужен полный узел на 8 GPU B300/H200 или трееры GB200/GB300. Единственная пока оценка стоимости показывает, что потокенная оплата в Bedrock для тяжёлой нагрузки кодинг-агента примерно в 10 раз выше фиксированной подписки.",
     "take_for_builders": "Прежде чем переносить нагрузку кодингового агента на Ergo в Bedrock, стоит пересчитать собственное потребление токенов за последние 30 дней по тарифам Bedrock для Ergo-1.0 и сравнить с текущей подпиской. Для самостоятельного хостинга нужно проверить лицензию и заложить в бюджет целый узел 8x B300/H200, как указано в рецептах vLLM.",
     "status": {
-      "state": "Выпущена · первое сравнение стоимости",
+      "state": "Выпущена · в Bedrock",
       "tone": "turn",
       "changed": "2026-12-04",
-      "detail": "Веса, рецепты для vLLM и цены Bedrock опубликованы; использование одного разработчика, пересчитанное по тарифам Bedrock, обошлось примерно в $2400 против подписки за $250. Независимых сравнений качества пока мало."
+      "detail": "Опубликованы веса, рецепты для vLLM, а Bedrock теперь предлагает Ergo на Trainium3. Расчёт по тарифам Bedrock для использования одного разработчика дал около $2400 против подписки за $250. Независимых сравнений качества пока мало."
     },
     "beats": [
       {
@@ -128,12 +145,21 @@
         ]
       },
       {
-        "kicker": "СЕЙЧАС",
+        "kicker": "ПРОВЕРКА СТОИМОСТИ",
         "tone": "turn",
         "headline": "По тарифам Bedrock месяц использования кодингового агента стоит ~$2400",
         "summary": "30 дней использования Claude Code одним разработчиком, оплаченные за токены по тарифам Ergo-1.0, против подписки Claude Ultra за $250.",
         "sids": [
           "6b92e90329ffb109"
+        ]
+      },
+      {
+        "kicker": "СЕЙЧАС",
+        "tone": "now",
+        "headline": "InfoQ: Bedrock запускает Ergo на Trainium3",
+        "summary": "Материал, вышедший через неделю после релиза, связывает запуск с re:Invent и называет оборудование, на котором работает облачный эндпоинт.",
+        "sids": [
+          "11a44669a962ea2a"
         ]
       }
     ],
@@ -142,46 +168,52 @@
       "Какие условия лицензии действуют для весов Ergo при коммерческом самостоятельном хостинге?",
       "Сохраняется ли разрыв ~$2400 против $250 для более лёгких нагрузок или только при интенсивном использовании кодингового агента?",
       "Окупается ли самостоятельный хостинг на узле с 8 GPU по сравнению с тарифами Bedrock за токены при таком объёме?",
-      "Позволяют ли квантованные сборки запускать Ergo на конфигурации меньше полного узла с 8 GPU?"
+      "Позволяют ли квантованные сборки запускать Ergo на конфигурации меньше полного узла с 8 GPU?",
+      "Запускает ли Bedrock Ergo только на Trainium3 или также на мощностях с GPU?"
     ],
     "provenance": {
       "19883915e0566b76": {
         "verified": 3
       }
     },
-    "generated_at": "2026-12-05T00:12:26Z"
+    "generated_at": "2026-12-09T00:12:04Z"
   },
   "translated_from": {
     "version": 1,
     "fields": {
-      "editorial.status.state": "867a9e796c6a5a13",
-      "editorial.status.detail": "7fafa2614db2a5a9",
-      "editorial.whats_new": "7a6da644eb58ec03",
+      "editorial.status.state": "58d174e4da7480d7",
+      "editorial.status.detail": "7f70b6f5c57499ae",
+      "editorial.whats_new": "fc78a857e6e0002f",
       "editorial.take_for_builders": "ec96156d665024d7",
-      "editorial.why_it_matters": "74f232e472ea936e",
-      "editorial.tldr": "5271938096b075a5",
+      "editorial.why_it_matters": "ab4819b08374b2f3",
+      "editorial.tldr": "87c198561222cc93",
       "editorial.beats[0].kicker": "9612769f08f06e72",
       "editorial.beats[1].kicker": "b0ea7f1e549b428c",
       "editorial.beats[2].kicker": "cf586464cff88c40",
-      "editorial.beats[3].kicker": "97bfc0d9913d2b68",
+      "editorial.beats[3].kicker": "03073dced508390e",
+      "editorial.beats[4].kicker": "97bfc0d9913d2b68",
       "editorial.beats[0].headline": "fd7fef879990b0a7",
       "editorial.beats[1].headline": "55d38188b152f0f1",
       "editorial.beats[2].headline": "e3471d4b8086ca70",
       "editorial.beats[3].headline": "e3f15d83a3c04dfd",
+      "editorial.beats[4].headline": "f17b42848f6d8e52",
       "editorial.beats[0].summary": "455c1ffcaf89e578",
       "editorial.beats[1].summary": "d7809fcfd80f71d5",
       "editorial.beats[2].summary": "c71e651f0a1408f3",
       "editorial.beats[3].summary": "6b42669b6230e2bb",
+      "editorial.beats[4].summary": "356ed6a28630997b",
       "editorial.open_questions[0]": "647acb7303993f1f",
       "editorial.open_questions[1]": "d7f4a6fa7823de08",
       "editorial.open_questions[2]": "4c4462610dbaedbb",
       "editorial.open_questions[3]": "82c05b2be49182fc",
       "editorial.open_questions[4]": "0352d93f99244257",
+      "editorial.open_questions[5]": "9738d8b915e52394",
       "days[0].items[0].editor_note": "f7a2393c00bf1e01",
       "days[0].items[1].editor_note": "10b68b29bfcc2b11",
       "days[0].items[2].editor_note": "50df504659213da1",
       "days[1].items[0].editor_note": "7412216485f54cda",
-      "days[2].items[0].editor_note": "1bfc8b6ee278cbd4"
+      "days[2].items[0].editor_note": "1bfc8b6ee278cbd4",
+      "days[3].items[0].editor_note": "ab1a91e2b059db6e"
     }
   }
 }
