@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-09 (Chrome's install dialog shows what the app adds)
+
+- **Decision:** Each web app manifest lists two `narrow` screenshots in its own language, drawn with Pillow by `scripts/make_install_screenshots.py` into `web/install/<stem>-<code>.png`: the LLM Digest icon on a Home Screen (`install.cardLead`) and the front-page notification (`install.shotPush`). `MANIFEST_SCREENSHOTS` in `pipeline/render_home.py` names them; `src` carries the file's hash as `?v=`, and `sizes` is read from the PNG header.
+- **Context / Problem:** The iPhone sheet now previews what the app adds, but an Android reader's install tap opens Chrome's own dialog, which showed only the name and icon. Chrome draws a richer dialog when the manifest lists `screenshots`.
+- **Options considered:** Real app screenshots (rejected: real headlines go stale, and one set per language needs a browser to produce). A Playwright capture of the iPhone preview DOM (rejected: needs a browser and machine fonts; the repo already draws brand images with Pillow and vendored fonts in `pipeline/og_cards.py`). Desktop `wide` screenshots (not now: install is promoted on phones only).
+- **Rationale:** An Android reader sees the two things the app adds before installing, as an iPhone reader does. Drawn from dictionary text with no personal or real content, the images stay generic, and the hash in `src` and the header-read `sizes` keep the manifest true to the committed files. The manifest describes production, where push is on; a deploy without push drops the `push` row.
+- **Impact:** `scripts/make_install_screenshots.py`, `web/install/` (8 PNGs, 45 to 95 KB), `pipeline/render_home.py`, `web/site*.webmanifest`, `pipeline/og_cards.py` (`rule_mark` and `MARK_LINES` moved from `scripts/make_og_assets.py`), `scripts/build_site.py` (`install` in `ROOT_ASSET_DIRS`), `scripts/preview_site.mjs` (manifest content type), `config/ui/{en,ko,ru,zh-tw}.json` (`install.shotPush`), `tests/test_install_screenshots.py`, `tests/test_install_ui.py`, `tests/test_ui_dictionary.py`, `docs/product-specs/home-screen-install.md` ("Android dialog screenshots").
+- **Rollback:** Revert the commits and regenerate the manifests with `python3 pipeline/render_home.py`.
+
 ## 2026-12-09 (The iPhone install sheet shows what the app adds)
 
 - **Decision:** The iPhone "Add to Home Screen" sheet (`web/install.js`) opens with a drawn preview above the reading-data line and the steps: a Home Screen crop with the LLM Digest icon among three blank icons, a front-page notification banner at its top, and a two-line caption. The banner and the caption's notification line show only when `web/push.js` `vapidKey()` resolves to a key: they hold their space until the answer comes, and give it back when there is no key. The app icon keeps its own red and white in both themes, as on a phone.

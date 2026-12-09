@@ -84,6 +84,66 @@ banner title to `push.noteFront`.
 | --- | --- | --- | --- |
 | ![Preview, English light](../assets/install-preview-2026-12-09/install-sheet-preview-en-light.png) | ![Preview, Korean dark](../assets/install-preview-2026-12-09/install-sheet-preview-ko-dark.png) | ![Preview without the notification](../assets/install-preview-2026-12-09/install-sheet-preview-en-light-push-off.png) | ![Preview at 320px](../assets/install-preview-2026-12-09/install-sheet-preview-en-light-320.png) |
 
+## Android dialog screenshots
+
+Android has no sheet of ours: the install tap opens Chrome's own dialog. Chrome
+draws a richer dialog, with a carousel of images, when the web app manifest
+lists `screenshots`. Each language's manifest lists two, which show the same two
+things as the iPhone preview:
+
+- `home`: the LLM Digest icon on a Home Screen. Headline `install.cardLead`.
+- `push`: the front-page notification at the top of a notification list.
+  Headline `install.shotPush`.
+
+They are drawn, not captured, and generic: blank icons and blank older
+notifications, no clock, carrier, date, other apps or real headline. The
+notification shows "LLM Digest" and `install.previewNow`, the title
+`push.noteFront` (the title the sender uses) and the sample headline
+`install.previewHeadline`. Each image is 1080x1920, light theme (the manifest's
+`theme_color` is white): the brand row, the headline in at most three lines, and
+a screen panel that runs off the bottom edge. Chrome shows them about 150dp
+wide, so the shapes are large and the headline is the image's one message.
+
+`MANIFEST_SCREENSHOTS` in `pipeline/render_home.py` is the registry: a file stem
+in `web/install/` and the ui key of its label. `manifest(code)` builds each
+entry from the file on disk:
+
+| field | value |
+| --- | --- |
+| `src` | `/install/<stem>-<code>.png?v=<first 8 hex of the file's sha256>`, so a redrawn image gets a new URL |
+| `sizes` | read from the PNG's IHDR header, so it cannot disagree with the file (no Pillow in the hourly pipeline) |
+| `type` | `image/png` |
+| `form_factor` | `narrow` |
+| `label` | the ui string, the same text the image draws as its headline |
+
+A missing file is an error that names it and the script to run.
+`scripts/build_site.py` stages `web/install/` at the site root
+(`ROOT_ASSET_DIRS`), where Workers Assets serves it before the Worker runs.
+
+Chrome's criteria ([web.dev, Add a web app manifest](https://web.dev/articles/add-manifest)),
+pinned by `tests/test_install_screenshots.py`: each side from 320 to 3840 px,
+the long side at most 2.3 times the short one, one aspect ratio per form factor,
+at most five shown. Chrome on Android ignores `wide` screenshots and desktop
+shows only `wide` ones; only `narrow` ones are listed, since install is promoted
+on phones.
+
+The manifest is static and cannot ask whether push is configured. It describes
+the production site, where push is on. A deploy without `VAPID_PUBLIC_KEY` drops
+the `push` row from `MANIFEST_SCREENSHOTS`.
+
+To redraw after a copy or design change (Pillow, the vendored Geist and Nanum
+fonts, and a Traditional Chinese font from `ZH_BOLD_FONTS` in
+`pipeline/og_cards.py`; the script stops rather than draw a missing glyph):
+
+```sh
+python scripts/make_install_screenshots.py
+python3 pipeline/render_home.py
+```
+
+| `home`, English | `push`, Korean |
+| --- | --- |
+| ![Home Screen screenshot, English](../../web/install/home-en.png) | ![Notification screenshot, Korean](../../web/install/push-ko.png) |
+
 ## iPhone steps
 
 `safariVersion(userAgent)` reads the major version from Safari's `Version/NN`
