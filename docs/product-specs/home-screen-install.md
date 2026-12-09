@@ -54,9 +54,10 @@ caption. It is HTML and CSS built by `preview()` in `web/install.js`, not an
 image, so it follows the page's language and theme. It is generic: the wallpaper
 is a soft wash of the theme tokens, three of the four app icons are blank
 rounded squares with a bar where a label goes, and there is no clock, date,
-carrier or real headline. The third icon is the LLM Digest mark (the
-`web/favicon.svg` geometry in `var(--accent)`) with the label "LLM Digest", the
-manifest `short_name`, untranslated.
+carrier or real headline. The third icon is the LLM Digest app icon (the
+`web/favicon.svg` geometry and its own red and white, the same in both themes,
+as on a phone) with the label "LLM Digest", the manifest `short_name`,
+untranslated.
 
 The banner shows the app icon, the real front-page notification title
 (`push.noteFront`, the key `pipeline/push_notify.py` titles that push with), a
@@ -66,13 +67,16 @@ sample headline clamped to two lines (`install.previewHeadline`) and
 carries its meaning.
 
 Notifications are optional. The sheet loads `web/push.js` lazily (the same
-`?v=` as `site-chrome.js`) and shows the banner and the `install.previewPush`
-line only once `vapidKey()` resolves to a key. The sheet does not wait for it.
-Both keep their space while hidden (`visibility: hidden`, so a screen reader
-skips them too), so nothing below moves when they appear. The banner drops in
-from the top of the screen, with no motion under `prefers-reduced-motion`. A
-deploy without `VAPID_PUBLIC_KEY`, or a failed load, shows the Home Screen half
-alone. The text lives in the `PREVIEW` table in `web/install.js`;
+`?v=` as `site-chrome.js`) and does not wait for it. The figure's `data-push`
+holds the one state:
+
+| `data-push` | when | banner and `install.previewPush` line |
+| --- | --- | --- |
+| `pending` | until `vapidKey()` answers | hold their space, unseen (`visibility: hidden`, so a screen reader skips them) |
+| `on` | it resolved to a key | shown; nothing below moves. The banner drops in from the top of the screen, with no motion under `prefers-reduced-motion` |
+| `off` | no key (a deploy without `VAPID_PUBLIC_KEY`), or the load failed | removed; the Home Screen half stands alone and the steps move up once |
+
+The text lives in the `PREVIEW` table in `web/install.js`;
 `tests/test_install.mjs` pins each fallback to `config/ui/en.json` and the
 banner title to `push.noteFront`.
 
