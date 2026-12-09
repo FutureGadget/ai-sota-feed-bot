@@ -28,6 +28,11 @@ SHEET_KEYS = (
     "install.loadFailed",
     "install.glyphMenu",
     "install.glyphMore",
+    "install.previewHeadline",
+    "install.previewNow",
+    "install.previewApp",
+    "install.previewPush",
+    "push.noteFront",
 )
 CARD_KEYS = ("install.cardLabel", "install.cardLead", "install.cardBody", "install.cardSkip", "install.button", "install.buttonIos", "install.hint")
 
@@ -59,7 +64,7 @@ class InstallUiTest(unittest.TestCase):
         for code in locales.LOCALES:
             if code == locales.DEFAULT:
                 continue
-            for key in ("install.title", "install.stepAdd", "install.cardLead"):
+            for key in ("install.title", "install.stepAdd", "install.cardLead", "install.previewApp", "install.previewPush"):
                 self.assertNotEqual(locales.ui(code)[key], english[key], f"{code} {key} is untranslated")
 
     def test_the_card_is_the_third_promo(self) -> None:
