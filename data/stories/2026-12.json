@@ -141,6 +141,24 @@
   "type": "news",
   "url": "https://www.synthesia.io/post/optimising-video-diffusion-models-by-utilizing-end-to-end-nvfp4-inference"
  },
+ "038b2d7411dc1d48": {
+  "content_excerpt": "Latent communication lets language-model agents exchange continuous representations directly, but removes the textual handoffs inspected by conventional text-based monitors. We introduce LatentShield, which combines a two-scale communication architecture with safety monitoring at decision boundaries. Rather than propagate latent states through an entire agent graph, we partition the workflow into Multi-Agent Decision Units (MDUs): agents communicate in latent space within each MDU, while only token-space messages cross MDU boundaries. Each MDU ends at a designated decision node. Immediately before that node generates the unit's token output, LatentShield reads the contributor latent trajectory and predicts the risk of harmful compliance. A trainable readout applies learned-query attention to pool the variable-length trajectory and uses an MLP aligner to map the pooled representation into the hidden space of a frozen Llama Guard, without decoding the intermediate communication to text. If the risk score exceeds a validation-selected threshold, LatentShield adds a safety instruction before generation. Across the five backbones, LatentShield achieves the lowest mean failure rate among the evaluated latent-monitoring methods while retaining competitive benign utility overall. On Qwen3-4B, it reduces mean failure rate by 36.2% relative to unguarded LatentMAS. A monitor trained on one MDU structure also transfers without retraining to the evaluated unseen MDU sizes and communicatio",
+  "first_seen": "2026-12-09T07:07:37.963352+00:00",
+  "id": "1f17144b2be2b85c",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-08T07:59:05+00:00",
+  "sid": "038b2d7411dc1d48",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Latent communication lets language-model agents exchange continuous representations directly, but removes the textual handoffs inspected by conventional text-based monitors. We introduce LatentShield, which combines a two-scale communication architecture with safety monitoring at decision boundaries. Rather than propagate latent states through an entire agent graph, we partition the workflow into Multi-Agent Decision Units (MDUs): agents communicate in latent space within each MDU, while only token-space messages cross MDU boundaries. Each MDU ends at a designated decision node. Immediately before that node generates the unit's token output, LatentShield reads the contributor latent trajectory and predicts the risk of harmful compliance. A trainable readout applies learned-query attention to pool the variable-length trajectory and uses an MLP aligner to map the pooled representation into the hidden space of a frozen Llama Guard, without decoding the intermediate communication to text. If the risk score exceeds a validation-selected threshold, LatentShield adds a safety instruction before generation. Across the five backbones, LatentShield achieves the lowest mean failure rate among the evaluated latent-monitoring methods while retaining competitive benign utility overall. On Qwen3-4B, it reduces mean failure rate by 36.2% relative to unguarded LatentMAS. A monitor trained on one MDU structure also transfers without retraining to the evaluated unseen MDU sizes and communicatio",
+  "summary_1line": "LatentShield is a safety method for latent multi-agent systems that monitors the latent trajectory just before a decision node and adds a safety instruction when predicted harmful-compliance risk is high.",
+  "title": "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.12681v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
+ },
  "03ca4b746f60414a": {
   "content_excerpt": "What's changed Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off ( #113656 ) Added Remote Control, /background and /fork to Code Mode Added View live output to running commands in Remote Control sessions Added a warning that auto mode's built-in safety check is ending, in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it Added a warning about what will change for hooks that edit tool input after auto mode's built-in safety check ends, for sessions that connect to Anthropic directly or through a gateway Mods: Added messages, tools and a from option to $.model.complete and $.model.stream ; from continues a conversation from its cached prefix Self-hosted runner: Added a startup warning when the host config can't be copied; fix the cause before you next update Fixed worktrees being removed although work had just been saved in them, a workflow was running in them, or the session was launched in them Fixed Edit rewriting every line ending in files that mix CRLF and LF Fixed a partly shown reply disappearing when the connection drops and Claude can't finish it Fixed the first messag",
   "first_seen": "2026-12-07T22:09:22.823291+00:00",
@@ -2918,6 +2936,22 @@
   "title": "DeepSeek inference on Ascend: reported 138 tokens/s",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVEk4RFp5LXplbWN3anA4MzR3WDFVbDlnY1hxSjZ6YVBRTHZCb1RiWUhMZUFlWU84cFVPbmxMTzUydDJ0SkZuSGExM2dMTnRFdFdzMUwzS2xKNXgzRmxTc0psU3BILTFsQ3o5ZmZTODcwcnVPbGxHRVlFR08wQjRJbg?oc=5"
+ },
+ "337bb7bcb5372964": {
+  "first_seen": "2026-12-09T07:07:37.963352+00:00",
+  "id": "66561b546ae4be7a",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T18:23:03+00:00",
+  "sid": "337bb7bcb5372964",
+  "source": "arxiv_cs_lg",
+  "summary": "An agent learning after deployment must get labels for novel classes from users. A practical pipeline, which we call DTL, checks each label against a vision-language model (VLM) and the agent's classifier, and asks a large language model (LLM) whether a new word is a synonym of a known one. These checks open two attack channels. An adversary who names a new class first and steers the LLM gets it absorbed by an existing one without a wrong label, misnaming up to 89.1% of its test images. One that shows only images the VLM accepts under a wrong name gets almost all false labels learned. We propose SafeDTL, where the agent's visual evidence decides: the learner consents before a label joins a known class, an LLM synonym verdict stays a proposal until images under both names look alike, and repeatedly refuted claims are removed. Given the best of several attacker strings in full, a real LLM (GPT-5.6 Terra) proves as steerable as our worst case, and prompt hardening leaves the channel open. Across four benchmarks, SafeDTL holds the first attack to at most 2.2% and camouflaged false labels to at most 26.2% (DTL: 95.0-100.0%), changing clean accuracy by -1.1 to +2.0 points.",
+  "summary_1line": "The paper presents SafeDTL, a defense for deployment-time learning from untrusted users that stops two attack channels in the DTL label-checking pipeline, which the authors say leave learned classes open to adversarial labels.",
+  "title": "Safe Deployment-Time Learning from Untrusted Users",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.13633v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "339456fa0cf2f1a5": {
   "content_excerpt": "Uncertainty quantification (UQ) methods detect hallucinations by assigning each LLM response a confidence score based on its token probabilities, self-consistency among sampled responses, or the model's self-assessment. Regulation increasingly requires watermarking of LLM-generated text, which changes how the model selects tokens and thereby alters the signals that UQ methods rely on. We evaluate UQ on watermarked LLMs and find that its performance can drop considerably when confidence scores are computed from watermarked token probabilities or from repeated generations that share the same watermark key, two settings that users of commercial APIs may face. Under SynthID and GumbelSoft, mean AUROC over models and datasets decreases by 0.05--0.09 for token-probability-based scorers and by 0.10--0.15 for self-consistency scorers. To recover the performance of self-consistency scorers, the conventional approach when token probabilities are unavailable, we propose \\emph{echoed-salt generation}, a black-box method that prompts the model to begin each sampled response with a distinct random string and discards the string before scoring. Across four watermarking schemes, five open-weight LLMs and four short-form datasets, echoed-salt generation restores the AUROC of self-consistency scorers to within 0.01 of standard sampling without a watermark and recovers most of the lost AUROC on two commercial LLMs.",
@@ -5995,6 +6029,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02368v1"
  },
+ "611c503615000219": {
+  "first_seen": "2026-12-09T07:07:37.963352+00:00",
+  "id": "e67913be75dc8fd3",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T18:14:05+00:00",
+  "sid": "611c503615000219",
+  "source": "arxiv_cs_lg",
+  "summary": "Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile size forces coordinated edits across pointer math, shared-memory swizzles, and barriers, leaving memory safety and backward passes unverified and locked to a single vendor. We present Blaze, a typed loop language (.blz), declarative schedule language (Lum, .lum), and MLIR compiler targeting six native backends: NVIDIA CUDA/PTX, AMD ROCm/HSACO, Apple Metal, Arm SME, x86-64/NEON CPUs, and the Apple Neural Engine (ANE). Blaze lowers plain scalar loops over typed views and a 23-format quantization registry into one hardware-neutral tile program (blaze_tile.program), differentiating loops ahead of fusion (--autodiff) and scheduling execution pipelines (blaze_tile.pipeline) from probed hardware tables. Four verification stages guard compilation and execution (checkpoint header checks via verify-spec, 22 hash-anchored Lean 4 compiler theorems, per-compile Z3 and IR checks via --verify, and dual-emitted float64 shadow runs), producing standalone C-ABI shared libraries with @graph capture and replay. Across NVIDIA Blackwell and Ada GPUs, AMD Instinct MI350X, Apple Silicon, and x86-64 CPUs with zero vendor math libraries linked, Blaze matches or outperforms specialized inference engines, torch.compile (TorchInd",
+  "summary_1line": "Blaze is a typed loop language and MLIR compiler that lowers plain scalar loops into a hardware-neutral tile program targeting six native backends, including NVIDIA, AMD, Apple, Arm SME, x86-64 and the Apple Neural Engine.",
+  "title": "Blaze: Portable ML Compilation From Plain Loops for Humans and Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.13627v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "6134bdd312da4209": {
   "first_seen": "2026-12-03T23:10:05.755068+00:00",
   "id": "01b999e9d4332579",
@@ -8682,6 +8732,22 @@
   "type": "news",
   "url": "https://github.com/Developing-Gamer/agent-sim",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "8bcb3caab61b2c7d": {
+  "first_seen": "2026-12-09T07:07:37.963352+00:00",
+  "id": "40575ed2f999aaf8",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-08T17:20:20+00:00",
+  "sid": "8bcb3caab61b2c7d",
+  "source": "arxiv_cs_cl",
+  "summary": "This paper investigates the uneven utilization of speech and nonspeech (sound and music) audio in large audio-language models (LALMs). Existing studies primarily evaluate audio understanding through task accuracy or examine audio-text reliance at an aggregate level, leaving audio-type-specific utilization mechanisms largely unexplored. However, high accuracy on nonspeech tasks may reflect reliance on textual priors rather than audio evidence, potentially overstating audio utilization. In this work, we investigate the speech-nonspeech utilization gap by tracing audio information from encoding to final predictions through representation probing and causal information-flow analysis in LALMs. We find that nonspeech information remains decodable after audio encoding but encounters distinct bottlenecks during language-model processing: insufficient audio-to-text integration for music and ineffective answer readout for sound. Based on these findings, we propose bottleneck-targeted adaptation (BTA), which jointly adapts early and late language-model layers using LoRA and diagnosis-guided training objectives to address the corresponding bottlenecks. Experiments across three LALMs show that BTA improves average in-distribution nonspeech accuracy and audio contribution on MMAU-Pro and MMAR by 7.0 and 3.9 percentage points, while also achieving out-of-distribution accuracy gains on AIR-Bench and largely preserving speech performance with only 43-55% of the trainable parameters required b",
+  "summary_1line": "Researchers find large audio-language models use nonspeech audio less effectively than speech and propose bottleneck-targeted adaptation, gaining 7.0 points on in-distribution nonspeech accuracy.",
+  "title": "Not All Audio Counts: Diagnosing and Mitigating the Speech-Nonspeech Gap in Large Audio-Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.13543v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "8bf51d63d6225af1": {
   "first_seen": "2026-12-07T08:06:19.686465+00:00",
@@ -16260,6 +16326,22 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.19",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "fcd4953e6ff5b7df": {
+  "first_seen": "2026-12-09T07:07:37.963352+00:00",
+  "id": "834d84a23d778880",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T17:45:43+00:00",
+  "sid": "fcd4953e6ff5b7df",
+  "source": "arxiv_cs_cl",
+  "summary": "Skill-based self-evolution offers a promising way for agents to learn from their experience, but existing methods largely rely on external verifiers to identify successful and failed trajectories. This assumption breaks down for many real-world professional tasks, where success is qualitative, implicit, and difficult to verify. In this paper, we study whether skill evolution can succeed in this non-verifiable setting. We adapt SkillOpt into SkillOpt-GDP, a fully reference-free pipeline that uses LLMs to critique trajectories, generate skills, and validate proposed updates without ground-truth verifiers or rubrics. On GDPval, SkillOpt-GDP improves weighted rubric scores by up to 5.0 absolute points, with learned skills transferring to unseen JobBench tasks for gains of up to 4.3 points. To understand when skill evolution succeeds, we introduce GDPJudgeBench, a diagnostic benchmark for trajectory critique and validation. Our analysis shows that critique quality determines the usefulness of candidate skill updates, and validation determines whether the updates are retained correctly. In short, our results establish the feasibility of reference-free skill evolution while identifying LLM self-verification as a key bottleneck for scalable agent self-evolution.",
+  "summary_1line": "SkillOpt-GDP adapts skill-based self-evolution to a fully reference-free pipeline, using LLMs to critique trajectories and validate skill updates without external verifiers or rubrics, improving GDPval rubric scores by up to 5.0 points.",
+  "title": "Reference-Free Skill-Based Self-Evolution for Professional Work",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.13587v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "fd0e751992e85dd1": {
   "first_seen": "2026-12-01T22:07:12.691997+00:00",

@@ -49,6 +49,11 @@
   "brief_source": "0346b867a96196fe",
   "written_at": "2026-12-06T19:10:04.330700+00:00"
  },
+ "337bb7bcb5372964": {
+  "brief": "The paper studies agents that learn new classes from user-supplied labels after deployment, using a pipeline called DTL that checks labels with a vision-language model, the agent's own classifier, and a large language model judging whether a new word is a synonym. The authors show two attacks: an adversary who names a new class first and steers the LLM can get it merged into an existing class, misnaming up to 89.1% of test images, and an adversary who shows only images the VLM accepts under a wrong name can get nearly all false labels learned. Their proposed SafeDTL makes the agent's visual evidence decisive, so the learner consents before a label joins a known class, an LLM synonym verdict remains a proposal until images under both names look alike, and repeatedly refuted claims are removed. The paper reports that a real LLM, GPT-5.6 Terra, was as steerable as the worst case in their tests, and that prompt hardening did not close the channel. Across four benchmarks, SafeDTL limits the first attack to at most 2.2% and camouflaged false labels to at most 26.2%, compared with 95.0-100.0% for DTL, while changing clean accuracy by between -1.1 and +2.0 points.",
+  "brief_source": "9340ae778762c444",
+  "written_at": "2026-12-09T07:09:42.093476+00:00"
+ },
  "339456fa0cf2f1a5": {
   "brief": "The study finds that uncertainty quantification methods for detecting LLM hallucinations lose accuracy when applied to watermarked text. Under SynthID and GumbelSoft, the mean AUROC falls by 0.05 to 0.09 for token-probability scorers and by 0.10 to 0.15 for self-consistency scorers. The authors propose echoed-salt generation, which has the model begin each sampled response with a distinct random string that is discarded before scoring. Across four watermarking schemes, five open-weight LLMs and four short-form datasets, this restores self-consistency AUROC to within 0.01 of unwatermarked standard sampling. It also recovers most of the lost AUROC on two commercial LLMs, which matters for engineers relying on API-based confidence scoring.",
   "brief_source": "75630803c74b8ab1",
