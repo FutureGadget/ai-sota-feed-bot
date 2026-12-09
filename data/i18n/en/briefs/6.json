@@ -79,6 +79,11 @@
   "brief_source": "e4a2476af08ade6f",
   "written_at": "2026-12-06T17:10:36.846418+00:00"
  },
+ "64df14cbd47fdb47": {
+  "brief": "NVIDIA NIM packages vLLM with validated profiles for specific models and GPUs, so developers can start from a tuned serving configuration when one is available. The vLLM community publishes structured recipes covering H100, H200, B200, B300 and Grace Blackwell systems that specify quantization format, parallelism, context length, speculative decoding and prefill/decode disaggregation, and these recipes are also available as JSON, with a script that fetches the current recipe and launches the engine. Much of the Blackwell support came from more than a hundred pull requests developed jointly with NVIDIA engineers, including FlashInfer kernels for FP8 attention and NVFP4 GEMMs, MoE backends, FP8 KV cache, async scheduling and disaggregated serving. An automated workflow tunes each model and GPU combination starting from vLLM defaults, existing NIM profiles and published recipes, then ships the results as validated NIM profiles, and at startup NIM selects a profile matching the detected hardware.",
+  "brief_source": "3ccdf580268bd4c0",
+  "written_at": "2026-12-09T23:10:39.983540+00:00"
+ },
  "65201cff03b1542b": {
   "brief": "Attention-based prompt compression keeps tokens with high attention scores, but the authors show these scores are skewed by token position and local structure. They also find that tokens within one phrase receive unequal scores, which splits phrases apart during compression. DAPC addresses this with two training-free components: Contrast-based Attention Debiasing, which subtracts shared background attention using a task-agnostic negative query, and Anchor2Span, which expands high-scoring anchor tokens into whole candidate phrases. Reported results on LongBench, InfiniteBench, and DenseNeedle show consistent gains over standard attention-based compression, with code available on GitHub.",
   "brief_source": "642164d952fff1c5",
