@@ -178,6 +178,27 @@ sources:
     # meta cache. Index-page URLs are fetched first, so the cap spreads the
     # backfill over a few runs without delaying new posts.
     page_meta_fetch_budget: 75
+    # claude_field_notes collects the articles the Notes from the Field
+    # collection links; skip them here so they are not collected twice.
+    exclude_linked_from:
+      - "https://claude.com/resources/collections/notes-from-the-field"
+  - name: claude_field_notes
+    display_name: "Claude Notes from the Field"
+    type: sitemap
+    # Notes from the Field: Anthropic's forward deployed engineers on agent
+    # design from customer deployments (subagents vs one loop, always-on
+    # agents, intake-to-production process), about one post a month. The posts
+    # are ordinary /resources/articles/ pages and the sitemap does not say
+    # which belong to the series; the collection page is the only list, so
+    # collect just what it links.
+    url: "https://claude.com/sitemap.xml"
+    include_patterns:
+      - '^https://claude\.com/resources/articles/[A-Za-z0-9-]+$'
+    index_pages:
+      - "https://claude.com/resources/collections/notes-from-the-field"
+    index_only: true
+    extract_published_from_page: true
+    page_meta_cache_ttl_hours: 24
   - name: claude_dev_blog
     display_name: "Claude Developer Blog"
     type: rss
