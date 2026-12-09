@@ -234,12 +234,14 @@ and Geist.
   to Nanum Gothic from the workflow's `fonts-nanum`.
 - `web/favicon.svg` is the vector rule mark (a red tile with three ruled
   lines, the same mark the header draws); keep it in step with `MARK_LINES`
-  in `make_og_assets.py`. `theme-color` meta tags and the web app manifests use
+  in `pipeline/og_cards.py`. `theme-color` meta tags and the web app manifests use
   the palette's paper.
 - Web app manifests are generated: `pipeline/render_home.py` writes
   `web/site.webmanifest` (English) and `web/site-<code>.webmanifest` from
   `config/webmanifest.json` and each language's `meta.description`, with `id`
-  and `start_url` at that language's root. Edit the config, never the files.
+  and `start_url` at that language's root, and the install dialog screenshots
+  in `web/install/` (`scripts/make_install_screenshots.py`). Edit the config,
+  never the files.
 
 Examples: `docs/assets/share-images-2026-11-07/` (current) and
 `docs/assets/share-images-2026-10-10/` (the broadsheet cards).

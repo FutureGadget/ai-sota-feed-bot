@@ -13,7 +13,7 @@ outputs are committed static assets referenced by the site:
 ``web/favicon.svg`` is the hand-authored vector of the same rule mark: a red
 tile with three ruled lines, the mark the header draws in
 ``web/site-chrome.css`` (``.site-brand``). Keep its geometry in step with
-``MARK_LINES`` below.
+``MARK_LINES`` in ``pipeline/og_cards.py``.
 
     python scripts/make_og_assets.py
 
@@ -42,6 +42,7 @@ from pipeline.og_cards import (  # noqa: E402
     RULE,
     W,
     brand_mark,
+    rule_mark,
     draw_text,
     face,
     fonts_available,
@@ -56,25 +57,6 @@ TITLE = "What changed in your agent stack."
 TAGLINE = "Models, prices and breaking releases, in one shared ranking."
 AUDIENCE = "For platform and agent engineers"
 URL = "llm-digest.com"
-
-# Rule mark in the 512-unit favicon.svg viewBox: (x, y, width), 41 tall.
-MARK_LINES = ((128, 154, 256), (128, 236, 256), (128, 318, 154))
-MARK_LINE_H = 41
-
-
-def rule_mark(size: int, *, rounded: bool) -> Image.Image:
-    """The favicon's rule mark, drawn directly so every size is crisp."""
-    scale = 4  # supersample, then downsize for smooth edges
-    n = size * scale
-    k = n / 512
-    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    radius = int(128 * k) if rounded else 0
-    d.rounded_rectangle([0, 0, n - 1, n - 1], radius=radius, fill=RED)
-    for x, y, w in MARK_LINES:
-        d.rounded_rectangle([x * k, y * k, (x + w) * k, (y + MARK_LINE_H) * k], radius=20 * k, fill=PAPER)
-    return img.resize((size, size), Image.LANCZOS)
-
 
 def monogram(size: int) -> Image.Image:
     """The "LD" publisher logo: white Geist letters on the red tile."""

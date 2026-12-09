@@ -17,7 +17,7 @@ PUBLIC_WEB_DIR = PUBLIC_DIR / "web"
 
 # web/ subdirectories that must also exist at the deployment root because pages
 # reference them with root-relative, extensioned URLs (see the staging step).
-ROOT_ASSET_DIRS = ("mascot", "universe", "og", "fonts")
+ROOT_ASSET_DIRS = ("mascot", "universe", "og", "fonts", "install")
 
 
 def stage_skill_lab_artifacts(sources: list[Path]) -> None:
@@ -81,6 +81,7 @@ def main() -> None:
     #   mascot/  -> `/mascot/mascot.js`   ES module import (every page shell)
     #   universe/-> `/universe/universe.js` ES module import (/map orbit view)
     #   og/      -> `/og/<name>.png`      per-edition og:image (pipeline/og_cards.py)
+    #   install/ -> `/install/<name>.png` install dialog screenshots (the web app manifests)
     # Same rule as the brand assets above: a request with a file extension is
     # served only if the file physically exists at that path — the /web/*
     # rewrites never fire for it. The root-asset copy above is non-recursive,

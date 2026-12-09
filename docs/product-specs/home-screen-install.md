@@ -39,11 +39,110 @@ the Home Screen app starts with empty storage (see
   coarse, the viewport is under 768px, the reader visited on 3 different days
   or has a saved story or Watchlist entry, and "Not now" was not tapped in the
   last 90 days.
-- iPhone sheet (`web/install.js`): when the tap copied reading data, a first line
-  with a check mark says so (or offers **Copy reading data** when the copy
-  failed). Then the numbered steps for this browser. Each button the reader
+- iPhone sheet (`web/install.js`): first a preview of what the app adds (below).
+  Then, when the tap copied reading data, a line with a check mark says so (or
+  offers **Copy reading data** when the copy failed). Then the numbered steps for
+  this browser. Each button the reader
   looks for is drawn as a small inline icon inside the sentence, so the reader
   matches a picture, not a word.
+
+## Install preview
+
+The top of the iPhone sheet is a `<figure class="site-install-preview">`: a
+drawn crop of an iPhone Home Screen with a notification banner at its top, and a
+caption. It is HTML and CSS built by `preview()` in `web/install.js`, not an
+image, so it follows the page's language and theme. It is generic: the wallpaper
+is a soft wash of the theme tokens, three of the four app icons are blank
+rounded squares with a bar where a label goes, and there is no clock, date,
+carrier or real headline. The third icon is the LLM Digest app icon (the
+`web/favicon.svg` geometry and its own red and white, the same in both themes,
+as on a phone) with the label "LLM Digest", the manifest `short_name`,
+untranslated.
+
+The banner shows the app icon, the real front-page notification title
+(`push.noteFront`, the key `pipeline/push_notify.py` titles that push with), a
+sample headline clamped to two lines (`install.previewHeadline`) and
+`install.previewNow`. The caption says `install.previewApp`, then
+`install.previewPush` on its own line. The drawing is `aria-hidden`; the caption
+carries its meaning.
+
+Notifications are optional. The sheet loads `web/push.js` lazily (the same
+`?v=` as `site-chrome.js`) and does not wait for it. The figure's `data-push`
+holds the one state:
+
+| `data-push` | when | banner and `install.previewPush` line |
+| --- | --- | --- |
+| `pending` | until `vapidKey()` answers | hold their space, unseen (`visibility: hidden`, so a screen reader skips them) |
+| `on` | it resolved to a key | shown; nothing below moves. The banner drops in from the top of the screen, with no motion under `prefers-reduced-motion` |
+| `off` | no key (a deploy without `VAPID_PUBLIC_KEY`), or the load failed | removed; the Home Screen half stands alone and the steps move up once |
+
+The text lives in the `PREVIEW` table in `web/install.js`;
+`tests/test_install.mjs` pins each fallback to `config/ui/en.json` and the
+banner title to `push.noteFront`.
+
+| English, light | Korean, dark | Push not configured | 320px |
+| --- | --- | --- | --- |
+| ![Preview, English light](../assets/install-preview-2026-12-09/install-sheet-preview-en-light.png) | ![Preview, Korean dark](../assets/install-preview-2026-12-09/install-sheet-preview-ko-dark.png) | ![Preview without the notification](../assets/install-preview-2026-12-09/install-sheet-preview-en-light-push-off.png) | ![Preview at 320px](../assets/install-preview-2026-12-09/install-sheet-preview-en-light-320.png) |
+
+## Android dialog screenshots
+
+Android has no sheet of ours: the install tap opens Chrome's own dialog. Chrome
+draws a richer dialog, with a carousel of images, when the web app manifest
+lists `screenshots`. Each language's manifest lists two, which show the same two
+things as the iPhone preview:
+
+- `home`: the LLM Digest icon on a Home Screen. Headline `install.cardLead`.
+- `push`: the front-page notification at the top of a notification list.
+  Headline `install.shotPush`.
+
+They are drawn, not captured, and generic: blank icons and blank older
+notifications, no clock, carrier, date, other apps or real headline. The
+notification shows "LLM Digest" and `install.previewNow`, the title
+`push.noteFront` (the title the sender uses) and the sample headline
+`install.previewHeadline`. Each image is 1080x1920, light theme (the manifest's
+`theme_color` is white): the brand row, the headline in at most three lines, and
+a screen panel that runs off the bottom edge. Chrome shows them about 150dp
+wide, so the shapes are large and the headline is the image's one message.
+
+`MANIFEST_SCREENSHOTS` in `pipeline/render_home.py` is the registry: a file stem
+in `web/install/` and the ui key of its label. `manifest(code)` builds each
+entry from the file on disk:
+
+| field | value |
+| --- | --- |
+| `src` | `/install/<stem>-<code>.png?v=<first 8 hex of the file's sha256>`, so a redrawn image gets a new URL |
+| `sizes` | read from the PNG's IHDR header, so it cannot disagree with the file (no Pillow in the hourly pipeline) |
+| `type` | `image/png` |
+| `form_factor` | `narrow` |
+| `label` | the ui string, the same text the image draws as its headline |
+
+A missing file is an error that names it and the script to run.
+`scripts/build_site.py` stages `web/install/` at the site root
+(`ROOT_ASSET_DIRS`), where Workers Assets serves it before the Worker runs.
+
+Chrome's criteria ([web.dev, Add a web app manifest](https://web.dev/articles/add-manifest)),
+pinned by `tests/test_install_screenshots.py`: each side from 320 to 3840 px,
+the long side at most 2.3 times the short one, one aspect ratio per form factor,
+at most five shown. Chrome on Android ignores `wide` screenshots and desktop
+shows only `wide` ones; only `narrow` ones are listed, since install is promoted
+on phones.
+
+The manifest is static and cannot ask whether push is configured. It describes
+the production site, where push is on. A deploy without `VAPID_PUBLIC_KEY` drops
+the `push` row from `MANIFEST_SCREENSHOTS`.
+
+To redraw after a copy or design change (Pillow, the vendored Geist and Nanum
+fonts, and a Traditional Chinese font from `ZH_BOLD_FONTS` in
+`pipeline/og_cards.py`; the script stops rather than draw a missing glyph):
+
+```sh
+python scripts/make_install_screenshots.py
+python3 pipeline/render_home.py
+```
+
+| `home`, English | `push`, Korean |
+| --- | --- |
+| ![Home Screen screenshot, English](../../web/install/home-en.png) | ![Notification screenshot, Korean](../../web/install/push-ko.png) |
 
 ## iPhone steps
 

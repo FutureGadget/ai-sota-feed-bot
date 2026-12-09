@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-import { safariVersion, sheetSteps } from '../web/install.js';
+import { PREVIEW, safariVersion, sheetSteps } from '../web/install.js';
 
 // The install controller lives in web/site-chrome.js. These tests run the real
 // script against a stub page and read window.aiFeedInstall.
@@ -182,6 +182,15 @@ test('each step names the glyphs the sheet draws, and its English fallback is th
   assert.equal(seen.size, 8);
   assert.match(english['install.stepMenu'], /\{menu\}/);
   assert.match(english['install.stepShareCompact'], /\{more\}/);
+});
+
+test('the preview text falls back to the dictionary and its banner carries the real notification title', () => {
+  const english = JSON.parse(fs.readFileSync(new URL('../config/ui/en.json', import.meta.url), 'utf8'));
+  for (const { key, fallback } of Object.values(PREVIEW)) assert.equal(fallback, english[key], key);
+  // pipeline/push_notify.py titles a front-page push with this key.
+  assert.equal(PREVIEW.noteTitle.key, 'push.noteFront');
+  const sender = fs.readFileSync(new URL('../pipeline/push_notify.py', import.meta.url), 'utf8');
+  assert.match(sender, /"front": "push\.noteFront"/);
 });
 
 function fakeClipboard({ refuse = false } = {}) {

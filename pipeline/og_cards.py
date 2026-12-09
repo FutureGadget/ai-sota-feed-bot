@@ -173,6 +173,25 @@ def brand_mark(d, x: int, y: int, size: int) -> None:
         )
 
 
+# Rule mark in the 512-unit favicon.svg viewBox: (x, y, width), 41 tall.
+MARK_LINES = ((128, 154, 256), (128, 236, 256), (128, 318, 154))
+MARK_LINE_H = 41
+
+
+def rule_mark(size: int, *, rounded: bool) -> Image.Image:
+    """The favicon's rule mark, drawn directly so every size is crisp."""
+    scale = 4  # supersample, then downsize for smooth edges
+    n = size * scale
+    k = n / 512
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    radius = int(128 * k) if rounded else 0
+    d.rounded_rectangle([0, 0, n - 1, n - 1], radius=radius, fill=RED)
+    for x, y, w in MARK_LINES:
+        d.rounded_rectangle([x * k, y * k, (x + w) * k, (y + MARK_LINE_H) * k], radius=20 * k, fill=PAPER)
+    return img.resize((size, size), Image.LANCZOS)
+
+
 def wrap(d, text: str, font, max_w: int, max_lines: int) -> list[str]:
     """Greedy word wrap. CJK text without spaces wraps between characters,
     keeping Latin names and numbers whole."""

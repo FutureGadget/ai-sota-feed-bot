@@ -1,10 +1,12 @@
 // The iPhone "Add to Home Screen" sheet.
 //
 // iOS has no install API, so this says where to tap, with a drawing of each
-// button. Lazy-loaded by web/site-chrome.js (window.aiFeedInstall.start) when
-// the install state is "ios". When the tap also copied the reader's saved
-// stories (the Home Screen app starts with empty storage), the sheet's first
-// line says so. Spec: docs/product-specs/home-screen-install.md.
+// button, under a drawing of what the app adds (a Home Screen icon and, where
+// push is configured, a notification). Lazy-loaded by web/site-chrome.js
+// (window.aiFeedInstall.start) when the install state is "ios". When the tap
+// also copied the reader's saved stories (the Home Screen app starts with empty
+// storage), a line above the steps says so.
+// Spec: docs/product-specs/home-screen-install.md.
 
 const tr = (key, fallback, vars) => {
   // t() answers a key it lacks with the key. An older copy of the page lacks
@@ -14,8 +16,9 @@ const tr = (key, fallback, vars) => {
   return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match)) : text;
 };
 
-// Same URL (and ?v=) site-chrome.js imports, so it is one module instance.
+// Same URLs (and ?v=) site-chrome.js imports, so each is one module instance.
 const transfer = () => import(`/reader-transfer.js${new URL(import.meta.url).search}`);
+const push = () => import(`/push.js${new URL(import.meta.url).search}`);
 
 // Safari's major version from its Version/NN token. iOS 26 froze the OS version
 // in the user agent, so the iPhone OS token cannot tell 26 from 27.
@@ -51,6 +54,17 @@ export function sheetSteps({ browser = "safari", version = 0 } = {}) {
           : ["shareSafari", "add"];
   return ids.map((id) => ({ id, ...STEP[id] }));
 }
+
+// The preview's text: a sample notification under the title the sender uses
+// (pipeline/push_notify.py), and the caption that says what each half means.
+export const PREVIEW = {
+  noteTitle: { key: "push.noteFront", fallback: "New on the front page" },
+  headline: { key: "install.previewHeadline", fallback: "New model release changes API pricing and rate limits" },
+  now: { key: "install.previewNow", fallback: "now" },
+  app: { key: "install.previewApp", fallback: "Opens from your Home Screen in one tap." },
+  push: { key: "install.previewPush", fallback: "Turn on notifications in the app to hear when a story reaches the front page." },
+};
+const previewText = (id) => tr(PREVIEW[id].key, PREVIEW[id].fallback);
 
 // iOS button drawings: what the reader looks for on screen.
 const GLYPHS = {
@@ -116,6 +130,65 @@ function el(tag, className, text) {
   return node;
 }
 
+// The app icon as iOS shows it: web/favicon.svg's geometry and its own
+// colours, which do not follow the page theme.
+function appMark(className) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 512 512");
+  svg.setAttribute("class", className);
+  for (const [tag, attrs] of [
+    ["rect", { width: "512", height: "512", rx: "128", fill: "#d0262d" }],
+    ["rect", { x: "128", y: "154", width: "256", height: "41", rx: "20", fill: "#fff" }],
+    ["rect", { x: "128", y: "236", width: "256", height: "41", rx: "20", fill: "#fff" }],
+    ["rect", { x: "128", y: "318", width: "154", height: "41", rx: "20", fill: "#fff" }],
+  ]) {
+    const node = document.createElementNS(ns, tag);
+    for (const [attr, value] of Object.entries(attrs)) node.setAttribute(attr, value);
+    svg.append(node);
+  }
+  return svg;
+}
+
+// A drawn Home Screen with a notification banner at its top: what the app
+// adds. Generic and personal-data free. data-push is "pending" (the banner and
+// its caption line hold their space, unseen), then "on" where push is
+// configured, or "off", which gives the space back.
+function preview() {
+  const figure = el("figure", "site-install-preview");
+  figure.dataset.push = "pending";
+  const screen = el("div", "site-install-screen");
+  screen.setAttribute("aria-hidden", "true");
+
+  const note = el("div", "site-install-note");
+  const noteText = el("div", "site-install-note-text");
+  const noteHead = el("div", "site-install-note-head");
+  noteHead.append(el("strong", "", previewText("noteTitle")), el("span", "site-install-note-time", previewText("now")));
+  noteText.append(noteHead, el("p", "site-install-note-body", previewText("headline")));
+  note.append(appMark("site-install-note-icon"), noteText);
+
+  const apps = el("div", "site-install-apps");
+  for (let i = 0; i < 4; i++) {
+    const app = el("div", "site-install-app");
+    if (i === 2) app.append(appMark("site-install-app-icon"), el("span", "site-install-app-label", "LLM Digest"));
+    else app.append(el("span", "site-install-app-icon"), el("span", "site-install-app-bar"));
+    apps.append(app);
+  }
+  screen.append(note, apps);
+
+  const caption = el("figcaption");
+  caption.append(el("span", "site-install-caption-app", previewText("app")), el("span", "site-install-caption-push", previewText("push")));
+  figure.append(screen, caption);
+
+  push()
+    .then((mod) => mod.vapidKey())
+    .then(
+      (key) => (figure.dataset.push = key ? "on" : "off"),
+      () => (figure.dataset.push = "off")
+    );
+  return figure;
+}
+
 // copy is what window.aiFeedTransfer.copy() returned inside the install tap,
 // or null when there was nothing to move.
 export function openInstallSheet({ browser = "safari", version = safariVersion(navigator.userAgent), copy = null } = {}) {
@@ -134,6 +207,7 @@ export function openInstallSheet({ browser = "safari", version = safariVersion(n
   const body = el("div", "site-install");
   const list = el("ol", "site-install-steps");
   panel.append(body);
+  body.append(preview());
   if (copy) {
     const slot = el("div", "site-transfer-slot site-install-copy");
     body.append(slot);
