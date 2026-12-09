@@ -49,6 +49,11 @@
   "brief_source": "d4a697d6c6f7704c",
   "written_at": "2026-12-03T23:09:40.252849+00:00"
  },
+ "63cc90e121952431": {
+  "brief": "The vLLM v0.35.0 release adds servable support for Kimi K3.1 Pro on NVIDIA Blackwell and AMD MI355X, plus Tencent HY4 and HY4 Flash, Thinking Machines Inkling 2 Small and Mini, and several other models. Release Docker images now default to Python 3.14, the default CUDA build moves to CUDA 13.2.1 with FlashInfer 0.7.6.post1, and ROCm images and wheels move to ROCm 10.1 with AITER v0.1.30.post2 and MORI v1.2.4. Reported NVIDIA gains include a 27.0% end-to-end throughput increase for GLM-5.3-Flash on GB300 with latency_specialized enabled by default, and a 2.63x decode and verify speedup for Qwen4Exp Blackwell FP8 QSA. On AMD, the release reports a 2.16x faster decode step at concurrency 1 for DeepSeek-V4.1-Flash TP8 --monokernel on 8x MI300X, and a 3.76x increase in tokens per GiB for the mxfp4_mla KV cache versus BF16.",
+  "brief_source": "9c052e4959ea6957",
+  "written_at": "2026-12-09T03:08:51.476888+00:00"
+ },
  "642c054c7600c4bd": {
   "brief": "Honeytokens are decoy secrets placed near sensitive systems, and defenders watch for their use to spot intrusions. Traditional versions only raise an alert after an attacker uses a token, but when the token is a refusal string, the model provider or serving infrastructure detects it on read and aborts the response. Claude Enterprise users can define custom refusal strings with inference hooks, a publicly available mechanism built on an open specification that intercepts every prompt before inference. Tokens can be customized per organization to limit replay-based denial of service, and a leaked token can be rotated. A refusal triggers only for the organization that runs the hooks.",
   "brief_source": "83ed5571a50b55ca",
@@ -118,6 +123,11 @@
   "brief": "Robert Wittams used Opus 5.5 to help convert Cohere's Transcript 2 Nano speech-to-text model to ONNX and quantize it to 4 bits. The original model was 933MB, and the converted version is about 290MB, which makes it practical to load in WebAssembly in a browser. A Hugging Face Spaces demo shows the model running real-time transcription in Mobile Safari on an iPhone. For engineers, this means on-device speech recognition in the browser becomes feasible at a much smaller download size than the original model.",
   "brief_source": "14d10fbdcdf0ede8",
   "written_at": "2026-12-08T23:10:33.998424+00:00"
+ },
+ "68e5651991355224": {
+  "brief": "The method targets linear layers in large language models, where channel-level pruning or activation sparsity can disrupt the dominant singular directions of a projection. For each weight matrix, RASP splits off a low-rank principal part and replaces direct masking with masking applied only to the residual, which gives an explicit rank-controlled trade-off in approximation error. At 50% equivalent sparsity, the authors report average generation score gains of up to 7.33 points over GRIFFIN, 7.93 over WANDA, and 2.10 over TEAL across the evaluated Llama and Gemma models. On Gemma 2 9B IT, TEAL with RASP also exceeds dense inference on four individual generation benchmarks. A custom sparse kernel that pairs sparse weight loading with a low-rank correction is reported to cut latency by roughly 40% to 46% versus the dense baseline in an H100 projection benchmark, and the code is published on GitHub.",
+  "brief_source": "f3f151b5053291de",
+  "written_at": "2026-12-09T03:08:42.093661+00:00"
  },
  "69e75bd261b67a81": {
   "brief": "Spark 4.3 extends Real-Time Mode, which processes events as they arrive rather than in micro-batches, to support stateful queries through streaming aggregation, dropDuplicates and Scala/Java transformWithState. It also adds asynchronous progress tracking, enabled by default for stateless queries, which saves progress in the background instead of pausing processing. On a Kafka-to-Kafka pipeline at 100,000 events per second, this cut P99 end-to-end latency from 849 ms to 61.3 ms. In a rerun of an independent third-party benchmark, Spark's P99 latency was 27.7 ms against 27.4 ms for Flink DataStream, with both medians around 6 ms. Stateful queries do not yet support asynchronous progress tracking and still save progress synchronously at each checkpoint.",

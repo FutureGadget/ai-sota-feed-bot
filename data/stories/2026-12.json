@@ -1264,6 +1264,22 @@
   "type": "opinion",
   "url": "https://x.com/GoogleCloudTech/status/2129999268446400616"
  },
+ "17cce5eb5155dfe5": {
+  "first_seen": "2026-12-09T03:06:41.909337+00:00",
+  "id": "6b0d1f48ec86afd8",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-08T02:16:44+00:00",
+  "sid": "17cce5eb5155dfe5",
+  "source": "arxiv_cs_ai",
+  "summary": "Wireless-edge vision-language model (VLM) inference enables resource-constrained user devices to access computation-intensive multimodal reasoning at edge servers, but transmitting dense visual tokens from multiple devices over a shared uplink creates a communication bottleneck under latency constraints. Existing visual-token reduction methods mainly optimize token selection for individual requests, but they do not address how limited wireless resources should be allocated according to the heterogeneous visual information demands of multiple concurrent VLM requests. To address this gap, we propose a query-conditioned demand-aware visual-token transmission framework for multi-user wireless-edge VLM inference. Our proposed framework uses a training-free query-conditioned visual demand estimator (Q-VDE) to estimate request-level visual-token demand before transmission, calibrates the estimated demand into target-dependent token requirements, allocates uplink bandwidth using Target-QoS-aware Resource Allocation (TQRA), and applies diversity-preserving relevance-guided token selection (DPRG-TS) within each allocated transmission budget. Experimental results show that Q-VDE captures request-level differences in visual-token demand, DPRG-TS reduces the token budget needed to reach a target accuracy, and TQRA substantially increases target-accuracy satisfaction under limited bandwidth. Compared with the best evaluated baseline, TQRA improves target satisfaction by 13 percentage point",
+  "summary_1line": "The paper proposes a framework for multi-user wireless-edge vision-language model inference that allocates uplink bandwidth based on each request's visual-token demand, reporting a 13-point target-satisfaction gain at 60 MHz over the best baseline.",
+  "title": "Demand-Aware Visual-Token Transmission for Multi-User Wireless-Edge VLM Inference",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.12334v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "17e28a7cfa09f3a2": {
   "first_seen": "2026-12-04T14:06:53.962481+00:00",
   "id": "5fe3ea3746af5d0a",
@@ -1767,6 +1783,22 @@
   "title": "Gemini 4 Neon is really good at performance optimization. Over the last two weeks, people pointed it at everything from…",
   "type": "opinion",
   "url": "https://x.com/_philschmid/status/2128516607362453962"
+ },
+ "226255daaeb38f81": {
+  "first_seen": "2026-12-09T03:06:41.909337+00:00",
+  "id": "0f7a09f0dc5b027e",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-08T07:36:08+00:00",
+  "sid": "226255daaeb38f81",
+  "source": "arxiv_llm_reliability",
+  "summary": "Multimodal retrieval-augmented generation (RAG) is vulnerable to visual knowledge poisoning when retrieved images misrepresent query-relevant facts. Prior work on multimodal RAG poisoning largely targets these systems through textual payloads, such as manipulated captions or text embedded in images, and reports aggregate attack success rates (ASRs), which obscure how often poisoned evidence overturns otherwise correct answers. Meanwhile, existing image factuality benchmarks overlook how entity and question context shape judgments. To this end, we present Vis-Poison, a novel purely visual knowledge poisoning attack, together with a knowledge-aware evaluation that defines two knowledge regimes based on whether the generator answers correctly without retrieval. To assess how well multimodal large language models (MLLMs) detect visual misinformation, we introduce the Visual Evidence Factuality Benchmark (VEF-Bench), comprising 1,260 factual--counterfactual image pairs, and evaluate MLLMs under progressively richer entity and question context. Building on this capability, we propose a defense that screens retrieved images for factual errors before generation. On two 30K-entry knowledge bases, black-box end-to-end ASRs range from 53.2% to 59.7%, reaching 76.6% in evaluated gray-box settings; given poisoned images, all five black-box generators yield the attacker-desired answer on over 60% of questions answered correctly without retrieval. Across six MLLMs, incorporating entity name",
+  "summary_1line": "Researchers present Vis-Poison, a purely visual poisoning attack on multimodal RAG, plus a benchmark and screening defense; black-box attacks reach 53.2% to 59.7% end-to-end success.",
+  "title": "Poisoning Multimodal RAG Through Visual Content Alone: Attacks, Analysis, and Defenses",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.12639v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "22a49e3c73870cf2": {
   "content_excerpt": "Release 0.175.0-alpha.28.1",
@@ -3871,6 +3903,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03175v1"
  },
+ "45079b88ada06928": {
+  "content_excerpt": "Production data extraction and workflow routing pipelines rely on autoregressive LLMs constrained to emit JSON token by token, causing four structural failure modes: per-token latency and output-token billing on multi-field documents, forged values under indirect prompt injection, uncalibrated hallucinations instead of abstention on missing fields, and option-order bias across candidate labels. We present Nullspan, an open-weights dual-engine encoder framework for grounded structured extraction and probabilistic typed decisions in a single forward pass with zero generated output tokens across Python, JavaScript, and Browser WebAssembly ONNX. First, NullspanForExtraction (345.3M params; 331.1 MiB Int8 ONNX) augments ELECTRA-Large with a zero-initialized two-layer SchemaAdapter and five multi-task heads (character-offset pointer, dual-path span-attended abstention with temperature scaling, multi-span BIO tagger, 10-way operation router, and monotone quantile head) plus deterministic algebraic invariant checks and a sub-millisecond zero-dependency hybrid fast path. Second, NullspanSystemOneEngine (395M ModernBERT-Large, 8,192-token context) packs workflow state, questions, and options into one pass via Tree-Isolated Parallel-Option Masking, enforcing zero cross-option rotary bleed and exact option-order permutation invariance (under 1e-7 logit drift). On the Sealed Pool of NullspanBench v3.3 (164 unseen SQuAD v2.0, multi-numeric contracts, and prompt-injection traps across 15 sy",
+  "first_seen": "2026-12-09T03:08:51.566820+00:00",
+  "id": "9f210372fc846519",
+  "published": "2026-12-08T06:15:14+00:00",
+  "sid": "45079b88ada06928",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Nullspan is an open-weights encoder framework that performs grounded structured extraction and typed decisions in one forward pass with zero generated output tokens, reporting 94.5% Intelligence on NullspanBench v3.3's Sealed Pool.",
+  "title": "Nullspan: Single-Pass Grounded Extraction, Calibrated Abstention, and Tree-Isolated 8K Typed Decisions with Zero Output Tokens",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.12539v1"
+ },
  "455a87cc7b21516c": {
   "first_seen": "2026-12-04T17:07:40.416277+00:00",
   "id": "d6fa96fa653104a8",
@@ -5123,6 +5167,22 @@
   "type": "news",
   "url": "https://www.theregister.com/ai-and-ml/2026/12/04/researchers-try-and-pin-down-exactly-how-fickle-ai-is-with-its-changing-answers/5314777"
  },
+ "55dbb83b29e082c9": {
+  "first_seen": "2026-12-09T03:06:41.909337+00:00",
+  "id": "acff7aebab7cd72b",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-07T23:27:34+00:00",
+  "sid": "55dbb83b29e082c9",
+  "source": "arxiv_cs_lg",
+  "summary": "Hyperdimensional Computing (HDC) offers a lightweight alternative to Graph Neural Networks (GNNs) for graph learning, yet its capabilities beyond graph classification remain underexplored. This work introduces the Vector Symbolic Graph Learner (VSGL), a unified HDC framework supporting graph classification as well as single- and multi-target graph regression. VSGL encodes each graph through two complementary branches, one describing attributed local substructures and the other describing the structural roles of nodes, and fuses them into a single graph hypervector without any trainable encoder parameters. A ridge readout fitted in closed form then maps this hypervector to discrete or continuous targets. Evaluation across twelve benchmarks demonstrates higher mean accuracy on all eight classification datasets and lower root mean squared error on all four regression datasets compared with GNN baselines, alongside training speed-ups ranging from 17.7x to 98.2x. Our dimensionality analysis further shows that classification accuracy is retained with compact representations, with 500 dimensions still surpassing GNN baselines while training at least 78x faster, and achieving lower inference latency on seven of the eight datasets. For regression, larger hypervector dimensions can further reduce prediction errors while preserving substantial training speed-ups.",
+  "summary_1line": "VSGL is a hyperdimensional computing framework that handles graph classification and single- and multi-target graph regression, outperforming GNN baselines on accuracy and RMSE across twelve benchmarks.",
+  "title": "VSGL: Efficient Graph Regression and Classification via Dual-Branch Hyperdimensional Encoding",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.12207v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "55fadc56355ab05a": {
   "content_excerpt": "Nothing errored. The dashboards were green. And for nine days the system was quietly doing the wrong thing — fluently, confidently, expensively. If you maintain anything with a language model inside it, you have met this shape of failure. This guide is the diagnostic discipline I run when it happens: seven failure families you can name on sight, the measurements that catch them in production, seven worked postmortems with the log excerpts that gave them away, and the checklists I run before anything ships. excerpt-chapter-3-retry-storm.md — the full retry-storm chapter, including the code that fixed it. Share it with your team. It is the chapter most people need first. The observability layer from the guide: the log envelope, response fingerprints, tool-argument fingerprints, the four incident queries, the canary scheduler, and alert rules — Python 3 stdlib only, no dependencies, no services. 11 tests, python -m unittest test_watchdog goes green. Twelve chapters: the cost model of undetected wrongness, the toolkit, the seven case files with raw logs, a 30-minute triage runbook, and the checklists. PDF + EPUB + the raw Markdown + the watchdog code. Buy it on Stripe → — one-time, card checkout, no account. If the guide doesn't change how you debug your stack in a week, email me and I'll refund it myself. Or take the free route first: watch this repo for releases, or mail derbaroser@gmail.com with subject \"send me the retry-storm chapter\" and I'll send the excerpt plus a short n",
   "first_seen": "2026-12-03T20:05:10.124372+00:00",
@@ -6042,10 +6102,15 @@
   "first_seen": "2026-12-08T01:07:37.685677+00:00",
   "id": "badd6a26281c57d3",
   "published": "2026-12-07T07:29:15+00:00",
+  "release_highlights": [
+   "New models : Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark draf...",
+   "Python 3.14, CUDA 13.2, and ROCm 10.1 : all release Docker images (CUDA, ROCm, XPU, CPU) move from Python 3.12 to Python 3.14 by default ; the default CUDA b...",
+   "Major NVIDIA decode and prefill speedups : GLM-5.3-Flash enables latency_specialized by default on GB300 (+27.0% E2E throughput, #63102 , #67099 ), skips unu..."
+  ],
   "sid": "63cc90e121952431",
   "source": "vllm_releases",
-  "summary": "[CI] Fix DeepSeek-V2-Lite EPLB and >50GB DeepSeek-V4.1 Xet downloads …",
-  "summary_1line": "The vLLM v0.35.0 release notes include a CI fix for DeepSeek-V2-Lite EPLB and a fix for downloading DeepSeek-V4.1 checkpoints larger than 50GB via Xet.",
+  "summary": "v0.35.0 Highlights This release features 1709 commits from 571 contributors (193 new)! New models : Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts ( #66037 , #66532 , #65685 , #66027 , #68701 ); Tencent HY4 and HY4 Flash with multimodal support, DFly speculative decoding, and ROCm MI355X enablement ( #68296 , #68875 , #68839 , #70300 ); Thinking Machines Inkling 2 Small (594B-A17B, 1M context, DSpark) and Inkling 2 Mini across Blackwell, Hopper, Ada, Ampere, and Rubin ( #67325 , #67880 , #69028 , #69165 , #70185 ); NVIDIA Nemotron Shortcut (text, MTP, vision-language) ( #68198 ) and Nemotron Labs Diffusion 3B/8B ( #58387 ); Liquid AI LFM3-Omni ( #65829 ); MiniCPM5-15B-A2.5B ( #69127 ); IBM Granite Docling ( #66581 ); ShieldGemma 2 for /classify ( #68447 ); Base Labs mammoth-1 and elephant-1 ( #63114 ); OmniASR ( #69683 ) and Youtu-LLM ( #69689 ) via the Transformers backend; plus DeepSeek-V4.1 support on A100 (SM80) and H100 (SM90) ( #66497 ). Python 3.14, CUDA 13.2, and ROCm 10.1 : all release Docker images (CUDA, ROCm, XPU, CPU) move from Python 3.12 to Python 3.14 by default ( #68457 ); the default CUDA build moves from CUDA 13.0 to CUDA 13.2.1 with FlashInfer 0.7.6.post1 ( #55387 , #70075 , #71868 ); and ROCm release images and wheels upgrade to ROCm 10.1 with AITER v0.1.30.post2 and MORI v1.2.4 ( #62536 , #69442 ). Major NVIDIA decode and prefill speedups : GLM-5.3-Flash e",
+  "summary_1line": "vLLM v0.35.0 is released with 1,709 commits from 571 contributors, adding support for new models, Python 3.14, CUDA 13.2, ROCm 10.1 and multiple NVIDIA and AMD performance optimizations.",
   "title": "vllm v0.35.0",
   "type": "release",
   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
@@ -6430,6 +6495,22 @@
   "type": "news",
   "url": "https://simonwillison.net/2026/Dec/8/earshot",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "68e5651991355224": {
+  "first_seen": "2026-12-09T03:06:41.909337+00:00",
+  "id": "ca4ba7e10554354a",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-08T02:27:24+00:00",
+  "sid": "68e5651991355224",
+  "source": "arxiv_cs_cl",
+  "summary": "Linear layers account for much of the parameter count and memory traffic in large language models (LLMs). Pruning and activation sparsity methods reduce these costs, but channel-level masks can disrupt dominant singular directions of the original projection. We propose Residual-Aware Sparsification and Pruning (RASP), a training-free wrapper that protects a low-rank principal component and confines sparsification to the residual. For each targeted weight matrix W = Lr + Rr, RASP replaces direct masking WM with Lr + RrM. The resulting linear approximation error is bounded by the residual singular-value tail, providing an explicit rank-controlled trade-off. At 50% equivalent sparsity, RASP improves average generation scores by up to 7.33 points over GRIFFIN, 7.93 over WANDA, and 2.10 over TEAL across the evaluated Llama and Gemma models. On Gemma 2 9B IT, TEAL+RASP also exceeds dense inference on four individual generation benchmarks. A custom sparse kernel combines sparse weight loading with a low-rank correction and reduces latency by ap- proximately 40%-46% relative to the dense baseline in an H100 projection benchmark. Code is available at https://github.com/PrizmalAi/RASP.",
+  "summary_1line": "RASP is a training-free wrapper that keeps a low-rank principal component of each targeted LLM weight matrix intact and applies sparsification only to the residual, with error bounded by the residual singular-value tail.",
+  "title": "Residual-Aware Sparsification and Pruning: Protecting Principal Subspaces During Sparsification or Pruning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.12340v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "69a191d00ea96322": {
   "content_excerpt": "Release 0.176.0-alpha.28",
@@ -8213,13 +8294,18 @@
   "content_excerpt": "When a support request reaches a CentralSquare Technologies developer, it often arrives as a screenshot, a truncated stack trace, or a work item with partial acceptance criteria. Before any code changes, the developer must trace that request to the right requirement, code path, and test. Local governments depend on these codebases for public safety and public administration. Independent software vendors (ISVs) we work with that serve government customers tend to recognize that pattern. This post covers the practices CentralSquare’s engineering teams used to bring AI into that work, including where those practices did not fit. You can evaluate them for your own development workflows. Between March and June 2026, Amazon Web Services (AWS) and CentralSquare ran five in-person, hands-on workshops. In those workshops, CentralSquare’s engineering teams applied the AI-Driven Development Lifecycle (AI-DLC) to real work: support requests, test-coverage gaps, framework upgrades, data migrations, and net-new features. “The AWS workshops gave us the fundamentals and a vision for how AI-DLC could change the way we work, and we turned them into our own infrastructure: an AI harness, agent orchestration, and a shared skills library that our teams build on every day. That’s why we’ve really taken off. Our developers haven’t been replaced by AI. They’ve been elevated above it, directing and multiplying AI rather than the other way around.” — Brian Kronengold, vice president of software develo",
   "first_seen": "2026-12-08T20:10:10.705713+00:00",
   "id": "2db88981cb60911b",
+  "matched_topics": [
+   "claude code"
+  ],
   "published": "2026-12-08T19:52:51+00:00",
   "sid": "87c407d6c8627645",
   "source": "aws_ml_blog",
+  "summary": "CentralSquare Technologies applied the AI-Driven Development Lifecycle across five hands-on AWS workshops, using Kiro and Claude Code with Anthropic Claude models on Amazon Bedrock. Learn the practices their engineering teams used to bring AI into real work, and where the approach did not fit.",
   "summary_1line": "CentralSquare Technologies describes how its engineering teams brought AI-Driven Development Lifecycle practices into maintaining public safety and government software, after AWS workshops from March to June 2026.",
   "title": "How CentralSquare builds and tests software with AI-driven development",
   "type": "news",
-  "url": "https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development"
+  "url": "https://aws.amazon.com/blogs/machine-learning/how-centralsquare-builds-and-tests-software-with-ai-driven-development",
+  "why_it_matters": "Matches feed focus: claude code."
  },
  "87c70fff93c9e4ef": {
   "first_seen": "2026-12-07T22:11:43.713702+00:00",
@@ -8315,6 +8401,7 @@
   "published": "2026-12-08T17:03:32+00:00",
   "sid": "8979605b92eaae12",
   "source": "x__philschmid",
+  "summary": "Introducing Nano Banana 3, our biggest update since v1 with new editing controls incl. transparent and SVG layering for professional workflows 🍌 🖼️ Native transparent PNGs (RGBA) ✂️ Hard masks, 3-6 layer splits, and layered SVG 📐 Upscaling up to 8K on v1beta 💰 $0.034 (1K) to $0.34 (8K) More examples: https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
   "summary_1line": "Philipp Schmid announces Nano Banana 3, a major image model update with native transparent PNGs, hard masks, 3-6 layer splits, layered SVG, and upscaling up to 8K.",
   "title": "Introducing Nano Banana 3, our biggest update since v1 with new editing controls incl. transparent and SVG layering for…",
   "type": "opinion",
@@ -8707,6 +8794,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.09581v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "8e5c346e650ac08c": {
+  "content_excerpt": "AI evaluations increasingly inform model comparisons, deployment decisions, and governance, yet their scores are often interpreted without establishing how reliably they support those conclusions. We formulate evaluation reliability as a measurement problem and use Generalizability Theory to decompose variation into model signal and measurement error. We provide tooling to distinguish reliability for model comparisons from dependability of absolute performance on new, similar tasks, allowing practitioners to assess whether an evaluation can support an intended conclusion, how many tasks are needed, and whether additional effort should go toward more tasks, repeated runs, improved judging, or other evaluation conditions. Across 127 benchmarks, we find that reliability varies substantially with evaluation design and model population. In particular, reliability frequently declines as models improve and top-performing systems become more similar: among benchmarks with sufficient models, only 44% achieve $G\\geq0.9$ for comparisons among the top ten models. We also show that reliable aggregate rankings can provide much weaker evidence about performance over small numbers of future, similar tasks. Finally, we derive a signal-informed item selector for the many-item, few-model regime common in AI evaluation. When selecting only 10% of benchmark items using weaker models and applying them to stronger ones, it improves relative reliability over random selection in 46 of 51 settings, sh",
+  "first_seen": "2026-12-09T03:06:41.909337+00:00",
+  "id": "d9495cabedf5b184",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-08T01:41:08+00:00",
+  "sid": "8e5c346e650ac08c",
+  "source": "arxiv_cs_ai",
+  "summary": "AI evaluations increasingly inform model comparisons, deployment decisions, and governance, yet their scores are often interpreted without establishing how reliably they support those conclusions. We formulate evaluation reliability as a measurement problem and use Generalizability Theory to decompose variation into model signal and measurement error. We provide tooling to distinguish reliability for model comparisons from dependability of absolute performance on new, similar tasks, allowing practitioners to assess whether an evaluation can support an intended conclusion, how many tasks are needed, and whether additional effort should go toward more tasks, repeated runs, improved judging, or other evaluation conditions. Across 127 benchmarks, we find that reliability varies substantially with evaluation design and model population. In particular, reliability frequently declines as models improve and top-performing systems become more similar: among benchmarks with sufficient models, only 44% achieve $G\\geq0.9$ for comparisons among the top ten models. We also show that reliable aggregate rankings can provide much weaker evidence about performance over small numbers of future, similar tasks. Finally, we derive a signal-informed item selector for the many-item, few-model regime common in AI evaluation. When selecting only 10% of benchmark items using weaker models and applying them to stronger ones, it improves relative reliability over random selection in 46 of 51 settings, sh",
+  "summary_1line": "Researchers apply Generalizability Theory to 127 AI benchmarks and find reliability often drops as top models converge, with only 44% reaching G≥0.9 for top-ten comparisons.",
+  "title": "Benchmarks as Measurement Instruments: Quantifying Signal and Noise for More Efficient AI Evaluations Under Distribution Shift",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.12308v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "8e748a5c5a1c47e5": {
   "first_seen": "2026-12-08T11:05:11.489588+00:00",
@@ -15906,6 +16010,18 @@
   "type": "news",
   "url": "https://github.com/abhineet-pandey/Akshauhini",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "fe133aaae2d1a1af": {
+  "content_excerpt": "Current research on uncertainty quantification (UQ) for large language models (LLMs) suffers from a pervasive evaluation fallacy: equating error-detection accuracy directly with practical utility in downstream systems. In fact, UQ is merely a trigger for subsequent action, not an end in itself; the ultimate goal of deploying UQ is to achieve substantive improvements in final outputs after intervention. Existing studies remain largely confined to static metrics such as error detection, evaluating UQ in isolation from downstream actions. To address this gap, we advocate situating UQ within a complete decision loop and re-evaluating its value from the perspective of intervention utility, measuring the net task gain produced from detection to action. We establish a unified orthogonal comparison protocol and propose a bounded balanced gain metric (S) to quantify intervention effectiveness fairly across varying baseline error rates. Furthermore, we introduce a lightweight, plug-and-play risk diagnosis module that identifies fine-grained input- and answer-side risks, translating high uncertainty into structured revision checklists. Experiments across six public benchmarks, five representative UQ estimators, and four generation models demonstrate that, compared with blind generic self-review, risk-guided revision increases average net gain by +12.6 points while substantially curbing over-correction on initially correct responses. Meanwhile, explicit guidance reduces revision output t",
+  "first_seen": "2026-12-09T03:08:51.566820+00:00",
+  "id": "ba80e7aa30526643",
+  "published": "2026-12-08T03:06:17+00:00",
+  "sid": "fe133aaae2d1a1af",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "The paper argues that uncertainty quantification for LLMs should be judged by the net task gain it yields after intervention, and proposes a bounded balanced gain metric (S) plus a risk diagnosis module for guided revision.",
+  "title": "Uncertainty Quantification is a Means, Not an End: Evaluating and Enhancing Intervention Utility in Large Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.12373v1"
  },
  "febd401eaadd752d": {
   "content_excerpt": "We present a coding-agent system for the ARC-AGI-2 and ARC-AGI-3 Kaggle tracks of ARC Prize 2026, built on the open-source LLM Qwen3.8-Flash-Next and run without internet access on limited hardware and time. For ARC-AGI-2, independent agents construct and test transformation programs in separate workspaces, and a refiner inspects their solutions and revises candidate outputs. For ARC-AGI-3, test-time learning happens only through the context and the agent's own files: each agent tests hypotheses about a game's rules with short action batches and records confirmed rules, ruled-out hypotheses and reusable scripts in files that persist across context windows. No weights are trained on the test games, and there is no learned exploration policy. Both pipelines run on the Codex agent runtime. To deploy the 176B-parameter LLM alongside concurrent agent sessions, we combine expert pruning, three-bit expert quantization and quantization-aware distillation. We adapt SGLang to keep sparse-attention history in host memory and preserve session state across tool calls, reducing memory pressure and repeated prefill, and a speculative drafter trained on agent trajectories improves decoding throughput. A server-side trajectory recorder preserves exact token sequences and behavior probabilities, supporting distillation and offline reinforcement learning (RL) on trajectories from the deployed runtime. One selected submission per track uses RL-trained weights, loaded at start-up on ARC-AGI-2 and",

@@ -74,6 +74,11 @@
   "brief_source": "803121da6fc1dcdd",
   "written_at": "2026-12-04T03:12:56.654297+00:00"
  },
+ "45079b88ada06928": {
+  "brief": "正式環境中的資料擷取與工作流程路由，多仰賴被限制逐 token 輸出 JSON 的自迴歸 LLM，因而出現四種結構性問題：多欄位文件的逐 token 延遲與輸出 token 計費、間接提示詞注入下的偽造值、缺少欄位時未經校準的幻覺而非棄答，以及候選標籤的選項順序偏誤。Nullspan 是一套開放權重的雙引擎編碼器框架，可在 Python、JavaScript 與瀏覽器 WebAssembly ONNX 上，以單次前向傳遞完成有依據的結構化擷取與機率式型別化決策，且不產生任何輸出 token。其中 NullspanForExtraction（345.3M 參數）以 ELECTRA-Large 為基礎，NullspanSystemOneEngine（395M，基於 ModernBERT-Large，8,192 token 上下文）則透過 Tree-Isolated Parallel-Option Masking 讓選項順序不影響結果。在 NullspanBench v3.3 的 Sealed Pool 上，nullspan-Hybrid 與 nullspan-345M-Int8 的 Intelligence 皆為 94.5%；在完整 SQuAD v2.0 上達到 87.09% EM、90.00% F1，在 LocalLLaMA/typed-decisions 上準確率為 79.00%，並在 JevBench Easy 取得 100.0%（48/48）。",
+  "brief_source": "5a33cd3049addc74",
+  "written_at": "2026-12-09T03:09:49.550040+00:00"
+ },
  "455ac12a8a62b47c": {
   "brief": "Troupekit 是一個 Rust 框架，讓開發者以 #[agent] 巨集或 persona TOML 檔，建構在自家程式內執行的 LLM 代理。整套技術堆疊就是單一 Rust 函式庫，不需要 Python 執行環境、伺服器或獨立資料庫，狀態可存放於記憶體，或存成單一 SQLite 檔案。每個執行步驟都會記錄為檢查點，程序中斷後，新的程序可憑執行 id 從最後完成的步驟繼續。此外，路由策略會依據網路狀態、花費預算，以及裝置的電量與溫度，決定每次呼叫使用裝置端模型或雲端模型。0.4 版支援 iOS 與 Android，並提供 Swift 與 Kotlin 綁定，目前需從原始碼建置；0.5 版預計加入多代理協作模式。",
   "brief_source": "cd6b61f76f3cbe0d",

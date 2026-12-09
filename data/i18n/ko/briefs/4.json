@@ -74,6 +74,11 @@
   "brief_source": "803121da6fc1dcdd",
   "written_at": "2026-12-04T03:09:52.812569+00:00"
  },
+ "45079b88ada06928": {
+  "brief": "프로덕션의 데이터 추출·워크플로 라우팅 파이프라인은 JSON을 토큰 단위로 생성하는 자기회귀 LLM에 의존하는데, 이 방식에는 토큰당 레이턴시와 출력 토큰 과금, 간접 프롬프트 인젝션에 의한 값 위조, 누락 필드에 대한 보정되지 않은 환각, 선택지 순서 편향이라는 네 가지 구조적 문제가 있다. Nullspan은 이를 해결하기 위해 Python, JavaScript, 브라우저 WebAssembly ONNX에서 출력 토큰 없이 한 번의 forward pass로 근거 기반 구조화 추출과 확률적 타입 결정을 수행하는 오픈 웨이트 듀얼 엔진 인코더 프레임워크다. 추출 엔진 NullspanForExtraction은 ELECTRA-Large에 SchemaAdapter와 다섯 개의 멀티태스크 헤드를 더한 345.3M 파라미터 모델(Int8 ONNX 331.1 MiB)이다. 결정 엔진 NullspanSystemOneEngine은 ModernBERT-Large 기반(395M, 8,192 토큰 컨텍스트)으로, Tree-Isolated Parallel-Option Masking을 통해 선택지 순서 변경에도 로짓 변화가 1e-7 미만인 순열 불변성을 보장한다. NullspanBench v3.3 Sealed Pool에서 nullspan-Hybrid와 nullspan-345M-Int8은 모두 Intelligence 94.5%를 기록했고, 전체 SQuAD v2.0에서 87.09% EM / 90.00% F1, LocalLLaMA/typed-decisions에서 정확도 79.00%, JevBench Easy에서 100.0%를 달성했다.",
+  "brief_source": "5a33cd3049addc74",
+  "written_at": "2026-12-09T03:09:11.006758+00:00"
+ },
  "455ac12a8a62b47c": {
   "brief": "Troupekit은 앱이나 서비스 안에서 LLM 에이전트를 직접 실행하게 해 주는 Rust 프레임워크다. 에이전트는 #[agent] 매크로나 persona TOML 파일로 정의하며, Python 런타임이나 별도 서버, 별도 데이터베이스 없이 하나의 Rust 라이브러리로 동작한다. 실행의 각 단계를 체크포인트로 기록하므로, SQLite 저장소를 쓰면 프로세스가 죽어도 새 프로세스가 실행 ID로 마지막 완료 단계부터 이어갈 수 있다. 라우팅 정책은 네트워크 상태, 비용 예산, 기기의 배터리와 발열을 보고 각 호출을 기기 내 모델 또는 클라우드 모델로 보낸다. 0.4 버전은 iOS와 Android용 빌드와 Swift·Kotlin 바인딩을 제공하며 바인딩은 아직 소스에서 직접 빌드해야 하고, 에이전트 협업 기능은 0.5에서 추가될 예정이다.",
   "brief_source": "cd6b61f76f3cbe0d",
