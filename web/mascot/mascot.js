@@ -78,6 +78,23 @@ const DISMISS_PEEK_MS = 4000;    // touch: how long the × stays after a tap or 
 const KEY_STEP = 24, KEY_STEP_BIG = 96;
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 const POINTER_EVENTS = { pointerdown: 'down', pointermove: 'move', pointerup: 'up', pointercancel: 'cancel', lostpointercapture: 'cancel' };
+const KEY_DROP_QUIET_MS = 800;   // arrow keys auto-repeat: one keyboard drop once they go quiet
+
+/**
+ * The page and the buddy talk through two events on `document`, so the module
+ * needs nothing from the page's scripts.
+ *
+ *   REACT_EVENT, page -> buddy:  detail { name: 'cheer', summon?: boolean }
+ *     Plays a PAGE_REACTIONS entry while the buddy is on screen. `summon: true`
+ *     also brings a hidden, started, undismissed buddy on screen first.
+ *   USAGE_EVENT, buddy -> page:  detail { type, placement, pointerType, perch }
+ *     type:        'poke' | 'drop' | 'dismiss' (reader actions only)
+ *     placement:   'home' | 'perched' | null (anchored instances)
+ *     pointerType: 'mouse' | 'touch' | 'pen' | 'keyboard'
+ *     perch:       lowercase tag name of the component it sits on, else null
+ */
+export const REACT_EVENT = 'bubblebuddy:react';
+export const USAGE_EVENT = 'bubblebuddy';
 
 // --- shared, cross-instance Three.js loader (imported at most once) ----------
 let THREE = null;
@@ -128,7 +145,8 @@ export function createBubbleBuddy(userOpts = {}) {
   // The reader's hand on the buddy: the gesture reducer's state, the grab
   // offset inside the box, the carry's horizontal velocity (px/s) and the
   // feet point the stage last reported.
-  let g = REST, grab = null, carryVX = 0, lastMove = null, feet = null, peekTimer = 0;
+  let g = REST, grab = null, carryVX = 0, lastMove = null, feet = null, peekTimer = 0, keyDropTimer = 0;
+  let summoned = null;           // the page reaction a summon plays once the buddy is idle
   let fig = null;                // on-screen figure metrics in px, from the scene
   let listeners = [];
   let lastScrollT = 0, lastScrollY = 0;
@@ -262,10 +280,10 @@ export function createBubbleBuddy(userOpts = {}) {
     });
     hit.addEventListener('blur', () => { hit.style.boxShadow = 'none'; });
     container.appendChild(hit);
-    container.addEventListener('focusin', holdForFocus);
+    container.addEventListener('focusin', stayOnScreen);
   }
 
-  function holdForFocus() {
+  function stayOnScreen() {
     if (state !== 'leaving') return;
     dwell = rand(opts.dwellMin, opts.dwellMax);
     setState('idle');
@@ -292,7 +310,8 @@ export function createBubbleBuddy(userOpts = {}) {
       'box-shadow:0 1px 5px rgba(0,0,0,.18)',
     ].join(';');
     dismissBtn.appendChild(face);
-    dismissBtn.addEventListener('click', dismiss);
+    // A click with no pointer type is the keyboard activating the button.
+    dismissBtn.addEventListener('click', (e) => { report('dismiss', e.pointerType || 'keyboard'); dismiss(); });
     const show = () => { clearTimeout(peekTimer); dismissBtn.style.opacity = '1'; };
     const hideSoon = (ms) => {
       clearTimeout(peekTimer);
@@ -320,7 +339,19 @@ export function createBubbleBuddy(userOpts = {}) {
     clearTimeout(scheduleTimer);
     stopLoop();
     if (container) container.style.display = 'none';
-    state = 'hidden';
+    setState('hidden');
+  }
+
+  // Tells the page what the reader did. A throwing listener never reaches the buddy.
+  function report(type, pointerType) {
+    const p = stage ? stage.placement : null;
+    const detail = {
+      type,
+      placement: p ? p.kind : null,
+      pointerType,
+      perch: p && p.kind === 'perched' ? p.el.tagName.toLowerCase() : null,
+    };
+    try { document.dispatchEvent(new CustomEvent(USAGE_EVENT, { detail })); } catch {}
   }
 
   // ---------------------------------------------------------------------------
@@ -369,7 +400,7 @@ export function createBubbleBuddy(userOpts = {}) {
   }
 
   const GESTURE_EFFECTS = {
-    tap: (e) => { onPoke(); peekDismiss(e.pointerType); },
+    tap: (e) => { onPoke(e.pointerType); peekDismiss(e.pointerType); },
     // Held by the point first pressed, so the buddy catches up with the pointer.
     pickup: (e, pressed) => {
       const r = container.getBoundingClientRect();
@@ -382,13 +413,13 @@ export function createBubbleBuddy(userOpts = {}) {
       moveCarry(e);
     },
     move: moveCarry,
-    drop: (e) => { moveCarry(e); endCarry(stage.drop(feet)); peekDismiss(e.pointerType); },
+    drop: (e) => { moveCarry(e); endCarry(stage.drop(feet)); report('drop', e.pointerType); peekDismiss(e.pointerType); },
     'drop-in-place': () => { stage.dropInPlace(); endCarry('home'); },
     revert: () => { stage.revert(); endCarry('revert'); },
   };
 
   function onHitKey(e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPoke(); return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPoke('keyboard'); return; }
     if (!draggable || g.kind !== 'rest') return;
     const arrow = ARROWS[e.key];
     if (arrow) {
@@ -399,6 +430,28 @@ export function createBubbleBuddy(userOpts = {}) {
     } else return;
     e.preventDefault();
     if (state === 'idle') setState('idle');
+    clearTimeout(keyDropTimer);
+    keyDropTimer = setTimeout(() => report('drop', 'keyboard'), KEY_DROP_QUIET_MS);
+  }
+
+  // What the page may ask for (REACT_EVENT). Kept apart from REACTIONS, which
+  // are the buddy's own and change freely.
+  const PAGE_REACTIONS = { cheer };
+
+  function onReact(e) {
+    const d = e.detail;
+    if (!d || typeof d !== 'object' || !Object.hasOwn(PAGE_REACTIONS, d.name)) return;
+    const play = PAGE_REACTIONS[d.name];
+    if (onScreen()) { play(); return; }
+    if (d.summon !== true) return;
+    if (state === 'leaving') { stayOnScreen(); play(); return; }
+    // Everything a scheduled appearance respects, plus the scroll deferral in
+    // appear(). The pending scheduled appearance is replaced, not added to:
+    // after this one leaves, the normal gap applies.
+    if (!started || destroyed || (opts.dismissible && isDismissed())) return;
+    summoned = play;
+    clearTimeout(scheduleTimer);
+    appear();
   }
 
   // Ambient and perch reactions. None summons the buddy: each runs only while
@@ -879,6 +932,7 @@ export function createBubbleBuddy(userOpts = {}) {
     if (deferForScroll && now() - lastScrollT < 1500) { scheduleTimer = setTimeout(appear, 6000); return; }
     const ok = await ensureScene();
     if (!ok || destroyed) return; // give up quietly - no retries, no noise
+    if (state !== 'hidden') return; // a summon and a scheduled appearance raced
     container.style.display = 'block';
     if (stage) stage.prepare();
     applyPalette();
@@ -895,7 +949,10 @@ export function createBubbleBuddy(userOpts = {}) {
     if (opts.autostart) scheduleNext();
   }
 
-  function setState(s) { state = s; stateAt = now(); }
+  function setState(s) {
+    state = s; stateAt = now();
+    if (s === 'hidden') summoned = null;
+  }
 
   function scheduleNext() {
     clearTimeout(scheduleTimer);
@@ -905,14 +962,20 @@ export function createBubbleBuddy(userOpts = {}) {
   function startLoop() { if (!raf && !destroyed) { lastFrame = 0; raf = requestAnimationFrame(tick); } }
   function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
 
-  function onPoke() {
-    if (state === 'hidden' || state === 'leaving') return;
+  function onPoke(pointerType) {
+    if (!onScreen()) return;
+    cheer();
+    showTip();
+    report('poke', pointerType);
+  }
+
+  // Hop, happy eyes and a sparkle burst: a poke without its tip.
+  function cheer() {
     const t = now();
     reactUntil = t + REACT_MS;
     hopAt = t;
     wobbleV += 2;
     spawnPop();
-    showTip();
   }
 
   // Shows `text`, or a random tip. The bubble shifts to stay inside the
@@ -976,7 +1039,10 @@ export function createBubbleBuddy(userOpts = {}) {
       const k = Math.min((t - stateAt) / opts.enterMs, 1);
       grow = easeOutCubic(k);
       sunk = 1 - grow;
-      if (k >= 1) { setState('idle'); wobbleV -= 1.6; }
+      if (k >= 1) {
+        setState('idle'); wobbleV -= 1.6;
+        if (summoned) { summoned(); summoned = null; }
+      }
     } else if (state === 'leaving') {
       const k = Math.min((t - stateAt) / opts.leaveMs, 1);
       grow = 1 - easeInCubic(k);
@@ -1132,7 +1198,7 @@ export function createBubbleBuddy(userOpts = {}) {
   function destroy() {
     if (destroyed) return;
     destroyed = true;
-    clearTimeout(scheduleTimer); clearTimeout(peekTimer); stopLoop();
+    clearTimeout(scheduleTimer); clearTimeout(peekTimer); clearTimeout(keyDropTimer); stopLoop();
     document.removeEventListener('keydown', onCarryKey, true);
     for (const off of listeners) off();
     listeners = [];
@@ -1170,6 +1236,7 @@ export function createBubbleBuddy(userOpts = {}) {
     options: opts,
   };
 
+  on(document, REACT_EVENT, onReact);
   if (opts.autostart) start();
   return api;
 }

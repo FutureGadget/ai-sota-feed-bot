@@ -18,7 +18,7 @@ class MascotSurfaceTest(unittest.TestCase):
     def test_only_the_hit_button_takes_pointer_input(self) -> None:
         self.assertIn("['pointer-events:none', 'display:none'", self.source)
         self.assertIn("canvas.style.cssText = 'width:100%;height:100%;display:block;pointer-events:none';", self.source)
-        hit = self.source[self.source.index("function buildHit()"):self.source.index("function holdForFocus()")]
+        hit = self.source[self.source.index("function buildHit()"):self.source.index("function stayOnScreen()")]
         self.assertIn("hit = document.createElement('button');", hit)
         self.assertIn("'pointer-events:auto'", hit)
         self.assertIn("`touch-action:${draggable ? 'none' : 'manipulation'}`", hit)
@@ -49,7 +49,7 @@ class MascotSurfaceTest(unittest.TestCase):
     def test_no_auto_leave_while_carried_or_focused(self) -> None:
         self.assertIn("const held = carrying || (opts.interactive && container.contains(document.activeElement));", self.source)
         self.assertIn("if (t - stateAt > dwell && !held) setState('leaving');", self.source)
-        self.assertIn("container.addEventListener('focusin', holdForFocus);", self.source)
+        self.assertIn("container.addEventListener('focusin', stayOnScreen);", self.source)
 
     def test_perch_listeners_are_passive_and_never_cancel_the_page(self) -> None:
         listen = self.stage[self.stage.index("function listen(el)"):self.stage.index("function stopListening()")]
@@ -79,6 +79,19 @@ class MascotSurfaceTest(unittest.TestCase):
         used = set(re.findall(r"\bp\.(\w+)\)", scene))
         self.assertEqual(dark, light)
         self.assertEqual(used, light)
+
+    def test_page_event_contracts(self) -> None:
+        self.assertIn("export const REACT_EVENT = 'bubblebuddy:react';", self.source)
+        self.assertIn("export const USAGE_EVENT = 'bubblebuddy';", self.source)
+        self.assertIn("const PAGE_REACTIONS = { cheer };", self.source)
+        self.assertEqual(set(re.findall(r"report\('(\w+)'", self.source)), {"poke", "drop", "dismiss"})
+        self.assertIn("on(document, REACT_EVENT, onReact);", self.source)
+
+    def test_a_summon_respects_start_and_dismissal(self) -> None:
+        react = self.source[self.source.index("function onReact(e)"):self.source.index("const REACTIONS = {")]
+        guard = react.index("if (!started || destroyed || (opts.dismissible && isDismissed())) return;")
+        self.assertLess(guard, react.index("appear();"))
+        self.assertNotIn("deferForScroll: false", react)
 
     def test_no_em_dash_in_the_mascot(self) -> None:
         for path in MASCOT.glob("*.*"):
