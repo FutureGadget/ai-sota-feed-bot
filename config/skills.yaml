@@ -10,18 +10,12 @@ schema_version: 1
 
 discovery:
   # Momentum sweep: catches viral repos that carry zero topics, e.g.
-  # Nutlope/hallmark (44k stars, 0 topics). GitHub caps search results at 1000
-  # per query, so the same query is split into star bands and each band is
-  # enumerated completely.
+  # Nutlope/hallmark (44k stars, 0 topics). Every repo created after
+  # created_after with at least min_stars is returned: the collector splits
+  # the star range until each query fits GitHub's 1,000-result cap.
   momentum:
     created_after: "2026-01-01"
     min_stars: 800
-    bands:
-      - "stars:800..1999"
-      - "stars:2000..4999"
-      - "stars:5000..19999"
-      - "stars:>=20000"
-    max_pages_per_band: 10
 
   # Topic sweep: finds small-and-heavily-tagged repos (pstack: 12-20 topics,
   # 3.3k stars). Not the backbone.
@@ -36,6 +30,11 @@ discovery:
   # distribution mechanism (pstack has 25 named repos).
   family:
     max_pages: 3
+    # Measured 2026-12-09 without a floor: 455 of the 520 repos this sweep
+    # alone added had under 20 stars, mostly re-uploads of a big collection
+    # (one family got 65 such "ports"), and they held 51,374 of the census's
+    # 111,945 skill rows. Same floor as topic_min_stars.
+    min_stars: 20
     min_shared_skills: 0.30
     min_skills_to_compare: 3
     max_created_gap_days: 450
@@ -54,24 +53,6 @@ discovery:
                 open, anything, understand, career, taste, claude, codex, plugins, plugin,
                 hub, list, kit, docs, md, ai, app, collection, curated]
 
-  # New-repo sweep for launch detection (`launches` below). Every other channel
-  # needs stars a new repo does not have yet: momentum starts at 800 and topics
-  # are often missing. The search cannot ask for SKILL.md, so every repo created
-  # inside `launches.max_age_days` with `launches.min_stars` is tree-checked:
-  # measured 2026-12-04, the Game Agent Skill repo (35 stars a day) ranked
-  # below the 600 fastest new repos, 43 of which carried a skill. A candidate
-  # without a skill is not stored and is not re-fetched until it is pushed
-  # (data/skills/launch_checked.json). The bands start at launches.min_stars and
-  # keep each query under the 1,000-result cap (1,239 repos on 2026-12-04, at
-  # most 684 in one band). max_candidates is a runaway guard, fastest first.
-  launch:
-    bands:
-      - "stars:150..299"
-      - "stars:300..999"
-      - "stars:>=1000"
-    max_pages_per_band: 10
-    max_candidates: 1500
-
   # Hand-picked seeds. Candidates only, never admissions.
   seed_repos:
     - anthropics/skills
@@ -83,8 +64,11 @@ discovery:
     - addyosmani/agent-skills
     - vercel-labs/agent-skills
 
-  # Hard ceilings so a 6h run cannot run away.
-  max_repos_per_run: 1200
+  # Most tree requests one 6h run may make. A tree is due only when its repo
+  # was pushed since it was last read. Over the budget, census repos go first,
+  # then launch candidates, then repos never checked, then re-checks; the rest
+  # are due again next run.
+  max_tree_requests_per_run: 2500
   max_skills_per_repo: 400
   # Committed census is metadata only (never SKILL.md bodies). Retention keeps
   # it from growing forever: a repo unseen for this long is dropped, and daily
@@ -95,6 +79,8 @@ discovery:
 # Launch detection: data/skills/launches.json, which the feed's
 # skill_radar_launches source reads. A census repo is flagged once, when it is
 # at most max_age_days old and has both min_stars and min_stars_per_day.
+# max_age_days and min_stars are also the launch sweep: every repo that young
+# with that many stars is tree-checked.
 # Velocity is the larger of stars since creation per day and the gain since
 # the oldest census snapshot inside velocity_window_days. A repo whose
 # capability is off-lens (the board's audience gate) is not flagged.

@@ -290,10 +290,10 @@ collector unions them and stores provenance per repo (`discovered_via`).
 
 | Channel | Query shape | Finds | Misses |
 |---|---|---|---|
-| Momentum | `created:>date stars:>N`, `pushed:>date` | viral repos with zero topics (`hallmark`) | small tagged ones |
+| Momentum | `created:>date stars:>=800`, every result, star range split until each query fits the 1,000-result cap | viral repos with zero topics (`hallmark`) | small tagged ones |
 | Topic | `topic:agent-skills`, `topic:claude-skills` | small-and-tagged (`pstack`) | the biggest repos (0 topics) |
 | Name family | `<name> in:name` for every admitted name | renamed ports (`pstack-claude`, `t3-pstack`) | unrelated concepts |
-| Launch | `created:>today-14d stars:<band>` from 150 stars, every result tree-checked | days-old skill repos before their stars reach the momentum floor | repos under 150 stars (by design) |
+| Launch | `created:>today-14d stars:>=150`, every result, split the same way | days-old skill repos before their stars reach the momentum floor | repos under 150 stars (by design) |
 | Co-mention | repo links inside admitted skills' docs | ecosystem neighbours | solo repos |
 | Pointer lists | awesome-list README extraction, then resolve | curated seeds | lists that vendor no code |
 | Feed + HN | `data/stories/`, HN Algolia | already-discussed items | most of this layer |
@@ -303,10 +303,51 @@ Then enumerate every repo with `git/trees?recursive=1`, keep only
 `basename == SKILL.md`, dedupe to `(repo_id, frontmatter_name)`, assign a
 capability, gate.
 
-Cost is fine: the momentum sweeps are small (1,885 repos for
-`stars:>2000 created:>2026-01-01`), the topic queries are ~60k repos of which only
-~2,600 clear 20 stars, and enumeration is one conditional request per known repo.
-A 6h run polls known repos plus whatever the sweeps turn up.
+### One rule for every channel (2026-12-10)
+
+`google/anneal` (2,357 stars, 7 skills, created 2026-11-24) was in no census
+file. Two cuts hid it. The momentum sweep read the top 1,000 results of each
+hand-written star band, and `stars:2000..4999` held 1,376 repos. Then
+`max_repos_per_run` kept the 1,200 highest-starred candidates, so a repo only
+the momentum sweep found needed 4,835 stars, not the configured 800.
+
+- **Every star-floored sweep is read completely.** `enumerate_star_floor`
+  asks for `<base> stars:>=N`, and while GitHub reports more than 1,000
+  matches it splits the star range in two. Momentum and launch both use it.
+  There are no bands to outgrow.
+- **A search ends on an empty page or the reported total, never on a short
+  page.** GitHub served 99 of 100 items on page 5 of the launch query on
+  2026-12-09, and the old pager stopped there: 499 of 846 repos.
+- **The census holds only repos with a skill.** A repo any channel returned
+  that has no `SKILL.md` is remembered in `data/skills/checked.json` by its
+  `pushed_at`. Before, 416 of 1,265 census repos had no skill.
+- **A tree is read only after a push.** A census repo stores the `pushed_at`
+  its tree was read at (`inventory_pushed_at`). The search result is the repo
+  metadata, so an unpushed repo costs no request. `If-None-Match` is gone: it
+  never returned a 304 in production.
+- **One tree budget.** `discovery.max_tree_requests_per_run` (2,500) replaces
+  `max_repos_per_run` and the launch `max_candidates`. Over the budget, census
+  repos go first, then launch candidates, then repos never checked, then
+  re-checks, highest-starred first inside each. The rest are due next run.
+- **The family sweep has the topic sweep's 20-star floor**
+  (`discovery.family.min_stars`). Without the old cap every `<name> in:name`
+  result is a candidate, and most have no stars.
+
+Measured against live GitHub on 2026-12-09, before the family floor: 10,465
+tree reads over three runs took the census from 849 skill repos to 3,490. Of
+the new ones, 1,772 are momentum repos with 800 to 4,834 stars, the zone the
+two cuts hid. `obra/superpowers` (335,407 stars) and
+`vercel-labs/agent-skills` joined too: a seed entered the old star sort with
+zero stars and was cut. With the family floor the census is 3,038 repos and
+`repos.json` is 7.0 MB (2.7 MB before).
+
+Cost: 586 census repos and 660 no-skill repos had a push in the six hours
+before the last run, so a steady run reads about 1,250 trees. The old run made
+about 2,900 core requests every time.
+
+Still page-capped on purpose: the topic sweeps read the 300 highest-starred of
+each topic (`topic:agent-skills stars:>=20` matches 3,627), and each family
+name reads 300.
 
 ### Launches feed the Brief (2026-12-04)
 
@@ -316,19 +357,17 @@ at 800 stars and a new repo rarely has topics. The Game Agent Skill
 2026-11-22 that added `.agents/skills/game-autoresearch/SKILL.md` on
 2026-12-02) reached 428 stars by 2026-12-04 and was in no sweep.
 
-- **Channel.** `discovery.launch` searches repos created inside
-  `launches.max_age_days` (14) with at least `launches.min_stars` (150), in
-  star bands, and tree-checks every result (1,239 repos on 2026-12-04;
-  `max_candidates`, 1,500, is a runaway guard that keeps the fastest). Ranking
+- **Channel.** The launch sweep returns every repo created inside
+  `launches.max_age_days` (14) with at least `launches.min_stars` (150), and
+  every result is tree-checked (1,239 repos on 2026-12-04). Ranking
   by stars a day and checking only the top did not work: the Game Agent Skill
   repo, at 35 stars a day, ranked below the 600 fastest new repos. The search
   item is the repo metadata, so a candidate costs one tree request. A candidate
-  without a `SKILL.md` is not stored, and `data/skills/launch_checked.json`
+  without a `SKILL.md` is not stored, and `data/skills/checked.json`
   records its `pushed_at` so it is not fetched again until it is pushed, which
-  is when a project that ships its skill late gets found. Launch-only
-  candidates have their own budget and do not count against
-  `max_repos_per_run`, so they neither lose their slot to the star-sorted
-  census cut nor evict census repos.
+  is when a project that ships its skill late gets found. Since 2026-12-10
+  every channel works this way (see "One rule for every channel" above), and
+  launch candidates come second in the tree budget, after census repos.
 - **Detection.** `update_launches` runs after the board, so skills carry their
   capability. A census repo is a launch when it is at most 14 days old, has at
   least `min_stars` (150) and at least `min_stars_per_day` (20). Velocity is the
@@ -596,8 +635,9 @@ Still open:
       and labelled `hallmark` on-lens only because it names harnesses.
 - [ ] Can skills *within* a mega-collection be ranked honestly at all, or is the
       answer "repo-level rank + editorial picks" until reader reports exist?
-- [ ] `git/trees` cost for ~1,000 repos per 6h run with `If-None-Match`
-      conditional requests, including the family sweep (`<name> in:name`).
+- [x] `git/trees` cost per 6h run. **Settled 2026-12-10**: `If-None-Match`
+      never returned a 304 in production, so a tree is read only when the
+      repo's `pushed_at` changed (see "One rule for every channel").
 - [ ] What counts as a shelf exit under hysteresis in a young ecosystem where
       every repo in the calibration set is under 14 months old?
 - [x] Does the feed corpus (`data/stories/`) mention skills often enough for the

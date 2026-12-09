@@ -454,10 +454,17 @@ See `docs/status/home-section-metrics.md`.
     Analysis (`AA_API_KEY`) into `data/models/latest.json` + dated history;
     config in `config/models.yaml`
   - `collect_skills.py` - Skill Radar census + ranking (docs/ideas/agent-skill-radar.md).
-    Discovery is a union of repo-search channels (momentum band sweep, topics,
-    name-family expansion, seeds, and a `launch` sweep that tree-checks every
-    repo created in the last 14 days with 150+ stars, on its own budget), never
-    one query: topic tags anti-correlate with traction. Enumerates `SKILL.md` per repo via the git trees API with exact
+    Discovery is a union of repo-search channels (a momentum sweep of every
+    repo created after `momentum.created_after` with 800+ stars, a `launch` sweep of every repo
+    created in the last 14 days with 150+ stars, topics, name-family
+    expansion, seeds), never one query: topic tags anti-correlate with
+    traction. The two star-floored sweeps go through `enumerate_star_floor`,
+    which splits the star range until each query fits GitHub's 1,000-result
+    cap. The census holds only repos with a skill; a repo without one is
+    remembered in `data/skills/checked.json`. A tree is fetched only when the
+    repo was pushed since its last read, at most
+    `discovery.max_tree_requests_per_run` a run (census repos first, then
+    launch candidates, then repos never checked). Enumerates `SKILL.md` per repo via the git trees API with exact
     basename matching, dedupes per-harness vendored copies to `(repo, skill)`,
     clusters name families by skill-name containment plus explicit pointers, and
     ranks two lanes with separate models (`rising` velocity/spread, `shelf`
@@ -714,8 +721,8 @@ See `docs/status/home-section-metrics.md`.
     `data/processed/editorial.json`.
     `config/judge.yaml` `reader_labels` holds the switch, the request budget
     and the store path
-  - `skills.yaml` - Skill Radar discovery channels (momentum star bands, topics,
-    family sweep stopwords), the capability taxonomy with per-capability audience
+  - `skills.yaml` - Skill Radar discovery channels (momentum star floor, topics,
+    family sweep stopwords), the tree request budget, the capability taxonomy with per-capability audience
     weights (the lens gate), lane weights/caps, fork-ratio cap, and hysteresis
 - `scripts/` — `check_deploy_artifacts.py` (requirements.txt hygiene, Worker
   bundle size, and the Workers Assets 20,000-file ceiling; runs in CI),
@@ -980,7 +987,7 @@ See `docs/status/home-section-metrics.md`.
   Practitioner board + capability groups), `state.json` (shelf hysteresis memory),
   `capability_cache.json`, `launches.json` (append-only new-skill launches,
   90-day retention; the collector's `skill_launches` type reads it),
-  `launch_checked.json` (launch candidates with no SKILL.md, by `pushed_at`, so
+  `checked.json` (repos a sweep returned that have no SKILL.md, by `pushed_at`, so
   an unchanged one is not re-fetched). Written by
   `pipeline/collect_skills.py run` via
   `skills-refresh.yml` (6h). Phase 1: no page or API reads `latest.json` yet.
@@ -1155,6 +1162,15 @@ the reader order, `lib/reader-order.js`; spec
   repo-level stats. Retention: repos unseen for 45 days and star snapshots older
   than 90 days are pruned, because a 6h job that only appends would grow the repo
   without bound.
+- **A GitHub search returns at most 1,000 results and says nothing when it
+  stops.** Hand-written star bands in the skill census outgrew that cap
+  (`stars:800..1999` held 3,271 repos on 2026-12-10) and a 1,200-repo cap cut
+  the rest by stars, so `google/anneal` (2,357 stars, 7 skills) was never
+  read. A star-floored sweep goes through `enumerate_star_floor`
+  (`pipeline/collect_skills.py`), never a fixed band or a page count. A page
+  can also come back short in the middle of a list (99 of 100), so only an
+  empty page or the reported total ends a query. The topic and family sweeps
+  are still page-capped on purpose.
 - **A video's judge evidence is its transcript, not the watch page.** The
   generic paragraph extractor returns `ytInitialPlayerResponse` JSON for a
   YouTube page, so `build_paragraph_map` routes video items to

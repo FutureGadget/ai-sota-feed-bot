@@ -1,7 +1,8 @@
 """Replay Skill Radar launch detection against live GitHub, writing nothing.
 
-Runs the launch discovery channel (config/skills.yaml `discovery.launch`),
-tree-checks its candidates for SKILL.md, and prints every young skill repo with
+Runs the launch discovery channel (every repo created inside
+`launches.max_age_days` with `launches.min_stars`), tree-checks its candidates
+for SKILL.md, and prints every young skill repo with
 its stars and velocity, marking the ones `launches` would flag. Use it to tune
 the thresholds before the 6h workflow writes data/skills/launches.json.
 
@@ -28,7 +29,6 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-stars", type=int, default=None)
     parser.add_argument("--min-stars-per-day", type=float, default=None)
     parser.add_argument("--max-age-days", type=int, default=None)
-    parser.add_argument("--max-candidates", type=int, default=None)
     parser.add_argument("--out", type=Path, default=None, help="also write the launches payload here")
     args = parser.parse_args(argv)
 
@@ -43,20 +43,18 @@ def main(argv: list[str] | None = None) -> int:
     if not token:
         print("skill_launch_replay_failed reason=no_github_token")
         return 1
-    # A throwaway ETag path: a 304 would hide the tree this replay needs.
-    client = cs.GitHubClient(token, cfg, etag_path=Path("/dev/null"))
-    client.etags = {}
+    client = cs.GitHubClient(token, cfg)
     now = cs.utc_now()
 
-    if args.max_candidates is not None:
-        cfg["discovery"]["launch"]["max_candidates"] = args.max_candidates
     launch_only = {**cfg, "discovery": {**cfg["discovery"], "momentum": {}, "topics": [], "seed_repos": []}}
     pool = cs.candidate_pool(client, launch_only, family_names=[], now=now)
-    slowest = min((cs.stars_per_day(e["stars"], e["item"].get("created_at"), now) for e in pool.values()), default=0)
+    slowest = min((cs.stars_per_day(e.stars, e.search_result.get("created_at"), now) for e in pool.values()), default=0)
     repos: dict[str, dict] = {}
     for name, entry in pool.items():
-        record = cs.normalize_repo(entry["item"])
-        tree = client.tree(name, record.get("default_branch"), conditional=False) or []
+        record = cs.normalize_repo(entry.search_result)
+        if record["fork"] or record["archived"]:
+            continue
+        tree = client.tree(name, record.get("default_branch")) or []
         skills, inventory = cs.inventory_from_tree(
             tree, name, int(cfg["discovery"].get("max_skills_per_repo", 400)),
             exclude_parts=cfg["filters"].get("exclude_path_parts") or [],

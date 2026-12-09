@@ -11,8 +11,11 @@ mistakes cannot come back silently:
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -442,20 +445,52 @@ def test_shelf_hysteresis_stops_flapping():
 
 def test_discovery_queries_cover_every_channel():
     cfg = cs.load_config()
-    queries = cs.discovery_queries(cfg, ["pstack"])
-    channels = {channel for channel, _ in queries}
-    assert channels == {"momentum", "topic", "family"}
-    momentum = [query for channel, query in queries if channel == "momentum"]
-    assert all("created:>" in query and "stars:" in query for query in momentum), "bands keep each query under the 1000-result cap"
-    assert any("topic:agent-skills" in query for _, query in queries)
-    assert any("pstack in:name" in query for _, query in queries)
+    sweeps = cs.discovery_queries(cfg, ["pstack"], now=NOW)
+    assert {sweep.channel for sweep in sweeps} == {"launch", "momentum", "topic", "family"}
+    momentum = [sweep for sweep in sweeps if sweep.channel == "momentum"]
+    assert momentum == [cs.StarFloorSweep("momentum", f"created:>{cfg['discovery']['momentum']['created_after']}",
+                                 cfg["discovery"]["momentum"]["min_stars"])]
+    paged = [sweep for sweep in sweeps if isinstance(sweep, cs.PagedSweep)]
+    assert {sweep.channel for sweep in paged} == {"topic", "family"}
+    assert any("topic:agent-skills" in sweep.query for sweep in paged)
+    family = [sweep.query for sweep in paged if sweep.channel == "family"]
+    assert family == [f"pstack in:name stars:>={cfg['discovery']['family']['min_stars']}"], \
+        "an unstarred re-upload of a collection is not a port"
 
 
-def test_discovery_bands_do_not_overlap():
-    cfg = cs.load_config()
-    bands = (cfg["discovery"]["momentum"]["bands"])
-    assert len(bands) == len(set(bands))
-    assert any(">=" in band for band in bands), "the top band must be open-ended"
+def _stars_item(name, stars):
+    return {"full_name": name, "stargazers_count": stars}
+
+
+def test_star_floor_enumeration_returns_every_repo_past_the_search_cap():
+    repos = [_stars_item(f"low/r{index}", 800 + index) for index in range(2500)]
+    repos += [_stars_item(f"top/r{index}", 50000 + 37 * index) for index in range(1100)]
+    repos += [_stars_item("under/floor", 799)]
+    client = FakeGitHub(search={"created:>": repos})
+    found = cs.enumerate_star_floor(client, "created:>2026-01-01", 800)
+    names = [item["full_name"] for item in found]
+    assert len(names) == len(set(names)) == 3600, "every repo once, including the 1,100 in the open top range"
+    assert "under/floor" not in names
+    assert "low/r0" in names, "the floor repo is the one a top-1,000 read loses first"
+
+
+def test_a_short_page_mid_list_does_not_end_the_query():
+    repos = [_stars_item(f"young/r{index}", 150 + index) for index in range(846)]
+    client = FakeGitHub(search={"created:>": repos}, short_pages={5})
+    found = {item["full_name"] for item in cs.enumerate_star_floor(client, "created:>2026-11-25", 150)}
+    assert len(found) == 845, "GitHub served 99 of 100 on page 5 and the sweep stopped at 499 of 846"
+    assert "young/r0" in found, "the repos at the star floor are on the last page"
+    paged = cs.search_pages(client, "created:>2026-11-25 stars:>=150", max_pages=7)
+    assert len(paged) == 699
+
+
+def test_an_unsplittable_range_over_the_cap_is_logged_as_truncated():
+    client = FakeGitHub(search={"created:>": [_stars_item(f"same/r{index}", 800) for index in range(1200)]})
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        found = cs.enumerate_star_floor(client, "created:>2026-01-01", 800)
+    assert len(found) == cs.SEARCH_RESULT_CAP
+    assert 'skills_search_truncated query="created:>2026-01-01 stars:800..800" total=1200' in out.getvalue()
 
 
 # --------------------------------------------------------------------------- #
@@ -610,85 +645,87 @@ def _search_item(name, stars, age_days, fork=False, archived=False):
     }
 
 
+STARS_QUALIFIER = re.compile(r"\s*stars:(>=)?(\d+)(?:\.\.(\d+))?")
+
+
 class FakeGitHub:
     """Serves search results, repo metadata and trees; counts every call."""
 
-    def __init__(self, search=None, repos=None, trees=None):
+    def __init__(self, search=None, repos=None, trees=None, short_pages=()):
         self.search = search or {}
+        self.short_pages = set(short_pages)
         self.repos = repos or {}
         self.trees = trees or {}
         self.calls = []
         self.requests_made = 0
-        self.not_modified = 0
+        self.core_remaining = None
 
-    def search_repos(self, query, max_pages=3, per_page=100):
-        self.calls.append(("search", query, max_pages))
-        return [item for prefix, items in self.search.items() if query.startswith(prefix) for item in items]
+    def search_page(self, query, page, per_page=100):
+        self.calls.append(("search", query, page))
+        match = STARS_QUALIFIER.search(query)
+        base = STARS_QUALIFIER.sub("", query).strip()
+        items = [item for prefix, items in self.search.items() if base.startswith(prefix) for item in items]
+        if match:
+            lo = int(match.group(2))
+            hi = None if match.group(1) or match.group(3) is None else int(match.group(3))
+            items = [item for item in items
+                     if item["stargazers_count"] >= lo and (hi is None or item["stargazers_count"] <= hi)]
+        items.sort(key=lambda item: -item["stargazers_count"])
+        start = (page - 1) * per_page
+        if start >= cs.SEARCH_RESULT_CAP:
+            return None
+        end = min(start + per_page, cs.SEARCH_RESULT_CAP) - (1 if page in self.short_pages else 0)
+        return {"total_count": len(items), "items": items[start:end]}
 
     def repo(self, full_name):
         self.calls.append(("repo", full_name))
-        return self.repos.get(full_name)
+        searched = (item for items in self.search.values() for item in items if item["full_name"] == full_name)
+        return self.repos.get(full_name) or next(searched, None)
 
-    def tree(self, full_name, branch, conditional=True):
+    def tree(self, full_name, branch):
         self.calls.append(("tree", full_name))
         return self.trees.get(full_name, [])
+
+    def tree_calls(self):
+        return [call[1] for call in self.calls if call[0] == "tree"]
+
+
+MOMENTUM = "created:>2026-01-01"
+LAUNCH = "created:>2026-10-"
+SKILL_TREE = [{"path": "skills/train-bot/SKILL.md", "sha": "1"}]
 
 
 def _launch_cfg(**launches):
     cfg = cs.load_config()
-    cfg["discovery"] = {
-        **cfg["discovery"], "momentum": {}, "topics": [], "seed_repos": [],
-        "launch": {**cfg["discovery"]["launch"], "max_candidates": 10},
-    }
+    cfg["discovery"] = {**cfg["discovery"], "momentum": {}, "topics": [], "seed_repos": []}
     cfg["launches"] = {**cfg["launches"], **launches}
     return cfg
 
 
-def test_launch_queries_cover_the_detector_age_window_in_bands():
+def _momentum_cfg(**discovery):
+    cfg = _launch_cfg()
+    cfg["discovery"].update({"momentum": {"created_after": "2026-01-01", "min_stars": 800}}, **discovery)
+    return cfg
+
+
+def _later(hours):
+    return NOW + timedelta(hours=hours)
+
+
+def test_launch_sweep_covers_the_detector_age_window_from_its_star_floor():
     cfg = cs.load_config()
-    queries = [query for channel, query in cs.discovery_queries(cfg, now=NOW) if channel == "launch"]
+    sweeps = [sweep for sweep in cs.discovery_queries(cfg, now=NOW) if sweep.channel == "launch"]
     since = (NOW.date() - timedelta(days=cfg["launches"]["max_age_days"])).isoformat()
-    assert queries == [f"created:>{since} {band}" for band in cfg["discovery"]["launch"]["bands"]]
-    assert not [c for c, _ in cs.discovery_queries(cfg) if c == "launch"], "no clock, no dated query"
+    assert sweeps == [cs.StarFloorSweep("launch", f"created:>{since}", cfg["launches"]["min_stars"])], \
+        "a repo the detector could flag is never unsearched"
+    assert not [s for s in cs.discovery_queries(cfg) if s.channel == "launch"], "no clock, no dated query"
 
 
-def test_launch_bands_start_at_the_detector_star_floor():
-    cfg = cs.load_config()
-    bands = cfg["discovery"]["launch"]["bands"]
-    assert bands[0].startswith(f"stars:{cfg['launches']['min_stars']}.."), "a repo the detector could flag is never unsearched"
-    assert bands[-1].startswith("stars:>="), "the top band must be open-ended"
-
-
-def test_launch_channel_checks_every_young_repo_past_the_star_floor():
-    cfg = _launch_cfg(min_stars=150)
-    items = [
-        _search_item("slow/old", stars=300, age_days=13),       # 23 a day
-        _search_item("fast/new", stars=200, age_days=1),        # 200 a day
-        _search_item("mid/new", stars=160, age_days=2),         # 80 a day
-        _search_item("tiny/new", stars=100, age_days=0.2),      # under the star floor
-        _search_item("fork/new", stars=900, age_days=1, fork=True),
-    ]
-    picked = [item["full_name"] for item in cs.launch_candidates(items, cfg, NOW)]
-    assert picked == ["fast/new", "mid/new", "slow/old"], "a slow riser is a candidate too"
-    cfg["discovery"]["launch"]["max_candidates"] = 2
-    picked = [item["full_name"] for item in cs.launch_candidates(items, cfg, NOW)]
-    assert picked == ["fast/new", "mid/new"], "the runaway guard keeps the fastest"
-
-    client = FakeGitHub(search={"created:>": items})
-    pool = cs.candidate_pool(client, cfg, now=NOW)
-    assert set(pool) == {"fast/new", "mid/new"}
-    assert all(entry["channels"] == {"launch"} and entry["item"] for entry in pool.values())
-    assert client.calls == [
-        ("search", query, cfg["discovery"]["launch"]["max_pages_per_band"])
-        for _, query in cs.discovery_queries(cfg, now=NOW)
-    ], "discovery is one search per band and no per-repo call"
-
-
-class LaunchCollectTest(unittest.TestCase):
+class CollectTest(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
-        self.dir = Path(self._tmp.name)
-        (self.dir / "history").mkdir()
+        self.dir = Path(self._tmp.name) / "skills"
+        (self.dir / "history").mkdir(parents=True)
         self._previous = (cs.DATA_DIR, cs.HISTORY_DIR)
         cs.DATA_DIR, cs.HISTORY_DIR = self.dir, self.dir / "history"
 
@@ -696,12 +733,14 @@ class LaunchCollectTest(unittest.TestCase):
         cs.DATA_DIR, cs.HISTORY_DIR = self._previous
         self._tmp.cleanup()
 
+    def checked(self):
+        return cs.read_json(self.dir / "checked.json", {})
+
     def test_launch_candidates_cost_one_tree_call_and_only_skill_repos_are_kept(self) -> None:
         items = [_search_item("skill/new", stars=400, age_days=2), _search_item("app/new", stars=500, age_days=2)]
         client = FakeGitHub(
             search={"created:>": items},
-            trees={"skill/new": [{"path": "skills/train-bot/SKILL.md", "sha": "1"}],
-                   "app/new": [{"path": "README.md", "sha": "2"}]},
+            trees={"skill/new": SKILL_TREE, "app/new": [{"path": "README.md", "sha": "2"}]},
         )
         out = cs.collect(_launch_cfg(), client, now=NOW)
         assert set(out["repos"]) == {"skill/new"}, "a new repo without SKILL.md is not census data"
@@ -709,44 +748,138 @@ class LaunchCollectTest(unittest.TestCase):
         assert out["repos"]["skill/new"]["discovered_via"] == ["launch"]
         assert out["repos"]["skill/new"]["skills"] == [{"name": "train-bot", "copies": 1}]
 
-    def test_launch_candidates_neither_lose_to_nor_evict_the_census(self) -> None:
-        cfg = _launch_cfg()
-        cfg["discovery"]["max_repos_per_run"] = 2
-        cfg["discovery"]["seed_repos"] = ["big/a", "big/b"]
-        items = [_search_item("skill/new", stars=400, age_days=2)]
-        client = FakeGitHub(
-            search={"created:>": items},
-            repos={name: _search_item(name, stars=50000, age_days=400) for name in ("big/a", "big/b")},
-            trees={name: [{"path": "skills/x/SKILL.md", "sha": "1"}] for name in ("skill/new", "big/a", "big/b")},
-        )
-        out = cs.collect(cfg, client, now=NOW)
-        assert set(out["repos"]) == {"big/a", "big/b", "skill/new"}
-
-    def test_an_unchanged_non_skill_candidate_is_not_fetched_again(self) -> None:
-        cfg = _launch_cfg()
-        app = _search_item("app/new", stars=500, age_days=2)
-        client = FakeGitHub(search={"created:>": [app]}, trees={"app/new": [{"path": "README.md", "sha": "2"}]})
-        cs.collect(cfg, client, now=NOW)
-        assert ("tree", "app/new") in client.calls
-
-        client.calls.clear()
-        cs.collect(cfg, client, now=NOW + timedelta(hours=6))
-        assert ("tree", "app/new") not in client.calls, "same pushed_at, same tree"
-
-        app["pushed_at"] = (NOW + timedelta(hours=8)).isoformat()
-        client.trees["app/new"] = [{"path": ".agents/skills/train-bot/SKILL.md", "sha": "3"}]
-        out = cs.collect(cfg, client, now=NOW + timedelta(hours=12))
-        assert ("tree", "app/new") in client.calls
-        assert set(out["repos"]) == {"app/new"}, "a project that ships a skill later is found on its next push"
-
     def test_a_failed_tree_request_is_retried_next_run(self) -> None:
         cfg = _launch_cfg()
         app = _search_item("app/new", stars=500, age_days=2)
         client = FakeGitHub(search={"created:>": [app]}, trees={"app/new": None})
         cs.collect(cfg, client, now=NOW)
+        assert "app/new" not in self.checked(), "a failed tree request is not a check"
         client.calls.clear()
-        cs.collect(cfg, client, now=NOW + timedelta(hours=6))
-        assert ("tree", "app/new") in client.calls
+        cs.collect(cfg, client, now=_later(6))
+        assert client.tree_calls() == ["app/new"]
+
+    def test_a_skill_repo_below_twelve_hundred_bigger_momentum_repos_is_in_the_census(self) -> None:
+        bigger = [_search_item(f"big/r{index}", stars=5000 + index, age_days=100) for index in range(1300)]
+        anneal = _search_item("google/anneal", stars=2357, age_days=16)
+        client = FakeGitHub(search={MOMENTUM: bigger + [anneal]}, trees={"google/anneal": SKILL_TREE})
+        out = cs.collect(_momentum_cfg(), client, now=NOW)
+        assert "google/anneal" in out["repos"], "the old 1,200-repo cut kept only the highest-starred"
+        assert out["repos"]["google/anneal"]["discovered_via"] == ["momentum"]
+
+    def test_a_no_skill_momentum_candidate_is_remembered_not_stored_until_it_ships_a_skill(self) -> None:
+        app = _search_item("app/big", stars=9000, age_days=100)
+        client = FakeGitHub(search={MOMENTUM: [app]}, trees={"app/big": [{"path": "README.md", "sha": "2"}]})
+        cfg = _momentum_cfg()
+        out = cs.collect(cfg, client, now=NOW)
+        assert out["repos"] == {}, "a repo without a skill holds no census slot"
+        assert self.checked() == {"app/big": app["pushed_at"]}
+
+        client.calls.clear()
+        cs.collect(cfg, client, now=_later(6))
+        assert client.tree_calls() == [], "same pushed_at, same tree"
+
+        app["pushed_at"] = _later(8).isoformat()
+        client.trees["app/big"] = SKILL_TREE
+        out = cs.collect(cfg, client, now=_later(12))
+        assert client.tree_calls() == ["app/big"]
+        assert set(out["repos"]) == {"app/big"}, "a project that ships a skill later is found on its next push"
+        assert self.checked() == {}
+
+    def test_an_unpushed_member_costs_no_tree_request_and_keeps_its_inventory(self) -> None:
+        repo = _search_item("skill/kit", stars=3000, age_days=100)
+        client = FakeGitHub(search={MOMENTUM: [repo]}, trees={"skill/kit": SKILL_TREE})
+        cfg = _momentum_cfg()
+        cs.collect(cfg, client, now=NOW)
+
+        client.calls.clear()
+        out = cs.collect(cfg, client, now=_later(6))
+        assert client.tree_calls() == []
+        assert out["repos"]["skill/kit"]["skills"] == [{"name": "train-bot", "copies": 1}]
+        assert out["repos"]["skill/kit"]["inventory_pushed_at"] == repo["pushed_at"]
+
+        repo["pushed_at"] = _later(8).isoformat()
+        client.trees["skill/kit"] = SKILL_TREE + [{"path": "skills/review/SKILL.md", "sha": "4"}]
+        out = cs.collect(cfg, client, now=_later(12))
+        assert client.tree_calls() == ["skill/kit"]
+        assert [skill["name"] for skill in out["repos"]["skill/kit"]["skills"]] == ["review", "train-bot"]
+
+    def test_a_failed_member_fetch_keeps_the_inventory_and_retries_next_run(self) -> None:
+        repo = _search_item("skill/kit", stars=3000, age_days=100)
+        client = FakeGitHub(search={MOMENTUM: [repo]}, trees={"skill/kit": SKILL_TREE})
+        cfg = _momentum_cfg()
+        cs.collect(cfg, client, now=NOW)
+
+        repo["pushed_at"] = _later(2).isoformat()
+        client.trees["skill/kit"] = None
+        out = cs.collect(cfg, client, now=_later(6))
+        assert out["repos"]["skill/kit"]["skills"] == [{"name": "train-bot", "copies": 1}]
+
+        client.calls.clear()
+        client.trees["skill/kit"] = SKILL_TREE
+        out = cs.collect(cfg, client, now=_later(12))
+        assert client.tree_calls() == ["skill/kit"], "the push the failed fetch missed is still due"
+        assert out["repos"]["skill/kit"]["inventory_pushed_at"] == repo["pushed_at"]
+
+        client.calls.clear()
+        cs.collect(cfg, client, now=_later(18))
+        assert client.tree_calls() == [], "a successful retry settles the push"
+
+    def test_a_member_whose_skills_are_all_removed_leaves_the_census(self) -> None:
+        repo = _search_item("skill/kit", stars=3000, age_days=100)
+        client = FakeGitHub(search={MOMENTUM: [repo]}, trees={"skill/kit": SKILL_TREE})
+        cfg = _momentum_cfg()
+        cs.collect(cfg, client, now=NOW)
+
+        repo["pushed_at"] = _later(2).isoformat()
+        client.trees["skill/kit"] = [{"path": "README.md", "sha": "2"}]
+        out = cs.collect(cfg, client, now=_later(6))
+        assert "skill/kit" not in out["repos"]
+        assert self.checked() == {"skill/kit": repo["pushed_at"]}
+
+    def test_the_tree_budget_fetches_by_tier_and_converges(self) -> None:
+        member = _search_item("member/kit", stars=900, age_days=100)
+        pushed = _search_item("pushed/app", stars=9000, age_days=100)
+        client = FakeGitHub(search={MOMENTUM: [member, pushed]}, trees={"member/kit": SKILL_TREE})
+        cs.collect(_momentum_cfg(), client, now=NOW)
+
+        member["pushed_at"] = pushed["pushed_at"] = _later(1).isoformat()
+        launch = _search_item("launch/new", stars=200, age_days=2)
+        unchecked = [_search_item("unchecked/small", stars=2000, age_days=100),
+                     _search_item("unchecked/big", stars=3000, age_days=100)]
+        client.search[MOMENTUM] += unchecked
+        client.search[LAUNCH] = [launch]
+        cfg = _momentum_cfg(max_tree_requests_per_run=2)
+        rounds = []
+        for run in range(4):
+            client.calls.clear()
+            cs.collect(cfg, client, now=_later(6 * (run + 1)))
+            rounds.append(client.tree_calls())
+        assert rounds == [
+            ["member/kit", "launch/new"],
+            ["unchecked/big", "unchecked/small"],
+            ["pushed/app"],
+            [],
+        ], "members, launch, never checked, then pushed since checked; stars descending inside a tier"
+        assert set(self.checked()) == {"launch/new", "unchecked/big", "unchecked/small", "pushed/app"}
+
+    def test_only_a_seed_no_search_returned_costs_a_repo_request(self) -> None:
+        found = _search_item("seed/found", stars=3000, age_days=100)
+        client = FakeGitHub(
+            search={MOMENTUM: [found]},
+            repos={"seed/alone": _search_item("seed/alone", stars=40, age_days=900)},
+            trees={"seed/found": SKILL_TREE, "seed/alone": SKILL_TREE},
+        )
+        out = cs.collect(_momentum_cfg(seed_repos=["seed/found", "seed/alone"]), client, now=NOW)
+        assert [call for call in client.calls if call[0] == "repo"] == [("repo", "seed/alone")]
+        assert set(out["repos"]) == {"seed/found", "seed/alone"}
+
+    def test_retired_state_files_are_removed(self) -> None:
+        retired = [self.dir / "launch_checked.json", self.dir.parent / "cache" / "skills_etags.json"]
+        for path in retired:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("{}")
+        cs.collect(_launch_cfg(), FakeGitHub(), now=NOW)
+        assert not any(path.exists() for path in retired)
 
 
 def _young(name, stars, age_days, skills=("train-bot",), **extra):

@@ -50,7 +50,9 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
       # GITHUB_TOKEN is enough: every request reads public repositories, and the
-      # unauthenticated quota (60/hr) cannot enumerate ~1,200 repos.
+      # unauthenticated quota (60/hr) cannot read up to 2,500 trees a run
+      # (config/skills.yaml max_tree_requests_per_run). The run logs the quota
+      # it has left as quota_remaining= on the skills_collect_ok line.
       # OPENROUTER_API_KEY is optional: without it, capability assignment stays
       # keyword-only and the board marks those groups `provisional`.
       - name: Collect skill census and build the board
