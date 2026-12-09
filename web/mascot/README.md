@@ -141,7 +141,7 @@ document.addEventListener('bubblebuddy', (e) => {
   const { type, placement, pointerType, perch } = e.detail;
   // type: 'poke' | 'drop' | 'dismiss'
   // placement: 'home' | 'perched' | null (anchored)
-  // pointerType: 'mouse' | 'touch' | 'pen' | 'keyboard'
+  // pointerType: 'mouse' | 'touch' | 'pen' | 'keyboard' | null (unknown)
   // perch: lowercase tag name of the component it sits on, else null
 });
 ```

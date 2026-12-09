@@ -90,7 +90,7 @@ const KEY_DROP_QUIET_MS = 800;   // arrow keys auto-repeat: one keyboard drop on
  *   USAGE_EVENT, buddy -> page:  detail { type, placement, pointerType, perch }
  *     type:        'poke' | 'drop' | 'dismiss' (reader actions only)
  *     placement:   'home' | 'perched' | null (anchored instances)
- *     pointerType: 'mouse' | 'touch' | 'pen' | 'keyboard'
+ *     pointerType: 'mouse' | 'touch' | 'pen' | 'keyboard' | null (unknown)
  *     perch:       lowercase tag name of the component it sits on, else null
  */
 export const REACT_EVENT = 'bubblebuddy:react';
@@ -310,8 +310,9 @@ export function createBubbleBuddy(userOpts = {}) {
       'box-shadow:0 1px 5px rgba(0,0,0,.18)',
     ].join(';');
     dismissBtn.appendChild(face);
-    // A click with no pointer type is the keyboard activating the button.
-    dismissBtn.addEventListener('click', (e) => { report('dismiss', e.pointerType || 'keyboard'); dismiss(); });
+    // A click with detail 0 is the keyboard activating the button; older
+    // Safari sends pointer clicks with no pointer type.
+    dismissBtn.addEventListener('click', (e) => { report('dismiss', e.pointerType || (e.detail === 0 ? 'keyboard' : null)); dismiss(); });
     const show = () => { clearTimeout(peekTimer); dismissBtn.style.opacity = '1'; };
     const hideSoon = (ms) => {
       clearTimeout(peekTimer);
@@ -929,7 +930,9 @@ export function createBubbleBuddy(userOpts = {}) {
     if (destroyed) return;
     wireLifecycleListeners();
     if (document.hidden) { scheduleTimer = setTimeout(appear, 8000); return; }
-    if (deferForScroll && now() - lastScrollT < 1500) { scheduleTimer = setTimeout(appear, 6000); return; }
+    // A summoned cheer belongs to the moment the reader stopped, so it retries
+    // as soon as the scroll can have settled.
+    if (deferForScroll && now() - lastScrollT < 1500) { scheduleTimer = setTimeout(appear, summoned ? 1500 : 6000); return; }
     const ok = await ensureScene();
     if (!ok || destroyed) return; // give up quietly - no retries, no noise
     if (state !== 'hidden') return; // a summon and a scheduled appearance raced
