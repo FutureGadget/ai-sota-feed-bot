@@ -129,6 +129,11 @@
   "brief_source": "a1e1e9b2849173e3",
   "written_at": "2026-12-07T19:16:56.944185+00:00"
  },
+ "ce69ebcce37561c3": {
+  "brief": "作者長期使用 Vercel 的 agent-browser，認同其以穩定元素參照搭配無障礙樹大綱提供給代理的做法，並在自己開發的 myArc 瀏覽器中沿用此模型。myArc 結合 Chromium、ungoogled-chromium 修補與 Rust 核心，CLI 與 MCP 伺服器直接內建於瀏覽器。在 Apple M5 Pro 上以填寫表單的迴圈測試 100 次，agent-browser 中位數為 129.2 ms，myArc 為 1,686.8 ms，慢了 13 倍，主因是 fill 為了方便人類觀看而以約每字元 40 ms 輸入，且頁面穩定判斷與 Unix socket 輪詢也有等待。修正後，背景視窗改用一次性的 Blink InsertText、將等待縮短為 30 ms、保持渲染器 15 秒熱機，並改以阻塞式 accept()，使 fill -q 從 1,165.4 ms 降至 10.1 ms；快照耗時 10.0 ms，優於 agent-browser 的 18.8 ms，預設五指令流程仍略慢（175.5 ms 對 143.7 ms），而 -q 模式則略勝（138.9 ms）。",
+  "brief_source": "d0976962636dadb2",
+  "written_at": "2026-12-09T22:10:54.505291+00:00"
+ },
  "ce6bb4e310bbe2a2": {
   "brief": "思維鏈（CoT）重建看似合理，卻可能錯誤呈現使用工具的 AI 代理在特定執行中採取行動前的作為與所知。在不使用外部工具的非代理式問答任務中，各種 CoT 建構方法的分數相近；一旦換成多輪、使用工具的代理任務，差距便明顯拉大，整體語意相似度與執行忠實度之間的落差也隨之浮現。研究提出基準測試與評估框架 TraceWitness，針對指定的執行過程評估每份重建結果，並以確定性驗證器檢查逐字引述、事件參照與事件順序。在七種方法中，六種可產生可評分的重建，另一種因適用性受時間限制，無法在現有模型上重現。在 Web-Bench 上，Trace Inversion 與原生 CoT 的語意相似度為 71.75/100，但平均僅還原 16.21% 的標註步驟。資料集已發布於 Hugging Face，評估器則公開於 GitHub。",
   "brief_source": "c80c08f88cb60f12",

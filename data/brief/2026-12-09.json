@@ -1,42 +1,44 @@
 {
  "date": "2026-12-09",
  "diagnostics": {
-  "admitted": 2,
-  "candidates": 561,
-  "duplicate_url": 9,
-  "items": 91,
-  "keeps": 284,
-  "new": 2,
-  "off_topic": 64,
-  "prior_story": 62,
+  "admitted": 8,
+  "candidates": 597,
+  "duplicate_url": 11,
+  "items": 99,
+  "keeps": 298,
+  "new": 8,
+  "off_topic": 70,
+  "prior_story": 63,
   "rejected_gate": {
-   "insufficient_evidence": 29,
-   "judge_drop": 48,
-   "off_topic": 64,
-   "score_low": 112
+   "insufficient_evidence": 31,
+   "judge_drop": 54,
+   "off_topic": 70,
+   "score_low": 121
   },
   "rejected_quota": {
-   "role_quota": 134
+   "role_quota": 137
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 130,
+   "role_quota:new": 133,
    "role_quota:noise": 3,
    "role_quota:release": 1
   },
-  "releases": 25,
-  "reviews": 140,
+  "releases": 26,
+  "reviews": 151,
   "role_counts": {
    "community": 1,
-   "first_party": 1
+   "first_party": 3,
+   "practitioner": 3,
+   "release": 1
   },
-  "role_quota_exempted": 2,
+  "role_quota_exempted": 3,
   "run_candidates": 140,
   "source_quota_exempted": 9,
-  "stale_story": 15,
+  "stale_story": 16,
   "stamped_previous_day": 0,
-  "stories": 307,
-  "unjudged": 30,
-  "updated": 14,
+  "stories": 320,
+  "unjudged": 32,
+  "updated": 11,
   "written": true
  },
  "items": {
@@ -92,7 +94,7 @@
    "time_decay_factor": null,
    "title": "Show HN: Agent War Room – run Claude and Gemini agents as a capped team on Mac",
    "traction": {
-    "github_stars": 1,
+    "github_stars": 2,
     "hn_comments": 0,
     "hn_points": 1
    },
@@ -159,6 +161,61 @@
    "utility_basis": "reader",
    "v2_slot": "frontier_corporate",
    "why_it_matters": ""
+  },
+  "model:claude|ver:2.1|title:claude code v2 1 341": {
+   "admission_rank": 92,
+   "admitted_at": "2026-12-09T22:09:56.707239+00:00",
+   "also_covered": [],
+   "brief": "The release adds customHeadersHelper, a setting that runs a command to attach HTTP headers, including short-lived tokens, to model requests for gateways that require them. Sessions that set defaultMode to default at the top level of managed or user settings now start in manual mode instead of auto mode. Several fixes address remote MCP servers that prompted repeated sign-ins and dropped answers, images being dropped from conversations, and compaction failing with many large images or large file reads. Background and scheduled sessions are corrected to stop duplicate runs, repeated prompts after restarts, and loss of sign-in on macOS after logout. Other fixes cover memory growth of a gigabyte or more when editing large files repeatedly, hangs of up to 10 minutes in doctor, update, and plugin installs when npm or git stalls, and Claude Code overwriting another program's edits to settings.json.",
+   "content_excerpt": "What's changed Added customHeadersHelper , a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token Fixed sessions starting in auto mode when \"defaultMode\": \"default\" is at the top level of your managed or user settings; they now start in manual mode Fixed plugins and skills from your claude.ai account not syncing when DISABLE_TELEMETRY or DO_NOT_TRACK is set, or when your editor's telemetry is off in VS Code Fixed remote MCP servers asking you to sign in again after several sessions used them at once, and your answer to a server's question sometimes being lost Fixed images sometimes being dropped from the conversation Fixed compaction failing in conversations with many large images, and some turns that read many large files ending with \"Autocompact is thrashing\" Fixed scheduled tasks sometimes running in several sessions at once, or not running in a background session that was restarted Fixed background sessions sometimes repeating their first prompt or a tool call after a restart Fixed background sessions on macOS losing their sign-in and network access after you log out of your Mac; they now restart the next time you open claude agents Fixed auto mode denying some actions on models such as Sonnet 5.5 and Haiku 5.5; its notice about billed safety checks now waits for your answer Fixed \"Always allow\" rules being asked for again after you accept a plan in the desktop app or an IDE Fixed resumed sessions sometimes missing earlier messages in claude -p , and refusing edits to files that hadn't changed Fixed claude -p printing a blank line, instead of the error, when a built-in command such as /compact fails Fixed /model and /fast sometimes saying that fast mode is on when it isn't Fixed memory growing by a gigabyte or more when Claude edits large files many times in one turn, in the desktop app, VS Code and claude -p Fixed Claude working outside its worktree after you rewind or edit a message in the desktop app Fixed Claude's pkill commands on macOS sometimes ending other sessions in the desktop app Fixed claude doctor , claude update , /status and plugin installs hanging for up to 10 minutes when npm or git doesn't respond Fixed freezes when you expand a very large diff, import another agent's settings with thousands of MCP servers, or change thousands of files that a FileChanged hook watches Fixed finished subagents not getting your messages after you move a session to the background Fixed the agents view",
+   "first_seen": "2026-12-09T22:09:56.707239+00:00",
+   "id": "d91f2d76ebc76c61",
+   "image_url": null,
+   "judge_category": "release_note",
+   "judge_category_confidence": 0.85,
+   "judge_evidence_chars": 13446,
+   "judge_judged_at": "2026-12-09T22:09:17.796798+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.03,
+   "judge_signals": {
+    "corporate_marketing": 0.02,
+    "keep": 0.03,
+    "platform_relevant": 0.97,
+    "release_lane": 0.97
+   },
+   "judge_verdict": "drop",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
+   "llm_category": "release",
+   "matched_topics": [
+    "agent",
+    "claude code"
+   ],
+   "prefilter_score": 1.97,
+   "published": "2026-12-09T20:25:55Z",
+   "rank_at_first_seen": 92,
+   "release_tier": "major",
+   "score_at_first_seen": 1.55,
+   "seen_count": 1,
+   "slot": "agent_tooling_releases",
+   "source": "claude_code_releases",
+   "source_count": 1,
+   "source_role": "release",
+   "source_tune": 0.0,
+   "story_cluster_id": "4c40dde8694f2e96",
+   "story_key": "model:claude|ver:2.1|title:claude code v2 1 341",
+   "summary_1line": "Anthropic's claude-code v2.1.341 adds a customHeadersHelper setting for gateway token headers and fixes a long list of session, MCP, memory, and settings bugs.",
+   "time_decay_factor": 0.983,
+   "title": "claude-code v2.1.341",
+   "traction": {
+    "github_stars": 158674
+   },
+   "type": "release",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+   "utility": 1.55,
+   "utility_basis": "release:major",
+   "v2_slot": "agent_tooling_releases",
+   "why_it_matters": "Matches feed focus: agent, claude code."
   },
   "model:codex|title:hi harness turn codex pi or openclaw into a personal agent that remembers the pl": {
    "admission_rank": 3,
@@ -273,7 +330,7 @@
    "time_decay_factor": null,
    "title": "codex rust-v0.175.0",
    "traction": {
-    "github_stars": 137764
+    "github_stars": 137772
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
@@ -334,7 +391,7 @@
    "time_decay_factor": 0.999,
    "title": "codex rust-v0.176.0-alpha.10.1",
    "traction": {
-    "github_stars": 137764
+    "github_stars": 137772
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.10.1",
@@ -393,7 +450,7 @@
    "time_decay_factor": null,
    "title": "codex rust-v0.176.0-alpha.45",
    "traction": {
-    "github_stars": 137764
+    "github_stars": 137772
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.45",
@@ -454,7 +511,7 @@
    "time_decay_factor": 0.99,
    "title": "codex rust-v0.177.0-alpha.1",
    "traction": {
-    "github_stars": 137764
+    "github_stars": 137772
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.1",
@@ -515,7 +572,7 @@
    "time_decay_factor": 0.996,
    "title": "codex rust-v0.177.0-alpha.2",
    "traction": {
-    "github_stars": 137764
+    "github_stars": 137772
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.2",
@@ -574,7 +631,7 @@
    "time_decay_factor": null,
    "title": "codex rust-v0.177.0-alpha.3",
    "traction": {
-    "github_stars": 137764
+    "github_stars": 137772
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.3",
@@ -582,6 +639,66 @@
    "utility_basis": "release:minor",
    "v2_slot": "agent_tooling_releases",
    "why_it_matters": "Matches feed focus: codex."
+  },
+  "model:gemini|title:bringing context to gemini agent introducing 20 partner plugins and 300 connecto": {
+   "admission_rank": 94,
+   "admitted_at": "2026-12-09T22:09:56.707239+00:00",
+   "also_covered": [],
+   "brief": "Google Cloud is introducing partner plugins for its Gemini agent, starting with an initial cohort of more than 20 validated hero plugins and day-one support for over 300 Model Context Protocol (MCP) connectors. Unlike a standalone connector, which only links the agent to an app, a partner plugin pairs the MCP connection with skills written by the software provider that teach the agent multi-step workflows without complex prompting. The plugins are built on governance controls: Gemini queries data in place through authenticated APIs, customer data is not used to train Google foundation models, and plugins inherit each user's OAuth 2.0 credentials and role-based access control. Admins can also configure human-in-the-loop approval gates for actions such as updating tickets, modifying records, or publishing communications, pausing the agent for confirmation before it executes. Early Access Program customers including AirAsia Next, BBVA, Capgemini, Deloitte and Pyl.Tech are cited as already using the agent to orchestrate workflows across existing tools.",
+   "content_excerpt": "",
+   "first_seen": "2026-12-09T22:09:56.707239+00:00",
+   "id": "c5d1ea9eb12365db",
+   "image_url": "https://storage.googleapis.com/gweb-cloudblog-publish/images/logo_wall.max-600x600.jpg",
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.47,
+   "judge_evidence_chars": 30026,
+   "judge_judged_at": "2026-12-09T22:09:17.798927+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.75,
+   "judge_signals": {
+    "corporate_marketing": 0.26,
+    "keep": 0.75,
+    "platform_relevant": 0.93,
+    "release_lane": 0.18
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agentic",
+    "eval"
+   ],
+   "prefilter_score": 1.787,
+   "published": "Wed, 09 Dec 2026 14:30:00 +0000",
+   "rank_at_first_seen": 94,
+   "reader": {
+    "actionable": 0.48,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.47,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.6475,
+   "release_tier": null,
+   "score_at_first_seen": 0.6475,
+   "seen_count": 1,
+   "slot": "cloud_platform_updates",
+   "source": "google_cloud_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "d5e382bbeeb7f1c8",
+   "story_key": "model:gemini|title:bringing context to gemini agent introducing 20 partner plugins and 300 connecto",
+   "summary_1line": "Google Cloud launches 20+ partner plugins for the Gemini agent, starting with validated hero plugins, plus day-one support for 300+ Model Context Protocol connectors on Team and Enterprise plans.",
+   "time_decay_factor": 0.897,
+   "title": "Bringing context to Gemini agent: Introducing 20+ partner plugins and 300+ connectors",
+   "type": "news",
+   "url": "https://cloud.google.com/blog/topics/partners/introducing-partner-plugins/",
+   "utility": 0.6475,
+   "utility_basis": "reader",
+   "v2_slot": "cloud_platform_updates",
+   "why_it_matters": "Matches feed focus: agentic, eval."
   },
   "model:gemini|title:scaling the gemini agent for every business": {
    "admission_rank": 72,
@@ -768,6 +885,64 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "model:vllm|title:how vllm and nvidia nim accelerate open model inference": {
+   "admission_rank": 99,
+   "admitted_at": "2026-12-09T22:09:56.707239+00:00",
+   "also_covered": [],
+   "brief": "NVIDIA NIM packages vLLM with validated profiles for specific models and GPUs, so teams can start from a tuned configuration when a compatible optimized profile exists. The community-maintained vLLM Recipes specify the quantization format, parallelism strategy, context length, speculative decoding, and prefill/decode disaggregation for targets including H100, H200, B200, B300, and Grace Blackwell, and are also published as JSON that tools and agents can consume. Much of the Blackwell support came from more than a hundred pull requests co-developed with NVIDIA engineers, covering FlashInfer kernels for FP8 attention and NVFP4 GEMMs, MoE backends, FP8 KV cache, async scheduling, and disaggregated serving. An automated workflow tunes each model and GPU combination and ships the results as NIM profiles, and at startup vLLM-based NIM selects a profile matching the detected hardware.",
+   "content_excerpt": "vLLM powers NVIDIA NIM deployments for a wide range of open language and vision-language models, including NVIDIA Nemotron 3.5 Super VL, MiniMax-M3, Qwen3.8-Flash-Next, and Kimi K3. NVIDIA NIM packages vLLM with validated profiles for specific models and GPUs, so developers can start with a tuned serving configuration when a compatible optimized profile is available. When open model weights land, the hard question every team asks next is: how do I run and serve this model, on my hardware, for my workload efficiently? Answering it has traditionally meant reading a model card, guessing at engine flags, benchmarking, and repeating until the numbers look acceptable. Through vLLM Recipes , the community maintains structured, per-model serving guides that specify the exact configuration for a given model and hardware target, covering NVIDIA H100, H200, B200, B300, and Grace Blackwell systems. Each recipe captures what actually matters in practice: the quantization format, parallelism strategy, context length, whether speculative decoding applies, and whether prefill and decode should be disaggregated. Developers pick a model and a hardware target and copy the vllm serve command that runs. The recipes are also published as machine-readable JSON so tools and agents can consume them directly, and serve_with_recipe.sh fetches the current recipe at runtime and launches the engine in one step. Much of the performance those recipes encode comes from joint engineering efforts between vLLM and NVIDIA engineering teams. Enabling NVIDIA Blackwell in vLLM spanned more than a hundred pull requests developed with NVIDIA engineers: FlashInfer kernels for FP8 attention and NVFP4 GEMMs, MoE backends, FP8 KV cache, async scheduling, and disaggregated serving. The result is that a recipe calling for NVFP4 on a B200 is not an aspiration. It is a tested path built on kernels both teams worked on together. Performance-optimized NVIDIA NIM microservices build on vLLM and its community recipes, turning tested serving configurations into defaults. An automated optimization workflow starts with vLLM engine defaults, existing NIM profiles, and published recipes, tunes each model and GPU combination, and ships the result as a validated NIM profile developers can use out of the box. At startup, vLLM-based NIM uses hardware-aware profile selection to choose a profile for the detected hardware and launch vLLM with that profile’s settings. When a compatible optimized profile is available, NIM",
+   "first_seen": "2026-12-09T22:09:56.707239+00:00",
+   "id": "19112427b0589743",
+   "image_url": null,
+   "judge_category": "inference_serving",
+   "judge_category_confidence": 0.99,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2026-12-09T22:09:17.799432+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.83,
+   "judge_signals": {
+    "corporate_marketing": 0.09,
+    "keep": 0.83,
+    "platform_relevant": 0.98,
+    "release_lane": 0.07
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.416,
+   "published": "Mon, 07 Dec 2026 00:00:00 GMT",
+   "rank_at_first_seen": 99,
+   "reader": {
+    "actionable": 0.54,
+    "distance": "adjacent",
+    "job": "noise",
+    "measured": 0.05,
+    "rubric": "reader-v1",
+    "stale": 0.5272
+   },
+   "reader_score": 0.0054,
+   "release_tier": null,
+   "score_at_first_seen": 0.0054,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "vllm_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "fade0b10a6123fde",
+   "story_key": "model:vllm|title:how vllm and nvidia nim accelerate open model inference",
+   "summary_1line": "vLLM powers NVIDIA NIM deployments for several open language and vision-language models, and vLLM Recipes provide per-model, per-hardware serving configurations that developers can run directly.",
+   "time_decay_factor": 0.554,
+   "title": "How vLLM and NVIDIA NIM Accelerate Open Model Inference",
+   "type": "news",
+   "url": "https://vllm.ai/blog/2026-12-07-vllm-nvidia-nim-open-model-inference",
+   "utility": 0.0054,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": ""
+  },
   "story|title:a unified merge calculus for learning rate scaling on neural computation graphs": {
    "admission_rank": 27,
    "admitted_at": "2026-12-09T02:09:53.508545+00:00",
@@ -852,7 +1027,7 @@
     "release_lane": 0.19
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "frontier_product",
    "matched_topics": [],
    "prefilter_score": 1.995,
@@ -868,7 +1043,7 @@
    "reader_score": 0.6177,
    "release_tier": null,
    "score_at_first_seen": 0.6177,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "vendor_general_updates",
    "source": "aws_ml_blog",
    "source_count": 1,
@@ -1019,7 +1194,7 @@
    "judge_error": "insufficient_evidence",
    "judge_evidence_chars": 190,
    "judge_verdict": "unjudged",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1030,7 +1205,7 @@
    "rank_at_first_seen": 77,
    "release_tier": null,
    "score_at_first_seen": 0.0,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "video_watch",
    "source": "ai_native_dev",
    "source_count": 1,
@@ -1099,7 +1274,7 @@
    "time_decay_factor": 0.995,
    "title": "AI Engineering Learning Resources",
    "traction": {
-    "github_stars": 82804,
+    "github_stars": 82819,
     "hn_comments": 0,
     "hn_points": 1
    },
@@ -1444,7 +1619,7 @@
     "release_lane": 0.24
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1462,7 +1637,7 @@
    "reader_score": 0.6235,
    "release_tier": null,
    "score_at_first_seen": 0.6235,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_analysis",
    "source": "langchain_blog",
    "source_count": 1,
@@ -1746,7 +1921,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.886,
@@ -1763,7 +1938,7 @@
    "reader_score": 0.264,
    "release_tier": null,
    "score_at_first_seen": 0.264,
-   "seen_count": 12,
+   "seen_count": 13,
    "slot": "research_watch",
    "source": "arxiv_llm_reliability",
    "source_count": 1,
@@ -2491,7 +2666,7 @@
     "platform_relevant": 0.98
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.262,
@@ -2508,7 +2683,7 @@
    "reader_score": 0.1649,
    "release_tier": null,
    "score_at_first_seen": 0.1649,
-   "seen_count": 19,
+   "seen_count": 20,
    "slot": "practitioner_posts",
    "source": "x_googlecloudtech",
    "source_count": 1,
@@ -2609,7 +2784,7 @@
     "release_lane": 0.07
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -2627,7 +2802,7 @@
    "reader_score": 0.5557,
    "release_tier": null,
    "score_at_first_seen": 0.5557,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "cloud_platform_updates",
    "source": "databricks_blog",
    "source_count": 1,
@@ -2731,7 +2906,7 @@
     "release_lane": 0.18
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.997,
@@ -2747,7 +2922,7 @@
    "reader_score": 0.2091,
    "release_tier": null,
    "score_at_first_seen": 0.2091,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -2764,6 +2939,70 @@
    "utility_basis": "reader",
    "v2_slot": "practitioner_analysis",
    "why_it_matters": ""
+  },
+  "story|title:i beat vercel s agent browser": {
+   "admission_rank": 96,
+   "admitted_at": "2026-12-09T22:09:56.707239+00:00",
+   "also_covered": [],
+   "brief": "The author built myArc, a browser that pairs Chromium with ungoogled-chromium patches and a Rust core, and runs the agent CLI and MCP server inside it rather than launching a second Chrome. In a 100-run benchmark on an Apple M5 Pro, myArc 2026.12.07.10 took 1,686.8 ms median against agent-browser 0.45.0's 129.2 ms, mainly because fill typed at human pace and the page settle check waited 250 ms. The fix in #10 detects background windows and switches fill to one-shot Blink InsertText, reduces the settle wait to 30 ms, keeps the renderer warm for 15 seconds, and makes the Unix socket block on accept(). The -q flag skips the snapshot and the new myarc batch command runs several actions against one snapshot. On the rerun with myArc 2026.12.09.1, fill -q fell to 10.1 ms, and a default five-command run took 175.5 ms against agent-browser's 143.7 ms.",
+   "content_excerpt": "I've used Vercel's agent-browser since it shipped. And I think Chris Tate is a genius for his approach on it. Giving an agent an accessibility outline with stable element refs is a genuinely good idea, and I borrowed that model for myArc. Arc is effectively dead, so I started building myArc to keep the browsing I liked. It pairs Chromium with ungoogled-chromium patches and a fast Rust core. Since I already have the browser, launching a second Chrome for an agent felt wrong. The tabs, sessions, renderer, and accessibility tree are right there, so the CLI and MCP server can live inside it too. Then I ran a benchmark comparing agent-browser 0.45.0 with myArc 2026.12.07.10 on an Apple M5 Pro. Both were opening a webpage with a form and filling it, in a loop 100 times, alternating which tool went first, and checked the expected result every run. agent-browser finished at 129.2 ms median; myArc took 1,686.8 ms , 13× slower. 😮 Why??? The worst offender was fill , at 1,165.4 ms against 16.6 ms. That was the form typing. I had designed it for someone watching the screen. fill typed at roughly 40 ms per character, and the browser compared page outlines 250 ms apart to decide if the page had settled. On top of that, the Unix socket slept 50 ms whenever an idle accept() found no connection. Watching an agent is useful, when you want . In a background window... not so much. The fix in #10 checks whether the Agent Profile window is active on that tab. If it is, myArc keeps the human-paced typing. If it's in the background, fill uses one-shot Blink InsertText , still firing the paste , beforeinput , and input events a real edit would. Background runs also wait 30 ms instead of 250 ms for the page to settle, and a 15-second stay_awake keeps the renderer warm between commands. The Unix socket now blocks on UnixListener::accept() instead of polling. On the CLI side, -q / --quiet skips the fresh snapshot and returns ok so you can keep using existing element refs, and myarc batch sends several actions against one snapshot in a single request. Same M5 Pro, same local form, 100 alternated runs comparing agent-browser 0.45.0 against myArc 2026.12.09.1 (all 100/100 verified): fill -q dropped from 1,165.4 ms to 10.1 ms, a 115× reduction . A snapshot takes 10.0 ms against agent-browser's 18.8 ms. Default five-command runs still trail agent-browser (175.5 ms vs 143.7 ms), while -q edges it out at 138.9 ms (p95 151.7 ms vs 160.3 ms). In practice, you don't run fill and click as separ",
+   "first_seen": "2026-12-09T22:09:56.707239+00:00",
+   "id": "9c0e46d72a694eac",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.94,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-09T22:09:17.797434+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.92,
+   "judge_signals": {
+    "corporate_marketing": 0.03,
+    "keep": 0.92,
+    "platform_relevant": 0.96,
+    "release_lane": 0.1
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.94,
+   "published": "Wed, 09 Dec 2026 21:09:30 +0000",
+   "rank_at_first_seen": 96,
+   "reader": {
+    "actionable": 0.68,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.98,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.3593,
+   "release_tier": null,
+   "score_at_first_seen": 0.3593,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": -0.006,
+   "story_cluster_id": "70d2790955df7153",
+   "story_key": "story|title:i beat vercel s agent browser",
+   "summary_1line": "A developer benchmarks their Chromium-based myArc browser against Vercel's agent-browser 0.45.0, finding it 13× slower at first, then cutting fill latency to 10.1 ms via background-mode changes.",
+   "time_decay_factor": 0.986,
+   "title": "I beat Vercel's agent-browser",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://mauriciowolff.com/blog/i-beat-agent-browser",
+   "utility": 0.3593,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:imitation imports a teacher s mistakes selection entrenches the student s own": {
    "admission_rank": 8,
@@ -3576,6 +3815,63 @@
    "v2_slot": "community_signal",
    "why_it_matters": ""
   },
+  "story|title:open sourcing the new security audit skill built from the bugs we found and the": {
+   "admission_rank": 93,
+   "admitted_at": "2026-12-09T22:09:56.707239+00:00",
+   "also_covered": [],
+   "brief": "Cloudflare has released a new open-source version of its security-audit tool, which began as a skill with over 80,000 GitHub stars and is now described as a harness. The tool runs on any modern frontier model rather than requiring a specialized cyber model, and Cloudflare says it finds bugs that other open-source tools miss. A full audit of a typical service costs roughly $15 to $100 in model spend, which makes large codebases feasible to scan. Cloudflare says the harness is far more efficient than the first version and has been run at scale on its internal services. The article argues that teams should fix the underlying invariant that code relies on, not only the individual bug, because agent-written changes can silently break assumptions behind deferred fixes.",
+   "content_excerpt": "Every security team is racing to find and fix vulnerabilities before AI-assisted attackers do. In June, before most teams had a playbook for this, we open-sourced security-audit-skill alongside our post on building a vulnerability research harness . It has since become the most-starred security skill on GitHub, with over 80,000 stars, so we thought it was time to repay the love and share a new and improved version. Today we’re releasing that new version open source, built from everything we’ve learned about finding bugs in source code. It doesn’t need access to a special cyber model: we built it to run on whatever modern frontier model you already use. It finds bugs that other open source tools miss, and tries to really come to grips with your codebase. A full audit of a typical service costs about $15 to $100 in model spend, so it’s feasible to do it even on large codebases. In our earlier blog posts, we talked about why a skill doesn’t really cut it, so why are we releasing a skill? Well, it’s not really a skill anymore. It’s kind of a harness pretending to be a skill. It’s much more efficient than the first version, and we’ve been running it at scale on our internal services to find and fix bugs before they become problems. “The only caller passes trusted input.” “It’s behind the firewall.” “It needs admin first.” Every team has a list of bugs that are real but not worth fixing yet, and every one of them comes with a reason like these. They’re reasonable calls. We’ve made plenty of them ourselves. Each of those reasons depends on something else staying true: a caller, a firewall rule, a config default, a dependency, adjacent code. That used to change slowly. It doesn’t anymore. Agents are writing a lot of code now, and fast. An agent adding a feature reads the function in front of it. It doesn’t read the ticket that says the function was only safe because of who called it. Every new caller, config change, and dependency bump is another chance for one of those reasons to stop being true, and nobody goes back to re-read the backlog when it happens. At the same time, models are getting good at finding and exploiting bugs. They read code faster than any of us, they don’t get bored, and nobody has told them which techniques are meant to be hard. We see AI-driven exploitation in our own bug bounty reports, and we know we’re not the only ones. So what you want to fix is the invariant, not just the bug. Work out the rule the code is quietly relying on, like “re",
+   "first_seen": "2026-12-09T22:09:56.707239+00:00",
+   "id": "0b45cc8ba8617e78",
+   "image_url": "https://blog.cloudflare.com/_emdash/api/media/file/01M9E1GHQPFS2YHCMV16098QJY.png",
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.75,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-09T22:09:17.797358+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.8,
+   "judge_signals": {
+    "corporate_marketing": 0.1,
+    "keep": 0.8,
+    "platform_relevant": 0.95,
+    "release_lane": 0.14
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.948,
+   "published": "Wed, 09 Dec 2026 20:27:24 GMT",
+   "rank_at_first_seen": 93,
+   "reader": {
+    "actionable": 0.72,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.83,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.774,
+   "release_tier": null,
+   "score_at_first_seen": 0.774,
+   "seen_count": 1,
+   "slot": "cloud_platform_updates",
+   "source": "cloudflare_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "2c8dee39160f24e1",
+   "story_key": "story|title:open sourcing the new security audit skill built from the bugs we found and the",
+   "summary_1line": "Cloudflare open-sources a new version of its security-audit skill, now a harness that runs on any modern frontier model and costs about $15 to $100 per audit of a typical service.",
+   "time_decay_factor": 0.976,
+   "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+   "type": "news",
+   "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+   "utility": 0.774,
+   "utility_basis": "reader",
+   "v2_slot": "cloud_platform_updates",
+   "why_it_matters": ""
+  },
   "story|title:perks reminder credit card perks memory for ai agents mcp and cli": {
    "admission_rank": 5,
    "admitted_at": "2026-12-09T01:09:58.383574+00:00",
@@ -3695,7 +3991,7 @@
    "time_decay_factor": 0.969,
    "title": "Show HN: ponytail-sec – security review skills for AI coding agents",
    "traction": {
-    "github_stars": 65,
+    "github_stars": 66,
     "hn_comments": 0,
     "hn_points": 1
    },
@@ -4015,6 +4311,62 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:skill update introducing design scan and behavioral checker agents": {
+   "admission_rank": 97,
+   "admitted_at": "2026-12-09T22:09:56.707239+00:00",
+   "also_covered": [],
+   "content_excerpt": "",
+   "first_seen": "2026-12-09T22:09:56.707239+00:00",
+   "id": "c6130352ee6540cc",
+   "image_url": null,
+   "judge_evidence_chars": 571,
+   "judge_judged_at": "2026-12-09T22:09:17.799144+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "opinion-quality-v1",
+   "judge_score": 0.54,
+   "judge_signals": {
+    "filler": 0.11,
+    "keep": 0.54,
+    "platform_relevant": 0.95
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.742,
+   "published": "2026-12-09T14:59:39.000Z",
+   "publisher_name": "Kevin Z (@kzdagoof)",
+   "rank_at_first_seen": 97,
+   "reader": {
+    "actionable": 0.49,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.03,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.1773,
+   "release_tier": null,
+   "score_at_first_seen": 0.1773,
+   "seen_count": 1,
+   "slot": "practitioner_posts",
+   "source": "x_kzdagoof",
+   "source_count": 1,
+   "source_role": "practitioner",
+   "source_tune": 0.0,
+   "story_cluster_id": "a6a8c7276a628c94",
+   "story_key": "story|title:skill update introducing design scan and behavioral checker agents",
+   "summary_1line": "Kevin Z announces a skill update adding Design Scan and Behavioral Checker subagents to steer game bot training toward more human-like play and avoid hidden rules and sim bugs.",
+   "time_decay_factor": 0.903,
+   "title": "Skill update - Introducing Design Scan and Behavioral Checker Agents.",
+   "type": "opinion",
+   "url": "https://x.com/kzdagoof/status/2130678768780152954",
+   "utility": 0.1773,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_posts",
+   "why_it_matters": "Matches feed focus: agent."
+  },
   "story|title:slashbooks open source bookkeeping your ai agent runs": {
    "admission_rank": 39,
    "admitted_at": "2026-12-09T04:08:47.062259+00:00",
@@ -4251,7 +4603,7 @@
    "time_decay_factor": 0.987,
    "title": "Show HN: The coding agent for LLMs that run on your own machine. Warm KV fcache",
    "traction": {
-    "github_stars": 1,
+    "github_stars": 2,
     "hn_comments": 0,
     "hn_points": 2
    },
@@ -4285,7 +4637,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "research",
    "matched_topics": [
     "agent"
@@ -4303,7 +4655,7 @@
    "reader_score": 0.4007,
    "release_tier": null,
    "score_at_first_seen": 0.4007,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "research_watch",
    "source": "anthropic_research",
    "source_count": 1,
@@ -4678,13 +5030,69 @@
    "time_decay_factor": 0.688,
    "title": "Vidu-S3: The open-source repository for Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
    "traction": {
-    "github_stars": 1090
+    "github_stars": 1106
    },
    "type": "news",
    "url": "https://github.com/shengshu-ai/Vidu-S3",
    "utility": 0.0485,
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
+   "why_it_matters": "Matches feed focus: agent."
+  },
+  "story|title:we re doing a webinar on how to build a knowledge factory tomorrow link below": {
+   "admission_rank": 98,
+   "admitted_at": "2026-12-09T22:09:56.707239+00:00",
+   "also_covered": [],
+   "content_excerpt": "",
+   "first_seen": "2026-12-09T22:09:56.707239+00:00",
+   "id": "2dd1135d5b5f9f4a",
+   "image_url": null,
+   "judge_evidence_chars": 1097,
+   "judge_judged_at": "2026-12-09T22:09:17.798042+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "opinion-quality-v1",
+   "judge_score": 0.66,
+   "judge_signals": {
+    "filler": 0.08,
+    "keep": 0.66,
+    "platform_relevant": 0.96
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.903,
+   "published": "2026-12-09T19:41:45.000Z",
+   "publisher_name": "Harrison Chase (@hwchase17)",
+   "rank_at_first_seen": 98,
+   "reader": {
+    "actionable": 0.21,
+    "distance": "core",
+    "job": "noise",
+    "measured": 0.02,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.0128,
+   "release_tier": null,
+   "score_at_first_seen": 0.0128,
+   "seen_count": 1,
+   "slot": "practitioner_posts",
+   "source": "x_hwchase17",
+   "source_count": 1,
+   "source_role": "practitioner",
+   "source_tune": 0.0,
+   "story_cluster_id": "484a87ce5f17a2e5",
+   "story_key": "story|title:we re doing a webinar on how to build a knowledge factory tomorrow link below",
+   "summary_1line": "Harrison Chase promotes a webinar on building knowledge factories, arguing that background curation agents are persistent agents and that his alpha runs on LangSmith Managed Agents.",
+   "time_decay_factor": 0.965,
+   "title": "we're doing a webinar on \"how to build a knowledge factory\" tomorrow (link below)",
+   "type": "opinion",
+   "url": "https://x.com/hwchase17/status/2130749763184377980",
+   "utility": 0.0128,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_posts",
    "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:what 3 quadrillion tokens processed on openrouter show about ai economy in 2026": {
@@ -4991,7 +5399,7 @@
    "time_decay_factor": 0.987,
    "title": "wrap-anything: Agent skill that turns any data into Wrapped-style year-in-review videos",
    "traction": {
-    "github_stars": 329
+    "github_stars": 337
    },
    "type": "news",
    "url": "https://github.com/Butter-Creatives/wrap-anything",
@@ -4999,6 +5407,61 @@
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent, codex, claude code."
+  },
+  "story|title:yesterday we wrote about persistent agents": {
+   "admission_rank": 95,
+   "admitted_at": "2026-12-09T22:09:56.707239+00:00",
+   "also_covered": [],
+   "content_excerpt": "",
+   "first_seen": "2026-12-09T22:09:56.707239+00:00",
+   "id": "4c5eed58a8f608eb",
+   "image_url": null,
+   "judge_evidence_chars": 549,
+   "judge_judged_at": "2026-12-09T22:09:17.798592+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "opinion-quality-v1",
+   "judge_score": 0.42,
+   "judge_signals": {
+    "filler": 0.14,
+    "keep": 0.42,
+    "platform_relevant": 0.98
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
+   "llm_category": "",
+   "matched_topics": [],
+   "prefilter_score": 1.841,
+   "published": "2026-12-09T18:00:29.000Z",
+   "publisher_name": "Harrison Chase (@hwchase17)",
+   "rank_at_first_seen": 95,
+   "reader": {
+    "actionable": 0.56,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.02,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.5538,
+   "release_tier": null,
+   "score_at_first_seen": 0.5538,
+   "seen_count": 1,
+   "slot": "practitioner_posts",
+   "source": "x_hwchase17",
+   "source_count": 1,
+   "source_role": "practitioner",
+   "source_summary_1line": "yesterday we wrote about persistent agents today we're introducing the easiest way to build and ship them https://smith.langchain.com/try/studio/ Quoting LangChain (@LangChain): Introducing LangSmith Managed Agents. Ship persistent agents without months of infra work. ✅ Build in ",
+   "source_tune": null,
+   "story_cluster_id": "def65bbd872910b0",
+   "story_key": "story|title:yesterday we wrote about persistent agents",
+   "summary_1line": "Harrison Chase points to LangChain's new LangSmith Managed Agents, which offer built-in schedules, memory, sandboxes, and per-user auth, and link to a free build offer through 12/31.",
+   "time_decay_factor": null,
+   "title": "yesterday we wrote about persistent agents",
+   "type": "opinion",
+   "url": "https://x.com/hwchase17/status/2130724278219977095",
+   "utility": 0.5538,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_posts",
+   "why_it_matters": ""
   },
   "story|variant:image,nano|title:nano banana 3 can do promptable visual perception it handles image generation 2d": {
    "admission_rank": 71,
@@ -5019,7 +5482,7 @@
     "platform_relevant": 0.55
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.973,
@@ -5036,7 +5499,7 @@
    "reader_score": 0.05,
    "release_tier": null,
    "score_at_first_seen": 0.05,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "practitioner_posts",
    "source": "x__philschmid",
    "source_count": 1,
@@ -5254,7 +5717,7 @@
     "platform_relevant": 0.93
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.763,
@@ -5271,7 +5734,7 @@
    "reader_score": 0.6996,
    "release_tier": null,
    "score_at_first_seen": 0.6996,
-   "seen_count": 19,
+   "seen_count": 20,
    "slot": "practitioner_posts",
    "source": "x_googlecloudtech",
    "source_count": 1,
@@ -5312,7 +5775,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T20:10:51.539025+00:00",
+   "last_seen": "2026-12-09T22:09:56.707239+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.992,
@@ -5328,7 +5791,7 @@
    "reader_score": 0.2617,
    "release_tier": null,
    "score_at_first_seen": 0.2617,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "huggingface_blog",
    "source_count": 1,
@@ -5587,5 +6050,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-09T20:10:51.539025+00:00"
+ "updated_at": "2026-12-09T22:09:56.707239+00:00"
 }
