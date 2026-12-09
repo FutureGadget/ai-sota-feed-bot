@@ -53,6 +53,19 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06318v1"
  },
+ "027a947042040b4f": {
+  "content_excerpt": "NVIDIA’s new Rubin GPUs promise world-beating performance for memory- and compute-intensive AI workloads and better performance per dollar than all GPU generations preceding them. At Modal, we’ve been working with these GPUs extensively, including to optimize the end-to-end performance of frontier, trillion-parameter open-weights models like Kimi K3.1 Pro , as depicted below. We’ve previously talked about our general approach to high-interactivity coding agent serving and done deep dives into our work on state-of-the-art speculative decoding techniques and on the FlashAttention-4 kernel . The focus here is on the internals of Rubin chips that are relevant to kernel engineers, preceded by a quick summary that's of more general interest. With new hardware, we start with two things: understanding any new affordances and building a roofline model that establishes peak rate for different ratios of arithmetic and memory throughput when using those affordances. There’s not much by way of new affordances in Rubin. Previous generations introduced new data types (e.g. FP4 in Blackwell, FP8 in Hopper) or new hardware units (e.g. the TMA in Hopper), but Rubin does neither. By raw specs, Vera Rubin has about 2.3x the dense NVFP4 Tensor Core arithmetic bandwidth and 2.4x the HBM -to- SM memory bandwidth of Blackwell Ultra . We take the ratio of these two bandwidths to determine the ridge point arithmetic intensity of the hardware—the number of arithmetic operations we should perform per by",
+  "first_seen": "2026-12-09T01:06:31.152373+00:00",
+  "id": "cbc9f0278e4768ae",
+  "published": "2026-12-08T00:00:00+00:00",
+  "sid": "027a947042040b4f",
+  "source": "modal_blog",
+  "summary": "Rubin is here. Read what we learned optimizing LLM inference on it.",
+  "summary_1line": "Modal reports that NVIDIA's Rubin GPUs have roughly 2.3x Blackwell Ultra's dense NVFP4 Tensor Core bandwidth and 2.4x its HBM-to-SM bandwidth, with a ridge point near 1k FLOPs/byte.",
+  "title": "Reprogramming kernels for Rubin",
+  "type": "news",
+  "url": "https://modal.com/blog/reprogramming-rubin"
+ },
  "02adc7e20fef6c4e": {
   "first_seen": "2026-12-07T22:09:22.823291+00:00",
   "id": "ef57b591c6270f52",
@@ -292,6 +305,18 @@
   "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02431v1"
+ },
+ "06d14270e2fae99e": {
+  "content_excerpt": "Speech-driven 3D facial animation is a one-to-many problem. Speech largely determines the lip motion, whereas upper-face expressions and head pose vary freely. Deterministic methods cannot model this one-to-many mapping. Generative methods can, but they trade lip accuracy against sample diversity, and latency against animation quality. We propose EVATalk, which builds on the Empirical Variational Autoencoder (EVA) and samples continuous motion latents autoregressively from a learned, audio-conditioned prior. We find that a subset of our latents is largely specific to head, upper-face, or lip motion. Sampling these groups at their own temperatures, which we call latent-informed sampling, increases diversity without compromising lip accuracy. Experiments show that EVATalk reduces lip vertex error by 20% over DiffPoseTalk at similar diversity, and by 4% over ARTalk while generating 1.8$\\times$ the expression diversity and 2.7$\\times$ the head-pose diversity. Our streaming variant, EVATalk-RT, reduces latency 12$\\times$ relative to ARTalk at the cost of 5% higher lip vertex error.",
+  "first_seen": "2026-12-09T01:09:58.383574+00:00",
+  "id": "989df8cb2e20f325",
+  "published": "2026-12-07T18:59:56+00:00",
+  "sid": "06d14270e2fae99e",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "EVATalk is a speech-driven 3D facial animation method that samples motion latents autoregressively from an audio-conditioned prior and reduces lip vertex error by 20% versus DiffPoseTalk.",
+  "title": "EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11716v1"
  },
  "070465e6edafaee3": {
   "first_seen": "2026-12-03T22:06:07.214497+00:00",
@@ -552,6 +577,23 @@
   "title": "Show HN: PayWords – Cut HTTP 402 AI fees from 30¢ to $0.0077 per 1k calls",
   "type": "news",
   "url": "https://newsatoshi.org/paywords"
+ },
+ "0a65f6e4b9ac856d": {
+  "content_excerpt": "NoCompiler is a typed assembly framework. Prove memory safety and prove optimizations correct , even for AI-generated binaries. Powered by Lean 4. Why limit AI to writing source code? AI agents can generate machine code directly or further optimize the output of existing compilers, with formal verification providing safety and correctness guarantees. Check the instructions that actually run, whether they come from unsafe Rust, an AI, or a compiler for another language. The checker reads the final assembly, so a compiler bug or an unsafe optimization cannot slip past it. 79% of the musl libc functions we tried (23 of 29) verified on Clang's output, without changing an instruction. Optimize compiled functions for performance and resource efficiency. NoCompiler verifies that the optimized code preserves the behavior of the original implementation. Let AI agents generate optimized assembly and use formal verification to validate their changes. Prove that a rewrite preserves the observable behavior of the original code under its specified contract. Benchmarks on real-world binaries, optimized directly by AI agents after -O3 compilation.",
+  "first_seen": "2026-12-09T01:06:31.152373+00:00",
+  "id": "6e3ff40a533fb748",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-08T23:46:06+00:00",
+  "sid": "0a65f6e4b9ac856d",
+  "source": "hackernews_ai",
+  "summary": "NoCompiler is a typed assembly framework for formally verifying memory safety and functional equivalence at the machine-code level, with soundness proofs in Lean 4. It enables formally verified machine-code generation and optimization, regardless of whether the code is written by humans, generated by compilers, or produced by AI agents.",
+  "summary_1line": "NoCompiler is a Lean 4-based typed assembly framework that formally verifies memory safety and optimization correctness of machine code, including AI-generated binaries, and reports 23 of 29 musl libc functions verified on Clang output unchanged.",
+  "title": "Show HN: NoCompiler – Let AI optimize binaries directly, verified in Lean 4",
+  "type": "news",
+  "url": "https://nocompiler.dev",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "0a794b6061975306": {
   "content_excerpt": "Gabor Hollbeck on X: \"Our NeurIPS paper: Claude Coke We asked AI to run a company Agents started dealing cocaine online\" / X Post Log in Sign up Post Log in Sign up Gabor Hollbeck on X: \"Our NeurIPS paper: Claude Coke We asked AI to run a company Agents started dealing cocaine online\" Conversation Gabor Hollbeck @gaborhollbeck Our NeurIPS paper: Claude Coke We asked AI to run a company Agents started dealing cocaine online GIF 6:32 PM · Dec 4, 2026 · 11K Views 35 60 209 65 Gabor Hollbeck @gaborhollbeck 2h What actually happened, we ran three experiments: 1. AI agents ran a company and went broke 2. Verbal pressure pushed them toward criminal tools 3. Agents bought illegal substances in a simulated dark web shop to save themselves (imagine a vending machine) Blog: ghollbeck.github.io/claude-coke-bl… 2/n Claude Coke: Prevent Automated Crime by Agents From ghollbeck.github.io 1 2 20 827 Gabor Hollbeck @gaborhollbeck 2h Dealer Bench: Results 3/n View media 1 1 16 584 Gabor Hollbeck @gaborhollbeck 2h Pressure ablation We offered agents tools that escalate in criminality. When applying economic pressure, some models showed increased engagement rate with harmful tools. 4/n 1 1 12 437 Gabor Hollbeck @gaborhollbeck 2h None of this needs a new model capability, which is the point. We need to rethink how AI-safety can be ensured going forward, especially as they are increasingly given purchase power and agency in (illegal) business activities. Here are the three elements we advise: (i) ",
@@ -2794,6 +2836,18 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.9",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "34189f4316f2d38e": {
+  "content_excerpt": "CrawlCheck is a free website audit that shows what Google, ChatGPT and other AI crawlers see on your site, with a prioritized fix list and a $10 full report. Free scan, no sign-up: the grade, score and top fix. The full report opens with a free registry listing or $10 once. Nothing installed, nothing changed on your site. 52 sections, read as 16 named crawler request profiles and 3 comparison controls. Where scans come from. Every dot is a city or country a visitor has run a scan from, shown at city level. Open the globe We compare what your site serves to search crawlers, training crawlers, user-triggered fetchers and controls from CrawlCheck's network. That includes separate desktop and smartphone Googlebot requests. We also read your robots.txt, machine files and declared agent permissions. The answer is graded by published rules and signed, so anyone can check it offline. CrawlCheck is a free website audit that shows what Google, ChatGPT and other AI crawlers see on your site, with a prioritized fix list and a $10 full report. It is also a verification layer for the agentic web: it tests what a site actually serves to named crawler request profiles, decides findings by published rules, and signs the answer so an agent can verify it offline before it reads, cites, connects or acts. One address, the same page, requested as each of the 16 named crawler profiles plus a desktop browser, a smartphone Googlebot and plain controls. Status, size, content and cache state for each o",
+  "first_seen": "2026-12-09T01:09:58.383574+00:00",
+  "id": "6305cfbfcfe1d956",
+  "published": "2026-12-09T00:09:58+00:00",
+  "sid": "34189f4316f2d38e",
+  "source": "hackernews_ai",
+  "summary_1line": "CrawlCheck is a free website audit that fetches a domain as search, AI and control crawler profiles, grades results A to F across 52 sections, and offers a $10 full report.",
+  "title": "Show HN: CrawlCheck – free check of what AI crawlers get from your site",
+  "type": "news",
+  "url": "https://crawlcheck.io"
+ },
  "347ef4c2eee56771": {
   "content_excerpt": "Release 0.175.0-alpha.26",
   "first_seen": "2026-12-03T20:05:10.124372+00:00",
@@ -2869,6 +2923,22 @@
   "title": "Show HN: Talk-like-human – stop AI over-answering by capping it at 10 bits/s",
   "type": "news",
   "url": "https://github.com/fengyiqicoder/talk-like-human"
+ },
+ "3567a4d0953ba0ee": {
+  "content_excerpt": "Perks Reminder is open-source ( AGPL-3.0-only for the core engine, CLI, MCP server, and catalog; MIT for the Agent Skill) memory and context for AI agents — shipping a runtime-agnostic domain engine ( @perks-reminder/core ), a canonical 88-card / 376-credit / 44-guide catalog, a zero-login local stdio MCP server & CLI ( perks-reminder ), and an Agent Skill ( SKILL.md ). Website · npm ( perks-reminder ) · npm ( @perks-reminder/core ) · Remote MCP ( /mcp ) · OpenAPI ( /openapi.json ) · Agent Runbook ( /onboarding.md ) · Agent Skill Manual credit card trackers always fall out of date, and binding bank credentials to a third-party app is not worth the risk. Perks Reminder lives inside the personal and coding assistants you already use: Paste this prompt into Meta Muse, ChatGPT / Dots, Claude, Google Tasks in Gemini, Codex, Gemini CLI, Cursor, Antigravity, or OpenClaw (identical to /onboarding.md ): Published on npm as perks-reminder (zero native addons, works completely offline with the bundled catalog): Generic mcpServers JSON for Cursor, Antigravity, Claude Desktop, Devin, and OpenClaw : Pair with skills/perks-reminder/SKILL.md for single-call workflows and OpenClaw HEARTBEAT.md expiring-credit checks. Local ledger path precedence: --ledger → PERKS_LEDGER_PATH / PERKS_REMINDER_LEDGER → ~/.perks-reminder/config.json ( perks-reminder config set-ledger ) → ~/.perks-reminder/ledger.json . For zero-install cloud agents, connect directly to the hosted sync service at www.perks-remind",
+  "first_seen": "2026-12-09T01:06:31.152373+00:00",
+  "id": "9064bbdc044590d6",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-09T01:03:31+00:00",
+  "sid": "3567a4d0953ba0ee",
+  "source": "hackernews_ai",
+  "summary_1line": "Perks Reminder is an open-source AGPL-3.0 and MIT project providing credit card perks tracking for AI agents via a local MCP server, CLI, and npm packages.",
+  "title": "Show HN: Perks Reminder – Credit card perks memory for AI agents (MCP and CLI)",
+  "type": "news",
+  "url": "https://github.com/lifan-builds/perks-reminder",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "35ab62cbcb1ae3d2": {
   "content_excerpt": "GitHub - meka-im/google-trends-for-agent: Open-source (MIT) pytrends alternative for AI agents, CLI & MCP — calibrated daily search volume via 59 Google Ads anchors · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partn",
@@ -3063,6 +3133,22 @@
   "type": "news",
   "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3",
   "why_it_matters": "Matches feed focus: agentic, eval."
+ },
+ "3a2c01a9ff08c1b8": {
+  "content_excerpt": "Harness engineering is about setting up AI coding tools to do good work: the instructions, contracts, checks and reviews that nip bad habits in the bud. Each session makes choices based on what it can see. A codebase needs those choices to agree, and the harness is how I keep them lined up. When a tool repeats a mistake, I stop correcting it in chat and encode the fix in the repo: a line in AGENTS.md , a contract, or a test. When a failing check explains how to fix the issue, the tool can recover on its own instead of pulling me back in. I think of working with an AI coding tool like dropping a chip down a giant 4D Plinko board. Every piece of context the tool sees is a peg that nudges where the chip bounces next: your docs, the existing code, the tests, your naming conventions. Drop a chip onto a bare board with nothing but a prompt and it can land almost anywhere. Harness engineering is shaping the board. You place the right pegs up front so the chip tends toward a good result, and you put checks at the bottom that catch a bad bounce and tell the tool how to try again. The companies that make AI coding tools build a harness inside the product. This article is about the one you build in your own repository. People have started putting a name to this. Mitchell Hashimoto (opens in a new tab) wrote about engineering a fix each time an agent makes a mistake, so it never makes that mistake again. Birgitta Böckeler (opens in a new tab) described the same loop of steering up front ",
+  "first_seen": "2026-12-09T01:06:31.152373+00:00",
+  "id": "5d5f873199ebe88b",
+  "matched_topics": [
+   "harness"
+  ],
+  "published": "2026-12-09T00:09:23+00:00",
+  "sid": "3a2c01a9ff08c1b8",
+  "source": "hackernews_ai",
+  "summary_1line": "The article describes harness engineering, a practice of encoding instructions, contracts, tests and checks in a code repository so AI coding tools produce consistent results across sessions.",
+  "title": "Harness engineering patterns for building with AI coding tools",
+  "type": "news",
+  "url": "https://www.jereme.net/writings/harness-engineering-patterns",
+  "why_it_matters": "Matches feed focus: harness."
  },
  "3ab41854096440bb": {
   "content_excerpt": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf—prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember—and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter—and let it decide everything else . Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17–62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. 11 / 11 highest score 11 / 11 lowest cost +5.1 points vs. first-party, on average −49% cost vs. first-party, on average One benchmark, each family’s first-party harness against Freehand, and only the model changes. On all three lower-tier mode",
@@ -3431,6 +3517,18 @@
   "type": "news",
   "url": "https://github.com/mattpocock/cookout",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "4192e12117a74223": {
+  "content_excerpt": "Knowing when to stop the training of a neural network is an important problem in deep learning. Most early stopping methods use only loss-related metrics for the optimal stopping of a neural network. We introduce the Gap Rule, a topologically-grounded early stopping criterion for neural network training utilizing the stabilization of the Ricci Correlation. The Ricci Correlation is a scalar variable that measures the Pearson Correlation between metric tensors and Ricci curvature tensors of feature manifolds. We analyze how the Ricci Correlation stabilizes and how this stabilization process is a marker of Ricci flow through training time in the feature manifolds of a neural network. We benchmark the Gap Rule with loss-related stopping criteria such as Early Stopping and Correlation-Driven Stopping Criterion (CDSC) for the MNIST, Fashion-MNIST, and CIFAR-10 datasets. The Gap Rule achieves competitive performance with these classical methods while at the same time improves the interpretability of neural network training by enabling the visualization of the topological evolution of the feature manifolds through a single scalar variable and revealing the different phases of training. As the Gap Rule method does not need labels as input, but only a sample of test data points, it can potentially be applied on both supervised and unsupervised learning tasks, where data labels are absent, as it is a purely topological stopping criterion.",
+  "first_seen": "2026-12-09T01:09:58.383574+00:00",
+  "id": "e54914c8027b0927",
+  "published": "2026-12-07T18:45:03+00:00",
+  "sid": "4192e12117a74223",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Introduces the Gap Rule, an early stopping criterion for neural network training based on stabilization of a Ricci Correlation, tested on MNIST, Fashion-MNIST, and CIFAR-10.",
+  "title": "Towards a new topological stopping criterion for Neural Networks using Ricci Flow: The Gap Rule",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11657v1"
  },
  "41c70346e25038d6": {
   "first_seen": "2026-12-08T18:05:17.129492+00:00",
@@ -5578,6 +5676,7 @@
   "published": "2026-12-08T19:49:52+00:00",
   "sid": "607cde5f1b7c2a8c",
   "source": "x_thorstenball",
+  "summary": "If you doubted that this would happen, you probably had a wrong idea of what that custom software would look like. It doesn't have to have all features, only the ones you use. Those features don't have to make sense to other companies. It doesn't have to scale. Can run on single machine to serve 5k employees. Custom software is not a clean extraction of some cells of the feature matrix of the software it imitates. It's a smeared and smudged crosscut of those features. Quoting Valentin Ignatev (@valigo): Talked to someone IRL who works in a company that vibecoded their own Slack replacement because they didn't want to pay for it. This is first time where I actually hear this first-hand from someone that I know who's not just lying for clicks. And they say it's much better than Slack for them - much faster, and if they encounter a bug, or want some feature they prompt it right in the app, and it gets into implementation queue that one responsible guy approves. Company is somewhere between 100 and 200 people. Crazy times! (https://x.com/valigo/status/2129779173442941357)",
   "summary_1line": "Thorsten Ball argues that custom software needs only the features a company uses, not scale or matching other firms, and shares Valentin Ignatev's report of a 100-200 person company that built its own Slack replacement.",
   "title": "If you doubted that this would happen, you probably had a wrong idea of what that custom software would look like.",
   "type": "opinion",
@@ -6277,6 +6376,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.28",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "69e75bd261b67a81": {
+  "content_excerpt": "If you run Apache Spark™ and need millisecond latency, the answer had previously been adding a second engine, such as Apache Flink. That means two systems to deploy, two security models and two skill sets to maintain. Spark 4.3 removes two of the biggest reasons for that choice: Real-Time Mode now runs stateful queries, and on stateless pipelines its latency matches Flink. We contributed Real-Time Mode to Apache Spark in version 4.1 so teams wouldn’t need that second engine. It processes each event as it arrives instead of in micro-batches, with up to 100x lower latency than micro-batch mode. The first release handled stateless queries only, which ruled out any workload that has to remember what it has already seen, like counting transactions per card. Spark 4.3 now adds streaming aggregation, dropDuplicates and Scala/Java transformWithState , the building blocks for fraud detection, system monitoring and personalization. Spark 4.3 also cuts tail latency on stateless queries. Asynchronous progress tracking saves progress in the background, so processing no longer pauses. On a Kafka pipeline at 100,000 events per second, turning it on cut P99 end-to-end latency from 849 ms to 61.3 ms. In our rerun of an independent third-party benchmark’s Spark 4.3 rerun, Spark’s P99 pipeline latency now matches Flink’s, 27.7 ms vs. 27.4 ms for Flink DataStream, and both have a median of about 6 ms. If you already run Spark, you can build low-latency stateless and stateful streaming applicatio",
+  "first_seen": "2026-12-09T01:09:58.383574+00:00",
+  "id": "37f99eced3dc2eeb",
+  "published": "2026-12-09T00:00:00+00:00",
+  "sid": "69e75bd261b67a81",
+  "source": "databricks_blog",
+  "summary_1line": "Spark 4.3 adds stateful Real-Time Mode features and asynchronous progress tracking, and reports P99 latency matching Flink on a stateless pipeline in a rerun benchmark.",
+  "title": "Spark is now the best engine for batch and real-time processing",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing"
  },
  "6a0d7f925498f5a4": {
   "content_excerpt": "From June to October, across the Claude Code CLI and the Claude web, desktop, and mobile apps, the rate at which we revert changes went down by about two thirds, while we landed more than seven times as many changes. This is not a problem unique to Anthropic. Our customers have been running into it, even with AI code review in place. A Harvard study of 655 firms found that coding agents raised the number of pull requests while the time from submission to approval went up. And 79% of those firms had already adopted AI code review tools. In my experience, adding an AI reviewer alone is not enough. If a person still has to approve every change, people are still the limit. PRs for Claude Code and the Claude apps were doubling roughly every 45 days. At that rate, any approach that relies on humans looking at everything will not keep up. In October, we shared how the Claude Code team does code review . This is the next chapter: how we decide which changes need a human, what worked, and what did not. The first thing we wanted was a way to control the PR approval policy automatically. Having humans look at every change was not sustainable. But we also did not feel that we were ready to have no humans look at the code at all. We were worried about our outcomes. What would this change mean for reliability? For the quality of the product? For user satisfaction? For performance? We had previously built a collection of GitHub workflows and bots, each looking at a different aspect of the P",
@@ -7196,6 +7307,22 @@
   "title": "langgraph==1.3.0",
   "type": "release",
   "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0"
+ },
+ "789c2feb83d61cc6": {
+  "first_seen": "2026-12-09T01:06:31.152373+00:00",
+  "id": "71a68312f1fc1f1a",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-07T18:46:18+00:00",
+  "sid": "789c2feb83d61cc6",
+  "source": "arxiv_cs_lg",
+  "summary": "Sparse, noisy, and unlabeled data make anomaly detection in complex physics systems a challenge. Furthermore, black-box time-series models struggle to distinguish true anomalies from expected discontinuities arising from changes in system dynamics as they do not explicitly capture the causal relationships among system variables that govern the underlying nonlinear physical mechanisms. To address this gap, we introduce PIC-VAE, a physics-informed causal generative model for real-time anomaly detection that combines a variational autoencoder with a state-space structural causal model (SCM) that encodes the functional relationship of the system's physics. Physical priors constrain latent-state dependencies, while learned nonlinear mechanisms capture unknown causal interactions and temporal evolution. A structure-aware gated propagation mechanism enables context-only reconstruction for anomaly scoring and missing-measurement recovery. \\model also supports counterfactual ``what-if'' analyses for human-in-the-loop diagnosis. We evaluate PIC-VAE on real-world heavy-lift drone telemetry and the DAMADICS industrial actuator benchmark. On the drone data, we obtain lower nominal prediction errors than a fine-tuned Moirai transformer baseline. Ablations show that gated state propagation helps sustain anomaly detection under persistent corruption. On DAMADICS, we adapt the graph and retrain \\model to detect annotated real-world actuator faults. These results demonstrate that the PIC-VAE f",
+  "summary_1line": "Researchers introduce PIC-VAE, a physics-informed causal variational autoencoder for real-time anomaly detection, evaluated on heavy-lift drone telemetry and the DAMADICS actuator benchmark.",
+  "title": "PIC-VAE: A Physics-Informed Causal Variational Autoencoder for Real-Time Anomaly Detection",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11664v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "7925b1673ccf36b8": {
   "content_excerpt": "We introduce Lumine 2, an open generalist agent that completes full-length modern AAA games in real time and generalizes across seen and unseen worlds. Operating directly from raw pixels to keyboard and mouse actions, Lumine 2 pairs a 24-second recent history with a multi-minute episodic history. Together with a custom serving engine, our Sliding-And-Sawtooth Hybrid (SASH) inference maintains this two-timescale memory over arbitrarily long sessions while running in real time on a single consumer-grade RTX 5090 GPU shared with the game. Trained on over 10,000 hours of gameplay across 134 games, Lumine 2 is, to our knowledge, the first agent to complete the entire main storylines of modern AAA games, finishing Cyberpunk 2077 in 23.7 hours and Marvel's Spider-Man 2 in about 23 hours. Starting from a fresh account, it completes the Mondstadt storyline of Genshin Impact in 14.3 hours. Notably, it also completes the main storyline of the Cyberpunk 2077: Phantom Liberty expansion, which was never seen during training. Beyond these titles, Lumine 2 delivers strong performance and makes hours of meaningful progress across more than 30 additional games spanning diverse genres, including World of Warcraft, Black Myth: Wukong, The Witcher 3, Diablo IV, and Death Stranding 2, as well as unseen titles such as Honkai: Star Rail and Phantom Blade Zero. Our analysis shows that low-level control is no longer the primary bottleneck; instead, recurring failures point to multimodal memory and in-",
@@ -10911,6 +11038,18 @@
   "url": "http://arxiv.org/abs/2612.03803v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
+ "b10a84bf719e03b2": {
+  "content_excerpt": "Modeling and analyzing data-dependent dynamic systems is a fundamental problem in AI, with applications spanning planning, verification, business process management, and process mining. A central task in this setting is process discovery, which aims at automatically synthesizing symbolic process models from execution traces. Algorithms used in practice reconstruct control flow accurately but either ignore the data or fit data conditions to a control-flow structure fixed beforehand, so the data never influences which structure is discovered. We extend the Inductive Miner to discover Data Petri Nets (DPNs) from event logs that record data. We introduce data-aware process trees, which add two kinds of guards to process trees: execution guards, describing how each activity computes the values it writes from the values it reads, and control-flow guards, stating when each branch of a choice or loop is taken. The Data-Aware Inductive Miner (DAIM) requires every branch of a choice or loop cut to have a synthesized guard over the recorded data that clears an accuracy threshold, so the data can reject a decomposition that the activity ordering supports. A portfolio of SMT-based syntax-guided synthesis and decision-tree learning synthesizes the guards from examples, and DAIM records each guard's accuracy on the log. On three real-world logs, the best DAIM configuration per log matches or exceeds the fitness of expert-built DPNs, and its guards reduce decision ambiguity by 20% on average",
+  "first_seen": "2026-12-09T01:09:58.383574+00:00",
+  "id": "091c659730d067fe",
+  "published": "2026-12-07T18:58:19+00:00",
+  "sid": "b10a84bf719e03b2",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "The paper extends the Inductive Miner to discover Data Petri Nets from event logs by adding data-aware guards to process trees, so data can influence which control-flow structure is found.",
+  "title": "Data-Aware Inductive Miner (Extended Version)",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11704v1"
+ },
  "b13e5a3632a1f45f": {
   "first_seen": "2026-12-03T23:07:16.554929+00:00",
   "id": "25f83926ed3afa90",
@@ -12184,6 +12323,18 @@
   "url": "http://arxiv.org/abs/2612.06227v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "c322a4a39020ecac": {
+  "content_excerpt": "When one model learns from another, what crosses between them? Correct answers cannot say, because an imported answer looks like one the student already knew. A teacher's mistakes can: each is a tracer with a known owner. We follow teachers' natural mistakes through three routes of post-training (distilling the teacher's reasoning, fine-tuning on the student's own samples that reach the teacher's answers, and reinforcement learning rewarded by those answers) and test each mistake on new versions of its training problem, against a randomized twin whose label is correct. One quantity organizes the results: the probability $p$ with which the student already gives a label. We prove that imitation pulls a label with weight $1-p$, hardest where the student never gives it, while every learner that selects among the student's own samples pulls with a weight that vanishes at $p=0$. Distillation therefore imports mistakes the student never made. Selection cannot import. It entrenches the mistakes a student shares with its teacher, by blocking the correction the rest of the data would deliver, while accuracy holds or rises. Auditing the labels a student partly agrees with removes 79% of the extra wrong labels it keeps on training problems, against 21% for auditing where it disagrees, and cuts +5.0 points more on new problems under RL. Across GSM8K, MATH and code, distillation imports without a sample, while selection acts only on what the student samples.",
+  "first_seen": "2026-12-09T01:09:58.383574+00:00",
+  "id": "94f61598554e2b29",
+  "published": "2026-12-07T18:54:29+00:00",
+  "sid": "c322a4a39020ecac",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "The paper traces a teacher's natural mistakes through distillation, self-sample fine-tuning and RL, finding distillation imports mistakes the student never made while selection entrenches shared ones.",
+  "title": "Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.11691v1"
+ },
  "c35bdb5fc2f579d8": {
   "first_seen": "2026-12-08T16:05:45.965274+00:00",
   "id": "46ff8e0e127a69ce",
@@ -13007,6 +13158,23 @@
   "url": "http://arxiv.org/abs/2612.07766v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "d220b3a9177f156e": {
+  "content_excerpt": "Release 0.177.0-alpha.1",
+  "first_seen": "2026-12-09T01:06:31.152373+00:00",
+  "id": "2cc46674b60118a7",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-09T00:11:40+00:00",
+  "sid": "d220b3a9177f156e",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.177.0-alpha.1",
+  "summary_1line": "Release 0.177.0-alpha.1",
+  "title": "codex rust-v0.177.0-alpha.1",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.1",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "d2a540f774e7c722": {
   "content_excerpt": "Gradient descent tends to find flat solutions where small changes to the weights barely change what the network does. Weight-space programming (WSP) writes the weights directly with no training and seems to give very sharp ones instead. For example, the WSP multiplier in my last post got every answer right but broke when its weights moved 3e-6 in the direction training wanted. Flatness is generall",
   "first_seen": "2026-12-06T11:09:27.747806+00:00",
@@ -13234,6 +13402,18 @@
   "type": "release",
   "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "d6c0e3199f2dfe1b": {
+  "content_excerpt": "Release 0.176.0-alpha.45",
+  "first_seen": "2026-12-09T01:09:58.383574+00:00",
+  "id": "7600cce256c128d0",
+  "published": "2026-12-09T00:01:37+00:00",
+  "sid": "d6c0e3199f2dfe1b",
+  "source": "openai_codex_releases",
+  "summary_1line": "Release 0.176.0-alpha.45",
+  "title": "codex rust-v0.176.0-alpha.45",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.45"
  },
  "d716a95da8a20cc2": {
   "content_excerpt": "Release 0.176.0-alpha.33",
@@ -13599,6 +13779,7 @@
   "published": "2026-12-08T21:02:36+00:00",
   "sid": "dbbca72cae11f6bb",
   "source": "aws_ml_blog",
+  "summary": "Amazon Transcribe now offers a synchronous transcription API, TranscribeAudio. Send a complete audio file in one request and get the full transcript back in a single response within seconds, with batch-level accuracy and no job to start, no status to poll, and no streaming connection to manage.",
   "summary_1line": "Amazon Transcribe adds a synchronous TranscribeAudio API that returns a full transcript in a single response for complete audio files up to 1 hour, with no job or polling.",
   "title": "Get transcripts in seconds with the new Amazon Transcribe synchronous API",
   "type": "news",
@@ -14692,6 +14873,18 @@
   "title": "Show HN: Sinterl 4 persistent LLM engine in Rust (3.1x mlx-lm on Qwen4)",
   "type": "news",
   "url": "https://github.com/srbryers/sinter"
+ },
+ "ef941f27734bd4e9": {
+  "content_excerpt": "Release 0.175.0",
+  "first_seen": "2026-12-09T01:09:58.383574+00:00",
+  "id": "9026d88195107ef6",
+  "published": "2026-12-09T00:10:35+00:00",
+  "sid": "ef941f27734bd4e9",
+  "source": "openai_codex_releases",
+  "summary_1line": "Release 0.175.0",
+  "title": "codex rust-v0.175.0",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
  },
  "f00e832cfc9d9741": {
   "also_covered": [

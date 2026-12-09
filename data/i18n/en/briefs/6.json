@@ -119,6 +119,11 @@
   "brief_source": "14d10fbdcdf0ede8",
   "written_at": "2026-12-08T23:10:33.998424+00:00"
  },
+ "69e75bd261b67a81": {
+  "brief": "Spark 4.3 extends Real-Time Mode, which processes events as they arrive rather than in micro-batches, to support stateful queries through streaming aggregation, dropDuplicates and Scala/Java transformWithState. It also adds asynchronous progress tracking, enabled by default for stateless queries, which saves progress in the background instead of pausing processing. On a Kafka-to-Kafka pipeline at 100,000 events per second, this cut P99 end-to-end latency from 849 ms to 61.3 ms. In a rerun of an independent third-party benchmark, Spark's P99 latency was 27.7 ms against 27.4 ms for Flink DataStream, with both medians around 6 ms. Stateful queries do not yet support asynchronous progress tracking and still save progress synchronously at each checkpoint.",
+  "brief_source": "329fbca24a0cba63",
+  "written_at": "2026-12-09T01:10:07.924746+00:00"
+ },
  "69fbec9981f84b43": {
   "brief": "The post explains the generator-verifier gap: verifying correctness is hard in live systems, where edge cases and quirks fall outside test suites. Anthropic's Messages API, the main route for customers and its own apps like Claude Code and Cowork, handled roughly 1,800 times more traffic from early 2024 to fall 2026. Claude wrote a first Rust version of the core request path in about a week, but verifying parity was difficult because the Python API kept changing, model replies are nondeterministic, and customer requests could not be read directly. The authors describe turning the production API into a verifier to test the Rust version on production traffic, locate divergences, and automatically dispatch agents to fix them. They report the result as about 70% less CPU per request and roughly 20% lower median time to first token, with no service downtime.",
   "brief_source": "981d3f75f3ae6366",

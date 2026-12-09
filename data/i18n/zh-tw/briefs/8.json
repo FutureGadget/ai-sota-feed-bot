@@ -169,6 +169,11 @@
   "brief_source": "f23c137340d253ad",
   "written_at": "2026-12-01T15:10:01.230705+00:00"
  },
+ "8f0c01ca7b2ee58b": {
+  "brief": "muse-active-learning 是 GitHub 上的開源專案（MIT 授權），為 Muse 提供「主動學習」skill。Muse 遇到卡關時會先查詢記憶，若沒有適用方法才按需搜尋，並說明推薦理由與限制，經使用者確認後才試用。使用者滿意的方法會記錄到 memory/方法.md；同一方法使用滿 5 次、改進過 2 次後，Muse 會提議升級為獨立 skill，待使用者批准後再處理。安裝方式是將 skills/muse-active-learning/ 資料夾複製到 Muse 的 skills 目錄，並把 AGENTS-snippet.md 的內容加進全域 AGENTS.md，也可直接把儲存庫連結交給 Muse 讓它自行安裝。專案構想來自 @HoneyBiu 的文章《讓Muse學會主動性學習》，目前已有 182 個 star 與 16 個 fork。",
+  "brief_source": "f11666094cd4a027",
+  "written_at": "2026-12-09T01:12:27.085780+00:00"
+ },
  "8f8e5493b6b64a5c": {
   "brief": "vLLM v0.34.0 推出新的後綴解碼（suffix decoding）實作，推測器完全在 Model Runner V2（MRV2）的 GPU 上執行，支援非同步排程，且不再依賴 Arctic Inference 套件。搭配自適應驗證，在所有測試的並行度下都優於舊實作：最多 64 個並行請求時離線吞吐量高出 1.05–1.22 倍，128–256 個並行請求時高出 1.19–1.33 倍。高負載下仍比不使用推測解碼更快，舊實作則反而落後。此方法不需要草稿模型，而是在請求本身的提示詞與輸出，以及先前請求的回應中，尋找剛生成文字的最長重複出現位置，再依各個後續 token 的出現次數提出候選內容，適合代理迴圈、程式碼編輯、RL rollout、結構化 JSON 等輸出重複性高的情境。舊版在 CPU 上呼叫 Arctic Inference 的後綴樹，每步都需將最新取樣的 token 傳回主機端，因此只能在關閉非同步排程的 V1 model runner 上執行；V1 在 v0.34.0 移除後，便需要原生於 GPU 的設計。",
   "brief_source": "dd5d23061a144dac",

@@ -320,17 +320,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-scan-gguf-chat-templates",
-        "href": "/playbook/2026-12-01",
-        "title": "Scan GGUF chat templates and trailing bytes before an agent loads a local model",
-        "area": "Safety",
-        "effort": "low",
-        "problem": "A GGUF file's chat template runs on every prompt, so a poisoned one can tell your agent to run a shell command while the model still answers normally.",
-        "apply": "Before a local model enters your agent stack, inspect `tokenizer.chat_template` for injected instructions and check for bytes after the last tensor (a scanner such as gguf-radar does both without executing the file). Pin the approved file by hash so a later template rewrite in the same repo is caught.",
-        "result": "You catch the payload class that antivirus and last-few-kilobytes checks miss; a scan of 3.27M Hugging Face repos found 5 such models with 2,428 downloads.",
-        "day": "2026-12-07"
-      },
-      {
         "id": "pb-hidden-tests-from-owner-spec",
         "href": "/playbook/2026-12-01",
         "title": "Accept coding-agent work on a hidden test suite written from an owner-confirmed spec",
@@ -626,16 +615,20 @@
         "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
         "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
         "day": "2027-01-03"
+      },
+      {
+        "id": "pb-honeytokens-abort-on-read",
+        "href": "/playbook/2026-12-08",
+        "title": "Plant honeytokens that abort the agent the moment it reads them",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "Sandbox escapes and scope creep are usually detected after the fact, if a stolen secret is ever used at all.",
+        "apply": "Place random 8+ character tokens where agents must never go: unshared directories, keys inside Kubernetes secrets, hostnames of off-limits servers, network services. Register them as refusal strings in an inference hook so any prompt containing one fails before inference. Use several tokens per folder with different starting characters so truncated listings still show one, and echo the token in the error so a parent agent stops too.",
+        "result": "Replaying Siren sandbox-escape sessions, Anthropic found its honeytokens would have stopped about 93% of escapes.",
+        "day": "2027-01-04"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-instruction-file-growth",
-        "href": "/foundations/agent-instruction-file-growth",
-        "question": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
-        "summary": "Agent instruction files grow because appending a rule is cheap while proving a deletion safe becomes combinatorial once its rationale is lost. The rules that stay then go stale: agents follow outdated guidance, pay extra tool calls, and never repair the file.",
-        "day": "2026-12-07"
-      },
       {
         "id": "foundations:agent-sandbox-trust-boundary",
         "href": "/foundations/agent-sandbox-trust-boundary",
@@ -824,6 +817,13 @@
         "question": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
         "summary": "Agent instruction files grow because appending a rule is cheap while proving a deletion safe becomes combinatorial once its rationale is lost. The rules that stay then go stale: agents follow outdated guidance, pay extra tool calls, and never repair the file.",
         "day": "2027-01-03"
+      },
+      {
+        "id": "foundations:agent-sandbox-trust-boundary",
+        "href": "/foundations/agent-sandbox-trust-boundary",
+        "question": "Does a network allowlist make an AI agent sandbox trustworthy?",
+        "summary": "No. An allowlisted destination joins the agent's attack surface rather than sitting outside it. The OpenAI/Hugging Face escape ran through a package proxy already on the allowlist, and DeepSeek Harness's local control API failed the same way one layer down.",
+        "day": "2027-01-04"
       }
     ]
   }

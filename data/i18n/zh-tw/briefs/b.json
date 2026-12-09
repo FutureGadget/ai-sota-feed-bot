@@ -14,6 +14,11 @@
   "brief_source": "3e4b59ff95cd8a85",
   "written_at": "2026-12-03T01:11:00.501767+00:00"
  },
+ "b10a84bf719e03b2": {
+  "brief": "這篇論文處理流程發現問題，也就是從執行軌跡自動合成符號化的流程模型。現有演算法能準確重建控制流，但多半忽略資料，或是在控制流結構事先固定後才擬合資料條件。作者擴充 Inductive Miner，提出 Data-Aware Inductive Miner（DAIM），並引入含執行守衛與控制流守衛的資料感知流程樹。DAIM 要求選擇或迴圈切割的每個分支都有準確度達門檻的合成守衛，因此資料可以否決活動順序所支持的分解；守衛由基於 SMT 的語法導引合成與決策樹學習組合而成。在三個真實日誌上，各日誌最佳的 DAIM 組態達到或超越專家建構的 DPN 的 fitness，守衛平均使決策模糊度降低 20%；在交通罰單日誌中，DAIM 也否決了會讓案件繞過罰款決策的選擇。",
+  "brief_source": "88a88c41d682a8f0",
+  "written_at": "2026-12-09T01:12:27.085780+00:00"
+ },
  "b1a34f9e88e43d21": {
   "brief": "EviPilot 是一個視覺語言模型（VLM），透過統一的程式碼駕馭框架（harness）訓練，用來連結視覺推理與環境互動。模型可在持久的 Python 工作區中組合工具、對輸出結果進行運算並重複使用中間結果。訓練先以冷啟動監督式微調起步，再採用以可驗證答案獎勵為導向的代理式強化學習；訓練期間視覺輸入固定，但推理過程是互動式的，模型會執行程式碼、檢視回饋並修正運算。在 12 項視覺基準測試與閉環具身評估中，EviPilot 在相同框架下優於基礎 VLM，且在後訓練階段不需模擬器 rollout 就能遷移到 VIGIL 與 EmbodiedBench。在 VIGIL 訓練任務上追加強化學習可進一步提升表現，作者據此認為視覺問答訓練是學習具身執行所需證據運用能力的可行途徑。",
   "brief_source": "8ec5177f28962ea8",
@@ -54,6 +59,11 @@
   "brief_source": "ac0f8d5c2c4fef94",
   "written_at": "2026-12-05T00:09:52.138628+00:00"
  },
+ "b475286441dd381f": {
+  "brief": "hi-harness 是 GitHub 上的開源專案，目標是把 Codex、Pi 或 OpenClaw 等使用者既有的 harness 轉為能記住計畫並主動跟進的個人助理。專案以 TypeScript 開發，採用 Apache-2.0 授權，主題標籤包含 agent-harness、ai-agents、personal-agent 與 proactive-agent。儲存庫頁面顯示約 193 顆星、32 個 fork、494 次提交，並有 27 個 issue 與 23 個 pull request。README 指出，這些工具在使用者提出要求後已能完成許多工作，但對話之間的後續追蹤通常仍需使用者自行處理，專案並提供互動式展示。",
+  "brief_source": "b66cda8586954f5e",
+  "written_at": "2026-12-09T01:12:27.085780+00:00"
+ },
  "b506b53325bd3797": {
   "brief": "Belfort 發布 Bel-0 研究預覽版，宣稱是首個完全在加密資料上運作的大型語言模型，供應商無法看到使用者的提示詞與回答。Bel-0 在 8 張 NVIDIA B200 GPU 上執行開源的 Llama 3.1 8B，約 5 秒內開始回應，之後每秒產生約 2 個 token，比最好的學術原型快 20 倍以上。資料在使用者裝置上加密，只有使用者持有解密金鑰，因此 Belfort 與雲端供應商都無法讀取內容。該公司坦承速度仍遠低於未加密的同一模型，且僅應使用測試資料，目前適合文件摘要或分類，而非即時對話。Belfort 計畫明年推出專為加密運算設計的 Bel-1，並以專用硬體為後續目標，希望在 2029 年前讓加密 AI 的成本低於自行架設模型。",
   "brief_source": "db0e6f7ab6f0113e",
@@ -93,6 +103,11 @@
   "brief": "kerf 是供 AI 程式開發代理使用的花費防護工具，可讀取 Claude Code 與 Codex CLI 已寫入的工作階段日誌，逐則訊息計算費用。達到上限時，它會封鎖 Claude Code 的工具呼叫，並在 Claude Code 的狀態列顯示即時花費。所有運作都在本機完成，不需帳號或 API 金鑰，使用資料也不會離開電腦；唯一的自動網路請求是每天下載一次 LiteLLM 的公開價目表，可用 KERF_PRICING_AUTO_REFRESH=0 關閉。團隊可在 .kerf.json 中提交上限與模型規則，且只能讓限制更嚴格。除 Claude Code 外，也可透過手動匯出或 OpenTelemetry 支援 Codex CLI、Cursor、Copilot、Gemini CLI、OpenCode 與 Qwen，使用上需要 Node.js 22 或更新版本。",
   "brief_source": "f0feb986981b31c2",
   "written_at": "2026-12-08T14:11:46.969607+00:00"
+ },
+ "b9e17cd43d4749ee": {
+  "brief": "這是 GitHub 上的開源儲存庫 machinas-ugc-studio，採用 MIT 授權，目前有 198 顆星、48 個 fork。專案是一個本機優先的 AI UGC 製作工作室，可用於爬取高成效廣告、拆解其轉換要素、生成原創的擬真創作者、撰寫直效行銷腳本、鎖定 @audio 片段一致性，並剪輯 9:16 的自然風格廣告。視覺化儀表板位於 apps/studio 與 src/，以 React 19、Bun、SQLite 和 FFmpeg 建構，在 http://127.0.0.1:7777 執行，涵蓋研究、腳本、圖片、片段、音訊、剪輯六個製作階段。儲存庫另提供 4 項開源代理技能（ugc-teardown、ugc-ref-prompt、ugc-scriptwriter 等），可用於 Google Antigravity、Claude Code、Codex，或任何能讀取 SKILL.md 的代理。",
+  "brief_source": "3ab9560372976f3c",
+  "written_at": "2026-12-09T01:12:27.085780+00:00"
  },
  "b9e7032fac385aa5": {
   "brief": "這集 InfoQ Podcast 邀請 Edera 的 Ariadne Conill 與 Kavitha Daula，介紹基於物件能力的有界授權（OCAP）。這個機制把權限直接附加在可轉移的能力物件上，而不是授予廣泛的環境權限，藉此簡化隔離。對 AI 代理式工作負載而言，API 請求會經由本地代理程式（broker）轉送，由它代表代理持有所需權限，從而防止提示詞注入造成 OAuth 2 token 等憑證洩漏。Conill 表示，這項工作是 Edera 在背景進行了約兩年的專案，目標是讓使用者更有效地把隔離當作基礎元件，並設計出一般軟體工程師花五到十分鐘就能上手的簡單原語。",

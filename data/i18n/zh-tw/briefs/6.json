@@ -99,6 +99,11 @@
   "brief_source": "277b0c61d032e162",
   "written_at": "2026-12-02T00:10:21.877452+00:00"
  },
+ "69e75bd261b67a81": {
+  "brief": "過去若 Apache Spark 使用者需要毫秒級延遲，通常得另外加入 Apache Flink 等第二套引擎，導致部署、安全模型與技能都要雙份維護。Spark 4.3 的 Real-Time Mode 新增串流聚合、dropDuplicates 與 Scala/Java 的 transformWithState，讓有狀態查詢也能執行，適用於詐欺偵測、系統監控與個人化。同時，非同步進度追蹤（SPARK-58131）改在背景儲存進度，並預設用於無狀態查詢；在每秒 10 萬筆事件的 Kafka 管線上，P99 端到端延遲從 849 ms 降至 61.3 ms。在重跑第三方獨立基準測試中，Spark 的 P99 管線延遲為 27.7 ms，與 Flink DataStream 的 27.4 ms 相當，兩者中位數都約 6 ms。有狀態查詢（包含 transformWithState）目前尚不支援非同步進度追蹤，仍在每個檢查點同步儲存進度。",
+  "brief_source": "329fbca24a0cba63",
+  "written_at": "2026-12-09T01:12:27.085780+00:00"
+ },
  "6a0d7f925498f5a4": {
   "brief": "Anthropic 表示，6 月到 10 月間，Claude Code CLI 與 Claude 網頁、桌面和行動應用程式的變更回復率下降約三分之二，同時合併的變更數量增加為七倍以上。文中指出，Claude Code 與 Claude 應用程式的 PR 約每 45 天翻倍，若每項變更都仰賴人工檢視，將無法跟上；哈佛一項涵蓋 655 家公司的研究也顯示，編碼代理增加了 PR 數量，但從提交到核准的時間反而變長。團隊先前建置的多個 GitHub 工作流程與機器人互相影響，讓工程師與 DevEx 團隊難以掌握狀況，因此改為建立 Claude Approvals。這套系統目前處於 beta 階段，屬於確定性系統，會對每項變更執行一組檢查，並依分類器偵測到的特定變更類型，決定需要人工核准、程式碼審查或其他訊號。文章接著說明如何判斷哪些變更需要人工，以及哪些做法有效、哪些無效。",
   "brief_source": "81010a60cdbe3bc1",
