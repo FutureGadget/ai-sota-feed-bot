@@ -1398,9 +1398,10 @@
     }
     /* Undo snackbar after a hide — gives a fast, low-friction way back.
        Sits on a toast layer ABOVE the decorative Bubble Buddy mascot (default
-       z-index 60, bottom-right): the mascot's canvas has pointer-events:auto
-       and mounts late, so at an equal z-index it would stack over the snackbar
-       and steal taps on the Undo button (they overlap on narrow screens). */
+       z-index 60, bottom-right): the transparent button over its body takes
+       pointer input and mounts late, so at an equal z-index it would stack
+       over the snackbar and steal taps on the Undo button (they overlap on
+       narrow screens). */
     .undo-snack {
       position: fixed;
       left: 50%;
@@ -2602,6 +2603,7 @@
       savedItemsState[key] = snapshotForSave(it);
       persistSavedItems();
       posthogCapture('item_save', { item_id: key, action: 'save', source: it.source || null });
+      buddyReact('cheer', false);
       return true;
     }
 
@@ -3615,6 +3617,34 @@
       } catch (e) {
         console.debug('posthog_capture_failed', e);
       }
+    }
+
+    // Asks the mascot for a reaction (web/mascot/mascot.js REACT_EVENT). A
+    // page without the mascot ignores it.
+    function buddyReact(name, summon) {
+      try {
+        document.dispatchEvent(new CustomEvent('bubblebuddy:react', { detail: { name, summon } }));
+      } catch (e) {
+        console.debug('buddy_react_failed', e);
+      }
+    }
+
+    // The mascot cheers the first time a reader sees the whole "caught up"
+    // line, once a page load. Each list render replaces the line, so the
+    // observer moves to the new one.
+    let briefEndCheered = false;
+    let briefEndObserver = null;
+    function observeBriefEnd(list) {
+      if (briefEndCheered || !('IntersectionObserver' in window)) return;
+      briefEndObserver ||= new IntersectionObserver((entries) => {
+        if (briefEndCheered || !entries.some((entry) => entry.intersectionRatio >= 0.99)) return;
+        briefEndCheered = true;
+        briefEndObserver.disconnect();
+        buddyReact('cheer', true);
+      }, { threshold: 0.99 });
+      briefEndObserver.disconnect();
+      const marker = list.querySelector('[data-brief-end]');
+      if (marker) briefEndObserver.observe(marker);
     }
 
     // The ids and position a card's link carries. A `click` and an
@@ -4979,7 +5009,7 @@
       else if (overflowCount > 0) sub = t('end.subOverflow', { note: overflowNote });
       else if (rangeLabel) sub = t('end.subRange', { range: rangeLabel });
       return `
-        <div class="end-marker">
+        <div class="end-marker" data-brief-end>
           <div class="end-marker-title">✓ ${esc(overflowCount > 0 ? t('end.caughtBrief') : t('end.caughtAll'))}</div>
           <div class="end-marker-sub">${esc(sub)}</div>
           <a class="end-marker-cta" href="${esc(localHref('/subscribe'))}" data-subscribe-channel="email" data-subscribe-placement="feed_finish" data-subscribe-inline>${esc(t('end.cta'))}</a>
@@ -5312,6 +5342,7 @@
         restoreListFocus(list, focusSnapshot, activeViewControl());
         restoreCardSelection();
         observeImpressions(list);
+        observeBriefEnd(list);
       } else {
         list.classList.remove('feed-updating');
         restoreCardSelection();
@@ -5571,6 +5602,7 @@
           const fallback = bar + lastGoodListHtml;
           list.innerHTML = fallback;
           list.classList.remove('feed-updating');
+          observeBriefEnd(list);
           // Record what we wrote, or a later successful render could be
           // skipped as "unchanged" and leave this error bar stuck on screen.
           lastRenderedListHtml = fallback;
