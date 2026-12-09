@@ -1,19 +1,19 @@
 {
   "locale": "ko",
   "source_path": "/foundations/agent-eval-design",
-  "source_hash": "0f37054b143a790d137de2c64c646df99fdf7213f7dbd3949319990c8481ef5d",
-  "translated_at": "2026-12-06T07:47:55.075854+00:00",
+  "source_hash": "e226d720bfe566a75579247cda3d8b75362e172d25bcdd5c3cbe208f2e6662cf",
+  "translated_at": "2026-12-09T10:17:09.570407+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-eval-design",
   "title": "에이전트 평가는 실제로 무엇을 측정해야 하는가?",
-  "question": "What should an agent eval actually measure?",
+  "question": "에이전트 평가는 실제로 무엇을 측정해야 하는가?",
   "summary": "쓸모 있는 에이전트 평가는 출력뿐 아니라 궤적(trajectory)도 채점하고, 채점기 비용을 점검 빈도에 맞추며, 구성마다 실행을 반복하고, 에이전트만큼 엄격하게 평가 자체를 감사한다. 평가 하나를 고쳤더니 점수가 42%에서 95%로 올랐다.",
   "status": "active",
   "cluster": "evaluation",
   "cluster_label": "Evals and reliability",
-  "updated": "2026-12-04",
-  "latest_evidence_added": "2026-12-04",
+  "updated": "2026-12-09",
+  "latest_evidence_added": "2026-12-09",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
@@ -31,15 +31,15 @@
     },
     {
       "heading": "Mechanism",
-      "html": "<p><strong>실제 실패에서 시작한다.</strong> Anthropic은 잘못된 사례에서 뽑은 20~50개 태스크를 권장하며, 각 태스크에는 모호하지 않은 명세와 참조 솔루션을 둔다. CORE-Bench에서 42%에서 95%로 오른 폭은 모호함이 만든 것이었다. 거절하는 것이 올바른 동작인 부정 사례도 포함해야 한다. 풀 수 있는 태스크만 있는 스위트는 과신을 탐지하지 못한다.</p>\n<p><strong>환경을 안정적으로 유지하고 결과를 채점한다.</strong> 불안정한 샌드박스는 회귀와 구분되지 않는 노이즈를 만든다. 단계를 정확히 일치시키는 방식은 다른 경로로 도달한 올바른 결과에 불이익을 주므로, 결과를 채점하고 궤적은 따로 채점한다.</p>\n<p><strong>에이전트 유형별로 산출물을 채점한다.</strong></p>\n<ul><li>코딩: 결과는 단위 테스트로, 과정은 트랜스크립트 검토로 채점한다.</li><li>대화형: 백엔드 상태와 어조를 보는 LLM 루브릭을 함께 쓴다.</li><li>리서치: 근거 충실성, 커버리지, 출처 품질을 별도 검사로 나눈다.</li><li>컴퓨터 사용: 올바르게 보이는 화면이 실패한 동작을 가릴 수 있으므로 인터페이스와 백엔드 상태를 모두 본다.</li></ul>\n<p><strong>구성을 반복해서 측정한다.</strong> 18,000개 궤적을 분석한 연구에서 결과 분산의 54%는 동일한 구성 안에서 실행마다 생기는 노이즈였고, 태스크 정보는 시간 예산이나 모델 크기보다 결과를 더 크게 움직였다. TRACE는 동일한 재실행에서 결과의 15~36%가 뒤집힌다는 것을 확인했다.</p>\n<p><strong>점수가 움직이면 채점기를 테스트한다.</strong> TRACE는 도구 이름을 바꾼 뒤 변하지 않은 궤적을 다시 채점했고, 이름을 복원하자 0.250의 하락이 사라졌다.</p>\n<p><strong>측정 도구를 감사한다.</strong> 한 리더보드 감사에서 13점 차이의 원인이 채점기로 밝혀졌다. 한 에이전트의 에피소드 중 약 절반이 채점 자체가 실행되지 않은 채 실패로 저장되어 있었다. 에이전트를 다시 실행하지 않고 재채점만으로 차이가 해소되었다.</p>\n<p><strong>도구 출력에 한계를 명시하게 한다.</strong> 상한이나 검색 한도를 표시하지 않은 결과는 에이전트와 검증기 모두를 오도한다. 생략된 사실을 명시하기 전까지 검증기는 틀린 답 90개를 90개 모두 통과시켰다.</p>\n<p><strong>시뮬레이션된 도구를 감사한다.</strong> 벤치마크 4개에서 상태를 변경하는 도구 34개 가운데 7개의 결함이 나타났다. 한 임상 도구는 실제로 하지 않은 쓰기를 했다고 응답했고, 채점기는 이를 성공으로 채점했다. 반복 실행으로는 매번 존재하는 결함을 드러낼 수 없다.</p>\n<p><strong>포화를 경계한다.</strong> 상한에 가까워지면 평가는 좋은 에이전트와 뛰어난 에이전트를 가르지 못한다. <a href=\"/foundations/benchmark-production-reliability-gap\">높은 벤치마크 점수가 프로덕션 신뢰성을 예측할까?</a> 참고.</p>"
+      "html": "<p><strong>실제 실패 사례에서 출발한다.</strong> Anthropic은 잘못됐던 사례에서 뽑은 20~50개 태스크를 권장하며, 각 태스크에는 모호하지 않은 명세와 기준 정답이 있어야 한다. 모호성을 없앤 것이 CORE-Bench 점수가 42%에서 95%로 오른 원인이었다. 거부가 올바른 동작인 부정 사례도 포함한다.</p>\n<p><strong>환경을 안정적으로 유지하고 결과를 채점한다.</strong> 불안정한 샌드박스는 회귀처럼 보인다. 단계 매칭은 다른 경로로 얻은 올바른 결과에 불이익을 주므로, 결과를 채점하고 궤적은 따로 채점한다.</p>\n<p><strong>에이전트 유형별로 산출물을 채점한다.</strong></p>\n<ul><li>코딩: 단위 테스트에 더해, 과정은 트랜스크립트로 점검한다.</li><li>대화형: 백엔드 상태와 어조를 평가하는 LLM 루브릭을 쓴다.</li><li>리서치: 근거성, 커버리지, 출처 품질을 각각 따로 본다.</li><li>컴퓨터 사용: 인터페이스와 백엔드 상태를 함께 본다. 올바르게 보이는 화면이 실패한 동작을 가릴 수 있다.</li></ul>\n<p><strong>구성을 반복해서 측정한다.</strong> 18,000개 궤적을 대상으로 한 연구에서 결과 분산의 54%가 실행마다 달라지는 노이즈였고, 태스크 정보가 시간 예산이나 모델 크기보다 결과를 더 크게 움직였다. TRACE는 동일한 재실행에서 결과의 15~36%가 뒤바뀐다는 것을 확인했다.</p>\n<p><strong>하니스는 한 번에 한 설정씩만 바꾼다.</strong> Harness Sensitivity Audit는 재실행 노이즈를 넘어서는 변화만 인정한다. 비슷해 보이는 도구 30개를 넣으면 성공률이 최대 9포인트 떨어졌고, 섞어 넣으면 24포인트까지 떨어졌다.</p>\n<p><strong>예산이 소진된 뒤 남은 상태를 채점한다.</strong> 30단계 제한에서 제출된 답만 집계하면 GPT-5.4-mini가 22~32포인트 앞섰지만, 같은 실행이 남긴 코드를 채점하면 MiniMax-M3가 13~20포인트 앞섰다.</p>\n<p><strong>점수가 움직이면 채점기를 테스트한다.</strong> TRACE는 도구 이름을 바꾼 뒤 변경 없는 궤적을 다시 채점했고, 이름을 되돌리자 0.250의 하락이 사라졌다.</p>\n<p><strong>측정 도구를 감사한다.</strong> 한 리더보드 감사에서 13포인트 격차의 원인이 채점기로 밝혀졌다. 한 에이전트의 에피소드 중 약 절반이 채점 자체가 시작되지 않은 채 실패로 저장돼 있었다.</p>\n<p><strong>도구 출력에 한계를 명시한다.</strong> 상한이나 검색 제한 없이 출력된 결과는 에이전트와 검증기를 모두 오도한다. 사실을 명시하기 전까지 검증기는 틀린 답 90개를 모두 받아들였다.</p>\n<p><strong>시뮬레이션 도구를 감사한다.</strong> 벤치마크 4개의 상태 변경 도구 34개에서 결함 7건이 나타났다. 한 임상 도구는 실제로 하지 않은 쓰기를 했다고 보고했고, 채점기는 이를 성공으로 처리했다.</p>\n<p><strong>포화를 경계한다.</strong> 상한에 가까워지면 평가는 좋은 것과 훌륭한 것을 구분하지 못한다. <a href=\"/foundations/benchmark-production-reliability-gap\">높은 벤치마크 점수가 프로덕션 신뢰성을 예측하는가?</a>를 참고.</p>"
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>에이전트를 건드리기 전에 평가를 감사한다.</strong> 실패한 트랜스크립트를 직접 읽고 모호한 명세, 잘못된 참조, 유효한 경로를 놓친 채점기를 찾는다.</li><li><strong>프로덕션에서 가져온 실제 실패 20~50개로 시작한다.</strong></li><li><strong>pass@k와 pass^k를 함께 보고한다.</strong> 집계 값 하나로는 어느 쪽인지 알 수 없다.</li><li><strong>채점기 유형을 실행 주기에 맞춘다.</strong> 모든 커밋에는 코드 기반, 미묘한 차이에는 모델 기반, 자동 채점기 보정에는 사람을 쓴다.</li><li><strong>출력뿐 아니라 궤적도 채점한다.</strong></li><li><strong>복구 능력을 채점한다.</strong> 실패하면 \"N개 검사 통과, 다시 시도\"라고만 응답하고 누적 해결률을 보고한다. Databricks에서는 다섯 번째 시도에 이르러 순위가 뒤집혔다.</li><li><strong>에이전트를 탓하기 전에 재채점한다.</strong> 변하지 않은 궤적을 이전 형식으로 다시 채점해 차이가 사라지면 채점기가 바뀐 것이다.</li><li><strong>채점된 비율을 보고하고 평가기 버전을 고정한다.</strong> 재채점할 때는 차이(diff)를 공개한다.</li><li><strong>각 구성을 여러 번 실행하고 편차를 보고한다.</strong></li><li><strong>태스크 정보, 예산, 도구를 평가 차원으로 다룬다.</strong> 자기 검증은 프롬프트 한 줄이 아니라 도구로 테스트한다.</li><li><strong>도구를 계약에 비춰 점검한다.</strong> 보고된 상태가 기록된 상태와 일치하는지, 출력이 상한과 한계를 명시하는지 확인한다.</li><li><strong>포화된 평가는 퇴역시킨다.</strong></li></ul>"
+      "html": "<ul><li><strong>에이전트를 손보기 전에 평가부터 감사한다.</strong> 실패한 트랜스크립트를 직접 읽고 모호한 명세, 잘못된 기준 정답, 유효한 경로를 놓친 채점기가 있는지 확인한다.</li><li><strong>프로덕션에서 가져온 실제 실패 20~50개로 시작한다.</strong></li><li><strong>pass@k와 pass^k를 함께 보고한다.</strong> 하나의 집계 값으로는 어느 쪽인지 알 수 없다.</li><li><strong>채점기 유형을 실행 주기에 맞춘다.</strong> 매 커밋에는 코드 기반, 미묘한 판단에는 모델 기반을 쓰고, 자동 채점기의 보정에는 사람을 쓴다.</li><li><strong>출력뿐 아니라 궤적도 채점한다.</strong></li><li><strong>복구 능력을 채점한다.</strong> 실패하면 \"N개 검사 통과, 다시 시도\"라고만 응답하고 누적 해결률을 보고한다. Databricks는 다섯 번째 시도에서 순위가 뒤집히는 것을 확인했다.</li><li><strong>에이전트를 탓하기 전에 다시 채점한다.</strong> 변경 없는 궤적을 이전 형식으로 다시 채점해, 격차가 사라지면 채점기가 바뀐 것이다.</li><li><strong>채점된 비율을 보고하고 평가기 버전을 고정한다.</strong> 다시 채점할 때는 diff를 공개한다.</li><li><strong>각 구성을 여러 번 실행하고 편차를 보고한다.</strong></li><li><strong>태스크 정보, 예산, 도구를 평가 차원으로 다룬다.</strong> 하니스 설정은 한 번에 하나만 바꾸고, 변경하지 않은 하니스의 재실행 결과와 비교한다. 자기 검증은 프롬프트 한 줄이 아니라 도구로 테스트한다.</li><li><strong>중단된 실행도 채점한다.</strong> 단계나 비용 제한에 걸리면 에이전트가 남긴 결과물을 테스트하고, 실제 배포할 예산 기준으로 순위를 매긴다.</li><li><strong>도구를 계약에 맞춰 점검한다.</strong> 보고된 상태가 실제 기록된 상태와 일치하는지, 출력에 상한과 제한이 명시되는지 확인한다.</li><li><strong>포화된 평가는 폐기한다.</strong></li></ul>"
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li><strong>엉뚱한 것을 디버깅:</strong> 모호한 명세나 채점기 버그를 평가에서 확인하지 않고 에이전트부터 바꾼다.</li><li><strong>집계 점수 하나:</strong> 실패가 가끔인지 전면적인지 가린다.</li><li><strong>단계 정확 일치:</strong> 유효한 대체 경로에 불이익을 준다.</li><li><strong>부정 사례 없음:</strong> 과신을 잡아내지 못한다.</li><li><strong>도구 출력을 정답으로 신뢰:</strong> 결함이 있거나 표시가 없는 도구 때문에 채점기가 실제로 일어나지 않은 동작에 보상한다.</li><li><strong>조용한 측정 도구 오류:</strong> 채점되지 않은 에피소드를 실패로 집계해 오류 없이 리더보드 순위가 바뀐다.</li><li><strong>깨지기 쉬운 채점기:</strong> 외형만 바꿔도 가짜 회귀가 생긴다.</li><li><strong>한 번만 실행:</strong> 에이전트가 재시도하면 첫 시도 1위가 밀릴 수 있다.</li><li><strong>단일 실행 비교:</strong> 분산을 실제 차이로 읽는다.</li><li><strong>잘못된 귀속:</strong> 도구도 바뀌었는데 모델의 공으로 돌린다.</li><li><strong>포화된 평가를 최적화.</strong></li></ul>"
+      "html": "<ul><li><strong>엉뚱한 것을 디버깅한다:</strong> 평가의 모호한 명세나 채점기 버그를 확인하지 않고 에이전트를 바꾼다.</li><li><strong>하나의 집계 점수:</strong> 실패가 가끔 발생하는지 항상 발생하는지 가린다.</li><li><strong>정확한 단계 매칭:</strong> 유효한 대체 경로에 불이익을 준다.</li><li><strong>부정 사례 없음:</strong> 과신이 걸러지지 않는다.</li><li><strong>도구 출력을 정답으로 신뢰한다:</strong> 결함이 있거나 한계가 표시되지 않은 도구 때문에 채점기가 실제로 일어나지 않은 동작에 보상을 준다.</li><li><strong>조용히 발생하는 측정 도구 오류:</strong> 채점되지 않은 에피소드를 실패로 집계하면 오류 표시 없이 리더보드 순위가 바뀐다.</li><li><strong>취약한 채점기:</strong> 외형만 바꿔도 가짜 회귀가 생긴다.</li><li><strong>제한 조건에서 완료만 채점:</strong> 통과하는 코드를 남겼지만 제출하지 못한 실행이 실패로 처리되어 순위가 뒤집힐 수 있다.</li><li><strong>단발 시도만 평가:</strong> 첫 시도에서 앞선 쪽이 에이전트가 재시도하면 뒤처질 수 있다.</li><li><strong>단일 실행 비교:</strong> 분산을 실제 차이로 읽는다.</li><li><strong>잘못된 원인 귀속:</strong> 도구도 바뀌었는데 모델의 공으로 돌린다.</li><li><strong>포화된 평가를 최적화한다.</strong></li></ul>"
     },
     {
       "heading": "Related",
@@ -47,6 +47,26 @@
     }
   ],
   "evidence": [
+    {
+      "id": "arxiv-2612-06816-step-limit-leaderboards",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent",
+      "note": "Pre-registered test: GPT-5.4-mini and MiniMax-M3 stopped at a real 30-step limit on 150 held-out SWE-bench Verified tasks under two harnesses, the same runs scored two ways. Counting only submitted passing answers puts GPT-5.4-mini ahead by 22 and 32 points; grading the code left at the stop puts MiniMax-M3 ahead by 13 and 20. All four 95% intervals exclude zero. Across five models, completion-only scoring understates every model at 10 steps, by 16-52 points on terminus-2.",
+      "added": "2026-12-09",
+      "url": "http://arxiv.org/abs/2612.06816v1",
+      "sid": "769f7be99a97fd7f"
+    },
+    {
+      "id": "arxiv-2612-06911-harness-sensitivity-audit",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks",
+      "note": "Protocol that changes one harness setting at a time (19 changes, seven categories) and counts a change only if it moves task success beyond reruns of the unchanged harness. On SOP-Bench across 11 models, thirty look-alike tools listed after the real ones lower success by up to 9 points, 24 when shuffled in. Agents fill fields they cannot know in 94-100% of runs. A short re-query rule recovers 57-70% of success lost to transient empty results.",
+      "added": "2026-12-09",
+      "url": "http://arxiv.org/abs/2612.06911v1",
+      "sid": "85c874464c825ee8"
+    },
     {
       "id": "databricks-2026-try-again-eval",
       "kind": "benchmark-result",
@@ -152,13 +172,14 @@
     "version": 1,
     "fields": {
       "title": "e8c9660192a3f7be",
+      "question": "e8c9660192a3f7be",
       "summary": "ef122e0f5e86cf5d",
       "sections[0].html": "18915c07fe0f70ac",
       "sections[1].html": "145ecdfb8172ba7d",
       "sections[2].html": "6fe1b55fed4e4a4d",
-      "sections[3].html": "2f8b739d9d2c0b59",
-      "sections[4].html": "407fc35d21430c9b",
-      "sections[5].html": "fba3428030a8d960",
+      "sections[3].html": "5df8098efe6b9c15",
+      "sections[4].html": "8fe0ebd045080a59",
+      "sections[5].html": "16ade3f7feee8e8a",
       "sections[6].html": "0cfdb07d711300ce"
     }
   }

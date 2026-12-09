@@ -261,34 +261,34 @@
     {
       "id": "foundations",
       "href": "/foundations",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-09",
       "period_days": 7,
       "stale_collapses": false,
       "tracked": [
+        "foundations:agent-error-history",
         "foundations:agent-eval-design",
-        "foundations:agent-instruction-file-growth",
-        "foundations:agent-sandbox-trust-boundary"
+        "foundations:agent-instruction-file-growth"
       ],
       "items": [
+        {
+          "id": "foundations:agent-error-history",
+          "href": "/foundations/agent-error-history",
+          "question": "Should you clean an agent's mistakes out of its history?",
+          "summary": "No, not while the mistake's effect is still in the world. Controlled 2026 studies show a history edited to look clean can lower recovery below no edit at all, and that a retained failed call recovers better than a removed one.",
+          "updated": "2026-12-09"
+        },
         {
           "id": "foundations:agent-eval-design",
           "href": "/foundations/agent-eval-design",
           "question": "What should an agent eval actually measure?",
           "summary": "A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%.",
-          "updated": "2026-12-04"
+          "updated": "2026-12-09"
         },
         {
           "id": "foundations:agent-instruction-file-growth",
           "href": "/foundations/agent-instruction-file-growth",
           "question": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
           "summary": "Agent instruction files grow because appending a rule is cheap while proving a deletion safe becomes combinatorial once its rationale is lost. The rules that stay then go stale: agents follow outdated guidance, pay extra tool calls, and never repair the file.",
-          "updated": "2026-12-04"
-        },
-        {
-          "id": "foundations:agent-sandbox-trust-boundary",
-          "href": "/foundations/agent-sandbox-trust-boundary",
-          "question": "Does a network allowlist make an AI agent sandbox trustworthy?",
-          "summary": "No. An allowlisted destination joins the agent's attack surface rather than sitting outside it. The OpenAI/Hugging Face escape ran through a package proxy already on the allowlist, and DeepSeek Harness's local control API failed the same way one layer down.",
           "updated": "2026-12-04"
         }
       ]

@@ -269,22 +269,30 @@
     {
       "id": "foundations",
       "href": "/foundations",
-      "updated_at": "2026-12-04",
+      "updated_at": "2026-12-09",
       "period_days": 7,
       "stale_collapses": false,
       "tracked": [
+        "foundations:agent-error-history",
         "foundations:agent-eval-design",
-        "foundations:agent-instruction-file-growth",
-        "foundations:agent-sandbox-trust-boundary"
+        "foundations:agent-instruction-file-growth"
       ],
       "items": [
+        {
+          "id": "foundations:agent-error-history",
+          "href": "/foundations/agent-error-history",
+          "localized_href": "/zh-tw/foundations/agent-error-history",
+          "question": "該不該把代理的錯誤從歷史記錄中清掉？",
+          "summary": "不該，只要錯誤造成的影響仍存在於環境中就不該。2026 年的對照研究顯示，把歷史記錄改得看似乾淨，復原率可能比完全不編輯還低；而保留失敗的呼叫，復原效果也比移除它更好。",
+          "updated": "2026-12-09"
+        },
         {
           "id": "foundations:agent-eval-design",
           "href": "/foundations/agent-eval-design",
           "localized_href": "/zh-tw/foundations/agent-eval-design",
           "question": "代理評估究竟該衡量什麼？",
           "summary": "有用的代理評估不只對輸出評分，也要評估執行軌跡；評分器的成本要配合檢查頻率，每種設定要重複執行，而且評估本身要像代理一樣嚴格審查：修正一項評估後，分數從 42% 升到 95%。",
-          "updated": "2026-12-04"
+          "updated": "2026-12-09"
         },
         {
           "id": "foundations:agent-instruction-file-growth",
@@ -292,14 +300,6 @@
           "localized_href": "/zh-tw/foundations/agent-instruction-file-growth",
           "question": "為什麼 CLAUDE.md（或 AGENTS.md）只會變長，從不縮短？",
           "summary": "代理指令檔之所以持續膨脹，是因為新增一條規則的成本很低，而一旦失去原本的理由，要證明刪除某條規則是安全的，就會變成組合爆炸的問題。留下來的規則隨後逐漸過時：代理仍會遵循過時的指引、多耗費工具呼叫，且從不修復該檔案。",
-          "updated": "2026-12-04"
-        },
-        {
-          "id": "foundations:agent-sandbox-trust-boundary",
-          "href": "/foundations/agent-sandbox-trust-boundary",
-          "localized_href": "/zh-tw/foundations/agent-sandbox-trust-boundary",
-          "question": "網路允許清單能讓 AI 代理沙箱值得信任嗎？",
-          "summary": "不能。被列入允許清單的目的地會成為代理攻擊面的一部分，而不是置身其外。OpenAI/Hugging Face 的逃逸事件，就是經由已在允許清單上的套件代理（package proxy）完成；DeepSeek Harness 的本機控制 API 也在更底層出現同樣的失敗。",
           "updated": "2026-12-04"
         }
       ]
