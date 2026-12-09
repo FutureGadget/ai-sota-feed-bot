@@ -34,7 +34,10 @@ It also owns the web app manifest of each language (:func:`manifest`), so an app
 installed from a Korean page opens ``/ko/``. The shared fields live in
 ``config/webmanifest.json``; ``web/site.webmanifest`` and
 ``web/site-<code>.webmanifest`` are generated and sit in the ``web/`` root,
-which ``scripts/build_site.py`` copies to the public root.
+which ``scripts/build_site.py`` copies to the public root. Each lists the
+install dialog screenshots of its language (``MANIFEST_SCREENSHOTS``, drawn into
+``web/install/`` by ``scripts/make_install_screenshots.py``); their ``sizes`` and
+``?v=`` are read from the files, so a redrawn image needs this run again.
 
 Scripts read their text through ``t(key, vars)`` over ``window.UI.strings``;
 only the keys a page's scripts name are embedded. Pages that
@@ -171,6 +174,35 @@ def screenshot_path(stem: str, code: str) -> Path:
     return SCREENSHOT_DIR / f"{stem}-{code}.png"
 
 
+def png_size(data: bytes) -> tuple[int, int]:
+    """Width and height from a PNG's IHDR chunk, without an image library."""
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        raise ValueError("not a PNG")
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def manifest_screenshots(code: str) -> list[dict]:
+    """The install dialog's screenshots in one language, read from the files."""
+    strings = locales.ui(code)
+    shots = []
+    for stem, key in MANIFEST_SCREENSHOTS:
+        path = screenshot_path(stem, code)
+        if not path.is_file():
+            raise FileNotFoundError(f"{path} is missing; run python3 scripts/make_install_screenshots.py")
+        data = path.read_bytes()
+        width, height = png_size(data)
+        shots.append(
+            {
+                "src": f"/install/{path.name}?v={hashlib.sha256(data).hexdigest()[:8]}",
+                "sizes": f"{width}x{height}",
+                "type": "image/png",
+                "form_factor": "narrow",
+                "label": strings[key],
+            }
+        )
+    return shots
+
+
 def manifest_href(code: str) -> str:
     """Public path of a language's web app manifest."""
     return "/site.webmanifest" if code == locales.DEFAULT else f"/site-{code}.webmanifest"
@@ -204,6 +236,7 @@ def manifest(code: str) -> dict:
         "id": root,
         "start_url": root,
         "shortcuts": shortcuts,
+        "screenshots": manifest_screenshots(code),
     }
 
 
