@@ -49,7 +49,9 @@ The registry is split by who gathers the source:
   this is only `x_watch` (X accounts, gathered by the `x-watch` routine). Add an
   entry `{name: x_<handle lowercase>, display_name: <name as X shows it>, type: x_watch, handle: <handle>, bio: {<code>: <line>}}`, map it
   to the `practitioner_posts` slot in step 2, and skip steps 3-4: the source has
-  no items until the routine's next run.
+  no items until the routine's next run. To take only some of an account's
+  posts, add `kinds: [<kind>, ...]` from `post`, `thread`, `quote`, `article`
+  (the collector skips the rest).
 - Write the `bio` yourself in every language code in `config/locales.json`: one
   line of at most 70 characters naming what the person built or is known for
   (a project, a book, a team), not their X profile text and not a current

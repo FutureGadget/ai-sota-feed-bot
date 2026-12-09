@@ -12,10 +12,14 @@
 # Fields: name (x_<handle>, lowercase), display_name (the person's name as X
 # shows it; the byline when a post has no author), type: x_watch, handle (as on
 # X), bio, optional lookback_days (default 3: how many day files the collector
-# reads).
+# reads), optional kinds (a non-empty list of post kinds the collector keeps,
+# from post, thread, quote, article; absent keeps every kind). The routine
+# still saves every post; the collector applies kinds.
 #
 # bio is the credential line the feed shows after the author's name on each of
-# their posts, so a reader knows why this person is worth reading. Write it
+# their posts, so a reader knows why this person is worth reading. Most
+# accounts are practitioners; an organisation account is added only with kinds
+# that keep its engineering writing (for example `kinds: [article]`). Write it
 # yourself, never copy the X profile: one short line naming what the person
 # built or is known for. Prefer durable credentials (a project they created, a
 # book, a team they were on) over a current employer alone, since employers
@@ -163,3 +167,13 @@ sources:
       ko: "SWE-bench·SWE-agent 공동 개발자"
       ru: "Соавтор SWE-bench и SWE-agent"
       zh-tw: "SWE-bench 與 SWE-agent 共同作者"
+  - name: x_googlecloudtech
+    display_name: "Google Cloud Tech"
+    type: x_watch
+    handle: GoogleCloudTech
+    kinds: [article]
+    bio:
+      en: "Google Cloud's developer channel; articles by its engineers"
+      ko: "Google Cloud 개발자 채널, 소속 엔지니어들이 쓴 아티클"
+      ru: "Канал Google Cloud для разработчиков; статьи его инженеров"
+      zh-tw: "Google Cloud 開發者頻道，由其工程師撰寫的文章"

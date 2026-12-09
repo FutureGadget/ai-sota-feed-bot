@@ -175,7 +175,8 @@ See `docs/status/home-section-metrics.md`.
   for feeds that publish only a teaser, with optional `content_exclude_regex`
   to strip per-page boilerplate such as an author bio). The `x_watch` type
   reads posts the x-watch routine committed under `data/browsed/x/` and never
-  contacts X; it stamps them `type: "opinion"`, the one definition being
+  contacts X, keeping only the post kinds in a source's optional `kinds`
+  list; it stamps them `type: "opinion"`, the one definition being
   `sources_config.is_opinion()` in Python and `isOpinionItem()` in
   `lib/editorial.js`. Opinions stay ranked in the Brief (one of the twelve
   composed seats per X account; the Opinions view keeps its lane cap of two),

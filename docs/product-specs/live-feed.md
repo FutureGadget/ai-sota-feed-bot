@@ -53,6 +53,11 @@ A post from a watched practitioner X account (an `x_watch` source in
 other item has that type. Ranking keeps the type, so a post that mentions a
 release or a version is never typed `release`.
 
+A source may keep only some post kinds with `kinds` (`post`, `thread`,
+`quote`, `article`); the collector skips the rest. Google Cloud Tech
+(`x_googlecloudtech`) contributes only its X Articles, and its role is
+`first_party`, not `practitioner`.
+
 - **Lens.** In every `/api/feed` response an opinion has the `opinion` label
   and no other (`api/feed.js` `labelsFromItem`, `lib/editorial.js`
   `isOpinionItem`). `label=opinion` returns only opinions. News and Platform

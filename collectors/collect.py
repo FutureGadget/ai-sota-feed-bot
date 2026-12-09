@@ -518,9 +518,11 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
     The collector never contacts X. Each day file holds every watched account's
     posts for that run; this returns the ones for ``source["handle"]`` from the
     last ``lookback_days`` files, so a missed day is picked up by the next run.
-    Every post is an opinion (``sources_config.OPINION_TYPE``).
+    An optional ``kinds`` list keeps only those post kinds (a post with no
+    ``kind`` is a ``post``). Every post is an opinion (``sources_config.OPINION_TYPE``).
     """
     handle = str(source["handle"]).lstrip("@").lower()
+    kinds = set(source.get("kinds") or ())
     lookback = int(source.get("lookback_days", 3) or 3)
     base = sources_config.BROWSED_DATA_DIR / "x"
     out: list[dict] = []
@@ -533,6 +535,8 @@ def collect_from_x_watch(source: dict, now: datetime) -> list[dict]:
         payload = json.loads(path.read_text(encoding="utf-8"))
         for post in payload.get("posts") or []:
             if str(post.get("handle") or "").lstrip("@").lower() != handle:
+                continue
+            if kinds and post.get("kind", "post") not in kinds:
                 continue
             url = str(post.get("url") or "").strip()
             text = normalize_x_text(str(post.get("text") or ""))
