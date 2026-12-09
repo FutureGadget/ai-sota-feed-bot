@@ -472,6 +472,16 @@ def test_star_floor_enumeration_returns_every_repo_past_the_search_cap():
     assert "low/r0" in names, "the floor repo is the one a top-1,000 read loses first"
 
 
+def test_a_short_page_mid_list_does_not_end_the_query():
+    repos = [_stars_item(f"young/r{index}", 150 + index) for index in range(846)]
+    client = FakeGitHub(search={"created:>": repos}, short_pages={5})
+    found = {item["full_name"] for item in cs.enumerate_star_floor(client, "created:>2026-11-25", 150)}
+    assert len(found) == 845, "GitHub served 99 of 100 on page 5 and the sweep stopped at 499 of 846"
+    assert "young/r0" in found, "the repos at the star floor are on the last page"
+    paged = cs.search_pages(client, "created:>2026-11-25 stars:>=150", max_pages=7)
+    assert len(paged) == 699
+
+
 def test_an_unsplittable_range_over_the_cap_is_logged_as_truncated():
     client = FakeGitHub(search={"created:>": [_stars_item(f"same/r{index}", 800) for index in range(1200)]})
     out = io.StringIO()
@@ -639,8 +649,9 @@ STARS_QUALIFIER = re.compile(r"\s*stars:(>=)?(\d+)(?:\.\.(\d+))?")
 class FakeGitHub:
     """Serves search results, repo metadata and trees; counts every call."""
 
-    def __init__(self, search=None, repos=None, trees=None):
+    def __init__(self, search=None, repos=None, trees=None, short_pages=()):
         self.search = search or {}
+        self.short_pages = set(short_pages)
         self.repos = repos or {}
         self.trees = trees or {}
         self.calls = []
@@ -661,7 +672,8 @@ class FakeGitHub:
         start = (page - 1) * per_page
         if start >= cs.SEARCH_RESULT_CAP:
             return None
-        return {"total_count": len(items), "items": items[start:min(start + per_page, cs.SEARCH_RESULT_CAP)]}
+        end = min(start + per_page, cs.SEARCH_RESULT_CAP) - (1 if page in self.short_pages else 0)
+        return {"total_count": len(items), "items": items[start:end]}
 
     def repo(self, full_name):
         self.calls.append(("repo", full_name))

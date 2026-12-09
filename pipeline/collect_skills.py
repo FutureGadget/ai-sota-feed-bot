@@ -292,7 +292,9 @@ def search_pages(
             name = item.get("full_name")
             if name:
                 out.setdefault(name, item)
-        if len(items) < SEARCH_PAGE_SIZE:
+        # GitHub returns short pages mid-list (99 of 100, measured 2026-12-09),
+        # so only an empty page or the reported total ends a query.
+        if not items or page * SEARCH_PAGE_SIZE >= int(payload.get("total_count") or 0):
             break
     return list(out.values())
 
