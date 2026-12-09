@@ -164,6 +164,11 @@
   "brief_source": "2c01132ce32cc039",
   "written_at": "2026-12-07T05:13:08.384005+00:00"
  },
+ "ff19b498ceb56b10": {
+  "brief": "配備 Intel AMX 的現代 CPU 可為 LLM 推論提供大量矩陣運算能力，而 Kimi Delta Attention（KDA）這種 delta-rule 線性注意力機制正快速被量產模型採用。然而現有 KDA 推論核心僅針對 GPU，直接移植到 AMX CPU 會在 prefill 與 decode 階段造成嚴重延遲。研究透過分析建模與效能剖析，找出三項 GPU 與 CPU 架構相反之處：顯式矩陣求逆造成的 prefill 運算負擔、片外 chunk 間暫存造成的 prefill 記憶體負擔，以及 head 內切分造成的 decode 同步負擔。研究據此圍繞各核心私有 L2 快取中的整個 head 局部性，重新設計 AMX CPU 上的 KDA 推論核心。在 64 個 Xeon AMX 核心上執行 Kimi Linear 48B-A3B 時，prefill 核心加速 2.66–3.21 倍，decode 核心加速 1.17–1.59 倍，對比 GPU 流程的 CPU 基準實作。",
+  "brief_source": "1dfc89bced5dda1e",
+  "written_at": "2026-12-09T04:09:30.937408+00:00"
+ },
  "ff5bc4bb9edd052b": {
   "brief": "這篇文章分析了 1,085 則討論 AI 代理可觀測性的 Reddit 留言，內容涵蓋儀器化、評估、監控與代理除錯的實務工作。許多留言反映的困擾是資料收集完成後，仍要花大量心力處理。文中歸納出三個突出的問題：找出值得調查的執行、重建足以解釋問題的上下文，以及保存調查所得的經驗。其中追蹤與儀器化出現在 313 則留言，評估與迴歸測試出現在 295 則；trace 提供證據，評估則有助於找出值得關注的行為。留言也指出，工具呼叫成功不代表結果正確，過時資訊或對有效資料的誤判未必會產生錯誤碼。",
   "brief_source": "a9a8a0aeb522d0a5",
