@@ -176,9 +176,10 @@ class KeyUsageTest(unittest.TestCase):
         for renderer in ("render_static_pages.py", "render_home.py"):
             python_side = (ROOT / "pipeline" / renderer).read_text(encoding="utf-8")
             named |= set(re.findall(r"""ui\[['"]([\w.]+)['"]\]""", python_side))
-        # Notification text the push sender writes in each reader's language, and the
-        # headings of the home sections' crawler copy.
-        for writer in ("push_notify.py", "home_sections.py"):
+        # Notification text the push sender writes in each reader's language, the
+        # headings of the home sections' crawler copy, and the web app manifests'
+        # shortcut and screenshot labels.
+        for writer in ("push_notify.py", "home_sections.py", "render_home.py"):
             named |= literal_keys((ROOT / "pipeline" / writer).read_text(encoding="utf-8"))
         dead =sorted(set(locales.ui(DEFAULT)) - named)
         self.assertEqual(dead, [], "remove keys nothing uses from config/ui/*.json")

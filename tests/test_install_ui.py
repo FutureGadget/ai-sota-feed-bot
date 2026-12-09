@@ -64,7 +64,7 @@ class InstallUiTest(unittest.TestCase):
         for code in locales.LOCALES:
             if code == locales.DEFAULT:
                 continue
-            for key in ("install.title", "install.stepAdd", "install.cardLead", "install.previewApp", "install.previewPush"):
+            for key in ("install.title", "install.stepAdd", "install.cardLead", "install.previewApp", "install.previewPush", "install.shotPush"):
                 self.assertNotEqual(locales.ui(code)[key], english[key], f"{code} {key} is untranslated")
 
     def test_the_card_is_the_third_promo(self) -> None:

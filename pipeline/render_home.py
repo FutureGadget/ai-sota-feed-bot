@@ -160,6 +160,16 @@ def page_path(code: str, page: str = "index") -> str:
 # Launcher shortcuts (long-press the Android app icon): ui key, English path.
 MANIFEST_SHORTCUTS = (("nav.daily", "/daily"), ("nav.weekly", "/weekly"), ("nav.models", "/models"))
 
+# Install dialog screenshots (Chrome on Android): file stem in web/install/, ui
+# key of its label, which is also the headline the image draws. Drawn by
+# scripts/make_install_screenshots.py. A deploy without push drops "push".
+MANIFEST_SCREENSHOTS = (("home", "install.cardLead"), ("push", "install.shotPush"))
+SCREENSHOT_DIR = WEB_DIR / "install"
+
+
+def screenshot_path(stem: str, code: str) -> Path:
+    return SCREENSHOT_DIR / f"{stem}-{code}.png"
+
 
 def manifest_href(code: str) -> str:
     """Public path of a language's web app manifest."""
