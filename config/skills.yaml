@@ -10,11 +10,9 @@ schema_version: 1
 
 discovery:
   # Momentum sweep: catches viral repos that carry zero topics, e.g.
-  # Nutlope/hallmark (44k stars, 0 topics). Returns every repo created after
-  # created_after with at least min_stars. GitHub returns at most 1,000 results
-  # per query, so the collector splits the star range until each part fits.
-  # Measured 2026-12-10: fixed bands missed the lower part of each band
-  # (stars:800..1999 held 3,271 repos), and google/anneal (2,357 stars) with it.
+  # Nutlope/hallmark (44k stars, 0 topics). Every repo created after
+  # created_after with at least min_stars is returned: the collector splits
+  # the star range until each query fits GitHub's 1,000-result cap.
   momentum:
     created_after: "2026-01-01"
     min_stars: 800
@@ -50,16 +48,7 @@ discovery:
                 open, anything, understand, career, taste, claude, codex, plugins, plugin,
                 hub, list, kit, docs, md, ai, app, collection, curated]
 
-  # The launch sweep (for `launches` below) has no settings here: it returns
-  # every repo created inside launches.max_age_days with launches.min_stars
-  # (1,239 repos on 2026-12-04). Every other channel needs stars a new repo
-  # does not have yet. Measured 2026-12-04: the Game Agent Skill repo (35
-  # stars a day) ranked below the 600 fastest new repos, 43 of which carried a
-  # skill, so every launch candidate is tree-checked, not only the fastest.
-
-  # Hand-picked seeds. Candidates only, never admissions. A seed no search
-  # returns costs one metadata request; every other repo's metadata is its
-  # search result.
+  # Hand-picked seeds. Candidates only, never admissions.
   seed_repos:
     - anthropics/skills
     - obra/superpowers
@@ -70,15 +59,10 @@ discovery:
     - addyosmani/agent-skills
     - vercel-labs/agent-skills
 
-  # The census (data/skills/repos.json) holds only repos with at least one
-  # skill, from any channel. A repo some channel returned that has no skill is
-  # remembered in data/skills/checked.json by its pushed_at. A tree is fetched
-  # only when a repo's pushed_at differs from the push it was last inventoried
-  # or checked at, so steady-state cost is the repos pushed since the last run.
-  # When more trees are due than max_tree_requests_per_run, they are fetched
-  # members first, then launch candidates, then never-checked candidates, then
-  # candidates pushed since their check (stars descending inside each), and
-  # the rest are due again next run. `--limit N` overrides the budget.
+  # Most tree requests one 6h run may make. A tree is due only when its repo
+  # was pushed since it was last read. Over the budget, census repos go first,
+  # then launch candidates, then repos never checked, then re-checks; the rest
+  # are due again next run.
   max_tree_requests_per_run: 2500
   max_skills_per_repo: 400
   # Committed census is metadata only (never SKILL.md bodies). Retention keeps
@@ -90,6 +74,8 @@ discovery:
 # Launch detection: data/skills/launches.json, which the feed's
 # skill_radar_launches source reads. A census repo is flagged once, when it is
 # at most max_age_days old and has both min_stars and min_stars_per_day.
+# max_age_days and min_stars are also the launch sweep: every repo that young
+# with that many stars is tree-checked.
 # Velocity is the larger of stars since creation per day and the gain since
 # the oldest census snapshot inside velocity_window_days. A repo whose
 # capability is off-lens (the board's audience gate) is not flagged.

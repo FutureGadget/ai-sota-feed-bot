@@ -45,8 +45,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "skills.yaml"
 DATA_DIR = ROOT / "data" / "skills"
 HISTORY_DIR = DATA_DIR / "history"
-# Bump whenever the inventory shape changes: a cached inventory is reused while
-# its repo is unpushed, so a schema bump must invalidate it or old fields survive.
 SCHEMA_VERSION = 4
 SEARCH_RESULT_CAP = 1000
 SEARCH_PAGE_SIZE = 100
@@ -304,8 +302,6 @@ def star_qualifier(lo: int, hi: int | None) -> str:
 
 
 def split_star_range(lo: int, hi: int | None) -> tuple[tuple[int, int | None], tuple[int, int | None]]:
-    """Halve a star range. The open top doubles instead, because star counts
-    are long-tailed: most repos sit just above the floor."""
     if hi is None:
         mid = max(2 * lo, lo + 1)
         return (lo, mid - 1), (mid, None)
@@ -318,8 +314,7 @@ def enumerate_star_floor(client: GitHubClient, base: str, min_stars: int) -> lis
 
     GitHub returns at most 1,000 results per query and says nothing when it
     stops, so a range whose ``total_count`` is over the cap is split until each
-    part fits. Measured 2026-12-10: hand-written bands silently dropped the
-    lower part of each band (``stars:800..1999`` held 3,271 repos).
+    part fits.
     """
     found: dict[str, dict[str, Any]] = {}
     ranges: list[tuple[int, int | None]] = [(int(min_stars), None)]
@@ -850,43 +845,48 @@ def strict_ports(
 # --------------------------------------------------------------------------- #
 
 
-class Sweep(NamedTuple):
-    """One discovery search.
+class StarFloorSweep(NamedTuple):
+    """Every repo matching ``base`` with at least ``min_stars``."""
 
-    With ``min_stars`` the sweep returns every repo matching ``query`` at or
-    above that floor (``enumerate_star_floor``). Without it the query already
-    names its own star filter and only its first pages are read.
-    """
+    channel: str
+    base: str
+    min_stars: int
+
+
+class PagedSweep(NamedTuple):
+    """The first ``max_pages`` pages of ``query``, highest-starred first."""
 
     channel: str
     query: str
-    min_stars: int | None = None
+    max_pages: int
 
 
 def discovery_queries(
     cfg: dict[str, Any], family_names: Iterable[str] = (), now: datetime | None = None
-) -> list[Sweep]:
-    """Every channel is best-effort recall; a repo needs only one."""
+) -> list[StarFloorSweep | PagedSweep]:
     discovery = cfg.get("discovery") or {}
-    sweeps: list[Sweep] = []
+    sweeps: list[StarFloorSweep | PagedSweep] = []
 
     if now is not None:
         # The detector's own age window: a repo older than that cannot be a launch.
         launches = cfg.get("launches") or {}
         since = (now.date() - timedelta(days=int(launches.get("max_age_days", 14)))).isoformat()
-        sweeps.append(Sweep("launch", f"created:>{since}", int(launches.get("min_stars", 150))))
+        sweeps.append(StarFloorSweep("launch", f"created:>{since}", int(launches.get("min_stars", 150))))
 
     momentum = discovery.get("momentum") or {}
     if momentum.get("created_after"):
-        sweeps.append(Sweep("momentum", f"created:>{momentum['created_after']}",
-                            int(momentum.get("min_stars", 800))))
+        sweeps.append(StarFloorSweep("momentum", f"created:>{momentum['created_after']}",
+                                     int(momentum.get("min_stars", 800))))
 
+    topic_pages = int(discovery.get("max_pages_per_topic", 3))
     for topic in discovery.get("topics") or []:
-        sweeps.append(Sweep("topic", f"topic:{topic} stars:>={int(discovery.get('topic_min_stars', 20))}"))
+        sweeps.append(PagedSweep(
+            "topic", f"topic:{topic} stars:>={int(discovery.get('topic_min_stars', 20))}", topic_pages))
 
+    family_pages = int((discovery.get("family") or {}).get("max_pages", 3))
     for name in dict.fromkeys(family_names):
         if len(name) >= 4:
-            sweeps.append(Sweep("family", f"{name} in:name"))
+            sweeps.append(PagedSweep("family", f"{name} in:name", family_pages))
     return sweeps
 
 
@@ -905,38 +905,27 @@ def stars_per_day(stars: int, created_at: str | None, now: datetime) -> float:
 
 @dataclass
 class PoolEntry:
-    """A repo some channel returned this run.
-
-    ``item`` is the search result, which carries every field ``normalize_repo``
-    reads. Only a seed that no search returned has none.
-    """
-
     channels: set[str] = field(default_factory=set)
     stars: int = 0
-    item: dict[str, Any] | None = None
+    search_result: dict[str, Any] | None = None
 
 
 def candidate_pool(
     client: GitHubClient, cfg: dict[str, Any], family_names: Iterable[str] = (),
     now: datetime | None = None,
 ) -> dict[str, PoolEntry]:
-    discovery = cfg.get("discovery") or {}
-    pages = {
-        "topic": int(discovery.get("max_pages_per_topic", 3)),
-        "family": int((discovery.get("family") or {}).get("max_pages", 3)),
-    }
     pool: dict[str, PoolEntry] = {}
-    for channel, query, min_stars in discovery_queries(cfg, family_names, now=now):
-        if min_stars is None:
-            items = search_pages(client, query, pages.get(channel, 3))
+    for sweep in discovery_queries(cfg, family_names, now=now):
+        if isinstance(sweep, StarFloorSweep):
+            results = enumerate_star_floor(client, sweep.base, sweep.min_stars)
         else:
-            items = enumerate_star_floor(client, query, min_stars)
-        for item in items:
-            entry = pool.setdefault(item["full_name"], PoolEntry())
-            entry.channels.add(channel)
-            entry.stars = max(entry.stars, int(item.get("stargazers_count") or 0))
-            entry.item = item
-    for seed in discovery.get("seed_repos") or []:
+            results = search_pages(client, sweep.query, sweep.max_pages)
+        for result in results:
+            entry = pool.setdefault(result["full_name"], PoolEntry())
+            entry.channels.add(sweep.channel)
+            entry.stars = max(entry.stars, int(result.get("stargazers_count") or 0))
+            entry.search_result = result
+    for seed in (cfg.get("discovery") or {}).get("seed_repos") or []:
         pool.setdefault(seed, PoolEntry()).channels.add("seed")
     return pool
 
@@ -1033,8 +1022,6 @@ def inventory_from_tree(
     return records[:max_skills], meta
 
 
-# A census record's inventory: what one successful tree fetch produced, plus
-# the push it was read at. A member carries it forward until it is pushed.
 INVENTORY_FIELDS = (
     "skills", "skill_files", "unique_skills", "layouts", "locales", "truncated",
     "inventory_at", "inventory_pushed_at",
@@ -1042,13 +1029,10 @@ INVENTORY_FIELDS = (
 
 
 def is_member(record: dict[str, Any] | None) -> bool:
-    """A census repo with at least one skill. Every other repo is a candidate."""
     return bool(record and (record.get("unique_skills") or record.get("skills")))
 
 
-class TreeTier(IntEnum):
-    """Fetch priority when more trees are due than the budget allows."""
-
+class TreeFetchPriority(IntEnum):
     MEMBER = 0
     LAUNCH = 1
     UNCHECKED = 2
@@ -1068,27 +1052,21 @@ def plan_trees(
     same_schema: bool,
     budget: int,
 ) -> TreePlan:
-    """Which trees to fetch this run, in order.
-
-    A tree is due when the repo's ``pushed_at`` differs from the push it was
-    last inventoried (member) or checked (candidate) at. Over budget, the tail
-    is deferred: its old inventory or check stands, so it is due next run.
-    """
-    due: list[tuple[TreeTier, int, str]] = []
+    due: list[tuple[TreeFetchPriority, int, str]] = []
     for name, record in records.items():
         pushed = record.get("pushed_at") or ""
         if is_member(previous.get(name)):
             last = previous[name].get("inventory_pushed_at") if same_schema else None
-            tier = TreeTier.MEMBER
+            priority = TreeFetchPriority.MEMBER
         else:
             last = checked.get(name)
             if "launch" in pool[name].channels:
-                tier = TreeTier.LAUNCH
+                priority = TreeFetchPriority.LAUNCH
             else:
-                tier = TreeTier.UNCHECKED if last is None else TreeTier.PUSHED
+                priority = TreeFetchPriority.UNCHECKED if last is None else TreeFetchPriority.PUSHED
         if pushed and pushed == last:
             continue
-        due.append((tier, -int(record.get("stars") or 0), name))
+        due.append((priority, -int(record.get("stars") or 0), name))
     ordered = [name for _, _, name in sorted(due)]
     return TreePlan(due=ordered[:budget], deferred=max(len(ordered) - budget, 0))
 
@@ -1098,16 +1076,9 @@ def settle(
     pool: dict[str, PoolEntry],
     previous: dict[str, dict[str, Any]],
     checked: dict[str, str],
-    inventories: dict[str, tuple[list[dict[str, Any]], dict[str, Any]] | None],
+    inventories: dict[str, tuple[list[dict[str, Any]], dict[str, Any]]],
     today: str,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, str]]:
-    """This run's census and no-skill checks.
-
-    ``inventories`` holds every tree fetched this run, None for a failed one.
-    A repo with skills joins the census; a fetched repo without skills is
-    remembered by its ``pushed_at`` instead. A failed, deferred or not-due
-    fetch leaves the member's cached inventory or the candidate's prior check.
-    """
     census: dict[str, dict[str, Any]] = {}
     checked_now: dict[str, str] = {}
     for name, base in records.items():
@@ -1118,9 +1089,8 @@ def settle(
             last_seen=today,
             discovered_via=sorted(set(cached.get("discovered_via") or []) | pool[name].channels),
         )
-        fetched = inventories.get(name)
-        if fetched is not None:
-            skills, meta = fetched
+        if name in inventories:
+            skills, meta = inventories[name]
             record.update(meta, skills=skills, inventory_at=today,
                           inventory_pushed_at=record.get("pushed_at"))
         elif is_member(cached):
@@ -1153,7 +1123,7 @@ def collect(cfg: dict[str, Any], client: GitHubClient, limit: int | None = None,
     records: dict[str, dict[str, Any]] = {}
     unavailable_members: dict[str, dict[str, Any]] = {}
     for name in sorted(pool):
-        meta = pool[name].item or client.repo(name)
+        meta = pool[name].search_result or client.repo(name)
         if meta is None:
             skipped["unavailable"] += 1
             if is_member(previous_repos.get(name)):
@@ -1172,21 +1142,22 @@ def collect(cfg: dict[str, Any], client: GitHubClient, limit: int | None = None,
     plan = plan_trees(records, pool, previous_repos, checked, same_schema, budget)
     max_skills = int(discovery.get("max_skills_per_repo", 400))
     exclude_parts = filters.get("exclude_path_parts") or []
-    inventories: dict[str, tuple[list[dict[str, Any]], dict[str, Any]] | None] = {}
+    inventories: dict[str, tuple[list[dict[str, Any]], dict[str, Any]]] = {}
     for index, name in enumerate(plan.due, 1):
         tree = client.tree(name, records[name].get("default_branch"))
         if tree is None:
             skipped["tree_failed"] += 1
-        inventories[name] = None if tree is None else inventory_from_tree(
-            tree, name, max_skills, exclude_parts=exclude_parts)
+        else:
+            inventories[name] = inventory_from_tree(tree, name, max_skills, exclude_parts=exclude_parts)
         if index % 50 == 0:
             print(f"skills_collect_progress trees={index} total={len(plan.due)}")
 
     repos, checked_now = settle(records, pool, previous_repos, checked, inventories, today)
     repos.update(unavailable_members)
     write_json(DATA_DIR / "checked.json", dict(sorted(checked_now.items())))
-    # Retired state (2026-12-10): launch_checked.json became checked.json, and
-    # tree ETags never produced a 304 in production.
+    # Both files are retired, and the 6h run rewrote them, so a pull request
+    # could not delete them without a conflict. Remove these lines once a
+    # production run has.
     (DATA_DIR / "launch_checked.json").unlink(missing_ok=True)
     (DATA_DIR.parent / "cache" / "skills_etags.json").unlink(missing_ok=True)
 

@@ -48,10 +48,10 @@ def main(argv: list[str] | None = None) -> int:
 
     launch_only = {**cfg, "discovery": {**cfg["discovery"], "momentum": {}, "topics": [], "seed_repos": []}}
     pool = cs.candidate_pool(client, launch_only, family_names=[], now=now)
-    slowest = min((cs.stars_per_day(e.stars, e.item.get("created_at"), now) for e in pool.values()), default=0)
+    slowest = min((cs.stars_per_day(e.stars, e.search_result.get("created_at"), now) for e in pool.values()), default=0)
     repos: dict[str, dict] = {}
     for name, entry in pool.items():
-        record = cs.normalize_repo(entry.item)
+        record = cs.normalize_repo(entry.search_result)
         if record["fork"] or record["archived"]:
             continue
         tree = client.tree(name, record.get("default_branch")) or []

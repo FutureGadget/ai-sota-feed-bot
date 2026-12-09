@@ -448,10 +448,12 @@ def test_discovery_queries_cover_every_channel():
     sweeps = cs.discovery_queries(cfg, ["pstack"], now=NOW)
     assert {sweep.channel for sweep in sweeps} == {"launch", "momentum", "topic", "family"}
     momentum = [sweep for sweep in sweeps if sweep.channel == "momentum"]
-    assert momentum == [cs.Sweep("momentum", f"created:>{cfg['discovery']['momentum']['created_after']}",
+    assert momentum == [cs.StarFloorSweep("momentum", f"created:>{cfg['discovery']['momentum']['created_after']}",
                                  cfg["discovery"]["momentum"]["min_stars"])]
-    assert any("topic:agent-skills" in sweep.query and sweep.min_stars is None for sweep in sweeps)
-    assert any("pstack in:name" in sweep.query for sweep in sweeps)
+    paged = [sweep for sweep in sweeps if isinstance(sweep, cs.PagedSweep)]
+    assert {sweep.channel for sweep in paged} == {"topic", "family"}
+    assert any("topic:agent-skills" in sweep.query for sweep in paged)
+    assert any("pstack in:name" in sweep.query for sweep in paged)
 
 
 def _stars_item(name, stars):
@@ -475,7 +477,7 @@ def test_an_unsplittable_range_over_the_cap_is_logged_as_truncated():
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         found = cs.enumerate_star_floor(client, "created:>2026-01-01", 800)
-    assert len(found) == 1000
+    assert len(found) == cs.SEARCH_RESULT_CAP
     assert 'skills_search_truncated query="created:>2026-01-01 stars:800..800" total=1200' in out.getvalue()
 
 
@@ -635,12 +637,7 @@ STARS_QUALIFIER = re.compile(r"\s*stars:(>=)?(\d+)(?:\.\.(\d+))?")
 
 
 class FakeGitHub:
-    """Serves search results, repo metadata and trees; counts every call.
-
-    Search behaves like GitHub's: ``search`` maps a query prefix to its repos,
-    the ``stars:`` qualifier filters them, ``total_count`` is the full match
-    count, and nothing past the 1,000th result is ever returned.
-    """
+    """Serves search results, repo metadata and trees; counts every call."""
 
     def __init__(self, search=None, repos=None, trees=None):
         self.search = search or {}
@@ -662,9 +659,9 @@ class FakeGitHub:
                      if item["stargazers_count"] >= lo and (hi is None or item["stargazers_count"] <= hi)]
         items.sort(key=lambda item: -item["stargazers_count"])
         start = (page - 1) * per_page
-        if start >= 1000:
+        if start >= cs.SEARCH_RESULT_CAP:
             return None
-        return {"total_count": len(items), "items": items[start:min(start + per_page, 1000)]}
+        return {"total_count": len(items), "items": items[start:min(start + per_page, cs.SEARCH_RESULT_CAP)]}
 
     def repo(self, full_name):
         self.calls.append(("repo", full_name))
@@ -705,7 +702,7 @@ def test_launch_sweep_covers_the_detector_age_window_from_its_star_floor():
     cfg = cs.load_config()
     sweeps = [sweep for sweep in cs.discovery_queries(cfg, now=NOW) if sweep.channel == "launch"]
     since = (NOW.date() - timedelta(days=cfg["launches"]["max_age_days"])).isoformat()
-    assert sweeps == [cs.Sweep("launch", f"created:>{since}", cfg["launches"]["min_stars"])], \
+    assert sweeps == [cs.StarFloorSweep("launch", f"created:>{since}", cfg["launches"]["min_stars"])], \
         "a repo the detector could flag is never unsearched"
     assert not [s for s in cs.discovery_queries(cfg) if s.channel == "launch"], "no clock, no dated query"
 
