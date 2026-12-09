@@ -39,11 +39,46 @@ the Home Screen app starts with empty storage (see
   coarse, the viewport is under 768px, the reader visited on 3 different days
   or has a saved story or Watchlist entry, and "Not now" was not tapped in the
   last 90 days.
-- iPhone sheet (`web/install.js`): when the tap copied reading data, a first line
-  with a check mark says so (or offers **Copy reading data** when the copy
-  failed). Then the numbered steps for this browser. Each button the reader
+- iPhone sheet (`web/install.js`): first a preview of what the app adds (below).
+  Then, when the tap copied reading data, a line with a check mark says so (or
+  offers **Copy reading data** when the copy failed). Then the numbered steps for
+  this browser. Each button the reader
   looks for is drawn as a small inline icon inside the sentence, so the reader
   matches a picture, not a word.
+
+## Install preview
+
+The top of the iPhone sheet is a `<figure class="site-install-preview">`: a
+drawn crop of an iPhone Home Screen with a notification banner at its top, and a
+caption. It is HTML and CSS built by `preview()` in `web/install.js`, not an
+image, so it follows the page's language and theme. It is generic: the wallpaper
+is a soft wash of the theme tokens, three of the four app icons are blank
+rounded squares with a bar where a label goes, and there is no clock, date,
+carrier or real headline. The third icon is the LLM Digest mark (the
+`web/favicon.svg` geometry in `var(--accent)`) with the label "LLM Digest", the
+manifest `short_name`, untranslated.
+
+The banner shows the app icon, the real front-page notification title
+(`push.noteFront`, the key `pipeline/push_notify.py` titles that push with), a
+sample headline clamped to two lines (`install.previewHeadline`) and
+`install.previewNow`. The caption says `install.previewApp`, then
+`install.previewPush` on its own line. The drawing is `aria-hidden`; the caption
+carries its meaning.
+
+Notifications are optional. The sheet loads `web/push.js` lazily (the same
+`?v=` as `site-chrome.js`) and shows the banner and the `install.previewPush`
+line only once `vapidKey()` resolves to a key. The sheet does not wait for it.
+Both keep their space while hidden (`visibility: hidden`, so a screen reader
+skips them too), so nothing below moves when they appear. The banner drops in
+from the top of the screen, with no motion under `prefers-reduced-motion`. A
+deploy without `VAPID_PUBLIC_KEY`, or a failed load, shows the Home Screen half
+alone. The text lives in the `PREVIEW` table in `web/install.js`;
+`tests/test_install.mjs` pins each fallback to `config/ui/en.json` and the
+banner title to `push.noteFront`.
+
+| English, light | Korean, dark | Push not configured | 320px |
+| --- | --- | --- | --- |
+| ![Preview, English light](../assets/install-preview-2026-12-09/install-sheet-preview-en-light.png) | ![Preview, Korean dark](../assets/install-preview-2026-12-09/install-sheet-preview-ko-dark.png) | ![Preview without the notification](../assets/install-preview-2026-12-09/install-sheet-preview-en-light-push-off.png) | ![Preview at 320px](../assets/install-preview-2026-12-09/install-sheet-preview-en-light-320.png) |
 
 ## iPhone steps
 

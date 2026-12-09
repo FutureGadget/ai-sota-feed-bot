@@ -76,6 +76,10 @@ so an English-only story page never switches a Korean reader to English.
   After **Turn on** it says "Notifications are on" for 2.5 seconds, then leaves.
   Turning notifications on from Editor's Desk removes it at once: `turnOn`
   fires `ai-feed-push-on` on window, and the card listens for it.
+- **iPhone install sheet.** Before install, the sheet's preview draws a
+  front-page notification banner and says notifications can be turned on in
+  the app, only where `vapidKey()` returns a key
+  ([Home Screen install](home-screen-install.md#install-preview)).
 - **Editor's Desk.** A Notifications group after Move reading data: one
   sentence on what arrives, the master switch "Notifications on this device",
   and when on, the four trigger switches plus Pause notifications. The Watchlist

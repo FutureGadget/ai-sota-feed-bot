@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-09 (The iPhone install sheet shows what the app adds)
+
+- **Decision:** The iPhone "Add to Home Screen" sheet (`web/install.js`) opens with a drawn preview above the reading-data line and the steps: a Home Screen crop with the LLM Digest icon among three blank icons, a front-page notification banner at its top, and a two-line caption. The banner and the caption's notification line show only when `web/push.js` `vapidKey()` resolves to a key; they keep their space while hidden.
+- **Context / Problem:** The sheet listed the taps and nothing else, so a reader followed three steps without seeing what they would get. The owner asked for something like two iPhone screenshots (a lock screen push, a Home Screen with the icon), with nothing personal in it.
+- **Options considered:** The owner's screenshots or a staged one (rejected: they carry a carrier, a clock, other apps and a real headline, and would need one image per language and theme). One image file per language and theme (rejected: eight files that drift from the copy and the palette).
+- **Rationale:** A reader sees the two things the app adds, a Home Screen icon and notifications, before following the steps. Drawn from theme tokens and dictionary text, it is localized and themed for free and carries no personal data. The banner title is the key the sender uses (`push.noteFront`), so the preview cannot promise a notification that does not exist, and the notification half hides on a deploy where push is not configured.
+- **Impact:** `web/install.js` (`PREVIEW`, `preview()`), `web/site-chrome.css` (`.site-install-preview`), `config/ui/{en,ko,ru,zh-tw}.json` (`install.preview*`), `tests/test_install.mjs`, `tests/test_install_ui.py`, `docs/product-specs/home-screen-install.md` ("Install preview"), `docs/product-specs/push-notifications.md`. `SITE_CHROME_ASSET_VERSION` moves to `20261209-preview` in the templates and hand-kept pages; generated static pages pick it up on their next render. Screenshots: `docs/assets/install-preview-2026-12-09/`.
+- **Rollback:** Revert the commits; the asset version can stay.
+
 ## 2026-12-09 (Google Cloud Tech joins the X watch for its articles only)
 
 - **Decision:** `config/sources/browsed.yaml` adds `x_googlecloudtech` (@GoogleCloudTech) with `kinds: [article]`, a new optional `x_watch` field: a non-empty list of post kinds (`post`, `thread`, `quote`, `article`) the collector keeps. `collectors/collect.py` `collect_from_x_watch` skips every other kind (a saved post with no `kind` is a `post`); absent `kinds` keeps every kind, so the other 15 accounts are unchanged. The source joins the `practitioner_posts` slot in `config/ranking.yaml` and `config/presets/balanced.yaml`, and `config/editorial.yaml` lists it under `source_roles.first_party`. The x-watch routine and `x_watch.py` are unchanged: they still save every post, and the collector decides what becomes a feed item.
