@@ -1,8 +1,8 @@
 {
   "locale": "ru",
   "source_path": "/topic/cost-controls",
-  "source_hash": "814074364fb7f880ece3742c481217d320cba331b08eec59c7fcc3c73cb366de",
-  "translated_at": "2026-12-07T19:19:26.364848+00:00",
+  "source_hash": "543ab25e92f2a3307ed3a491bf755f9fee4672a30f54254e699f521dfe1d0e22",
+  "translated_at": "2026-12-09T18:23:08.936532+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "cost-controls",
@@ -46,7 +46,7 @@
       "key": "hard-caps",
       "title": "Жёсткие лимиты срабатывают до вызова, а не после счёта",
       "summary": "Проверки бюджета переезжают в путь выполнения: по процессам, по сессиям, в мультиагентных запусках и для платежей, которые инициируют агенты; при этом звучат призывы включать лимиты по умолчанию.",
-      "count": 9
+      "count": 10
     },
     {
       "key": "caching-and-filtering",
@@ -56,6 +56,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-09-kerf-local-spend-guard",
+      "topic": "cost-controls",
+      "date": "2026-12-09",
+      "title": "kerf блокирует вызовы инструментов Claude Code при достижении лимита в долларах, используя логи сессий, которые уже лежат на диске",
+      "theme": "hard-caps",
+      "html": "<p>kerf — локальный инструмент с открытым исходным кодом, который следит за расходами coding-агентов. Он читает логи сессий, которые Claude Code и Codex CLI и так уже записывают, оценивает стоимость каждого сообщения и применяет лимиты через хуки Claude Code.</p>\n<ul><li><strong>Лимиты:</strong> на день, на сессию, на проект и период или на отдельную команду (<code>kerf guard --max &lt;usd&gt; -- &lt;cmd&gt;</code>). При достижении лимита вызовы инструментов в Claude Code блокируются.</li><li><strong>Командные правила:</strong> закоммиченный файл <code>.kerf.json</code> может только ужесточать лимиты.</li><li><strong>CI:</strong> <code>kerf ci gate --max &lt;usd&gt;</code> проваливает проверку pull request, если он превышает бюджет на ИИ.</li><li><strong>Атрибуция:</strong> отчёты по проекту, ветке, модели, дню или агенту.</li></ul>\n<p>Данные не покидают машину. Блокировка работает только в Claude Code; для Codex CLI и других инструментов доступна только отчётность. Стоимость — это оценка на основе встроенного прайс-листа.</p>",
+      "evidence": [
+        {
+          "sid": "b96f65aa2dbb1602",
+          "title": "Show HN: Run time cost enforcement for AI coding agents – Claude Code and Codex"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
     {
       "id": "2026-12-07-tool-call-cap-drill",
       "topic": "cost-controls",
@@ -595,8 +615,8 @@
       "title": "A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost"
     }
   ],
-  "entry_count": 25,
-  "latest_entry_date": "2026-12-07",
+  "entry_count": 26,
+  "latest_entry_date": "2026-12-09",
   "solutions": [],
   "obstacles": [
     {
@@ -610,6 +630,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "b96f65aa2dbb1602",
+      "title": "Show HN: Run time cost enforcement for AI coding agents – Claude Code and Codex"
+    },
     {
       "sid": "58e674131dd4cd49",
       "title": "US Banks Are Putting Limits on Their AI Agents"
@@ -715,7 +739,7 @@
       "title": "New usage analytics and updated spend controls for enterprises"
     }
   ],
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -733,56 +757,58 @@
       "themes[1].summary": "8fd8a8e6f8882302",
       "themes[2].summary": "9cd2bb2ac7a4480e",
       "themes[3].summary": "74077a6535df6d7d",
-      "entries[0].title": "5e4dd5caf19bedf7",
-      "entries[1].title": "0f5928dc1a201f35",
-      "entries[2].title": "9ee77858741532ba",
-      "entries[3].title": "76e2278bc7c0c10d",
-      "entries[4].title": "6d53a9f2d8c94268",
-      "entries[5].title": "3faf27f5f498815d",
-      "entries[6].title": "39fe4df6abb650ea",
-      "entries[7].title": "262dcca4f82dd88a",
-      "entries[8].title": "54bc8656cf83d5fd",
-      "entries[9].title": "3b153dcb05ac485b",
-      "entries[10].title": "4bb925b380efd9ea",
-      "entries[11].title": "1b86a54336056eba",
-      "entries[12].title": "4fccd3fc124284fd",
-      "entries[13].title": "77e3810fcd57b4f1",
-      "entries[14].title": "72f2dfd0bd6e068c",
-      "entries[15].title": "03b32ff4548258aa",
-      "entries[16].title": "554eead40467f799",
-      "entries[17].title": "1a33ba37c8302377",
-      "entries[18].title": "43fc7af89e137939",
-      "entries[19].title": "24e0d78c35ccd69d",
-      "entries[20].title": "3d02c5fcfa8610fe",
-      "entries[21].title": "e923a09596b48a93",
-      "entries[22].title": "dc4bf43817472eaf",
-      "entries[23].title": "b88ac04bd5fb328b",
-      "entries[24].title": "6eba9448fb25d455",
-      "entries[0].html": "65ce7b69cf8ef658",
-      "entries[1].html": "8349d85034676fc2",
-      "entries[2].html": "6814017683aaecb7",
-      "entries[3].html": "7a9057620702d7fb",
-      "entries[4].html": "50cead50e36a7a64",
-      "entries[5].html": "9af7495a9b9065c1",
-      "entries[6].html": "9c00e4586be22148",
-      "entries[7].html": "0f3625248a08c7ac",
-      "entries[8].html": "ad88df3b0d3e185f",
-      "entries[9].html": "26c49a71ab26d96a",
-      "entries[10].html": "c977566532ee37c4",
-      "entries[11].html": "3924ff79e7d9eb72",
-      "entries[12].html": "6f1675923cfc5a3e",
-      "entries[13].html": "03bf2acd5a89ae53",
-      "entries[14].html": "596aff5cb964a14d",
-      "entries[15].html": "8b487dba69698328",
-      "entries[16].html": "faab957118a2ccf3",
-      "entries[17].html": "d4bcf6c191b7c95f",
-      "entries[18].html": "4f037533fe6ed8e8",
-      "entries[19].html": "4f76226818c782cd",
-      "entries[20].html": "aafd5e775e2a103f",
-      "entries[21].html": "c94655effe322388",
-      "entries[22].html": "d626b1258f09aefc",
-      "entries[23].html": "c57e751059d711f2",
-      "entries[24].html": "1dfaf54582d51b9f"
+      "entries[0].title": "ca1a22ed1514e02e",
+      "entries[1].title": "5e4dd5caf19bedf7",
+      "entries[2].title": "0f5928dc1a201f35",
+      "entries[3].title": "9ee77858741532ba",
+      "entries[4].title": "76e2278bc7c0c10d",
+      "entries[5].title": "6d53a9f2d8c94268",
+      "entries[6].title": "3faf27f5f498815d",
+      "entries[7].title": "39fe4df6abb650ea",
+      "entries[8].title": "262dcca4f82dd88a",
+      "entries[9].title": "54bc8656cf83d5fd",
+      "entries[10].title": "3b153dcb05ac485b",
+      "entries[11].title": "4bb925b380efd9ea",
+      "entries[12].title": "1b86a54336056eba",
+      "entries[13].title": "4fccd3fc124284fd",
+      "entries[14].title": "77e3810fcd57b4f1",
+      "entries[15].title": "72f2dfd0bd6e068c",
+      "entries[16].title": "03b32ff4548258aa",
+      "entries[17].title": "554eead40467f799",
+      "entries[18].title": "1a33ba37c8302377",
+      "entries[19].title": "43fc7af89e137939",
+      "entries[20].title": "24e0d78c35ccd69d",
+      "entries[21].title": "3d02c5fcfa8610fe",
+      "entries[22].title": "e923a09596b48a93",
+      "entries[23].title": "dc4bf43817472eaf",
+      "entries[24].title": "b88ac04bd5fb328b",
+      "entries[25].title": "6eba9448fb25d455",
+      "entries[0].html": "3175d51eefbbbca5",
+      "entries[1].html": "65ce7b69cf8ef658",
+      "entries[2].html": "8349d85034676fc2",
+      "entries[3].html": "6814017683aaecb7",
+      "entries[4].html": "7a9057620702d7fb",
+      "entries[5].html": "50cead50e36a7a64",
+      "entries[6].html": "9af7495a9b9065c1",
+      "entries[7].html": "9c00e4586be22148",
+      "entries[8].html": "0f3625248a08c7ac",
+      "entries[9].html": "ad88df3b0d3e185f",
+      "entries[10].html": "26c49a71ab26d96a",
+      "entries[11].html": "c977566532ee37c4",
+      "entries[12].html": "3924ff79e7d9eb72",
+      "entries[13].html": "6f1675923cfc5a3e",
+      "entries[14].html": "03bf2acd5a89ae53",
+      "entries[15].html": "596aff5cb964a14d",
+      "entries[16].html": "8b487dba69698328",
+      "entries[17].html": "faab957118a2ccf3",
+      "entries[18].html": "d4bcf6c191b7c95f",
+      "entries[19].html": "4f037533fe6ed8e8",
+      "entries[20].html": "4f76226818c782cd",
+      "entries[21].html": "aafd5e775e2a103f",
+      "entries[22].html": "c94655effe322388",
+      "entries[23].html": "d626b1258f09aefc",
+      "entries[24].html": "c57e751059d711f2",
+      "entries[25].html": "1dfaf54582d51b9f"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/model-drift",
-  "source_hash": "deeb7e4d4dbdd105d17f90827c2e3358311f2fa0602f07d92b13adb084aeef0d",
-  "translated_at": "2026-12-08T18:14:55.207380+00:00",
+  "source_hash": "13569e06495fb34dc06816c85f16210bf2a6c561f8e62529278baf624745f74b",
+  "translated_at": "2026-12-09T18:23:42.693555+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "model-drift",
@@ -42,7 +42,7 @@
       "key": "model-and-default-changes",
       "title": "在你不知情下改變的模型、預設值與提示詞",
       "summary": "預設模型、推理強度、系統提示詞、上下文視窗中繼資料與審查政策，常在供應商端被悄悄更動，而固定版本無法攔下這些變化。",
-      "count": 8
+      "count": 9
     },
     {
       "key": "serving-runtime-drift",
@@ -54,10 +54,50 @@
       "key": "drift-tooling",
       "title": "用來固定、測試與重播以對抗漂移的工具",
       "summary": "版本範圍、以意圖為基礎的版本管理、跨語言測試與切點重播正在興起，但整個生態系的預設做法仍是「track latest」。",
-      "count": 8
+      "count": 9
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-09-gemini-argon-routes-to-carbon",
+      "topic": "model-drift",
+      "date": "2026-12-09",
+      "title": "Gemini 4 Argon 的 API 請求自 12 月 15 日起轉向 Carbon，回應變得更長、更大",
+      "theme": "model-and-default-changes",
+      "html": "<p>根據一份轉述 Google 通知的報導，Google 將於 12 月 15 日從 AI Studio 下架 Gemini 4 Argon，並把其 API 請求轉向 Carbon。</p>\n<ul><li><strong>不變：</strong>API 結構描述、速率限制與價格，每百萬個輸入 token 4 美元、每百萬個輸出 token 20 美元，輸出含推理 token。</li><li><strong>改變：</strong>Carbon 處理複雜任務時可能耗時更長，也會使用更多輸出 token，因此在費率不變的情況下，每次請求的成本仍可能上升。</li></ul>\n<p>Google 建議檢視輸出上限與用戶端逾時設定，明確改用 <code>gemini-4-carbon</code>，或在更重視回應時間時改用 <code>gemini-4-neon</code>。</p>\n<p>在穩定的模型名稱背後默默改換路由，等同於行為變更：15 日前應重新執行評估，並檢查逾時與 <code>max_tokens</code> 設定。</p>",
+      "evidence": [
+        {
+          "sid": "5ddbc148645538fd",
+          "title": "Google to pull Gemini Argon from AI Studio, route its API reqs to Carbon, 15 Dec"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-agentcop-instruction-linter",
+      "topic": "model-drift",
+      "date": "2026-12-09",
+      "title": "agentcop 檢查 AI 代理指令檔中的過時指令、被忽略的欄位與互相衝突的規則",
+      "theme": "drift-tooling",
+      "html": "<p>agentcop 是離線運作的 linter，支援 <code>CLAUDE.md</code>、<code>AGENTS.md</code>、skills、subagents、Cursor rules、hooks 與 MCP 設定，共有 34 條規則。它針對指令腐化問題，這類問題會因代理逐字遵循檔案內容而無聲失效：</p>\n<ul><li><strong>被忽略的欄位：</strong>寫成 <code>allowed_tools</code> 而非 <code>allowed-tools</code> 時，欄位會被直接丟棄，且不會出現錯誤。</li><li><strong>過時的參照：</strong>已更名的 npm 指令碼、已移動的路徑、失效的 <code>@import</code>、在 pnpm 儲存庫中使用 <code>npm install</code>。</li><li><strong>衝突：</strong>一個檔案寫「一律使用 X」，另一個檔案卻寫「絕不使用 X」。</li><li><strong>觸發：</strong>skill 描述過於籠統或彼此太相似，導致代理無法選擇。</li><li><strong>預算：</strong>每次請求都會載入的 token。</li></ul>\n<p>它約一秒即可執行完畢，也不需要 API 金鑰，因此適合與程式碼 linter 一起放進 CI 步驟。</p>",
+      "evidence": [
+        {
+          "sid": "6854685efd35ca7a",
+          "title": "Agentcop – a linter for Claude.md, AGENTS.md, agent skills and MCP config"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
     {
       "id": "2026-12-08-translated-safety-probes",
       "topic": "model-drift",
@@ -771,6 +811,20 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-09-harness-rituals-cost",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-12-09",
+      "title": "Verification rituals written for older models now add 23-89% cost with no accuracy gain"
+    },
+    {
+      "id": "2026-12-09-evoskillqa-regression-gated-skills",
+      "topic": "agent-reliability",
+      "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+      "date": "2026-12-09",
+      "title": "A failure may propose a skill edit but only replay over old cases admits it"
+    },
+    {
       "id": "2026-12-03-trace-comparison-backbone-swap",
       "topic": "agent-tracing",
       "topic_title": "Tracing and trace analysis for agent runs",
@@ -778,8 +832,8 @@
       "title": "Diffing a failed run against a successful one recovers 40% of the loss from swapping to a cheaper backbone"
     }
   ],
-  "entry_count": 39,
-  "latest_entry_date": "2026-12-08",
+  "entry_count": 41,
+  "latest_entry_date": "2026-12-09",
   "solutions": [
     {
       "slug": "agent-benchmarks",
@@ -793,6 +847,14 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "5ddbc148645538fd",
+      "title": "Google to pull Gemini Argon from AI Studio, route its API reqs to Carbon, 15 Dec"
+    },
+    {
+      "sid": "6854685efd35ca7a",
+      "title": "Agentcop – a linter for Claude.md, AGENTS.md, agent skills and MCP config"
+    },
     {
       "sid": "b8681c4d1c3f4317",
       "title": "Keeping Safety Monitors When the Model Changes"
@@ -1026,7 +1088,7 @@
       "title": "claude-code v2.1.183"
     }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -1045,84 +1107,88 @@
       "themes[2].summary": "e8276444776c45fd",
       "themes[3].summary": "a7c2d54cddf15962",
       "themes[4].summary": "9029528a2b0e3317",
-      "entries[0].title": "67de8685b32f86dc",
-      "entries[1].title": "7702f43b2d70187a",
-      "entries[2].title": "cb41d20d9ae553cb",
-      "entries[3].title": "5d3f1d2fcd7e02e2",
-      "entries[4].title": "6840a3cfb552a956",
-      "entries[5].title": "53da16775130a311",
-      "entries[6].title": "ea519f7e4f649066",
-      "entries[7].title": "345ce9380723981f",
-      "entries[8].title": "cade5702a4577bbf",
-      "entries[9].title": "8d48fbb1e272c52e",
-      "entries[10].title": "af66e46fb7219d7c",
-      "entries[11].title": "e53dd9081085d0ac",
-      "entries[12].title": "97de652bc1ff71a3",
-      "entries[13].title": "1f1d179f3a183d48",
-      "entries[14].title": "93b8838eda36b9ba",
-      "entries[15].title": "cd6226fe3aeeae83",
-      "entries[16].title": "f02cff5786323418",
-      "entries[17].title": "7e0ea2be1726ef31",
-      "entries[18].title": "5854002dbfff9282",
-      "entries[19].title": "a4439753b61c2215",
-      "entries[20].title": "f152d7bd357adbfb",
-      "entries[21].title": "0256c555fb5d064e",
-      "entries[22].title": "e8ac4fb716f66757",
-      "entries[23].title": "c63a2fb63e72a3ae",
-      "entries[24].title": "2332cd56f1818cdf",
-      "entries[25].title": "f7be551f4db7a902",
-      "entries[26].title": "a136f31b4907092d",
-      "entries[27].title": "229a0b5324421e8b",
-      "entries[28].title": "da815ff2aa127966",
-      "entries[29].title": "b7e2c4103437809b",
-      "entries[30].title": "d69aac99c1397fc3",
-      "entries[31].title": "23139126179cec91",
-      "entries[32].title": "d3be101f03d8b4b0",
-      "entries[33].title": "5b7c8f7a20fc246c",
-      "entries[34].title": "ab67bff975342581",
-      "entries[35].title": "8f4b56c9a249b874",
-      "entries[36].title": "2cffab07f6b474dc",
-      "entries[37].title": "fb23f9bdb35cb3f2",
-      "entries[38].title": "7ca676e71a7e0a56",
-      "entries[0].html": "b811dcbf2041d2a5",
-      "entries[1].html": "fecd4223c7d06267",
-      "entries[2].html": "e2b00a3f0021bb9c",
-      "entries[3].html": "0e6178b9b35c7717",
-      "entries[4].html": "0e90d17c82dde137",
-      "entries[5].html": "87ec72484f66e553",
-      "entries[6].html": "ea5b870fb6929935",
-      "entries[7].html": "13e232ccbc62c785",
-      "entries[8].html": "6dec175a97c0c91b",
-      "entries[9].html": "dd4e7cfc1b37b544",
-      "entries[10].html": "bface4c244b29d71",
-      "entries[11].html": "e02bf16870834bd2",
-      "entries[12].html": "075770824ba5c3ea",
-      "entries[13].html": "4fb3833d527f48bb",
-      "entries[14].html": "9e416f0bb6e456cf",
-      "entries[15].html": "9f8d10719a8cda99",
-      "entries[16].html": "78d72eb011fcb5a2",
-      "entries[17].html": "c46b3acd12ab1a9b",
-      "entries[18].html": "ff163d1fc1f6d716",
-      "entries[19].html": "d0a423288ce77979",
-      "entries[20].html": "da92bd87ddc4cf16",
-      "entries[21].html": "1434872b5ccfba9c",
-      "entries[22].html": "3b283d8139736246",
-      "entries[23].html": "5dd2ca53bb6ebaff",
-      "entries[24].html": "0725b28f650776bc",
-      "entries[25].html": "6c3df9773453032b",
-      "entries[26].html": "9a78e6b8e86a16ae",
-      "entries[27].html": "d14d6fa82a273d6b",
-      "entries[28].html": "8a1bc75c9f2e1f1d",
-      "entries[29].html": "0de7985afab044c2",
-      "entries[30].html": "a6a378abae632489",
-      "entries[31].html": "48bb5bddf37c02f8",
-      "entries[32].html": "9a804dc6769dbe25",
-      "entries[33].html": "3151f66654f79239",
-      "entries[34].html": "1a497ce2909b5fb4",
-      "entries[35].html": "c64de8809b9a9274",
-      "entries[36].html": "2298cf6b43bd3439",
-      "entries[37].html": "7d6ba0b17b12352e",
-      "entries[38].html": "05f1e4ad914a2f54"
+      "entries[0].title": "80b2e80fc0955e07",
+      "entries[1].title": "213a2c73e3d5061f",
+      "entries[2].title": "67de8685b32f86dc",
+      "entries[3].title": "7702f43b2d70187a",
+      "entries[4].title": "cb41d20d9ae553cb",
+      "entries[5].title": "5d3f1d2fcd7e02e2",
+      "entries[6].title": "6840a3cfb552a956",
+      "entries[7].title": "53da16775130a311",
+      "entries[8].title": "ea519f7e4f649066",
+      "entries[9].title": "345ce9380723981f",
+      "entries[10].title": "cade5702a4577bbf",
+      "entries[11].title": "8d48fbb1e272c52e",
+      "entries[12].title": "af66e46fb7219d7c",
+      "entries[13].title": "e53dd9081085d0ac",
+      "entries[14].title": "97de652bc1ff71a3",
+      "entries[15].title": "1f1d179f3a183d48",
+      "entries[16].title": "93b8838eda36b9ba",
+      "entries[17].title": "cd6226fe3aeeae83",
+      "entries[18].title": "f02cff5786323418",
+      "entries[19].title": "7e0ea2be1726ef31",
+      "entries[20].title": "5854002dbfff9282",
+      "entries[21].title": "a4439753b61c2215",
+      "entries[22].title": "f152d7bd357adbfb",
+      "entries[23].title": "0256c555fb5d064e",
+      "entries[24].title": "e8ac4fb716f66757",
+      "entries[25].title": "c63a2fb63e72a3ae",
+      "entries[26].title": "2332cd56f1818cdf",
+      "entries[27].title": "f7be551f4db7a902",
+      "entries[28].title": "a136f31b4907092d",
+      "entries[29].title": "229a0b5324421e8b",
+      "entries[30].title": "da815ff2aa127966",
+      "entries[31].title": "b7e2c4103437809b",
+      "entries[32].title": "d69aac99c1397fc3",
+      "entries[33].title": "23139126179cec91",
+      "entries[34].title": "d3be101f03d8b4b0",
+      "entries[35].title": "5b7c8f7a20fc246c",
+      "entries[36].title": "ab67bff975342581",
+      "entries[37].title": "8f4b56c9a249b874",
+      "entries[38].title": "2cffab07f6b474dc",
+      "entries[39].title": "fb23f9bdb35cb3f2",
+      "entries[40].title": "7ca676e71a7e0a56",
+      "entries[0].html": "0d4f8ad63d9805df",
+      "entries[1].html": "2448ae21c04c2ae0",
+      "entries[2].html": "b811dcbf2041d2a5",
+      "entries[3].html": "fecd4223c7d06267",
+      "entries[4].html": "e2b00a3f0021bb9c",
+      "entries[5].html": "0e6178b9b35c7717",
+      "entries[6].html": "0e90d17c82dde137",
+      "entries[7].html": "87ec72484f66e553",
+      "entries[8].html": "ea5b870fb6929935",
+      "entries[9].html": "13e232ccbc62c785",
+      "entries[10].html": "6dec175a97c0c91b",
+      "entries[11].html": "dd4e7cfc1b37b544",
+      "entries[12].html": "bface4c244b29d71",
+      "entries[13].html": "e02bf16870834bd2",
+      "entries[14].html": "075770824ba5c3ea",
+      "entries[15].html": "4fb3833d527f48bb",
+      "entries[16].html": "9e416f0bb6e456cf",
+      "entries[17].html": "9f8d10719a8cda99",
+      "entries[18].html": "78d72eb011fcb5a2",
+      "entries[19].html": "c46b3acd12ab1a9b",
+      "entries[20].html": "ff163d1fc1f6d716",
+      "entries[21].html": "d0a423288ce77979",
+      "entries[22].html": "da92bd87ddc4cf16",
+      "entries[23].html": "1434872b5ccfba9c",
+      "entries[24].html": "3b283d8139736246",
+      "entries[25].html": "5dd2ca53bb6ebaff",
+      "entries[26].html": "0725b28f650776bc",
+      "entries[27].html": "6c3df9773453032b",
+      "entries[28].html": "9a78e6b8e86a16ae",
+      "entries[29].html": "d14d6fa82a273d6b",
+      "entries[30].html": "8a1bc75c9f2e1f1d",
+      "entries[31].html": "0de7985afab044c2",
+      "entries[32].html": "a6a378abae632489",
+      "entries[33].html": "48bb5bddf37c02f8",
+      "entries[34].html": "9a804dc6769dbe25",
+      "entries[35].html": "3151f66654f79239",
+      "entries[36].html": "1a497ce2909b5fb4",
+      "entries[37].html": "c64de8809b9a9274",
+      "entries[38].html": "2298cf6b43bd3439",
+      "entries[39].html": "7d6ba0b17b12352e",
+      "entries[40].html": "05f1e4ad914a2f54"
     }
   }
 }

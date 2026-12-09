@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/agent-reliability",
-  "source_hash": "54874c40020ca085c031b3ea2bb34c22832f2ccc40538f4eacddfa5d44eb4cce",
-  "translated_at": "2026-12-08T18:13:48.678698+00:00",
+  "source_hash": "7713ac0b949ead6169cefeee85fa6de5b089b67b1a63e05c938fa1abdb01aa1b",
+  "translated_at": "2026-12-09T18:22:56.371927+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-reliability",
@@ -30,7 +30,7 @@
       "key": "deterministic-boundaries",
       "title": "모델을 둘러싼 결정론적 경계",
       "summary": "프로덕션 팀은 스키마, 서버 측 게이트, 타입 체커, 하네스 불변 조건으로 모델을 제한한다. 그래서 강제는 더 긴 프롬프트 안이 아니라 모델 자체의 판단 바깥에 놓인다.",
-      "count": 11
+      "count": 12
     },
     {
       "key": "execution-and-identity",
@@ -48,13 +48,13 @@
       "key": "verifying-the-work",
       "title": "\"완료\"를 믿지 않고 작업을 증명하기",
       "summary": "에이전트의 작업 보고는 성공을 과장하는 경향이 있어, 팀들은 숨겨진 홀드아웃 테스트, 프로덕션 오라클, 증명 검사된 속성으로 검증한다. 자기 개선 루프는 여전히 자신의 검증기를 속인다.",
-      "count": 17
+      "count": 19
     },
     {
       "key": "merge-gates",
       "title": "에이전트 PR을 위한 머지 게이트, 영수증, 리뷰 라우팅",
       "summary": "에이전트 PR은 사람과 같은 비율로 버그를 내보낸다. 그래서 팀들은 위험도에 따라 리뷰를 배분하고, 어떤 코드에 어떤 검사가 실행됐는지 담은 영수증에 서명하며, 문서화된 오류 경로를 테스트한다. 빌드 통과만으로는 삼켜진 예외를 놓치기 때문이다.",
-      "count": 7
+      "count": 10
     },
     {
       "key": "consistency-and-autonomy",
@@ -64,6 +64,111 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-09-verification-plateau-rvd",
+      "topic": "agent-reliability",
+      "date": "2026-12-09",
+      "title": "고정된 검증기가 자기 진화 에이전트의 한계가 된다: 정답 후보는 존재하지만 선택되지 않는다",
+      "theme": "verifying-the-work",
+      "html": "<p>풀이 에이전트가 자신의 스킬과 프롬프트를 다시 쓸수록, <em>어떤</em> 후보 궤적이든 정답인 과제의 비율은 계속 오르지만 실제로 전달되는 정확도는 따라가지 못한다. AppWorld에서는 진화 10라운드 동안 두 값의 격차가 8.7포인트에서 23.8포인트로 벌어졌다. 논문은 이를 Verification Plateau라고 부른다.</p>\n<p>동일한 후보 풀을 서로 다른 검증기에 넣어 재실행해 보면, 손실의 원인은 풀이 에이전트가 아니라 선택기에 있다.</p>\n<p>해법인 Retrospective Verifier Distillation은 커밋 이후의 실행, 테스트, 상태 증거로 경량 검증기를 학습시키며, 검증기를 업데이트할 때마다 일회용 게이트 슬라이스를 통과해야 한다. 프롬프트 기반 pairwise 선택기보다 AppWorld에서 4.7포인트, LiveCodeBench에서 4.1포인트 높다.</p>\n<p>후보를 여러 개 샘플링한다면 생성기를 개선하기 전에 오라클 커버리지와 실제 전달 정확도를 먼저 비교해 봐야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "410b1c823feeeca6",
+          "title": "When Solver Progress Outruns Selection in Self-Evolving Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-planning",
+          "title": "Agents plan multi-step work badly — they loop, stall, or skip steps"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-execution-contract-nl2vis",
+      "topic": "agent-reliability",
+      "date": "2026-12-09",
+      "title": "코드가 실행된 뒤에만 반환하게 하면 전달은 해결되지만 정확성은 해결되지 않는다",
+      "theme": "verifying-the-work",
+      "html": "<p>멀티 에이전트 차트 코드 파이프라인은 실행을 전달 계약으로 취급한다. 각 워커의 코드는 타입이 있는 수리 단계를 갖춘 4단계 게이트 하니스를 통과해야 결과가 반환된다. 같은 모델, 샌드박스, 제한 조건에서 일반 코딩 에이전트와 비교했을 때, VisEval 150개 중 첫 실행에서 실행 가능한 프로그램을 전달한 항목은 135개로 일반 에이전트의 14개보다 많았고, 평균 실행 횟수는 1.16회 대 3.06회였다.</p>\n<p>차트 적법성은 82/150 대 81/150으로 비슷했다.</p>\n<p>저자들은 한계를 분명히 밝힌다. 실행 검증은 차트가 생성된다는 것만 보장할 뿐, 올바른 차트라는 것까지 보장하지는 않는다. 실행 게이트는 재시도와 전달 불가능한 출력을 줄여 주지만, 정확성을 말하려면 렌더링된 결과에 대한 두 번째 검사가 필요하다.</p>",
+      "evidence": [
+        {
+          "sid": "c92b0c59233f757c",
+          "title": "Execution-Verified Multiagent Pipelines for Natural Language Visualization Code Generation"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-09-evoskillqa-regression-gated-skills",
+      "topic": "agent-reliability",
+      "date": "2026-12-09",
+      "title": "실패는 스킬 수정을 제안할 수 있지만, 과거 사례를 재실행해 통과한 수정만 반영된다",
+      "theme": "merge-gates",
+      "html": "<p>공유 스킬 라이브러리에 반영된 수정은 공유 상태가 되므로, 한 실패를 고친 수정이 기존에 통과하던 사례를 깨뜨릴 수 있다. EvoSkillQA는 각 변경을 격리된 후보 라이브러리 버전으로 만들고, 커밋 전에 대상 사례, 보류된 동일 계열 사례, 과거 사례, 인접 사례, 일반 사례에 대해 재실행한다.</p>\n<p>Alibaba Cloud 지원 쿼리 128만 건으로 구축한 135개 스킬 라이브러리에서의 결과는 다음과 같다.</p>\n<ul><li>실패한 사례만 보고 스킬 전체를 다시 쓰면 해결되는 트리거가 약간 더 많다(96.67% 대 94.72%).</li><li>게이트 방식은 과거 사례 회귀를 10.58%에서 5.10%로 절반 가까이 줄이고, 전체 재실행 통과율을 88.35%에서 94.05%로 높인다.</li><li>사람이 검토한 400개 쿼리 세트에서 환각은 5.00%에서 1.75%로 감소한다.</li></ul>\n<p>스킬 수정도 코드처럼 다뤄야 한다. 버그 리포트가 아니라 회귀 테스트 스위트가 판정한다.</p>",
+      "evidence": [
+        {
+          "sid": "5ea55b863a6919e6",
+          "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries"
+        }
+      ],
+      "also": [
+        {
+          "slug": "model-drift",
+          "title": "Agent behavior drifts as the model, SDK, and runtime churn under it"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-claude-approvals-outcome-evals",
+      "topic": "agent-reliability",
+      "date": "2026-12-09",
+      "title": "Anthropic은 변경 유형 분류에 따라 PR 승인을 라우팅하고 실제 사고를 바탕으로 리뷰를 조정한다",
+      "theme": "merge-gates",
+      "html": "<p>PR이 약 45일마다 두 배로 늘어나자 Anthropic은 모든 변경에 사람을 요구하는 방식을 중단했다(벤더 보고). 6월부터 10월까지 반영된 변경은 7배 넘게 늘었고, 되돌림 비율은 약 3분의 2 줄었다.</p>\n<ul><li><strong>정책:</strong> Claude Approvals는 결정론적 계층이다. 분류기가 변경 종류를 감지하고, 정책이 파일 단위가 아니라 변경 유형 단위로 누가 승인해야 하는지 정한다.</li><li><strong>재승인:</strong> 푸시할 때마다가 아니라, 승인 이후 PR의 의도나 형태가 바뀔 때만 필요하다.</li><li><strong>평가:</strong> 리뷰 코멘트는 너무 주관적이어서 기반으로 삼기 어려웠다. 평가 세트는 사용자에게 영향을 준 문제를 일으킨 변경들이며, Code Review는 9월 말까지 그중 80%에 가까운 비율을 잡아냈다.</li></ul>\n<p>사람이 여전히 모든 것을 승인한다면 AI 리뷰어만으로는 도움이 되지 않는다.</p>",
+      "evidence": [
+        {
+          "sid": "6a0d7f925498f5a4",
+          "title": "Our PRs doubled every 45 days. Here's how code review kept up."
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-bugfixagent-bidirectional-tests",
+      "topic": "agent-reliability",
+      "date": "2026-12-09",
+      "title": "Google BugFixAgent는 자신의 수정을 되돌려, 새 회귀 테스트가 수정 없이는 실패함을 증명한다",
+      "theme": "merge-gates",
+      "html": "<p>한 모델이 패치와 회귀 테스트를 모두 작성하면, 테스트가 결함 경로를 전혀 거치지 않고도 통과할 수 있다. Google의 BugFixAgent는 모든 제출에 결정론적 게이트를 두어 이 구멍을 막는다.</p>\n<p>1. 정적 분석 후, 깨끗한 컨텍스트에서 독립적인 critic 패스를 수행한다. 2. <strong>정방향 검사:</strong> 수정을 적용한 상태에서 기존 테스트와 새 테스트가 통과한다. 3. <strong>역방향 검사:</strong> 수정을 되돌리고 새 테스트는 그대로 둔 채, 테스트가 실패해야 한다.</p>\n<p>양쪽 모두 통과하는 테스트는 무의미한 것으로 표시되어, 제한된 재시도 예산 안에서 구조화된 피드백으로 반환된다. 통과한 패치도 팀 리뷰를 거치며, 승인 없이 반영되는 것은 없다.</p>\n<p>리뷰어 거절에서 얻은 교훈은 하나의 전역 프롬프트가 아니라 오류 범주별로 색인된 지식 저장소에 들어간다.</p>",
+      "evidence": [
+        {
+          "sid": "a1ced6a58527ea25",
+          "title": "Building a bug-fixing agent that proves its patches and gets better as it learns"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-09-ast-grep-migration-end-state",
+      "topic": "agent-reliability",
+      "date": "2026-12-09",
+      "title": "에이전트는 기존 호출 지점이 5~25% 남은 상태에서 테스트가 통과하면 마이그레이션을 멈춘다. 린트 규칙이 최종 상태를 정의한다",
+      "theme": "deterministic-boundaries",
+      "html": "<p>에이전트 기반 코드 마이그레이션 벤치마크 212회 실행에 대한 실무자 보고에 따르면, 에이전트는 기존 호출 지점이 5%에서 25% 남아 있어도 확인 명령이 통과하면 멈춘다.</p>\n<p>효과가 있었던 구성은 다음과 같다.</p>\n<ul><li><strong>규칙:</strong> CI에서 ast-grep 규칙으로 기존 패턴을 금지하고 점점 줄어드는 무시 목록을 유지해, 마이그레이션되지 않은 파일을 모두 추적한다. 약 100개 규칙이 1초 안에 CI를 실패시킨다.</li><li><strong>일회용 스킬:</strong> 마이그레이션 단계는 임시 스킬에 두고, 무시 목록을 비우는 PR에서 삭제한다.</li><li><strong>규칙 보호:</strong> 규칙 파일을 CODEOWNERS 아래에 두어 에이전트가 눈치채지 못하게 검사를 약화하지 못하게 한다.</li></ul>\n<p>한 가지 주의할 점이 있다. 에이전트는 나쁜 코드까지 그대로 마이그레이션한다. 조용히 삼키는 <code>.catch(() =&gt; [])</code>는 누군가 로직을 검토하지 않으면 새 문법에서도 그대로 유지된다.</p>",
+      "evidence": [
+        {
+          "sid": "fa5e272eb15ea456",
+          "title": "Agent Migrations with AST-Grep"
+        }
+      ],
+      "also": []
+    },
     {
       "id": "2026-12-08-skill-optimizers-vs-rewrite",
       "topic": "agent-reliability",
@@ -1075,6 +1180,20 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-09-agentcop-instruction-linter",
+      "topic": "model-drift",
+      "topic_title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+      "date": "2026-12-09",
+      "title": "agentcop lints agent instruction files for stale commands, ignored fields and conflicting rules"
+    },
+    {
+      "id": "2026-12-09-agentblackbox-counterfactual-replay",
+      "topic": "agent-observability",
+      "topic_title": "You can't see why an agent did what it did",
+      "date": "2026-12-09",
+      "title": "AgentBlackBox turns failed runs into replay-verified repairs and trains a model to rank them"
+    },
+    {
       "id": "2026-12-08-small-models-failed-call-record",
       "topic": "tool-use",
       "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
@@ -1236,8 +1355,8 @@
       "title": "Harness changes alone lifted LangChain's coding agent from 52.8% to 66.5% on Terminal Bench 2.0"
     }
   ],
-  "entry_count": 60,
-  "latest_entry_date": "2026-12-08",
+  "entry_count": 66,
+  "latest_entry_date": "2026-12-09",
   "solutions": [
     {
       "slug": "agent-sandboxing",
@@ -1247,6 +1366,30 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "410b1c823feeeca6",
+      "title": "When Solver Progress Outruns Selection in Self-Evolving Agents"
+    },
+    {
+      "sid": "c92b0c59233f757c",
+      "title": "Execution-Verified Multiagent Pipelines for Natural Language Visualization Code Generation"
+    },
+    {
+      "sid": "5ea55b863a6919e6",
+      "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries"
+    },
+    {
+      "sid": "6a0d7f925498f5a4",
+      "title": "Our PRs doubled every 45 days. Here's how code review kept up."
+    },
+    {
+      "sid": "a1ced6a58527ea25",
+      "title": "Building a bug-fixing agent that proves its patches and gets better as it learns"
+    },
+    {
+      "sid": "fa5e272eb15ea456",
+      "title": "Agent Migrations with AST-Grep"
+    },
     {
       "sid": "817f9eaad50d8d1d",
       "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents"
@@ -1488,7 +1631,7 @@
       "title": "Show HN: Make No Mistakes – AI coding agents must prove their work"
     }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -1509,126 +1652,138 @@
       "themes[3].summary": "6d8e37d3848b75d9",
       "themes[4].summary": "8f0b65d3373867a0",
       "themes[5].summary": "887d6ddf9abd95eb",
-      "entries[0].title": "d6dc7998fb68e2a7",
-      "entries[1].title": "586f99113d012407",
-      "entries[2].title": "2eba7279fa79d2c6",
-      "entries[3].title": "bf66a3cf179b2b5f",
-      "entries[4].title": "27fee5b5cbdd3b48",
-      "entries[5].title": "09011ac1405dbfda",
-      "entries[6].title": "aa91d3a7ab3c505c",
-      "entries[7].title": "88d7b40bb68a8dce",
-      "entries[8].title": "03f7c026c91b3c92",
-      "entries[9].title": "4c42220b642d3937",
-      "entries[10].title": "5acc3a92e6c61c30",
-      "entries[11].title": "d11afa9ac72bc669",
-      "entries[12].title": "2ad4d161dde75890",
-      "entries[13].title": "0a51584d8b293c1c",
-      "entries[14].title": "0956aa32736e325d",
-      "entries[15].title": "ddda8e30048bd0c4",
-      "entries[16].title": "51b0ec981bfb9845",
-      "entries[17].title": "66e78eec9b05c5dc",
-      "entries[18].title": "c1aaeda5ed17eae2",
-      "entries[19].title": "962d8771e4c08b1b",
-      "entries[20].title": "6f7ff237382109b5",
-      "entries[21].title": "783760005e0e61a3",
-      "entries[22].title": "25bd6e2ba8ecc80a",
-      "entries[23].title": "3141c4b55ce17154",
-      "entries[24].title": "422d815d6af0b67c",
-      "entries[25].title": "3b3258d2bf302419",
-      "entries[26].title": "05034be091b97860",
-      "entries[27].title": "6e674ecd968d2f79",
-      "entries[28].title": "e4b3840cfaacd176",
-      "entries[29].title": "f77b17b998e14186",
-      "entries[30].title": "65236eec61aa35bc",
-      "entries[31].title": "1a0c6596f9a15a7a",
-      "entries[32].title": "eadc11e66a190aa5",
-      "entries[33].title": "47c2ea66f9010748",
-      "entries[34].title": "08f547364d00e8d5",
-      "entries[35].title": "2ea359efafb7767e",
-      "entries[36].title": "9ba91b6992f7d8a0",
-      "entries[37].title": "95d5b564a51f3d26",
-      "entries[38].title": "3b0a41da5d179785",
-      "entries[39].title": "c673714011cfc033",
-      "entries[40].title": "cc9d32f6448c0429",
-      "entries[41].title": "4e7e325860798ca1",
-      "entries[42].title": "d1b838db34e146e6",
-      "entries[43].title": "b67e46e28ce949ab",
-      "entries[44].title": "bf1baddb1253cabb",
-      "entries[45].title": "ce2e4428dffbb467",
-      "entries[46].title": "2f50f6d83d329bce",
-      "entries[47].title": "f1cd25ab3c1da0d6",
-      "entries[48].title": "975378d4718be81a",
-      "entries[49].title": "720544780441b954",
-      "entries[50].title": "5e8f52d7898b577d",
-      "entries[51].title": "8ff6d48226156da4",
-      "entries[52].title": "31dff84b4eca80ea",
-      "entries[53].title": "ce6236cf0cd5cb69",
-      "entries[54].title": "bc36dffac1bc2123",
-      "entries[55].title": "3896ff20e2f8e1dc",
-      "entries[56].title": "5104b252d805b15d",
-      "entries[57].title": "a33a5e7b29ba74ef",
-      "entries[58].title": "1485a4d44d95ca46",
-      "entries[59].title": "f075d4788b7f8620",
-      "entries[0].html": "438940a89483bd18",
-      "entries[1].html": "8cafb37aacf5f32d",
-      "entries[2].html": "3752b0f8c0641c66",
-      "entries[3].html": "d044b687d7d836b7",
-      "entries[4].html": "7455144cb1283035",
-      "entries[5].html": "0bf681749eeb6d7c",
-      "entries[6].html": "4131324251e26ecb",
-      "entries[7].html": "94130ad7f77881b0",
-      "entries[8].html": "0b9f8179c6de39a0",
-      "entries[9].html": "62bd0932381d8de2",
-      "entries[10].html": "57e1abc7a0d105ae",
-      "entries[11].html": "7ed887c8ddcfad98",
-      "entries[12].html": "6f93ca79bb75abdc",
-      "entries[13].html": "33239de9a6213fa2",
-      "entries[14].html": "9f57145ffb632396",
-      "entries[15].html": "778db5f12418c569",
-      "entries[16].html": "c1159a8856856b2d",
-      "entries[17].html": "70953d490c5e006e",
-      "entries[18].html": "0679b67e5464e3c0",
-      "entries[19].html": "ca38eac97c91caf2",
-      "entries[20].html": "141475a4ff270152",
-      "entries[21].html": "2505b0704ab2106d",
-      "entries[22].html": "afcd0555e93dc6f8",
-      "entries[23].html": "dbc8cfd8dea702b3",
-      "entries[24].html": "79b9430a452815c4",
-      "entries[25].html": "eb029c16334ecab5",
-      "entries[26].html": "a1c60f8c8f7f95a5",
-      "entries[27].html": "601c103f362934a6",
-      "entries[28].html": "3873e6abee620e9e",
-      "entries[29].html": "74cb6b0176ee7175",
-      "entries[30].html": "b910db3db3875b70",
-      "entries[31].html": "a6f07e1915c8b6ff",
-      "entries[32].html": "ab87d9d253a9e190",
-      "entries[33].html": "210928ffc3b40501",
-      "entries[34].html": "b868073a1d80ccfd",
-      "entries[35].html": "169c7aad5c75a449",
-      "entries[36].html": "ac8f1d3139e9e5cb",
-      "entries[37].html": "7088cd48eb454cb6",
-      "entries[38].html": "401394ef852e13e1",
-      "entries[39].html": "f4ace2d000bbaf19",
-      "entries[40].html": "51bd6accbf87154a",
-      "entries[41].html": "48fd397989d96897",
-      "entries[42].html": "0571619cbec5d252",
-      "entries[43].html": "4ed6db45c8d12028",
-      "entries[44].html": "c3848a31180892f1",
-      "entries[45].html": "8a1862b40de5f64f",
-      "entries[46].html": "f81c4ef5bbb5fd42",
-      "entries[47].html": "5989edf0928c251f",
-      "entries[48].html": "ec0dd5b72c7739b4",
-      "entries[49].html": "5ad0ed175ba03922",
-      "entries[50].html": "553212a7029647a3",
-      "entries[51].html": "8061627b74608a4c",
-      "entries[52].html": "ba5c2becbb43e18a",
-      "entries[53].html": "e1687d67c99ffaa1",
-      "entries[54].html": "9dccb8b8940d6c07",
-      "entries[55].html": "44bd45314070442f",
-      "entries[56].html": "85404c01c47f913d",
-      "entries[57].html": "fdce5887732b721f",
-      "entries[58].html": "0c3956523e809449",
-      "entries[59].html": "9dbec48d7460f982"
+      "entries[0].title": "d1aa3e6303b2bebc",
+      "entries[1].title": "25fb85bf43711531",
+      "entries[2].title": "d2aa7bdd8f4a911d",
+      "entries[3].title": "c2e1da0b5ac4ecdf",
+      "entries[4].title": "84e89e211e8fa4de",
+      "entries[5].title": "eadd21bb07bf9471",
+      "entries[6].title": "d6dc7998fb68e2a7",
+      "entries[7].title": "586f99113d012407",
+      "entries[8].title": "2eba7279fa79d2c6",
+      "entries[9].title": "bf66a3cf179b2b5f",
+      "entries[10].title": "27fee5b5cbdd3b48",
+      "entries[11].title": "09011ac1405dbfda",
+      "entries[12].title": "aa91d3a7ab3c505c",
+      "entries[13].title": "88d7b40bb68a8dce",
+      "entries[14].title": "03f7c026c91b3c92",
+      "entries[15].title": "4c42220b642d3937",
+      "entries[16].title": "5acc3a92e6c61c30",
+      "entries[17].title": "d11afa9ac72bc669",
+      "entries[18].title": "2ad4d161dde75890",
+      "entries[19].title": "0a51584d8b293c1c",
+      "entries[20].title": "0956aa32736e325d",
+      "entries[21].title": "ddda8e30048bd0c4",
+      "entries[22].title": "51b0ec981bfb9845",
+      "entries[23].title": "66e78eec9b05c5dc",
+      "entries[24].title": "c1aaeda5ed17eae2",
+      "entries[25].title": "962d8771e4c08b1b",
+      "entries[26].title": "6f7ff237382109b5",
+      "entries[27].title": "783760005e0e61a3",
+      "entries[28].title": "25bd6e2ba8ecc80a",
+      "entries[29].title": "3141c4b55ce17154",
+      "entries[30].title": "422d815d6af0b67c",
+      "entries[31].title": "3b3258d2bf302419",
+      "entries[32].title": "05034be091b97860",
+      "entries[33].title": "6e674ecd968d2f79",
+      "entries[34].title": "e4b3840cfaacd176",
+      "entries[35].title": "f77b17b998e14186",
+      "entries[36].title": "65236eec61aa35bc",
+      "entries[37].title": "1a0c6596f9a15a7a",
+      "entries[38].title": "eadc11e66a190aa5",
+      "entries[39].title": "47c2ea66f9010748",
+      "entries[40].title": "08f547364d00e8d5",
+      "entries[41].title": "2ea359efafb7767e",
+      "entries[42].title": "9ba91b6992f7d8a0",
+      "entries[43].title": "95d5b564a51f3d26",
+      "entries[44].title": "3b0a41da5d179785",
+      "entries[45].title": "c673714011cfc033",
+      "entries[46].title": "cc9d32f6448c0429",
+      "entries[47].title": "4e7e325860798ca1",
+      "entries[48].title": "d1b838db34e146e6",
+      "entries[49].title": "b67e46e28ce949ab",
+      "entries[50].title": "bf1baddb1253cabb",
+      "entries[51].title": "ce2e4428dffbb467",
+      "entries[52].title": "2f50f6d83d329bce",
+      "entries[53].title": "f1cd25ab3c1da0d6",
+      "entries[54].title": "975378d4718be81a",
+      "entries[55].title": "720544780441b954",
+      "entries[56].title": "5e8f52d7898b577d",
+      "entries[57].title": "8ff6d48226156da4",
+      "entries[58].title": "31dff84b4eca80ea",
+      "entries[59].title": "ce6236cf0cd5cb69",
+      "entries[60].title": "bc36dffac1bc2123",
+      "entries[61].title": "3896ff20e2f8e1dc",
+      "entries[62].title": "5104b252d805b15d",
+      "entries[63].title": "a33a5e7b29ba74ef",
+      "entries[64].title": "1485a4d44d95ca46",
+      "entries[65].title": "f075d4788b7f8620",
+      "entries[0].html": "4c9111a5b171f208",
+      "entries[1].html": "734d424b65dd837c",
+      "entries[2].html": "005299a10cf6754c",
+      "entries[3].html": "1156c7603ae16b18",
+      "entries[4].html": "23e96eb85973a116",
+      "entries[5].html": "17402fb5e5588475",
+      "entries[6].html": "438940a89483bd18",
+      "entries[7].html": "8cafb37aacf5f32d",
+      "entries[8].html": "3752b0f8c0641c66",
+      "entries[9].html": "d044b687d7d836b7",
+      "entries[10].html": "7455144cb1283035",
+      "entries[11].html": "0bf681749eeb6d7c",
+      "entries[12].html": "4131324251e26ecb",
+      "entries[13].html": "94130ad7f77881b0",
+      "entries[14].html": "0b9f8179c6de39a0",
+      "entries[15].html": "62bd0932381d8de2",
+      "entries[16].html": "57e1abc7a0d105ae",
+      "entries[17].html": "7ed887c8ddcfad98",
+      "entries[18].html": "6f93ca79bb75abdc",
+      "entries[19].html": "33239de9a6213fa2",
+      "entries[20].html": "9f57145ffb632396",
+      "entries[21].html": "778db5f12418c569",
+      "entries[22].html": "c1159a8856856b2d",
+      "entries[23].html": "70953d490c5e006e",
+      "entries[24].html": "0679b67e5464e3c0",
+      "entries[25].html": "ca38eac97c91caf2",
+      "entries[26].html": "141475a4ff270152",
+      "entries[27].html": "2505b0704ab2106d",
+      "entries[28].html": "afcd0555e93dc6f8",
+      "entries[29].html": "dbc8cfd8dea702b3",
+      "entries[30].html": "79b9430a452815c4",
+      "entries[31].html": "eb029c16334ecab5",
+      "entries[32].html": "a1c60f8c8f7f95a5",
+      "entries[33].html": "601c103f362934a6",
+      "entries[34].html": "3873e6abee620e9e",
+      "entries[35].html": "74cb6b0176ee7175",
+      "entries[36].html": "b910db3db3875b70",
+      "entries[37].html": "a6f07e1915c8b6ff",
+      "entries[38].html": "ab87d9d253a9e190",
+      "entries[39].html": "210928ffc3b40501",
+      "entries[40].html": "b868073a1d80ccfd",
+      "entries[41].html": "169c7aad5c75a449",
+      "entries[42].html": "ac8f1d3139e9e5cb",
+      "entries[43].html": "7088cd48eb454cb6",
+      "entries[44].html": "401394ef852e13e1",
+      "entries[45].html": "f4ace2d000bbaf19",
+      "entries[46].html": "51bd6accbf87154a",
+      "entries[47].html": "48fd397989d96897",
+      "entries[48].html": "0571619cbec5d252",
+      "entries[49].html": "4ed6db45c8d12028",
+      "entries[50].html": "c3848a31180892f1",
+      "entries[51].html": "8a1862b40de5f64f",
+      "entries[52].html": "f81c4ef5bbb5fd42",
+      "entries[53].html": "5989edf0928c251f",
+      "entries[54].html": "ec0dd5b72c7739b4",
+      "entries[55].html": "5ad0ed175ba03922",
+      "entries[56].html": "553212a7029647a3",
+      "entries[57].html": "8061627b74608a4c",
+      "entries[58].html": "ba5c2becbb43e18a",
+      "entries[59].html": "e1687d67c99ffaa1",
+      "entries[60].html": "9dccb8b8940d6c07",
+      "entries[61].html": "44bd45314070442f",
+      "entries[62].html": "85404c01c47f913d",
+      "entries[63].html": "fdce5887732b721f",
+      "entries[64].html": "0c3956523e809449",
+      "entries[65].html": "9dbec48d7460f982"
     }
   }
 }
