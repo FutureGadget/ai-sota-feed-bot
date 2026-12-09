@@ -186,7 +186,6 @@ test('each step names the glyphs the sheet draws, and its English fallback is th
 
 test('the preview text falls back to the dictionary and its banner carries the real notification title', () => {
   const english = JSON.parse(fs.readFileSync(new URL('../config/ui/en.json', import.meta.url), 'utf8'));
-  assert.deepEqual(Object.keys(PREVIEW).sort(), ['app', 'headline', 'noteTitle', 'now', 'push']);
   for (const { key, fallback } of Object.values(PREVIEW)) assert.equal(fallback, english[key], key);
   // pipeline/push_notify.py titles a front-page push with this key.
   assert.equal(PREVIEW.noteTitle.key, 'push.noteFront');

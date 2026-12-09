@@ -2,10 +2,11 @@
 //
 // iOS has no install API, so this says where to tap, with a drawing of each
 // button, under a drawing of what the app adds (a Home Screen icon and, where
-// push is configured, a notification). Lazy-loaded by web/site-chrome.js (window.aiFeedInstall.start) when
-// the install state is "ios". When the tap also copied the reader's saved
-// stories (the Home Screen app starts with empty storage), the sheet's first
-// line says so. Spec: docs/product-specs/home-screen-install.md.
+// push is configured, a notification). Lazy-loaded by web/site-chrome.js
+// (window.aiFeedInstall.start) when the install state is "ios". When the tap
+// also copied the reader's saved stories (the Home Screen app starts with empty
+// storage), a line above the steps says so.
+// Spec: docs/product-specs/home-screen-install.md.
 
 const tr = (key, fallback, vars) => {
   // t() answers a key it lacks with the key. An older copy of the page lacks
@@ -129,14 +130,15 @@ function el(tag, className, text) {
   return node;
 }
 
-// The app icon: web/favicon.svg's geometry.
+// The app icon as iOS shows it: web/favicon.svg's geometry and its own
+// colours, which do not follow the page theme.
 function appMark(className) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", "0 0 512 512");
   svg.setAttribute("class", className);
   for (const [tag, attrs] of [
-    ["rect", { width: "512", height: "512", rx: "128", class: "site-install-mark-fill" }],
+    ["rect", { width: "512", height: "512", rx: "128", fill: "#d0262d" }],
     ["rect", { x: "128", y: "154", width: "256", height: "41", rx: "20", fill: "#fff" }],
     ["rect", { x: "128", y: "236", width: "256", height: "41", rx: "20", fill: "#fff" }],
     ["rect", { x: "128", y: "318", width: "154", height: "41", rx: "20", fill: "#fff" }],
@@ -149,10 +151,12 @@ function appMark(className) {
 }
 
 // A drawn Home Screen with a notification banner at its top: what the app
-// adds. Generic and personal-data free. The banner and its caption line keep
-// their space while hidden and show only where push is configured.
+// adds. Generic and personal-data free. data-push is "pending" (the banner and
+// its caption line hold their space, unseen), then "on" where push is
+// configured, or "off", which gives the space back.
 function preview() {
   const figure = el("figure", "site-install-preview");
+  figure.dataset.push = "pending";
   const screen = el("div", "site-install-screen");
   screen.setAttribute("aria-hidden", "true");
 
@@ -179,8 +183,8 @@ function preview() {
   push()
     .then((mod) => mod.vapidKey())
     .then(
-      (key) => figure.classList.toggle("has-push", Boolean(key)),
-      () => {}
+      (key) => (figure.dataset.push = key ? "on" : "off"),
+      () => (figure.dataset.push = "off")
     );
   return figure;
 }

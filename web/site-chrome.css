@@ -1718,8 +1718,9 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
 
 /* The preview (preview() in web/install.js): a Home Screen crop with a
    notification banner. Radii are concentric: the banner sits 10px inside a
-   24px screen. The banner and the push caption line hold their space while
-   hidden, so nothing moves when they appear. */
+   24px screen. While the push answer is pending the banner and the push
+   caption line hold their space unseen, so nothing moves when they appear;
+   where push is off they give it back. */
 .site-install-preview {
   margin: 0 0 1.25rem;
 }
@@ -1747,19 +1748,27 @@ html:not([data-ui-base="none"]) select:not([multiple]):not([size]) {
   visibility: hidden;
 }
 
-.site-install-preview.has-push .site-install-note {
+.site-install-preview[data-push="on"] .site-install-note {
   visibility: visible;
   animation: site-install-note-in 0.5s cubic-bezier(0.32, 0.72, 0, 1) 0.35s both;
+}
+
+.site-install-preview[data-push="off"] :is(.site-install-note, .site-install-caption-push) {
+  display: none;
+}
+
+.site-install-preview[data-push="off"] .site-install-screen {
+  padding-top: 18px;
+}
+
+.site-install-preview[data-push="off"] .site-install-apps {
+  margin-top: 0;
 }
 
 .site-install-note-icon {
   flex: none;
   width: 34px;
   height: 34px;
-}
-
-.site-install-mark-fill {
-  fill: var(--accent);
 }
 
 .site-install-note-text {
@@ -1853,7 +1862,7 @@ svg.site-install-app-icon {
   visibility: hidden;
 }
 
-.site-install-preview.has-push .site-install-caption-push {
+.site-install-preview[data-push="on"] .site-install-caption-push {
   visibility: visible;
 }
 
@@ -1865,7 +1874,7 @@ svg.site-install-app-icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-install-preview.has-push .site-install-note {
+  .site-install-preview[data-push="on"] .site-install-note {
     animation: none;
   }
 }
