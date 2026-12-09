@@ -88,6 +88,19 @@ class RegistryTest(unittest.TestCase):
     def test_x_sources_get_the_practitioner_role(self):
         self.assertEqual(editorial.source_role("x_karpathy"), "practitioner")
 
+    def test_a_vendor_x_account_gets_the_first_party_role(self):
+        self.assertEqual(editorial.source_role("x_googlecloudtech"), "first_party")
+
+    def test_every_kinds_filter_is_a_non_empty_list_of_known_post_kinds(self):
+        known = _load_script().KINDS
+        for src in load_sources("browsed"):
+            if "kinds" not in src:
+                continue
+            kinds = src["kinds"]
+            self.assertIsInstance(kinds, list, src["name"])
+            self.assertTrue(kinds, src["name"])
+            self.assertLessEqual(set(kinds), known, src["name"])
+
 
 class XWatchCollectorTest(unittest.TestCase):
     def setUp(self):
@@ -215,6 +228,28 @@ class XWatchCollectorTest(unittest.TestCase):
         items = collect.collect_from_x_watch({"handle": "poteto"}, NOW)
         self.assertEqual(items[0]["title"], "Automate Anything with Grok Bot")
         self.assertEqual(items[0]["summary"], "Automation can be hard.")
+
+    def test_kinds_keeps_only_the_listed_post_kinds(self):
+        _write_day(self.base, "2026-11-29", [
+            {"handle": "GoogleCloudTech", "url": "https://x.com/GoogleCloudTech/status/1", "kind": "article",
+             "title": "How Google engineers build production AI agent loops", "text": "Agent loops."},
+            {"handle": "GoogleCloudTech", "url": "https://x.com/GoogleCloudTech/status/2", "kind": "post",
+             "text": "Try our new product."},
+            {"handle": "GoogleCloudTech", "url": "https://x.com/GoogleCloudTech/status/3", "kind": "quote",
+             "text": "Great launch.", "quoted": {"handle": "googlecloud", "text": "Launch."}},
+            {"handle": "GoogleCloudTech", "url": "https://x.com/GoogleCloudTech/status/4", "text": "No kind."},
+        ])
+        source = {"name": "x_googlecloudtech", "type": "x_watch", "handle": "GoogleCloudTech"}
+
+        articles = collect.collect_from_x_watch(dict(source, kinds=["article"]), NOW)
+        every = collect.collect_from_x_watch(source, NOW)
+        plain = collect.collect_from_x_watch(dict(source, kinds=["post"]), NOW)
+
+        self.assertEqual([(i["url"], i["title"]) for i in articles],
+                         [("https://x.com/GoogleCloudTech/status/1",
+                           "How Google engineers build production AI agent loops")])
+        self.assertEqual([i["url"][-1] for i in every], ["1", "2", "3", "4"])
+        self.assertEqual([i["url"][-1] for i in plain], ["2", "4"])
 
     def test_returns_nothing_when_no_day_file_exists(self):
         self.assertEqual(collect.collect_from_x_watch({"handle": "karpathy"}, NOW), [])

@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-09 (Google Cloud Tech joins the X watch for its articles only)
+
+- **Decision:** `config/sources/browsed.yaml` adds `x_googlecloudtech` (@GoogleCloudTech) with `kinds: [article]`, a new optional `x_watch` field: a non-empty list of post kinds (`post`, `thread`, `quote`, `article`) the collector keeps. `collectors/collect.py` `collect_from_x_watch` skips every other kind (a saved post with no `kind` is a `post`); absent `kinds` keeps every kind, so the other 15 accounts are unchanged. The source joins the `practitioner_posts` slot in `config/ranking.yaml` and `config/presets/balanced.yaml`, and `config/editorial.yaml` lists it under `source_roles.first_party`. The x-watch routine and `x_watch.py` are unchanged: they still save every post, and the collector decides what becomes a feed item.
+- **Context / Problem:** The account publishes about three long engineering articles a week (for example "How Google engineers build production AI agent loops") among mostly product promotion: of about 19 posts in two weeks, 3 were articles. The articles are X-only: none appears in six days of `google_cloud_blog` raw snapshots (2026-12-03 to 12-08).
+- **Options considered:** Collect every post and let the judge drop the promotion (rejected: the lane sends 3 candidates per account to the judge by freshness, `pool_reserve: 3`, so an article more than about a day old would never be judged, and the opinion rubric's `filler` gate passes promotion that states a claim). Filter in the routine (rejected: the routine's saved posts are a record of the account; the collector is the one place that decides feed items).
+- **Rationale:** One filter at the one point that turns saved posts into items. The explicit `first_party` role, which wins over the `x_` prefix's `practitioner`, makes the first-party quarantine and the recap role accounting treat the account as a vendor.
+- **Impact:** Items stay typed `opinion` and show in the Opinions view. `tests/test_browsed_sources.py` covers the filter, the registry's `kinds` values and the role. `pipeline/render_home.py` regenerated the home and Playbook pages and `web/source-names.json` with the new display name and bio. `data/processed/editorial.json` takes the new role on the next feed build.
+- **Rollback:** Remove the entry from `config/sources/browsed.yaml`, both `practitioner_posts` slot lists and `source_roles.first_party`, then rerun `pipeline/render_home.py`. The `kinds` filter can stay; no source uses it then.
+
 ## 2026-12-08 (The Model Release Radar list keeps its controls in the URL)
 
 - **Decision:** `web/models.html` reads Order by, Frontier only and Show all from `?sort=`, `?frontier=1` and `?all=1` (`readListState`) and writes them back with `history.replaceState` on every draw (`listStateSearch`). The default state writes no parameter, and other parameters and the hash are kept.
