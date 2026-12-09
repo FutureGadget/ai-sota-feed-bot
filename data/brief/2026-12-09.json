@@ -1,41 +1,43 @@
 {
  "date": "2026-12-09",
  "diagnostics": {
-  "admitted": 1,
-  "candidates": 413,
-  "duplicate_url": 4,
-  "items": 60,
-  "keeps": 217,
-  "new": 1,
-  "off_topic": 32,
-  "prior_story": 50,
+  "admitted": 4,
+  "candidates": 437,
+  "duplicate_url": 6,
+  "items": 64,
+  "keeps": 229,
+  "new": 4,
+  "off_topic": 41,
+  "prior_story": 51,
   "rejected_gate": {
-   "insufficient_evidence": 13,
+   "insufficient_evidence": 16,
    "judge_drop": 41,
-   "off_topic": 32,
+   "off_topic": 41,
    "score_low": 96
   },
   "rejected_quota": {
    "role_quota": 103,
-   "source_quota": 8
+   "source_quota": 14
   },
   "rejected_quota_jobs": {
    "role_quota:new": 103,
-   "source_quota:new": 8
+   "source_quota:new": 12,
+   "source_quota:noise": 2
   },
   "releases": 14,
-  "reviews": 112,
+  "reviews": 115,
   "role_counts": {
-   "release": 1
+   "community": 3,
+   "practitioner": 1
   },
   "role_quota_exempted": 0,
   "run_candidates": 140,
-  "source_quota_exempted": 4,
+  "source_quota_exempted": 7,
   "stale_story": 9,
   "stamped_previous_day": 0,
-  "stories": 231,
-  "unjudged": 13,
-  "updated": 12,
+  "stories": 243,
+  "unjudged": 16,
+  "updated": 10,
   "written": true
  },
  "items": {
@@ -91,7 +93,7 @@
    "time_decay_factor": null,
    "title": "hi-harness: Turn Codex, Pi, or OpenClaw into a personal agent that remembers the plan and follows up for you",
    "traction": {
-    "github_stars": 218
+    "github_stars": 236
    },
    "type": "news",
    "url": "https://github.com/hi-harness/hi-harness",
@@ -311,6 +313,14 @@
    "prefilter_score": 1.993,
    "published": "2026-12-09T10:47:36Z",
    "rank_at_first_seen": 60,
+   "reader": {
+    "actionable": 0.25,
+    "distance": "core",
+    "job": "noise",
+    "measured": 0.03,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.0083,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
    "seen_count": 1,
@@ -357,7 +367,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T11:10:59.291049+00:00",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.861,
@@ -374,7 +384,7 @@
    "reader_score": 0.0918,
    "release_tier": null,
    "score_at_first_seen": 0.0918,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "research_watch",
    "source": "arxiv_cn_open_weight_reports",
    "source_count": 1,
@@ -682,12 +692,11 @@
     "distance": "core",
     "job": "new",
     "measured": 0.88,
-    "rubric": "reader-v1",
-    "vouch": 0.5
+    "rubric": "reader-v1"
    },
-   "reader_score": 0.246,
+   "reader_score": 0.4919,
    "release_tier": null,
-   "score_at_first_seen": 0.246,
+   "score_at_first_seen": 0.4919,
    "seen_count": 2,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
@@ -701,11 +710,11 @@
    "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 8
+    "hf_upvotes": 12
    },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.13684v1",
-   "utility": 0.246,
+   "utility": 0.4919,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": "Matches feed focus: agent, harness, eval."
@@ -729,7 +738,7 @@
     "platform_relevant": 0.97
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T11:10:59.291049+00:00",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -749,7 +758,7 @@
    "reader_score": 0.0161,
    "release_tier": null,
    "score_at_first_seen": 0.0161,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_posts",
    "source": "x_addyosmani",
    "source_count": 1,
@@ -893,6 +902,68 @@
    "v2_slot": "research_watch",
    "why_it_matters": "Matches feed focus: evaluation."
   },
+  "story|title:build vs buy the web data layer for your ai agent": {
+   "admission_rank": 63,
+   "admitted_at": "2026-12-09T12:10:46.584885+00:00",
+   "also_covered": [],
+   "brief": "The guide starts with a failure mode: a fetch tool loads a Walmart search page that returns status 200 but shows a \"Robot or human?\" block page, which an agent will treat as real data unless something checks the content. It frames the choice as build or buy, noting that Apify offers Web Fetch, which returns clean Markdown, and platform-specific Actors from its Apify Store. It cites Zillow's Austin city page as 248k tokens in raw HTML versus about 4k tokens as clean text, which is why Markdown output affects cost. The authors describe a fetch router that first requests Markdown via an Accept: text/markdown header at no charge, then pays for Web Fetch or a platform Actor only when the free request fails. In a test on 34 pages the router returned real data for 33, at roughly $2 per 1k pages, with most of that cost coming from a single Actor run.",
+   "content_excerpt": "Your agent's fetch tool works on the first pages you try. It returns docs pages as clean text. Then it loads a Walmart search results page in a headless browser. It gets a page titled \"Robot or human?\" with status code 200, which signals success. If nothing checks the content, the agent treats this block page as real data and answers from it. AI teams often ask the build vs. buy web scraping question after they find a block page that looks like success. You can build and maintain the web data layer yourself, meaning the code that delivers web pages to your agent. Or you can buy access to tools that fetch the pages for you. Apify offers two kinds of these tools. Web Fetch is a general-purpose tool that takes a URL and returns the page as clean Markdown for an agent. Clean Markdown matters for cost, because you pay for every token the model reads. Zillow's Austin city page was 248k tokens as raw HTML and about 4k tokens as clean text. Platform-specific Actors are ready-to-run tools built for one platform, such as Amazon or Instagram. They are among thousands of Actors in Apify Store , Apify's marketplace. This guide tests the open-source tools that many teams try first against Apify's tools, on the same 14 sites, and compares what each costs. You'll get a rule to choose between them for each target site, and tested code that tries the cheapest way to fetch a page first. Many teams already build and buy at the same time. In the 2026 survey of hundreds of scraping professionals by Apify and The Web Scraping Club, 41.7% of respondents combine their own code with external tools. So for AI agent web scraping, the more useful question is which option fits each target site, not which one fits your whole company. A practical setup for an agent is a fetch router that tries the cheapest step first. Its first request is free. It asks the site for Markdown with an Accept: text/markdown header, and reads the HTML if the site sends that instead. The router pays only when this free request doesn't return real data, first for Web Fetch and then for a platform-specific Actor. In a test on 34 pages, from protected sites to docs pages, it returned real data for 33. Most pages needed only the free request. The run cost about $2 per 1k pages, and most of that was one Actor run. The diagram below shows the steps, and \"Build a fetch router in code\" shows how to set it up. If you're not sure whether a target site uses anti-bot protection, test the tools on your real URLs at the vol",
+   "first_seen": "2026-12-09T12:10:46.584885+00:00",
+   "id": "9d9332ad349d863c",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.99,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-09T12:10:07.231584+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.7,
+   "judge_signals": {
+    "corporate_marketing": 0.46,
+    "keep": 0.7,
+    "platform_relevant": 0.97,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.937,
+   "published": "Wed, 09 Dec 2026 11:07:59 +0000",
+   "rank_at_first_seen": 63,
+   "reader": {
+    "actionable": 0.73,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.96,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.3242,
+   "release_tier": null,
+   "score_at_first_seen": 0.3242,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "440de68a3e2afff1",
+   "story_key": "story|title:build vs buy the web data layer for your ai agent",
+   "summary_1line": "Compares building an in-house web data layer for AI agents against buying Apify's Web Fetch and platform-specific Actors, and proposes a fetch router that tries the cheapest method first.",
+   "time_decay_factor": null,
+   "title": "Build vs. buy the web data layer for your AI agent",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://blog.apify.com/build-vs-buy-web-scraping/",
+   "utility": 0.3242,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|title:can ai do visually grounded scientific reasoning in counterfactual worlds": {
    "admission_rank": 29,
    "admitted_at": "2026-12-09T02:09:53.508545+00:00",
@@ -979,7 +1050,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T11:10:59.291049+00:00",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.886,
@@ -996,7 +1067,7 @@
    "reader_score": 0.264,
    "release_tier": null,
    "score_at_first_seen": 0.264,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "research_watch",
    "source": "arxiv_llm_reliability",
    "source_count": 1,
@@ -1600,7 +1671,7 @@
     "platform_relevant": 0.98
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T11:10:59.291049+00:00",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.262,
@@ -1617,7 +1688,7 @@
    "reader_score": 0.1649,
    "release_tier": null,
    "score_at_first_seen": 0.1649,
-   "seen_count": 10,
+   "seen_count": 11,
    "slot": "practitioner_posts",
    "source": "x_googlecloudtech",
    "source_count": 1,
@@ -1635,6 +1706,65 @@
    "utility_basis": "reader",
    "v2_slot": "practitioner_posts",
    "why_it_matters": ""
+  },
+  "story|title:how uber tests whether agent skills improve results": {
+   "admission_rank": 61,
+   "admitted_at": "2026-12-09T12:10:46.584885+00:00",
+   "also_covered": [],
+   "brief": "Uber runs identical prompts with and without an agent skill in an isolated environment, and a judge who does not know which output used the skill picks the better answer. It also removes parts of the instructions to check whether the skill still helps as underlying models change. In Uber's test of a skill for querying its data warehouse, skill-based answers won 87% of comparisons, while runs without the skill made 13% more tool calls, had six times as many tool errors, and took 31% longer. Separately, Uber checks which skills and tools the agent invoked and in what order, since answer quality alone does not show whether the procedure was followed. Uber also shares skills through a catalogue of over 5,000 skills, where a team can publish a domain skill after one peer approval and a CI check, while the platform team reviews changes to core skills.",
+   "content_excerpt": "Uber Engineering have recently described how they test whether an agent skill actually improves a task . They run the same prompts with and without the skill in an isolated environment, then have a judge compare the two outputs and pick the one they think is better, without knowing which one used the skill. They also run tests with various parts of the instruction removed to see whether the skill still helps, since the models themselves will, of course, change. A skill packages up the instructions and (optionally) scripts and reference files for a task. In Uber's test of a skill for querying their data warehouse, the answers generated via the skill won 87% of the comparisons. Runs without the skill made 13% more tool calls, had six times as many tool errors, and took 31% longer. Uber compares answers with and without a skill. The shaded bands show how much identical runs can differ. ( source ) Comparing answers tells Uber whether the skill helped on the prompts that were actually tested, but doesn't tell you whether the agent actually followed the procedure. Uber separately looks at which skills and tools the agent invoked and in what order. They also run the evaluations off the author's laptop so any issues with local paths, cached documents, and OS tools are easier to detect. Publishing a skill at Uber doesn't mean you're installing it for everyone. The company has a shared catalogue of over 5,000 skills, and around 100 of those are in the company-wide always-on tier. A team can publish a domain skill to the shared git repo after one peer approval and a CI check. There is no need to go through a central reviewer. The platform team reviews every change to the core skills and evaluates them for quality and usefulness before promoting a skill. Uber's skill tiering lets teams share their own workflows without going through the platform team for every single one, while still allowing a more rigorous review of the core skills. Uber uses an internal CLI called \" aifx \" to apply the same install options across their various tools (Claude Code, Codex, OpenCode, etc.). The CLI reads the settings in this order: company defaults, team/programme settings, repository settings, working directory settings, user settings and local overrides. Each layer can add plugins (bundles of skills), but it can't remove the plugins added by any of the earlier layers. So, for instance, a repository could add a bundle for working with its own deployment tools without removing the comp",
+   "first_seen": "2026-12-09T12:10:46.584885+00:00",
+   "id": "bad1505a5bb379ab",
+   "image_url": "https://res.infoq.com/news/2026/12/uber-agent-skills/en/headerimage/Uber-agent-skills-header-1796813977649.jpeg",
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.57,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-09T12:10:07.230710+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.94,
+   "judge_signals": {
+    "corporate_marketing": 0.12,
+    "keep": 0.94,
+    "platform_relevant": 0.97,
+    "release_lane": 0.06
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.994,
+   "published": "Wed, 09 Dec 2026 11:40:00 GMT",
+   "rank_at_first_seen": 61,
+   "reader": {
+    "actionable": 0.31,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.96,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.5604,
+   "release_tier": null,
+   "score_at_first_seen": 0.5604,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "infoq_ai_ml",
+   "source_count": 1,
+   "source_role": "practitioner",
+   "source_tune": 0.0,
+   "story_cluster_id": "b4e631d6d77e8eb8",
+   "story_key": "story|title:how uber tests whether agent skills improve results",
+   "summary_1line": "Uber describes how it tests whether agent skills improve results: it runs the same prompts with and without a skill and has a blinded judge pick the better output, with skill-based answers winning 87% of comparisons.",
+   "time_decay_factor": 0.995,
+   "title": "How Uber Tests Whether Agent Skills Improve Results",
+   "type": "news",
+   "url": "https://www.infoq.com/news/2026/12/uber-agent-skills/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "utility": 0.5604,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:hubnx agent a personal ai agent that asks before it acts": {
    "admission_rank": 51,
@@ -2065,7 +2195,7 @@
    "time_decay_factor": 0.933,
    "title": "machinas-ugc-studio: Machina's UGC Studio — open-source local AI UGC production studio + 4 agent skills (teardown, ref-to-prompt, scriptwriter, montage)",
    "traction": {
-    "github_stars": 210
+    "github_stars": 212
    },
    "type": "news",
    "url": "https://github.com/machina-exm/machinas-ugc-studio",
@@ -2191,7 +2321,7 @@
    "time_decay_factor": 0.933,
    "title": "muse-active-learning: Muse 主动学习 skill：让 Muse 遇到不会的事主动去 GitHub 学习、经用户确认后使用，并沉淀为记忆和技能",
    "traction": {
-    "github_stars": 228
+    "github_stars": 246
    },
    "type": "news",
    "url": "https://github.com/shuo4476-ship-it/muse-active-learning",
@@ -2219,7 +2349,7 @@
     "platform_relevant": 0.96
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T11:10:59.291049+00:00",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -2239,7 +2369,7 @@
    "reader_score": 0.489,
    "release_tier": null,
    "score_at_first_seen": 0.489,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_posts",
    "source": "x__philschmid",
    "source_count": 1,
@@ -2963,7 +3093,7 @@
     "release_lane": 0.16
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T11:10:59.291049+00:00",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -2982,7 +3112,7 @@
    "reader_score": 0.2233,
    "release_tier": null,
    "score_at_first_seen": 0.2233,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -2994,7 +3124,7 @@
    "time_decay_factor": 0.987,
    "title": "threejs-cinematic-skill-for-agents: Give an AI agent a picture, get a real-time cinematic three.js scene",
    "traction": {
-    "github_stars": 173
+    "github_stars": 187
    },
    "type": "news",
    "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
@@ -3117,6 +3247,68 @@
    "utility": 0.0207,
    "utility_basis": "reader",
    "v2_slot": "practitioner_posts",
+   "why_it_matters": ""
+  },
+  "story|title:uber runs on ai agents end to end about 40 sources in one place": {
+   "admission_rank": 64,
+   "admitted_at": "2026-12-09T12:10:46.584885+00:00",
+   "also_covered": [],
+   "brief": "Uber's weekly AI agent usage grew 7x and weekly requests grew 9.4x between February and August 2026, including non-engineering staff. Uber's figures for the share of code written by agents range from 8% to over 70% because they measure different things, such as code written autonomously versus any pull request an agent touched. A 25% figure for Claude Code commits came from an example the COO gave in a May podcast, not from Uber, and the writer excludes it. The writer also states they build a competing product and flags that bias. The piece closes with a list of what Uber has not published.",
+   "content_excerpt": "Three controls, one review queue, a blown budget, and the parts Uber hasn't published. Heads-up: I build software that gives companies this kind of control without Uber's platform team, so I'm not neutral. That part is at the end, and it's marked. In a LinkedIn thread recently, someone asked if there's a write-up of Uber's whole AI agent setup, end to end. I couldn't find one. I already knew Uber had published a lot about it, in engineering posts, talks, research papers, earnings calls and podcasts, but the rabbit hole kept getting deeper the longer I looked. Most of it is spread over two and a half years and written for engineers, so this is my attempt at putting it in one place. I ended up going through about 40 sources and sorting them by layer, from how agents reach a model to how their work gets reviewed and what it costs, and then how it's moving into finance, legal and the rest of the company. When Uber's own numbers disagree I say so, and there's one number that's easy to misread as Uber's that I left out. At the end there's a list of what Uber hasn't published. Between February and August 2026, the number of Uber employees using its AI agents each week grew 7x, and weekly requests grew 9.4x. That includes people outside engineering, and someone using three tools counts once. Among engineers, every figure Uber gave this year for monthly AI use was above 90%. How much of the code agents write is harder to say. Depending on the source and the month, Uber's figures run from 8% to more than 70%, because they measure different things. The lower ones count code an agent wrote on its own, and the 70% counts any pull request an agent was involved in. I wouldn't treat them as one number. I also left one number out. In a podcast in May, Uber's COO mentions 25% of code commits going through Claude Code, and it's easy to read that as Uber's figure. He was using it as an example of the kind of statistic companies like to quote, and his actual point was that those statistics don't yet show more useful features reaching customers. Even the number of engineers varies between sources, from almost 3,000 to more than 5,000, so I'd just go with a few thousand. In October 2022, a month before ChatGPT came out, Uber ran the first of a new series of internal hackathons, and according to two of its platform leads every one since has been about AI. QueryGPT, which turns a plain English question into a database query, came out of the generative AI hackathon in May 2023. Ube",
+   "first_seen": "2026-12-09T12:10:46.584885+00:00",
+   "id": "5fcfb043bb92c8a3",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.89,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-09T12:10:07.230876+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.73,
+   "judge_signals": {
+    "corporate_marketing": 0.15,
+    "keep": 0.73,
+    "platform_relevant": 0.96,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.972,
+   "published": "Wed, 09 Dec 2026 11:42:41 +0000",
+   "rank_at_first_seen": 64,
+   "reader": {
+    "actionable": 0.1,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.95,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2087,
+   "release_tier": null,
+   "score_at_first_seen": 0.2087,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "5940fb9e9367fb11",
+   "story_key": "story|title:uber runs on ai agents end to end about 40 sources in one place",
+   "summary_1line": "A writer compiles about 40 public Uber sources on its AI agent stack, covering model access, review, cost and expansion into finance and legal, and notes what Uber has not published.",
+   "time_decay_factor": null,
+   "title": "Uber runs on AI agents, end to end: about 40 sources in one place",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://vortner.de/blog/how-uber-runs-on-ai-agents",
+   "utility": 0.2087,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
    "why_it_matters": ""
   },
   "story|title:vidu s3 the open source repository for vidu s3 real time interaction editing and": {
@@ -3388,7 +3580,7 @@
     "release_lane": 0.18
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T11:10:59.291049+00:00",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -3408,7 +3600,7 @@
    "reader_score": 0.2116,
    "release_tier": null,
    "score_at_first_seen": 0.2116,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -3572,7 +3764,7 @@
     "platform_relevant": 0.93
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-09T11:10:59.291049+00:00",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.763,
@@ -3589,7 +3781,7 @@
    "reader_score": 0.6996,
    "release_tier": null,
    "score_at_first_seen": 0.6996,
-   "seen_count": 10,
+   "seen_count": 11,
    "slot": "practitioner_posts",
    "source": "x_googlecloudtech",
    "source_count": 1,
@@ -3691,7 +3883,7 @@
     "release_lane": 0.85
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-09T11:10:59.291049+00:00",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.99,
@@ -3707,7 +3899,7 @@
    "reader_score": 0.3465,
    "release_tier": "major",
    "score_at_first_seen": 1.55,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "open_weight_releases",
    "source": "hf_tencent_hunyuan_releases",
    "source_count": 1,
@@ -3725,9 +3917,71 @@
    "utility_basis": "release:major",
    "v2_slot": "open_weight_releases",
    "why_it_matters": ""
+  },
+  "story|ver:4.5|variant:mini|title:solar mini 4 5 hybrid attention for efficient long context inference": {
+   "admission_rank": 62,
+   "admitted_at": "2026-12-09T12:10:46.584885+00:00",
+   "also_covered": [],
+   "brief": "Upstage released Solar Mini 4.5, a mixture-of-experts model with 40 layers arranged in 10 blocks of three Solar Delta Attention (linear) layers and one Solar Sparse Attention (softmax) layer, activating 3B parameters per token. Solar Delta Attention shares decay gates within groups so the computation runs as matrix multiplications on GPUs, while Solar Sparse Attention reduces the number of past tokens that softmax attention reads directly. The authors report the model scored highest on 18 of 26 benchmarks, leading on Terminal-Bench 2.1, AutomationBench and OfficeQA Pro, and had the highest token generation throughput on a single B200 GPU at 64K, 256K, 512K and 1M input lengths. The hosted API accepts up to 524,288 input tokens, and the authors note a training bottleneck they found in Kimi Delta Attention's public implementation, where some computations did not run as matrix multiplications.",
+   "content_excerpt": "Last week, we released Solar Mini 4.5 , a mixture-of-experts model designed to process long inputs efficiently. Here, we explain how Solar Delta Attention and Solar Sparse Attention reduce the compute required for long inputs, and share benchmark results across coding, tool use, scientific reasoning, and professional tasks in Korean. We benchmarked the model on inputs of up to 1 million tokens. The hosted API accepts up to 524,288 input tokens. API usage is 90% off on Upstage Console and OpenRouter through December 15 (UTC). Solar Mini 4.5 is also free to use in Hermes Agent through Nous Portal until January 6 (UTC). See below for setup instructions for Hermes Agent, Claude Code, and Codex. Solar Mini 4.5 combines linear attention and softmax attention. Solar Delta Attention (SDA) reduces the cost of computing decay gates in linear attention. Solar Sparse Attention (SSA) reduces the number of past tokens that softmax attention reads directly. Together, these changes reduce compute at long context lengths with a small measured impact on quality. Solar Mini 4.5 scored highest on 18 of the 26 benchmarks in our comparison. It led on Terminal-Bench 2.1 for coding, AutomationBench for tool use, and OfficeQA Pro for document question answering. On a single B200 GPU, Solar Mini 4.5 had the highest token generation throughput of the models we compared at all four tested input lengths (64K, 256K, 512K, and 1M tokens). It generated tokens about 1.5 times as fast as similarly sized models and more than 4.5 times as fast as the dense Qwen3.8-27B. We designed Solar Mini 4.5 to reduce the compute cost of processing long inputs. Its 40 layers form 10 blocks, each with three Solar Delta Attention (linear) layers and one Solar Sparse Attention (softmax) layer. Every layer uses MoE, and the model activates 3B parameters per token. Linear attention stores information from earlier tokens in a state. Decay gates control how much of that state carries over to the next step. Finer-grained gates give the model more control over what it retains, but cost more to compute. Gated DeltaNet (GDN) uses coarser gates, while Kimi Delta Attention (KDA) uses finer-grained gates. In Solar Delta Attention (SDA), groups share gates so the computation can run as matrix multiplications (GEMMs), which GPUs execute efficiently. In early experiments, we found a training bottleneck in KDA’s public implementation: some computations did not run as matrix multiplications. Sharing gates within groups let",
+   "first_seen": "2026-12-09T12:10:46.584885+00:00",
+   "id": "5b14e6f52345dbca",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.79,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-09T12:10:07.230989+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.95,
+   "judge_signals": {
+    "corporate_marketing": 0.02,
+    "keep": 0.95,
+    "platform_relevant": 0.95,
+    "release_lane": 0.2
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-09T12:10:46.584885+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.971,
+   "published": "Wed, 09 Dec 2026 11:41:42 +0000",
+   "rank_at_first_seen": 62,
+   "reader": {
+    "actionable": 0.7,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.97,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.4144,
+   "release_tier": null,
+   "score_at_first_seen": 0.4144,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": -0.006,
+   "story_cluster_id": "e85b4ddccda98d71",
+   "story_key": "story|ver:4.5|variant:mini|title:solar mini 4 5 hybrid attention for efficient long context inference",
+   "summary_1line": "Upstage released Solar Mini 4.5, a 3B-active mixture-of-experts model that combines linear and softmax attention to cut compute for long-context inference, benchmarked up to 1M tokens.",
+   "time_decay_factor": 0.993,
+   "title": "Solar Mini 4.5: Hybrid Attention for Efficient Long-Context Inference",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog",
+   "utility": 0.4144,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
   }
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-09T11:10:59.291049+00:00"
+ "updated_at": "2026-12-09T12:10:46.584885+00:00"
 }
