@@ -14,6 +14,11 @@
   "brief_source": "edaee830609b2632",
   "written_at": "2026-12-05T02:08:30.809263+00:00"
  },
+ "e27024906e959c94": {
+  "brief": "Standard diffusion and flow matching training averages absolute per-sample errors, which can mistake a hard noise level for a hard sample. The authors instead randomly pair samples in each minibatch, give both the same timestep but independent noise, and compare their flow matching errors using a normalized difference. The lower-error sample acts as a detached reference, and a logistic Bradley-Terry-style term emphasizes pairs with similar errors while saturating for large gaps. A single mixing coefficient balances this relative term against the absolute loss. Because RPBT works on per-sample scalar losses, it can be added to different prediction targets, architectures and timestep-weighting schemes without changing the model or pipeline, at O(n) overhead and no extra forward passes. Across 3 models and 5 datasets, the authors report consistent improvements in FID, CLIP score and LPIPS over absolute-loss training.",
+  "brief_source": "688ea8a565b9c307",
+  "written_at": "2026-12-09T02:10:10.768234+00:00"
+ },
  "e2c78ad1e3f4c464": {
   "brief": "VoXtream3 extends the earlier VoXtream models with a hybrid decoding head that produces the 32 Mimi codec codebooks in four steps per frame: three autoregressive steps and one mixture-of-Gaussians step that predicts the continuous latent of the last 28 codebooks. Text is converted to International Phonetic Alphabet phonemes, each split into a shared root and attributes for stress, length, tone and articulation, so 157 root phonemes serve all languages, with a language embedding added to each phoneme. Trained on 103.3k hours of speech, far less than the 0.6M to over 10M hours of comparable systems, the model reports character error rates below 10% in 71 of 72 FLEURS languages. It runs at 11 times real time with 20 ms first-packet latency on a consumer GPU and in real time on one CPU core, and the evidence states it keeps intelligibility and the prompt voice over several minutes of speech.",
   "brief_source": "a8a47c94df523e04",
@@ -63,6 +68,11 @@
   "brief": "The Keystone repository on GitHub offers a self-hosted, Apache-2.0 licensed virtual AI Key and AI Port that extends UniFi Protect. It adds plain-English search over camera footage, generated event descriptions, and detections from third-party cameras, all run with local models such as Ollama. The project is tagged for ONVIF, pgvector, Home Assistant and Proxmox deployments. The repository shows 515 stars, 71 forks, 13 open issues and 9 pull requests, with 144 commits on the main branch.",
   "brief_source": "d4ebb42573bc14ad",
   "written_at": "2026-12-04T21:08:07.501812+00:00"
+ },
+ "e5a87bfadb838eb2": {
+  "brief": "The authors adjust both first-moment estimates of the two FFN projections so that the accumulated momentum better matches a local target derived from the output gradient. They tested dense GELU language models trained on FineWeb-Edu for 28,800 steps over 118M prediction targets, using optimizers tuned on validation data and evaluated on new seeds and test documents. At 97.8M parameters, test perplexity was 46.207 for the correction, compared with 47.518 for AdamW and 46.864 for per-matrix activation-keyed momentum, and the paired interval favored the correction over AdamW but included zero against that alternative. At 9.0M parameters, the correction reached 69.453, versus 69.560 for the alternative and 70.658 for AdamW. The authors state that the contribution of cross-matrix coupling remains an open question.",
+  "brief_source": "e11e8823b32dbc48",
+  "written_at": "2026-12-09T02:10:03.717782+00:00"
  },
  "e5e17266670ea74f": {
   "brief": "The authors measure a recursion budget by exhaustively testing every route in a small closed recursion family, meaning re-executing blocks of layers, on instances the default forward pass gets wrong. Across training stages of several LLM and multimodal LLM families, this budget is large for pretrained models and falls through multimodal continual pretraining, supervised fine-tuning, and reinforcement learning, with the remaining cases harder to reach. Test-time routing methods that help pretrained LLMs give little or no gain after post-training, which the authors attribute partly to post-training having internalized some of the recursive structure into the default forward pass. They propose recursion-aware post-training, which adds a fixed per-category recursion route to the training forward pass, and report that at the same parameter count it outperforms standard GSPO in reasoning and perception categories. The approach requires training one model per category and specifying the category at inference.",
@@ -139,6 +149,11 @@
   "brief_source": "297ec03b71c47f9c",
   "written_at": "2026-12-03T23:10:31.953808+00:00"
  },
+ "ed1a9ad8ada3ba7d": {
+  "brief": "The authors reproduce Hamiltonian JEPA on PushT and find success falls from 92% at 25 steps to 31% at 50 steps and 17% at 75 steps across 500 test episodes. Their simulator tests show the planner makes little progress toward distant goals at the default horizon, while longer horizons let prediction errors grow until the planner exploits them. Planning further ahead, searching beyond the default budget and averaging trained models did not fix this. Instead they plan over a graph built from offline data, letting the world model handle only short hops between waypoints, with edge costs set to one per recorded transition and two per neighbour edge. On 200 paired episodes over three seeds, this raises HamJEPA success from 29% to 70% at 50 steps and from 15% to 63% at 75 steps, and it also improves TwoRoom and transfers to LeWM and Sub-JEPA without additional training.",
+  "brief_source": "e0682a54848d98d3",
+  "written_at": "2026-12-09T02:10:16.615098+00:00"
+ },
  "edd3cb2f32aeb402": {
   "brief": "DroidPath is a cross-platform execution layer for autonomous AI agents that controls Android through a Shadow DOM MCP server and a persistent A* symbolic UI router. It requires only Android 8.0 or later with USB or Wireless Debugging enabled, plus the adb tool, with no root or companion APK. Its nine tools are exposed consistently through MCP, OpenAI, and Anthropic schemas, with integration examples for OpenAI, Anthropic, LangChain, CrewAI, and MCP. The project reports a benchmark on an unlocked Google Pixel 10a against the com.android.settings app with 54 interactive nodes, and its methodology is documented separately. It also offers opt-in hybrid vision, headless Docker-Android fleets, and an optional Tauri v2 desktop tool for graph inspection.",
   "brief_source": "b3fa55fc554763c8",
@@ -168,5 +183,10 @@
   "brief": "Sinter, a Rust and hand-fused Metal 4 inference engine for Apple Silicon, reads config.json at load time and fuses all transformer layers into a single persistent GPU kernel. It supports Qwen4 with Hyper-Connections, zero-copy mmap PLE n-gram tables, and native MTP speculative decoding, along with Qwen3.5, Qwen3.6, Qwen3-Next, and several dense GQA models such as Qwen3, Llama 3, Mistral, and Qwen2. On an Apple M3 Ultra with the Qwen4 MTP head, the author reports 96.8 tokens per second decode against 31.2 for mlx-lm 0.32.3.dev26 on a 114-token JSON prompt, using 20.2 GB of GPU RAM versus 31.3 GB. The engine serves an OpenAI-compatible HTTP API and can load supported 4-bit MLX checkpoints directly by Hugging Face repo ID. These figures come from the author's own benchmark on one machine and prompt, so engineers should verify them on their own workloads.",
   "brief_source": "500c80e20e55bbb8",
   "written_at": "2026-12-04T20:08:10.786567+00:00"
+ },
+ "ef941f27734bd4e9": {
+  "brief": "Codex 0.175.0 lets scripts run Cloud tasks with codex exec --cloud, resume existing Cloud threads, and stream results as JSON. The /diff command now shows staged, unstaged, and untracked changes across the whole worktree even when run from a subdirectory, and tui.max_conversation_width can cap conversation width on wide terminals. Agent Plugins can declare hooks in plugin.json through the existing hook approval flow, and /status displays rate limits reported by custom model providers. The release deprecates -c and --config except for legacy configuration keys, and removes the legacy codex cloud and codex apply commands, so engineers should use codex exec --cloud for non-interactive Cloud runs.",
+  "brief_source": "6fd9b40541f16ae1",
+  "written_at": "2026-12-09T02:09:50.446402+00:00"
  }
 }
