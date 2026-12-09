@@ -107,13 +107,65 @@ Only while the buddy is on screen; none brings it on screen:
 New reactions use emoji or expression only. The site ships in several
 languages and the mascot has no dictionary.
 
+## Page events
+
+The page and the buddy talk through two `CustomEvent`s on `document`. The
+module imports nothing from the page; the names are exported from `mascot.js`
+as `REACT_EVENT` and `USAGE_EVENT`.
+
+### `bubblebuddy:react` (page to buddy)
+
+`detail: { name, summon }`. `name` picks an entry of the public reaction
+table; today it has one, `cheer`: the poke's hop, happy eyes and sparkle
+burst, with no tip. An unknown name or a malformed detail is ignored. Every
+instance listens, floating or anchored.
+
+- Without `summon`, it plays only while the buddy is on screen.
+- With `summon: true`, a buddy that is on screen cheers; one that is leaving
+  stays and cheers; a hidden one appears and cheers once it is idle. A summon
+  does nothing on an instance that was never started (so never under
+  `prefers-reduced-motion`), after the reader dismissed it this session, or
+  after `destroy()`. It waits out a recent scroll like a scheduled
+  appearance. It replaces the pending scheduled appearance; after the
+  summoned one leaves, the normal gap applies, so the buddy appears no more
+  often than without it.
+
+The home page (`ui/templates/index.html`, `buddyReact`) sends two:
+
+- saving a story (not unsaving): `cheer`, no summon;
+- the first time the Brief's "caught up" line (`endMarkerHtml`, marked
+  `data-brief-end`) is fully in the viewport: `cheer` with `summon: true`,
+  once per page load. The "showing N of M" marker does not count.
+
+### `bubblebuddy` (buddy to page)
+
+`detail: { type, placement, pointerType, perch }`, for three reader actions:
+
+| `type` | When |
+| --- | --- |
+| `poke` | a tap, Enter or Space on the buddy |
+| `drop` | the reader put it down after a carry; a run of arrow-key or Home-key moves is one `drop` with `pointerType: 'keyboard'`, sent 800ms after the keys go quiet |
+| `dismiss` | the reader pressed the `×` |
+
+`placement` is `'home'`, `'perched'`, or null for an anchored instance.
+`pointerType` is `'mouse'`, `'touch'`, `'pen'` or `'keyboard'`. `perch` is
+the lowercase tag name of the component it sits on while perched, else null;
+no text or id from the page is ever included. Appearances, reactions, an
+Escape revert and a pointercancel send nothing. A listener that throws never
+reaches the buddy.
+
+`web/posthog-client.js` sends them as `mascot_poke`, `mascot_drop` and
+`mascot_dismiss` with `placement`, `pointer_type`, `perch` and `path`
+(`docs/how-to/posthog-setup-and-dashboard.md`).
+
 ## Reading guards
 
 1. Only a transparent button over the body takes pointer input. The canvas and
    the rest of the box are `pointer-events: none`, so a scroll or tap beside
    the body reaches the page.
 2. It never moves onto content by itself. It appears only at Home or where the
-   reader put it.
+   reader put it, on its own schedule or when the page marks the end of the
+   Brief (`summon`, above).
 3. Moving it changes nothing about how often it appears: appearances stay as
    short and as rare as before, and `×` still hides it for the session. It
    does not leave while carried or while it has keyboard focus; after a drop

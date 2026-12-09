@@ -617,8 +617,12 @@ See `docs/status/home-section-metrics.md`.
   `bubbleBuddyHome`, a drop on a component's top edge (`perch` selector)
   seats it there to ride the page and react to it. `mascot/placement.js` is
   the pure model (Home parser, gesture reducer, perch pick, seat math;
-  `tests/test_mascot_placement.mjs`), `mascot/stage.js` its DOM side. Usage
-  docs: `web/mascot/README.md`; behavior contract:
+  `tests/test_mascot_placement.mjs`), `mascot/stage.js` its DOM side. The page
+  talks to it through two `document` events: `bubblebuddy:react` in (`cheer`;
+  the home page sends it on a save and, with `summon`, at the end of the
+  Brief) and `bubblebuddy` out (`poke`, `drop`, `dismiss`), which
+  `posthog-client.js` sends as `mascot_poke`/`mascot_drop`/`mascot_dismiss`.
+  Usage docs: `web/mascot/README.md`; behavior contract:
   `docs/product-specs/mascot.md`.
   `universe/universe.js` — the **knowledge universe** orbit view on `/map`
   (reader-facing name: **Agent Know-How**): Three.js scene where planets = wiki

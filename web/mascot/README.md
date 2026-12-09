@@ -112,6 +112,43 @@ buddy.el;            // root container element (null before first appear / after
 `appearNow()` bypasses the recent-scroll deferral used by scheduled appearances.
 The first call still awaits the local Three.js module before it can paint.
 
+## Page events
+
+Two `CustomEvent`s on `document` connect the buddy to the page without either
+importing the other. Their names are exported as `REACT_EVENT` and
+`USAGE_EVENT`.
+
+Ask for a reaction (every instance listens):
+
+```js
+document.dispatchEvent(new CustomEvent('bubblebuddy:react', {
+  detail: { name: 'cheer', summon: true },
+}));
+```
+
+`cheer` is the poke's hop, happy eyes and sparkles, without a tip; it is the
+only public reaction, and other names are ignored. Without `summon` it plays
+only while the buddy is on screen. With `summon: true` a hidden buddy appears
+first, after any recent scroll settles, and cheers once it is idle; nothing
+happens on an instance that was never started (reduced motion), was dismissed
+this session, or was destroyed. A summon replaces the next scheduled
+appearance and never adds one.
+
+Listen for what the reader did:
+
+```js
+document.addEventListener('bubblebuddy', (e) => {
+  const { type, placement, pointerType, perch } = e.detail;
+  // type: 'poke' | 'drop' | 'dismiss'
+  // placement: 'home' | 'perched' | null (anchored)
+  // pointerType: 'mouse' | 'touch' | 'pen' | 'keyboard'
+  // perch: lowercase tag name of the component it sits on, else null
+});
+```
+
+A run of arrow-key moves is one `drop`, 800ms after the keys go quiet.
+Appearances, reactions, an Escape revert and a pointercancel send nothing.
+
 ## Options
 
 | Option | Default | Notes |
