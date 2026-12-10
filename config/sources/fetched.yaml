@@ -39,10 +39,13 @@ sources:
     max_results: 100
     page_size: 100
     poll_interval_minutes: 360
-  - name: paperswithcode_latest
-    display_name: "Papers with Code"
-    type: rss
-    url: "https://paperswithcode.com/rss/latest"
+  - name: huggingface_daily_papers
+    display_name: "Hugging Face Daily Papers"
+    type: hf_daily_papers
+    # Replaces paperswithcode_latest: Papers with Code shut down in July 2025,
+    # and its /rss/latest has returned 0 items on every run since. Hugging Face
+    # Daily Papers is its successor; links resolve to arXiv abstracts.
+    max_results: 30
   - name: openai_blog
     display_name: "OpenAI Blog"
     type: rss

@@ -200,7 +200,7 @@ class EligibilityByRoleMixin:
                 item("arxiv_cs_ai", "arxiv-typed-research", s["pub_in_window"], kind="research", role="research"),
                 item("openai_codex_releases", "codex-release", s["pub_in_window"], kind="release", role="release"),
                 item("ai_native_dev", "a-video", s["pub_in_window"], kind="video", role="practitioner"),
-                item("paperswithcode_latest", "pwc", s["pub_in_window"], role="aggregator"),
+                item("huggingface_daily_papers", "pwc", s["pub_in_window"], role="aggregator"),
                 item("openai_blog", "kept", s["pub_in_window"], role="first_party"),
             ],
         )
