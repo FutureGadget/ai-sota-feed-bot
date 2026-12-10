@@ -29,6 +29,11 @@
   "brief_source": "eacbce70b3257ef1",
   "written_at": "2026-12-02T19:12:27.305638+00:00"
  },
+ "32a12b50a36d6891": {
+  "brief": "SemiAnalysis AgentX에서 NVIDIA Vera Rubin NVL72 위의 vLLM과 Dynamo는 Kimi K3.1 Pro를 동일한 인터랙티비티 기준으로 GB300 NVL72보다 GPU당 최대 8.08배 높은 처리량으로 서빙했다. 사용자당 238 tokens/s에서 GPU당 103.5K tokens/s를 기록했고, 최고 처리량은 GPU당 175.8K tokens/s, 단일 요청 속도는 사용자당 885 tokens/s다. Kimi K3.1 Pro는 총 2.78T 파라미터에 토큰당 활성 파라미터 약 105B인 MoE 모델로, 93개 레이어가 Kimi Delta Attention과 희소 어텐션을 약 3:1로 섞어 쓴다. 프리필과 디코드에 서로 다른 구성을 적용해, 낮은 동시성에서는 TP8 + DCP8을, 높은 처리량 구간에서는 DWDP를 결합한 DEP8 또는 DEP16을 쓴다. DEP의 메모리 부담은 TensorRT LLM에서 개발된 DWDP로 해결한다. 각 GPU가 dense 가중치의 일부만 보유하고 나머지는 NVLink로 피어에서 가져오는 방식이며, 부하에 따라 최적 구성이 달라진다.",
+  "brief_source": "fa4cb08de58dd12a",
+  "written_at": "2026-12-10T23:08:45.201097+00:00"
+ },
  "33270ab39ee3c0db": {
   "brief": "Ai2는 Google Cloud와 협력해 차세대 Olmo를 학습했으며, NeurIPS에서 초기 결과를 공개했다. 이 모델은 전체 726억 파라미터 중 토큰당 41억 개가 활성화되는 mixture-of-experts 구조로, 3,072개의 Cloud TPU v4 칩 슬라이스 하나에서 14조 토큰을 17.8일 만에 사전학습했다. 예비 평가에서 Olmo 3 32B와 같거나 더 나은 성능을 보였고, 학습 컴퓨팅은 약 70% 적게 사용했다. Ai2는 모델 아키텍처, Dolma 학습 데이터, 학습 레시피와 평가를 맡았고, Google Cloud는 TPU 용량과 하드웨어를 고려한 아키텍처 공동 설계, JAX·MaxText·Cloud Pathways·Pallas·GKE 기반의 학습 스택 최적화를 담당했다. 앞서 9월 Google Cloud 팀은 MaxText와 Cloud TPU로 Olmo 3 7B의 사전학습과 미드 트레이닝을 재현해 기존 PyTorch 기반 결과와 평가 성능이 일치함을 보였다.",
   "brief_source": "1ffcb139dd4b0a69",
@@ -88,6 +93,11 @@
   "brief": "NVIDIA의 네트워킹 담당 수석부사장 길라드 샤이너는 GTC Washington, D.C. 세션에서 SI(super intelligence) 팩토리의 서버, CPU, GPU, LPU, DPU, NIC, 스위치를 '하나의 컴퓨터'로 본다고 말했다. 네트워크가 서버 모음을 슈퍼컴퓨터로 바꾸는 연결 조직이며, NVIDIA는 이를 위해 5개의 네트워크를 개발했다고 설명했다. 또 멀티플레인 방식으로 스위치 수를 줄이면서 확장성을 높이고 있으며, 3월 Optical Fiber Communication 컨퍼런스에서 새 광모듈을 선보일 계획이라고 밝혔다. 광 네트워크는 현재 컴퓨트 전력의 10% 가까이를 쓰는데, 스위치 칩과 같은 패키지에 광 엔진을 넣는 co-packaged optics가 이를 줄이는 방법이다. Lambda는 NVIDIA Blackwell Ultra GPU 1만 개 이상을 pluggable과 co-packaged optics로 나눠 운영하며 비교했고, 16랙 파드 규모에서 레이턴시가 10% 줄고 광 장치 온도는 15도 낮았으며 처리량과 오류율은 유지됐다. 샤이너는 스위치 하나를 전환할 때마다 3년간 약 10만 달러의 가치가 있다고 말했다.",
   "brief_source": "eb7eebc4d584e2cb",
   "written_at": "2026-12-04T03:09:52.812569+00:00"
+ },
+ "37b92c70ab8949a4": {
+  "brief": "Databricks는 Unity Catalog의 AWS Secrets Manager, Azure Key Vault, Google Cloud Secret Manager 지원을 정식 출시했다. 기존에는 시크릿을 워크스페이스마다 복사해 두고 로테이션 때마다 갱신해야 했으며, 시크릿별 접근 권한 부여나 중앙 거버넌스도 어려웠다. 이제 값은 클라우드 시크릿 매니저에 두고 Databricks가 런타임에 현재 값을 읽어 오며, 스키마 또는 개별 시크릿 단위로 READ SECRET 권한을 부여할 수 있다. 접근 기록은 Unity Catalog 감사 로그와 클라우드 제공업체 로그에 남는다. 추가 비용 없이 서버리스 노트북, 잡, Databricks Runtime 17.3 LTS 이상에서 쓸 수 있다.",
+  "brief_source": "d29416a19acb5274",
+  "written_at": "2026-12-10T23:08:45.201097+00:00"
  },
  "37c2c31e6fb03bb2": {
   "brief": "QA Superteam은 코딩 에이전트를 증거 중심의 QA 엔지니어링 팀으로 바꿔 주는 도구다. 소프트웨어가 해야 할 동작을 파악하고 기존 테스트를 실제로 실행하며, 심각한 버그는 독립적으로 검증한 뒤 모델의 의견이 아닌 명시적 정책에 따라 PASS, REVIEW_REQUIRED, BLOCK을 결정한다. 코드를 읽고 의견을 내는 AI 코드 리뷰나 테스트 개수를 늘리는 테스트 생성기와 달리, 소프트웨어를 직접 실행하고 위험이 큰 곳에 노력을 집중하며 모든 새 테스트에 명확한 통과·실패 조건을 둔다. 사용하려면 Python 3.11 이상과 git이 필요하고, 설치는 Node 22.20 이상이 필요한 skills 설치 도구로 하며 Claude Code, Codex, Cursor, Gemini CLI 등을 지원한다. Anthropic 플러그인 디렉터리에 제출된 지침 전용 버전은 qast 런타임과 안전 훅이 빠져 있어 실행 기록이 필요한 단계는 BLOCKED로 보고되고 릴리스 결정이 나오지 않으므로, 증거 기반 게이트를 쓰려면 전체 플러그인을 써야 한다.",

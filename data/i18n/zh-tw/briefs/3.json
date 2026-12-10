@@ -29,6 +29,11 @@
   "brief_source": "eacbce70b3257ef1",
   "written_at": "2026-12-02T19:12:55.186267+00:00"
  },
+ "32a12b50a36d6891": {
+  "brief": "在 SemiAnalysis AgentX 上，vLLM 搭配 Dynamo 在 NVIDIA Vera Rubin NVL72 上服務 Kimi K3.1 Pro，在相同互動性下，每 GPU 吞吐量最高為 GB300 NVL72 的 8.08 倍，達每 GPU 每秒 10.35 萬個 token（每位使用者每秒 238 個 token）。尖峰吞吐量為每 GPU 每秒 17.58 萬個 token，單一請求最高可達每位使用者每秒 885 個 token。Kimi K3.1 Pro 是 2.78T 參數的 MoE 模型，每個 token 約啟用 105B 參數。文章指出，預填充（prefill）與解碼（decode）需要不同的並行配置：低併發時預填充採用 TP8 + DCP8，高吞吐時則採用 DEP8 或 DEP16 搭配 DWDP。DWDP 是在 TensorRT LLM 中開發的做法，讓每個 GPU 只保留一部分密集權重，其餘透過 NVLink 向其他 GPU 提前擷取，以解決 DEP 的記憶體問題。最適合的配置取決於負載：中等併發時，兩組 DEP8 + DWDP8 優於一組 DEP16；最大吞吐時，KV 容量成為限制，擁有最多可用 HBM 的 DEP16 + DWDP16 勝出。",
+  "brief_source": "fa4cb08de58dd12a",
+  "written_at": "2026-12-10T23:09:17.884988+00:00"
+ },
  "33270ab39ee3c0db": {
   "brief": "Ai2 與 Google Cloud 合作，由後者擔任下一代 Olmo 預訓練的硬體供應方，並在 NeurIPS 上公開早期成果。該模型為混合專家架構，總參數 726 億、每個 token 啟用 41 億，使用單一 3,072 顆 Cloud TPU v4 晶片的切片，在 17.8 天內完成 14 兆個 token 的預訓練。初步評估顯示，其表現與 Olmo 3 32B 相當或更好，而訓練運算量減少約 70%。Ai2 負責模型架構、Dolma 訓練資料、訓練配方與評估，Google Cloud 則提供 TPU 容量，並協作硬體感知的架構協同設計，同時最佳化涵蓋 JAX、MaxText、Cloud Pathways、Pallas 自訂 kernel 與 GKE 的完整訓練堆疊。雙方的合作建立在去年 9 月的研究之上，當時 Google Cloud 團隊以 MaxText 與 Cloud TPU 重現了 Olmo 3 7B 的預訓練與中期訓練，評估結果與原本以 PyTorch 為基礎的訓練相符。",
   "brief_source": "1ffcb139dd4b0a69",
@@ -88,6 +93,11 @@
   "brief": "NVIDIA 網路部門資深副總裁 Gilad Shainer 在 GTC Washington, D.C. 的專題場次上表示，超級智慧（SI）工廠中的伺服器、GPU、交換器等元件可視為「一台電腦」，而網路正是將伺服器群組轉變為超級電腦的連接組織。NVIDIA 已開發五種網路，並採用多平面架構，在提升擴展性的同時減少交換器數量，也計畫在 3 月的 Optical Fiber Communication 大會上展示新的光學模組。Shainer 指出，光學網路目前耗用近 10% 的運算電力，而共封裝光學將光學引擎與交換器晶片放在同一封裝內，可降低耗電。Lambda 的雲端與 AI 網路副總裁 Fiachra Groarke 表示，該公司在逾 1 萬顆 NVIDIA Blackwell Ultra GPU 的環境中比較了可插拔與共封裝光學：測試擴展至完整 16 機櫃 pod 時，延遲降低 10%，光學元件溫度比可插拔模組低 15 攝氏度，吞吐量與錯誤率則維持穩定。Shainer 並稱，每台改用共封裝光學的交換器，三年約可創造 10 萬美元價值，因為省下的電力可用來運行更多 GPU。",
   "brief_source": "eb7eebc4d584e2cb",
   "written_at": "2026-12-04T03:12:56.654297+00:00"
+ },
+ "37b92c70ab8949a4": {
+  "brief": "Databricks 宣布，Unity Catalog 對 AWS Secrets Manager、Azure Key Vault 與 Google Cloud Secret Manager 的支援已正式推出（GA）。過去機密只存在於單一工作區，沒有 UI，也無法逐一授權，團隊只能寫死在程式中，或在每個工作區各存一份。現在機密仍保留在雲端機密管理服務中，Databricks 於執行時讀取最新的值，輪替時不必再更新副本。管理員可在 schema 啟用連線，並以 READ SECRET 權限依 schema 或單一機密授權，稽核紀錄會記載誰讀取了哪個機密。此功能在 AWS、Azure 與 Google Cloud 上皆不另收費，適用於 serverless 筆記本、工作，以及 Databricks Runtime 17.3 LTS 以上版本。",
+  "brief_source": "d29416a19acb5274",
+  "written_at": "2026-12-10T23:09:17.884988+00:00"
  },
  "37c2c31e6fb03bb2": {
   "brief": "QA Superteam 能讓程式碼代理扮演以證據為先的 QA 工程團隊：先推斷軟體應有的行為，執行既有的真實測試，讓每個嚴重錯誤都經過獨立驗證，再依明確政策而非模型意見，決定 PASS、REVIEW_REQUIRED 或 BLOCK。它與 AI 程式碼審查不同，因為它會實際執行軟體；與測試生成工具也不同，它把心力放在風險最高之處，優先使用現有測試，並為每個新測試設定明確的通過／失敗條件。使用時需要 Python 3.11 以上（內建的 qast 工具無須安裝套件）與 git，並可透過需要 Node 22.20 以上的開放技能安裝器，安裝到 Claude Code、Codex、Cursor、Gemini CLI 等多種工具。完整的 Claude Code 外掛另提供 12 個專家代理、安全掛鉤，以及位於 PATH 上的 qast；提交至 Anthropic 外掛目錄的版本則僅含指示，不含 qast 執行環境，需要記錄執行過程的步驟會回報 BLOCKED，也不會產生發布決策。",

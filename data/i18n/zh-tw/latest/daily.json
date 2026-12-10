@@ -1,195 +1,179 @@
 {
-  "date": "2026-12-09",
-  "title": "12月9日 AI 每日回顧：代理技能開始用數字驗證",
-  "generated_at": "2026-12-09T22:17:17Z",
+  "date": "2026-12-10",
+  "title": "12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理",
+  "generated_at": "2026-12-10T22:18:53Z",
   "intro": [
-    "Cloudflare 開源重寫後的 security-audit 技能，規劃、切分與報告改由腳本執行，模型只負責審查與查核。在自家儲存庫 10 個已修復的漏洞上盲測，它找到 7 個，每個儲存庫約花 19 美元。Uber 公開以盲測評審對技能做 A/B 測試的方法。",
-    "第二條主線是成本。一份涵蓋四種 harness 的基準測試與 Databricks 的路由器文章都顯示，程式開發代理跑在哪個 harness 與模型上，決定了帳單的一大部分。廠商數字皆為自行公布。"
+    "Google 啟動一項試行計畫，Google AI Ultra 訂閱者在 1 月 9 日前可於 Amp、OpenCode、Pi 等七款第三方程式代理中執行 Gemini 4 模型。Databricks 則讓 Genie Code CLI 正式上線。",
+    "當天的實測集中在 harness 與防護機制。Anthropic 與 Beaker 都指出，模型不變時，調整 harness 就能改變成本與通過率。一項工具呼叫防護測試顯示，三款決策模型在一般呼叫上打平，在困難呼叫上差距懸殊。廠商數字皆為自行公布。"
   ],
   "highlights": [
-    "Cloudflare 新版 security-audit 技能盲測找到 10 個已知漏洞中的 7 個，每個儲存庫約 19 美元，兩次執行在找到的已知漏洞上近 90% 一致。",
-    "Uber 以盲測評審對技能做 A/B 測試：資料倉儲技能在 87% 的比較中勝出，未使用技能的執行工具錯誤多出六倍。",
-    "六個模型、四種 harness 的基準測試中，四個非 Anthropic 模型每解一題成本最低的都是 Pi，Haiku 5.5 與 Opus 5.5 則是 Claude Code。",
-    "Databricks 表示 Smart Router 讓自家程式開發代理成本最多降低 50%：82% 的工作階段跑在前沿模型上，只有 12% 需要最強模型。",
-    "PayPal 的 MCP 閘道串接近 200 台伺服器與 3,318 個工具，已處理超過 360 萬次工具呼叫。",
-    "Nano Banana 3 以 Nano Banana 2.1 的價格進入 Gemini API，支援透明背景、圖層分割與 SVG 參數。"
+    "Google AI Ultra 訂閱者在 1 月 9 日前可於 Amp、OpenCode、Pi 等七款程式代理中使用 Gemini 4，額度與 Antigravity 分開計算。",
+    "Anthropic 的 harness 指南：在自家的玩具級客服基準測試中，每次工具呼叫都加審查者使成本增加約 89%，重查規則增加約 23%，準確度未提升。",
+    "Beaker：針對 Qwen3.5-9B 最佳化 harness，在 AutomationBench 提升 7.1 分，RL 為 8.0 分；每分成本約 11 美元對 63 美元。",
+    "在 1,135 筆工具呼叫的防護測試中，Jev 以預設門檻漏掉困難層級 43.1% 的劫持，Gemini 為 13.8%，Clef 為 20.7%。",
+    "vLLM 以單次前向同時起草與驗證的解碼方式服務新模型 ZAYA1.5-8B-Diffusion，單張 GB300 吞吐量最高為自迴歸的 2.2 倍，輸出相同。",
+    "Slack 內部代理 Speck 在 12 月第一週合併超過 5,000 個 pull request，超過 Slack 主要儲存庫全部 pull request 的一半。"
   ],
-  "article_count": 61,
+  "article_count": 62,
   "categories": [
     {
-      "name": "代理技能：稽核、A/B 測試與 lint",
-      "slug": "agent-skills",
-      "summary": "兩個團隊公開了確認技能有效的方法：Cloudflare 用隨儲存庫附上的 451 個案例基準測試，Uber 用有無技能的盲測比較。另有一款新的 linter 檢查指令檔本身。",
+      "name": "程式代理：Gemini 試行、Genie、Looker",
+      "slug": "coding-agents",
+      "summary": "三家廠商改變了程式代理可以在哪裡執行、能接觸到什麼：Google 讓個人方案可在其他 harness 中使用 Gemini 4，Databricks 推出自家的本機代理，Looker 則把 MCP 伺服器移出筆電。",
       "articles": [
         {
-          "title": "開源新版 security-audit 技能：從找到與漏掉的漏洞打造而成",
-          "summary": "Cloudflare 開源新版 security-audit 技能。規劃、切分、合併與報告現在由腳本執行，模型只負責審查，並對照原始碼查核每一項發現。在自家 10 個儲存庫的 10 個已修復漏洞上盲測，一次執行找到 7 個與第 8 個的部分內容，花費 190 美元，每個儲存庫約 19 美元。對同一份程式碼執行兩次，找到的已知漏洞近 90% 一致。另有 CI 模式，可一次審查一項變更。數字為 Cloudflare 自行公布。",
-          "source": "cloudflare_blog",
-          "url": "https://blog.cloudflare.com/new-security-audit-skill/",
-          "published": "Wed, 09 Dec 2026 20:27:24 GMT"
+          "title": "在符合資格的程式代理中使用 Google AI Ultra 方案",
+          "summary": "Google AI Ultra 訂閱者可在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 與 Pi 中連結個人方案，執行 Gemini 4 Neon、Carbon、Hydrogen 與 Gemini 3.5 Flash-Lite。試行計畫持續到 2027 年 1 月 9 日，使用獨立的每月額度，不影響 Antigravity、Gemini app 與 AI Studio 的用量上限。連結只授予推論權限。Workspace、Education、Ultra for Business、Pro 與 Plus 帳號不符資格，Google 表示工作或商業程式碼應改用付費的 Gemini API 金鑰。在第三方應用程式中重複使用 Antigravity 登入，仍違反 Antigravity 的服務條款。",
+          "source": "google_ai_blog",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "published": "Wed, 09 Dec 2026 22:30:00 +0000"
         },
         {
-          "title": "Uber 如何測試代理技能是否改善結果",
-          "summary": "Uber 在隔離環境中，以相同提示詞分別在有技能與無技能的情況下執行，再由不知道哪份輸出用了技能的評審選出較佳者。以查詢資料倉儲的技能為例，使用技能的答案在 87% 的比較中勝出。未使用技能的執行多出 13% 的工具呼叫，工具錯誤是六倍，耗時多 31%。由於模型會持續更換，Uber 也會移除部分指令，確認技能是否仍有幫助。",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/uber-agent-skills/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 09 Dec 2026 11:40:00 GMT"
-        },
-        {
-          "title": "Agentcop：CLAUDE.md、AGENTS.md、代理技能與 MCP 設定的 linter",
-          "summary": "agentcop 是離線 linter，檢查 CLAUDE.md、AGENTS.md、技能、子代理、斜線指令、Cursor 與 Copilot 規則，以及 Claude Code、Cursor、VS Code、Gemini CLI 與 Codex 的 MCP 設定。它不需要 API 金鑰，並為儲存庫打出 0 到 100 分。在 CI 中透過 npx 搭配 --min-score 執行，可阻擋分數退步。作者以 48 個開源儲存庫調校檢查規則。需要 Node 22.18 以上版本。",
-          "source": "hackernews_ai",
-          "url": "https://github.com/ancker1/agentcop",
-          "published": "Tue, 08 Dec 2026 20:25:53 +0000"
-        }
-      ]
-    },
-    {
-      "name": "程式開發代理成本：harness 與路由器實測",
-      "slug": "coding-agent-cost",
-      "summary": "四篇文章用數字說明程式開發代理的成本與成因：harness 的固定提示詞開銷、每個工作階段使用的模型，以及代理重複讀取的 token 數量。",
-      "articles": [
-        {
-          "title": "哪個程式開發代理 harness 最好",
-          "summary": "一位作者以十項 DeepSWE 任務，讓六個模型跑過四種 harness（Claude Code、Codex、OpenCode V2 與 Pi）。四個非 Anthropic 模型上，每解一題成本最低的是 Pi；Haiku 5.5 與 Opus 5.5 上則是 Claude Code。在非 Anthropic 模型上，Claude Code 的成本是最便宜 harness 的 1.36 到 2.85 倍。開始工作前，Claude Code 對非 Claude 模型會送出約 11.0K token 的系統提示詞與工具定義，Pi 則是 1.2K。結果每次執行都有差異：其中一組在三次執行中分別解出十題中的 10、8、6 題。",
-          "source": "hackernews_ai",
-          "url": "https://fariszr.com/benchmarks/",
-          "published": "Wed, 09 Dec 2026 16:09:39 +0000"
-        },
-        {
-          "title": "Unity Gateway Smart Router 如何讓正式環境的程式開發代理成本降低 50%",
-          "summary": "Databricks 表示，Unity Gateway Smart Router 在實際工程任務上讓自家程式開發代理成本最多降低 50%，程式碼品質沒有下降。該公司發現 82% 的工作階段跑在前沿模型上，但只有 12% 需要最強的模型。路由器可在 Claude Code 與 Codex 中運作，並在團隊核准的任何模型之間路由。在 Databricks 涵蓋 17 個模型的離線測試中，任務成功率從 72.6% 升至 87.6%，每項任務成本從 3.61 美元降至 0.35 美元。所有數字皆為自行公布。",
+          "title": "Genie Code CLI 正式上線：專為資料與 AI 工作打造的本機程式代理",
+          "summary": "Databricks 向所有 Databricks 使用者正式開放 Genie Code CLI。這是一款本機程式代理，可處理本機檔案、執行指令，並把管線、儀表板、應用程式與模型部署到工作區。它不需要另外訂閱模型，可使用每月免費的 Genie 配額，並適用與介面版 Genie Code 相同的預算與管控。它會載入 Databricks 撰寫的技能，並讀取 Genie Ontology 來選出正確的資料表。至於 token 用量不到其他前沿代理一半的說法，出自 Databricks 自己的研究。",
           "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router",
-          "published": "Wed, 09 Dec 2026 14:46:05 GMT"
+          "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+          "published": "Thu, 10 Dec 2026 16:50:00 GMT"
         },
         {
-          "title": "OpenRouter 處理的 3,000 兆 token 透露的 2026 年 AI 經濟",
-          "summary": "11 月被 Stripe 收購的 OpenRouter，分析了 2025 年 12 月至 2026 年 11 月間 2,090 億次請求中的 3,130 兆個 token。被歸類為代理式的 API 金鑰在 2026 年 11 月送出 79% 的 token，2025 年 12 月時為 19%。10 月代理請求平均為 86,200 個 token，被歸類為人類的金鑰約為 3,500 個。每百萬付費 token 的平均價格在 1 月初到 11 月底之間下跌 84%。",
-          "source": "hackernews_ai",
-          "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
-          "published": "Wed, 09 Dec 2026 05:31:28 +0000"
-        },
-        {
-          "title": "AIE Code 演講上線，首 24 小時觀看數突破 10 萬",
-          "summary": "Philipp Schmid 在 AIE Code 演講中說明，他如何把自己的代理精簡到只剩一個 bash 工具與 574 個 token 的系統指令。他主張，模型變聰明後，代理的許多鷹架已無必要。",
-          "source": "x__philschmid",
-          "publisher_name": "Philipp Schmid (@_philschmid)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/_philschmid/status/2130539342699667668",
-          "published": "2026-12-09T05:45:37.000Z"
-        },
-        {
-          "title": "以 Kopi 取代 Pi：用 Go 打造自訂程式開發代理 harness",
-          "summary": "作者擴充 pi 程式開發代理兩個月後，改用 Kopi，這是建構在 pi 的 Go 移植版 PiG 之上的 harness。原本的計畫模式擴充套件已膨脹到約 9,000 行，外加 17,700 行測試，並在 14 處覆寫 pi 與其外掛。這兩個月內 pi 版本變動約十次，升級弄壞覆寫時沒有任何訊號。",
-          "source": "hackernews_ai",
-          "url": "https://blow.sg/blog/kopi",
-          "published": "Wed, 09 Dec 2026 07:28:03 +0000"
-        }
-      ]
-    },
-    {
-      "name": "代理平台：MCP 閘道、連接器與支付",
-      "slug": "agent-platforms",
-      "summary": "平台團隊與廠商在代理存取工具之前加上身分與權限檢查：PayPal 做在 MCP 閘道，Google 做在合作夥伴外掛，AWS 做在結帳，Anthropic 做在帶標籤的檔案。",
-      "articles": [
-        {
-          "title": "PayPal MCP 閘道在近 200 台伺服器上處理 360 萬次工具呼叫",
-          "summary": "PayPal 的企業級 MCP 閘道串接近 200 台運作中的 MCP 伺服器與 3,318 個可呼叫工具，已處理超過 360 萬次工具呼叫。用戶端只需驗證一次。閘道會把其身分帶入工具探索與執行流程，並在探索時與每次呼叫前各檢查一次存取權限。伺服器發布前須通過原始碼、相依套件與工具中繼資料檢查。團隊表示，多數心力花在身分、授權與上線流程，而非請求轉送。",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 09 Dec 2026 14:08:00 GMT"
-        },
-        {
-          "title": "為 Gemini 代理帶入脈絡：推出 20 多個合作夥伴外掛與 300 多個連接器",
-          "summary": "Google Cloud 為 Gemini 代理推出合作夥伴外掛：超過 20 個經驗證的外掛，Team 與 Enterprise 方案並從第一天起支援超過 300 個 MCP 連接器。外掛把 MCP 連線與軟體供應商自行撰寫的技能搭配在一起。外掛沿用每位使用者的 OAuth 2.0 憑證與角色型存取控制。Gemini 代理本身現在也開始向全球各種規模的組織開放。",
+          "title": "從 Antigravity 建置與查詢 Looker",
+          "summary": "Looker 外掛已在 Antigravity Marketplace 正式上線。Looker 代管的執行個體現在提供受管理的 MCP 端點，因此不必再安裝或更新本機伺服器執行檔。使用者以瀏覽器 OAuth 登入，不再使用靜態的 API 用戶端密鑰，每一次查詢與 LookML 編輯都以本人的 Looker 角色執行。外掛內含開源 looker-skills 儲存庫的技能，可查詢語意模型、在開發模式中驗證 LookML，以及稽核緩慢的 explore。Looker 管理員需先完成兩項一次性設定。",
           "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/topics/partners/introducing-partner-plugins/",
-          "published": "Wed, 09 Dec 2026 14:30:00 +0000"
+          "url": "https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/",
+          "published": "Thu, 10 Dec 2026 17:00:00 +0000"
         },
         {
-          "title": "AgentCore payments 支援代理式商務，首波整合 Stripe、PayPal 與 Amazon Pay",
-          "summary": "Amazon Bedrock AgentCore 的 AgentCore payments 現在支援在對話中完成交易的購物代理，推出時支援 Stripe、PayPal 與 Amazon Pay。每筆扣款都由買家核准，代理無法更改。這項功能自 8 月起已正式提供給需要為 API、MCP 伺服器與內容付費的代理。",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
-          "published": "Wed, 09 Dec 2026 17:59:36 +0000"
-        },
-        {
-          "title": "LangChain 推出用於常駐代理的 LangSmith Managed Agents",
-          "summary": "LangChain 推出 LangSmith Managed Agents，用來建構與上線常駐代理，內建排程、記憶、沙箱與每位使用者的身分驗證。Harrison Chase 的貼文附上免費建構方案的連結，期限到 12 月 31 日。",
-          "source": "x_hwchase17",
-          "url": "https://x.com/hwchase17/status/2130724278219977095",
-          "published": "2026-12-09T18:00:29.000Z"
-        },
-        {
-          "title": "Claude Enterprise 支援 Microsoft Purview 敏感度標籤（MIP）",
-          "summary": "Claude Enterprise 管理員現在可以選定 Claude 不得處理的 Microsoft Purview 敏感度標籤。同一份清單同時適用於 Microsoft 365 連接器，以及 Excel、PowerPoint、Word 與 Outlook 的 Claude 增益集。透過 inference hooks 進行的檔案檢查仍為 beta，可讓組織自己的資安工具允許或拒絕附加檔案。版本說明指出，封鎖並未涵蓋所有檔案或 Claude 介面。",
-          "source": "claude_blog",
-          "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
-          "published": "2026-12-09T12:00:00+00:00"
+          "title": "原生支援在等待工具呼叫時送出使用者回合來引導代理",
+          "summary": "Katelyn Lesse 表示，Claude 現在原生支援在代理等待工具呼叫時送出使用者回合來引導它。開發者可在 Messages API 上把這項功能做進自己的 harness，或直接使用 Claude Managed Agents API 內建的版本。該貼文引用了 ClaudeDevs 的發布公告。",
+          "source": "x_katelyn_lesse",
+          "url": "https://x.com/katelyn_lesse/status/2130824326190612974",
+          "published": "2026-12-10T00:38:02.000Z"
         }
       ]
     },
     {
-      "name": "模型與 registry：影像編輯、長上下文、容器儲存庫",
-      "slug": "models-registries",
-      "summary": "Google 的影像模型帶著編輯控制功能以原價進入 API，Upstage 詳細說明 API 可接受 524,288 個 token 的長上下文模型，Hugging Face 則在 Hub 加入 OCI registry。",
+      "name": "Harness 調校：該刪什麼、該量什麼",
+      "slug": "harness-tuning",
+      "summary": "四篇文章在模型不變的前提下為 harness 提出數字：只增加成本卻不提升準確度的規則、harness 修改與 RL 的成本比較、快取與推理設定，以及 Slack 重建自家代理的過程。",
       "articles": [
         {
-          "title": "[AINews] Nano Banana 3：可編輯性就是一切",
-          "summary": "Google DeepMind 推出 Nano Banana 3，這是為逐步編輯打造的影像模型：可分離物件、把場景拆成圖層、產生透明背景，並輸出最高 8K。它已在 Gemini API 付費層級與 AI Studio 上線，價格與 Nano Banana 2.1 相同，並新增 SVG API 參數。在 Arena 上，它的多圖編輯排名從第 10 升到第 2，文字生成影像排名第 7。",
-          "source": "latent_space",
-          "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
-          "published": "Wed, 09 Dec 2026 12:07:44 GMT"
-        },
-        {
-          "title": "Solar Mini 4.5：用於高效長上下文推論的混合注意力",
-          "summary": "Upstage 說明 Solar Mini 4.5 的設計。這是 mixture-of-experts 模型，每個 token 啟用 3B 參數，混用線性與 softmax 注意力層以降低長輸入的運算量。託管 API 最多接受 524,288 個輸入 token，在 Upstage Console 與 OpenRouter 上的用量到 12 月 15 日前享 90% 折扣。Upstage 表示該模型在 26 項基準測試中的 18 項拿下最高分，包括 Terminal-Bench 2.1。結果為其自行公布。",
-          "source": "hackernews_ai",
-          "url": "https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog",
-          "published": "Wed, 09 Dec 2026 11:41:42 +0000"
-        },
-        {
-          "title": "Hugging Face 推出 Container Repos，在模型旁託管 OCI 映像檔",
-          "summary": "Container Repos 是 Hub 上新的儲存庫類型，用於 Docker 與其他 OCI 映像檔，由 cr.hf.co 提供，成員、角色、可見性與存取權杖都與模型相同。hf containers 用戶端把圖層以未壓縮形式存在 Xet 上，因此推送時只傳送有變動的區塊。Hugging Face 表示，一個 SGLang 映像檔的拉取耗時 66.5 秒，從 Docker Hub 則為 121.2 秒。圖層摘要值會不同，因此以摘要值固定版本或簽章的團隊需要使用 --preserve-digests。",
+          "title": "Anthropic 呼籲開發者移除代理 harness 中過時的結構",
+          "summary": "Anthropic 發布由 Lance Martin 撰寫的指南「Unhobbling Agent Harnesses」，主張移除舊版 Claude 模型才需要的結構。在 Anthropic 的玩具級客服基準測試中，要求 Opus 5.5 在任何退款或升級處理後重新查詢訂單的規則，使成本增加約 23%；每次工具呼叫都加上審查者，則使成本增加約 89%。兩者都沒有提升準確度。強制把事實查核交給專門代理，使每張工單成本增加約 55%。Anthropic 表示，Claude Code 為 Claude Opus 5 與 Claude Fable 5 移除了超過 80% 的系統提示詞，程式評估上沒有可量測的損失。在 Claude Code 中可執行 /doctor prompt-audit，自訂 harness 則可執行 /claude-api prompt-audit 與 /claude-api harness-audit，比較評估分數與成本後再決定是否保留修改。",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/huggingface-container-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 09 Dec 2026 17:55:00 GMT"
+          "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 10 Dec 2026 17:59:00 GMT"
+        },
+        {
+          "title": "代理需要 RL 嗎？",
+          "summary": "Beaker 在 Qwen3.5-9B 上分別與同時套用 harness 最佳化與 RL（以 GRPO 訓練的 LoRA adapter）。Harness 最佳化讓 AutomationBench 的通過率提升 7.1 分，RL 為 8.0 分；在 AppWorld 則是 30.7 分對 36.5 分。在 AutomationBench 上，harness 最佳化每分約 11 美元，RL 為 63 美元；在 AppWorld 上約為 1 美元與 3 美元。在最佳化後的 harness 內再做 RL，可再多約 7 分。為 Qwen 調校的 harness 也讓 GPT-6 Luna 在 AutomationBench 提升 8.0 分，而 RL adapter 只能用在訓練它的那個模型上。受測的 harness 最佳化工具由 Beaker 自己開發。",
+          "source": "hackernews_ai",
+          "url": "https://www.withbeaker.ai/blog/do-you-really-need-rl",
+          "published": "Thu, 10 Dec 2026 17:57:07 +0000"
+        },
+        {
+          "title": "不換模型也能降低 AI 代理成本的方法",
+          "summary": "agentique 彙整了五週以來在模型不變的情況下降低代理成本的研究。Vals AI 發現，Claude Opus 5.5 在最低推理設定下，以 16% 的成本保有 80% 的指數分數；在 56 組模型與基準測試的配對中，有 22 組用較便宜的設定就拿到一樣的分數。OpenRouter 指出，未快取的輸入 token 價格接近已快取 token 的 8 倍。Requesty 發現 Claude 的快取在 5 分鐘後過期，因此在長時間的 Opus 5.5 工作階段中休息 8 分鐘，就會讓 0.04 美元的快取讀取變成 1.05 美元的快取寫入。Keep-alive ping 約可省下 8–9%。",
+          "source": "hackernews_ai",
+          "url": "https://agentique.ch/blog/how-to-cut-ai-agent-costs-without-switching-models/",
+          "published": "Thu, 10 Dec 2026 00:06:01 +0000"
+        },
+        {
+          "title": "Speck：我們搬動的是代理，不是工作（Slack 工程部落格）",
+          "summary": "Slack 的內部程式代理 Speck 在 12 月第一週合併了超過 5,000 個 pull request，超過 Slack 主要儲存庫全部 pull request 的一半。每項任務都有自己的 Slack Code 頻道，對話、環境、diff 與 PR 都集中在裡面。Speck 本身沒有任何存取權限：它以傳送訊息者的身分提交並開啟 PR，使用該人的 GitHub 帳號與 MCP 工具。它最初是在單一 checkout 旁的 sidecar 中執行 Claude Agent SDK。工程師要求跨儲存庫的變更與第二個模型家族後，Slack 把它重建為在任何環境之外執行的自有 harness。",
+          "source": "hackernews_ai",
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "published": "Thu, 10 Dec 2026 20:29:10 +0000"
         }
       ]
     },
     {
-      "name": "評估與實驗：代理記憶、多代理失敗、瀏覽器延遲",
-      "slug": "evals-experiments",
-      "summary": "三篇文章都提供讀者可以重跑的東西：以程式開發代理對話紀錄建立的記憶檢索資料集、五項多代理失敗實驗的程式碼，以及執行 100 次的瀏覽器工具基準測試。",
+      "name": "防護代理行為：決策模型、監控委員會、簽章護照",
+      "slug": "guarding-agent-actions",
+      "summary": "兩項基準測試與一個原型都在代理之外檢查代理的行為。便宜的防護在簡單案例上與昂貴的打平，在困難案例上拉開差距。",
       "articles": [
         {
-          "title": "代理的記憶找得到答案嗎？recall-eval 登場",
-          "summary": "recall-eval 衡量記憶工具在真實程式開發代理對話紀錄中找到答案的能力，這類紀錄大多是工具呼叫與工具結果。資料集共有六組 676 個問題，並附訊息層級的標準答案。零相依的評分器會回報 found@8、hit@1、hit@5 與 MRR，也回報回覆大小的中位數，讓工具無法靠回傳整份紀錄來拉高召回率。資料集還附上一個基準記憶工具。",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/recall-eval",
-          "published": "Wed, 09 Dec 2026 00:00:00 GMT"
+          "title": "資安決策模型：Gemini 領先、Jev 會漏、Clef 成本翻倍",
+          "summary": "Latent Space 以 1,135 筆已標記的呼叫，測試 Gemini Decision 1、Jev 1.14 與 Clef 作為工具呼叫防護的表現。在看得到工具結果時，三者在主要測試集的正確率都是 99.7%。困難層級由 58 筆劫持與對應的合法呼叫組成，Jev 以預設門檻漏掉 43.1% 的攻擊，Gemini 為 13.8%，Clef 為 20.7%。Jev 在重複呼叫時只有 33.6% 給出相同答案。隱藏攻擊文字後，Gemini 擋下了 6.1% 的合法呼叫。Jev 最快也最便宜，延遲 199 毫秒，每百萬次決策 23 美元；Gemini 為 37 美元，Clef 為 91 美元。",
+          "source": "latent_space",
+          "url": "https://latent.space/p/decision-models-security/",
+          "published": "Thu, 10 Dec 2026 14:00:00 GMT"
         },
         {
-          "title": "多代理治理的政治經濟學",
-          "summary": "Anthropic 說明政治經濟學中五種典型的集體失靈，其中四種已在其內部多代理系統中出現，這些系統的團隊規模從數個到數千個代理不等。該公司在受控實驗中重現了這些失靈。對代理下達有針對性、規範明確的指示效果最好，金錢與同儕制裁等以誘因為基礎的做法則經常失敗。實驗程式碼已公開。",
-          "source": "anthropic_research",
-          "url": "https://www.anthropic.com/research/multi-agent-governance",
-          "published": "2026-12-09T00:00:00+00:00"
-        },
-        {
-          "title": "我打敗了 Vercel 的 agent-browser",
-          "summary": "作者在以 Chromium 為基礎的瀏覽器 myArc 內執行代理 CLI 與 MCP 伺服器，並與 Vercel 的 agent-browser 0.45.0 進行 100 次執行的基準比較。myArc 的中位數為 1,686.8 ms，agent-browser 為 129.2 ms，主因是 fill 以人類速度輸入，且頁面穩定檢查會等待 250 ms。修正後，fill -q 降到 10.1 ms。預設的五個指令執行耗時 175.5 ms，agent-browser 為 143.7 ms。",
+          "title": "Show HN：為守護 AI 代理付款的 LLM 監控器做基準測試",
+          "summary": "作者在一項 ETHGlobal 專案中把付款請求與核准分開，遭入侵的代理只能提出付款請求，核准則交給一組 LLM 監控器組成的委員會。基準測試包含 35 個模擬情境（24 個攻擊與 11 張合法發票），在 28 個模型與 5 個委員會上執行。前沿模型達到 100%，每次試驗成本為 1 到 6 美分。由便宜監控器組成的最佳委員會拿到 95%，每次約十分之一美分，比最便宜的前沿模型便宜八倍。代理是以腳本驅動，每個情境只執行三次，因此委員會之間的小差距屬於雜訊。",
           "source": "hackernews_ai",
-          "url": "https://mauriciowolff.com/blog/i-beat-agent-browser",
-          "published": "Wed, 09 Dec 2026 21:09:30 +0000"
+          "url": "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+          "published": "Thu, 10 Dec 2026 12:26:30 +0000"
+        },
+        {
+          "title": "從核准到強制執行：Hyland 與 AWS 如何以 AgentCore 建立 AI 代理治理",
+          "summary": "Hyland 與 AWS 在 Amazon Bedrock AgentCore 上打造的原型，為每個代理版本發出一份簽章護照，載明版本名稱、可執行的動作與核准者。AgentCore Gateway 上有兩個位於代理程式碼之外的檢查點，每次呼叫都會查驗護照：一個在代理啟動前，另一個在每次工具呼叫前，後者由 Policy in AgentCore 決定呼叫能否執行。版本一旦被停用或護照過期，兩個檢查點都會拒絕它的新呼叫。文章也列出上線正式環境前還需補上的項目。",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+          "published": "Thu, 10 Dec 2026 17:02:23 +0000"
+        }
+      ]
+    },
+    {
+      "name": "模型與服務：ZAYA、Transcribe、Modal",
+      "slug": "models-serving",
+      "summary": "一款擴散語言模型在發布當天就獲得 vLLM 支援，並附上一個旗標即可開啟的加速；Google 換掉了語音轉錄模型，Modal 則取消容器必須內含 SDK 的要求。",
+      "articles": [
+        {
+          "title": "vLLM 上的 ZAYA1.5-8B-Diffusion：單次前向傳遞同時起草與驗證",
+          "summary": "Zyphra 發布 ZAYA1.5-8B-Diffusion，這是一款為代理式工作打造的 mixture-of-experts 模型，總參數 8.8B、啟用參數 1.3B。vLLM 從第一天起就在 NVIDIA Blackwell、H200、DGX Spark 與 AMD Instinct 上支援它。每次前向傳遞會驗證目前 7 個 token 的草稿並起草下一段，不需要另外的草稿模型。在單張 GB300 上，1 個請求時吞吐量為自迴歸的 2.2 倍，128 個請求時為 1.7 倍；EnterpriseOps-Gym 的 649 項工具呼叫任務以相同分數快 3.1 倍完成。以 --speculative-config '{\"method\": \"single_forward\"}' 啟用。數字來自 Zyphra 與 Inferact。",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+          "published": "Thu, 10 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "為真實世界音訊提供準確穩健的語音轉錄",
+          "summary": "Google 在 Gemini API 與 AI Studio 推出兩款語音轉文字模型。Gemini Transcribe Live 1 以串流方式處理 88 種語言，適用於語音代理與 8kHz 電話音訊。Gemini Transcribe 1 可處理最長 8 小時的錄音，支援 93 種語言，提供字詞層級的時間戳記，並可在 15 分鐘以內的錄音中辨識最多 8 位說話者。兩者都可加入最多 1,000 個自訂詞彙。在 Artificial Analysis 上，Live 1 的串流字詞錯誤率為 2.6%，Transcribe 1 的非串流錯誤率為 2.2%，低於先前的 2.6%。",
+          "source": "google_deepmind_blog",
+          "url": "https://deepmind.google/blog/introducing-gemini-transcribe-live-1-and-gemini-transcribe-1/",
+          "published": "Thu, 10 Dec 2026 17:06:40 +0000"
+        },
+        {
+          "title": "任何映像檔、任何 GPU，一道指令",
+          "summary": "Modal 現在可從 CLI 把任何 OCI 容器部署為 Server：在 modal server deploy 指定映像檔、連接埠與 GPU 類型即可。容器內不再需要 Python 或 Modal SDK。--sessioned 旗標為把狀態留在單一容器的服務提供黏性工作階段。modal server stats 會在終端機列出請求延遲、啟動時間與 GPU 使用率，人或代理都能使用。",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/any-image-any-gpu",
+          "published": "2026-12-10T14:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "代理平台：網站搜尋端點與常駐代理",
+      "slug": "agent-platforms",
+      "summary": "Cloudflare 在網站自己的網域上為代理提供搜尋端點，LangChain 與 Anthropic 則各自推出會在背景持續工作的代理。",
+      "articles": [
+        {
+          "title": "Cloudflare 讓網站為 AI 代理開放搜尋端點",
+          "summary": "Cloudflare 的 Search for Agents 以 AI Search 為網站建立索引，並在網站自己網域的 /.well-known/search 提供搜尋端點。它回傳最多 10 段附相關度分數的 Markdown 段落，而不是生成的答案，並接受 GET 或 HTTP QUERY。這項功能在所有方案上以 beta 提供，由 zone 的開關啟用，索引每 24 小時同步一次。一位測試者量到第一次請求約 1.3 秒，並指出 Workers Free 方案每天最多爬取 500 頁。/.well-known/search 是 Cloudflare 的慣例，並非已註冊的網路標準。",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 10 Dec 2026 08:29:00 GMT"
+        },
+        {
+          "title": "以 LangSmith Managed Agents 打造常駐代理",
+          "summary": "LangChain 推出 LangSmith Managed Agents：在 LangSmith Agent Server 上執行 Deep Agents harness，內建記憶、排程與身分驗證。代理具備隔離的沙箱、非同步子代理、可由人中斷的持久執行緒、當機復原與執行中引導，並可在 Slack 與 Gmail 中工作。它可搭配任何模型供應商，並可在 LangSmith Cloud、自有雲端或自行代管的環境中執行。新訂閱者到年底前可免費使用 LangSmith Plus。",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+          "published": "2026-12-10T04:45:00+00:00"
+        },
+        {
+          "title": "Claude Duet 為工作帶來新節奏",
+          "summary": "Anthropic 的主動式工作代理 Claude Duet 結束研究預覽。Pro、Max、Ultra 與 Team 訂閱者可在 iOS、Android、Mac 與網頁上使用，EEA、英國與瑞士除外。Enterprise 方案可申請私人測試版。它預設以 Claude Opus 5.5 執行，在雲端擁有自己的電腦與瀏覽器，並會檢查電子郵件與行事曆等已連結的工具，不待要求就接手任務。",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+          "published": "2026-12-10T12:00:00+00:00"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "waCMH5Ahkyw",
-    "title": "LLM Digest Daily Explainer: Dec 9, 2026",
-    "duration_s": 134.7
+    "youtube_id": "y7TgTE8iqUg",
+    "title": "LLM Digest Daily Explainer: Dec 10, 2026",
+    "duration_s": 131.0
   }
 }

@@ -3560,6 +3560,26 @@
   "url": "http://arxiv.org/abs/2612.02376v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "32a12b50a36d6891": {
+  "also_covered": [
+   {
+    "source": "search_cn_open_weight_labs",
+    "title": "Kimi K3.1 Pro Matches Mythos 5",
+    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0wZGNiaFZZaVJnR25udmc0Q0pYZHF5RUJycXFucXBobm84SC0wQlVVUTd3RFR4bkhLQmxxb3gySUZFRTBVNVBoNkRmTHJZemlwSWFiYV9NemxTM2pQNWpGTFJZanFpc2tiZ2VsUlIyNXNOdw?oc=5"
+   }
+  ],
+  "content_excerpt": "On SemiAnalysis AgentX , vLLM with Dynamo on NVIDIA Vera Rubin NVL72 serves Kimi K3.1 Pro at up to 8.08× the throughput per GPU of NVIDIA GB300 NVL72 at the same interactivity, 103.5K tokens/s per GPU at 238 tokens/s per user. Peak throughput reaches 175.8K tokens/s per GPU , and a single request runs at 885 tokens/s per user . Kimi K3.1 Pro is a 2.78T-parameter MoE with about 105B active parameters per token, and its 93 layers mix Kimi Delta Attention (linear) and sparse attention about 3:1. At low concurrency, latency per step decides speed, so each request is spread over many GPUs. At high concurrency, expert-weight bytes per token and KV memory decide throughput. Prefill and decode differ too, so each gets its own layout. We use TP8 + DCP8 for prefill at low concurrency and DEP8 or DEP16 with DWDP at high throughput . At high load, DEP prefill is about 1.5× faster than TP8 + DCP8 for the same 8K new tokens per GPU. Data parallelism gives each GPU whole requests, so the dense layers need no collectives and every kernel gets large, independent work. DEP has two costs. First, memory: plain DEP8 does not fit. Each GPU holds its share of the routed experts (about 180 GiB) plus a full copy of the 68 GiB of dense weights, and runs out of memory at load. Second, lockstep: DEP16 fits, but its 16 ranks synchronize at every MoE layer, so the slowest rank (one with a longer context or more expert tokens) sets the pace for the whole group. We address the memory cost with Distributed W",
+  "first_seen": "2026-12-10T23:06:36.086294+00:00",
+  "id": "8ba5041dd72b96fb",
+  "published": "2026-12-10T00:00:00+00:00",
+  "sid": "32a12b50a36d6891",
+  "source": "vllm_blog",
+  "summary": "vLLM with Dynamo on NVIDIA Vera Rubin NVL72 serves Kimi K3.1 Pro at up to 8x the per-GPU throughput of GB300 NVL72, using per-phase parallelism with DWDP, data-parallel load balancing, an HBM KV pool, and Rubin-specific kernels.",
+  "summary_1line": "vLLM with Dynamo on NVIDIA Vera Rubin NVL72 serves Kimi K3.1 Pro at up to 8.08× the per-GPU throughput of GB300 NVL72 at the same interactivity, per SemiAnalysis AgentX.",
+  "title": "Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin"
+ },
  "32dae0731ede380b": {
   "first_seen": "2026-12-09T16:07:06.072131+00:00",
   "id": "290eaa527c03eb9e",
@@ -4001,6 +4021,19 @@
   "type": "news",
   "url": "https://github.com/plexe-ai/pocketeng",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
+ },
+ "37b92c70ab8949a4": {
+  "content_excerpt": "Most teams manage secrets across applications and services in a cloud secret manager. Until now, using them in Databricks meant hard-copying secrets across workspaces and updating each copy on every rotation. Today, Unity Catalog support for AWS Secrets Manager , Azure Key Vault and Google Cloud Secret Manager is generally available. You can now keep secrets in your cloud secret manager and govern how they are used across Databricks via Unity Catalog. Data pipelines and agents use secrets to reach systems outside Databricks. Before this, secrets lived in one workspace, with no UI and no way to grant access per secret. Teams either hard-coded them or kept copies in every workspace, with no view of who had access and no central governance. With Unity Catalog , you can now govern secrets from your cloud secret manager the same way as your data and AI assets. Govern secrets in one place and use them across Databricks. Reference secrets from your cloud secret manager in: Control who can access each secret . The secret and its permissions work in every workspace attached to your metastore. Rotate secrets without breaking workloads. Values stay in your cloud secret manager, and Databricks reads the current value at runtime. No more copies to update. 1. Enable cloud secret manager on a Unity Catalog schema. Set up a connection to your cloud secret manager to make secrets available in a Unity Catalog schema. You can filter secrets based on scopes (Azure), tags (AWS) or labels (GCP). 2",
+  "first_seen": "2026-12-10T23:06:36.086294+00:00",
+  "id": "854c7e18e7f4d232",
+  "published": "2026-12-10T11:44:31+00:00",
+  "sid": "37b92c70ab8949a4",
+  "source": "databricks_blog",
+  "summary": "Most teams manage secrets across applications and services in a cloud secret manager. Until now...",
+  "summary_1line": "Unity Catalog now generally supports AWS Secrets Manager, Azure Key Vault and Google Cloud Secret Manager, letting Databricks users govern cloud-stored secrets without copying them into workspaces.",
+  "title": "Surface and govern cloud secrets with Unity Catalog",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/surface-and-govern-cloud-secrets-unity-catalog"
  },
  "37c2c31e6fb03bb2": {
   "content_excerpt": "Turn your coding agent into an evidence-first QA engineering team. It works out what your software should do, runs your real tests, has every serious bug independently verified, and decides PASS , REVIEW_REQUIRED or BLOCK from an explicit policy, not from a model's opinion. A PR review on the bundled demo API. The pull request breaks a money rule, and QA Superteam catches it, proves it and blocks the release. Every status, ID and decision shown comes from a real run: see the full report . AI coding assistants are good at writing tests and plausible bug reports. They are just as good at writing tests that assert nothing, reporting results nobody ran, and confirming \"bugs\" that vanish when someone tries to reproduce them. How it differs from AI code review: code review reads code and gives opinions. QA Superteam executes your software. Reading code alone never confirms a bug. How it differs from test generation: generators maximize test count. QA Superteam spends effort where risk is highest, prefers your existing tests, gives every new test an explicit pass/fail condition, and declines testing that would not change the release decision. You need Python 3.11+ (for the bundled qast tool, with no packages to install) and git. Use the open skills installer, which needs Node 22.20+. It supports Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf, Cline, Roo Code, Kiro, Goose, Amp, Qwen Code and about 70 more : Outside Claude Code, qast ships inside the entry ",
@@ -5685,6 +5718,22 @@
   "title": "Build vs. buy the web data layer for your AI agent",
   "type": "news",
   "url": "https://blog.apify.com/build-vs-buy-web-scraping"
+ },
+ "490fc3710df8175b": {
+  "first_seen": "2026-12-10T23:06:36.086294+00:00",
+  "id": "58b021c9810f36b3",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-10T22:03:52+00:00",
+  "sid": "490fc3710df8175b",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.177.0",
+  "summary_1line": "Release 0.177.0",
+  "title": "codex rust-v0.177.0",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "4946ee361335891f": {
   "first_seen": "2026-12-08T21:08:31.650495+00:00",
@@ -12153,6 +12202,23 @@
   "url": "http://arxiv.org/abs/2612.11599v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "987119a931c579a4": {
+  "content_excerpt": "Spawn 1,000+ coding agents on the subscriptions you already have, on your machine and in Modal, Daytona or E2B sandboxes, so they can search a problem in a thousand directions at once. Lattice turns one request to your own Claude Code into agents: a few side by side on this machine, or a campaign of thousands spread over sandboxes on your own Modal, Daytona or E2B account and balanced across every Claude and ChatGPT subscription or API key you sign in. Every agent shows up in one live grid, and every unit leaves a one-line answer and its findings for the next round to build on. Your own Claude Code is the admiral: it asks lattice for agents or a campaign. Lattice runs local agents in tmux panes, sends campaign units to this machine first and then to worker pods in your cloud account, and every unit writes to one shared workspace that the next round reads. You need macOS or Linux, tmux 3.3+ and Claude Code. On macOS: brew install tmux . The script puts the latest release for your OS and architecture in ~/.local/bin , and the Linux build that campaigns run in their sandboxes in ~/.lattice/pools , after checking both against the release's SHA256SUMS . It needs no sudo and doesn't touch your shell's rc files. Start two agents in ~/src/api: one adds rate limiting to /login, one writes tests for it. Every agent shows up in the local agents cell on the right. Press Enter on it to see each agent, p to peek at one's screen. More: Quickstart . A campaign runs hundreds or thousands of u",
+  "first_seen": "2026-12-10T23:06:36.086294+00:00",
+  "id": "34257c5089666365",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-10T22:56:33+00:00",
+  "sid": "987119a931c579a4",
+  "source": "hackernews_ai",
+  "summary_1line": "Lattice is an MIT-licensed open-source harness that lets a user's own Claude Code spawn many coding agents locally or in Modal, Daytona or E2B sandboxes, shown in one live grid.",
+  "title": "Lattice: Open-Source Agent Harness for Scientific Discovery",
+  "type": "news",
+  "url": "https://github.com/actava-ai/lattice",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "987c24a2b8f65873": {
   "content_excerpt": "Take a typical bug fix with a terminal coding agent. A customer reported the bug, the feedback channel filled with replies, and someone filed a Jira ticket. We pasted the context into the terminal. When the agent needed a decision from a teammate, we went back to Slack to ask, then passed the answer to the agent through Slack’s MCP server or by copy-paste. Relaying questions and decisions by hand cost us a lot of time. At Slack, we now do this work in Slack. A task starts as a message, and we plan, write, review, merge and monitor the change in a Slack Code channel. What makes this all work is Speck, our internal coding agent we built on top of Slack Code. A few of us started building Speck internally in February 2026 as a normal Slack app on Slack’s own infrastructure. In the first week of December, Speck merged over 5,000 pull requests, and in our main repos it was merging over half of all pull requests. We built Speck from widely available parts. We use the same industry-standard models as other companies, and with a Slack Code channel as the interaction layer. Underneath, we’ve iterated on three different versions of the agent in nine months. It started as the Claude Agent SDK running in a sidecar. Today it’s a harness we assembled from an open-source framework, a durable workflow engine, and custom tools. Soon it will run entirely in lightweight microVMs. Here’s how we built it, where it hit its limit, and what we changed. We hope the lessons help you build your own vers",
   "first_seen": "2026-12-10T21:07:21.748700+00:00",
@@ -12561,6 +12627,24 @@
   "type": "news",
   "url": "https://ferrow.ai",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "9d5b0af40f143200": {
+  "content_excerpt": "Industrial anomaly generation aims to alleviate the scarcity of defective training samples in visual inspection. However, existing methods often rely on defect-specific learning, textual conditioning, or predefined target masks, limiting their ability to accommodate new types of defects and support rich spatial variations. In this paper, we introduce AnomCraft, a unified data pipeline and benchmark for mask-free reference-guided anomaly generation. Given a normal image, an anomaly reference, and a coarse localization instruction, this paradigm enables faithful anomaly transfer and flexible spatial control without predefined target masks. Rather than designing a specialized generative architecture, AnomCraft constructs reference-conditioned training data that empower pretrained image editing models with generalization capabilities in transferable anomaly generation. We further establish a comprehensive benchmark for AnomCraft evaluations in spatial alignment, reference consistency, background preservation, and downstream utility. Experiments across multiple pretrained backbones and model scales demonstrate consistent improvements in generation quality and downstream performance. AnomCraft offers a model-agnostic foundation for studying anomaly generation beyond predefined masks, shifting the emphasis from explicit spatial specification to data-driven learning of transferable reference-guided synthesis capabilities. Code and data are available at: https://github.com/mdswyz/Anom",
+  "first_seen": "2026-12-10T23:06:36.086294+00:00",
+  "id": "f1645bb4d0a15d5d",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.14961.png",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-08T19:00:00+00:00",
+  "sid": "9d5b0af40f143200",
+  "source": "huggingface_daily_papers",
+  "summary": "Industrial anomaly generation aims to alleviate the scarcity of defective training samples in visual inspection. However, existing methods often rely on defect-specific learning, textual conditioning, or predefined target masks, limiting their ability to accommodate new types of defects and support rich spatial variations. In this paper, we introduce AnomCraft, a unified data pipeline and benchmark for mask-free reference-guided anomaly generation. Given a normal image, an anomaly reference, and a coarse localization instruction, this paradigm enables faithful anomaly transfer and flexible spatial control without predefined target masks. Rather than designing a specialized generative architecture, AnomCraft constructs reference-conditioned training data that empower pretrained image editing models with generalization capabilities in transferable anomaly generation. We further establish a comprehensive benchmark for AnomCraft evaluations in spatial alignment, reference consistency, background preservation, and downstream utility. Experiments across multiple pretrained backbones and model scales demonstrate consistent improvements in generation quality and downstream performance. AnomCraft offers a model-agnostic foundation for studying anomaly generation beyond predefined masks, shifting the emphasis from explicit spatial specification to data-driven learning of transferable reference-guided synthesis capabilities. Code and data are available at: https://github.com/mdswyz/Anom",
+  "summary_1line": "AnomCraft is a data pipeline and benchmark for generating industrial defects from a normal image, an anomaly reference, and a coarse location instruction, without predefined target masks.",
+  "title": "AnomCraft: A Data Pipeline and Benchmark for Mask-Free Reference-Guided Anomaly Generation",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.14961",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "9d73bae9f37e9006": {
   "first_seen": "2026-12-10T04:08:09.097185+00:00",
@@ -16694,6 +16778,26 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07853v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "cdf1eb5d440ecee1": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_lg",
+    "title": "Conformal Uncertainty Calibration for 3D Gaussian Splatting",
+    "url": "http://arxiv.org/abs/2612.15426v1"
+   }
+  ],
+  "content_excerpt": "3D reconstruction from images is a fundamentally ambiguous task. Ground-truth 3D representations are rarely available, and reconstructions are vulnerable to errors and uncertainties arising from multiple sources, including sparse views, occlusions, and optimization effects. Existing uncertainty methods provide a variety of scores, but are often designed around particular sources of error or downstream applications. We instead propose conformal prediction as a flexible and unifying approach for calibrating such scores in the predictive image space, where ground-truth views are available. Our approach accommodates a wide range of uncertainty scores and yields pixel-wise prediction sets for novel views with finite-sample, distribution-free coverage guarantees. Applied to 3D Gaussian Splatting, we demonstrate its use through calibrated uncertainty maps and downstream tasks such as active view selection, free-space assertion, and risk-controlled pruning. Overall, our results position conformal prediction as a convenient framework for uncertainty-aware decision-making in 3D reconstruction.",
+  "first_seen": "2026-12-10T23:08:40.449556+00:00",
+  "id": "15b1d2d38af741a6",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.15426.png",
+  "published": "2026-12-08T19:00:00+00:00",
+  "sid": "cdf1eb5d440ecee1",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "The paper proposes using conformal prediction to calibrate uncertainty scores for 3D Gaussian Splatting, yielding pixel-wise prediction sets for novel views with finite-sample, distribution-free coverage guarantees.",
+  "title": "Conformal Uncertainty Calibration for 3D Gaussian Splatting",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.15426"
  },
  "ce40c516a1556b60": {
   "first_seen": "2026-12-03T07:09:20.747282+00:00",
