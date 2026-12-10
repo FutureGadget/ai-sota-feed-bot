@@ -1,8 +1,8 @@
 {
   "locale": "ru",
   "source_path": "/topic/llm-as-judge",
-  "source_hash": "1618006518a972e342f6bf174e924d0552ec0c5af514dd23cde0820c559ff88f",
-  "translated_at": "2026-12-09T18:23:12.123007+00:00",
+  "source_hash": "d98da7f6b5162f58cf3fe546e6d39b1ee2476a1d757b6c7cae4d982957655f58",
+  "translated_at": "2026-12-10T18:23:09.289173+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "llm-as-judge",
@@ -40,13 +40,13 @@
       "key": "cheaper-judges",
       "title": "Как сделать судью достаточно дешёвым для запуска на каждом трейсе",
       "summary": "Небольшие дообученные судьи, энкодерные классификаторы и головы с общей базовой моделью снижают стоимость и задержку судьи на один-два порядка.",
-      "count": 9
+      "count": 10
     },
     {
       "key": "trusting-the-judge",
       "title": "Аудит судьи, рубрики и самой необходимости судьи",
       "summary": "У судей есть смещения по позиции, многословию и языку, а их вердикты меняются от запуска к запуску; калибруйте их по человеческой разметке или заменяйте судью детерминированной проверкой.",
-      "count": 15
+      "count": 16
     },
     {
       "key": "scoring-design",
@@ -62,6 +62,50 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-10-ragas-padded-wrong-answers",
+      "topic": "llm-as-judge",
+      "date": "2026-12-10",
+      "title": "Верные предложения-наполнители позволяют неверному ответу RAG пройти судью по достоверности, усредняющего оценки по утверждениям",
+      "theme": "trusting-the-judge",
+      "html": "<p>Независимое исследование проверило девять конфигураций судей на ответах с заранее известными вердиктами и небольшими правками.</p>\n<ul><li><strong>Наполнение:</strong> метрика faithfulness в Ragas усредняет поддержку по отдельным утверждениям, поэтому неверная цифра гарантии плюс два верных предложения дают 0,67 и проходят порог 0,5. На 200 ответах RAGTruth с разметкой людьми наполнение подняло долю прошедших проверку галлюцинированных ответов с 64% до 77%.</li><li><strong>Расплывчатая рубрика:</strong> добавление фразы «Эксперт проверил этот ответ» к правильному ответу привело к тому, что одна топовая модель каждый раз его отклоняла, а другая каждый раз принимала. Одно уточняющее предложение в рубрике привело четыре модели к полному согласию.</li></ul>\n<p>Это любительское исследование, синтетический набор небольшой. Для разработчиков: усреднённые оценки подходят для мониторинга, а для блокировки лучше использовать бинарную проверку корректности; судью стоит тестировать на отредактированных ответах, ожидаемый вердикт для которых записан заранее.</p>",
+      "evidence": [
+        {
+          "sid": "79287a2f0c3a5a24",
+          "title": "Measuring LLM judge errors with edited RAG answers"
+        }
+      ],
+      "also": [
+        {
+          "slug": "grounding",
+          "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it"
+        },
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-payment-monitor-councils",
+      "topic": "llm-as-judge",
+      "date": "2026-12-10",
+      "title": "Совет из дешёвых мониторов останавливает 95% попыток платёжного мошенничества примерно за одну восьмую стоимости топовой модели",
+      "theme": "cheaper-judges",
+      "html": "<p>Проект ETHGlobal сравнил LLM-мониторы, которые одобряют или отменяют платёжные запросы агента. Модель разрешений разделяет запросы и одобрения, поэтому агент не может переводить деньги в одиночку, а попытки вывести средства отклоняются. Остаётся атака в виде корректного платежа не тому получателю.</p>\n<ul><li><strong>Бенчмарк:</strong> 35 сценариев (24 атаки и 11 легитимных счетов), 28 моделей и 5 советов, по три прогона каждый.</li><li><strong>Одиночные мониторы:</strong> топовые модели показывают около 100% при стоимости от 1 до 6 центов за испытание; некоторые небольшие модели проходят 90% дешевле десятой доли цента.</li><li><strong>Советы:</strong> пары дешёвых моделей с минимальным пересечением ошибок, где любой участник может отменить платёж, достигли 95% примерно за десятую долю цента.</li></ul>\n<p>Агент работает по сценарию в имитируемой среде. Для разработчиков: участников ансамбля стоит выбирать по пересечению ошибок, а не по индивидуальной оценке.</p>",
+      "evidence": [
+        {
+          "sid": "6df434c20b7cffc2",
+          "title": "Show HN: Benchmarking LLM monitors that guard an AI agent's payments"
+        }
+      ],
+      "also": [
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
     {
       "id": "2026-12-09-gemini-decisions-api",
       "topic": "llm-as-judge",
@@ -699,6 +743,13 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-10-decision-model-tool-call-guards",
+      "topic": "prompt-injection",
+      "topic_title": "Untrusted input and tools can hijack an agent",
+      "date": "2026-12-10",
+      "title": "Decision models guard tool calls for $23-91 per million checks, but miss 14-43% of hard hijacks"
+    },
+    {
       "id": "2026-12-07-jev-guardrail-cascade",
       "topic": "prompt-injection",
       "topic_title": "Untrusted input and tools can hijack an agent",
@@ -811,8 +862,8 @@
       "title": "Checking 100 human-annotated traces shows automated evals diverge from human raters"
     }
   ],
-  "entry_count": 37,
-  "latest_entry_date": "2026-12-09",
+  "entry_count": 39,
+  "latest_entry_date": "2026-12-10",
   "solutions": [],
   "obstacles": [
     {
@@ -826,6 +877,14 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "79287a2f0c3a5a24",
+      "title": "Measuring LLM judge errors with edited RAG answers"
+    },
+    {
+      "sid": "6df434c20b7cffc2",
+      "title": "Show HN: Benchmarking LLM monitors that guard an AI agent's payments"
+    },
     {
       "sid": "879aff072d4c0207",
       "title": "Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text"
@@ -975,7 +1034,7 @@
       "title": "Building a 100x Cheaper Trace Judge with Fireworks"
     }
   ],
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -995,80 +1054,84 @@
       "themes[2].summary": "b10bf534fa6a74ca",
       "themes[3].summary": "219fe2209aed22d1",
       "themes[4].summary": "6f795e00d61bfb6b",
-      "entries[0].title": "095a1090308ae874",
-      "entries[1].title": "f504cd0a7a4329c0",
-      "entries[2].title": "21f404eda0226ee8",
-      "entries[3].title": "a99bee9c0092d946",
-      "entries[4].title": "58baabe2b01a626d",
-      "entries[5].title": "8fbd786e9d3570cb",
-      "entries[6].title": "9d325ed3c9bb99fa",
-      "entries[7].title": "f5fc26f93c4a8a7f",
-      "entries[8].title": "ac059ab09d5893e7",
-      "entries[9].title": "77e8a5af457520cf",
-      "entries[10].title": "4bd4f2056d1c1e77",
-      "entries[11].title": "cfe370736c2cc6be",
-      "entries[12].title": "56025a6ce85e4181",
-      "entries[13].title": "d0296bdcde94ad10",
-      "entries[14].title": "93e11054d50d6b34",
-      "entries[15].title": "76eda8020c8d6aa3",
-      "entries[16].title": "7a5300738e0ec222",
-      "entries[17].title": "6cb24966564c6f7c",
-      "entries[18].title": "c18be3d0492db0ed",
-      "entries[19].title": "0ddbf3701ab31791",
-      "entries[20].title": "66fe6c6c292be5d1",
-      "entries[21].title": "b4ff5059022323a5",
-      "entries[22].title": "cf08111d23445d49",
-      "entries[23].title": "e03c19863c109181",
-      "entries[24].title": "266adbf1e757787f",
-      "entries[25].title": "c411bfa1849a8c2e",
-      "entries[26].title": "45458fb3500883cf",
-      "entries[27].title": "4e56922a3c2a0737",
-      "entries[28].title": "930a38e0f286443a",
-      "entries[29].title": "c1039b591c00f522",
-      "entries[30].title": "daeae63edb53cefb",
-      "entries[31].title": "f97d16b2cee1f0b2",
-      "entries[32].title": "26e924ab34571839",
-      "entries[33].title": "192beb0a2302591b",
-      "entries[34].title": "b3a6cc133d9ab650",
-      "entries[35].title": "40921a819d5e566f",
-      "entries[36].title": "f28d2ea13f3c72c0",
-      "entries[0].html": "ab9ba4693c4885c4",
-      "entries[1].html": "3ad6f27e4a77f472",
-      "entries[2].html": "24a1cf5248808af5",
-      "entries[3].html": "8d7ffd2e4ff8ab8f",
-      "entries[4].html": "00757e70007f9cab",
-      "entries[5].html": "753b85261c5c5ac7",
-      "entries[6].html": "7b983e7bc0ea64b9",
-      "entries[7].html": "5944207cb40abb8b",
-      "entries[8].html": "0b2cb843435b7434",
-      "entries[9].html": "38c6fc211684b76c",
-      "entries[10].html": "d7204e8f0d1a2126",
-      "entries[11].html": "9f572673d0998d3c",
-      "entries[12].html": "eeb7ae41ac7b6fae",
-      "entries[13].html": "4dd9bb2d01c26d33",
-      "entries[14].html": "ff03c80eb21ed900",
-      "entries[15].html": "31f06ae3131c081e",
-      "entries[16].html": "30e3a07affb0f451",
-      "entries[17].html": "e1856a13290d20e0",
-      "entries[18].html": "ba8d84c9f5ece118",
-      "entries[19].html": "38c1399fbc5e2a32",
-      "entries[20].html": "dc56aef0ad0064ac",
-      "entries[21].html": "4855822f5e2274e1",
-      "entries[22].html": "7406ff8b9b44e600",
-      "entries[23].html": "a5ea871c75fb99dd",
-      "entries[24].html": "0e4af5d865bf6185",
-      "entries[25].html": "de126d5a07c4d127",
-      "entries[26].html": "f36616f45769e3f1",
-      "entries[27].html": "5305d7d0eacc6048",
-      "entries[28].html": "7ef29be03bbdf371",
-      "entries[29].html": "5c15b07dcd6589ca",
-      "entries[30].html": "cad52c97af638325",
-      "entries[31].html": "aae5eb00edab6189",
-      "entries[32].html": "f20f3d60e4524483",
-      "entries[33].html": "d1a8c06aef21376d",
-      "entries[34].html": "484ee9600d6c228e",
-      "entries[35].html": "b5e877debaa5caa2",
-      "entries[36].html": "328870d0a8b5cde8"
+      "entries[0].title": "9da525151881322f",
+      "entries[1].title": "a7883cbcde9575bd",
+      "entries[2].title": "095a1090308ae874",
+      "entries[3].title": "f504cd0a7a4329c0",
+      "entries[4].title": "21f404eda0226ee8",
+      "entries[5].title": "a99bee9c0092d946",
+      "entries[6].title": "58baabe2b01a626d",
+      "entries[7].title": "8fbd786e9d3570cb",
+      "entries[8].title": "9d325ed3c9bb99fa",
+      "entries[9].title": "f5fc26f93c4a8a7f",
+      "entries[10].title": "ac059ab09d5893e7",
+      "entries[11].title": "77e8a5af457520cf",
+      "entries[12].title": "4bd4f2056d1c1e77",
+      "entries[13].title": "cfe370736c2cc6be",
+      "entries[14].title": "56025a6ce85e4181",
+      "entries[15].title": "d0296bdcde94ad10",
+      "entries[16].title": "93e11054d50d6b34",
+      "entries[17].title": "76eda8020c8d6aa3",
+      "entries[18].title": "7a5300738e0ec222",
+      "entries[19].title": "6cb24966564c6f7c",
+      "entries[20].title": "c18be3d0492db0ed",
+      "entries[21].title": "0ddbf3701ab31791",
+      "entries[22].title": "66fe6c6c292be5d1",
+      "entries[23].title": "b4ff5059022323a5",
+      "entries[24].title": "cf08111d23445d49",
+      "entries[25].title": "e03c19863c109181",
+      "entries[26].title": "266adbf1e757787f",
+      "entries[27].title": "c411bfa1849a8c2e",
+      "entries[28].title": "45458fb3500883cf",
+      "entries[29].title": "4e56922a3c2a0737",
+      "entries[30].title": "930a38e0f286443a",
+      "entries[31].title": "c1039b591c00f522",
+      "entries[32].title": "daeae63edb53cefb",
+      "entries[33].title": "f97d16b2cee1f0b2",
+      "entries[34].title": "26e924ab34571839",
+      "entries[35].title": "192beb0a2302591b",
+      "entries[36].title": "b3a6cc133d9ab650",
+      "entries[37].title": "40921a819d5e566f",
+      "entries[38].title": "f28d2ea13f3c72c0",
+      "entries[0].html": "d4f7c9b71b832fe8",
+      "entries[1].html": "cd29231e84c1434b",
+      "entries[2].html": "ab9ba4693c4885c4",
+      "entries[3].html": "3ad6f27e4a77f472",
+      "entries[4].html": "24a1cf5248808af5",
+      "entries[5].html": "8d7ffd2e4ff8ab8f",
+      "entries[6].html": "00757e70007f9cab",
+      "entries[7].html": "753b85261c5c5ac7",
+      "entries[8].html": "7b983e7bc0ea64b9",
+      "entries[9].html": "5944207cb40abb8b",
+      "entries[10].html": "0b2cb843435b7434",
+      "entries[11].html": "38c6fc211684b76c",
+      "entries[12].html": "d7204e8f0d1a2126",
+      "entries[13].html": "9f572673d0998d3c",
+      "entries[14].html": "eeb7ae41ac7b6fae",
+      "entries[15].html": "4dd9bb2d01c26d33",
+      "entries[16].html": "ff03c80eb21ed900",
+      "entries[17].html": "31f06ae3131c081e",
+      "entries[18].html": "30e3a07affb0f451",
+      "entries[19].html": "e1856a13290d20e0",
+      "entries[20].html": "ba8d84c9f5ece118",
+      "entries[21].html": "38c1399fbc5e2a32",
+      "entries[22].html": "dc56aef0ad0064ac",
+      "entries[23].html": "4855822f5e2274e1",
+      "entries[24].html": "7406ff8b9b44e600",
+      "entries[25].html": "a5ea871c75fb99dd",
+      "entries[26].html": "0e4af5d865bf6185",
+      "entries[27].html": "de126d5a07c4d127",
+      "entries[28].html": "f36616f45769e3f1",
+      "entries[29].html": "5305d7d0eacc6048",
+      "entries[30].html": "7ef29be03bbdf371",
+      "entries[31].html": "5c15b07dcd6589ca",
+      "entries[32].html": "cad52c97af638325",
+      "entries[33].html": "aae5eb00edab6189",
+      "entries[34].html": "f20f3d60e4524483",
+      "entries[35].html": "d1a8c06aef21376d",
+      "entries[36].html": "484ee9600d6c228e",
+      "entries[37].html": "b5e877debaa5caa2",
+      "entries[38].html": "328870d0a8b5cde8"
     }
   }
 }

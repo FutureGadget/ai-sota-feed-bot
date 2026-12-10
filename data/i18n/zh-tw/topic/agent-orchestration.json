@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/agent-orchestration",
-  "source_hash": "0c3dd897e398893fdf0cc398de7c54cf55cacf6a8f6de234292bb76918fe2be0",
-  "translated_at": "2026-12-09T18:23:27.652852+00:00",
+  "source_hash": "2546dbef130fd2ac59cc2cdf0f70d252a256b2a575697ef1c95a3e69ed072af6",
+  "translated_at": "2026-12-10T18:23:30.354579+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-orchestration",
@@ -34,7 +34,7 @@
       "key": "code-driven",
       "title": "以程式碼撰寫協調邏輯，而非工具呼叫",
       "summary": "Harness 現在由程式驅動子代理 fan-out，可依任務動態產生，或以單純的 JavaScript 或 Python 撰寫，因此涵蓋範圍來自控制流程，而且一段腳本即可混用不同供應商的代理。",
-      "count": 6
+      "count": 7
     },
     {
       "key": "orchestrator-tooling",
@@ -52,10 +52,58 @@
       "key": "harness-choice",
       "title": "選擇 harness：框架、託管執行環境與可攜性",
       "summary": "Microsoft、LangChain 與 OpenAI 將 harness 作為託管執行環境販售，而證據顯示最佳 harness 取決於模型等級，極簡 harness 在前沿模型上勝出。",
-      "count": 14
+      "count": 15
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-10-switch-statement-test",
+      "topic": "agent-orchestration",
+      "date": "2026-12-10",
+      "title": "如果能在模型執行前就畫出流程圖，那你做的是管線，而不是代理",
+      "theme": "code-driven",
+      "html": "<p>一篇工程文章介紹了某運動媒體逐字稿管線：該管線原本以 LangGraph 運行，後來移除此框架，改用搭配單一有界 semaphore 的 <code>asyncio.gather</code>。</p>\n<ul><li><strong>判斷標準：</strong>如果每個分支都由程式碼而非模型決定，該系統就是以 LLM 作為末端呼叫的確定性管線。只有在下一步取決於模型尚未做出的判斷時，才有理由引入代理能力。</li><li><strong>成本影響：</strong>自行掌控提示詞組裝後，昂貴的比賽上下文只需寫入快取一次，其餘八次呼叫便能以十分之一的價格讀取。</li><li><strong>誤用的徵兆：</strong>無法從程式碼預測的執行路徑、由迴圈決定的 token 帳單，以及沒有可靠性上線日期。</li></ul>\n<p>以上為單一作者的說法，未公布相關指標。給開發者的建議：依系統的各個區塊分別套用流程圖測試。</p>",
+      "evidence": [
+        {
+          "sid": "4d48de786aab0c06",
+          "title": "Stop Letting an LLM Decide What a Switch Statement Should"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        },
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-sikemux-bare-minimum-kernel",
+      "topic": "agent-orchestration",
+      "date": "2026-12-10",
+      "title": "Sikemux 以確定性核心取代認知鷹架；閘道工具開銷降至 1,164 個 token",
+      "theme": "harness-choice",
+      "html": "<p>Sikemux 審視了自家的多代理框架，移除了那些比模型更「自作聰明」的程式碼，包括提示字詞觸發的記憶規則、背景 LLM 摘要器、編譯產生的協調器提示詞，以及預先載入的 70 個 MCP 工具。保留下來的是由 worktree、共享狀態與驗證器組成的 Rust 核心。相關數字皆為自行回報。</p>\n<ul><li><strong>工具介面：</strong>70 個直接工具先減為 26 個，再改為提供 <code>guide</code>、<code>call</code> 與索引的閘道，第一輪僅耗用 1,164 個 token。</li><li><strong>陷阱：</strong>將多工複用的工具家族標示為一律載入，使積極載入層成長 3.38 倍（由 979 增至 3,306 個 token），原因是每個子動作的 schema 都會一併帶入。</li><li><strong>提示詞：</strong>由 1,009 個 token 降至 152 個，技能改為按需載入。</li><li><strong>記憶維護：</strong>LLM 摘要器改由執行時間低於 10 ms 的確定性 linter 取代。</li></ul>\n<p>給開發者的建議：隔離、狀態與憑證交由程式碼處理；規劃與筆記則放在純文字檔案中，讓模型能力成長後不受限。</p>",
+      "evidence": [
+        {
+          "sid": "92195b5b104c61f7",
+          "title": "We Built a Bare-Minimum Agent Kernel"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        },
+        {
+          "slug": "agent-memory",
+          "title": "Agents forget across steps and sessions"
+        }
+      ]
+    },
     {
       "id": "2026-12-07-harness-adapters-lora",
       "topic": "agent-orchestration",
@@ -927,8 +975,8 @@
       "title": "Stanford's DeLM cuts multi-agent task cost ~50% by removing the central orchestrator"
     }
   ],
-  "entry_count": 36,
-  "latest_entry_date": "2026-12-07",
+  "entry_count": 38,
+  "latest_entry_date": "2026-12-10",
   "solutions": [],
   "obstacles": [
     {
@@ -946,6 +994,14 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "4d48de786aab0c06",
+      "title": "Stop Letting an LLM Decide What a Switch Statement Should"
+    },
+    {
+      "sid": "92195b5b104c61f7",
+      "title": "We Built a Bare-Minimum Agent Kernel"
+    },
     {
       "sid": "d46886757902f8d6",
       "title": "Harness Adapters for All, Now!"
@@ -1095,7 +1151,7 @@
       "title": "Ask HN: Multi-LLM orchestration frameworks that collaborate?"
     }
   ],
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -1113,78 +1169,82 @@
       "themes[1].summary": "bef8791786b14520",
       "themes[2].summary": "c9159d6ab9d75948",
       "themes[3].summary": "703259ed4353edf3",
-      "entries[0].title": "64ae0be083e97297",
-      "entries[1].title": "de344a1bf91a68b0",
-      "entries[2].title": "bf226d4f16ea2185",
-      "entries[3].title": "c1deeaf3a669ddf7",
-      "entries[4].title": "f1ec7038c4ccd2f5",
-      "entries[5].title": "a0d8c04600d0b725",
-      "entries[6].title": "d913938f1781326f",
-      "entries[7].title": "6ade732054f64469",
-      "entries[8].title": "96bf58541ac31976",
-      "entries[9].title": "f2c37bcd6576a187",
-      "entries[10].title": "8f069efc3d201275",
-      "entries[11].title": "318acd467a15e050",
-      "entries[12].title": "7d5e3d60f4365b77",
-      "entries[13].title": "5acdf3f1d82462b7",
-      "entries[14].title": "283b42c76222659d",
-      "entries[15].title": "b8026c54eca1eb7e",
-      "entries[16].title": "00bec9305cee83ea",
-      "entries[17].title": "edcbfc87979d4c64",
-      "entries[18].title": "a1a039c58ff7e03f",
-      "entries[19].title": "a1176fa7b076d666",
-      "entries[20].title": "a46b3af4365d1cbd",
-      "entries[21].title": "92f1f2226fd108bb",
-      "entries[22].title": "d6925155dee386e1",
-      "entries[23].title": "36df13b4b213c07f",
-      "entries[24].title": "890be677ddd77c38",
-      "entries[25].title": "ce27b794a1a86b38",
-      "entries[26].title": "cb53693ccab5350f",
-      "entries[27].title": "b807127ae1e3357b",
-      "entries[28].title": "4d0d6332dbae625f",
-      "entries[29].title": "c5ec4f46db822423",
-      "entries[30].title": "892b2c4f982fa967",
-      "entries[31].title": "986939a653813353",
-      "entries[32].title": "1b2c9addea27cef3",
-      "entries[33].title": "388ed3c61549858a",
-      "entries[34].title": "839fc0cb4defdaed",
-      "entries[35].title": "f4dfc382caddefc2",
-      "entries[0].html": "c8b4cced61d607b7",
-      "entries[1].html": "f93e94f174dc9f0f",
-      "entries[2].html": "2b70a9cca8aae92e",
-      "entries[3].html": "c174213e5cee09bb",
-      "entries[4].html": "3c5e15ef96d22517",
-      "entries[5].html": "b4d86b87b87c145a",
-      "entries[6].html": "0a65c349713e8bb5",
-      "entries[7].html": "00e1a68cdb815852",
-      "entries[8].html": "e0aa59318290650c",
-      "entries[9].html": "1d2d4a38f7841a2e",
-      "entries[10].html": "d4da1fef8e2c294c",
-      "entries[11].html": "f7ab6954a9983eb3",
-      "entries[12].html": "c210608ffa59ea1a",
-      "entries[13].html": "0a90d2785f18e862",
-      "entries[14].html": "a66a23ec7b4e8b3e",
-      "entries[15].html": "973b35a2087e4928",
-      "entries[16].html": "f5ab828d5e271508",
-      "entries[17].html": "815281ef8761e210",
-      "entries[18].html": "41ac99cd843870b4",
-      "entries[19].html": "b7b4b316cc01a1c9",
-      "entries[20].html": "4a44e4a3d89b8eed",
-      "entries[21].html": "9243f46130ab0945",
-      "entries[22].html": "e6741687c9689ca1",
-      "entries[23].html": "ba5998a2aaa8b3dd",
-      "entries[24].html": "fdd29b60fc0babd7",
-      "entries[25].html": "293d4a1002e6b26f",
-      "entries[26].html": "e5bfe9cadb33e755",
-      "entries[27].html": "f41ce405003b6cd7",
-      "entries[28].html": "b78b204bd7e56a96",
-      "entries[29].html": "91e886680fe9d5b2",
-      "entries[30].html": "8d387ec4c15710a3",
-      "entries[31].html": "c730e19461b85e62",
-      "entries[32].html": "cdd9231a1298857e",
-      "entries[33].html": "f51755ced85cbe8d",
-      "entries[34].html": "50ccd4837d35909a",
-      "entries[35].html": "065e299e63792573"
+      "entries[0].title": "cf6cf8f5329010cb",
+      "entries[1].title": "09b2bf5282a0f11a",
+      "entries[2].title": "64ae0be083e97297",
+      "entries[3].title": "de344a1bf91a68b0",
+      "entries[4].title": "bf226d4f16ea2185",
+      "entries[5].title": "c1deeaf3a669ddf7",
+      "entries[6].title": "f1ec7038c4ccd2f5",
+      "entries[7].title": "a0d8c04600d0b725",
+      "entries[8].title": "d913938f1781326f",
+      "entries[9].title": "6ade732054f64469",
+      "entries[10].title": "96bf58541ac31976",
+      "entries[11].title": "f2c37bcd6576a187",
+      "entries[12].title": "8f069efc3d201275",
+      "entries[13].title": "318acd467a15e050",
+      "entries[14].title": "7d5e3d60f4365b77",
+      "entries[15].title": "5acdf3f1d82462b7",
+      "entries[16].title": "283b42c76222659d",
+      "entries[17].title": "b8026c54eca1eb7e",
+      "entries[18].title": "00bec9305cee83ea",
+      "entries[19].title": "edcbfc87979d4c64",
+      "entries[20].title": "a1a039c58ff7e03f",
+      "entries[21].title": "a1176fa7b076d666",
+      "entries[22].title": "a46b3af4365d1cbd",
+      "entries[23].title": "92f1f2226fd108bb",
+      "entries[24].title": "d6925155dee386e1",
+      "entries[25].title": "36df13b4b213c07f",
+      "entries[26].title": "890be677ddd77c38",
+      "entries[27].title": "ce27b794a1a86b38",
+      "entries[28].title": "cb53693ccab5350f",
+      "entries[29].title": "b807127ae1e3357b",
+      "entries[30].title": "4d0d6332dbae625f",
+      "entries[31].title": "c5ec4f46db822423",
+      "entries[32].title": "892b2c4f982fa967",
+      "entries[33].title": "986939a653813353",
+      "entries[34].title": "1b2c9addea27cef3",
+      "entries[35].title": "388ed3c61549858a",
+      "entries[36].title": "839fc0cb4defdaed",
+      "entries[37].title": "f4dfc382caddefc2",
+      "entries[0].html": "e735956a8fecd4cd",
+      "entries[1].html": "0f578fe7c71ab1ce",
+      "entries[2].html": "c8b4cced61d607b7",
+      "entries[3].html": "f93e94f174dc9f0f",
+      "entries[4].html": "2b70a9cca8aae92e",
+      "entries[5].html": "c174213e5cee09bb",
+      "entries[6].html": "3c5e15ef96d22517",
+      "entries[7].html": "b4d86b87b87c145a",
+      "entries[8].html": "0a65c349713e8bb5",
+      "entries[9].html": "00e1a68cdb815852",
+      "entries[10].html": "e0aa59318290650c",
+      "entries[11].html": "1d2d4a38f7841a2e",
+      "entries[12].html": "d4da1fef8e2c294c",
+      "entries[13].html": "f7ab6954a9983eb3",
+      "entries[14].html": "c210608ffa59ea1a",
+      "entries[15].html": "0a90d2785f18e862",
+      "entries[16].html": "a66a23ec7b4e8b3e",
+      "entries[17].html": "973b35a2087e4928",
+      "entries[18].html": "f5ab828d5e271508",
+      "entries[19].html": "815281ef8761e210",
+      "entries[20].html": "41ac99cd843870b4",
+      "entries[21].html": "b7b4b316cc01a1c9",
+      "entries[22].html": "4a44e4a3d89b8eed",
+      "entries[23].html": "9243f46130ab0945",
+      "entries[24].html": "e6741687c9689ca1",
+      "entries[25].html": "ba5998a2aaa8b3dd",
+      "entries[26].html": "fdd29b60fc0babd7",
+      "entries[27].html": "293d4a1002e6b26f",
+      "entries[28].html": "e5bfe9cadb33e755",
+      "entries[29].html": "f41ce405003b6cd7",
+      "entries[30].html": "b78b204bd7e56a96",
+      "entries[31].html": "91e886680fe9d5b2",
+      "entries[32].html": "8d387ec4c15710a3",
+      "entries[33].html": "c730e19461b85e62",
+      "entries[34].html": "cdd9231a1298857e",
+      "entries[35].html": "f51755ced85cbe8d",
+      "entries[36].html": "50ccd4837d35909a",
+      "entries[37].html": "065e299e63792573"
     }
   }
 }

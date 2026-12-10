@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/agent-orchestration",
-  "source_hash": "0c3dd897e398893fdf0cc398de7c54cf55cacf6a8f6de234292bb76918fe2be0",
-  "translated_at": "2026-12-09T18:22:37.311857+00:00",
+  "source_hash": "2546dbef130fd2ac59cc2cdf0f70d252a256b2a575697ef1c95a3e69ed072af6",
+  "translated_at": "2026-12-10T18:22:40.305095+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-orchestration",
@@ -34,7 +34,7 @@
       "key": "code-driven",
       "title": "툴 호출이 아닌 코드로 작성하는 조율",
       "summary": "이제 하네스는 프로그램으로 서브에이전트 팬아웃을 구동한다. 작업마다 생성하거나 일반 JavaScript, Python으로 작성하므로 커버리지는 제어 흐름에서 나오고, 스크립트 하나로 서로 다른 프로바이더의 에이전트를 섞을 수 있다.",
-      "count": 6
+      "count": 7
     },
     {
       "key": "orchestrator-tooling",
@@ -52,10 +52,58 @@
       "key": "harness-choice",
       "title": "하네스 선택: 프레임워크, 관리형 런타임, 이식성",
       "summary": "Microsoft, LangChain, OpenAI는 하네스를 관리형 런타임으로 판매한다. 한편 최적의 하네스는 모델 등급에 따라 다르며, 프런티어 모델에서는 최소한의 하네스가 우세하다는 근거가 있다.",
-      "count": 14
+      "count": 15
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-10-switch-statement-test",
+      "topic": "agent-orchestration",
+      "date": "2026-12-10",
+      "title": "모델이 실행되기 전에 순서도를 그릴 수 있다면, 그것은 에이전트가 아니라 파이프라인이다",
+      "theme": "code-driven",
+      "html": "<p>한 엔지니어링 에세이가 스포츠 미디어 트랜스크립트 파이프라인 사례를 소개한다. 이 파이프라인은 LangGraph로 돌아가다가, 프레임워크를 걷어내고 하나의 제한된 세마포어와 <code>asyncio.gather</code>로 교체했다.</p>\n<ul><li><strong>판별 기준:</strong> 모든 분기를 모델이 아닌 코드가 정한다면, 그 시스템은 LLM 리프 호출을 가진 결정론적 파이프라인이다. 에이전시가 필요한 곳은 다음 단계가 모델이 아직 내리지 않은 판단에 달려 있는 경우뿐이다.</li><li><strong>비용 효과:</strong> 프롬프트 조립을 직접 맡자 비용이 큰 경기 컨텍스트를 캐시에 한 번만 쓰고, 나머지 여덟 번의 호출은 10분의 1 가격으로 읽을 수 있었다.</li><li><strong>오용의 징후:</strong> 코드만으로는 예측할 수 없는 경로, 루프가 결정하는 토큰 비용, 신뢰성을 확보할 기약이 없는 상태.</li></ul>\n<p>한 저자의 사례이며 공개된 지표는 없다. 개발자에게는 시스템의 영역별로 순서도 테스트를 적용하라는 조언이다.</p>",
+      "evidence": [
+        {
+          "sid": "4d48de786aab0c06",
+          "title": "Stop Letting an LLM Decide What a Switch Statement Should"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        },
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-sikemux-bare-minimum-kernel",
+      "topic": "agent-orchestration",
+      "date": "2026-12-10",
+      "title": "Sikemux는 인지적 스캐폴딩을 결정론적 커널로 대체했고, 게이트웨이 도구 오버헤드는 1,164 토큰으로 줄었다",
+      "theme": "harness-choice",
+      "html": "<p>Sikemux는 멀티 에이전트 프레임워크를 감사하고, 모델보다 앞서 생각하려 드는 코드를 제거했다. 대상은 단서어 기반 메모리 규칙, 백그라운드 LLM 요약기, 컴파일된 오케스트레이터 프롬프트, 사전에 로드하던 70개의 MCP 도구다. 남은 것은 워크트리, 공유 상태, 검증기로 이루어진 Rust 커널이다. 수치는 자체 보고된 것이다.</p>\n<ul><li><strong>도구 표면:</strong> 직접 노출하던 도구 70개를 26개로 줄였고, 이후 <code>guide</code>, <code>call</code>, 인덱스를 노출하는 게이트웨이로 바꿔 첫 턴 토큰이 1,164개가 되었다.</li><li><strong>함정:</strong> 멀티플렉싱된 도구군을 항상 로드로 표시하자 모든 하위 액션 스키마가 함께 딸려 와, 즉시 로드 계층이 979 토큰에서 3,306 토큰으로 3.38배 커졌다.</li><li><strong>프롬프트:</strong> 1,009 토큰에서 152 토큰으로 줄었고, 스킬은 필요할 때 로드한다.</li><li><strong>메모리 관리:</strong> LLM 요약기를 10ms 미만의 결정론적 린터로 대체했다.</li></ul>\n<p>개발자에게는 격리, 상태, 자격 증명은 코드에 두고, 계획과 메모는 모델이 더 발전해도 쓸 수 있는 일반 파일에 두라는 조언이다.</p>",
+      "evidence": [
+        {
+          "sid": "92195b5b104c61f7",
+          "title": "We Built a Bare-Minimum Agent Kernel"
+        }
+      ],
+      "also": [
+        {
+          "slug": "mcp",
+          "title": "Model Context Protocol: a standard interface for agent tools"
+        },
+        {
+          "slug": "agent-memory",
+          "title": "Agents forget across steps and sessions"
+        }
+      ]
+    },
     {
       "id": "2026-12-07-harness-adapters-lora",
       "topic": "agent-orchestration",
@@ -927,8 +975,8 @@
       "title": "Stanford's DeLM cuts multi-agent task cost ~50% by removing the central orchestrator"
     }
   ],
-  "entry_count": 36,
-  "latest_entry_date": "2026-12-07",
+  "entry_count": 38,
+  "latest_entry_date": "2026-12-10",
   "solutions": [],
   "obstacles": [
     {
@@ -946,6 +994,14 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "4d48de786aab0c06",
+      "title": "Stop Letting an LLM Decide What a Switch Statement Should"
+    },
+    {
+      "sid": "92195b5b104c61f7",
+      "title": "We Built a Bare-Minimum Agent Kernel"
+    },
     {
       "sid": "d46886757902f8d6",
       "title": "Harness Adapters for All, Now!"
@@ -1095,7 +1151,7 @@
       "title": "Ask HN: Multi-LLM orchestration frameworks that collaborate?"
     }
   ],
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -1113,78 +1169,82 @@
       "themes[1].summary": "bef8791786b14520",
       "themes[2].summary": "c9159d6ab9d75948",
       "themes[3].summary": "703259ed4353edf3",
-      "entries[0].title": "64ae0be083e97297",
-      "entries[1].title": "de344a1bf91a68b0",
-      "entries[2].title": "bf226d4f16ea2185",
-      "entries[3].title": "c1deeaf3a669ddf7",
-      "entries[4].title": "f1ec7038c4ccd2f5",
-      "entries[5].title": "a0d8c04600d0b725",
-      "entries[6].title": "d913938f1781326f",
-      "entries[7].title": "6ade732054f64469",
-      "entries[8].title": "96bf58541ac31976",
-      "entries[9].title": "f2c37bcd6576a187",
-      "entries[10].title": "8f069efc3d201275",
-      "entries[11].title": "318acd467a15e050",
-      "entries[12].title": "7d5e3d60f4365b77",
-      "entries[13].title": "5acdf3f1d82462b7",
-      "entries[14].title": "283b42c76222659d",
-      "entries[15].title": "b8026c54eca1eb7e",
-      "entries[16].title": "00bec9305cee83ea",
-      "entries[17].title": "edcbfc87979d4c64",
-      "entries[18].title": "a1a039c58ff7e03f",
-      "entries[19].title": "a1176fa7b076d666",
-      "entries[20].title": "a46b3af4365d1cbd",
-      "entries[21].title": "92f1f2226fd108bb",
-      "entries[22].title": "d6925155dee386e1",
-      "entries[23].title": "36df13b4b213c07f",
-      "entries[24].title": "890be677ddd77c38",
-      "entries[25].title": "ce27b794a1a86b38",
-      "entries[26].title": "cb53693ccab5350f",
-      "entries[27].title": "b807127ae1e3357b",
-      "entries[28].title": "4d0d6332dbae625f",
-      "entries[29].title": "c5ec4f46db822423",
-      "entries[30].title": "892b2c4f982fa967",
-      "entries[31].title": "986939a653813353",
-      "entries[32].title": "1b2c9addea27cef3",
-      "entries[33].title": "388ed3c61549858a",
-      "entries[34].title": "839fc0cb4defdaed",
-      "entries[35].title": "f4dfc382caddefc2",
-      "entries[0].html": "c8b4cced61d607b7",
-      "entries[1].html": "f93e94f174dc9f0f",
-      "entries[2].html": "2b70a9cca8aae92e",
-      "entries[3].html": "c174213e5cee09bb",
-      "entries[4].html": "3c5e15ef96d22517",
-      "entries[5].html": "b4d86b87b87c145a",
-      "entries[6].html": "0a65c349713e8bb5",
-      "entries[7].html": "00e1a68cdb815852",
-      "entries[8].html": "e0aa59318290650c",
-      "entries[9].html": "1d2d4a38f7841a2e",
-      "entries[10].html": "d4da1fef8e2c294c",
-      "entries[11].html": "f7ab6954a9983eb3",
-      "entries[12].html": "c210608ffa59ea1a",
-      "entries[13].html": "0a90d2785f18e862",
-      "entries[14].html": "a66a23ec7b4e8b3e",
-      "entries[15].html": "973b35a2087e4928",
-      "entries[16].html": "f5ab828d5e271508",
-      "entries[17].html": "815281ef8761e210",
-      "entries[18].html": "41ac99cd843870b4",
-      "entries[19].html": "b7b4b316cc01a1c9",
-      "entries[20].html": "4a44e4a3d89b8eed",
-      "entries[21].html": "9243f46130ab0945",
-      "entries[22].html": "e6741687c9689ca1",
-      "entries[23].html": "ba5998a2aaa8b3dd",
-      "entries[24].html": "fdd29b60fc0babd7",
-      "entries[25].html": "293d4a1002e6b26f",
-      "entries[26].html": "e5bfe9cadb33e755",
-      "entries[27].html": "f41ce405003b6cd7",
-      "entries[28].html": "b78b204bd7e56a96",
-      "entries[29].html": "91e886680fe9d5b2",
-      "entries[30].html": "8d387ec4c15710a3",
-      "entries[31].html": "c730e19461b85e62",
-      "entries[32].html": "cdd9231a1298857e",
-      "entries[33].html": "f51755ced85cbe8d",
-      "entries[34].html": "50ccd4837d35909a",
-      "entries[35].html": "065e299e63792573"
+      "entries[0].title": "cf6cf8f5329010cb",
+      "entries[1].title": "09b2bf5282a0f11a",
+      "entries[2].title": "64ae0be083e97297",
+      "entries[3].title": "de344a1bf91a68b0",
+      "entries[4].title": "bf226d4f16ea2185",
+      "entries[5].title": "c1deeaf3a669ddf7",
+      "entries[6].title": "f1ec7038c4ccd2f5",
+      "entries[7].title": "a0d8c04600d0b725",
+      "entries[8].title": "d913938f1781326f",
+      "entries[9].title": "6ade732054f64469",
+      "entries[10].title": "96bf58541ac31976",
+      "entries[11].title": "f2c37bcd6576a187",
+      "entries[12].title": "8f069efc3d201275",
+      "entries[13].title": "318acd467a15e050",
+      "entries[14].title": "7d5e3d60f4365b77",
+      "entries[15].title": "5acdf3f1d82462b7",
+      "entries[16].title": "283b42c76222659d",
+      "entries[17].title": "b8026c54eca1eb7e",
+      "entries[18].title": "00bec9305cee83ea",
+      "entries[19].title": "edcbfc87979d4c64",
+      "entries[20].title": "a1a039c58ff7e03f",
+      "entries[21].title": "a1176fa7b076d666",
+      "entries[22].title": "a46b3af4365d1cbd",
+      "entries[23].title": "92f1f2226fd108bb",
+      "entries[24].title": "d6925155dee386e1",
+      "entries[25].title": "36df13b4b213c07f",
+      "entries[26].title": "890be677ddd77c38",
+      "entries[27].title": "ce27b794a1a86b38",
+      "entries[28].title": "cb53693ccab5350f",
+      "entries[29].title": "b807127ae1e3357b",
+      "entries[30].title": "4d0d6332dbae625f",
+      "entries[31].title": "c5ec4f46db822423",
+      "entries[32].title": "892b2c4f982fa967",
+      "entries[33].title": "986939a653813353",
+      "entries[34].title": "1b2c9addea27cef3",
+      "entries[35].title": "388ed3c61549858a",
+      "entries[36].title": "839fc0cb4defdaed",
+      "entries[37].title": "f4dfc382caddefc2",
+      "entries[0].html": "e735956a8fecd4cd",
+      "entries[1].html": "0f578fe7c71ab1ce",
+      "entries[2].html": "c8b4cced61d607b7",
+      "entries[3].html": "f93e94f174dc9f0f",
+      "entries[4].html": "2b70a9cca8aae92e",
+      "entries[5].html": "c174213e5cee09bb",
+      "entries[6].html": "3c5e15ef96d22517",
+      "entries[7].html": "b4d86b87b87c145a",
+      "entries[8].html": "0a65c349713e8bb5",
+      "entries[9].html": "00e1a68cdb815852",
+      "entries[10].html": "e0aa59318290650c",
+      "entries[11].html": "1d2d4a38f7841a2e",
+      "entries[12].html": "d4da1fef8e2c294c",
+      "entries[13].html": "f7ab6954a9983eb3",
+      "entries[14].html": "c210608ffa59ea1a",
+      "entries[15].html": "0a90d2785f18e862",
+      "entries[16].html": "a66a23ec7b4e8b3e",
+      "entries[17].html": "973b35a2087e4928",
+      "entries[18].html": "f5ab828d5e271508",
+      "entries[19].html": "815281ef8761e210",
+      "entries[20].html": "41ac99cd843870b4",
+      "entries[21].html": "b7b4b316cc01a1c9",
+      "entries[22].html": "4a44e4a3d89b8eed",
+      "entries[23].html": "9243f46130ab0945",
+      "entries[24].html": "e6741687c9689ca1",
+      "entries[25].html": "ba5998a2aaa8b3dd",
+      "entries[26].html": "fdd29b60fc0babd7",
+      "entries[27].html": "293d4a1002e6b26f",
+      "entries[28].html": "e5bfe9cadb33e755",
+      "entries[29].html": "f41ce405003b6cd7",
+      "entries[30].html": "b78b204bd7e56a96",
+      "entries[31].html": "91e886680fe9d5b2",
+      "entries[32].html": "8d387ec4c15710a3",
+      "entries[33].html": "c730e19461b85e62",
+      "entries[34].html": "cdd9231a1298857e",
+      "entries[35].html": "f51755ced85cbe8d",
+      "entries[36].html": "50ccd4837d35909a",
+      "entries[37].html": "065e299e63792573"
     }
   }
 }
