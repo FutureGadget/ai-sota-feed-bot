@@ -2,146 +2,146 @@
 
 Focus: AI Platform Engineering
 
-## 1. unrender: Agent skill that turns a photo into Blender Python code, then renders it photorealistically in Cycles
+## 1. reddit-ads-mcp: Claude skills to review Reddit Ads placements, campaigns and conversion reports from exports
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/chingswy/unrender
-- Score: 3.98 | Reliability: 1.0
+- URL: https://github.com/Ryze-AI-Adgent/reddit-ads-mcp
+- Score: 3.731 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. Cooperation Bench: Tools Are Easy, People Are Hard
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.15271v1
-- Score: 3.811 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 3. google-ads-skills: Google Ads Claude skills by Ryze AI for account audits, search terms, Smart Bidding, and Performance Max
+## 2. just-add-z: A 3D workspace Claude drives from the chat: models from pictures, bones, animations, skill effects and game-ready exports
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/Ryze-AI-Adgent/google-ads-skills
-- Score: 3.789 | Reliability: 1.0
+- URL: https://github.com/lurkar/just-add-z
+- Score: 3.696 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 4. Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.15230v1
-- Score: 3.527 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, evaluation.
-
-## 5. Authorizing Agent Tool Calls on Clean Model State
+## 3. LORE: Learning to Omit Redundant Experts
 - Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.15274v1
-- Score: 3.523 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: http://arxiv.org/abs/2612.15200v1
+- Score: 3.483 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 6. You shouldn't overindex on "tools" for product evals.
-- Type: opinion | Source: x_hamelhusain
-- URL: https://x.com/HamelHusain/status/2130821580955750771
-- Score: 3.462 | Reliability: 1.0
+## 4. A Benchmark for Zero-Shot Temporal Action Detection with Multimodal Large Language Models
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.15254v1
+- Score: 3.367 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 5. Multiplicity Amnesia and Paralysis in LLM Data Agents
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.15333v1
+- Score: 3.359 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 7. [AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews
+## 6. [AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews
 - Type: news | Source: latent_space
 - URL: https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/
-- Score: 3.373 | Reliability: 1.0
+- Score: 3.27 | Reliability: 1.0
 - Why it matters: 
 
-## 8. Where to run Gemini 4 Neon with Google AI Ultra:
+## 7. Where to run Gemini 4 Neon with Google AI Ultra:
 - Type: opinion | Source: x__philschmid
 - URL: https://x.com/_philschmid/status/2130824722493722870
-- Score: 3.194 | Reliability: 1.0
+- Score: 3.08 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness.
 
-## 9. The AI Chop Shop: Everything You Ship Will Be Stolen | Erik Meijer
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/JCUUAS0cEDc
-- Score: 3.015 | Reliability: 0.885
+## 8. How much water and electricity does AI use?
+- Type: news | Source: openai_blog
+- URL: https://openai.com/index/how-much-water-and-electricity-does-ai-use
+- Score: 3.053 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 9. i'm working on a new way to frame how the job of the software engineer is changing/evolving. does this resonate?
+- Type: opinion | Source: x_poteto
+- URL: https://x.com/poteto/status/2130810986537885779
+- Score: 2.737 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 10. Reprogramming kernels for Rubin
+- Type: news | Source: modal_blog
+- URL: https://modal.com/blog/reprogramming-rubin
+- Score: 2.683 | Reliability: 1.0
+- Why it matters: 
+
+## 11. CoSTA: Conversation State-Aware Routing for Multi-Turn Assistants
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.15189v1
+- Score: 3.32 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 12. Static Benchmarks Are Not Enough: The Need for Dynamic, Adversarial Evaluation of PHI-Handling Medical Agents
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.15167v1
+- Score: 3.252 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, evaluation.
 
-## 10. Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.859 | Reliability: 1.0
-- Why it matters: 
-
-## 11. HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.15249v1
-- Score: 3.521 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, evaluation.
-
-## 12. EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.15347v1
-- Score: 3.407 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, harness, eval.
-
-## 13. we're going to be building a bunch of off-the-shelf persistent agents that you can one-click set up
-- Type: opinion | Source: x_hwchase17
-- URL: https://x.com/hwchase17/status/2130791148344205769
-- Score: 2.794 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 14. Earshot: speech to text that stays on your device
+## 13. Earshot: speech to text that stays on your device
 - Type: news | Source: simon_willison
 - URL: https://simonwillison.net/2026/Dec/8/earshot/
-- Score: 2.638 | Reliability: 1.0
+- Score: 2.625 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 15. Perplexity builds and secures AI search with Codex and Daybreak
-- Type: news | Source: openai_blog
-- URL: https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex
-- Score: 2.529 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
+## 14. How vLLM and NVIDIA NIM Accelerate Open Model Inference
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference
+- Score: 2.539 | Reliability: 1.0
+- Why it matters: 
 
-## 16. Build persistent agents with LangSmith Managed Agents
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/langsmith-managed-agents
-- Score: 2.523 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 15. OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 2.512 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 17. codex rust-v0.177.0-alpha.5
+## 16. How Anthropic's engineers turn ideas into AI agents
+- Type: news | Source: claude_field_notes
+- URL: https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents
+- Score: 2.289 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 17. codex 0.177.0-alpha.2.1
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.5
-- Score: 2.368 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.2.1
+- Score: 2.263 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 18. Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed
+## 18. Enable safe agentic payments through your agent with AgentCore payments
+- Type: news | Source: aws_ml_blog
+- URL: https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/
+- Score: 2.18 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
+
+## 19. Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed
 - Type: news | Source: cloudflare_blog
 - URL: https://blog.cloudflare.com/new-security-audit-skill/
-- Score: 2.213 | Reliability: 1.0
+- Score: 2.108 | Reliability: 1.0
 - Why it matters: 
 
-## 19. langgraph==1.3.1
+## 20. langgraph==1.3.1
 - Type: release | Source: langgraph_releases
 - URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.1
-- Score: 2.127 | Reliability: 1.0
+- Score: 1.982 | Reliability: 1.0
 - Why it matters: 
-
-## 20. AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay
-- Type: news | Source: aws_ml_blog
-- URL: https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/
-- Score: 2.087 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
 
 ## 21. claude-code v2.1.340
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.340
-- Score: 2.01 | Reliability: 1.0
+- Score: 1.946 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, claude code.
 
-## 22. vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-07-sleep-whole-gpu
-- Score: 1.993 | Reliability: 1.0
+## 22. tencent/WeMM-Embedding-Omni-9B-GGUF released on Hugging Face
+- Type: release | Source: hf_tencent_hunyuan_releases
+- URL: https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-GGUF
+- Score: 1.583 | Reliability: 1.0
 - Why it matters: 
 
 ## 23. vllm v0.35.0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0
-- Score: 1.588 | Reliability: 1.0
+- Score: 1.572 | Reliability: 1.0
 - Why it matters: 
 
 ## 24. Accurate scientific data curation and citation verification with Google Antigravity
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
-- Score: 1.23 | Reliability: 1.0
+- Score: 1.244 | Reliability: 1.0
 - Why it matters:

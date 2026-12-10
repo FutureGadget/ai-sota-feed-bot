@@ -214,10 +214,20 @@
   "brief_source": "86fd4f6938e7e76c",
   "written_at": "2026-12-07T16:12:42.081428+00:00"
  },
+ "ef1b175064e3bf08": {
+  "brief": "The method assigns each expert a routing cost during supervised fine-tuning, lowering the cost for experts that are activated more often, and adds the expected routing cost as an auxiliary loss alongside the task loss. This pushes replaceable experts to hand their tokens to popular experts that adapt to absorb them, while irreplaceable functionality is kept, so low-usage experts can be removed afterward. The authors tested it on OLMoE-7B and Qwen3-30B across seven benchmarks in four domains, with separate fine-tuning per domain. At 50% expert pruning, LORE beats the strongest baseline's average score by 3.7 points on OLMoE-7B and 1.4 points on Qwen3-30B, and retains over 96% of the unpruned Qwen3-30B average.",
+  "brief_source": "847fbb7188eb1d83",
+  "written_at": "2026-12-10T06:07:36.376304+00:00"
+ },
  "ef423b9641c478fe": {
   "brief": "Sinter, a Rust and hand-fused Metal 4 inference engine for Apple Silicon, reads config.json at load time and fuses all transformer layers into a single persistent GPU kernel. It supports Qwen4 with Hyper-Connections, zero-copy mmap PLE n-gram tables, and native MTP speculative decoding, along with Qwen3.5, Qwen3.6, Qwen3-Next, and several dense GQA models such as Qwen3, Llama 3, Mistral, and Qwen2. On an Apple M3 Ultra with the Qwen4 MTP head, the author reports 96.8 tokens per second decode against 31.2 for mlx-lm 0.32.3.dev26 on a 114-token JSON prompt, using 20.2 GB of GPU RAM versus 31.3 GB. The engine serves an OpenAI-compatible HTTP API and can load supported 4-bit MLX checkpoints directly by Hugging Face repo ID. These figures come from the author's own benchmark on one machine and prompt, so engineers should verify them on their own workloads.",
   "brief_source": "500c80e20e55bbb8",
   "written_at": "2026-12-04T20:08:10.786567+00:00"
+ },
+ "ef4ada111237a40b": {
+  "brief": "The authors test six general-purpose multimodal large language models on six datasets covering conventional action detection, egocentric interactions, and robotic manipulation, with no target-task training or labeled demonstrations. They use a unified prompt to elicit temporal boundaries and semantic attributes, scoring each dataset with its own native schema and metrics. To extend the evaluation to embodied manipulation, they release Ego-Engine, which contains 402 videos and 5,188 annotated events from everyday human activity and factory robot execution, with 200 human videos held out for a competition with non-public ground truth. Controlled studies with Qwen examine how sampling, resolution, temporal context, reasoning effort, and timestamp placement affect annotation quality. The diagnostics find that high temporal overlap can hide imprecise boundaries, semantic errors persist among temporally matched events, and model rankings change across tasks and localization tolerances.",
+  "brief_source": "756842ce26625d92",
+  "written_at": "2026-12-10T06:07:38.344114+00:00"
  },
  "ef7028e79b27388f": {
   "brief": "The hubnx Agent is a personal AI agent that can set reminders, monitor web pages and prices, do research, read the user's email and calendar, and retain information the user has marked as important. Before it sends a message, spends money, deletes data or posts content, it requests the user's approval. It is distributed for Apple chip and Intel Macs, Windows and Linux, either from agent.hubnx.com/download or from the project's GitHub releases. Each update is signed and verified before installation. Engineers can run the project's checks with pnpm test and pnpm typecheck in the repository.",
