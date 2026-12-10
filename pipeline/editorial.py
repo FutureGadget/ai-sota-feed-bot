@@ -209,7 +209,7 @@ def source_role(source: str, cfg: dict[str, Any] | None = None) -> str:
         return "search"
     if source == "hackernews_ai":
         return "community"
-    if source in {"infoq_ai_ml", "paperswithcode_latest"}:
+    if source in {"infoq_ai_ml", "huggingface_daily_papers"}:
         return "aggregator"
     if source.startswith(("arxiv_", "openreview_")):
         return "research"

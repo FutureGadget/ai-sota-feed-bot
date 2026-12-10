@@ -855,6 +855,53 @@ def collect_from_hf_org(source: dict, now: datetime) -> list[dict]:
     return hf_models_to_entries(models, org, now)
 
 
+HF_DAILY_PAPERS_API = "https://huggingface.co/api/daily_papers"
+
+
+def hf_daily_papers_to_entries(rows: list[dict], now: datetime, require_code: bool = False) -> list[dict]:
+    """Pure mapping from the Hugging Face /api/daily_papers listing to collector
+    entries. Each paper links to its arXiv abstract, so dedupe() collapses it
+    with the same paper from the arxiv_* sources and ranking types it a paper."""
+    out: list[dict] = []
+    seen: set[str] = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        paper = row.get("paper") if isinstance(row.get("paper"), dict) else {}
+        arxiv_id = str(paper.get("id") or "").strip()
+        title = " ".join(str(paper.get("title") or row.get("title") or "").split())
+        if not arxiv_id or not title or arxiv_id in seen:
+            continue
+        if require_code and not str(paper.get("githubRepo") or "").strip():
+            continue
+        seen.add(arxiv_id)
+        out.append(
+            {
+                "title": title,
+                "url": f"https://arxiv.org/abs/{arxiv_id}",
+                "summary": str(paper.get("summary") or row.get("summary") or paper.get("ai_summary") or ""),
+                "published": str(row.get("publishedAt") or paper.get("publishedAt") or now.isoformat()),
+                "image_url": str(row.get("thumbnail") or ""),
+            }
+        )
+    return out
+
+
+def collect_from_hf_daily_papers(source: dict, now: datetime) -> list[dict]:
+    """Hugging Face Daily Papers, the community-curated successor to Papers with
+    Code's latest list (Papers with Code shut down in July 2025)."""
+    max_results = int(source.get("max_results", 30))
+    query = urllib.parse.urlencode({"limit": max_results, "sort": source.get("sort", "publishedAt")})
+    req = urllib.request.Request(
+        f"{HF_DAILY_PAPERS_API}?{query}", headers={"User-Agent": "ai-sota-feed-bot/1.0"}
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        rows = json.loads(resp.read().decode("utf-8"))
+    if not isinstance(rows, list):
+        raise ValueError("hf_daily_papers: unexpected API response shape")
+    return hf_daily_papers_to_entries(rows, now, bool(source.get("require_code", False)))
+
+
 def collect_from_arxiv_api(source: dict, now: datetime) -> list[dict]:
     # Two query modes: a plain category dump (`category: cs.CL` -> `cat:cs.CL`)
     # or a raw arXiv `search_query` for topic-targeted recall across categories
@@ -1710,6 +1757,8 @@ def run():
                 entries = collect_from_sitemap(source, now)
             elif src_type == "hf_org_models":
                 entries = collect_from_hf_org(source, now)
+            elif src_type == "hf_daily_papers":
+                entries = collect_from_hf_daily_papers(source, now)
             elif src_type == "youtube_channel":
                 entries = collect_from_youtube_channel(source, now)
             elif src_type == "x_watch":
