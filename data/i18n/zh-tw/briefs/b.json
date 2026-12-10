@@ -179,6 +179,11 @@
   "brief_source": "0e614e6f40f4c208",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "bea2ab4950f89ed2": {
+  "brief": "Modal 推出新功能，讓使用者只用 CLI 就能把任何 OCI 容器部署為 Server，Server 是 Endpoints 背後的無伺服器運算基本元件，針對低延遲的 HTTP、WebSocket 與 gRPC 流量最佳化。使用者可沿用既有的 Docker 映像檔與建置流程，同時獲得 Modal 的無伺服器自動擴展、按秒計費與隨需 GPU 基礎設施。文中示範以 modal server deploy 在 RTX PRO 6000 上部署語音轉文字服務，並可透過 modal server stats 在終端機查看延遲、CPU、記憶體與 GPU 使用率。另提供 --sessioned 選項支援黏性工作階段，容器也不再需要安裝 Modal SDK；若需 GPU 快照等進階控制，仍可使用 Python SDK。",
+  "brief_source": "30caab5146c1082e",
+  "written_at": "2026-12-10T14:12:58.639635+00:00"
+ },
  "bec8cd9bc4749470": {
   "brief": "模型部署與服務（vLLM、SGLang）以及分散式強化學習（verl、OpenRLHF、AReaL、slime）的開源基礎設施已快速成熟，但負責大規模執行互動式代理環境的那一層仍缺乏統一做法。該層要處理的工作包括跨異質運算資源與沙箱排程試驗、區分基礎設施故障與模型失敗、任務版本管理、防止憑證外洩，以及將原始軌跡轉為可查詢的訓練資料。論文提出 Nacra，一個輕量、採 Apache 2.0 授權的開源控制平面，讓大規模代理評估與 RL rollout 生成和 GPU 推論與訓練解耦。它以單一確定性服務搭配僅追加、雜湊串接的事件日誌管理所有執行狀態，並透過使用者撰寫的 CEL 政策與 MCP 連接的 LLM 評審處理配置、資格審核與 reward hacking 稽核。據報告，Nacra 在單一控制平面程序上可達每分鐘 344 次試驗，2,144 次呼叫的授權稽核零不一致，rollout 儲存量減少 5.6 倍（每 token logprobs 減少 16.4 倍），新使用者 15.4 秒內即可得到首次通過的試驗，並內建 Harbor、OpenEnv 與 NeMo Gym 的原生轉接器。",
   "brief_source": "76dc172187cf5bad",
