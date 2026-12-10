@@ -30,8 +30,15 @@ _NON_CONTENT_RE = re.compile(
 # Site chrome: menus, banners, search and sign-up dialogs, footers.
 _SITE_CHROME_RE = re.compile(r"<(header|nav|aside|footer|dialog)\b[^>]*>[\s\S]*?</\1\s*>", re.I)
 _MAIN_RE = re.compile(r"<main\b[^>]*>([\s\S]*)</main\s*>", re.I)
+# The rest of a tag after its name. A quoted attribute value may hold ">"
+# (Tailwind's `class="[&>img]:mx-auto"`), so a tag ends at the first ">"
+# outside quotes. Possessive, so a "<p" that never closes fails in one pass.
+_TAG_REST = r"""(?:[^>"']++|"[^"]*+"|'[^']*+')*+"""
+# "<" opens a tag only before a letter, "/", "!" or "?"; "p99 < 40 ms" is text.
+_TAG_RE = re.compile(rf"<[A-Za-z/!?]{_TAG_REST}>")
+_PARAGRAPH_RE = re.compile(rf"<p\b{_TAG_REST}>(.*?)</p>", re.I | re.S)
 # A tag the read cut off: "<div class="rggn_3433" with no closing ">".
-_CUT_TAG_RE = re.compile(r"<[A-Za-z!/][^>]*\Z")
+_CUT_TAG_RE = re.compile(r"""<[A-Za-z!/](?:[^>"']++|"[^"]*+(?:"|\Z)|'[^']*+(?:'|\Z))*+\Z""")
 _CODE_TOKEN_RE = re.compile(r"=>|\bconst\s|\blet\s|\bvar\s|function\s*\(|\$\{|\)\s*;|[{}]")
 
 
@@ -72,7 +79,7 @@ def strip_leading_code(text: str) -> str:
 
 def _strip_html(raw: str) -> str:
     s = _CUT_TAG_RE.sub(" ", _remove_non_content(raw))
-    s = re.sub(r"<[^>]+>", " ", s)
+    s = _TAG_RE.sub(" ", s)
     s = html.unescape(s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
@@ -352,8 +359,8 @@ def extract_paragraphs(raw: str, max_chars: int = 2500) -> str:
 
 def _paragraph_text(raw: str, max_chars: int) -> str:
     paragraphs = []
-    for match in re.findall(r"<p\b[^>]*>(.*?)</p>", raw, re.I | re.S):
-        text = re.sub(r"<[^>]+>", " ", match)
+    for match in _PARAGRAPH_RE.findall(raw):
+        text = _TAG_RE.sub(" ", match)
         text = html.unescape(text)
         text = re.sub(r"\s+", " ", text).strip()
         if len(text) < 80 or looks_like_code(text):

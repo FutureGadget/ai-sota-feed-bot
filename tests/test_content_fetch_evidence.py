@@ -3,6 +3,10 @@
 The AWS-shaped page is synthetic. It reproduces what production stored for
 aws_ml_blog from 2026-11-19: a title, "Skip to Main Content Filter: All", then
 navigation markup with no text, so a read cut at 800 KB ends inside a tag.
+
+The GitHub Next-shaped page is synthetic too. It reproduces the markup of
+githubnext.com on 2026-12-11: Tailwind child-selector classes such as
+`[&>img]:col-[breakout-md]`, which put ">" inside a quoted attribute value.
 """
 
 from __future__ import annotations
@@ -106,6 +110,50 @@ class LargePageTest(unittest.TestCase):
         self.assertRegex(cut, r"<[^>]*\Z")
         text = content_fetch.extract_paragraphs(cut)
         self.assertEqual(text, f"{AWS_TITLE} | Artificial Intelligence Skip to Main Content Filter: All")
+
+
+GITHUB_NEXT_URL = "https://githubnext.com/projects/projections/"
+CHILD_SELECTORS = "[&amp;>astro-island>*]:col-[prose] [&amp;>img]:col-[breakout-md] [&amp;>p:has(>img:only-child)]:col-[breakout-md]"
+
+
+def github_next_shaped_page(paragraphs: list[str]) -> str:
+    body = "".join(f'<p class="[&amp;>a]:underline">{para}</p>' for para in paragraphs)
+    return (
+        "<html><head><title>Projections</title></head><body>"
+        f'<nav class="flex {CHILD_SELECTORS}"><a href="/">Home</a></nav>'
+        f'<main><h1>Projections</h1><div data-article-body class="relative grid {CHILD_SELECTORS}">{body}</div></main>'
+        "</body></html>"
+    )
+
+
+class AngleBracketInAttributeTest(unittest.TestCase):
+    def test_collector_excerpt_holds_the_article_not_the_class_names(self) -> None:
+        page = github_next_shaped_page(ARTICLE).encode("utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(content_fetch, "CACHE_FILE", Path(tmp) / "content_cache.json"), serve({GITHUB_NEXT_URL: page}):
+                excerpt = content_fetch.build_content_map([{"url": GITHUB_NEXT_URL}])[GITHUB_NEXT_URL]
+        self.assertEqual(excerpt, "Projections Home Projections " + " ".join(ARTICLE))
+
+    def test_paragraph_text_starts_at_the_prose(self) -> None:
+        text = content_fetch.extract_paragraphs(github_next_shaped_page(ARTICLE))
+        self.assertEqual(text, " ".join(ARTICLE))
+
+    def test_thin_page_falls_back_to_its_text_without_class_names(self) -> None:
+        text = content_fetch.extract_paragraphs(github_next_shaped_page(["A short note."]))
+        self.assertEqual(text, "Projections Projections A short note.")
+
+    def test_page_cut_inside_a_quoted_attribute_never_leaves_the_tag_in_the_excerpt(self) -> None:
+        page = github_next_shaped_page(["A short note."])
+        cut = page[: page.rindex("[&amp;>img]") + len("[&amp;>img]")]
+        self.assertIn("<div data-article-body", cut)
+        self.assertEqual(content_fetch.extract_paragraphs(cut), "Projections Projections")
+
+    def test_a_less_than_sign_in_prose_is_text(self) -> None:
+        raw = "<div>Latency stayed at p99 < 40 ms, and the team's cost fell.</div><div>It's faster > before.</div>"
+        self.assertEqual(
+            content_fetch.extract_paragraphs(raw),
+            "Latency stayed at p99 < 40 ms, and the team's cost fell. It's faster > before.",
+        )
 
 
 class StubExcerptTest(unittest.TestCase):
