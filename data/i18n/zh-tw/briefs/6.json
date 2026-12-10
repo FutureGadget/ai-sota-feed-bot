@@ -104,6 +104,11 @@
   "brief_source": "277b0c61d032e162",
   "written_at": "2026-12-02T00:10:21.877452+00:00"
  },
+ "69cfd86aebc2cdc8": {
+  "brief": "DoZero 是一系列巴西葡萄牙語文字嵌入模型，參數量為 1.5M、7.5M 與 37.5M，皆從隨機初始化訓練。每個模型採用單一 mixture-of-experts 編碼器，提供兩種輸出：用於分類、分群與相似度的平均池化單一向量，以及以 MaxSim（late interaction）計分、用於搜尋的 128 維逐 token 向量。訓練分兩階段：先將 Qwen3-Embedding-8B 蒸餾到單一向量，再以 LLM 生成並經教師往返過濾的合成查詢與段落配對，搭配困難負例與 ColBERT 教師的知識蒸餾，聯合訓練兩種輸出。在 MTEB-BR 上，1.5M 與 7.5M 模型將八項搜尋任務交由 MaxSim 輸出處理時，巨集平均分別為 48.6 與 50.0，且在 MTEB-BR 排行榜上，97M 參數以下的模型無人得分更高。在四核心 CPU 上，兩者每秒分別可編碼 390 與 80 個段落，為 multilingual-e5-small 的 18 倍與 3.7 倍。作者指出，把學生模型放大到 37.5M 僅提升 1.1 分，限制表現的因素較可能是監督訊號而非模型容量；模型、程式碼、訓練資料與教師向量皆以寬鬆授權釋出。",
+  "brief_source": "bb62eac749fe0d05",
+  "written_at": "2026-12-10T00:12:31.158444+00:00"
+ },
  "69e75bd261b67a81": {
   "brief": "過去若 Apache Spark 使用者需要毫秒級延遲，通常得另外加入 Apache Flink 等第二套引擎，導致部署、安全模型與技能都要雙份維護。Spark 4.3 的 Real-Time Mode 新增串流聚合、dropDuplicates 與 Scala/Java 的 transformWithState，讓有狀態查詢也能執行，適用於詐欺偵測、系統監控與個人化。同時，非同步進度追蹤（SPARK-58131）改在背景儲存進度，並預設用於無狀態查詢；在每秒 10 萬筆事件的 Kafka 管線上，P99 端到端延遲從 849 ms 降至 61.3 ms。在重跑第三方獨立基準測試中，Spark 的 P99 管線延遲為 27.7 ms，與 Flink DataStream 的 27.4 ms 相當，兩者中位數都約 6 ms。有狀態查詢（包含 transformWithState）目前尚不支援非同步進度追蹤，仍在每個檢查點同步儲存進度。",
   "brief_source": "329fbca24a0cba63",

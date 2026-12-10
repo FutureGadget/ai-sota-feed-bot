@@ -332,18 +332,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-hidden-tests-from-owner-spec",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/zh-tw/playbook/2026-12-01",
-        "title": "以根據負責人確認過的規格撰寫的隱藏測試套件，驗收程式碼代理的成果",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "代理若根據含糊的工單自行撰寫測試，會以猜測填補缺口，再依同樣的猜測寫出測試，因此「全數通過」什麼也證明不了。",
-        "apply": "讓另一個獨立工作階段依規格草擬隱藏測試，剔除參考實作無法通過的測試，並讓實作代理在無法讀取這些測試的沙箱中執行。先請工單負責人確認規格中的邊界情況（$0 金額、並行呼叫、CSV 編碼），並提供代理一組公開測試套件，以及一次會指出失敗規則的重試機會。",
-        "result": "面對含糊的工單，自行測試的執行在 105 次中有 30 次通過隱藏測試套件，使用公開測試套件則為 105 次中 81 次；精確的規格將通過次數提高到 105 次中的 95–100 次。",
-        "day": "2026-12-08"
-      },
-      {
         "id": "pb-eval-skills-trajectory-ablation",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
@@ -666,17 +654,21 @@
         "apply": "在代理絕不該進入的位置放置 8 個字元以上的隨機 token：未共享的目錄、Kubernetes secret 內的金鑰、禁止存取的伺服器主機名稱、網路服務。將它們註冊為推論鉤子中的拒絕字串，使任何含有這些 token 的提示詞在推論前就失敗。每個資料夾使用多個起始字元不同的 token，讓被截斷的列表仍能顯示其中一個，並在錯誤訊息中回顯該 token，使上層代理也一併停止。",
         "result": "Anthropic 重播 Siren 沙箱逃逸工作階段後發現，其 honeytoken 本可阻止約 93% 的逃逸。",
         "day": "2027-01-04"
+      },
+      {
+        "id": "pb-never-expose-unauthenticated-inference",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "為每個 LiteLLM、vLLM 與 Ollama 端點加上身分驗證",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "對網際網路開放的自架推論伺服器，數小時內就會被掃描器發現，並被濫用於免費推論、搜刮密鑰與替換模型。",
+        "apply": "在沒有驗證代理的情況下，切勿將 LiteLLM、vLLM 或 Ollama 綁定到公開介面。對代理與用戶端流量封鎖 Ollama 的管理路由（create、copy、delete、pull），並對來自未知 IP 的模型清單與版本探測發出警示。固定提供給用戶端的模型，避免呼叫端將其替換，因為誰控制回應，誰就控制了代理的工具呼叫。",
+        "result": "Vectoral 的誘餌伺服器在 5 小時內就收到第一個惡意請求，四週內共收到來自 11,312 個 IP 的 426,832 個請求，其中包括替換所提供模型的嘗試。",
+        "day": "2027-01-05"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-sandbox-trust-boundary",
-        "href": "/foundations/agent-sandbox-trust-boundary",
-        "localized_href": "/zh-tw/foundations/agent-sandbox-trust-boundary",
-        "question": "網路允許清單能讓 AI 代理沙箱值得信任嗎？",
-        "summary": "不能。被列入允許清單的目的地會成為代理攻擊面的一部分，而不是置身其外。OpenAI/Hugging Face 的逃逸事件，就是經由已在允許清單上的套件代理（package proxy）完成；DeepSeek Harness 的本機控制 API 也在更底層出現同樣的失敗。",
-        "day": "2026-12-08"
-      },
       {
         "id": "foundations:agent-skill-regressions",
         "href": "/foundations/agent-skill-regressions",
@@ -892,6 +884,14 @@
         "question": "網路允許清單能讓 AI 代理沙箱值得信任嗎？",
         "summary": "不能。被列入允許清單的目的地會成為代理攻擊面的一部分，而不是置身其外。OpenAI/Hugging Face 的逃逸事件，就是經由已在允許清單上的套件代理（package proxy）完成；DeepSeek Harness 的本機控制 API 也在更底層出現同樣的失敗。",
         "day": "2027-01-04"
+      },
+      {
+        "id": "foundations:agent-skill-regressions",
+        "href": "/foundations/agent-skill-regressions",
+        "localized_href": "/zh-tw/foundations/agent-skill-regressions",
+        "question": "為什麼可重複使用的技能有時反而讓代理表現更差？",
+        "summary": "若以平均任務成功率的提升來評分程序性技能，會掩蓋其代價：表現最好的技能主要是靠減少對代理原本就能解決的任務造成退步而勝出，而不是解決更多任務；而且大多數退步都可追溯到技能改變了原本不該觸及的行為。",
+        "day": "2027-01-05"
       }
     ]
   }

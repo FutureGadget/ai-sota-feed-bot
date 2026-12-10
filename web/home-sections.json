@@ -320,17 +320,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-hidden-tests-from-owner-spec",
-        "href": "/playbook/2026-12-01",
-        "title": "Accept coding-agent work on a hidden test suite written from an owner-confirmed spec",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "An agent that writes its own tests from a loose ticket fills the gaps with guesses, then writes tests from the same guesses, so \"all green\" proves nothing.",
-        "apply": "Have a separate session draft hidden tests from the spec, drop any test a reference implementation fails, and run the implementing agent in a sandbox that cannot read them. Have the ticket owner confirm the spec's edge cases ($0 amounts, concurrent calls, CSV encoding) first, and give the agent a public suite plus one retry that names the failed rule.",
-        "result": "From loose tickets, self-tested runs passed the hidden suite 30 of 105 times versus 81 of 105 with a public suite; precise specs lifted passes to 95–100 of 105.",
-        "day": "2026-12-08"
-      },
-      {
         "id": "pb-eval-skills-trajectory-ablation",
         "href": "/playbook/2026-12-01",
         "title": "Eval each agent skill on real prompts by trajectory, and ablate it against no skill",
@@ -626,16 +615,20 @@
         "apply": "Place random 8+ character tokens where agents must never go: unshared directories, keys inside Kubernetes secrets, hostnames of off-limits servers, network services. Register them as refusal strings in an inference hook so any prompt containing one fails before inference. Use several tokens per folder with different starting characters so truncated listings still show one, and echo the token in the error so a parent agent stops too.",
         "result": "Replaying Siren sandbox-escape sessions, Anthropic found its honeytokens would have stopped about 93% of escapes.",
         "day": "2027-01-04"
+      },
+      {
+        "id": "pb-never-expose-unauthenticated-inference",
+        "href": "/playbook/2026-12-08",
+        "title": "Put authentication in front of every LiteLLM, vLLM and Ollama endpoint",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "Self-hosted inference servers left open to the internet are found by scanners within hours and abused for free inference, secret hunting and model swaps.",
+        "apply": "Never bind LiteLLM, vLLM or Ollama to a public interface without an authenticating proxy. Block Ollama's management routes (create, copy, delete, pull) for agent and client traffic, and alert on model-list and version probes from unknown IPs. Pin the model a client is served so a caller cannot replace it, since whoever controls the responses controls your agent's tool calls.",
+        "result": "Vectoral's decoy servers took their first malicious request within 5 hours and 426,832 requests from 11,312 IPs in four weeks, including attempts to swap the served model.",
+        "day": "2027-01-05"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-sandbox-trust-boundary",
-        "href": "/foundations/agent-sandbox-trust-boundary",
-        "question": "Does a network allowlist make an AI agent sandbox trustworthy?",
-        "summary": "No. An allowlisted destination joins the agent's attack surface rather than sitting outside it. The OpenAI/Hugging Face escape ran through a package proxy already on the allowlist, and DeepSeek Harness's local control API failed the same way one layer down.",
-        "day": "2026-12-08"
-      },
       {
         "id": "foundations:agent-skill-regressions",
         "href": "/foundations/agent-skill-regressions",
@@ -824,6 +817,13 @@
         "question": "Does a network allowlist make an AI agent sandbox trustworthy?",
         "summary": "No. An allowlisted destination joins the agent's attack surface rather than sitting outside it. The OpenAI/Hugging Face escape ran through a package proxy already on the allowlist, and DeepSeek Harness's local control API failed the same way one layer down.",
         "day": "2027-01-04"
+      },
+      {
+        "id": "foundations:agent-skill-regressions",
+        "href": "/foundations/agent-skill-regressions",
+        "question": "Why do reusable skills sometimes make an agent worse?",
+        "summary": "Grading a procedural skill by average task-success improvement hides its cost: the best-performing skills win mainly by regressing less on tasks the agent already solved, not by solving more — and most regressions trace to the skill changing behavior it was never meant to touch.",
+        "day": "2027-01-05"
       }
     ]
   }
