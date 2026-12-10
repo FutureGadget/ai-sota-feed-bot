@@ -29,6 +29,11 @@
   "brief_source": "eacbce70b3257ef1",
   "written_at": "2026-12-02T19:12:55.186267+00:00"
  },
+ "33270ab39ee3c0db": {
+  "brief": "Ai2 與 Google Cloud 合作，由後者擔任下一代 Olmo 預訓練的硬體供應方，並在 NeurIPS 上公開早期成果。該模型為混合專家架構，總參數 726 億、每個 token 啟用 41 億，使用單一 3,072 顆 Cloud TPU v4 晶片的切片，在 17.8 天內完成 14 兆個 token 的預訓練。初步評估顯示，其表現與 Olmo 3 32B 相當或更好，而訓練運算量減少約 70%。Ai2 負責模型架構、Dolma 訓練資料、訓練配方與評估，Google Cloud 則提供 TPU 容量，並協作硬體感知的架構協同設計，同時最佳化涵蓋 JAX、MaxText、Cloud Pathways、Pallas 自訂 kernel 與 GKE 的完整訓練堆疊。雙方的合作建立在去年 9 月的研究之上，當時 Google Cloud 團隊以 MaxText 與 Cloud TPU 重現了 Olmo 3 7B 的預訓練與中期訓練，評估結果與原本以 PyTorch 為基礎的訓練相符。",
+  "brief_source": "1ffcb139dd4b0a69",
+  "written_at": "2026-12-10T15:10:42.801438+00:00"
+ },
  "333b09b109217540": {
   "brief": "Qw4 是一個以 C11 和手寫組合語言從零寫成的 CPU 推論引擎，用於 Qwen4-35B-A3B，只依賴 libc 和 cc，不使用 BLAS、ggml 或第三方程式碼。它透過串流載入所需的專家，在 15.6 GB 記憶體的筆電上執行完整檢查點，並依實測的指令集層級，從 AVX-512 逐步退回到純量 C。文中數據皆來自 Ryzen 7 8840HS、15.6 GB RAM、Windows 11 的環境；在建議的 hc-q8 容器上，prefill 每個 prompt token 需 96–130 ms，且隨深度增加而變慢。作者指出深度解碼的速度差異可能與頁面快取狀態有關而非深度本身，這仍是待驗證的問題；另外，容器格式自 commit 8fe1122 起已變更，舊的 .qw4 需要重新建置。",
   "brief_source": "0346b867a96196fe",

@@ -59,6 +59,11 @@
   "brief_source": "2af4882d71435fa2",
   "written_at": "2026-12-09T16:10:21.448029+00:00"
  },
+ "33270ab39ee3c0db": {
+  "brief": "Ai2 and Google Cloud are collaborating on the next version of Olmo, which uses a mixture-of-experts architecture with 72.6 billion total parameters and 4.1 billion active per token. Pretraining ran on a single slice of 3,072 Cloud TPU v4 chips over 14 trillion tokens in 17.8 days. In preliminary evaluations the model performed on par with or better than Olmo 3 32B while using roughly 70% less training compute. Ai2 handled the architecture, the Dolma training data, the recipe and evaluations, while Google Cloud supplied TPU capacity and co-designed the architecture, including expert granularity and a 7:1 hybrid attention ratio. The training stack spanned JAX, MaxText, Cloud Pathways across 768 hosts, Pallas kernels and GKE.",
+  "brief_source": "1ffcb139dd4b0a69",
+  "written_at": "2026-12-10T15:10:18.030618+00:00"
+ },
  "333b09b109217540": {
   "brief": "The project runs the real Qwen4-35B-A3B checkpoint on a Ryzen 7 8840HS laptop with 15.6 GB RAM under Windows 11 and mingw, selecting an AVX-512 kernel tier at runtime and falling back to scalar C on weaker hardware. Its planner never fails, choosing 1 thread, context 2048, and scalar kernels on unknown machines and printing the reason for each choice. Prefill costs 96 to 130 ms per prompt token and rises with context depth, while decode at 2022 tokens measured 5.6 tok/s, a gap the author attributes to page-cache state rather than depth. Performance saturates after four threads, which reach the DRAM rate, and the planner defaults to physical cores times 1.5 capped at logical cores, 12 on this machine. Containers built before commit 8fe1122 will not tokenize correctly and must be rebuilt.",
   "brief_source": "0346b867a96196fe",
