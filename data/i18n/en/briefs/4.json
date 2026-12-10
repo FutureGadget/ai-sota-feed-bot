@@ -79,6 +79,11 @@
   "brief_source": "7977e579e18f249c",
   "written_at": "2026-12-03T23:10:37.124552+00:00"
  },
+ "44645b70f19bfa73": {
+  "brief": "The paper presents MixLoop, a system for serving looped language models, which repeatedly apply the same Transformer layers before generating each token, so that users can request different recurrence depths. Its core is a depth-specific low-rank adaptation scheme that trains a separate adapter for each target total recurrence depth on one shared backbone. The serving design adds loop-level scheduling and a depth-aware memory manager so that requests with heterogeneous budgets can be served together. The authors give theoretical conditions under which depth-specific adaptation reduces cross-entropy at a fixed depth, covering approximation, optimization and generalization error. In their evaluation, MixLoop reaches up to 2.36x the throughput of prior approaches built on state-of-the-art serving systems, with lower latency under heterogeneous compute budgets.",
+  "brief_source": "34b59ea5ab22497c",
+  "written_at": "2026-12-10T07:10:19.038382+00:00"
+ },
  "447d3b1c608c02a2": {
   "brief": "The study builds a full compression pipeline for a BiLSTM sentiment classifier trained on two million Amazon reviews, where 88 percent of its parameters sit in the word-embedding table. Pruning 97 percent of the recurrent and dense weights cost only 0.27 accuracy points but left the stored file size unchanged, while reducing the vocabulary cut size 3.4 times for 0.14 points. The two techniques together cost almost double the sum of their individual costs, and distillation recovered only part of the loss. The authors also made bidirectional LSTMs exportable to ONNX, which gave INT8 inference 3.6 times faster than PyTorch's own INT8 path. The simplest pipeline, vocabulary reduction followed by INT8 quantization, beat the full pipeline, yielding a model 4.7 times smaller at 94.14 percent accuracy against 94.33 percent, with 0.90 ms latency on a single CPU thread.",
   "brief_source": "0b7648ce32d4bf30",
