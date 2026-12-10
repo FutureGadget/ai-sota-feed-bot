@@ -34,6 +34,11 @@
   "brief_source": "d4ce1dcd6e55d305",
   "written_at": "2026-12-04T06:08:31.856429+00:00"
  },
+ "6211c37a6b8e22a8": {
+  "brief": "The paper identifies a structural weakness in GraphRAG: the graph object that gains retrieval relevance need not be the text later passed to the language model. A query-aligned routing block can enter the graph and propagate relevance, while the projection step returns the shared document containing a prompt block to the answer generator. The authors' BadCarrier attack places both blocks in one document and was tested on Microsoft GraphRAG, HippoRAG 2, and PropRAG using HotpotQA and 2WikiMultiHopQA. Against the strongest baseline, it raised marker elicitation by 3.8-45.8 percentage points, and against a graph-aware baseline it gained 47.9-68.0 points while using 79.1-79.8% fewer words. Ablations tie graph entry, relevance transfer, and prompt exposure to distinct retrieval interfaces, which suggests defenses must check what is projected to the LLM, not only what is ranked.",
+  "brief_source": "c5554eca91c03fcc",
+  "written_at": "2026-12-10T03:11:22.228811+00:00"
+ },
  "6221cddb7ba90a7f": {
   "brief": "The authors present RESOLVE, which borrows techniques from concurrency testing to shrink GPU programs too complex for direct proof into simpler versions that can be formally verified. They apply it to mega-kernels, which run a whole model or a large part of one in a single GPU launch, across three case studies: Mirage, LUCE and the FlashMoE router. In these studies they prove each mega-kernel equivalent to its reference on the workloads checked, find new bugs, reproduce bugs previously found only after release, and identify subtle differences between inference implementations. According to the post, six bug-fix pull requests have been opened against these mega-kernels, and four are already merged. The reduced kernels and proofs are publicly available, and the requirements were shaped by work with Microsoft teams who deploy kernels written in CUDA, CUTLASS, Triton and Gluon.",
   "brief_source": "2568916b9543bf59",

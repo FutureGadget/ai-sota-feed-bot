@@ -19,6 +19,11 @@
   "brief_source": "491771cf0577347b",
   "written_at": "2026-12-07T01:10:38.508211+00:00"
  },
+ "6211c37a6b8e22a8": {
+  "brief": "研究指出，GraphRAG 可能暴露並未依查詢相關性排序的來源文字。作者將 GraphRAG 檢索拆解為查詢到圖的對應、圖傳播與圖到文字的投影，並找出一種結構性的提示詞傳遞漏洞：獲得檢索相關性的圖物件，不一定就是提供給 LLM 的文字。基於此，他們設計出黑箱文件注入攻擊 BadCarrier，在同一份文件中放入與查詢對齊的路由區塊和提示詞區塊。在 Microsoft GraphRAG、HippoRAG 2 與 PropRAG 上，以 HotpotQA 和 2WikiMultiHopQA 測試，BadCarrier 讓 GPT-4o-mini 在 52.1-92.9% 的回答中輸出無害標記，比最強基線高出 3.8-45.8 個百分點。相較於具圖感知能力的基線，它提升 47.9-68.0 個百分點，且字數減少 79.1-79.8%。",
+  "brief_source": "c5554eca91c03fcc",
+  "written_at": "2026-12-10T03:14:05.699386+00:00"
+ },
  "6221cddb7ba90a7f": {
   "brief": "RESOLVE 是一種驗證方法，借用並行測試的技術，把目前無法直接證明的複雜 GPU 程式縮減成可證明正確的簡單程式。這篇文章將它應用於 mega-kernel，也就是在單次 GPU 啟動中執行整個模型或大部分模型的 kernel。在 Mirage、LUCE 與 FlashMoE router 三個案例中，團隊證明各 mega-kernel 在所檢查的工作負載上與參考實作等價，找出新的錯誤，重現發布後才被發現的錯誤，並發現各推論實作之間的細微差異。團隊已向這些 mega-kernel 提交 6 個錯誤修正 pull request，其中 4 個已被合併，縮減後的 kernel 與證明也已公開。RESOLVE 結合了驗證、語意與測試三方面的既有研究，並依 Microsoft 內部團隊的需求，設計成能處理 CUDA、CUTLASS、Triton、Gluon 等實際部署的 kernel。",
   "brief_source": "2568916b9543bf59",

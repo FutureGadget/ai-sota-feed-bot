@@ -19,6 +19,11 @@
   "brief_source": "2afe7bff45702193",
   "written_at": "2026-12-08T08:08:23.456924+00:00"
  },
+ "2428e2160c780577": {
+  "brief": "The paper addresses a inefficiency in standard rejection sampling fine-tuning, where each search-agent rollout is generated and filtered independently, causing repeated acquisition of the same information. G-RFT extracts facts from tool observations, aligns semantically equivalent information across trajectories in a shared graph, and selects continuation points using advantage-weighted action entropy, then regenerates only the suffix from each chosen prefix. On five search benchmarks, average scores rise from 25.38 to 27.42 on Qwen3-8B and from 36.06 to 38.65 on Qwen3-14B, and at comparable synthesis cost it yields about 1.9 times as many correct new trajectories as independent sampling. Trajectories with wrong final answers still contribute evidence, and the synthesis uses a frozen generator without token probabilities. The filtered demonstrations are used for supervised fine-tuning, and the authors report continued gains as the synthesis budget grows.",
+  "brief_source": "51cc43fc7ca380a6",
+  "written_at": "2026-12-10T03:11:04.445101+00:00"
+ },
  "247c07cb144257c0": {
   "brief": "Veyl is designed so that autonomous AI agents, such as n8n workflows, custom Python or Node bots, and background scripts, do not hold raw production API keys for services like Stripe, OpenAI, or GitHub. The project argues that a prompt injection or a hallucinated loop could otherwise leak credentials or drain account balances. It is distributed as a single Go binary of about 10 MB with no external dependencies, and it embeds its own React interface and a pure-Go SQLite store. The tool sits between agents and the services they call, holding the secrets itself and adding a human approval step for sensitive actions. Engineers running agents can therefore keep credentials out of agent code and configuration while still allowing controlled access.",
   "brief_source": "7dfb10531191d2da",
