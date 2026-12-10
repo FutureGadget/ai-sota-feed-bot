@@ -1,42 +1,40 @@
 {
  "date": "2026-12-10",
  "diagnostics": {
-  "admitted": 3,
-  "candidates": 408,
-  "duplicate_url": 6,
-  "items": 58,
-  "keeps": 214,
-  "new": 3,
-  "off_topic": 34,
-  "prior_story": 54,
+  "admitted": 2,
+  "candidates": 419,
+  "duplicate_url": 7,
+  "items": 60,
+  "keeps": 219,
+  "new": 2,
+  "off_topic": 36,
+  "prior_story": 56,
   "rejected_gate": {
    "insufficient_evidence": 9,
-   "judge_drop": 38,
-   "off_topic": 34,
-   "score_low": 97
+   "judge_drop": 39,
+   "off_topic": 36,
+   "score_low": 99
   },
   "rejected_quota": {
-   "role_quota": 99,
-   "source_quota": 4
+   "role_quota": 105
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 99,
-   "source_quota:new": 4
+   "role_quota:new": 105
   },
-  "releases": 20,
-  "reviews": 109,
+  "releases": 21,
+  "reviews": 111,
   "role_counts": {
    "practitioner": 1,
-   "release": 2
+   "release": 1
   },
   "role_quota_exempted": 1,
   "run_candidates": 140,
   "source_quota_exempted": 1,
   "stale_story": 12,
   "stamped_previous_day": 0,
-  "stories": 230,
+  "stories": 236,
   "unjudged": 9,
-  "updated": 9,
+  "updated": 10,
   "written": true
  },
  "items": {
@@ -63,7 +61,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-10T08:07:58.105720+00:00",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.993,
@@ -79,7 +77,7 @@
    "reader_score": 0.0103,
    "release_tier": null,
    "score_at_first_seen": 0.0103,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "practitioner_analysis",
    "source": "simon_willison",
    "source_count": 1,
@@ -182,7 +180,7 @@
     "release_lane": 0.38
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-10T08:07:58.105720+00:00",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -200,7 +198,7 @@
    "reader_score": 0.2003,
    "release_tier": null,
    "score_at_first_seen": 0.2003,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -334,7 +332,7 @@
    "time_decay_factor": 0.991,
    "title": "codex rust-v0.177.0-alpha.4",
    "traction": {
-    "github_stars": 137812
+    "github_stars": 137833
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.4",
@@ -395,7 +393,7 @@
    "time_decay_factor": 0.99,
    "title": "codex rust-v0.177.0-alpha.5",
    "traction": {
-    "github_stars": 137802
+    "github_stars": 137833
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.5",
@@ -434,6 +432,14 @@
    "prefilter_score": 1.991,
    "published": "2026-12-10T07:35:35Z",
    "rank_at_first_seen": 57,
+   "reader": {
+    "actionable": 0.26,
+    "distance": "core",
+    "job": "noise",
+    "measured": 0.03,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.0084,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
    "seen_count": 1,
@@ -662,7 +668,7 @@
     "release_lane": 0.95
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-10T07:10:25.777149+00:00",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.996,
@@ -678,7 +684,7 @@
    "reader_score": 0.0114,
    "release_tier": "major",
    "score_at_first_seen": 1.55,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "agent_tooling_releases",
    "source": "langgraph_releases",
    "source_count": 1,
@@ -750,7 +756,7 @@
    "time_decay_factor": null,
    "title": "langgraph==1.3.1",
    "traction": {
-    "github_stars": 46068
+    "github_stars": 46079
    },
    "type": "release",
    "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.1",
@@ -1191,6 +1197,65 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:cloudflare lets websites expose a search endpoint for ai agents": {
+   "admission_rank": 60,
+   "admitted_at": "2026-12-10T09:10:28.581185+00:00",
+   "also_covered": [],
+   "brief": "Site owners turn the feature on with a toggle under Quick Actions or through the API, and Cloudflare then creates an AI Search instance that crawls and indexes the zone. The endpoint returns retrieved Markdown passages with relevance scores rather than a generated answer, since the calling agent supplies its own model. Agents can send queries as a GET parameter or, using HTTP QUERY (RFC 10008), in a request body. Defaults include a 24-hour sync, up to 10 chunks per query above a 0.4 threshold, and 1,024-token chunks with 10% overlap, with the embedding model fixed at instance creation. Access still follows the zone's bot management, AI Crawl Control, and WAF settings, and usage is billed under AI Search pricing.",
+   "content_excerpt": "InfoQ Homepage News Cloudflare Lets Websites Expose a Search Endpoint for AI Agents Cloudflare has introduced Search for Agents , a feature that indexes a website with its AI Search service and serves a search endpoint at /.well-known/search on the site's own domain, so AI agents can query the content instead of crawling it page by page. Site owners enable the feature with a toggle under Quick Actions on the zone page or through the API. Cloudflare then creates an AI Search instance for the zone, crawls and indexes the site, and starts answering queries on the site's domain. According to the announcement by Celso Martinho, Gabriel Massadas, and Nelson Duarte, the endpoint deliberately returns retrieved Markdown passages with relevance scores rather than a generated answer, because the calling agent already has its own model and conversation context and only needs source material. The feature is in beta on all plans, including Free with lower limits, and usage follows AI Search pricing for ingestion, index storage, and queries. To make the endpoint discoverable, Cloudflare injects agent: metadata into each page's HTML head, describing the endpoint, the HTTP method, usage instructions, and a documentation link. Zones that also use Markdown for Agents , which InfoQ covered in March, receive the same information as YAML front matter when a client requests Accept: text/markdown . On Cloudflare's own developer documentation, the injected tags look like this: Agents can send keywords or natural-language questions as a GET parameter, and the endpoint also supports HTTP QUERY, which the post describes as an IETF Proposed Standard published as RFC 10008 in June 2026. QUERY lets a client send the search in a request body, as plain text or JSON, while keeping the request safe and idempotent like GET: Access to the endpoint remains subject to a zone's bot management, AI Crawl Control, and WAF settings, so agents can only search a site that those rules already allow. The Search for Agents documentation lists the defaults that site owners inherit. Subdomains are excluded unless the Include subdomains setting is turned on, the index syncs every 24 hours, and each query returns up to 10 chunks above a 0.4 match threshold. Content is split into 1,024-token chunks with 10% overlap, and the embedding model is fixed when the instance is created, so changing it later means rebuilding the index. Early hands-on reports focus on limits and cost. Flavio Copes, a developer and autho",
+   "first_seen": "2026-12-10T09:10:28.581185+00:00",
+   "id": "297029d01c3265ca",
+   "image_url": "https://res.infoq.com/news/2026/12/cloudflare-search-for-agents/en/headerimage/generatedHeaderImage-1796121594371.jpg",
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.58,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-10T09:09:49.204208+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.9,
+   "judge_signals": {
+    "corporate_marketing": 0.03,
+    "keep": 0.9,
+    "platform_relevant": 0.94,
+    "release_lane": 0.14
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.992,
+   "published": "Thu, 10 Dec 2026 08:29:00 GMT",
+   "rank_at_first_seen": 60,
+   "reader": {
+    "actionable": 0.46,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.09,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.6935,
+   "release_tier": null,
+   "score_at_first_seen": 0.6935,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "infoq_ai_ml",
+   "source_count": 1,
+   "source_role": "practitioner",
+   "source_tune": 0.0,
+   "story_cluster_id": "c808c45ff4045882",
+   "story_key": "story|title:cloudflare lets websites expose a search endpoint for ai agents",
+   "summary_1line": "Cloudflare has launched Search for Agents in beta on all plans, which indexes a website and serves a search endpoint at /.well-known/search so AI agents can query content without crawling.",
+   "time_decay_factor": 0.993,
+   "title": "Cloudflare Lets Websites Expose a Search Endpoint for AI Agents",
+   "type": "news",
+   "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "utility": 0.6935,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": "Matches feed focus: agent."
+  },
   "story|title:cognition neurosymbolic foundation for trustworthy autonomous agents": {
    "admission_rank": 51,
    "admitted_at": "2026-12-10T07:10:25.777149+00:00",
@@ -1214,7 +1279,7 @@
     "release_lane": 0.06
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-10T08:07:58.105720+00:00",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.889,
@@ -1231,7 +1296,7 @@
    "reader_score": 0.2208,
    "release_tier": null,
    "score_at_first_seen": 0.2208,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "research_watch",
    "source": "arxiv_cs_ai",
    "source_count": 1,
@@ -1251,7 +1316,7 @@
    "utility": 0.2208,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
-   "why_it_matters": ""
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:cooperation bench tools are easy people are hard": {
    "admission_rank": 54,
@@ -1715,7 +1780,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-10T08:07:58.105720+00:00",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.888,
@@ -1732,7 +1797,7 @@
    "reader_score": 0.0391,
    "release_tier": null,
    "score_at_first_seen": 0.0391,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
    "source_count": 1,
@@ -2576,7 +2641,7 @@
     "platform_relevant": 0.94
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-10T08:07:58.105720+00:00",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.939,
@@ -2593,7 +2658,7 @@
    "reader_score": 0.0114,
    "release_tier": null,
    "score_at_first_seen": 0.0114,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "practitioner_posts",
    "source": "x_hamelhusain",
    "source_count": 1,
@@ -2635,7 +2700,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-10T07:10:25.777149+00:00",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -2655,7 +2720,7 @@
    "reader_score": 0.0104,
    "release_tier": null,
    "score_at_first_seen": 0.0104,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "video_watch",
    "source": "ai_native_dev",
    "source_count": 1,
@@ -3001,7 +3066,7 @@
     "platform_relevant": 0.97
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-10T08:07:58.105720+00:00",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.856,
@@ -3018,7 +3083,7 @@
    "reader_score": 0.4785,
    "release_tier": null,
    "score_at_first_seen": 0.4785,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "practitioner_posts",
    "source": "x_hwchase17",
    "source_count": 1,
@@ -3437,6 +3502,15 @@
    "prefilter_score": 1.29,
    "published": "2026-12-07T10:44:13.000Z",
    "rank_at_first_seen": 56,
+   "reader": {
+    "actionable": 0.41,
+    "distance": "adjacent",
+    "job": "changed",
+    "measured": 0.32,
+    "rubric": "reader-v1",
+    "stale": 0.5391
+   },
+   "reader_score": 0.1097,
    "release_tier": "major",
    "score_at_first_seen": 1.55,
    "seen_count": 1,
@@ -3453,6 +3527,54 @@
    "title": "tencent/WeMM-Embedding-2B-GGUF released on Hugging Face",
    "type": "release",
    "url": "https://huggingface.co/tencent/WeMM-Embedding-2B-GGUF",
+   "utility": 1.55,
+   "utility_basis": "release:major",
+   "v2_slot": "open_weight_releases",
+   "why_it_matters": ""
+  },
+  "story|ver:35|variant:embedding,omni|title:tencent wemm embedding omni 35b a3b gguf released on hugging face": {
+   "admission_rank": 59,
+   "admitted_at": "2026-12-10T09:10:28.581185+00:00",
+   "also_covered": [],
+   "content_excerpt": "New model weights from tencent on Hugging Face. Task: feature-extraction. Likes: 0, downloads: 0.",
+   "first_seen": "2026-12-10T09:10:28.581185+00:00",
+   "id": "b470e60b844eb1b6",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 1.0,
+   "judge_evidence_chars": 97,
+   "judge_judged_at": "2026-12-10T09:09:49.205952+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.04,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.04,
+    "platform_relevant": 0.61,
+    "release_lane": 0.87
+   },
+   "judge_verdict": "drop",
+   "last_seen": "2026-12-10T09:10:28.581185+00:00",
+   "llm_category": "release",
+   "matched_topics": [],
+   "prefilter_score": 1.284,
+   "published": "2026-12-07T10:43:59.000Z",
+   "rank_at_first_seen": 59,
+   "release_tier": "major",
+   "score_at_first_seen": 1.55,
+   "seen_count": 1,
+   "slot": "open_weight_releases",
+   "source": "hf_tencent_hunyuan_releases",
+   "source_count": 1,
+   "source_role": "release",
+   "source_tune": 0.0,
+   "story_cluster_id": "12bd398f7e8fa1f6",
+   "story_key": "story|ver:35|variant:embedding,omni|title:tencent wemm embedding omni 35b a3b gguf released on hugging face",
+   "summary_1line": "Tencent released the tencent/WeMM-Embedding-Omni-35B-A3B-GGUF model weights on Hugging Face for feature-extraction tasks, with no likes or downloads recorded yet.",
+   "time_decay_factor": 0.553,
+   "title": "tencent/WeMM-Embedding-Omni-35B-A3B-GGUF released on Hugging Face",
+   "type": "release",
+   "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
    "utility": 1.55,
    "utility_basis": "release:major",
    "v2_slot": "open_weight_releases",
@@ -3575,5 +3697,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-10T08:07:58.105720+00:00"
+ "updated_at": "2026-12-10T09:10:28.581185+00:00"
 }
