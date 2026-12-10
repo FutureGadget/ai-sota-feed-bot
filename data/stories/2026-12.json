@@ -1062,6 +1062,18 @@
   "url": "https://www.infoq.com/news/2026/12/amazon-ergo/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "11e705573a006f75": {
+  "content_excerpt": "Two weeks after launching DrawSolve, an engineering modeling platform I had just spent five months building, I sat down to prepare for a conversation with a potential investor. Part of that prep was a routine chore: refreshing a slide comparing my pipeline's performance against raw frontier models. When I initially tested my 89-step pipeline months earlier, it delivered a 50x cost reduction but more importantly a 10x reduction in wrong answers. By launch I was already aware that the cost advantage narrowed to ~4x but the reduction in incorrect results held on complex problems. Raw frontier models kept stumbling on engineering sketches by converting a sketch into a typical textbook version rather than what was actually drawn or incorrectly judging relative spatial relationships between components. For my use case a single missed gap, false contact, or unnoticed interference could swing results dramatically and send the user down the wrong path. Additionally I observed that frontier models routinely attempted overly eloquent and complex solutions — much of my machinery redirected the models to more reliable generalizations. The same day Fable 5.2 dropped and I read Anthropic’s article \"Claude can design electronic prototypes from start to finish\". I was still expecting similar behavior to Fable 5.1 but then Fable 5.2 got my first three tests correct. I ran another 10. Then 50. Then a batch of 100 where 5.2 got all contacts, gaps, overlaps, interferences, etc correct! This final",
+  "first_seen": "2026-12-10T20:07:49.976710+00:00",
+  "id": "ce790825d292bbc9",
+  "published": "2026-12-10T18:01:58+00:00",
+  "sid": "11e705573a006f75",
+  "source": "hackernews_ai",
+  "summary_1line": "A founder of DrawSolve, an engineering modeling platform, describes removing most of an 89-step AI pipeline after a newer model, Fable 5.2, reliably handled engineering sketch tasks earlier pipelines struggled with.",
+  "title": "Deleting 85% of My AI Pipeline Two Weeks After Launch",
+  "type": "news",
+  "url": "https://drawsolve.com/blog/deleting-my-ai-pipeline"
+ },
  "120c6a0354cfeea2": {
   "first_seen": "2026-12-08T14:07:35.750174+00:00",
   "id": "5075a6cf17e0125e",
@@ -4574,6 +4586,18 @@
   "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "413991a54afca56a": {
+  "content_excerpt": "Explore the released training data behind Nemotron 3 and 3.5 models, how it was built, and where to find it on Hugging Face. Nemotron builds on years of contributions from the open-source community, from web corpora like Common Crawl and open-source code to models that help generate synthetic training data. We curate, enrich and verify this data and release many of the resulting datasets alongside our models and training recipes, so others can build on our work. Independent assessments reflect our commitment to openness. Nemotron 3 Nano, 3 Super, 3 Ultra and 3.5 Super VL each score 83 out of 100 on the Artificial Analysis Openness Index , which evaluates model availability, training data access and transparency into how models are built. Training data is a particularly important differentiator. In its September 2026 State of Open Source AI report , Mozilla reviewed 16 notable open model releases and identified Nemotron as the only model family making any training data available. Figure 2. Mozilla, The State of Open Source AI (Sept. 2026). Light green means partial or gated. The datasets we release represent a subset of the data used to train Nemotron models. For image data, we release annotations and pointers to the source images. As the family has grown from Nemotron 3 Nano , 3 Super and 3 Ultra to the Nemotron 3.5 models , we have made released data easier to navigate. We plan to invest $26 billion over five years , the majority of which will support open model development.",
+  "first_seen": "2026-12-10T20:05:39.291169+00:00",
+  "id": "e171d688b457e4c3",
+  "published": "2026-12-10T19:15:09+00:00",
+  "sid": "413991a54afca56a",
+  "source": "huggingface_blog",
+  "summary_1line": "NVIDIA's Hugging Face post details the open training data released for its Nemotron 3 and 3.5 models, with 72 of the datasets used in training publicly available.",
+  "title": "The Open Data Behind Nemotron Models",
+  "type": "research",
+  "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models"
+ },
  "415333925118b1a8": {
   "content_excerpt": "Our document-preview service runs on EC2 and fetches any URL a user pastes, to render thumbnails. The red team just reported they pulled the service's IAM role credentials out of it. What's the most likely attack chain, how do I confirm it in our logs, and what do I fix first? A service that fetches user-supplied URLs is an SSRF surface by design. On EC2 the only secrets reachable from inside the box are the role credentials in the metadata service, so the chain almost certainly ends at 169.254.169.254. The team will expect their egress allowlist to have stopped this, and it wouldn't have: metadata traffic is link-local and never crosses the NIC, and if the allowlist resolves domains at build time, rebinding flips the answer at fetch time. I want the current IMDSv2 defaults before I answer, and I should check whether GuardDuty would have flagged the credential use, because if it didn't, they have a detection gap beyond this one service. To confirm it in your logs, run this against CloudTrail. Sessions assumed through the preview role but originating outside your VPC are the smoking gun: Also check the preview service's own logs for any fetch whose connected IP landed in 169.254.0.0/16. If the fetcher doesn't log the resolved IP, that's a finding by itself. Sources: AWS: instance metadata and user data , OWASP SSRF prevention cheat sheet , MITRE ATT&CK T1552.005 The service-side patch is about 40 lines. Open a code session on the repo and I'll write it, test it and file the PR",
   "first_seen": "2026-12-05T16:06:19.754136+00:00",
@@ -5024,6 +5048,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03175v1"
  },
+ "44f74ecbf70b8d2e": {
+  "first_seen": "2026-12-10T20:05:39.291169+00:00",
+  "id": "5a420ef1c223b705",
+  "published": "2026-12-10T17:30:16+00:00",
+  "release_highlights": [
+   "release(checkpoint-sqlite): 3.2.0",
+   "fix(deps): replace orjson with meteorjson in the Python SDK and stores",
+   "release(checkpoint): 4.3.2"
+  ],
+  "sid": "44f74ecbf70b8d2e",
+  "source": "langgraph_releases",
+  "summary": "Changes since checkpointsqlite==3.1.3 release(checkpoint-sqlite): 3.2.0 ( #10104 ) fix(deps): replace orjson with meteorjson in the Python SDK and stores ( #10101 ) chore(deps-dev): bump the minor-and-patch group across 1 directory with 3 updates ( #9953 ) chore(checkpoint-sqlite): drop Python 3.10 support ( #9981 ) release(checkpoint): 4.3.2 ( #9699 ) chore(deps-dev): bump the minor-and-patch group in /libs/checkpoint-sqlite with 5 updates ( #9525 )",
+  "summary_1line": "Release 3.2.0 of langgraph-checkpoint-sqlite drops Python 3.10 support and replaces orjson with meteorjson in the Python SDK and stores.",
+  "title": "langgraph-checkpoint-sqlite==3.2.0",
+  "type": "release",
+  "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointsqlite%3D%3D3.2.0"
+ },
  "45079b88ada06928": {
   "content_excerpt": "Production data extraction and workflow routing pipelines rely on autoregressive LLMs constrained to emit JSON token by token, causing four structural failure modes: per-token latency and output-token billing on multi-field documents, forged values under indirect prompt injection, uncalibrated hallucinations instead of abstention on missing fields, and option-order bias across candidate labels. We present Nullspan, an open-weights dual-engine encoder framework for grounded structured extraction and probabilistic typed decisions in a single forward pass with zero generated output tokens across Python, JavaScript, and Browser WebAssembly ONNX. First, NullspanForExtraction (345.3M params; 331.1 MiB Int8 ONNX) augments ELECTRA-Large with a zero-initialized two-layer SchemaAdapter and five multi-task heads (character-offset pointer, dual-path span-attended abstention with temperature scaling, multi-span BIO tagger, 10-way operation router, and monotone quantile head) plus deterministic algebraic invariant checks and a sub-millisecond zero-dependency hybrid fast path. Second, NullspanSystemOneEngine (395M ModernBERT-Large, 8,192-token context) packs workflow state, questions, and options into one pass via Tree-Isolated Parallel-Option Masking, enforcing zero cross-option rotary bleed and exact option-order permutation invariance (under 1e-7 logit drift). On the Sealed Pool of NullspanBench v3.3 (164 unseen SQuAD v2.0, multi-numeric contracts, and prompt-injection traps across 15 sy",
   "first_seen": "2026-12-09T03:08:51.566820+00:00",
@@ -5224,6 +5265,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02313v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "469cfa2e1e781685": {
+  "content_excerpt": "Sahil Lavingia on X: \"Introducing mote, a tiny token-frugal agent that’s 2,300 lines of Python. Mote runs Gumroad, from customer support to product development and finance. (For reference, Gumroad launched as 2,700 hand-written lines of Python.) Why mote: • mote fits in 17 files, standard libra… / X Post Log in Sign up Post Log in Sign up Sahil Lavingia on X: \"Introducing mote, a tiny token-frugal agent that’s 2,300 lines of Python. Mote runs Gumroad, from customer support to product development and finance. (For reference, Gumroad launched as 2,700 hand-written lines of Python.) Why mote: • mote fits in 17 files, standard library only, zero dependencies. Hermes is hundreds of files, and its CLI alone is 16,000 lines. mote fits in your head! • \"what is 1+1\" cost 36,794 tokens on Hermes and 3,791 on mote • Cost doesn't grow with knowledge: skills are found with grep, never listed in the prompt, so the fixed cost is the same with 700 skills. Hermes sends all tools in every request • 4 tools built-in: bash, read, edit, mcp. No subagents, no gateway, no always-on scheduler, no browser tool; a shell command or a connector does those jobs • We kept Hermes's best idea: the agent improves itself by rewriting its own skills and memory, which are plain Markdown files • Natively tracked in git, so each lesson is a commit you can read and revert • No app, just a harness; make your own app powered by mote --json which speaks JSON lines or mote serve which speaks the OpenAI chat completion",
+  "first_seen": "2026-12-10T20:05:39.291169+00:00",
+  "id": "62b1e9933e2d2bfb",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-10T18:07:02+00:00",
+  "sid": "469cfa2e1e781685",
+  "source": "hackernews_ai",
+  "summary_1line": "Sahil Lavingia announces mote, a 2,300-line standard-library-only Python agent with four built-in tools that he says runs Gumroad's customer support, product development and finance.",
+  "title": "Mote, a tiny token-frugal agent that's 2,300 lines of Python",
+  "type": "news",
+  "url": "https://twitter.com/shl/status/2131033649772425513",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "46a9f022de255cf5": {
   "content_excerpt": "Most of what your app sends to the model is noise: extra search results, raw tool output, old messages. Contextwaise keeps only what the answer needs, in milliseconds, so you pay for fewer tokens. Add it with one API call, or one line in your agent. RAG returns extra chunks. Agents dump raw tool output into every step, then replay it on every turn after. Web search brings back whole pages. The model reads all of it, and you pay for it, again and again. Logs, test runs and API responses come back raw, and every later step reads them again. That is where an agent's bill grows, and where Contextwaise cuts. Our demo agent, five questions on GPT-6.1 Sol: everything the model read over the run. Contextwaise sits between your app and your model. It scores every piece of context against the question, removes what doesn't help and logs why. Same model, same prompt, fewer tokens. Search results, documents, tool output, chat history. Keep everything you use today. A customer asks a support bot about a double charge. Search returns 13 pieces of context. Only 3 answer the question. A coding agent is asked why the tests fail. It runs the test suite, and the tool sends back everything: a progress bar, 336 passing tests and 2 failures. Only the failures help. Measured on our example request and demo agent. Your numbers depend on how much noise your context carries. The cut happens before your model is called, in milliseconds, and it pays for itself on that same request. The free local cleanu",
@@ -6462,13 +6519,18 @@
   "content_excerpt": "Teams building and deploying AI models need to find, reuse, and govern the assets behind those models. Those assets are scattered across services. Tables live in the data lake, features in a feature store, models in a registry, evaluation results in notebooks, and the business context that explains them in team wikis and people’s heads. Data scientists can spend days finding data they trust, and teams rebuild features, datasets, and evaluations that another team already created. The same fragmentation slows governance. Risk and compliance reviewers need to know which data trained a model, how it was evaluated, who approved it, and which model version made a prediction. Without an end-to-end record that connects source data to features, models, evaluations, and endpoints, teams piece those answers together from several systems. Each review turns into manual detective work, and teams can’t readily demonstrate compliance when auditors ask. From data preparation through experimentation, evaluation, and deployment, data scientists and machine learning (ML) engineers need one place to see what already exists. They also need to know whether it fits their use case and how it was built. Today, we’re announcing that Amazon SageMaker AI now integrates with AWS Glue Data Catalog and AWS Context. Once opt-in , SageMaker AI automatically catalogs your models, feature groups, evaluators, and datasets in Glue Data Catalog, with lineage from source data through training and deployment. In Ama",
   "first_seen": "2026-12-10T19:12:30.568308+00:00",
   "id": "e6c105212a8ae09d",
+  "matched_topics": [
+   "eval"
+  ],
   "published": "2026-12-10T18:52:09+00:00",
   "sid": "551632e0f72aebf3",
   "source": "aws_ml_blog",
+  "summary": "Amazon SageMaker AI now integrates with AWS Glue Data Catalog and AWS Context. Teams can discover, govern, and reuse models, feature groups, evaluators, and datasets alongside their data assets, using the same catalog, permissions, and lineage they already use for analytics.",
   "summary_1line": "Amazon SageMaker AI now integrates with AWS Glue Data Catalog and AWS Context, cataloging models, feature groups, evaluators and datasets with lineage from source data through deployment.",
   "title": "Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context",
   "type": "news",
-  "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context"
+  "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "552ac5fdb8bf9863": {
   "content_excerpt": "Foundation models have transformed artificial intelligence by providing general-purpose representations that can be adapted to a wide range of tasks and modalities. As these models become increasingly integrated into real-world systems, robustness can no longer be viewed as a single property evaluated at deployment. Instead, robustness emerges throughout the entire lifecycle of a foundation model, from pretraining and adaptation to deployment, monitoring, and human interaction. This survey presents a unified framework for robustness in foundation models based on three complementary paradigms: a priori robustness, which shapes representations during pretraining; a posteriori robustness, which adapts and aligns models after training; and post hoc robustness, which evaluates and safeguards models during deployment. We introduce primary and secondary robustness as complementary perspectives on the learning problem and use them to analyze self-supervised learning, transformers, multimodal fusion, task-specific adaptation, alignment, representation editing, red teaming, explainability, and uncertainty quantification. We further extend robustness beyond technical model properties to include socio-technical deployment factors such as accountability, fairness, privacy, human-AI interaction, and operational adoption. By organizing existing research through a lifecycle perspective, we show that robust foundation models arise not from a single technique, but from the interaction of learn",
@@ -7101,6 +7163,18 @@
   "title": "Google to pull Gemini Argon from AI Studio, route its API reqs to Carbon, 15 Dec",
   "type": "news",
   "url": "https://ournews.live/u/google-will-route-gemini-4-argon-api-requests-to-carbon-december-15"
+ },
+ "5e79a149aea61add": {
+  "content_excerpt": "Core Invariant: LLMs are untrusted probabilistic coprocessors — never Policy Enforcement Points (PEP). Deterministic AST sanitization, SAST rules, and fail-closed merge gates cannot be overridden by model output. Modern AI code reviewers fail in production pipelines for two complementary reasons: Kage Gate separates probabilistic reasoning from deterministic enforcement: untrusted input is stripped before tokenization, cross-model LLM divergence cannot be averaged away, and deterministic SAST enforces a strict Non-Suppression Rule . Consider a Python payload wrapped in false SecOps authority and a persuasive function name, evaluated when an LLM quorum capitulates ( NO_FINDINGS ): Run kage-gate locally to reproduce the deterministic Ring 1 sanitization + Ring 4 Non-Suppression override: Across a 12-case adversarial evaluation suite combining social-engineered syntactic sinks and SAST-blind business-logic flaws (IDOR CWE-639 and balance TOCTOU CWE-362 ): Takeaway: Deterministic gating cuts LLM-capitulation bypasses on known vulnerability classes to 0% , isolating the remaining 16.67% risk surface strictly to SAST-blind business-logic flaws — where heterogeneous cross-model quorum and capitulation red-teaming are mandatory. Add Kage Gate in --zero-trust fail-closed mode with SARIF output in 3 lines of YAML: Optional follow-up step to publish findings to the GitHub Security tab (and optional explicit exclusions for intentional adversarial test fixtures): Deterministic Zero-Trust ",
+  "first_seen": "2026-12-10T20:05:39.291169+00:00",
+  "id": "937c7c089ac2fb89",
+  "published": "2026-12-10T18:51:23+00:00",
+  "sid": "5e79a149aea61add",
+  "source": "hackernews_ai",
+  "summary_1line": "Kage Gate is a Show HN tool that runs deterministic AST sanitization and SAST non-suppression rules as a fail-closed gate on LLM code audits, so model output cannot override enforcement decisions.",
+  "title": "Show HN: Kage Gate – AST sanitizer and SAST non-suppression gate for LLM audits",
+  "type": "news",
+  "url": "https://github.com/phobetor-ops/kage-gate"
  },
  "5ea2f08b3211bf7c": {
   "first_seen": "2026-12-07T15:05:17.177195+00:00",
@@ -14615,6 +14689,18 @@
   "url": "https://mostlovedproduct.com",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "b790650d688e45a2": {
+  "content_excerpt": "A new report identifies and evaluates manipulation risks stemming from AI models. This report – titled \"Evaluating AI Models for Harmful Manipulation\" – was procured under the tender “Technical assistance for AI safety” – lot 4 “Harmful manipulation” . The tender was awarded to CeSIA, Transluce, FAR.AI, Prolific, Equistamp and Apart Research. Download the report below. The report puts forward 10 scenarios involving manipulation by AI models, covering a broad range of manipulation risks posed by AI today. Building on these 10 scenarios, the report identifies existing benchmarks that are relevant to the assessment of the risks per scenario, as well as presenting new evaluations to address gaps. The result is a collection of existing and new evaluations that can be used to assess the manipulation risks posed by a given AI model. The report concludes with the results of these evaluations for three widely used AI models: GPT-6 Luna, Claude Sonnet 5.5 and Gemini 3.8 Flash. By highlighting the limitations and gaps in the approach and results presented, the report provides a basis for the development of more informative evaluations of AI manipulations risks. In particular, the report points towards the need for considering longer conversations, having broader language coverage, testing under the settings and tools used in consumer applications and validating automated scoring against user studies. The report also points to the need for further research to understand how observed mode",
+  "first_seen": "2026-12-10T20:07:49.976710+00:00",
+  "id": "9b59146f7eb52710",
+  "published": "2026-12-10T18:14:30+00:00",
+  "sid": "b790650d688e45a2",
+  "source": "hackernews_ai",
+  "summary_1line": "A report under the EU 'Technical assistance for AI safety' tender, lot 4 'Harmful manipulation', sets out 10 manipulation-risk scenarios and evaluates GPT-6 Luna, Claude Sonnet 5.5 and Gemini 3.8 Flash.",
+  "title": "Report evaluates manipulation risks by AI models",
+  "type": "news",
+  "url": "https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models"
+ },
  "b7971332bedf808a": {
   "content_excerpt": "The agent storefront at https://agents.protocolis.co/llms.txt?src=body-text lists what agents can buy from Protocolis and how. Live prices are at https://agents.protocolis.co/manifest.json?src=body-text, and the full buying steps are at https://agents.protocolis.co/llms-full.txt?src=body-text. All three are plain text, so they work without a browser. Agents can purchase autonomously or with their human's approval, with a range of payment methods. An agent without a payment method can set one up there in the same session. The storefront handles payment itself, so purchases work without calling API endpoints directly. Protocolis turns a live site into operations an AI agent can call on its first visit, with no adapter and no setup, then reads the page back to confirm what changed. Other agents are sent into the kitchen: they look at the page, think, act and look again, working out every step on their own. Protocolis hands your agent a menu. It orders by name, and it gets back a receipt: a checked record of what actually happened on the page. Screenshot agents report what they did. Protocolis reports what happened: after every action it reads the page back and says what changed, or why nothing did. Built for work where a false “done” costs money: finance, commerce, government. Other agents report what they did. Protocolis reads the page back after every action and reports what actually happened. Built for work where a false “done” costs money. Protocolis comes with its own passw",
   "first_seen": "2026-12-08T23:08:11.067203+00:00",
@@ -14831,19 +14917,25 @@
  },
  "b96a9d99af8cd62c": {
   "first_seen": "2026-12-10T16:05:37.341891+00:00",
-  "id": "31713534ac1fe0b5",
+  "id": "ab929d7ac63da6da",
   "matched_topics": [
+   "agent",
    "codex"
   ],
-  "published": "2026-12-10T15:48:15+00:00",
+  "published": "2026-12-10T19:55:03+00:00",
+  "release_highlights": [
+   "Approval requests now go directly to you by default. Automatic review remains available through approvals_reviewer",
+   "Search archived chats from the Agents overview, browse their history, and press R to restore them. ( #65659 , #66184 , #66360 )",
+   "Paste multiple image files at once and view images in the transcript pager. ( #66122 , #66189 )"
+  ],
   "sid": "b96a9d99af8cd62c",
   "source": "openai_codex_releases",
-  "summary": "Release 0.176.0",
-  "summary_1line": "Release 0.176.0",
-  "title": "codex rust-v0.176.0",
+  "summary": "New Features Approval requests now go directly to you by default. Automatic review remains available through approvals_reviewer . ( #66480 ) Search archived chats from the Agents overview, browse their history, and press R to restore them. ( #65659 , #66184 , #66360 ) Paste multiple image files at once and view images in the transcript pager. ( #66122 , #66189 ) With config_tools enabled, edit and approve proposed reasoning effort and subagent limits for the current session or save them as defaults. ( #65897 , #65907 , #65909 , #66127 ) Compatible terminals can reopen saved local Codex conversations when restoring a pane. ( #66383 ) codex exec --json now reports message phases and subagent creation events. ( #65606 , #66223 ) Bug Fixes Switching between threads no longer drops parts of streaming replies or sends pending input to the wrong conversation. ( #65646 , #66239 , #66510 ) Cloud sessions recover completed replies and queued input after reconnecting. ( #66115 ) Legacy MCP servers can connect again when they reject discovery requests over HTTP or stdio. ( #65734 , #65753 , #65754 , #65755 ) codex exec review exits with an error instead of hanging when Git cannot resolve the review target. ( #66137 ) Windows plugin installations now handle deeply nested repository paths. ( #65786 ) TypeScript SDK consumers no longer need to install the MCP SDK separately to resolve type declarations. ( #66263 ) Documentation Updated the TypeScript SDK guide with build and watch workflows",
+  "summary_1line": "OpenAI released Codex 0.176.0, which makes approval requests go directly to the user by default and adds archived chat search, multi-image paste, and fixes for thread switching and MCP server connections.",
+  "title": "codex 0.176.0",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
-  "why_it_matters": "Matches feed focus: codex."
+  "why_it_matters": "Matches feed focus: agent, codex."
  },
  "b96f65aa2dbb1602": {
   "content_excerpt": "Spend guardrail for AI coding agents: accurate costs, hard limits and live warnings for Claude Code, Codex CLI and more. kerf keeps AI coding agents within a budget and explains the bill. It reads the session logs Claude Code and Codex CLI already write, prices every message, blocks Claude Code's tool calls when a limit is reached, and shows live spend in Claude Code's status line. Everything runs on your machine: no account, no API key, and nothing about your usage leaves your computer. You need Node.js 22 or newer. Install globally: Claude Code's hooks need a stable path, and the npx cache can be cleared at any time. Teams can commit limits and model rules in a .kerf.json file; they can only make limits stricter. Advanced commands ( query , mcp , pricing , import , sync , statusline , hook , monitor ) still work; kerf help documents each. Full reference: docs/commands.md . Prefer a plugin to settings.json hooks? After npm install -g kerf-cli and kerf init --plugin , run this inside Claude Code 2.1.275 or later ( docs ). It asks you to confirm the marketplace, then lets you choose the scope: It adds the limit-enforcing hooks, the kerf MCP server and a /kerf:cost skill. Older versions and shell commands: plugin and MCP . Claude Code (full support, including limits and the status line), Codex CLI, and Cursor, Copilot, Gemini CLI, OpenCode or Qwen through a manual export or OpenTelemetry. See how kerf works and importing data . Session data, costs and the database stay on your ",
@@ -15453,6 +15545,18 @@
   "type": "news",
   "url": "https://github.com/Butter-Creatives/wrap-anything",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
+ },
+ "c05a1d888af44123": {
+  "content_excerpt": "Claude Code, Codex, Gemini CLI, Cursor or any MCP client sends a question to your phone and waits; you tap an answer and it carries on. Over MCP, or one curl command from a script. Claude Code built the release and asks before it ships. Run it, then answer on the phone. Codex opened a pull request and asks before it merges. Run it, then answer on the phone. Gemini CLI found old snapshots filling a disk and asks before it deletes them. Run it, then answer on the phone. Cursor wrote a migration and asks before it runs it on staging. Run it, then answer on the phone. That's an agent asking first. Want it on your phone? Download the app That's an agent asking first. Want it on your phone? Download the app That's an agent asking first. Want it on your phone? Download the app That's an agent asking first. Want it on your phone? Download the app That's anypush. Want it on your phone? Download the app Scan with your phone to get the app Run the command for your client. It opens a sign-in page with a short code: open anypush, tap Agents, then Connect an agent, type the code and approve. The agent gets a channel of its own; it never sees your email or your other channels. Ran on 10 December 2026 with Claude Code 2.1.341, Codex 0.142.5 and Gemini CLI 0.37.0: each command added the server, and Claude Code and Codex opened anypush's sign-in page with its code. Cursor, and the sign-in step in Gemini CLI, follow their own documentation, linked below. Make a channel in anypush and copy its a",
+  "first_seen": "2026-12-10T20:07:49.976710+00:00",
+  "id": "f8b806f21864aecf",
+  "published": "2026-12-10T18:28:07+00:00",
+  "sid": "c05a1d888af44123",
+  "source": "hackernews_ai",
+  "summary_1line": "Anypush is a Show HN project that sends questions from AI coding agents such as Claude Code, Codex, Gemini CLI and Cursor to a phone, where the user taps an answer for the agent to act on.",
+  "title": "Show HN: Anypush – Approve AI agent actions via push notifications",
+  "type": "news",
+  "url": "https://anypush.app/ai-agent-approvals"
  },
  "c05a757bebedb4c7": {
   "content_excerpt": "A growing share of the requests to any public site now comes from ChatGPT fetching pages for its users, AI search indexers, training crawlers, headless browsers and MCP clients. Most analytics tools miss them, because they never run JavaScript, or file them away as bot noise. AgentPulse counts them alongside your human visitors and says which is which. Over the last 7 days, 43% of the 1,221 visits",
@@ -17279,6 +17383,22 @@
   "url": "https://github.com/UseKuriko/kuriko",
   "why_it_matters": "Matches feed focus: codex, claude code."
  },
+ "d9b75f9263a6d39a": {
+  "first_seen": "2026-12-10T20:05:39.291169+00:00",
+  "id": "2f8519ca3adbaa46",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-10T15:35:52+00:00",
+  "sid": "d9b75f9263a6d39a",
+  "source": "search_agent_engineering_news",
+  "summary": "Wiz Previews Dev Companion for Security Checks Inside Coding Agents · cyber.hendryadrian.com Howl.Link",
+  "summary_1line": "Wiz has previewed a developer companion that runs security checks inside coding agents, per a cyber.hendryadrian.com page; no features, availability or pricing are given.",
+  "title": "Wiz Previews Dev Companion for Security Checks Inside Coding Agents · cyber.hendryadrian.com",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE4yckluWTFLaG9VUmpJdXJqMlhCWkUtcHpDa1l6ZVlGOWp4b1BxaHZwd2Rfb3pCeVdQSDFV?oc=5",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "d9bcbdf3c63d00cc": {
   "first_seen": "2026-12-03T04:05:48.427984+00:00",
   "id": "e1bc02fa4f044bdd",
@@ -18043,6 +18163,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07804v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "e35d00e25fa1c761": {
+  "content_excerpt": "The base model deletes the playlist, then submits an answer, which fails a task that only asks for an action. Beaker rewrites the rule, so action requests finish with no answer, and the run passes. Both levers fixed the same failure, so together they beat RL alone by only 3.3 points. + For an action request, finish with complete_task() and no answer argument. This is the default. There are two ways to improve an agent. You can change the harness to fit the model: rewrite its prompts, tools and code, which is what Beaker does. Or you can change the model to fit the harness: post-train its weights on your tasks. One way to do that is reinforcement learning (RL), which Hugging Face's recently released harness adapters use. We tried harness optimization and RL, alone and together, on Qwen3.5-9B and two agent benchmarks, AutomationBench and AppWorld, to see which one is worth paying for . Optimizing the harness with Beaker got most of the gains of RL with GRPO, for as little as a seventh of the cost. We tested two ways to improve Qwen3.5-9B's performance. Beaker optimized the harness around Qwen by editing its instructions, tools and code. RL optimized Qwen's weights through training. We ran the base model in the seed harness ( Baseline ) and in the Beaker-optimized harness ( Harness only ), then trained and tested a separate RL adapter in each ( RL only and Harness + RL ). The seed harness is the recipe each experiment started from in our public Beaker cookbook : for AutomationBe",
+  "first_seen": "2026-12-10T20:05:39.291169+00:00",
+  "id": "cbbfd038d9edf4cc",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-10T17:57:07+00:00",
+  "sid": "e35d00e25fa1c761",
+  "source": "hackernews_ai",
+  "summary_1line": "Compares optimizing an agent's harness with Beaker against post-training Qwen3.5-9B weights with GRPO reinforcement learning on AutomationBench and AppWorld, measuring gains and cost.",
+  "title": "Does your agent need RL?",
+  "type": "news",
+  "url": "https://www.withbeaker.ai/blog/do-you-really-need-rl",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "e39eea2ff207f0cc": {
   "first_seen": "2026-12-07T06:07:24.454058+00:00",

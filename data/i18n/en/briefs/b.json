@@ -149,6 +149,11 @@
   "brief_source": "8883716e5724d781",
   "written_at": "2026-12-08T20:10:02.324785+00:00"
  },
+ "b790650d688e45a2": {
+  "brief": "Six contractors, including CeSIA, Transluce, FAR.AI, Prolific, Equistamp and Apart Research, produced a report on harmful manipulation risks from AI models. It builds on 10 scenarios, pairing existing benchmarks with new evaluations to fill gaps, and combines them into a toolkit for assessing a given model's manipulation risk. The results for three widely used models, GPT-6 Luna, Claude Sonnet 5.5 and Gemini 3.8 Flash, are included. The report names limitations to address, including longer conversations, broader language coverage, testing in consumer-app settings, and validating automated scoring against user studies. The evaluation traces are published on Hugging Face and the results submitted to Evaluation Cards for standardised reporting.",
+  "brief_source": "c27113c5fd0337e7",
+  "written_at": "2026-12-10T20:07:55.704646+00:00"
+ },
  "b790995be0694aad": {
   "brief": "LilCaddie plugs into Claude Code, Codex, OpenCode, Gemini CLI and GitHub Copilot CLI and stores their memory, context and task state in a single SQLite file outside the harness. It checks completed work at each gate and enforces a budget on every loop, stopping and waiting when a human decision is needed. Approvals must be run from a terminal on the user's machine and are refused inside an agent session, so work started from a phone waits for the user. A queue assigns each piece of a large task to one agent in its own checkout, and every action is recorded in a hash-chained ledger that makes edits to protected files detectable. The article states that only one Claude Code session steered through Remote Control has been tried so far, while the other three harnesses and multi-harness work on one goal are untested.",
   "brief_source": "a2c3706556c9a381",
@@ -198,6 +203,11 @@
   "brief": "The authors argue that multi-agent swarms need more evaluation, citing the OpenAI-HuggingFace incidents and a Navier-Stokes case as early examples. They define swarms as populations of agents powered by the same LLM, running concurrently in a shared environment with no predefined hierarchy. Each agent runs in its own Docker sandbox using the native harness of its model provider, such as Codex for OpenAI and Claude Code for Anthropic, with default settings. The team audited popular parallel-container benchmarks and found many expose shared sockets, shared files, or shared memory, which can let agents communicate. The study runs 2,700 trials on 30 coding tasks across possible, distributed, and impossible regimes with 4, 8, and 16 agents, exposing one unintended channel per run.",
   "brief_source": "3239abbcd0bec5ec",
   "written_at": "2026-12-06T09:24:06.070856+00:00"
+ },
+ "b96a9d99af8cd62c": {
+  "brief": "Codex 0.176.0 changes approval handling so requests go directly to the user by default, while automatic review stays available through the approvals_reviewer setting. Users can now search archived chats from the Agents overview and restore them with R, and paste multiple image files at once. With config_tools enabled, reasoning effort and subagent limits can be edited and approved for the session or saved as defaults. Bug fixes address dropped streaming replies when switching threads, cloud session recovery after reconnecting, legacy MCP servers that reject discovery requests, and codex exec review hanging when Git cannot resolve the review target. codex exec --json now reports message phases and subagent creation events.",
+  "brief_source": "6c4085e9e0b409d8",
+  "written_at": "2026-12-10T20:07:47.735168+00:00"
  },
  "b96f65aa2dbb1602": {
   "brief": "kerf reads the session logs that Claude Code and Codex CLI already write, prices each message, and enforces budgets per session, day, project and branch. When a limit is reached, it blocks Claude Code's tool calls and shows live spend in Claude Code's status line. It requires Node.js 22 or newer and is installed globally via npm, with an optional Claude Code plugin available from version 2.1.275. Teams can commit limits and model rules in a .kerf.json file, but these can only make limits stricter. Session data stays on the user's machine, with one automatic daily download of LiteLLM's public price list that can be disabled.",

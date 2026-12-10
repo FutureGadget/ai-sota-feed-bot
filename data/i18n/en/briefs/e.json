@@ -39,6 +39,11 @@
   "brief_source": "a8a47c94df523e04",
   "written_at": "2026-12-07T06:09:36.235829+00:00"
  },
+ "e35d00e25fa1c761": {
+  "brief": "The article tests two ways to improve the Qwen3.5-9B agent: rewriting its harness (prompts, tools and code) with Beaker, or training LoRA adapter weights with GRPO reinforcement learning. Both were run alone and together on AutomationBench and AppWorld, using test tasks that played no part in choosing the harness or training. The authors report that Beaker harness optimization recovered most of the gains of RL at as little as a seventh of the cost. One example cited is a failure where the base model deleted a playlist and then submitted an unneeded answer; Beaker changed the rule so action requests finish with complete_task() and no answer argument, and the run passed. Combining both levers beat RL alone by only 3.3 points.",
+  "brief_source": "dba3f5f418236fde",
+  "written_at": "2026-12-10T20:07:40.562961+00:00"
+ },
  "e39eea2ff207f0cc": {
   "brief": "The paper argues that standard on-policy distillation does not need to compute KL over the full vocabulary or wait for every rollout to finish. DWC instead computes a restricted forward KL over a student-sampled candidate subset, which removes dense output projections for both teacher and student. It also submits fixed-length rollout windows early, stops long tails stochastically at boundaries, and reuses recomputed prefixes for extra supervision. On a single H100, the authors report 3,634 versus 2,814 supervised observations per GPU-second over Full OPD, math reasoning distillation finishing in 3.32 versus 5.36 hours, and six-benchmark macro-average accuracy rising from 53.41% to 55.02%. Code is released at github.com/dwe-lab/DWC.",
   "brief_source": "dc7562ee9e6d4678",
