@@ -24,6 +24,11 @@
   "brief_source": "2afe7bff45702193",
   "written_at": "2026-12-08T08:08:23.456924+00:00"
  },
+ "23a268b882bb0d00": {
+  "brief": "The paper asks whether a language model can keep improving on a single problem at inference time when it only learns from failed attempts and receives no graded feedback. The authors adapt existing optimization methods to this failure-only setting and introduce CoRed, which reshapes the model's token-level predictive distribution in a controlled way. Tested on countdown games, math, and code tasks, CoRed improves both how many problems get solved and how quickly the first correct solution appears. On hard math problems, it lets Qwen3-4B-Instruct solve more problems than the frozen base model within 4,096 attempts, and it cuts the attempts needed to reach a first correct answer on problems the base model eventually solves. For engineers, this suggests meaningful per-problem adaptation is feasible when only pass or fail signals are available.",
+  "brief_source": "b1e1f14713f23d9f",
+  "written_at": "2026-12-10T13:10:42.449844+00:00"
+ },
  "2428e2160c780577": {
   "brief": "The paper addresses a inefficiency in standard rejection sampling fine-tuning, where each search-agent rollout is generated and filtered independently, causing repeated acquisition of the same information. G-RFT extracts facts from tool observations, aligns semantically equivalent information across trajectories in a shared graph, and selects continuation points using advantage-weighted action entropy, then regenerates only the suffix from each chosen prefix. On five search benchmarks, average scores rise from 25.38 to 27.42 on Qwen3-8B and from 36.06 to 38.65 on Qwen3-14B, and at comparable synthesis cost it yields about 1.9 times as many correct new trajectories as independent sampling. Trajectories with wrong final answers still contribute evidence, and the synthesis uses a frozen generator without token probabilities. The filtered demonstrations are used for supervised fine-tuning, and the authors report continued gains as the synthesis budget grows.",
   "brief_source": "51cc43fc7ca380a6",
