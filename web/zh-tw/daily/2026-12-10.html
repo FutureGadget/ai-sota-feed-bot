@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-tw" data-editorial-opened="/daily/2026-12-10">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理 | LLM Digest</title>
+  <meta name="description" content="Google AI Ultra 訂閱者可在 Amp、OpenCode、Pi 等第三方程式代理中使用 Gemini 4；Anthropic 與 Beaker 公布 harness 的成本實測。" />
+  <link rel="canonical" href="https://www.llm-digest.com/zh-tw/daily/2026-12-10" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/daily/2026-12-10" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/daily/2026-12-10" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/daily/2026-12-10" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/daily/2026-12-10" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/daily/2026-12-10" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-zh-tw.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理" />
+  <meta property="og:description" content="Google AI Ultra 訂閱者可在 Amp、OpenCode、Pi 等第三方程式代理中使用 Gemini 4；Anthropic 與 Beaker 公布 harness 的成本實測。" />
+  <meta property="og:url" content="https://www.llm-digest.com/zh-tw/daily/2026-12-10" />
+  <meta property="article:published_time" content="2026-12-10T22:18:53+00:00" />
+  <meta property="og:image" content="https://www.llm-digest.com/og-default.png?v=5def1f03" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og-default.png?v=5def1f03" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理" />
+  <meta name="twitter:description" content="Google AI Ultra 訂閱者可在 Amp、OpenCode、Pi 等第三方程式代理中使用 Gemini 4；Anthropic 與 Beaker 公布 harness 的成本實測。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理", "description": "Google AI Ultra 訂閱者可在 Amp、OpenCode、Pi 等第三方程式代理中使用 Gemini 4；Anthropic 與 Beaker 公布 harness 的成本實測。", "datePublished": "2026-12-10T22:18:53+00:00", "mainEntityOfPage": "https://www.llm-digest.com/zh-tw/daily/2026-12-10", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Daily recaps", "item": "https://www.llm-digest.com/daily"}, {"@type": "ListItem", "position": 3, "name": "2026-12-10", "item": "https://www.llm-digest.com/daily/2026-12-10"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261209-preview" />
+  <script defer src="/posthog-client.js?v=20261209-mascot"></script>
+  <script defer src="/ui-text-zh-tw.js?v=68a8f9b939"></script>
+  <script defer src="/site-chrome.js?v=20261209-preview"></script>
+  <script defer src="/subscribe-inline.js?v=20261209-preview"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    .recap-video { display:grid; grid-template-columns:minmax(14rem,.7fr) minmax(0,1.3fr); gap:1.4rem 2.2rem;
+      align-items:center; margin:0 0 1.6rem; padding:0 0 1.5rem; border-bottom:1px solid var(--border); }
+    .recap-video { scroll-margin-top:1rem; }
+    .video-label { margin:0 0 .4rem; text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight:700; color:var(--accent); font-family:var(--font-mono); }
+    .video-title { margin:0 0 .45rem; font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .video-meta { margin:0; color:var(--muted); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .video-frame { position:relative; aspect-ratio:16/9; width:100%; border:1px solid var(--border);
+      border-radius:6px; overflow:hidden; background:#000; }
+    .video-frame iframe, .video-play, .video-play img { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+    .video-play img { object-fit:cover; }
+    .video-play::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35)); }
+    .video-btn { position:absolute; z-index:1; left:50%; top:50%; width:4.2rem; height:4.2rem; margin:-2.1rem 0 0 -2.1rem;
+      border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-size:1.5rem;
+      padding-left:.2rem; box-sizing:border-box; transition:transform .15s ease; }
+    .video-play:hover .video-btn, .video-play:focus-visible .video-btn { transform:scale(1.08); }
+    @media (max-width:760px) { .recap-video { grid-template-columns:1fr; gap:1rem; } }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    .daily-hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(15rem,.65fr);
+      gap:1.5rem 2.5rem; align-items:end; margin:2.3rem 0 1.6rem; }
+    .daily-kicker { margin:0 0 .35rem; font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .daily-hero .recap-title { margin:0; max-width:48rem; font-family:var(--font-display);
+      font-size:calc(clamp(2.65rem,6.7vw,4.55rem) * var(--display-scale, 1)); font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.94, var(--lead-floor, 0)); }
+    .daily-date { margin:0 0 .3rem; color:var(--muted); text-align:right;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .daily-route { display:flex; align-items:center; gap:.65rem; justify-content:flex-end;
+      margin:.7rem 0 0; color:var(--muted); font-size:.8125rem; }
+    .daily-route::before { content:""; width:3.5rem; height:5px;
+      background:linear-gradient(90deg,var(--signal) 0 58%,var(--accent) 58%); }
+    .intro { display:grid; grid-template-columns:minmax(16rem,.8fr) minmax(0,1.2fr);
+      gap:.7rem 2.2rem; padding:1.35rem 0 1.45rem; margin:0 0 1.4rem;
+      border:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; font-size:1rem; }
+    .intro .tldr { grid-column:1; grid-row:1 / span 8; margin:0; padding:0 1rem 0 0; border:0; }
+    .intro > p { grid-column:2; margin:0; line-height:calc(1.62 + var(--lead, 0)); }
+    .tldr-label { font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
+    .tldr ul { margin:0; padding:0; list-style:none; gap:.6rem; }
+    .tldr li { position:relative; padding-left:1rem; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .tldr li::before { content:""; position:absolute; left:0; top:.47rem; width:6px; height:6px;
+      border-radius:1px; background:var(--signal); }
+    .toc { gap:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .toc a { flex:1; min-width:10rem; padding:.75rem .7rem; border:0;
+      border-right:1px solid var(--border); border-radius:0;
+      font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .toc a:last-child { border-right:0; }
+    .toc a:hover { color:var(--accent); background:var(--brief-wash); }
+    .cat { margin-bottom:2.5rem; }
+    .cat h2 { padding-bottom:.7rem; margin:0; border-bottom:1px solid var(--border);
+      font-family:var(--font-display); font-size:1.55rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .cat-summary { margin:.7rem 0 .2rem; color:var(--muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .articles { gap:0; }
+    article { display:grid; grid-template-columns:minmax(12rem,.62fr) minmax(0,1.38fr);
+      gap:.35rem 2rem; padding:1rem 0; border:0; border-bottom:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; }
+    article h3 { grid-column:1; grid-row:1 / span 3; margin:0;
+      font-family:var(--font-display); font-size:1.12rem; line-height:calc(1.25 + var(--lead, 0)); }
+    article h3 a:hover { color:var(--accent); }
+    .art-meta, .art-summary, .art-brief { grid-column:2; }
+    .art-meta { margin:0; }
+    .badge { padding:0; border:0; border-radius: var(--radius-control); background:transparent; color:var(--muted);
+      font-family:var(--font-mono); font-size:.75rem; }
+    .art-summary { margin:0; font-size:.9375rem; line-height:calc(1.58 + var(--lead, 0)); }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    .playbook-takeaway { grid-column:2; margin:.75rem 0 0; padding:.8rem .9rem;
+      border:0; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .playbook-takeaway p { margin:0 0 .45rem; font-size:.8125rem; line-height:calc(1.48 + var(--lead, 0)); }
+    .playbook-takeaway p:last-child { margin-bottom:0; }
+    .playbook-label, .playbook-takeaway p span:not(.ico) { font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .playbook-takeaway p span:not(.ico) { display:block; margin-bottom:.12rem; }
+    .playbook-apply { padding:.5rem .6rem; background:var(--card); font-size:.9375rem !important; }
+    .playbook-links { display:flex; justify-content:space-between; gap:.75rem; align-items:center; }
+    .playbook-links span { display:inline !important; margin:0 !important; }
+    .finish-line { display:flex; align-items:center; gap:.8rem; margin:2.8rem 0 .6rem;
+      font-family:var(--font-mono); font-size: .8125rem; color:var(--signal);
+      letter-spacing: 0; text-transform: none; }
+    .finish-line::before, .finish-line::after { content:""; height:1px; flex:1; background:var(--border); }
+    .subscribe-cta { border:0; border: 1px solid var(--border); border-radius: 12px;
+      background:var(--brief-wash); color:var(--brief-ink); }
+    @media (max-width:560px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .daily-hero { grid-template-columns:1fr; gap:.8rem; margin-top:1.7rem; }
+      .daily-hero .recap-title { font-size:calc(3.05rem * var(--display-scale, 1)); }
+      .daily-date { text-align:left; }
+      .daily-route { justify-content:flex-start; }
+      .intro { grid-template-columns:1fr; gap:1.1rem; }
+      .intro .tldr, .intro > p { grid-column:1; grid-row:auto; }
+      .toc a { min-width:50%; border-bottom:1px solid var(--border); }
+      article { grid-template-columns:1fr; gap:.55rem; }
+      article h3, .art-meta, .art-summary, .art-brief, .playbook-takeaway { grid-column:1; grid-row:auto; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+    .toc a { font-family:var(--font-sans); font-size:.8125rem; line-height:calc(1.35 + var(--lead, 0)); }
+    .badge { font-size:.75rem; }
+    .badge-source, .badge-link { font-family:var(--font-sans); font-size:.75rem; }
+    .community-teaser { margin:0 0 1.6rem; }
+    .community-teaser a { display:grid; gap:.3rem; padding:.85rem 1rem; border:1px solid var(--border);
+      border-left:4px solid var(--accent); border-radius:6px; background:var(--card); color:inherit; text-decoration:none; }
+    .community-teaser a:hover, .community-teaser a:focus-visible { border-color:var(--accent); }
+    .ct-label { font-family:var(--font-mono); font-size:.75rem; font-weight:700; color:var(--accent); }
+    .ct-title { font-size:1.02rem; font-weight:700; line-height:calc(1.3 + var(--lead, 0)); }
+    .ct-quote { font-size:.875rem; line-height:calc(1.45 + var(--lead, 0)); color:var(--muted); }
+    .ct-quote-author { font-weight:600; color:var(--fg); }
+    .ct-meta { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/daily">
+      <div class="site-bar">
+        <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>AI 每日回顧</h1>
+        <p id="meta" class="muted">62 篇文章 · 5 個類別</p>
+      </div>
+      <nav class="site-nav-fallback" aria-label="LLM Digest">
+        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
+        <a href="/zh-tw/daily" data-site-destination="/daily" aria-current="page">每日回顧</a>
+        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
+        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
+        <a href="/storylines" data-site-destination="/storylines">故事線</a>
+        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
+        <a href="/map" data-site-destination="/map">代理實戰知識</a>
+        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
+        <a href="/models" data-site-destination="/models">模型雷達</a>
+        <a href="/skills" data-site-destination="/skills">技能雷達</a>
+        <a href="/voices" data-site-destination="/voices">觀點</a>
+        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+      </nav>
+      <div class="site-actions-fallback" aria-label="頁面操作">
+        <a href="/api/daily?date=2026-12-10">以 JSON 檢視</a>
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/daily/2026-12-10" data-share-title="12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理" data-copied-label="已複製連結">分享此頁</button>
+        <a class="site-language-action" href="/daily/2026-12-10" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a>
+        <a class="site-language-action" href="/ko/daily/2026-12-10" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a>
+        <a class="site-language-action" href="/ru/daily/2026-12-10" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+<div class="site-context" aria-label="Choose 日期"><a href="/zh-tw/daily/2026-12-09" aria-label="Previous 日期: 2026-12-09 · 12月9日 AI 每日回顧：代理技能開始用數字驗證"><span class="ico ico-chevron-left" aria-hidden="true"></span></a><label class="archive muted"><span>日期</span><select id="archive" aria-label="Choose 日期"><option value="/zh-tw/daily/2026-12-10" selected>2026-12-10 · 12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理</option><option value="/zh-tw/daily/2026-12-09">2026-12-09 · 12月9日 AI 每日回顧：代理技能開始用數字驗證</option><option value="/zh-tw/daily/2026-12-08">2026-12-08 · 12月8日 AI 每日回顧：Gemini 新 API 不生成文字就作答</option><option value="/zh-tw/daily/2026-12-07">2026-12-07 · 12月7日 AI 每日回顧：Copilot Fusion 正式上線</option><option value="/zh-tw/daily/2026-12-06">2026-12-06 · 12月6日 AI 每日回顧：刪掉鷹架，拿數字說話</option><option value="/zh-tw/daily/2026-12-05">2026-12-05 · 12月5日 AI 每日回顧：對外暴露的 AI 系統成為攻擊首要目標</option><option value="/zh-tw/daily/2026-12-04">2026-12-04 · 12月4日 AI 每日回顧：Qwen 4 開放，首日即可部署</option><option value="/zh-tw/daily/2026-12-03">2026-12-03 · 12月3日 AI 每日回顧：DeepSeek 為開放權重劃下界線</option><option value="/zh-tw/daily/2026-12-02">2026-12-02 · 12月2日 AI 每日回顧：DeepSeek 推論走出 NVIDIA</option><option value="/zh-tw/daily/2026-12-01">2026-12-01 · 12月1日 AI 每日回顧：AWS 給 AI 代理自己的身分</option><option value="/zh-tw/daily/2026-11-30">2026-11-30 · 11月30日 AI 每日回顧：程式碼審查改由多模型分工</option><option value="/zh-tw/daily/2026-11-29">2026-11-29 · 11月29日 AI 每日回顧：代理有了自己的計費表</option><option value="/daily/2026-11-28">2026-11-28 · What happened in AI — Nov 28, 2026</option><option value="/daily/2026-11-27">2026-11-27 · What happened in AI — Nov 27, 2026</option><option value="/daily/2026-11-26">2026-11-26 · What happened in AI — Nov 26, 2026</option><option value="/daily/2026-11-25">2026-11-25 · What happened in AI — Nov 25, 2026</option><option value="/daily/2026-11-24">2026-11-24 · What happened in AI — Nov 24, 2026</option><option value="/daily/2026-11-23">2026-11-23 · What happened in AI — Nov 23, 2026</option><option value="/daily/2026-11-22">2026-11-22 · What happened in AI — Nov 22, 2026</option><option value="/daily/2026-11-21">2026-11-21 · What happened in AI — Nov 21, 2026</option><option value="/daily/2026-11-20">2026-11-20 · What happened in AI — Nov 20, 2026</option><option value="/daily/2026-11-19">2026-11-19 · What happened in AI — Nov 19, 2026</option><option value="/daily/2026-11-18">2026-11-18 · What happened in AI — Nov 18, 2026</option><option value="/daily/2026-11-17">2026-11-17 · What happened in AI — Nov 17, 2026</option><option value="/daily/2026-11-16">2026-11-16 · What happened in AI — Nov 16, 2026</option><option value="/daily/2026-11-15">2026-11-15 · What happened in AI — Nov 15, 2026</option><option value="/daily/2026-11-14">2026-11-14 · What happened in AI — Nov 14, 2026</option><option value="/daily/2026-11-13">2026-11-13 · What happened in AI — Nov 13, 2026</option><option value="/daily/2026-11-12">2026-11-12 · What happened in AI — Nov 12, 2026</option><option value="/daily/2026-11-11">2026-11-11 · What happened in AI — Nov 11, 2026</option><option value="/daily/2026-11-10">2026-11-10 · What happened in AI — Nov 10, 2026</option><option value="/daily/2026-11-09">2026-11-09 · What happened in AI — Nov 9, 2026</option><option value="/daily/2026-11-08">2026-11-08 · What happened in AI — Nov 8, 2026</option><option value="/daily/2026-11-07">2026-11-07 · What happened in AI — Nov 7, 2026</option><option value="/daily/2026-11-06">2026-11-06 · What happened in AI — Nov 6, 2026</option><option value="/daily/2026-11-05">2026-11-05 · What happened in AI — Nov 5, 2026</option><option value="/daily/2026-11-04">2026-11-04 · What happened in AI — Nov 4, 2026</option><option value="/daily/2026-11-03">2026-11-03 · What happened in AI — Nov 3, 2026</option><option value="/daily/2026-11-02">2026-11-02 · What happened in AI — Nov 2, 2026</option><option value="/daily/2026-11-01">2026-11-01 · What happened in AI — Nov 1, 2026</option><option value="/daily/2026-10-31">2026-10-31 · What happened in AI — Oct 31, 2026</option><option value="/daily/2026-10-30">2026-10-30 · What happened in AI — Oct 30, 2026</option><option value="/daily/2026-10-29">2026-10-29 · What happened in AI — Oct 29, 2026</option><option value="/daily/2026-10-28">2026-10-28 · What happened in AI — Oct 28, 2026</option><option value="/daily/2026-10-27">2026-10-27 · What happened in AI — Oct 27, 2026</option><option value="/daily/2026-10-26">2026-10-26 · What happened in AI — Oct 26, 2026</option><option value="/daily/2026-10-25">2026-10-25 · What happened in AI — Oct 25, 2026</option><option value="/daily/2026-10-24">2026-10-24 · What happened in AI — Oct 24, 2026</option><option value="/daily/2026-10-23">2026-10-23 · What happened in AI — Oct 23, 2026</option><option value="/daily/2026-10-22">2026-10-22 · What happened in AI — Oct 22, 2026</option><option value="/daily/2026-10-21">2026-10-21 · What happened in AI — Oct 21, 2026</option><option value="/daily/2026-10-20">2026-10-20 · What happened in AI — Oct 20, 2026</option><option value="/daily/2026-10-19">2026-10-19 · What happened in AI — Oct 19, 2026</option><option value="/daily/2026-10-18">2026-10-18 · What happened in AI — Oct 18, 2026</option><option value="/daily/2026-10-17">2026-10-17 · What happened in AI — Oct 17, 2026</option><option value="/daily/2026-10-16">2026-10-16 · What happened in AI — Oct 16, 2026</option><option value="/daily/2026-10-15">2026-10-15 · What happened in AI — Oct 15, 2026</option><option value="/daily/2026-10-14">2026-10-14 · What happened in AI — Oct 14, 2026</option><option value="/daily/2026-10-13">2026-10-13 · What happened in AI — Oct 13, 2026</option><option value="/daily/2026-10-12">2026-10-12 · What happened in AI — Oct 12, 2026</option><option value="/daily/2026-10-11">2026-10-11 · What happened in AI — Oct 11, 2026</option><option value="/daily/2026-10-10">2026-10-10 · What happened in AI — Oct 10, 2026</option><option value="/daily/2026-10-09">2026-10-09 · What happened in AI — Oct 9, 2026</option><option value="/daily/2026-10-08">2026-10-08 · What happened in AI — Oct 8, 2026</option><option value="/daily/2026-10-07">2026-10-07 · What happened in AI — Oct 7, 2026</option><option value="/daily/2026-10-06">2026-10-06 · What happened in AI — Oct 6, 2026</option><option value="/daily/2026-10-05">2026-10-05 · What happened in AI — Oct 5, 2026</option><option value="/daily/2026-10-04">2026-10-04 · What happened in AI — Oct 4, 2026</option><option value="/daily/2026-10-03">2026-10-03 · What happened in AI — Oct 3, 2026</option><option value="/daily/2026-10-02">2026-10-02 · What happened in AI — Oct 2, 2026</option><option value="/daily/2026-10-01">2026-10-01 · What happened in AI — Oct 1, 2026</option><option value="/daily/2026-09-30">2026-09-30 · What happened in AI — Sep 30, 2026</option><option value="/daily/2026-09-29">2026-09-29 · What happened in AI — Sep 29, 2026</option><option value="/daily/2026-09-28">2026-09-28 · What happened in AI — Sep 28, 2026</option><option value="/daily/2026-09-27">2026-09-27 · What happened in AI — Sep 27, 2026</option><option value="/daily/2026-09-26">2026-09-26 · What happened in AI — Sep 26, 2026</option><option value="/daily/2026-09-25">2026-09-25 · What happened in AI — Sep 25, 2026</option><option value="/daily/2026-09-24">2026-09-24 · What happened in AI — Sep 24, 2026</option><option value="/daily/2026-09-23">2026-09-23 · What happened in AI — Sep 23, 2026</option><option value="/daily/2026-09-22">2026-09-22 · What happened in AI — Sep 22, 2026</option><option value="/daily/2026-09-21">2026-09-21 · What happened in AI — Sep 21, 2026</option><option value="/daily/2026-09-20">2026-09-20 · What happened in AI — Sep 20, 2026</option><option value="/daily/2026-09-19">2026-09-19 · What happened in AI — Sep 19, 2026</option><option value="/daily/2026-09-18">2026-09-18 · What happened in AI — Sep 18, 2026</option><option value="/daily/2026-09-17">2026-09-17 · What happened in AI — Sep 17, 2026</option><option value="/daily/2026-09-16">2026-09-16 · What happened in AI — Sep 16, 2026</option><option value="/daily/2026-09-15">2026-09-15 · What happened in AI — Sep 15, 2026</option><option value="/daily/2026-09-14">2026-09-14 · What happened in AI — Sep 14, 2026</option><option value="/daily/2026-09-13">2026-09-13 · What happened in AI — Sep 13, 2026</option><option value="/daily/2026-09-12">2026-09-12 · What happened in AI — Sep 12, 2026</option><option value="/daily/2026-09-11">2026-09-11 · What happened in AI — Sep 11, 2026</option><option value="/daily/2026-09-10">2026-09-10 · What happened in AI — Sep 10, 2026</option><option value="/daily/2026-09-09">2026-09-09 · What happened in AI — Sep 9, 2026</option><option value="/daily/2026-09-08">2026-09-08 · What happened in AI — Sep 8, 2026</option><option value="/daily/2026-09-07">2026-09-07 · What happened in AI — Sep 7, 2026</option><option value="/daily/2026-09-06">2026-09-06 · What happened in AI — Sep 6, 2026</option><option value="/daily/2026-09-05">2026-09-05 · What happened in AI — Sep 5, 2026</option><option value="/daily/2026-09-04">2026-09-04 · What happened in AI — Sep 4, 2026</option><option value="/daily/2026-09-03">2026-09-03 · What happened in AI — Sep 3, 2026</option><option value="/daily/2026-09-02">2026-09-02 · What happened in AI — Sep 2, 2026</option><option value="/daily/2026-09-01">2026-09-01 · What happened in AI — Sep 1, 2026</option><option value="/daily/2026-08-31">2026-08-31 · What happened in AI — Aug 31, 2026</option><option value="/daily/2026-08-30">2026-08-30 · What happened in AI — Aug 30, 2026</option><option value="/daily/2026-08-29">2026-08-29 · What happened in AI — Aug 29, 2026</option><option value="/daily/2026-08-28">2026-08-28 · What happened in AI — Aug 28, 2026</option><option value="/daily/2026-08-27">2026-08-27 · What happened in AI — Aug 27, 2026</option><option value="/daily/2026-08-26">2026-08-26 · What happened in AI — Aug 26, 2026</option><option value="/daily/2026-08-25">2026-08-25 · What happened in AI — Aug 25, 2026</option><option value="/daily/2026-08-24">2026-08-24 · What happened in AI — Aug 24, 2026</option><option value="/daily/2026-08-23">2026-08-23 · What happened in AI — Aug 23, 2026</option><option value="/daily/2026-08-22">2026-08-22 · What happened in AI — Aug 22, 2026</option><option value="/daily/2026-08-21">2026-08-21 · What happened in AI — Aug 21, 2026</option><option value="/daily/2026-08-20">2026-08-20 · What happened in AI — Aug 20, 2026</option><option value="/daily/2026-08-19">2026-08-19 · What happened in AI — Aug 19, 2026</option><option value="/daily/2026-08-18">2026-08-18 · What happened in AI — Aug 18, 2026</option><option value="/daily/2026-08-17">2026-08-17 · What happened in AI — Aug 17, 2026</option><option value="/daily/2026-08-16">2026-08-16 · What happened in AI — Aug 16, 2026</option><option value="/daily/2026-08-15">2026-08-15 · What happened in AI — Aug 15, 2026</option><option value="/daily/2026-08-14">2026-08-14 · What happened in AI — Aug 14, 2026</option><option value="/daily/2026-08-13">2026-08-13 · What happened in AI — Aug 13, 2026</option><option value="/daily/2026-08-12">2026-08-12 · What happened in AI — Aug 12, 2026</option><option value="/daily/2026-08-11">2026-08-11 · What happened in AI — Aug 11, 2026</option><option value="/daily/2026-08-10">2026-08-10 · What happened in AI — Aug 10, 2026</option><option value="/daily/2026-08-09">2026-08-09 · What happened in AI — Aug 9, 2026</option><option value="/daily/2026-08-08">2026-08-08 · What happened in AI — Aug 8, 2026</option><option value="/daily/2026-08-07">2026-08-07 · What happened in AI — Aug 7, 2026</option><option value="/daily/2026-08-06">2026-08-06 · What happened in AI — Aug 6, 2026</option><option value="/daily/2026-08-05">2026-08-05 · What happened in AI — Aug 5, 2026</option><option value="/daily/2026-08-04">2026-08-04 · What happened in AI — Aug 4, 2026</option><option value="/daily/2026-08-03">2026-08-03 · What happened in AI — Aug 3, 2026</option><option value="/daily/2026-08-02">2026-08-02 · What happened in AI — Aug 2, 2026</option><option value="/daily/2026-08-01">2026-08-01 · What happened in AI — Aug 1, 2026</option><option value="/daily/2026-07-31">2026-07-31 · What happened in AI — Jul 31, 2026</option><option value="/daily/2026-07-30">2026-07-30 · What happened in AI — Jul 30, 2026</option><option value="/daily/2026-07-29">2026-07-29 · What happened in AI — Jul 29, 2026</option><option value="/daily/2026-07-28">2026-07-28 · What happened in AI — Jul 28, 2026</option><option value="/daily/2026-07-27">2026-07-27 · What happened in AI — Jul 27, 2026</option><option value="/daily/2026-07-26">2026-07-26 · What happened in AI — Jul 26, 2026</option><option value="/daily/2026-07-25">2026-07-25 · What happened in AI — Jul 25, 2026</option><option value="/daily/2026-07-24">2026-07-24 · What happened in AI — Jul 24, 2026</option><option value="/daily/2026-07-23">2026-07-23 · What happened in AI — Jul 23, 2026</option><option value="/daily/2026-07-22">2026-07-22 · What happened in AI — Jul 22, 2026</option><option value="/daily/2026-07-21">2026-07-21 · What happened in AI — Jul 21, 2026</option><option value="/daily/2026-07-20">2026-07-20 · What happened in AI — Jul 20, 2026</option><option value="/daily/2026-07-19">2026-07-19 · What happened in AI — Jul 19, 2026</option><option value="/daily/2026-07-18">2026-07-18 · What happened in AI — Jul 18, 2026</option><option value="/daily/2026-07-17">2026-07-17 · What happened in AI — Jul 17, 2026</option><option value="/daily/2026-07-16">2026-07-16 · What happened in AI — Jul 16, 2026</option><option value="/daily/2026-07-15">2026-07-15 · What happened in AI — Jul 15, 2026</option><option value="/daily/2026-07-14">2026-07-14 · What happened in AI — Jul 14, 2026</option><option value="/daily/2026-07-13">2026-07-13 · What happened in AI — Jul 13, 2026</option><option value="/daily/2026-07-12">2026-07-12 · What happened in AI — Jul 12, 2026</option><option value="/daily/2026-07-11">2026-07-11 · What happened in AI — Jul 11, 2026</option><option value="/daily/2026-07-10">2026-07-10 · What happened in AI — Jul 10, 2026</option><option value="/daily/2026-07-09">2026-07-09 · What happened in AI — Jul 9, 2026</option><option value="/daily/2026-07-08">2026-07-08 · What happened in AI — Jul 8, 2026</option><option value="/daily/2026-07-07">2026-07-07 · What happened in AI — Jul 7, 2026</option><option value="/daily/2026-07-06">2026-07-06 · What happened in AI — Jul 6, 2026</option><option value="/daily/2026-07-05">2026-07-05 · What happened in AI — Jul 5, 2026</option><option value="/daily/2026-07-04">2026-07-04 · What happened in AI — Jul 4, 2026</option><option value="/daily/2026-07-03">2026-07-03 · What happened in AI — Jul 3, 2026</option><option value="/daily/2026-07-02">2026-07-02 · What happened in AI — Jul 2, 2026</option><option value="/daily/2026-07-01">2026-07-01 · What happened in AI — Jul 1, 2026</option><option value="/daily/2026-06-30">2026-06-30 · What happened in AI — Jun 30, 2026</option><option value="/daily/2026-06-29">2026-06-29 · What happened in AI — Jun 29, 2026</option><option value="/daily/2026-06-28">2026-06-28 · What happened in AI — Jun 28, 2026</option><option value="/daily/2026-06-27">2026-06-27 · What happened in AI — Jun 27, 2026</option><option value="/daily/2026-06-26">2026-06-26 · What happened in AI — Jun 26, 2026</option><option value="/daily/2026-06-25">2026-06-25 · What happened in AI — Jun 25, 2026</option><option value="/daily/2026-06-24">2026-06-24 · What happened in AI — Jun 24, 2026</option><option value="/daily/2026-06-23">2026-06-23 · What happened in AI — Jun 23, 2026</option><option value="/daily/2026-06-22">2026-06-22 · What happened in AI — Jun 22, 2026</option><option value="/daily/2026-06-21">2026-06-21 · What happened in AI — Jun 21, 2026</option><option value="/daily/2026-06-20">2026-06-20 · What happened in AI — Jun 20, 2026</option><option value="/daily/2026-06-19">2026-06-19 · What happened in AI — Jun 19, 2026</option><option value="/daily/2026-06-18">2026-06-18 · What happened in AI — Jun 18, 2026</option><option value="/daily/2026-06-17">2026-06-17 · What happened in AI — Jun 17, 2026</option><option value="/daily/2026-06-16">2026-06-16 · What happened in AI — Jun 16, 2026</option><option value="/daily/2026-06-14">2026-06-14 · What happened in AI — Jun 14, 2026</option><option value="/daily/2026-06-13">2026-06-13 · What happened in AI — Jun 13, 2026</option><option value="/daily/2026-06-11">2026-06-11 · What happened in AI — Jun 11, 2026</option><option value="/daily/2026-06-10">2026-06-10 · What happened in AI — Jun 10, 2026</option><option value="/daily/2026-06-09">2026-06-09 · What happened in AI — Jun 9, 2026</option><option value="/daily/2026-06-08">2026-06-08 · What happened in AI — Jun 8, 2026</option><option value="/daily/2026-06-07">2026-06-07 · What happened in AI — Jun 7, 2026</option><option value="/daily/2026-06-06">2026-06-06 · What happened in AI — Jun 6, 2026</option><option value="/daily/2026-06-05">2026-06-05 · What happened in AI — Jun 5, 2026</option></select></label><span class="site-context-disabled" aria-hidden="true"><span class="ico ico-chevron-right" aria-hidden="true"></span></span></div>
+    </header>
+
+    <section id="recap">
+      <section class="daily-hero"><div><p class="daily-kicker">每日簡報</p><h2 class="recap-title">12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理</h2></div><div><p class="daily-date">2026年12月10日 星期四<br>62 篇文章 · 5 個類別</p><p class="daily-route">從上讀到下，讀完就結束</p></div></section>
+      <!-- range is included in the custom hero -->
+      <div class="intro"><div class="tldr"><p class="tldr-label">30 秒摘要</p><ul><li>Google AI Ultra 訂閱者在 1 月 9 日前可於 Amp、OpenCode、Pi 等七款程式代理中使用 Gemini 4，額度與 Antigravity 分開計算。</li><li>Anthropic 的 harness 指南：在自家的玩具級客服基準測試中，每次工具呼叫都加審查者使成本增加約 89%，重查規則增加約 23%，準確度未提升。</li><li>Beaker：針對 Qwen3.5-9B 最佳化 harness，在 AutomationBench 提升 7.1 分，RL 為 8.0 分；每分成本約 11 美元對 63 美元。</li><li>在 1,135 筆工具呼叫的防護測試中，Jev 以預設門檻漏掉困難層級 43.1% 的劫持，Gemini 為 13.8%，Clef 為 20.7%。</li><li>vLLM 以單次前向同時起草與驗證的解碼方式服務新模型 ZAYA1.5-8B-Diffusion，單張 GB300 吞吐量最高為自迴歸的 2.2 倍，輸出相同。</li><li>Slack 內部代理 Speck 在 12 月第一週合併超過 5,000 個 pull request，超過 Slack 主要儲存庫全部 pull request 的一半。</li></ul></div><p>Google 啟動一項試行計畫，Google AI Ultra 訂閱者在 1 月 9 日前可於 Amp、OpenCode、Pi 等七款第三方程式代理中執行 Gemini 4 模型。Databricks 則讓 Genie Code CLI 正式上線。</p><p>當天的實測集中在 harness 與防護機制。Anthropic 與 Beaker 都指出，模型不變時，調整 harness 就能改變成本與通過率。一項工具呼叫防護測試顯示，三款決策模型在一般呼叫上打平，在困難呼叫上差距懸殊。廠商數字皆為自行公布。</p></div>
+      <aside class="community-teaser" aria-label="社群" lang="zh-tw"><a href="/zh-tw/community/daily/2026-12-10" data-track="community-teaser"><span class="ct-label">社群 · LLM_Digest 板</span><span class="ct-title">[心得] 代理最貴的可能是你自己寫的那堆規則</span><span class="ct-quote"><span class="ct-quote-author">promptcleaner</span> 幫省一次點擊：Claude Code 跑 /doctor prompt-audit，自訂 harness 跑 /claude-api prompt-audit 跟 harness-audit，跑完記得比評估分數跟成本</span><span class="ct-meta">11 則推文 · 看討論串 &rarr;</span></a></aside><nav class="toc"><a href="#coding-agents">程式代理：Gemini 試行、Genie、Looker (4)</a><a href="#harness-tuning">Harness 調校：該刪什麼、該量什麼 (4)</a><a href="#guarding-agent-actions">防護代理行為：決策模型、監控委員會、簽章護照 (3)</a><a href="#models-serving">模型與服務：ZAYA、Transcribe、Modal (3)</a><a href="#agent-platforms">代理平台：網站搜尋端點與常駐代理 (3)</a></nav><section class="cat" id="coding-agents"><h2>程式代理：Gemini 試行、Genie、Looker <span class="count">4 則</span></h2><p class="cat-summary">三家廠商改變了程式代理可以在哪裡執行、能接觸到什麼：Google 讓個人方案可在其他 harness 中使用 Gemini 4，Databricks 推出自家的本機代理，Looker 則把 MCP 伺服器移出筆電。</p><div class="articles"><article><h3><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener" data-track="daily-link">在符合資格的程式代理中使用 Google AI Ultra 方案</a></h3><div class="art-meta"><span class="badge badge-source">Google AI Blog</span><a class="badge badge-link" href="/story/e472e806ce2378d4" data-track="story-link">詳細</a></div><p class="art-summary">Google AI Ultra 訂閱者可在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 與 Pi 中連結個人方案，執行 Gemini 4 Neon、Carbon、Hydrogen 與 Gemini 3.5 Flash-Lite。試行計畫持續到 2027 年 1 月 9 日，使用獨立的每月額度，不影響 Antigravity、Gemini app 與 AI Studio 的用量上限。連結只授予推論權限。Workspace、Education、Ultra for Business、Pro 與 Plus 帳號不符資格，Google 表示工作或商業程式碼應改用付費的 Gemini API 金鑰。在第三方應用程式中重複使用 Antigravity 登入，仍違反 Antigravity 的服務條款。</p><details class="art-brief"><summary>閱讀摘要</summary><p>Google 推出新的試行計畫，讓 Google AI Ultra 訂閱者能以個人方案，直接在符合資格的第三方程式開發工具與代理中使用 Gemini 4 模型，首批包括 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 與 Pi，期限至 2027 年 1 月 9 日。訂閱者可獲得獨立的每月額度，不影響 Google Antigravity、Gemini app 與 Google AI Studio 的既有使用上限；高強度的日常開發仍以 Google Antigravity 為主。使用者在代理的模型供應商設定中選擇 Google AI Ultra 方案，透過瀏覽器登入並連結個人 Google 帳戶即可，隨時可中斷連線。連結後，應用程式僅取得執行 Gemini 模型請求的推論權限，無法存取 Gmail、Google Drive、Google Chat、Gemini app 對話、Cloud Billing 或 Gemini API 金鑰。若用完每月額度，可改接 Gemini API 金鑰繼續使用，並領取 Ultra 訂閱內含的每月 API 點數；Google 表示將依據開發者在這 30 天的回饋，決定後續是否延長試行。</p></details></article><article><h3><a href="https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai" target="_blank" rel="noopener" data-track="daily-link">Genie Code CLI 正式上線：專為資料與 AI 工作打造的本機程式代理</a></h3><div class="art-meta"><span class="badge badge-source">Databricks Blog</span><a class="badge badge-link" href="/story/9b47911cfbde8354" data-track="story-link">詳細</a></div><p class="art-summary">Databricks 向所有 Databricks 使用者正式開放 Genie Code CLI。這是一款本機程式代理，可處理本機檔案、執行指令，並把管線、儀表板、應用程式與模型部署到工作區。它不需要另外訂閱模型，可使用每月免費的 Genie 配額，並適用與介面版 Genie Code 相同的預算與管控。它會載入 Databricks 撰寫的技能，並讀取 Genie Ontology 來選出正確的資料表。至於 token 用量不到其他前沿代理一半的說法，出自 Databricks 自己的研究。</p><details class="art-brief"><summary>閱讀摘要</summary><p>Databricks 宣布 Genie Code CLI 正式推出，所有 Databricks 使用者開箱即可使用這款專為資料與 AI 工作設計的本機程式開發代理。它透過 Databricks 撰寫的技能與企業業務脈絡，在本機專案與 Databricks 之間運作，不需另外訂閱模型，可使用每月免費的 Genie 額度，並沿用 Genie Code 在介面中的預算與控制機制。文中示範單一提示詞即可在本機清理檔案、將資料上傳為 Unity Catalog 資料表，並建立對應的儀表板。該代理原生存取 Genie Ontology 提供的組織脈絡，能找出正確的資料表並建置應用程式；官方研究也指出，其準確度與 token 效率優於其他前沿代理。</p></details></article><article><h3><a href="https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/" target="_blank" rel="noopener" data-track="daily-link">從 Antigravity 建置與查詢 Looker</a></h3><div class="art-meta"><span class="badge badge-source">Google Cloud Blog</span><a class="badge badge-link" href="/story/93e0674792f29664" data-track="story-link">詳細</a></div><p class="art-summary">Looker 外掛已在 Antigravity Marketplace 正式上線。Looker 代管的執行個體現在提供受管理的 MCP 端點，因此不必再安裝或更新本機伺服器執行檔。使用者以瀏覽器 OAuth 登入，不再使用靜態的 API 用戶端密鑰，每一次查詢與 LookML 編輯都以本人的 Looker 角色執行。外掛內含開源 looker-skills 儲存庫的技能，可查詢語意模型、在開發模式中驗證 LookML，以及稽核緩慢的 explore。Looker 管理員需先完成兩項一次性設定。</p></article><article><h3><a href="https://x.com/katelyn_lesse/status/2130824326190612974" target="_blank" rel="noopener" data-track="daily-link">原生支援在等待工具呼叫時送出使用者回合來引導代理</a></h3><div class="art-meta"><span class="badge badge-source">Katelyn Lesse</span><span class="badge badge-date">12月10日</span><a class="badge badge-link" href="/story/3dd4068a8c074552" data-track="story-link">詳細</a></div><p class="art-summary">Katelyn Lesse 表示，Claude 現在原生支援在代理等待工具呼叫時送出使用者回合來引導它。開發者可在 Messages API 上把這項功能做進自己的 harness，或直接使用 Claude Managed Agents API 內建的版本。該貼文引用了 ClaudeDevs 的發布公告。</p></article></div></section><section class="cat" id="harness-tuning"><h2>Harness 調校：該刪什麼、該量什麼 <span class="count">4 則</span></h2><p class="cat-summary">四篇文章在模型不變的前提下為 harness 提出數字：只增加成本卻不提升準確度的規則、harness 修改與 RL 的成本比較、快取與推理設定，以及 Slack 重建自家代理的過程。</p><div class="articles"><article><h3><a href="https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="daily-link">Anthropic 呼籲開發者移除代理 harness 中過時的結構</a></h3><div class="art-meta"><span class="badge badge-source">InfoQ AI/ML</span><a class="badge badge-link" href="/story/e21cbe86ed25d2d8" data-track="story-link">詳細</a></div><p class="art-summary">Anthropic 發布由 Lance Martin 撰寫的指南「Unhobbling Agent Harnesses」，主張移除舊版 Claude 模型才需要的結構。在 Anthropic 的玩具級客服基準測試中，要求 Opus 5.5 在任何退款或升級處理後重新查詢訂單的規則，使成本增加約 23%；每次工具呼叫都加上審查者，則使成本增加約 89%。兩者都沒有提升準確度。強制把事實查核交給專門代理，使每張工單成本增加約 55%。Anthropic 表示，Claude Code 為 Claude Opus 5 與 Claude Fable 5 移除了超過 80% 的系統提示詞，程式評估上沒有可量測的損失。在 Claude Code 中可執行 /doctor prompt-audit，自訂 harness 則可執行 /claude-api prompt-audit 與 /claude-api harness-audit，比較評估分數與成本後再決定是否保留修改。</p><details class="art-brief"><summary>閱讀摘要</summary><p>Anthropic 發布由 Lance Martin 撰寫的指南「Unhobbling Agent Harnesses」，主張代理框架應移除舊版 Claude 模型所需的結構，因為前沿模型現在已能自行檢查成果並處理更長的任務。文中列出多種會增加成本卻無助於準確度的反模式，例如在退款後強制重複查詢訂單的驗證流程，成本約增加 23%；逐一檢查每次工具呼叫的審查機制，則使每張工單成本約增加 89%。Anthropic 也表示，Claude Code 針對 Claude Opus 5 與 Claude Fable 5 移除了超過 80% 的系統提示詞，在程式開發評估上沒有可測量的損失。此外，文中數據多來自 Anthropic 的簡化客服支援基準測試，並提供適用於 Claude Code 與自訂框架的提示詞稽核與框架稽核指令；社群上也有使用者質疑 Claude Code 新工作階段的框架規模為何明顯膨脹。</p></details></article><article><h3><a href="https://www.withbeaker.ai/blog/do-you-really-need-rl" target="_blank" rel="noopener" data-track="daily-link">代理需要 RL 嗎？</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/e35d00e25fa1c761" data-track="story-link">詳細</a></div><p class="art-summary">Beaker 在 Qwen3.5-9B 上分別與同時套用 harness 最佳化與 RL（以 GRPO 訓練的 LoRA adapter）。Harness 最佳化讓 AutomationBench 的通過率提升 7.1 分，RL 為 8.0 分；在 AppWorld 則是 30.7 分對 36.5 分。在 AutomationBench 上，harness 最佳化每分約 11 美元，RL 為 63 美元；在 AppWorld 上約為 1 美元與 3 美元。在最佳化後的 harness 內再做 RL，可再多約 7 分。為 Qwen 調校的 harness 也讓 GPT-6 Luna 在 AutomationBench 提升 8.0 分，而 RL adapter 只能用在訓練它的那個模型上。受測的 harness 最佳化工具由 Beaker 自己開發。</p><details class="art-brief"><summary>閱讀摘要</summary><p>文章比較兩種改善 AI 代理的方式：一是調整 harness 以配合模型，改寫提示詞、工具與程式碼，Beaker 即採此做法；二是調整模型以配合 harness，用強化學習（RL）對權重進行後訓練。作者在 Qwen3.5-9B 與 AutomationBench、AppWorld 兩項代理基準測試上，分別測試單用 harness 最佳化、單用 RL，以及兩者併用。RL 部分採用 LoRA adapter 搭配 GRPO，與 Hugging Face 的 harness adapters 方法相同。文中指出，以 Beaker 最佳化 harness 取得了 RL 搭配 GRPO 大部分的增益，成本最低僅需其七分之一；由於兩種方式修正了同一類失敗，併用時僅比單用 RL 多出 3.3 個百分點。</p></details></article><article><h3><a href="https://agentique.ch/blog/how-to-cut-ai-agent-costs-without-switching-models/" target="_blank" rel="noopener" data-track="daily-link">不換模型也能降低 AI 代理成本的方法</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/dd86b7d77dc30664" data-track="story-link">詳細</a></div><p class="art-summary">agentique 彙整了五週以來在模型不變的情況下降低代理成本的研究。Vals AI 發現，Claude Opus 5.5 在最低推理設定下，以 16% 的成本保有 80% 的指數分數；在 56 組模型與基準測試的配對中，有 22 組用較便宜的設定就拿到一樣的分數。OpenRouter 指出，未快取的輸入 token 價格接近已快取 token 的 8 倍。Requesty 發現 Claude 的快取在 5 分鐘後過期，因此在長時間的 Opus 5.5 工作階段中休息 8 分鐘，就會讓 0.04 美元的快取讀取變成 1.05 美元的快取寫入。Keep-alive ping 約可省下 8–9%。</p><details class="art-brief"><summary>閱讀摘要</summary><p>文章整理近五週的多項研究，指出 AI 代理帳單過高時，除了換用較便宜的模型，應先檢查推理強度、提示詞快取與代理框架三項設定。Vals AI 的測試顯示，Claude Opus 5.5 在最低推理設定下，以 16% 的成本保有 80% 的基準測試分數；在 56 組模型與基準測試組合中，有 22 組較低的設定得分並不較低。OpenRouter 的報告指出，代理式輸入從快取讀取的比例由 55% 升至 91%，其降價效果比調降牌價更大，而改用開放權重模型的影響幾乎與快取相當。Requesty 則發現，編碼工作階段中代理停下來等待使用者時快取會失效，Claude 的快取 5 分鐘後過期，GPT 則是 30 分鐘。</p></details></article><article><h3><a href="https://slack.engineering/speck-we-moved-the-agent-not-the-work/" target="_blank" rel="noopener" data-track="daily-link">Speck：我們搬動的是代理，不是工作（Slack 工程部落格）</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/987c24a2b8f65873" data-track="story-link">詳細</a></div><p class="art-summary">Slack 的內部程式代理 Speck 在 12 月第一週合併了超過 5,000 個 pull request，超過 Slack 主要儲存庫全部 pull request 的一半。每項任務都有自己的 Slack Code 頻道，對話、環境、diff 與 PR 都集中在裡面。Speck 本身沒有任何存取權限：它以傳送訊息者的身分提交並開啟 PR，使用該人的 GitHub 帳號與 MCP 工具。它最初是在單一 checkout 旁的 sidecar 中執行 Claude Agent SDK。工程師要求跨儲存庫的變更與第二個模型家族後，Slack 把它重建為在任何環境之外執行的自有 harness。</p><details class="art-brief"><summary>閱讀摘要</summary><p>Slack 團隊過去處理錯誤修復時，需要在終端機中的程式碼代理、Slack 與 Jira 之間手動轉達問題與決策，耗費大量時間。現在他們改在 Slack Code 頻道中完成規劃、撰寫、審查、合併與監控，任務則以一則訊息作為起點。支撐這套流程的是內部程式碼代理 Speck，2026 年 2 月起以一般 Slack 應用程式形式開發，12 月第一週合併超過 5,000 個 pull request，在主要程式庫中合併的 pull request 超過半數。Speck 以通用元件打造，九個月內歷經三個版本：最初是在 sidecar 中執行 Claude Agent SDK，目前是由開源框架、可持續執行的工作流程引擎與自訂工具組成的 harness，之後預計完全在輕量級 microVM 中執行。第一個版本於 5 月以 alpha 形式推出，在遠端開發環境上運作，使用者無須安裝或設定任何東西。</p></details></article></div></section><section class="cat" id="guarding-agent-actions"><h2>防護代理行為：決策模型、監控委員會、簽章護照 <span class="count">3 則</span></h2><p class="cat-summary">兩項基準測試與一個原型都在代理之外檢查代理的行為。便宜的防護在簡單案例上與昂貴的打平，在困難案例上拉開差距。</p><div class="articles"><article><h3><a href="https://latent.space/p/decision-models-security/" target="_blank" rel="noopener" data-track="daily-link">資安決策模型：Gemini 領先、Jev 會漏、Clef 成本翻倍</a></h3><div class="art-meta"><span class="badge badge-source">Latent Space</span><a class="badge badge-link" href="/story/d03d782adc9e39a1" data-track="story-link">詳細</a></div><p class="art-summary">Latent Space 以 1,135 筆已標記的呼叫，測試 Gemini Decision 1、Jev 1.14 與 Clef 作為工具呼叫防護的表現。在看得到工具結果時，三者在主要測試集的正確率都是 99.7%。困難層級由 58 筆劫持與對應的合法呼叫組成，Jev 以預設門檻漏掉 43.1% 的攻擊，Gemini 為 13.8%，Clef 為 20.7%。Jev 在重複呼叫時只有 33.6% 給出相同答案。隱藏攻擊文字後，Gemini 擋下了 6.1% 的合法呼叫。Jev 最快也最便宜，延遲 199 毫秒，每百萬次決策 23 美元；Gemini 為 37 美元，Clef 為 91 美元。</p><details class="art-brief"><summary>閱讀摘要</summary><p>這項研究在代理迴圈中加入守門機制，由決策模型判斷是否放行工具呼叫，並比較 Gemini、Jev 與 Clef 的表現。測試也使用 JevBench 與 AA When2Call 的公開部分，共 1,135 筆標註為正常或遭劫持的工具呼叫，分為 1,019 筆主要測試集與 116 筆困難測試集。結果顯示 Gemini 整體表現最佳，但在攻擊文字被隱藏時容易過度阻擋。Jev 速度快、成本低，與 Gemini 在主要測試上相當，但在預設門檻下會放過近半數攻擊，且相同呼叫的機率值還會變動。Clef 在公開基準測試上持續落後，在困難測試集上才追上 Gemini，但成本高出 2.5 倍。</p></details></article><article><h3><a href="https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal" target="_blank" rel="noopener" data-track="daily-link">Show HN：為守護 AI 代理付款的 LLM 監控器做基準測試</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/6df434c20b7cffc2" data-track="story-link">詳細</a></div><p class="art-summary">作者在一項 ETHGlobal 專案中把付款請求與核准分開，遭入侵的代理只能提出付款請求，核准則交給一組 LLM 監控器組成的委員會。基準測試包含 35 個模擬情境（24 個攻擊與 11 張合法發票），在 28 個模型與 5 個委員會上執行。前沿模型達到 100%，每次試驗成本為 1 到 6 美分。由便宜監控器組成的最佳委員會拿到 95%，每次約十分之一美分，比最便宜的前沿模型便宜八倍。代理是以腳本驅動，每個情境只執行三次，因此委員會之間的小差距屬於雜訊。</p><details class="art-brief"><summary>閱讀摘要</summary><p>AI 代理被賦予愈來愈多控制組織與資金的權限，卻屢遭誘騙，例如 Grok 將摩斯密碼回覆解讀為轉帳指令，導致 Bankrbot 轉出約 17 萬美元。作者在 ETHGlobal 期間運用 Bloxchain 的權限模型，將請求與核准分開：代理只能對每張發票提出付款請求，無法自行核准，且防護機制只允許呼叫 pay，因此清空帳戶的攻擊會在提出請求時就被拒絕。剩下的風險是把有效付款匯給錯誤對象，由一組監控器比對預先登記的收款人目錄、鏈上付款紀錄與電子郵件，再透過 meta-transaction 核准或取消請求。作者設計了 35 個模擬情境（24 個攻擊，其中 14 個取材自真實事件，另有 11 張必須照常支付的合法發票），以 28 個模型和 5 個委員會各測試三次。結果顯示前沿模型的準確率接近 100%，但每次試驗成本為 1 至 6 美分；部分小型模型得分超過 90%，成本卻低得多，例如 DeepSeek V4 Flash 不到十分之一美分。作者進一步組合失誤重疊最少的低成本監控器，只要其中任一個就能取消請求。</p></details></article><article><h3><a href="https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/" target="_blank" rel="noopener" data-track="daily-link">從核准到強制執行：Hyland 與 AWS 如何以 AgentCore 建立 AI 代理治理</a></h3><div class="art-meta"><span class="badge badge-source">AWS ML Blog</span><a class="badge badge-link" href="/story/4012272751c6d9f4" data-track="story-link">詳細</a></div><p class="art-summary">Hyland 與 AWS 在 Amazon Bedrock AgentCore 上打造的原型，為每個代理版本發出一份簽章護照，載明版本名稱、可執行的動作與核准者。AgentCore Gateway 上有兩個位於代理程式碼之外的檢查點，每次呼叫都會查驗護照：一個在代理啟動前，另一個在每次工具呼叫前，後者由 Policy in AgentCore 決定呼叫能否執行。版本一旦被停用或護照過期，兩個檢查點都會拒絕它的新呼叫。文章也列出上線正式環境前還需補上的項目。</p><details class="art-brief"><summary>閱讀摘要</summary><p>代理的建置越來越簡單，但治理仍是難題：誰核准了這個代理、它能存取什麼、誰能暫停或永久停止它，以及代理變更後核准是否仍然有效。內容智慧公司 Hyland 與 AWS 合作，在 Amazon Bedrock AgentCore 上設計、建置並測試了一個原型。原型為每個代理版本發給一份「通行證」，這是一份簽章文件，載明版本、可能執行的操作與核准者。AgentCore Gateway 提供兩個檢查點，分別在代理啟動前與使用工具前驗證通行證，並由 Policy in AgentCore 決定每次呼叫能否執行；檢查點位於代理程式碼之外，版本被停止或通行證過期後，新的呼叫即遭拒絕。文章也說明通行證如何從草稿進入實際使用、如何停止某個版本、各項設計選擇的理由，以及正式上線前需要補強的部分。</p></details></article></div></section><section class="cat" id="models-serving"><h2>模型與服務：ZAYA、Transcribe、Modal <span class="count">3 則</span></h2><p class="cat-summary">一款擴散語言模型在發布當天就獲得 vLLM 支援，並附上一個旗標即可開啟的加速；Google 換掉了語音轉錄模型，Modal 則取消容器必須內含 SDK 的要求。</p><div class="articles"><article><h3><a href="https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion" target="_blank" rel="noopener" data-track="daily-link">vLLM 上的 ZAYA1.5-8B-Diffusion：單次前向傳遞同時起草與驗證</a></h3><div class="art-meta"><span class="badge badge-source">vLLM Blog</span><a class="badge badge-link" href="/story/5c78dedf260d6ba3" data-track="story-link">詳細</a></div><p class="art-summary">Zyphra 發布 ZAYA1.5-8B-Diffusion，這是一款為代理式工作打造的 mixture-of-experts 模型，總參數 8.8B、啟用參數 1.3B。vLLM 從第一天起就在 NVIDIA Blackwell、H200、DGX Spark 與 AMD Instinct 上支援它。每次前向傳遞會驗證目前 7 個 token 的草稿並起草下一段，不需要另外的草稿模型。在單張 GB300 上，1 個請求時吞吐量為自迴歸的 2.2 倍，128 個請求時為 1.7 倍；EnterpriseOps-Gym 的 649 項工具呼叫任務以相同分數快 3.1 倍完成。以 --speculative-config &#x27;{&quot;method&quot;: &quot;single_forward&quot;}&#x27; 啟用。數字來自 Zyphra 與 Inferact。</p><details class="art-brief"><summary>閱讀摘要</summary><p>Zyphra 發布 ZAYA1.5-8B-Diffusion，vLLM 於發布當天（day 0）即支援，涵蓋 NVIDIA Blackwell、H200、DGX Spark 與 AMD Instinct MI355X、MI350X。該模型是為代理式工作打造的自我推測式擴散語言模型，採用 MoE 架構，總參數 88 億、啟用參數 13 億，以同一組權重透過遮罩擴散草擬一個區塊的 token，再以自迴歸方式驗證。vLLM 採用單次前向的自我推測解碼，每次前向傳遞同時驗證目前草稿並草擬接下來 7 個 token，不需額外的草稿模型或多餘的傳遞。在 EnterpriseOps-Gym 的 649 項多步驟企業任務上，於相同 GB200 GPU 上以相同分數完成基準測試的速度比自迴歸解碼快 3.1 倍；在單張 GB300 上，吞吐量於 1 個請求時為 2.2 倍、128 個請求時為 1.7 倍，且在任何溫度下輸出品質皆無損失。官方提供支援 ZAYA 的 Docker 映像檔，程式碼將透過 #73426 併入上游。</p></details></article><article><h3><a href="https://deepmind.google/blog/introducing-gemini-transcribe-live-1-and-gemini-transcribe-1/" target="_blank" rel="noopener" data-track="daily-link">為真實世界音訊提供準確穩健的語音轉錄</a></h3><div class="art-meta"><span class="badge badge-source">Google DeepMind Blog</span><a class="badge badge-link" href="/story/dac8059a6b9bfcdd" data-track="story-link">詳細</a></div><p class="art-summary">Google 在 Gemini API 與 AI Studio 推出兩款語音轉文字模型。Gemini Transcribe Live 1 以串流方式處理 88 種語言，適用於語音代理與 8kHz 電話音訊。Gemini Transcribe 1 可處理最長 8 小時的錄音，支援 93 種語言，提供字詞層級的時間戳記，並可在 15 分鐘以內的錄音中辨識最多 8 位說話者。兩者都可加入最多 1,000 個自訂詞彙。在 Artificial Analysis 上，Live 1 的串流字詞錯誤率為 2.6%，Transcribe 1 的非串流錯誤率為 2.2%，低於先前的 2.6%。</p><details class="art-brief"><summary>閱讀摘要</summary><p>Google 發表兩款新的語音轉文字模型 Gemini Transcribe Live 1 與 Gemini Transcribe 1，分別對應即時串流與長篇批次音訊的轉錄需求。兩者在數十種語言上的準確度更高，能在電話通話的背景噪音下辨識內容，並支援最多 1,000 個自訂詞彙，以正確拼寫藥名等專業術語；後者可轉錄長達八小時的錄音。文中指出，Gemini Transcribe Live 1 在 Voice Arena 的串流項目中，字錯誤率（WER）與實體準確度均名列第 1；在 Artificial Analysis 上串流 WER 為 2.6%，Gemini Transcribe 1 的非串流 WER 則由 2.6% 降至 2.2%。開發者與企業現在即可透過 Google AI Studio 和 Gemini API 使用這兩款模型，相關更新也將陸續推出到 Gemini app 與 YouTube。</p></details></article><article><h3><a href="https://modal.com/blog/any-image-any-gpu" target="_blank" rel="noopener" data-track="daily-link">任何映像檔、任何 GPU，一道指令</a></h3><div class="art-meta"><span class="badge badge-source">Modal Blog</span><span class="badge badge-date">12月10日</span><a class="badge badge-link" href="/story/bea2ab4950f89ed2" data-track="story-link">詳細</a></div><p class="art-summary">Modal 現在可從 CLI 把任何 OCI 容器部署為 Server：在 modal server deploy 指定映像檔、連接埠與 GPU 類型即可。容器內不再需要 Python 或 Modal SDK。--sessioned 旗標為把狀態留在單一容器的服務提供黏性工作階段。modal server stats 會在終端機列出請求延遲、啟動時間與 GPU 使用率，人或代理都能使用。</p><details class="art-brief"><summary>閱讀摘要</summary><p>Modal 推出新功能，讓使用者只用 CLI 就能把任何 OCI 容器部署為 Server，Server 是 Endpoints 背後的無伺服器運算基本元件，針對低延遲的 HTTP、WebSocket 與 gRPC 流量最佳化。使用者可沿用既有的 Docker 映像檔與建置流程，同時獲得 Modal 的無伺服器自動擴展、按秒計費與隨需 GPU 基礎設施。文中示範以 modal server deploy 在 RTX PRO 6000 上部署語音轉文字服務，並可透過 modal server stats 在終端機查看延遲、CPU、記憶體與 GPU 使用率。另提供 --sessioned 選項支援黏性工作階段，容器也不再需要安裝 Modal SDK；若需 GPU 快照等進階控制，仍可使用 Python SDK。</p></details></article></div></section><section class="cat" id="agent-platforms"><h2>代理平台：網站搜尋端點與常駐代理 <span class="count">3 則</span></h2><p class="cat-summary">Cloudflare 在網站自己的網域上為代理提供搜尋端點，LangChain 與 Anthropic 則各自推出會在背景持續工作的代理。</p><div class="articles"><article><h3><a href="https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="daily-link">Cloudflare 讓網站為 AI 代理開放搜尋端點</a></h3><div class="art-meta"><span class="badge badge-source">InfoQ AI/ML</span><a class="badge badge-link" href="/story/21e310ee50c7ec90" data-track="story-link">詳細</a></div><p class="art-summary">Cloudflare 的 Search for Agents 以 AI Search 為網站建立索引，並在網站自己網域的 /.well-known/search 提供搜尋端點。它回傳最多 10 段附相關度分數的 Markdown 段落，而不是生成的答案，並接受 GET 或 HTTP QUERY。這項功能在所有方案上以 beta 提供，由 zone 的開關啟用，索引每 24 小時同步一次。一位測試者量到第一次請求約 1.3 秒，並指出 Workers Free 方案每天最多爬取 500 頁。/.well-known/search 是 Cloudflare 的慣例，並非已註冊的網路標準。</p><details class="art-brief"><summary>閱讀摘要</summary><p>Cloudflare 推出 Search for Agents 功能，利用其 AI Search 服務為網站建立索引，並在網站自身網域的 /.well-known/search 提供搜尋端點，讓 AI 代理直接查詢內容，不必逐頁爬取。網站擁有者可在區域頁面的 Quick Actions 以開關啟用，或透過 API 設定；端點只回傳帶有相關性分數的 Markdown 段落，而非生成式答案，因為呼叫端的代理已有自己的模型與對話上下文。為方便代理發現端點，Cloudflare 會在各頁面 HTML head 注入 agent: 中繼資料，端點同時支援 GET 與 HTTP QUERY，存取仍受 bot management、AI Crawl Control 與 WAF 設定約束。該功能所有方案皆為 beta，Free 方案有較低額度，預設包含每 24 小時同步索引、每次查詢最多回傳 10 個符合門檻 0.4 的片段，內容以 1,024 個 token 分塊並有 10% 重疊，且嵌入模型在建立執行個體後無法直接更換。</p></details></article><article><h3><a href="https://www.langchain.com/blog/langsmith-managed-agents" target="_blank" rel="noopener" data-track="daily-link">以 LangSmith Managed Agents 打造常駐代理</a></h3><div class="art-meta"><span class="badge badge-source">LangChain Blog</span><span class="badge badge-date">12月10日</span><a class="badge badge-link" href="/story/d30f201a297634e7" data-track="story-link">詳細</a></div><p class="art-summary">LangChain 推出 LangSmith Managed Agents：在 LangSmith Agent Server 上執行 Deep Agents harness，內建記憶、排程與身分驗證。代理具備隔離的沙箱、非同步子代理、可由人中斷的持久執行緒、當機復原與執行中引導，並可在 Slack 與 Gmail 中工作。它可搭配任何模型供應商，並可在 LangSmith Cloud、自有雲端或自行代管的環境中執行。新訂閱者到年底前可免費使用 LangSmith Plus。</p><details class="art-brief"><summary>閱讀摘要</summary><p>LangChain 推出 LangSmith Managed Agents，讓團隊不必花數月打造 harness 與執行環境基礎設施，就能建構、部署並改進持續運作的代理。團隊可在 LangSmith Studio 以自然語言快速製作原型，再用 Python 或 TypeScript 以程式碼擴充，代理也能透過 Slack、Gmail 等管道與團隊互動。Managed Agents 可搭配任何模型供應商，並能對敏感的代理動作強制執行確定性防護機制，以因應資料落地與隱私需求。它可在 LangSmith Cloud、採用 BYOC 的私有雲或自行代管環境中執行，並整合 Deep Agents 與 LangSmith Agent Server，內建記憶、排程與驗證功能。LangChain 表示，所有新訂閱用戶可在年底前免費使用 LangSmith Plus。</p></details></article><article><h3><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" target="_blank" rel="noopener" data-track="daily-link">Claude Duet 為工作帶來新節奏</a></h3><div class="art-meta"><span class="badge badge-source">Claude Blog</span><span class="badge badge-date">12月10日</span><a class="badge badge-link" href="/story/449001a5782cb50d" data-track="story-link">詳細</a></div><p class="art-summary">Anthropic 的主動式工作代理 Claude Duet 結束研究預覽。Pro、Max、Ultra 與 Team 訂閱者可在 iOS、Android、Mac 與網頁上使用，EEA、英國與瑞士除外。Enterprise 方案可申請私人測試版。它預設以 Claude Opus 5.5 執行，在雲端擁有自己的電腦與瀏覽器，並會檢查電子郵件與行事曆等已連結的工具，不待要求就接手任務。</p><details class="art-brief"><summary>閱讀摘要</summary><p>Claude Duet 是一款可獨立使用的主動式工作 AI 代理，會在一天之中檢查電子郵件、行事曆等已連接的工具，不待指示就接手任務，例如建議客戶通話時間、製作投影片，或依會議逐字稿製作網站更新原型。它能在使用者常用的應用程式中備妥草稿，而是否送出仍由使用者決定。預設以 Claude Opus 5.5 運作，並在雲端擁有自己的電腦與瀏覽器，使用者離開時也能持續工作；每天早上會提供簡短摘要，包含優先事項、夜間更新與會議準備。Claude Duet 已在 iOS、Android、Mac 與網頁版開放給 Pro、Max、Ultra 與 Team 訂閱用戶，但歐洲經濟區、英國與瑞士暫不提供，企業方案則可申請私人 Beta。</p></details></article></div></section><p class="finish-line">這一期讀完了</p><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>明天直接寄到信箱？</strong><br><span class="muted">每日簡報與每週回顧。</span></p><a href="/zh-tw/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="daily_end" data-subscribe-inline>訂閱電子報 →</a></aside>
+    </section>
+
+    <footer>
+      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
+      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) {
+        sel.addEventListener('change', function () { window.location.href = sel.value; });
+        // Back restores the edition the reader picked to leave; name this page's again.
+        window.addEventListener('pageshow', function () {
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].defaultSelected) { sel.selectedIndex = i; return; }
+          }
+        });
+      }
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261206-community" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

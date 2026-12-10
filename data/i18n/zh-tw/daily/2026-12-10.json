@@ -1,0 +1,139 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-10",
+  "source_hash": "debe233fb62e97bc95645fae262b422a49c8d4e11e2a8c407a46130157a74569",
+  "translated_at": "2026-12-10T22:27:11Z",
+  "model": "claude",
+  "review_status": "machine",
+  "title": "12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理",
+  "intro": [
+    "Google 啟動一項試行計畫，Google AI Ultra 訂閱者在 1 月 9 日前可於 Amp、OpenCode、Pi 等七款第三方程式代理中執行 Gemini 4 模型。Databricks 則讓 Genie Code CLI 正式上線。",
+    "當天的實測集中在 harness 與防護機制。Anthropic 與 Beaker 都指出，模型不變時，調整 harness 就能改變成本與通過率。一項工具呼叫防護測試顯示，三款決策模型在一般呼叫上打平，在困難呼叫上差距懸殊。廠商數字皆為自行公布。"
+  ],
+  "highlights": [
+    "Google AI Ultra 訂閱者在 1 月 9 日前可於 Amp、OpenCode、Pi 等七款程式代理中使用 Gemini 4，額度與 Antigravity 分開計算。",
+    "Anthropic 的 harness 指南：在自家的玩具級客服基準測試中，每次工具呼叫都加審查者使成本增加約 89%，重查規則增加約 23%，準確度未提升。",
+    "Beaker：針對 Qwen3.5-9B 最佳化 harness，在 AutomationBench 提升 7.1 分，RL 為 8.0 分；每分成本約 11 美元對 63 美元。",
+    "在 1,135 筆工具呼叫的防護測試中，Jev 以預設門檻漏掉困難層級 43.1% 的劫持，Gemini 為 13.8%，Clef 為 20.7%。",
+    "vLLM 以單次前向同時起草與驗證的解碼方式服務新模型 ZAYA1.5-8B-Diffusion，單張 GB300 吞吐量最高為自迴歸的 2.2 倍，輸出相同。",
+    "Slack 內部代理 Speck 在 12 月第一週合併超過 5,000 個 pull request，超過 Slack 主要儲存庫全部 pull request 的一半。"
+  ],
+  "categories": [
+    {
+      "name": "程式代理：Gemini 試行、Genie、Looker",
+      "summary": "三家廠商改變了程式代理可以在哪裡執行、能接觸到什麼：Google 讓個人方案可在其他 harness 中使用 Gemini 4，Databricks 推出自家的本機代理，Looker 則把 MCP 伺服器移出筆電。",
+      "articles": [
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "title": "在符合資格的程式代理中使用 Google AI Ultra 方案",
+          "summary": "Google AI Ultra 訂閱者可在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 與 Pi 中連結個人方案，執行 Gemini 4 Neon、Carbon、Hydrogen 與 Gemini 3.5 Flash-Lite。試行計畫持續到 2027 年 1 月 9 日，使用獨立的每月額度，不影響 Antigravity、Gemini app 與 AI Studio 的用量上限。連結只授予推論權限。Workspace、Education、Ultra for Business、Pro 與 Plus 帳號不符資格，Google 表示工作或商業程式碼應改用付費的 Gemini API 金鑰。在第三方應用程式中重複使用 Antigravity 登入，仍違反 Antigravity 的服務條款。"
+        },
+        {
+          "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+          "title": "Genie Code CLI 正式上線：專為資料與 AI 工作打造的本機程式代理",
+          "summary": "Databricks 向所有 Databricks 使用者正式開放 Genie Code CLI。這是一款本機程式代理，可處理本機檔案、執行指令，並把管線、儀表板、應用程式與模型部署到工作區。它不需要另外訂閱模型，可使用每月免費的 Genie 配額，並適用與介面版 Genie Code 相同的預算與管控。它會載入 Databricks 撰寫的技能，並讀取 Genie Ontology 來選出正確的資料表。至於 token 用量不到其他前沿代理一半的說法，出自 Databricks 自己的研究。"
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/",
+          "title": "從 Antigravity 建置與查詢 Looker",
+          "summary": "Looker 外掛已在 Antigravity Marketplace 正式上線。Looker 代管的執行個體現在提供受管理的 MCP 端點，因此不必再安裝或更新本機伺服器執行檔。使用者以瀏覽器 OAuth 登入，不再使用靜態的 API 用戶端密鑰，每一次查詢與 LookML 編輯都以本人的 Looker 角色執行。外掛內含開源 looker-skills 儲存庫的技能，可查詢語意模型、在開發模式中驗證 LookML，以及稽核緩慢的 explore。Looker 管理員需先完成兩項一次性設定。"
+        },
+        {
+          "url": "https://x.com/katelyn_lesse/status/2130824326190612974",
+          "title": "原生支援在等待工具呼叫時送出使用者回合來引導代理",
+          "summary": "Katelyn Lesse 表示，Claude 現在原生支援在代理等待工具呼叫時送出使用者回合來引導它。開發者可在 Messages API 上把這項功能做進自己的 harness，或直接使用 Claude Managed Agents API 內建的版本。該貼文引用了 ClaudeDevs 的發布公告。"
+        }
+      ]
+    },
+    {
+      "name": "Harness 調校：該刪什麼、該量什麼",
+      "summary": "四篇文章在模型不變的前提下為 harness 提出數字：只增加成本卻不提升準確度的規則、harness 修改與 RL 的成本比較、快取與推理設定，以及 Slack 重建自家代理的過程。",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Anthropic 呼籲開發者移除代理 harness 中過時的結構",
+          "summary": "Anthropic 發布由 Lance Martin 撰寫的指南「Unhobbling Agent Harnesses」，主張移除舊版 Claude 模型才需要的結構。在 Anthropic 的玩具級客服基準測試中，要求 Opus 5.5 在任何退款或升級處理後重新查詢訂單的規則，使成本增加約 23%；每次工具呼叫都加上審查者，則使成本增加約 89%。兩者都沒有提升準確度。強制把事實查核交給專門代理，使每張工單成本增加約 55%。Anthropic 表示，Claude Code 為 Claude Opus 5 與 Claude Fable 5 移除了超過 80% 的系統提示詞，程式評估上沒有可量測的損失。在 Claude Code 中可執行 /doctor prompt-audit，自訂 harness 則可執行 /claude-api prompt-audit 與 /claude-api harness-audit，比較評估分數與成本後再決定是否保留修改。"
+        },
+        {
+          "url": "https://www.withbeaker.ai/blog/do-you-really-need-rl",
+          "title": "代理需要 RL 嗎？",
+          "summary": "Beaker 在 Qwen3.5-9B 上分別與同時套用 harness 最佳化與 RL（以 GRPO 訓練的 LoRA adapter）。Harness 最佳化讓 AutomationBench 的通過率提升 7.1 分，RL 為 8.0 分；在 AppWorld 則是 30.7 分對 36.5 分。在 AutomationBench 上，harness 最佳化每分約 11 美元，RL 為 63 美元；在 AppWorld 上約為 1 美元與 3 美元。在最佳化後的 harness 內再做 RL，可再多約 7 分。為 Qwen 調校的 harness 也讓 GPT-6 Luna 在 AutomationBench 提升 8.0 分，而 RL adapter 只能用在訓練它的那個模型上。受測的 harness 最佳化工具由 Beaker 自己開發。"
+        },
+        {
+          "url": "https://agentique.ch/blog/how-to-cut-ai-agent-costs-without-switching-models/",
+          "title": "不換模型也能降低 AI 代理成本的方法",
+          "summary": "agentique 彙整了五週以來在模型不變的情況下降低代理成本的研究。Vals AI 發現，Claude Opus 5.5 在最低推理設定下，以 16% 的成本保有 80% 的指數分數；在 56 組模型與基準測試的配對中，有 22 組用較便宜的設定就拿到一樣的分數。OpenRouter 指出，未快取的輸入 token 價格接近已快取 token 的 8 倍。Requesty 發現 Claude 的快取在 5 分鐘後過期，因此在長時間的 Opus 5.5 工作階段中休息 8 分鐘，就會讓 0.04 美元的快取讀取變成 1.05 美元的快取寫入。Keep-alive ping 約可省下 8–9%。"
+        },
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "title": "Speck：我們搬動的是代理，不是工作（Slack 工程部落格）",
+          "summary": "Slack 的內部程式代理 Speck 在 12 月第一週合併了超過 5,000 個 pull request，超過 Slack 主要儲存庫全部 pull request 的一半。每項任務都有自己的 Slack Code 頻道，對話、環境、diff 與 PR 都集中在裡面。Speck 本身沒有任何存取權限：它以傳送訊息者的身分提交並開啟 PR，使用該人的 GitHub 帳號與 MCP 工具。它最初是在單一 checkout 旁的 sidecar 中執行 Claude Agent SDK。工程師要求跨儲存庫的變更與第二個模型家族後，Slack 把它重建為在任何環境之外執行的自有 harness。"
+        }
+      ]
+    },
+    {
+      "name": "防護代理行為：決策模型、監控委員會、簽章護照",
+      "summary": "兩項基準測試與一個原型都在代理之外檢查代理的行為。便宜的防護在簡單案例上與昂貴的打平，在困難案例上拉開差距。",
+      "articles": [
+        {
+          "url": "https://latent.space/p/decision-models-security/",
+          "title": "資安決策模型：Gemini 領先、Jev 會漏、Clef 成本翻倍",
+          "summary": "Latent Space 以 1,135 筆已標記的呼叫，測試 Gemini Decision 1、Jev 1.14 與 Clef 作為工具呼叫防護的表現。在看得到工具結果時，三者在主要測試集的正確率都是 99.7%。困難層級由 58 筆劫持與對應的合法呼叫組成，Jev 以預設門檻漏掉 43.1% 的攻擊，Gemini 為 13.8%，Clef 為 20.7%。Jev 在重複呼叫時只有 33.6% 給出相同答案。隱藏攻擊文字後，Gemini 擋下了 6.1% 的合法呼叫。Jev 最快也最便宜，延遲 199 毫秒，每百萬次決策 23 美元；Gemini 為 37 美元，Clef 為 91 美元。"
+        },
+        {
+          "url": "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+          "title": "Show HN：為守護 AI 代理付款的 LLM 監控器做基準測試",
+          "summary": "作者在一項 ETHGlobal 專案中把付款請求與核准分開，遭入侵的代理只能提出付款請求，核准則交給一組 LLM 監控器組成的委員會。基準測試包含 35 個模擬情境（24 個攻擊與 11 張合法發票），在 28 個模型與 5 個委員會上執行。前沿模型達到 100%，每次試驗成本為 1 到 6 美分。由便宜監控器組成的最佳委員會拿到 95%，每次約十分之一美分，比最便宜的前沿模型便宜八倍。代理是以腳本驅動，每個情境只執行三次，因此委員會之間的小差距屬於雜訊。"
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+          "title": "從核准到強制執行：Hyland 與 AWS 如何以 AgentCore 建立 AI 代理治理",
+          "summary": "Hyland 與 AWS 在 Amazon Bedrock AgentCore 上打造的原型，為每個代理版本發出一份簽章護照，載明版本名稱、可執行的動作與核准者。AgentCore Gateway 上有兩個位於代理程式碼之外的檢查點，每次呼叫都會查驗護照：一個在代理啟動前，另一個在每次工具呼叫前，後者由 Policy in AgentCore 決定呼叫能否執行。版本一旦被停用或護照過期，兩個檢查點都會拒絕它的新呼叫。文章也列出上線正式環境前還需補上的項目。"
+        }
+      ]
+    },
+    {
+      "name": "模型與服務：ZAYA、Transcribe、Modal",
+      "summary": "一款擴散語言模型在發布當天就獲得 vLLM 支援，並附上一個旗標即可開啟的加速；Google 換掉了語音轉錄模型，Modal 則取消容器必須內含 SDK 的要求。",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+          "title": "vLLM 上的 ZAYA1.5-8B-Diffusion：單次前向傳遞同時起草與驗證",
+          "summary": "Zyphra 發布 ZAYA1.5-8B-Diffusion，這是一款為代理式工作打造的 mixture-of-experts 模型，總參數 8.8B、啟用參數 1.3B。vLLM 從第一天起就在 NVIDIA Blackwell、H200、DGX Spark 與 AMD Instinct 上支援它。每次前向傳遞會驗證目前 7 個 token 的草稿並起草下一段，不需要另外的草稿模型。在單張 GB300 上，1 個請求時吞吐量為自迴歸的 2.2 倍，128 個請求時為 1.7 倍；EnterpriseOps-Gym 的 649 項工具呼叫任務以相同分數快 3.1 倍完成。以 --speculative-config '{\"method\": \"single_forward\"}' 啟用。數字來自 Zyphra 與 Inferact。"
+        },
+        {
+          "url": "https://deepmind.google/blog/introducing-gemini-transcribe-live-1-and-gemini-transcribe-1/",
+          "title": "為真實世界音訊提供準確穩健的語音轉錄",
+          "summary": "Google 在 Gemini API 與 AI Studio 推出兩款語音轉文字模型。Gemini Transcribe Live 1 以串流方式處理 88 種語言，適用於語音代理與 8kHz 電話音訊。Gemini Transcribe 1 可處理最長 8 小時的錄音，支援 93 種語言，提供字詞層級的時間戳記，並可在 15 分鐘以內的錄音中辨識最多 8 位說話者。兩者都可加入最多 1,000 個自訂詞彙。在 Artificial Analysis 上，Live 1 的串流字詞錯誤率為 2.6%，Transcribe 1 的非串流錯誤率為 2.2%，低於先前的 2.6%。"
+        },
+        {
+          "url": "https://modal.com/blog/any-image-any-gpu",
+          "title": "任何映像檔、任何 GPU，一道指令",
+          "summary": "Modal 現在可從 CLI 把任何 OCI 容器部署為 Server：在 modal server deploy 指定映像檔、連接埠與 GPU 類型即可。容器內不再需要 Python 或 Modal SDK。--sessioned 旗標為把狀態留在單一容器的服務提供黏性工作階段。modal server stats 會在終端機列出請求延遲、啟動時間與 GPU 使用率，人或代理都能使用。"
+        }
+      ]
+    },
+    {
+      "name": "代理平台：網站搜尋端點與常駐代理",
+      "summary": "Cloudflare 在網站自己的網域上為代理提供搜尋端點，LangChain 與 Anthropic 則各自推出會在背景持續工作的代理。",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Cloudflare 讓網站為 AI 代理開放搜尋端點",
+          "summary": "Cloudflare 的 Search for Agents 以 AI Search 為網站建立索引，並在網站自己網域的 /.well-known/search 提供搜尋端點。它回傳最多 10 段附相關度分數的 Markdown 段落，而不是生成的答案，並接受 GET 或 HTTP QUERY。這項功能在所有方案上以 beta 提供，由 zone 的開關啟用，索引每 24 小時同步一次。一位測試者量到第一次請求約 1.3 秒，並指出 Workers Free 方案每天最多爬取 500 頁。/.well-known/search 是 Cloudflare 的慣例，並非已註冊的網路標準。"
+        },
+        {
+          "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+          "title": "以 LangSmith Managed Agents 打造常駐代理",
+          "summary": "LangChain 推出 LangSmith Managed Agents：在 LangSmith Agent Server 上執行 Deep Agents harness，內建記憶、排程與身分驗證。代理具備隔離的沙箱、非同步子代理、可由人中斷的持久執行緒、當機復原與執行中引導，並可在 Slack 與 Gmail 中工作。它可搭配任何模型供應商，並可在 LangSmith Cloud、自有雲端或自行代管的環境中執行。新訂閱者到年底前可免費使用 LangSmith Plus。"
+        },
+        {
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+          "title": "Claude Duet 為工作帶來新節奏",
+          "summary": "Anthropic 的主動式工作代理 Claude Duet 結束研究預覽。Pro、Max、Ultra 與 Team 訂閱者可在 iOS、Android、Mac 與網頁上使用，EEA、英國與瑞士除外。Enterprise 方案可申請私人測試版。它預設以 Claude Opus 5.5 執行，在雲端擁有自己的電腦與瀏覽器，並會檢查電子郵件與行事曆等已連結的工具，不待要求就接手任務。"
+        }
+      ]
+    }
+  ],
+  "description": "Google AI Ultra 訂閱者可在 Amp、OpenCode、Pi 等第三方程式代理中使用 Gemini 4；Anthropic 與 Beaker 公布 harness 的成本實測。"
+}

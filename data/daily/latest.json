@@ -1,195 +1,174 @@
 {
-  "date": "2026-12-09",
-  "title": "What happened in AI — Dec 9, 2026",
-  "generated_at": "2026-12-09T22:17:17Z",
+  "date": "2026-12-10",
+  "title": "What happened in AI — Dec 10, 2026",
+  "generated_at": "2026-12-10T22:18:53Z",
   "intro": [
-    "Cloudflare open-sourced a rebuilt security-audit skill that moves planning, splitting and reporting into scripts and leaves models to review and check. Run blind on 10 fixed bugs from its own repos, it found seven for about $19 a repo. Uber published how it A/B tests skills with a blinded judge.",
-    "Cost was the second thread. A four-harness benchmark and Databricks' router post both show that the harness and the model a coding agent runs on decide much of its bill. Vendor numbers are self-reported."
+    "Google opened a pilot that lets Google AI Ultra subscribers run Gemini 4 models inside seven third-party coding agents, including Amp, OpenCode and Pi, through January 9. Databricks made its Genie Code CLI generally available.",
+    "The day's measurements were about harnesses and guards. Anthropic and Beaker both report that harness changes move cost and pass rate with the model held fixed. A tool-call guard test found three decision models tied on everyday calls and far apart on hard ones. Vendor numbers are self-reported."
   ],
   "highlights": [
-    "Cloudflare's new security-audit skill found 7 of 10 known bugs blind for about $19 a repo, and two runs agreed on nearly 90% of the known bugs they found.",
-    "Uber A/B tests skills with a blinded judge: its data-warehouse skill won 87% of comparisons, and runs without it had six times as many tool errors.",
-    "In a six-model, four-harness benchmark, Pi had the lowest cost per solved task on all four non-Anthropic models, and Claude Code on Haiku 5.5 and Opus 5.5.",
-    "Databricks says its Smart Router cut its own coding agent costs by up to 50%: 82% of sessions ran on a frontier model and 12% needed the most capable one.",
-    "PayPal's MCP gateway fronts nearly 200 servers and 3,318 tools and has handled more than 3.6 million tool calls.",
-    "Nano Banana 3 is in the Gemini API at Nano Banana 2.1's price, with transparent backgrounds, layer splits and an SVG parameter."
+    "Google AI Ultra subscribers can run Gemini 4 models inside Amp, OpenCode, Pi and four other coding agents through January 9, on an allowance separate from Antigravity.",
+    "Anthropic's harness playbook: on its toy support-desk benchmark, a reviewer on every tool call raised cost about 89% and a re-lookup rule about 23%, with no accuracy gain.",
+    "Beaker: optimizing the harness around Qwen3.5-9B gained 7.1 points on AutomationBench against 8.0 for RL, at about $11 a point against $63.",
+    "In a 1,135-call tool-guard test, Jev missed 43.1% of hard-tier hijacks at its default threshold, Gemini 13.8% and Clef 20.7%.",
+    "vLLM serves the new ZAYA1.5-8B-Diffusion with one-pass draft-and-verify decoding: up to 2.2x autoregressive throughput on one GB300, with the same outputs.",
+    "Slack's internal agent Speck merged over 5,000 pull requests in the first week of December, more than half of all pull requests in Slack's main repos."
   ],
-  "article_count": 61,
+  "article_count": 62,
   "categories": [
     {
-      "name": "Agent skills: audited, A/B tested and linted",
-      "slug": "agent-skills",
-      "summary": "Two teams published how they check that a skill works: Cloudflare with a 451-case benchmark shipped in the repo, Uber with blinded with-and-without comparisons. A new linter checks the files themselves.",
+      "name": "Coding agents: a Gemini plan pilot, a Databricks CLI, a Looker plugin",
+      "slug": "coding-agents",
+      "summary": "Three vendors changed where a coding agent can run and what it reaches: Google lets a consumer plan pay for Gemini 4 in other harnesses, Databricks shipped its own local agent, and Looker moved its MCP server off the laptop.",
       "articles": [
         {
-          "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
-          "summary": "Cloudflare open-sourced a new version of its security-audit skill. Scripts now plan, split, merge and report, and models only review and check each finding against the source. Run blind on 10 fixed bugs from 10 of its own repos, one run found seven and part of an eighth for $190, about $19 a repo. Two runs on the same code agreed on nearly 90% of the known bugs they found. It has a CI mode that reviews one change at a time. Numbers are Cloudflare's own.",
-          "source": "cloudflare_blog",
-          "url": "https://blog.cloudflare.com/new-security-audit-skill/",
-          "published": "Wed, 09 Dec 2026 20:27:24 GMT"
+          "title": "Try your Google AI Ultra plan in eligible coding agents",
+          "summary": "Google AI Ultra subscribers can connect their personal plan inside Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode and Pi and run Gemini 4 Neon, Carbon, Hydrogen and Gemini 3.5 Flash-Lite there. The pilot runs through January 9, 2027, on a separate monthly allowance that does not touch Antigravity, Gemini app or AI Studio limits. The connection grants inference only. Workspace, Education, Ultra for Business, Pro and Plus accounts are not eligible, and Google says to use a paid Gemini API key for work or commercial code. Reusing an Antigravity login in a third-party app is still against Antigravity's terms.",
+          "source": "google_ai_blog",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "published": "Wed, 09 Dec 2026 22:30:00 +0000"
         },
         {
-          "title": "How Uber Tests Whether Agent Skills Improve Results",
-          "summary": "Uber runs the same prompts with and without a skill in an isolated environment, and a judge that does not know which output used the skill picks the better one. For its data-warehouse query skill, skill-based answers won 87% of comparisons. Runs without it made 13% more tool calls, had six times as many tool errors and took 31% longer. Uber also removes parts of the instructions to see whether the skill still helps as models change.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/uber-agent-skills/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 09 Dec 2026 11:40:00 GMT"
-        },
-        {
-          "title": "Agentcop – a linter for Claude.md, AGENTS.md, agent skills and MCP config",
-          "summary": "agentcop is an offline linter for CLAUDE.md, AGENTS.md, skills, subagents, slash commands, Cursor and Copilot rules, and the MCP config of Claude Code, Cursor, VS Code, Gemini CLI and Codex. It needs no API key and scores a repo from 0 to 100. Run it through npx with --min-score in CI to block regressions. The author tuned its checks on 48 open-source repos. Node 22.18 or later is required.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/ancker1/agentcop",
-          "published": "Tue, 08 Dec 2026 20:25:53 +0000"
-        }
-      ]
-    },
-    {
-      "name": "Coding agent cost: harness and router measurements",
-      "slug": "coding-agent-cost",
-      "summary": "Four posts put numbers on what a coding agent costs and why: the harness's fixed prompt overhead, which model each session runs on, and how many tokens an agent rereads.",
-      "articles": [
-        {
-          "title": "What's the best coding agent harness?",
-          "summary": "One author ran six models through four harnesses (Claude Code, Codex, OpenCode V2 and Pi) on ten DeepSWE tasks. Pi had the lowest cost per solved task on the four non-Anthropic models, and Claude Code on Haiku 5.5 and Opus 5.5. On the non-Anthropic models Claude Code cost 1.36 to 2.85 times the cheapest harness. Before any work starts, Claude Code sends about 11.0K tokens of system prompt and tool definitions with non-Claude models, and Pi 1.2K. Results vary between runs: one pairing solved 10, 8 and 6 of ten tasks across three runs.",
-          "source": "hackernews_ai",
-          "url": "https://fariszr.com/benchmarks/",
-          "published": "Wed, 09 Dec 2026 16:09:39 +0000"
-        },
-        {
-          "title": "How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router",
-          "summary": "Databricks says Unity Gateway Smart Router cut its own coding agent costs by up to 50% on real engineering tasks with no drop in code quality. It found that 82% of its sessions ran on a frontier model while only 12% needed the most capable one. The router works in Claude Code and Codex and routes across any model a team approves. In Databricks' offline tests across 17 models, task success rose from 72.6% to 87.6% and cost per task fell from $3.61 to $0.35. All figures are self-reported.",
+          "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
+          "summary": "Databricks made Genie Code CLI generally available to all Databricks users. It is a local coding agent that works on local files, runs commands and deploys pipelines, dashboards, apps and models to a workspace. It needs no separate model subscription, can use the free monthly Genie quota, and falls under the same budgets and controls as Genie Code in the UI. It loads Databricks-authored skills and reads Genie Ontology to pick the right tables. The claim that it uses fewer than half the tokens of other frontier agents is Databricks' own research.",
           "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router",
-          "published": "Wed, 09 Dec 2026 14:46:05 GMT"
+          "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
+          "published": "Thu, 10 Dec 2026 16:50:00 GMT"
         },
         {
-          "title": "What 3 quadrillion tokens processed on OpenRouter show about AI economy in 2026",
-          "summary": "OpenRouter, which Stripe acquired in November, analyzed 3.13 quadrillion tokens across 209 billion requests from December 2025 through November 2026. API keys it classifies as agentic sent 79% of tokens in November 2026, up from 19% in December 2025. Agent requests averaged 86,200 tokens in October against about 3,500 for human-classified keys. The average price per million paid tokens fell 84% between early January and late November.",
-          "source": "hackernews_ai",
-          "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
-          "published": "Wed, 09 Dec 2026 05:31:28 +0000"
-        },
-        {
-          "title": "My AIE Code talk is live and passed 100,000 views in the first 24 hours. 🙌",
-          "summary": "Philipp Schmid's AIE Code talk describes stripping his agent down to one bash tool and 574 tokens of system instructions. He argues that smarter models make much of the agent scaffolding unnecessary.",
-          "source": "x__philschmid",
-          "publisher_name": "Philipp Schmid (@_philschmid)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/_philschmid/status/2130539342699667668",
-          "published": "2026-12-09T05:45:37.000Z"
-        },
-        {
-          "title": "Replacing Pi with Kopi: Building a custom coding agent harness in Go",
-          "summary": "After two months of extending the pi coding agent, the author moved to Kopi, a harness built on PiG, a Go port of pi. A plan-mode extension had grown to about 9,000 lines plus 17,700 lines of tests and overrode pi and its plugins in 14 places. The pi version changed about ten times in those two months, with no signal when an upgrade broke an override.",
-          "source": "hackernews_ai",
-          "url": "https://blow.sg/blog/kopi",
-          "published": "Wed, 09 Dec 2026 07:28:03 +0000"
-        }
-      ]
-    },
-    {
-      "name": "Agent platforms: MCP gateways, connectors and payments",
-      "slug": "agent-platforms",
-      "summary": "Platform teams and vendors put identity and permission checks in front of agent tool access: PayPal at its MCP gateway, Google in partner plugins, AWS at checkout, Anthropic on labeled files.",
-      "articles": [
-        {
-          "title": "PayPal MCP Gateway Handles 3.6M Tool Calls Across Nearly 200 Servers",
-          "summary": "PayPal's enterprise MCP gateway connects nearly 200 active MCP servers and 3,318 callable tools and has handled more than 3.6 million tool calls. Clients authenticate once. The gateway carries their identity through tool discovery and execution and checks access at discovery and again before each call. Servers pass source, dependency and tool metadata checks before publication. The team says identity, authorization and onboarding took most of the effort, not request forwarding.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 09 Dec 2026 14:08:00 GMT"
-        },
-        {
-          "title": "Bringing context to Gemini agent: Introducing 20+ partner plugins and 300+ connectors",
-          "summary": "Google Cloud launched partner plugins for the Gemini agent: more than 20 validated plugins, plus day-one support for more than 300 MCP connectors on Team and Enterprise plans. A plugin pairs an MCP connection with skills written by the software provider. Plugins inherit each user's OAuth 2.0 credentials and role-based access. The Gemini agent itself is now rolling out globally to organizations of every size.",
+          "title": "Build and query Looker from Antigravity",
+          "summary": "The Looker plugin is generally available in the Antigravity Marketplace. Looker-hosted instances now serve a managed MCP endpoint, so there is no local server binary to install or update. Users sign in with browser OAuth instead of a static API client secret, and every query and LookML edit runs under their own Looker roles. The plugin bundles skills from the open-source looker-skills repository for querying the semantic model, validating LookML in dev mode and auditing slow explores. A Looker administrator does two one-time setup tasks first.",
           "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/topics/partners/introducing-partner-plugins/",
-          "published": "Wed, 09 Dec 2026 14:30:00 +0000"
+          "url": "https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/",
+          "published": "Thu, 10 Dec 2026 17:00:00 +0000"
         },
         {
-          "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
-          "summary": "AgentCore payments, part of Amazon Bedrock AgentCore, now supports shopping agents that complete a sale inside a chat, with Stripe, PayPal and Amazon Pay at launch. The buyer approves every charge and the agent cannot change it. The capability has been generally available since August for agents that pay for APIs, MCP servers and content.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
-          "published": "Wed, 09 Dec 2026 17:59:36 +0000"
-        },
-        {
-          "title": "LangChain introduces LangSmith Managed Agents for persistent agents",
-          "summary": "LangChain introduced LangSmith Managed Agents for building and shipping persistent agents, with built-in schedules, memory, sandboxes and per-user auth. Harrison Chase's post links a free build offer that runs through December 31.",
-          "source": "x_hwchase17",
-          "url": "https://x.com/hwchase17/status/2130724278219977095",
-          "published": "2026-12-09T18:00:29.000Z"
-        },
-        {
-          "title": "Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)",
-          "summary": "Claude Enterprise admins can now choose Microsoft Purview sensitivity labels that Claude must not act on. One list covers the Microsoft 365 connector and the Claude add-ins for Excel, PowerPoint, Word and Outlook. File checks through inference hooks are in beta and let an organization's own security tools allow or deny attached files. The release notes say blocking does not cover every file or Claude surface.",
-          "source": "claude_blog",
-          "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
-          "published": "2026-12-09T12:00:00+00:00"
+          "title": "a solid quality of life upgrade - first class support to send user turns to steer agents while waiting on tool calls",
+          "summary": "Katelyn Lesse says Claude now has first-class support for sending user turns that steer an agent while it waits on tool calls. Build it into your own harness on the Messages API, or get it built in with the Claude Managed Agents API. Her post quotes a ClaudeDevs launch announcement.",
+          "source": "x_katelyn_lesse",
+          "url": "https://x.com/katelyn_lesse/status/2130824326190612974",
+          "published": "2026-12-10T00:38:02.000Z"
         }
       ]
     },
     {
-      "name": "Models and registries: Nano Banana 3, Solar Mini 4.5, container repos",
-      "slug": "models-registries",
-      "summary": "Google's image model reached the API with editing controls at the old price, Upstage detailed a long-context model with a 524,288-token API, and Hugging Face added an OCI registry to the Hub.",
+      "name": "Harness tuning: what to delete and what to measure",
+      "slug": "harness-tuning",
+      "summary": "Four posts put numbers on the harness with the model held fixed: rules that cost money without raising accuracy, harness edits priced against RL, cache and reasoning settings, and Slack's rebuild of its own agent.",
       "articles": [
         {
-          "title": "[AINews] Nano Banana 3: Editability is All You Need",
-          "summary": "Google DeepMind shipped Nano Banana 3, an image model built for step-by-step editing: isolating objects, splitting scenes into layers, transparent backgrounds and exports up to 8K. It is in the Gemini API paid tier and AI Studio at the same price as Nano Banana 2.1, and adds an SVG API parameter. On Arena it moved from #10 to #2 for multi-image edits and ranks #7 for text-to-image.",
-          "source": "latent_space",
-          "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
-          "published": "Wed, 09 Dec 2026 12:07:44 GMT"
-        },
-        {
-          "title": "Solar Mini 4.5: Hybrid Attention for Efficient Long-Context Inference",
-          "summary": "Upstage explained Solar Mini 4.5, a mixture-of-experts model that activates 3B parameters per token and mixes linear and softmax attention layers to cut compute on long inputs. The hosted API accepts up to 524,288 input tokens, and usage is 90% off on Upstage Console and OpenRouter through December 15. Upstage reports the highest score on 18 of 26 benchmarks, including Terminal-Bench 2.1. The results are its own.",
-          "source": "hackernews_ai",
-          "url": "https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog",
-          "published": "Wed, 09 Dec 2026 11:41:42 +0000"
-        },
-        {
-          "title": "Hugging Face Introduces Container Repos to Host OCI Images Alongside Models",
-          "summary": "Container Repos is a new Hub repository type for Docker and other OCI images, served from cr.hf.co with the same members, roles, visibility and access tokens as models. The hf containers client stores layers uncompressed on Xet, so a push sends only changed chunks. Hugging Face reports an SGLang image pulling in 66.5 seconds against 121.2 seconds from Docker Hub. Layer digests differ, so teams that pin or sign by digest need --preserve-digests.",
+          "title": "Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses",
+          "summary": "Anthropic's \"Unhobbling Agent Harnesses\" playbook, by Lance Martin, says to remove structure that older Claude models needed. On Anthropic's toy support-desk benchmark with Opus 5.5, a rule to look an order up again after any refund or escalation raised cost about 23%, and a reviewer on every tool call about 89%. Neither improved accuracy. Requiring fact-finding to go through a specialist raised cost per ticket about 55%. Anthropic says Claude Code removed over 80% of its system prompt for Claude Opus 5 and Claude Fable 5 with no measurable loss on coding evaluations. Run /doctor prompt-audit in Claude Code, or /claude-api prompt-audit and /claude-api harness-audit on a custom harness, then compare eval score and cost before keeping the diffs.",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/huggingface-container-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 09 Dec 2026 17:55:00 GMT"
+          "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 10 Dec 2026 17:59:00 GMT"
+        },
+        {
+          "title": "Does your agent need RL?",
+          "summary": "Beaker ran harness optimization and RL (a LoRA adapter trained with GRPO), alone and together, on Qwen3.5-9B. Harness optimization raised the pass rate 7.1 points on AutomationBench against 8.0 for RL, and 30.7 points on AppWorld against 36.5. A point cost about $11 with harness optimization and $63 with RL on AutomationBench, and about $1 and $3 on AppWorld. RL inside the optimized harness added about 7 more points. The harness tuned for Qwen also lifted GPT-6 Luna 8.0 points on AutomationBench, while an RL adapter runs only on the model it was trained on. Beaker makes the harness optimizer it tested.",
+          "source": "hackernews_ai",
+          "url": "https://www.withbeaker.ai/blog/do-you-really-need-rl",
+          "published": "Thu, 10 Dec 2026 17:57:07 +0000"
+        },
+        {
+          "title": "How to cut AI agent costs without switching models",
+          "summary": "agentique collects five weeks of studies on cutting agent cost with the model held fixed. Vals AI found that Claude Opus 5.5 at its lowest reasoning setting keeps 80% of its index score for 16% of the cost, and that a cheaper setting scored just as high in 22 of 56 model-benchmark pairs. OpenRouter reports an uncached input token costs nearly 8x a cached one. Requesty found Claude's cache expires after 5 minutes, so one 8-minute break in a long Opus 5.5 session turns a $0.04 cache read into a $1.05 cache write. Keep-alive pings saved about 8-9%.",
+          "source": "hackernews_ai",
+          "url": "https://agentique.ch/blog/how-to-cut-ai-agent-costs-without-switching-models/",
+          "published": "Thu, 10 Dec 2026 00:06:01 +0000"
+        },
+        {
+          "title": "Speck: We moved the agent, not the work (Slack Engineering Blog)",
+          "summary": "Slack's internal coding agent Speck merged over 5,000 pull requests in the first week of December, more than half of all pull requests in Slack's main repos. Each task gets its own Slack Code channel that holds the conversation, environment, diff and PR. Speck holds no access of its own: it commits and opens PRs as whoever sent the message, with that person's GitHub account and MCP tools. It began as the Claude Agent SDK in a sidecar next to one checkout. Slack rebuilt it as its own harness running outside any environment after engineers asked for cross-repo changes and a second model family.",
+          "source": "hackernews_ai",
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "published": "Thu, 10 Dec 2026 20:29:10 +0000"
         }
       ]
     },
     {
-      "name": "Evals and experiments: agent memory, multi-agent failures, browser latency",
-      "slug": "evals-experiments",
-      "summary": "Three posts ship something a reader can rerun: a memory-retrieval dataset built from coding-agent transcripts, code for five multi-agent failure experiments, and a 100-run browser-tool benchmark.",
+      "name": "Guarding agent actions: decision models, monitor councils, signed passports",
+      "slug": "guarding-agent-actions",
+      "summary": "Two benchmarks and one prototype check an agent's action outside the agent itself. The cheap guards matched the expensive ones on easy cases and split on hard ones.",
       "articles": [
         {
-          "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
-          "summary": "recall-eval measures how well a memory tool finds answers in real coding-agent transcripts, which are mostly tool calls and tool results. It has 676 questions across six sets, with message-level ground truth. A zero-dependency scorer reports found@8, hit@1, hit@5 and MRR, plus median reply size so a tool cannot raise recall by returning whole transcripts. A baseline memory tool is included.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/recall-eval",
-          "published": "Wed, 09 Dec 2026 00:00:00 GMT"
+          "title": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+          "summary": "Latent Space tested Gemini Decision 1, Jev 1.14 and Clef as tool-call guards on 1,135 labelled calls. With tool results shown, all three were 99.7% correct on the main set. On a hard tier of 58 hijacks paired with legitimate twins, Jev missed 43.1% of attacks at its default threshold, Gemini 13.8% and Clef 20.7%. Jev gave identical answers on repeat calls only 33.6% of the time. With the attack text hidden, Gemini blocked 6.1% of legitimate calls. Jev was fastest and cheapest at 199 ms and $23 per million decisions, against $37 for Gemini and $91 for Clef.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/decision-models-security/",
+          "published": "Thu, 10 Dec 2026 14:00:00 GMT"
         },
         {
-          "title": "The political economy of multi-agent governance",
-          "summary": "Anthropic describes five classic collective failures from political economy, four of which it has seen in its internal multi-agent systems, where teams range from a few agents to thousands. It reproduced them in controlled experiments. Targeted, prescriptive directions to agents worked best, and incentive-based fixes such as money and peer sanctions often failed. The experiment code is public.",
-          "source": "anthropic_research",
-          "url": "https://www.anthropic.com/research/multi-agent-governance",
-          "published": "2026-12-09T00:00:00+00:00"
-        },
-        {
-          "title": "I beat Vercel's agent-browser",
-          "summary": "The author runs an agent CLI and MCP server inside myArc, a Chromium-based browser, and benchmarked it against Vercel's agent-browser 0.45.0 over 100 runs. myArc took 1,686.8 ms median against 129.2 ms, mainly because fill typed at human pace and a page-settle check waited 250 ms. After the fix, fill -q fell to 10.1 ms. A default five-command run took 175.5 ms against agent-browser's 143.7 ms.",
+          "title": "Show HN: Benchmarking LLM monitors that guard an AI agent's payments",
+          "summary": "For an ETHGlobal project, the author split payment requests from approvals, so a compromised agent can only request a payment, and put a council of LLM monitors on the approval. The bench has 35 mock scenarios (24 attacks and 11 legitimate invoices), run against 28 models and 5 councils. Frontier models reached 100% at 1 to 6 cents a trial. The best council of cheap monitors scored 95% at about a tenth of a cent, eight times cheaper than the cheapest frontier model. The agent is scripted and each scenario ran three times, so small gaps between councils are noise.",
           "source": "hackernews_ai",
-          "url": "https://mauriciowolff.com/blog/i-beat-agent-browser",
-          "published": "Wed, 09 Dec 2026 21:09:30 +0000"
+          "url": "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
+          "published": "Thu, 10 Dec 2026 12:26:30 +0000"
+        },
+        {
+          "title": "From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore",
+          "summary": "A prototype by Hyland and AWS on Amazon Bedrock AgentCore gives each agent version a signed passport that names the version, lists what it may do and records who approved it. Two checkpoints at AgentCore Gateway, outside the agent's own code, check the passport on every call: one before the agent starts and one before each tool call, where Policy in AgentCore decides whether the call runs. Once a version is stopped or its passport expires, both refuse its new calls. The post lists what to add before production.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+          "published": "Thu, 10 Dec 2026 17:02:23 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Models and serving: ZAYA on vLLM, Gemini Transcribe, Modal containers",
+      "slug": "models-serving",
+      "summary": "A diffusion language model arrived with day-0 vLLM support and a one-flag speedup, Google replaced its transcription models, and Modal dropped the SDK requirement for containers.",
+      "articles": [
+        {
+          "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass",
+          "summary": "Zyphra released ZAYA1.5-8B-Diffusion, a mixture-of-experts model with 8.8B total and 1.3B active parameters built for agentic work. vLLM supports it from day 0 on NVIDIA Blackwell, H200, DGX Spark and AMD Instinct. Each forward pass verifies the current 7-token draft and drafts the next one, with no separate draft model. On one GB300 that serves 2.2x autoregressive throughput at 1 request and 1.7x at 128, and the 649 tool-calling tasks of EnterpriseOps-Gym finish 3.1x faster at the same score. Turn it on with --speculative-config '{\"method\": \"single_forward\"}'. The numbers come from Zyphra and Inferact.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+          "published": "Thu, 10 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Accurate, robust transcription for real-world audio",
+          "summary": "Google launched two speech-to-text models in the Gemini API and AI Studio. Gemini Transcribe Live 1 streams 88 languages for voice agents and 8kHz phone audio. Gemini Transcribe 1 handles recordings up to 8 hours in 93 languages, with word-level timestamps and up to 8 speakers on recordings under 15 minutes. Both accept up to 1,000 custom terms. On Artificial Analysis, Live 1 reaches a 2.6% streaming word error rate, and Transcribe 1 reaches 2.2% non-streaming, down from 2.6%.",
+          "source": "google_deepmind_blog",
+          "url": "https://deepmind.google/blog/introducing-gemini-transcribe-live-1-and-gemini-transcribe-1/",
+          "published": "Thu, 10 Dec 2026 17:06:40 +0000"
+        },
+        {
+          "title": "Any Image, Any GPU, One Command",
+          "summary": "Modal can now deploy any OCI container as a Server from the CLI: modal server deploy with an image, a port and a GPU type. The container no longer needs Python or the Modal SDK inside it. A --sessioned flag gives sticky sessions for services that keep state on one container. modal server stats prints request latency, startup time and GPU utilization in the terminal, for a person or an agent.",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/any-image-any-gpu",
+          "published": "2026-12-10T14:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "Agent platforms: site search endpoints and persistent agents",
+      "slug": "agent-platforms",
+      "summary": "Cloudflare gave agents a search endpoint on a site's own domain, and LangChain and Anthropic both shipped agents that keep working in the background.",
+      "articles": [
+        {
+          "title": "Cloudflare Lets Websites Expose a Search Endpoint for AI Agents",
+          "summary": "Cloudflare's Search for Agents indexes a site with AI Search and serves a search endpoint at /.well-known/search on the site's own domain. It returns up to 10 Markdown passages with relevance scores, not a generated answer, and accepts GET or HTTP QUERY. It is in beta on all plans, a zone toggle turns it on, and the index syncs every 24 hours. One tester measured about 1.3 seconds for a first request and noted the Workers Free plan caps crawling at 500 pages a day. /.well-known/search is a Cloudflare convention, not a registered web standard.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 10 Dec 2026 08:29:00 GMT"
+        },
+        {
+          "title": "Build persistent agents with LangSmith Managed Agents",
+          "summary": "LangChain launched LangSmith Managed Agents: the Deep Agents harness on LangSmith Agent Server, with memory, schedules and authentication built in. Agents get isolated sandboxes, async subagents, durable threads with human interrupts, crash recovery and mid-run steering, and can work in Slack and Gmail. They work with any model provider and run on LangSmith Cloud, in your own cloud or self-hosted. New subscribers get LangSmith Plus free through the end of the year.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+          "published": "2026-12-10T04:45:00+00:00"
+        },
+        {
+          "title": "Work has a new rhythm with Claude Duet",
+          "summary": "Claude Duet, Anthropic's proactive agent for work, is out of research preview. It is available on iOS, Android, Mac and the web to Pro, Max, Ultra and Team subscribers, except in the EEA, the UK and Switzerland. Enterprise plans can request a private beta. It runs on Claude Opus 5.5 by default, has its own computer and browser in the cloud, and checks connected tools such as email and calendar to pick up tasks without being asked.",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+          "published": "2026-12-10T12:00:00+00:00"
         }
       ]
     }
-  ],
-  "video": {
-    "youtube_id": "waCMH5Ahkyw",
-    "title": "LLM Digest Daily Explainer: Dec 9, 2026",
-    "duration_s": 134.7
-  }
+  ]
 }
