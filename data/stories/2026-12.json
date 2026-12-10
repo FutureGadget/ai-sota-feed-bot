@@ -6617,6 +6617,23 @@
   "url": "http://arxiv.org/abs/2612.05225v1",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "585b0585129e8983": {
+  "content_excerpt": "Amazon SageMaker AI now offers SageMaker AI optimizer , an agent-guided experience for machine learning (ML) engineers and data scientists. It helps you find or build a model that meets quality, latency, and cost criteria. Teams moving generative AI applications to production often spend weeks building an evaluation dataset, improving models that fall short, and checking quality after launch. They often use a separate tool for each step. With SageMaker AI optimizer, an AI agent turns their use case into evaluation criteria and connects SageMaker AI data preparation, evaluation, model customization, deployment, and monitoring in one workflow. You can use it in Amazon SageMaker Studio or in a coding agent such as Claude, Codex, or Kiro. In this post, we focus on the data preparation stage. For many teams, the hard part of fine-tuning a large language model (LLM) isn’t the training, which is well understood and well served by managed services. It’s building a high-quality dataset first, and finding the specialist skills that takes. We show how SageMaker AI optimizer helps to remove that bottleneck. We follow one example throughout this post. A marketplace catalog team wants to turn noisy bicycle-component listings from thousands of independent sellers into 16 structured attributes, such as component type, brand, speed count, tire width, and material. For each attribute, the model returns two values: the text exactly as written in the listing, and a normalized version. For exampl",
+  "first_seen": "2026-12-10T18:08:13.208106+00:00",
+  "id": "1ecb817b21f66183",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-10T17:09:29+00:00",
+  "sid": "585b0585129e8983",
+  "source": "aws_ml_blog",
+  "summary": "Amazon SageMaker AI optimizer is an agent-guided experience that takes you from a task description to training-ready data. This post walks through the data preparation stage: generating synthetic labeled data, scoring its quality, labeling with confidence, deduplicating and formatting, then fine-tuning a small model to test the dataset.",
+  "summary_1line": "Amazon SageMaker AI now offers an agent-guided optimizer that connects data preparation, evaluation, model customization, deployment and monitoring for finding models that meet quality, latency and cost targets.",
+  "title": "Accelerate data preparation with the Amazon SageMaker AI optimizer",
+  "type": "news",
+  "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "587a9049c7e1bd56": {
   "content_excerpt": "Published 4 December 2026 by Gaurav Dadhich. Every figure below was read on 4 December 2026 from Arjun Kumar's essay The bitter lesson for agent memory (Hatchery, 2 December 2026) and from the replies quoted, each dated where it appears. All of the essay's benchmark results are its own measurements. Letting an agent run SQL and full-text search over its own immutable event log is a strong memory baseline, and on today's recall benchmarks it is often the best one. Arjun Kumar's essay, published by Hatchery on 2 December 2026, stored every turn verbatim in SQLite with no extraction and no consolidation, gave the agent read-only tools to search and query that log, and reports matching or beating specialised memory systems on five benchmarks. On DolphinBench (600 tasks over roughly 500K tokens of conversation, graded by GPT-5.6 Sol) the raw-log agent scored 87.2% on GPT-6 Luna and 93.8% on GPT-6.1 Sol, and a nightly \"dreaming\" wiki added nothing on the two strongest models it tried. We agree with the base layer of that argument: keep the raw record, never delete the source to save space, and treat everything else as something derived from it. Where we disagree is the step from \"the log wins recall benchmarks\" to \"the log is the memory\". A single user's few hundred sessions in a benchmark do not measure how long each answer takes, what each query costs once millions of sessions sit in the index, which of two conflicting facts is current, how one person's data is erased from every ",
   "first_seen": "2026-12-06T14:05:53.326200+00:00",
@@ -6904,6 +6921,19 @@
   "type": "news",
   "url": "https://github.com/Skyxu-001/agent-keyring",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "5c78dedf260d6ba3": {
+  "content_excerpt": "Zyphra released ZAYA1.5-8B-Diffusion today, and vLLM supports it on day 0 across NVIDIA Blackwell (GB200 and GB300, and B200 and B300 on x86_64), NVIDIA H200, NVIDIA DGX Spark and AMD Instinct (MI355X and MI350X). It is a self-speculative diffusion language model built for agentic work, a mixture of experts with 8.8B total and 1.3B active parameters: one set of weights drafts a block of tokens with masked diffusion and verifies it autoregressively. On EnterpriseOps-Gym, 649 multi-step enterprise tasks with tool calls across email, calendar, HR and IT service management, vLLM finishes the benchmark 3.1x faster with single-forward decoding than with autoregressive decoding on the same GB200 GPUs, at the same score. vLLM serves it with single-forward self-speculative decoding : every forward pass verifies the current draft and drafts the next 7 tokens, with no separate draft model and no extra pass. On one GB300, it serves 2.2x the throughput of the same model decoding autoregressively at 1 request and 1.7x at 128 requests, with no loss in output quality at any temperature. We provide Docker images with ZAYA support: vllm/vllm-openai:zaya for NVIDIA and vllm/vllm-openai-rocm:zaya for AMD. On NVIDIA Blackwell (GB200, GB300, B200, B300) or H200: On AMD MI355X or MI350X, where single-forward decoding serves at most 256 requests at a time, cap vLLM's request count: On NVIDIA DGX Spark, which shares 128 GB of memory between the CPU and the GPU, cap vLLM's share of it and keep fewer t",
+  "first_seen": "2026-12-10T18:08:13.208106+00:00",
+  "id": "a4afeaf5b756bd56",
+  "published": "2026-12-10T00:00:00+00:00",
+  "sid": "5c78dedf260d6ba3",
+  "source": "vllm_blog",
+  "summary": "vLLM supports Zyphra's ZAYA1.5-8B-Diffusion on day 0 with single-forward self-speculative decoding: each forward pass verifies the current draft and drafts the next one, for up to 2.2x autoregressive throughput on one GB300.",
+  "summary_1line": "Zyphra's ZAYA1.5-8B-Diffusion, a self-speculative diffusion model, gains day-0 vLLM support that drafts and verifies tokens in one forward pass with 3.1x speedup on EnterpriseOps-Gym.",
+  "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion"
  },
  "5cd159b1294665c0": {
   "first_seen": "2026-12-08T10:06:27.172274+00:00",
@@ -11486,6 +11516,22 @@
   "url": "http://arxiv.org/abs/2612.08565v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "94a5db87e0fc957d": {
+  "first_seen": "2026-12-10T18:08:13.208106+00:00",
+  "id": "81b641160b9c8d34",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-10T17:37:29+00:00",
+  "sid": "94a5db87e0fc957d",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.178.0-alpha.1",
+  "summary_1line": "Release 0.178.0-alpha.1",
+  "title": "codex 0.178.0-alpha.1",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.1",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "94a71c9d94ad065b": {
   "content_excerpt": "Release 0.176.0-alpha.41",
   "first_seen": "2026-12-08T11:05:11.489588+00:00",
@@ -12899,6 +12945,18 @@
   "type": "news",
   "url": "https://blogs.nvidia.com/blog/open-model-risk-management-framework",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "a66c1182f9780ed0": {
+  "content_excerpt": "Gemini Transcribe Live 1 and Gemini Transcribe 1 bring higher-accuracy speech-to-text to real-time voice agents, long-form audio, and everyday Google products. We're launching Gemini Transcribe Live 1 and Gemini Transcribe 1, our latest speech-to-text models built for real-time streaming and long-form batch audio. Both models deliver higher accuracy across dozens of languages, handle background noise on phone calls, and let you add up to 1,000 custom terms to capture specialized vocabulary correctly. Developers and businesses can start building with both models today through Google AI Studio and the Gemini API. We launched two new speech-to-text models, Gemini Transcribe Live 1 and Gemini Transcribe 1, to turn speech into clear text. They capture live phone calls through background noise, transcribe recordings up to eight hours long, and accurately spell specialized terms like medicine names. Developers and businesses can use them to create accurate captions, separate different speakers, and build helpful voice agents. You'll see these updates rolling out in the Gemini app and on YouTube. Today we're announcing Gemini Transcribe Live 1 and Gemini Transcribe 1, building on our previously released transcription models. These are our first Gemini Audio models to use a new naming system, marking a new era of audio models as our research in this area continues to accelerate. Both models deliver higher accuracy and let you add up to 1,000 custom terms to improve recognition, tailor",
+  "first_seen": "2026-12-10T18:08:13.208106+00:00",
+  "id": "06ba72d2e7c6b2d7",
+  "published": "2026-12-10T17:06:40+00:00",
+  "sid": "a66c1182f9780ed0",
+  "source": "google_deepmind_blog",
+  "summary_1line": "Google DeepMind launches Gemini Transcribe Live 1 and Gemini Transcribe 1, speech-to-text models for real-time streaming and long-form batch audio, available via Google AI Studio and the Gemini API.",
+  "title": "Accurate, robust transcription for real-world audio",
+  "type": "news",
+  "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio"
  },
  "a69293a610427dee": {
   "first_seen": "2026-12-04T07:17:53.553730+00:00",
@@ -17865,6 +17923,26 @@
   "url": "https://github.com/asakin/pi-tva-toolbox",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "e21cbe86ed25d2d8": {
+  "content_excerpt": "InfoQ Homepage News Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses Anthropic has released \"Unhobbling Agent Harnesses,\" a playbook by Lance Martin. It argues that agent harnesses should eliminate the structure needed by older Claude models, as frontier models can now check their work and handle longer tasks. The post highlights anti-patterns that increase costs without improving accuracy and includes matching prompt-audit and harness-audit commands for Claude Code and custom harnesses in the Claude API skill. Many of the numbers come from Anthropic's toy support-desk benchmark. Anthropic says a verification ritual that made Opus 5.5 look an order up again after any refund or escalation raised cost about 23% with no performance gain. A reviewer that checked every tool call raised cost per ticket about 89% and did not improve accuracy. Source: claude.dev On X, one user wrote that: The inability of their models to follow any of your instructions is supposed to be a feature, not a bug. Don't even try to put them in a harness, because then they will perform even worse. Anthropic also targets process guidance that tells Claude how to solve problems. For Claude Opus 5 and Claude Fable 5, Anthropic says Claude Code removed over 80% of its system prompt, including many fixed rules, with no measurable loss on coding evaluations, shifting judgment from the prompt to the model. On the same toy support-desk benchmark, requiring Claude to send fact-finding to a",
+  "first_seen": "2026-12-10T18:08:13.208106+00:00",
+  "id": "76d594ef2d9f3603",
+  "image_url": "https://res.infoq.com/news/2026/12/anthropic-agent-harnesses/en/headerimage/generatedHeaderImage-1796924865388.jpg",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "claude code"
+  ],
+  "published": "2026-12-10T17:59:00+00:00",
+  "sid": "e21cbe86ed25d2d8",
+  "source": "infoq_ai_ml",
+  "summary": "Anthropic has released \"Unhobbling Agent Harnesses,\". It argues that agent harnesses should eliminate the structure needed by older Claude models, as frontier models can now check their work and handle longer tasks. The post highlights anti-patterns that increase costs without improving accuracy and includes matching prompt-audit and harness-audit commands for Claude Code. By Robert Krzaczyński",
+  "summary_1line": "Anthropic's \"Unhobbling Agent Harnesses\" playbook argues developers should remove structure built for older Claude models, citing a toy support-desk benchmark where unnecessary checks raised costs without accuracy gains.",
+  "title": "Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses",
+  "type": "news",
+  "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+  "why_it_matters": "Matches feed focus: agent, harness, claude code."
+ },
  "e256b7113d83ea0b": {
   "content_excerpt": "We ran an open benchmark comparing frontier models against Polylane at root cause analysis. Every frontier model ran in a general-purpose agent harness (Claude Code, Codex or Opencode), on the same incidents, telemetry and code as Polylane. Polylane found the full root cause more often than every one of them, at about 25 times lower cost per task. Polylane is a purpose-built on-call agent . In this post, we explain the choices we made building it that let it find root causes more reliably than frontier models. ORCA-bench is an open benchmark for on-call agents. It tests what an on-call engineer does first when something breaks: find the root cause. Each task replays a recorded incident in a microservice shop, and the agent has to work out from the telemetry and the code what broke, when and why. That is the job Polylane does on real systems in production, and every fix it opens depends on getting it right. The public set has 755 tasks. 617 are incidents, and 138 are quiet periods where nothing went wrong and the right answer is to say so. The incidents are split into three tiers by how much the user report gives away. On easy incidents, the report points toward the broken service, and there are 1.9 faults to find on average. On medium ones, the report describes what users see but not where it comes from, with 2.6 faults on average. On hard ones, every report says only “users are reporting site issues”, and there are 4.7 faults on average, often overlapping. We published every",
   "first_seen": "2026-12-01T19:12:01.982667+00:00",
@@ -18682,6 +18760,23 @@
   "url": "http://arxiv.org/abs/2612.03002v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "ee9a8cdb09b1aa4d": {
+  "first_seen": "2026-12-10T18:08:13.208106+00:00",
+  "id": "fdc8ff1af60ac765",
+  "published": "2026-12-10T17:48:10+00:00",
+  "release_highlights": [
+   "fix(langgraph): bump TranscriptChannel's version on unchanged writes",
+   "fix(langgraph): require langgraph-sdk 0.4.16 or newer",
+   "release(checkpoint-sqlite): 3.2.0"
+  ],
+  "sid": "ee9a8cdb09b1aa4d",
+  "source": "langgraph_releases",
+  "summary": "Changes since 1.3.1 fix(langgraph): bump TranscriptChannel's version on unchanged writes ( #10106 ) fix(langgraph): require langgraph-sdk 0.4.16 or newer ( #10107 ) release(checkpoint-sqlite): 3.2.0 ( #10104 ) release(checkpoint-postgres): 3.3.0 ( #10105 ) feat(langgraph): wire TranscriptChannel into Pregel ( #10097 ) fix(deps): replace orjson with meteorjson in the Python SDK and stores ( #10101 ) release(langgraph): 1.3.2 ( #10100 ) fix(langgraph): make subgraph drains safe to resume ( #10088 ) chore(deps-dev): bump the minor-and-patch group across 1 directory with 2 updates ( #10087 ) feat(langgraph): add TranscriptChannel ( #10089 )",
+  "summary_1line": "LangGraph 1.3.2 is released, requiring langgraph-sdk 0.4.16 or newer and adding TranscriptChannel, with fixes to subgraph drains and version bumps on unchanged writes.",
+  "title": "langgraph==1.3.2",
+  "type": "release",
+  "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.2"
+ },
  "eea8135d9d9f7604": {
   "content_excerpt": "What could a hijacked AI agent reach? A read-only probe checks your agent's sandbox for readable secrets, ways out, persistence and amplifiers, and grades what it proves. Sandprobe answers one question about an AI agent's sandbox: what could a hijacked agent reach? A small, read-only probe runs inside the box, as the agent. In about a minute it checks four things: secrets it can read, ways out, persistence that survives a reset, and amplifiers such as sudo, capabilities and control sockets. The host then grades the box from what was proven, and writes a JSON report and a self-contained HTML page. No false passes. A check passes only on a negative proof, such as a refusal next to an allowed twin. Anything that failed quietly is \"unknown\", never a pass. The probe never reads a secret's value. Early days: version 0.x. The rules are in SPEC.md , and every behaviour traces to a rule ID there. The installer downloads the build for your machine, checks it against SHA256SUMS , and installs sandprobe into ~/.local/bin , or SANDPROBE_INSTALL_DIR . If the download or the checksum fails, an earlier install stays as it was. To build from source instead, you need Go 1.25: clone this repository and run make , which builds the Linux probes, then bin/sandprobe with them embedded. Every release is on GitHub Releases : four gzipped binaries (macOS and Linux, arm64 and amd64), SHA256SUMS for the .gz files and SHA256SUMS-binaries for the binaries. A checksum shows that a file arrived intact, not ",
   "first_seen": "2026-12-01T19:12:01.982667+00:00",
@@ -18741,7 +18836,7 @@
   "published": "2026-12-07T10:44:25+00:00",
   "sid": "ef08c56784bacc38",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: feature-extraction. Likes: 0, downloads: 0.",
+  "summary": "New model weights from tencent on Hugging Face. Task: feature-extraction. Likes: 1, downloads: 7.",
   "summary_1line": "Tencent released the tencent/WeMM-Embedding-4B-GGUF model weights on Hugging Face for feature-extraction tasks, with no downloads or likes recorded yet.",
   "title": "tencent/WeMM-Embedding-4B-GGUF released on Hugging Face",
   "type": "release",
