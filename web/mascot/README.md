@@ -58,6 +58,12 @@ Anchored and `mount`ed instances stay where the page put them.
 Keyboard, on the focused buddy: Enter or Space pokes, the arrow keys move it 24px
 (Shift: 96px) and store that spot, Home returns it to the configured corner.
 
+On a screen 641px wide or wider, a scheduled appearance at the configured corner
+(no stored Home, not perched) is skipped when text or a control lies under the
+box; the next appearance tests the spot again. The reader's own Home and perch
+are never tested, and `appearNow()` skips the test. See
+`docs/product-specs/mascot.md`, reading guard 2.
+
 > On this site the module is lazy-loaded on idle via a small `<script type="module">`
 > in each page's footer (and in `pipeline/render_static_pages.py` for generated pages),
 > so it never touches initial load. See those snippets for the exact pattern.

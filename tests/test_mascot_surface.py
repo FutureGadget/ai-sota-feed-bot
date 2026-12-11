@@ -65,7 +65,24 @@ class MascotSurfaceTest(unittest.TestCase):
 
     def test_appear_now_bypasses_scroll_deferral(self) -> None:
         self.assertIn("if (deferForScroll && now() - lastScrollT < 1500)", self.source)
-        self.assertIn("appear({ deferForScroll: false });", self.source)
+        self.assertIn("appear({ deferForScroll: false, clearSpot: false });", self.source)
+
+    def test_a_corner_over_content_skips_the_appearance(self) -> None:
+        # At 1280px the default corner sat over the home page's right rail.
+        appear = self.source.split("async function appear(", 1)[1].split("\n  }\n", 1)[0]
+        guard = appear.index("cornerCoversContent(container, opts)")
+        self.assertLess(appear.index("stage.prepare();"), guard)
+        self.assertLess(guard, appear.index("setState('entering');"))
+        skip = appear[guard:].split("return;", 1)[0]
+        self.assertIn("container.style.display = 'none';", skip)
+        self.assertIn("summoned = null;", skip)
+        self.assertIn("if (opts.autostart) scheduleNext();", skip)
+        # Only the configured corner is tested, never the reader's own spot.
+        self.assertIn("storedHome: stage.hasHome", appear)
+        self.assertIn("placementKind: stage.placement.kind", appear)
+        # The probe ignores the buddy's own box and reads text line boxes.
+        self.assertIn("!ignore.contains(n)", self.stage)
+        self.assertIn("range.getClientRects()", self.stage)
 
     def test_new_reactions_say_no_english(self) -> None:
         reactions = self.source[self.source.index("const REACTIONS = {"):self.source.index("function react(name, arg)")]

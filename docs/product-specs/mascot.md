@@ -165,7 +165,15 @@ reaches the buddy.
    the body reaches the page.
 2. It never moves onto content by itself. It appears only at Home or where the
    reader put it, on its own schedule or when the page marks the end of the
-   Brief (`summon`, above).
+   Brief (`summon`, above). On a screen 641px wide or wider, an appearance at
+   the configured corner (no stored Home, not perched) first tests a 4×5 grid
+   of points inside the box. If any point is over a control (link, button,
+   field, summary, label), media, or a text node's own line box, that
+   appearance is skipped and the next one is scheduled after the normal gap.
+   A summon skipped this way is dropped. The reader's own Home and perch are
+   never tested, and `appearNow()` skips the test. Phones keep the corner as
+   it is: at 92×114 there is rarely a clear spot, and the corner sits below
+   the last line the reader is on.
 3. Moving it changes nothing about how often it appears: appearances stay as
    short and as rare as before, and `×` still hides it for the session. It
    does not leave while carried or while it has keyboard focus; after a drop

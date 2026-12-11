@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import {
   REST, gesture, parseHome, serializeHome, homeFromRect, pickPerch, seat, seatVisibility,
+  CLEAR_SPOT, cornerBox, probePoints, needsClearSpot,
 } from '../web/mascot/placement.js';
 
 const run = (events, opts) => {
@@ -155,4 +156,44 @@ test('seatVisibility is the share of the seated box inside the viewport', () => 
   assert.equal(seatVisibility(rect(0, 400, 100, 100), SIZE, VP), 1);
   assert.equal(seatVisibility(rect(0, 1200, 100, 100), SIZE, VP), 0);
   assert.equal(seatVisibility(rect(0, SIZE.feet - SIZE.height / 2, 100, 100), SIZE, VP), 0.5);
+});
+
+// --- clear spot ---------------------------------------------------------------
+
+test('the default corner at 1280px is the box over the home page right rail', () => {
+  const box = cornerBox('bottom-right', { width: 150, height: 185, offsetX: 18, offsetY: 14 }, { width: 1265, height: 800 });
+  assert.deepEqual(box, { left: 1097, top: 601, right: 1247, bottom: 786, width: 150, height: 185 });
+});
+
+test('a corner with CSS-length offsets has no box, so it is not tested', () => {
+  const opts = { width: 92, height: 114, offsetX: 'calc(20px + env(safe-area-inset-right, 0px))', offsetY: 28 };
+  assert.equal(cornerBox('bottom-right', opts, { width: 390, height: 844 }), null);
+});
+
+test('a left or top corner is measured from that edge', () => {
+  const box = cornerBox('top-left', { width: 150, height: 185, offsetX: 18, offsetY: 14 }, { width: 1265, height: 800 });
+  assert.equal(box.left, 18);
+  assert.equal(box.top, 14);
+});
+
+test('the probe is a 4 by 5 grid inside the box, inset from its edges', () => {
+  const box = { left: 100, top: 200, right: 250, bottom: 385, width: 150, height: 185 };
+  const points = probePoints(box);
+  assert.equal(points.length, CLEAR_SPOT.cols * CLEAR_SPOT.rows);
+  for (const p of points) {
+    assert.ok(p.x >= box.left + CLEAR_SPOT.inset && p.x <= box.right - CLEAR_SPOT.inset);
+    assert.ok(p.y >= box.top + CLEAR_SPOT.inset && p.y <= box.bottom - CLEAR_SPOT.inset);
+  }
+  assert.deepEqual(points[0], { x: 108, y: 208 });
+  assert.deepEqual(points.at(-1), { x: 242, y: 377 });
+});
+
+test('only a floating buddy at its configured corner on a wide screen is tested', () => {
+  const at = (o) => needsClearSpot({ viewportWidth: 1280, floating: true, storedHome: false, placementKind: 'home', ...o });
+  assert.equal(at({}), true);
+  assert.equal(at({ viewportWidth: 640 }), false, 'phones keep the corner');
+  assert.equal(at({ viewportWidth: 641 }), true);
+  assert.equal(at({ storedHome: true }), false, "the reader's Home is theirs");
+  assert.equal(at({ placementKind: 'perched' }), false, 'a perch is where the reader put it');
+  assert.equal(at({ floating: false }), false, 'anchored instances belong to the page');
 });
