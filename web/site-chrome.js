@@ -738,19 +738,34 @@
       const link = document.createElement("a");
       link.href = deskLink.getAttribute("href");
       link.dataset.siteBarDestination = deskLink.dataset.siteDestination;
-      link.textContent = deskLink.textContent.trim();
+      const label = document.createElement("span");
+      label.className = "site-bar-nav-label";
+      label.textContent = deskLink.textContent.trim();
+      link.append(label);
       if (deskLink.getAttribute("aria-current") === "page") link.setAttribute("aria-current", "page");
       barNav.append(link);
       return { link, deskLink };
     });
+  // The room is measured from the bar, and a nav with no link to show is
+  // hidden: even empty it cost its margins and one more gap in the bar's wrap,
+  // which put the actions on a second row under text zoom.
   const fitBarNav = () => {
     const links = barPairs.map(({ link }) => link);
+    barNav.hidden = false;
     links.forEach((link) => (link.hidden = false));
     const widths = links.map((link) => link.getBoundingClientRect().width);
-    const gap = parseFloat(getComputedStyle(barNav).columnGap) || 0;
+    const px = (value) => parseFloat(value) || 0;
+    const barStyle = getComputedStyle(bar);
+    const navStyle = getComputedStyle(barNav);
+    const width = (selector) => bar.querySelector(selector)?.getBoundingClientRect().width || 0;
+    const available =
+      bar.clientWidth - px(barStyle.paddingLeft) - px(barStyle.paddingRight) -
+      width(".site-brand") - width(".site-bar-actions") - 2 * px(barStyle.columnGap) -
+      px(navStyle.marginLeft) - px(navStyle.marginRight) - 1;
     const current = links.findIndex((link) => link.getAttribute("aria-current") === "page");
-    const shown = new Set(barLinksToShow({ widths, gap, available: barNav.clientWidth, current }));
+    const shown = new Set(barLinksToShow({ widths, gap: px(navStyle.columnGap), available, current }));
     links.forEach((link, index) => (link.hidden = !shown.has(index)));
+    barNav.hidden = shown.size === 0;
   };
   const syncBarIndicators = () => {
     let changed = false;
@@ -768,7 +783,7 @@
     bar.querySelector(".site-bar-actions")?.before(barNav);
     if (barNav.parentNode) {
       fitBarNav();
-      if ("ResizeObserver" in window) new ResizeObserver(fitBarNav).observe(barNav);
+      if ("ResizeObserver" in window) new ResizeObserver(fitBarNav).observe(bar);
       document.fonts?.ready?.then(fitBarNav, () => {});
       document.fonts?.addEventListener?.("loadingdone", fitBarNav);
       barNav.addEventListener("click", (event) => {
@@ -951,7 +966,7 @@
       if (copy.matches("[data-language-link]")) copy.addEventListener("click", () => rememberLanguage(linkLocale(copy)));
       phoneLanguages.append(copy);
     });
-    phoneSettings.append(phoneLanguages);
+    phoneSettings.prepend(phoneLanguages);
   }
   const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
   // Emptied by the theme-button move above; leftover whitespace text nodes

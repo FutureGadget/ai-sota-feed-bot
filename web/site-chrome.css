@@ -523,7 +523,6 @@ html {
 .site-phone-theme {
   display: inline-flex;
   flex: none;
-  order: 1;
   align-items: center;
   justify-content: center;
   width: 44px;
@@ -1190,9 +1189,10 @@ html {
 }
 
 /* Desktop destinations in the bar (site-bar-nav in web/site-chrome.js). The
-   nav takes only the room the brand and actions leave (flex-basis 0), so it
-   never moves them or wraps the bar; the script hides the links that do not
-   fit. Links are no taller than the actions, so the bar keeps its height. */
+   nav takes only the room the brand and actions leave (flex-basis 0); the
+   script hides the links that do not fit, and the nav itself when none does,
+   so it never wraps the bar. Links are no taller than the actions, so the bar
+   keeps its height. */
 .site-bar-nav {
   display: flex;
   flex: 1 1 0;
@@ -1221,6 +1221,7 @@ html {
   white-space: nowrap;
 }
 
+.site-bar-nav[hidden],
 .site-bar-nav > a[hidden] {
   display: none;
 }
@@ -1231,7 +1232,9 @@ html {
   text-decoration: none;
 }
 
-.site-bar-nav > a[aria-current="page"] {
+/* On the label, not the link: a flex container's underline also runs under
+   its update indicator. */
+.site-bar-nav > a[aria-current="page"] > .site-bar-nav-label {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.45em;

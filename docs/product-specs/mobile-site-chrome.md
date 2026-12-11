@@ -238,12 +238,19 @@ Above `640px` the bar shows destinations inline. `web/site-chrome.js` adds a
 - The count differs per page, because page columns differ. With the English
   labels, the home page (1240px column) shows 7 at 1440px, and `/daily`
   (about 936px) shows 5.
+- The room is measured from the bar (its width less the brand, the actions,
+  the gaps and the nav's margins), and a nav with no link to show is hidden.
+  Even empty it cost 2rem in the bar's wrap, which put the actions on a second
+  row under text zoom (`/daily` at 1440px and 200%); measured after the fix,
+  the bar is one row at 100%, 125%, 150% and 200% on seven pages from 641px
+  to 1440px.
 - The nav takes only the room the brand and actions leave (`flex-basis: 0`).
   Its links are no taller than the action buttons. So the bar keeps its
   height and one row at every width, in flow and fixed, and nothing moves when
   the nav appears.
 - The link for the current destination has `aria-current="page"`, set from
-  the same value as the Desk link, and shows `--fg` text with an underline.
+  the same value as the Desk link, and shows `--fg` text with an underline. The
+  underline is on the label, so it does not run under an update indicator.
   The other links use `--muted` text and `--fg` on hover. There are no pills,
   fills, wrapping or horizontal scrolling.
 - `web/nav-updates.js` decorates only the Desk links. Each bar link copies the
