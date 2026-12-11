@@ -38,17 +38,15 @@ def test_targeted_agent_systems_source_is_configured_and_mapped_to_research_watc
         assert SOURCE in cfg["source_bias"], path
 
 
-def test_fresh_agent_optimization_paper_can_reach_the_feed():
-    profile = yaml.safe_load((ROOT / "config" / "profile.yaml").read_text(encoding="utf-8"))
-    paper = {
-        "id": "gepa-fixture",
-        "source": SOURCE,
-        "title": "GEPA: Reflective Prompt Evolution for Agent Systems",
-        "url": "https://arxiv.org/abs/2609.00001",
-        "summary": "Prompt optimization improves agent trajectories, tool use, and evaluation efficiency.",
-        "published": "2026-09-03T11:00:00+00:00",
-    }
+def test_query_covers_self_improvement_and_harness_optimization():
+    query = _source_config()["search_query"].lower()
+    for term in ('abs:"self-improvement"', 'abs:"self-improving"', 'abs:"harness optimization"', 'abs:"agent harness"'):
+        assert term in query, term
+    assert query.count("(") == query.count(")")
 
+
+def _rank_one(paper: dict) -> list[dict]:
+    profile = yaml.safe_load((ROOT / "config" / "profile.yaml").read_text(encoding="utf-8"))
     # Keep the heuristic label pass off the committed data/llm/labels.json.
     label_module = sys.modules[ranking.label_items.__module__]
     with tempfile.TemporaryDirectory() as tmp:
@@ -58,6 +56,36 @@ def test_fresh_agent_optimization_paper_can_reach_the_feed():
             mock.patch.multiple(label_module, CACHE_FILE=labels, CACHE_FILE_V2=labels),
         ):
             top, _ = ranking.run_ranking([paper], profile, {"enabled": False}, {SOURCE: 1.0})
+    return top
+
+
+def test_fresh_agent_optimization_paper_can_reach_the_feed():
+    top = _rank_one({
+        "id": "gepa-fixture",
+        "source": SOURCE,
+        "title": "GEPA: Reflective Prompt Evolution for Agent Systems",
+        "url": "https://arxiv.org/abs/2609.00001",
+        "summary": "Prompt optimization improves agent trajectories, tool use, and evaluation efficiency.",
+        "published": "2026-09-03T11:00:00+00:00",
+    })
+
+    assert len(top) == 1
+    assert top[0]["source"] == SOURCE
+    assert top[0]["slot"] == "research_watch"
+
+
+def test_fresh_harness_self_improvement_paper_can_reach_the_feed():
+    top = _rank_one({
+        "id": "self-improvement-memory-fixture",
+        "source": SOURCE,
+        "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+        "url": "https://arxiv.org/abs/2611.18856",
+        "summary": (
+            "A memory for the harness optimizer records past harness edits, their reasoning and observed "
+            "outcomes, so harness-optimization runs can continue across benchmarks and coding agents."
+        ),
+        "published": "2026-09-03T11:00:00+00:00",
+    })
 
     assert len(top) == 1
     assert top[0]["source"] == SOURCE

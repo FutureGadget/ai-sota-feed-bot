@@ -28,9 +28,11 @@ sources:
     type: arxiv_api
     # Focused recall for practical agent-system research that broad category
     # streams can miss before it gains a conference label. arXiv URL dedupe
-    # collapses overlap with the category sources.
-    search_query: '(cat:cs.CL OR cat:cs.AI OR cat:cs.LG) AND (abs:"prompt optimization" OR abs:"prompt evolution" OR abs:"agent optimization" OR abs:"agent systems" OR abs:"tool use" OR abs:"tool-use" OR abs:"agent evaluation")'
-    max_results: 40
+    # collapses overlap with the category sources. Self-improvement and
+    # harness-optimization terms catch papers like arXiv 2611.18856, which
+    # neither the category streams nor the earlier terms picked up.
+    search_query: '(cat:cs.CL OR cat:cs.AI OR cat:cs.LG) AND (abs:"prompt optimization" OR abs:"prompt evolution" OR abs:"agent optimization" OR abs:"agent systems" OR abs:"tool use" OR abs:"tool-use" OR abs:"agent evaluation" OR abs:"self-improvement" OR abs:"self-improving" OR abs:"harness optimization" OR abs:"harness-optimization" OR abs:"agent harness")'
+    max_results: 50
   - name: openreview_iclr_accepted
     display_name: "OpenReview ICLR"
     type: openreview_venue
