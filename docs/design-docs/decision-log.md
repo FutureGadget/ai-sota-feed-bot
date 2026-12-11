@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-11 (arXiv Agent Systems also searches self-improvement and harness-optimization terms)
+
+- **Decision:** `arxiv_agent_systems_research` in `config/sources/fetched.yaml` adds `abs:"self-improvement"`, `abs:"self-improving"`, `abs:"harness optimization"`, `abs:"harness-optimization"` and `abs:"agent harness"` to its query, and `max_results` goes from 40 to 50.
+- **Context / Problem:** The owner noticed that arXiv 2611.18856 ("Self-Improvement Memory Enables Continual Recursive Self-Improvement", cs.LG/cs.AI, submitted 2026-11-17) never reached the feed. No raw snapshot since late November holds its id or title. The category streams keep only the newest 30 to 40 papers, and the agent-systems query had no term its abstract uses.
+- **Options considered:** A separate sibling source for self-improvement papers (rejected: one more source and bias entry for the same slot, and arXiv URL dedupe already merges overlap). Larger category windows (rejected: more unrelated papers for the judge to drop).
+- **Rationale:** The 40-paper window covered about three days of submissions in the Dec 6 to Dec 11 snapshots, so a wider query with 50 results still spans far more than the hourly run interval. The judge and ranking still decide what is shown.
+- **Impact:** `config/sources/fetched.yaml`, `tests/test_agent_systems_research_source.py`. New papers only; papers older than the query window are not backfilled. The query was not run against the live arXiv API from the authoring environment.
+- **Rollback:** Remove the five terms and set `max_results` back to 40.
+
 ## 2026-12-11 (`models-refresh` no longer rewrites `web/models-data.json`)
 
 - **Decision:** `.github/workflows/models-refresh.yml` drops its "Generate static model radar payloads" step, so the run commits only `data/models/`.
