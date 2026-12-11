@@ -49,7 +49,14 @@ def _model(i: int) -> dict:
             "price_1m_cache_hit_tokens": 0.1,
             "price_1m_cache_write_tokens": 1.25,
         },
-        "performance": {"median_output_tokens_per_second": 123.45, "median_time_to_first_token_seconds": 0.5},
+        # Since 2026-12-10 AA serves speed in performance_v3 and returns null
+        # for the old performance block.
+        "performance": {"median_output_tokens_per_second": None, "median_time_to_first_token_seconds": None},
+        "performance_v3": {
+            "mean_output_tokens_per_second": 123.45,
+            "mean_time_to_first_token_seconds": 0.5,
+            "mean_time_to_first_answer_token_seconds": 4.2,
+        },
     }
 
 
@@ -224,6 +231,20 @@ class FreeShapeIndexTest(unittest.TestCase):
         unmapped, known = cm.split_missing_aa_fields(missing)
         self.assertEqual(unmapped, set())
         self.assertIn("price_blended_per_1m", known)
+
+    def test_speed_reads_performance_v3_over_the_old_block(self):
+        raw = _model(1)
+        raw["performance"] = {"median_output_tokens_per_second": 80.0}
+        raw["performance_v3"] = {"mean_output_tokens_per_second": 62.0}
+        idx, _ = cm.build_aa_index([raw])
+        self.assertEqual(idx["model1"]["median_output_tokens_per_second"], 62.0)
+
+    def test_speed_falls_back_to_the_old_block_without_performance_v3(self):
+        raw = _model(1)
+        del raw["performance_v3"]
+        raw["performance"] = {"median_output_tokens_per_second": 80.0}
+        idx, _ = cm.build_aa_index([raw])
+        self.assertEqual(idx["model1"]["median_output_tokens_per_second"], 80.0)
 
     def test_multi_word_creator_name_becomes_a_slug(self):
         raw = _model(1)
