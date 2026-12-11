@@ -57,9 +57,12 @@ jobs:
       - name: Print model radar summary
         run: .venv/bin/python pipeline/collect_models.py summary --limit 25
 
-      - name: Generate static model radar payloads
-        run: .venv/bin/python -c "from pipeline.render_static_pages import load_models_artifact, write_models_static_json; write_models_static_json(load_models_artifact())"
-
+      # No web/models-data.json regeneration here: the hourly feed run and
+      # model-prices-refresh also rewrite that file, and a feed commit landing
+      # during this run made the rebase conflict on it (2026-12-11 07:14 UTC),
+      # so the collected data was never pushed. Every deploy rebuilds it from
+      # data/models/latest.json (scripts/build_site.py), and the next feed or
+      # pricing run commits the refreshed copy.
       - name: Commit refreshed model radar data
         run: |
           bash scripts/git_commit_runtime.sh "chore(data): refresh model radar $(date -u +%F)"
