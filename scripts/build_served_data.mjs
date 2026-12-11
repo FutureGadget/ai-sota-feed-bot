@@ -13,7 +13,8 @@
 //   served/pool.json         feed.js readRuns + accumulateItems + clusterCoverage
 //   served/brief_ledger.json feed.js readBriefLedger
 //   served/rss_items.json    rss.js getRecentItems
-//   served/share_index.json  share.js candidateItemLists (first match wins)
+//   served/share_index.json  share.js candidateItemLists, keyed by story sid
+//                            (first match wins)
 //   served/updates.json      updates.js GET body (minus volatile `now`)
 
 import fs from 'node:fs';
@@ -23,6 +24,7 @@ import { readRuns, accumulateItems, clusterCoverage, readBriefLedger } from '../
 import { getRecentItems } from '../api/rss.js';
 import { candidateItemLists } from '../api/share.js';
 import { GET as updatesGET } from '../api/updates.js';
+import { storySid } from '../lib/story-sid.js';
 
 const OUT_DIR = path.join(process.cwd(), 'data', 'served');
 // Start from an empty directory. readBriefLedger, getRecentItems and the
@@ -65,17 +67,16 @@ write('brief_ledger.json', {
 // --- rss 7-day pool -------------------------------------------------------
 write('rss_items.json', getRecentItems());
 
-// --- share URL index ------------------------------------------------------
-const normUrl = (v) => {
-  const s = String(v || '').trim();
-  return s.endsWith('/') && s.length > 1 ? s.slice(0, -1) : s;
-};
+// --- share index ----------------------------------------------------------
+// Keyed by sid only: a /s?u=<url> link looks its story up by storySid(url).
 const shareIndex = {};
 for (const items of candidateItemLists()) {
   for (const it of items) {
-    const key = normUrl(it?.url);
-    if (!key || shareIndex[key]) continue;
-    shareIndex[key] = {
+    if (!it?.url) continue;
+    const sid = storySid(it.url);
+    if (shareIndex[sid]) continue;
+    shareIndex[sid] = {
+      url: it.url,
       title: it.title,
       summary_1line: it.summary_1line,
       why_it_matters: it.why_it_matters,

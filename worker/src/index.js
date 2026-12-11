@@ -13,6 +13,7 @@ import { isLocalized } from '../../lib/locales.js';
 import { GET as feedGET } from '../../api/feed.js';
 import { GET as rssGET } from '../../api/rss.js';
 import { GET as shareGET } from '../../api/share.js';
+import { SHARE_PATH_RE } from '../../lib/story-sid.js';
 import { GET as dailyGET } from '../../api/daily.js';
 import { GET as weeklyGET } from '../../api/weekly.js';
 import { GET as storylinesGET } from '../../api/storylines.js';
@@ -223,12 +224,12 @@ function withStoredPolicy(cached) {
 }
 
 function isApiPath(pathname) {
-  return pathname.startsWith('/api/') || pathname === '/s' || pathname === '/rss.xml';
+  return pathname.startsWith('/api/') || SHARE_PATH_RE.test(pathname) || pathname === '/rss.xml';
 }
 
 async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
-  const pathname = url.pathname === '/s'
+  const pathname = SHARE_PATH_RE.test(url.pathname)
     ? '/api/share'
     : url.pathname === '/rss.xml'
       ? '/api/rss'

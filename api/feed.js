@@ -15,6 +15,7 @@ import { readDataJson } from '../lib/data-source.js';
 import { isLocalized, localizedFeedEnabled } from '../lib/locales.js';
 import { isMechanicalWhy } from '../lib/mechanical-why.js';
 import { readerOrder, readerOrderOptions } from '../lib/reader-order.js';
+import { storySid } from '../lib/story-sid.js';
 
 function readJsonSafe(p, fallback) {
   try {
@@ -831,7 +832,8 @@ function assembleServedPool(items, { from, to, windowMode, selectedLabels, edito
     ordered = balanceTopBand(applyTopBandRules(filtered, primaryCount, editorial?.brief_top_band), primaryCount);
   }
   return {
-    items: ordered.slice(0, limit),
+    // sid names the story's share link, /s/<sid>.
+    items: ordered.slice(0, limit).map((it) => (it.url ? { ...it, sid: storySid(it.url) } : it)),
     totalItems: filtered.length,
     availableLabels: summarizeLabels(mergedWithLabels),
     winPool: mergedWithLabels,

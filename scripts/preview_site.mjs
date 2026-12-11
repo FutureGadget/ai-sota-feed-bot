@@ -35,6 +35,7 @@ import { GET as updatesGET } from '../api/updates.js';
 import { GET as clientConfigGET } from '../api/client-config.js';
 import { GET as subscribeGET, POST as subscribePOST } from '../api/subscribe.js';
 import { GET as pushGET, POST as pushPOST } from '../api/push.js';
+import { SHARE_PATH_RE } from '../lib/story-sid.js';
 
 // /api/push writes to R2 in production; here an in-memory stand-in, logged so
 // a reviewer sees each record. Push is off until VAPID_PUBLIC_KEY is set in
@@ -125,14 +126,14 @@ async function serveApi(request, pathname, origin) {
   const isSubscribe = pathname === '/api/subscribe';
   if (isSubscribe && request.method === 'POST') return subscribePOST(fetchRequest);
   if (isSubscribe) return subscribeGET(fetchRequest);
-  const handler = pathname === '/s' ? shareGET : pathname === '/rss.xml' ? rssGET : API[pathname];
+  const handler = SHARE_PATH_RE.test(pathname) ? shareGET : pathname === '/rss.xml' ? rssGET : API[pathname];
   if (!handler) return null;
   return handler(fetchRequest);
 }
 
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
-  const isApi = url.pathname.startsWith('/api/') || url.pathname === '/s' || url.pathname === '/rss.xml';
+  const isApi = url.pathname.startsWith('/api/') || SHARE_PATH_RE.test(url.pathname) || url.pathname === '/rss.xml';
 
   if (isApi) {
     let result = null;
