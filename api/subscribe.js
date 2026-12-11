@@ -189,6 +189,32 @@ async function sendWelcome(apiKey, email, locale, weeklyOnly, slot = 'kst') {
   }
 }
 
+// Resend's create-contact upserts: an email that is already a contact answers
+// 201 with the existing id, so the create alone cannot tell a new reader from a
+// subscriber who signs up again (to change language, send time or cadence).
+// Ask first. A reader counts as already subscribed only when the contact is
+// subscribed and in a digest edition segment; a storyline follower (followers
+// segment only) is a new digest reader. Any lookup failure answers false, so a
+// signup never fails on it and at worst sends the welcome email as before.
+export async function isDigestSubscriber(apiKey, email, digestSegments) {
+  const ids = new Set([].concat(digestSegments || []).filter(Boolean));
+  if (!ids.size) return false;
+  const contact = encodeURIComponent(email);
+  try {
+    const found = await withRateRetry(() => resendCall(apiKey, 'GET', `/contacts/${contact}`));
+    if (!found.ok) return false;
+    const record = await found.json().catch(() => null);
+    if (!record || record.unsubscribed === true) return false;
+    const listed = await withRateRetry(() => resendCall(apiKey, 'GET', `/contacts/${contact}/segments`));
+    if (!listed.ok) return false;
+    const body = await listed.json().catch(() => null);
+    const data = Array.isArray(body?.data) ? body.data : [];
+    return data.some((segment) => ids.has(segment?.id));
+  } catch {
+    return false;
+  }
+}
+
 function createContact(apiKey, payload) {
   return fetch('https://api.resend.com/contacts', {
     method: 'POST',
@@ -266,7 +292,10 @@ export async function POST(request) {
   if (plan.topics.length) payload.topics = plan.topics;
   if (segmentId) payload.segments = [{ id: segmentId }];
 
+  const digestSegments = [...new Set([...LOCALES.map((c) => segments[c]), segments.enUs].filter(Boolean))];
+
   try {
+    const wasSubscriber = await isDigestSubscriber(apiKey, email, digestSegments);
     let r = await createContact(apiKey, payload);
     // A 422 can mean "already a contact" or a rejected custom property (e.g. the
     // `reader_id` property isn't defined yet). Retry once without properties so
@@ -277,6 +306,10 @@ export async function POST(request) {
     }
 
     if (r.ok) {
+      // The upsert already wrote the new edition and cadence. A returning
+      // subscriber gets no second welcome, and the page records an update,
+      // not a new signup.
+      if (wasSubscriber) return Response.json({ ok: true, existing: true });
       await sendWelcome(apiKey, email, locale, weeklyOnly, slot);
       return Response.json({ ok: true });
     }
@@ -304,7 +337,7 @@ export async function POST(request) {
         }
         await withRateRetry(() => resendCall(apiKey, 'PATCH', `/contacts/${contact}`, { properties: { edition: plan.edition } })).catch(() => null);
       }
-      return Response.json({ ok: true });
+      return Response.json(wasSubscriber ? { ok: true, existing: true } : { ok: true });
     }
     const detail = await r.text().catch(() => '');
     // Surface the upstream status in the Vercel function logs — the usual cause

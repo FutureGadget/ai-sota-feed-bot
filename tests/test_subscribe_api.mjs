@@ -68,6 +68,18 @@ test('reports provider network failure', async () => {
   assert.equal(res.body.error, 'provider_unreachable');
 });
 
+// The subscriber lookup (GET /contacts/<email>) runs before the create when a
+// digest segment is configured. Tests about the create path answer it "not
+// found" so their queued responses keep their order.
+function lookupMiss(impl) {
+  return async (url, init) => {
+    if ((init?.method || 'GET') === 'GET' && /\/contacts\/[^/]+$/.test(String(url))) {
+      return new Response('{"message":"not found"}', { status: 404 });
+    }
+    return impl(url, init);
+  };
+}
+
 async function invokeCapturing(body, responses) {
   const calls = [];
   const res = await invoke(body, async (_url, options) => {
@@ -172,7 +184,7 @@ test('a contact that exists without the digest (a storyline follower) joins the 
   // signup's create answers 409.
   await withEnv({ EMAIL_SEGMENT_ID: 'seg-en' }, async () => {
     const { calls, impl } = recordingFetch([new Response('{}', { status: 409 }), new Response('{}', { status: 201 })]);
-    const res = await invoke({ email: 'follower@example.com' }, impl);
+    const res = await invoke({ email: 'follower@example.com' }, lookupMiss(impl));
     assert.equal(res.statusCode, 200);
     const joined = calls.filter((c) => c.method === 'POST' && c.url.endsWith('/contacts/follower%40example.com/segments/seg-en'));
     assert.equal(joined.length, 1, 'the signup joins the digest segment');
@@ -287,15 +299,15 @@ async function withUsSegment(fn) {
 test('an English signup can pick the US-morning send', async () => {
   await withUsSegment(async () => {
     const { calls, impl } = capturingFetch([new Response('{}', { status: 201 }), new Response('{}', { status: 200 })]);
-    await invoke({ email: 'reader@example.com', send_time: 'us' }, impl);
+    await invoke({ email: 'reader@example.com', send_time: 'us' }, lookupMiss(impl));
     assert.deepEqual(calls[0].body.segments, [{ id: 'seg-us' }]);
     assert.match(calls[1].body.text, /11:30 UTC, early morning in New York/);
     const def = capturingFetch([new Response('{}', { status: 201 }), new Response('{}', { status: 200 })]);
-    await invoke({ email: 'reader@example.com' }, def.impl);
+    await invoke({ email: 'reader@example.com' }, lookupMiss(def.impl));
     assert.deepEqual(def.calls[0].body.segments, [{ id: 'seg-en' }]);
     assert.match(def.calls[1].body.text, /8:00 Seoul time \(23:00 UTC\)/);
     const ko = capturingFetch([new Response('{}', { status: 201 }), new Response('{}', { status: 200 })]);
-    await invoke({ email: 'reader@example.com', locale: 'ko', send_time: 'us' }, ko.impl);
+    await invoke({ email: 'reader@example.com', locale: 'ko', send_time: 'us' }, lookupMiss(ko.impl));
     assert.deepEqual(ko.calls[0].body.segments, [{ id: 'seg-en' }], 'the US-morning send is English only');
   });
 });
@@ -307,7 +319,7 @@ test('the US-morning choice falls back to the original send until its segment ex
   process.env.EMAIL_SEGMENT_ID = 'seg-en';
   try {
     const { calls, impl } = capturingFetch([new Response('{}', { status: 201 })]);
-    await invoke({ email: 'reader@example.com', send_time: 'us' }, impl);
+    await invoke({ email: 'reader@example.com', send_time: 'us' }, lookupMiss(impl));
     assert.deepEqual(calls[0].body.segments, [{ id: 'seg-en' }]);
   } finally {
     if (saved !== undefined) process.env.EMAIL_SEGMENT_ID_EN_US = saved;
@@ -322,7 +334,7 @@ test('an existing reader who switches send time leaves every other edition', asy
       new Response('{}', { status: 409 }),
       new Response('{}', { status: 200 }),
     ]);
-    const res = await invoke({ email: 'reader@example.com', send_time: 'us' }, impl);
+    const res = await invoke({ email: 'reader@example.com', send_time: 'us' }, lookupMiss(impl));
     assert.equal(res.statusCode, 200);
     assert.deepEqual(calls.slice(1).map((c) => [c.method, c.url.split('/segments/')[1]]), [
       ['POST', 'seg-us'],
@@ -360,7 +372,7 @@ test('a routed signup creates the contact in the default segment with explicit t
       calls.push({ url: String(url), method: init.method, body: init.body ? JSON.parse(init.body) : undefined });
       return new Response('{}', { status: calls.length === 1 ? status : 200 });
     };
-    await invoke({ email: 'ru@example.com', locale: 'ru' }, record(201));
+    await invoke({ email: 'ru@example.com', locale: 'ru' }, lookupMiss(record(201)));
     const created = calls[0].body;
     assert.deepEqual(created.segments, [{ id: 'seg-general' }]);
     assert.deepEqual(created.topics, [
@@ -370,7 +382,7 @@ test('a routed signup creates the contact in the default segment with explicit t
     assert.equal(created.properties.edition, 'ru');
 
     calls.length = 0;
-    const res = await invoke({ email: 'ru@example.com', locale: 'ru' }, record(409));
+    const res = await invoke({ email: 'ru@example.com', locale: 'ru' }, lookupMiss(record(409)));
     assert.equal(res.statusCode, 200);
     const patch = calls.find((c) => c.method === 'PATCH' && c.url.endsWith('/topics'));
     assert.ok(Array.isArray(patch.body), 'Resend takes a bare array of topic choices');
@@ -381,4 +393,74 @@ test('a routed signup creates the contact in the default segment with explicit t
       else process.env[k] = v;
     }
   }
+});
+
+// Resend's create upserts: a returning subscriber's create answers 201 with
+// their existing id, so the handler looks the contact up first.
+function lookupFetch({ contact, segments, contactStatus = 200, segmentsStatus = 200 }) {
+  const calls = [];
+  const impl = async (url, init) => {
+    const method = init?.method || 'GET';
+    const u = String(url);
+    calls.push({ url: u, method, body: init?.body ? JSON.parse(init.body) : null });
+    if (method === 'GET' && u.endsWith('/segments')) {
+      return new Response(JSON.stringify({ object: 'list', data: segments || [] }), { status: segmentsStatus });
+    }
+    if (method === 'GET') return new Response(JSON.stringify(contact || {}), { status: contactStatus });
+    if (u.endsWith('/contacts')) return new Response('{"id":"c-1","object":"contact"}', { status: 201 });
+    return new Response('{}', { status: 200 });
+  };
+  return { calls, impl };
+}
+
+const welcomes = (calls) => calls.filter((c) => c.method === 'POST' && c.url.endsWith('/emails'));
+
+test('a subscriber who signs up again gets no second welcome and is reported as existing', async () => {
+  await withEnv({ ...KO_TOPICS, EMAIL_FROM: 'LLM Digest <digest@example.com>' }, async () => {
+    const { calls, impl } = lookupFetch({
+      contact: { id: 'c-1', email: 'reader@example.com', unsubscribed: false },
+      segments: [{ id: 'seg-en' }],
+    });
+    const res = await invoke({ email: 'reader@example.com', locale: 'ko', weekly_only: true }, impl);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body, { ok: true, existing: true });
+    assert.equal(welcomes(calls).length, 0);
+    const create = calls.find((c) => c.method === 'POST' && c.url.endsWith('/contacts'));
+    assert.ok(create, 'the upsert still writes the new edition and cadence');
+    assert.deepEqual(create.body.topics.find((t) => t.id === 't-daily-ko'), { id: 't-daily-ko', subscription: 'opt_out' });
+  });
+});
+
+test('a storyline follower who subscribes is a new digest reader and gets the welcome', async () => {
+  await withEnv({ EMAIL_SEGMENT_ID: 'seg-en', EMAIL_FROM: 'LLM Digest <digest@example.com>' }, async () => {
+    const { calls, impl } = lookupFetch({
+      contact: { id: 'c-1', email: 'follower@example.com', unsubscribed: false },
+      segments: [{ id: 'seg-followers' }],
+    });
+    const res = await invoke({ email: 'follower@example.com' }, impl);
+    assert.deepEqual(res.body, { ok: true });
+    assert.equal(welcomes(calls).length, 1);
+  });
+});
+
+test('a reader who had unsubscribed and signs up again gets the welcome', async () => {
+  await withEnv({ EMAIL_SEGMENT_ID: 'seg-en', EMAIL_FROM: 'LLM Digest <digest@example.com>' }, async () => {
+    const { calls, impl } = lookupFetch({
+      contact: { id: 'c-1', email: 'reader@example.com', unsubscribed: true },
+      segments: [{ id: 'seg-en' }],
+    });
+    const res = await invoke({ email: 'reader@example.com' }, impl);
+    assert.deepEqual(res.body, { ok: true });
+    assert.equal(welcomes(calls).length, 1);
+  });
+});
+
+test('a failed subscriber lookup never fails the signup', async () => {
+  await withEnv({ EMAIL_SEGMENT_ID: 'seg-en', EMAIL_FROM: 'LLM Digest <digest@example.com>' }, async () => {
+    const { calls, impl } = lookupFetch({ contactStatus: 500 });
+    const res = await invoke({ email: 'reader@example.com' }, impl);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body, { ok: true });
+    assert.equal(welcomes(calls).length, 1);
+  });
 });
