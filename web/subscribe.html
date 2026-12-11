@@ -123,7 +123,9 @@
         "subscribe.msgNetwork": "Network error. Check your connection and try again.",
         "subscribe.msgSending": "Subscribing…",
         "subscribe.msgUnavailable": "Subscription is temporarily unavailable. Please try again shortly.",
+        "subscribe.msgUpdated": "You’re already subscribed. Your subscription is updated and the next brief will arrive by email.",
         "subscribe.msgWeeklyDone": "You’re subscribed to the weekly recap. The next {day} recap will arrive by email.",
+        "subscribe.msgWeeklyUpdated": "You’re already subscribed. Your subscription is updated to the weekly recap, and the next {day} recap will arrive by email.",
         "subscribe.privacy": "No account needed. Every email has a one-click unsubscribe link.",
         "subscribe.sampleCount": "{read} read, {sent} sent",
         "subscribe.sampleLatest": "latest edition",
@@ -611,10 +613,11 @@
           if (form.elements.locale) Array.from(form.elements.locale).forEach((radio) => { radio.disabled = true; });
           if (form.elements.send_time) Array.from(form.elements.send_time).forEach((radio) => { radio.disabled = true; });
           button.remove();
+          const day = { day: weeklyDayFor(sendTime) };
           setMessage(
-            weeklyOnly
-              ? t('subscribe.msgWeeklyDone', { day: weeklyDayFor(sendTime) })
-              : t('subscribe.msgDone'),
+            existing
+              ? (weeklyOnly ? t('subscribe.msgWeeklyUpdated', day) : t('subscribe.msgUpdated'))
+              : (weeklyOnly ? t('subscribe.msgWeeklyDone', day) : t('subscribe.msgDone')),
             'ok');
           return;
         }

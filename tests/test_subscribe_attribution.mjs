@@ -157,7 +157,7 @@ test('subscribe sanitizer executes before PostHog can capture a page view', () =
   );
 });
 
-test('a returning subscriber is recorded as an update, not a new signup', async () => {
+test('a returning subscriber is told their subscription is updated and is recorded as an update', async () => {
   captured.length = 0;
   context.fetch = async () => ({ ok: true, status: 200, json: async () => ({ ok: true, existing: true }) });
   const { form } = signupForm();
@@ -166,4 +166,6 @@ test('a returning subscriber is recorded as an update, not a new signup', async 
 
   assert.equal(captured.length, 1);
   assert.equal(captured[0][0], 'subscribe_update');
+  assert.equal(message.textContent, 'subscribe.msgUpdated');
+  assert.equal(message.dataset.state, 'ok');
 });

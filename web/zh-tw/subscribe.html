@@ -123,7 +123,9 @@
         "subscribe.msgNetwork": "網路錯誤，請檢查連線後再試一次。",
         "subscribe.msgSending": "訂閱中…",
         "subscribe.msgUnavailable": "目前暫時無法訂閱，請稍後再試。",
+        "subscribe.msgUpdated": "你已經訂閱了，訂閱設定已更新，下一份簡報會寄到你的信箱。",
         "subscribe.msgWeeklyDone": "你已訂閱每週回顧，下一份{day}的回顧會寄到你的信箱。",
+        "subscribe.msgWeeklyUpdated": "你已經訂閱了，已改為訂閱每週回顧，下一份{day}的回顧會寄到你的信箱。",
         "subscribe.privacy": "不需要帳號。每封信都有一鍵取消訂閱的連結。",
         "subscribe.sampleCount": "讀過 {read} 則，寄出 {sent} 則",
         "subscribe.sampleLatest": "最新一期",
@@ -869,10 +871,11 @@
           if (form.elements.locale) Array.from(form.elements.locale).forEach((radio) => { radio.disabled = true; });
           if (form.elements.send_time) Array.from(form.elements.send_time).forEach((radio) => { radio.disabled = true; });
           button.remove();
+          const day = { day: weeklyDayFor(sendTime) };
           setMessage(
-            weeklyOnly
-              ? t('subscribe.msgWeeklyDone', { day: weeklyDayFor(sendTime) })
-              : t('subscribe.msgDone'),
+            existing
+              ? (weeklyOnly ? t('subscribe.msgWeeklyUpdated', day) : t('subscribe.msgUpdated'))
+              : (weeklyOnly ? t('subscribe.msgWeeklyDone', day) : t('subscribe.msgDone')),
             'ok');
           return;
         }

@@ -32,6 +32,7 @@ window.UI = {
     "form.subscribeUnavailable": "訂閱功能暫時無法使用，請稍後再試。",
     "form.subscribed": "訂閱成功，下一份簡報會寄到你的信箱。",
     "form.subscribing": "訂閱中…",
+    "form.subscriptionUpdated": "你已經訂閱了，訂閱設定已更新。",
     "form.weeklyOnly": "只收每週回顧 →",
     "format.dateLocale": "zh-TW",
     "install.button": "安裝應用程式",

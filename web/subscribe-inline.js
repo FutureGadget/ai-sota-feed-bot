@@ -128,7 +128,13 @@
         input.disabled = true;
         button.remove();
         form.querySelector(".subscribe-inline-note")?.remove();
-        setMessage(form, tr("form.subscribed", "You’re subscribed. The next brief will arrive by email."), "ok");
+        setMessage(
+          form,
+          existing
+            ? tr("form.subscriptionUpdated", "You’re already subscribed. Your subscription is updated.")
+            : tr("form.subscribed", "You’re subscribed. The next brief will arrive by email."),
+          "ok",
+        );
         return;
       }
       setMessage(

@@ -32,6 +32,7 @@ window.UI = {
     "form.subscribeUnavailable": "Подписка временно недоступна. Попробуйте чуть позже.",
     "form.subscribed": "Вы подписаны. Следующая сводка придёт на почту.",
     "form.subscribing": "Подписываем…",
+    "form.subscriptionUpdated": "Вы уже подписаны. Настройки подписки обновлены.",
     "form.weeklyOnly": "Только недельный обзор →",
     "format.dateLocale": "ru-RU",
     "install.button": "Установить приложение",

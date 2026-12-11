@@ -463,10 +463,11 @@
           if (form.elements.locale) Array.from(form.elements.locale).forEach((radio) => { radio.disabled = true; });
           if (form.elements.send_time) Array.from(form.elements.send_time).forEach((radio) => { radio.disabled = true; });
           button.remove();
+          const day = { day: weeklyDayFor(sendTime) };
           setMessage(
-            weeklyOnly
-              ? t('subscribe.msgWeeklyDone', { day: weeklyDayFor(sendTime) })
-              : t('subscribe.msgDone'),
+            existing
+              ? (weeklyOnly ? t('subscribe.msgWeeklyUpdated', day) : t('subscribe.msgUpdated'))
+              : (weeklyOnly ? t('subscribe.msgWeeklyDone', day) : t('subscribe.msgDone')),
             'ok');
           return;
         }

@@ -123,7 +123,9 @@
         "subscribe.msgNetwork": "네트워크 오류입니다. 연결을 확인하고 다시 시도해 주세요.",
         "subscribe.msgSending": "구독 신청 중…",
         "subscribe.msgUnavailable": "지금은 구독 신청을 받을 수 없습니다. 잠시 후 다시 시도해 주세요.",
+        "subscribe.msgUpdated": "이미 구독 중이에요. 구독 설정을 업데이트했고, 다음 브리프가 메일로 도착합니다.",
         "subscribe.msgWeeklyDone": "주간 리캡을 구독했습니다. 다음 {day} 리캡이 메일로 도착합니다.",
+        "subscribe.msgWeeklyUpdated": "이미 구독 중이에요. 주간 리캡으로 구독 설정을 업데이트했고, 다음 {day} 리캡이 메일로 도착합니다.",
         "subscribe.privacy": "계정이 필요 없습니다. 모든 메일에 한 번에 구독을 해지하는 링크가 있습니다.",
         "subscribe.sampleCount": "{read}건 중 {sent}건 발송",
         "subscribe.sampleLatest": "최신호",
@@ -869,10 +871,11 @@
           if (form.elements.locale) Array.from(form.elements.locale).forEach((radio) => { radio.disabled = true; });
           if (form.elements.send_time) Array.from(form.elements.send_time).forEach((radio) => { radio.disabled = true; });
           button.remove();
+          const day = { day: weeklyDayFor(sendTime) };
           setMessage(
-            weeklyOnly
-              ? t('subscribe.msgWeeklyDone', { day: weeklyDayFor(sendTime) })
-              : t('subscribe.msgDone'),
+            existing
+              ? (weeklyOnly ? t('subscribe.msgWeeklyUpdated', day) : t('subscribe.msgUpdated'))
+              : (weeklyOnly ? t('subscribe.msgWeeklyDone', day) : t('subscribe.msgDone')),
             'ok');
           return;
         }

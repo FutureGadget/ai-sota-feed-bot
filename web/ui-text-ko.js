@@ -32,6 +32,7 @@ window.UI = {
     "form.subscribeUnavailable": "구독을 잠시 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.",
     "form.subscribed": "구독이 완료되었습니다. 다음 브리프를 이메일로 보내 드립니다.",
     "form.subscribing": "구독하는 중…",
+    "form.subscriptionUpdated": "이미 구독 중이에요. 구독 설정을 업데이트했습니다.",
     "form.weeklyOnly": "위클리만 받기 →",
     "format.dateLocale": "ko-KR",
     "install.button": "앱 설치",
