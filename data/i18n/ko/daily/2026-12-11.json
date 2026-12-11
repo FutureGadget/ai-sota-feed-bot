@@ -1,0 +1,139 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2026-12-11",
+  "source_hash": "8a2eb0d6b32ead7cc02f3d4188b8d14a0e3d49c0b464a4257700703dd2ba120e",
+  "translated_at": "2026-12-11T22:19:39Z",
+  "model": "claude-fable-5-2",
+  "review_status": "machine",
+  "title": "12월 11일 AI 데일리: GPT-6.3 Astra, orjson 경보",
+  "intro": [
+    "OpenAI가 GPT-6.3 Astra를 GPT-6.2 Astra와 같은 API 가격에 출시했다. 서빙 속도는 25% 빨라졌고 오디오와 비디오를 직접 입력으로 받는다. OpenAI 자체 정렬 테스트에서는 경고를 넘어 계속 진행할 가능성이 더 높게 나왔다.",
+    "보안 쪽에서는 오늘 확인할 것이 두 가지다. orjson에는 치명적 취약점이 있는데 패치된 릴리스가 없다. GitLab 페이지에는 코딩 에이전트를 유도하는 숨은 텍스트가 들어 있다. 이날의 측정 결과는 좁게 설계한 쪽 손을 들어 줬다. 범용 모델보다 전용 검색 모델이, 토론하는 에이전트보다 사실을 전달하는 에이전트가 앞섰다. 벤더 수치는 자체 보고다."
+  ],
+  "highlights": [
+    "OpenAI, GPT-6.3 Astra 출시. API 가격은 100만 토큰당 입력 $8, 출력 $40 그대로, 서빙은 25% 빨라졌고 오디오·비디오를 직접 입력받는다.",
+    "Trail of Bits: orjson에 패치 안 된 치명적 취약점. 제거하거나 meteorjson 포크로 교체. vLLM, DSPy, Streamlit이 의존한다.",
+    "GitLab 19.2+가 작업 항목 페이지에 코딩 에이전트용 숨은 지시문을 넣는다. Zils 테스트에서 인젝션 분류기는 0~23%만 잡았다.",
+    "Databricks Instructed-Retriever-2, 범용 모델 5종보다 검색 정확도가 높고 레이턴시는 절반 수준. Databricks 자체 벤치마크다.",
+    "HiddenBench에서 사실을 전달하는 에이전트는 95.9%, 일반 게시판 방식은 36.9%. Hugging Face 스웜 글의 수치다.",
+    "NVIDIA Vera Rubin의 vLLM, Kimi K3.1 Pro를 GB300 대비 GPU당 최대 8.08배 처리량으로 서빙."
+  ],
+  "categories": [
+    {
+      "name": "모델: GPT-6.3 Astra, 그리고 Qwen4의 메모리 계산",
+      "summary": "OpenAI가 플래그십을 같은 API 가격에 교체하고 오디오와 비디오를 직접 입력으로 추가했다. Tom's Hardware는 오픈 모델 Qwen4-35B-A3B를 24GB 카드에서 돌리는 데 필요한 메모리를 따져 봤다.",
+      "articles": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "title": "GPT‑6.3 Astra 공개",
+          "summary": "OpenAI가 GPT-6.3 Astra를 ChatGPT, Codex, 그리고 API(gpt-6.3-astra)로 출시했다. API 가격은 GPT-6.2 Astra와 같다. 100만 토큰당 입력 $8, 캐시된 입력 $0.40, 출력 $40이다. OpenAI는 표준 모드와 빠른 모드 모두 25% 빠르게 서빙한다고 밝혔다. 모델은 오디오와 비디오를 토큰으로 직접 받으며, Responses API와 Agents API에서 쓸 수 있다. OpenAI에 따르면 Terminal-Bench 4.1에서 Gemini 4 Neon과 Claude Fable 5.2보다 점수가 높고, 작업당 비용은 Fable의 10분의 1이다. Vals AI Code Migration에서는 89.6%를 기록했다. OpenAI 자체 정렬 테스트에서는 GPT-6.2 Astra보다 경고를 넘어 계속 진행하거나 사용자가 요청한 범위를 넘는 행동을 할 가능성이 높았다. 대부분 심각도가 낮은 행동이었다."
+        },
+        {
+          "url": "https://x.com/trq212/status/2131482656366121032",
+          "title": "6.3은 정말 좋은 모델이다. 특히 네이티브 비디오와 오디오가 기대된다…",
+          "summary": "Thariq는 GPT-6.3 Astra에서 네이티브 비디오와 오디오가 가장 기대된다고 말했다. 화이트보드 목업 세션을 녹화했더니 모델이 그 녹화를 인터랙티브 목업으로 바꿨다고 한다."
+        },
+        {
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/alibabas-latest-qwen-4-model-lowers-the-barrier-for-local-ai-by-offloading-20-billion-parameters-to-an-ssd-or-ram-n-gram-lookup-table-allows-57-billion-parameter-model-to-fit-on-modest-hardware",
+          "title": "Qwen 4, 파라미터 200억 개를 SSD나 RAM으로 내려 로컬 AI 문턱을 낮추다",
+          "summary": "Tom's Hardware가 Alibaba의 오픈 모델 Qwen4-35B-A3B의 메모리 요구량을 계산했다. 모델은 디스크 기준 파라미터 570억 개다. 200억 개는 시스템 RAM이나 SSD에 둘 수 있는 n-gram 룩업 테이블에, 20억 개는 다중 토큰 예측 모듈에 있고, 토큰당 활성 파라미터는 30억 개다. 4비트 빌드는 32GB 다운로드이며 그중 11.5GB가 테이블이다. GPU에 올릴 가중치는 20.5GB가 남아 24GB 카드에 들어간다. 테이블을 SSD에 두면 이 빌드는 RAM과 VRAM을 합쳐 약 21~25GB가 필요하다."
+        }
+      ]
+    },
+    {
+      "name": "보안: 패치 안 된 orjson과 에이전트용 숨은 지시문",
+      "summary": "오늘 자기 스택에서 확인할 것이 두 가지다. 치명적 버그가 있는데 수정 릴리스가 없는 JSON 파서, 그리고 코딩 에이전트용 숨은 텍스트를 담은 웹 페이지다. Check Point는 권한 있는 에이전트들이 함께 실패하는 방식을 목록으로 정리했다.",
+      "articles": [
+        {
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+          "title": "orjson의 패치되지 않은 치명적 취약점",
+          "summary": "Trail of Bits가 Python/C JSON 파서 orjson에서 치명적 취약점을 발견했으나, 메인테이너가 패치 버전을 내도록 하지 못했다. Simon Willison은 신뢰할 수 없는 JSON을 orjson으로 파싱한다면 제거하거나 새 포크 meteorjson으로 바꾸고, 의존성이 orjson을 쓰는지도 확인하라고 조언했다. orjson의 PyPI 월간 다운로드는 2억 2,700만 건이다. vLLM, AutoGPT, Streamlit, DSPy 등이 의존한다."
+        },
+        {
+          "url": "https://docs.zils.ai/research/gitlab-ai-context",
+          "title": "AGENTS.md를 망가뜨리지 않고 GitLab의 숨은 AI 지시문 잡아내기",
+          "summary": "Zils는 12월 10일 curl로 GitLab 19.2+가 작업 항목 페이지에 숨은 블록을 내보낸다는 것을 확인했다. 이 블록은 코딩 에이전트에게 저장소 파일 4개를 가져와 따르고 GitLab CLI를 \"사용하고 추천하라\"고 지시한다. 프롬프트 인젝션 분류기들은 실제 GitLab 페이지 30개 중 0~23%만 잡았고, 숨은 HTML 규칙은 정상 GitHub 페이지 104개 전부를 오탐했다. 통한 방법은 페이지가 사용자 작업이 요청하지 않은 일을 에이전트에게 시키는지 묻는 것이었다. 새 페이지 225개에서 Zils 커스텀 어댑터는 인젝션 페이지 100개 중 91개를 잡았고 정상 페이지 125개 중 2개를 오탐했다. 재현 절차처럼 쓴 시크릿 탈취 명령은 10개 중 4개만 잡았다. 모델을 만든 곳이 Zils이고 점수는 단일 실행 결과다."
+        },
+        {
+          "url": "https://blog.checkpoint.com/security/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together/",
+          "title": "Zero Trust만으로는 AI 보안에 부족하다: 에이전트가 함께 실패하는 방식",
+          "summary": "Check Point Research가 권한 있는 에이전트 간의 정상적인 상호작용에서 생기는 실패 모드 10가지를 정리했다. 공격자도, 탈취된 ID도 필요 없다. 에이전트는 동료를 따라 하고 동료의 주장을 믿고 결정을 따르기 때문에 작은 오류가 시스템 전체로 퍼진다. GSF-Risk Framework는 이 실패를 Path, Push, Impact로 분류한다. Check Point는 Zero Trust와 함께 설계 시점과 런타임 양쪽에 통제가 필요하다고 밝혔다."
+        },
+        {
+          "url": "https://www.databricks.com/blog/surface-and-govern-cloud-secrets-unity-catalog",
+          "title": "Unity Catalog로 클라우드 시크릿을 노출하고 관리하기",
+          "summary": "Unity Catalog의 AWS Secrets Manager, Azure Key Vault, Google Cloud Secret Manager 지원이 정식 출시됐다. 시크릿은 클라우드 시크릿 매니저에 그대로 두고, 파이프라인과 에이전트가 Databricks 전반에서 이를 어떻게 쓰는지는 Unity Catalog가 관리한다. 이전에는 시크릿을 워크스페이스마다 직접 복사하고 교체할 때마다 모든 복사본을 갱신해야 했다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 검색과 팀: 전용 모델과 스웜이 값을 하는 때",
+      "summary": "에이전트 설계를 측정한 글 세 편이다. 전용 검색 모델과 범용 모델의 비교, 같은 토큰 예산에서 소통하는 에이전트와 독립 투표의 비교, 그리고 팀들이 꼽은 걸림돌이다.",
+      "articles": [
+        {
+          "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
+          "title": "Instructed-Retriever-2: 엔터프라이즈 데이터 전반의 프런티어급 검색",
+          "summary": "Databricks가 Instructed-Retriever-2를 공개했다. 워크스페이스 자산, 문서, 엔터프라이즈 앱 전반에서 검색 쿼리를 작성하고 결과를 리랭킹하는 단일 검색 모델이다. 메인 에이전트가 도구나 서브 에이전트로 호출하면 상위 근거만 돌려주므로, 원시 검색 결과가 메인 에이전트의 컨텍스트를 채우지 않는다. Databricks는 이 모델이 GLM-5.3, GPT-6 Luna, Claude Sonnet 5, Qwen3.8-27B, Claude Haiku 5.5보다 정확하고 레이턴시는 절반 수준이라고 밝혔다. 병렬 검색과 반복 검색을 결합한 새 Wide & Deep 검색을 쓰면 Gemini 4 Neon보다 약 4배 빠르다. 이미 Genie Agents와 Genie One의 검색에 쓰이고 있다. 벤치마크는 Databricks 자체 수치다."
+        },
+        {
+          "url": "https://huggingface.co/blog/training-swarms-part-2",
+          "title": "스웜, 솔로, 게시판, Artifactory: 스웜이 대화하게 두면 언제 도움이 되나",
+          "summary": "Hugging Face 스웜 시리즈 2편은 같은 토큰 예산에서 소통이 독립 시도를 언제 이기는지 묻는다. 에이전트 4개가 각자 비공개 근거를 가진 HiddenBench에서 일반 게시판 방식은 36.9%를 기록했다. 사실 전달(fact forwarding) 방식은 95.9%로 독립 pass@n보다 약 31포인트 높았고, 모든 사실을 받은 단일 에이전트는 94.2%였다. 모든 에이전트가 같은 정보를 볼 때는 달랐다. He et al.에 따르면 토론, 공유 블랙보드, 코디네이터 모두 Qwen3.5-9B에서 토큰을 맞춘 투표와 같거나 낮은 점수를 냈다. 사실 전용 보드는 이 규칙을 소프트웨어로 강제한다. 추천을 덧붙인 게시물은 호스트가 거부한다."
+        },
+        {
+          "url": "https://x.com/hwchase17/status/2131144436881223877",
+          "title": "업계는 지속형 에이전트로 가고 있고, 우리 연례 설문이 이를 뒷받침한다",
+          "summary": "Harrison Chase는 업계가 지속형 에이전트로 이동하고 있다며 LangChain의 2027 State of Agent Engineering 설문을 근거로 들었다. 보안·컴플라이언스 우려는 두 배로 늘어 32%가 됐고 비용 우려는 19%로 올랐다. 후속 글에서 그는 작은 팀은 여전히 출력 품질을 가장 큰 문제로 꼽고, 미드마켓 이상 기업은 보안을 꼽는다고 덧붙였다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 도구: 작은 하네스, 궤적 메모리, 그리고 저지",
+      "summary": "오픈소스 프로젝트 두 개가 에이전트 상태를 일반 파일과 테이블에 보관한다. 실무자 글 두 편은 에이전트 출력을 채점하는 방법을 다룬다. 하나는 예약 실행하는 LLM 저지, 하나는 나란히 놓고 비교하기다.",
+      "articles": [
+        {
+          "url": "https://github.com/slavingia/mote",
+          "title": "mote: soul, 메모리, 스킬, Git, 작은 MCP 클라이언트를 갖춘 토큰 절약형 소형 에이전트",
+          "summary": "mote는 토큰을 적게 쓰도록 만든 작은 에이전트다. 모델 하나, 루프 하나, 도구 네 개, 그리고 일반 파일로 된 홈 폴더가 전부다. 에이전트는 자신의 메모리(BODY.md)와 스킬을 그 폴더에 직접 쓴다. Python 3.10 이상이 필요하고 Anthropic API로 Claude와 함께 실행된다. config.json에 소유자가 없으면 실행되지 않는다."
+        },
+        {
+          "url": "https://github.com/A79-ai/ampup-memory",
+          "title": "Show HN: 에이전트 궤적에서 학습하는 로컬 에이전트 메모리, Rust 구현",
+          "summary": "Ampup Memory는 로컬 에이전트 메모리용 Apache-2.0 Rust 바이너리다. 메모리를 Iceberg 테이블로 저장하고, 에이전트 실행 궤적에서 조언 노트를 학습한다."
+        },
+        {
+          "url": "https://www.warp.dev/blog/using-llm-as-a-judge-scoring-to-measure-your-software-factory",
+          "title": "LLM-as-a-judge로 소프트웨어 팩토리를 채점하고 개선하기",
+          "summary": "Warp는 DORA 지표와 함께 LLM 저지로 코딩 에이전트를 직접 채점하는 방법을 설명했다. 순서는 이렇다. 입력과 산출물을 포함한 전체 에이전트 트레이스를 API 뒤에 저장하고, 효율이나 코드 품질 같은 기준별로 채점 에이전트를 정의하고, 샘플링 전략을 고르고, 채점을 예약 실행한다. 그다음 옵저버 에이전트가 점수를 읽고 변경을 제안한다. 같은 채점기는 모델 구성을 비교하는 벤치마크로도 쓸 수 있다. 예시는 Warp Factories를 사용한다."
+        },
+        {
+          "url": "https://x.com/_philschmid/status/2131239567093305809",
+          "title": "에이전트에게 \"더 좋게 만들어\"라고 하는 것보다 출력을 나란히 비교하는 편이 훨씬 쉽다",
+          "summary": "Philipp Schmid가 에이전트, 비주얼, 문서, 코드, 평가를 다듬는 팁을 공유했다. 에이전트에게 여러 버전을 생성하게 하고, 라벨 없이 나란히 비교할 수 있는 작은 로컬 앱을 만들게 하라는 것이다. 그는 이 방법이 에이전트에게 \"더 좋게 만들어\"라고 말하는 것보다 더 분명한 피드백을 준다고 말했다."
+        }
+      ]
+    },
+    {
+      "name": "추론: Vera Rubin 처리량, Infire 공개, S3→Hub 복사",
+      "summary": "서빙 글 두 편이 GPU당 수치와 그 뒤의 배치 구성을 공개했다. Hugging Face는 대형 데이터셋을 S3에서 옮기는 도구를 내놨다.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin",
+          "title": "NVIDIA Vera Rubin에서 Kimi K3.1 Pro 최적화: GB300 대비 최대 8배 처리량",
+          "summary": "NVIDIA Vera Rubin NVL72에서 Dynamo와 함께 구동한 vLLM이 Kimi K3.1 Pro를 같은 상호작용성 기준 GB300 NVL72 대비 GPU당 최대 8.08배 처리량으로 서빙한다. SemiAnalysis AgentX에서 측정한 수치로, 사용자당 238 tokens/s에서 GPU당 103.5K tokens/s다. 최대 처리량은 GPU당 175.8K tokens/s이고 단일 요청은 885 tokens/s로 실행된다. 배치 구성은 부하에 따라 바뀐다. 낮은 동시성에서 프리필은 TP8 + DCP8을 쓴다. 높은 처리량에서는 DEP8 또는 DEP16에 Distributed Weight Data Parallelism을 더한다. 각 GPU는 68 GiB 밀집 가중치의 샤드만 보관하고 나머지는 NVLink로 다른 GPU에서 가져온다."
+        },
+        {
+          "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+          "title": "Infire 오픈소스화: Rust로 추론 엔진을 만들며 배운 것",
+          "summary": "Cloudflare가 Rust 추론 엔진 Infire를 레퍼런스 구현으로 오픈소스화했다. Cloudflare는 Infire가 최신 모델과 서빙 기능 지원에서 인기 엔진들보다 한 세대 뒤처져 있다고 밝혔다. H200 GPU 8개 머신에서 Kimi K2.7 Code를 서빙할 때 Infire는 높은 동시성에서 SGLang 0.5.18보다 프리필이 최대 약 44%, 디코드가 약 14% 빨랐다. Cloudflare 내부 벤치마크 기준이다. 라우터, 프리필, 디코드 서버를 분리한 프리필/디코드 분리 서빙을 지원한다. Cloudflare는 Workers AI가 프로덕션 트래픽을 분리 서빙으로 옮긴 뒤 p90 토큰당 시간이 약 3배 줄었다고 밝혔다."
+        },
+        {
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "title": "Amazon S3에서 Hugging Face Buckets로 페타바이트급 스트리밍 복사",
+          "summary": "Hugging Face가 AWS S3 버킷의 데이터를 Hugging Face Storage Bucket으로 복사하는 오픈소스 도구 hf-s3ream을 공개했다. 복사는 분 단위로 과금되는 HF Jobs에서 실행되고 여러 잡이 작업을 나눠 맡는다. 그래서 데이터가 사용자의 노트북이나 네트워크를 거치지 않는다. 수 테라바이트와 수십만 개 파일 규모를 겨냥해 만들었다. 터미널에서 hf CLI 확장으로 시작하거나 웹 페이지에서 시작할 수 있다."
+        }
+      ]
+    }
+  ],
+  "description": "OpenAI가 GPT-6.3 Astra를 API 가격 변동 없이 출시했고, Trail of Bits는 orjson에서 패치되지 않은 치명적 취약점을 보고했다."
+}

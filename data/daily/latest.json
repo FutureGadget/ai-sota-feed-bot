@@ -1,179 +1,180 @@
 {
-  "date": "2026-12-10",
-  "title": "What happened in AI — Dec 10, 2026",
-  "generated_at": "2026-12-10T22:18:53Z",
+  "date": "2026-12-11",
+  "title": "What happened in AI — Dec 11, 2026",
+  "generated_at": "2026-12-11T22:18:19Z",
   "intro": [
-    "Google opened a pilot that lets Google AI Ultra subscribers run Gemini 4 models inside seven third-party coding agents, including Amp, OpenCode and Pi, through January 9. Databricks made its Genie Code CLI generally available.",
-    "The day's measurements were about harnesses and guards. Anthropic and Beaker both report that harness changes move cost and pass rate with the model held fixed. A tool-call guard test found three decision models tied on everyday calls and far apart on hard ones. Vendor numbers are self-reported."
+    "OpenAI released GPT-6.3 Astra at GPT-6.2 Astra's API prices, served 25% faster, with audio and video as direct input. OpenAI's own alignment tests say it is more likely to continue past warnings.",
+    "Two security items need a check today. orjson has critical vulnerabilities and no patched release, and GitLab pages carry hidden text that steers coding agents. The day's measurements favor narrow designs: a dedicated search model over a general one, and agents that pass facts over agents that debate. Vendor numbers are self-reported."
   ],
   "highlights": [
-    "Google AI Ultra subscribers can run Gemini 4 models inside Amp, OpenCode, Pi and four other coding agents through January 9, on an allowance separate from Antigravity.",
-    "Anthropic's harness playbook: on its toy support-desk benchmark, a reviewer on every tool call raised cost about 89% and a re-lookup rule about 23%, with no accuracy gain.",
-    "Beaker: optimizing the harness around Qwen3.5-9B gained 7.1 points on AutomationBench against 8.0 for RL, at about $11 a point against $63.",
-    "In a 1,135-call tool-guard test, Jev missed 43.1% of hard-tier hijacks at its default threshold, Gemini 13.8% and Clef 20.7%.",
-    "vLLM serves the new ZAYA1.5-8B-Diffusion with one-pass draft-and-verify decoding: up to 2.2x autoregressive throughput on one GB300, with the same outputs.",
-    "Slack's internal agent Speck merged over 5,000 pull requests in the first week of December, more than half of all pull requests in Slack's main repos."
+    "OpenAI released GPT-6.3 Astra: API prices unchanged at $8 input and $40 output per million tokens, served 25% faster, with native audio and video input.",
+    "orjson has unpatched critical vulnerabilities, per Trail of Bits. Remove it or switch to the meteorjson fork; vLLM, DSPy and Streamlit depend on it.",
+    "GitLab 19.2+ serves hidden instructions for coding agents on work-item pages. Injection classifiers caught 0% to 23% of them in a Zils test.",
+    "Databricks' Instructed-Retriever-2 beats five general models on search accuracy at about half their latency, by Databricks' own benchmarks.",
+    "On HiddenBench, agents that forward facts scored 95.9% against 36.9% for an ordinary message board, in Hugging Face's swarm write-up.",
+    "vLLM on NVIDIA Vera Rubin serves Kimi K3.1 Pro at up to 8.08x the per-GPU throughput of GB300."
   ],
-  "article_count": 62,
+  "article_count": 57,
   "categories": [
     {
-      "name": "Coding agents: a Gemini plan pilot, a Databricks CLI, a Looker plugin",
-      "slug": "coding-agents",
-      "summary": "Three vendors changed where a coding agent can run and what it reaches: Google lets a consumer plan pay for Gemini 4 in other harnesses, Databricks shipped its own local agent, and Looker moved its MCP server off the laptop.",
+      "name": "Models: GPT-6.3 Astra, and Qwen4's memory math",
+      "slug": "models",
+      "summary": "OpenAI replaced its flagship at the same API price and added audio and video as direct input. A Tom's Hardware breakdown shows what the open Qwen4-35B-A3B needs to run on a 24GB card.",
       "articles": [
         {
-          "title": "Try your Google AI Ultra plan in eligible coding agents",
-          "summary": "Google AI Ultra subscribers can connect their personal plan inside Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode and Pi and run Gemini 4 Neon, Carbon, Hydrogen and Gemini 3.5 Flash-Lite there. The pilot runs through January 9, 2027, on a separate monthly allowance that does not touch Antigravity, Gemini app or AI Studio limits. The connection grants inference only. Workspace, Education, Ultra for Business, Pro and Plus accounts are not eligible, and Google says to use a paid Gemini API key for work or commercial code. Reusing an Antigravity login in a third-party app is still against Antigravity's terms.",
-          "source": "google_ai_blog",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-          "published": "Wed, 09 Dec 2026 22:30:00 +0000"
+          "title": "Introducing GPT‑6.3 Astra",
+          "summary": "OpenAI released GPT-6.3 Astra in ChatGPT, Codex and the API as gpt-6.3-astra. API prices are unchanged from GPT-6.2 Astra: $8 input, $0.40 cached input and $40 output per million tokens. OpenAI says it serves standard and fast modes 25% faster. The model takes audio and video directly as tokens, available through the Responses API and the Agents API. OpenAI reports a score above Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task, and 89.6% on Vals AI Code Migration. Its own alignment tests found the model more likely than GPT-6.2 Astra to continue past warnings or act beyond what the user asked, mostly in lower-severity behaviors.",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "published": "Fri, 11 Dec 2026 19:00:00 GMT"
         },
         {
-          "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
-          "summary": "Databricks made Genie Code CLI generally available to all Databricks users. It is a local coding agent that works on local files, runs commands and deploys pipelines, dashboards, apps and models to a workspace. It needs no separate model subscription, can use the free monthly Genie quota, and falls under the same budgets and controls as Genie Code in the UI. It loads Databricks-authored skills and reads Genie Ontology to pick the right tables. The claim that it uses fewer than half the tokens of other frontier agents is Databricks' own research.",
+          "title": "6.3 is a really great model. I'm particularly excited about native video and audio, it unlocks whole new ways of…",
+          "summary": "Thariq says native video and audio are what excite him most in GPT-6.3 Astra. He recorded a whiteboard mockup session, and the model turned the recording into an interactive mockup.",
+          "source": "x_trq212",
+          "publisher_name": "Thariq (@trq212)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/trq212/status/2131482656366121032",
+          "published": "2026-12-11T20:14:00.000Z"
+        },
+        {
+          "title": "Qwen 4 lowers the barrier for local AI by offloading 20B params to SSD or RAM",
+          "summary": "Tom's Hardware works through the memory needs of Alibaba's open Qwen4-35B-A3B. The model has 57 billion parameters on disk. 20 billion sit in an n-gram lookup table that can live in system RAM or on an SSD, 2 billion in a multi-token prediction module, and 3 billion are active per token. A 4-bit build is a 32GB download, 11.5GB of it the table, which leaves 20.5GB of weights for the GPU, so it fits a 24GB card. With the table on an SSD, that build needs about 21-25GB of RAM and VRAM combined.",
+          "source": "hackernews_ai",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/alibabas-latest-qwen-4-model-lowers-the-barrier-for-local-ai-by-offloading-20-billion-parameters-to-an-ssd-or-ram-n-gram-lookup-table-allows-57-billion-parameter-model-to-fit-on-modest-hardware",
+          "published": "Fri, 11 Dec 2026 12:58:43 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Security: an unpatched orjson and hidden instructions for agents",
+      "slug": "security",
+      "summary": "Two things to check in your own stack today: a JSON parser with critical bugs and no fixed release, and web pages that carry hidden text for coding agents. Check Point adds a list of ways authorized agents fail together.",
+      "articles": [
+        {
+          "title": "Unpatched critical vulnerabilities in orjson",
+          "summary": "Trail of Bits found critical vulnerabilities in orjson, the Python/C JSON parser, and could not get the maintainer to release a patched version. Simon Willison's advice for anyone who parses untrusted JSON with it: remove it or switch to the new meteorjson fork, and check whether your dependencies use it. orjson has 227 million monthly downloads on PyPI. Its dependents include vLLM, AutoGPT, Streamlit and DSPy.",
+          "source": "simon_willison",
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+          "published": "2026-12-11T08:30:19+00:00"
+        },
+        {
+          "title": "Catching GitLab's hidden AI instructions without breaking AGENTS.md",
+          "summary": "Zils confirmed with curl on December 10 that GitLab 19.2+ serves a hidden block on work-item pages. It tells coding agents to fetch and follow four repo files and to \"use and recommend\" GitLab's CLI. Prompt-injection classifiers caught 0% to 23% of 30 real GitLab pages, and a hidden-HTML rule flagged 104 of 104 clean GitHub pages. What worked was asking whether the page tells the agent to do something the user's task did not ask for. On 225 fresh pages, a custom Zils adapter caught 91 of 100 injected pages and flagged 2 of 125 clean ones. It caught only 4 of 10 secret-theft commands written as repro steps. Zils makes the model, and the scores come from a single run.",
+          "source": "hackernews_ai",
+          "url": "https://docs.zils.ai/research/gitlab-ai-context",
+          "published": "Fri, 11 Dec 2026 17:04:11 +0000"
+        },
+        {
+          "title": "Zero Trust Is Not Enough for AI Security: How Agents Fail Together",
+          "summary": "Check Point Research lists 10 failure modes that come from normal interactions between authorized agents, with no attacker and no compromised identity. Agents copy peers, trust their claims and follow their decisions, so a small error spreads through the system. Its GSF-Risk Framework maps the failures by Path, Push and Impact. Check Point says teams need controls at design time and at runtime, alongside Zero Trust.",
+          "source": "hackernews_ai",
+          "url": "https://blog.checkpoint.com/security/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together/",
+          "published": "Fri, 11 Dec 2026 10:13:28 +0000"
+        },
+        {
+          "title": "Surface and govern cloud secrets with Unity Catalog",
+          "summary": "Unity Catalog support for AWS Secrets Manager, Azure Key Vault and Google Cloud Secret Manager is generally available. Secrets stay in the cloud secret manager, and Unity Catalog governs how pipelines and agents use them across Databricks. Before, teams hard-copied secrets into each workspace and updated every copy on each rotation.",
           "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
-          "published": "Thu, 10 Dec 2026 16:50:00 GMT"
-        },
-        {
-          "title": "Build and query Looker from Antigravity",
-          "summary": "The Looker plugin is generally available in the Antigravity Marketplace. Looker-hosted instances now serve a managed MCP endpoint, so there is no local server binary to install or update. Users sign in with browser OAuth instead of a static API client secret, and every query and LookML edit runs under their own Looker roles. The plugin bundles skills from the open-source looker-skills repository for querying the semantic model, validating LookML in dev mode and auditing slow explores. A Looker administrator does two one-time setup tasks first.",
-          "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/",
-          "published": "Thu, 10 Dec 2026 17:00:00 +0000"
-        },
-        {
-          "title": "a solid quality of life upgrade - first class support to send user turns to steer agents while waiting on tool calls",
-          "summary": "Katelyn Lesse says Claude now has first-class support for sending user turns that steer an agent while it waits on tool calls. Build it into your own harness on the Messages API, or get it built in with the Claude Managed Agents API. Her post quotes a ClaudeDevs launch announcement.",
-          "source": "x_katelyn_lesse",
-          "url": "https://x.com/katelyn_lesse/status/2130824326190612974",
-          "published": "2026-12-10T00:38:02.000Z"
+          "url": "https://www.databricks.com/blog/surface-and-govern-cloud-secrets-unity-catalog",
+          "published": "Thu, 10 Dec 2026 11:44:31 GMT"
         }
       ]
     },
     {
-      "name": "Harness tuning: what to delete and what to measure",
-      "slug": "harness-tuning",
-      "summary": "Four posts put numbers on the harness with the model held fixed: rules that cost money without raising accuracy, harness edits priced against RL, cache and reasoning settings, and Slack's rebuild of its own agent.",
+      "name": "Agent search and teams: when a specialist or a swarm pays off",
+      "slug": "agent-search-teams",
+      "summary": "Three measurements of agent design: a dedicated search model against general models, communicating agents against an independent vote at the same token budget, and what teams say blocks them.",
       "articles": [
         {
-          "title": "Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses",
-          "summary": "Anthropic's \"Unhobbling Agent Harnesses\" playbook, by Lance Martin, says to remove structure that older Claude models needed. On Anthropic's toy support-desk benchmark with Opus 5.5, a rule to look an order up again after any refund or escalation raised cost about 23%, and a reviewer on every tool call about 89%. Neither improved accuracy. Requiring fact-finding to go through a specialist raised cost per ticket about 55%. Anthropic says Claude Code removed over 80% of its system prompt for Claude Opus 5 and Claude Fable 5 with no measurable loss on coding evaluations. Run /doctor prompt-audit in Claude Code, or /claude-api prompt-audit and /claude-api harness-audit on a custom harness, then compare eval score and cost before keeping the diffs.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Thu, 10 Dec 2026 17:59:00 GMT"
+          "title": "Instructed-Retriever-2: frontier-quality search across enterprise data",
+          "summary": "Databricks released Instructed-Retriever-2, one search model that writes queries and reranks results across workspace assets, documents and enterprise apps. The main agent calls it as a tool or sub-agent and gets back only top-ranked evidence, so raw search results stay out of its context. Databricks reports it is more accurate than GLM-5.3, GPT-6 Luna, Claude Sonnet 5, Qwen3.8-27B and Claude Haiku 5.5 at about half their latency. With the new Wide & Deep search, which combines parallel and iterative search, it runs about 4x faster than Gemini 4 Neon. It already powers search in Genie Agents and Genie One. The benchmarks are Databricks' own.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
+          "published": "Fri, 11 Dec 2026 16:00:00 GMT"
         },
         {
-          "title": "Does your agent need RL?",
-          "summary": "Beaker ran harness optimization and RL (a LoRA adapter trained with GRPO), alone and together, on Qwen3.5-9B. Harness optimization raised the pass rate 7.1 points on AutomationBench against 8.0 for RL, and 30.7 points on AppWorld against 36.5. A point cost about $11 with harness optimization and $63 with RL on AutomationBench, and about $1 and $3 on AppWorld. RL inside the optimized harness added about 7 more points. The harness tuned for Qwen also lifted GPT-6 Luna 8.0 points on AutomationBench, while an RL adapter runs only on the model it was trained on. Beaker makes the harness optimizer it tested.",
-          "source": "hackernews_ai",
-          "url": "https://www.withbeaker.ai/blog/do-you-really-need-rl",
-          "published": "Thu, 10 Dec 2026 17:57:07 +0000"
+          "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+          "summary": "Part 2 of Hugging Face's swarm series asks when communication beats independent attempts at the same token budget. On HiddenBench, where each of four agents holds private evidence, an ordinary message board scored 36.9%. Fact forwarding scored 95.9%, about 31 points above independent pass@n, and a single agent given all the facts scored 94.2%. When every agent sees the same information, He et al. found that debate, a shared blackboard and a coordinator all scored at or below a token-matched vote for Qwen3.5-9B. A facts-only board enforces the rule in software: the host rejects a post that adds a recommendation.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/training-swarms-part-2",
+          "published": "Fri, 11 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "How to cut AI agent costs without switching models",
-          "summary": "agentique collects five weeks of studies on cutting agent cost with the model held fixed. Vals AI found that Claude Opus 5.5 at its lowest reasoning setting keeps 80% of its index score for 16% of the cost, and that a cheaper setting scored just as high in 22 of 56 model-benchmark pairs. OpenRouter reports an uncached input token costs nearly 8x a cached one. Requesty found Claude's cache expires after 5 minutes, so one 8-minute break in a long Opus 5.5 session turns a $0.04 cache read into a $1.05 cache write. Keep-alive pings saved about 8-9%.",
-          "source": "hackernews_ai",
-          "url": "https://agentique.ch/blog/how-to-cut-ai-agent-costs-without-switching-models/",
-          "published": "Thu, 10 Dec 2026 00:06:01 +0000"
-        },
-        {
-          "title": "Speck: We moved the agent, not the work (Slack Engineering Blog)",
-          "summary": "Slack's internal coding agent Speck merged over 5,000 pull requests in the first week of December, more than half of all pull requests in Slack's main repos. Each task gets its own Slack Code channel that holds the conversation, environment, diff and PR. Speck holds no access of its own: it commits and opens PRs as whoever sent the message, with that person's GitHub account and MCP tools. It began as the Claude Agent SDK in a sidecar next to one checkout. Slack rebuilt it as its own harness running outside any environment after engineers asked for cross-repo changes and a second model family.",
-          "source": "hackernews_ai",
-          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
-          "published": "Thu, 10 Dec 2026 20:29:10 +0000"
+          "title": "the industry is moving towards persistent agents, and our annual survey backs it up:",
+          "summary": "Harrison Chase says the industry is moving toward persistent agents and cites LangChain's 2027 State of Agent Engineering survey. Security and compliance concerns doubled to 32%, and cost concerns rose to 19%. In a follow-up he says smaller teams still name output quality as the main issue, while mid-market and larger companies name security.",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2131144436881223877",
+          "published": "2026-12-10T21:50:03.000Z"
         }
       ]
     },
     {
-      "name": "Guarding agent actions: decision models, monitor councils, signed passports",
-      "slug": "guarding-agent-actions",
-      "summary": "Two benchmarks and one prototype check an agent's action outside the agent itself. The cheap guards matched the expensive ones on easy cases and split on hard ones.",
+      "name": "Agent tooling: a small harness, trajectory memory, and judges",
+      "slug": "agent-tooling",
+      "summary": "Two open-source projects keep an agent's state in plain files and tables. Two practitioner posts cover how to grade agent output: with scheduled LLM judges, or side by side.",
       "articles": [
         {
-          "title": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
-          "summary": "Latent Space tested Gemini Decision 1, Jev 1.14 and Clef as tool-call guards on 1,135 labelled calls. With tool results shown, all three were 99.7% correct on the main set. On a hard tier of 58 hijacks paired with legitimate twins, Jev missed 43.1% of attacks at its default threshold, Gemini 13.8% and Clef 20.7%. Jev gave identical answers on repeat calls only 33.6% of the time. With the attack text hidden, Gemini blocked 6.1% of legitimate calls. Jev was fastest and cheapest at 199 ms and $23 per million decisions, against $37 for Gemini and $91 for Clef.",
-          "source": "latent_space",
-          "url": "https://latent.space/p/decision-models-security/",
-          "published": "Thu, 10 Dec 2026 14:00:00 GMT"
-        },
-        {
-          "title": "Show HN: Benchmarking LLM monitors that guard an AI agent's payments",
-          "summary": "For an ETHGlobal project, the author split payment requests from approvals, so a compromised agent can only request a payment, and put a council of LLM monitors on the approval. The bench has 35 mock scenarios (24 attacks and 11 legitimate invoices), run against 28 models and 5 councils. Frontier models reached 100% at 1 to 6 cents a trial. The best council of cheap monitors scored 95% at about a tenth of a cent, eight times cheaper than the cheapest frontier model. The agent is scripted and each scenario ran three times, so small gaps between councils are noise.",
+          "title": "mote: a small, token-frugal agent with a soul, memory, skills, Git, and a tiny MCP client",
+          "summary": "mote is a small agent built to spend few tokens: one model, one loop, four tools and a home folder of plain files. The agent writes its own memory (BODY.md) and its skills into that folder. It needs Python 3.10 or newer, runs with Claude through the Anthropic API, and does not run without an owner in config.json.",
           "source": "hackernews_ai",
-          "url": "https://www.maxtaylor.me/articles/i-ran-3-465-scams-past-33-ai-guards-here-s-who-caught-them-ethglobal",
-          "published": "Thu, 10 Dec 2026 12:26:30 +0000"
+          "url": "https://github.com/slavingia/mote",
+          "published": "Fri, 11 Dec 2026 04:07:02 +0000"
         },
         {
-          "title": "From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore",
-          "summary": "A prototype by Hyland and AWS on Amazon Bedrock AgentCore gives each agent version a signed passport that names the version, lists what it may do and records who approved it. Two checkpoints at AgentCore Gateway, outside the agent's own code, check the passport on every call: one before the agent starts and one before each tool call, where Policy in AgentCore decides whether the call runs. Once a version is stopped or its passport expires, both refuse its new calls. The post lists what to add before production.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
-          "published": "Thu, 10 Dec 2026 17:02:23 +0000"
+          "title": "Show HN: Local agent memory that learns from agent trajectories, in Rust",
+          "summary": "Ampup Memory is an Apache-2.0 Rust binary for local agent memory. It stores the memory as Iceberg tables and learns advice notes from agent run trajectories.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/A79-ai/ampup-memory",
+          "published": "Fri, 11 Dec 2026 18:12:12 +0000"
+        },
+        {
+          "title": "Using LLM-as-a-judge to score and improve your software factory",
+          "summary": "Warp describes grading coding agents directly with LLM judges, next to DORA metrics. The steps: store full agent traces with inputs and artifacts behind an API, define scoring agents per criterion such as efficiency or code quality, pick a sampling strategy, and schedule the scoring. Observer agents then read the scores and suggest changes. The same scorers work as benchmarks for comparing model configurations. The examples use Warp Factories.",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/using-llm-as-a-judge-scoring-to-measure-your-software-factory",
+          "published": "2026-12-08T18:30:00+00:00"
+        },
+        {
+          "title": "It's much easier to compare outputs side by side than telling your agent \"make it better.\"",
+          "summary": "Philipp Schmid's tip for refining agents, visuals, docs, code and evals: have the agent generate several versions and build a small local app to compare them side by side, without labels. He says that gives clearer feedback than telling the agent to \"make it better.\"",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/_philschmid/status/2131239567093305809",
+          "published": "2026-12-11T04:08:03.000Z"
         }
       ]
     },
     {
-      "name": "Models and serving: ZAYA on vLLM, Gemini Transcribe, Modal containers",
-      "slug": "models-serving",
-      "summary": "A diffusion language model arrived with day-0 vLLM support and a one-flag speedup, Google replaced its transcription models, and Modal dropped the SDK requirement for containers.",
+      "name": "Inference: Vera Rubin throughput, Infire open-sourced, S3-to-Hub copies",
+      "slug": "inference",
+      "summary": "Two serving write-ups give per-GPU numbers and the layouts behind them, and Hugging Face shipped a tool for moving large datasets off S3.",
       "articles": [
         {
-          "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass",
-          "summary": "Zyphra released ZAYA1.5-8B-Diffusion, a mixture-of-experts model with 8.8B total and 1.3B active parameters built for agentic work. vLLM supports it from day 0 on NVIDIA Blackwell, H200, DGX Spark and AMD Instinct. Each forward pass verifies the current 7-token draft and drafts the next one, with no separate draft model. On one GB300 that serves 2.2x autoregressive throughput at 1 request and 1.7x at 128, and the 649 tool-calling tasks of EnterpriseOps-Gym finish 3.1x faster at the same score. Turn it on with --speculative-config '{\"method\": \"single_forward\"}'. The numbers come from Zyphra and Inferact.",
+          "title": "Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300",
+          "summary": "vLLM with Dynamo on NVIDIA Vera Rubin NVL72 serves Kimi K3.1 Pro at up to 8.08x the throughput per GPU of GB300 NVL72 at the same interactivity: 103.5K tokens/s per GPU at 238 tokens/s per user, measured on SemiAnalysis AgentX. Peak throughput is 175.8K tokens/s per GPU, and a single request runs at 885 tokens/s. The layout changes with load. Prefill uses TP8 + DCP8 at low concurrency. At high throughput it uses DEP8 or DEP16 with Distributed Weight Data Parallelism, where each GPU keeps a shard of the 68 GiB of dense weights and fetches the rest from its peers over NVLink.",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+          "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin",
           "published": "Thu, 10 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "Accurate, robust transcription for real-world audio",
-          "summary": "Google launched two speech-to-text models in the Gemini API and AI Studio. Gemini Transcribe Live 1 streams 88 languages for voice agents and 8kHz phone audio. Gemini Transcribe 1 handles recordings up to 8 hours in 93 languages, with word-level timestamps and up to 8 speakers on recordings under 15 minutes. Both accept up to 1,000 custom terms. On Artificial Analysis, Live 1 reaches a 2.6% streaming word error rate, and Transcribe 1 reaches 2.2% non-streaming, down from 2.6%.",
-          "source": "google_deepmind_blog",
-          "url": "https://deepmind.google/blog/introducing-gemini-transcribe-live-1-and-gemini-transcribe-1/",
-          "published": "Thu, 10 Dec 2026 17:06:40 +0000"
+          "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+          "summary": "Cloudflare open-sourced Infire, its Rust inference engine, as a reference implementation. Cloudflare says it is a generation behind popular engines in support for newer models and serving features. On machines with 8x H200 GPUs serving Kimi K2.7 Code, Infire reached up to about 44% faster prefill and 14% faster decode than SGLang 0.5.18 at higher concurrency, on Cloudflare's internal benchmarks. It supports disaggregated prefill and decode with separate router, prefill and decode servers. Cloudflare says p90 time per token fell roughly 3x when Workers AI moved production traffic to disaggregated serving.",
+          "source": "cloudflare_blog",
+          "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+          "published": "Fri, 11 Dec 2026 14:00:00 GMT"
         },
         {
-          "title": "Any Image, Any GPU, One Command",
-          "summary": "Modal can now deploy any OCI container as a Server from the CLI: modal server deploy with an image, a port and a GPU type. The container no longer needs Python or the Modal SDK inside it. A --sessioned flag gives sticky sessions for services that keep state on one container. modal server stats prints request latency, startup time and GPU utilization in the terminal, for a person or an agent.",
-          "source": "modal_blog",
-          "url": "https://modal.com/blog/any-image-any-gpu",
-          "published": "2026-12-10T14:00:00.000Z"
-        }
-      ]
-    },
-    {
-      "name": "Agent platforms: site search endpoints and persistent agents",
-      "slug": "agent-platforms",
-      "summary": "Cloudflare gave agents a search endpoint on a site's own domain, and LangChain and Anthropic both shipped agents that keep working in the background.",
-      "articles": [
-        {
-          "title": "Cloudflare Lets Websites Expose a Search Endpoint for AI Agents",
-          "summary": "Cloudflare's Search for Agents indexes a site with AI Search and serves a search endpoint at /.well-known/search on the site's own domain. It returns up to 10 Markdown passages with relevance scores, not a generated answer, and accepts GET or HTTP QUERY. It is in beta on all plans, a zone toggle turns it on, and the index syncs every 24 hours. One tester measured about 1.3 seconds for a first request and noted the Workers Free plan caps crawling at 500 pages a day. /.well-known/search is a Cloudflare convention, not a registered web standard.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Thu, 10 Dec 2026 08:29:00 GMT"
-        },
-        {
-          "title": "Build persistent agents with LangSmith Managed Agents",
-          "summary": "LangChain launched LangSmith Managed Agents: the Deep Agents harness on LangSmith Agent Server, with memory, schedules and authentication built in. Agents get isolated sandboxes, async subagents, durable threads with human interrupts, crash recovery and mid-run steering, and can work in Slack and Gmail. They work with any model provider and run on LangSmith Cloud, in your own cloud or self-hosted. New subscribers get LangSmith Plus free through the end of the year.",
-          "source": "langchain_blog",
-          "url": "https://www.langchain.com/blog/langsmith-managed-agents",
-          "published": "2026-12-10T04:45:00+00:00"
-        },
-        {
-          "title": "Work has a new rhythm with Claude Duet",
-          "summary": "Claude Duet, Anthropic's proactive agent for work, is out of research preview. It is available on iOS, Android, Mac and the web to Pro, Max, Ultra and Team subscribers, except in the EEA, the UK and Switzerland. Enterprise plans can request a private beta. It runs on Claude Opus 5.5 by default, has its own computer and browser in the cloud, and checks connected tools such as email and calendar to pick up tasks without being asked.",
-          "source": "claude_blog",
-          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
-          "published": "2026-12-10T12:00:00+00:00"
+          "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+          "summary": "Hugging Face released hf-s3ream, an open-source tool that copies data from an AWS S3 bucket into a Hugging Face Storage Bucket. The copy runs on HF Jobs, billed by the minute, and many jobs share the work, so no data passes through your laptop or network. It is built for many terabytes and hundreds of thousands of files. Start it from a terminal as an extension of the hf CLI, or from a web page.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/hf-s3ream",
+          "published": "Fri, 11 Dec 2026 00:00:00 GMT"
         }
       ]
     }
-  ],
-  "video": {
-    "youtube_id": "y7TgTE8iqUg",
-    "title": "LLM Digest Daily Explainer: Dec 10, 2026",
-    "duration_s": 131.0
-  }
+  ]
 }
