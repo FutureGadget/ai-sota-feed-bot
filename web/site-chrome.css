@@ -507,40 +507,51 @@ html {
   content: " ✓";
 }
 
-/* The Desk's phone Settings row: the theme button and the languages, which
-   leave the bar at 480px and below. Hidden on wider screens, where both stay
-   in the bar. */
-.site-phone-settings,
-.site-phone-settings-group {
-  display: none;
-}
-
+/* The Desk's phone settings row, first in the Desk: the languages, then the
+   theme button, which leave the bar at 480px and below. Hidden on wider
+   screens, where both stay in the bar. */
 .site-phone-settings {
+  display: none;
+  align-items: flex-start;
   gap: 0.6rem;
   padding: 0.1rem 0 0.9rem;
+  border-bottom: 1px solid var(--border);
 }
 
+/* A square at the end of the first row of languages: its label, the bar
+   button's, is for screen readers, so the row stays two lines at 360px. */
 .site-phone-theme {
   display: inline-flex;
+  flex: none;
+  order: 1;
   align-items: center;
-  justify-self: start;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--fg);
-  font-family: var(--font-sans);
-  font-size: .9375rem;
   cursor: pointer;
+}
+
+.site-phone-theme > span:not(.ico) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .site-phone-languages {
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
+  min-width: 0;
 }
 
 .site-phone-languages > .ico-globe {
@@ -1542,18 +1553,14 @@ html {
 
   /* The bar keeps Subscribe and the Desk, so the site name fits beside them
      in every language down to 360px. The theme button and the languages are
-     in the Desk's Settings row (.site-phone-settings) instead. */
+     in the Desk's first row (.site-phone-settings) instead. */
   .site-bar-actions > .site-theme-toggle,
   .site-bar-actions > .site-language-menu {
     display: none;
   }
 
   .site-phone-settings {
-    display: grid;
-  }
-
-  .site-phone-settings-group {
-    display: block;
+    display: flex;
   }
 }
 

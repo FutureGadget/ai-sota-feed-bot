@@ -176,11 +176,18 @@ At widths up to and including `640px`:
   brand's name does not fit beside the actions, the name is hidden whole and
   the brand mark remains as the home link, named by its `aria-label`. The name
   is never cut mid-word.
-- At 480px and below the bar holds only Subscribe and Editor's Desk. The theme
-  button and the languages are in the Desk's Settings group, which shows them
-  only at these widths: a theme button labeled with its action, then every
-  language as a 44px button, the current one marked. With two actions the name
-  fits in every language from 360px.
+- At 480px and below the bar holds only Subscribe and Editor's Desk. The
+  languages and the theme button are the Desk's first row, under its heading,
+  shown only at these widths: a globe, every language as a 44px button with
+  the current one marked, and at the end of the first line a 44px theme button
+  (an icon; its accessible name is its action). The row is two lines at 360px
+  and 390px (111px) and one at 480px. With two actions the name fits in every
+  language from 360px. Until 2026-12-11 the row was the last thing in the
+  Desk, under Settings, about 1,000px of scrolling down at 390px.
+
+  | Desk, 390px | Russian, dark |
+  |---|---|
+  | ![Desk top](../assets/desk-phone-settings-2026-12-11/desk-top-390-light.jpg) | ![Desk top, Russian, dark](../assets/desk-phone-settings-2026-12-11/desk-top-390-ru-dark.jpg) |
 - The Editor's Desk count sits on the corner of its button and takes no room
   in the row, so whether the name shows depends only on the language and the
   width, never on how much the reader has left unread.
@@ -289,7 +296,7 @@ fixed as `--site-bar-fixed-height`, measured even while it is in flow, and
 | ![Anchor before](../assets/anchor-offset-2026-12-08/anchor-before-en-light.jpg) | ![Anchor after](../assets/anchor-offset-2026-12-08/anchor-after-en-light.jpg) | ![Anchor after, dark](../assets/anchor-offset-2026-12-08/anchor-after-en-dark.jpg) |
 
 At `480px` and below, the language menu and the theme toggle leave the bar,
-in-flow and fixed alike, and are in Editor's Desk under Settings. Subscribe and
+in-flow and fixed alike, and are the first row of Editor's Desk. Subscribe and
 Editor's Desk stay persistent.
 
 ## Editor's Desk behavior
@@ -340,8 +347,10 @@ tappable as a whole. A row's section, status and date share one line.
 | ![Desk before](../assets/desk-sheet-2026-12-08/desk-app-before-en-light.jpg) | ![Desk after](../assets/desk-sheet-2026-12-08/desk-app-after-en-light.jpg) | ![Desk after, dark](../assets/desk-sheet-2026-12-08/desk-app-after-en-dark.jpg) |
 
 Editor's Desk contains ordinary navigation links, not ARIA tabs. Each full
-destination row is tappable and includes a short purpose line. Settings/actions
-such as theme, JSON, and share sit below the destination groups.
+destination row is tappable and includes a short purpose line. Page actions
+such as JSON and share sit below the destination groups, under Settings. On
+phones the languages and the theme button open the Desk (see "Mobile
+presentation").
 
 ## Context picker behavior
 

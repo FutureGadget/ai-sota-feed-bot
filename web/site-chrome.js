@@ -917,7 +917,7 @@
   });
   // On phones (480px and below) the bar keeps only Subscribe and the Desk, so
   // the site name fits beside them in every language. The theme button and
-  // the languages are offered here instead; CSS shows this row only there.
+  // the languages are offered in the Desk instead; CSS shows this row only there.
   const phoneSettings = document.createElement("div");
   phoneSettings.className = "site-phone-settings";
   if (themeButton) {
@@ -957,22 +957,20 @@
   // Emptied by the theme-button move above; leftover whitespace text nodes
   // defeat the CSS :empty guard, so the bordered container would render as
   // a stray hairline rule.
-  if (visibleActions.length || phoneSettings.childElementCount) {
+  if (visibleActions.length) {
     const settingsSection = document.createElement("section");
-    settingsSection.className = visibleActions.length
-      ? "site-nav-group site-actions-group"
-      : "site-nav-group site-actions-group site-phone-settings-group";
+    settingsSection.className = "site-nav-group site-actions-group";
     const settingsHeading = document.createElement("p");
     settingsHeading.className = "site-nav-group-label";
     settingsHeading.textContent = tr("chrome.settings", "Settings");
-    settingsSection.append(settingsHeading);
-    if (phoneSettings.childElementCount) settingsSection.append(phoneSettings);
-    if (visibleActions.length) settingsSection.append(actions);
-    else if (actions) actions.remove();
+    settingsSection.append(settingsHeading, actions);
     deskContent.append(settingsSection);
   } else if (actions) {
     actions.remove();
   }
+  // The phone row opens the Desk, under its heading: at the end of the Desk a
+  // reader scrolled past every destination to change language.
+  if (phoneSettings.childElementCount) deskContent.prepend(phoneSettings);
 
   // Install, from the one controller above, as the first row of the Desk so a
   // reader finds it without scrolling. Hidden where install cannot work, and it

@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-11 (On phones the Desk opens with the languages and the theme button)
+
+- **Decision:** At 480px and below, the row that holds the languages and the theme button (`.site-phone-settings`) is the first thing in Editor's Desk, under its heading, instead of the last, under Settings. The languages come first; the theme button is a 44px icon at the end of the first line, with its action as its accessible name. Settings at the end of the Desk now holds page actions only, on pages that have them. `.site-phone-settings-group` is gone.
+- **Context / Problem:** The owner asked whether the language option is easy to find, on phones too. After the phone-bar change below, a phone reader found the languages only at the end of the Desk: measured at 390px, 1,000px of scrolling inside a Desk 1,824px tall, past every destination and "Move reading data". A reader whose browser language matches a translation still gets the suggestion card once (PostHog, 30 days: shown 201 times, accepted 5).
+- **Options considered:** Leave the row at the end (rejected: the measurement above). Keep the labeled theme button on its own line (measured: 164px, three lines, and "Live feed" is the last destination in view). The bar's globe menu in the Desk's heading (rejected: the spec allows no disclosure inside the Desk). A Language group of full rows after the destinations (built and dropped: still a screen of scrolling, and it repeated this row).
+- **Impact:** Measured on the preview at 360px and 390px, English and Russian: the row is 111px, two lines, in view as soon as the Desk opens, also from a scrolled page; 61px and one line at 480px; absent above 480px. A language tap opens that language and is remembered; the theme button flips the theme and its name follows.
+- **Rollback:** Revert the commit; the row returns to Settings at the end of the Desk.
+
 ## 2026-12-11 (The desktop header bar shows the site's sections)
 
 - **Decision:** Above 640px the site bar shows destination links between the brand and the actions (`site-bar-nav` in `web/site-chrome.js`): the fallback nav's links in its order, without `/subscribe`, as many as fit on the bar's one row. The current page's link is always among them; fewer than three fit means none. Editor's Desk still holds every destination. A destination click sends `site_nav_click` (`placement: bar | desk`) and opening the Desk sends `editor_desk_open`.
