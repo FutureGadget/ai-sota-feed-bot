@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:10:11.456561+00:00",
+  "generated_at": "2026-12-11T18:06:07.837814+00:00",
   "clusters": [
     {
       "slug": "prompting",
@@ -73,6 +73,33 @@
   ],
   "recent_evidence": [
     {
+      "concept": "agent-skill-regressions",
+      "concept_title": "Why do reusable skills sometimes make an agent worse?",
+      "id": "skill-optimizers-2026-simple-rewriting",
+      "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-11"
+    },
+    {
+      "concept": "agent-skill-regressions",
+      "concept_title": "Why do reusable skills sometimes make an agent worse?",
+      "id": "evoskillqa-2026-regression-gated-skills",
+      "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-11"
+    },
+    {
+      "concept": "agent-skill-regressions",
+      "concept_title": "Why do reusable skills sometimes make an agent worse?",
+      "id": "assay-2026-harness-edit-testing",
+      "title": "ASSAY: Testing Harness Edits Where the Agent Fails",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-11"
+    },
+    {
       "concept": "agent-eval-design",
       "concept_title": "What should an agent eval actually measure?",
       "id": "arxiv-2612-06911-harness-sensitivity-audit",
@@ -115,33 +142,6 @@
       "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
       "tier": "production field-report-backed",
       "kind": "production-field-report",
-      "added": "2026-12-04"
-    },
-    {
-      "concept": "agent-skill-regressions",
-      "concept_title": "Why do reusable skills sometimes make an agent worse?",
-      "id": "uber-2026-skill-evals-ablation",
-      "title": "Uber Evals 1M Agent Skill Invocations a Month",
-      "tier": "production field-report-backed",
-      "kind": "production-field-report",
-      "added": "2026-12-04"
-    },
-    {
-      "concept": "agent-sandbox-trust-boundary",
-      "concept_title": "Does a network allowlist make an AI agent sandbox trustworthy?",
-      "id": "anthropic-2026-honeytokens",
-      "title": "Containing AI agents with honeytokens",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-04"
-    },
-    {
-      "concept": "agent-instruction-file-growth",
-      "concept_title": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
-      "id": "sharma-2026-instruction-file-adoption",
-      "title": "The Exponential Rise of Agent Instruction Files",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
       "added": "2026-12-04"
     }
   ],
@@ -1239,8 +1239,8 @@
       "status": "active",
       "cluster": "tool-use",
       "cluster_label": "Tool use and agents",
-      "updated": "2026-12-04",
-      "latest_evidence_added": "2026-12-04",
+      "updated": "2026-12-11",
+      "latest_evidence_added": "2026-12-11",
       "audience": "strong-software-engineer",
       "math_depth": "",
       "sections": [
@@ -1258,15 +1258,15 @@
         },
         {
           "heading": "Mechanism",
-          "html": "<p>The useful move is to split every outcome change into a <strong>regression</strong> (solved without the skill, failed with it) and a <strong>residual failure</strong> (failed either way). That separates &quot;the skill didn&#x27;t help&quot; from &quot;the skill broke something that worked&quot;. The Regression Tax study did this across nearly 6,000 runs and found three mechanisms behind most regressions:</p>\n<ul><li><strong>Skill description osmosis</strong> — the skill&#x27;s presence in context changes behavior even on turns where it is never invoked.</li><li><strong>Grounding displacement</strong> — the prescribed procedure overrides how the agent reads its actual inputs, so it follows the recipe instead of the evidence.</li><li><strong>Verification displacement</strong> — the procedure supplies its own sense of &quot;done&quot; and suppresses checks the agent would otherwise run.</li></ul>\n<p><strong>Ablation finds the skills that earn their context.</strong> Uber replays real prompts with and without each heavily used skill and lets a blind judge pick the better answer, read against a noise band from two identical runs. The biggest wins came from skills that give the agent something it could not find itself, such as internal documents or a way to run warehouse queries. Uber also tests removing words, because more words can lower performance as models improve.</p>\n<p>Residual failures show the same imbalance from the other side: skills over-invest in procedural guidance, the stage least often at fault, and under-support grounding and verification, where most remaining failures start.</p>"
+          "html": "<p>The useful move is to split every outcome change into a <strong>regression</strong> (solved without the skill, failed with it) and a <strong>residual failure</strong> (failed either way). That separates &quot;the skill didn&#x27;t help&quot; from &quot;the skill broke something that worked&quot;. The Regression Tax study did this across nearly 6,000 runs and found three mechanisms behind most regressions:</p>\n<ul><li><strong>Skill description osmosis</strong> — the skill&#x27;s presence in context changes behavior even on turns where it is never invoked.</li><li><strong>Grounding displacement</strong> — the prescribed procedure overrides how the agent reads its actual inputs, so it follows the recipe instead of the evidence.</li><li><strong>Verification displacement</strong> — the procedure supplies its own sense of &quot;done&quot; and suppresses checks the agent would otherwise run.</li></ul>\n<p><strong>Ablation finds the skills that earn their context.</strong> Uber replays real prompts with and without each heavily used skill and lets a blind judge pick the better answer, read against a noise band from two identical runs. The biggest wins came from skills that give the agent something it could not find itself, such as internal documents or a way to run warehouse queries. Uber also tests removing words, because more words can lower performance as models improve.</p>\n<p><strong>A no-skill run is the baseline, and it can win.</strong> In a 375-run SkillsBench study, GPT-5.5 with no skill passed 97% of held-out tests. Skills from one-shot rewrites passed 83% and 93%, and skills from agentic optimizers 53%.</p>\n<p><strong>A skill edit changes shared state.</strong> EvoSkillQA replays each candidate library version against historical and neighbouring cases before admitting it. Rewriting against the failing case alone repaired slightly more triggers (96.67% vs 94.72%), but the gate cut historical regression from 10.58% to 5.10%.</p>\n<p><strong>A passing rerun is not proof.</strong> ASSAY notes the rerun may pass without the edit, or on a path where the edit never activates, so it compares paired runs branched from the same state.</p>\n<p>Residual failures show the same imbalance from the other side: skills over-invest in procedural guidance, the stage least often at fault, and under-support grounding and verification, where most remaining failures start.</p>"
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li><strong>Score two numbers, not one.</strong> For every candidate skill, measure tasks newly solved and previously-passing tasks now failing separately — never collapse them into a single success-rate delta before shipping.</li><li><strong>Audit failures for the three named modes.</strong> When a task regresses, check whether the skill changed behavior on a turn it wasn&#x27;t invoked on (osmosis), overrode input interpretation (grounding displacement), or suppressed an output check (verification displacement) before rewriting the procedure itself.</li><li><strong>Write grounding and verification steps as explicitly as the procedure.</strong> If a skill spells out steps but leaves &quot;check your inputs&quot; and &quot;check your output&quot; implicit, it&#x27;s the shape most likely to displace exactly those checks.</li><li><strong>Ablate before you keep a skill.</strong> Replay real prompts with and without it, judge blind, and measure how much two identical runs differ first; a win inside that band is noise.</li><li><strong>Ablate words too.</strong> Retest with parts of the skill removed after each model upgrade.</li><li><strong>Run skill evals in a clean remote environment.</strong> Uber&#x27;s caught skills that depended on the author&#x27;s file paths, cached documents, or OS tooling.</li><li><strong>Re-test previously-passing tasks whenever a skill changes.</strong> A skill update that only gets evaluated against its target tasks will never surface a regression on tasks outside that set.</li></ul>"
+          "html": "<ul><li><strong>Run the task with no skill first.</strong> Report the no-skill and initial-skill pass rates beside the new skill&#x27;s, and try one plain rewrite before an optimizer loop.</li><li><strong>Score two numbers, not one.</strong> Measure tasks newly solved and previously-passing tasks now failing separately; never collapse them into one success-rate delta.</li><li><strong>Audit regressions for the three named modes.</strong> Check for changed behavior on a turn that never invoked the skill (osmosis), overridden input reading (grounding displacement), or a suppressed output check (verification displacement) before rewriting the procedure.</li><li><strong>Write grounding and verification steps as explicitly as the procedure.</strong> If a skill spells out steps but leaves &quot;check your inputs&quot; and &quot;check your output&quot; implicit, it&#x27;s the shape most likely to displace exactly those checks.</li><li><strong>Ablate before you keep a skill.</strong> Replay real prompts with and without it, judge blind, and measure how much two identical runs differ first; a win inside that band is noise.</li><li><strong>Ablate words too.</strong> Retest with parts of the skill removed after each model upgrade.</li><li><strong>Run skill evals in a clean remote environment.</strong> Uber&#x27;s caught skills that depended on the author&#x27;s file paths, cached documents, or OS tooling.</li><li><strong>Gate every skill edit by replay.</strong> A failure may propose an edit; only a replay over target, historical and neighbouring-skill cases admits it.</li></ul>"
         },
         {
           "heading": "Failure modes",
-          "html": "<ul><li>Grading a skill by aggregate success-rate improvement, which lets regressions on previously-solved tasks hide behind gains on new ones.</li><li>Assuming a skill only affects behavior when the agent actually invokes it, missing osmosis effects from the skill merely being present in context.</li><li>Treating every regression as a procedure-writing problem and iterating on the steps, when the study finds grounding and verification gaps cause most of the remaining failures.</li><li>Keeping a skill because it once helped; a newer model may do better without it.</li><li>Shipping a skill update without re-running the agent&#x27;s previously-passing task set, so a new regression ships silently.</li></ul>"
+          "html": "<ul><li>Grading a skill by aggregate success-rate improvement, which lets regressions on previously-solved tasks hide behind gains on new ones.</li><li>Assuming a skill only affects behavior when the agent actually invokes it, missing osmosis effects from the skill merely being present in context.</li><li>Treating every regression as a procedure-writing problem, when grounding and verification gaps cause most remaining failures.</li><li>Tuning a skill for a task the model already solves with none.</li><li>Reading a passing rerun as proof an edit worked, when it may pass without the edit or on a path where the edit never fires.</li><li>Keeping a skill because it once helped; a newer model may do better without it.</li><li>Shipping a skill update without re-running the agent&#x27;s previously-passing task set, so a new regression ships silently.</li></ul>"
         },
         {
           "heading": "Related",
@@ -1274,6 +1274,36 @@
         }
       ],
       "evidence": [
+        {
+          "id": "evoskillqa-2026-regression-gated-skills",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries",
+          "note": "A 135-skill web-support library built from 1,275,341 Alibaba Cloud query occurrences. Each skill edit becomes an isolated candidate library version, replayed over target, held-out same-family, historical, cluster-adjacent and general cases before admission. Across 120 matched repair tasks and three seeds, target-only whole-skill rewriting repairs more triggers (96.67% vs 94.72%), while the gate raises overall replay pass from 88.35% to 94.05% and cuts historical regression from 10.58% to 5.10%.",
+          "added": "2026-12-11",
+          "url": "https://arxiv.org/abs/2612.13341",
+          "sid": "5ea55b863a6919e6"
+        },
+        {
+          "id": "skill-optimizers-2026-simple-rewriting",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
+          "note": "375 runs on four SkillsBench tasks with GPT-5.5, starting from an empty skill or one with an inserted wrong rule. Skills from two simple rewriters pass 93% and 83% of held-out tests; each of three agentic optimizers passes 53% and removes the wrong rule in at most 50% of affected runs, against 95% for rewriters. With no skill the agent passes 97%. Small scale: four tasks, three with held-out items.",
+          "added": "2026-12-11",
+          "url": "https://arxiv.org/abs/2612.08318",
+          "sid": "817f9eaad50d8d1d"
+        },
+        {
+          "id": "assay-2026-harness-edit-testing",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "ASSAY: Testing Harness Edits Where the Agent Fails",
+          "note": "Covers harness edits (prompts, tools, memory, control logic), not skills alone. Argues a passing rerun does not show an edit helped: it may pass with the original harness, or on a path where the edit never activates. ASSAY branches paired runs with and without the edit from the same execution state and keeps it only if it still helps on held-out states. Highest test score in all eight settings across four benchmarks, on average 5.6 points above the strongest baseline.",
+          "added": "2026-12-11",
+          "url": "https://arxiv.org/abs/2612.17171",
+          "sid": "52107001f738f1a8"
+        },
         {
           "id": "uber-2026-skill-evals-ablation",
           "kind": "production-field-report",
