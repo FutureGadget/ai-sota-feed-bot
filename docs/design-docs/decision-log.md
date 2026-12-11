@@ -1,5 +1,21 @@
 # Decision Log
 
+## 2026-12-11 (The desktop header bar shows the site's sections)
+
+- **Decision:** Above 640px the site bar shows destination links between the brand and the actions (`site-bar-nav` in `web/site-chrome.js`): the fallback nav's links in its order, without `/subscribe`, as many as fit on the bar's one row. The current page's link is always among them; fewer than three fit means none. Editor's Desk still holds every destination. A destination click sends `site_nav_click` (`placement: bar | desk`) and opening the Desk sends `editor_desk_open`.
+- **Context / Problem:** The owner asked for a better top menu on the main page. On desktop the bar held the brand and four buttons with its middle empty, and every section sat behind "Editor's Desk". No navigation event existed (the Desk event was lost in the 2026-11-23 template refactor), so there is no usage number to cite.
+- **Options considered:** A second row of every destination under the bar (rejected: a third band above the home page's list, and it would not ride in the fixed bar). Group names as dropdowns (rejected: "Catch up" and "Understand" name nothing a reader looks for). Changing the Brief / All / More row (not done: settled on 2026-12-05). A Language group in the Desk on every width (built, then dropped: the phone-bar entry below already lists the languages in the Desk's Settings on phones, and wider screens keep the globe menu in the bar).
+- **Rationale:** `mobile-site-chrome.md` already allowed inline destinations on desktop with the Desk's order, labels, current state and indicators. Copies in the bar keep one list of destinations, the page's fallback nav.
+- **Impact:** Measured on the preview: the bar stays 49px and one row from 641px to 1600px on seven page types; the home page shows 7 links at 1440px, `/daily` 5, `/playbook` 4 including Playbook. Phones are unchanged. Between 641px and 760px no links fit.
+- **Rollback:** Revert the commits; the Desk is untouched by the bar links.
+
+## 2026-12-11 (Every feed card has a Share button, and a shared link is /s/<sid>)
+
+- **Decision:** A card's source line holds save, Share and "⋯"; Share left the "⋯" panel. On a touch device with a share sheet a press opens it; everywhere else it copies the link and shows "Link copied" at the button for two seconds. `c` shares the selected card. The link is `/s/<sid>`, the story id of `/story/<sid>` (`lib/story-sid.js`, checked against `story_sid` in `tests/test_story_sid_parity.py`); `/api/feed` puts `sid` on every card. `/s?u=<url>` still resolves. `served/share_index.json` is keyed by sid.
+- **Context / Problem:** The owner asked for easier sharing of articles. Share took two presses, the copy confirmation was an icon change inside the panel, and the link carried the whole source URL percent-encoded. PostHog, 30 days to 2026-12-11: `item_share` 10 events from 1 person, about 1,400 people with a `feed_view`.
+- **Options considered:** Share `/story/<sid>` directly (rejected: `/s` adds the share attribution and still lands on the feed when a story has no page). A menu of networks on desktop (rejected: a second press again; a copied link pastes anywhere). The system share dialog on desktop (rejected: slower than a copy and it lacks the places engineers paste into).
+- **Impact:** Verified on the preview: one click copies `/s/<16 hex>`, which redirects to the story page with the share parameters; an unknown id lands on the feed; a malformed one is a 404; an old `/s?u=` link lands on the same story page. Share buttons on story and recap pages are not part of this.
+- **Rollback:** Revert the commits. Links already shared as `/s/<sid>` would then 404, so keep the route if any were shared.
 ## 2026-12-11 (Add GitHub Next to `practitioner_analysis`; page text no longer breaks on ">" inside an attribute)
 
 - **Decision:** `config/sources/fetched.yaml` adds `github_next` ("GitHub Next"), the RSS feed `https://githubnext.com/rss.xml`, with `fetch_content: true`. It joins `practitioner_analysis` in `config/ranking.yaml` and `config/presets/balanced.yaml` with `source_bias` 0.00, `config/editorial.yaml` lists it under `source_roles.first_party`, and `config/profile.yaml` opts it into `relevance_floor`. In `pipeline/content_fetch.py` a tag now ends at the first ">" outside quotes, and "<" opens a tag only before a letter, "/", "!" or "?".
