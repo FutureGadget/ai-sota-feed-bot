@@ -1,19 +1,19 @@
 {
   "locale": "zh-tw",
   "source_path": "/foundations/agent-skill-regressions",
-  "source_hash": "adb14e86ed70ec56805d58894f60d345a327d960674c5f30c64395deee772689",
-  "translated_at": "2026-12-06T08:58:36.901888+00:00",
+  "source_hash": "40dcb273d56bdad10004f573b7783d76442becb524c870a5661d7596166e333e",
+  "translated_at": "2026-12-11T18:19:50.682045+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-skill-regressions",
   "title": "為什麼可重複使用的技能有時反而讓代理表現更差？",
-  "question": "Why do reusable skills sometimes make an agent worse?",
+  "question": "為什麼可重複使用的技能有時反而讓代理表現更差？",
   "summary": "若以平均任務成功率的提升來評分程序性技能，會掩蓋其代價：表現最好的技能主要是靠減少對代理原本就能解決的任務造成退步而勝出，而不是解決更多任務；而且大多數退步都可追溯到技能改變了原本不該觸及的行為。",
   "status": "active",
   "cluster": "tool-use",
   "cluster_label": "Tool use and agents",
-  "updated": "2026-12-04",
-  "latest_evidence_added": "2026-12-04",
+  "updated": "2026-12-11",
+  "latest_evidence_added": "2026-12-11",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
@@ -31,15 +31,15 @@
     },
     {
       "heading": "Mechanism",
-      "html": "<p>有效的做法是把每一項結果變化拆成<strong>退步</strong>（沒有技能時能解決、有技能時失敗）與<strong>殘餘失敗</strong>（兩種情況下都失敗）。這樣就能區分「技能沒有幫助」與「技能弄壞了原本能用的功能」。Regression Tax 研究針對近 6,000 次執行進行了這項分析，並發現大多數退步背後有三種機制：</p>\n<ul><li><strong>技能描述滲透（Skill description osmosis）</strong>：技能存在於上下文中，就會改變行為，即使在從未呼叫它的回合也是如此。</li><li><strong>Grounding 位移（Grounding displacement）</strong>：所規定的程序覆寫了代理解讀實際輸入的方式，使其遵循配方而非證據。</li><li><strong>驗證位移（Verification displacement）</strong>：程序自行定義「完成」的標準，並抑制代理原本會執行的檢查。</li></ul>\n<p><strong>消融測試能找出值得佔用上下文的技能。</strong>Uber 會在有無各項高使用率技能的情況下重播真實提示詞，並由盲評評審選出較佳答案，同時對照兩次相同執行所得的雜訊範圍來判讀。最大的進步來自那些提供代理自己找不到之內容的技能，例如內部文件或執行資料倉儲查詢的方式。Uber 也會測試移除文字，因為隨著模型進步，更多文字可能反而降低效能。</p>\n<p>殘餘失敗從另一個角度呈現了同樣的失衡：技能過度投入於程序性指引（最少出問題的階段），而對 grounding 與驗證（多數剩餘失敗的起點）支援不足。</p>"
+      "html": "<p>實用的做法是把每一種結果變化拆成兩類：<strong>退步</strong>（regression，沒有 skill 時能解決，加上後反而失敗）與<strong>殘留失敗</strong>（residual failure，有無 skill 都失敗）。這樣就能區分「skill 沒有幫助」與「skill 破壞了原本可行的結果」。Regression Tax 研究在近 6,000 次執行中採用這種方法，發現多數退步背後有三種機制：</p>\n<ul><li><strong>Skill 描述滲透</strong>（Skill description osmosis）——skill 只要存在於上下文中，即使在從未呼叫它的回合，也會改變代理的行為。</li><li><strong>Grounding 排擠</strong>（Grounding displacement）——規定的流程凌駕代理讀取實際輸入的方式，使其照著流程走，而不是依據證據。</li><li><strong>驗證排擠</strong>（Verification displacement）——流程自行定義何謂「完成」，抑制了代理原本會執行的檢查。</li></ul>\n<p><strong>消融測試能找出值得佔用上下文的 skill。</strong>Uber 會用真實提示詞重播每個高使用量 skill 在有與無的情況，並由盲測評審挑出較佳的答案，再對照兩次相同執行所得的雜訊區間來判讀。收益最大的 skill，是那些提供代理自己找不到的東西，例如內部文件或執行資料倉儲查詢的方式。Uber 也會測試移除字詞，因為隨著模型進步，字數越多反而可能降低效能。</p>\n<p><strong>不用 skill 的執行是基準線，而且可能勝出。</strong>在一項 375 次執行的 SkillsBench 研究中，不使用 skill 的 GPT-5.5 通過了 97% 的保留測試。由一次性改寫產生的 skill 分別通過 83% 與 93%，由代理式最佳化器產生的 skill 則為 53%。</p>\n<p><strong>修改 skill 會改變共享狀態。</strong>EvoSkillQA 在接納每個候選的 skill 庫版本之前，會先用歷史案例與相鄰案例重播。只針對失敗案例改寫，修復的觸發稍多（96.67% 對 94.72%），但這道把關機制把歷史退步率從 10.58% 降到 5.10%。</p>\n<p><strong>重跑通過不代表有效。</strong>ASSAY 指出，重跑可能在沒有該修改的情況下也會通過，或走在修改從未啟動的路徑上，因此它改為比較從同一狀態分支出來的成對執行。</p>\n<p>殘留失敗從另一面呈現出同樣的失衡：skill 在程序性指引上投入過多，而這是最少出問題的階段；對 grounding 與驗證的支援不足，而多數剩餘失敗正是從這兩處開始。</p>"
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>評分要看兩個數字，而不是一個。</strong>對每個候選技能，分別衡量新解決的任務，以及原本通過、現在失敗的任務；發布前切勿將兩者合併為單一的成功率差值。</li><li><strong>依三種已命名的模式稽核失敗。</strong>當任務退步時，在改寫程序本身之前，先檢查技能是否改變了未被呼叫的回合上的行為（滲透）、覆寫了輸入的解讀（grounding 位移），或抑制了輸出檢查（驗證位移）。</li><li><strong>撰寫 grounding 與驗證步驟時，要與程序一樣明確。</strong>如果技能詳列了各個步驟，卻讓「檢查輸入」與「檢查輸出」保持隱含，這種形式最可能取代的正是這些檢查。</li><li><strong>保留技能前先做消融測試。</strong>在有無該技能的情況下重播真實提示詞，進行盲評，並先衡量兩次相同執行之間的差異；落在該範圍內的進步屬於雜訊。</li><li><strong>文字也要做消融。</strong>每次模型升級後，移除技能的部分內容重新測試。</li><li><strong>在乾淨的遠端環境中執行技能評估。</strong>Uber 的做法抓到了依賴作者檔案路徑、快取文件或作業系統工具的技能。</li><li><strong>技能每次變更時，都要重新測試原本通過的任務。</strong>如果技能更新只針對目標任務評估，就永遠不會發現該範圍之外任務的退步。</li></ul>"
+      "html": "<ul><li><strong>先在不用 skill 的情況下執行任務。</strong>在新 skill 的通過率旁，一併回報無 skill 與初始 skill 的通過率，並在使用最佳化器迴圈之前，先嘗試一次單純改寫。</li><li><strong>分開計算兩個數字，而不是只看一個。</strong>分別衡量新解決的任務，以及先前通過、現在失敗的任務；切勿合併成單一的成功率差值。</li><li><strong>依三種已命名的模式稽核退步。</strong>在改寫流程之前，先檢查是否有行為在從未呼叫 skill 的回合中改變（滲透）、輸入讀取被覆蓋（grounding 排擠），或輸出檢查被抑制（驗證排擠）。</li><li><strong>把 grounding 與驗證步驟寫得和流程一樣明確。</strong>如果 skill 詳列各步驟，卻把「檢查你的輸入」與「檢查你的輸出」留作隱含，這種寫法最容易排擠掉這些檢查。</li><li><strong>保留 skill 之前先做消融測試。</strong>用真實提示詞重播有與無該 skill 的情況，採盲測評審，並先衡量兩次相同執行的差異；落在該區間內的勝出只是雜訊。</li><li><strong>字詞也要做消融。</strong>每次模型升級後，移除 skill 的部分內容重新測試。</li><li><strong>在乾淨的遠端環境中執行 skill 評估。</strong>Uber 的做法抓出了依賴作者檔案路徑、快取文件或作業系統工具的 skill。</li><li><strong>每次修改 skill 都用重播把關。</strong>失敗可以提出修改建議，但只有通過針對目標、歷史與相鄰 skill 案例的重播，才會被接納。</li></ul>"
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li>以整體成功率的提升來評分技能，讓原本已解決任務上的退步被新任務的進步所掩蓋。</li><li>假設技能只在代理實際呼叫時才影響行為，忽略了技能僅僅存在於上下文中所產生的滲透效應。</li><li>把每個退步都當成程序撰寫問題，反覆修改步驟，但研究發現 grounding 與驗證的缺口才是多數剩餘失敗的成因。</li><li>因為技能曾經有幫助就保留它；較新的模型可能在沒有它時表現更好。</li><li>發布技能更新時沒有重新執行代理原本通過的任務集，導致新的退步悄悄上線。</li></ul>"
+      "html": "<ul><li>以整體成功率提升來評分 skill，使先前已解決任務的退步被新任務的進步掩蓋。</li><li>假設 skill 只有在代理實際呼叫時才會影響行為，忽略 skill 僅存在於上下文中所造成的滲透效應。</li><li>把每個退步都視為流程撰寫的問題，但多數剩餘失敗其實源自 grounding 與驗證的缺口。</li><li>為模型不用 skill 就能解決的任務調校 skill。</li><li>把重跑通過視為修改有效的證明，但重跑可能在沒有該修改時也會通過，或走在修改從未觸發的路徑上。</li><li>因為 skill 曾經有幫助就一直保留；較新的模型可能不用它表現更好。</li><li>發布 skill 更新時，沒有重新執行代理先前通過的任務集，導致新的退步悄悄上線。</li></ul>"
     },
     {
       "heading": "Related",
@@ -47,6 +47,36 @@
     }
   ],
   "evidence": [
+    {
+      "id": "evoskillqa-2026-regression-gated-skills",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries",
+      "note": "A 135-skill web-support library built from 1,275,341 Alibaba Cloud query occurrences. Each skill edit becomes an isolated candidate library version, replayed over target, held-out same-family, historical, cluster-adjacent and general cases before admission. Across 120 matched repair tasks and three seeds, target-only whole-skill rewriting repairs more triggers (96.67% vs 94.72%), while the gate raises overall replay pass from 88.35% to 94.05% and cuts historical regression from 10.58% to 5.10%.",
+      "added": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.13341",
+      "sid": "5ea55b863a6919e6"
+    },
+    {
+      "id": "skill-optimizers-2026-simple-rewriting",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
+      "note": "375 runs on four SkillsBench tasks with GPT-5.5, starting from an empty skill or one with an inserted wrong rule. Skills from two simple rewriters pass 93% and 83% of held-out tests; each of three agentic optimizers passes 53% and removes the wrong rule in at most 50% of affected runs, against 95% for rewriters. With no skill the agent passes 97%. Small scale: four tasks, three with held-out items.",
+      "added": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.08318",
+      "sid": "817f9eaad50d8d1d"
+    },
+    {
+      "id": "assay-2026-harness-edit-testing",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "ASSAY: Testing Harness Edits Where the Agent Fails",
+      "note": "Covers harness edits (prompts, tools, memory, control logic), not skills alone. Argues a passing rerun does not show an edit helped: it may pass with the original harness, or on a path where the edit never activates. ASSAY branches paired runs with and without the edit from the same execution state and keeps it only if it still helps on held-out states. Highest test score in all eight settings across four benchmarks, on average 5.6 points above the strongest baseline.",
+      "added": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.17171",
+      "sid": "52107001f738f1a8"
+    },
     {
       "id": "uber-2026-skill-evals-ablation",
       "kind": "production-field-report",
@@ -86,13 +116,14 @@
     "version": 1,
     "fields": {
       "title": "ba8693cd6143b670",
+      "question": "ba8693cd6143b670",
       "summary": "ab06ac246c26df1d",
       "sections[0].html": "6a9bcd2f3398ba68",
       "sections[1].html": "5de71f465e50f827",
       "sections[2].html": "e79372ea551eeba6",
-      "sections[3].html": "e51254fc26bb5978",
-      "sections[4].html": "09d93075aacf15b8",
-      "sections[5].html": "69eeaa302fa936e3",
+      "sections[3].html": "47e092e6277c80e5",
+      "sections[4].html": "0e785b5c39b49534",
+      "sections[5].html": "dbd6b321230ac908",
       "sections[6].html": "1ecf29f96f4b62ec"
     }
   }

@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/agent-orchestration",
-  "source_hash": "2546dbef130fd2ac59cc2cdf0f70d252a256b2a575697ef1c95a3e69ed072af6",
-  "translated_at": "2026-12-10T18:22:40.305095+00:00",
+  "source_hash": "c570898b8ec77c09f3ca668a95e25eb28fff54b996c2c561614693a67f12747f",
+  "translated_at": "2026-12-11T18:18:50.492901+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-orchestration",
@@ -46,16 +46,56 @@
       "key": "runtime-substrate",
       "title": "에이전트 아래의 영속 런타임",
       "summary": "워크스페이스 구조, 영속 큐, 리스, 체크포인트가 시스템을 떠받치는 핵심이다. 선택지는 Postgres 레시피부터 목적에 맞게 만든 커널, Google의 Kubernetes 스타일 AX까지 다양하다.",
-      "count": 8
+      "count": 9
     },
     {
       "key": "harness-choice",
       "title": "하네스 선택: 프레임워크, 관리형 런타임, 이식성",
       "summary": "Microsoft, LangChain, OpenAI는 하네스를 관리형 런타임으로 판매한다. 한편 최적의 하네스는 모델 등급에 따라 다르며, 프런티어 모델에서는 최소한의 하네스가 우세하다는 근거가 있다.",
-      "count": 15
+      "count": 16
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-11-slack-speck-agent-outside-environment",
+      "topic": "agent-orchestration",
+      "date": "2026-12-11",
+      "title": "Slack, 코딩 에이전트의 루프를 개발 환경 밖으로 옮겨 첫 응답 시간을 8.5초로 줄였다",
+      "theme": "runtime-substrate",
+      "html": "<p>Slack의 에이전트 <strong>Speck</strong>은 하나의 체크아웃 옆 사이드카에서 Claude Agent SDK를 실행하는 방식으로 출발했다. 이 구조는 세션을 하나의 환경에 묶어 저장소 간 작업을 막았고, 세션마다 환경이 부팅될 때까지 기다리게 했다(Slack 발표).</p>\n<p>재구축한 구조는 백엔드 서비스에서 루프를 실행한다.</p>\n<ul><li><strong>런타임:</strong> 오픈소스 프레임워크를 쓰며, 각 턴은 내구성 있는 엔진 위의 워크플로이고 모델은 테이블 행으로 관리한다.</li><li><strong>환경:</strong> 작업에 필요한 저장소와 환경의 수를 모델이 정한다.</li><li><strong>ID:</strong> Speck은 자체 접근 권한이 없고, 각 메시지는 발신자의 GitHub 계정과 MCP 도구로 실행된다.</li><li><strong>이벤트:</strong> CI 결과, 리뷰, 머지 충돌이 웹훅으로 들어와 턴을 시작한다.</li></ul>\n<p>첫 응답 시간의 중앙값은 8.5초로, 3배 빨라졌다. 12월 한 주 동안 Speck은 5,000건이 넘는 풀 리퀘스트를 머지했다.</p>",
+      "evidence": [
+        {
+          "sid": "987c24a2b8f65873",
+          "title": "Speck: We moved the agent, not the work (Slack Engineering Blog)"
+        }
+      ],
+      "also": [
+        {
+          "slug": "multi-agent",
+          "title": "Coordinating multiple agents adds more failure than capability"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-beaker-harness-vs-rl",
+      "topic": "agent-orchestration",
+      "date": "2026-12-11",
+      "title": "하네스 최적화로 9B 모델에서 RL 성능 향상분의 84~89%를 비용 15~27%만 들여 달성했다",
+      "theme": "harness-choice",
+      "html": "<p>하네스 최적화를 판매하는 Beaker는 Qwen3.5-9B에서 하네스(지시문, 도구, 코드)를 수정하는 방식과 GRPO LoRA 학습을 비교했다(벤더 보고, 별도 보류 테스트 작업 기준).</p>\n<ul><li><strong>AutomationBench:</strong> 하네스만 수정해도 RL 향상분의 89%를 비용 15%로 얻었다. 모델 호출이 줄어(12.2회 대 19.5회) 작업당 GPU 비용은 38% 감소한 반면, RL은 30% 증가시켰다.</li><li><strong>AppWorld:</strong> 향상분의 84%를 비용 27%로 달성했다.</li><li><strong>RL이 앞선 영역:</strong> AppWorld의 가장 어려운 단계에서 9~10포인트, 학습에 쓰지 않은 앱에서 7.7포인트 앞섰다.</li></ul>\n<p>AppWorld에서 하네스로 얻은 향상의 대부분은 지시문 하나에서 나왔다. 작업이 행동만 요구하면 답을 제출하지 말라는 내용이다.</p>\n<p>개발자를 위한 조언: 먼저 하네스를 고치고, 실패 원인이 여러 조건을 정확히 수행하는 데 있을 때 학습 비용을 쓴다.</p>",
+      "evidence": [
+        {
+          "sid": "e35d00e25fa1c761",
+          "title": "Does your agent need RL?"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
     {
       "id": "2026-12-10-switch-statement-test",
       "topic": "agent-orchestration",
@@ -814,6 +854,20 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-11-mote-minimal-agent",
+      "topic": "agent-cost",
+      "topic_title": "Agent token costs are unpredictable and easily run away",
+      "date": "2026-12-11",
+      "title": "Gumroad's founder says a 2,300-line, four-tool agent runs the company's support, product and finance work"
+    },
+    {
+      "id": "2026-12-11-assay-counterfactual-harness-edits",
+      "topic": "agent-benchmarks",
+      "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "date": "2026-12-11",
+      "title": "Testing a harness edit from the exact state where runs diverge beats judging it by rerun outcomes"
+    },
+    {
       "id": "2026-12-09-harness-rituals-cost",
       "topic": "agent-cost",
       "topic_title": "Agent token costs are unpredictable and easily run away",
@@ -975,8 +1029,8 @@
       "title": "Stanford's DeLM cuts multi-agent task cost ~50% by removing the central orchestrator"
     }
   ],
-  "entry_count": 38,
-  "latest_entry_date": "2026-12-10",
+  "entry_count": 40,
+  "latest_entry_date": "2026-12-11",
   "solutions": [],
   "obstacles": [
     {
@@ -994,6 +1048,14 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "987c24a2b8f65873",
+      "title": "Speck: We moved the agent, not the work (Slack Engineering Blog)"
+    },
+    {
+      "sid": "e35d00e25fa1c761",
+      "title": "Does your agent need RL?"
+    },
     {
       "sid": "4d48de786aab0c06",
       "title": "Stop Letting an LLM Decide What a Switch Statement Should"
@@ -1151,7 +1213,7 @@
       "title": "Ask HN: Multi-LLM orchestration frameworks that collaborate?"
     }
   ],
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -1169,82 +1231,86 @@
       "themes[1].summary": "bef8791786b14520",
       "themes[2].summary": "c9159d6ab9d75948",
       "themes[3].summary": "703259ed4353edf3",
-      "entries[0].title": "cf6cf8f5329010cb",
-      "entries[1].title": "09b2bf5282a0f11a",
-      "entries[2].title": "64ae0be083e97297",
-      "entries[3].title": "de344a1bf91a68b0",
-      "entries[4].title": "bf226d4f16ea2185",
-      "entries[5].title": "c1deeaf3a669ddf7",
-      "entries[6].title": "f1ec7038c4ccd2f5",
-      "entries[7].title": "a0d8c04600d0b725",
-      "entries[8].title": "d913938f1781326f",
-      "entries[9].title": "6ade732054f64469",
-      "entries[10].title": "96bf58541ac31976",
-      "entries[11].title": "f2c37bcd6576a187",
-      "entries[12].title": "8f069efc3d201275",
-      "entries[13].title": "318acd467a15e050",
-      "entries[14].title": "7d5e3d60f4365b77",
-      "entries[15].title": "5acdf3f1d82462b7",
-      "entries[16].title": "283b42c76222659d",
-      "entries[17].title": "b8026c54eca1eb7e",
-      "entries[18].title": "00bec9305cee83ea",
-      "entries[19].title": "edcbfc87979d4c64",
-      "entries[20].title": "a1a039c58ff7e03f",
-      "entries[21].title": "a1176fa7b076d666",
-      "entries[22].title": "a46b3af4365d1cbd",
-      "entries[23].title": "92f1f2226fd108bb",
-      "entries[24].title": "d6925155dee386e1",
-      "entries[25].title": "36df13b4b213c07f",
-      "entries[26].title": "890be677ddd77c38",
-      "entries[27].title": "ce27b794a1a86b38",
-      "entries[28].title": "cb53693ccab5350f",
-      "entries[29].title": "b807127ae1e3357b",
-      "entries[30].title": "4d0d6332dbae625f",
-      "entries[31].title": "c5ec4f46db822423",
-      "entries[32].title": "892b2c4f982fa967",
-      "entries[33].title": "986939a653813353",
-      "entries[34].title": "1b2c9addea27cef3",
-      "entries[35].title": "388ed3c61549858a",
-      "entries[36].title": "839fc0cb4defdaed",
-      "entries[37].title": "f4dfc382caddefc2",
-      "entries[0].html": "e735956a8fecd4cd",
-      "entries[1].html": "0f578fe7c71ab1ce",
-      "entries[2].html": "c8b4cced61d607b7",
-      "entries[3].html": "f93e94f174dc9f0f",
-      "entries[4].html": "2b70a9cca8aae92e",
-      "entries[5].html": "c174213e5cee09bb",
-      "entries[6].html": "3c5e15ef96d22517",
-      "entries[7].html": "b4d86b87b87c145a",
-      "entries[8].html": "0a65c349713e8bb5",
-      "entries[9].html": "00e1a68cdb815852",
-      "entries[10].html": "e0aa59318290650c",
-      "entries[11].html": "1d2d4a38f7841a2e",
-      "entries[12].html": "d4da1fef8e2c294c",
-      "entries[13].html": "f7ab6954a9983eb3",
-      "entries[14].html": "c210608ffa59ea1a",
-      "entries[15].html": "0a90d2785f18e862",
-      "entries[16].html": "a66a23ec7b4e8b3e",
-      "entries[17].html": "973b35a2087e4928",
-      "entries[18].html": "f5ab828d5e271508",
-      "entries[19].html": "815281ef8761e210",
-      "entries[20].html": "41ac99cd843870b4",
-      "entries[21].html": "b7b4b316cc01a1c9",
-      "entries[22].html": "4a44e4a3d89b8eed",
-      "entries[23].html": "9243f46130ab0945",
-      "entries[24].html": "e6741687c9689ca1",
-      "entries[25].html": "ba5998a2aaa8b3dd",
-      "entries[26].html": "fdd29b60fc0babd7",
-      "entries[27].html": "293d4a1002e6b26f",
-      "entries[28].html": "e5bfe9cadb33e755",
-      "entries[29].html": "f41ce405003b6cd7",
-      "entries[30].html": "b78b204bd7e56a96",
-      "entries[31].html": "91e886680fe9d5b2",
-      "entries[32].html": "8d387ec4c15710a3",
-      "entries[33].html": "c730e19461b85e62",
-      "entries[34].html": "cdd9231a1298857e",
-      "entries[35].html": "f51755ced85cbe8d",
-      "entries[36].html": "50ccd4837d35909a",
-      "entries[37].html": "065e299e63792573"
+      "entries[0].title": "abc95ece2ba1e750",
+      "entries[1].title": "050f22b7981b2489",
+      "entries[2].title": "cf6cf8f5329010cb",
+      "entries[3].title": "09b2bf5282a0f11a",
+      "entries[4].title": "64ae0be083e97297",
+      "entries[5].title": "de344a1bf91a68b0",
+      "entries[6].title": "bf226d4f16ea2185",
+      "entries[7].title": "c1deeaf3a669ddf7",
+      "entries[8].title": "f1ec7038c4ccd2f5",
+      "entries[9].title": "a0d8c04600d0b725",
+      "entries[10].title": "d913938f1781326f",
+      "entries[11].title": "6ade732054f64469",
+      "entries[12].title": "96bf58541ac31976",
+      "entries[13].title": "f2c37bcd6576a187",
+      "entries[14].title": "8f069efc3d201275",
+      "entries[15].title": "318acd467a15e050",
+      "entries[16].title": "7d5e3d60f4365b77",
+      "entries[17].title": "5acdf3f1d82462b7",
+      "entries[18].title": "283b42c76222659d",
+      "entries[19].title": "b8026c54eca1eb7e",
+      "entries[20].title": "00bec9305cee83ea",
+      "entries[21].title": "edcbfc87979d4c64",
+      "entries[22].title": "a1a039c58ff7e03f",
+      "entries[23].title": "a1176fa7b076d666",
+      "entries[24].title": "a46b3af4365d1cbd",
+      "entries[25].title": "92f1f2226fd108bb",
+      "entries[26].title": "d6925155dee386e1",
+      "entries[27].title": "36df13b4b213c07f",
+      "entries[28].title": "890be677ddd77c38",
+      "entries[29].title": "ce27b794a1a86b38",
+      "entries[30].title": "cb53693ccab5350f",
+      "entries[31].title": "b807127ae1e3357b",
+      "entries[32].title": "4d0d6332dbae625f",
+      "entries[33].title": "c5ec4f46db822423",
+      "entries[34].title": "892b2c4f982fa967",
+      "entries[35].title": "986939a653813353",
+      "entries[36].title": "1b2c9addea27cef3",
+      "entries[37].title": "388ed3c61549858a",
+      "entries[38].title": "839fc0cb4defdaed",
+      "entries[39].title": "f4dfc382caddefc2",
+      "entries[0].html": "0300108ab2f06c4b",
+      "entries[1].html": "c03564f735cac30b",
+      "entries[2].html": "e735956a8fecd4cd",
+      "entries[3].html": "0f578fe7c71ab1ce",
+      "entries[4].html": "c8b4cced61d607b7",
+      "entries[5].html": "f93e94f174dc9f0f",
+      "entries[6].html": "2b70a9cca8aae92e",
+      "entries[7].html": "c174213e5cee09bb",
+      "entries[8].html": "3c5e15ef96d22517",
+      "entries[9].html": "b4d86b87b87c145a",
+      "entries[10].html": "0a65c349713e8bb5",
+      "entries[11].html": "00e1a68cdb815852",
+      "entries[12].html": "e0aa59318290650c",
+      "entries[13].html": "1d2d4a38f7841a2e",
+      "entries[14].html": "d4da1fef8e2c294c",
+      "entries[15].html": "f7ab6954a9983eb3",
+      "entries[16].html": "c210608ffa59ea1a",
+      "entries[17].html": "0a90d2785f18e862",
+      "entries[18].html": "a66a23ec7b4e8b3e",
+      "entries[19].html": "973b35a2087e4928",
+      "entries[20].html": "f5ab828d5e271508",
+      "entries[21].html": "815281ef8761e210",
+      "entries[22].html": "41ac99cd843870b4",
+      "entries[23].html": "b7b4b316cc01a1c9",
+      "entries[24].html": "4a44e4a3d89b8eed",
+      "entries[25].html": "9243f46130ab0945",
+      "entries[26].html": "e6741687c9689ca1",
+      "entries[27].html": "ba5998a2aaa8b3dd",
+      "entries[28].html": "fdd29b60fc0babd7",
+      "entries[29].html": "293d4a1002e6b26f",
+      "entries[30].html": "e5bfe9cadb33e755",
+      "entries[31].html": "f41ce405003b6cd7",
+      "entries[32].html": "b78b204bd7e56a96",
+      "entries[33].html": "91e886680fe9d5b2",
+      "entries[34].html": "8d387ec4c15710a3",
+      "entries[35].html": "c730e19461b85e62",
+      "entries[36].html": "cdd9231a1298857e",
+      "entries[37].html": "f51755ced85cbe8d",
+      "entries[38].html": "50ccd4837d35909a",
+      "entries[39].html": "065e299e63792573"
     }
   }
 }

@@ -1,19 +1,19 @@
 {
   "locale": "ko",
   "source_path": "/foundations/agent-skill-regressions",
-  "source_hash": "adb14e86ed70ec56805d58894f60d345a327d960674c5f30c64395deee772689",
-  "translated_at": "2026-12-06T07:49:02.485986+00:00",
+  "source_hash": "40dcb273d56bdad10004f573b7783d76442becb524c870a5661d7596166e333e",
+  "translated_at": "2026-12-11T18:18:52.654296+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-skill-regressions",
   "title": "재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?",
-  "question": "Why do reusable skills sometimes make an agent worse?",
+  "question": "재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?",
   "summary": "평균 태스크 성공률 향상만으로 절차형 스킬을 평가하면 그 비용이 가려진다. 성능이 가장 좋은 스킬은 더 많은 태스크를 해결해서가 아니라, 에이전트가 이미 풀던 태스크에서 덜 퇴보해서 이긴다. 그리고 대부분의 퇴보는 스킬이 건드리지 말았어야 할 동작을 바꾸는 데서 비롯된다.",
   "status": "active",
   "cluster": "tool-use",
   "cluster_label": "Tool use and agents",
-  "updated": "2026-12-04",
-  "latest_evidence_added": "2026-12-04",
+  "updated": "2026-12-11",
+  "latest_evidence_added": "2026-12-11",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
@@ -31,15 +31,15 @@
     },
     {
       "heading": "Mechanism",
-      "html": "<p>유용한 방법은 모든 결과 변화를 <strong>퇴보</strong>(스킬 없이는 해결, 스킬이 있으면 실패)와 <strong>잔여 실패</strong>(어느 쪽이든 실패)로 나누는 것이다. 이렇게 하면 \"스킬이 도움이 되지 않았다\"와 \"스킬이 잘 되던 것을 망가뜨렸다\"를 구분할 수 있다. Regression Tax 연구는 약 6,000회 실행에 걸쳐 이를 수행했고, 대부분의 퇴보 뒤에 있는 세 가지 메커니즘을 찾아냈다.</p>\n<ul><li><strong>스킬 설명 삼투(osmosis)</strong> — 스킬이 컨텍스트에 존재하는 것만으로, 호출되지 않는 턴에서도 동작이 바뀐다.</li><li><strong>그라운딩 대체(grounding displacement)</strong> — 규정된 절차가 에이전트가 실제 입력을 읽는 방식을 덮어써서, 증거 대신 레시피를 따르게 된다.</li><li><strong>검증 대체(verification displacement)</strong> — 절차가 자체적인 \"완료\" 기준을 제공해, 에이전트가 원래 수행했을 검사를 억제한다.</li></ul>\n<p><strong>어블레이션은 컨텍스트를 차지할 가치가 있는 스킬을 찾아낸다.</strong> Uber는 많이 쓰이는 각 스킬을 적용했을 때와 적용하지 않았을 때로 실제 프롬프트를 재생하고, 블라인드 심사자가 더 나은 답을 고르게 한다. 결과는 동일한 실행 두 번에서 나온 노이즈 범위와 비교해 해석한다. 가장 큰 성과는 사내 문서나 웨어하우스 쿼리 실행 수단처럼 에이전트가 스스로 찾을 수 없는 것을 제공하는 스킬에서 나왔다. Uber는 단어를 제거하는 테스트도 한다. 모델이 발전할수록 단어가 많을수록 성능이 떨어질 수 있기 때문이다.</p>\n<p>잔여 실패도 반대편에서 같은 불균형을 보여 준다. 스킬은 원인이 되는 경우가 가장 적은 단계인 절차 안내에 과하게 투자하고, 남은 실패 대부분이 시작되는 그라운딩과 검증은 충분히 지원하지 않는다.</p>"
+      "html": "<p>유용한 방법은 결과 변화를 <strong>회귀(regression)</strong>(스킬 없이는 풀리고 스킬이 있으면 실패)와 <strong>잔존 실패(residual failure)</strong>(어느 쪽이든 실패)로 나누는 것이다. 이렇게 하면 &quot;스킬이 도움이 되지 않았다&quot;와 &quot;스킬이 잘 되던 것을 망가뜨렸다&quot;를 구분할 수 있다. Regression Tax 연구는 약 6,000회에 가까운 실행에 이 방식을 적용했고, 대부분의 회귀 뒤에 세 가지 메커니즘이 있음을 발견했다.</p>\n<ul><li><strong>스킬 설명 삼투(Skill description osmosis)</strong> — 스킬이 컨텍스트에 존재하는 것만으로, 한 번도 호출되지 않은 턴에서도 에이전트의 행동이 달라진다.</li><li><strong>그라운딩 대체(Grounding displacement)</strong> — 지정된 절차가 에이전트가 실제 입력을 읽는 방식을 덮어써서, 에이전트가 증거 대신 레시피를 따른다.</li><li><strong>검증 대체(Verification displacement)</strong> — 절차가 자체적인 &quot;완료&quot; 기준을 제공하면서, 에이전트가 원래 수행했을 점검을 억제한다.</li></ul>\n<p><strong>어블레이션은 컨텍스트를 차지할 가치가 있는 스킬을 가려낸다.</strong> Uber는 자주 쓰이는 스킬마다 이를 넣은 경우와 뺀 경우로 실제 프롬프트를 다시 실행하고, 블라인드 심사자가 더 나은 답을 고르게 한다. 결과는 동일한 두 번의 실행에서 나온 노이즈 범위와 대조해 해석한다. 가장 큰 성과는 사내 문서나 웨어하우스 쿼리 실행 수단처럼 에이전트가 스스로 찾을 수 없는 것을 제공하는 스킬에서 나왔다. Uber는 모델이 발전할수록 단어가 많을수록 성능이 떨어질 수 있어서 단어를 제거하는 테스트도 한다.</p>\n<p><strong>스킬 없는 실행이 기준선이며, 이것이 이길 수도 있다.</strong> 375회 실행 규모의 SkillsBench 연구에서 스킬 없는 GPT-5.5는 홀드아웃 테스트의 97%를 통과했다. 단발 재작성으로 만든 스킬은 83%와 93%, 에이전트형 옵티마이저로 만든 스킬은 53%를 통과했다.</p>\n<p><strong>스킬을 수정하면 공유 상태가 바뀐다.</strong> EvoSkillQA는 후보 라이브러리 버전을 반영하기 전에 과거 사례와 인접 사례에 재실행한다. 실패한 사례만을 기준으로 다시 쓰면 트리거를 조금 더 많이 고쳤지만(96.67% 대 94.72%), 이 게이트는 과거 회귀율을 10.58%에서 5.10%로 낮췄다.</p>\n<p><strong>재실행 통과는 증거가 아니다.</strong> ASSAY는 재실행이 수정 없이도 통과하거나 수정이 작동하지 않는 경로에서 통과할 수 있다고 지적하며, 같은 상태에서 분기한 쌍 실행을 비교한다.</p>\n<p>잔존 실패에서도 같은 불균형이 반대편에서 나타난다. 스킬은 원인인 경우가 가장 적은 단계인 절차 안내에 과도하게 투자하고, 남은 실패 대부분이 시작되는 그라운딩과 검증은 충분히 뒷받침하지 못한다.</p>"
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>숫자를 하나가 아니라 둘로 채점한다.</strong> 후보 스킬마다 새로 해결한 태스크와 이전에 통과했지만 이제 실패하는 태스크를 따로 측정하고, 배포 전에 하나의 성공률 변화량으로 합치지 않는다.</li><li><strong>실패를 세 가지 유형으로 점검한다.</strong> 태스크가 퇴보하면 절차 자체를 고치기 전에, 스킬이 호출되지 않은 턴의 동작을 바꿨는지(삼투), 입력 해석을 덮어썼는지(그라운딩 대체), 출력 검사를 억제했는지(검증 대체)를 먼저 확인한다.</li><li><strong>그라운딩과 검증 단계도 절차만큼 명시적으로 쓴다.</strong> 스킬이 단계는 상세히 적으면서 \"입력을 확인하라\"와 \"출력을 확인하라\"는 암묵으로 남겨 두면, 바로 그 검사들을 대체하기 가장 쉬운 형태가 된다.</li><li><strong>스킬을 유지하기 전에 어블레이션한다.</strong> 스킬이 있을 때와 없을 때로 실제 프롬프트를 재생하고 블라인드로 판정하며, 먼저 동일한 실행 두 번이 얼마나 다른지 측정한다. 그 범위 안의 개선은 노이즈다.</li><li><strong>단어도 어블레이션한다.</strong> 모델을 업그레이드할 때마다 스킬 일부를 제거해 다시 테스트한다.</li><li><strong>스킬 평가는 깨끗한 원격 환경에서 실행한다.</strong> Uber의 평가에서는 작성자의 파일 경로, 캐시된 문서, OS 도구에 의존하는 스킬이 걸러졌다.</li><li><strong>스킬이 바뀔 때마다 이전에 통과한 태스크를 다시 테스트한다.</strong> 대상 태스크만으로 평가한 스킬 업데이트는 그 범위 밖 태스크의 퇴보를 드러내지 못한다.</li></ul>"
+      "html": "<ul><li><strong>먼저 스킬 없이 작업을 실행한다.</strong> 새 스킬의 통과율 옆에 스킬 없는 경우와 초기 스킬의 통과율을 함께 보고하고, 옵티마이저 루프에 앞서 단순 재작성을 한 번 시도한다.</li><li><strong>점수는 하나가 아니라 두 가지로 매긴다.</strong> 새로 풀린 작업과 이전에 통과했다가 이제 실패하는 작업을 따로 측정하고, 하나의 성공률 변화량으로 합치지 않는다.</li><li><strong>회귀를 세 가지 모드로 점검한다.</strong> 절차를 고쳐 쓰기 전에 스킬을 호출하지 않은 턴에서 행동이 바뀌었는지(삼투), 입력을 읽는 방식이 덮어써졌는지(그라운딩 대체), 출력 점검이 억제되었는지(검증 대체)를 확인한다.</li><li><strong>그라운딩과 검증 단계도 절차만큼 명시적으로 쓴다.</strong> 스킬이 단계는 상세히 적으면서 &quot;입력을 확인하라&quot;와 &quot;출력을 확인하라&quot;는 암묵적으로 남겨 두면, 바로 그 점검을 밀어내기 쉬운 형태가 된다.</li><li><strong>스킬을 유지하기 전에 어블레이션한다.</strong> 이를 넣은 경우와 뺀 경우로 실제 프롬프트를 재실행해 블라인드로 판정하고, 먼저 동일한 두 번의 실행이 얼마나 다른지 측정한다. 그 범위 안의 우위는 노이즈다.</li><li><strong>단어도 어블레이션한다.</strong> 모델을 업그레이드할 때마다 스킬의 일부를 제거하고 다시 테스트한다.</li><li><strong>스킬 평가는 깨끗한 원격 환경에서 실행한다.</strong> Uber의 평가에서는 작성자의 파일 경로, 캐시된 문서, OS 도구에 의존하는 스킬이 걸러졌다.</li><li><strong>모든 스킬 수정은 재실행으로 게이트한다.</strong> 실패가 수정을 제안할 수는 있지만, 대상 사례, 과거 사례, 인접 스킬 사례에 대한 재실행을 통과해야만 반영된다.</li></ul>"
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li>집계 성공률 향상으로 스킬을 평가해, 이미 해결한 태스크의 퇴보가 새 태스크의 성과 뒤에 숨는다.</li><li>스킬이 에이전트가 실제로 호출할 때만 동작에 영향을 준다고 가정해, 스킬이 컨텍스트에 있는 것만으로 생기는 삼투 효과를 놓친다.</li><li>연구에서는 그라운딩과 검증 공백이 남은 실패 대부분의 원인으로 드러났는데도, 모든 퇴보를 절차 작성 문제로 보고 단계만 반복해서 고친다.</li><li>한때 도움이 됐다는 이유로 스킬을 유지한다. 더 새로운 모델은 스킬 없이 더 잘할 수도 있다.</li><li>에이전트가 이전에 통과한 태스크 집합을 다시 실행하지 않고 스킬 업데이트를 배포해, 새로운 퇴보가 조용히 배포된다.</li></ul>"
+      "html": "<ul><li>스킬을 전체 성공률 향상으로 평가해, 이미 풀리던 작업의 회귀가 새 작업의 성과 뒤에 가려진다.</li><li>에이전트가 스킬을 실제로 호출할 때만 행동에 영향을 준다고 가정해, 스킬이 컨텍스트에 있다는 사실만으로 생기는 삼투 효과를 놓친다.</li><li>남은 실패 대부분이 그라운딩과 검증의 공백에서 비롯되는데도 모든 회귀를 절차 작성 문제로 취급한다.</li><li>모델이 스킬 없이도 이미 푸는 작업에 맞춰 스킬을 튜닝한다.</li><li>재실행 통과를 수정이 효과가 있었다는 증거로 읽지만, 수정 없이도 통과하거나 수정이 작동하지 않는 경로에서 통과했을 수 있다.</li><li>한때 도움이 되었다는 이유로 스킬을 유지하지만, 더 새로운 모델은 스킬 없이 더 잘할 수 있다.</li><li>에이전트가 이전에 통과한 작업 세트를 다시 실행하지 않고 스킬 업데이트를 배포해, 새 회귀가 조용히 배포된다.</li></ul>"
     },
     {
       "heading": "Related",
@@ -47,6 +47,36 @@
     }
   ],
   "evidence": [
+    {
+      "id": "evoskillqa-2026-regression-gated-skills",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries",
+      "note": "A 135-skill web-support library built from 1,275,341 Alibaba Cloud query occurrences. Each skill edit becomes an isolated candidate library version, replayed over target, held-out same-family, historical, cluster-adjacent and general cases before admission. Across 120 matched repair tasks and three seeds, target-only whole-skill rewriting repairs more triggers (96.67% vs 94.72%), while the gate raises overall replay pass from 88.35% to 94.05% and cuts historical regression from 10.58% to 5.10%.",
+      "added": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.13341",
+      "sid": "5ea55b863a6919e6"
+    },
+    {
+      "id": "skill-optimizers-2026-simple-rewriting",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
+      "note": "375 runs on four SkillsBench tasks with GPT-5.5, starting from an empty skill or one with an inserted wrong rule. Skills from two simple rewriters pass 93% and 83% of held-out tests; each of three agentic optimizers passes 53% and removes the wrong rule in at most 50% of affected runs, against 95% for rewriters. With no skill the agent passes 97%. Small scale: four tasks, three with held-out items.",
+      "added": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.08318",
+      "sid": "817f9eaad50d8d1d"
+    },
+    {
+      "id": "assay-2026-harness-edit-testing",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "ASSAY: Testing Harness Edits Where the Agent Fails",
+      "note": "Covers harness edits (prompts, tools, memory, control logic), not skills alone. Argues a passing rerun does not show an edit helped: it may pass with the original harness, or on a path where the edit never activates. ASSAY branches paired runs with and without the edit from the same execution state and keeps it only if it still helps on held-out states. Highest test score in all eight settings across four benchmarks, on average 5.6 points above the strongest baseline.",
+      "added": "2026-12-11",
+      "url": "https://arxiv.org/abs/2612.17171",
+      "sid": "52107001f738f1a8"
+    },
     {
       "id": "uber-2026-skill-evals-ablation",
       "kind": "production-field-report",
@@ -86,13 +116,14 @@
     "version": 1,
     "fields": {
       "title": "ba8693cd6143b670",
+      "question": "ba8693cd6143b670",
       "summary": "ab06ac246c26df1d",
       "sections[0].html": "6a9bcd2f3398ba68",
       "sections[1].html": "5de71f465e50f827",
       "sections[2].html": "e79372ea551eeba6",
-      "sections[3].html": "e51254fc26bb5978",
-      "sections[4].html": "09d93075aacf15b8",
-      "sections[5].html": "69eeaa302fa936e3",
+      "sections[3].html": "47e092e6277c80e5",
+      "sections[4].html": "0e785b5c39b49534",
+      "sections[5].html": "dbd6b321230ac908",
       "sections[6].html": "1ecf29f96f4b62ec"
     }
   }

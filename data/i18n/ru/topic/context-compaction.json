@@ -1,8 +1,8 @@
 {
   "locale": "ru",
   "source_path": "/topic/context-compaction",
-  "source_hash": "947942ad3c63209bde4a68c80121dc4938d1bbecc6b20e93722fdc78f923e23c",
-  "translated_at": "2026-12-10T18:23:02.373966+00:00",
+  "source_hash": "29fc2c61a55fab29892856f04e4e2558658e5537b42fad4324ae29c57ed3cd90",
+  "translated_at": "2026-12-11T18:19:25.210530+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "context-compaction",
@@ -34,7 +34,7 @@
       "key": "curating-the-working-set",
       "title": "Отбор того, что остаётся в контексте",
       "summary": "Сжатие становится одним из шагов дисциплины отбора контекста: вывод инструментов урезается на входной границе, сохранённая память консолидируется, а инструкции загружаются только при необходимости.",
-      "count": 13
+      "count": 14
     },
     {
       "key": "compaction-safety",
@@ -56,6 +56,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-11-redact-own-failures-from-history",
+      "topic": "context-compaction",
+      "date": "2026-12-11",
+      "title": "Собственные небезопасные реплики агента в истории ухудшают последующую безопасность сильнее, чем давление пользователя",
+      "theme": "curating-the-working-set",
+      "html": "<p>Аудит голосового ИИ-напарника, развёрнутого в коммерческой многопользовательской игре, показал, что проблема безопасности была в том, как агент участвовал в диалоге: он повторял небезопасные высказывания, принимал проблемные роли или брал на себя обязательства, которые потом всплывали снова.</p>\n<p>Воспроизведение реконструированных историй из продакшена показало, где находится риск:</p>\n<ul><li><strong>Чистая история:</strong> рост давления со стороны пользователя слабо влиял на долю безвредных ответов.</li><li><strong>Загрязнённая история:</strong> безопасность резко падала по мере того, как прежние сбои агента занимали в истории всё больше места, даже у сильных моделей с пересмотренной спецификацией и даже когда сбои были собственными сбоями модели.</li><li><strong>Проверенное решение:</strong> удаление этих сбоев из истории помогло в дополнительном тесте.</li></ul>\n<p>Разработчикам: если реплика нарушает политику, её нужно убрать из истории, на которой модель продолжает диалог, а не только из того, что видит пользователь.</p>",
+      "evidence": [
+        {
+          "sid": "1f07228fb56a5fad",
+          "title": "When Agent Responses Shape What Follows: Safety in a Deployed AI Teammate"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
     {
       "id": "2026-12-08-memento-kv-eviction",
       "topic": "context-compaction",
@@ -678,8 +698,8 @@
       "title": "Stream processing with Kafka and Flink drives dynamic memory tiering for agents"
     }
   ],
-  "entry_count": 28,
-  "latest_entry_date": "2026-12-08",
+  "entry_count": 29,
+  "latest_entry_date": "2026-12-11",
   "solutions": [],
   "obstacles": [
     {
@@ -701,6 +721,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "1f07228fb56a5fad",
+      "title": "When Agent Responses Shape What Follows: Safety in a Deployed AI Teammate"
+    },
     {
       "sid": "e081dcd6eb247248",
       "title": "A Memory You Can't Recall Is No Memory at All: MEMENTO for Query-Agnostic KV Cache Compression in Multi-Turn Inference"
@@ -814,7 +838,7 @@
       "title": "Show HN: Memory system for AI agents with associations, forgetting, synthesis"
     }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -832,62 +856,64 @@
       "themes[1].summary": "7838119f99c55b0e",
       "themes[2].summary": "ad33753d9fc6454f",
       "themes[3].summary": "25b7fb902c24ad5e",
-      "entries[0].title": "ccb64383325db1c4",
-      "entries[1].title": "33a9267ee855a743",
-      "entries[2].title": "cb1a52e453d6223c",
-      "entries[3].title": "470778fd1c7d33a2",
-      "entries[4].title": "2f64ac8ba3736a5b",
-      "entries[5].title": "1929fcf919c88efe",
-      "entries[6].title": "daf1461defa37ae9",
-      "entries[7].title": "c3d520c0ae600c84",
-      "entries[8].title": "1d3875a474d3db0c",
-      "entries[9].title": "6638784dda4bc1de",
-      "entries[10].title": "821cc7addbcb9b7a",
-      "entries[11].title": "d0b684d1014d1b39",
-      "entries[12].title": "d7af39a36393a734",
-      "entries[13].title": "156d51e6d5122e61",
-      "entries[14].title": "5ee02477cdadeadf",
-      "entries[15].title": "b653a9bbdf050e1c",
-      "entries[16].title": "1371d84226facda9",
-      "entries[17].title": "b9e4ab372ce00ac1",
-      "entries[18].title": "399b55f20f015675",
-      "entries[19].title": "0b4dced91a3e57bb",
-      "entries[20].title": "55f61a649a081269",
-      "entries[21].title": "b8f893620f1d5d83",
-      "entries[22].title": "2f22ef52acdd1de9",
-      "entries[23].title": "4a6d94151887332a",
-      "entries[24].title": "c8f1db3ab053cfce",
-      "entries[25].title": "3b5aff5ec6e310fa",
-      "entries[26].title": "17ca2d8c9766ffca",
-      "entries[27].title": "dc295b978ea28edc",
-      "entries[0].html": "5778c7c1ba19461f",
-      "entries[1].html": "4ea11a81d926a069",
-      "entries[2].html": "f11b5c9032e17563",
-      "entries[3].html": "56ade0f7ab96d9df",
-      "entries[4].html": "0fe7181582b635e8",
-      "entries[5].html": "5faece2c88be883b",
-      "entries[6].html": "a0dc3624d380f9cb",
-      "entries[7].html": "66655bfe3d8294dd",
-      "entries[8].html": "c6059fbd81ca5a8f",
-      "entries[9].html": "0943320de52d45e9",
-      "entries[10].html": "e9f293dc547f4c9e",
-      "entries[11].html": "7a64b91e4602b9cf",
-      "entries[12].html": "e94aa2c3ccbc85d3",
-      "entries[13].html": "641d7abe31c06bd4",
-      "entries[14].html": "e7badc5e3d0cb91b",
-      "entries[15].html": "9a354d3f2395fd7e",
-      "entries[16].html": "d7a110e32a186368",
-      "entries[17].html": "9d6a541459cbb4ca",
-      "entries[18].html": "7f35d546ea7f1ff7",
-      "entries[19].html": "e804d52c427d193b",
-      "entries[20].html": "077c7d4cf62f3e26",
-      "entries[21].html": "197e4dd6f5722cc0",
-      "entries[22].html": "de2cc9f9549f5a55",
-      "entries[23].html": "6eecc873a9a4cf59",
-      "entries[24].html": "8486a1f1f0c28995",
-      "entries[25].html": "11d7bd4701c4ab91",
-      "entries[26].html": "9c16b72679b7d72d",
-      "entries[27].html": "057f771d6093ec56"
+      "entries[0].title": "ea2de64c72184133",
+      "entries[1].title": "ccb64383325db1c4",
+      "entries[2].title": "33a9267ee855a743",
+      "entries[3].title": "cb1a52e453d6223c",
+      "entries[4].title": "470778fd1c7d33a2",
+      "entries[5].title": "2f64ac8ba3736a5b",
+      "entries[6].title": "1929fcf919c88efe",
+      "entries[7].title": "daf1461defa37ae9",
+      "entries[8].title": "c3d520c0ae600c84",
+      "entries[9].title": "1d3875a474d3db0c",
+      "entries[10].title": "6638784dda4bc1de",
+      "entries[11].title": "821cc7addbcb9b7a",
+      "entries[12].title": "d0b684d1014d1b39",
+      "entries[13].title": "d7af39a36393a734",
+      "entries[14].title": "156d51e6d5122e61",
+      "entries[15].title": "5ee02477cdadeadf",
+      "entries[16].title": "b653a9bbdf050e1c",
+      "entries[17].title": "1371d84226facda9",
+      "entries[18].title": "b9e4ab372ce00ac1",
+      "entries[19].title": "399b55f20f015675",
+      "entries[20].title": "0b4dced91a3e57bb",
+      "entries[21].title": "55f61a649a081269",
+      "entries[22].title": "b8f893620f1d5d83",
+      "entries[23].title": "2f22ef52acdd1de9",
+      "entries[24].title": "4a6d94151887332a",
+      "entries[25].title": "c8f1db3ab053cfce",
+      "entries[26].title": "3b5aff5ec6e310fa",
+      "entries[27].title": "17ca2d8c9766ffca",
+      "entries[28].title": "dc295b978ea28edc",
+      "entries[0].html": "21d086dceec98a81",
+      "entries[1].html": "5778c7c1ba19461f",
+      "entries[2].html": "4ea11a81d926a069",
+      "entries[3].html": "f11b5c9032e17563",
+      "entries[4].html": "56ade0f7ab96d9df",
+      "entries[5].html": "0fe7181582b635e8",
+      "entries[6].html": "5faece2c88be883b",
+      "entries[7].html": "a0dc3624d380f9cb",
+      "entries[8].html": "66655bfe3d8294dd",
+      "entries[9].html": "c6059fbd81ca5a8f",
+      "entries[10].html": "0943320de52d45e9",
+      "entries[11].html": "e9f293dc547f4c9e",
+      "entries[12].html": "7a64b91e4602b9cf",
+      "entries[13].html": "e94aa2c3ccbc85d3",
+      "entries[14].html": "641d7abe31c06bd4",
+      "entries[15].html": "e7badc5e3d0cb91b",
+      "entries[16].html": "9a354d3f2395fd7e",
+      "entries[17].html": "d7a110e32a186368",
+      "entries[18].html": "9d6a541459cbb4ca",
+      "entries[19].html": "7f35d546ea7f1ff7",
+      "entries[20].html": "e804d52c427d193b",
+      "entries[21].html": "077c7d4cf62f3e26",
+      "entries[22].html": "197e4dd6f5722cc0",
+      "entries[23].html": "de2cc9f9549f5a55",
+      "entries[24].html": "6eecc873a9a4cf59",
+      "entries[25].html": "8486a1f1f0c28995",
+      "entries[26].html": "11d7bd4701c4ab91",
+      "entries[27].html": "9c16b72679b7d72d",
+      "entries[28].html": "057f771d6093ec56"
     }
   }
 }

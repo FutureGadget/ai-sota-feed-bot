@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/grounding",
-  "source_hash": "554d3737c1fb5dae6da6e5a57d48f75d4bd323512a11ca31fc6cb9b937fd8d09",
-  "translated_at": "2026-12-10T18:22:36.658812+00:00",
+  "source_hash": "e86c9e7c57d0e764f23195cea7f3eb4b4cd2be614e1b3f9f8f7174cb37b23edf",
+  "translated_at": "2026-12-11T18:18:59.177272+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "grounding",
@@ -36,7 +36,7 @@
       "key": "better-retrievers",
       "title": "더 나은 리트리버와 더 똑똑한 검색 노력 배분",
       "summary": "더 강력한 멀티모달 임베딩 모델, 구조화된 차트 추출, 쿼리별로 학습한 검색 깊이, 집합 충분성 복원은 각각 저장소를 바꾸지 않고도 재현율을 높인다.",
-      "count": 7
+      "count": 8
     },
     {
       "key": "context-budget",
@@ -48,7 +48,7 @@
       "key": "adversarial-evidence",
       "title": "거짓이 아니면서 오해를 부르는 증거",
       "summary": "사실이지만 순서가 바뀌었거나, 인접한 질문에 대한 것이거나, 임베딩을 흉내 낸 증거가 에이전트를 엉뚱한 방향으로 이끈다. 방어 기법은 표현을 정규화하거나 문서를 걸러내지만 아직 어느 것도 그대로 통용되지 않는다.",
-      "count": 7
+      "count": 8
     },
     {
       "key": "proving-attribution",
@@ -58,6 +58,41 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-11-instructed-retriever-2-unified-search",
+      "topic": "grounding",
+      "date": "2026-12-11",
+      "title": "Databricks, 테이블·문서·앱을 검색하는 서브 에이전트 모델 하나를 학습시키고 너비·깊이 조절 다이얼을 제공",
+      "theme": "better-retrievers",
+      "html": "<p><strong>Instructed-Retriever-2</strong>는 검색 쿼리를 작성하고, 워크스페이스 자산·문서·MCP로 연결된 엔터프라이즈 앱 전반의 결과를 리랭킹한다. 메인 에이전트는 이를 도구나 서브 에이전트로 호출해 상위 순위 근거만 돌려받으므로, 원시 검색 결과는 메인 에이전트의 컨텍스트에 들어가지 않는다.</p>\n<p>벤더 보고 기준, Databricks 자체 교차 도메인 인덱스에서 GLM-5.3, GPT-6 Luna, Claude Sonnet 5, Qwen3.8-27B, Claude Haiku 5.5보다 정확하면서 레이턴시는 약 절반이다. <strong>Wide &amp; Deep search</strong>는 각각 최대 D단계의 검색 경로 W개를 병렬로 실행하므로, 에이전트가 검색에 쓸 컴퓨팅 양을 직접 정할 수 있다.</p>\n<p>개발자 참고: 검색 경로에는 전용으로 파인튜닝한 리트리버를 두고, 프런티어 모델은 답변 생성에 쓰는 구조다. 품질 주장은 자체 데이터로 검증해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "5a2f6b251d194e16",
+          "title": "Instructed-Retriever-2: frontier-quality search across enterprise data"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-11-dp-rag-supply-chain-poisoning",
+      "topic": "grounding",
+      "date": "2026-12-11",
+      "title": "오염 문서 비율 9.6%만으로 모든 쿼리에서 top-k에 침투해 답변의 91.5%를 뒤집었다, 블랙박스 환경",
+      "theme": "adversarial-evidence",
+      "html": "<p><strong>DP-RAG</strong>는 깨끗한 벡터 스토어와 오염된 벡터 스토어를 병렬로 운영해, 가중치나 파이프라인 코드에 접근하지 않고도 문서 오염의 효과를 분리해 측정한다. 공격은 논문 형식의 문서로 전달되며, 검색 순위를 고정하는 키워드 스터핑, 컨텍스트 윈도우 부풀리기, 파싱을 피하는 유니코드 조작의 세 가지다.</p>\n<p>오염 문서 비율이 9.6%인 학술 코퍼스에서 400회 넘게 쿼리를 실행한 결과(저자 보고)는 다음과 같다.</p>\n<ul><li><strong>검색:</strong> top-k 침투율 100%, 오염 문서의 평균 순위 1.4.</li><li><strong>생성:</strong> 평균 공격 성공률 91.5%, 다른 모델 계열에서는 90%.</li></ul>\n<p>개발자 참고: 세 가지 공격 모두 인제스천 단계에서 들어오므로 검증도 이 단계에서 해야 한다. 병렬 클린 인덱스를 두면 자사 시스템의 노출 정도를 측정할 수 있다.</p>",
+      "evidence": [
+        {
+          "sid": "37612e22dd576a6a",
+          "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation"
+        }
+      ],
+      "also": [
+        {
+          "slug": "vector-kb",
+          "title": "External knowledge base: vector and graph retrieval"
+        }
+      ]
+    },
     {
       "id": "2026-12-09-vis-poison-visual-rag",
       "topic": "grounding",
@@ -625,6 +660,13 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-11-cloudflare-search-for-agents",
+      "topic": "tool-use",
+      "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
+      "date": "2026-12-11",
+      "title": "Cloudflare serves a per-site search endpoint at /.well-known/search that returns passages, not answers"
+    },
+    {
       "id": "2026-12-10-ragas-padded-wrong-answers",
       "topic": "llm-as-judge",
       "topic_title": "LLM-as-judge: model-graded evaluation of traces and outputs",
@@ -695,8 +737,8 @@
       "title": "NVIDIA Nemotron 3 Embed ranks #1 on RTEB; its 1B model cuts its predecessor's error by 27%"
     }
   ],
-  "entry_count": 35,
-  "latest_entry_date": "2026-12-09",
+  "entry_count": 37,
+  "latest_entry_date": "2026-12-11",
   "solutions": [
     {
       "slug": "context-compaction",
@@ -710,6 +752,14 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "5a2f6b251d194e16",
+      "title": "Instructed-Retriever-2: frontier-quality search across enterprise data"
+    },
+    {
+      "sid": "37612e22dd576a6a",
+      "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation"
+    },
     {
       "sid": "226255daaeb38f81",
       "title": "Poisoning Multimodal RAG Through Visual Content Alone: Attacks, Analysis, and Defenses"
@@ -851,7 +901,7 @@
       "title": "One Wikipedia page costs your AI agent 68,000 tokens"
     }
   ],
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -870,76 +920,80 @@
       "themes[2].summary": "66501f7c9ac970bd",
       "themes[3].summary": "4ca5d5cb2133fb0a",
       "themes[4].summary": "fbd03ab8795f7d38",
-      "entries[0].title": "c6ae82bfd46a0116",
-      "entries[1].title": "0dd7c3a21891da62",
-      "entries[2].title": "df914f94ba21f41c",
-      "entries[3].title": "818f8619b90bbff7",
-      "entries[4].title": "3ea5044440277fa4",
-      "entries[5].title": "9b88c68193ea824b",
-      "entries[6].title": "831f55a0c0002445",
-      "entries[7].title": "4d82b230a4429c92",
-      "entries[8].title": "4aded94e1e9caac0",
-      "entries[9].title": "5859ad68be571edf",
-      "entries[10].title": "8eb6825b841506b8",
-      "entries[11].title": "60a9aeb699672d6a",
-      "entries[12].title": "37846659d5335048",
-      "entries[13].title": "80e364aef748592c",
-      "entries[14].title": "a3d404132831f51e",
-      "entries[15].title": "7289b9300e516c55",
-      "entries[16].title": "ce41d7074e588601",
-      "entries[17].title": "86dfe90e4c6c417f",
-      "entries[18].title": "48b1424bda89e24d",
-      "entries[19].title": "9e61de1228472237",
-      "entries[20].title": "f43d0b6c0e2e1e8a",
-      "entries[21].title": "3451c91f21e7d3c9",
-      "entries[22].title": "bd2b1e43746680e8",
-      "entries[23].title": "6cd7ff5c478328ee",
-      "entries[24].title": "f7fbb77c7c1922c0",
-      "entries[25].title": "d4e5408dd4719aec",
-      "entries[26].title": "07ea7ec1ef579a94",
-      "entries[27].title": "ed0674be215ad806",
-      "entries[28].title": "d6f9928df8c50754",
-      "entries[29].title": "40ea9e5342c4b768",
-      "entries[30].title": "9badcead4a41e3bc",
-      "entries[31].title": "eec6375eb522f0fa",
-      "entries[32].title": "ab3c987f1fb67965",
-      "entries[33].title": "77704c65ca4d6417",
-      "entries[34].title": "6323fe6e0bf8b33d",
-      "entries[0].html": "dac0166874c3a006",
-      "entries[1].html": "0b810f5c5826a09c",
-      "entries[2].html": "be91b8d36e88de63",
-      "entries[3].html": "dab8057802b00933",
-      "entries[4].html": "1c439566267b564e",
-      "entries[5].html": "0e5e366e4cdd970c",
-      "entries[6].html": "d8525c7fd076c2bd",
-      "entries[7].html": "028021b55c69ef31",
-      "entries[8].html": "ebbbd25eea584d32",
-      "entries[9].html": "d65d7cee42f8267a",
-      "entries[10].html": "42fdf0b1b575c80e",
-      "entries[11].html": "b39bc876b593017f",
-      "entries[12].html": "1e450b3d0652ad1c",
-      "entries[13].html": "16bf491c43c6c2ec",
-      "entries[14].html": "53fab0c44011b06c",
-      "entries[15].html": "1a7cc7c19667af3a",
-      "entries[16].html": "cbbd753c5b82b739",
-      "entries[17].html": "902a7976f6fd9ce3",
-      "entries[18].html": "9654c8fefc4ec20d",
-      "entries[19].html": "c5008bfca24b3dd0",
-      "entries[20].html": "298982d244ce1acf",
-      "entries[21].html": "4eef6a45a41574f3",
-      "entries[22].html": "549a41759166114f",
-      "entries[23].html": "ffb6c9e1c95fcbbf",
-      "entries[24].html": "4e9b66e3336ac043",
-      "entries[25].html": "9d28959653ec2847",
-      "entries[26].html": "c90f96fe4812d9e5",
-      "entries[27].html": "43338fc720259cdd",
-      "entries[28].html": "dbcd4a92465465eb",
-      "entries[29].html": "bd050e6b6b7f7794",
-      "entries[30].html": "01b3c49f50abc8c4",
-      "entries[31].html": "4d37ce4cf6e4e369",
-      "entries[32].html": "4e839a1b00002731",
-      "entries[33].html": "6124750cc6599c4e",
-      "entries[34].html": "df94c532f7ca4788"
+      "entries[0].title": "b8f327239534426f",
+      "entries[1].title": "2451a88be1f7eb81",
+      "entries[2].title": "c6ae82bfd46a0116",
+      "entries[3].title": "0dd7c3a21891da62",
+      "entries[4].title": "df914f94ba21f41c",
+      "entries[5].title": "818f8619b90bbff7",
+      "entries[6].title": "3ea5044440277fa4",
+      "entries[7].title": "9b88c68193ea824b",
+      "entries[8].title": "831f55a0c0002445",
+      "entries[9].title": "4d82b230a4429c92",
+      "entries[10].title": "4aded94e1e9caac0",
+      "entries[11].title": "5859ad68be571edf",
+      "entries[12].title": "8eb6825b841506b8",
+      "entries[13].title": "60a9aeb699672d6a",
+      "entries[14].title": "37846659d5335048",
+      "entries[15].title": "80e364aef748592c",
+      "entries[16].title": "a3d404132831f51e",
+      "entries[17].title": "7289b9300e516c55",
+      "entries[18].title": "ce41d7074e588601",
+      "entries[19].title": "86dfe90e4c6c417f",
+      "entries[20].title": "48b1424bda89e24d",
+      "entries[21].title": "9e61de1228472237",
+      "entries[22].title": "f43d0b6c0e2e1e8a",
+      "entries[23].title": "3451c91f21e7d3c9",
+      "entries[24].title": "bd2b1e43746680e8",
+      "entries[25].title": "6cd7ff5c478328ee",
+      "entries[26].title": "f7fbb77c7c1922c0",
+      "entries[27].title": "d4e5408dd4719aec",
+      "entries[28].title": "07ea7ec1ef579a94",
+      "entries[29].title": "ed0674be215ad806",
+      "entries[30].title": "d6f9928df8c50754",
+      "entries[31].title": "40ea9e5342c4b768",
+      "entries[32].title": "9badcead4a41e3bc",
+      "entries[33].title": "eec6375eb522f0fa",
+      "entries[34].title": "ab3c987f1fb67965",
+      "entries[35].title": "77704c65ca4d6417",
+      "entries[36].title": "6323fe6e0bf8b33d",
+      "entries[0].html": "37ff706fa37f8c68",
+      "entries[1].html": "7154b2440ebcece3",
+      "entries[2].html": "dac0166874c3a006",
+      "entries[3].html": "0b810f5c5826a09c",
+      "entries[4].html": "be91b8d36e88de63",
+      "entries[5].html": "dab8057802b00933",
+      "entries[6].html": "1c439566267b564e",
+      "entries[7].html": "0e5e366e4cdd970c",
+      "entries[8].html": "d8525c7fd076c2bd",
+      "entries[9].html": "028021b55c69ef31",
+      "entries[10].html": "ebbbd25eea584d32",
+      "entries[11].html": "d65d7cee42f8267a",
+      "entries[12].html": "42fdf0b1b575c80e",
+      "entries[13].html": "b39bc876b593017f",
+      "entries[14].html": "1e450b3d0652ad1c",
+      "entries[15].html": "16bf491c43c6c2ec",
+      "entries[16].html": "53fab0c44011b06c",
+      "entries[17].html": "1a7cc7c19667af3a",
+      "entries[18].html": "cbbd753c5b82b739",
+      "entries[19].html": "902a7976f6fd9ce3",
+      "entries[20].html": "9654c8fefc4ec20d",
+      "entries[21].html": "c5008bfca24b3dd0",
+      "entries[22].html": "298982d244ce1acf",
+      "entries[23].html": "4eef6a45a41574f3",
+      "entries[24].html": "549a41759166114f",
+      "entries[25].html": "ffb6c9e1c95fcbbf",
+      "entries[26].html": "4e9b66e3336ac043",
+      "entries[27].html": "9d28959653ec2847",
+      "entries[28].html": "c90f96fe4812d9e5",
+      "entries[29].html": "43338fc720259cdd",
+      "entries[30].html": "dbcd4a92465465eb",
+      "entries[31].html": "bd050e6b6b7f7794",
+      "entries[32].html": "01b3c49f50abc8c4",
+      "entries[33].html": "4d37ce4cf6e4e369",
+      "entries[34].html": "4e839a1b00002731",
+      "entries[35].html": "6124750cc6599c4e",
+      "entries[36].html": "df94c532f7ca4788"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "locale": "ru",
   "source_path": "/topic/speculative-decoding",
-  "source_hash": "14ed9c9a8603ec8e774831e43dd6f8030db89e8150749f42be8166c654abf58f",
-  "translated_at": "2026-12-08T18:14:29.761879+00:00",
+  "source_hash": "6c2eebf8f14c2dfe00e2778affedd556166b5c4d8be317efaa94b1355f8817e0",
+  "translated_at": "2026-12-11T18:19:30.998794+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding",
@@ -40,7 +40,7 @@
       "key": "draft-methods",
       "title": "Выбор и настройка метода черновой генерации под модель и ускоритель",
       "summary": "Метод черновой генерации выбирают под нагрузку и настраивают под бюджет сервинга; недавние работы повышают принятие для структурированного вывода, калиброванных черновиков и повторяющегося текста, а также совмещают генерацию черновика с проверкой.",
-      "count": 11
+      "count": 12
     },
     {
       "key": "agent-context",
@@ -50,6 +50,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-11-zaya-single-forward-self-speculation",
+      "topic": "speculative-decoding",
+      "date": "2026-12-11",
+      "title": "Один набор весов составляет черновик диффузией и проверяет его авторегрессивно за один прямой проход",
+      "theme": "draft-methods",
+      "html": "<p><strong>ZAYA1.5-8B-Diffusion</strong> от Zyphra (8,8 млрд параметров всего, 1,3 млрд активных) обходится без отдельной черновой модели: каждый прямой проход проверяет текущий черновик токен за токеном и составляет следующие 7 токенов с помощью блока маскированной диффузии. vLLM поддерживает модель с нулевого дня на NVIDIA Blackwell, H200, DGX Spark и AMD MI355X/MI350X.</p>\n<p>Данные vLLM в сравнении с той же моделью при авторегрессивном декодировании:</p>\n<ul><li><strong>EnterpriseOps-Gym</strong> (649 многошаговых задач с вызовом инструментов): выполнен в 3,1 раза быстрее на GB200 при том же результате.</li><li><strong>Один GB300:</strong> пропускная способность выше в 2,2 раза при 1 запросе и в 1,7 раза при 128.</li></ul>\n<p>Ограничения: на AMD этот режим обслуживает не более 256 запросов одновременно, а DGX Spark требует, чтобы в обработке находилось меньше 32 запросов.</p>",
+      "evidence": [
+        {
+          "sid": "5c78dedf260d6ba3",
+          "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-12-08-loopmax-looped-self-draft",
       "topic": "speculative-decoding",
@@ -365,8 +385,8 @@
       "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
   ],
-  "entry_count": 17,
-  "latest_entry_date": "2026-12-08",
+  "entry_count": 18,
+  "latest_entry_date": "2026-12-11",
   "solutions": [],
   "obstacles": [
     {
@@ -376,6 +396,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "5c78dedf260d6ba3",
+      "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass"
+    },
     {
       "sid": "1b5da3b0ee3bb085",
       "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers"
@@ -445,7 +469,7 @@
       "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer"
     }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -461,40 +485,42 @@
       "themes[0].summary": "5f1d32f11a2712ff",
       "themes[1].summary": "b733e8d75ab03f92",
       "themes[2].summary": "708dfc705e432f6c",
-      "entries[0].title": "e0b8e41f1ab81edf",
-      "entries[1].title": "8f468708c02850e4",
-      "entries[2].title": "6783d7709584c5d8",
-      "entries[3].title": "1fc3691a21303493",
-      "entries[4].title": "5f63fb6e74be55e8",
-      "entries[5].title": "cbcdc34654afa11d",
-      "entries[6].title": "5048d3b03508b1b6",
-      "entries[7].title": "ff547024d15ba5c0",
-      "entries[8].title": "00e67a641d7c01ad",
-      "entries[9].title": "6b858545729e9e66",
-      "entries[10].title": "884373db7ae802fd",
-      "entries[11].title": "8786d4700d45fb03",
-      "entries[12].title": "847fcf1f6c75beaf",
-      "entries[13].title": "698d8a312f7bef40",
-      "entries[14].title": "081a45f0d217dca2",
-      "entries[15].title": "909deed84a90da5f",
-      "entries[16].title": "28ea3bff58eb937e",
-      "entries[0].html": "3c27682775928b1f",
-      "entries[1].html": "a67145966007023f",
-      "entries[2].html": "7998ec6fae5bbc62",
-      "entries[3].html": "ac1294f595d9ac55",
-      "entries[4].html": "02a1b193af52b87a",
-      "entries[5].html": "bd97e675647dcf72",
-      "entries[6].html": "0a371213ac7e6062",
-      "entries[7].html": "26f94245c0544a9b",
-      "entries[8].html": "edd675e2697b8ed6",
-      "entries[9].html": "0c7b5494eadf61b8",
-      "entries[10].html": "901cc06da10ce725",
-      "entries[11].html": "7248515bfb6a7c8a",
-      "entries[12].html": "31c0999f044eab59",
-      "entries[13].html": "e153e831966b557a",
-      "entries[14].html": "ceab62c6000fff65",
-      "entries[15].html": "b178d4a726c93220",
-      "entries[16].html": "3eaaa91fbb2f27ec"
+      "entries[0].title": "4ab1051475099815",
+      "entries[1].title": "e0b8e41f1ab81edf",
+      "entries[2].title": "8f468708c02850e4",
+      "entries[3].title": "6783d7709584c5d8",
+      "entries[4].title": "1fc3691a21303493",
+      "entries[5].title": "5f63fb6e74be55e8",
+      "entries[6].title": "cbcdc34654afa11d",
+      "entries[7].title": "5048d3b03508b1b6",
+      "entries[8].title": "ff547024d15ba5c0",
+      "entries[9].title": "00e67a641d7c01ad",
+      "entries[10].title": "6b858545729e9e66",
+      "entries[11].title": "884373db7ae802fd",
+      "entries[12].title": "8786d4700d45fb03",
+      "entries[13].title": "847fcf1f6c75beaf",
+      "entries[14].title": "698d8a312f7bef40",
+      "entries[15].title": "081a45f0d217dca2",
+      "entries[16].title": "909deed84a90da5f",
+      "entries[17].title": "28ea3bff58eb937e",
+      "entries[0].html": "968521c2be3b37ff",
+      "entries[1].html": "3c27682775928b1f",
+      "entries[2].html": "a67145966007023f",
+      "entries[3].html": "7998ec6fae5bbc62",
+      "entries[4].html": "ac1294f595d9ac55",
+      "entries[5].html": "02a1b193af52b87a",
+      "entries[6].html": "bd97e675647dcf72",
+      "entries[7].html": "0a371213ac7e6062",
+      "entries[8].html": "26f94245c0544a9b",
+      "entries[9].html": "edd675e2697b8ed6",
+      "entries[10].html": "0c7b5494eadf61b8",
+      "entries[11].html": "901cc06da10ce725",
+      "entries[12].html": "7248515bfb6a7c8a",
+      "entries[13].html": "31c0999f044eab59",
+      "entries[14].html": "e153e831966b557a",
+      "entries[15].html": "ceab62c6000fff65",
+      "entries[16].html": "b178d4a726c93220",
+      "entries[17].html": "3eaaa91fbb2f27ec"
     }
   }
 }

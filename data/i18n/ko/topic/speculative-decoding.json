@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/speculative-decoding",
-  "source_hash": "14ed9c9a8603ec8e774831e43dd6f8030db89e8150749f42be8166c654abf58f",
-  "translated_at": "2026-12-08T18:13:57.999902+00:00",
+  "source_hash": "6c2eebf8f14c2dfe00e2778affedd556166b5c4d8be317efaa94b1355f8817e0",
+  "translated_at": "2026-12-11T18:19:02.403584+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding",
@@ -40,7 +40,7 @@
       "key": "draft-methods",
       "title": "모델과 가속기별로 초안 방식을 고르고 튜닝하기",
       "summary": "초안 방식은 서빙 예산에 맞춰 튜닝하는 워크로드별 선택이다. 최근 연구는 구조화된 출력, 보정된 초안, 반복적인 텍스트에서 채택률을 높이고 초안 생성과 검증을 겹쳐 수행한다.",
-      "count": 11
+      "count": 12
     },
     {
       "key": "agent-context",
@@ -50,6 +50,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-11-zaya-single-forward-self-speculation",
+      "topic": "speculative-decoding",
+      "date": "2026-12-11",
+      "title": "하나의 가중치로 디퓨전 방식으로 초안을 만들고 단일 포워드 패스에서 자기회귀 방식으로 검증한다",
+      "theme": "draft-methods",
+      "html": "<p>Zyphra의 <strong>ZAYA1.5-8B-Diffusion</strong>(전체 88억, 활성 13억 파라미터)은 별도의 드래프트 모델을 없앴다. 포워드 패스 한 번마다 현재 초안을 토큰 단위로 검증하고, 마스크드 디퓨전 블록으로 다음 토큰 7개의 초안을 작성한다. vLLM은 NVIDIA Blackwell, H200, DGX Spark, AMD MI355X/MI350X에서 출시 첫날부터 이를 지원한다.</p>\n<p>vLLM이 보고한 결과로, 같은 모델을 자기회귀 방식으로 디코딩한 경우와 비교한 수치다.</p>\n<ul><li><strong>EnterpriseOps-Gym</strong>(다단계 툴 호출 작업 649개): 같은 점수에서 GB200 기준 3.1배 빠르게 완료했다.</li><li><strong>GB300 한 대:</strong> 요청 1개일 때 처리량 2.2배, 128개일 때 1.7배.</li></ul>\n<p>제약: AMD에서는 이 모드가 한 번에 최대 256개 요청까지만 처리하며, DGX Spark는 동시 처리 요청이 32개 미만이어야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "5c78dedf260d6ba3",
+          "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-12-08-loopmax-looped-self-draft",
       "topic": "speculative-decoding",
@@ -365,8 +385,8 @@
       "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
   ],
-  "entry_count": 17,
-  "latest_entry_date": "2026-12-08",
+  "entry_count": 18,
+  "latest_entry_date": "2026-12-11",
   "solutions": [],
   "obstacles": [
     {
@@ -376,6 +396,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "5c78dedf260d6ba3",
+      "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass"
+    },
     {
       "sid": "1b5da3b0ee3bb085",
       "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers"
@@ -445,7 +469,7 @@
       "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer"
     }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -461,40 +485,42 @@
       "themes[0].summary": "5f1d32f11a2712ff",
       "themes[1].summary": "b733e8d75ab03f92",
       "themes[2].summary": "708dfc705e432f6c",
-      "entries[0].title": "e0b8e41f1ab81edf",
-      "entries[1].title": "8f468708c02850e4",
-      "entries[2].title": "6783d7709584c5d8",
-      "entries[3].title": "1fc3691a21303493",
-      "entries[4].title": "5f63fb6e74be55e8",
-      "entries[5].title": "cbcdc34654afa11d",
-      "entries[6].title": "5048d3b03508b1b6",
-      "entries[7].title": "ff547024d15ba5c0",
-      "entries[8].title": "00e67a641d7c01ad",
-      "entries[9].title": "6b858545729e9e66",
-      "entries[10].title": "884373db7ae802fd",
-      "entries[11].title": "8786d4700d45fb03",
-      "entries[12].title": "847fcf1f6c75beaf",
-      "entries[13].title": "698d8a312f7bef40",
-      "entries[14].title": "081a45f0d217dca2",
-      "entries[15].title": "909deed84a90da5f",
-      "entries[16].title": "28ea3bff58eb937e",
-      "entries[0].html": "3c27682775928b1f",
-      "entries[1].html": "a67145966007023f",
-      "entries[2].html": "7998ec6fae5bbc62",
-      "entries[3].html": "ac1294f595d9ac55",
-      "entries[4].html": "02a1b193af52b87a",
-      "entries[5].html": "bd97e675647dcf72",
-      "entries[6].html": "0a371213ac7e6062",
-      "entries[7].html": "26f94245c0544a9b",
-      "entries[8].html": "edd675e2697b8ed6",
-      "entries[9].html": "0c7b5494eadf61b8",
-      "entries[10].html": "901cc06da10ce725",
-      "entries[11].html": "7248515bfb6a7c8a",
-      "entries[12].html": "31c0999f044eab59",
-      "entries[13].html": "e153e831966b557a",
-      "entries[14].html": "ceab62c6000fff65",
-      "entries[15].html": "b178d4a726c93220",
-      "entries[16].html": "3eaaa91fbb2f27ec"
+      "entries[0].title": "4ab1051475099815",
+      "entries[1].title": "e0b8e41f1ab81edf",
+      "entries[2].title": "8f468708c02850e4",
+      "entries[3].title": "6783d7709584c5d8",
+      "entries[4].title": "1fc3691a21303493",
+      "entries[5].title": "5f63fb6e74be55e8",
+      "entries[6].title": "cbcdc34654afa11d",
+      "entries[7].title": "5048d3b03508b1b6",
+      "entries[8].title": "ff547024d15ba5c0",
+      "entries[9].title": "00e67a641d7c01ad",
+      "entries[10].title": "6b858545729e9e66",
+      "entries[11].title": "884373db7ae802fd",
+      "entries[12].title": "8786d4700d45fb03",
+      "entries[13].title": "847fcf1f6c75beaf",
+      "entries[14].title": "698d8a312f7bef40",
+      "entries[15].title": "081a45f0d217dca2",
+      "entries[16].title": "909deed84a90da5f",
+      "entries[17].title": "28ea3bff58eb937e",
+      "entries[0].html": "968521c2be3b37ff",
+      "entries[1].html": "3c27682775928b1f",
+      "entries[2].html": "a67145966007023f",
+      "entries[3].html": "7998ec6fae5bbc62",
+      "entries[4].html": "ac1294f595d9ac55",
+      "entries[5].html": "02a1b193af52b87a",
+      "entries[6].html": "bd97e675647dcf72",
+      "entries[7].html": "0a371213ac7e6062",
+      "entries[8].html": "26f94245c0544a9b",
+      "entries[9].html": "edd675e2697b8ed6",
+      "entries[10].html": "0c7b5494eadf61b8",
+      "entries[11].html": "901cc06da10ce725",
+      "entries[12].html": "7248515bfb6a7c8a",
+      "entries[13].html": "31c0999f044eab59",
+      "entries[14].html": "e153e831966b557a",
+      "entries[15].html": "ceab62c6000fff65",
+      "entries[16].html": "b178d4a726c93220",
+      "entries[17].html": "3eaaa91fbb2f27ec"
     }
   }
 }
