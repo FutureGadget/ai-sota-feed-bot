@@ -39,6 +39,11 @@
   "brief_source": "778f43b82dfa0135",
   "written_at": "2026-12-11T07:09:43.366070+00:00"
  },
+ "5232e4b68b587092": {
+  "brief": "Hugging Face introduced hf-s3ream, an open-source tool that copies large datasets from S3 into a Hugging Face Storage Bucket, run as parallel jobs on HF Jobs so the data never passes through the user's machine or network. It can be started from the hf CLI as an extension or from the hf-s3ream Space, and the copy keeps running if the terminal or browser is closed, with progress and cost shown live and a plan with estimated time and cost given before starting. Writes use Xet, which uploads only chunks the storage does not already hold, so retries and reruns avoid re-uploading stored data. In the largest test, the tool copied more than 1,000 TiB across 11.7 million files in under 6 hours for less than $1 of Jobs per TiB.",
+  "brief_source": "ba4b2670d8e5b712",
+  "written_at": "2026-12-11T12:09:07.527883+00:00"
+ },
  "52586a3c1da9dd72": {
   "brief": "Rust Anything does not translate code itself; a coding agent writes the Rust port. The tool records what the original code returns, throws and prints for generated and supplied inputs, then replays every recorded case against the port. A port is accepted only when all cases match and checks including fmt, clippy, cargo test, an unsafe check and a stub check pass. Developers can also record cases from their existing test suite, for example with npx jest or pytest, and pin the clock and random numbers on both sides for date-dependent code. The project reports 13.8K GitHub stars and recommends profiling first, since a small function called one call at a time across the bridge can run slower than the original JIT-compiled code.",
   "brief_source": "4f8fb0db7da43ea7",
@@ -208,6 +213,11 @@
   "brief": "The GitHub repository JamesDimachkie/make-the-film provides an agent skill for coding agents such as Claude Code, Codex and Cursor. It is aimed at generating short films and motion graphics with picture and sound kept in sync, starting from an open-ended brief. The project is tagged with ffmpeg, OpenGL, shaders and video-generation topics, indicating a rendering pipeline built on those tools. The repository is public under the Apache-2.0 license, has 492 stars and 43 forks, and contains a skills/make-the-film directory and examples. The scraped page does not include the skill's setup steps, supported versions, or output specifications.",
   "brief_source": "b08f049189c3e1be",
   "written_at": "2026-12-04T22:07:19.368133+00:00"
+ },
+ "5b7bc3efb47b99e0": {
+  "brief": "The piece presents nine core equations as the mechanisms behind coding agents such as Claude Code, Codex and OpenCode, covering what they remember, retrieve, trust and cost. It explains that the model's context window W must hold the system prompt, conversation history and the pending answer, so agents summarize or drop older turns as the limit nears, which can cause earlier files to be forgotten. For retrieval, embedding-based indexing ranks code chunks by cosine similarity, which can surface functions that do not contain the query's keywords, while grep-style ranking uses BM25, where rare terms such as RateLimitError carry more weight than common ones. The article also covers attention weighting with softmax and the square-root scaling, tree diffs that compare only changed syntax nodes, and how temperature controls whether an agent picks the top token or varies its output across runs.",
+  "brief_source": "d0f51b1af8ba1b40",
+  "written_at": "2026-12-11T12:09:04.251371+00:00"
  },
  "5b8c7237fc49b3c5": {
   "brief": "The study tests whether the convergence reported in Plato's Key, where factual representations transfer between language models via a single affine transformation, is merely an artifact of overlapping pretraining data. The authors transfer embeddings across four models: three English models (HPLT English, GPT-Neo, Phi-2) and HPLT Korean. On 1,200 subject-disjoint factual swaps, HPLT English to HPLT Korean reached 37.9% accuracy and the reverse direction 34.6%, against random baselines of 4.7% and 2.9%. Cross-language transfer nonetheless performed worse than English-to-English transfer, by 16.0 points when HPLT Korean was paired with HPLT English and 17.8 points when paired with Phi-2. Linear CKA analysis also showed the English models' representations are more similar to each other than to HPLT Korean's, which the authors attribute either to training data overlap among the English models or to a structural gap between English and Korean.",
