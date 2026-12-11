@@ -1,12 +1,12 @@
 {
  "slug": "nano-banana",
  "label": "Nano Banana",
- "item_count": 6,
- "day_count": 2,
+ "item_count": 7,
+ "day_count": 3,
  "source_count": 5,
  "first_seen": "2026-12-08T17:00:00+00:00",
- "last_updated": "2026-12-09T20:15:30.756958+00:00",
- "generated_at": "2026-12-10T00:17:47.449266+00:00",
+ "last_updated": "2026-12-10T08:17:45.311460+00:00",
+ "generated_at": "2026-12-11T00:14:13.590588+00:00",
  "sources": [
   "google_cloud_blog",
   "latent_space",
@@ -86,19 +86,35 @@
      "editor_note": "An early downstream use: a WebGL2 Live2D studio whose 47-part character rig was made with Nano Banana 3."
     }
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "items": [
+    {
+     "title": "banana3-25d-parallax: Turn ONE flat image into a 60fps 2.5D parallax reel using Nano Banana 3 native RGBA layer decomposition — real 3D depth, auto-inpainted...",
+     "url": "https://github.com/maobao-ai/banana3-25d-parallax",
+     "source": "skill_radar_launches",
+     "type": "news",
+     "summary_1line": "A GitHub repository, banana3-25d-parallax, is an MIT-licensed Antigravity Agent Skill that turns one flat image into a 60fps 2.5D parallax reel, with 223 stars and 21 forks.",
+     "why_it_matters": "Matches feed focus: agent.",
+     "sid": "6a5a0a6abc2ae6a5",
+     "published": "2026-12-10T08:17:45.311460+00:00",
+     "editor_note": "A second downstream use, two days after launch: an agent skill that animates one flat image as a 2.5D parallax reel from the model's RGBA layer decomposition, at 223 stars."
+    }
+   ]
   }
  ],
  "editorial": {
-  "tldr": "Google announced Nano Banana 3 on December 8, an image model built around editing: it changes individual parts of an image, cuts transparent backgrounds, splits an image into layers and returns layered SVG with editable text through the API. A developer guide followed the same day, and the model is in the Gemini API, AI Studio, the Gemini app and Gemini for business.",
+  "tldr": "Google announced Nano Banana 3 on December 8, an image model built around editing: part-level edits, transparent backgrounds, layer splits and layered SVG with editable text through the API, with a developer guide the same day. A day later Google's Philipp Schmid said it also returns 2D segmentation, depth and 3D surface normals as pixel-aligned PNGs.",
   "stale": false,
-  "whats_new": "Google's Philipp Schmid says Nano Banana 3 also does promptable visual perception, returning 2D segmentation, depth and 3D surface normals as pixel-aligned PNGs, and a first open-source project already ships a rig built with it.",
+  "whats_new": "A second open-source project now builds on Nano Banana 3's layer splitting: banana3-25d-parallax, an MIT-licensed agent skill that turns one flat image into a 60fps 2.5D parallax reel.",
   "why_it_matters": "One API model now covers image generation, masked edits, layer and SVG export and perception outputs, work that pipelines usually split across a generator, a segmentation model and a vectorizer.",
   "take_for_builders": "If your image pipeline chains a generator with separate background removal, segmentation or vectorization steps, test Nano Banana 3's masks, layer splits and SVG output on your own assets before removing any of them; the segmentation claim comes from Google and is not independently confirmed.",
   "status": {
    "state": "Shipping",
    "tone": "launch",
    "changed": "2026-12-08",
-   "detail": "Nano Banana 3 is available to developers through the API and generally available in Gemini for business."
+   "detail": "Nano Banana 3 is available to developers through the API and generally available in Gemini for business; community projects started building on it within two days."
   },
   "beats": [
    {
@@ -121,13 +137,22 @@
     ]
    },
    {
+    "kicker": "PERCEPTION",
+    "tone": "rising",
+    "headline": "Segmentation, depth and surface normals come from the same model",
+    "summary": "Schmid reports promptable visual perception and a six-benchmark segmentation claim that only Google has made so far.",
+    "sids": [
+     "a3e25d9c2f01ec3b"
+    ]
+   },
+   {
     "kicker": "NOW",
     "tone": "now",
-    "headline": "Perception outputs surface and a first project builds on the model",
-    "summary": "Schmid reports segmentation, depth and surface normals from the same model; a Live2D studio repository lists a 47-part Nano Banana 3 rig.",
+    "headline": "Open-source projects start building on the layer output",
+    "summary": "A Live2D studio lists a 47-part Nano Banana 3 rig, and a parallax skill uses the model's RGBA layer decomposition.",
     "sids": [
-     "a3e25d9c2f01ec3b",
-     "a726cbb41d8dd488"
+     "a726cbb41d8dd488",
+     "6a5a0a6abc2ae6a5"
     ]
    }
   ],
@@ -135,8 +160,9 @@
    "Does an independent benchmark confirm the claim that Nano Banana 3 beats other top zero-shot models on six segmentation benchmarks?",
    "What does Google charge per image for layered SVG, layer splits and 8K upscaling?",
    "Are the segmentation, depth and surface-normal outputs documented API features or prompt-level behavior?",
-   "How well does layered SVG output hold up on dense text and complex layouts in production use?"
+   "How well does layered SVG output hold up on dense text and complex layouts in production use?",
+   "Do the layer splits stay clean enough for animation on images outside the community projects' own demos?"
   ],
-  "generated_at": "2026-12-10T00:12:33Z"
+  "generated_at": "2026-12-11T00:13:13Z"
  }
 }

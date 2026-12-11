@@ -1,12 +1,12 @@
 {
  "slug": "kimi-k3-1",
  "label": "Kimi K3.1",
- "item_count": 4,
- "day_count": 3,
+ "item_count": 6,
+ "day_count": 4,
  "source_count": 2,
  "first_seen": "2026-12-01T00:00:00+00:00",
- "last_updated": "2026-12-07T19:03:50+00:00",
- "generated_at": "2026-12-10T00:17:47.449266+00:00",
+ "last_updated": "2026-12-10T03:00:00+00:00",
+ "generated_at": "2026-12-11T00:14:13.590588+00:00",
  "sources": [
   "search_cn_open_weight_labs",
   "vllm_blog"
@@ -67,37 +67,68 @@
      "editor_note": "A host adds third-party safety monitoring to K3.1 Pro, the first safety item in the thread."
     }
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "items": [
+    {
+     "title": "Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300",
+     "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin",
+     "source": "vllm_blog",
+     "type": "news",
+     "summary_1line": "vLLM with Dynamo on NVIDIA Vera Rubin NVL72 serves Kimi K3.1 Pro at up to 8.08× the per-GPU throughput of GB300 NVL72 at the same interactivity, per SemiAnalysis AgentX.",
+     "sid": "32a12b50a36d6891",
+     "published": "2026-12-10T00:00:00+00:00",
+     "editor_note": "First hardware-generation serving number: per-GPU throughput on Vera Rubin NVL72 against GB300 NVL72."
+    },
+    {
+     "title": "China’s Kimi K3.1 Pro matches Claude Mythos 5 in cyber tests, UK researchers find — and anyone can download it",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONF90dE9VNnNJaEhlczBWQklNM19YY3l0WE9NcVAtaUs1bThUUTBjRGZabl9Td1dZUVF2SjZkMDRDUmpmTXdWRmZoM3Jxa0ZaLUNWUWM4eUFUZV9ZQzYta3NhZ1k2c0hQejZkcGNoYldZWVE5N0VINzdBa2NBa2c5b1dFUnVmRUx1SC1oVnBremlXenJQaUdwTnJhTTd3Q2w2bWdKUURaUk5GOWJKanBCb0JnV1BnaEE?oc=5",
+     "source": "search_cn_open_weight_labs",
+     "type": "news",
+     "summary_1line": "UK researchers report that China's open-weight Kimi K3.1 Pro matches Claude Mythos 5 on cyber tests, and the model can be downloaded by anyone.",
+     "sid": "ce4dfbbd3a147698",
+     "published": "2026-12-10T03:00:00+00:00",
+     "editor_note": "First third-party capability evaluation in the thread, and the first naming a frontier US model as the match."
+    }
+   ]
   }
  ],
  "editorial": {
-  "tldr": "Moonshot published the full Kimi K3.1 Pro weights on Hugging Face on Nov 2, and on Dec 1 Inferact and Red Hat AI released DSpark, a speculative decoding draft model for it in vLLM. On Dec 4 MiniMax M4 was reported to match K3.1 Pro on the Artificial Analysis Intelligence Index at under half the cost.",
+  "tldr": "Moonshot published the full Kimi K3.1 Pro weights on Hugging Face on Nov 2, and on Dec 1 Inferact and Red Hat AI released DSpark, a speculative decoding draft model for it in vLLM. On Dec 4 MiniMax M4 was reported to match it on the Artificial Analysis Intelligence Index at under half the cost, and on Dec 7 Baseten was reported to have added Goodfire safety monitors to its hosted version.",
   "stale": false,
-  "whats_new": "Baseten has added Goodfire safety monitors to its hosted Kimi K3.1 Pro, per a Dec 7 report from The Defiant that gives no further detail.",
-  "why_it_matters": "K3.1 Pro is now an open-weight model with a growing hosted layer around it: a vLLM draft model for faster self-hosted decoding, and a hosted endpoint that adds third-party safety monitoring.",
-  "take_for_builders": "If you buy K3.1 Pro hosted and need runtime safety monitoring, ask Baseten what the Goodfire monitors check before relying on them; if you self-host on vLLM, benchmark DSpark on your own prompts before enabling it.",
+  "whats_new": "UK researchers report that the open-weight Kimi K3.1 Pro matches Claude Mythos 5 on cyber tests; the same day vLLM reported up to 8.08× the per-GPU throughput of GB300 NVL72 serving it on NVIDIA Vera Rubin NVL72.",
+  "why_it_matters": "A model anyone can download is now reported level with Claude Mythos 5 on cyber tasks, so any safeguard on K3.1 Pro lives in the host or your own stack, not in access to the weights.",
+  "take_for_builders": "If you self-host K3.1 Pro behind an agent with shell or network tools, add your own cyber-misuse guardrails now, because the weights ship without a provider-side filter; on hosted endpoints, ask what the safety monitors check.",
   "status": {
-   "state": "Open weights · hosted add-ons growing",
-   "tone": "rising",
-   "changed": "2026-12-07",
-   "detail": "The model is matched on price-performance by MiniMax M4, while hosts and tooling vendors keep adding serving and safety features around it; none of the newest reports is a Moonshot announcement.",
+   "state": "Open weights · cyber parity reported",
+   "tone": "turn",
+   "changed": "2026-12-10",
+   "detail": "The thread has moved from serving and price-performance to capability risk: a UK cyber evaluation puts the downloadable model level with Claude Mythos 5, while vLLM keeps publishing serving numbers for it.",
    "track": [
     {
      "label": "Open weights, unbeaten",
      "detail": "Nov 2–Dec 3",
      "tone": "rising",
-     "weight": 70
+     "weight": 62
     },
     {
      "label": "Matched by MiniMax M4",
      "detail": "Dec 4–6",
-     "tone": "turn",
-     "weight": 15
+     "tone": "neutral",
+     "weight": 13
     },
     {
      "label": "Safety monitors on Baseten",
-     "detail": "Dec 7 → now",
+     "detail": "Dec 7–9",
+     "tone": "rising",
+     "weight": 13
+    },
+    {
+     "label": "Cyber parity with Mythos 5 reported",
+     "detail": "Dec 10 → now",
      "tone": "now",
-     "weight": 15
+     "weight": 12
     }
    ]
   },
@@ -105,15 +136,16 @@
    {
     "kicker": "SERVING STACK",
     "tone": "rising",
-    "headline": "Inferact and Red Hat AI ship DSpark, a speculative decoding draft model for K3.1 Pro",
-    "summary": "The vLLM post reports a 5.566 acceptance length on GSM8K for the Kimi checkpoint.",
+    "headline": "vLLM gets a draft model for K3.1 Pro, then Vera Rubin serving numbers",
+    "summary": "DSpark reports a 5.566 acceptance length on GSM8K; the Dec 10 post reports up to 8.08× GB300 NVL72's per-GPU throughput at the same interactivity, per SemiAnalysis AgentX.",
     "sids": [
-     "7614136c26e5a116"
+     "7614136c26e5a116",
+     "32a12b50a36d6891"
     ]
    },
    {
-    "kicker": "THE TURN",
-    "tone": "turn",
+    "kicker": "PRICE PRESSURE",
+    "tone": "neutral",
     "headline": "MiniMax M4 reportedly matches K3.1 Pro's index score at under half the cost",
     "summary": "Both Dec 4 items come from Crypto Briefing; the one crediting K3.1 Pro with matching a US model in 93 days names neither the model nor the benchmark.",
     "sids": [
@@ -122,22 +154,31 @@
     ]
    },
    {
-    "kicker": "NOW",
-    "tone": "now",
+    "kicker": "SAFETY LAYER",
+    "tone": "rising",
     "headline": "Baseten adds Goodfire safety monitors to hosted K3.1 Pro",
     "summary": "The report names the host and the monitoring vendor but not what the monitors detect or what they cost.",
     "sids": [
      "44b596d7d340b52f"
     ]
+   },
+   {
+    "kicker": "THE TURN",
+    "tone": "turn",
+    "headline": "UK researchers find K3.1 Pro matches Claude Mythos 5 on cyber tests",
+    "summary": "The report stresses that the model is open-weight and anyone can download it; it does not name the tests in the evidence here.",
+    "sids": [
+     "ce4dfbbd3a147698"
+    ]
    }
   ],
   "open_questions": [
+   "Which UK body ran the cyber tests, and on which tasks does K3.1 Pro match Claude Mythos 5?",
+   "Do Moonshot or hosts such as Baseten restrict cyber use of K3.1 Pro in response to the UK finding?",
    "What do the Goodfire monitors on Baseten detect or block, and do they add latency or cost per request?",
    "Does Artificial Analysis itself list MiniMax M4 level with K3.1 Pro, and is the cost figure API price or cost to run the index?",
-   "Which US model and which benchmark is the 93-day claim based on?",
    "What end-to-end throughput gain does DSpark give K3.1 Pro in vLLM on production workloads?",
-   "What are the conditions on commercial use in the Kimi K3.1 Pro licence?",
-   "Does Moonshot ship a smaller K3.1 checkpoint that fits commodity serving hardware?"
+   "What are the conditions on commercial use in the Kimi K3.1 Pro licence?"
   ],
   "provenance": {
    "bfef905a384f4a6c": {
@@ -145,8 +186,11 @@
    },
    "44b596d7d340b52f": {
     "status_update": true
+   },
+   "ce4dfbbd3a147698": {
+    "status_update": true
    }
   },
-  "generated_at": "2026-12-08T00:12:30Z"
+  "generated_at": "2026-12-11T00:13:11Z"
  }
 }
