@@ -2,134 +2,140 @@
 
 Focus: AI Platform Engineering
 
-## 1. Introducing GPT‑6.3 Astra
-- Type: news | Source: openai_blog
-- URL: https://openai.com/index/introducing-gpt-6-3-astra
-- Score: 3.999 | Reliability: 1.0
-- Why it matters: 
-
-## 2. Instructed-Retriever-2: frontier-quality search across enterprise data
-- Type: news | Source: databricks_blog
-- URL: https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data
-- Score: 3.228 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
-
-## 3. claude-code v2.1.346
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.346
-- Score: 3.19 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval, claude code.
-
-## 4. Open-sourcing Infire: Lessons from building an inference engine in Rust
-- Type: news | Source: cloudflare_blog
-- URL: https://blog.cloudflare.com/open-sourcing-infire/
-- Score: 3.104 | Reliability: 1.0
-- Why it matters: 
-
-## 5. From Page to Dossier: AI Agents for On-Call Operations | Paul Stack, Swamp Club
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/K_SJX3J5u_I
-- Score: 3.064 | Reliability: 0.833
+## 1. ACE-Music-V1-Flash: ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/ACE-Music/ACE-Music-V1-Flash
+- Score: 4.761 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 6. Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double
-- Type: news | Source: latent_space
-- URL: https://latent.space/p/decision-models-security/
-- Score: 2.89 | Reliability: 1.0
+## 2. canvi: A canvas for a tailnet: agents publish, people edit and comment
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/sybil-solutions/canvi
+- Score: 3.933 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 3. Introducing GPT‑6.3 Astra
+- Type: news | Source: openai_blog
+- URL: https://openai.com/index/introducing-gpt-6-3-astra
+- Score: 3.896 | Reliability: 1.0
 - Why it matters: 
 
-## 7. WindSage: An Agentic Sequential Expert Fusion Framework for Wind Power Forecasting under Extreme Weather
+## 4. claude-code v2.1.346
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.346
+- Score: 3.092 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval, claude code.
+
+## 5. Open-sourcing Infire: Lessons from building an inference engine in Rust
+- Type: news | Source: cloudflare_blog
+- URL: https://blog.cloudflare.com/open-sourcing-infire/
+- Score: 2.974 | Reliability: 1.0
+- Why it matters: 
+
+## 6. How Traackr built AI-native creator marketing on Databricks
+- Type: news | Source: databricks_blog
+- URL: https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks
+- Score: 2.821 | Reliability: 1.0
+- Why it matters: 
+
+## 7. When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.16954v1
-- Score: 2.888 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, eval.
+- URL: http://arxiv.org/abs/2612.16477v1
+- Score: 2.757 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, codex.
 
 ## 8. Any Image, Any GPU, One Command
 - Type: news | Source: modal_blog
 - URL: https://modal.com/blog/any-image-any-gpu
-- Score: 2.721 | Reliability: 1.0
+- Score: 2.692 | Reliability: 1.0
 - Why it matters: 
 
-## 9. Training the next Olmo with Google Cloud TPUs
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/allenai/google-cloud-neurips
-- Score: 2.639 | Reliability: 1.0
-- Why it matters: 
-
-## 10. Accurate, robust transcription for real-world audio
+## 9. Accurate, robust transcription for real-world audio
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/
-- Score: 2.579 | Reliability: 1.0
+- Score: 2.564 | Reliability: 1.0
 - Why it matters: 
 
-## 11. Easing power grid congestion
+## 10. Easing power grid congestion
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
-- Score: 2.514 | Reliability: 1.0
+- Score: 2.421 | Reliability: 1.0
 - Why it matters: 
 
-## 12. codex rust-v0.177.2
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.177.2
-- Score: 2.396 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
+## 11. Validating the Decision Basis of LLM Resume Screeners
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.17139v1
+- Score: 2.398 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
 
-## 13. Accelerate data preparation with the Amazon SageMaker AI optimizer
-- Type: news | Source: aws_ml_blog
-- URL: https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/
-- Score: 2.346 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 14. Giving defenders the advantage in the AI transition
-- Type: news | Source: claude_blog
-- URL: https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition
-- Score: 2.147 | Reliability: 1.0
-- Why it matters: 
-
-## 15. no! smaller teams still found quality of outputs to be the main issue. mid market and above found security
-- Type: opinion | Source: x_hwchase17
-- URL: https://x.com/hwchase17/status/2131379384544342266
-- Score: 2.121 | Reliability: 1.0
-- Why it matters: 
-
-## 16. MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving
+## 12. ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass
 - Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-07-mixfusion
-- Score: 2.11 | Reliability: 1.0
+- URL: https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion
+- Score: 2.389 | Reliability: 1.0
+- Why it matters: 
+
+## 13. Finding and Reading the Right Evidence: Choquet Fusion and Question-Gated Evidence Spotlighting for Domain-Specific Question Answering
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.17191v1
+- Score: 2.355 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 17. How Anthropic's engineers turn ideas into AI agents
+## 14. codex rust-v0.177.2
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.177.2
+- Score: 2.306 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 15. [AINews] Nano Banana 3: Editability is All You Need
+- Type: news | Source: latent_space
+- URL: https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/
+- Score: 2.301 | Reliability: 1.0
+- Why it matters: 
+
+## 16. How Anthropic's engineers turn ideas into AI agents
 - Type: news | Source: claude_field_notes
 - URL: https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents
-- Score: 2.102 | Reliability: 1.0
+- Score: 2.093 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 18. langgraph==1.3.2
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.2
-- Score: 2.067 | Reliability: 1.0
+## 17. Giving defenders the advantage in the AI transition
+- Type: news | Source: claude_blog
+- URL: https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition
+- Score: 2.04 | Reliability: 1.0
 - Why it matters: 
 
-## 19. Build and query Looker from Antigravity
+## 18. We open-sourced the spec for defining software factories. I'm hosting a live session to show how it works! We'll cover:
+- Type: opinion | Source: x_bholmesdev
+- URL: https://x.com/BHolmesDev/status/2131171622937567550
+- Score: 1.993 | Reliability: 1.0
+- Why it matters: 
+
+## 19. langgraph-checkpoint-sqlite==3.2.0
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointsqlite%3D%3D3.2.0
+- Score: 1.951 | Reliability: 1.0
+- Why it matters: 
+
+## 20. Build and query Looker from Antigravity
 - Type: news | Source: google_cloud_blog
 - URL: https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin/
-- Score: 1.925 | Reliability: 1.0
+- Score: 1.891 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 20. tencent/WePocketModel1.0-2B-MLX-4bit released on Hugging Face
+## 21. Wiz Previews Dev Companion for Security Checks Inside Coding Agents · cyber.hendryadrian.com
+- Type: news | Source: search_agent_engineering_news
+- URL: https://news.google.com/rss/articles/CBMiO0FVX3lxTE4yckluWTFLaG9VUmpJdXJqMlhCWkUtcHpDa1l6ZVlGOWp4b1BxaHZwd2Rfb3pCeVdQSDFV?oc=5
+- Score: 1.742 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 22. tencent/WeMM-Embedding-4B-GGUF released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/WePocketModel1.0-2B-MLX-4bit
-- Score: 1.538 | Reliability: 1.0
+- URL: https://huggingface.co/tencent/WeMM-Embedding-4B-GGUF
+- Score: 1.24 | Reliability: 1.0
 - Why it matters: 
 
-## 21. claude-agent-sdk-python v0.2.191
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.191
-- Score: 1.458 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 22. vllm v0.35.0rc1
+## 23. v0.35.0rc2: [XPU][CI]Fix (BMG) Qwen3-30B + V1 KV Connector path issue (#71451)
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc1
-- Score: 0.494 | Reliability: 1.0
-- Why it matters:
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc2
+- Score: 0.604 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
