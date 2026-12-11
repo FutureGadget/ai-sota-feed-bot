@@ -58,6 +58,21 @@
     (visitDays >= INSTALL_CARD_MIN_DAYS || hasSaves || hasWatch) &&
     !(dismissedAt > 0 && now - dismissedAt < INSTALL_CARD_QUIET_MS);
 
+  // The desktop bar's destination links (site-bar-nav): how many of them, in
+  // order, fit on one row. Fewer than three reads as a broken menu, so then none.
+  const BAR_NAV_MIN_LINKS = 3;
+  const barLinksThatFit = ({ widths = [], gap = 0, available = 0 } = {}) => {
+    let used = 0;
+    let count = 0;
+    for (const width of widths) {
+      used += (count ? gap : 0) + width;
+      if (used > available) break;
+      count += 1;
+    }
+    return count >= BAR_NAV_MIN_LINKS ? count : 0;
+  };
+  globalThis.aiFeedChrome = { barLinksThatFit };
+
   const capture = (event, props) => {
     try {
       globalThis.aiFeedPostHog?.capture?.(event, props);
@@ -705,6 +720,63 @@
     }
   });
 
+  // Desktop: the destinations also sit in the bar, as many as fit, in the
+  // Desk's order. Copies, so the Desk still holds every destination; each copy
+  // mirrors its Desk twin's update indicator (web/nav-updates.js decorates only
+  // the Desk). site-chrome.css hides this nav at phone width.
+  const bar = chrome.querySelector(".site-bar");
+  const barNav = document.createElement("nav");
+  barNav.className = "site-bar-nav";
+  barNav.setAttribute("aria-label", tr("chrome.barNav", "Site sections"));
+  const barPairs = Array.from(nav.querySelectorAll("[data-site-destination]"))
+    .filter((link) => link.dataset.siteDestination !== "/subscribe")
+    .map((deskLink) => {
+      const link = document.createElement("a");
+      link.href = deskLink.getAttribute("href");
+      link.dataset.siteBarDestination = deskLink.dataset.siteDestination;
+      link.textContent = deskLink.textContent.trim();
+      if (deskLink.getAttribute("aria-current") === "page") link.setAttribute("aria-current", "page");
+      barNav.append(link);
+      return { link, deskLink };
+    });
+  const fitBarNav = () => {
+    const links = barPairs.map(({ link }) => link);
+    links.forEach((link) => (link.hidden = false));
+    const widths = links.map((link) => link.getBoundingClientRect().width);
+    const gap = parseFloat(getComputedStyle(barNav).columnGap) || 0;
+    const count = barLinksThatFit({ widths, gap, available: barNav.clientWidth });
+    links.forEach((link, index) => (link.hidden = index >= count));
+  };
+  const syncBarIndicators = () => {
+    let changed = false;
+    barPairs.forEach(({ link, deskLink }) => {
+      const mirrored = Array.from(deskLink.querySelectorAll(".nav-update-dot, .nav-update-sr"), (node) => node.cloneNode(true));
+      const current = Array.from(link.querySelectorAll(".nav-update-dot, .nav-update-sr"));
+      if (mirrored.map((node) => node.outerHTML).join("") === current.map((node) => node.outerHTML).join("")) return;
+      current.forEach((node) => node.remove());
+      link.append(...mirrored);
+      changed = true;
+    });
+    if (changed) fitBarNav();
+  };
+  if (bar && barPairs.length) {
+    bar.querySelector(".site-bar-actions")?.before(barNav);
+    if (barNav.parentNode) {
+      fitBarNav();
+      if ("ResizeObserver" in window) new ResizeObserver(fitBarNav).observe(barNav);
+      document.fonts?.ready?.then(fitBarNav, () => {});
+      document.fonts?.addEventListener?.("loadingdone", fitBarNav);
+      barNav.addEventListener("click", (event) => {
+        const link = event.target.closest("a[data-site-bar-destination]");
+        if (link) capture("site_nav_click", { destination: link.dataset.siteBarDestination, placement: "bar" });
+      });
+    }
+  }
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-site-destination]");
+    if (link) capture("site_nav_click", { destination: link.dataset.siteDestination, placement: "desk" });
+  });
+
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a[data-subscribe-channel]");
     if (!link || event.__llmDigestSubscribeTracked) return;
@@ -933,6 +1005,7 @@
   browseButton.addEventListener("click", () => {
     browseButton.setAttribute("aria-expanded", "true");
     desk.open();
+    capture("editor_desk_open", {});
     if (!installRow.hidden) globalThis.aiFeedInstall.shown("desk");
     if (pushSupport !== "none") {
       loadPush().then(
@@ -970,12 +1043,15 @@
     browseButton.append(sr);
   };
   updateDeskCount();
-  new MutationObserver(updateDeskCount).observe(nav, {
+  syncBarIndicators();
+  new MutationObserver(() => {
+    updateDeskCount();
+    syncBarIndicators();
+  }).observe(nav, {
     childList: true,
     subtree: true,
   });
 
-  const bar = chrome.querySelector(".site-bar");
   if (bar && "IntersectionObserver" in window) {
     const spacer = document.createElement("div");
     spacer.className = "site-bar-spacer";
