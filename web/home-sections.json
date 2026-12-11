@@ -260,15 +260,22 @@
     {
       "id": "foundations",
       "href": "/foundations",
-      "updated_at": "2026-12-09",
+      "updated_at": "2026-12-11",
       "period_days": 7,
       "stale_collapses": false,
       "tracked": [
+        "foundations:agent-skill-regressions",
         "foundations:agent-error-history",
-        "foundations:agent-eval-design",
-        "foundations:agent-instruction-file-growth"
+        "foundations:agent-eval-design"
       ],
       "items": [
+        {
+          "id": "foundations:agent-skill-regressions",
+          "href": "/foundations/agent-skill-regressions",
+          "question": "Why do reusable skills sometimes make an agent worse?",
+          "summary": "Grading a procedural skill by average task-success improvement hides its cost: the best-performing skills win mainly by regressing less on tasks the agent already solved, not by solving more — and most regressions trace to the skill changing behavior it was never meant to touch.",
+          "updated": "2026-12-11"
+        },
         {
           "id": "foundations:agent-error-history",
           "href": "/foundations/agent-error-history",
@@ -282,13 +289,6 @@
           "question": "What should an agent eval actually measure?",
           "summary": "A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%.",
           "updated": "2026-12-09"
-        },
-        {
-          "id": "foundations:agent-instruction-file-growth",
-          "href": "/foundations/agent-instruction-file-growth",
-          "question": "Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?",
-          "summary": "Agent instruction files grow because appending a rule is cheap while proving a deletion safe becomes combinatorial once its rationale is lost. The rules that stay then go stale: agents follow outdated guidance, pay extra tool calls, and never repair the file.",
-          "updated": "2026-12-04"
         }
       ]
     },
