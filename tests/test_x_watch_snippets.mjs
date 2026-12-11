@@ -109,6 +109,15 @@ const ownArticle = (id) => cell(`
 const media = (testid, label, inner) =>
   `<div data-testid="${testid}"><a href="https://t.co/abc" role="link" target="_blank"${label ? ` aria-label="${label}"` : ''}>
      <div aria-label="Image"><img alt="" src="data:,"></div>${inner}</a></div>`;
+// X's rendering: a mention sits in an inline-flex box, an emoji can be an image, and a
+// link hides its scheme and the cut-off tail in absolutely positioned spans, so
+// innerText splits all three onto lines of their own.
+const hidden = (text) => `<span aria-hidden="true" style="position:absolute;opacity:0">${text}</span>`;
+const mention = (handle) =>
+  `<div style="display:inline-flex"><span style="display:block"><a href="/${handle}" role="link">@${handle}</a></span></div>`;
+const xLink = (shown, tail = '') =>
+  `<a href="https://t.co/q" role="link">${hidden('https://')}${shown}${tail ? `${hidden(tail)}<span>…</span>` : ''}</a>`;
+const photo = '<div data-testid="tweetPhoto"><img alt="" src="data:,"></div>';
 const wrapper = (inner) => `<div data-testid="card.wrapper"><div>${inner}</div></div>`;
 
 const shapes = {
@@ -154,13 +163,17 @@ const profile = [
     { id_str: '555', user: { screen_name: 'quoted' }, article: { title: 'Article title', preview_text: 'Article preview.' } })),
   post(19, 'Quoting an article the page has no data for.', articleQuote(19, null)),
   ownArticle(20),
+  post(21, `Hi ${mention('sh_reya')} look <img alt="👀" src="data:,"> ${xLink('luma.com/ai-sq', 'l/long')}`, photo),
+  post(22, 'Quoting a bare link.', `<div tabindex="0" role="link">${names('Quoted Person', 'quoted')}
+    <time datetime="2026-12-04T08:00:00.000Z">2h</time>
+    <div data-testid="tweetText"><span>Join now\n\n</span><span>${hidden('https://')}radius.example</span></div></div>`),
 ].join('\n');
 
 const reply = cell(`<article data-testid="tweet" role="article">${names('Someone', 'someoneelse')}
   ${time('someoneelse', 103, '2026-12-04T11:03:00.000Z')}<div data-testid="tweetText">A reply.</div></article>`);
 const statusPage = (id) => (id === '12'
   ? [post(12, 'First.', '', 0), reply]
-  : [post(Number(id), 'First.', '', 0), post(101, 'Second.', '', 1), post(102, 'Third.', '', 2), reply]
+  : [post(Number(id), 'First.', '', 0), post(101, `Second, ${mention('quoted')}.`, '', 1), post(102, 'Third.', '', 2), reply]
 ).join('\n');
 
 function page(url) {
@@ -239,11 +252,16 @@ try {
     'a quote of an X Article without page data is kept as a plain post');
   assert.deepEqual([byId['20'].kind, byId['20'].text], ['article', ''], 'an X Article of the account is still an article');
 
+  assert.equal(byId['21'].text, 'Hi @sh_reya look 👀 https://luma.com/ai-sql/long',
+    'post text keeps mentions inline, reads emoji images and saves full URLs');
+  assert.equal(byId['22'].quoted.text, 'Join now\n\nhttps://radius.example',
+    'a quote card URL is read whole, without a line break after the scheme');
+
   assert.deepEqual(summary.threads, [status(11), status(12)], 'threads: a link in the post and a link in the next cell');
 
   const diag = Object.fromEntries(xw.diag.map((d) => [`${d.type}:${d.url.split('/').pop()}`, d]));
   assert.deepEqual(Object.keys(diag).sort(), ['link:10', 'link:13', 'link:14', 'link:7', 'thread:17'],
-    'diagnostics cover only the posts whose link or thread signal went unread');
+    'diagnostics cover only the posts whose link or thread signal went unread; a URL beside a photo is not one');
   assert.equal(summary.diag, 5);
   assert.deepEqual(diag['link:7'].why, ['card', 'no-title']);
   assert.deepEqual(diag['link:7'].cards, [{ path: 'div[card.wrapper]', inQuote: false, lines: 1, labels: 1 }]);
@@ -264,7 +282,7 @@ try {
 
   await navigate(status(11));
   const thread = JSON.parse(await evaluate(threadSnippet));
-  assert.deepEqual(thread.thread, ['Second.', 'Third.'], 'the thread stops at the first post by someone else');
+  assert.deepEqual(thread.thread, ['Second, @quoted.', 'Third.'], 'the thread stops at the first post by someone else');
   assert.equal(thread.seen, undefined);
 
   await navigate(status(12));
@@ -279,5 +297,9 @@ try {
   const exited = new Promise((resolve) => child.once('exit', resolve));
   child.kill();
   await exited;
-  fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5 });
+  try {
+    fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5 });
+  } catch (err) {
+    console.warn(`test_x_watch_snippets: left ${profileDir} behind (${err.code})`);
+  }
 }

@@ -4598,3 +4598,11 @@ content artifacts stay valid either way.
 - **Impact:** Back, reload and a shared `/updates?section=playbook&show=unread` open the same list at the same place. No asset version was bumped, as in the section-panel change: a bump rewrites every generated page.
 - **Rollback:** Revert the commit. The filters reset to Latest / All sections on every load again.
 
+
+## 2026-12-11 - x-watch reads post text from text nodes, not innerText
+
+- **Decision:** The x-watch snippets (timeline, show-more and thread) read a post's text by walking its text nodes: text as is, an emoji image as its `alt`, a link that starts with `http` as its whole `textContent` without the trailing `…`. A post with its own photo or video no longer gets a `text-url` link diagnostic.
+- **Context:** On the 2026-12-11 run, `innerText` split every mention onto its own line (`try \n@bot\n on your Apple Watch!`; X puts a mention in an inline-flex box) and broke the URL in two quote cards (`https://\nradius.earendil.com`; X hides the scheme in an absolutely positioned span, and a quote card has no link for the old fix to find). All three diagnostics that run were URLs in the text of posts with a photo: X never shows a link card on a post with media, so none was a missed card.
+- **Rationale:** The page's text nodes hold the text as written, with its real line breaks. Checked live on the affected posts; the snippet test now draws X's mention, hidden-scheme and emoji markup.
+- **Impact:** Saved text matches what the author wrote. The 2026-12-11 file was re-merged with the text re-read from each post's page. Fewer diagnostics per run.
+- **Rollback:** Revert the commit.

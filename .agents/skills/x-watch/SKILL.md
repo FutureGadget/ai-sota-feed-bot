@@ -52,15 +52,10 @@ For each account in the plan:
      const clean = h => h.split('?')[0].replace(/\/(analytics|photo|video)\/.*$/, '');
      const re = new RegExp(`^https://x\\.com/${handle}/status/\\d+$`, 'i');
      const xw = window.__xw = window.__xw || {seen: {}, kept: [], more: [], threads: [], diag: [], stop: false};
-     const read = node => {
-       if (!node) return '';
-       let s = node.innerText;
-       node.querySelectorAll('a').forEach(l => {
-         const full = l.textContent.replace(/…$/, '');
-         if (/^https?:\/\//.test(full) && l.innerText) s = s.replace(l.innerText, full);
-       });
-       return s;
-     };
+     const read = node => !node ? '' : node.nodeType === 3 ? node.data
+       : node.tagName === 'IMG' ? node.alt || ''
+       : node.tagName === 'A' && /^https?:\/\//.test(node.textContent) ? node.textContent.replace(/…$/, '')
+       : [...node.childNodes].map(read).join('');
      const quoted = card => {
        try {
          let f = card[Object.keys(card).find(k => k.startsWith('__reactFiber'))];
@@ -161,10 +156,11 @@ For each account in the plan:
        });
        tryRead(() => {
          if (post.link && post.link.title) return;
+         const media = [...a.querySelectorAll('[data-testid="tweetPhoto"], [data-testid="videoPlayer"]')].some(e => !inQuote(e));
          const marks = outermost([...a.querySelectorAll('[data-testid^="card."], a[href*="//t.co/"]')]
            .filter(e => !e.closest('[data-testid="tweetText"]')));
          const why = [];
-         if (/https?:\/\//.test(text) || (texts[0] && texts[0].querySelector('a[href*="//t.co/"]'))) why.push('text-url');
+         if (!media && (/https?:\/\//.test(text) || (texts[0] && texts[0].querySelector('a[href*="//t.co/"]')))) why.push('text-url');
          if (marks.some(e => !inQuote(e))) why.push('card');
          if (marks.some(inQuote)) why.push('quote-card');
          if (post.link) why.push('no-title');
@@ -192,13 +188,15 @@ For each account in the plan:
    `quoted.author` (the quoted account's display name). Each of these is
    read without clicking; when X's page does not have it, the field is left
    out and the post is still kept. `diag` counts the diagnostics: kept posts
-   that show a URL or a card but got no `link` or a `link` without a title,
-   and kept posts with a link to
+   that show a URL or a card but got no `link` or a `link` without a title
+   (a URL in the text of a post with its own photo or video does not count:
+   X shows no card then), and kept posts with a link to
    another of the account's posts but no thread. A diagnostic holds the
    page's structure (element names, `data-testid` values, counts), never its
    text.
-   Links in post text are saved as full URLs, not as X's shortened display
-   text. A quote card has no link and is cut off on every page, so the
+   Post text is read from the page's text nodes, not as rendered, so
+   mentions stay inline and links are saved as full URLs, not as X's
+   shortened display text, in posts and quote cards alike. A quote card has no link and is cut off on every page, so the
    snippet reads the quoted post's URL and full text from the card's page
    data; if that data is missing, it keeps the visible text with
    `url: null`. A post that quotes an X Article is a quote, not an
@@ -241,12 +239,11 @@ timeline, `navigate` to that `url`, wait 3 seconds, and run this:
   const id = location.pathname.split('/').pop();
   const a = [...document.querySelectorAll('article[data-testid="tweet"]')]
     .find(a => [...a.querySelectorAll('time')].some(t => (t.closest('a') || {}).href?.split('?')[0].endsWith('/status/' + id)));
-  const t = a && a.querySelector('[data-testid="tweetText"]');
-  let text = t ? t.innerText : '';
-  if (t) t.querySelectorAll('a').forEach(l => {
-    const full = l.textContent.replace(/…$/, '');
-    if (/^https?:\/\//.test(full) && l.innerText) text = text.replace(l.innerText, full);
-  });
+  const read = node => !node ? '' : node.nodeType === 3 ? node.data
+    : node.tagName === 'IMG' ? node.alt || ''
+    : node.tagName === 'A' && /^https?:\/\//.test(node.textContent) ? node.textContent.replace(/…$/, '')
+    : [...node.childNodes].map(read).join('');
+  const text = read(a && a.querySelector('[data-testid="tweetText"]'));
   return JSON.stringify({id, text});
 })()
 ```
@@ -269,10 +266,13 @@ timeline, `navigate` to that `url` (one visit serves a URL that is also in
   const at = arts.findIndex(a => statusOf(a).endsWith('/status/' + id));
   const thread = [];
   let total = 0;
+  const read = node => !node ? '' : node.nodeType === 3 ? node.data
+    : node.tagName === 'IMG' ? node.alt || ''
+    : node.tagName === 'A' && /^https?:\/\//.test(node.textContent) ? node.textContent.replace(/…$/, '')
+    : [...node.childNodes].map(read).join('');
   for (const a of at < 0 ? [] : arts.slice(at + 1)) {
     if ((statusOf(a).split('/')[3] || '').toLowerCase() !== handle) break;
-    const t = a.querySelector('[data-testid="tweetText"]');
-    const text = t ? t.innerText.trim() : '';
+    const text = read(a.querySelector('[data-testid="tweetText"]')).trim();
     if (!text || total + text.length > 1500) break;
     thread.push(text);
     total += text.length;
