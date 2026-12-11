@@ -64,6 +64,11 @@
   "brief_source": "a4f01513b0137df6",
   "written_at": "2026-12-06T09:32:46.316058+00:00"
  },
+ "a58f54b1c7095943": {
+  "brief": "UVP 是一個獨立的社群專案，用於處理匯入技能後文件連結或斜線指令失效的問題。它會顯示失敗之處，讓使用者在套用前審閱受支援的修復，並保留回復途徑。公開的 GitHub 安裝與啟用流程已在 Windows 與 Ubuntu 的全新 Hermes 1.0.0 設定檔中驗證，首次檢查不需要模型呼叫或另外的 UVP API 金鑰。0.9.0 版的 Essential 是獨立的唯讀指令，不改變 Hermes Skills Guard 的判定，並補上檔案與行號層級的觀察；結束碼 0 僅代表審閱完成，不代表核准安裝。每項調整都會以調整前後的 SHA-256 記錄在 ADAPTATION_MANIFEST.json，original/ 則維持位元組層級完全一致。",
+  "brief_source": "0d2a3400430bcff4",
+  "written_at": "2026-12-11T10:11:25.615706+00:00"
+ },
  "a5d50d19e9540f4c": {
   "brief": "文章指出，提示詞快取其實是推論引擎的特性，並非僅限於託管的模型 API：引擎會保留共用提示詞前綴的 KV 狀態，並在後續請求中重複使用，命中快取時即可略過該前綴的 prefill 運算，降低 TTFT 並釋出 GPU 容量。在代理式系統中，系統指令、工具結構與少量範例通常長達 2,000 至 20,000 個 token，且在各請求間相同，前綴快取只需計算一次，後續請求僅需 prefill 新增的 token，但不影響解碼成本。作者使用 AWS SGLang Deep Learning Container 與 SGLang 的 RadixAttention，將 DeepSeek-R1-Distill-Qwen-1.5B 與 DeepSeek-R1-Distill-Qwen-7B 部署到單 GPU 的 ml.g5.xlarge 即時端點，並比較開啟與關閉快取的結果。每個端點每小時 1.408 美元，完整測試使用四個端點約 50 分鐘，總成本約 5 美元；文中也提醒完成後須刪除端點。",
   "brief_source": "61850081a20d799d",

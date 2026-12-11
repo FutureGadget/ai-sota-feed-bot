@@ -119,6 +119,11 @@
   "brief_source": "9c8ac35935054ac3",
   "written_at": "2026-12-04T18:32:24.260563+00:00"
  },
+ "2a97e7df60274b39": {
+  "brief": "The paper presents SLICE, which speeds up pretrained image editors by processing only the image tokens chosen for an edit and their surrounding context, without retraining or changing the step count. Tokens are selected by comparing the predicted velocity against the velocity that would exactly reconstruct the source image, with differences expected without an edit or lacking spatial consistency discounted. Because sparse execution causes predictions to drift from the full editor, SLICE periodically runs dense evaluations of all tokens, measures that drift, and reuses it as a correction for the following sparse steps. On local edits this yields 2.24x on Qwen-Image-Edit and 2.35x on FLUX.1 Kontext on H100, reaching 4.37x when combined with temporal caching. Sparse execution also gives a further 1.66x on a four-step distilled editor, according to the paper.",
+  "brief_source": "60db444c1607279d",
+  "written_at": "2026-12-11T10:10:32.763385+00:00"
+ },
  "2aa4538da5a14a52": {
   "brief": "The paper presents SparseCheck, a method for checking long language-model reasoning traces that assumes only a few steps are faulty. It queries a black-box interval verifier, splits only the intervals judged to contain an error, and regenerates just those localized windows while keeping trusted checkpoints. Each interval decision uses a sequential probability-ratio test, which bounds the chance of missing or falsely detecting an error under verifier noise, and the authors prove exact localization with probability at least 1-δ under a symmetric noisy-verifier model. In simulations on traces up to 256 steps at 10% verifier error, it needs 4.2 to 12.0 times fewer verifier calls than stepwise verification while localizing exactly at least 99.8% of the time. On four reasoning benchmarks it reaches a 46.3% mean score, 1.1 points above OmegaPRM, using 39% fewer verifier-input tokens and retaining 81% of the original trace.",
   "brief_source": "e05fe5e2eb88c37a",
