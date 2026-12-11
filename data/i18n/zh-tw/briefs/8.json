@@ -134,6 +134,11 @@
   "brief_source": "f359f0536e3dd677",
   "written_at": "2026-12-06T09:32:46.316058+00:00"
  },
+ "8959282b2911b9ff": {
+  "brief": "Mercury 是 Hermes Agent 桌面應用程式的 Rust 原生重寫版本，介面採用 Iced，代理引擎（包含回合、串流、工具、核准、MCP 與子代理）同樣以 Rust 實作，因此不需要 Electron、Tauri、Node、內建 Chromium 或另外安裝的 Python 後端；Python 僅以內嵌的 CPython 直譯器執行 Python 外掛。這是獨立的社群專案，並非 Nous Research 的官方版本。各平台的建置皆來自 CI 工作流程，會在三個平台執行測試，並啟動封裝後的應用程式確認視窗可開啟；目前尚未經過公證或以開發者憑證簽署，因此 macOS 首次開啟需按右鍵選擇「打開」，Linux 的 tar 封存檔則需自行安裝 WebKitGTK 4.1、GTK 3 與 X11 鍵盤函式庫。此版本的套件內嵌了以 MPL-2.0 授權的 Reliquary，用於原生設定檔記憶，並附有原始碼修訂版本與授權連結；含有 fixed-pool Dream 紀錄的設定檔需要此 Core 修訂版或相容的較新版本讀取，若要回到舊版 Mercury，需使用在這些紀錄寫入前所做的設定檔備份副本。",
+  "brief_source": "55eec1e9f1e7dfa5",
+  "written_at": "2026-12-11T09:11:06.069384+00:00"
+ },
  "8986edb7945fba9c": {
   "brief": "採用結果獎勵的強化學習（如 GRPO）會對軌跡中的每個 token 給予相同的純量獎勵，在長程、多輪的代理式任務上，學習訊號稀疏且逐漸減弱。on-policy distillation（OPD）雖能依教師模型的對數機率提供逐 token 的密集訊號，但需要另行訓練教師，並讓學生再產生一組 rollout，訓練成本約增為兩倍。本文提出 Off-Policy Hindsight Distillation（OPHD）：教師照常以 GRPO 訓練，學生不自行產生 rollout，而是依序重播教師的批次資料，並以重要性加權修正 off-policy 資料的偏差；每隔固定間隔，教師檢查點會被凍結為已看過這些批次的「前瞻教師」，以有界且正規化的優勢值為每個 token 評分。作者進一步擴充為多領域版本 MOPHD，每個領域配置一個線上教師。在 Qwen3-8B 上，MOPHD 的平均準確率比 GRPO 高 3.2 個百分點、比多教師 OPD 高 2.0 個百分點，訓練時間為 GRPO 的 1.15 倍，而 MOPD 為 1.99 倍；單一教師的 verifier-shaped OPHD 在 $τ^2$-bench 多輪工具使用上，混合領域訓練比 GRPO 高 8.5 個百分點，單一領域訓練高 5.5 個百分點。OPHD 可直接取代 GRPO，不需預先訓練的教師即可取得密集獎勵。",
   "brief_source": "33c4207e4f05b16f",
