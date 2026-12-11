@@ -220,10 +220,13 @@ Above `640px` the bar shows destinations inline. `web/site-chrome.js` adds a
   is left out because the Subscribe button covers it.
 - The links are copies. Editor's Desk still holds every destination.
 - The bar shows the first links that fit on its one row and hides the rest.
-  When fewer than three fit, it shows none. `barLinksThatFit` decides the
-  count from the link widths, the gap and the room left. It is a pure function,
-  tested in `tests/test_site_bar_nav.mjs`. The count is computed again when the
-  nav resizes (including when the bar becomes fixed), when web fonts finish
+  The link of the page the reader is on is always among them: when it is
+  further down the order than the links that fit, it takes the place of the
+  last ones. When fewer than three fit, the bar shows none. `barLinksToShow`
+  decides the links from their widths, the gap, the room left and the current
+  page's position. It is a pure function, tested in
+  `tests/test_site_bar_nav.mjs`. The links are chosen again when the nav
+  resizes (including when the bar becomes fixed), when web fonts finish
   loading, and when an update indicator appears or goes.
 - The count differs per page, because page columns differ. With the English
   labels, the home page (1240px column) shows 7 at 1440px, and `/daily`
@@ -243,9 +246,8 @@ Above `640px` the bar shows destinations inline. `web/site-chrome.js` adds a
 - At `640px` and below the nav is not displayed, so the phone bar is unchanged.
   Without JavaScript the nav does not exist and the fallback links show.
 
-A reader can see a page's own destination in the bar only when it is among the
-links that fit. On `/playbook` at 1440px, Playbook is sixth and four links
-fit, so no bar link shows the current state there.
+On `/playbook` at 1440px four links fit and Playbook is sixth, so the bar
+shows Live feed, Daily recap, Weekly recap and Playbook.
 
 | Home, 1440px, with an update indicator | Home, 1440px, dark |
 |---|---|

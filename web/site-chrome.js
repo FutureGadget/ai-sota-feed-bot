@@ -58,20 +58,24 @@
     (visitDays >= INSTALL_CARD_MIN_DAYS || hasSaves || hasWatch) &&
     !(dismissedAt > 0 && now - dismissedAt < INSTALL_CARD_QUIET_MS);
 
-  // The desktop bar's destination links (site-bar-nav): how many of them, in
-  // order, fit on one row. Fewer than three reads as a broken menu, so then none.
+  // The desktop bar's destination links (site-bar-nav): which of them fit on
+  // one row. The first ones in order, and always the current page's, which
+  // takes the place of the last ones when it is further down the order. Fewer
+  // than three reads as a broken menu, so then none.
   const BAR_NAV_MIN_LINKS = 3;
-  const barLinksThatFit = ({ widths = [], gap = 0, available = 0 } = {}) => {
-    let used = 0;
-    let count = 0;
-    for (const width of widths) {
-      used += (count ? gap : 0) + width;
-      if (used > available) break;
-      count += 1;
-    }
-    return count >= BAR_NAV_MIN_LINKS ? count : 0;
+  const barLinksToShow = ({ widths = [], gap = 0, available = 0, current = -1 } = {}) => {
+    const pinned = current >= 0 && current < widths.length ? current : -1;
+    const fits = (lead) => {
+      const shown = pinned >= lead ? [...widths.slice(0, lead), widths[pinned]] : widths.slice(0, lead);
+      return shown.reduce((sum, width) => sum + width, 0) + gap * Math.max(shown.length - 1, 0) <= available;
+    };
+    let lead = widths.length;
+    while (lead > 0 && !fits(lead)) lead -= 1;
+    const shown = Array.from({ length: lead }, (_, index) => index);
+    if (pinned >= lead && fits(lead)) shown.push(pinned);
+    return shown.length >= BAR_NAV_MIN_LINKS ? shown : [];
   };
-  globalThis.aiFeedChrome = { barLinksThatFit };
+  globalThis.aiFeedChrome = { barLinksToShow };
 
   const capture = (event, props) => {
     try {
@@ -744,8 +748,9 @@
     links.forEach((link) => (link.hidden = false));
     const widths = links.map((link) => link.getBoundingClientRect().width);
     const gap = parseFloat(getComputedStyle(barNav).columnGap) || 0;
-    const count = barLinksThatFit({ widths, gap, available: barNav.clientWidth });
-    links.forEach((link, index) => (link.hidden = index >= count));
+    const current = links.findIndex((link) => link.getAttribute("aria-current") === "page");
+    const shown = new Set(barLinksToShow({ widths, gap, available: barNav.clientWidth, current }));
+    links.forEach((link, index) => (link.hidden = !shown.has(index)));
   };
   const syncBarIndicators = () => {
     let changed = false;
