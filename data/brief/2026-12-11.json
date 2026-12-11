@@ -1,44 +1,43 @@
 {
  "date": "2026-12-11",
  "diagnostics": {
-  "admitted": 2,
-  "candidates": 434,
+  "admitted": 1,
+  "candidates": 453,
   "duplicate_url": 7,
-  "items": 81,
-  "keeps": 211,
-  "new": 2,
-  "off_topic": 38,
-  "prior_story": 70,
+  "items": 82,
+  "keeps": 220,
+  "new": 1,
+  "off_topic": 41,
+  "prior_story": 73,
   "rejected_gate": {
-   "insufficient_evidence": 23,
+   "insufficient_evidence": 26,
    "judge_drop": 47,
-   "off_topic": 38,
-   "score_low": 93
+   "off_topic": 41,
+   "score_low": 95
   },
   "rejected_quota": {
-   "role_quota": 61,
-   "source_quota": 7
+   "role_quota": 65,
+   "source_quota": 9
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 60,
-   "role_quota:release": 1,
-   "source_quota:new": 5,
+   "role_quota:new": 63,
+   "role_quota:release": 2,
+   "source_quota:new": 7,
    "source_quota:noise": 1,
    "source_quota:release": 1
   },
-  "releases": 24,
-  "reviews": 108,
+  "releases": 26,
+  "reviews": 113,
   "role_counts": {
-   "first_party": 1,
-   "search": 1
+   "community": 1
   },
   "role_quota_exempted": 1,
   "run_candidates": 140,
-  "source_quota_exempted": 2,
-  "stale_story": 12,
+  "source_quota_exempted": 3,
+  "stale_story": 13,
   "stamped_previous_day": 0,
-  "stories": 232,
-  "unjudged": 24,
+  "stories": 243,
+  "unjudged": 27,
   "updated": 12,
   "written": true
  },
@@ -161,7 +160,7 @@
    "time_decay_factor": 0.985,
    "title": "atlas: Claude Code plugin: see a codebase as nested boxes, and what changed",
    "traction": {
-    "github_stars": 276
+    "github_stars": 357
    },
    "type": "news",
    "url": "https://github.com/papapitufo/atlas",
@@ -1019,7 +1018,7 @@
     "release_lane": 0.95
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-11T08:07:37.644131+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.808,
@@ -1035,7 +1034,7 @@
    "reader_score": 0.4472,
    "release_tier": "major",
    "score_at_first_seen": 1.55,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "agent_tooling_releases",
    "source": "langgraph_releases",
    "source_count": 1,
@@ -1078,7 +1077,7 @@
     "release_lane": 0.06
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.848,
@@ -1095,7 +1094,7 @@
    "reader_score": 0.0055,
    "release_tier": null,
    "score_at_first_seen": 0.0055,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "search_cn_open_weight_labs",
    "source_count": 1,
@@ -1143,7 +1142,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.754,
@@ -1159,7 +1158,7 @@
    "reader_score": 0.2086,
    "release_tier": null,
    "score_at_first_seen": 0.2086,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "research_watch",
    "source": "arxiv_cn_open_weight_reports",
    "source_count": 2,
@@ -1180,6 +1179,68 @@
    "utility": 0.2086,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
+   "why_it_matters": ""
+  },
+  "model:qwen|ver:20|title:qwen 4 lowers the barrier for local ai by offloading 20b params to ssd or ram": {
+   "admission_rank": 82,
+   "admitted_at": "2026-12-11T13:10:18.976863+00:00",
+   "also_covered": [],
+   "brief": "Alibaba has released Qwen4-35B-A3B, a mixture-of-experts model that stores 57 billion parameters on disk, including a 20-billion-parameter n-gram lookup table. That table can sit in system RAM or on an SSD rather than in GPU VRAM, which lowers the hardware needed to run it locally. Only about 3 billion parameters are active per token, and a 2-billion-parameter multi-token prediction module uses speculative decoding to speed generation. At 4-bit quantization the download is about 32GB, with 11.5GB for the table, and the smallest build leaves 20.5GB of weights for the GPU, which fits a 24GB card. Smaller 16GB cards require lower precision or partial offloading to system RAM.",
+   "content_excerpt": "Get full access to premium articles, exclusive features and a growing list of member rewards. Alibaba’s newest mid-size open model , Qwen4-35B-A3B, is here, having 57 billion total parameters on disk with more than a third (20 billion) dedicated to its n-gram lookup table. This table, which stores learned vectors for token sequences, can live in slower memory, like system RAM or even an SSD, to reduce GPU memory overhead, so users with lower VRAM can run quantizations on lower-end hardware. Like Qwen3.8-Flash-Next, a previous Alibaba model with offloading, it’s a mixture-of-experts (MoE) model that uses only the experts needed for a given token, with 3 billion parameters active at a time. This is unlike the dense Qwen 3.8 27B AI model, which has been incredibly popular since release. The key difference is that a dense model has to load all of its parameters into system memory at once, whereas an MoE doesn't, and that's further helped by Qwen4-35B-A3B's unique offloading system. The n-gram, or engram , table is designed to run from system memory, or RAM, which is faster than an SSD; on Apple silicon Macs, that is the same unified memory the GPU uses. The model has a 2-billion-parameter multi-token prediction (MTP) module on top of this, for even better performance, which, with the table, is how you get from 35B to 57B. MTP works through speculative decoding, that is, the drafting and verification of multiple tokens per pass, without a separate draft model. Altogether, it’s what Artificial Analysis , an independent AI model benchmarking platform, calls “the most intelligent model under 150B parameters.” The actual size of the table will vary with the quantization, or bit precision, which can impact the quality or accuracy of the output. A typical size is 4-bit, which, in this case, results in a 32GB download with 11.5GB going to the table, and that entire table can remain off the GPU’s VRAM. With the table kept on an SSD, that quantization needs about 21–25GB of RAM and VRAM combined, depending on the build, or about 11.5GB more with the table in RAM. Either way, the smallest 4-bit build leaves 20.5GB of weights for the GPU, so it fits a 24GB GPU. Smaller cards, like 16GB ones, run at further reduced precision, 2- or 3-bit, or keep part of the model in system RAM, with context size requiring more memory as it grows. The n-gram layer is the special sauce, and it works by looking at the last two or three tokens — bigrams or trigrams — and hashing them into 16",
+   "first_seen": "2026-12-11T13:10:18.976863+00:00",
+   "id": "5b36688fbe26ef06",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.79,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2026-12-11T13:09:46.085708+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.87,
+   "judge_signals": {
+    "corporate_marketing": 0.06,
+    "keep": 0.87,
+    "platform_relevant": 0.93,
+    "release_lane": 0.17
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.989,
+   "published": "Fri, 11 Dec 2026 12:58:43 +0000",
+   "rank_at_first_seen": 82,
+   "reader": {
+    "actionable": 0.37,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.3,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.3202,
+   "release_tier": null,
+   "score_at_first_seen": 0.3202,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": -0.017,
+   "story_cluster_id": "67c9fafa1799c8ad",
+   "story_key": "model:qwen|ver:20|title:qwen 4 lowers the barrier for local ai by offloading 20b params to ssd or ram",
+   "summary_1line": "Alibaba released Qwen4-35B-A3B, a mixture-of-experts model with 57 billion total parameters, of which 20 billion form an n-gram lookup table that can be offloaded to system RAM or an SSD.",
+   "time_decay_factor": 0.997,
+   "title": "Qwen 4 lowers the barrier for local AI by offloading 20B params to SSD or RAM",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/alibabas-latest-qwen-4-model-lowers-the-barrier-for-local-ai-by-offloading-20-billion-parameters-to-an-ssd-or-ram-n-gram-lookup-table-allows-57-billion-parameter-model-to-fit-on-modest-hardware",
+   "utility": 0.3202,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
    "why_it_matters": ""
   },
   "model:step|title:let s fail step by step better contrastive distillation with reliable worse teac": {
@@ -1743,7 +1804,7 @@
    "title": "Can Coding Agents Build Search Engines?",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 24
+    "hf_upvotes": 28
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.16984",
@@ -2151,8 +2212,8 @@
     "platform_relevant": 0.92
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
-   "llm_category": "",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
+   "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.919,
    "published": "2026-12-11T04:08:04.000Z",
@@ -2168,7 +2229,7 @@
    "reader_score": 0.0124,
    "release_tier": null,
    "score_at_first_seen": 0.0124,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "practitioner_posts",
    "source": "x__philschmid",
    "source_count": 1,
@@ -2460,7 +2521,7 @@
     "platform_relevant": 0.61
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.948,
@@ -2477,7 +2538,7 @@
    "reader_score": 0.0103,
    "release_tier": null,
    "score_at_first_seen": 0.0103,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_posts",
    "source": "x_ofirpress",
    "source_count": 1,
@@ -3135,7 +3196,7 @@
     "release_lane": 0.32
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -3153,7 +3214,7 @@
    "reader_score": 0.1876,
    "release_tier": null,
    "score_at_first_seen": 0.1876,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -3165,7 +3226,7 @@
    "time_decay_factor": 0.985,
    "title": "muse-korea: 한국인을 위한 Muse 에이전트 세팅",
    "traction": {
-    "github_stars": 155
+    "github_stars": 166
    },
    "type": "news",
    "url": "https://github.com/oswarld/muse-korea",
@@ -3197,7 +3258,7 @@
     "release_lane": 0.12
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.897,
@@ -3213,7 +3274,7 @@
    "reader_score": 0.2086,
    "release_tier": null,
    "score_at_first_seen": 0.2086,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "huggingface_blog",
    "source_count": 1,
@@ -3634,7 +3695,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.454,
@@ -3650,7 +3711,7 @@
    "reader_score": 0.4066,
    "release_tier": null,
    "score_at_first_seen": 0.4066,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_analysis",
    "source": "warp_blog",
    "source_count": 1,
@@ -3875,7 +3936,7 @@
     "platform_relevant": 0.97
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -3894,7 +3955,7 @@
    "reader_score": 0.1989,
    "release_tier": null,
    "score_at_first_seen": 0.1989,
-   "seen_count": 11,
+   "seen_count": 12,
    "slot": "practitioner_posts",
    "source": "x_googlecloudtech",
    "source_count": 1,
@@ -4175,7 +4236,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.992,
@@ -4191,7 +4252,7 @@
    "reader_score": 0.8327,
    "release_tier": null,
    "score_at_first_seen": 0.8327,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_analysis",
    "source": "simon_willison",
    "source_count": 1,
@@ -4232,7 +4293,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T11:10:21.574838+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -4250,7 +4311,7 @@
    "reader_score": 0.1968,
    "release_tier": null,
    "score_at_first_seen": 0.1968,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_analysis",
    "source": "warp_blog",
    "source_count": 1,
@@ -4287,7 +4348,7 @@
     "platform_relevant": 0.45
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-11T12:09:14.501404+00:00",
+   "last_seen": "2026-12-11T13:10:18.976863+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.645,
@@ -4304,7 +4365,7 @@
    "reader_score": 0.1467,
    "release_tier": null,
    "score_at_first_seen": 0.1467,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_posts",
    "source": "x_bholmesdev",
    "source_count": 1,
@@ -5013,5 +5074,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-11T12:09:14.501404+00:00"
+ "updated_at": "2026-12-11T13:10:18.976863+00:00"
 }
