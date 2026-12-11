@@ -212,6 +212,49 @@ Destinations may be displayed inline when space permits, but their order,
 labels, current-page state, update indicators, and action hierarchy must match
 the mobile system. Desktop must not retain a conflicting destination order.
 
+Above `640px` the bar shows destinations inline. `web/site-chrome.js` adds a
+`<nav class="site-bar-nav">` between the brand and the actions:
+
+- It holds one link per destination of the page's fallback nav, in that order,
+  with the label only (no description). `/` (Live feed) is first. `/subscribe`
+  is left out because the Subscribe button covers it.
+- The links are copies. Editor's Desk still holds every destination.
+- The bar shows the first links that fit on its one row and hides the rest.
+  When fewer than three fit, it shows none. `barLinksThatFit` decides the
+  count from the link widths, the gap and the room left. It is a pure function,
+  tested in `tests/test_site_bar_nav.mjs`. The count is computed again when the
+  nav resizes (including when the bar becomes fixed), when web fonts finish
+  loading, and when an update indicator appears or goes.
+- The count differs per page, because page columns differ. With the English
+  labels, the home page (1240px column) shows 7 at 1440px, and `/daily`
+  (about 936px) shows 5.
+- The nav takes only the room the brand and actions leave (`flex-basis: 0`).
+  Its links are no taller than the action buttons. So the bar keeps its
+  height and one row at every width, in flow and fixed, and nothing moves when
+  the nav appears.
+- The link for the current destination has `aria-current="page"`, set from
+  the same value as the Desk link, and shows `--fg` text with an underline.
+  The other links use `--muted` text and `--fg` on hover. There are no pills,
+  fills, wrapping or horizontal scrolling.
+- `web/nav-updates.js` decorates only the Desk links. Each bar link copies the
+  new or updated indicator of its Desk twin. The Desk button's count adds up
+  the Desk links only, so the copies are not counted twice.
+- The nav is named by `chrome.barNav` ("Site sections") in `config/ui/<code>.json`.
+- At `640px` and below the nav is not displayed, so the phone bar is unchanged.
+  Without JavaScript the nav does not exist and the fallback links show.
+
+A reader can see a page's own destination in the bar only when it is among the
+links that fit. On `/playbook` at 1440px, Playbook is sixth and four links
+fit, so no bar link shows the current state there.
+
+| Home, 1440px, with an update indicator | Home, 1440px, dark |
+|---|---|
+| ![Bar nav light](../assets/desktop-bar-nav-2026-12-11/bar-en-1440-light.jpg) | ![Bar nav dark](../assets/desktop-bar-nav-2026-12-11/bar-en-1440-dark.jpg) |
+
+| `/daily`, 1024px | Russian home, 1024px |
+|---|---|
+| ![Bar nav daily](../assets/desktop-bar-nav-2026-12-11/bar-daily-1024.jpg) | ![Bar nav Russian](../assets/desktop-bar-nav-2026-12-11/bar-ru-1024.jpg) |
+
 ### Floating bar after scroll
 
 Once the reader scrolls past the header, the bar engages as a fixed,
@@ -524,12 +567,14 @@ The release fails if any representative route:
 
 ## Analytics and success measures
 
-No analytics dependency is required to ship the change. If existing PostHog
-event infrastructure is extended, record:
+`web/site-chrome.js` sends these PostHog events through its `capture` helper:
 
-- `site_editor_desk_opened`
-- `site_editor_desk_destination_selected`
-- `site_context_changed`
+- `editor_desk_open` when the reader opens Editor's Desk.
+- `site_nav_click` with `{ destination, placement }` when the reader clicks a
+  destination link. `destination` is the canonical path, such as `/daily`.
+  `placement` is `bar` for the desktop bar links and `desk` for the Desk links.
+
+No event records a change of context picker (date, week or edition).
 
 Useful post-release signals:
 
