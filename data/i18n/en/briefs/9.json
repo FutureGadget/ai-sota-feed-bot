@@ -199,6 +199,11 @@
   "brief_source": "2c33cf23886bedc2",
   "written_at": "2026-12-05T03:06:21.544351+00:00"
  },
+ "9ad587a328a88c23": {
+  "brief": "The author argues that AI agents combine GPU-based LLM inference with CPU-based tool execution, so the agent harness runs as a CPU process that calls an LLM over the network and executes tool calls locally. Because agents need strong isolation to avoid deleting data or interfering with other agents, the piece favors virtual machines over containers. The proposed architecture runs the orchestrator as a VM configured to create a fresh ephemeral VM for each agent session, which fits agents that behave either like long-lived services or like bounded CI/CD jobs. The article demonstrates this setup on Oxide Cloud Computer using Claude Code self-hosted environments and Amp self-hosted orbs. It also criticizes Claude Code's self-hosted documentation for steering readers toward containers without explaining how to use VMs instead.",
+  "brief_source": "e09dbac298c078fb",
+  "written_at": "2026-12-11T08:07:26.688824+00:00"
+ },
  "9ad8698a7b8bed8b": {
   "brief": "The author tested Qwen4-35B-A3B, a 35-billion-parameter mixture-of-experts model that activates about 3 billion parameters per token, on two 32 GB Radeon AI PRO R9700 cards using radiance 2.5.0 with an 8-bit IQ8R weight file and an int8 KV cache. Three of every four layers use linear attention with a fixed-size state, and the rest use sparse attention over the best 512 blocks of four tokens, which is what lets a one-million-token context fit on the two cards. Prefill ran at about 11,000 to 13,000 tokens per second for prompts up to 233K tokens, and the 950K-token prompt was read in about two minutes, though the answer generated at about 50 tokens per second with the drafter off versus 150 with it on. In a recall test with 40 access codes hidden in filler text, the model returned 118 of 120 codes across lengths from 24K to 900K tokens, but the samples were too small to show whether recall declines with length. The author also notes an open issue in radiance 2.5.0 where the default drafter setting changed greedy output on 11 of 16 prompts.",
   "brief_source": "fe801e4ebe7588b6",
