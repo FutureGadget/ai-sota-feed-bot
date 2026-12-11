@@ -197,6 +197,17 @@ def compile_title_excludes(source: dict) -> list[re.Pattern]:
     return [re.compile(str(p)) for p in (source.get("exclude_title_regex") or [])]
 
 
+def clean_summary(summary: str, summary_excludes: list[re.Pattern]) -> str:
+    """Blank a summary that matches a source's `exclude_summary_regex:` list.
+
+    For sites whose every page carries the same description (warp_blog's post
+    pages all describe Warp itself): left in, the tagline gives every post the
+    same topic keywords and the same card summary."""
+    if any(pat.search(summary or "") for pat in summary_excludes):
+        return ""
+    return summary
+
+
 def rss_source_urls(source: dict) -> list[str]:
     """Feed URLs for an rss source. `urls:` fans several feeds into a single
     source identity (one health record, one max_per_source cap); `url:` stays
@@ -1769,6 +1780,7 @@ def run():
                 raise ValueError(f"unsupported_source_type:{src_type}")
 
             title_excludes = compile_title_excludes(source)
+            summary_excludes = [re.compile(str(p)) for p in (source.get("exclude_summary_regex") or [])]
             count = 0
             excluded = 0
             for ent in entries:
@@ -1785,7 +1797,7 @@ def run():
                     "source": src_name,
                     "title": title,
                     "url": link,
-                    "summary": ent.get("summary", ""),
+                    "summary": clean_summary(ent.get("summary", ""), summary_excludes),
                     "image_url": ent.get("image_url", ""),
                     "published": ent.get("published", now.isoformat()),
                     "collected_at": now.isoformat(),

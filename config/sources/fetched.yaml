@@ -341,6 +341,30 @@ sources:
     # GitHub Engineering's AI/ML category — agent tooling/harness engineering
     # (Copilot agentic harness evals, context handling, model routing).
     url: "https://github.blog/ai-and-ml/feed/"
+  - name: warp_blog
+    display_name: "Warp Blog"
+    type: sitemap
+    # Warp (agentic terminal, Oz cloud agents, Warp Factories) writes about
+    # running coding agents as a "software factory": Factory Blueprints
+    # (factory workflows as YAML), LLM-as-a-judge scoring, rollout tactics.
+    # Its /blog/rss.xml ended at a February 2026 post when read on 2026-12-11
+    # (lastBuildDate 2026-03-14), so read the sitemap and the /blog index,
+    # which links new posts before the sitemap does.
+    url: "https://www.warp.dev/sitemap.xml"
+    # One path segment: keeps out the /blog/category/<name> pages.
+    include_patterns:
+      - '^https://www\.warp\.dev/blog/[A-Za-z0-9-]+$'
+    index_pages:
+      - "https://www.warp.dev/blog"
+    # The sitemap's lastmod moves on every republish (most posts read
+    # 2026-11-06); each post page carries article:published_time.
+    extract_published_from_page: true
+    page_meta_cache_ttl_hours: 24
+    # Every post page's description is the site tagline, so blank it and read
+    # the article body instead.
+    exclude_summary_regex:
+      - '^Warp is an open platform for building software with agents\b'
+    fetch_content: true
   - name: philschmid
     display_name: "Philipp Schmid"
     type: rss

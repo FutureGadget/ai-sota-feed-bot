@@ -126,6 +126,20 @@ Anchor patterns tightly (`^`, `\b`, multi-word phrases). An invalid regex raises
 and the source is recorded as `status: error` for that run rather than silently
 collecting the titles it was meant to drop.
 
+### Per-source summary blanking (`exclude_summary_regex`)
+
+Optional on any source type. A summary matching a pattern is replaced with an
+empty string at collection; the item is kept. Use it when every page of a site
+carries the same description (`warp_blog`: each post's meta description is the
+Warp tagline), which would otherwise give every post the same summary and the
+same topic keywords. Pair it with `fetch_content: true` so the judge and the
+summary writer read the article body instead.
+
+```yaml
+  exclude_summary_regex:
+    - '^Warp is an open platform for building software with agents\b'
+```
+
 ---
 
 ## 2) Presets and overrides
