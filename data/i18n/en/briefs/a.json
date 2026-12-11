@@ -234,6 +234,11 @@
   "brief_source": "dc3d90f71a46dfeb",
   "written_at": "2026-12-06T09:23:36.615181+00:00"
  },
+ "aca05665c82ef5f6": {
+  "brief": "The paper presents Heart QC, a six-stage pipeline (precision validation, contradiction detection, entropy gating, interference analysis, governance scoring, spectral guard) that screens facts, rules and inferences before they reach active memory. Instead of filtering outputs after generation, it treats hallucination control as an architectural governance step meant to make conclusions reproducible and auditable. The authors report that observed hallucinations fell from 24% in a ChatGPT baseline to 0% under Heart QC, with latency below 1 ms. DIWER, a companion component, maintains multiple proof paths and supplies confidence and interference signals that feed the governance decisions. Engineers would need to validate these reported results independently, since the evidence gives no benchmark details or dataset description.",
+  "brief_source": "7522574f41301df6",
+  "written_at": "2026-12-11T04:10:05.343264+00:00"
+ },
  "acaf7f17f3ed1766": {
   "brief": "The vLLM team, working with NVIDIA and Alibaba Cloud, reduced the memory vLLM holds while asleep for DeepSeek-V4.1-Flash with DP4EP4 on a GB300 node with driver 610, going from 16,730 MiB to 3 MiB on the busiest GPU at level-1 sleep. Two fixes account for the first 3,779 MiB: API servers no longer create CUDA contexts (vllm#67756), and host weight backups use cudaHostAlloc and locking (vllm#72037, vllm#72093), with 3,410 MiB of the freed memory being CUDA contexts previously held on GPU0. Several of these changes are merged on main, while locking, pinned staging and NUMA binding remain open, and checkpointing with DP and EP needs patches from the aoshen02/vllm fork and open NCCL PRs. After the first cycle, sleep takes 3 to 6 seconds and wake 4 to 7 seconds with accuracy unchanged, and waking is far faster than a restart, which reloads weights and recaptures 118 CUDA graphs.",
   "brief_source": "58cea7c6aa42dcc3",
