@@ -5,119 +5,119 @@ Focus: AI Platform Engineering
 ## 1. muse-xkit: Free, login-free X toolkit for AI agents: read posts & comments, search X in 5 languages, track trends & hot lists
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/Jonnyhlkw/muse-xkit
-- Score: 4.345 | Reliability: 1.0
+- Score: 4.206 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
 ## 2. Tela-H3-Studio: A webUI terminal for sfumato-ai/tela with automatic downloading of necessary parts
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/panxxpan/Tela-H3-Studio
-- Score: 4.072 | Reliability: 1.0
+- Score: 3.938 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
 ## 3. Open-sourcing Infire: Lessons from building an inference engine in Rust
 - Type: news | Source: cloudflare_blog
 - URL: https://blog.cloudflare.com/open-sourcing-infire/
-- Score: 3.665 | Reliability: 1.0
+- Score: 3.529 | Reliability: 1.0
 - Why it matters: 
 
-## 4. Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.16674v1
-- Score: 3.229 | Reliability: 1.0
+## 4. When Agent Responses Shape What Follows: Safety in a Deployed AI Teammate
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.17122v1
+- Score: 3.036 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, evaluation.
 
-## 5. Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents
-- Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.17231v1
-- Score: 3.169 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 6. Unpatched critical vulnerabilities in orjson
+## 5. Unpatched critical vulnerabilities in orjson
 - Type: news | Source: simon_willison
 - URL: https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/
-- Score: 3.122 | Reliability: 1.0
+- Score: 3.014 | Reliability: 1.0
 - Why it matters: 
 
-## 7. no! smaller teams still found quality of outputs to be the main issue. mid market and above found security
+## 6. Any Image, Any GPU, One Command
+- Type: news | Source: modal_blog
+- URL: https://modal.com/blog/any-image-any-gpu
+- Score: 2.755 | Reliability: 1.0
+- Why it matters: 
+
+## 7. Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/hf-s3ream
+- Score: 2.729 | Reliability: 1.0
+- Why it matters: 
+
+## 8. Disentangled Deepfake Source Verification: Unified Formulation and Hyperbolic Embedding Framework
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.17114v1
+- Score: 2.707 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 9. no! smaller teams still found quality of outputs to be the main issue. mid market and above found security
 - Type: opinion | Source: x_hwchase17
 - URL: https://x.com/hwchase17/status/2131379384544342266
-- Score: 2.702 | Reliability: 1.0
+- Score: 2.529 | Reliability: 1.0
 - Why it matters: 
 
-## 8. QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/qvac/transcribepsy2
-- Score: 2.688 | Reliability: 1.0
-- Why it matters: 
-
-## 9. Introducing the Open Factory Spec: An open specification for software factories
-- Type: news | Source: warp_blog
-- URL: https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories
-- Score: 2.565 | Reliability: 1.0
-- Why it matters: 
-
-## 10. Models Aren't the Bottleneck Anymore | Valerio Panzica, Booking.com
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/ZOELVoy5hmc
-- Score: 2.41 | Reliability: 0.846
-- Why it matters: Matches feed focus: agentic, software delivery.
-
-## 11. I think the right quote here is "every environment is broken, but some environments are useful".
-- Type: opinion | Source: x_ofirpress
-- URL: https://x.com/OfirPress/status/2131311348864672199
-- Score: 2.25 | Reliability: 1.0
-- Why it matters: 
-
-## 12. "Generate [N] different versions of [task] and build a tiny local app where i can compare them side by side without…
+## 10. Where to run Gemini 4 Neon with Google AI Ultra:
 - Type: opinion | Source: x__philschmid
-- URL: https://x.com/_philschmid/status/2131239570696270190
-- Score: 2.247 | Reliability: 1.0
+- URL: https://x.com/_philschmid/status/2130824722493722870
+- Score: 2.167 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 11. Early Hallucination Detection in Small Language Models via Confidence Trajectories
+- Type: paper | Source: arxiv_llm_reliability
+- URL: http://arxiv.org/abs/2612.16213v1
+- Score: 2.613 | Reliability: 1.0
 - Why it matters: 
 
-## 13. Quoting Claude Model 4
-- Type: news | Source: simon_willison
-- URL: https://simonwillison.net/2026/Dec/10/claude-model-4/
-- Score: 2.108 | Reliability: 1.0
-- Why it matters: 
+## 12. Best evals advice in one tweet right here
+- Type: opinion | Source: x_hamelhusain
+- URL: https://x.com/HamelHusain/status/2131065724311597379
+- Score: 2.161 | Reliability: 1.0
+- Why it matters: Matches feed focus: harness, eval.
 
-## 14. How Anthropic's engineers turn ideas into AI agents
+## 13. How Anthropic's engineers turn ideas into AI agents
 - Type: news | Source: claude_field_notes
 - URL: https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents
-- Score: 2.086 | Reliability: 1.0
+- Score: 2.079 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 15. claude-agent-sdk-python v0.2.192
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.192
-- Score: 1.824 | Reliability: 1.0
+## 14. Using LLM-as-a-judge to score and improve your software factory
+- Type: news | Source: warp_blog
+- URL: https://www.warp.dev/blog/using-llm-as-a-judge-scoring-to-measure-your-software-factory
+- Score: 2.067 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 16. codex 0.177.0-alpha.7
+## 15. langgraph-sdk==0.4.15
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.15
+- Score: 1.88 | Reliability: 1.0
+- Why it matters: 
+
+## 16. codex 0.178.0-alpha.2
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.7
-- Score: 1.796 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.2
+- Score: 1.865 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 17. claude-code v2.1.340
+## 17. claude-agent-sdk-python v0.2.192
+- Type: release | Source: claude_agent_sdk_python_releases
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.192
+- Score: 1.738 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 18. tencent/WePocketModel1.0-2B-MLX-4bit released on Hugging Face
+- Type: release | Source: hf_tencent_hunyuan_releases
+- URL: https://huggingface.co/tencent/WePocketModel1.0-2B-MLX-4bit
+- Score: 1.583 | Reliability: 1.0
+- Why it matters: 
+
+## 19. claude-code v2.1.340
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.340
-- Score: 1.542 | Reliability: 1.0
+- Score: 1.541 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, claude code.
 
-## 18. langgraph==1.3.1
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.1
-- Score: 1.529 | Reliability: 1.0
-- Why it matters: 
-
-## 19. tencent/WeMM-Embedding-Omni-0.9B-GGUF released on Hugging Face
-- Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF
-- Score: 1.317 | Reliability: 1.0
-- Why it matters: 
-
-## 20. v0.35.0rc2: [XPU][CI]Fix (BMG) Qwen3-30B + V1 KV Connector path issue (#71451)
+## 20. vllm v0.35.0
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc2
-- Score: 0.649 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0
+- Score: 1.262 | Reliability: 1.0
+- Why it matters:

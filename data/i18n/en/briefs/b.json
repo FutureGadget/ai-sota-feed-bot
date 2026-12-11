@@ -279,6 +279,11 @@
   "brief_source": "2a029421d1aaa36f",
   "written_at": "2026-12-10T03:11:30.517183+00:00"
  },
+ "bcf854f4e5e5307b": {
+  "brief": "The work targets small language models under 7 billion parameters, where hallucinations are a concern and detection must run under low-latency limits. TrajECT encodes each response as the token-wise evolution of entropy, maximum probability, and entropy change, and feeds this sequence to a small recurrent model that predicts whether a factual hallucination is present. In leave-one-dataset-out tests across six closed-book question-answering datasets, its AUROC is reported as competitive with feature-rich white-box detectors, and it is a top learned detector for transfer across two hallucination failure modes. Because the encoder is unidirectional, the score updates in constant time per generated token, so engineers can flag likely hallucinations before a response finishes.",
+  "brief_source": "7ceb3490b0676df9",
+  "written_at": "2026-12-11T16:08:32.782915+00:00"
+ },
  "bd765e599faaf5c5": {
   "brief": "Built-in ADK metrics such as tool_trajectory_avg_score and response_match_score often penalize valid NL2SQL outputs, because they require exact SQL strings or reward word overlap. The post proposes a three-layer evaluation: trajectory checks using IN_ORDER matching with ignore_args set to true, a custom deterministic metric that normalizes gold and predicted result sets to compare data equivalence at zero LLM token cost, and a rubric_based_final_response_quality_v1 judge for extra context columns and summary accuracy. It identifies five SQL evaluation traps that cause false negatives in standard benchmarks and walks through building and running a custom semantic SQL evaluator in ADK. Engineers who test BigQuery-connected agents would use this approach to avoid rejecting correct queries that differ only in aliasing or added helpful columns.",
   "brief_source": "afe5744ad9b52aa6",
