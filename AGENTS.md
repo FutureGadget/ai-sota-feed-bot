@@ -1048,7 +1048,7 @@ Lab protocol and results, nested under Playbook) ·
 and adoption, static, no API) ·
 `/voices` · `/updates` · `/reader-order` (unlinked, noindex: explains the
 Brief's order, the Brief with its labels and outside pickup, and the stories
-that just missed) · `/s?u=<url>` share redirect ·
+that just missed) · `/s/<sid>` share link (`/s?u=<url>` still resolves) ·
 `/rss.xml` · `/sitemap.xml` · `/llms.txt` ·
 APIs: `/api/feed` (the Brief lens of the 24-hour arrival window is served in
 the reader order, `lib/reader-order.js`; spec

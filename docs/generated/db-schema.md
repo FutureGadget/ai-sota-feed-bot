@@ -343,6 +343,9 @@ accumulated ranked pool (calendar ranges):
   from the same pool as `items` before any reader-selected `label=` filter is
   applied - so tabs show what each section WOULD hold. Reflects the date
   window only, never search or client-side state.
+- `items[].sid` - the story id (sha256 of the normalized URL, first 16 hex
+  characters, `lib/story-sid.js`), the same id as `/story/<sid>`; the card's
+  share link is `/s/<sid>`. Present on every card with a URL.
 - `items[].beyond_cap` - `true` on a story kept in the window but outside the
   cap-compliant top mix of a capped view (every view except the 24-hour
   Brief; with it, `cap_reason`: `source` or `role`). These stories are still
