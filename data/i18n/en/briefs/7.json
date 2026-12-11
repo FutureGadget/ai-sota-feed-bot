@@ -94,6 +94,11 @@
   "brief_source": "e2ffb0ff000f9b31",
   "written_at": "2026-12-04T12:17:26.531143+00:00"
  },
+ "7553400e248b1c99": {
+  "brief": "The method replaces the growing KV cache of an unmodified model with a fixed-size field that represents the whole read history, while exact details are written to an on-disk orbital memory and returned to the context when needed. On Gemma 4 E2B, SGF scores 87.1 on 13 RULER tasks at 128K against 72.5 for full KV, and reaches 86.3 at 1M, 80.7 at 2M and 82.4 at 4M, where full KV would need 25.8 GB. A streaming cache of the same size falls to 10.6 at 128K. In a 2M-token, four-year conversation with 424 questions, the model answers 71% correctly with thinking enabled, and the authors attribute most remaining misses to how the model uses the recalled material.",
+  "brief_source": "9dad7ec312a68acc",
+  "written_at": "2026-12-11T05:08:22.745722+00:00"
+ },
  "7561cb71995e5948": {
   "brief": "Cognee shipped a turso provider in version 1.6.3 that runs its relational, graph, vector and session cache stores on Turso Database through pyturso, replacing the earlier provider that used stock SQLite and libSQL. The new provider runs on the Turso engine only and supports local files only, with each dataset given its own graph and vector file so the file boundary provides isolation. Writes default to WAL journaling, and setting TURSO_JOURNAL_MODE=mvcc enables concurrent graph and vector writes with retries. The authors found ten engine limitations while building the adapters on pyturso 0.7.2; on 0.8.3 two were fixed, one partly fixed, five remain unchanged and two still abort the process, while the 0.9 release candidates fix three of them and two more are filed upstream. Engineers using this setup should expect SQL surface gaps rather than file-format issues, since the SQLite file format is fully supported and the query language is still partial.",
   "brief_source": "d34046096fa8129f",
