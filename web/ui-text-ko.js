@@ -6,6 +6,7 @@ window.UI = {
     "card.englishTag": "영문",
     "card.englishTitle": "아직 번역되지 않아 영문으로 표시됩니다",
     "card.new": "신규",
+    "chrome.barNav": "사이트 섹션",
     "chrome.desk": "Editor's Desk",
     "chrome.deskOpen": "Editor's Desk 열기",
     "chrome.deskShort": "데스크",

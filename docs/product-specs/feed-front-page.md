@@ -69,7 +69,7 @@ Every card in the list, front page or not, is:
 - the headline (Geist semibold), then the why line on the twelve stories of
   the brief, then
 - one source line: source, time, type and New badges, the storyline badge,
-  then ☆ save and a "⋯" button. On desktop a row puts the source line in the
+  then ☆ save, Share and a "⋯" button. On desktop a row puts the source line in the
   right column: the source name on its own line, then the time and badges.
 
 Every other view (All, Platform, Research, Releases, News, Opinions, Saved,
@@ -79,7 +79,7 @@ never runs the full page width. Those views show no why lines.
 An opinion card adds its summary between the two (see [Opinions](#opinions)).
 A video card adds the video's still (see [Videos](#videos)).
 
-"⋯" opens a small panel holding everything a reader wants once: Share, Hide,
+"⋯" opens a small panel holding everything a reader wants once: Hide,
 the ranked-because line, the fresh/trend/boost signals, "Also covered by", and
 the Useful / Not relevant / Hype row. One panel is open at a time; an outside
 click or Escape closes it (Escape returns focus to "⋯"). A vote from an email
@@ -91,6 +91,52 @@ The ranked-because line names the card's lane in the page's language: the
 "실무자 오피니언"), never the internal slot id. Every slot in
 `config/ranking.yaml` has one in every language (`tests/test_slot_labels.py`);
 a slot without one is left out of the line.
+
+### Sharing a story
+
+Share is one tap on every card, between ☆ save and "⋯", with the same size,
+color and hit area as save (40px tall on a touch screen, with boxes that never
+meet save's or "⋯"'s across the gap). It is an icon with an accessible name
+(`card.shareLabel`) and a title (`card.shareTitle`). The "⋯" panel holds no
+Share, so a card has exactly one.
+
+A press shares the short link `https://www.llm-digest.com/s/<sid>`, where
+`sid` is the story id `/story/<sid>` already uses (sha256 of the normalized
+URL, first 16 hex characters). Every `/api/feed` card carries it as `sid`,
+computed by `lib/story-sid.js`; it matches `pipeline/story_store.py`
+`story_sid` (`tests/test_story_sid_parity.py`). The link is the same in every
+language.
+
+- On a touch device (`pointer: coarse`) with `navigator.share`, the share
+  sheet opens with the story's title and the link. A cancelled sheet is silent.
+- Everywhere else one click copies the link alone. The icon becomes a check
+  and a "Link copied" note (`share.copied`) shows above the button for 2
+  seconds, ending at the button's right edge so it never passes the list's
+  edge on a 390px screen. The note is the card's `role="status"` region, so a
+  screen reader hears it, and it is positioned, so the row never moves. A
+  failed copy shows an x and "Could not copy the link" (`share.copyFailed`).
+- `c` shares the selected card, next to `s` for save (the shortcuts dialog
+  lists it).
+- `item_share` keeps its fields: `share_url` is the short link, `method` is
+  `web_share` or `clipboard` as used, and `placement` is `card`.
+
+`/s/<sid>` (`api/share.js`) resolves like the older `/s?u=<url>`, which keeps
+working for links already shared: a story with a `/story/<sid>` page gets a 302
+there with `utm_source=share&utm_medium=social`; a story still in the feed data
+gets its Open Graph page, which sends a person to `/?item=<url>` where the feed
+highlights it; an unknown or aged-out sid gets the generic card and lands on
+the feed. The handler accepts only 16 lowercase hex characters, and the Worker
+routes only that shape (`lib/story-sid.js` `SHARE_PATH_RE`). Both forms look
+the story up by sid in `served/share_index.json`, which
+`scripts/build_served_data.mjs` keys by sid at deploy, or by walking the feed
+data when that file is absent.
+
+A card without a `sid` (a story saved before cards carried one) shares the
+`/s?u=<url>` form.
+
+Screenshots: `docs/assets/card-share-2026-12-11/` (`lead-copied-1440-light.jpg`,
+`ko-copied-390-dark.jpg`, and `more-panel-1440-light.jpg`, the panel without
+Share).
 
 ### Briefs on the front page
 
@@ -257,7 +303,7 @@ Briefs:
 - Opening a brief does not select the card. Clicking anywhere else on a card
   still selects it for the keyboard shortcuts. Enter on a focused control
   belongs to that control; Enter on a selected card with nothing focused, and
-  `o` always, open the article.
+  `o` always, open the article. `s` saves and `c` shares the selected card.
 
 Below 761px the front page is a single column in rank order. At no width may it
 add horizontal scrolling.

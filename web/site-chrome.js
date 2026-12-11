@@ -58,6 +58,25 @@
     (visitDays >= INSTALL_CARD_MIN_DAYS || hasSaves || hasWatch) &&
     !(dismissedAt > 0 && now - dismissedAt < INSTALL_CARD_QUIET_MS);
 
+  // The desktop bar's destination links (site-bar-nav): which of them fit on
+  // one row. The first ones in order, and always the current page's, which
+  // takes the place of the last ones when it is further down the order. Fewer
+  // than three reads as a broken menu, so then none.
+  const BAR_NAV_MIN_LINKS = 3;
+  const barLinksToShow = ({ widths = [], gap = 0, available = 0, current = -1 } = {}) => {
+    const pinned = current >= 0 && current < widths.length ? current : -1;
+    const fits = (lead) => {
+      const shown = pinned >= lead ? [...widths.slice(0, lead), widths[pinned]] : widths.slice(0, lead);
+      return shown.reduce((sum, width) => sum + width, 0) + gap * Math.max(shown.length - 1, 0) <= available;
+    };
+    let lead = widths.length;
+    while (lead > 0 && !fits(lead)) lead -= 1;
+    const shown = Array.from({ length: lead }, (_, index) => index);
+    if (pinned >= lead && fits(lead)) shown.push(pinned);
+    return shown.length >= BAR_NAV_MIN_LINKS ? shown : [];
+  };
+  globalThis.aiFeedChrome = { barLinksToShow };
+
   const capture = (event, props) => {
     try {
       globalThis.aiFeedPostHog?.capture?.(event, props);
@@ -705,6 +724,79 @@
     }
   });
 
+  // Desktop: the destinations also sit in the bar, as many as fit, in the
+  // Desk's order. Copies, so the Desk still holds every destination; each copy
+  // mirrors its Desk twin's update indicator (web/nav-updates.js decorates only
+  // the Desk). site-chrome.css hides this nav at phone width.
+  const bar = chrome.querySelector(".site-bar");
+  const barNav = document.createElement("nav");
+  barNav.className = "site-bar-nav";
+  barNav.setAttribute("aria-label", tr("chrome.barNav", "Site sections"));
+  const barPairs = Array.from(nav.querySelectorAll("[data-site-destination]"))
+    .filter((link) => link.dataset.siteDestination !== "/subscribe")
+    .map((deskLink) => {
+      const link = document.createElement("a");
+      link.href = deskLink.getAttribute("href");
+      link.dataset.siteBarDestination = deskLink.dataset.siteDestination;
+      const label = document.createElement("span");
+      label.className = "site-bar-nav-label";
+      label.textContent = deskLink.textContent.trim();
+      link.append(label);
+      if (deskLink.getAttribute("aria-current") === "page") link.setAttribute("aria-current", "page");
+      barNav.append(link);
+      return { link, deskLink };
+    });
+  // The room is measured from the bar, and a nav with no link to show is
+  // hidden: even empty it cost its margins and one more gap in the bar's wrap,
+  // which put the actions on a second row under text zoom.
+  const fitBarNav = () => {
+    const links = barPairs.map(({ link }) => link);
+    barNav.hidden = false;
+    links.forEach((link) => (link.hidden = false));
+    const widths = links.map((link) => link.getBoundingClientRect().width);
+    const px = (value) => parseFloat(value) || 0;
+    const barStyle = getComputedStyle(bar);
+    const navStyle = getComputedStyle(barNav);
+    const width = (selector) => bar.querySelector(selector)?.getBoundingClientRect().width || 0;
+    const available =
+      bar.clientWidth - px(barStyle.paddingLeft) - px(barStyle.paddingRight) -
+      width(".site-brand") - width(".site-bar-actions") - 2 * px(barStyle.columnGap) -
+      px(navStyle.marginLeft) - px(navStyle.marginRight) - 1;
+    const current = links.findIndex((link) => link.getAttribute("aria-current") === "page");
+    const shown = new Set(barLinksToShow({ widths, gap: px(navStyle.columnGap), available, current }));
+    links.forEach((link, index) => (link.hidden = !shown.has(index)));
+    barNav.hidden = shown.size === 0;
+  };
+  const syncBarIndicators = () => {
+    let changed = false;
+    barPairs.forEach(({ link, deskLink }) => {
+      const mirrored = Array.from(deskLink.querySelectorAll(".nav-update-dot, .nav-update-sr"), (node) => node.cloneNode(true));
+      const current = Array.from(link.querySelectorAll(".nav-update-dot, .nav-update-sr"));
+      if (mirrored.map((node) => node.outerHTML).join("") === current.map((node) => node.outerHTML).join("")) return;
+      current.forEach((node) => node.remove());
+      link.append(...mirrored);
+      changed = true;
+    });
+    if (changed) fitBarNav();
+  };
+  if (bar && barPairs.length) {
+    bar.querySelector(".site-bar-actions")?.before(barNav);
+    if (barNav.parentNode) {
+      fitBarNav();
+      if ("ResizeObserver" in window) new ResizeObserver(fitBarNav).observe(bar);
+      document.fonts?.ready?.then(fitBarNav, () => {});
+      document.fonts?.addEventListener?.("loadingdone", fitBarNav);
+      barNav.addEventListener("click", (event) => {
+        const link = event.target.closest("a[data-site-bar-destination]");
+        if (link) capture("site_nav_click", { destination: link.dataset.siteBarDestination, placement: "bar" });
+      });
+    }
+  }
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-site-destination]");
+    if (link) capture("site_nav_click", { destination: link.dataset.siteDestination, placement: "desk" });
+  });
+
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a[data-subscribe-channel]");
     if (!link || event.__llmDigestSubscribeTracked) return;
@@ -840,7 +932,7 @@
   });
   // On phones (480px and below) the bar keeps only Subscribe and the Desk, so
   // the site name fits beside them in every language. The theme button and
-  // the languages are offered here instead; CSS shows this row only there.
+  // the languages are offered in the Desk instead; CSS shows this row only there.
   const phoneSettings = document.createElement("div");
   phoneSettings.className = "site-phone-settings";
   if (themeButton) {
@@ -874,28 +966,26 @@
       if (copy.matches("[data-language-link]")) copy.addEventListener("click", () => rememberLanguage(linkLocale(copy)));
       phoneLanguages.append(copy);
     });
-    phoneSettings.append(phoneLanguages);
+    phoneSettings.prepend(phoneLanguages);
   }
   const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
   // Emptied by the theme-button move above; leftover whitespace text nodes
   // defeat the CSS :empty guard, so the bordered container would render as
   // a stray hairline rule.
-  if (visibleActions.length || phoneSettings.childElementCount) {
+  if (visibleActions.length) {
     const settingsSection = document.createElement("section");
-    settingsSection.className = visibleActions.length
-      ? "site-nav-group site-actions-group"
-      : "site-nav-group site-actions-group site-phone-settings-group";
+    settingsSection.className = "site-nav-group site-actions-group";
     const settingsHeading = document.createElement("p");
     settingsHeading.className = "site-nav-group-label";
     settingsHeading.textContent = tr("chrome.settings", "Settings");
-    settingsSection.append(settingsHeading);
-    if (phoneSettings.childElementCount) settingsSection.append(phoneSettings);
-    if (visibleActions.length) settingsSection.append(actions);
-    else if (actions) actions.remove();
+    settingsSection.append(settingsHeading, actions);
     deskContent.append(settingsSection);
   } else if (actions) {
     actions.remove();
   }
+  // The phone row opens the Desk, under its heading: at the end of the Desk a
+  // reader scrolled past every destination to change language.
+  if (phoneSettings.childElementCount) deskContent.prepend(phoneSettings);
 
   // Install, from the one controller above, as the first row of the Desk so a
   // reader finds it without scrolling. Hidden where install cannot work, and it
@@ -933,6 +1023,7 @@
   browseButton.addEventListener("click", () => {
     browseButton.setAttribute("aria-expanded", "true");
     desk.open();
+    capture("editor_desk_open", {});
     if (!installRow.hidden) globalThis.aiFeedInstall.shown("desk");
     if (pushSupport !== "none") {
       loadPush().then(
@@ -970,12 +1061,15 @@
     browseButton.append(sr);
   };
   updateDeskCount();
-  new MutationObserver(updateDeskCount).observe(nav, {
+  syncBarIndicators();
+  new MutationObserver(() => {
+    updateDeskCount();
+    syncBarIndicators();
+  }).observe(nav, {
     childList: true,
     subtree: true,
   });
 
-  const bar = chrome.querySelector(".site-bar");
   if (bar && "IntersectionObserver" in window) {
     const spacer = document.createElement("div");
     spacer.className = "site-bar-spacer";

@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261211-phonebar" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261211-barnav" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -69,7 +69,6 @@
         "card.restoreLabel": "將這則新聞放回動態",
         "card.restoreTitle": "放回動態",
         "card.save": "稍後閱讀",
-        "card.shareButton": "分享",
         "card.shareLabel": "分享這則新聞",
         "card.shareTitle": "分享",
         "card.storylineBadge": "持續發展 · 第 {day} 天",
@@ -96,6 +95,7 @@
         "category.inference_serving": "推論與服務",
         "category.off_topic": "離題",
         "category.research_method": "研究",
+        "chrome.barNav": "網站單元",
         "chrome.desk": "編輯台",
         "chrome.deskOpen": "開啟編輯台",
         "chrome.deskShort": "編輯台",
@@ -387,9 +387,8 @@
         "sections.topComment": "熱門留言",
         "sections.weekly": "本週",
         "share.copied": "已複製連結",
-        "share.copyFailed": "無法複製連結，請長按新聞連結分享。",
+        "share.copyFailed": "無法複製連結",
         "share.copyFailedTitle": "複製失敗，請長按新聞連結分享",
-        "share.via": "來自 llm-digest.com",
         "slot.agent_tooling_releases": "代理工具發布",
         "slot.cloud_platform_updates": "雲端平台更新",
         "slot.community_signal": "社群訊號",
@@ -829,7 +828,7 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261211-phonebar"></script>
+  <script defer src="/site-chrome.js?v=20261211-barnav"></script>
   <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
   <style>
     html {
@@ -1273,11 +1272,34 @@
     .save-btn[aria-pressed="true"] {
       color: var(--accent);
     }
-    .share-btn {
-      font-size: 1rem;
-    }
     .share-btn:hover {
       color: var(--accent);
+    }
+    /* "Link copied" sits above the share button, ending at its right edge so
+       it grows toward the save star and never past the list's right edge. It
+       is positioned, so it never moves the row. */
+    .share-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+    .share-note {
+      position: absolute;
+      z-index: 20;
+      right: 0;
+      bottom: calc(100% + 0.5rem);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: var(--fg);
+      color: var(--bg);
+      font-family: var(--font-sans);
+      font-size: .75rem;
+      font-weight: 500;
+      line-height: calc(1.4 + var(--lead, 0));
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .share-note:empty {
+      display: none;
     }
     .hide-btn {
       position: relative;
@@ -2162,6 +2184,10 @@
     @media (pointer: coarse) {
       .save-btn { padding: 11px calc(0.2rem + 8px); margin: -11px -8px; }
       .save-btn::after { inset: 0; }
+      /* 4px sides: with save's 8px and the more button's 4px, no two boxes
+         meet across the 0.75rem gap. */
+      .share-btn { padding: 11px calc(0.2rem + 4px); margin: -11px -4px; }
+      .share-btn::after { inset: 0; }
       .catchup-dismiss,
       .trust-banner-dismiss { min-width: 40px; min-height: 40px; margin-block: -10px; margin-right: -10px; }
       .catchup-dismiss::after,
@@ -2938,6 +2964,15 @@
             e.preventDefault();
             saveBtn.click();
           }
+        } else if (e.key === 'c') {
+          if (!selectedItemKey) return;
+          const cards = getVisibleCards();
+          const current = cards.find((c) => c.dataset.itemKey === selectedItemKey);
+          const shareBtn = current?.querySelector('button[data-share-id]');
+          if (shareBtn) {
+            e.preventDefault();
+            shareBtn.click();
+          }
         } else if (e.key === 'x' || e.key === 'h') {
           if (!selectedItemKey) return;
           const cards = getVisibleCards();
@@ -3024,53 +3059,68 @@
       return action === 'set' ? signal : null;
     }
 
-    // Share our /s permalink, not the source URL, so shares land readers on
-    // this feed with the story highlighted. The endpoint (api/share.js)
-    // serves item-specific Open Graph tags to unfurlers, then redirects
-    // humans to /?item=<url>. Native share sheet when available, clipboard
-    // fallback otherwise.
-    function sharePermalink(it) {
+    // Share our short /s/<sid> link, not the source URL, so shares land
+    // readers on this feed. The endpoint (api/share.js) redirects to the
+    // story page or serves item-specific Open Graph tags to unfurlers, then
+    // sends humans to /?item=<url>. A card without a sid (a story saved
+    // before cards carried one) keeps the /s?u=<url> form, which still works.
+    function shareLink(it) {
+      if (it.sid) return `${window.location.origin}/s/${it.sid}`;
       const href = safeUrl(it.url || '');
       if (href === '#') return '';
       return `${window.location.origin}/s?u=${encodeURIComponent(href)}`;
+    }
+
+    const SHARE_NOTE_MS = 2000;
+
+    function showShareResult(btn, ok) {
+      const icon = btn.querySelector('.ico');
+      const note = btn.parentElement?.querySelector('.share-note');
+      icon?.classList.remove('ico-share', 'ico-check', 'ico-x');
+      icon?.classList.add(ok ? 'ico-check' : 'ico-x');
+      btn.title = ok ? t('share.copied') : t('share.copyFailedTitle');
+      if (note) note.textContent = ok ? t('share.copied') : t('share.copyFailed');
+      clearTimeout(btn.shareNoteTimer);
+      btn.shareNoteTimer = setTimeout(() => {
+        icon?.classList.remove('ico-check', 'ico-x');
+        icon?.classList.add('ico-share');
+        btn.title = t('card.shareTitle');
+        if (note) note.textContent = '';
+      }, SHARE_NOTE_MS);
+    }
+
+    // The share sheet only on touch devices: on a desktop it hides the link
+    // behind a menu, where one click to copy is what a reader expects.
+    function canUseShareSheet() {
+      return typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
     }
 
     async function shareItem(btn) {
       const key = btn.dataset.shareId || '';
       const it = itemForKey(key);
       if (!it) return;
-      const url = sharePermalink(it);
+      const url = shareLink(it);
       if (!url) return;
+      const sheet = canUseShareSheet();
       posthogCapture('item_share', {
         item_id: key,
         source: it.source || null,
         url: it.url || null,
         share_url: url,
-        method: navigator.share ? 'web_share' : 'clipboard',
+        method: sheet ? 'web_share' : 'clipboard',
+        placement: 'card',
       });
-      const text = `${it.title || ''} — ${t('share.via')}`;
-      if (navigator.share) {
+      if (sheet) {
         try {
-          await navigator.share({ title: it.title || '', text, url });
+          await navigator.share({ title: it.title || '', url });
         } catch {}
         return;
       }
       try {
-        await navigator.clipboard.writeText(`${text}\n${url}`);
-        btn.querySelector('.ico')?.classList.replace('ico-share', 'ico-check');
-        btn.title = t('share.copied');
-        setTimeout(() => {
-          btn.querySelector('.ico')?.classList.replace('ico-check', 'ico-share');
-          btn.title = t('card.shareTitle');
-        }, 1200);
+        await navigator.clipboard.writeText(url);
+        showShareResult(btn, true);
       } catch {
-        btn.querySelector('.ico')?.classList.replace('ico-share', 'ico-x');
-        btn.title = t('share.copyFailedTitle');
-        setFeedStatus(t('share.copyFailed'));
-        setTimeout(() => {
-          btn.querySelector('.ico')?.classList.replace('ico-x', 'ico-share');
-          btn.title = t('card.shareTitle');
-        }, 2000);
+        showShareResult(btn, false);
       }
     }
 
@@ -3169,7 +3219,7 @@
       if (more) more.open = true;
     }
 
-    // Each card keeps share, hide, feedback and its ranking reason in a more
+    // Each card keeps hide, feedback and its ranking reason in a more
     // panel. One panel is open at a time; a click elsewhere or Escape closes it.
     function initCardMorePanels() {
       document.addEventListener('toggle', (e) => {
@@ -4413,11 +4463,11 @@
             </div>
             <div class="card-actions">
               <button type="button" class="save-btn" data-save-id="${itemId}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${esc(saved ? t('card.unsave') : t('card.save'))}" title="${esc(saved ? t('card.unsave') : t('card.save'))}"><span class="ico ico-star" aria-hidden="true"></span></button>
+              <span class="share-wrap"><button type="button" class="share-btn" data-share-id="${itemId}" aria-label="${esc(t('card.shareLabel'))}" title="${esc(t('card.shareTitle'))}"><span class="ico ico-share" aria-hidden="true"></span></button><span class="share-note" role="status"></span></span>
               <details class="card-more">
                 <summary aria-label="${esc(t('card.moreLabel'))}" title="${esc(t('card.moreTitle'))}"><span class="ico ico-ellipsis" aria-hidden="true"></span></summary>
                 <div class="card-more-panel">
                   <div class="card-more-actions">
-                    <button type="button" class="share-btn" data-share-id="${itemId}" aria-label="${esc(t('card.shareLabel'))}" title="${esc(t('card.shareTitle'))}"><span class="ico ico-share" aria-hidden="true"></span> ${esc(t('card.shareButton'))}</button>
                     ${hideable ? `<button type="button" class="hide-btn" data-hide-id="${itemId}" aria-pressed="${hidden ? 'true' : 'false'}" aria-label="${esc(hidden ? t('card.restoreLabel') : t('card.hideLabel'))}" title="${esc(hidden ? t('card.restoreTitle') : t('card.hideTitle'))}">${hidden ? '<span class="ico ico-eye" aria-hidden="true"></span>' : '<span class="ico ico-eye-off" aria-hidden="true"></span>'} ${esc(hidden ? t('card.restoreButton') : t('card.hideButton'))}</button>` : ''}
                   </div>
                   ${why && why !== summaryRaw ? `<p class="${whyRaw ? 'matters' : 'matters ranked-why'}"${whyRaw ? enAttr : ''}>${esc(why)}</p>` : ''}
@@ -6120,6 +6170,7 @@
         <div class="shortcut-row"><span>上一則新聞</span><span class="shortcut-keys"><kbd>k</kbd> 或 <kbd>↑</kbd></span></div>
         <div class="shortcut-row"><span>開啟新聞連結</span><span class="shortcut-keys"><kbd>o</kbd> 或 <kbd>Enter</kbd></span></div>
         <div class="shortcut-row"><span>收藏或取消收藏</span><span class="shortcut-keys"><kbd>s</kbd></span></div>
+        <div class="shortcut-row"><span>分享或複製新聞連結</span><span class="shortcut-keys"><kbd>c</kbd></span></div>
         <div class="shortcut-row"><span>從動態中隱藏新聞</span><span class="shortcut-keys"><kbd>x</kbd> 或 <kbd>h</kbd></span></div>
         <div class="shortcut-row"><span>搜尋新聞</span><span class="shortcut-keys"><kbd>/</kbd></span></div>
         <div class="shortcut-row"><span>關閉視窗或取消選取</span><span class="shortcut-keys"><kbd>Esc</kbd></span></div>

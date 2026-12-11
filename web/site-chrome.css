@@ -507,40 +507,50 @@ html {
   content: " ✓";
 }
 
-/* The Desk's phone Settings row: the theme button and the languages, which
-   leave the bar at 480px and below. Hidden on wider screens, where both stay
-   in the bar. */
-.site-phone-settings,
-.site-phone-settings-group {
-  display: none;
-}
-
+/* The Desk's phone settings row, first in the Desk: the languages, then the
+   theme button, which leave the bar at 480px and below. Hidden on wider
+   screens, where both stay in the bar. */
 .site-phone-settings {
+  display: none;
+  align-items: flex-start;
   gap: 0.6rem;
   padding: 0.1rem 0 0.9rem;
+  border-bottom: 1px solid var(--border);
 }
 
+/* A square at the end of the first row of languages: its label, the bar
+   button's, is for screen readers, so the row stays two lines at 360px. */
 .site-phone-theme {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  justify-self: start;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--fg);
-  font-family: var(--font-sans);
-  font-size: .9375rem;
   cursor: pointer;
+}
+
+.site-phone-theme > span:not(.ico) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .site-phone-languages {
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
+  min-width: 0;
 }
 
 .site-phone-languages > .ico-globe {
@@ -1178,6 +1188,81 @@ html {
   }
 }
 
+/* Desktop destinations in the bar (site-bar-nav in web/site-chrome.js). The
+   nav takes only the room the brand and actions leave (flex-basis 0); the
+   script hides the links that do not fit, and the nav itself when none does,
+   so it never wraps the bar. Links are no taller than the actions, so the bar
+   keeps its height. */
+.site-bar-nav {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  column-gap: 0.25rem;
+  min-width: 0;
+  margin-inline: 0.75rem 0.5rem;
+  overflow: hidden;
+}
+
+.site-bar-nav > a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: calc(-0.005em * var(--tight, 1));
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-bar-nav[hidden],
+.site-bar-nav > a[hidden] {
+  display: none;
+}
+
+.site-bar-nav > a:hover,
+.site-bar-nav > a[aria-current="page"] {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+/* On the label, not the link: a flex container's underline also runs under
+   its update indicator. */
+.site-bar-nav > a[aria-current="page"] > .site-bar-nav-label {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.45em;
+}
+
+/* Inset, because the nav clips what overflows it. */
+.site-bar-nav > a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.site-bar-nav .nav-update-dot {
+  margin-left: 0.35rem;
+  padding: 0.02rem 0.32rem;
+}
+
+@media (pointer: fine) and (min-width: 641px) {
+  .site-bar-nav > a {
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-bar-nav {
+    display: none;
+  }
+}
+
 @media (min-width: 641px) {
   .site-dialog {
     margin: auto;
@@ -1471,18 +1556,14 @@ html {
 
   /* The bar keeps Subscribe and the Desk, so the site name fits beside them
      in every language down to 360px. The theme button and the languages are
-     in the Desk's Settings row (.site-phone-settings) instead. */
+     in the Desk's first row (.site-phone-settings) instead. */
   .site-bar-actions > .site-theme-toggle,
   .site-bar-actions > .site-language-menu {
     display: none;
   }
 
   .site-phone-settings {
-    display: grid;
-  }
-
-  .site-phone-settings-group {
-    display: block;
+    display: flex;
   }
 }
 

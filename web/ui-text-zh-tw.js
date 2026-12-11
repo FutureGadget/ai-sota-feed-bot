@@ -6,6 +6,7 @@ window.UI = {
     "card.englishTag": "English",
     "card.englishTitle": "尚未翻譯，以英文顯示",
     "card.new": "新",
+    "chrome.barNav": "網站單元",
     "chrome.desk": "編輯台",
     "chrome.deskOpen": "開啟編輯台",
     "chrome.deskShort": "編輯台",

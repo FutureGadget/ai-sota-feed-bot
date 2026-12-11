@@ -144,8 +144,7 @@ class SiteChromeContractTest(unittest.TestCase):
             "  .site-bar-actions > .site-theme-toggle,\n  .site-bar-actions > .site-language-menu {\n    display: none;",
             narrow,
         )
-        self.assertIn("  .site-phone-settings {\n    display: grid;", narrow)
-        self.assertIn("  .site-phone-settings-group {\n    display: block;", narrow)
+        self.assertIn("  .site-phone-settings {\n    display: flex;", narrow)
         self.assertNotIn("site-bar-fixed", narrow)
 
     def test_phone_desk_offers_the_theme_and_languages_the_bar_drops(self) -> None:
@@ -153,7 +152,7 @@ class SiteChromeContractTest(unittest.TestCase):
         js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
 
         # Hidden on wider screens, where both stay in the bar.
-        self.assertIn(".site-phone-settings,\n.site-phone-settings-group {\n  display: none;\n}", css)
+        self.assertIn(".site-phone-settings {\n  display: none;", css)
         # The Desk row toggles through the page's own theme button, so the
         # page's applyTheme and stored theme stay the one source of truth.
         self.assertIn("() => themeButton.click()", js)
@@ -165,10 +164,12 @@ class SiteChromeContractTest(unittest.TestCase):
         # chosen language is remembered as from the menu.
         self.assertIn('barLanguageMenu.querySelectorAll(".site-language-current, .site-language-option")', js)
         self.assertIn("rememberLanguage(linkLocale(copy))", js)
-        # A page whose actions all moved still gets a Settings group, shown on
-        # phones only.
-        self.assertIn("visibleActions.length || phoneSettings.childElementCount", js)
-        self.assertIn('"site-nav-group site-actions-group site-phone-settings-group"', js)
+        # The row opens the Desk: under Settings, at the end, a reader
+        # scrolled past every destination to change language. Install is
+        # prepended after it, so it stays the Desk's first row where it shows.
+        self.assertIn("if (phoneSettings.childElementCount) deskContent.prepend(phoneSettings);", js)
+        self.assertLess(js.index("deskContent.prepend(phoneSettings)"), js.index("deskContent.prepend(installRow)"))
+        self.assertNotIn("site-phone-settings-group", js + css)
 
     def test_fixed_bar_neither_covers_anchor_targets_nor_moves_the_page(self) -> None:
         css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")

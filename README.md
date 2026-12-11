@@ -152,10 +152,11 @@ Current web app behavior:
 - Pinned "my topics": readers can pin the current label selection as their
   default (localStorage); it auto-applies on visits without `?label=` in the
   URL, with a one-tap re-apply chip after clearing filters (`labels_pin` event)
-- Share permalinks (growth loop): the 📤 button shares `/s?u=<source url>`
-  (`api/share.js`) instead of the source article, so shares land readers on
-  this site. When the story has a durable `/story/<sid>` page (see below) the
-  endpoint redirects there, so old share links never go dead. Otherwise it
+- Share permalinks (growth loop): each card's Share button shares `/s/<sid>`
+  (`api/share.js`; older `/s?u=<source url>` links still resolve) instead of
+  the source article, so shares land readers on this site. When the story has
+  a durable `/story/<sid>` page (see below) the endpoint redirects there, so
+  share links never go dead. Otherwise it
   serves item-specific OG/Twitter tags to unfurlers and redirects humans to
   `/?item=<url>&utm_source=share`, where the feed scrolls to and highlights
   the story (widening the window once to 30 days if needed; pinned topics are

@@ -6,6 +6,7 @@ window.UI = {
     "card.englishTag": "English",
     "card.englishTitle": "Ещё не переведено, показано на английском",
     "card.new": "Новое",
+    "chrome.barNav": "Разделы сайта",
     "chrome.desk": "Редакция",
     "chrome.deskOpen": "Открыть раздел «Редакция»",
     "chrome.deskShort": "Редакция",

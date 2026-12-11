@@ -176,11 +176,18 @@ At widths up to and including `640px`:
   brand's name does not fit beside the actions, the name is hidden whole and
   the brand mark remains as the home link, named by its `aria-label`. The name
   is never cut mid-word.
-- At 480px and below the bar holds only Subscribe and Editor's Desk. The theme
-  button and the languages are in the Desk's Settings group, which shows them
-  only at these widths: a theme button labeled with its action, then every
-  language as a 44px button, the current one marked. With two actions the name
-  fits in every language from 360px.
+- At 480px and below the bar holds only Subscribe and Editor's Desk. The
+  languages and the theme button are the Desk's first row, under its heading,
+  shown only at these widths: a globe, every language as a 44px button with
+  the current one marked, and at the end of the first line a 44px theme button
+  (an icon; its accessible name is its action). The row is two lines at 360px
+  and 390px (111px) and one at 480px. With two actions the name fits in every
+  language from 360px. Until 2026-12-11 the row was the last thing in the
+  Desk, under Settings, about 1,000px of scrolling down at 390px.
+
+  | Desk, 390px | Russian, dark |
+  |---|---|
+  | ![Desk top](../assets/desk-phone-settings-2026-12-11/desk-top-390-light.jpg) | ![Desk top, Russian, dark](../assets/desk-phone-settings-2026-12-11/desk-top-390-ru-dark.jpg) |
 - The Editor's Desk count sits on the corner of its button and takes no room
   in the row, so whether the name shows depends only on the language and the
   width, never on how much the reader has left unread.
@@ -211,6 +218,58 @@ Above `640px`, the same information architecture remains authoritative.
 Destinations may be displayed inline when space permits, but their order,
 labels, current-page state, update indicators, and action hierarchy must match
 the mobile system. Desktop must not retain a conflicting destination order.
+
+Above `640px` the bar shows destinations inline. `web/site-chrome.js` adds a
+`<nav class="site-bar-nav">` between the brand and the actions:
+
+- It holds one link per destination of the page's fallback nav, in that order,
+  with the label only (no description). `/` (Live feed) is first. `/subscribe`
+  is left out because the Subscribe button covers it.
+- The links are copies. Editor's Desk still holds every destination.
+- The bar shows the first links that fit on its one row and hides the rest.
+  The link of the page the reader is on is always among them: when it is
+  further down the order than the links that fit, it takes the place of the
+  last ones. When fewer than three fit, the bar shows none. `barLinksToShow`
+  decides the links from their widths, the gap, the room left and the current
+  page's position. It is a pure function, tested in
+  `tests/test_site_bar_nav.mjs`. The links are chosen again when the nav
+  resizes (including when the bar becomes fixed), when web fonts finish
+  loading, and when an update indicator appears or goes.
+- The count differs per page, because page columns differ. With the English
+  labels, the home page (1240px column) shows 7 at 1440px, and `/daily`
+  (about 936px) shows 5.
+- The room is measured from the bar (its width less the brand, the actions,
+  the gaps and the nav's margins), and a nav with no link to show is hidden.
+  Even empty it cost 2rem in the bar's wrap, which put the actions on a second
+  row under text zoom (`/daily` at 1440px and 200%); measured after the fix,
+  the bar is one row at 100%, 125%, 150% and 200% on seven pages from 641px
+  to 1440px.
+- The nav takes only the room the brand and actions leave (`flex-basis: 0`).
+  Its links are no taller than the action buttons. So the bar keeps its
+  height and one row at every width, in flow and fixed, and nothing moves when
+  the nav appears.
+- The link for the current destination has `aria-current="page"`, set from
+  the same value as the Desk link, and shows `--fg` text with an underline. The
+  underline is on the label, so it does not run under an update indicator.
+  The other links use `--muted` text and `--fg` on hover. There are no pills,
+  fills, wrapping or horizontal scrolling.
+- `web/nav-updates.js` decorates only the Desk links. Each bar link copies the
+  new or updated indicator of its Desk twin. The Desk button's count adds up
+  the Desk links only, so the copies are not counted twice.
+- The nav is named by `chrome.barNav` ("Site sections") in `config/ui/<code>.json`.
+- At `640px` and below the nav is not displayed, so the phone bar is unchanged.
+  Without JavaScript the nav does not exist and the fallback links show.
+
+On `/playbook` at 1440px four links fit and Playbook is sixth, so the bar
+shows Live feed, Daily recap, Weekly recap and Playbook.
+
+| Home, 1440px, with an update indicator | Home, 1440px, dark |
+|---|---|
+| ![Bar nav light](../assets/desktop-bar-nav-2026-12-11/bar-en-1440-light.jpg) | ![Bar nav dark](../assets/desktop-bar-nav-2026-12-11/bar-en-1440-dark.jpg) |
+
+| `/daily`, 1024px | Russian home, 1024px |
+|---|---|
+| ![Bar nav daily](../assets/desktop-bar-nav-2026-12-11/bar-daily-1024.jpg) | ![Bar nav Russian](../assets/desktop-bar-nav-2026-12-11/bar-ru-1024.jpg) |
 
 ### Floating bar after scroll
 
@@ -244,7 +303,7 @@ fixed as `--site-bar-fixed-height`, measured even while it is in flow, and
 | ![Anchor before](../assets/anchor-offset-2026-12-08/anchor-before-en-light.jpg) | ![Anchor after](../assets/anchor-offset-2026-12-08/anchor-after-en-light.jpg) | ![Anchor after, dark](../assets/anchor-offset-2026-12-08/anchor-after-en-dark.jpg) |
 
 At `480px` and below, the language menu and the theme toggle leave the bar,
-in-flow and fixed alike, and are in Editor's Desk under Settings. Subscribe and
+in-flow and fixed alike, and are the first row of Editor's Desk. Subscribe and
 Editor's Desk stay persistent.
 
 ## Editor's Desk behavior
@@ -295,8 +354,10 @@ tappable as a whole. A row's section, status and date share one line.
 | ![Desk before](../assets/desk-sheet-2026-12-08/desk-app-before-en-light.jpg) | ![Desk after](../assets/desk-sheet-2026-12-08/desk-app-after-en-light.jpg) | ![Desk after, dark](../assets/desk-sheet-2026-12-08/desk-app-after-en-dark.jpg) |
 
 Editor's Desk contains ordinary navigation links, not ARIA tabs. Each full
-destination row is tappable and includes a short purpose line. Settings/actions
-such as theme, JSON, and share sit below the destination groups.
+destination row is tappable and includes a short purpose line. Page actions
+such as JSON and share sit below the destination groups, under Settings. On
+phones the languages and the theme button open the Desk (see "Mobile
+presentation").
 
 ## Context picker behavior
 
@@ -524,12 +585,14 @@ The release fails if any representative route:
 
 ## Analytics and success measures
 
-No analytics dependency is required to ship the change. If existing PostHog
-event infrastructure is extended, record:
+`web/site-chrome.js` sends these PostHog events through its `capture` helper:
 
-- `site_editor_desk_opened`
-- `site_editor_desk_destination_selected`
-- `site_context_changed`
+- `editor_desk_open` when the reader opens Editor's Desk.
+- `site_nav_click` with `{ destination, placement }` when the reader clicks a
+  destination link. `destination` is the canonical path, such as `/daily`.
+  `placement` is `bar` for the desktop bar links and `desk` for the Desk links.
+
+No event records a change of context picker (date, week or edition).
 
 Useful post-release signals:
 
