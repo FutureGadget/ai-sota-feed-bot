@@ -44,6 +44,11 @@
   "brief_source": "196389b9f077eefd",
   "written_at": "2026-12-09T01:10:10.065927+00:00"
  },
+ "41a7e968f1843112": {
+  "brief": "The langgraph-cli 0.5.1 release changes the inmem extra so that it requires langgraph-api 0.20.1 or newer. It also fixes the CLI so that the --agent-server-type option is honored when used with --image-uri and --push-to on data planes. The release includes several dependency bumps in the JS monorepo and JS examples directories, and bumps langgraph-api from 0.19.1 to 0.19.3 within libs/cli. Engineers installing the inmem extra should expect the newer langgraph-api minimum, and those using --image-uri or --push-to with a data plane should find the agent server type flag now takes effect.",
+  "brief_source": "9f55a4dfd4cc619a",
+  "written_at": "2026-12-11T01:09:04.402474+00:00"
+ },
  "41c70346e25038d6": {
   "brief": "The paper presents PointSplatV2, a method for building 4D Gaussian scene representations in a single forward pass from multi-view, multi-timestep images. A multi-view encoder first builds a latent field, then sparse key-spatiotemporal queries cross-attend to that field and each decode one 4D Gaussian, so observations from many frames are merged onto shared primitives instead of being predicted per frame. The authors state that this avoids the temporal flickering and redundant Gaussians of prior observation-wise feed-forward methods. To handle longer sequences they add Boundary-Aware Sequential Training (BAST), which enforces temporal coherence at sequence interfaces. According to the paper, the approach beats the evaluated feed-forward 4D baseline in quality and compactness while keeping latency low.",
   "brief_source": "6fc167d90b8a7086",
@@ -268,6 +273,11 @@
   "brief": "The guide starts with a failure mode: a fetch tool loads a Walmart search page that returns status 200 but shows a \"Robot or human?\" block page, which an agent will treat as real data unless something checks the content. It frames the choice as build or buy, noting that Apify offers Web Fetch, which returns clean Markdown, and platform-specific Actors from its Apify Store. It cites Zillow's Austin city page as 248k tokens in raw HTML versus about 4k tokens as clean text, which is why Markdown output affects cost. The authors describe a fetch router that first requests Markdown via an Accept: text/markdown header at no charge, then pays for Web Fetch or a platform Actor only when the free request fails. In a test on 34 pages the router returned real data for 33, at roughly $2 per 1k pages, with most of that cost coming from a single Actor run.",
   "brief_source": "9d3d9777e8761e1f",
   "written_at": "2026-12-09T12:10:49.308712+00:00"
+ },
+ "490fc3710df8175b": {
+  "brief": "Codex 0.177.0 lets users search installed ChatGPT plugins with /plugins in Cloud and mention them via autocomplete, and it keeps plugin mentions intact when prompts are recalled, edited, or resubmitted. The Vim mode gains numeric counts such as 3w and 2dd plus new P, X, and S bindings, and users can switch between conversations, side chats, and Command Center tasks without losing live output or editor state. OpenTelemetry signals can now be exported through a managed gateway using existing credentials. Fixes include steering messages sent during automatic compaction reaching the next model request, a five-minute allowance for loading project instructions to avoid timeouts on slow environments, and restored clipboard contents on OpenBSD.",
+  "brief_source": "730e5640feb504e9",
+  "written_at": "2026-12-11T01:09:02.868662+00:00"
  },
  "4946ee361335891f": {
   "brief": "The paper addresses a gap in flow-matching trajectory predictors, which minimize overall error without checking whether neighboring-agent context helps or hurts the prediction. ACUC-FM builds paired factual and counterfactual predictions at matched flow states and times, with and without context, to measure context-induced changes in the velocity field. An exponential moving average anchor compares task errors across several prediction horizons to label each context effect as beneficial, neutral, or harmful. A utility calibration objective then preserves beneficial gains and suppresses harmful responses, leaving neutral effects unconstrained. The calibration runs only during training, so inference needs no extra utility estimation, and the authors report competitive results on three benchmarks.",

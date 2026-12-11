@@ -204,6 +204,11 @@
   "brief_source": "63301e7df59821fc",
   "written_at": "2026-12-10T00:09:42.301310+00:00"
  },
+ "6915f547ea619102": {
+  "brief": "The paper presents MintZero, a system for fine-tuning many LoRA adapters concurrently over one frozen shared model, where each GPU runs batches without waiting on peers. Each GPU reads base weight shards from peers without their participation, and sends compact adapter gradients to host shared memory after each microbatch while the host CPU runs optimizer updates asynchronously. Any idle GPU can run any ready session's next microbatch, requests of varying lengths are packed into multi-LoRA batches, and tail batches are stolen by idle GPUs, all while keeping step order per session. On Qwen3.5-9B and Qwen3.8-27B, the authors report 1.00x-1.06x FSDP2 throughput for a single session, up to 1.90x in concurrent training with one sample per GPU, and up to 5.58x with fewer samples than GPUs. Under bursty arrivals the system reports 1.63x-1.67x the throughput of static GPU binding and 98.2% active GPU utilization.",
+  "brief_source": "aa7174d137a387ec",
+  "written_at": "2026-12-11T01:09:11.794487+00:00"
+ },
  "69cfd86aebc2cdc8": {
   "brief": "The 1.5M and 7.5M DoZero models score 48.6 and 50.0 macro on MTEB-BR when search tasks use the per-token MaxSim view, and 46.0 and 48.7 with the single vector alone. On four CPU cores they encode 390 and 80 passages per second, which the authors report as 18 and 3.7 times the speed of multilingual-e5-small. Training distilled Qwen3-Embedding-8B into a single vector on 800k Portuguese texts, then trained both views on up to 690k synthetic query-passage pairs with hard negatives and ColBERT-teacher distillation. Ablations found that a pretrained initialization gave no gain for the single vector and that more synthetic data mattered more than the choice of ColBERT teacher. Scaling to 37.5M parameters added only +1.1 macro, and the students recovered 67-78% of the large teacher's pair-classification and STS quality, which the authors attribute to the supervision signal rather than model capacity.",
   "brief_source": "bb62eac749fe0d05",
