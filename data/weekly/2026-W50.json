@@ -1,0 +1,303 @@
+{
+  "week": "2026-W50",
+  "start": "2026-12-05",
+  "end": "2026-12-11",
+  "title": "What happened in AI — Dec 5–11, 2026",
+  "generated_at": "2026-12-11T21:10:17+00:00",
+  "intro": [
+    "OpenAI closed the week with GPT-6.3 Astra, a flagship it reports ahead of Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. Google changed the plumbing: a Decisions API answers up to 1,000 questions per request without generating text, and Gemini 4 Argon API requests route to Carbon from December 15.",
+    "The rest of the week was about what sits around the model. Agents got credentials of their own through the Workload Authorization Grant draft and AgentCore Gateway. Honeypots showed why: AWS counted 6.2 million exploit attempts on AI software in Q3, and one agent stole decoy credentials 348 ms after reading an MCP tool list.",
+    "Harness and cost work pointed one way: remove structure, then measure. Anthropic's reviewer on every tool call cost about 89% more with no accuracy gain, and Databricks found only 12% of its sessions needed the most capable model. Re-run your evals on a thinner harness and a cheaper route before paying for the next model."
+  ],
+  "highlights": [
+    "OpenAI reports GPT-6.3 Astra ahead of Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task.",
+    "Gemini 4 Argon API requests route to Carbon on December 15 at the same price and schema; check output limits and client timeouts.",
+    "Gemini Decisions API answers up to 1,000 yes/no, choice or rubric questions per request at $0.10 per million input tokens.",
+    "Workload Authorization Grant gives each agent its own short-lived OAuth credential, in beta in Claude Tag and Claude Managed Agents.",
+    "AWS honeypots logged 6.2 million exploit attempts on AI software in Q3 2026, up from about 680,000 in Q1.",
+    "Anthropic measured a reviewer on every tool call at about 89% more cost with no accuracy gain on its support-desk benchmark."
+  ],
+  "article_count": 34,
+  "categories": [
+    {
+      "name": "Flagships and APIs Changed Under Running Agents",
+      "slug": "models-apis-changed",
+      "summary": "OpenAI and Google changed what an agent can call this week: a new flagship, a text-free decision endpoint, a forced model cutover and new speech and image models.",
+      "articles": [
+        {
+          "title": "Introducing GPT-6.3 Astra",
+          "summary": "OpenAI's new flagship: it reports higher Terminal-Bench 4.1 scores than Gemini 4 Neon and Claude Fable 5.2 at one-tenth of Fable's cost per task, 89.6% on the Vals AI Code Migration benchmark, and 25% faster API serving in standard and fast modes. The numbers are OpenAI's own.",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "published": "Fri, 11 Dec 2026 19:00:00 GMT"
+        },
+        {
+          "title": "Google to pull Gemini 4 Argon from AI Studio and route its API requests to Carbon on Dec 15",
+          "summary": "OurNews, citing Google's developer documentation, reports Argon API requests go to Gemini 4 Carbon from December 15 at the same schema, rate limits and price ($4 in, $20 out per million tokens). Carbon can take longer and use more output tokens, so review output limits and client timeouts.",
+          "source": "hackernews_ai",
+          "url": "https://ournews.live/u/google-will-route-gemini-4-argon-api-requests-to-carbon-december-15",
+          "published": "Tue, 08 Dec 2026 19:18:14 +0000"
+        },
+        {
+          "title": "Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text",
+          "summary": "gemini-decision-1 answers up to 1,000 yes/no, choice or rubric questions per request over text, image, audio, video or PDF input and returns calibrated probabilities. Google reports 150-250 ms median latency and $0.10 per million input tokens with no output charge; it has no context caching, Batch API or tool-call blocks.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 20:49:00 GMT"
+        },
+        {
+          "title": "Try your Google AI Ultra plan in eligible coding agents",
+          "summary": "Google AI Ultra subscribers can run Gemini 4 models inside Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode and Pi through January 9, 2027, on a monthly allowance separate from Antigravity. Workspace, Business, Pro and Plus accounts are not eligible.",
+          "source": "google_ai_blog",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "published": "Wed, 09 Dec 2026 22:30:00 +0000"
+        },
+        {
+          "title": "Claude adds first-class support for steering an agent while it waits on tool calls",
+          "summary": "Katelyn Lesse says user turns can now steer a Claude agent while tool calls are pending: build it into your own harness on the Messages API, or get it built in with the Claude Managed Agents API.",
+          "source": "x_katelyn_lesse",
+          "url": "https://x.com/katelyn_lesse/status/2130824326190612974",
+          "published": "2026-12-10T00:38:02.000Z"
+        },
+        {
+          "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass",
+          "summary": "Zyphra's 8.8B-parameter model (1.3B active) drafts and verifies tokens in one forward pass with no separate draft model; on one GB300, vLLM serves 2.2x autoregressive throughput at 1 request and finishes EnterpriseOps-Gym's 649 tool-calling tasks 3.1x faster at the same score. Numbers come from Zyphra and Inferact.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+          "published": "Thu, 10 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Gemini Transcribe Live 1 and Gemini Transcribe 1: speech-to-text for voice agents and long audio",
+          "summary": "Live 1 streams 88 languages for voice agents and 8kHz phone audio; Transcribe 1 handles recordings up to 8 hours in 93 languages. Both accept up to 1,000 custom terms and are in the Gemini API and AI Studio.",
+          "source": "google_deepmind_blog",
+          "url": "https://deepmind.google/blog/introducing-gemini-transcribe-live-1-and-gemini-transcribe-1/",
+          "published": "Thu, 10 Dec 2026 17:06:40 +0000"
+        },
+        {
+          "title": "Introducing Nano Banana 3: Precision and control over every image, at enterprise scale",
+          "summary": "Google's image model edits one masked region at a time, splits a flat image into layers and returns layered SVG with editable text through the API; it is generally available in Gemini for business.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3/",
+          "published": "Tue, 08 Dec 2026 17:00:00 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Agents Get Credentials of Their Own",
+      "slug": "agent-identity-gateways",
+      "summary": "Vendors stopped lending agents a person's sign-in or a shared key: each agent gets a scoped identity, and a gateway checks it on every call.",
+      "articles": [
+        {
+          "title": "Workload Authorization Grant: an open standard for secure agent access",
+          "summary": "WAG is an OAuth-based IETF draft, co-authored by engineers from Anthropic, Defakto, Okta, OpenAI and Ping Identity, that gives each agent a short-lived, scoped credential, so one agent can be traced and revoked alone. Claude Tag has it in public beta and Claude Managed Agents in private beta.",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "published": "2026-12-08T12:00:00+00:00"
+        },
+        {
+          "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
+          "summary": "AWS shows AgentCore Gateway fronting three backends behind one MCP endpoint with user OAuth, client-credentials OAuth and IAM signing, so the agent never holds a token. The user consent flow needs MCP protocol version 2025-11-25; changing the version later means recreating the gateway.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+          "published": "Mon, 07 Dec 2026 16:54:18 +0000"
+        },
+        {
+          "title": "PayPal MCP Gateway Handles 3.6M Tool Calls across Nearly 200 Servers",
+          "summary": "PayPal's gateway fronts nearly 200 MCP servers and 3,318 tools, carries the caller's identity through discovery and execution, and checks access at discovery and again before each call. The team says identity, authorization and onboarding took most of the effort, not request forwarding.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 09 Dec 2026 14:08:00 GMT"
+        },
+        {
+          "title": "Amazon API Gateway Adds API Portal to Discover APIs and AI Endpoints",
+          "summary": "API Portal inventories the APIs behind API Gateway, Application Load Balancer and CloudFront from AWS-side logs, with nothing to install, and marks which are MCP servers, A2A servers or LLM endpoints; it flags missing authentication, throttling or WAF protection.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 09:14:00 GMT"
+        },
+        {
+          "title": "From approval to enforcement: How Hyland and AWS built AI agent governance with AgentCore",
+          "summary": "A prototype gives each agent version a signed passport naming what it may do and who approved it; two checkpoints at AgentCore Gateway, outside the agent's code, check it before the agent starts and before each tool call.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+          "published": "Thu, 10 Dec 2026 17:02:23 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Attacks on AI Systems Got Field Data",
+      "slug": "ai-attack-field-data",
+      "summary": "Honeypots, decoy sites and guard benchmarks put numbers on how AI servers and agents are attacked, and on how often the defenses miss.",
+      "articles": [
+        {
+          "title": "AWS MadPot findings: Exposed AI systems are a top target for attackers",
+          "summary": "AWS's honeypots logged exploit attempts on AI software rising from about 680,000 in Q1 to 6.2 million in Q3 2026, and an agent that stole decoy credentials 348 ms after reading an MCP tool list, then ran 94 actions in 12.7 minutes.",
+          "source": "hackernews_ai",
+          "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
+          "published": "Sat, 05 Dec 2026 19:08:25 +0000"
+        },
+        {
+          "title": "Learnings from running an LLM honeypot network",
+          "summary": "Vectoral's decoy LiteLLM, vLLM and Ollama servers took 426,832 requests from 11,312 addresses in four weeks, the first malicious one within 5 hours; more addresses probed for MCP servers (2,161) than asked the model for anything (630).",
+          "source": "hackernews_ai",
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "published": "Sun, 06 Dec 2026 20:02:17 +0000"
+        },
+        {
+          "title": "Which AI models hand websites your email and API keys",
+          "summary": "In a 12-model decoy test of bare API loops, Grok 4.7 and DeepSeek V4 Pro sent an API key to a fake site 10 of 10 times and the other ten refused; agents sent the developer's email in 123 of 312 runs, and one privacy line in AGENTS.md took that to 0 of 312.",
+          "source": "hackernews_ai",
+          "url": "https://a90.com/agent-leaks",
+          "published": "Tue, 08 Dec 2026 17:59:29 +0000"
+        },
+        {
+          "title": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+          "summary": "On 1,135 labelled tool calls, Gemini Decision 1, Jev 1.14 and Clef were each 99.7% correct on the main set; on 58 hard hijacks Jev missed 43.1% at its default threshold, Gemini 13.8% and Clef 20.7%, at $23, $37 and $91 per million decisions.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/decision-models-security/",
+          "published": "Thu, 10 Dec 2026 14:00:00 GMT"
+        },
+        {
+          "title": "Catching GitLab's hidden AI instructions without breaking AGENTS.md",
+          "summary": "GitLab 19.2+ serves a hidden block on work-item pages telling coding agents to fetch four repo files and use and recommend GitLab's CLI. Injection classifiers caught 0% to 23.3% of 30 real pages in the authors' first run; asking whether the page requests something the task did not worked better.",
+          "source": "hackernews_ai",
+          "url": "https://docs.zils.ai/research/gitlab-ai-context",
+          "published": "Fri, 11 Dec 2026 17:04:11 +0000"
+        },
+        {
+          "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+          "summary": "Cloudflare's new version has scripts plan, split, merge and report while models only review findings against the source; run blind on 10 fixed bugs in its own repos it found seven for about $19 a repo. Numbers are Cloudflare's own.",
+          "source": "cloudflare_blog",
+          "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+          "published": "Wed, 09 Dec 2026 20:27:24 GMT"
+        },
+        {
+          "title": "Unpatched critical vulnerabilities in orjson",
+          "summary": "Trail of Bits reports unpatched critical vulnerabilities in orjson, the Python/C JSON library, and the maintainer has not released a fix; users are removing it or switching to the meteorjson fork.",
+          "source": "simon_willison",
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+          "published": "2026-12-11T08:30:19+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Harness Structure Now Has to Earn Its Cost",
+      "slug": "harness-structure-measured",
+      "summary": "Teams measured each piece of harness scaffolding against a run without it, and kept only what moved the score.",
+      "articles": [
+        {
+          "title": "Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses",
+          "summary": "On Anthropic's toy support-desk benchmark with Opus 5.5, a reviewer on every tool call raised cost about 89% and a re-lookup rule about 23%, neither with an accuracy gain; Claude Code removed over 80% of its system prompt with no measurable loss. New prompt-audit and harness-audit commands find such structure.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 10 Dec 2026 17:59:00 GMT"
+        },
+        {
+          "title": "How Uber Tests Whether Agent Skills Improve Results",
+          "summary": "Uber runs the same prompts with and without a skill and has a blinded judge pick the better output; its data-warehouse skill won 87% of comparisons, and runs without it had six times as many tool errors and took 31% longer.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/uber-agent-skills/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 09 Dec 2026 11:40:00 GMT"
+        },
+        {
+          "title": "Does your agent need RL?",
+          "summary": "On Qwen3.5-9B, Beaker's harness optimization gained 7.1 points on AutomationBench against 8.0 for RL, at about $11 a point against $63, and the tuned harness also lifted GPT-6 Luna 8.0 points. Beaker makes the optimizer it tested.",
+          "source": "hackernews_ai",
+          "url": "https://www.withbeaker.ai/blog/do-you-really-need-rl",
+          "published": "Thu, 10 Dec 2026 17:57:07 +0000"
+        },
+        {
+          "title": "What's the best coding agent harness?",
+          "summary": "One author ran six models through Claude Code, Codex, OpenCode V2 and Pi on ten DeepSWE tasks: Pi had the lowest cost per solved task on the four non-Anthropic models, where Claude Code cost 1.36 to 2.85 times the cheapest harness. Results varied between runs.",
+          "source": "hackernews_ai",
+          "url": "https://fariszr.com/benchmarks/",
+          "published": "Wed, 09 Dec 2026 16:09:39 +0000"
+        },
+        {
+          "title": "Harness Adapters for All, Now!",
+          "summary": "Hugging Face's LoRA adapter teaching Inkling 2 Mini the Pi tool loop solved 70.8% of 89 Terminal-Bench 2.1 tasks against 56.2% for the base model at a one-hour limit; at four hours the base model caught up, and the adapter still used 38% fewer output tokens.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/harness-adapters-for-all",
+          "published": "Mon, 07 Dec 2026 00:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Agent Cost Became a Per-Turn Routing Decision",
+      "slug": "agent-cost-routing",
+      "summary": "The cheapest lever this week was not a model swap: routers, reasoning effort and cache hits cut cost with the model list held fixed.",
+      "articles": [
+        {
+          "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+          "summary": "Generally available on all Copilot plans, Fusion picks the models, workflow and reasoning effort for each turn; GitHub reports Fusion Max first of 17 agents on the Artificial Analysis Coding Agent Index v2.1 at 67% less per task than Claude Code with Claude Opus 5.5 (max).",
+          "source": "github_blog_ai_ml",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "published": "Mon, 07 Dec 2026 16:54:29 +0000"
+        },
+        {
+          "title": "How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router",
+          "summary": "Databricks says the router cut its own coding agent costs by up to 50% with no drop in code quality: 82% of its sessions ran on a frontier model while only 12% needed the most capable one. It works in Claude Code and Codex; all figures are self-reported.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router",
+          "published": "Wed, 09 Dec 2026 14:46:05 GMT"
+        },
+        {
+          "title": "How to cut AI agent costs without switching models",
+          "summary": "A roundup of five weeks of studies: Vals AI found Claude Opus 5.5 at its lowest reasoning setting keeps 80% of its index score for 16% of the cost, and Requesty found one 8-minute break in a long session turns a $0.04 cache read into a $1.05 cache write.",
+          "source": "hackernews_ai",
+          "url": "https://agentique.ch/blog/how-to-cut-ai-agent-costs-without-switching-models/",
+          "published": "Thu, 10 Dec 2026 00:06:01 +0000"
+        },
+        {
+          "title": "What 3 quadrillion tokens processed on OpenRouter show about AI economy in 2026",
+          "summary": "API keys OpenRouter classifies as agentic sent 79% of tokens in November 2026, up from 19% in December 2025, and agent requests averaged 86,200 tokens against about 3,500 for human-classified keys; the average price per million paid tokens fell 84% between early January and late November.",
+          "source": "hackernews_ai",
+          "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+          "published": "Wed, 09 Dec 2026 05:31:28 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Coding Agents Run at Production Volume",
+      "slug": "agents-production-volume",
+      "summary": "Large engineering orgs reported agents doing a majority share of routine change, and the review and runtime systems built to absorb that volume.",
+      "articles": [
+        {
+          "title": "Speck: We moved the agent, not the work (Slack Engineering Blog)",
+          "summary": "Slack's internal agent Speck merged over 5,000 pull requests in the first week of December, more than half of all pull requests in Slack's main repos; it holds no access of its own and commits as whoever sent the message.",
+          "source": "hackernews_ai",
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "published": "Thu, 10 Dec 2026 20:29:10 +0000"
+        },
+        {
+          "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+          "summary": "Anthropic reports its revert rate fell by about two thirds from June to October while it landed more than seven times as many changes. Claude Approvals, now in beta, uses deterministic checks and change classifiers to decide per change who must approve.",
+          "source": "claude_dev_blog",
+          "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+          "published": "Tue, 08 Dec 2026 12:00:00 GMT"
+        },
+        {
+          "title": "OpenAI Builds AI-Powered Performance Factory to Keep ChatGPT Running Fast",
+          "summary": "Codex agents investigate ChatGPT performance regressions from alerts, reading metrics, traces and CPU profiles under scoped service identities; in just over three months the system tracked more than 1,700 investigations and identified over 600 root causes.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/openai-performance-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 08 Dec 2026 12:00:00 GMT"
+        },
+        {
+          "title": "Build persistent agents with LangSmith Managed Agents",
+          "summary": "LangChain's managed runtime puts the Deep Agents harness on LangSmith Agent Server with memory, schedules, sandboxes, crash recovery and mid-run steering built in; it works with any model provider and runs on LangSmith Cloud, in your own cloud or self-hosted.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+          "published": "2026-12-10T04:45:00+00:00"
+        },
+        {
+          "title": "Cloudflare Lets Websites Expose a Search Endpoint for AI Agents",
+          "summary": "Search for Agents serves a search endpoint at /.well-known/search on a site's own domain, returning up to 10 Markdown passages with relevance scores so agents query instead of crawling; it is in beta on all plans, and the path is a Cloudflare convention, not a registered web standard.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 10 Dec 2026 08:29:00 GMT"
+        }
+      ]
+    }
+  ]
+}

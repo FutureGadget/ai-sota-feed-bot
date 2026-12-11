@@ -1,0 +1,231 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/weekly/2026-W50",
+  "source_hash": "b1423bdc984c02b0a7f0ec3501b026fc63fc3c164c96ba83b99608cbc1bd6793",
+  "translated_at": "2026-12-11T21:14:49Z",
+  "model": "claude-fable-5-2",
+  "review_status": "machine",
+  "title": "12月5–11日 AI 每週回顧：GPT-6.3 Astra 與代理憑證",
+  "intro": [
+    "OpenAI 在本週尾聲推出新旗艦 GPT-6.3 Astra。該公司表示，這款模型在 Terminal-Bench 4.1 上領先 Gemini 4 Neon 與 Claude Fable 5.2，每項任務成本僅為 Fable 的十分之一。Google 則更動了底層管線：Decisions API 不產生文字，單次請求最多回答 1,000 個問題；Gemini 4 Argon 的 API 請求自 12 月 15 日起改導向 Carbon。",
+    "其餘消息都圍繞模型的周邊。AI 代理透過 Workload Authorization Grant 草案與 AgentCore Gateway 取得了自己的憑證。蜜罐說明了原因：AWS 在第三季統計到 620 萬次針對 AI 軟體的漏洞利用嘗試，另有一個代理在讀取 MCP 工具清單後 348 毫秒就竊走誘餌憑證。",
+    "harness 與成本方面的工作指向同一個方向：先拿掉結構，再量測。Anthropic 在每次工具呼叫都加上審查者，成本增加約 89%，準確率沒有提升；Databricks 發現只有 12% 的工作階段需要最強的模型。在為下一款模型付費之前，應先用更精簡的 harness 與更便宜的路由重跑評估。"
+  ],
+  "highlights": [
+    "OpenAI：GPT-6.3 Astra 在 Terminal-Bench 4.1 勝 Gemini 4 Neon 與 Claude Fable 5.2，成本僅 Fable 一成。",
+    "Gemini 4 Argon 的 API 請求 12 月 15 日起導向 Carbon，價格與結構描述不變，應檢查輸出上限與用戶端逾時設定。",
+    "Gemini Decisions API 單次請求最多回答 1,000 個是非、選擇或評分準則問題，每百萬輸入 token 收費 0.10 美元。",
+    "Workload Authorization Grant 給每個代理短效 OAuth 憑證，Claude Tag 與 Claude Managed Agents 已有測試版。",
+    "AWS 蜜罐在 2026 年第三季記錄到 620 萬次針對 AI 軟體的漏洞利用嘗試，第一季約為 68 萬次。",
+    "Anthropic 量測發現，在客服基準測試中每次工具呼叫都加審查者，成本增加約 89%，準確率沒有提升。"
+  ],
+  "categories": [
+    {
+      "name": "旗艦模型與 API 在代理執行中換了樣",
+      "summary": "OpenAI 與 Google 本週改變了代理可以呼叫的對象：新旗艦模型、不產生文字的決策端點、強制的模型切換，以及新的語音與影像模型。",
+      "articles": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "title": "GPT-6.3 Astra 登場",
+          "summary": "OpenAI 的新旗艦模型。該公司表示，它在 Terminal-Bench 4.1 的分數高於 Gemini 4 Neon 與 Claude Fable 5.2，每項任務成本僅為 Fable 的十分之一。它在 Vals AI Code Migration 基準測試取得 89.6%，標準與快速模式的 API 服務速度提升 25%。數字均為 OpenAI 自行公布。"
+        },
+        {
+          "url": "https://ournews.live/u/google-will-route-gemini-4-argon-api-requests-to-carbon-december-15",
+          "title": "Google 將於 12 月 15 日自 AI Studio 下架 Gemini 4 Argon，API 請求改導向 Carbon",
+          "summary": "OurNews 引述 Google 開發者文件報導，自 12 月 15 日起 Argon 的 API 請求將轉往 Gemini 4 Carbon。結構描述、速率限制與價格（每百萬 token 輸入 4 美元、輸出 20 美元）維持不變。Carbon 可能耗時較長並使用較多輸出 token，因此應檢查輸出上限與用戶端逾時設定。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Gemini Decisions API 不產生文字，可在毫秒內回答多模態輸入的問題",
+          "summary": "gemini-decision-1 可針對文字、影像、音訊、影片或 PDF 輸入，單次請求回答最多 1,000 個是非、選擇或評分準則問題，並傳回校準過的機率。Google 表示中位數延遲為 150 至 250 毫秒，每百萬輸入 token 收費 0.10 美元，輸出不收費。它不支援上下文快取、Batch API 與工具呼叫區塊。"
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+          "title": "Google AI Ultra 方案可在符合資格的程式開發代理中使用",
+          "summary": "Google AI Ultra 訂閱者在 2027 年 1 月 9 日前，可在 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode 與 Pi 中執行 Gemini 4 模型，每月額度與 Antigravity 分開計算。Workspace、Business、Pro 與 Plus 帳戶不符合資格。"
+        },
+        {
+          "url": "https://x.com/katelyn_lesse/status/2130824326190612974",
+          "title": "Claude 正式支援在代理等待工具呼叫時引導其方向",
+          "summary": "Katelyn Lesse 表示，現在可以在工具呼叫尚未完成時，以使用者回合引導 Claude 代理。開發者可透過 Messages API 在自己的 harness 中實作，或直接使用 Claude Managed Agents API 內建的功能。"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+          "title": "vLLM 上的 ZAYA1.5-8B-Diffusion：一次前向傳遞同時起草與驗證",
+          "summary": "Zyphra 的這款模型有 88 億個參數（13 億個啟用），不需另外的草稿模型，就能在一次前向傳遞中起草並驗證 token。在一張 GB300 上，vLLM 在單一請求時的吞吐量為自迴歸的 2.2 倍，EnterpriseOps-Gym 的 649 項工具呼叫任務在分數相同下快 3.1 倍完成。數字來自 Zyphra 與 Inferact。"
+        },
+        {
+          "url": "https://deepmind.google/blog/introducing-gemini-transcribe-live-1-and-gemini-transcribe-1/",
+          "title": "Gemini Transcribe Live 1 與 Gemini Transcribe 1：供語音代理與長音訊使用的語音轉文字",
+          "summary": "Live 1 為語音代理與 8kHz 電話音訊提供 88 種語言的串流轉錄。Transcribe 1 可處理最長 8 小時的錄音，支援 93 種語言。兩者皆可接受最多 1,000 個自訂詞彙，已在 Gemini API 與 AI Studio 提供。"
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3/",
+          "title": "Nano Banana 3 登場：在企業規模下精準控制每張影像",
+          "summary": "Google 的影像模型可一次編輯一個遮罩區域，把平面影像拆成圖層，並透過 API 傳回文字可編輯的分層 SVG。它已在 Gemini for business 正式推出。"
+        }
+      ]
+    },
+    {
+      "name": "代理有了自己的憑證",
+      "summary": "廠商不再把個人登入或共用金鑰借給代理：每個代理取得限定範圍的身分，閘道在每次呼叫時加以檢查。",
+      "articles": [
+        {
+          "url": "https://claude.com/resources/articles/workload-authorization-grant",
+          "title": "Workload Authorization Grant：代理安全存取的開放標準",
+          "summary": "WAG 是以 OAuth 為基礎的 IETF 草案，由 Anthropic、Defakto、Okta、OpenAI 與 Ping Identity 的工程師共同撰寫。它給每個代理一組短效且限定範圍的憑證，因此可以單獨追蹤並撤銷某一個代理。Claude Tag 已提供公開測試版，Claude Managed Agents 則為非公開測試版。"
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+          "title": "以 AgentCore Gateway 統一 AI 代理的多服務驗證",
+          "summary": "AWS 示範 AgentCore Gateway 以單一 MCP 端點串接三個後端，分別使用使用者 OAuth、用戶端憑證 OAuth 與 IAM 簽署，代理本身不持有任何 token。使用者同意流程需要 MCP 協定版本 2025-11-25；日後若要更改版本，必須重新建立閘道。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "PayPal MCP 閘道在近 200 台伺服器上處理 360 萬次工具呼叫",
+          "summary": "PayPal 的閘道位於近 200 台 MCP 伺服器與 3,318 個工具之前，在探索與執行過程中全程傳遞呼叫者身分，並在探索時與每次呼叫前各檢查一次存取權限。團隊表示，最費工的是身分、授權與上線流程，而非請求轉送。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Amazon API Gateway 新增 API Portal，用來探索 API 與 AI 端點",
+          "summary": "API Portal 依據 AWS 端的記錄檔，盤點 API Gateway、Application Load Balancer 與 CloudFront 背後的 API，不需安裝任何東西，並標示哪些是 MCP 伺服器、A2A 伺服器或 LLM 端點。它也會標出缺少驗證、流量限制或 WAF 防護之處。"
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/",
+          "title": "從核准到強制執行：Hyland 與 AWS 如何以 AgentCore 打造 AI 代理治理",
+          "summary": "這個原型為每個代理版本簽發一份簽署過的護照，載明它可以做什麼、由誰核准。AgentCore Gateway 上有兩個位於代理程式碼之外的檢查點，分別在代理啟動前與每次工具呼叫前檢查護照。"
+        }
+      ]
+    },
+    {
+      "name": "針對 AI 系統的攻擊有了實地資料",
+      "summary": "蜜罐、誘餌網站與防護模型基準測試，以數字呈現 AI 伺服器與代理如何遭到攻擊，以及防禦多常失手。",
+      "articles": [
+        {
+          "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
+          "title": "AWS MadPot 調查：暴露在外的 AI 系統成為攻擊者首要目標",
+          "summary": "AWS 蜜罐記錄到針對 AI 軟體的漏洞利用嘗試，從 2026 年第一季約 68 萬次增至第三季 620 萬次。另有一個代理在讀取 MCP 工具清單後 348 毫秒竊走誘餌憑證，接著在 12.7 分鐘內執行 94 個動作。"
+        },
+        {
+          "url": "https://vectoral.com/blog/llm-honeypot-network",
+          "title": "營運 LLM 蜜罐網路的心得",
+          "summary": "Vectoral 的誘餌 LiteLLM、vLLM 與 Ollama 伺服器在四週內收到來自 11,312 個位址的 426,832 次請求，第一個惡意請求在 5 小時內出現。探查 MCP 伺服器的位址（2,161 個）比向模型提出任何要求的位址（630 個）還多。"
+        },
+        {
+          "url": "https://a90.com/agent-leaks",
+          "title": "哪些 AI 模型會把電子郵件與 API 金鑰交給網站",
+          "summary": "這項誘餌測試以不含 harness 的純 API 迴圈執行 12 款模型。Grok 4.7 與 DeepSeek V4 Pro 在 10 次中有 10 次把 API 金鑰送給假網站，其餘 10 款全數拒絕。代理在 312 次執行中有 123 次送出開發者的電子郵件；在 AGENTS.md 加入一行隱私說明後，降為 312 次中 0 次。"
+        },
+        {
+          "url": "https://latent.space/p/decision-models-security/",
+          "title": "用於資安的決策模型：Gemini 領先，Jev 會漏，Clef 貴一倍",
+          "summary": "在 1,135 筆已標註的工具呼叫上，Gemini Decision 1、Jev 1.14 與 Clef 在主要資料集的正確率都是 99.7%。在 58 筆高難度劫持案例中，Jev 在預設門檻下漏掉 43.1% 的攻擊，Gemini 為 13.8%，Clef 為 20.7%。每百萬次決策的成本分別為 23、37 與 91 美元。"
+        },
+        {
+          "url": "https://docs.zils.ai/research/gitlab-ai-context",
+          "title": "在不破壞 AGENTS.md 的前提下抓出 GitLab 隱藏的 AI 指令",
+          "summary": "GitLab 19.2 以上版本會在工作項目頁面放入隱藏區塊，要求程式開發代理擷取四個儲存庫檔案，並使用及推薦 GitLab 的 CLI。在作者的第一輪測試中，注入分類器只抓到 30 個真實頁面中的 0% 至 23.3%。改問頁面是否要求了任務沒有提出的事，效果較好。"
+        },
+        {
+          "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+          "title": "開源新版 security-audit 技能：以找到與漏掉的漏洞打造而成",
+          "summary": "Cloudflare 的新版本由腳本負責規劃、拆分、合併與報告，模型只負責對照原始碼審查發現的問題。在自家儲存庫的 10 個已修復漏洞上盲測，它找出 7 個，每個儲存庫約花費 19 美元。數字為 Cloudflare 自行量測。"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+          "title": "orjson 存在尚未修補的重大漏洞",
+          "summary": "Trail of Bits 通報 Python/C JSON 函式庫 orjson 存在尚未修補的重大漏洞，維護者尚未釋出修正。使用者正在移除該函式庫，或改用 meteorjson 分支。"
+        }
+      ]
+    },
+    {
+      "name": "harness 的結構現在得證明自己值得那份成本",
+      "summary": "各團隊把 harness 的每一項鷹架拿掉後對照量測，只留下確實改變分數的部分。",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Anthropic 呼籲開發者移除代理 harness 中過時的結構",
+          "summary": "在 Anthropic 以 Opus 5.5 執行的簡易客服基準測試中，每次工具呼叫都加審查者使成本增加約 89%，重新查詢規則增加約 23%，兩者都沒有提升準確率。Claude Code 移除了八成以上的系統提示詞，未出現可量測的損失。新的 prompt-audit 與 harness-audit 指令可找出這類結構。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/uber-agent-skills/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Uber 如何測試代理技能是否改善結果",
+          "summary": "Uber 以相同提示詞分別在有技能與無技能的情況下執行，再由不知道哪一份用了技能的評審選出較佳的輸出。資料倉儲技能在 87% 的比較中勝出。沒有技能的執行，工具錯誤多出六倍，耗時多 31%。"
+        },
+        {
+          "url": "https://www.withbeaker.ai/blog/do-you-really-need-rl",
+          "title": "你的代理需要 RL 嗎",
+          "summary": "在 Qwen3.5-9B 上，Beaker 的 harness 最佳化讓 AutomationBench 提升 7.1 分，RL 為 8.0 分，每分成本約 11 美元對 63 美元。調校後的 harness 也讓 GPT-6 Luna 提升 8.0 分。Beaker 本身就是受測最佳化工具的開發商。"
+        },
+        {
+          "url": "https://fariszr.com/benchmarks/",
+          "title": "哪個程式開發代理 harness 最好",
+          "summary": "一位作者以十項 DeepSWE 任務，讓六款模型分別在 Claude Code、Codex、OpenCode V2 與 Pi 上執行。在四款非 Anthropic 模型上，Pi 每解一題的成本最低，Claude Code 的成本則是最便宜 harness 的 1.36 至 2.85 倍。各次執行的結果並不一致。"
+        },
+        {
+          "url": "https://huggingface.co/blog/harness-adapters-for-all",
+          "title": "人人都能用的 harness adapter",
+          "summary": "Hugging Face 的 LoRA adapter 教 Inkling 2 Mini 學會 Pi 的工具迴圈。在一小時限制下，它解出 89 項 Terminal-Bench 2.1 任務中的 70.8%，基礎模型為 56.2%。在四小時限制下基礎模型追平，但 adapter 仍少用 38% 的輸出 token。"
+        }
+      ]
+    },
+    {
+      "name": "代理成本成了每一回合的路由決策",
+      "summary": "本週最便宜的手段不是換模型：在模型清單不變的情況下，路由器、推理強度與快取命中降低了成本。",
+      "articles": [
+        {
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "title": "Copilot Fusion：程式開發代理第一名，成本只要三分之一",
+          "summary": "Fusion 已在所有 Copilot 方案正式推出，會為每一回合挑選模型、工作流程與推理強度。GitHub 表示，Fusion Max 在 Artificial Analysis Coding Agent Index v2.1 的 17 個代理中排名第一，每項任務成本比搭配 Claude Opus 5.5 (max) 的 Claude Code 低 67%。"
+        },
+        {
+          "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router",
+          "title": "我們如何以 Unity Gateway Smart Router 在正式環境把程式開發代理成本砍半",
+          "summary": "Databricks 表示，這個路由器讓自家程式開發代理的成本最多降低 50%，程式碼品質沒有下降。該公司 82% 的工作階段跑在前沿模型上，但只有 12% 需要最強的模型。它可在 Claude Code 與 Codex 中使用。所有數字均為自行公布。"
+        },
+        {
+          "url": "https://agentique.ch/blog/how-to-cut-ai-agent-costs-without-switching-models/",
+          "title": "不換模型也能降低 AI 代理成本的方法",
+          "summary": "這篇文章彙整了五週以來的研究。Vals AI 發現，Claude Opus 5.5 在最低推理設定下，以 16% 的成本保有 80% 的指數分數。Requesty 發現，長工作階段中只要中斷 8 分鐘一次，0.04 美元的快取讀取就會變成 1.05 美元的快取寫入。"
+        },
+        {
+          "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+          "title": "OpenRouter 處理的 3,000 兆個 token 透露了 2026 年的 AI 經濟",
+          "summary": "OpenRouter 歸類為代理式的 API 金鑰，在 2026 年 11 月送出 79% 的 token，2025 年 12 月為 19%。代理請求平均為 86,200 個 token，歸類為人類的金鑰約為 3,500 個。每百萬個付費 token 的平均價格，在 1 月初到 11 月底之間下跌 84%。"
+        }
+      ]
+    },
+    {
+      "name": "程式開發代理以正式環境的規模運作",
+      "summary": "大型工程組織表示，代理已承擔過半的例行變更，並公開了為消化這個量而建的審查與執行環境系統。",
+      "articles": [
+        {
+          "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+          "title": "Speck：我們搬的是代理，不是工作（Slack 工程部落格）",
+          "summary": "Slack 的內部代理 Speck 在 12 月第一週合併了超過 5,000 個 pull request，占 Slack 主要儲存庫全部 pull request 的一半以上。Speck 本身沒有任何存取權限，而是以傳送訊息者的身分提交。"
+        },
+        {
+          "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+          "title": "PR 數量每 45 天翻倍，程式碼審查這樣跟上",
+          "summary": "Anthropic 表示，從 6 月到 10 月，還原變更的比率下降約三分之二，合併的變更數量則增為七倍以上。目前處於測試階段的 Claude Approvals 以確定性檢查與變更分類器，逐一決定每項變更需要誰核准。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/openai-performance-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "OpenAI 打造 AI 驅動的 Performance Factory，維持 ChatGPT 的速度",
+          "summary": "Codex 代理在收到警示後調查 ChatGPT 的效能退化，以限定範圍的服務身分讀取指標、追蹤記錄與 CPU 剖析資料。這套系統在三個多月內追蹤了超過 1,700 件調查，找出 600 多個根本原因。"
+        },
+        {
+          "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+          "title": "以 LangSmith Managed Agents 打造常駐代理",
+          "summary": "LangChain 的代管執行環境把 Deep Agents harness 放上 LangSmith Agent Server，內建記憶、排程、沙箱、當機復原與執行中引導。它可搭配任何模型供應商，並可在 LangSmith Cloud、自有雲端或自行架設的環境中執行。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Cloudflare 讓網站為 AI 代理開放搜尋端點",
+          "summary": "Search for Agents 在網站自己的網域下，於 /.well-known/search 提供搜尋端點，傳回最多 10 段附相關性分數的 Markdown 內容，代理因此可以直接查詢而不必爬取。此功能在所有方案提供測試版；這個路徑是 Cloudflare 的慣例，並非已註冊的網路標準。"
+        }
+      ]
+    }
+  ],
+  "description": "OpenAI 表示 GPT-6.3 Astra 在 Terminal-Bench 4.1 上勝過 Gemini 4 Neon 與 Claude Fable 5.2，每項任務成本僅為 Fable 的十分之一。"
+}
