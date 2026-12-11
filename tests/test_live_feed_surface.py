@@ -224,14 +224,17 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertIn("const summaryClass = frontPage ? 'why' : isOpinion ? 'opinion-summary' : '';", card)
         self.assertIn("${summary && summaryClass ? `<p class=\"${summaryClass}\"${enAttr}>${summary}</p>` : ''}", card)
         self.assertNotIn('class="thumb"', card)
-        # Save stays one tap away; everything else sits in the card's "⋯" panel.
+        # Save and share stay one tap away, in that order, with one share per
+        # card; everything else sits in the card's "⋯" panel.
         more = card.split('<details class="card-more">', 1)[1].split("</details>", 1)[0]
-        for marker in ("data-share-id", "data-hide-id", 'class="fb-row', "matters", "card.alsoCovered", "badge-boost"):
+        for marker in ("data-hide-id", 'class="fb-row', "matters", "card.alsoCovered", "badge-boost"):
             with self.subTest(marker=marker):
                 self.assertIn(marker, more)
+        self.assertNotIn("data-share-id", more)
         before_more = card.split('<details class="card-more">', 1)[0]
-        self.assertIn("data-save-id", before_more)
-        self.assertNotIn("data-share-id", before_more)
+        self.assertLess(before_more.index("data-save-id"), before_more.index("data-share-id"))
+        self.assertEqual(card.count("data-share-id"), 1)
+        self.assertIn('<span class="share-note" role="status"></span>', before_more)
         # The panel closes on outside click and Escape, one open at a time.
         panels = _extract_js_function(self.html, "initCardMorePanels")
         self.assertIn("e.key !== 'Escape'", panels)
