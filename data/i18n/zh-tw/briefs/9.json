@@ -59,6 +59,11 @@
   "brief_source": "f1c0f5a0430ca6f1",
   "written_at": "2026-12-08T02:09:10.842527+00:00"
  },
+ "94f5ede63c758715": {
+  "brief": "這篇論文主張，建構科學多代理系統時，已不必再手工設計特定領域的編排邏輯，因為現代程式設計代理已原生具備規劃、工具選擇、錯誤復原與工作階段管理能力。但這些代理仍缺乏領域知識，包括科學脈絡與任務專屬的能力。為此，作者提出 Portable Units of Knowledge（PUKs），一種與框架無關、可直接呼叫的知識封裝方式，主張開發重心應轉向 PUKs 而非周邊的編排。實驗分為兩部分：第一部分從四個既有科學多代理系統（三個屬於原子尺度模擬，一個屬於自主同步輻射光束線操作）中擷取 PUKs，交給單一程式設計代理直接使用，在沒有原始編排的情況下，重現的實驗結果與原始結果相符。第二部分以分子動力學研究為案例，讓程式設計代理在逐步減少人為監督的條件下從零建構 PUKs 並重現目標模擬，並報告人力投入、PUKs 與參考程序的契合度，以及重現結果品質之間的取捨。結果顯示，程式設計代理能在有限的人為監督下，從既有研究資料中擷取科學知識，而以 PUKs 封裝後可在不同代理系統間重複使用。",
+  "brief_source": "f22008c260f0bf52",
+  "written_at": "2026-12-11T02:10:58.915477+00:00"
+ },
  "9549cdcf2202c719": {
   "brief": "Databricks 宣布推出 Vector Optimization 測試版，利用向量索引加速近似最近鄰（ANN）搜尋，適用於以 NEAREST BY SQL join 在 lakehouse 資料上執行向量搜尋的客戶。傳統向量資料庫與服務架構主要針對即時應用設計，用於批次分析與機器學習時，需要協調大量請求並管理服務容量，導致成本高、效能低。為此，Databricks 推出 NEAREST BY，讓企業直接在 Databricks Runtime 上對開放資料表格式的 lakehouse 資料執行向量搜尋。在候選資料表的 embedding 欄位啟用向量最佳化後，APPROX NEAREST BY 查詢會自動利用索引縮小搜尋範圍；對於十億筆向量規模的大型批次搜尋，效能可提升逾 20 倍。啟用方式只需一條 SQL 陳述式並指定評分函式，索引由 Databricks 以非同步方式建立，並透過 Predictive Optimization 隨資料表變動自動維護。",
   "brief_source": "bd819e5dde1df163",
@@ -83,6 +88,11 @@
   "brief": "Inkling-rs 是為 Inkling-2-Mini（inkling2_loop）打造的獨立推論引擎，以 Rust 與 Metal 撰寫，可在 Apple Silicon 上執行。它將 GGUF 檔案直接對應到統一 GPU 記憶體，不需複製，並在啟動時編譯 Metal shader，也沒有外部機器學習執行環境的相依性。設定 PROF=<class> 後，會將該類別中的每個 kernel 分派兩次，並回報其 GPU 時間差。tests/ 中的參考測試資料來自 llama-server 的輸出。",
   "brief_source": "c912b99749eb00f1",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
+ },
+ "987119a931c579a4": {
+  "brief": "Lattice 可讓使用者自己的 Claude Code 擔任指揮角色，在既有的 Claude 與 ChatGPT 訂閱或 API 金鑰上啟動大量程式開發代理。小規模代理在本機的 tmux 窗格中並行執行；大規模「campaign」則先使用本機，再分派到使用者自己 Modal、Daytona 或 E2B 帳號中的沙箱工作節點。所有代理會出現在同一個即時網格，每個單元都會留下一行答案與研究發現，寫入共用工作區供下一輪使用。使用需求為 macOS 或 Linux、tmux 3.3+ 與 Claude Code；安裝腳本會驗證 SHA256SUMS，不需要 sudo。專案採 MIT 授權，建構於 Sturla Bragason 的 fleet 之上。",
+  "brief_source": "ff2628363f01e80c",
+  "written_at": "2026-12-11T02:10:58.915477+00:00"
  },
  "987c24a2b8f65873": {
   "brief": "Slack 團隊過去處理錯誤修復時，需要在終端機中的程式碼代理、Slack 與 Jira 之間手動轉達問題與決策，耗費大量時間。現在他們改在 Slack Code 頻道中完成規劃、撰寫、審查、合併與監控，任務則以一則訊息作為起點。支撐這套流程的是內部程式碼代理 Speck，2026 年 2 月起以一般 Slack 應用程式形式開發，12 月第一週合併超過 5,000 個 pull request，在主要程式庫中合併的 pull request 超過半數。Speck 以通用元件打造，九個月內歷經三個版本：最初是在 sidecar 中執行 Claude Agent SDK，目前是由開源框架、可持續執行的工作流程引擎與自訂工具組成的 harness，之後預計完全在輕量級 microVM 中執行。第一個版本於 5 月以 alpha 形式推出，在遠端開發環境上運作，使用者無須安裝或設定任何東西。",
