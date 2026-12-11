@@ -189,6 +189,11 @@
   "brief_source": "1aa37ec505674280",
   "written_at": "2026-12-08T18:07:54.097705+00:00"
  },
+ "47a7e3f6b8cc9a8e": {
+  "brief": "확산 모델의 few-step 증류에는 DMD가 널리 쓰이지만, 높은 시각 품질을 얻는 대신 샘플 다양성이 떨어진다. 다양성을 보존하는 대안인 π-Flow는 특히 2 NFE에서 DMD보다 시각 품질이 낮은데, 저자들은 그 원인을 티처의 신뢰도가 상태에 따라 달라지는 데서 찾는다. 확산 티처는 자신의 궤적 근처에서만 믿을 만하며, 긴 점프에서 누적된 오차 탓에 학생이 만든 상태가 티처 감독이 무너지는 영역으로 들어간다는 것이다. 이를 바탕으로 제안한 π²-Flow는 짧은 점프에서 긴 점프로 넓혀 가는 커리큘럼으로 4-NFE 모델을 학습하고, 이를 고정된 소수의 궤적을 따라 모방하게 해 1-2 NFE 학생 모델로 다시 증류한다. Qwen-Image와 Wan2.1(1.3B, 14B) 실험에서 기존 π-Flow 계열 방법을 앞섰고, 4 NFE와 2 NFE(Qwen-Image는 1 NFE)에서 DMD와의 품질 격차를 좁히면서 전반적인 샘플 다양성은 더 높게 유지했다.",
+  "brief_source": "151474794c7eda2f",
+  "written_at": "2026-12-11T00:08:08.859402+00:00"
+ },
  "47bf1263bb6cbca9": {
   "brief": "저자는 이전 글에서 AWS 위에 구축한 npm 악성코드 스캐너 malware-zoo를 소개했다. 이 스캐너는 하루 약 20,000개 패키지를 처리해 약 20개 후보로 좁혔지만, 각 단계가 걸러내는 구조여서 새 캠페인의 단서를 알게 되어도 첫날 버려진 패키지를 다시 볼 수 없었다. 또한 큐로 연결된 선형 구조에서는 npm 게시 이벤트, GitHub 푸시, YARA 매치, LLM 판정 같은 증거를 서로 조인할 수 없었다. 이를 해결하기 위해 작업을 레이크하우스로 옮겼고, 새 프로젝트 이름은 Malware Aquarium이다. 파이프라인이 패키지당 한 번 판단하고 잊는 것과 달리, 코퍼스는 지금의 규칙으로 과거에 수집한 모든 데이터에 SQL로 질문할 수 있게 해 준다.",
   "brief_source": "26c859aa90557e2f",
@@ -223,6 +228,11 @@
   "brief": "Zmb-audit는 의존성 없이 표준 라이브러리만 사용하는 정적 AST 감사 도구다. AI 코딩 에이전트가 유닛 테스트를 통과하면서도 만들어내는 실패 유형을 정확히 잡아내는 것이 목표다. main 브랜치에서 릴리스를 발행하면 .github/workflows/publish-pypi.yml이 실행되어 python -m build, twine check, OIDC 기반 pypa/gh-action-pypi-publish를 수행한다. 한 번만 ADevBelgie/zmb-audit(environment: pypi)를 가리키는 PyPI Trusted Publisher를 설정해 두면 된다.",
   "brief_source": "145411dc0c204293",
   "written_at": "2026-12-04T07:17:58.177166+00:00"
+ },
+ "486359ea70cbadfa": {
+  "brief": "checkpointpostgres 3.2.1 이후 변경 사항을 담은 릴리스 노트로, 버전은 3.3.0이다. Python SDK와 스토어의 의존성을 orjson에서 meteorjson으로 교체했다. checkpoint-postgres의 Python 3.10 지원을 중단하고, 더 이상 필요 없는 Python 3.10 호환 코드도 제거했다. 이 밖에 minor-and-patch 그룹의 의존성 업데이트가 여러 건 포함됐다.",
+  "brief_source": "d76d39109f24bcf9",
+  "written_at": "2026-12-11T00:08:08.859402+00:00"
  },
  "486c3b4a4df1226c": {
   "brief": "AWS re:Invent에서 Claude를 AWS에서 활용하는 두 가지 방식인 Claude Managed Agents for Amazon Bedrock과 Claude via AWS AI Factories가 발표됐다. Claude Managed Agents for Amazon Bedrock은 현재 공개 프리뷰이며, 몇 시간씩 작동하는 에이전트를 구축하고 실행할 수 있다. 에이전트 실행 환경과 진행 상황 저장을 AWS가 운영하며, IAM과 CloudTrail 같은 기존 AWS 거버넌스 통제를 그대로 쓸 수 있다. Claude via AWS AI Factories는 AWS가 배포하고 운영하는 인프라를 통해 Claude Opus, Claude Sonnet, Claude Haiku 모델을 고객의 자체 데이터센터로 가져온다. 추론이 고객 데이터센터 안에서만 이뤄져 프롬프트와 출력이 기본적으로 온프레미스에 남기 때문에, 규제나 주권 규정 때문에 데이터를 외부로 내보낼 수 없는 조직에 맞는 방식이다.",

@@ -318,17 +318,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-eval-skills-trajectory-ablation",
-        "href": "/playbook/2026-12-01",
-        "title": "Eval each agent skill on real prompts by trajectory, and ablate it against no skill",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "Shared agent skills multiply faster than anyone can review them, and a skill that adds words can make a better model perform worse.",
-        "apply": "Build each skill's suite as roughly 5% golden cases with tool mocks, 80% real prompts graded on trajectory (right tools, right order), and 15% author-judged. Run it in a clean remote environment, and replay real prompts with and without the skill under a blind judge before promoting it.",
-        "result": "Uber reports that the clean room surfaced hidden laptop dependencies, and that in most ablations the skill made sessions more successful and cheaper.",
-        "day": "2026-12-09"
-      },
-      {
         "id": "pb-keep-one-root-model-for-cache-hits",
         "href": "/playbook/2026-12-08",
         "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
@@ -624,16 +613,20 @@
         "apply": "Never bind LiteLLM, vLLM or Ollama to a public interface without an authenticating proxy. Block Ollama's management routes (create, copy, delete, pull) for agent and client traffic, and alert on model-list and version probes from unknown IPs. Pin the model a client is served so a caller cannot replace it, since whoever controls the responses controls your agent's tool calls.",
         "result": "Vectoral's decoy servers took their first malicious request within 5 hours and 426,832 requests from 11,312 IPs in four weeks, including attempts to swap the served model.",
         "day": "2027-01-05"
+      },
+      {
+        "id": "pb-memory-provenance-over-the-log",
+        "href": "/playbook/2026-12-08",
+        "title": "Treat agent memory as a cache over the event log, with provenance on every fact",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Extracted memory facts go stale, can be poisoned, and survive deletion requests because nothing links them back to where they came from.",
+        "apply": "Keep the append-only log of turns, tool calls and results as the source of truth. Store the IDs of the source events next to every extracted fact, summary and embedding. Close a contradicted fact's validity window instead of overwriting it. Implement deletion as a pipeline that follows those links and removes or regenerates everything derived from the deleted event.",
+        "result": "The essay reports a Workday study where deleting only the raw record left the information recoverable from summaries in about 20% of cases; deletion that also reached the summaries brought it to zero.",
+        "day": "2027-01-06"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-skill-regressions",
-        "href": "/foundations/agent-skill-regressions",
-        "question": "Why do reusable skills sometimes make an agent worse?",
-        "summary": "Grading a procedural skill by average task-success improvement hides its cost: the best-performing skills win mainly by regressing less on tasks the agent already solved, not by solving more — and most regressions trace to the skill changing behavior it was never meant to touch.",
-        "day": "2026-12-09"
-      },
       {
         "id": "foundations:speculative-decoding",
         "href": "/foundations/speculative-decoding",
@@ -822,6 +815,13 @@
         "question": "Why do reusable skills sometimes make an agent worse?",
         "summary": "Grading a procedural skill by average task-success improvement hides its cost: the best-performing skills win mainly by regressing less on tasks the agent already solved, not by solving more — and most regressions trace to the skill changing behavior it was never meant to touch.",
         "day": "2027-01-05"
+      },
+      {
+        "id": "foundations:speculative-decoding",
+        "href": "/foundations/speculative-decoding",
+        "question": "How does speculative decoding speed up LLM inference?",
+        "summary": "Speculative decoding drafts several tokens cheaply, then verifies them in one parallel pass through the target model — cutting decode latency without changing the output distribution, as long as the draft's guesses are good enough to pay for themselves.",
+        "day": "2027-01-06"
       }
     ]
   }

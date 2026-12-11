@@ -74,6 +74,11 @@
   "brief_source": "b974837e7a7f5e3a",
   "written_at": "2026-12-09T02:12:50.700925+00:00"
  },
+ "c58d5fd1dcfef758": {
+  "brief": "由律師撰寫技能的法律代理通常是靜態的，需要大量人工設計與更新，難以適應新的查詢。研究提出 SELAS（Self-Evolving Legal Agent System），透過對照真實標準答案的回饋來診斷失敗案例，並提煉可泛化的經驗法則，反覆精進主代理的技能。系統中的元推理代理在使用者回饋的驅動下進行自我演化，調整主代理的工作流程與推理軌跡。在瑞士法律資料集 LEXam 的實驗中，召回率從 0.262 提升至 0.452，F1 從 0.161 提升至 0.349。作者認為，這顯示此類代理能在極少初始監督下自主習得並精進特定領域的推理技能。",
+  "brief_source": "43a0c1f9acec55a3",
+  "written_at": "2026-12-11T00:09:56.422604+00:00"
+ },
  "c5df12f40342e223": {
   "brief": "AWS 在 Amazon API Gateway 推出 API Portal，透過讀取 AWS 端的流量日誌與服務設定記錄，為 API Gateway、Application Load Balancer 與 CloudFront 後方的 API 建立全組織清單，並辨識其中的 MCP 伺服器、A2A 伺服器與 LLM 端點。團隊無需安裝任何元件、轉送日誌或改變流量路由，探索可針對單一帳號或整個 AWS Organization 執行，也能排除特定資源。新發現的端點一律先列為影子 API，待團隊升級為受管理 API 後，系統會標記不再有流量或設定變更的殭屍 API、所屬帳號已離開組織的孤立 API，以及缺少驗證、節流或 AWS WAF 防護等安全缺口。此功能支援 32 個區域，並整合 2025 年 11 月推出的 API Gateway Portals，改列於 Documentation Portals 區段；同時有兩個正式推出的 AWS WAF 受管規則群組（API Security 與 AI Security）依據該入口網站的發現結果運作。",
   "brief_source": "d31ab838308eac9a",
@@ -158,6 +163,11 @@
   "brief": "思維鏈（CoT）重建看似合理，卻可能錯誤呈現使用工具的 AI 代理在特定執行中採取行動前的作為與所知。在不使用外部工具的非代理式問答任務中，各種 CoT 建構方法的分數相近；一旦換成多輪、使用工具的代理任務，差距便明顯拉大，整體語意相似度與執行忠實度之間的落差也隨之浮現。研究提出基準測試與評估框架 TraceWitness，針對指定的執行過程評估每份重建結果，並以確定性驗證器檢查逐字引述、事件參照與事件順序。在七種方法中，六種可產生可評分的重建，另一種因適用性受時間限制，無法在現有模型上重現。在 Web-Bench 上，Trace Inversion 與原生 CoT 的語意相似度為 71.75/100，但平均僅還原 16.21% 的標註步驟。資料集已發布於 Hugging Face，評估器則公開於 GitHub。",
   "brief_source": "c80c08f88cb60f12",
   "written_at": "2026-12-05T01:08:32.577622+00:00"
+ },
+ "cebdd2bbdddc85b6": {
+  "brief": "Databricks 介紹 Genie One 搭配 DevRev 的 Computer 使用方式：Computer 以 MCP server 形式提供於 Databricks Marketplace，只需在 Unity Catalog 安裝一次，Genie 便能在使用者提問時呼叫其工具。Computer 是 DevRev 推出的 AI 隊友，將 150 多個記錄系統整合為單一組織知識圖譜，讓問題依據企業的即時狀態回答。文中以 Brightwater Health 為例：Genie One 先從核准的使用量資料來源回報 API 請求在 28 天內下降 35%，不臆測原因。接著代理透過 Computer 的 MCP server 取得即時工作內容，包括一張 webhook 延遲的支援工單（TKT-8）及其連結的工程議題（ISS-14）。由於另外六個沒有 webhook 工單的帳戶也出現相同降幅，資料既無法證實也無法排除兩者的關聯，代理也據實說明。",
+  "brief_source": "07126ee6c9fd9df9",
+  "written_at": "2026-12-11T00:09:56.422604+00:00"
  },
  "cef0f0a7d5a14b90": {
   "brief": "better-notes 是 YTruman 在 GitHub 上公開的儲存庫，採用 MIT 授權，頁面顯示約 154 顆星、25 個 fork，目前共有 3 次提交。它是一份給 AI 代理使用的技能，透過一套人機共用的「項目組織與閱讀協議」來管理持續推進的專案上下文。其做法是把專案目標、分組、依賴關係、彙總與細節、有效結論及廢棄狀態，寫進統一的目錄、編號、檔名與正文約定。目的是讓人能讀懂並判斷專案脈絡，也讓 AI 在新一輪工作中知道先讀什麼、結論寫回哪裡，並順利接續。README 指出，它適合用於研究、產品方案、諮詢交付、課程研發等複雜專案，目前版本為 v1.0.1。",

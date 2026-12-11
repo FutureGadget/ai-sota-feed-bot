@@ -330,18 +330,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-eval-skills-trajectory-ablation",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/zh-tw/playbook/2026-12-01",
-        "title": "以真實提示詞依軌跡評估每項代理技能，並與不使用技能的情況做消融比較",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "共用的代理技能增加速度超過任何人能審查的速度，而且增加文字的技能可能讓更強的模型表現更差。",
-        "apply": "每項技能的測試套件約由 5% 附工具模擬的黃金案例、80% 依軌跡（工具正確、順序正確）評分的真實提示詞，以及 15% 由作者判斷的案例組成。在乾淨的遠端環境中執行，並在升級技能前，以盲評裁判重播有無該技能的真實提示詞。",
-        "result": "Uber 表示，乾淨環境找出了隱藏的筆電相依項目，且在多數消融實驗中，該技能讓工作階段更成功也更便宜。",
-        "day": "2026-12-09"
-      },
-      {
         "id": "pb-keep-one-root-model-for-cache-hits",
         "href": "/playbook/2026-12-08",
         "localized_href": "/zh-tw/playbook/2026-12-08",
@@ -664,17 +652,21 @@
         "apply": "在沒有驗證代理的情況下，切勿將 LiteLLM、vLLM 或 Ollama 綁定到公開介面。對代理與用戶端流量封鎖 Ollama 的管理路由（create、copy、delete、pull），並對來自未知 IP 的模型清單與版本探測發出警示。固定提供給用戶端的模型，避免呼叫端將其替換，因為誰控制回應，誰就控制了代理的工具呼叫。",
         "result": "Vectoral 的誘餌伺服器在 5 小時內就收到第一個惡意請求，四週內共收到來自 11,312 個 IP 的 426,832 個請求，其中包括替換所提供模型的嘗試。",
         "day": "2027-01-05"
+      },
+      {
+        "id": "pb-memory-provenance-over-the-log",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "將代理記憶視為事件日誌之上的快取，每筆事實都附上來源出處",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "擷取出的記憶事實會過時、可能遭到污染，而且在收到刪除請求後仍會殘留，因為沒有任何連結能追溯到它們的來源。",
+        "apply": "保留僅能附加的回合、工具呼叫與結果日誌，作為事實的唯一來源。在每個擷取出的事實、摘要與嵌入旁，儲存來源事件的 ID。事實遭到反駁時，應關閉其有效期間，而不是覆寫。刪除則實作為沿著這些連結進行的流程，移除或重新產生所有由被刪除事件衍生的內容。",
+        "result": "該文章引述 Workday 的一項研究：只刪除原始紀錄時，約 20% 的情況下仍可從摘要中還原資訊；若刪除同時涵蓋摘要，則降為零。",
+        "day": "2027-01-06"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-skill-regressions",
-        "href": "/foundations/agent-skill-regressions",
-        "localized_href": "/zh-tw/foundations/agent-skill-regressions",
-        "question": "為什麼可重複使用的技能有時反而讓代理表現更差？",
-        "summary": "若以平均任務成功率的提升來評分程序性技能，會掩蓋其代價：表現最好的技能主要是靠減少對代理原本就能解決的任務造成退步而勝出，而不是解決更多任務；而且大多數退步都可追溯到技能改變了原本不該觸及的行為。",
-        "day": "2026-12-09"
-      },
       {
         "id": "foundations:speculative-decoding",
         "href": "/foundations/speculative-decoding",
@@ -890,6 +882,14 @@
         "question": "為什麼可重複使用的技能有時反而讓代理表現更差？",
         "summary": "若以平均任務成功率的提升來評分程序性技能，會掩蓋其代價：表現最好的技能主要是靠減少對代理原本就能解決的任務造成退步而勝出，而不是解決更多任務；而且大多數退步都可追溯到技能改變了原本不該觸及的行為。",
         "day": "2027-01-05"
+      },
+      {
+        "id": "foundations:speculative-decoding",
+        "href": "/foundations/speculative-decoding",
+        "localized_href": "/zh-tw/foundations/speculative-decoding",
+        "question": "推測式解碼如何加速 LLM 推論？",
+        "summary": "推測式解碼先以低成本草擬多個 token，再讓目標模型在一次平行前向傳遞中驗證這些 token。只要草稿的猜測夠準、足以抵銷額外成本，就能在不改變輸出分布的前提下降低解碼延遲。",
+        "day": "2027-01-06"
       }
     ]
   }

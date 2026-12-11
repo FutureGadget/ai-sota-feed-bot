@@ -189,6 +189,11 @@
   "brief_source": "1aa37ec505674280",
   "written_at": "2026-12-08T18:08:57.753905+00:00"
  },
+ "47a7e3f6b8cc9a8e": {
+  "brief": "擴散模型的少步蒸餾多採用分布匹配蒸餾（DMD），雖能達到高視覺品質，但樣本多樣性較差。π-Flow 透過訓練速度策略，沿學生生成的軌跡模仿教師，可保留多樣性，但視覺品質仍落後 DMD，在 2 NFE 時尤其明顯。論文指出，原因在於教師的可靠度取決於狀態：擴散教師只在自身軌跡附近可靠，長距離跳躍累積的誤差會使查詢進入教師監督失效的區域。為此提出 π²-Flow，先以跳躍長度課程由短到長逐步擴大查詢範圍，訓練 on-policy 的 4-NFE 模型，再沿該凍結策略的一小組固定軌跡，將其蒸餾為 1-2 NFE 的學生模型。在 Qwen-Image 與 Wan2.1（1.3B 和 14B）上，π²-Flow 優於先前基於 π-Flow 的方法，在 4 與 2 NFE（Qwen-Image 為 1 NFE）時追平 DMD 的品質，同時保有較高的整體樣本多樣性。",
+  "brief_source": "151474794c7eda2f",
+  "written_at": "2026-12-11T00:09:56.422604+00:00"
+ },
  "47bf1263bb6cbca9": {
   "brief": "作者先前在 AWS 上打造 npm 惡意程式掃描器 malware-zoo，內含 fetcher、佇列、Lambda、執行靜態分析的 ECS 叢集，以及最後由 LLM 判斷哪些該交給人工檢視。它每天掃描約 20,000 個套件，最終篩出約 20 個候選。這個管線的每個階段都在過濾，雖然有利於控制成本，卻讓早期被丟棄的套件與檔案清單無法保留；新的攻擊活動出現時，就無法用新規則回頭查詢。這次改以 lakehouse 重做，專案更名為 Malware Aquarium，把所有蒐集到的證據存成資料表，可用 SQL 跨表關聯 npm 發布事件、GitHub 推送、YARA 比對與 LLM 判定等資料，回答「歷來有哪些套件符合這個假設」。",
   "brief_source": "26c859aa90557e2f",
@@ -223,6 +228,11 @@
   "brief": "Zmb-audit 是一款零依賴、只使用標準函式庫的靜態 AST 稽核工具，目標是抓出 AI 程式碼代理在通過單元測試的情況下仍會引入的失效模式。專案的發布流程為：從 main 分支發布 release 時，會觸發 .github/workflows/publish-pypi.yml，依序執行 python -m build、twine check，並透過 OIDC 使用 pypa/gh-action-pypi-publish 發布。維護者只需一次性設定 PyPI Trusted Publisher，指向 ADevBelgie/zmb-audit（environment 為 pypi）。",
   "brief_source": "145411dc0c204293",
   "written_at": "2026-12-04T07:19:29.347072+00:00"
+ },
+ "486359ea70cbadfa": {
+  "brief": "這是 checkpoint-postgres 自 3.2.1 版以來的變更紀錄，對應 3.3.0 版（#10105）。主要變更是在 Python SDK 與儲存層中以 meteorjson 取代 orjson（#10101）。此版同時停止支援 Python 3.10（#9980），並移除過時的 Python 3.10 相容路徑（#9985）。其餘為相依套件的例行升級，包含 minor-and-patch 群組的多項更新（#9955、#9524）。",
+  "brief_source": "d76d39109f24bcf9",
+  "written_at": "2026-12-11T00:09:56.422604+00:00"
  },
  "486c3b4a4df1226c": {
   "brief": "在 re:Invent 大會上，Anthropic 與 AWS 發表兩項在 AWS 上使用 Claude 的新方案：Claude Managed Agents for Amazon Bedrock 與 Claude via AWS AI Factories。前者目前為公開預覽，由 AWS 營運執行環境與進度保存服務，讓代理能連續工作數小時，並可沿用 IAM、CloudTrail 等既有 AWS 治理控制，適合跨多個系統的長時間複雜任務，例如舊系統遷移、稽核前的控制測試。後者把 Claude 模型帶進客戶自己的資料中心，由 AWS 部署與營運基礎設施，推論完全在本地執行，提示詞與輸出預設留在內部，以因應法規與資料主權要求。客戶可使用 Claude Opus、Claude Sonnet 與 Claude Haiku，Claude Fable 的提供則依地區而異。",

@@ -29,6 +29,11 @@
   "brief_source": "075466502349ff61",
   "written_at": "2026-12-02T15:14:00.029640+00:00"
  },
+ "9383ff8e5d104f1e": {
+  "brief": "claude-code v2.1.345 新增在 /workflows 中按 p 即可恢復失敗或已停止的工作流程，已完成的代理不會重新執行。全螢幕模式支援以 Shift-click 選取文字，訂閱用戶也會看到快速模式會消耗使用額度的通知。當安全機制將訊息標記為密碼分析時，系統會自動切換模型，例如 Fable 5.2 切換為 Fable 5.1、Opus 5.5 切換為 Opus 5。企業管理方面，/login 新增 Workforce Identity（Vertex AI）與 Microsoft Entra ID（Foundry）登入，並新增 permissions.webFetchAllowRulesSkipAsk 與 sandbox.allowManagedExcludedCommandsOnly 等受管設定。此版本也修正了 Node.js 18 與 20 上的 npm 安裝版本問題、「Prompt is too long」卡住的狀況、MCP 伺服器與外掛市集的多項錯誤，以及 Bedrock、Vertex 和 Foundry 上 /model 的問題。",
+  "brief_source": "c07afbcf76cd374d",
+  "written_at": "2026-12-11T00:09:56.422604+00:00"
+ },
  "938e16f66f141fbe": {
   "brief": "Databricks Unity Gateway 以自家推論服務與 GPU 代管 Kimi、GLM、Qwen 等前沿 LLM，每年處理超過 125T 個 token。為了在模型發布當天上線，權重必須在數小時內上傳並複寫到所有區域，但模型超過 1 TB 後，600 GB 的模型上傳耗時逾 12 小時、抵達所有區域最久需三天，1.56 TB 的 Kimi-K3 更幾乎無法部署。瓶頸不在網路頻寬，而是 HTTP/2 用戶端把所有並行傳輸多工到單一連線，共用的流量控制視窗限制了吞吐量。團隊改為讓每個傳輸使用獨立連線與視窗，先將用戶端切換為 HTTP/1.1，並平行複寫模型的各個檔案，使吞吐量由約 15 MB/s 提升到約 800 MB/s，Kimi-K3 約 32 分鐘即可上傳，數小時內抵達所有區域。",
   "brief_source": "e5cb7ba375d8a20d",

@@ -29,6 +29,11 @@
   "brief_source": "075466502349ff61",
   "written_at": "2026-12-02T15:10:48.788858+00:00"
  },
+ "9383ff8e5d104f1e": {
+  "brief": "claude-code v2.1.345 변경 내역이다. /workflows에서 p를 눌러 실패했거나 중단한 워크플로를 재개할 수 있으며, 이미 끝난 에이전트는 다시 실행되지 않는다. 안전장치가 암호 해독으로 분류한 메시지는 Fable 5.2에서 Fable 5.1로, Opus 5.5에서 Opus 5로 자동 전환된다. 또한 전체 화면에서 Shift-click으로 텍스트를 선택할 수 있고, /login에 Workforce Identity(Vertex AI)와 Microsoft Entra ID(Foundry) 로그인이 추가됐으며, 관리형 설정 permissions.webFetchAllowRulesSkipAsk와 sandbox.allowManagedExcludedCommandsOnly도 도입됐다. 수정 사항으로는 Node.js 18과 20에서 npm install 시 오래된 2.1.197이 설치되던 문제, \"Prompt is too long\" 상태에 걸리는 문제, MCP 서버 및 플러그인 마켓플레이스 관련 오류, Bedrock·Vertex·Foundry의 /model 문제 등이 포함됐다.",
+  "brief_source": "c07afbcf76cd374d",
+  "written_at": "2026-12-11T00:08:08.859402+00:00"
+ },
  "938e16f66f141fbe": {
   "brief": "Databricks Unity Gateway는 자체 추론 서비스와 GPU로 Kimi, GLM, Qwen 같은 프런티어 LLM을 제공하며, 연간 125T 토큰 이상을 처리한다. 모델이 1TB를 넘어서면서 600GB 모델은 업로드에 12시간 넘게, 전 리전 복제에 최대 사흘이 걸렸고 1.56TB인 Kimi-K3는 사실상 배포가 어려웠다. 원인은 네트워크 대역폭이 아니라, HTTP/2 클라이언트가 모든 동시 전송을 하나의 연결에 몰아 공유 흐름 제어 윈도우가 처리량을 제한한 데 있었다. 전송마다 별도 연결과 윈도우를 쓰도록 HTTP/1.1로 전환하고 모델 파일을 병렬로 복제하자 처리량이 약 15 MB/s에서 약 800 MB/s로 올랐다. 그 결과 Kimi-K3는 약 32분 만에 업로드되고 몇 시간 안에 모든 리전에 도달한다.",
   "brief_source": "e5cb7ba375d8a20d",
