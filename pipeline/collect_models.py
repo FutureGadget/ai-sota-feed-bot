@@ -294,8 +294,9 @@ API reference read 2026-10-06: top level {"tier",
 1-indexed. Each model carries "id", "name", "slug", "release_date",
 "model_creator": {"id", "name"} (no slug on this endpoint), "evaluations":
 {headline + capability indices only}, "pricing": {"price_1m_input_tokens",
-"price_1m_output_tokens", cache prices}, and "performance":
-{"median_output_tokens_per_second", ...}. The Free endpoint omits the
+"price_1m_output_tokens", cache prices}, and "performance_v3":
+{"mean_output_tokens_per_second", ...} (the older "performance" block
+returns null since 2026-12-10). The Free endpoint omits the
 per-benchmark scores, the published 3:1 blend, context_window_tokens,
 parameters and licensing (Pro `/language/models` returns them) - see
 `AA_FIELDS_UNAVAILABLE_ON_FREE_TIER`. `fetch_aa_models` walks every page or
@@ -466,7 +467,12 @@ AA_FIELD_PATHS: dict[str, list[tuple[str, ...]]] = {
     "price_blended_per_1m": [
         ("pricing", "price_1m_blended_3_to_1"),
     ],
+    # AA moved speed to `performance_v3` on 2026-12-10 and `performance` now
+    # returns null. v3 reports a mean, not a median; the output key keeps its
+    # name so the artifact and /api/models stay stable. The old path stays as
+    # a fallback for history replays.
     "median_output_tokens_per_second": [
+        ("performance_v3", "mean_output_tokens_per_second"),
         ("performance", "median_output_tokens_per_second"),
         ("median_output_tokens_per_second",),
         ("speed", "median_output_tokens_per_second"),

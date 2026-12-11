@@ -725,7 +725,9 @@ collect`; config in `config/models.yaml`.
   arena_elo_overall, arena_elo_coding, arena_votes, arena_rank_overall,
   arena_rank_coding, aa_intelligence_index, aa_coding_index (retired
   2026-10-24 - still collected for history, no longer any reader surface),
-  median_output_tokens_per_second, official_url, joined_sources,
+  median_output_tokens_per_second (since 2026-12-10 AA's
+  `performance_v3.mean_output_tokens_per_second`, a mean; the key name is
+  kept), official_url, joined_sources,
   display_name, benchmarks, url_slug, frontier, deepswe_pass_at_1,
   deepswe_ci_lo, deepswe_ci_hi, deepswe_n_runs, deepswe_cost_per_task_usd,
   deepswe_median_cost_usd, deepswe_output_tokens}`.

@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-11 (Model speed comes from Artificial Analysis `performance_v3`)
+
+- **Decision:** `AA_FIELD_PATHS["median_output_tokens_per_second"]` in `pipeline/collect_models.py` reads `performance_v3.mean_output_tokens_per_second` first and keeps `performance.median_output_tokens_per_second` as the fallback. The output key keeps its name.
+- **Context / Problem:** Artificial Analysis announced by email on 2026-12-11 that since 2026-12-10 the `performance` fields on language model endpoints return no data and speed and latency live in `performance_v3` (their API docs' Deprecations section says the same). The collector read only the old path, so the next `models-refresh` run would write null speed for every model. `data/models/latest.json` from 2026-12-10 08:56 UTC still had speed for 152 of 174 AA rows.
+- **Options considered:** Renaming the key to `mean_output_tokens_per_second` (rejected: changes the artifact, `web/models-data.json` and `/api/models` for no reader-visible gain). Also collecting time to first token (rejected: never collected before and out of scope).
+- **Rationale:** `performance_v3` reports a mean over AA's measured workloads, not a median, so values can shift slightly. The key name is a known misnomer, recorded in `docs/generated/db-schema.md`.
+- **Impact:** `pipeline/collect_models.py` (field path, docstring), `tests/test_collect_models_aa_v2.py` (fixture now in the current shape, v3 preferred, old-block fallback), `docs/generated/db-schema.md`. No page renders this field today; it reaches `data/models/latest.json`, `web/models-data.json` and `/api/models`.
+- **Rollback:** Remove the `performance_v3` path from the list; speed then goes null again while AA keeps the old block empty.
+
 ## 2026-12-11 (On phones the Desk opens with the languages and the theme button)
 
 - **Decision:** At 480px and below, the row that holds the languages and the theme button (`.site-phone-settings`) is the first thing in Editor's Desk, under its heading, instead of the last, under Settings. The languages come first; the theme button is a 44px icon at the end of the first line, with its action as its accessible name. Settings at the end of the Desk now holds page actions only, on pages that have them. `.site-phone-settings-group` is gone.
