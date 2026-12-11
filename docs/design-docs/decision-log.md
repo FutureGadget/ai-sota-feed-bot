@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-11 (`models-refresh` no longer rewrites `web/models-data.json`)
+
+- **Decision:** `.github/workflows/models-refresh.yml` drops its "Generate static model radar payloads" step, so the run commits only `data/models/`.
+- **Context / Problem:** The 2026-12-11 07:07 UTC run collected fine (792 AA models, speed mapped) but failed at "Commit refreshed model radar data": the hourly feed run had pushed its own regenerated `web/models-data.json` at 07:13, and `scripts/git_commit_runtime.sh` hit the same content conflict on all four rebase retries, so nothing was pushed and `data/models/latest.json` stayed at 2026-12-10 08:56. Three jobs write that derived file (this one, the hourly feed's `render_static_pages.py`, `model-prices-refresh`), so a text rebase between two generated versions can never resolve.
+- **Options considered:** `git pull --rebase -X theirs` in the shared commit script (rejected: a hunk-level mix of two generated JSON files can be inconsistent, and it changes every runtime commit). Regenerating the file after a conflicted rebase (rejected: more script logic for a file this job does not need to own).
+- **Rationale:** The served copy is rebuilt from `data/models/latest.json` on every deploy (`scripts/build_site.py` runs `pipeline/render_static_pages.py`), so production picks up new model data at the next deploy as before. The committed `web/models-data.json` catches up on the next hourly feed or pricing run.
+- **Impact:** `.github/workflows/models-refresh.yml` only. The committed `web/models-data.json` can lag `data/models/latest.json` by up to an hour; production does not.
+- **Rollback:** Restore the removed step.
+
 ## 2026-12-11 (Model speed comes from Artificial Analysis `performance_v3`)
 
 - **Decision:** `AA_FIELD_PATHS["median_output_tokens_per_second"]` in `pipeline/collect_models.py` reads `performance_v3.mean_output_tokens_per_second` first and keeps `performance.median_output_tokens_per_second` as the fallback. The output key keeps its name.
