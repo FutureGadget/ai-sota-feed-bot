@@ -114,6 +114,11 @@
   "brief_source": "803121da6fc1dcdd",
   "written_at": "2026-12-04T03:09:52.812569+00:00"
  },
+ "44f74ecbf70b8d2e": {
+  "brief": "checkpointsqlite 3.1.3 이후의 변경 사항을 정리한 checkpoint-sqlite 3.2.0 릴리스 노트다. Python SDK와 스토어에서 orjson을 meteorjson으로 교체하는 의존성 수정이 포함됐다. checkpoint-sqlite의 Python 3.10 지원은 중단됐다. 또한 개발용 의존성의 minor·patch 그룹 업데이트와 checkpoint 4.3.2 릴리스 항목도 포함됐다.",
+  "brief_source": "863babfa47b5d7a2",
+  "written_at": "2026-12-11T07:09:55.262219+00:00"
+ },
  "45079b88ada06928": {
   "brief": "프로덕션의 데이터 추출·워크플로 라우팅 파이프라인은 JSON을 토큰 단위로 생성하는 자기회귀 LLM에 의존하는데, 이 방식에는 토큰당 레이턴시와 출력 토큰 과금, 간접 프롬프트 인젝션에 의한 값 위조, 누락 필드에 대한 보정되지 않은 환각, 선택지 순서 편향이라는 네 가지 구조적 문제가 있다. Nullspan은 이를 해결하기 위해 Python, JavaScript, 브라우저 WebAssembly ONNX에서 출력 토큰 없이 한 번의 forward pass로 근거 기반 구조화 추출과 확률적 타입 결정을 수행하는 오픈 웨이트 듀얼 엔진 인코더 프레임워크다. 추출 엔진 NullspanForExtraction은 ELECTRA-Large에 SchemaAdapter와 다섯 개의 멀티태스크 헤드를 더한 345.3M 파라미터 모델(Int8 ONNX 331.1 MiB)이다. 결정 엔진 NullspanSystemOneEngine은 ModernBERT-Large 기반(395M, 8,192 토큰 컨텍스트)으로, Tree-Isolated Parallel-Option Masking을 통해 선택지 순서 변경에도 로짓 변화가 1e-7 미만인 순열 불변성을 보장한다. NullspanBench v3.3 Sealed Pool에서 nullspan-Hybrid와 nullspan-345M-Int8은 모두 Intelligence 94.5%를 기록했고, 전체 SQuAD v2.0에서 87.09% EM / 90.00% F1, LocalLLaMA/typed-decisions에서 정확도 79.00%, JevBench Easy에서 100.0%를 달성했다.",
   "brief_source": "5a33cd3049addc74",
