@@ -129,3 +129,40 @@ export function pickPerch(candidates, feet, viewport, size) {
   }
   return null;
 }
+
+// --- clear spot --------------------------------------------------------------
+// On a wide screen the configured corner can sit over the page's content (the
+// home page's right rail at 1280px). Before an appearance at that corner, the
+// DOM side tests `probePoints` of `cornerBox` for text or controls and skips
+// the appearance when it finds any. A reader's own Home or perch is never
+// tested: they put it there. Phones keep the corner as it is.
+
+export const CLEAR_SPOT = { minViewportWidth: 641, cols: 4, rows: 5, inset: 8 };
+
+/** The box the configured corner gives, in viewport px; null when an offset is not plain px. */
+export function cornerBox(position, { width, height, offsetX, offsetY }, viewport) {
+  if (typeof offsetX !== 'number' || typeof offsetY !== 'number') return null;
+  const left = position.includes('left') ? offsetX : Math.max(0, viewport.width - width - offsetX);
+  const top = position.includes('top') ? offsetY : viewport.height - height - offsetY;
+  return { left, top, right: left + width, bottom: top + height, width, height };
+}
+
+/** A cols x rows grid of points inside `box`, `inset` px in from its edges. */
+export function probePoints(box, { cols, rows, inset } = CLEAR_SPOT) {
+  const points = [];
+  const w = Math.max(0, box.width - inset * 2), h = Math.max(0, box.height - inset * 2);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      points.push({
+        x: box.left + inset + (cols > 1 ? (w * c) / (cols - 1) : w / 2),
+        y: box.top + inset + (rows > 1 ? (h * r) / (rows - 1) : h / 2),
+      });
+    }
+  }
+  return points;
+}
+
+/** Whether an appearance at the configured corner has to pass the clear-spot test. */
+export function needsClearSpot({ viewportWidth, floating, storedHome, placementKind }) {
+  return floating && viewportWidth >= CLEAR_SPOT.minViewportWidth && !storedHome && placementKind === 'home';
+}

@@ -5,7 +5,7 @@
  * The stage never touches the page's own elements beyond reading their
  * rects and listening (passively) to the one it sits on.
  */
-import { parseHome, serializeHome, homeFromRect, pickPerch, seat, seatVisibility } from './placement.js';
+import { parseHome, serializeHome, homeFromRect, pickPerch, seat, seatVisibility, cornerBox, probePoints } from './placement.js';
 
 const FLIGHT_MS = 420, FLIGHT_ARC = 34;
 const SAFE = {
@@ -16,6 +16,33 @@ const SAFE = {
 const cssLen = (v) => (typeof v === 'number' ? v + 'px' : v);
 const viewport = () => ({ width: document.documentElement.clientWidth, height: window.innerHeight });
 const boxOf = (r) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height });
+
+// What a reader reads or presses. A point over one of these, or over a text
+// node's own line box, is content the buddy must not cover.
+const CONTROL = 'a[href], button, input, select, textarea, summary, label, [role="button"], [role="link"]';
+const MEDIA = 'img, video, canvas, svg, iframe';
+
+function contentAt(x, y, ignore) {
+  const el = document.elementsFromPoint(x, y).find((n) => !ignore.contains(n));
+  if (!el || el === document.body || el === document.documentElement) return false;
+  if (el.closest(CONTROL) || el.closest(MEDIA)) return true;
+  const range = document.createRange();
+  for (const node of el.childNodes) {
+    if (node.nodeType !== 3 || !node.textContent.trim()) continue;
+    range.selectNodeContents(node);
+    for (const r of range.getClientRects()) {
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return true;
+    }
+  }
+  return false;
+}
+
+/** True when text or a control lies under the box the configured corner gives. */
+export function cornerCoversContent(container, opts) {
+  const box = cornerBox(opts.position, opts, viewport());
+  if (!box) return false;
+  return probePoints(box).some((p) => contentAt(p.x, p.y, container));
+}
 
 function isPinned(el) {
   for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
@@ -207,6 +234,7 @@ export function createStage({ container, opts, size, react }) {
   // --- public ---------------------------------------------------------------------
   return {
     get placement() { return placement; },
+    get hasHome() { return readHome() !== null; },
     home: goHome,
 
     /** Called before each appearance: keep a perch only while its seat is in view. */

@@ -23,8 +23,8 @@
  *   - Fixed/absolute overlay: no layout shift, no page style changes.
  *   - Skips itself under prefers-reduced-motion and remembers a dismissal.
  */
-import { gesture, REST } from './placement.js';
-import { createStage } from './stage.js';
+import { gesture, REST, needsClearSpot } from './placement.js';
+import { createStage, cornerCoversContent } from './stage.js';
 
 const DEFAULT_THREE_URL = '/mascot/vendor/three.module.min.js';
 
@@ -926,7 +926,7 @@ export function createBubbleBuddy(userOpts = {}) {
   // ---------------------------------------------------------------------------
   // Lifecycle
   // ---------------------------------------------------------------------------
-  async function appear({ deferForScroll = true } = {}) {
+  async function appear({ deferForScroll = true, clearSpot = true } = {}) {
     if (destroyed) return;
     wireLifecycleListeners();
     if (document.hidden) { scheduleTimer = setTimeout(appear, 8000); return; }
@@ -938,6 +938,20 @@ export function createBubbleBuddy(userOpts = {}) {
     if (state !== 'hidden') return; // a summon and a scheduled appearance raced
     container.style.display = 'block';
     if (stage) stage.prepare();
+    // Guard 2 on wide screens: the configured corner can sit over the page
+    // (the home page's right rail). Skip this appearance rather than cover
+    // text or a control; the next one tests the spot again.
+    if (clearSpot && stage && needsClearSpot({
+      viewportWidth: document.documentElement.clientWidth,
+      floating,
+      storedHome: stage.hasHome,
+      placementKind: stage.placement.kind,
+    }) && cornerCoversContent(container, opts)) {
+      container.style.display = 'none'; // set and cleared in one task: never painted
+      summoned = null;
+      if (opts.autostart) scheduleNext();
+      return;
+    }
     applyPalette();
     dwell = rand(opts.dwellMin, opts.dwellMax);
     setState('entering');
@@ -1221,7 +1235,7 @@ export function createBubbleBuddy(userOpts = {}) {
 
   const api = {
     /** Force the mascot to appear right now (ignores reduced-motion/dismissal). */
-    appearNow: () => { appear({ deferForScroll: false }); return api; },
+    appearNow: () => { appear({ deferForScroll: false, clearSpot: false }); return api; },
     /** Begin auto-scheduling random appearances (respects reduced-motion + dismissal). */
     start,
     /** Cancel the schedule and park the render loop (keeps the scene for reuse). */

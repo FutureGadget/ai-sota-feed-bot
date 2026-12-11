@@ -507,6 +507,68 @@ html {
   content: " ✓";
 }
 
+/* The Desk's phone Settings row: the theme button and the languages, which
+   leave the bar at 480px and below. Hidden on wider screens, where both stay
+   in the bar. */
+.site-phone-settings,
+.site-phone-settings-group {
+  display: none;
+}
+
+.site-phone-settings {
+  gap: 0.6rem;
+  padding: 0.1rem 0 0.9rem;
+}
+
+.site-phone-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: .9375rem;
+  cursor: pointer;
+}
+
+.site-phone-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.site-phone-languages > .ico-globe {
+  margin-right: 0.15rem;
+  color: var(--muted);
+}
+
+.site-phone-languages > .site-language-option,
+.site-phone-languages > .site-language-current {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: .9375rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-phone-languages > .site-language-current {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 [data-site-browse-open],
 [data-site-more-open] {
   display: none;
@@ -1407,29 +1469,20 @@ html {
     padding-left: 0.45rem;
   }
 
-  .site-bar-actions > .site-theme-toggle {
-    width: 40px;
-    min-width: 40px;
-  }
-
-  /* The language menu shrinks to its globe; the summary's aria-label still
-     names the current language. */
-  .site-bar-actions > .site-language-menu > summary {
-    width: 40px;
-    padding-right: 0;
-    padding-left: 0;
-    font-size: 1rem;
-  }
-
-  .site-bar-actions > .site-language-menu > summary > .site-language-code,
-  .site-bar-actions > .site-language-menu > summary::after {
+  /* The bar keeps Subscribe and the Desk, so the site name fits beside them
+     in every language down to 360px. The theme button and the languages are
+     in the Desk's Settings row (.site-phone-settings) instead. */
+  .site-bar-actions > .site-theme-toggle,
+  .site-bar-actions > .site-language-menu {
     display: none;
   }
 
-  /* The scrolled bar keeps one row: the language menu stays in the header at
-     the top of the page. */
-  .site-bar.site-bar-fixed .site-bar-language-action {
-    display: none;
+  .site-phone-settings {
+    display: grid;
+  }
+
+  .site-phone-settings-group {
+    display: block;
   }
 }
 
@@ -2176,11 +2229,14 @@ svg.site-install-app-icon {
 
 /* The theme button carries both icons and shows the one for the other theme. */
 #themeToggle > .ico-sun,
-html[data-theme="dark"] #themeToggle > .ico-moon {
+.site-phone-theme > .ico-sun,
+html[data-theme="dark"] #themeToggle > .ico-moon,
+html[data-theme="dark"] .site-phone-theme > .ico-moon {
   display: none;
 }
 
-html[data-theme="dark"] #themeToggle > .ico-sun {
+html[data-theme="dark"] #themeToggle > .ico-sun,
+html[data-theme="dark"] .site-phone-theme > .ico-sun {
   display: inline-block;
 }
 

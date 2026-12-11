@@ -135,11 +135,40 @@ class SiteChromeContractTest(unittest.TestCase):
         for rule in ("flex: 0 1 auto;", "flex-wrap: wrap;", "min-width: 44px;", "height: 44px;", "overflow: hidden;"):
             self.assertIn(rule, brand)
         self.assertNotIn("text-overflow: ellipsis", phone)
-        # The language menu shrinks to its globe, and the scrolled bar leaves it
-        # in the header so it stays one row.
+        # At 480px and below the bar keeps Subscribe and the Desk only: the
+        # theme button and the language menu move to the Desk, so the name
+        # fits beside two actions in every language (Russian lost it under
+        # about 420px with four).
         narrow = css.split("@media (max-width: 480px) {", 1)[1].split("\n}\n", 1)[0]
-        self.assertIn("> .site-language-code", narrow)
-        self.assertIn(".site-bar.site-bar-fixed .site-bar-language-action {\n    display: none;", narrow)
+        self.assertIn(
+            "  .site-bar-actions > .site-theme-toggle,\n  .site-bar-actions > .site-language-menu {\n    display: none;",
+            narrow,
+        )
+        self.assertIn("  .site-phone-settings {\n    display: grid;", narrow)
+        self.assertIn("  .site-phone-settings-group {\n    display: block;", narrow)
+        self.assertNotIn("site-bar-fixed", narrow)
+
+    def test_phone_desk_offers_the_theme_and_languages_the_bar_drops(self) -> None:
+        css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
+        js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
+
+        # Hidden on wider screens, where both stay in the bar.
+        self.assertIn(".site-phone-settings,\n.site-phone-settings-group {\n  display: none;\n}", css)
+        # The Desk row toggles through the page's own theme button, so the
+        # page's applyTheme and stored theme stay the one source of truth.
+        self.assertIn("() => themeButton.click()", js)
+        self.assertIn("observe(themeButton, { attributes: true, attributeFilter: [\"aria-label\"] })", js)
+        self.assertIn('themeButton.getAttribute("aria-label")', js)
+        # The same icon swap as the bar button.
+        self.assertIn('html[data-theme="dark"] .site-phone-theme > .ico-moon', css)
+        # Every language from the bar's menu, current one included, and a
+        # chosen language is remembered as from the menu.
+        self.assertIn('barLanguageMenu.querySelectorAll(".site-language-current, .site-language-option")', js)
+        self.assertIn("rememberLanguage(linkLocale(copy))", js)
+        # A page whose actions all moved still gets a Settings group, shown on
+        # phones only.
+        self.assertIn("visibleActions.length || phoneSettings.childElementCount", js)
+        self.assertIn('"site-nav-group site-actions-group site-phone-settings-group"', js)
 
     def test_fixed_bar_neither_covers_anchor_targets_nor_moves_the_page(self) -> None:
         css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
@@ -391,7 +420,8 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertIn("link.hidden = !matches", js)
         # The enhanced bar gathers every language link into one menu.
         self.assertIn('menu.className = "site-language-menu site-bar-language-action"', js)
-        self.assertIn("browseButton.before(languageMenu(languageLinks, preferredLanguageLinks))", js)
+        self.assertIn("languageMenu(languageLinks, preferredLanguageLinks)", js)
+        self.assertIn("browseButton.before(barLanguageMenu)", js)
 
     def test_detail_routes_map_to_parent_destinations(self) -> None:
         js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")

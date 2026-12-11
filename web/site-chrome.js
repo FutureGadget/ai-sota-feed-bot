@@ -615,7 +615,8 @@
     themeButton.setAttribute("title", themeButton.getAttribute("aria-label") || tr("chrome.themeToggle", "Toggle theme"));
     browseButton.before(themeButton);
   }
-  if (languageLinks.length) browseButton.before(languageMenu(languageLinks, preferredLanguageLinks));
+  const barLanguageMenu = languageLinks.length ? languageMenu(languageLinks, preferredLanguageLinks) : null;
+  if (barLanguageMenu) browseButton.before(barLanguageMenu);
 
   // One menu with every language, in its own name: the browser's preferred
   // languages first, then the rest, with the page's language marked. Pages that
@@ -837,17 +838,60 @@
     const read = readClipboard();
     loadTransfer().then((transfer) => transfer.pasteInto(transferSlot, read, { inApp, surface: "desk" }), transferLoadFailed);
   });
+  // On phones (480px and below) the bar keeps only Subscribe and the Desk, so
+  // the site name fits beside them in every language. The theme button and
+  // the languages are offered here instead; CSS shows this row only there.
+  const phoneSettings = document.createElement("div");
+  phoneSettings.className = "site-phone-settings";
+  if (themeButton) {
+    const phoneTheme = document.createElement("button");
+    phoneTheme.type = "button";
+    phoneTheme.className = "site-phone-theme";
+    const themeIcons = themeButton.querySelectorAll(".ico");
+    const themeLabel = document.createElement("span");
+    const syncPhoneTheme = () => {
+      themeLabel.textContent = themeButton.getAttribute("aria-label") || tr("chrome.themeToggle", "Toggle theme");
+    };
+    // The page's own script sets the bar button's label after this runs and on
+    // every flip; the Desk row follows it.
+    syncPhoneTheme();
+    new MutationObserver(syncPhoneTheme).observe(themeButton, { attributes: true, attributeFilter: ["aria-label"] });
+    phoneTheme.append(...Array.from(themeIcons, (icon) => icon.cloneNode(true)), themeLabel);
+    phoneTheme.addEventListener("click", () => themeButton.click());
+    phoneSettings.append(phoneTheme);
+  }
+  if (barLanguageMenu) {
+    const phoneLanguages = document.createElement("div");
+    phoneLanguages.className = "site-phone-languages";
+    phoneLanguages.setAttribute("role", "group");
+    phoneLanguages.setAttribute("aria-label", barLanguageMenu.querySelector("summary").getAttribute("aria-label"));
+    const globe = document.createElement("span");
+    globe.className = "ico ico-globe";
+    globe.setAttribute("aria-hidden", "true");
+    phoneLanguages.append(globe);
+    barLanguageMenu.querySelectorAll(".site-language-current, .site-language-option").forEach((item) => {
+      const copy = item.cloneNode(true);
+      if (copy.matches("[data-language-link]")) copy.addEventListener("click", () => rememberLanguage(linkLocale(copy)));
+      phoneLanguages.append(copy);
+    });
+    phoneSettings.append(phoneLanguages);
+  }
   const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
   // Emptied by the theme-button move above; leftover whitespace text nodes
   // defeat the CSS :empty guard, so the bordered container would render as
   // a stray hairline rule.
-  if (visibleActions.length) {
+  if (visibleActions.length || phoneSettings.childElementCount) {
     const settingsSection = document.createElement("section");
-    settingsSection.className = "site-nav-group site-actions-group";
+    settingsSection.className = visibleActions.length
+      ? "site-nav-group site-actions-group"
+      : "site-nav-group site-actions-group site-phone-settings-group";
     const settingsHeading = document.createElement("p");
     settingsHeading.className = "site-nav-group-label";
     settingsHeading.textContent = tr("chrome.settings", "Settings");
-    settingsSection.append(settingsHeading, actions);
+    settingsSection.append(settingsHeading);
+    if (phoneSettings.childElementCount) settingsSection.append(phoneSettings);
+    if (visibleActions.length) settingsSection.append(actions);
+    else if (actions) actions.remove();
     deskContent.append(settingsSection);
   } else if (actions) {
     actions.remove();

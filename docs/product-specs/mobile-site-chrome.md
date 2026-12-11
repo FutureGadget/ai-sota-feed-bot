@@ -102,9 +102,9 @@ Typical drawer actions:
 - View as JSON
 
 `Subscribe` is a persistent visible header action because email is the primary
-retention channel. The theme toggle is also visible in the header as a compact
-icon-only utility whose icon flips with the current theme; its `aria-label` and
-hover title name the target theme. The link always goes to `/subscribe`; inline
+retention channel. Above 480px the theme toggle is also visible in the header
+as a compact icon-only utility whose icon flips with the current theme; its
+`aria-label` and hover title name the target theme. The link always goes to `/subscribe`; inline
 forms and modal signup are intentionally out of scope for the chrome. Finish-line
 subscription CTAs may appear after primary reading content on feed, recap, story,
 and storyline pages.
@@ -173,9 +173,14 @@ At widths up to and including `640px`:
 - The first row contains the compact brand/home link and no more than three
   actions.
 - The site bar is one row at 360px and up in every language. When the
-  brand's name does not fit beside the actions (Russian at 390px, English at
-  360px), the name is hidden whole and the brand mark remains as the home
-  link, named by its `aria-label`. The name is never cut mid-word.
+  brand's name does not fit beside the actions, the name is hidden whole and
+  the brand mark remains as the home link, named by its `aria-label`. The name
+  is never cut mid-word.
+- At 480px and below the bar holds only Subscribe and Editor's Desk. The theme
+  button and the languages are in the Desk's Settings group, which shows them
+  only at these widths: a theme button labeled with its action, then every
+  language as a 44px button, the current one marked. With two actions the name
+  fits in every language from 360px.
 - The Editor's Desk count sits on the corner of its button and takes no room
   in the row, so whether the name shows depends only on the language and the
   width, never on how much the reader has left unread.
@@ -238,10 +243,9 @@ fixed as `--site-bar-fixed-height`, measured even while it is in flow, and
 |---|---|---|
 | ![Anchor before](../assets/anchor-offset-2026-12-08/anchor-before-en-light.jpg) | ![Anchor after](../assets/anchor-offset-2026-12-08/anchor-after-en-light.jpg) | ![Anchor after, dark](../assets/anchor-offset-2026-12-08/anchor-after-en-dark.jpg) |
 
-At `480px` and below, a browser-language-matched language shortcut may leave
-too little room for the brand and the three primary actions. Only that language
-shortcut hides while the bar is fixed. It remains available in the original
-in-flow header, while Subscribe and Editor's Desk stay persistent.
+At `480px` and below, the language menu and the theme toggle leave the bar,
+in-flow and fixed alike, and are in Editor's Desk under Settings. Subscribe and
+Editor's Desk stay persistent.
 
 ## Editor's Desk behavior
 
