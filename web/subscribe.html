@@ -484,6 +484,19 @@
       } catch {}
     }
 
+    function captureSubscribeUpdate(weeklyOnly, locale, sendTime) {
+      const attribution = subscribeAttribution();
+      try {
+        window.aiFeedPostHog?.capture?.('subscribe_update', {
+          locale: locale || 'en',
+          send_time: sendTime || 'kst',
+          cadence: weeklyOnly ? 'weekly' : 'both',
+          ref: attribution.ref,
+          lab_id: attribution.labId,
+        });
+      } catch {}
+    }
+
     function shouldRecordSubscribeSuccess(honeypot) {
       return !String(honeypot || '').trim();
     }
@@ -584,9 +597,14 @@
           body: JSON.stringify({ email, weekly_only: weeklyOnly, hp: honeypot, reader_id: currentReaderId(), locale, send_time: sendTime }),
         });
         if (response.ok) {
+          // A reader who was already subscribed (changing language, send time
+          // or cadence) is recorded as an update, not a new signup.
+          let existing = false;
+          try { existing = (await response.json())?.existing === true; } catch {}
           if (shouldRecordSubscribeSuccess(honeypot)) {
             markSubscribed();
-            captureSubscribeSuccess(weeklyOnly, locale, sendTime);
+            if (existing) captureSubscribeUpdate(weeklyOnly, locale, sendTime);
+            else captureSubscribeSuccess(weeklyOnly, locale, sendTime);
           }
           emailInput.disabled = true;
           if (form.elements.cadence) Array.from(form.elements.cadence).forEach((radio) => { radio.disabled = true; });

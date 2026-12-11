@@ -116,10 +116,14 @@
         body: JSON.stringify({ email, weekly_only: false, hp: honeypot, reader_id: readerId(), locale: pageLocale() }),
       });
       if (response.ok) {
+        // A reader who was already subscribed is recorded as an update, not a
+        // new signup.
+        let existing = false;
+        try { existing = (await response.json())?.existing === true; } catch {}
         // A filled honeypot gets the same neutral UI but never counts.
         if (!honeypot) {
           markSubscribed();
-          capture("subscribe_success", { cadence: "both", placement, surface: "inline", locale: pageLocale() });
+          capture(existing ? "subscribe_update" : "subscribe_success", { cadence: "both", placement, surface: "inline", locale: pageLocale() });
         }
         input.disabled = true;
         button.remove();

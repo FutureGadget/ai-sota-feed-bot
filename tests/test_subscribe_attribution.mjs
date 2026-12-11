@@ -48,6 +48,7 @@ vm.runInContext("function weeklyDayFor() { return 'Saturday'; }", context);
 vm.runInContext(extractFunction('sanitizedSubscribePath'), context);
 vm.runInContext(extractFunction('subscribeAttribution'), context);
 vm.runInContext(extractFunction('captureSubscribeSuccess'), context);
+vm.runInContext(extractFunction('captureSubscribeUpdate'), context);
 vm.runInContext(extractFunction('shouldRecordSubscribeSuccess'), context);
 vm.runInContext(extractFunction('currentReaderId'), context);
 vm.runInContext(extractFunction('markSubscribed'), context);
@@ -154,4 +155,15 @@ test('subscribe sanitizer executes before PostHog can capture a page view', () =
     source.indexOf('function sanitizedSubscribePath(rawHref)') <
       source.indexOf('src="/posthog-client.js'),
   );
+});
+
+test('a returning subscriber is recorded as an update, not a new signup', async () => {
+  captured.length = 0;
+  context.fetch = async () => ({ ok: true, status: 200, json: async () => ({ ok: true, existing: true }) });
+  const { form } = signupForm();
+
+  await context.submitForm(form);
+
+  assert.equal(captured.length, 1);
+  assert.equal(captured[0][0], 'subscribe_update');
 });
