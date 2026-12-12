@@ -13,9 +13,13 @@
     "binding": "ASSETS",
     // lab artifacts need their CSP sandbox headers, so the Worker serves them.
     "run_worker_first": ["/lab-artifacts/*", "/web/lab-artifacts/*"],
-    // Serve the staged tree as-is: the Worker owns page routing via the
-    // vercel.json rewrite table, so /web/*.html must not be "cleaned up".
-    "html_handling": "none",
+    // /story/<id> serves public/story/<id>.html with no Worker run, so leaf
+    // pages cost nothing against the Workers Free plan's 100,000 requests a
+    // day (scripts/build_site.py LEAF_PAGE_DIRS). Shells and indexes stay under
+    // /web and go through the Worker route table, which asks for each file by
+    // the extensionless path this mode serves it at (assetRequestPath). A
+    // request naming a .html file gets a redirect, lab artifacts included.
+    "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   },
 

@@ -24,9 +24,16 @@ the directory before it computes anything. Do not commit the directory.
 
 ## What each surface costs
 
-- **Pages** are static assets served before the Worker runs. `/skills`,
-  `/daily`, `/models` and friends are pre-rendered; adding a page means adding a
-  route to `worker/src/index.js` (`STATIC_REWRITES`) and nothing else.
+- **Leaf pages** (`/story/<id>`, `/daily/<date>`, `/storyline/<slug>`, ...)
+  are static assets served before the Worker runs, so they cost no Worker
+  requests. `scripts/build_site.py` moves them from `public/web/` to their URLs
+  (`LEAF_PAGE_DIRS`), and `html_handling: auto-trailing-slash` serves
+  `<dir>/<name>.html` at `/<dir>/<name>`.
+- **Shells and indexes** (`/`, `/ko`, `/daily`, `/skills`, `/playbook/...`)
+  stay under `public/web/` and run the Worker, which serves them through the
+  route table in `worker/src/index.js` (`STATIC_REWRITES`). Each one is a Worker
+  request (Workers Free: 100,000 a day, account-wide). Adding a page means
+  adding a route there, and a leaf directory to `LEAF_PAGE_DIRS`.
 - **APIs** are modules the Worker imports from `api/`. Each route's `preload([...])`
   list must be a subset of the R2 allowlist.
 - **Data** is only what `scripts/r2_sync.py` publishes. Heavy runtime dirs
@@ -40,5 +47,8 @@ the Worker bundle budget, the Workers Assets 20,000-file ceiling, and that no
 
 ## Limits worth knowing
 
-- Workers Assets: 20,000 files, 25 MiB per file. `web/` is ~8.1k files today.
+- Workers Assets: 20,000 files on Workers Free (100,000 on Paid), 25 MiB per file.
+  The staged `public/` tree was 16,234 files on 2026-12-12 and grows by about
+  200 pages a day. `check_deploy_artifacts.py` counts `web/`, which leaves out
+  the root asset copies.
 - Worker script: 10 MB compressed (ours is ~60 KB).

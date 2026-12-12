@@ -19,6 +19,33 @@ PUBLIC_WEB_DIR = PUBLIC_DIR / "web"
 # reference them with root-relative, extensioned URLs (see the staging step).
 ROOT_ASSET_DIRS = ("mascot", "universe", "og", "fonts", "install")
 
+# Directories of leaf pages: one pre-rendered file per URL, where
+# `/<dir>/<name>` is the page `web/<dir>/<name>.html`. They are moved out of
+# public/web to public/<dir>, so the asset layer (html_handling
+# auto-trailing-slash) serves `/<dir>/<name>` before the Worker runs. A page
+# served through the Worker counts toward the Workers Free plan's 100,000
+# requests a day, and crawlers reading the story archive used 93% of it on
+# 2026-12-11. Moved, not copied: the free plan allows 20,000 asset files.
+# Each directory's index.html is a shell and stays behind for the Worker route
+# table. Add a directory here only if every page in it has that 1:1 URL
+# (tests/test_leaf_pages.py checks it against STATIC_REWRITES).
+LEAF_PAGE_DIRS = tuple(
+    f"{prefix}{name}"
+    for prefix in ("", "ko/", "zh-tw/", "ru/")
+    for name in (
+        "story",
+        "storyline",
+        "daily",
+        "weekly",
+        "community/daily",
+        "community/weekly",
+        "topic",
+        "foundations",
+        "models",
+        "skills",
+    )
+)
+
 
 def stage_skill_lab_artifacts(sources: list[Path]) -> None:
     """Stage only evidence referenced by validated Lab records."""
@@ -34,6 +61,27 @@ def stage_skill_lab_artifacts(sources: list[Path]) -> None:
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, destination)
     print(f"site Lab artifacts staged: {len(sources)} referenced files")
+
+
+def stage_leaf_pages(public_dir: Path = PUBLIC_DIR) -> int:
+    """Move leaf pages from public/web/<dir> to public/<dir>; return the count."""
+    moved = 0
+    for name in LEAF_PAGE_DIRS:
+        source = public_dir / "web" / name
+        target = public_dir / name
+        if target.exists():
+            shutil.rmtree(target)
+        if not source.is_dir():
+            continue
+        for page in sorted(source.glob("*.html")):
+            if page.name == "index.html":
+                continue
+            target.mkdir(parents=True, exist_ok=True)
+            page.rename(target / page.name)
+            moved += 1
+        if not any(source.iterdir()):
+            source.rmdir()
+    return moved
 
 
 def main() -> None:
@@ -65,8 +113,10 @@ def main() -> None:
     )
     stage_skill_lab_artifacts(lab_artifacts)
     print(f"site static output staged: {PUBLIC_WEB_DIR}")
+    print(f"site leaf pages staged at their URLs: {stage_leaf_pages()} files")
 
-    # Pages are served from /web/* via the Worker route table, but the brand and
+    # Shell and index pages are served from /web/* via the Worker route table
+    # (leaf pages were moved to their URLs above), but the brand and
     # icon assets are referenced from the site root (e.g. /logo.png in emails
     # and the Organization JSON-LD, /favicon.svg, /og-default.png, the PWA
     # manifest). Vercel only serves files that physically exist under the output
