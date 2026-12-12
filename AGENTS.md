@@ -61,7 +61,7 @@ snapshots, commits `data/` + `web/`, and pushes when `AUTO_PUSH_RUNTIME=1`).
 | `setwise-eval.yml` | manual `workflow_dispatch` only, from `main` | `scripts/setwise_eval.py` on the owner-graded stories with the workload-identity Anthropic credentials; per-day and pooled AUC in the run summary and the report as an artifact; commits nothing |
 | `skills-refresh.yml` | cron-job.org external ticker every 6h (01:50/07:50/13:50/19:50 UTC) | `pipeline/collect_skills.py run` - Skill Radar census (repo sweeps + tree enumeration + family clustering) into `data/skills/`, then the Rising/Shelf/Practitioner board (`data/skills/latest.json`) and launch detection (`data/skills/launches.json`, read by the feed's `skill_radar_launches` source). Phase 1: no page reads it yet; the daily star snapshots are what make velocity measurable |
 | `i18n-translate.yml` | a push to `main` that changes `data/wiki/index.json`, `data/foundations/index.json`, `data/storylines/*.json` or `data/playbook/*.json` (the routines' commits; the hourly feed's `GITHUB_TOKEN` pushes start nothing); GitHub `schedule:` daily 23:30 UTC as the catch-up; `workflow_dispatch` (`locale` blank = all) | `scripts/translate.py` for every non-English language in `config/locales.json`, one after another in its own `i18n-translate` queue (only its short `recover` and `publish` jobs, which push to `main`, wait in the feed's `feed-pipeline` queue): at most 400 pages and 30 minutes per language, a 2-day window for stories, only changed fields sent. Paid work goes through `scripts/persist_static_i18n.py` (recover, prepare, checkpoint, publish): several pages are translated at once (`surfaces.static.workers` in `config/translation.json`), and finished pages are pushed to the branch `i18n-checkpoint/<run id>` every 20 seconds, so a runner that dies loses at most that much work and the next run publishes the rest. Each job checks out one commit. Then a deploy, only when the run published something. Red when any page failed |
-| `push-notify.yml` | `workflow_run` after "Deploy to Cloudflare" succeeds; `workflow_dispatch` (dry run by default) | `pipeline/push_notify.py` - Web Push for the installed app: front-page, Watchlist, followed-storyline and recap events, folded to one push per reader per run, quiet hours and a daily cap. Reads subscriptions and keeps its cursor in R2 `push/` (no git commits). No-ops without `VAPID_PRIVATE_KEY` |
+| `push-notify.yml` | `workflow_dispatch` only: the last step of every `deploy-cloudflare.yml` run starts it with the deployed commit (`dry_run=false`, `ref`); by hand it is a dry run by default | `pipeline/push_notify.py` - Web Push for the installed app: front-page, Watchlist, followed-storyline and recap events, folded to one push per reader per run led by a front-page story, quiet hours and a daily cap. Reads subscriptions and keeps its cursor in R2 `push/` (no git commits). No-ops without `VAPID_PRIVATE_KEY` |
 
 `feed-full-publish.yml`, `email-digest.yml` and `skills-refresh.yml` have **no GitHub `schedule:`
 trigger**: they are dispatched exclusively by cron-job.org external tickers
@@ -1087,6 +1087,15 @@ the reader order, `lib/reader-order.js`; spec
   and the global `judge_gate` is off, so a drop consumes `max_per_source` before
   the merge discards it at `headroom_min_score`. `judge_gate.slot_overrides`
   gates it at selection time for the lanes where that seat is scarce.
+- **A run started with `GITHUB_TOKEN` emits no `workflow_run` event.** The
+  hourly feed and the translation publish start their deploy with
+  `gh workflow run` under `GITHUB_TOKEN`; a workflow waiting on that deploy
+  through `on: workflow_run` never starts. `push-notify.yml` did that until
+  2026-12-12 and followed 110 of 110 deploys a push started and 1 of 160
+  others, so a front-page story waited for the next routine's push. To run
+  after a workflow, have that workflow start the next one with
+  `gh workflow run` (`tests/test_push_notify.py` `TriggerTest` rejects
+  `workflow_run`).
 - **The served Brief is append-only within its 24-hour arrival window, and
   ordered by reader score, not by caps.**
   The default `window=arrival` path reads `data/brief/<date>.json`, written by

@@ -1,21 +1,23 @@
 name: Push notifications
 
 # Web Push for the installed app (docs/product-specs/push-notifications.md).
-# Runs after every successful deploy, so a tapped push opens a page that is
-# already live. Subscriptions and the cursor live in R2 under push/; this job
-# makes no git commits. Without VAPID_PRIVATE_KEY it logs push_skipped and
-# succeeds. Setup: docs/how-to/push-notifications-setup.md.
+# deploy-cloudflare.yml starts it as its last step, with the commit it
+# deployed, so a tapped push opens a page that is already live. Subscriptions
+# and the cursor live in R2 under push/; this job makes no git commits.
+# Without VAPID_PRIVATE_KEY it logs push_skipped and succeeds. Setup:
+# docs/how-to/push-notifications-setup.md.
 
 on:
-  workflow_run:
-    workflows: ["Deploy to Cloudflare"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
         description: Read R2 and print what would be sent; send and write nothing
         type: boolean
         default: true
+      ref:
+        description: Branch or full commit SHA to read the site from (the deploy passes the commit it deployed; blank is this branch)
+        type: string
+        default: ""
 
 concurrency:
   group: push-notify
@@ -26,14 +28,13 @@ permissions:
 
 jobs:
   notify:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout the deployed commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ inputs.ref || github.sha }}
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -55,5 +56,5 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: llm-digest-data
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: python pipeline/push_notify.py $DRY_RUN

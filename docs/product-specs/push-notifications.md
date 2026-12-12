@@ -24,13 +24,15 @@ Each trigger is a switch per reader. All default on.
 A story that leaves the front page and comes back within 3 days does not push
 again. A reader never hears about the same story twice within 3 days, whichever
 trigger finds it. A story that is both watched and on the front page is told as
-the watched one.
+the front-page one.
 
 ## Guardrails
 
 - **One push per reader per run.** Everything new folds into one push. The
-  first event by kind (storyline, watch, front page, daily, weekly), then by
-  rank, leads; the body ends "And N more".
+  first event by kind (front page, storyline, watch, daily, weekly), then by
+  rank, leads; the body ends "And N more". The front page leads because it is
+  at most five stories and the site's pick of the day, while a watched topic
+  matches every new story about it.
 - **Quiet hours.** No push from 22:00 to 07:00 in the reader's time zone
   (`Intl.DateTimeFormat().resolvedOptions().timeZone`, re-sent on every sync).
   Events are held and fold into the first push after 07:00.
@@ -135,7 +137,12 @@ Turning off posts `unsubscribe`, then unsubscribes the browser.
   `scripts/r2_sync.py` writes and removes only `data/` keys, so no API can serve
   a subscription and no deploy can overwrite one.
 - `pipeline/push_notify.py` runs after every successful "Deploy to Cloudflare"
-  run (`.github/workflows/push-notify.yml`), so a tapped push opens a live page.
+  run, so a tapped push opens a live page. The deploy starts
+  `.github/workflows/push-notify.yml` as its last step with the commit it
+  deployed (`gh workflow run push-notify.yml -f dry_run=false -f ref=<sha>`).
+  No workflow here may wait on a `workflow_run` event: a run started with
+  `GITHUB_TOKEN`, as the hourly feed's deploy is, emits none
+  (`tests/test_push_notify.py` `TriggerTest`).
   It reads the deployed checkout and R2, writes `push/state.json` before it
   sends (a crash loses pushes rather than repeating them), sends with
   `pywebpush` (TTL 6 hours), and deletes subscriptions that answer 404 or 410
