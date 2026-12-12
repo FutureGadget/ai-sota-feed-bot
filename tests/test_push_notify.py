@@ -20,6 +20,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from unittest import mock
 
+import yaml
+
 from pipeline import locales
 from pipeline import push_notify as push
 
@@ -161,7 +163,7 @@ class TargetingTest(unittest.TestCase):
 
 
 class FoldTest(unittest.TestCase):
-    def test_several_events_fold_into_one_push_led_by_the_most_personal(self) -> None:
+    def test_several_events_fold_into_one_push_led_by_the_front_page(self) -> None:
         inp = inputs(
             front=[story("aaaa", "Front A"), story("bbbb", "Front B")],
             watches=TargetingTest.WATCH.watches,
@@ -170,16 +172,28 @@ class FoldTest(unittest.TestCase):
         )
         _, pushes, _ = run(STARTED, {"s": sub(watching=["claude-code"])}, inp)
         self.assertEqual(pushes["s"], {
-            "title": "Watchlist · Claude Code",
-            "body": "Claude Code 3\nAnd 3 more",
-            "url": "/story/cccc?from=push",
+            "title": "New on the front page",
+            "body": "Front A\nAnd 3 more",
+            "url": "/story/aaaa?from=push",
         })
 
-    def test_a_story_both_watched_and_on_the_front_page_counts_once_as_watched(self) -> None:
+    def test_a_followed_storyline_leads_a_watched_topic(self) -> None:
+        inp = inputs(
+            watches=TargetingTest.WATCH.watches,
+            latest_watch=TargetingTest.WATCH.latest_watch,
+            storylines=[{"slug": "qwen-4", "label": "Qwen 4", "latest_title": "Qwen 4 ships",
+                         "last_updated": "2026-12-04T06:00:00+00:00", "latest_url": ""}],
+            latest_storyline="2026-12-04T06:00:00+00:00",
+        )
+        _, pushes, _ = run(STARTED, {"s": sub(watching=["claude-code"], following=["qwen-4"])}, inp)
+        self.assertEqual(pushes["s"]["title"], "Storyline update · Qwen 4")
+        self.assertEqual(pushes["s"]["body"], "Qwen 4 ships\nAnd 1 more")
+
+    def test_a_story_both_watched_and_on_the_front_page_counts_once_as_front_page(self) -> None:
         watched = TargetingTest.WATCH.watches
         inp = inputs(front=[story("cccc", "Claude Code 3")], watches=watched, latest_watch=TargetingTest.WATCH.latest_watch)
         _, pushes, _ = run(STARTED, {"s": sub(watching=["claude-code"])}, inp)
-        self.assertEqual(pushes["s"]["title"], "Watchlist · Claude Code")
+        self.assertEqual(pushes["s"]["title"], "New on the front page")
         self.assertEqual(pushes["s"]["body"], "Claude Code 3")
 
     def test_the_push_is_in_the_readers_language_and_opens_their_page(self) -> None:
@@ -284,6 +298,40 @@ class GuardrailTest(unittest.TestCase):
         for key in ("push.hint", "push.cardBody"):
             self.assertIn(f"{CFG.quiet_start_hour - 12}\u00a0pm", UI["en"][key])
             self.assertIn(f"{CFG.quiet_end_hour}\u00a0am", UI["en"][key])
+
+
+class TriggerTest(unittest.TestCase):
+    """The sender runs after every deploy, whoever started the deploy."""
+
+    WORKFLOWS = ROOT / ".github" / "workflows"
+
+    def workflow(self, name: str) -> dict:
+        return yaml.safe_load((self.WORKFLOWS / name).read_text(encoding="utf-8"))
+
+    def test_no_workflow_waits_for_a_workflow_run_event(self) -> None:
+        # The hourly feed starts its deploy with GITHUB_TOKEN, and a run started
+        # that way emits no workflow_run event: from 2026-12-04 to 2026-12-12 the
+        # sender followed 110 of 110 deploys a push started and 1 of 160 others.
+        for path in sorted(self.WORKFLOWS.glob("*.yml")):
+            triggers = yaml.safe_load(path.read_text(encoding="utf-8"))[True]  # YAML 1.1 reads the key "on" as true
+            names = [triggers] if isinstance(triggers, str) else list(triggers)
+            self.assertNotIn("workflow_run", names, path.name)
+
+    def test_every_deploy_starts_the_sender_on_the_commit_it_deployed(self) -> None:
+        deploy = self.workflow("deploy-cloudflare.yml")
+        start = deploy["jobs"]["deploy"]["steps"][-1]
+        self.assertIn("gh workflow run push-notify.yml", start["run"])
+        self.assertIn("dry_run=false", start["run"])
+        self.assertIn('ref="$GITHUB_SHA"', start["run"])
+        self.assertEqual(deploy["permissions"]["actions"], "write")
+        # recap_guard reads the deploy run's conclusion; a sender that could not
+        # start must not turn a finished deploy red.
+        self.assertIs(start["continue-on-error"], True)
+
+        sender = self.workflow("push-notify.yml")
+        self.assertIs(sender[True]["workflow_dispatch"]["inputs"]["dry_run"]["default"], True)
+        checkout = sender["jobs"]["notify"]["steps"][0]
+        self.assertEqual(checkout["with"]["ref"], "${{ inputs.ref || github.sha }}")
 
 
 class DeliverTest(unittest.TestCase):
