@@ -184,6 +184,11 @@
   "brief_source": "dc3d90f71a46dfeb",
   "written_at": "2026-12-06T11:09:32.987029+00:00"
  },
+ "ac618124c51eaa57": {
+  "brief": "기존 주행 월드 모델은 이미지에서 얻은 기하 정보를 지도 신호로 쓰는 방식이 주를 이루며, 많은 자율주행 환경에서 쓸 수 있는 정확한 360° LiDAR 측정값은 활용하지 못했다. 이 논문은 RGB 영상과 LiDAR 레인지 이미지를 함께 생성하는 최초의 오픈 주행 월드 모델 JoLI를 제안한다. 듀얼 스트림 구조에서 레이 기반 교차 모달 어텐션으로 LiDAR 측정값을 영상 생성에 활용하며, 추론 시에는 LiDAR 관측이 필요 없다. 여기에 궤적 정렬 AdaLN과 레이 로컬 좌표계도 더했다. nuScenes에서 FVD 59를 기록하고 가장 강한 경쟁 베이스라인 대비 평균 ADE를 43% 줄였으며, 데이터셋 간 제로샷 일반화와 경쟁력 있는 LiDAR 생성 성능도 보였다. 코드는 GitHub(stephecw/JoLI)에 공개되어 있다.",
+  "brief_source": "bad3c23fc84fc152",
+  "written_at": "2026-12-12T06:09:49.341772+00:00"
+ },
  "acaf7f17f3ed1766": {
   "brief": "colocated RL에서는 롤아웃 사이에 vLLM이 sleep 상태로 들어가 트레이너가 GPU를 쓰는데, sleep 중 vLLM이 GPU에 남기는 메모리만큼 트레이너가 쓸 수 있는 공간이 줄어든다. 저자들은 NVIDIA, Alibaba Cloud와 함께 GB300 노드(드라이버 610)의 DeepSeek-V4.1-Flash DP4EP4 구성에서 level-1 sleep 중 가장 바쁜 GPU의 메모리 점유를 16,730 MiB에서 3 MiB로 낮췄다. 첫 사이클 이후 sleep은 3~6초, wake는 4~7초가 걸리며 정확도는 변하지 않는다고 밝혔다. API 서버의 CUDA 컨텍스트 제거, cudaHostAlloc 백업, 그래프 풀 해제, NCCL suspend 등은 vLLM main에 병합됐고, 일부 항목은 아직 PR이 열려 있다. 46B dense 모델 학습에서는 vLLM이 12.6 GiB 이하만 유지하면 micro-batch 2가 들어가 6~7%의 이득이 있었고, 재시작보다 wake가 훨씬 빠르다고 설명했다.",
   "brief_source": "58cea7c6aa42dcc3",

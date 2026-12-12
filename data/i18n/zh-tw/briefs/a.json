@@ -184,6 +184,11 @@
   "brief_source": "dc3d90f71a46dfeb",
   "written_at": "2026-12-06T11:09:57.925327+00:00"
  },
+ "ac618124c51eaa57": {
+  "brief": "駕駛世界模型能根據自車動作生成逼真的未來畫面，但現有方法多依賴影像衍生的幾何監督，忽略了許多自駕場景中可取得的精確 360° LiDAR 量測。研究團隊提出 JoLI，據稱是首個可同時生成 RGB 影片與 LiDAR 距離影像的開源駕駛世界模型。其雙串流架構透過基於射線的跨模態注意力運用 LiDAR 量測來改善影片生成，推論時不需要 LiDAR 觀測。此外，模型採用結合 raxel 條件的軌跡對齊 AdaLN 提供空間明確的運動引導，並以射線局部座標系統進行跨模態幾何對齊。在 nuScenes 上，JoLI 的 FVD 為 59，平均 ADE 比最強的競爭基線降低 43%，同時在跨資料集零樣本泛化與 LiDAR 生成方面也有具競爭力的表現，程式碼已公開於 GitHub。",
+  "brief_source": "bad3c23fc84fc152",
+  "written_at": "2026-12-12T06:10:41.234244+00:00"
+ },
  "acaf7f17f3ed1766": {
   "brief": "在同置式 RL 中，vLLM 會在 rollout 之間進入睡眠，把 GPU 讓給訓練器，因此睡眠時殘留在 GPU 上的記憶體，訓練器就無法使用。團隊與 NVIDIA、Alibaba Cloud 合作，在 GB300 節點（驅動程式 610）上以 DP4EP4 執行 DeepSeek-V4.1-Flash，將第 1 級睡眠時最忙碌 GPU 的用量從 16,730 MiB 降到 3 MiB。第一次循環之後，睡眠需 3–6 秒、喚醒需 4–7 秒，準確度不變。部分修改已合併進 vLLM 主線，另有數項仍在審查中，DP + EP 等設定的 checkpoint 還需要作者 fork 的修補與尚未合併的 NCCL PR。實測中，一個 46B 稠密模型在 vLLM 保留 12.6 GiB 以下時可使用 micro-batch 2，約帶來 6–7% 的提升，而喚醒也比重新啟動快得多。",
   "brief_source": "58cea7c6aa42dcc3",

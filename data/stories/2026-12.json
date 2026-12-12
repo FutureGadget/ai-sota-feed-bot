@@ -7156,6 +7156,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "4ed6f401031787eb": {
+  "content_excerpt": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
   "first_seen": "2026-12-11T05:06:22.366329+00:00",
   "id": "fd5dca28b23d1ef5",
   "matched_topics": [
@@ -10348,6 +10349,18 @@
   "type": "news",
   "url": "https://motionsdk.dev"
  },
+ "6f4d892076623dcc": {
+  "content_excerpt": "Automated planning is a foundational area of AI whose goal is domain-independent problem solving. This generality comes at a cost: scalability is a long-standing issue. A recent trend addresses it by using machine learning to automatically specialize planners for a given domain, typically by learning search guidance such as heuristics or ranking functions. In this paper, we propose a framework that instead learns pruning rules, expressed as collections of Deterministic Finite Automata (DFA), from a dataset of plans and ``bad'' traces. We introduce two object-abstractions that let us learn and monitor a set of DFAs at the lifted level, generalizing to an arbitrary number of objects. Our approach is defined for temporal numeric planning and builds on standard automata-learning techniques. Experiments demonstrate its effectiveness across a variety of benchmarks.",
+  "first_seen": "2026-12-12T06:09:39.056780+00:00",
+  "id": "62b89c5db31ea139",
+  "published": "2026-12-10T17:20:06+00:00",
+  "sid": "6f4d892076623dcc",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "The paper proposes learning pruning rules for temporal numeric planning, expressed as collections of deterministic finite automata trained on plans and bad traces, using two object abstractions to apply them at the lifted level.",
+  "title": "Learning to Prune: Lifted DFAs for Automated Temporal Planning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17144v1"
+ },
  "6f6d026603865fc9": {
   "first_seen": "2026-12-10T05:08:05.072073+00:00",
   "id": "78e385a4926c609a",
@@ -10873,13 +10886,18 @@
   "content_excerpt": "A transformer's key-value (KV) cache grows with every token it reads, so long context is usually paid for with memory, with retraining, or with a retrieval pipeline outside the model. We evaluate Semantic Gravity Fields (SGF), a training-free replacement for the KV cache of an unmodified model. SGF keeps a fixed-size field that represents the whole history the model has read, not a window of recent tokens. Beside the field it writes the exact details it may need later to an orbital memory on disk, and brings them back into the model's context when a later turn needs them (orbital recall). On Gemma 4 E2B, a model of about 2B effective parameters trained to 128K tokens, SGF's resident state, what it holds in RAM and GPU memory, is about 19 MB at every length from 4K to 4M tokens. On the 13 RULER tasks SGF matches or beats full KV at five of six lengths up to the trained context, finishing at 87.1 against 72.5 at 128K, and keeps going: 86.3 at 1M, 80.7 at 2M and 82.4 at 4M, where a full-KV cache would need 25.8 GB. The decline from 128K to 4M is not distinguishable from zero. A streaming cache of the same size falls to 10.6 by 128K. At 2M the curve is within a point of the strongest published result, from a 9B model retrained on about 2T tokens. These are the highest scores we found at 1M and 2M for a method that does not train the model. At 4M it is the only full RULER result we found for a method that does not train the model. Two 20,000-turn conversations (8.4M and 9.2M token",
   "first_seen": "2026-12-11T05:08:20.046503+00:00",
   "id": "b280ae4e9cea44b3",
+  "matched_topics": [
+   "eval"
+  ],
   "published": "2026-12-10T16:52:27+00:00",
   "sid": "7553400e248b1c99",
   "source": "arxiv_cs_cl",
+  "summary": "A transformer's key-value (KV) cache grows with every token it reads, so long context is usually paid for with memory, with retraining, or with a retrieval pipeline outside the model. We evaluate Semantic Gravity Fields (SGF), a training-free replacement for the KV cache of an unmodified model. SGF keeps a fixed-size field that represents the whole history the model has read, not a window of recent tokens. Beside the field it writes the exact details it may need later to an orbital memory on disk, and brings them back into the model's context when a later turn needs them (orbital recall). On Gemma 4 E2B, a model of about 2B effective parameters trained to 128K tokens, SGF's resident state, what it holds in RAM and GPU memory, is about 19 MB at every length from 4K to 4M tokens. On the 13 RULER tasks SGF matches or beats full KV at five of six lengths up to the trained context, finishing at 87.1 against 72.5 at 128K, and keeps going: 86.3 at 1M, 80.7 at 2M and 82.4 at 4M, where a full-KV cache would need 25.8 GB. The decline from 128K to 4M is not distinguishable from zero. A streaming cache of the same size falls to 10.6 by 128K. At 2M the curve is within a point of the strongest published result, from a 9B model retrained on about 2T tokens. These are the highest scores we found at 1M and 2M for a method that does not train the model. At 4M it is the only full RULER result we found for a method that does not train the model. Two 20,000-turn conversations (8.4M and 9.2M token",
   "summary_1line": "Researchers propose Semantic Gravity Fields (SGF), a training-free replacement for a transformer's KV cache that keeps about 19 MB of resident state on Gemma 4 E2B at lengths from 4K to 4M tokens.",
   "title": "Fixed Memory, Long Context: Semantic Gravity Fields for Unmodified Language Models",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.17084v1"
+  "url": "http://arxiv.org/abs/2612.17084v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "7561cb71995e5948": {
   "content_excerpt": "All four of Cognee's stores now run on Turso Database, the open-source Rust rewrite of SQLite, with one database file per dataset. Here's how it works, and the engine limits we found and retested on 0.8 and 0.9. In short: Cognee's four stores (relational, graph, vector, session cache) can now all run on Turso Database through pyturso . The turso provider is new: the old one ran on stock SQLite and libSQL. The new one runs on the Turso engine only, local files only. Every dataset gets its own graph file and vector file. Isolation is the file boundary. Writes default to WAL. TURSO_JOURNAL_MODE=mvcc makes graph and vector writes concurrent, with retries. Ten engine findings shaped the adapters on pyturso 0.7.2. On 0.8.3 two are fixed, one is half fixed, five are unchanged and two still abort the process. The 0.9 release candidates already fix three of those, and two more are filed upstream. Cognee keeps an agent's memory in four stores: a relational database for users, datasets and pipeline runs, a graph database for the knowledge graph, a vector database for embeddings, and a session cache for the conversational layer. The defaults are SQLite, Ladybug and LanceDB: all embedded, all local files. Since the new turso provider shipped in Cognee 1.6.3, all four can run on one engine instead: Turso Database, the Rust rewrite of SQLite , through its Python bindings, pyturso . This post shows what runs where, walks through a reproducible local run, explains how writes behave in Turso's",
@@ -12256,6 +12274,18 @@
   "type": "news",
   "url": "https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "867b8b8946a430c3": {
+  "content_excerpt": "Test-time adaptation (TTA) can recover accuracy under distribution shift, but entropy minimization can alter the confidence-correctness relationship, making fixed post-hoc calibration ineffective under confidence drift. We propose IsoCal-TTA, a strictly causal, label-free calibration method that uses an instance-level correctness proxy from prediction consistency under style- and content-perturbed feature variants to supervise an isotonic mapping refit after each batch using preceding unlabeled samples. On CIFAR-10-C (ResNet-18, 15 corruptions, 5 severities, 3 seeds), IsoCal-TTA reduces TENT's ECE from 7.26-14.12% to 2.72-4.73% (61.8-66.5% relative reduction) while changing accuracy by at most 0.05 percentage points. It also reduces ECE by 1.10-4.60 points over labeled temperature scaling and 4.17-10.19 points over EATA and SAR. The correctness proxy achieves mean AU-ROC 0.820 for distinguishing correct from incorrect predictions across 75 corruption-severity conditions. On a dynamic non-stationary stream without model resets, IsoCal-TTA reduces ECE by 64.8% (19.65% to 6.92%) relative to TENT. An ablation shows that isotonic calibration further reduces ECE by 1.90-2.51 points beyond the instance-level signal, demonstrating separate contributions from signal quality and population-level calibration.",
+  "first_seen": "2026-12-12T06:09:39.056780+00:00",
+  "id": "3b5d6fdc92e4468a",
+  "published": "2026-12-10T17:27:54+00:00",
+  "sid": "867b8b8946a430c3",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "IsoCal-TTA is a label-free, causal calibration method for test-time adaptation that refits an isotonic mapping after each batch, cutting TENT's ECE on CIFAR-10-C by 61.8-66.5% relative.",
+  "title": "IsoCal-TTA: Label-Free Online Calibration for Test-Time Adaptation (Student Abstract)",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17154v1"
  },
  "868280f45108969e": {
   "first_seen": "2026-12-03T03:06:27.976139+00:00",
@@ -13743,6 +13773,18 @@
   "title": "Show HN: Running a 27B LLM with 176K context on a single RTX 4090",
   "type": "news",
   "url": "https://github.com/spk-c/ninfer-all-rtx4090"
+ },
+ "95a3d9018f1b301a": {
+  "content_excerpt": "Vision-language models process image and text tokens in a shared residual stream, raising the question of whether multimodal concepts are also encoded in the same internal direction across both modalities. We show that this is actually the case by demonstrating that standard Top-K reconstruction-only sparse autoencoders recover cross-modal features selective for the same object category in image patches and caption tokens. To identify and evaluate these features, we introduce an annotation-grounded method that measures visual and textual category selectivity separately using human-annotated bounding boxes and captions. We evaluate seven models from three families, including instruction-tuned and pretrained checkpoints, on three datasets. In every model, cross-modal features are found for over 90% of the object categories in each dataset. Independent of training modalities, even with single modalities only, SAE latents are able to recover them. Steering the model along a selected decoder direction biases it to mention its category in images that lack it. The sparse latents also support downstream tasks, allowing decision trees to predict labels defined by Boolean rules over object categories. Together, these findings present evidence that many object concepts share identifiable feature directions spanning vision and language, yielding interpretable units for analyzing and intervening in multimodal models.",
+  "first_seen": "2026-12-12T06:09:39.056780+00:00",
+  "id": "61139fe8319d6d08",
+  "published": "2026-12-10T17:11:32+00:00",
+  "sid": "95a3d9018f1b301a",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "Researchers report that standard Top-K sparse autoencoders recover shared features in vision-language model residual streams that respond to the same object category in both image patches and caption tokens.",
+  "title": "Natural Emergence of Cross-Modal Features in VLM Residual Streams",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17128v1"
  },
  "95a6cd3e841cee4e": {
   "first_seen": "2026-12-02T14:06:01.884278+00:00",
@@ -15980,6 +16022,18 @@
   "type": "news",
   "url": "https://github.com/fxsjy/AirMind",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "ac618124c51eaa57": {
+  "content_excerpt": "Driving world models have made significant progress in generating realistic future frames conditioned on ego vehicle actions. Effective approaches rely on image-derived geometric supervision, however, overlook accurate $360^\\circ$ LiDAR measurements available in many autonomous driving settings. We introduce JoLI, to the best of our knowledge, the first open driving world model that jointly generates RGB videos and LiDAR range images. Our dual-stream architecture uses ray-based cross-modal attention to leverage LiDAR measurements for improved video generation, without requiring LiDAR observations at inference. We further propose trajectory-aligned AdaLN with raxel-based conditioning for spatially explicit motion guidance and a ray-local coordinate system for cross-modal geometric alignment. Extensive experiments show state-of-the-art video quality and trajectory adherence on nuScenes, achieving an FVD of 59 and reducing mean ADE by 43% compared with the strongest competing baseline. Our method also demonstrates strong zero-shot generalization across driving datasets, and competitive LiDAR generation. Code is available at https://github.com/stephecw/JoLI.",
+  "first_seen": "2026-12-12T06:09:39.056780+00:00",
+  "id": "e8f662555f90779c",
+  "published": "2026-12-10T17:10:44+00:00",
+  "sid": "ac618124c51eaa57",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "JoLI is a driving world model that jointly generates RGB videos and 360° LiDAR range images, using LiDAR only during training and not at inference; it reports an FVD of 59 on nuScenes.",
+  "title": "Boosting Driving World Models with LiDAR Supervision",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17126v1"
  },
  "aca05665c82ef5f6": {
   "first_seen": "2026-12-11T04:07:41.150198+00:00",
@@ -21604,6 +21658,7 @@
   "why_it_matters": "Matches feed focus: agentic."
  },
  "ebdd7db296aea20e": {
+  "content_excerpt": "LLM-based multi-agent systems (MAS) solve complex tasks through role specialization and collaboration, but continual improvement requires reusing past collaborative experience. Existing MAS memory designs are commonly shared, role-aware, or decentralized, yet many still organize memory around task- or episode-level histories. This creates a structural mismatch with how MAS collaborative experience is generated: it emerges from agent-owned structured records connected by communication, handoffs, feedback, and dependencies. We propose RoMem, a role-owned memory framework that aligns memory organization with this collaborative generation process. RoMem stores agent-produced records in owner-specific raw memory pools, represents collaboration traces with a SegmentGraph, and evolves recurring patterns into private, pairwise, and subteam insights. During retrieval, complete raw records remain directly accessible only to their owners, while graph-hop retrieval exposes controlled graph views and scoped insights for role-aware memory augmentation. Experiments on MARBLE/MultiAgentBench and G-Memory show that RoMem achieves the highest overall average score of 67.94, outperforming the strongest baseline by 5.69 points. Across nine framework-task settings under AutoGen, DyLAN, and MacNet, RoMem obtains the best result in eight cases while maintaining favorable runtime-token trade-offs. These results suggest that MAS memory should preserve record ownership, collaboration structure, and ev",
   "first_seen": "2026-12-11T05:06:22.366329+00:00",
   "id": "50e2c9e94147c0cd",
   "matched_topics": [
