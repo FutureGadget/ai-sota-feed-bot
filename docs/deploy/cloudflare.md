@@ -48,7 +48,8 @@ the Worker bundle budget, the Workers Assets 20,000-file ceiling, and that no
 ## Limits worth knowing
 
 - Workers Assets: 20,000 files on Workers Free (100,000 on Paid), 25 MiB per file.
-  The staged `public/` tree was 16,234 files on 2026-12-12 and grows by about
-  200 pages a day. `check_deploy_artifacts.py` counts `web/`, which leaves out
-  the root asset copies.
+  The staged `public/` tree was 16,234 files on 2026-12-12, and 14,682 once
+  `web/og/` stopped being copied twice (it is staged only at `/og/`). It grows
+  by about 200 pages a day. `check_deploy_artifacts.py` counts `web/`, which
+  leaves out the root asset copies.
 - Worker script: 10 MB compressed (ours is ~60 KB).
