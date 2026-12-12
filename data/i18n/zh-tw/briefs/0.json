@@ -139,6 +139,11 @@
   "brief_source": "97798137003a89b3",
   "written_at": "2026-12-11T01:10:29.481505+00:00"
  },
+ "0bd5581deb7ba8dc": {
+  "brief": "Tack 是一款以 Anthropic 為優先、在終端機中執行的代理框架（agent harness），採用少量精心設計的工具、僅追加不修改的對話紀錄，以及依動作可復原程度調整的自主性。由於 Claude 的 thinking block 與提示詞快取都綁定精確的前綴內容，Tack 堅持不編輯歷史紀錄。在執行任何有副作用的動作前，Tack 會把整個工作目錄快照到影子 git 儲存庫，包含透過 shell 所做的變更，且不會動到使用者真正的儲存庫；/undo 可回復上一輪，/rewind 可跳到任一檢查點，每次還原本身也能復原。權限模式分為 plan、ask、auto（預設）、review、trusted 與 yolo，設定中的拒絕規則在所有模式下都有效；review 模式會把每個權限提示交給獨立的審查模型（預設為 claude sonnet 5.5），並以 {decision, risk, reason} 的結構化格式回覆。tack models 會透過 models API 列出憑證實際可用的模型，快速模式則以 1 token 的請求探測，結果依金鑰雜湊快取一天，--fast 或 /fast 可在部分模型上開啟，輸出速度約快 2.5 倍，但價格較高。",
+  "brief_source": "f4fb330b4141ffc0",
+  "written_at": "2026-12-12T01:10:26.483055+00:00"
+ },
  "0be41606217a3f42": {
   "brief": "enwove 在 GitHub 上開源了 flyx，這是一款以 Apache-2.0 授權釋出的零依賴本機 LLM 推論引擎，主要以 C++ 與 CUDA 開發。它被封裝成單一的二進位檔（頁面描述約 50 MB，README 提到約 60 MB 的 Windows .exe），免安裝設定即可執行。功能包括原生長上下文、針對各 GPU 調校、內建推測式解碼，並可直接執行支援的 GGUF 模型。flyx 透過與 OpenAI 及 Anthropic 相容的 API，將模型提供給瀏覽器、腳本與程式開發代理使用，同時內建網頁儀表板，可進行模型管理與聊天。該儲存庫目前有 244 顆星、33 個 fork。",
   "brief_source": "50c13dad4ba31e63",

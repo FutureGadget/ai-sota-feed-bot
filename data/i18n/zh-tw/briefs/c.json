@@ -39,6 +39,11 @@
   "brief_source": "274f7e57a2b843f6",
   "written_at": "2026-12-09T01:12:27.085780+00:00"
  },
+ "c35ab9a4570ef475": {
+  "brief": "Obscurify 在 2026 年 12 月 4 日更新，網頁版與 Android App 的私密聊天改以盲簽章憑證付費，而非使用帳號金鑰。每場對話都是由隨機密鑰識別的預付工作階段，伺服器能確認該工作階段已付款，但無法得知是哪個帳號付的款，也無法將多場對話連結到同一帳號。此功能登入帳號後預設啟用，不需額外費用，程式碼已在 github.com/Obscurify-ai/unlinkable-inference 開源。該服務採用 RFC 9474 標準化的 RSA 盲簽章，資料庫中的帳號錢包儲值紀錄與工作階段請求紀錄彼此無法關聯。不過，提示詞內容、處理請求時的 IP 位址（使用 Tor 或 VPN 除外）以及錢包儲值與工作階段開啟的時間點，仍然可被看到。",
+  "brief_source": "44aeba537e3bea3d",
+  "written_at": "2026-12-12T01:10:26.483055+00:00"
+ },
  "c36449c36be0ad17": {
   "brief": "NERFAudit 是一套以執行器為優先、嚴格對稱的鑑識稽核工具組，可檢查 Claude Code、OpenAI Codex、Google Gemini / Antigravity、Grok Build 以及本地開放權重模型（Pi 與 Hermes）的對話紀錄和 Git 儲存庫，找出無聲的模型降級、被弱化的測試、未接線的程式碼、歸零的張量、虛假的完成宣告與浪費的運算。工具會輸出 summary.json、monthly_usage_normalized.csv、turns.jsonl.gz、依帳號分開的 Codex 點數消耗帳本，以及可分享的高解析度 PNG/SVG 圖表，並提供兩份技能檔（SKILL.md），分別用於事後的多 harness 稽核，以及即時、零 token 的 pre-commit 與 hook 防護。v1.1.0 內建 6 層確定性防護引擎（耗時低於 15 ms，乾淨的編輯不增加 LLM token，僅用 Python 標準函式庫），另有離線報告與可重複使用的 GitHub Action。文中指出，在每個主要組別 n = 100 的對稱評分下，5 個非 Claude/Codex 組別的每千次編輯問題數為 0.0–9.1，皆嚴格低於 Claude Code（70.5）與 OpenAI Codex（40.5），且 95% 信賴區間完全不重疊；同時也說明原始靜態啟發式偵測在本地開放權重與嚴謹的工程流程中，每千次程式碼編輯會出現 163–348 次良性誤報。",
   "brief_source": "4ff8f6d0ac192a58",

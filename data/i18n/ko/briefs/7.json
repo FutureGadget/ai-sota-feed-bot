@@ -188,5 +188,10 @@
   "brief": "이 글은 2025~2026년에 확인된 유출·노출 사고를 사례별로 정리하고, 각각의 근본 원인과 오늘 밤 자기 앱에서 돌려볼 수 있는 점검 방법을 제시한다. 대부분은 별도의 익스플로잇 없이, 앱이 이미 보내던 요청에서 필터만 뺀 요청에 데이터베이스가 그대로 응답해 발생했다. 로그인한 아무나 전체 데이터를 읽게 하는 규칙, 빌드 플랫폼의 버그, 프로덕션 키를 쥔 AI 에이전트도 원인으로 꼽힌다. Supabase와 Firebase 같은 BaaS는 공개 키를 브라우저에 넣고 쿼리를 직접 보내는 구조라서, 행 단위 접근 여부를 데이터베이스가 결정하는 RLS나 Security Rules가 없으면 안전하지 않다. 수정까지 걸린 시간은 피해 규모보다 편차가 커서, 소유자와 바로 연락이 닿으면 몇 시간이었지만 지원 큐나 버그 바운티 트리아지로 가면 몇 주에서 몇 달이 걸렸다. MrBruh가 취약한 Firebase 앱 소유자 9,889명에게 메일을 보냈을 때 한 달 뒤 수정한 곳은 228곳(약 2.3%)에 그쳤다.",
   "brief_source": "9c6aad10f0f50c40",
   "written_at": "2026-12-08T06:07:47.223791+00:00"
+ },
+ "7f22b71a8cae427b": {
+  "brief": "이 저장소는 Google Antigravity 안에서 Unreal Engine 5.6–5.9와 Blender(bpy)를 헤드리스 방식으로 다루는 멀티 에이전트 하네스다. 전체 에디터 GUI를 AI 코딩 루프에서 구동하면 VRAM을 많이 쓰고, 모달 대화상자에서 멈추며, CI에서 깨지고, 바이너리 .uasset/.umap 파일이 손상될 위험이 있다는 문제의식에서 출발했다. 의존성 없는 Python 플러그인, 로컬 stdio MCP 서버 2개(unreal-bridge-mcp, blender-studio-mcp), PreToolUse 안전 훅, Meta-QA 테스트 스위트를 묶어 UnrealBuildTool, UnrealEditor-Cmd -nullrhi, blender -b --factory-startup으로 작업을 처리한다. 검증 스위트 39개 항목은 Unreal이나 Blender가 없는 환경에서도 dry_run 방식으로 통과하며, UE 5.8/5.9에서는 ue_forward_editor_mcp로 내장 MCP HTTP 엔드포인트에 연결해 라이브 뷰포트를 제어할 수도 있다. 에이전트 정의는 서브에이전트가 결과물을 디스크에 쓰고 요약만 반환하도록 하는 3항목 반환 규약을 따르며, 스킬 25개는 project.yaml의 modes.rigor 설정에 따라 출력 깊이를 조절한다.",
+  "brief_source": "e729608f92776d2d",
+  "written_at": "2026-12-12T01:09:24.021688+00:00"
  }
 }
