@@ -253,5 +253,10 @@
   "brief": "Gojent 是一個以 Go 撰寫的小型強型別代理執行環境，核心為單一的串流優先執行迴圈，並提供帶有處理器前 JSON Schema 驗證的型別化工具、與供應商無關的訊息格式，以及預設拒絕的政策。根模組僅宣告 go 1.25.5，core/*、tools/* 與 providers/mockllm 下的套件只依賴 Go 標準函式庫；mockllm 讓開發者無需網路或憑證即可在本機測試執行迴圈。agent.Agent 是不可變的 Go 值，核心不含循序、平行或迴圈 DSL，子代理可透過 AsTool() 作為型別化工具公開，並以 goroutine、errgroup 等一般 Go 流程控制來協調。政策一旦掛載，DecisionUnknown 會視為 Deny，沒有 Approver 的 agent.Ask 也會在執行器內被拒絕；session.Store 僅有兩個操作，並以單次原子 Append 寫入工具呼叫訊息與其所有結果。供應商 SDK、資料庫驅動程式、MCP 用戶端與範例程式碼代理 codjent 則放在獨立的 Go 模組中。",
   "brief_source": "4579ea514b3f233f",
   "written_at": "2026-12-06T09:32:46.316058+00:00"
+ },
+ "dff0fb0f68653cbf": {
+  "brief": "Roast 旨在協助 AI 程式碼代理理解大型 Rust 程式碼庫，並規劃橫跨多個 crate 與儲存庫的功能。它透過單一本機 MCP 伺服器，讓代理追蹤系統目前的運作方式、找出可重用的程式碼，並只把相關原始碼帶入上下文。文中以 CLI 與背景同步服務要新增可續傳上傳功能為例，提出兩者的上傳路徑在哪裡交會，以及新行為應由哪個 crate 負責等問題。",
+  "brief_source": "867871b0c31b63da",
+  "written_at": "2026-12-12T22:10:36.734652+00:00"
  }
 }
