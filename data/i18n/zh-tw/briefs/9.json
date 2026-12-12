@@ -9,6 +9,11 @@
   "brief_source": "e1842308742c9226",
   "written_at": "2026-12-01T03:11:53.940385+00:00"
  },
+ "912f2cf91e3efce4": {
+  "brief": "ACE-Music-V1-Flash 是 ACE Music 在 GitHub 上的開源儲存庫，採用 Apache-2.0 授權，目標是在使用者自己的電腦上將文字生成完整歌曲，且串流速度快於播放速度。專案由循環式 2B 語言模型、DiT 與音訊解碼器組成，支援 MLX、PyTorch/vLLM 及 C++。Flash 是專為本機推論訓練的 ACE Music v1 版本，基於修改為循環式 Transformer 的 Qwen3.5 2B。作者表示，在其比較的開放權重模型中，Flash 在 WSB 與 ASB 上取得最高的歌曲品質與提示遵循分數，而 ACE Music v1 在 AA 上排名第一。使用者也可直接在 acemusic.ai 線上試用，無需安裝。",
+  "brief_source": "bd2298bf5cb2db8f",
+  "written_at": "2026-12-12T00:12:50.670136+00:00"
+ },
  "92195b5b104c61f7": {
   "brief": "作者稽核 Sikemux 後發現，框架中數千行 Rust 程式碼試圖超越模型的判斷，包括英文關鍵詞記憶引擎、背景 LLM 摘要器、編譯式協調器提示詞、會把規則攔腰截斷的固定字元上限，以及預先載入的 70 個 MCP 工具。團隊刪除這些鷹架，改以最精簡的代理核心重建：Rust 負責確定性的作業系統原語，認知則交給純 Markdown 與可編輯的技能。核心掌管執行緒日誌與工作區狀態，因此 Claude Code、Codex 與 Gemini 都能作為可替換的驅動。實測（Apple Silicon、macOS APFS、tiktoken o200k_base）顯示，將工具家族合併為多工工具，使直接 MCP 目錄縮減 62.9%（70 個降至 26 個）；把角色手冊移入隨需載入的 Markdown 技能，則使協調器提示詞縮短 84.9%（1,009 個 token 降至 152 個）。記憶改存於有上限索引下的純 Markdown，並以耗時不到 10 毫秒、不耗 token 的確定性 linter 檢查索引過大、失效連結、洩漏的 API 金鑰與過時的程式碼錨點。",
   "brief_source": "ec3b77323d820931",

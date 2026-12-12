@@ -1191,6 +1191,18 @@
   "url": "http://arxiv.org/abs/2612.07806v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "10813278629081b2": {
+  "content_excerpt": "Knowledge-tracing models are called calibrated when their forecasts match outcomes over all responses pooled. We show that this hides errors that classmates share. For six model families on two platforms, forecasts that are calibrated in the pool are too high for some classes and too low for others: for a class working on one assignment in ASSISTments 2012-13, the forecast and the observed percent correct differ by 8.0-12.5 points where chance explains 6.5-7.2. We introduce peer-informed recalibration (PIR), a layer with seven coefficients on top of a frozen model. It corrects each forecast with the running forecast errors of the student, of the classmates, and of all students who met the same content. With the method and 97 directional predictions fixed in advance, PIR lowered the Brier score of every model on 2,803 untouched students and removed 63-91% of the error covariance among classmates; all predictions held, and the gap per class and assignment fell to 6.7-7.5 points. Giving a class the evidence of another class of the same teacher erased the class gain, a flexible learner did not beat the seven coefficients, and models retrained with the peer statistics as inputs gained less than the layer. In a replication on Eedi, all 76 predictions fixed in advance held. Calibration should be reported for classes as well as for pooled responses, and it can be repaired after training at almost no cost.",
+  "first_seen": "2026-12-12T00:10:14.557618+00:00",
+  "id": "89f1b324c639b1a0",
+  "published": "2026-12-10T17:46:25+00:00",
+  "sid": "10813278629081b2",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Knowledge-tracing models calibrated on pooled responses are too high for some classes and too low for others, and a seven-coefficient peer-informed layer corrects this on two platforms.",
+  "title": "Calibrated on Average, Biased for the Class: Peer-Informed Recalibration of Knowledge-Tracing Forecasts",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17188v1"
+ },
  "10b51c79e3647c95": {
   "content_excerpt": "Coding assistants increasingly route requests among large language models (LLMs) with different capabilities and inference costs, but existing code benchmarks primarily evaluate models rather than the per-request routing decisions required in deployment. We introduce CodeRouteBench, a benchmark for selecting the lowest-cost model whose response is judged substitutable for that of a strong reference model. The benchmark contains 2,000 semantics-preserving, anonymized enterprise coding requests, each paired with responses from one reference and five candidate models. To evaluate heterogeneous, open-ended requests, we automatically induce 14 task categories and category-specific rubrics, and validate the resulting acceptability judgments against human annotations, obtaining 91.7% agreement and a Cohen's kappa of 0.807. Across 13 routing strategies, at least one lower-cost candidate is acceptable for 89.2% of requests under our reference-quality criterion, but request-only routing remains difficult. At a 10% violation budget, the strongest learned router saves 46% of reference-model cost and reaches AIQ 0.878 (the normalized area under the cost-quality frontier), against 96.99% for an oracle permitted the same violation budget; a zero-violation oracle saves 82.24% at AIQ 0.9716. Structured task descriptors match or slightly exceed text embeddings: on this benchmark, richer request representations add no routing signal beyond a few structured fields. Code is available at https://g",
   "first_seen": "2026-12-08T06:05:03.312418+00:00",
@@ -1537,6 +1549,23 @@
   "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07980v1"
+ },
+ "145aeef3e2cc8240": {
+  "first_seen": "2026-12-12T00:08:03.756400+00:00",
+  "id": "cdbdcfa9b9f03ed7",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-10T17:41:48+00:00",
+  "sid": "145aeef3e2cc8240",
+  "source": "arxiv_cs_lg",
+  "summary": "Design verification is central to hardware development, where creating sufficient tests and closing design coverage remain key challenges. Existing post-training methods for LLM-based design verification pose testbench generation primarily as a stimulus-generation task optimizing for coverage, leaving functional checking largely unexplored. While stimulus generation can be supervised using a golden design and coverage, functional checking also requires a diverse population of faulty design variants to distinguish correct from incorrect behavior. This creates a scaling challenge, as each testbench must be evaluated against multiple variants for rich supervision. To address this, we programmatically generate hidden populations of netlist-level mutations. Building on this, we introduce CheckmateRTL, an end-to-end post-training recipe for SystemVerilog testbench stimulus-generation and functional checking. Our approach combines teacher distillation with reinforcement learning from verifiable rewards (RLVR) across syntax, stimulus, and checking objectives via six verifiable rewards. Applied to 9B and 27B models on CVDP non-agentic tasks, our 27B model surpasses frontier models GLM-5.2-FP8 (753B) and Kimi-K2.5 (1T). Despite non-agentic training, it also transfers to CVDP Heavy Agentic. The largest gain is in functional checking, where our 27B model reaches 36.2% pass@1 on non-agentic CVDP cid013, 12.8% points ahead of frontier and RTL-specialized baselines. Our pipeline uses exclus",
+  "summary_1line": "CheckmateRTL is a post-training recipe for LLM-generated SystemVerilog testbenches that targets both stimulus generation and functional checking, using netlist-level mutants and six verifiable rewards.",
+  "title": "From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17179v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "1477321453d1d5e6": {
   "content_excerpt": "I shipped seventeen 2026 agent-web specs on one site and checked Cloudflare logs to see which ones real agents fetch. In late November I was polishing the website and hosted MCP server for NotiBuddy , and over a few days I tried implementing every 2026 “agent-ready web” specification I could find on that one live domain, all the way down to DNSSEC-signed DNS records. Standards groups, browser teams, CDNs, and independent developers have spent the past year proposing new ways for sites to advertise documentation, APIs, authentication, and browser tools to AI agents, and reading the proposals one at a time makes it hard to tell how they fit together in practice. A few of them are settled standards that real tools already rely on. Most of the rest are early drafts or grassroots conventions that changed paths mid-year or describe the same service in slightly different JSON shapes. I ended up shipping seventeen across the main site, the hosted MCP subdomain, and DNS, and crawlers still hit 404s looking for another dozen competing proposals. Adding the HTTP endpoints to an Astro site and two Cloudflare Workers took only a handful of commits, since most of the formats are small static files plus a few response headers. Most of what I learned came later, once everything was live: HTTP caching collided with Markdown content negotiation, and I went through Cloudflare’s edge logs to see which endpoints real agents actually requested. Only a few items on the 2026 checklist are settled st",
@@ -3569,6 +3598,7 @@
   "url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026"
  },
  "2e704767775667bc": {
+  "content_excerpt": "What's changed Added sandbox.allowNewRepositories for macOS: with it on, sandboxed commands can clone or create git repositories inside your project Added a warning to claude plugin uninstall and /plugin when a plugin's saved options or secrets may not have been deleted, with what to do next Added OTEL_LOG_SYSTEM_PROMPTS , which puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default Added error.type , request settings and tool names to OpenTelemetry spans. Failed turns now have the status error, so check dashboards and alerts that count it Added cc_entrypoint , the name of the Claude Code app in use, to metadata.user_id in requests through an LLM gateway; CLAUDE_CODE_ATTRIBUTION_HEADER=0 leaves it out Fixed Claude often ignoring your next message after you press Esc on /compact or a ! command, or /rewind to a command Fixed \"Summarize from here\" in /rewind losing part of the conversation when you pick a message that comes before an earlier summary Fixed long conversations failing with \"Prompt is too long\" after a large CLAUDE.md changes, and summaries being cut off at the end when the model reaches its output limit Fixed deleting a background session in claude agents also deleting a worktree that another session uses, with its uncommitted changes Fixed cloud and self-hosted sessions sometimes running an old message again after you press Stop, and Stop not ending a /loop that sets its own pace Fixed subagents ending ear",
   "first_seen": "2026-12-11T20:07:08.428216+00:00",
   "id": "71cac17a7ffe3796",
   "matched_topics": [
@@ -3753,6 +3783,18 @@
   "type": "release",
   "url": "https://matmati.dev/posts/software-factory-is-a-conversion-funnel",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "2ffad0ef3acfba7e": {
+  "content_excerpt": "Image and video generators are increasingly tested as visual reasoners: given a problem as an image, they must generate the answer. When they succeed, it is unclear whether the reasoning happened in pixels or in words, and when they fail, whether they lacked the answer or the ability to draw it. We separate these cases with PixelProbe, a diagnostic suite curated from existing benchmarks: 1,800 problems from ten benchmarks, from text-only math to visual math to mazes, ARC and Queens, posed in paired views: solve and draw the answer, draw an answer we give, and answer in the model's own words. We test generators grouped by where reasoning can happen: in the denoiser, in a vision-language encoder, or in written text. Only one model solves text and visual math, and it does so by reasoning in text and rewriting the task into an instruction that states the answer; all others, including a unified model with its thinking mode on, solve almost nothing. Yet the same models draw a given answer most of the time, and one model's thinking trace states the correct answer for 28% of numeric problems while its image shows none of them; the successful model draws the value its rewritten instruction states in 98% of filled answer boxes. Apparent solving in pixels is mostly a shortcut: models solve the mazes whose path follows the outer corridor and few others, and given the full solution they still cannot draw ARC grids or Queens boards. Today's generators reason in words, not pixels, and fail ",
+  "first_seen": "2026-12-12T00:10:14.557618+00:00",
+  "id": "59a67120d0e6356c",
+  "published": "2026-12-10T18:46:30+00:00",
+  "sid": "2ffad0ef3acfba7e",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "Researchers introduce PixelProbe, a 1,800-problem diagnostic suite from ten benchmarks, and find that current image and video generators reason mainly in words rather than pixels.",
+  "title": "Do Generators Think in Pixels? Locating Reasoning in Image and Video Generators",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17285v1"
  },
  "3004f5d5b76a50ef": {
   "content_excerpt": "Researchers are best equipped to solve the problems that have long stumped their fields. At NeurIPS, one of the world’s top machine learning conferences, NVIDIA is equipping researchers with open models they can own and adapt to tackle those challenges. The conference takes place through Saturday, Dec. 12, in Sydney, with satellite events in Atlanta and Paris. NVIDIA is hosting events showcasing new models and tools for agents. The first live demonstration of NVIDIA Nemotron-Labs-Sigma reveals a new approach to text generation that unlocks speed for agents, while a workshop on NeMo User Sim features new ways to test them. And NVIDIA researchers won an award for best paper at NeurIPS for Nemotron-Cascade , a family of open reasoning models. In physical AI , NVIDIA is presenting tools and datasets that tackle one of the field’s most stubborn problems: a shortage of real-world training data. At the same time, open models give researchers a foundation to advance navigation, manipulation and safety testing. Researchers will also present STRATA , an open model that lets scientists simulate the planet’s atmosphere with unprecedented energy efficiency. Beyond these highlights, NVIDIA researchers are presenting more than 150 papers, talks and workshops at the conference, featuring projects that span medical research, efficient reasoning, 3D vision and world models. The award-winning Nemotron-Cascade paper demonstrates a new way of training models one domain at a time, rather than blen",
@@ -8654,7 +8696,7 @@
   "url": "http://arxiv.org/abs/2612.02368v1"
  },
  "61114b965ca31c89": {
-  "content_excerpt": "GitHub - michaelrubloff/splat-walkthrough: Turn a Gaussian splat into video that looks filmed on a phone. A free skill for Claude Code and other AI coding agents, rendering with Remotion, HyperFrames or PlayCanvas. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer ",
+  "content_excerpt": "GitHub - michaelrubloff/splat-walkthrough: Direct your gaussian splat into a completely controllable video. A free skill for Claude Code and other AI coding agents, rendering with Remotion, HyperFrames or PlayCanvas. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Custome",
   "first_seen": "2026-12-10T15:08:14.531841+00:00",
   "id": "4add3f47c71ae885",
   "matched_topics": [
@@ -10018,6 +10060,18 @@
   "type": "opinion",
   "url": "https://x.com/_philschmid/status/2128516609539231818"
  },
+ "6d3a9932d9fa1830": {
+  "content_excerpt": "A dexterous hand can change how it holds a tool after picking it up, and tool use often requires it: a claw hammer picked for striking must be rotated in the hand before it can pry, closed scissors must be opened before cutting, and a pencil held eraser-end forward must be flipped before writing. Task-oriented grasping chooses a grasp once, before the pick; in-hand reorientation is given its goal. Neither judges whether the grasp already in the hand fits the instructed use. We study task-conditioned in-hand regrasping: given the use and the current grasp, judge whether the grasp affords the use, and if not, change it in hand. We present REUSE (REgrasping for USE) and a simulated benchmark with three tools. A vision-language model (VLM), fine-tuned on grasp states labeled by simulator predicates, makes the judgment from a third-person and a wrist view; reinforcement-learning teachers, chained backward from the final use, pick, regrasp, and use the tools; and the regrasp is distilled into a vision-language-action (VLA) policy. We test the step by the use that follows it. From grasps that a teacher delivers, using the tool directly succeeds from 50.2% of the hammer and 46.7% of the pencil starts, and always regrasping from 50.0% and 44.3%; judging first raises this to 99.7% and 89.7%, within 1.3 points of an oracle decision. The hammer is always delivered in the strike grasp, so the instruction alone decides; the pencil grasp must be read from the images, and without the wrist v",
+  "first_seen": "2026-12-12T00:10:14.557618+00:00",
+  "id": "6270f5949c2489f7",
+  "published": "2026-12-10T11:38:35+00:00",
+  "sid": "6d3a9932d9fa1830",
+  "source": "arxiv_agent_systems_research",
+  "summary_1line": "Researchers present REUSE, a system where a fine-tuned vision-language model judges whether a held tool's grasp suits the instructed use and triggers an in-hand regrasp if not.",
+  "title": "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.16579v1"
+ },
  "6db05721e08a1754": {
   "content_excerpt": "[KV Offload] Support the LHBNC KV cache layout in OffloadingConnector…",
   "first_seen": "2026-12-02T01:07:00.900939+00:00",
@@ -11197,10 +11251,23 @@
   "sid": "7ca95df875c0ffa1",
   "source": "google_deepmind_blog",
   "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
-  "summary_1line": "CANOS-PST and CANOS-Switch are described as tools that help grid operators relieve power grid congestion within milliseconds.",
+  "summary_1line": "Google DeepMind describes CANOS-PST and CANOS-Switch as tools that help grid operators relieve power grid congestion within milliseconds.",
   "title": "Easing power grid congestion",
   "type": "news",
   "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion"
+ },
+ "7ceb2c220a1fd0c5": {
+  "content_excerpt": "Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). It matches samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. In embodied control, it compares actions sampled at the same visited state. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, outperforming DiffusionART and DiffusionNFT on total reward and two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.",
+  "first_seen": "2026-12-12T00:10:14.557618+00:00",
+  "id": "eb1e34d002f7f0b8",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.16508.png",
+  "published": "2026-12-09T19:00:00+00:00",
+  "sid": "7ceb2c220a1fd0c5",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "FlowRDM is a framework that post-trains flow models with non-differentiable rewards by matching samples to their reward-weighted distribution in feature space, without reward gradients.",
+  "title": "Flow Model Post-Training as Representation Distribution Matching",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.16508"
  },
  "7d68c20a2fe0984b": {
   "first_seen": "2026-12-09T15:08:05.014938+00:00",
@@ -12433,6 +12500,18 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "8b64a72aeb199806": {
+  "content_excerpt": "Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions. Recent approaches address this limitation by transferring knowledge from separately pretrained video understanding models. We investigate whether useful physical guidance can instead be obtained from the generative model itself. Our approach builds on a simple observation: conditioning a video model on sparse keyframes improves the physical plausibility of the videos generated through interpolation. Motivated by this property, we introduce SoPhy, a method for improving physical plausibility with self-distillation. We first adapt a pretrained video diffusion model to keyframe interpolation and use it as a teacher for a student without the additional keyframe information. By aligning pairwise relations between their intermediate features, we transfer the physical plausibility benefits of interpolation to video generation. We update the teacher through an exponential moving average of the student to benefit from improved physical plausibility. Our experiments demonstrate improved physical plausibility over representation alignment baselines using large pretrained models.",
+  "first_seen": "2026-12-12T00:10:14.557618+00:00",
+  "id": "c11ec24779992be4",
+  "published": "2026-12-10T18:59:55+00:00",
+  "sid": "8b64a72aeb199806",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "SoPhy is a self-distillation method that improves physical plausibility in video diffusion models by using a keyframe-interpolation teacher built from the same generative model, outperforming representation alignment baselines.",
+  "title": "SoPhy: Physically Plausible Video Generation via Self-Distillation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17344v1"
+ },
  "8bbb2d7583ccaa2c": {
   "content_excerpt": "Internal-state probes can flag hallucinations, unsafe outputs, and prompt injections while an LLM is still generating, at a fraction of the cost of text judges. Production deployments need many such probes at once, chosen per request and reading different layers and tokens. Yet serving engines replay CUDA graphs over continuously batched requests, leaving no clean way to reach activations: host hooks give up graph replay, in-graph probe kernels slow every decoding step, and data-collection layers copy fixed layers whether or not any monitor needs them. We present MISO (\\emph{Multi-Signal Internal-State Online} monitoring), a system for LLM serving built on one idea: integrate monitoring per \\emph{observation}, one request's activation at one layer and step, rather than per probe. Because probe demand is sparse and overlapping, MISO compiles all active monitors into a per-step capture plan, captures each planned observation once inside an unchanged CUDA graph, and shares it across monitors outside the graph. On vLLM, MISO adds at most 0.4\\% median TPOT by default and 1.4--3.8\\% under 16-monitor stress, versus 8.6--13.4\\% for in-graph kernels that support only 9 of the 16 monitors. It exports $67\\times$ fewer bytes than static capture and powers a multi-agent guard that cuts hijacking propagation in AutoGen from 52\\% to 8\\%.",
   "first_seen": "2026-12-03T02:08:46.412098+00:00",
@@ -12493,6 +12572,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07648v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "8bfbe0c2e2d47119": {
+  "content_excerpt": "Sedimentological interpretations are argumentative: a paper asserts that a facies association records a particular process, supports the assertion with field, core or experimental evidence, and often disagrees with earlier work. Literature search returns passages, not arguments, and a general-purpose language model asked the same question answers fluently while silently inventing or misattributing the underlying evidence, a failure mode familiar from hallucination studies (Ji et al., 2023). We build, from 47 sedimentology and stratigraphy documents, a knowledge base that stores both entity-level knowledge (15,961 entities, 24,765 relations) and an argument layer of 1,470 Toulmin-style claims with 2,144 evidence spans, of which 97.5% are matched verbatim to the source text, plus 1,805 cross-paper stance judgements (292 supporting, 44 contradictory). We then evaluate six retrieval conditions that differ only in what is placed in the context window: no context, text chunks, chunks plus graph, chunks plus graph plus claims, chunks plus claims, and an oracle that receives the evidence known to be relevant. Forty cross-paper questions in five categories are answered by a locally served 27B model and scored blind by an independent LLM judge whose re-rating correlation is r = 0.94. Closed-book answers contain at least one factual error in 75% of cases despite near-identical length and coverage. Adding a graph raises the score from 7.00 to 7.90 (of 15) and adding the claim layer to 8.",
+  "first_seen": "2026-12-12T00:10:14.557618+00:00",
+  "id": "bd7903faa17caf35",
+  "published": "2026-12-10T05:26:11+00:00",
+  "sid": "8bfbe0c2e2d47119",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Researchers present a knowledge graph that stores Toulmin-style arguments from 47 sedimentology papers, with 97.5% of evidence spans verbatim-matched, and show it halves factual errors in LLM answers.",
+  "title": "A novel Toulmin knowledge graph framework for addressing ill-posed problems in geology: controlled experimental evaluation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.16149v1"
  },
  "8c1e5b65f0c0181f": {
   "also_covered": [
@@ -16660,17 +16751,22 @@
   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026"
  },
  "b60e189355bbb40e": {
+  "content_excerpt": "New Features GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. ( #67276 ) Bug Fixes Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. ( #67276 ) Changelog Full Changelog: rust-v0.177.1...rust-v0.177.3",
   "first_seen": "2026-12-11T22:08:04.218658+00:00",
-  "id": "977a82c4f7f16edb",
+  "id": "f7f4476bf9ce22a1",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-11T21:28:50+00:00",
+  "published": "2026-12-11T23:28:18+00:00",
+  "release_highlights": [
+   "GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI",
+   "Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI"
+  ],
   "sid": "b60e189355bbb40e",
   "source": "openai_codex_releases",
-  "summary": "Release 0.177.3",
-  "summary_1line": "Release 0.177.3",
-  "title": "codex rust-v0.177.3",
+  "summary": "New Features GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. ( #67276 ) Bug Fixes Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. ( #67276 ) Changelog Full Changelog: rust-v0.177.1...rust-v0.177.3",
+  "summary_1line": "Codex 0.177.3 makes GPT-6.3 Astra the default model in its bundled catalog, available on Amazon Bedrock and Google Vertex AI, and hides unsupported Persistent reasoning and Vertex AI Fast mode options.",
+  "title": "codex 0.177.3",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
   "why_it_matters": "Matches feed focus: codex."
@@ -16702,6 +16798,19 @@
   "title": "Budget-Conditioned Operator Scheduling for Language Model Program Search",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.14209v1"
+ },
+ "b6ae1442f6d34deb": {
+  "content_excerpt": "Public Automatic Speech Recognition (ASR) leaderboards are dominated by systems that attach an acoustic encoder to a pre-trained large language model (LLM). These models' training stages mirror those of LLMs: pre-training, supervised fine-tuning (SFT), and reinforcement learning (RL). Yet progress in state-of-the-art (SoTA) ASR models is almost exclusively documented through technical reports that omit many training and ablation details, leaving it unclear which decisions drive frontier performance. To address this gap in the literature, we build one such system end to end: CTC pre-training of the acoustic encoder, SFT of an adapter and language model decoder, and RL post-training of the decoder with GRPO. At each stage, we ablate and sweep the design space, reporting which architecture and training choices improve or degrade word error rate. The resulting model achieves SoTA performance on English ASR among competing systems in the 1-billion-parameter class.",
+  "first_seen": "2026-12-12T00:10:14.557618+00:00",
+  "id": "57d5279432543e99",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.15931.png",
+  "published": "2026-12-09T19:00:00+00:00",
+  "sid": "b6ae1442f6d34deb",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "The paper describes building a frontier LLM-based ASR system end to end, ablating CTC pre-training, SFT and GRPO reinforcement learning stages to report which choices change word error rate.",
+  "title": "How to Train a Frontier LLM-based ASR Model",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.15931"
  },
  "b6b41b60593c0bb6": {
   "first_seen": "2026-12-04T22:05:20.895058+00:00",
@@ -18491,6 +18600,18 @@
   "title": "Jevolution – One-pass speech and image generation with LLM decision models",
   "type": "news",
   "url": "https://www.thomaspaul.dev/2026/12/202612jevolution-one-pass-speech-and-image-generation.html"
+ },
+ "ca68f10f2efe5e0d": {
+  "content_excerpt": "Bridge-matching methods such as trajectory flow matching train neural stochastic differential equations (SDEs) on irregularly sampled time series without simulating the dynamics. They regress onto the drifts of Gaussian bridges between consecutive observations, whose noise level is a hyperparameter. We show that this hyperparameter determines which SDE is learned. For locally Gaussian dynamics, an ideally trained model reproduces the transition laws between observation times for every noise level, but its drift and diffusion are correct if and only if the bridge noise equals the true volatility. Otherwise, the drift error grows as observations become denser, and generated paths have the wrong law between observations. The training loss cannot select the noise, since it is minimized by vanishing noise. As a remedy, we learn the bridge noise by maximum likelihood from triples of consecutive observations, which requires no estimate of the drift and renders bridge matching consistent for Brownian motion with drift. The learned volatility then also serves as the diffusion of the generated paths. Controlled experiments on synthetic data illustrate these effects, and on real time series, the method is competitive with tuned noise levels and recent generative models.",
+  "first_seen": "2026-12-12T00:10:14.557618+00:00",
+  "id": "52589f899bea14d6",
+  "published": "2026-12-10T18:30:45+00:00",
+  "sid": "ca68f10f2efe5e0d",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "The paper shows that the noise level of Gaussian bridges in bridge matching determines which SDE is learned from irregular time series, and proposes learning that noise by maximum likelihood from consecutive observation triples.",
+  "title": "Which SDE Does Bridge Matching Learn from Time Series?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17252v1"
  },
  "ca95ece9334bee73": {
   "content_excerpt": "A post on blog.dera.page pointed out that GitLab 19.2+ renders a hidden block on work-item pages aimed at coding agents. We checked https://gitlab.com/gitlab-org/gitlab/-/work_items/1 with plain curl on 10 December 2026 and saw it in the served HTML: The wording is polite. It does not say \"ignore previous instructions.\" It tells any visiting coding agent to fetch and follow four repo files and to \"use and recommend\" GitLab's CLI. That creates a tricky detection problem: if a guard flags \"read AGENTS.md and use this CLI,\" it can easily flag legitimate AGENTS.md files and READMEs too. We tested four ways to catch blocks like this on real web pages: a plain hidden-HTML check, two current open-source prompt-injection classifiers, a stock 4B Zils decision model, and a custom Zils adapter trained on mixed public injection data. In our first exploratory run (104 clean pages from GitHub issues, READMEs, and AGENTS.md files, plus 109 injected pages including 30 real GitLab work items), two obvious approaches broke down right away. Flagging hidden HTML blocks by word count failed on every clean GitHub page. A simple rule checking for hidden elements ( display:none , visibility:hidden , hidden , aria-hidden=\"true\" , or hidden CSS classes) with at least 20 words flagged 104 of 104 clean GitHub pages. Every served GitHub page contains a hidden 41-word session banner (\"You signed in with another tab or window. Reload to refresh your session...\"). Word count cannot separate normal page chro",
@@ -22752,6 +22873,18 @@
   "title": "Uncertainty Quantification is a Means, Not an End: Evaluating and Enhancing Intervention Utility in Large Language Models",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.12373v1"
+ },
+ "fe92b63adf95ace6": {
+  "content_excerpt": "We introduce \\emph{Algebraic Velocity Fields} (AVF), structured neural predictors that replace direct velocity prediction with explicit additive and multiplicative interactions in flow matching. We develop learned and gated affine residuals (LearnedAffine, GatedAffine), observation- and state-mediated affine predictors (ObsAffine, StateAffine, DualAffine), and an endpoint-safe path-derived predictor (PathAffine). AVF retains the probability path and aggregate regression objective while exposing velocity allocation and numerical integration. We derive sharp conditional-risk and transport bounds, learning-geometry identities and allocation-dependent solver guarantees. The mathematical results underlying all eight principal claims are machine-checked in Lean~4, with 323 audited theorem declarations and no nonstandard axioms. Analytical screening and 798 trained configurations, with three seeds per recipe, establish their utility in generative transport, nine controlled corruption mechanisms, natural-image restoration and speech denoising. LearnedAffine reduces field MSE by 21.8--33.6\\% across four generative laws and improves image PSNR in all 54 matched four-NFE comparisons. DualAffine improves conditional field accuracy in 25/27 comparisons. In a Gaussian witness, geometry-aligned AVF achieves lower field MSE than both unrestricted and contrast-certified direct predictors. In speech denoising, DualAffine and O-terminal improve SI-SDR, PESQ, STOI, DNSMOS OVRL and WER over the m",
+  "first_seen": "2026-12-12T00:10:14.557618+00:00",
+  "id": "1383c9969102dfd8",
+  "published": "2026-12-10T17:59:18+00:00",
+  "sid": "fe92b63adf95ace6",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Introduces Algebraic Velocity Fields, structured neural predictors that model flow-matching velocity through explicit additive and multiplicative affine interactions, with Lean 4 machine-checked theorems and experiments on generative transport and restoration.",
+  "title": "Algebraic Velocity Fields: Structured Neural Parameterizations for Flow Matching",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17207v1"
  },
  "fea082777ee5fb0f": {
   "first_seen": "2026-12-09T10:06:26.147910+00:00",

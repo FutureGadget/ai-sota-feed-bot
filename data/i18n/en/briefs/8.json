@@ -239,6 +239,11 @@
   "brief_source": "19b561510976e39c",
   "written_at": "2026-12-04T03:09:22.633225+00:00"
  },
+ "8b64a72aeb199806": {
+  "brief": "The authors start from a pretrained video diffusion model and adapt it to keyframe interpolation, which they observed produces more physically plausible motion than unconditioned generation. This adapted model serves as a teacher for a student that receives no keyframe information. The student is trained by aligning pairwise relations between intermediate features of teacher and student, transferring the interpolation benefit to standard video generation. The teacher is updated as an exponential moving average of the student, so its guidance improves as training proceeds. According to the experiments, this yields better physical plausibility than representation alignment baselines that rely on large separately pretrained models.",
+  "brief_source": "49833da712a3ec5d",
+  "written_at": "2026-12-12T00:10:30.947354+00:00"
+ },
  "8bbb2d7583ccaa2c": {
   "brief": "Internal-state probes can flag hallucinations, unsafe outputs and prompt injections mid-generation at lower cost than text judges, but existing serving engines make them hard to run because CUDA graph replay blocks direct access to activations. MISO instead works per observation, meaning one request's activation at one layer and step, and compiles all active monitors into a per-step capture plan so each planned observation is captured once and shared across monitors. On vLLM it adds at most 0.4% median TPOT by default and 1.4 to 3.8% with 16 monitors, compared with 8.6 to 13.4% for in-graph kernels that support only 9 of the 16. The approach exports 67 times fewer bytes than static capture, and a multi-agent guard built on it cuts hijacking propagation in AutoGen from 52% to 8%.",
   "brief_source": "f9098fff62816551",
@@ -258,6 +263,11 @@
   "brief": "The authors show that a simple baseline called RouteDumb, combining zero-shot CLIP, one linear probe per task and a linear discriminant analysis router, outperforms every published open-domain continual learning method. They attribute this to current datasets being easy to discriminate and close to the pre-training data, which yields small routing and feature gaps relative to joint fine-tuning. To fix this, they keep the setting but substitute six collections that are far from the pre-training data and whose tasks share acquisition conditions, making them harder to separate. On these collections, published methods forget through routing errors and remain below joint fine-tuning, so the dilemma returns, and the code is released on GitHub.",
   "brief_source": "5e043706bea3d319",
   "written_at": "2026-12-07T08:08:07.905288+00:00"
+ },
+ "8bfbe0c2e2d47119": {
+  "brief": "The authors built a knowledge base from 47 sedimentology and stratigraphy documents, containing 15,961 entities, 24,765 relations, 1,470 Toulmin-style claims with 2,144 evidence spans, and 1,805 cross-paper stance judgements. They compared six context conditions for answering 40 cross-paper questions with a locally served 27B model, scored by an independent LLM judge with re-rating correlation r = 0.94. Closed-book answers contained at least one factual error in 75% of cases, while adding the graph and claim layers raised the score from 7.00 to 8.75 of 15 and cut the error rate to 35%. An oracle given the relevant evidence scored 12.85, indicating that the remaining shortfall lies mainly in retrieving evidence rather than in reasoning. The code, prompts and derived claim records are released.",
+  "brief_source": "570cc70f9d2ec0a7",
+  "written_at": "2026-12-12T00:10:16.549369+00:00"
  },
  "8c1e5b65f0c0181f": {
   "brief": "The post argues that a software factory should centralize a team's agent setup in one shared definition instead of individual local configurations, so learnings can be shared and best practices compound. A shared store of agent conversations makes it possible to see where agents perform well or poorly, and agents can then be used to find improvement opportunities. Teams are advised to first record baseline metrics resembling DORA metrics, which help catch outliers such as excessive token spend from wait times or sandboxing issues. Those same metrics serve as benchmarks, so a change like switching models or adding agent configuration rules can be judged by its effect on spend per merged PR. The author points readers to a companion post and to Unit 3 of the Warp Learn course for deeper coverage of measurement.",

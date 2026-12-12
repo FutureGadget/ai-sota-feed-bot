@@ -331,18 +331,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-keep-one-root-model-for-cache-hits",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/zh-tw/playbook/2026-12-08",
-        "title": "讓對話固定使用同一個根模型，避免路由清空提示詞快取",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "在不同模型之間切換回合，會以全新價格重新計費整段歷史，因為每次切換都會改變快取的前綴。",
-        "apply": "讓單一根模型掌管主要上下文。評審與批評者採唯讀方式：只閱讀草稿並回傳意見，絕不接手對話。後續回合預設沿用目前的根模型，只有任務本身改變時才重新路由，例如快速修正變成跨模組重構。每次切換都要權衡歷史長度與目前快取的熱度。",
-        "result": "GitHub 表示，預設保留機制使根模型變更的比例從 52% 的回合降至 37%，而 Copilot Fusion Max 在模型之間轉移工作時，仍維持 95% 的快取命中率。",
-        "day": "2026-12-10"
-      },
-      {
         "id": "pb-honeytokens-abort-on-read",
         "href": "/playbook/2026-12-08",
         "localized_href": "/zh-tw/playbook/2026-12-08",
@@ -665,17 +653,21 @@
         "apply": "保留僅能附加的回合、工具呼叫與結果日誌，作為事實的唯一來源。在每個擷取出的事實、摘要與嵌入旁，儲存來源事件的 ID。事實遭到反駁時，應關閉其有效期間，而不是覆寫。刪除則實作為沿著這些連結進行的流程，移除或重新產生所有由被刪除事件衍生的內容。",
         "result": "該文章引述 Workday 的一項研究：只刪除原始紀錄時，約 20% 的情況下仍可從摘要中還原資訊；若刪除同時涵蓋摘要，則降為零。",
         "day": "2027-01-06"
+      },
+      {
+        "id": "pb-organise-memory-at-query-time",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "在提問時才將記憶整理成事件，並以工具形式提供代理檢索能力",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "預先建好的記憶結構，會漏掉需要整合多段分散在不同工作階段的證據才能回答的問題。",
+        "apply": "保留原始記憶紀錄，問題出現時由代理將相關紀錄歸納成事件，再以工具形式呼叫混合式（詞彙加稠密向量）檢索器補足缺漏。檢索應用來強化記憶步驟，而不是取代它。",
+        "result": "REMMI 將 ATM-Bench 上多證據問題的回答品質從 32.8 提升至 49.8。",
+        "day": "2027-01-07"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:speculative-decoding",
-        "href": "/foundations/speculative-decoding",
-        "localized_href": "/zh-tw/foundations/speculative-decoding",
-        "question": "推測式解碼如何加速 LLM 推論？",
-        "summary": "推測式解碼先以低成本草擬多個 token，再讓目標模型在一次平行前向傳遞中驗證這些 token。只要草稿的猜測夠準、足以抵銷額外成本，就能在不改變輸出分布的前提下降低解碼延遲。",
-        "day": "2026-12-10"
-      },
       {
         "id": "foundations:agent-error-history",
         "href": "/foundations/agent-error-history",
@@ -891,6 +883,14 @@
         "question": "推測式解碼如何加速 LLM 推論？",
         "summary": "推測式解碼先以低成本草擬多個 token，再讓目標模型在一次平行前向傳遞中驗證這些 token。只要草稿的猜測夠準、足以抵銷額外成本，就能在不改變輸出分布的前提下降低解碼延遲。",
         "day": "2027-01-06"
+      },
+      {
+        "id": "foundations:agent-error-history",
+        "href": "/foundations/agent-error-history",
+        "localized_href": "/zh-tw/foundations/agent-error-history",
+        "question": "該不該把代理的錯誤從歷史記錄中清掉？",
+        "summary": "不該，只要錯誤造成的影響仍存在於環境中就不該。2026 年的對照研究顯示，把歷史記錄改得看似乾淨，復原率可能比完全不編輯還低；而保留失敗的呼叫，復原效果也比移除它更好。",
+        "day": "2027-01-07"
       }
     ]
   }

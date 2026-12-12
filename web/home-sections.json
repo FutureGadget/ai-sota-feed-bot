@@ -319,17 +319,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-keep-one-root-model-for-cache-hits",
-        "href": "/playbook/2026-12-08",
-        "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
-        "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
-        "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
-        "day": "2026-12-10"
-      },
-      {
         "id": "pb-honeytokens-abort-on-read",
         "href": "/playbook/2026-12-08",
         "title": "Plant honeytokens that abort the agent the moment it reads them",
@@ -625,16 +614,20 @@
         "apply": "Keep the append-only log of turns, tool calls and results as the source of truth. Store the IDs of the source events next to every extracted fact, summary and embedding. Close a contradicted fact's validity window instead of overwriting it. Implement deletion as a pipeline that follows those links and removes or regenerates everything derived from the deleted event.",
         "result": "The essay reports a Workday study where deleting only the raw record left the information recoverable from summaries in about 20% of cases; deletion that also reached the summaries brought it to zero.",
         "day": "2027-01-06"
+      },
+      {
+        "id": "pb-organise-memory-at-query-time",
+        "href": "/playbook/2026-12-08",
+        "title": "Organise memory into events at question time and give the agent retrieval as a tool",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Pre-built memory structures miss answers that need several pieces of evidence spread across sessions.",
+        "apply": "Keep raw memory records, and when a question arrives have the agent group the relevant records into events, then call a hybrid (lexical plus dense) retriever as a tool to fill gaps. Use retrieval to equip the memory step rather than replace it.",
+        "result": "REMMI raised multi-evidence answer quality on ATM-Bench from 32.8 to 49.8.",
+        "day": "2027-01-07"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:speculative-decoding",
-        "href": "/foundations/speculative-decoding",
-        "question": "How does speculative decoding speed up LLM inference?",
-        "summary": "Speculative decoding drafts several tokens cheaply, then verifies them in one parallel pass through the target model — cutting decode latency without changing the output distribution, as long as the draft's guesses are good enough to pay for themselves.",
-        "day": "2026-12-10"
-      },
       {
         "id": "foundations:agent-error-history",
         "href": "/foundations/agent-error-history",
@@ -823,6 +816,13 @@
         "question": "How does speculative decoding speed up LLM inference?",
         "summary": "Speculative decoding drafts several tokens cheaply, then verifies them in one parallel pass through the target model — cutting decode latency without changing the output distribution, as long as the draft's guesses are good enough to pay for themselves.",
         "day": "2027-01-06"
+      },
+      {
+        "id": "foundations:agent-error-history",
+        "href": "/foundations/agent-error-history",
+        "question": "Should you clean an agent's mistakes out of its history?",
+        "summary": "No, not while the mistake's effect is still in the world. Controlled 2026 studies show a history edited to look clean can lower recovery below no edit at all, and that a retained failed call recovers better than a removed one.",
+        "day": "2027-01-07"
       }
     ]
   }
