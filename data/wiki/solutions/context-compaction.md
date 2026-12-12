@@ -6,7 +6,7 @@ status: active
 obstacles: [agent-memory]
 related_storylines: []
 evidence: []
-updated: 2026-12-08
+updated: 2026-12-12
 themes:
   - key: curating-the-working-set
     title: Curating what stays in context
@@ -61,7 +61,9 @@ drop old tool output (about 62% of tokens in one harness) avoid the lossy
 step, but none carries state between sessions or replaces durable memory.
 
 The open problem is fidelity: knowing what a summary lost before a later step
-needs it. Measuring compaction loss per task is still mostly manual.
+needs it. Keeping a lossless archive behind each preview turns that loss into a
+retrieval problem (Strands reports 46% fewer input tokens and no overflow
+crashes), but measuring compaction loss per task is still mostly manual.
 
 ## Trade-offs
 Cheap on infra (no external store) and keeps everything the model needs in

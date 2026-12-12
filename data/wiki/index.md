@@ -7,22 +7,22 @@ Schema: `config/wiki_schema.md`.
 ## Obstacles by area
 
 ### reliability
-- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (67 entries, updated 2026-12-11)
+- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (69 entries, updated 2026-12-12)
   → solutions: agent-sandboxing
   - theme `deterministic-boundaries` — Deterministic boundaries around the model (13)
   - theme `execution-and-identity` — Agent identity, durable execution, and spend guards (5)
-  - theme `hallucination-containment` — Containing hallucination during and after generation (12)
+  - theme `hallucination-containment` — Containing hallucination during and after generation (13)
   - theme `verifying-the-work` — Proving the work instead of trusting "done" (19)
-  - theme `merge-gates` — Merge gates, receipts, and review routing for agent PRs (10)
+  - theme `merge-gates` — Merge gates, receipts, and review routing for agent PRs (11)
   - theme `consistency-and-autonomy` — Consistency, autonomy limits, and the human role (8)
 
 ### memory
-- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (108 entries, updated 2026-12-11)
+- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (109 entries, updated 2026-12-12)
   → solutions: context-compaction, vector-kb
   - theme `architectures` — Tiered and lifecycle memory architectures (20)
   - theme `local-first-stores` — Build vs. buy: managed services and developer-owned stores (21)
   - theme `shared-memory` — Sharing memory across agents, isolating it between users (13)
-  - theme `recall-and-curation` — What to write, when to revoke, how to recall (25)
+  - theme `recall-and-curation` — What to write, when to revoke, how to recall (26)
   - theme `memory-integrity` — Poisoned, hidden, and sycophantic memory (17)
   - theme `measuring-memory` — Benchmarks and leaderboards for memory (12)
 
@@ -64,24 +64,24 @@ Schema: `config/wiki_schema.md`.
   - theme `eval-in-production` — Evals as a production workflow: mined from traces, gated in CI (30)
 
 ### multi-agent
-- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (76 entries, updated 2026-12-11)
+- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (78 entries, updated 2026-12-12)
   → solutions: agent-benchmarks, agent-orchestration, agent-tracing
-  - theme `when-it-pays` — When extra agents beat one agent (9)
+  - theme `when-it-pays` — When extra agents beat one agent (10)
   - theme `topology-and-roles` — Topology, role allocation, and message flow (12)
-  - theme `production-evidence` — Production deployments and what they report (18)
+  - theme `production-evidence` — Production deployments and what they report (19)
   - theme `parallel-coding-agents` — Keeping parallel coding agents from colliding (9)
   - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (20)
   - theme `shared-context` — What each agent gets to see (8)
 
 ### cost
-- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (96 entries, updated 2026-12-11)
+- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (97 entries, updated 2026-12-12)
   → solutions: agent-orchestration, context-compaction, cost-controls
   - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (18)
   - theme `trimming-context` — Trimming context and reasoning without breaking the task (7)
   - theme `cheaper-models` — Downshifting to cheaper models, costed on total tokens (19)
   - theme `routing` — Routing each turn to the cheapest model that can handle it (21)
   - theme `caching-and-serving` — Caching and serving efficiency set the floor price (20)
-  - theme `price-curve` — Falling token prices, rising workflow spend (11)
+  - theme `price-curve` — Falling token prices, rising workflow spend (12)
 - [proving-agent-roi](obstacles/proving-agent-roi.md) — Proving agent ROI and measuring cost efficiency is hard (12 entries, updated 2026-11-20)
   → solutions: cost-controls, llm-as-judge
   - theme `per-task-attribution` — Metering spend per user, project, and session (4)
@@ -135,11 +135,11 @@ Schema: `config/wiki_schema.md`.
   - theme `drift-tooling` — Tools to pin, test, and replay against drift (9)
 
 ## Solutions
-- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (93 entries, updated 2026-12-11)
+- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (94 entries, updated 2026-12-12)
   - theme `trusting-the-score` — What a score measures: graders, leaks, and noise (19)
   - theme `harness-effects` — The harness and execution contract move the score (12)
   - theme `own-workload` — Benchmarking on your own tools and real work (15)
-  - theme `domain-suites` — Domain-specific suites mined from real work (20)
+  - theme `domain-suites` — Domain-specific suites mined from real work (21)
   - theme `adversarial-and-security` — Adversarial tools, poisoned inputs, and security (13)
   - theme `long-horizon-and-subsystems` — Long horizons and subsystem diagnostics (14)
 - [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (40 entries, updated 2026-12-11)
@@ -158,8 +158,8 @@ Schema: `config/wiki_schema.md`.
   - theme `capture` — Capturing the run: zero-config SDKs, platform spans, new modalities (4)
   - theme `storage` — Storing and searching traces at fleet scale (4)
   - theme `diagnosis` — Reading and diagnosing traces (9)
-- [context-compaction](solutions/context-compaction.md) — Context compaction: summarize, compress, and curate the working set (29 entries, updated 2026-12-11)
-  - theme `curating-the-working-set` — Curating what stays in context (14)
+- [context-compaction](solutions/context-compaction.md) — Context compaction: summarize, compress, and curate the working set (30 entries, updated 2026-12-12)
+  - theme `curating-the-working-set` — Curating what stays in context (15)
   - theme `compaction-safety` — The compactor as a safety surface (5)
   - theme `skipping-compaction` — Skipping compaction with bigger windows, dispatch, or digests (6)
   - theme `compressed-serving` — Buying back accuracy lost to compression (4)
@@ -168,17 +168,17 @@ Schema: `config/wiki_schema.md`.
   - theme `attribution` — Attributing spend to the PR, the agent, and the anomaly (4)
   - theme `hard-caps` — Hard caps that run before the call, not after the bill (10)
   - theme `caching-and-filtering` — Caching and pre-filtering cut fixed overhead (5)
-- [llm-as-judge](solutions/llm-as-judge.md) — LLM-as-judge: model-graded evaluation of traces and outputs (40 entries, updated 2026-12-11)
-  - theme `structured-verdicts` — From a 1-5 score to structured, trace-level verdicts (4)
+- [llm-as-judge](solutions/llm-as-judge.md) — LLM-as-judge: model-graded evaluation of traces and outputs (41 entries, updated 2026-12-12)
+  - theme `structured-verdicts` — From a 1-5 score to structured, trace-level verdicts (5)
   - theme `cheaper-judges` — Making the judge cheap enough to run on every trace (10)
   - theme `trusting-the-judge` — Auditing the judge, the rubric, and whether you need one (17)
   - theme `scoring-design` — The rubric and scale are part of the judge (5)
   - theme `correcting-judge-error` — Measuring judge error and correcting scores for it (4)
-- [mcp](solutions/mcp.md) — Model Context Protocol: a standard interface for agent tools (46 entries, updated 2026-12-09)
+- [mcp](solutions/mcp.md) — Model Context Protocol: a standard interface for agent tools (47 entries, updated 2026-12-12)
   - theme `stateless-spec` — The stateless spec and what MCP is actually for (7)
   - theme `auth-and-governance` — Authorization and governance of connector fleets (15)
   - theme `webmcp` — WebMCP and the browser as a tool surface (6)
-  - theme `servers-in-production` — Vendor servers and hosted deployments (11)
+  - theme `servers-in-production` — Vendor servers and hosted deployments (12)
   - theme `beyond-tools` — Beyond tool calls - knowledge, memory, work, and computation (7)
 - [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (18 entries, updated 2026-12-11)
   - theme `serving-default` — Speculation as a production serving default (4)
