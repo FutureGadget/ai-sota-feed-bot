@@ -5,131 +5,137 @@ Focus: AI Platform Engineering
 ## 1. ACE-Music-V1-Flash: ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/ACE-Music/ACE-Music-V1-Flash
-- Score: 4.202 | Reliability: 1.0
+- Score: 4.082 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. Show HN: AntiGravity Unreal Studio– Headless UE5.9 and Blender Bpy Agent Harness
+## 2. Moat: Porting 100 CUDA Projects to ROCm with AI Agents
 - Type: news | Source: hackernews_ai
-- URL: https://github.com/AGI-CEO/AntiGravity-Game-Dev
-- Score: 3.478 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 3. canvi: A canvas for a tailnet: agents publish, people edit and comment
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/sybil-solutions/canvi
-- Score: 3.419 | Reliability: 1.0
+- URL: https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html
+- Score: 3.626 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 4. Show HN: Tack – an Anthropic-first agent harness for the terminal
+## 3. Deterministic Cross-Vendor Transformer Inference via Nock-Jetted
 - Type: news | Source: hackernews_ai
-- URL: https://github.com/Kris1225-hash/tack
-- Score: 3.328 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 5. Unlinkable inference: paying per chat with blind-signed vouchers
-- Type: news | Source: hackernews_ai
-- URL: https://obscurify.ai/blog/unlinkable_inference
-- Score: 3.131 | Reliability: 1.0
+- URL: https://github.com/dj-haley/nocklayer
+- Score: 2.987 | Reliability: 1.0
 - Why it matters: 
 
-## 6. GitLab 19.6 Expands Agentic Development with Greater AI Governance and Automated Security
+## 4. GitLab 19.6 Expands Agentic Development with Greater AI Governance and Automated Security
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.05 | Reliability: 1.0
+- Score: 2.965 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic.
 
-## 7. langgraph-sdk==0.4.17
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.17
-- Score: 2.748 | Reliability: 1.0
+## 5. had a blast with @owickstrom from @AntithesisHQ and @vaibcode on property testing for UIs with bombadil
+- Type: opinion | Source: x_dexhorthy
+- URL: https://x.com/dexhorthy/status/2131513305072341432
+- Score: 2.954 | Reliability: 1.0
 - Why it matters: 
 
-## 8. 6.3 is a really great model. I'm particularly excited about native video and audio, it unlocks whole new ways of…
-- Type: opinion | Source: x_trq212
-- URL: https://x.com/trq212/status/2131482656366121032
-- Score: 2.712 | Reliability: 0.9
+## 6. Sovereign EU LLM gateway that even lawyers, doctors and priests can use
+- Type: news | Source: hackernews_ai
+- URL: https://www.noirdoc.de/en/
+- Score: 2.891 | Reliability: 1.0
+- Why it matters: 
+
+## 7. Unhobbling agent harnesses
+- Type: news | Source: claude_dev_blog
+- URL: https://claude.dev/blog/unhobbling-agent-harnesses/
+- Score: 2.845 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 8. codex 0.177.3
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.177.3
+- Score: 2.813 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 9. claude-code v2.1.346
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.346
-- Score: 2.688 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval, claude code.
+## 9. From Page to Dossier: AI Agents for On-Call Operations | Paul Stack, Swamp Club
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/K_SJX3J5u_I
+- Score: 2.708 | Reliability: 0.792
+- Why it matters: Matches feed focus: agent.
 
-## 10. Open-sourcing Infire: Lessons from building an inference engine in Rust
-- Type: news | Source: cloudflare_blog
-- URL: https://blog.cloudflare.com/open-sourcing-infire/
-- Score: 2.557 | Reliability: 1.0
+## 10. langgraph-sdk==0.4.17
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.17
+- Score: 2.62 | Reliability: 1.0
 - Why it matters: 
 
-## 11. Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/evaleval-eu-ai-office
-- Score: 2.544 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
+## 11. claude-code v2.1.346
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.346
+- Score: 2.566 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval, claude code.
 
 ## 12. Our PRs doubled every 45 days. Here's how code review kept up.
 - Type: news | Source: claude_dev_blog
 - URL: https://claude.dev/blog/our-prs-doubled-every-45-days/
-- Score: 2.519 | Reliability: 1.0
+- Score: 2.516 | Reliability: 1.0
 - Why it matters: Matches feed focus: claude code.
 
 ## 13. Accurate, robust transcription for real-world audio
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/
-- Score: 2.498 | Reliability: 1.0
+- Score: 2.492 | Reliability: 1.0
 - Why it matters: 
 
-## 14. The Open Data Behind Nemotron Models
+## 14. Training the next Olmo with Google Cloud TPUs
 - Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models
-- Score: 2.429 | Reliability: 1.0
+- URL: https://huggingface.co/blog/allenai/google-cloud-neurips
+- Score: 2.48 | Reliability: 1.0
 - Why it matters: 
 
-## 15. ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion
-- Score: 2.322 | Reliability: 1.0
+## 15. Dropped, never forgotten: the context engine behind the Strands harness
+- Type: news | Source: strands_blog
+- URL: https://strandsagents.com/blog/jit-context-retrieval/
+- Score: 2.454 | Reliability: 1.0
+- Why it matters: Matches feed focus: harness.
+
+## 16. What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx
+- Score: 2.244 | Reliability: 1.0
 - Why it matters: 
 
-## 16. Architecture-aware Kimi Delta Attention Inference on AMX CPUs
+## 17. Architecture-aware Kimi Delta Attention Inference on AMX CPUs
 - Type: paper | Source: arxiv_cn_open_weight_reports
 - URL: http://arxiv.org/abs/2612.12960v1
-- Score: 2.219 | Reliability: 1.0
+- Score: 2.145 | Reliability: 1.0
 - Why it matters: 
 
-## 17. Easing power grid congestion
+## 18. Easing power grid congestion
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
-- Score: 2.202 | Reliability: 1.0
+- Score: 2.122 | Reliability: 1.0
 - Why it matters: 
-
-## 18. codex rust-v0.177.2
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.177.2
-- Score: 2.161 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
 
 ## 19. Work has a new rhythm with Claude Duet
 - Type: news | Source: claude_blog
 - URL: https://claude.com/resources/articles/claude-duet-waitlist-lifted
-- Score: 1.722 | Reliability: 1.0
+- Score: 1.652 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 20. Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context
-- Type: news | Source: aws_ml_blog
-- URL: https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/
-- Score: 1.61 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 20. claude-agent-sdk-python v0.2.191
+- Type: release | Source: claude_agent_sdk_python_releases
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.191
+- Score: 1.408 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 21. tencent/WeMM-Embedding-Omni-3B-GGUF released on Hugging Face
+## 21. tencent/WeMM-Embedding-Omni-0.9B-GGUF released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/WeMM-Embedding-Omni-3B-GGUF
+- URL: https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF
 - Score: 1.219 | Reliability: 1.0
 - Why it matters: 
 
-## 22. v0.35.0rc2: [XPU][CI]Fix (BMG) Qwen3-30B + V1 KV Connector path issue (#71451)
+## 22. Making sites using Cloudflare easier to find
+- Type: news | Source: cloudflare_blog
+- URL: https://blog.cloudflare.com/ai-discovery/
+- Score: 1.019 | Reliability: 1.0
+- Why it matters: 
+
+## 23. vllm v0.35.0rc1
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc2
-- Score: 0.568 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc1
+- Score: 0.444 | Reliability: 1.0
+- Why it matters:
