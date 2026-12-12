@@ -102,7 +102,7 @@ class IosLabelTest(unittest.TestCase):
         self.assertIn(self.LABEL, head)
 
     def test_hand_edited_shells_that_link_a_manifest_carry_it(self) -> None:
-        for name in ("daily", "weekly", "models", "models-compare", "playbook", "playbook-lab", "storyline", "voices"):
+        for name in ("daily", "weekly", "models", "models-compare", "playbook", "storyline", "voices"):
             with self.subTest(shell=name):
                 self.assertIn(self.LABEL, (ROOT / "web" / f"{name}.html").read_text(encoding="utf-8"))
         self.assertIn(self.LABEL, (ROOT / "web" / "ko" / "playbook.html").read_text(encoding="utf-8"))

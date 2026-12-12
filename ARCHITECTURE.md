@@ -64,11 +64,6 @@ Reader-facing derivatives (built from the durable story store):
    pipeline/render_static_pages.py   -> web/ static pages + sitemap
    pipeline/render_home.py           -> web/index.html + web/<locale>/index.html
 
-Agent Skill Lab editorial pilot:
-   pipeline/build_skill_lab.py       -> data/playbook/lab/ (validated protocol/results)
-                                     -> /api/playbook?lab=...
-                                     -> Playbook, feed promotion, weekly email
-
 Reader feedback loop (daily):
    PostHog events -> pipeline/feedback.py sync-posthog -> data/feedback/events.jsonl
                   -> pipeline/auto_tune.py (CTR + feedback)
@@ -109,8 +104,7 @@ Reader feedback loop (daily):
 
 `lib/editorial-catalog.js` derives item-level metadata and content versions from
 published recap/Playbook indexes and their edition records, served storylines
-(including editorial overlays), compiled wiki/Foundations pages, and validated
-Skill Lab records. `/api/updates` returns this catalog alongside its legacy
+(including editorial overlays), and compiled wiki/Foundations pages. `/api/updates` returns this catalog alongside its legacy
 section signals. Its explicit R2 key allowlist is part of the producer
 contract. The browser renders it in the Editor's Desk, in-feed desk inserts, section
 roots and `/updates`, and stores opened item versions locally.

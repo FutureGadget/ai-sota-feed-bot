@@ -52,7 +52,7 @@ def editions() -> list[tuple[str, str, str]]:
         out.append((f"daily-{locale}", locale, email.render_daily(cfg, source, [], used)[1]))
         source, used = email.localized_or_english("weekly", week, WEEKLY_ID, locale)
         assert used == locale, f"{locale} weekly translation is missing"
-        out.append((f"weekly-{locale}", locale, email.render_weekly(cfg, source, [], [], None, used)[1]))
+        out.append((f"weekly-{locale}", locale, email.render_weekly(cfg, source, [], [], used)[1]))
     return out
 
 

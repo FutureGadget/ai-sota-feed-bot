@@ -73,7 +73,7 @@
     return prefix && h.slice(prefix[0].length) === item.href ? h : item.href;
   }
   function validHref(href) {
-    return typeof href === 'string' && /^\/(daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}|playbook\/(?:\d{4}-\d{2}-\d{2}|lab\/[a-z0-9-]+)|storyline\/[a-z0-9-]+|topic\/[a-z0-9-]+|foundations\/[a-z0-9-]+|community\/(?:daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}))$/.test(href);
+    return typeof href === 'string' && /^\/(daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}|playbook\/\d{4}-\d{2}-\d{2}|storyline\/[a-z0-9-]+|topic\/[a-z0-9-]+|foundations\/[a-z0-9-]+|community\/(?:daily\/\d{4}-\d{2}-\d{2}|weekly\/\d{4}-W\d{2}))$/.test(href);
   }
   function dateLabel(item) {
     var date = new Date(item.updated_at);
@@ -87,7 +87,7 @@
   function row(item, placement) {
     var li = node('li', 'editorial-item');
     var meta = node('div', 'editorial-meta');
-    meta.appendChild(node('span', '', (LABELS[item.section] || item.section_label) + (item.kind === 'lab' ? ' · ' + tr('updates.skillLab', 'Skill Lab') : '')));
+    meta.appendChild(node('span', '', (LABELS[item.section] || item.section_label)));
     // An item the translator skipped keeps its English text on a translated
     // page: mark it, as the feed cards do (languageMarks in the home template).
     var english = Boolean(item.i18n && item.i18n.translated === false);
@@ -99,7 +99,7 @@
     var itemStatus = status(item);
     if (itemStatus === 'new' || itemStatus === 'updated') meta.appendChild(node('span', 'editorial-badge', itemStatus === 'new' ? tr('card.new', 'New') : tr('updates.updated', 'Updated')));
     if (itemStatus === 'seen') meta.appendChild(node('span', '', tr('updates.opened', 'Opened')));
-    var time = node('time', '', item.kind === 'edition' || item.kind === 'lab'
+    var time = node('time', '', item.kind === 'edition'
       ? tr('updates.published', 'Published {date}', { date: dateLabel(item) })
       : tr('updates.updatedOn', 'Updated {date}', { date: dateLabel(item) }));
     time.dateTime = item.updated_at;

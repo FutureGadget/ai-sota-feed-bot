@@ -93,7 +93,7 @@ class SendTimeTest(unittest.TestCase):
         self.assertIn("reason=no_edition", out)
 
     def test_weekly_us_keeps_its_own_cursor(self):
-        state = {"weekly": {"last_sent_week": "2026-W46", "sent_skill_lab_ids": []}}
+        state = {"weekly": {"last_sent_week": "2026-W46"}}
         _, sent, _ = run(["--slot", "us"], state, kind="weekly")
         self.assertEqual(sent, [("en", "us", "seg-us")])
         self.assertEqual(state["weekly_en_us"]["last_sent_week"], "2026-W46")
@@ -143,10 +143,10 @@ class SendTimeTest(unittest.TestCase):
         self.assertEqual((code, [(locale, slot) for locale, slot, _ in sent]), (0, [("en", "kst")]))
 
     def test_weekly_edition_the_provider_already_sent(self):
-        state = {"weekly": {"last_sent_week": "2026-W45", "sent_skill_lab_ids": ["lab-1"]}}
+        state = {"weekly": {"last_sent_week": "2026-W45"}}
         code, sent, out = run(["--locale", "en"], state, kind="weekly", provider_sent={WEEKLY_NAME})
         self.assertEqual((code, sent), (0, []))
-        self.assertEqual(state["weekly"], {"last_sent_week": WEEKLY_ID, "sent_skill_lab_ids": ["lab-1"]})
+        self.assertEqual(state["weekly"], {"last_sent_week": WEEKLY_ID})
 
     def test_state_keys(self):
         self.assertEqual(email.edition_state_key("daily", "en", "kst"), "daily")

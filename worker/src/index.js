@@ -9,7 +9,7 @@
 //   reading JSON data from R2 via the injected data source instead of disk.
 // - GET API responses are cached at the edge (Vercel's s-maxage=300 parity).
 
-import { installR2Source, preload, loadJson } from './r2-source.js';
+import { installR2Source, preload } from './r2-source.js';
 import { isLocalized } from '../../lib/locales.js';
 
 import { GET as feedGET } from '../../api/feed.js';
@@ -30,7 +30,6 @@ import { GET as pushGET, POST as pushPOST } from '../../api/push.js';
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const WEEK_RE = /^\d{4}-W\d{2}$/;
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
-const LAB_SELECTOR_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
 // Route -> data keys its handler may read. Everything a handler can touch must
 // be preloaded; the R2 source is synchronous, so an unpreloaded key reads as a
@@ -87,16 +86,6 @@ async function preloadForApi(pathname, searchParams) {
       return foundationsGET;
     case '/api/playbook': {
       const locale = String(searchParams.get('locale') || '').trim().toLowerCase();
-      if (searchParams.has('lab')) {
-        // Two-phase: the index names the records to validate by exact bytes.
-        const index = await loadJson('playbook/lab/index.json');
-        const raws = (Array.isArray(index) ? index : [])
-          .slice(0, 4)
-          .map((row) => `playbook/lab/${row?.slug}.json`)
-          .filter((key) => LAB_SELECTOR_RE.test(key.split('/').pop().replace(/\.json$/, '')));
-        await preload(['playbook/lab/index.json', ...raws], raws);
-        return playbookGET;
-      }
       const base = ['playbook/index.json', 'playbook/latest.json', 'playbook/source-index.json'];
       const date = String(searchParams.get('date') || '').trim();
       if (DATE_RE.test(date)) base.push(`playbook/${date}.json`);
@@ -176,7 +165,6 @@ const STATIC_REWRITES = [
   [/^\/zh-tw\/storyline\/([a-z0-9-]+)$/, (m) => `/web/zh-tw/storyline/${m[1]}.html`],
   [/^\/ru\/storyline\/([a-z0-9-]+)$/, (m) => `/web/ru/storyline/${m[1]}.html`],
   [/^\/playbook\/?$/, '/web/playbook.html'],
-  [/^\/playbook\/lab\/([a-z0-9-]+)$/, '/web/playbook-lab.html'],
   [/^\/playbook\/(\d{4}-\d{2}-\d{2})$/, '/web/playbook.html'],
   [/^\/playbook\/[^/]+$/, '/web/playbook.html'],
   [/^\/ko\/playbook\/?$/, '/web/ko/playbook.html'],
@@ -223,7 +211,9 @@ function assetRequestPath(file) {
   return file;
 }
 
-const LAB_PATH_RE = /^\/(?:web\/)?lab-artifacts\//;
+// The Agent Skill Lab pilot was removed on 2026-12-12. Its pages were linked
+// from the Playbook and one weekly email, so they send readers to the Playbook.
+const RETIRED_LAB_PATH_RE = /^\/(?:web\/)?(?:playbook\/lab(?:\/.*)?|lab-artifacts(?:\/.*)?)$/;
 const DEFAULT_API_CACHE = 's-maxage=300, stale-while-revalidate=3600';
 // The cache returns a copy with the zone's browser lifetime added to
 // Cache-Control (max-age=14400, measured 2026-12-06), so a browser kept an API
@@ -320,14 +310,8 @@ export default {
         }
       }
 
-      // lab-artifacts arrive here via run_worker_first: serve the asset with
-      // the CSP sandbox headers vercel.json attached.
-      if (LAB_PATH_RE.test(url.pathname)) {
-        const asset = await env.ASSETS.fetch(request);
-        const headers = new Headers(asset.headers);
-        headers.set('Content-Security-Policy', "sandbox; default-src 'none'");
-        headers.set('X-Content-Type-Options', 'nosniff');
-        return new Response(asset.body, { status: asset.status, headers });
+      if (RETIRED_LAB_PATH_RE.test(url.pathname)) {
+        return Response.redirect(`${url.origin}/playbook`, 301);
       }
 
       // Page rewrites for paths with no matching asset.

@@ -18,9 +18,8 @@ import locales  # noqa: E402
 
 COPY_DIR = ROOT / "config" / "email"
 # us_morning: the 11:30 UTC send exists only for the default language
-# (email_editions.editions). follow, skill_lab: those emails and blocks render
-# in English only.
-DEFAULT_ONLY = ("us_morning", "follow", "skill_lab")
+# (email_editions.editions). follow: those emails render in English only.
+DEFAULT_ONLY = ("us_morning", "follow")
 
 COPY: dict[str, dict] = {
     code: json.loads((COPY_DIR / f"{code}.json").read_text(encoding="utf-8")) for code in locales.LOCALES

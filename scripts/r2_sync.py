@@ -59,7 +59,6 @@ TOP_LEVEL_DIRS = [
     "weekly",
     "storylines",
     "playbook",
-    "playbook/lab",
     *(f"i18n/{c}/playbook" for c in LOCALIZED),
 ]
 

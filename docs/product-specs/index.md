@@ -7,7 +7,7 @@
 - storylines.md
 - story-permalinks.md
 - playbook.md
-- agent-skill-lab-pilot.md
+- agent-skill-lab-pilot.md (retired 2026-12-12)
 - nav-update-indicators.md
 - email-digest.md
 - feed-date-ranges.md
