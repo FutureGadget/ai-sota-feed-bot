@@ -1,37 +1,42 @@
 {
  "date": "2026-12-12",
  "diagnostics": {
-  "admitted": 0,
-  "candidates": 334,
+  "admitted": 5,
+  "candidates": 365,
   "duplicate_url": 7,
-  "items": 59,
-  "keeps": 153,
-  "new": 0,
-  "off_topic": 33,
-  "prior_story": 84,
+  "items": 64,
+  "keeps": 168,
+  "new": 5,
+  "off_topic": 41,
+  "prior_story": 86,
   "rejected_gate": {
-   "insufficient_evidence": 8,
-   "judge_drop": 34,
-   "off_topic": 33,
-   "score_low": 77
+   "insufficient_evidence": 11,
+   "judge_drop": 35,
+   "off_topic": 41,
+   "score_low": 79
   },
   "rejected_quota": {
-   "role_quota": 15
+   "role_quota": 16,
+   "source_quota": 8
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 15
+   "role_quota:new": 16,
+   "source_quota:new": 6,
+   "source_quota:noise": 2
   },
-  "releases": 31,
-  "reviews": 90,
-  "role_counts": {},
+  "releases": 33,
+  "reviews": 96,
+  "role_counts": {
+   "community": 5
+  },
   "role_quota_exempted": 0,
   "run_candidates": 140,
   "source_quota_exempted": 1,
-  "stale_story": 18,
+  "stale_story": 19,
   "stamped_previous_day": 0,
-  "stories": 182,
-  "unjudged": 9,
-  "updated": 17,
+  "stories": 199,
+  "unjudged": 12,
+  "updated": 9,
   "written": true
  },
  "items": {
@@ -57,7 +62,7 @@
     "release_lane": 0.94
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-12T14:09:00.427159+00:00",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
    "llm_category": "release",
    "matched_topics": [
     "agent"
@@ -75,7 +80,7 @@
    "reader_score": 0.4326,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "agent_tooling_releases",
    "source": "claude_agent_sdk_python_releases",
    "source_count": 1,
@@ -151,7 +156,7 @@
    "time_decay_factor": 0.958,
    "title": "claude-code v2.1.346",
    "traction": {
-    "github_stars": 159038
+    "github_stars": 159050
    },
    "type": "release",
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
@@ -212,7 +217,7 @@
    "time_decay_factor": 0.993,
    "title": "codex 0.177.3",
    "traction": {
-    "github_stars": 138032
+    "github_stars": 138059
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
@@ -273,7 +278,7 @@
    "time_decay_factor": 0.946,
    "title": "codex rust-v0.177.2",
    "traction": {
-    "github_stars": 138032
+    "github_stars": 138059
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.2",
@@ -334,7 +339,7 @@
    "time_decay_factor": 0.689,
    "title": "codex rust-v0.179.0-alpha.1",
    "traction": {
-    "github_stars": 138032
+    "github_stars": 138059
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.1",
@@ -425,7 +430,7 @@
     "release_lane": 0.25
    },
    "judge_verdict": "review",
-   "last_seen": "2026-12-12T14:09:00.427159+00:00",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.661,
@@ -441,7 +446,7 @@
    "reader_score": 0.0173,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 14,
+   "seen_count": 15,
    "slot": "practitioner_analysis",
    "source": "langchain_blog",
    "source_count": 1,
@@ -510,7 +515,7 @@
    "time_decay_factor": 0.993,
    "title": "langgraph-sdk==0.4.17",
    "traction": {
-    "github_stars": 46218
+    "github_stars": 46225
    },
    "type": "release",
    "url": "https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.17",
@@ -641,6 +646,133 @@
    "utility": 0.08,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
+   "why_it_matters": ""
+  },
+  "story|title:adb agent kit zero dependency android mcp server 25ms ui snapshots": {
+   "admission_rank": 60,
+   "admitted_at": "2026-12-12T15:07:49.651243+00:00",
+   "also_covered": [],
+   "brief": "The project provides an MCP server that runs on Node 18+ with an ADB server and a device or emulator with USB debugging enabled, letting an agent drive the phone through a few typed tools. Elements can be selected by text, textContains, id, desc, index, ref, or x/y coordinates. Version v0.2.0 replaces the v0.1 file-dump shim with a persistent shell session that avoids repeated host handshake costs, and adds an optional roughly 8 KB on-device UiAutomator server that exposes raw accessibility XML, motion and key events, and Unicode text input, with a fallback to the shell backend if setup fails. Snapshots are compacted to interesting elements with refs, and diffSnapshots reports added, removed, and changed elements, while tap, launch, and type auto-wait for the screen to stabilise. Benchmarks on a Xiaomi 2411DRN47I running Android 16 compare v0.1 and v0.2.0 using p50 and p95 latencies in bench/bench-before.json and bench/bench-after.json.",
+   "content_excerpt": "Fast, human-like Android UI testing over ADB, built for AI agents and scripts at the same time . Install it, point your agent at it, and the agent drives the phone through a few typed tools instead of raw adb commands. Requirements: Node 18+, an ADB server running ( adb start-server ), and a device or emulator with USB debugging on. The fast on-device server is optional; it needs Android 4.3+ with the legacy uiautomator command. Selectors: text (exact, case-insensitive, falls back to \"contains\"), textContains , id (full or short resource-id), desc , index , ref (from the latest snapshot), or x / y . Device: Xiaomi 2411DRN47I, Android 16 / SDK 36, 720×1640, USB. Host: Windows 10.0.26300, Node v25.8.2. Method: bench/bench.js , 6 iterations after one warm-up, same scenarios as the baseline. Latencies are p50 / p95 in ms. Baseline was v0.1 with the Android-16 file-dump shim; “after” is v0.2.0 with persistent shell + on-device server. Raw data: bench/bench-before.json , bench/bench-after.json . Persistent shell session. ShellSession opens shell,v2,raw:sh once, writes commands as stdin frames and reads stdout/stderr/exit frames. Commands are serialized; a command timeout or closed socket marks the session for reopen on the next call. This removes the repeated host handshake/process cost. On-device UiAutomator server. assets/adbk-server.jar is a ~8 KB dex jar built from android-server/ with javac + d8 (no Gradle, no APK). It is pushed with ADB sync where supported, falling back to a chunked base64 shell write on newer adbd variants that reject the legacy SEND framing (observed on Android 16), started with the legacy uiautomator runtest launcher, and reached through an ADB TCP forward protected by a random token file. It provides raw accessibility XML, direct motion events, key events, Unicode text via ACTION_SET_TEXT , on-device JPEG/PNG scaling, and UiAutomation.waitForIdle . If any step fails, the device silently uses the shell backend. Compact snapshots and diffs. XML is parsed into interesting elements only ( text , desc , id , clickable/scrollable/checkable), assigned refs, and rendered as one line per element. diffSnapshots reports added/removed/changed elements; actions that settle leave a fresh snapshot so agents usually pay once per action. Auto-wait. tap / launch / type wait for the screen hash to stabilise (bounded by a timeout). wait_for polls for an element, optionally for it to disappear. Record/replay with safety rails. recordSteps saves the step p",
+   "first_seen": "2026-12-12T15:07:49.651243+00:00",
+   "id": "ee86b6114681d240",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.93,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-12T15:07:20.712358+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.89,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.89,
+    "platform_relevant": 0.96,
+    "release_lane": 0.24
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.955,
+   "published": "Sat, 12 Dec 2026 14:22:50 +0000",
+   "rank_at_first_seen": 60,
+   "reader": {
+    "actionable": 0.7,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.83,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2205,
+   "release_tier": null,
+   "score_at_first_seen": 0.2205,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "6de8e61a43c1a654",
+   "story_key": "story|title:adb agent kit zero dependency android mcp server 25ms ui snapshots",
+   "summary_1line": "ADB-agent-kit is a zero-dependency Node.js MCP server that lets AI agents drive Android devices through typed tools instead of raw adb commands, with an optional on-device UiAutomator server.",
+   "time_decay_factor": null,
+   "title": "Show HN: ADB-agent-kit – Zero-dependency Android MCP server (25ms UI snapshots)",
+   "traction": {
+    "github_stars": 0,
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/kowshik3383/adb-agent-kit",
+   "utility": 0.2205,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
+  "story|title:agent hardware virtual peripherals for ai agents": {
+   "admission_rank": 62,
+   "admitted_at": "2026-12-12T15:07:49.651243+00:00",
+   "also_covered": [],
+   "brief": "The author built agent-hardware because AI agents tend to skip or mock tests for hardware-dependent features, and the resulting edge-case bugs often reach users. Using the tool, an agent found bugs in a desktop app that appeared only with three displays, with one display emulated on top of two physical monitors. The tool also emulates keyboard and touchscreen devices and supports Windows, Linux, macOS, VMs, GitHub Actions CI, and cloud sandboxes. Some devices fail in sandboxes due to omitted kernels, and USB devices do not work on macOS unless built locally pending an Apple HID entitlement. The emulated device list covers more than twenty types, including webcams, GPS receivers, smart card readers, and MIDI, with Bluetooth and network adapters planned.",
+   "content_excerpt": "",
+   "first_seen": "2026-12-12T15:07:49.651243+00:00",
+   "id": "a2bac5b70cd01f65",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.74,
+   "judge_evidence_chars": 1347,
+   "judge_judged_at": "2026-12-12T15:07:20.712259+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.84,
+   "judge_signals": {
+    "corporate_marketing": 0.09,
+    "keep": 0.84,
+    "platform_relevant": 0.94,
+    "release_lane": 0.12
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.967,
+   "published": "Sat, 12 Dec 2026 14:35:21 +0000",
+   "rank_at_first_seen": 62,
+   "reader": {
+    "actionable": 0.7,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.3,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1525,
+   "release_tier": null,
+   "score_at_first_seen": 0.1525,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_summary_1line": "I built agent-hardware because some applications rely on hardware peripherals to test certain features. Agents often skip testing those parts, or test them with mocked code. Those untested cases are usually the edge cases that the agents are rarely trained on. Many bugs appear in",
+   "source_tune": null,
+   "story_cluster_id": "d1f647de616a8a01",
+   "story_key": "story|title:agent hardware virtual peripherals for ai agents",
+   "summary_1line": "The author released agent-hardware, a tool that emulates virtual peripherals such as displays, keyboards, and touchscreens so AI agents can test hardware-dependent code paths they often skip or mock.",
+   "time_decay_factor": null,
+   "title": "Show HN: Agent-hardware – Virtual peripherals for AI agents",
+   "traction": {
+    "github_stars": 0,
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://github.com/gkurt/agent-hardware",
+   "utility": 0.1525,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
    "why_it_matters": ""
   },
   "story|title:algebraic velocity fields structured neural parameterizations for flow matching": {
@@ -1199,7 +1331,7 @@
    "time_decay_factor": 0.944,
    "title": "canvi: A canvas for a tailnet: agents publish, people edit and comment",
    "traction": {
-    "github_stars": 169
+    "github_stars": 171
    },
    "type": "news",
    "url": "https://github.com/sybil-solutions/canvi",
@@ -1294,7 +1426,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-12T14:09:00.427159+00:00",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "harness"
@@ -1312,7 +1444,7 @@
    "reader_score": 0.3281,
    "release_tier": null,
    "score_at_first_seen": 0.3281,
-   "seen_count": 13,
+   "seen_count": 14,
    "slot": "practitioner_analysis",
    "source": "strands_blog",
    "source_count": 1,
@@ -1411,7 +1543,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-12T14:09:00.427159+00:00",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.622,
@@ -1428,7 +1560,7 @@
    "reader_score": 0.0281,
    "release_tier": null,
    "score_at_first_seen": 0.0281,
-   "seen_count": 13,
+   "seen_count": 14,
    "slot": "research_watch",
    "source": "huggingface_daily_papers",
    "source_count": 1,
@@ -1592,7 +1724,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-12T14:09:00.427159+00:00",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.622,
@@ -1609,7 +1741,7 @@
    "reader_score": 0.0271,
    "release_tier": null,
    "score_at_first_seen": 0.0271,
-   "seen_count": 14,
+   "seen_count": 15,
    "slot": "research_watch",
    "source": "huggingface_daily_papers",
    "source_count": 1,
@@ -1655,7 +1787,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-12T14:09:00.427159+00:00",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.991,
@@ -1671,7 +1803,7 @@
    "reader_score": 0.0115,
    "release_tier": null,
    "score_at_first_seen": 0.0115,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_analysis",
    "source": "sebastian_raschka",
    "source_count": 1,
@@ -2000,6 +2132,68 @@
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|title:panemog experimental branching agent tui": {
+   "admission_rank": 64,
+   "admitted_at": "2026-12-12T15:07:49.651243+00:00",
+   "also_covered": [],
+   "brief": "Panemog runs stock Claude Code, Codex, and agy command-line agents in a Zellij grid instead of a desktop webview, giving each pane a real TTY, job control, scrollback, and an isolated git worktree. Each pane generates a 1-3 word task title in the background, using backends such as OpenRouter, Vercel AI Gateway, OpenAI, Anthropic, claude -p, a local OpenAI-compatible server, or an offline keyword heuristic. Unfocused panes switch to a warm light mode with a WAIT flash when a y/n prompt blocks, or a cool light mode with READY when finished, and the mog next command jumps to the next such pane. The tool has zero third-party Python dependencies, no accounts or telemetry, and requires macOS or Linux, Python 3.11+, and Zellij. Lifecycle hooks dispatch through panemog.entry only when ZELLIJ_PANE_ID is set, and several diagnostic subcommands support --json output.",
+   "content_excerpt": "Put Claude Code, Codex, and agy in one real Zellij grid with live task titles, light-mode WAIT/READY flashes, and a 3D branching cockpit. Keep your stock CLIs in a real terminal , skip the TypeScript YouTuber's 400 MB Electron sidebar app, and stop larping in six unnamed tabs. Wrapping claude and codex inside a TypeScript YouTuber's 400 MB Chromium shell with a React sidebar and a hot-take thumbnail is cucked. Non-terminal agent tools are for soyboys. Panemog runs your stock CLIs natively in Zellij with zero RAM tax and zero lag behind upstream releases. Every pane writes its own 1-3 word task title in the background. Unfocused panes flip warm light mode and flash WAIT when cooked on a y/n prompt, or cool light mode and READY when done. Hit mog next and snap straight there. Every pane gets a real TTY, real Ctrl+Z job control, real scrollback, and isolated git worktrees. Zero third-party Python deps, zero accounts, zero telemetry. Your terminal theme stays untouched while agents work. The second a pane finishes or blocks on permissions, it flips to light mode so you catch it out of the corner of your eye. Built for engineers running six CLIs at once without handing RAM or focus over to a desktop webview. Requires macOS or Linux, Python 3.11+, and Zellij . Homebrew installs Zellij for you. Every diagnostic and listing subcommand supports --json for scripting. Full reference lives in the README on GitHub . Link straight to a local git checkout so git pull updates mog in place, or run via Nix or uv . Slim hook dispatch: Claude Code, Codex, and agy lifecycle hooks dispatch through panemog.entry (~30 ms) only when ZELLIJ_PANE_ID is set, leaving regular shells untouched. Background task titles: detached workers call OpenRouter, Vercel AI Gateway, OpenAI, Anthropic, claude -p , a custom OpenAI-compatible local server, or an offline keyword heuristic if you run air-gapped sigma mode. Terminal extras: WezTerm right-click /clear ( mog setup-wezterm ), hover-to-focus + Wispr Flow auto-Enter ( mog mouse ), livestream redaction ( mog redact on ), and bundled 475-pony startup splash.",
+   "first_seen": "2026-12-12T15:07:49.651243+00:00",
+   "id": "edb2b5316506420d",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.93,
+   "judge_evidence_chars": 2105,
+   "judge_judged_at": "2026-12-12T15:07:20.712553+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.68,
+   "judge_signals": {
+    "corporate_marketing": 0.1,
+    "keep": 0.68,
+    "platform_relevant": 0.97,
+    "release_lane": 0.17
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.941,
+   "published": "Sat, 12 Dec 2026 14:08:17 +0000",
+   "rank_at_first_seen": 64,
+   "reader": {
+    "actionable": 0.67,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.08,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1136,
+   "release_tier": null,
+   "score_at_first_seen": 0.1136,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "82a4457b409d45d3",
+   "story_key": "story|title:panemog experimental branching agent tui",
+   "summary_1line": "Panemog is an experimental terminal tool that runs Claude Code, Codex, and agy CLIs natively in Zellij panes, with live task titles and light-mode WAIT/READY alerts on unfocused panes.",
+   "time_decay_factor": null,
+   "title": "Panemog: Experimental Branching Agent TUI",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://panemog.pdl.wtf/",
+   "utility": 0.1136,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|title:physhow grounding procedural knowledge into physical experience": {
    "admission_rank": 45,
    "admitted_at": "2026-12-12T08:06:54.915147+00:00",
@@ -2209,7 +2403,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-12T12:11:06.801873+00:00",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.722,
@@ -2226,7 +2420,7 @@
    "reader_score": 0.0249,
    "release_tier": null,
    "score_at_first_seen": 0.0249,
-   "seen_count": 10,
+   "seen_count": 11,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
    "source_count": 1,
@@ -2438,6 +2632,68 @@
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent, harness."
+  },
+  "story|title:the great svg bird race on the ai frontier": {
+   "admission_rank": 61,
+   "admitted_at": "2026-12-12T15:07:49.651243+00:00",
+   "also_covered": [],
+   "brief": "The project adapts Simon Willison's pelican-on-a-bicycle benchmark by leaving both the bird and the vehicle open, to show which defaults models choose. Each model receives the same prompt three times through OpenRouter, and each drawing counts equally in the reported percentages, which are based on 547 drawings with an identified bird, 569 with identified transport, and 541 with both. Drawings are classified by openai/gpt-5.6-luna using strict structured output, and travel direction is checked by a rule set called Jev 1.14 that requires two checks to agree at an average probability of at least two thirds. No temperature, reasoning, or routing parameters were set, so providers' defaults apply, and responses without a complete valid SVG are reported but not repaired. Raw outputs, SVGs, evaluation records and checksums are available as downloadable JSON, and the site ModelBias.ai was built with Codex on a PHP and Laravel backend.",
+   "content_excerpt": "This experiment is inspired by Simon Willison's pelican benchmark , which asks language models to generate an SVG of a pelican riding a bicycle. Our variation leaves both subjects open to see what defaults emerge. A pelican and bicycle result may suggest familiarity with the published prompt, but it cannot establish what appeared in a model’s training data or whether a model developer optimized for the test. Each model received the same prompt three times independently through OpenRouter. Each drawing counts equally. The percentages use 547 drawings with an identified bird, 569 with identified transport and 541 with both. The charts show up to ten categories each. Stars mark the latest eligible model from each provider. These models appear first, followed by the rest from newest to oldest. We use the OpenRouter listing date when the release date is unknown. Jev 1.14 checks travel direction twice per distinct drawing. Speed lines take priority even when the bird looks back. Without a clear trail, Jev uses the vehicle and riding pose. Both checks must agree on the trail or travel direction with an average probability of at least two thirds. Otherwise, direction is unclear. Only valid, evaluated drawings count. No temperature, reasoning level, provider routing, or other generation parameter was specified, so OpenRouter and the underlying providers used their applicable defaults. Raw model output is preserved in the downloadable dataset. For this page, the first complete SVG document is extracted from each response and safety-filtered before being served as an isolated image. Responses without a complete, valid SVG are reported but not repaired. We classified 580 drawings with openai/gpt-5.6-luna using strict structured output. The evaluator receives sanitized SVG source when the API rejects SVG image input. The classifier returns only a bird species and transportation method, or null when either cannot be determined. We built ModelBias.ai with Codex, using GPT-5.6 Sol for the original site and GPT-6.3 Astra for the December 2026 expansion to 200 models. Some prompts were written by a human, while others were created with GPT-5.6 Sol. The backend is built in PHP using the Laravel framework . Prompts were run with the Laravel queue system. Download the raw answers, SVG results, evaluation records and checksums as JSON, organized by model and by prompt. The July snapshot is also available separately.",
+   "first_seen": "2026-12-12T15:07:49.651243+00:00",
+   "id": "19be1e5154065c8e",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.97,
+   "judge_evidence_chars": 2437,
+   "judge_judged_at": "2026-12-12T15:07:20.712118+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.7,
+   "judge_signals": {
+    "corporate_marketing": 0.1,
+    "keep": 0.7,
+    "platform_relevant": 0.94,
+    "release_lane": 0.05
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
+   "llm_category": "evaluation_reliability",
+   "matched_topics": [],
+   "prefilter_score": 1.973,
+   "published": "Sat, 12 Dec 2026 14:40:58 +0000",
+   "rank_at_first_seen": 61,
+   "reader": {
+    "actionable": 0.17,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.97,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2204,
+   "release_tier": null,
+   "score_at_first_seen": 0.2204,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "dde255731f05de44",
+   "story_key": "story|title:the great svg bird race on the ai frontier",
+   "summary_1line": "A Hacker News project runs an open-prompt SVG benchmark, asking models to draw any bird riding any vehicle, with three independent runs per model via OpenRouter and automated classification of the results.",
+   "time_decay_factor": null,
+   "title": "Show HN: The Great SVG Bird Race on the AI Frontier",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://www.modelbias.ai/pelican-on-a-bicycle-test",
+   "utility": 0.2204,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
   },
   "story|title:the knowledge context protocol for chemistry": {
    "admission_rank": 47,
@@ -2927,7 +3183,7 @@
    "time_decay_factor": 0.944,
    "title": "ACE-Music-V1-Flash: ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play",
    "traction": {
-    "github_stars": 718
+    "github_stars": 953
    },
    "type": "news",
    "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
@@ -2988,7 +3244,7 @@
    "time_decay_factor": null,
    "title": "banana3-25d-parallax: Turn ONE flat image into a 60fps 2.5D parallax reel using Nano Banana 3 native RGBA layer decomposition — real 3D depth, auto-inpainted...",
    "traction": {
-    "github_stars": 970
+    "github_stars": 986
    },
    "type": "news",
    "url": "https://github.com/maobao-ai/banana3-25d-parallax",
@@ -3342,7 +3598,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-12T14:09:00.427159+00:00",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.771,
@@ -3359,7 +3615,7 @@
    "reader_score": 0.018,
    "release_tier": null,
    "score_at_first_seen": 0.018,
-   "seen_count": 15,
+   "seen_count": 16,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
    "source_count": 1,
@@ -3571,6 +3827,69 @@
    "v2_slot": "open_weight_releases",
    "why_it_matters": ""
   },
+  "story|ver:1|variant:moe|title:expert streaming engine 1m context moe inference on 10 gb vram": {
+   "admission_rank": 63,
+   "admitted_at": "2026-12-12T15:07:49.651243+00:00",
+   "also_covered": [],
+   "brief": "ESE is a local inference engine and desktop app built on ik_llama.cpp and llama.cpp that uses the NVIDIA GPU, system RAM and NVMe SSD as a three-tier memory hierarchy inside CUDA Graphs. Its --auto-vram flag is reported to raise a matched 750-token greedy run on an RTX 3080 10 GB from 26.53 tok/s with stock ik_llama.cpp (-cmoe) to 128.49 tok/s, with a 96.0% L1 hit rate. Other reported results include Qwen4-35B-A3B streaming 1,100 tokens at 68.05 tok/s with 120K context in 8.75 GiB VRAM and 15.07 GiB peak host RSS, and a four-client 8K shared-prefix burst on Gemma-4-26B reaching 114.7 tok/s aggregate. The engine also adds turbo3_tcq KV compression of 4.92x, reaching 1M context in 4.06 GiB KV, plus speculative decoding modes, and CPU-only packages are offered as well. Engineers running large MoE models on limited VRAM would find these tiered-memory and KV compression features most relevant.",
+   "content_excerpt": "Run 26B–56 GiB MoE models up to 1M-token contexts — at up to 4.84× stock speed and under 16 GB of system RAM — on a single 10 GB consumer GPU. Expert Streaming Engine (ESE) is a local inference engine and desktop app built on ik_llama.cpp and llama.cpp . It turns your NVIDIA GPU, system RAM, and NVMe SSD into a unified CUDA-Graph-native memory hierarchy: True 3-Tier Expert Streaming ( VRAM L1 -> Bounded Pinned RAM L2 -> io_uring O_DIRECT NVMe L3 via --expert-l2-ram-mib ), Elastic Unified CUDA VMM ( --auto-vram ) , FlashKV Phase 6C + TurboKV 2.0 ( turbo3_tcq 4.92× KV compression all the way to 1M context in 4.06 GiB KV ), Live Zero-Copy Radix CoW Prefix Sharing + Interleaved Chunked Prefill , Universal Speculative Decoding 2.0 ( DFlash2 , SAM -> MTP , and Workspace-Prewarmed Shared SAM ), Day-1 Qwen4-Air & Qwen4 support , and the ESE Studio 2.0 Mission Control HUD . CPU-only packages are available too. Start here → · Live 1× Demos · 16 GB PC Showcase · v2.0.0 Benchmarks · Technical Paper · Meet ESE Studio 2.0 · Downloads Unedited, 1× real-time captures on a single 10 GB NVIDIA RTX 3080 with live wall-clock stopwatches ( 00:00.00 ), GPU VRAM, and Peak Host RSS ( VmHWM ) telemetry: Matched 750-token greedy race comparing Stock ik_llama.cpp ( -cmoe , 26.53 tok/s , 28.7 s ) vs. ESE v2.0.0 adding one flag ( --auto-vram , 128.49 tok/s , 6.4 s , 96.0% L1 hit, 16 GB PC FIT ) ( direct MP4 ): Qwen4-35B-A3B ( 25.5 GiB + Engram) at 120K turbo3_tcq ( 520 MiB KV), streaming 1,100 tokens in 16.8 s ( 68.05 tok/s ) at 8.75 GiB VRAM and 15.07 GiB Peak Host RSS with exact needle recall ( COBALT-8419-ORION ) ( direct MP4 ): Live 4-client simultaneous 8K shared-prefix burst on Gemma-4-26B monitored in ESE Studio 2.0 Mission Control ( 114.7 tok/s aggregate, 1.35 GiB KV saved , 22,280 prefill tokens skipped, 15.58 GiB Peak RSS 16 GB PC FIT ) ( direct MP4 ): Holding every MoE expert weight and every token of a 128K–1M KV cache in VRAM hits a wall fast on consumer cards — while traditional host offloading stalls on per-layer CPU syncs, -nkvo collapses long-context decode to sub-1 tok/s, and naive pinning blows past 16 GB of system RAM. ESE v2.0.0 unifies all three memory tiers inside whole-model CUDA Graphs: All runs below used greedy decoding ( -fa on --temp 0 --seed 42 --ignore-eos ) on a Ryzen 9 5950X with 46 GiB DDR4 and three heterogeneous NVIDIA GPUs: RTX 3060 Ti 8 GB (PCIe x4, 2.8 GB/s), RTX 2080 SUPER 8 GB (PCIe x1, 0.75 GB/s), and RTX 3080 10 GB (PCIe 4.0 x16, 23.4 GB/s).",
+   "first_seen": "2026-12-12T15:07:49.651243+00:00",
+   "id": "fc9270b2d01549aa",
+   "image_url": null,
+   "judge_category": "inference_serving",
+   "judge_category_confidence": 0.82,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2026-12-12T15:07:20.712049+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.86,
+   "judge_signals": {
+    "corporate_marketing": 0.06,
+    "keep": 0.86,
+    "platform_relevant": 0.98,
+    "release_lane": 0.24
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
+   "llm_category": "inference_serving",
+   "matched_topics": [],
+   "prefilter_score": 1.977,
+   "published": "Sat, 12 Dec 2026 14:44:27 +0000",
+   "rank_at_first_seen": 63,
+   "reader": {
+    "actionable": 0.57,
+    "distance": "adjacent",
+    "job": "new",
+    "measured": 0.96,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.118,
+   "release_tier": null,
+   "score_at_first_seen": 0.118,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "3fa7edf0ae2fdb0e",
+   "story_key": "story|ver:1|variant:moe|title:expert streaming engine 1m context moe inference on 10 gb vram",
+   "summary_1line": "Expert Streaming Engine (ESE) v2.0.0 is a local inference engine that runs 26B to 56 GiB MoE models with up to 1M-token contexts on a single 10 GB consumer GPU.",
+   "time_decay_factor": null,
+   "title": "Expert Streaming Engine – 1M-context MoE inference on 10 GB VRAM",
+   "traction": {
+    "github_stars": 22,
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/xero00000/expert-streaming-engine",
+   "utility": 0.118,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|ver:3|variant:embedding,omni|title:tencent wemm embedding omni 3b gguf released on hugging face": {
    "admission_rank": 18,
    "admitted_at": "2026-12-12T01:09:14.097566+00:00",
@@ -3593,7 +3912,7 @@
     "release_lane": 0.88
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-12T14:09:00.427159+00:00",
+   "last_seen": "2026-12-12T15:07:49.651243+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.059,
@@ -3610,7 +3929,7 @@
    "reader_score": 0.0995,
    "release_tier": "major",
    "score_at_first_seen": 1.55,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "open_weight_releases",
    "source": "hf_tencent_hunyuan_releases",
    "source_count": 1,
@@ -3697,5 +4016,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-12T14:09:00.427159+00:00"
+ "updated_at": "2026-12-12T15:07:49.651243+00:00"
 }

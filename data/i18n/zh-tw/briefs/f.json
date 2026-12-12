@@ -69,6 +69,11 @@
   "brief_source": "b802d1f9f45b3f5c",
   "written_at": "2026-12-09T18:11:48.740480+00:00"
  },
+ "f255a673f80d504d": {
+  "brief": "ADB-agent-kit 是透過 ADB 進行 Android UI 測試的工具，同時供 AI 代理與腳本使用，代理可經由幾個具型別的工具操控手機，而不必下原始 adb 指令。使用需求為 Node 18+、執行中的 ADB 伺服器，以及開啟 USB 偵錯的裝置或模擬器；裝置端的快速伺服器為選用，需要 Android 4.3+ 與舊版 uiautomator 指令。v0.2.0 採用常駐 shell 工作階段與約 8 KB 的裝置端 UiAutomator 伺服器，若任一步驟失敗，會自動退回 shell 後端。它能將畫面解析為精簡快照與差異，並在 tap、launch、type 之後自動等待畫面穩定。作者在 Xiaomi 2411DRN47I（Android 16）上，以 v0.1 為基準比較 v0.2.0 的延遲，並附上原始測試資料。",
+  "brief_source": "82d180e5d40f0c55",
+  "written_at": "2026-12-12T15:08:48.630347+00:00"
+ },
  "f2dabf227b4dd906": {
   "brief": "AgentGuard 是一款零依賴的執行期防護工具，目的是保護正式環境中的 AI 代理，避免單靠金額上限無法攔截的隱性失誤，例如連續重複呼叫工具、逾時後重複重試、未經驗證的副作用，以及未經核准的不可逆動作。它提供每分鐘累計支出上限（max_spend_per_minute）、嚴格的工具允許清單（allowed_tools）、dry_run 模擬模式與預估支出收據，並能以 max_consecutive_repeats 偵測並中止連續的工具迴圈。對於 send、pay、delete 等不可逆動作，可透過 require_approval_for 暫停執行，待人員以 callback 或 webhook 核准後才繼續。此外還包含依 (action, args, kwargs) 雜湊的重複動作防護、以 verify_fn 進行的事後驗證、兩階段變動成本計算，以及 guard_openai_tool_call()、稽核日誌與 Slack/Discord 警示。需要分散式 Redis 冪等性、SOC2 合規日誌與 RBAC 的使用者可加入企業版候補名單，也可付費預約 750 美元的設定與客製防護服務。",
   "brief_source": "0b4e907cd3d23d17",
