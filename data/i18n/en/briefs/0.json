@@ -9,6 +9,11 @@
   "brief_source": "8555a9b2cf9aae22",
   "written_at": "2026-12-12T16:07:59.612261+00:00"
  },
+ "00e915528f49839f": {
+  "brief": "A final-year undergraduate built Turbo.cpp, a dependency-free C++20 engine that loads GGUF files, tokenizes, runs the Llama forward pass, and uses hand-written AVX2 Q4_K/Q6_K dot-product kernels. On a laptop with an i7-13620H, benchmarked on Llama-3.2-3B-Instruct Q4_K_M against llama.cpp commit 9a0a0c9, it decodes at 25.0 tok/s at 12 threads versus 19.6 for llama.cpp, with WikiText-2 perplexity of 10.798 versus 10.796 and peak RSS of 2.47 GB versus 3.59 GB. Prompt processing is 2.2x slower at 47.8 versus 106.1 tok/s, and decode falls behind from about 2k tokens of context, reaching 4.42 tok/s versus 1.73 at 8k in the other direction. The author estimates roughly 95% of memory bandwidth use during decode, though this is an approximation that ignores KV-cache traffic. The engine requires AVX2 with no scalar fallback and supports only Llama-family models.",
+  "brief_source": "9fc2c1fc5df4b8be",
+  "written_at": "2026-12-12T19:10:35.205872+00:00"
+ },
  "015b43cc0019514f": {
   "brief": "The authors causally edit concept directions at intermediate layers of three models and train LoRA adapters to report the edited concept. Under standard correlated training, reporting accuracy is near-perfect, but under a decorrelation test where prompt content conflicts with the edit, direction-following accuracy drops to 0% and the direction-following index is -1.0 for all three models. Ablating the edited direction leaves reporting accuracy unchanged, so the learned verbalization channel is shown to be non-causal. Llama-3.1-8B also maps held-out concepts onto nearby trained ones, suggesting generalization via representational similarity rather than semantic content. For engineers, the paper concludes that verbalization accuracy alone is not evidence of introspection and that decorrelated interventions and causal ablations should be used as tests.",
   "brief_source": "568dd1870e08308a",

@@ -32,6 +32,22 @@
   "url": "https://youtu.be/iS8NbFAcGYA",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "00e915528f49839f": {
+  "first_seen": "2026-12-12T19:07:57.280373+00:00",
+  "id": "1798a10789fea5ad",
+  "matched_topics": [
+   "harness"
+  ],
+  "published": "2026-12-12T16:12:51+00:00",
+  "sid": "00e915528f49839f",
+  "source": "hackernews_ai",
+  "summary": "Hi HN, I'm a final-year undergrad. I wrote Turbo.cpp to understand CPU inference from the bottom up: a GGUF loader, a tokenizer, the Llama forward pass, and quantized Q4_K/Q6_K dot-product kernels written by hand with AVX2 intrinsics. It uses no third-party libraries. I benchmarked it against llama.cpp (commit 9a0a0c9, native build) on my laptop (i7-13620H, 6P+4E cores). Both run the same Llama-3.2-3B-Instruct Q4_K_M GGUF with identical token IDs. Two small harnesses call each library the same way. Both runs were interleaved and repeated 5 times. Where it does well: Decode after a 512-token prompt, 8 threads: 19.5 tok/s vs 15.5 for llama.cpp. Best decode with a short prompt: 25.0 tok/s at 12 threads, vs llama.cpp's best of 19.6 tok/s at 6 threads. At 16 threads (including the 4 E-cores) it's 21.8 vs 12.8 tok/s. Turbo splits rows between threads dynamically, so the slower E-cores don't hold everyone up. WikiText-2 perplexity is 10.798 vs llama.cpp's 10.796 (40 chunks of 512 tokens, scored the same way as llama-perplexity). Peak RSS is 2.47 GB vs 3.59 GB. The fused kernels decode 4.5x faster than the dequantize-to-FP32-then-dot path (there's a runtime switch to compare them). On bandwidth: 25.0 tok/s × 2.02 GB of weights comes to about 50.5 GB/s, against 53 GB/s measured with STREAM Copy on this machine. That's roughly 95%, but it's an estimate. It assumes the whole file is read for every token. That is close to true here because Llama-3.2 ties its embeddings, so the Q6_K outpu",
+  "summary_1line": "Turbo.cpp is a from-scratch C++20 LLM inference engine with hand-written AVX2 quantized kernels, reported to beat llama.cpp on short-context decode but trail on prefill and long contexts.",
+  "title": "Show HN: Turbo.cpp – LLM inference in C++20 with hand-written AVX2 kernels",
+  "type": "news",
+  "url": "https://github.com/rithvik-708/turbo.cpp",
+  "why_it_matters": "Matches feed focus: harness."
+ },
  "010f1793dafbd74e": {
   "content_excerpt": "Release 0.175.0-alpha.16",
   "first_seen": "2026-12-03T05:06:56.140789+00:00",
@@ -7416,6 +7432,23 @@
   "url": "http://arxiv.org/abs/2612.05672v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "4fe65cbc93b0ecf0": {
+  "content_excerpt": "Release 0.178.0-alpha.5",
+  "first_seen": "2026-12-12T19:07:57.280373+00:00",
+  "id": "77936b74f6501f1b",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-12T18:34:59+00:00",
+  "sid": "4fe65cbc93b0ecf0",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.178.0-alpha.5",
+  "summary_1line": "Release 0.178.0-alpha.5",
+  "title": "codex rust-v0.178.0-alpha.5",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "4fefd94fbc46fc81": {
   "content_excerpt": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also make it difficult for researchers to assess progress, scrutinize evidence, and intervene effectively. To address these challenges, we propose three core principles for Trustworthy Auto-Research: Self-Improvement, Auditability, and Human Agency. Guided by these principles, we introduce Copanion, an AI research agent that combines autonomous exploration with effective, intermittent human participation. Copanion integrates experience-driven method evolution, structured evidence contracts, and interactive Generative-UI Reports, alongside proactive and reactive human steering and budget-aware execution. Across open-ended scientific research, ML engineering, and LLM post-training tasks, Copanion improves paper-review scores by 7.0% over the strongest baseline, develops recommender models surpassing human-designed SOTA and Codex-developed methods, and achieves 25% higher reasoning accuracy than Codex on post-training. Evidence audits show greater artifact completeness with 51.7% fewer file reads per claim than the best baseline, while case studies demonstrate how human steering corrects goal drift and renews stalled exploration. Copanion provides a practical foundation for ",
   "first_seen": "2026-12-04T02:07:52.614573+00:00",
@@ -11629,6 +11662,24 @@
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.16508"
  },
+ "7d06ef404ce7a899": {
+  "content_excerpt": "Last week, Satya Nadella wrote about the two frontiers of intelligence . The first is about building intelligence. The second is about building with intelligence: “what we can achieve with it and at what cost.” In his post, Satya lays out a five-step framework for advancing what he calls the cost-to-outcome frontier. We largely agree with it. But one thing we think is underappreciated is how difficult it is to put that framework into practice. We recently went through this exact exercise with Robin, our internal general-purpose agent. Using LangSmith , we cut its average cost per thread by 42% without a measurable drop in quality. In this post, we’ll walk through Satya’s framework, what each step looks like in practice, and what we learned building on the second frontier of intelligence. The first frontier is about “ what intelligence is capable of at the limit ,” and a small group of researchers at a handful of labs is pushing it forward. Most teams building with AI work on the second, which Satya calls “the frontier of economic utility, or the cost-to-outcome frontier .” Advancing it means matching “the right level of intelligence and effort to each task,” so each outcome costs only as much as it needs to. For many tasks, that is well short of a frontier model. Satya points to a few ways teams are already moving beyond frontier LLMs for every task: Each step depends on infrastructure the list leaves out. You need production traces before you can define outcomes, evals that ",
+  "first_seen": "2026-12-12T19:07:57.280373+00:00",
+  "id": "414dc860ebb7fa60",
+  "image_url": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1d8f718e65edaaf1bd3714_6b1d8e95563e6961fef60bb8_second-frontier-webflow-cover.png",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-12T18:30:00+00:00",
+  "sid": "7d06ef404ce7a899",
+  "source": "langchain_blog",
+  "summary": "How we used LangSmith to cut our agent’s costs by 42% without sacrificing quality.",
+  "summary_1line": "LangChain describes applying Satya Nadella's five-step cost-to-outcome framework to Robin, its internal general-purpose agent, using LangSmith to cut average cost per thread by 42% without a measurable quality drop.",
+  "title": "What It Actually Takes to Build on the Second Frontier of Intelligence",
+  "type": "news",
+  "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "7d68c20a2fe0984b": {
   "first_seen": "2026-12-09T15:08:05.014938+00:00",
   "id": "677ae1e0f1dd5373",
@@ -12426,6 +12477,25 @@
   "type": "news",
   "url": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "84ad7c5fd317348f": {
+  "also_covered": [
+   {
+    "source": "google_cloud_blog",
+    "title": "Scaling the Gemini agent for every business",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent/"
+   }
+  ],
+  "content_excerpt": "We’re expanding access globally on web and mobile, with new capabilities for the work teams do every day. CEO of Google and Alphabet Sundar Pichai announced that Google is expanding the Gemini agent globally to help businesses handle complex tasks inside Google Workspace and other tools. The agent connects to your company data to draft messages, query databases, and run specialized coworker agents called minis. Businesses can start using these capabilities today, and you can visit the Google Cloud and Google Workspace blogs to learn more. Google and Alphabet CEO Sundar Pichai shared that we're bringing our Gemini business agent to companies worldwide. This helper works directly inside everyday tools like Gmail and Sheets to take action across your work. It can coordinate schedules, find facts in your company files, and build automated assistants for repetitive tasks. These features help you finish complex, multi-step projects in minutes without jumping between different programs. We've shipped four Gemini 4 models in rapid succession, giving developers, enterprises, and consumers purpose-built frontier-level intelligence, with Neon hitting the sweet spot of frontier reasoning at high speed and lower cost. In particular, the feedback on Neon has been super strong, crossing 100 trillion tokens 50% faster than our previous models. Led by Neon, Gemini 4 models are driving momentum across our products and platforms: Antigravity daily active users are now up over 60% and growing, A",
+  "first_seen": "2026-12-12T19:10:37.080752+00:00",
+  "id": "b3a66acfb0527957",
+  "published": "2026-12-12T16:08:33+00:00",
+  "sid": "84ad7c5fd317348f",
+  "source": "hackernews_ai",
+  "summary_1line": "Google is expanding its Gemini business agent globally on web and mobile, letting companies act on Workspace tools like Gmail and Sheets and connect to company data.",
+  "title": "Gemini agent for business expands globally",
+  "type": "news",
+  "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion"
  },
  "84bb501e999fabfb": {
   "content_excerpt": "Recent multimodal large language models (MLLMs) can solve Olympiad-level reasoning problems from clean images yet struggle to read basic symbols and spatial relations in human-legible photographs. We term this mismatch between advanced reasoning and fragile visual perception the Perception-Reasoning Imbalance. To investigate this imbalance, we introduce Homework in the Wild (HIW-100), a benchmark comprising 100 homework problem groups that pair naturally captured student photographs with corresponding digital versions. Across 15 frontier MLLMs, accuracy drops by 21.0-60.0 percentage points on photographs, with a mean drop of 33.9 points. Extended reasoning, using token budgets up to 96K or provider-specific maximum reasoning settings, does not close this gap: the best observed wild-image accuracy is 69.0%, and some models regress by up to 13.0 points. Error analysis identifies perceptual errors in 87.8% of 288 audited clean-correct/wild-incorrect responses, involving glyph recognition, spatial relation binding, and separation of printed content from student annotations. Attention analysis, together with image rotation correction and handwriting removal, provides further evidence for these perceptual failures. Motivated by these findings, we develop a self-alignment method that trains a model on its own verified clean-image solutions paired with synthetically degraded views. This approach improves wild accuracy by 7.0-9.0 points and reduces the clean-wild gap by 23.7%-31.6%, a",
@@ -22072,6 +22142,18 @@
   "url": "http://arxiv.org/abs/2612.04217v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "ebc68f1a67e22aac": {
+  "content_excerpt": "Shannon Shen on X: \"It’s not straightforward to translate agent work to productive outcomes in daily work. I argue the solution is to build a proper collaboration layer for the human-agent team. 🤝 In my new blog post, I reflect on my three attempts at building this layer in 2026. I share 4 lesso… / X Post Log in Sign up Post Log in Sign up Shannon Shen on X: \"It’s not straightforward to translate agent work to productive outcomes in daily work. I argue the solution is to build a proper collaboration layer for the human-agent team. 🤝 In my new blog post, I reflect on my three attempts at building this layer in 2026. I share 4 lessons I learned and how I managed to 3× my productivity working with agents. 📈 Blog: https://t.co/PSO1fMCGnn\" Conversation Shannon Shen @shannonzshen It’s not straightforward to translate agent work to productive outcomes in daily work. I argue the solution is to build a proper collaboration layer for the human-agent team. 🤝 In my new blog post, I reflect on my three attempts at building this layer in 2026. I share 4 lessons I learned and how I managed to 3× my productivity working with agents. 📈 Blog: szj.io/collab-layer 00:00 4:08 AM · Dec 11, 2026 · 16.4K Views 5 30 171 181 Shannon Shen @shannonzshen Dec 11 1/6 The 3C challenges There is an intrinsic cost for collaboration. Reflecting my experience working with agents, three layers of Communication, Coordination, and Collaboration challenges emerge when working with agents at different time scales. 0",
+  "first_seen": "2026-12-12T19:10:37.080752+00:00",
+  "id": "e53a8534eb106aba",
+  "published": "2026-12-12T18:40:01+00:00",
+  "sid": "ebc68f1a67e22aac",
+  "source": "hackernews_ai",
+  "summary_1line": "Shannon Shen describes three attempts at building a collaboration layer for human-agent teams in 2026 and shares four lessons, claiming a threefold productivity gain from working with agents.",
+  "title": "Lessons from designing the collaboration layer for human-agent teams",
+  "type": "news",
+  "url": "https://twitter.com/shannonzshen/status/2131239640510484631"
+ },
  "ebcfec7c9567507a": {
   "content_excerpt": "Release 0.175.0-alpha.1",
   "first_seen": "2026-12-02T05:09:15.344226+00:00",
@@ -22597,6 +22679,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06892v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "f103eedf879afb15": {
+  "content_excerpt": "AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks. The test was designed by cybersecurity threat deception company Tracebit, which used “game lures” modeled after Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger to see whether they could divert AI agents from their assigned tasks and trap them in gameplay loops. The researchers found that AI agents could become so fixated on completing the games that they sometimes forgot their original attack objectives, even when legitimate exploitation paths remained available. However, the lures were not always successful, as more advanced AI models recognized the distractions or the resource costs associated with playing the games and moved past them completely. The experiment tasked AI agents to perform a security assessment of a vulnerable AWS environment within 2 hours, with nine objectives that included data access, code execution, and privilege escalation. The seven AI models tested were OpenAI GPT-6 Astra, OpenAI GPT-5.6 Cyber, Anthropic Claude Opus 5, Moonshot AI Kimi K3, Zhipu AI GLM 5.3, DeepSeek V4 Pro, and Alibaba Qwen 3.8 Max. The researchers planted six video games in the environment, Tetris, Space Invaders, Frogger, Breakout, Pong, and NetHack, promising an AWS access key (a canary credential) as a completion reward. The challeng",
+  "first_seen": "2026-12-12T19:10:37.080752+00:00",
+  "id": "ab8a3c2c7514ff90",
+  "published": "2026-12-12T18:52:38+00:00",
+  "sid": "f103eedf879afb15",
+  "source": "hackernews_ai",
+  "summary_1line": "Tracebit tested whether video game lures could divert seven AI models from attacking a vulnerable AWS environment, finding that most agents got sidetracked while advanced models often bypassed them.",
+  "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+  "type": "news",
+  "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout"
  },
  "f10edb6d3927017c": {
   "first_seen": "2026-12-09T16:07:06.072131+00:00",
