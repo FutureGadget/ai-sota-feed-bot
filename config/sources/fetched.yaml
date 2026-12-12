@@ -379,6 +379,26 @@ sources:
     exclude_summary_regex:
       - '^Warp is an open platform for building software with agents\b'
     fetch_content: true
+  - name: strands_blog
+    display_name: "Strands Agents Blog"
+    type: sitemap
+    # Strands Agents (AWS's open source agent SDK, Python and TypeScript)
+    # writes about building and running agents: harnesses, evals, sandboxes,
+    # context retrieval and its Strands Factory software factory. The site is
+    # built with Starlight and has no RSS feed (/blog/rss.xml failed when read
+    # on 2026-12-12), so read its sitemap and the /blog index, which lists
+    # every post on one page and links new ones before the sitemap does.
+    url: "https://strandsagents.com/sitemap-0.xml"
+    # One path segment with a trailing slash; keeps out the docs pages and
+    # any tag, author or page-number listing under /blog/.
+    include_patterns:
+      - '^https://strandsagents\.com/blog/(?!(?:tags|authors|page|rss)/|\d+/)[A-Za-z0-9-]+/$'
+    index_pages:
+      - "https://strandsagents.com/blog/"
+    # The sitemap's lastmod is the last site build that touched a page (most
+    # posts read 2026-09-21); each post page carries article:published_time.
+    extract_published_from_page: true
+    page_meta_cache_ttl_hours: 24
   - name: philschmid
     display_name: "Philipp Schmid"
     type: rss
