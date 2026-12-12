@@ -1,8 +1,10 @@
 // llm-digest.com site Worker: replaces the Vercel deployment.
 //
 // - Static pages/assets come from the bundled assets (public/ staged by
-//   scripts/vercel_build.py); unmatched paths fall through here and get the
-//   same rewrites vercel.json applied.
+//   scripts/build_site.py). Leaf pages (/story/<id>, /daily/<date>, ...) sit at
+//   their own URLs and are served before this Worker runs; unmatched paths
+//   (shells, indexes, locale homes) fall through here and get the rewrites
+//   vercel.json applied.
 // - /api/* (plus /s and /rss.xml) run the exact handlers from ../api/*.js,
 //   reading JSON data from R2 via the injected data source instead of disk.
 // - GET API responses are cached at the edge (Vercel's s-maxage=300 parity).
@@ -121,7 +123,11 @@ async function preloadForApi(pathname, searchParams) {
 }
 
 // vercel.json rewrites, in the same order. Only reached when no asset matched
-// the request path (Vercel likewise checks the filesystem first).
+// the request path (Vercel likewise checks the filesystem first). Targets name
+// the file under public/; assetRequestPath turns one into the path the asset
+// layer serves it at. Leaf pages that scripts/build_site.py moved to their
+// URLs (LEAF_PAGE_DIRS) normally never reach their rows here; a row still
+// answers a missing page with the asset layer's 404.
 const STATIC_REWRITES = [
   [/^\/$/, '/web/index.html'],
   [/^\/ko\/?$/, '/web/ko/index.html'],
@@ -207,6 +213,16 @@ const STATIC_REWRITES = [
   [/^\/llm-guide\.txt$/, '/web/llm-guide.txt'],
 ];
 
+// html_handling "auto-trailing-slash" serves X.html at /X and X/index.html at
+// /X/, and answers a request that names the .html file with a redirect, which
+// this Worker would pass to the reader. Ask for the file by the path that
+// serves it. (/web/daily and /web/daily/ are daily.html and daily/index.html.)
+function assetRequestPath(file) {
+  if (file.endsWith('/index.html')) return file.slice(0, -'index.html'.length);
+  if (file.endsWith('.html')) return file.slice(0, -'.html'.length);
+  return file;
+}
+
 const LAB_PATH_RE = /^\/(?:web\/)?lab-artifacts\//;
 const DEFAULT_API_CACHE = 's-maxage=300, stale-while-revalidate=3600';
 // The cache returns a copy with the zone's browser lifetime added to
@@ -235,7 +251,8 @@ async function handleApi(request, env, ctx) {
       ? '/api/rss'
       : url.pathname;
 
-  // Edge-cache GETs so bot traffic doesn't burn Worker requests.
+  // Edge-cache GETs so bots don't rerun the handlers. A hit still counts as a
+  // Worker request: this code runs to look the reply up.
   const cacheable = request.method === 'GET';
   if (cacheable) {
     const cached = await caches.default.match(request);
@@ -318,7 +335,7 @@ export default {
         const match = url.pathname.match(pattern);
         if (!match) continue;
         const rewritten = typeof target === 'function' ? target(match) : target;
-        const assetUrl = new URL(rewritten, url.origin);
+        const assetUrl = new URL(assetRequestPath(rewritten), url.origin);
         assetUrl.search = url.search;
         return await env.ASSETS.fetch(new Request(assetUrl, request));
       }

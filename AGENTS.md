@@ -1162,9 +1162,17 @@ the reader order, `lib/reader-order.js`; spec
   back and rewritten unchanged on every deploy from 2026-11-02 to 2026-11-10.
   The build now empties the directory first and `.gitignore` excludes it.
 - **Page routes live in one table: `worker/src/index.js` `STATIC_REWRITES`.**
-  Unmatched paths have no asset fallback (`html_handling: none`), so a missing
-  route 404s in production with no error anywhere. Add the route, then a test
-  like `tests/test_skills_pages.py::test_skills_routes_exist_in_the_worker_table`.
+  A path with no asset and no route 404s in production with no error anywhere.
+  Add the route, then a test like
+  `tests/test_skills_pages.py::test_skills_routes_exist_in_the_worker_table`.
+- **Leaf pages are served as static assets, not by the Worker.** Every request
+  the Worker runs for counts toward the Workers Free plan's 100,000 a day, and
+  crawlers reading the ~11k story pages used 93% of it on 2026-12-11.
+  `scripts/build_site.py` moves each `LEAF_PAGE_DIRS` page to its own URL
+  (`public/story/<id>.html`), and `html_handling: auto-trailing-slash` serves
+  `/story/<id>` before the Worker runs. A new one-file-per-URL page directory
+  goes in `LEAF_PAGE_DIRS`; `tests/test_leaf_pages.py` checks it against the
+  route table.
 - **The skill census stores metadata, never skill content.** `SKILL.md` bodies
   are fetched by nothing (`collect_skills.py` reads tree listings only), and the
   committed `data/skills/repos.json` keeps a name + copy count per skill plus
