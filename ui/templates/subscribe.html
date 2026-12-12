@@ -42,12 +42,6 @@
       try {
         const url = new URL(String(rawHref || ''), 'https://www.llm-digest.com');
         const clean = new URLSearchParams();
-        const ref = String(url.searchParams.get('ref') || '').trim();
-        const labId = String(url.searchParams.get('lab_id') || '').trim();
-        if (ref === 'skill_lab') {
-          clean.set('ref', ref);
-          if (/^lab-[a-z0-9][a-z0-9-]{0,76}$/.test(labId)) clean.set('lab_id', labId);
-        }
         const lang = String(url.searchParams.get('lang') || '').trim();
         if (['en', 'ko', 'ru', 'zh-tw'].includes(lang)) clean.set('lang', lang);
         const time = String(url.searchParams.get('time') || '').trim();
@@ -188,8 +182,6 @@
   <script>
     const EMAIL_SUBSCRIBED_KEY = 'ai_feed_email_subscribed_v1';
     const NUDGE_DONE_KEY = 'ai_feed_subscribe_nudge_done_v1';
-    const ALLOWED_SUBSCRIBE_REFS = new Set(['skill_lab']);
-    const LAB_ID_RE = /^lab-[a-z0-9][a-z0-9-]{0,76}$/;
 
     // The email-digest workflow sends on fixed UTC crons (daily brief 23:00 UTC;
     // weekly recap Friday 23:00 UTC — see .github/workflows/email-digest.yml).
@@ -246,15 +238,6 @@
       } catch {
         return '';
       }
-    }
-
-    function subscribeAttribution() {
-      const params = new URLSearchParams(window.location.search);
-      const rawRef = String(params.get('ref') || '').trim();
-      const ref = ALLOWED_SUBSCRIBE_REFS.has(rawRef) ? rawRef : null;
-      const rawLabId = String(params.get('lab_id') || '').trim();
-      const labId = ref === 'skill_lab' && LAB_ID_RE.test(rawLabId) ? rawLabId : null;
-      return { ref, labId };
     }
 
     // The email edition: ?lang=<code> (email footers link here with it), else
@@ -324,27 +307,21 @@
     })();
 
     function captureSubscribeSuccess(weeklyOnly, locale, sendTime) {
-      const attribution = subscribeAttribution();
       try {
         window.aiFeedPostHog?.capture?.('subscribe_success', {
           locale: locale || 'en',
           send_time: sendTime || 'kst',
           cadence: weeklyOnly ? 'weekly' : 'both',
-          ref: attribution.ref,
-          lab_id: attribution.labId,
         });
       } catch {}
     }
 
     function captureSubscribeUpdate(weeklyOnly, locale, sendTime) {
-      const attribution = subscribeAttribution();
       try {
         window.aiFeedPostHog?.capture?.('subscribe_update', {
           locale: locale || 'en',
           send_time: sendTime || 'kst',
           cadence: weeklyOnly ? 'weekly' : 'both',
-          ref: attribution.ref,
-          lab_id: attribution.labId,
         });
       } catch {}
     }
@@ -354,12 +331,8 @@
     }
 
     function captureExternalHandoff() {
-      const attribution = subscribeAttribution();
       try {
-        window.aiFeedPostHog?.capture?.('subscribe_external_handoff', {
-          ref: attribution.ref,
-          lab_id: attribution.labId,
-        });
+        window.aiFeedPostHog?.capture?.('subscribe_external_handoff');
       } catch {}
     }
 

@@ -117,19 +117,6 @@
         "playbook.headlineMany": "{count} changes worth making",
         "playbook.headlineOne": "{count} change worth making",
         "playbook.kicker": "Agent change log · {date}",
-        "playbook.lab.condition": "Condition",
-        "playbook.lab.fullSkill": "Full skill",
-        "playbook.lab.inspect": "Inspect the runs →",
-        "playbook.lab.kicker": "Agent Skill Lab · Pilot {edition}/{size}",
-        "playbook.lab.minimal": "Minimal instructions",
-        "playbook.lab.name": "Agent Skill Lab",
-        "playbook.lab.next": "Get the next result",
-        "playbook.lab.noResults": "Protocol · no results yet",
-        "playbook.lab.noSkill": "No skill",
-        "playbook.lab.passed": "{passed}/{total} passed",
-        "playbook.lab.protocol": "Read the protocol →",
-        "playbook.lab.protocolCondition": "Protocol condition",
-        "playbook.lab.verdict": "60-second verdict",
         "playbook.metaMany": "{date} · {count} changes to apply",
         "playbook.metaOne": "{date} · {count} change to apply",
         "playbook.next": "Next edition",
@@ -223,7 +210,6 @@
         "updates.opened": "Opened",
         "updates.published": "Published {date}",
         "updates.sectionLabel": "Section",
-        "updates.skillLab": "Skill Lab",
         "updates.unavailable": "Updates are temporarily unavailable. Browse the Editor’s Desk sections or reload to try again.",
         "updates.updated": "Updated",
         "updates.updatedOn": "Updated {date}",
@@ -312,40 +298,6 @@
       text-transform: none; margin-right:.7rem; }
     .pb-covers .sep { color:var(--separator); margin:0 .35rem; }
 
-    /* Skill Lab is a bounded field note inside Playbook, not a new section. */
-    .pb-lab-slot[hidden] { display:none; }
-    .pb-lab { margin:0 0 2rem; padding:1.15rem 1.25rem 1.25rem;
-      border-top:1px solid var(--border); border-right:1px solid var(--border);
-      border-bottom:1px solid var(--border); border: 1px solid color-mix(in srgb, var(--apply-edge) 35%, var(--border));
-      background:var(--apply-wash); border-radius: 12px; }
-    .pb-lab-kicker { margin:0 0 .45rem; color:var(--accent);
-      font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; }
-    .pb-lab h2 { margin:0; font-family:var(--font-display);
-      font-size:calc(clamp(1.65rem,3.8vw,2.25rem) * var(--display-scale, 1)); line-height:max(1, var(--lead-floor, 0)); letter-spacing:calc(-.025em * var(--tight, 1)); }
-    .pb-lab-question { max-width:46rem; margin:.65rem 0 0; font-size:1rem;
-      line-height:calc(1.5 + var(--lead, 0)); font-weight:600; }
-    .pb-lab-status { display:block; margin:.8rem 0 .2rem; color:var(--lab-signal);
-      font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; }
-    .pb-lab-lead { max-width:46rem; margin:0; color:var(--lab-muted); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
-    .pb-lab-conditions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:0; margin:1rem 0 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-    .pb-lab-condition { min-width:0; padding:.75rem .8rem; border-right:1px solid var(--border); }
-    .pb-lab-condition:last-child { border-right:0; }
-    .pb-lab-condition b { display:block; color:var(--fg);
-      font-family:var(--font-mono); font-size: .8125rem;
-      letter-spacing: 0; text-transform: none; }
-    .pb-lab-condition strong { display:block; margin:.2rem 0; color:var(--lab-signal);
-      font-family:var(--font-display); font-size:1.15rem; }
-    .pb-lab-condition span { display:block; color:var(--lab-muted); font-size:.8125rem; line-height:calc(1.45 + var(--lead, 0)); }
-    .pb-lab-actions { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin:1rem 0 0; }
-    .pb-lab-actions a { min-height:44px; display:inline-flex; align-items:center;
-      font-family:var(--font-mono); font-size:.75rem;
-      font-weight:700; letter-spacing:.04em; text-decoration:none; }
-    .pb-lab-actions a:first-child { padding:0 .85rem; color:var(--on-accent); background:var(--accent); }
-    .pb-lab-actions a:last-child { color:var(--accent); }
-
     /* The change records. */
     .pb-list { border-top:1px solid var(--border); margin:1.7rem 0 0; }
     .pb-record { display:grid; grid-template-columns:minmax(8.5rem,.4fr) minmax(0,1.6fr);
@@ -407,10 +359,6 @@
       .pb-headline { font-size:calc(2.7rem * var(--display-scale, 1)); }
       .pb-record { grid-template-columns:1fr; gap:.75rem; padding:1.4rem 0; }
       .pb-rail { flex-direction:row; align-items:center; flex-wrap:wrap; gap:.8rem 1.2rem; }
-      .pb-lab { padding:1rem; }
-      .pb-lab-conditions { grid-template-columns:1fr; }
-      .pb-lab-condition { border-right:0; border-bottom:1px solid var(--border); }
-      .pb-lab-condition:last-child { border-bottom:0; }
       .archive { width:100%; margin-left:0; }
       .archive select { flex:1; }
     }
@@ -461,7 +409,6 @@
           <select id="archive" aria-label="Choose edition"></select>
         </label>
         <a id="archiveNext" href="/playbook" aria-label="Next edition"><span class="ico ico-chevron-right" aria-hidden="true"></span></a>
-        <a href="/playbook/lab/latest?ref=playbook_header" aria-label="Open the latest Agent Skill Lab record">Skill Lab</a>
       </div>
     </header>
 
@@ -695,114 +642,6 @@
       }</p>`;
     }
 
-    const LAB_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
-    const SKILL_LAB_FEATURE_THRESHOLD = 0.35;
-    const LAB_CONDITION_LABELS = {
-      'no-skill': t('playbook.lab.noSkill'),
-      'minimal-instructions': t('playbook.lab.minimal'),
-      'full-skill': t('playbook.lab.fullSkill'),
-    };
-    const labFeatureViews = new Set();
-
-    function skillLabMeetsVisibility(entries, threshold) {
-      return entries.some((entry) =>
-        entry.isIntersecting && entry.intersectionRatio >= threshold);
-    }
-
-    function captureSkillLab(event, lab, placement) {
-      try {
-        window.aiFeedPostHog?.capture?.(event, {
-          lab_id: String(lab?.id || '').slice(0, 80) || null,
-          pilot_edition: Number.isInteger(lab?.pilot_edition) ? lab.pilot_edition : null,
-          placement,
-        });
-      } catch {}
-    }
-
-    function observeSkillLabFeature(slot, lab) {
-      const key = String(lab.id || '');
-      if (!key || labFeatureViews.has(key)) return;
-      const capture = () => {
-        if (labFeatureViews.has(key)) return;
-        labFeatureViews.add(key);
-        captureSkillLab('skill_lab_feature_view', lab, 'playbook_home');
-      };
-      if (!('IntersectionObserver' in window)) {
-        capture();
-        return;
-      }
-      const observer = new IntersectionObserver((entries) => {
-        if (!skillLabMeetsVisibility(entries, SKILL_LAB_FEATURE_THRESHOLD)) return;
-        observer.disconnect();
-        capture();
-      }, { threshold: SKILL_LAB_FEATURE_THRESHOLD });
-      observer.observe(slot);
-    }
-
-    function labConditionHtml(condition, state) {
-      const id = String(condition?.id || '');
-      const label = LAB_CONDITION_LABELS[id] || condition?.label || t('playbook.lab.condition');
-      const runs = Array.isArray(condition?.runs) ? condition.runs : [];
-      const passed = runs.filter((run) => run?.success === true).length;
-      const outcome = state === 'published'
-        ? t('playbook.lab.passed', { passed, total: runs.length })
-        : t('playbook.lab.protocolCondition');
-      const note = state === 'published' ? condition?.finding : condition?.setup;
-      return `<div class="pb-lab-condition"><b>${esc(label)}</b>` +
-        `<strong>${esc(outcome)}</strong><span>${esc(note || '')}</span></div>`;
-    }
-
-    function renderSkillLabFeature(lab) {
-      const slot = document.getElementById('skillLabFeature');
-      if (!slot) return;
-      const slug = String(lab?.slug || '');
-      const edition = Number(lab?.pilot_edition);
-      const state = String(lab?.state || '');
-      const conditions = Array.isArray(lab?.method?.conditions) ? lab.method.conditions : [];
-      if (!LAB_SLUG_RE.test(slug) || !Number.isInteger(edition)
-          || !['protocol', 'published'].includes(state) || conditions.length !== 3) {
-        slot.hidden = true;
-        slot.replaceChildren();
-        return;
-      }
-      const detailHref = `/playbook/lab/${encodeURIComponent(slug)}?ref=playbook_home`;
-      const subscribeHref = `${localHref('/subscribe')}?ref=skill_lab&lab_id=${encodeURIComponent(String(lab.id || ''))}`;
-      const status = state === 'published' ? t('playbook.lab.verdict') : t('playbook.lab.noResults');
-      const lead = state === 'published' ? lab.verdict : lab.summary;
-      slot.innerHTML = `<article class="pb-lab" aria-labelledby="skillLabTitle">
-        <p class="pb-lab-kicker">${esc(t('playbook.lab.kicker', { edition, size: Number(lab.pilot_size) || 3 }))}</p>
-        <h2 id="skillLabTitle">${esc(lab.title || t('playbook.lab.name'))}</h2>
-        <p class="pb-lab-question">${esc(lab.question || '')}</p>
-        <span class="pb-lab-status">${esc(status)}</span>
-        <p class="pb-lab-lead">${esc(lead || '')}</p>
-        <div class="pb-lab-conditions">${conditions.map((condition) => labConditionHtml(condition, state)).join('')}</div>
-        <div class="pb-lab-actions">
-          <a href="${detailHref}" data-skill-lab-open="${esc(String(lab.id || ''))}" data-skill-lab-edition="${edition}">${esc(state === 'published' ? t('playbook.lab.inspect') : t('playbook.lab.protocol'))}</a>
-          <a href="${esc(subscribeHref)}" data-subscribe-channel="email" data-subscribe-placement="skill_lab_teaser">${esc(t('playbook.lab.next'))}</a>
-        </div>
-      </article>`;
-      slot.hidden = false;
-      observeSkillLabFeature(slot, lab);
-    }
-
-    async function loadSkillLabFeature() {
-      const slot = document.getElementById('skillLabFeature');
-      if (!slot) return;
-      slot.hidden = true;
-      slot.replaceChildren();
-      try {
-        let response = await fetch('/api/playbook?lab=latest', { headers: { accept: 'application/json' } });
-        if (response.status === 404 && isLocal()) {
-          response = await fetch('/data/playbook/lab/latest.json', { cache: 'no-store' });
-        }
-        if (!response.ok) return;
-        renderSkillLabFeature(await response.json());
-      } catch {
-        slot.hidden = true;
-        slot.replaceChildren();
-      }
-    }
-
     function renderEdition(edition) {
       document.title = `${edition.title || t('playbook.title')} | LLM Digest`;
       document.getElementById('jsonLink').href = apiUrl(`date=${encodeURIComponent(edition.date)}`);
@@ -830,7 +669,6 @@
           ${intro.length ? `<div class="pb-intro">${intro.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
           ${renderCovers(cards)}
         </section>
-        <section id="skillLabFeature" class="pb-lab-slot" hidden></section>
         ${n
           ? `<div class="pb-list">${cards.map(renderRecord).join('')}</div>
              <p class="pb-end">${esc(n === 1 ? t('playbook.endOne', { count: n }) : t('playbook.endMany', { count: n }))}</p>`
@@ -900,7 +738,6 @@
           document.documentElement.dataset.editorialOpened = `/playbook/${edition.date}`;
           document.dispatchEvent(new CustomEvent('editorial:opened', { detail: { href: `/playbook/${edition.date}` } }));
         }
-        if (!date) loadSkillLabFeature();
         loadArchive(edition.date);
       } catch (err) {
         console.error(err);

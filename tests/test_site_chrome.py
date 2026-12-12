@@ -318,7 +318,6 @@ class SiteChromeContractTest(unittest.TestCase):
             "models.html": "radar",
             "playbook.html": "edition",
             "ko/playbook.html": "edition",
-            "playbook-lab.html": "labRecord",
         }
         for filename, section in shells.items():
             with self.subTest(filename=filename):
@@ -516,7 +515,6 @@ THEMED_SOURCES = (
     "web/weekly.html",
     "web/storyline.html",
     "ui/templates/playbook.html",
-    "web/playbook-lab.html",
     "web/voices.html",
     "web/subscribe.html",
     "web/updates.html",
@@ -578,7 +576,6 @@ TYPE_SOURCES = (
     "web/daily.html",
     "web/weekly.html",
     "web/storyline.html",
-    "web/playbook-lab.html",
     "web/voices.html",
     "web/updates.html",
     "web/models.html",

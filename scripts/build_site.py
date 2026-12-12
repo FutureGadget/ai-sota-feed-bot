@@ -9,8 +9,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from pipeline.build_skill_lab import referenced_same_origin_artifacts  # noqa: E402
 
 PUBLIC_DIR = ROOT / "public"
 PUBLIC_WEB_DIR = PUBLIC_DIR / "web"
@@ -47,27 +45,11 @@ LEAF_PAGE_DIRS = tuple(
 )
 
 
-def stage_skill_lab_artifacts(sources: list[Path]) -> None:
-    """Stage only evidence referenced by validated Lab records."""
-    source_root = (ROOT / "web" / "lab-artifacts").resolve()
-    targets = (PUBLIC_DIR / "lab-artifacts", PUBLIC_WEB_DIR / "lab-artifacts")
-    for target in targets:
-        if target.exists():
-            shutil.rmtree(target)
-    for source in sources:
-        relative = source.resolve().relative_to(source_root)
-        for target in targets:
-            destination = target / relative
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, destination)
-    print(f"site Lab artifacts staged: {len(sources)} referenced files")
-
-
-# Top-level folders of web/ that are not copied to public/web/. lab-artifacts
-# is staged by stage_skill_lab_artifacts. og/ is staged to /og/ below, which is
-# the only address pages use for share images; a second copy under /web/og/
-# would only count against the Workers Free cap of 20,000 files per deploy.
-WEB_COPY_SKIP = ("lab-artifacts", "og")
+# Top-level folders of web/ that are not copied to public/web/. og/ is staged
+# to /og/ below, which is the only address pages use for share images; a second
+# copy under /web/og/ would only count against the Workers Free cap of 20,000
+# files per deploy.
+WEB_COPY_SKIP = ("og",)
 
 
 def web_copy_ignore(web_root):
@@ -104,14 +86,6 @@ def stage_leaf_pages(public_dir: Path = PUBLIC_DIR) -> int:
 
 
 def main() -> None:
-    # Lab records are authored source data. Refuse to publish if their validated
-    # index or latest snapshot is missing or stale relative to those sources.
-    subprocess.run(
-        [sys.executable, "pipeline/build_skill_lab.py", "--check"],
-        cwd=ROOT,
-        check=True,
-    )
-    lab_artifacts = referenced_same_origin_artifacts()
     # The wiki and Foundations indexes are published as committed: the
     # translations were written for them. Compiled here they would take story
     # titles and storyline labels from the hourly feed's store as it is now, and
@@ -130,7 +104,6 @@ def main() -> None:
         PUBLIC_WEB_DIR,
         ignore=web_copy_ignore(ROOT / "web"),
     )
-    stage_skill_lab_artifacts(lab_artifacts)
     print(f"site static output staged: {PUBLIC_WEB_DIR}")
     print(f"site leaf pages staged at their URLs: {stage_leaf_pages()} files")
 

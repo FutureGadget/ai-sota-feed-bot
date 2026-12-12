@@ -28,13 +28,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import html
 import json
 import os
 import re
 import sys
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
 
@@ -43,10 +42,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pipeline.build_skill_lab import (  # noqa: E402
-    build_store as validate_skill_lab_store,
-    validate_record as validate_skill_lab_record,
-)
 from pipeline import story_store  # noqa: E402
 from pipeline.story_store import story_sid  # noqa: E402
 sys.path.insert(0, str(ROOT / "pipeline"))
@@ -79,25 +74,6 @@ from publish.email_design import (  # noqa: E402
 import resend_topics  # noqa: E402
 
 STATE_PATH = ROOT / "data" / "email" / "state.json"
-SKILL_LAB_DIR = ROOT / "data" / "playbook" / "lab"
-SKILL_LAB_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
-SKILL_LAB_ID_RE = re.compile(r"^lab-[a-z0-9][a-z0-9-]{0,76}$")
-SKILL_LAB_SHA256_RE = re.compile(r"^[a-f0-9]{64}$")
-SKILL_LAB_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-SKILL_LAB_SUMMARY_FIELDS = (
-    "schema_version",
-    "id",
-    "slug",
-    "pilot_edition",
-    "pilot_size",
-    "state",
-    "date",
-    "generated_at",
-    "featured_until",
-    "title",
-    "question",
-    "summary",
-)
 DEFAULTS = {
     "enabled": False,
     "provider": "buttondown",
@@ -839,49 +815,11 @@ def render_community_email(cfg: dict, kind: str, edition: str, locale: str = "en
     )
 
 
-def render_skill_lab_email(cfg: dict, lab: dict | None) -> str:
-    """Render one bounded weekly Skill Lab promotion, or nothing."""
-    if not isinstance(lab, dict):
-        return ""
-    slug = str(lab.get("slug") or "")
-    state = str(lab.get("state") or "")
-    edition = lab.get("pilot_edition")
-    size = lab.get("pilot_size")
-    if not SKILL_LAB_SLUG_RE.match(slug) or state not in {"protocol", "published"}:
-        return ""
-    if not isinstance(edition, int) or not isinstance(size, int):
-        return ""
-    st = styles("en")
-    base = cfg["site_base"].rstrip("/")
-    source = quote(str(cfg.get("utm_source") or "email"), safe="")
-    detail_url = (
-        f"{base}/playbook/lab/{slug}?utm_source={source}"
-        f"&utm_medium=email&utm_campaign=skill_lab_{edition}&ref=weekly_email"
-    )
-    lead = lab.get("verdict") if state == "published" else lab.get("summary")
-
-    def copy(key: str, **kw) -> str:
-        return _t("en", key, group="skill_lab", **kw)
-
-    return table(
-        f'<tr><td style="padding:14px 16px;{st["card"]}">'
-        f'<div style="{st["kicker"]}">{html.escape(copy("kicker", edition=edition, size=size))}</div>'
-        f'<div style="margin-top:4px;{st["item"]}">{html.escape(clean(str(lab.get("title") or copy("title")), 120))}</div>'
-        f'<div style="margin-top:8px;{st["kicker_accent"]}">{html.escape(copy("status_" + state))}</div>'
-        f'<div style="margin-top:2px;{st["body"]}">{html.escape(clamp_sentences(str(lead or ""), 240))}</div>'
-        f'<div style="margin-top:4px;font-size:{TYPE["body"]}px;line-height:1.5"><a href="{html.escape(detail_url)}" '
-        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{keep_arrow(copy("cta_" + state))}</a></div>'
-        "</td></tr>",
-        "margin:40px 0 0",
-    )
-
-
 def render_weekly(
     cfg: dict,
     wk: dict,
     threads: list[dict],
     wiki: list[dict],
-    skill_lab: dict | None = None,
     locale: str = "en",
     slot: str = "kst",
 ) -> tuple[str, str]:
@@ -965,7 +903,6 @@ def render_weekly(
     )
     pre = clean(highlights[0], 110) if highlights else clean(" ".join(intro[:1]), 110)
     preheader = html.escape(f"{pre}{_t(locale, 'weekly_preheader_tail')}")
-    skill_lab_html = render_skill_lab_email(cfg, skill_lab)
     community_html = render_community_email(cfg, "weekly", str(wk.get("week") or ""), locale)
     video_html = video_link_html(cfg, wk, site_path(locale, f"/weekly/{wk.get('week','')}"), _t(locale, "video_weekly"))
     inner = f"""\
@@ -981,7 +918,6 @@ def render_weekly(
   {fav_html}
   {thread_html}
   {wiki_html}
-  {skill_lab_html}
   {end_marker_html(locale, "caught_up_weekly")}
   {share_html(cfg, weekly_page, title, locale, "share_body_weekly")}
   {footer}
@@ -1016,7 +952,7 @@ def edition_state_key(kind: str, locale: str, slot: str = "kst") -> str:
 
 def slot_view(state: dict, slot: str) -> dict:
     """The state an edition at ``slot`` builds from: the US-morning edition
-    keeps its own storyline and Skill Lab cursors, so the earlier send does
+    keeps its own storyline cursor, so the earlier send does
     not use them up. Its storyline cursor starts from the shared one."""
     if slot == "kst":
         return state
@@ -1235,114 +1171,14 @@ def _latest_weekly() -> dict | None:
         return None
 
 
-def _skill_lab_date(value: object) -> date | None:
-    raw = str(value or "")
-    if not SKILL_LAB_DATE_RE.match(raw):
-        return None
-    try:
-        return date.fromisoformat(raw)
-    except ValueError:
-        return None
-
-
-def _valid_skill_lab_summary(row: object) -> bool:
-    return (
-        isinstance(row, dict)
-        and row.get("schema_version") == 1
-        and SKILL_LAB_ID_RE.match(str(row.get("id") or "")) is not None
-        and SKILL_LAB_SLUG_RE.match(str(row.get("slug") or "")) is not None
-        and isinstance(row.get("pilot_edition"), int)
-        and not isinstance(row.get("pilot_edition"), bool)
-        and 0 <= row["pilot_edition"] <= 3
-        and row.get("pilot_size") == 3
-        and row.get("state") in {"protocol", "published"}
-        and _skill_lab_date(row.get("date")) is not None
-        and _skill_lab_date(row.get("featured_until")) is not None
-        and SKILL_LAB_SHA256_RE.match(str(row.get("content_sha256") or "")) is not None
-        and row.get("url") == f"/playbook/lab/{row.get('slug')}"
-    )
-
-
-def _sent_skill_lab_ids(state: dict | None) -> set[str]:
-    weekly = state.get("weekly", {}) if isinstance(state, dict) else {}
-    raw_ids = weekly.get("sent_skill_lab_ids", []) if isinstance(weekly, dict) else []
-    if not isinstance(raw_ids, list):
-        return set()
-    return {
-        item
-        for item in raw_ids
-        if isinstance(item, str) and SKILL_LAB_ID_RE.match(item)
-    }
-
-
-def advance_weekly_state(state: dict, week_key: str, skill_lab_id: str = "") -> None:
-    """Advance weekly idempotency and the small, PII-free Lab send cursor."""
+def advance_weekly_state(state: dict, week_key: str) -> None:
+    """Advance the weekly idempotency cursor."""
     weekly = state.get("weekly", {})
     weekly = dict(weekly) if isinstance(weekly, dict) else {}
-    raw_ids = weekly.get("sent_skill_lab_ids", [])
-    sent_ids: list[str] = []
-    if isinstance(raw_ids, list):
-        for item in raw_ids:
-            if (
-                isinstance(item, str)
-                and SKILL_LAB_ID_RE.match(item)
-                and item not in sent_ids
-            ):
-                sent_ids.append(item)
-    if SKILL_LAB_ID_RE.match(skill_lab_id) and skill_lab_id not in sent_ids:
-        sent_ids.append(skill_lab_id)
+    # The retired Skill Lab send cursor is dropped on the next send.
+    weekly.pop("sent_skill_lab_ids", None)
     weekly["last_sent_week"] = week_key
-    weekly["sent_skill_lab_ids"] = sent_ids[-4:]
     state["weekly"] = weekly
-
-
-def skill_lab_in_window(
-    start: str,
-    end: str,
-    sent_ids: set[str] | None = None,
-) -> dict | None:
-    """Return the newest unsent Lab record eligible for this weekly send."""
-    start_date = _skill_lab_date(start)
-    end_date = _skill_lab_date(end)
-    if start_date is None or end_date is None or start_date > end_date:
-        return None
-    try:
-        index = validate_skill_lab_store(SKILL_LAB_DIR, check=True)
-    except Exception:
-        return None
-    if not isinstance(index, list) or len(index) > 4 or not all(
-        _valid_skill_lab_summary(row) for row in index
-    ):
-        return None
-    sent_ids = sent_ids or set()
-    candidates = [
-        row
-        for row in index
-        if _skill_lab_date(row["date"]) <= end_date
-        and _skill_lab_date(row["featured_until"]) >= end_date
-        and row["id"] not in sent_ids
-    ]
-    candidates.sort(
-        key=lambda row: (row["pilot_edition"], row["date"]),
-        reverse=True,
-    )
-    for row in candidates:
-        slug = str(row["slug"])
-        try:
-            source = (SKILL_LAB_DIR / f"{slug}.json").read_bytes()
-            if hashlib.sha256(source).hexdigest() != row["content_sha256"]:
-                return None
-            record = json.loads(source)
-        except Exception:
-            return None
-        if (
-            isinstance(record, dict)
-            and all(record.get(field) == row.get(field) for field in SKILL_LAB_SUMMARY_FIELDS)
-            and not validate_skill_lab_record(record)
-        ):
-            return record
-        return None
-    return None
 
 
 def build_weekly(
@@ -1350,20 +1186,18 @@ def build_weekly(
     state: dict | None = None,
     locale: str = "en",
     slot: str = "kst",
-) -> tuple[str, str, dict, int, int, int, str]:
+) -> tuple[str, str, dict, int, int]:
     wk = _latest_weekly()
     if not wk:
         raise RuntimeError("no weekly recap to render")
     start, end = wk.get("start", ""), wk.get("end", "")
     threads = storylines_in_window(start, end, int(cfg["weekly"]["max_threads"]))
     wiki = wiki_in_window(start, end, int(cfg["weekly"]["max_wiki"]))
-    skill_lab = skill_lab_in_window(start, end, _sent_skill_lab_ids(slot_view(state or {}, slot)))
     source, used = localized_or_english("weekly", wk, str(wk.get("week") or ""), locale)
     subject, body = render_weekly(
-        cfg, source, localize_threads(threads, used), localize_wiki(wiki, used), skill_lab, used, slot
+        cfg, source, localize_threads(threads, used), localize_wiki(wiki, used), used, slot
     )
-    skill_lab_id = str(skill_lab.get("id") or "") if skill_lab else ""
-    return subject, body, wk, len(threads), len(wiki), int(skill_lab is not None), skill_lab_id
+    return subject, body, wk, len(threads), len(wiki)
 
 
 def advance_storylines(state: dict, key: str, threads: list[dict]) -> None:
@@ -1380,18 +1214,18 @@ def advance_storylines(state: dict, key: str, threads: list[dict]) -> None:
 
 def advance_cursor(state: dict, kind: str, b: dict, digest_only: bool = False) -> None:
     """Record one sent edition in the cursor and save it. ``digest_only``
-    records that the digest went out and nothing about its storyline or Skill
-    Lab items: for an edition a lost run sent, those are not known."""
+    records that the digest went out and nothing about its storylines: for an
+    edition a lost run sent, those are not known."""
     locale, slot = b["locale"], b["slot"]
     if digest_only:
         marker = {"last_sent_week": b["week_key"]} if kind == "weekly" else {"last_sent_date": b["recap_date"]}
         state[b["state_key"]] = {**(state.get(b["state_key"]) or {}), **marker}
     elif kind == "weekly":
         if (locale, slot) == ("en", "kst"):
-            advance_weekly_state(state, b["week_key"], b["skill_lab_id"])
+            advance_weekly_state(state, b["week_key"])
         elif locale == "en":
             view = {"weekly": state.get(b["state_key"]) or {}}
-            advance_weekly_state(view, b["week_key"], b["skill_lab_id"])
+            advance_weekly_state(view, b["week_key"])
             state[b["state_key"]] = view["weekly"]
         else:
             state[b["state_key"]] = {"last_sent_week": b["week_key"]}
@@ -1446,7 +1280,7 @@ def main() -> int:
         state_key = edition_state_key(args.kind, locale, slot)
         if args.kind == "weekly":
             build_state = {} if args.force else state
-            subject, body, wk, n_threads, n_wiki, n_skill_lab, skill_lab_id = build_weekly(
+            subject, body, wk, n_threads, n_wiki = build_weekly(
                 cfg, build_state, locale, slot
             )
             week_key = wk.get("week", "")
@@ -1458,10 +1292,9 @@ def main() -> int:
                     "body": body,
                     "already_sent": state.get(state_key, {}).get("last_sent_week") == week_key,
                     "guard_reason": "already_sent_week",
-                    "summary": f"week={week_key} threads={n_threads} wiki={n_wiki} skill_lab={n_skill_lab}",
+                    "summary": f"week={week_key} threads={n_threads} wiki={n_wiki}",
                     "name": f"Weekly recap — {week_key or today}{label}",
                     "week_key": week_key,
-                    "skill_lab_id": skill_lab_id,
                     "state_key": state_key,
                     "translated": has_translation("weekly", week_key, locale),
                 }

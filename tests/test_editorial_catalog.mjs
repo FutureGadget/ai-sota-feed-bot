@@ -37,8 +37,9 @@ try {
   write('playbook/lab/protocol.json', lab);
   write('playbook/lab/index.json', [{ ...lab, content_sha256: createHash('sha256').update(JSON.stringify(lab)).digest('hex') }]);
   const initial = buildEditorialCatalog(root);
-  assert.equal(initial.length, 7, 'all six producers plus Lab are discoverable');
-  assert.equal(new Set(initial.map((i) => i.id)).size, 7);
+  assert.equal(initial.length, 6, 'all six producers are discoverable');
+  assert.equal(new Set(initial.map((i) => i.id)).size, 6);
+  assert.equal(find('playbook:lab:protocol'), undefined, 'leftover files of the retired Skill Lab are no publication');
   assert.equal(find('map:agent-memory').date_precision, 'day');
   assert.equal(find('storylines:agent-evals').updated_at, thread.editorial.generated_at);
   assert.equal(find('daily:' + day).summary, 'A useful takeaway');
@@ -74,10 +75,7 @@ try {
 
   // Failed, unindexed, and draft records never become publications.
   write('daily/2026-09-12.json', recap('2026-09-12'));
-  write('playbook/lab/drafts/future.json', { ...lab, slug: 'future' });
   assert.equal(find('daily:2026-09-12'), undefined);
-  write('playbook/lab/protocol.json', { ...lab, title: 'Not validated yet' });
-  assert.equal(find('playbook:lab:protocol'), undefined, 'stale Lab index cannot promote altered source');
   write('daily/index.json', [{ date: '../../private' }, { date: '2026-09-12' }, { date: day }]);
   write('daily/2026-09-12.json', { date: '2026-09-12', title: 'Invalid', categories: [] });
   assert.equal(find('daily:2026-09-12'), undefined);
@@ -169,12 +167,8 @@ assert.deepEqual(
 for (const row of json('data/community/index.json')) {
   assert.ok(fs.existsSync(`web/community/${row.kind}/${row.edition}.html`), `indexed community post ${row.kind}/${row.edition} has a page`);
 }
-for (const row of json('data/playbook/lab/index.json')) {
-  if (['protocol', 'published'].includes(row.state)) assert.ok(actual.some((i) => i.id === `playbook:lab:${row.slug}`));
-}
 for (const item of actual) {
-  const target = item.kind === 'lab' ? 'web/playbook-lab.html'
-    : item.section === 'playbook' ? 'web/playbook.html' : `web${item.href}.html`;
+  const target = item.section === 'playbook' ? 'web/playbook.html' : `web${item.href}.html`;
   assert.ok(fs.existsSync(target), `${item.href} must have a rendered destination`);
 }
 // Page routing and the API's data coverage both live in the Worker now: the

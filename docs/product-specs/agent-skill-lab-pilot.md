@@ -1,5 +1,11 @@
 # Agent Skill Lab pilot
 
+> **Retired on 2026-12-12.** Only edition zero (the protocol, "Agent skills
+> need receipts") was published; the owner removed the pilot because it was
+> hard to keep adding useful results. The builder, records, page, API selector,
+> email block and catalog entries are gone. `/playbook/lab/*` and
+> `/lab-artifacts/*` now 301 to `/playbook`. This spec is kept as history.
+
 ## Product decision
 
 Run Agent Skill Lab as a three-result editorial pilot inside the Agent Builder's

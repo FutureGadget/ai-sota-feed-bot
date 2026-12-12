@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 UI_SHELLS = (
     "index.html", "ko/index.html", "daily.html", "weekly.html", "storyline.html",
-    "playbook.html", "playbook-lab.html", "voices.html", "models.html",
+    "playbook.html", "voices.html", "models.html",
     "models-compare.html", "subscribe.html",
 )
 UTILITY_SHELLS = ("subscribe.html",)  # pages whose markup uses utility classes

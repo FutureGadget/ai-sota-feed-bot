@@ -36,7 +36,7 @@ class EmailUxTest(unittest.TestCase):
 
     def weekly(self, locale="en"):
         source, used = email.localized_or_english("weekly", self.week, WEEKLY_ID, locale)
-        return source, email.render_weekly(self.cfg, source, [], [], None, used)
+        return source, email.render_weekly(self.cfg, source, [], [], used)
 
     def test_subjects_lead_with_the_news(self):
         _, (subject, _) = self.daily()
@@ -104,7 +104,7 @@ class EmailUxTest(unittest.TestCase):
     def test_the_intro_shows_only_when_there_are_no_highlights(self):
         for kind, recap, render in (
             ("daily", self.day, lambda r: email.render_daily(self.cfg, r, [])),
-            ("weekly", self.week, lambda r: email.render_weekly(self.cfg, r, [], [], None)),
+            ("weekly", self.week, lambda r: email.render_weekly(self.cfg, r, [], [])),
         ):
             intro = email.html.escape(recap["intro"][0][:60])
             self.assertTrue(recap.get("highlights"), kind)
@@ -130,7 +130,7 @@ class EmailUxTest(unittest.TestCase):
             self.assertTrue(links)
             for link in links:
                 self.assertIn("utm_medium=email", link)
-                self.assertTrue(f"utm_campaign={kind}-{ident}-en" in link or "utm_campaign=skill_lab" in link, link)
+                self.assertIn(f"utm_campaign={kind}-{ident}-en", link)
             contents = {m for l in links for m in re.findall(r"utm_content=(\w+)", l)}
             self.assertTrue({"story", "community", "footer"} <= contents, contents)
         _, (_, daily) = self.daily()
@@ -172,12 +172,12 @@ class EmailUxTest(unittest.TestCase):
         english = {"slug": "evals", "title": "Evals in CI", "kind": "solution", "summary": "Run evals on every change."}
         korean = dict(english, slug="tracing", title="트레이싱", summary="모든 실행을 기록한다.", localized=True)
         source, used = email.localized_or_english("weekly", self.week, WEEKLY_ID, "ko")
-        _, body = email.render_weekly(self.cfg, source, [], [english, korean], None, used)
+        _, body = email.render_weekly(self.cfg, source, [], [english, korean], used)
         self.assertIn("트레이싱", body)
         self.assertNotIn("Evals in CI", body)
-        _, body = email.render_weekly(self.cfg, source, [], [english], None, used)
+        _, body = email.render_weekly(self.cfg, source, [], [english], used)
         self.assertNotIn(copy._t("ko", "wiki"), body)
-        _, en = email.render_weekly(self.cfg, self.week, [], [english], None)
+        _, en = email.render_weekly(self.cfg, self.week, [], [english])
         self.assertIn("Evals in CI", en)
 
 

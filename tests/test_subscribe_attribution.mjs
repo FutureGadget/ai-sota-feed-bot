@@ -32,21 +32,18 @@ const context = vm.createContext({
   document: { getElementById: () => message },
   localStorage: { setItem: (...args) => stored.push(args) },
   window: {
-    location: { search: '?ref=skill_lab&lab_id=lab-debugging-skill' },
+    location: { search: '?ref=old_campaign&lab_id=lab-debugging-skill' },
     aiFeedPostHog: {
       capture: (...args) => captured.push(args),
       getAnonUserId: () => 'anon_0b3c9a3e-5d1f-4c1e-9a55-2f1f0c7d9e11',
     },
   },
 });
-vm.runInContext("const ALLOWED_SUBSCRIBE_REFS = new Set(['skill_lab']);", context);
-vm.runInContext("const LAB_ID_RE = /^lab-[a-z0-9][a-z0-9-]{0,76}$/;", context);
 vm.runInContext("const EMAIL_SUBSCRIBED_KEY = 'ai_feed_email_subscribed_v1';", context);
 vm.runInContext("const NUDGE_DONE_KEY = 'ai_feed_subscribe_nudge_done_v1';", context);
 vm.runInContext("function t(key) { return key; }", context);
 vm.runInContext("function weeklyDayFor() { return 'Saturday'; }", context);
 vm.runInContext(extractFunction('sanitizedSubscribePath'), context);
-vm.runInContext(extractFunction('subscribeAttribution'), context);
 vm.runInContext(extractFunction('captureSubscribeSuccess'), context);
 vm.runInContext(extractFunction('captureSubscribeUpdate'), context);
 vm.runInContext(extractFunction('shouldRecordSubscribeSuccess'), context);
@@ -70,18 +67,12 @@ function signupForm(honeypot = '') {
   return { button, form };
 }
 
-test('subscribe sanitizer preserves only valid Skill Lab attribution', () => {
+test('subscribe sanitizer drops every query value but the email choices', () => {
   assert.equal(
     context.sanitizedSubscribePath(
       'https://www.llm-digest.com/subscribe?ref=skill_lab&lab_id=lab-debugging-skill',
     ),
-    '/subscribe?ref=skill_lab&lab_id=lab-debugging-skill',
-  );
-  assert.equal(
-    context.sanitizedSubscribePath(
-      'https://www.llm-digest.com/subscribe?ref=skill_lab&lab_id=alice@example.com',
-    ),
-    '/subscribe?ref=skill_lab',
+    '/subscribe',
   );
   assert.equal(
     context.sanitizedSubscribePath(
@@ -102,7 +93,7 @@ test('subscribe sanitizer keeps a valid email language choice', () => {
   assert.equal(context.sanitizedSubscribePath('https://www.llm-digest.com/subscribe?lang=xx'), '/subscribe');
   assert.equal(
     context.sanitizedSubscribePath('https://www.llm-digest.com/subscribe?ref=skill_lab&lang=en'),
-    '/subscribe?ref=skill_lab&lang=en',
+    '/subscribe?lang=en',
   );
 });
 
@@ -112,7 +103,7 @@ test('honeypot responses never count as successful subscriptions', () => {
   assert.equal(context.shouldRecordSubscribeSuccess('bot.example'), false);
 });
 
-test('successful submit records bounded attribution but never the email', async () => {
+test('successful submit records the edition choice but never the email or query values', async () => {
   captured.length = 0;
   stored.length = 0;
   context.fetch = async () => ({ ok: true, status: 200 });
@@ -124,7 +115,7 @@ test('successful submit records bounded attribution but never the email', async 
   assert.equal(captured[0][0], 'subscribe_success');
   assert.deepEqual(
     JSON.parse(JSON.stringify(captured[0][1])),
-    { locale: 'en', send_time: 'kst', cadence: 'both', ref: 'skill_lab', lab_id: 'lab-debugging-skill' },
+    { locale: 'en', send_time: 'kst', cadence: 'both' },
   );
   assert.equal(JSON.stringify(captured).includes('reader@example.com'), false);
   assert.equal(stored.length, 2);

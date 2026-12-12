@@ -35,7 +35,6 @@ assert.equal(await assetFor('/daily/latest'), '/web/daily');
 assert.equal(await assetFor('/weekly/latest'), '/web/weekly');
 assert.equal(await assetFor('/models/compare'), '/web/models-compare');
 assert.equal(await assetFor('/storylines'), '/web/storyline');
-assert.equal(await assetFor('/playbook/lab/some-record'), '/web/playbook-lab');
 // A leaf page normally never reaches the Worker; when its file is missing the
 // row still asks for it, and the asset layer answers 404.
 assert.equal(await assetFor('/story/0001057cafdd5edc'), '/web/story/0001057cafdd5edc');
@@ -43,5 +42,15 @@ assert.equal(await assetFor('/story/0001057cafdd5edc'), '/web/story/0001057cafdd
 assert.equal(await assetFor('/sitemap.xml'), '/web/sitemap.xml');
 assert.equal(await assetFor('/robots.txt'), '/web/robots.txt');
 assert.equal(await assetFor('/?item=x&utm_source=story'), '/web/?item=x&utm_source=story');
+
+// The retired Agent Skill Lab pages (linked from the Playbook and one weekly
+// email) send readers to the Playbook without asking the asset layer.
+for (const path of ['/playbook/lab/protocol?utm_source=email', '/playbook/lab/latest', '/lab-artifacts/protocol/a.json', '/web/lab-artifacts/x.md']) {
+  asked.length = 0;
+  const response = await worker.fetch(new Request(`https://www.llm-digest.com${path}`), env, { waitUntil() {} });
+  assert.equal(response.status, 301, path);
+  assert.equal(response.headers.get('Location'), 'https://www.llm-digest.com/playbook', path);
+  assert.equal(asked.length, 0, path);
+}
 
 console.log('test_worker_page_routes: ok');

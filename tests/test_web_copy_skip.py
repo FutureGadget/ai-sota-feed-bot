@@ -27,17 +27,16 @@ def load_build_site():
 
 
 class WebCopySkipTest(unittest.TestCase):
-    def test_skips_top_level_og_and_lab_artifacts_only(self):
+    def test_skips_top_level_og_only(self):
         build_site = load_build_site()
         with tempfile.TemporaryDirectory() as tmp:
             web = Path(tmp) / "web"
-            for rel in ("og/daily-1.png", "lab-artifacts/a.html", "story/x.html", "ko/og/keep.png", "mascot/m.js"):
+            for rel in ("og/daily-1.png", "story/x.html", "ko/og/keep.png", "mascot/m.js"):
                 (web / rel).parent.mkdir(parents=True, exist_ok=True)
                 (web / rel).write_text("x", encoding="utf-8")
             out = Path(tmp) / "public" / "web"
             shutil.copytree(web, out, ignore=build_site.web_copy_ignore(web))
             self.assertFalse((out / "og").exists())
-            self.assertFalse((out / "lab-artifacts").exists())
             self.assertTrue((out / "story" / "x.html").exists())
             self.assertTrue((out / "ko" / "og" / "keep.png").exists())
             self.assertTrue((out / "mascot" / "m.js").exists())

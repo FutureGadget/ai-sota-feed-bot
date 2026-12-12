@@ -107,7 +107,7 @@ class KoreanEmailTest(unittest.TestCase):
     def test_korean_weekly_renders(self):
         wk = json.loads((ROOT / "data" / "weekly" / f"{WEEKLY_ID}.json").read_text(encoding="utf-8"))
         source, used = email.localized_or_english("weekly", wk, WEEKLY_ID, "ko")
-        subject, body = email.render_weekly(self.cfg, source, [], [], None, used)
+        subject, body = email.render_weekly(self.cfg, source, [], [], used)
         self.assertIn("AI 위클리", subject)
         self.assertIn("이번 주 핵심", body)
         self.assertIn(f"/ko/weekly/{WEEKLY_ID}?utm_source=", body)
@@ -178,7 +178,7 @@ class KoreanEmailTest(unittest.TestCase):
         # 2026-W48: no Korean recap was committed and Korean readers got the
         # English email. The Korean edition must be held, not sent in English.
         wk = {"week": "2026-W48"}
-        built = ("subject", "<p>body</p>", wk, 0, 0, 0, "")
+        built = ("subject", "<p>body</p>", wk, 0, 0)
         sent = []
 
         def fake_send(cfg, api_key, subject, body, name="", kind="weekly", locale="en", slot="kst"):
@@ -216,9 +216,9 @@ class LanguageSwitchTest(unittest.TestCase):
             _, en_daily = email.render_daily(self.cfg, self.recap, [])
             ko_source, _ = email.localized_or_english("daily", self.recap, DAILY_ID, "ko")
             _, ko_daily = email.render_daily(self.cfg, ko_source, [], "ko")
-            _, en_weekly = email.render_weekly(self.cfg, self.week, [], [], None)
+            _, en_weekly = email.render_weekly(self.cfg, self.week, [], [])
             ko_week, _ = email.localized_or_english("weekly", self.week, WEEKLY_ID, "ko")
-            _, ko_weekly = email.render_weekly(self.cfg, ko_week, [], [], None, "ko")
+            _, ko_weekly = email.render_weekly(self.cfg, ko_week, [], [], "ko")
         for body in (en_daily, en_weekly):
             self.assertIn("/ko/subscribe?utm_source=", body)
             self.assertIn("이 메일을 한국어로 받기", body)
@@ -249,7 +249,7 @@ class KoreanEmailLineBreakTest(unittest.TestCase):
         ko_week, _ = email.localized_or_english("weekly", self.week, WEEKLY_ID, "ko")
         for _, body in (
             email.render_daily(self.cfg, ko_day, [], "ko"),
-            email.render_weekly(self.cfg, ko_week, [], [], None, "ko"),
+            email.render_weekly(self.cfg, ko_week, [], [], "ko"),
         ):
             self.assertIn('lang="ko"', body)
             self.assertIn("word-break:keep-all;overflow-wrap:anywhere;line-break:strict", body)
@@ -258,7 +258,7 @@ class KoreanEmailLineBreakTest(unittest.TestCase):
     def test_english_editions_keep_default_breaking(self):
         for _, body in (
             email.render_daily(self.cfg, self.recap, []),
-            email.render_weekly(self.cfg, self.week, [], [], None),
+            email.render_weekly(self.cfg, self.week, [], []),
         ):
             self.assertNotIn("keep-all", body)
             self.assertNotIn("line-break:strict", body)
@@ -311,7 +311,7 @@ class CommunityPositionTest(unittest.TestCase):
         wk = json.loads((ROOT / "data" / "weekly" / f"{WEEKLY_ID}.json").read_text(encoding="utf-8"))
         for locale in ("en", "ko"):
             source, used = email.localized_or_english("weekly", wk, WEEKLY_ID, locale)
-            _, body = email.render_weekly(self.cfg, source, [self.THREAD], [], None, used)
+            _, body = email.render_weekly(self.cfg, source, [self.THREAD], [], used)
             card = body.index("utm_content=community")
             self.assertLess(body.index(email._t(used, "weekly_highlights")), body.index(email._t(used, "by_theme")))
             self.assertLess(body.index(email._t(used, "by_theme")), card)
