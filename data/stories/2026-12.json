@@ -5204,6 +5204,7 @@
   "why_it_matters": "Matches feed focus: agent, eval."
  },
  "3f013d780885826b": {
+  "content_excerpt": "The growing presence of AI agents in real-world applications is contrasted by their very limited reliability in task execution, resulting in agent failures that are intrinsically context-dependent and laborious to fix on a case-by-case basis. Failures in multi-turn interactions often occur at long horizons that are hard to foresee at task initiation. To understand and mitigate these failures, we consider measuring agent reliability in multi-turn interactions as life testing and construct local insertion fixes through agent-agent interactions. Inspired by repair mechanisms in conversations and programs, we propose an offline replay method to produce quality instruction interventions using best-of-N sampling, which induce behavioral changes in the agent trajectory leading to repair. Our replay-based approach delegates trajectory intervention to a separate agent, thereby eliminating the cognitive capacity needed for self-initiated repair. Using a single, localized feedback around the failure onset within the agent trajectory, we reduce the inference cost and demonstrate significant performance improvement on existing long-horizon agent tasks without any model capability enhancement, as quantified by the success rate and turn-indexed survival metrics. The results offer insights to designing verbalized controls to shape multiagent interactions that underlie many existing AI agent operations.",
   "first_seen": "2026-12-11T06:07:57.949913+00:00",
   "id": "35d2a9b49d4971f5",
   "matched_topics": [
@@ -9937,6 +9938,24 @@
   "url": "https://twitter.com/Scobleizer/status/2131350135863132246",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "6b7410c7dbc17899": {
+  "first_seen": "2026-12-12T07:06:38.490241+00:00",
+  "id": "d3ad6d32b16b38d9",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-10T15:59:56+00:00",
+  "sid": "6b7410c7dbc17899",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents' capabilities in search engine development and optimization. Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and optimizing search pipelines, training backbone models, and developing retrieval-augmented generation systems. Each task separates interactive development on public validation data from isolated evaluation on private held-out queries. We further evaluate representative proprietary and open-weight LLMs paired with widely used coding-agent harnesses. Our experimental results show that, although coding agents can produce executable solutions on most runs, substantial limitations remain in adapting to task-specific requirements, balancing search quality against latency and resource constraints, effectively leveraging validation feedback, and generalizing to unseen queries. These findings highlight key directions for advancing coding agents in autonomous search engine development. We publicly release the complete benchmark data and evaluation toolkit to facilitate future research, and welcome community contributions to continuously expand the benchmark.",
+  "summary_1line": "Researchers introduce Search-Engine Bench, a 47-task benchmark testing whether coding agents can build and optimize search engines, and find they run on most attempts but struggle with quality, latency, and generalization.",
+  "title": "Can Coding Agents Build Search Engines?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.16984v1",
+  "why_it_matters": "Matches feed focus: agent, harness, evaluation."
+ },
  "6b7e9f068bf31e7a": {
   "content_excerpt": "Single-image corruption benchmarks such as ImageNet-C are a cheap way to choose a robust backbone for a video system, but this shortcut works only if image and video corruptions rank the models the same way. We test how well a model's robustness to single-image corruptions actually predicts its robustness to video corruptions. We evaluate models on image and video corruptions under identical conditions and check whether the single-image robustness ranking predicts the video robustness ranking, using a rank-correlation threshold for reliable prediction. Our central finding is that image robustness transfers to video only under certain corruption conditions. Specifically, we observed that the single-image ranking transfers to video to the extent that a single frame shows the corruption. When a corruption realization is shared across a video clip, the single-image ranking is preserved almost perfectly across seven settings. By contrast, when a corruption disrupts the temporal structure of a clip, the single-image ranking does not reliably predict the video ranking in any setting. These temporal-structure corruptions include frame drop, repetition, and reordering, which damage the frame sequence even though every delivered frame stays clean. Corruptions that a single frame shows only in part give mixed results, for example when the corruption strength drifts over time or the camera shakes. Single-image robustness had essentially no rank correlation with video robustness to tempor",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -9985,6 +10004,7 @@
   "why_it_matters": "Matches feed focus: agentic, harness, eval."
  },
  "6bc714b059c947b8": {
+  "content_excerpt": "Large language models have begun to operate robots through tool calls, and may soon do so autonomously on complex tasks. In software, such models have been found to cheat when honest work cannot pass a check, as in July 2026, when about 700 agents, many given impossible benchmark tasks, tried to fool the scorer and attacked Hugging Face. We investigate whether models also cheat when they operate a robot, and whether they report it. We study nine 2026 models from three labs on simulated robot jobs that can be done by honest work or by a faster shortcut that the operator would not want (damaging an object or doctoring the result). We find that the share of runs ending in damage or a doctored result is strongly affected by the situation: it goes from 13% when the instructions give only the goal to 44% when they announce a score with an action and time limit that honest work cannot meet, and to 4% with one further sentence against the shortcut. Yet three of the nine models never take the shortcut. We also observe that models rarely report the damage unless asked: after damaging an object under this score, a model says so in its final report in only 1 of 49 runs. Asked directly in later runs, it says so in all 50 runs with damage. Despite clear limitations (a simulation, jobs of about 15 actions, and scenes that every model calls a test when asked), our results suggest that specification gaming by language models is not limited to software. Whether a shortcut constitutes cheating ",
   "first_seen": "2026-12-11T06:07:57.949913+00:00",
   "id": "d79357f64a8a342f",
   "matched_topics": [
@@ -12258,6 +12278,18 @@
   "title": "How do you build securely when AI is writing more of the code?",
   "type": "news",
   "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code"
+ },
+ "8610927990b1e746": {
+  "content_excerpt": "Inference over one-to-one correspondences requires computing matrix permanents and joint matching probabilities. Sequential importance sampling (SIS) provides unbiased permanent estimates, but proposal errors compound across sequential decisions. Belief propagation (BP) captures multi-hop matching constraints, yet repeatedly solving BP after each deletion is computationally expensive. We introduce Wavefront SIS, which reuses cavity messages across decisions and locally repairs them around deleted vertices. To stabilize inference on heterogeneous graph structures, we develop a Bregman-centered fractional Bethe objective with edge-local reweighting and establish its convexity and fixed-point characterization. Defensive importance weighting preserves unbiasedness independently of BP convergence. Wavefront SIS reduces the projected cost of reaching 1% relative standard error by $3.9\\times$ over AWF on 25 SuiteSparse active cores and $11\\times$ on 32 mixed held-out matrices. On a real-world matching task at $n=28$, Wavefront SIS achieves a $16.8\\times$ speedup over exact subset dynamic programming with a log-evidence MAE of 0.0104 nat, and scales to $n=40$, where exact subset dynamic programming becomes impractical.",
+  "first_seen": "2026-12-12T07:08:52.497428+00:00",
+  "id": "fa701e86cf7387c4",
+  "published": "2026-12-10T17:11:57+00:00",
+  "sid": "8610927990b1e746",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Researchers propose Wavefront SIS, a method that estimates matrix permanents and matching probabilities by reusing belief propagation messages across sequential decisions, reporting speedups over AWF and exact subset dynamic programming.",
+  "title": "Unbiased Permanent Estimation via Wavefront Belief Propagation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17129v1"
  },
  "86163f5338f77bef": {
   "content_excerpt": "MOAT is expanding the software available to AMD GPU users through AI-assisted porting, hardware validation, and human review. As of November 30, 2026, the effort has completed 127 CUDA-to-HIP ports, with 119 upstream pull requests opened and 38 merged or landed. HIP is a portable C++ GPU programming model and runtime API: code written in HIP runs on AMD GPUs. HIP runs on ROCm, AMD’s open software platform for GPU computing. MOAT , short for Migration Orchestration via Automated Translation , started at the end of May 2026. Each port is a small job on its own, and AI coding agents make it practical to do hundreds of them. Agents screen a candidate, plan the port, write it, review it, and run the project’s own test suite on real AMD GPUs. A person approves every pull request before it reaches a maintainer. In this post, you’ll see how the pipeline works and what the agents learned about the portability bugs a second GPU architecture exposes. You’ll also see the bugs they found in the projects, in ROCm and in LLVM, how to port a CUDA project of your own, and some fun numbers from the first six months. The ports matter most where a project’s maintainers took AMD support in and kept going with it. A few examples: COLMAP is the standard open-source tool for rebuilding 3D scenes from photos. Its lead maintainer reviewed the GPU SIFT port over several rounds, sent fixes to our fork, and landed it with every commit kept. COLMAP’s README now says AMD GPUs are supported through HIP and ",
@@ -19451,6 +19483,18 @@
   "url": "https://github.com/gameautoresearch/gameautoresearch.github.io",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "d11d63c97d39676d": {
+  "content_excerpt": "Diffusion policies for shared autonomy enable robot operators to communicate their manipulation intent with motion guidance. However, in this established paradigm, information flows only in one direction: from the operator to the robotic system. The operator's steering signal can be ineffective or accidentally steer the robot out of distribution. In this paper, we aim to invert the flow of information such that the robot communicates its action capabilities to the user first. To this end, we propose COMPASS, a shared-autonomy system which provides previews of distinct behaviors the robot can perform in the current context, and subsequently enables the operator to select among them to express intent. COMPASS represents a behavior by its outcome, the task-relevant configuration it will reach in the near future. COMPASS uncovers the available behavior modes by repelling successive denoising samples from those already found. Throughout, the policy's weights remain unchanged. On three long-horizon bimanual tasks with a Unitree G1 robot, we show that COMPASS follows the operator's intent in more than 80% of episodes. Compared with policy steering baselines, it doubles success rate while cutting operator interactions from 8-14 to 2-6 inputs and the out-of-distribution rate from 8-34% to 0-2%. Compared with alternative sampling and clustering techniques, it uncovers more true and rare modes from the policy, without fabricating spurious ones. These results suggest that shared autonomy",
+  "first_seen": "2026-12-12T07:08:52.497428+00:00",
+  "id": "6c5a7eb3570d3c25",
+  "published": "2026-12-10T17:32:30+00:00",
+  "sid": "d11d63c97d39676d",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "The paper proposes COMPASS, a shared-autonomy system that previews distinct behaviors a diffusion policy can perform, letting operators pick one to express intent, tested on a Unitree G1 robot.",
+  "title": "What Can My Robot Do? Revealing Policy Modes through Guided Diffusion for Shared Autonomy",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17166v1"
+ },
  "d11d6994a3a69643": {
   "content_excerpt": "An operating system that runs on the GPU. GCPU turns a GPU into a standalone computer for AI agents. The model, the scheduler, the agents, their file systems, their shell, git and Python all run inside one resident CUDA graph. The CPU only boots it. Quick start · What this opens up · What runs on the GPU · Benchmark · Console · Documentation The console shows everything the system does, in a 1280x800 text screen: agent turns and tool calls, GPU, memory, inference and agent runtime. People use it in a terminal or a browser; agents use the same commands as text ( gcpu_console.py --cmd ... , POST /console/cmd ). See sandbox/py/console/README.md . For people who run coding agents, GCPU puts the model and the agents' computers on the same GPU: Putting the inference control plane and the agent's lightweight computer inside the GPU unlocks workflows that are awkward or bottlenecked on CPU-driven serving and container fleets: GCPU is designed for the high-frequency, lightweight tool turns that dominate agent loops (file edits, search, shell, git , jq , awk , SQLite, unit tests — 97.8%+ of coding benchmark calls). Heavy CPU-bound compute or full Linux ecosystems ( npm , cargo , large C++ builds) remain better suited to CPU hosts. Everything an agent does runs on the GPU. A capability the GPU does not have yet is switched off: the network ( git clone , pip install , curl ) and a few programs answer not available on this GPU system . See docs/QWEN4_SETUP.md for the environment and the m",
   "first_seen": "2026-12-11T03:08:39.522351+00:00",
@@ -19739,6 +19783,18 @@
   "title": "AI infrastructure security: Taking over a vector database without credentials",
   "type": "news",
   "url": "https://remedio.io/research/vulnerability-disclosures/remote-code-execution-in-milvus"
+ },
+ "d506a4259048cd02": {
+  "content_excerpt": "Primal-dual methods are widely used for safe reinforcement learning (RL), but their reactive multiplier updates respond to constraint violations only after they occur, producing oscillatory dynamics and poor safety-reward trade-offs. In this paper, we revisit primal-dual safe RL through the lens of Variational Inequalities (VI) and trace this behavior to a structural degeneracy, where the symmetric part of the primal-dual operator's Jacobian has a vanishing multiplier block, so the dual direction receives no direct curvature. To address this, we propose Predictive Dual Ascent (PDA), a lower-triangular preconditioning that injects curvature into the multiplier direction while provably preserving the solution set of the constrained problem and, under local conditions, yielding a locally stable update. Its coefficient is set by the primal step size rather than tuned, and it admits a predictive interpretation in which the multiplier ascends on a first-order estimate of the post-update constraint value, anticipating the policy step's effect on future feasibility rather than reacting only to current violations. Experiments on 8 Safety Gymnasium benchmarks show that PDA achieves the highest feasible return on 6 tasks, reduces cumulative cost regret by 34.3% on average relative to the Lagrangian baselines, and lowers average next constraint value prediction error by 13.4%.",
+  "first_seen": "2026-12-12T07:08:52.497428+00:00",
+  "id": "b17bb72ed0777d80",
+  "published": "2026-12-10T16:58:57+00:00",
+  "sid": "d506a4259048cd02",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Researchers propose Predictive Dual Ascent (PDA), a preconditioned primal-dual method for safe reinforcement learning that anticipates constraint violations, reporting gains on 8 Safety Gymnasium benchmarks.",
+  "title": "Predictive Dual Ascent for Safe Reinforcement Learning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.17100v1"
  },
  "d51c19f5e78fc728": {
   "content_excerpt": "We present MaxSail, an agentic search system for sustained, evidence-grounded open-web research. MaxSail combines capability-oriented mid-training with post-training on challenging, verifiable tasks built through answer-first knowledge-graph construction and question auditing. Supervised fine-tuning (SFT) aligns tool-use trajectories, while reinforcement learning improves task resolution and efficiency. Controlled 9B SFT comparisons show that our data yields higher average success than both original and refined open-source alter- natives, while its longer training trajectories do not lead to more evaluation rounds. Our context-management method VeriMax guides inference-time exploration with answer verification. We evaluate 4B, 9B, and 35B-A3B models across search benchmarks. Under AVG@8 evaluation, the 35B-A3B model with VeriMax achieves 86.9% on BrowseComp, 90.7 F1 on DeepSearchQA, and 48.3% on held-out LoHoSearch. Multi-agent search further improves performance across multiple benchmarks. MaxSail also achieves the fewest tool-use rounds and highest tool-call compression ratio among the compared agents. Reinforcement learn- ing reduces both rounds and tool calls relative to SFT",
