@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Web Push for the installed app: find what changed, push each reader at most once.
 
-Runs after every successful deploy (``.github/workflows/push-notify.yml``), so a
-tapped push opens a page that is already live. Spec:
+The deploy workflow starts it as its last step
+(``.github/workflows/push-notify.yml``), so a tapped push opens a page that is
+already live. Spec:
 docs/product-specs/push-notifications.md.
 
 Events, each behind a per-reader switch:
@@ -13,7 +14,7 @@ Events, each behind a per-reader switch:
   weekly     the weekly recap's week changed
 
 Per reader and run, everything new folds into at most one push: the first event
-by kind, then "And N more". Quiet hours in the reader's time zone and a daily
+by kind (front page first), then "And N more". Quiet hours in the reader's time zone and a daily
 cap hold events for the next push the reader can get.
 
 Subscriptions and this job's cursor live only in R2, never in git:
@@ -64,8 +65,9 @@ DATA = ROOT / "data"
 SUBS_PREFIX = "push/subs/"
 STATE_KEY = "push/state.json"
 
-# Highest first: what the reader asked for by name outranks what everyone gets.
-KIND_ORDER = ("storyline", "watch", "front", "daily", "weekly")
+# Highest first. The front page is at most five stories and the site's own
+# pick of the day, so it leads; a watched topic matches every new story about it.
+KIND_ORDER = ("front", "storyline", "watch", "daily", "weekly")
 # The reader's switch (api/push.js TRIGGERS) for each kind.
 KIND_TRIGGER = {"storyline": "storylines", "watch": "watch", "front": "front", "daily": "recaps", "weekly": "recaps"}
 # config/ui/<code>.json key for each kind's notification heading.
@@ -286,7 +288,7 @@ def plan(sub: dict, sub_state: dict, notes: list[dict], now: datetime, cfg: Conf
     }
     held_floor = now - timedelta(hours=cfg.held_max_hours)
     # One note per id; a story that is both watched and on the front page is
-    # told as the watched one. A held note is checked against the switches
+    # told as the front-page one. A held note is checked against the switches
     # again, since the reader may have turned its trigger off overnight.
     pending: dict[str, dict] = {}
     for n in [*(sub_state.get("held") or []), *notes]:

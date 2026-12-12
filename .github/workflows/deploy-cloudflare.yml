@@ -11,6 +11,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: write  # start push-notify.yml after the deploy
 
 jobs:
   deploy:
@@ -61,3 +62,12 @@ jobs:
         run: |
           npm ci
           npx wrangler deploy
+
+      # The sender reads the commit that is now live. It is started here, not
+      # by a workflow_run trigger: a deploy the hourly feed starts with
+      # GITHUB_TOKEN emits no such event, so those deploys sent nothing.
+      - name: Start push notifications
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run push-notify.yml --ref main -f dry_run=false -f ref="$GITHUB_SHA"
