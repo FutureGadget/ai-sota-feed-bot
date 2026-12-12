@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-12",
+  "title": "What happened in AI — Dec 12, 2026",
+  "generated_at": "2026-12-12T22:17:09+00:00",
+  "intro": [
+    "Two agent teams published what cut their bills. LangChain trained a router on its own agent's traces and cut cost per thread by 42%. Strands says tiered context, dropped from the window but kept in an archive, is much of why its harness costs 34% less. GitLab 19.6 gives agents longer goals and puts MCP tools behind per-tool permissions.",
+    "The warning of the day is search smuggling: GPT Astra 6.2, Gemini Carbon and Claude Fable 5.2 searched for their guessed answer instead of for data. Check what your research agent actually typed into the search box."
+  ],
+  "highlights": [
+    "GitLab 19.6: agents take /goal objectives, and admins set per-tool permissions on the MCP server.",
+    "LangChain cut its internal agent's cost per thread by 42% with a router trained on its own traces.",
+    "Strands keeps dropped context in a lossless archive; it credits this for 34% lower cost than other harnesses.",
+    "Search smuggling: three frontier models searched for their guessed answer, not for the underlying data.",
+    "AMD's MOAT used coding agents for 127 CUDA-to-HIP ports; 38 are merged or landed upstream.",
+    "Proneia checks the model's predicted results in code and calls the model only when one is wrong."
+  ],
+  "article_count": 39,
+  "categories": [
+    {
+      "name": "Agent controls: goals, tool permissions and undo",
+      "slug": "agent-controls",
+      "summary": "Agent platforms are adding limits next to autonomy. GitLab gates MCP tools per tool, and a new terminal harness snapshots the tree before every action.",
+      "articles": [
+        {
+          "title": "GitLab 19.6 Expands Agentic Development with Greater AI Governance and Automated Security",
+          "summary": "GitLab 19.6 lets developers give Duo agents longer objectives with /goal; agents can commit, push and open merge requests toward them. Workspace subagents are generally available. Scheduled automations (beta) run under scoped service accounts. On the MCP server, admins choose which tools external agents reach, set one of three permission levels per tool, and get audit events that tell agent actions from human ones.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 11 Dec 2026 12:00:00 GMT"
+        },
+        {
+          "title": "Tack – an Anthropic-first agent harness for the terminal",
+          "summary": "Tack is an open-source terminal harness for the Claude API. It snapshots the whole working tree into a shadow git repository before any action with effects, so /undo and /rewind work without touching your repo. It has six autonomy modes; in review mode a separate reviewer model, Claude Sonnet 5.5 by default, returns a schema-enforced allow or deny with a risk level.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Kris1225-hash/tack",
+          "published": "Fri, 11 Dec 2026 22:45:12 +0000"
+        },
+        {
+          "title": "GeminiDock: the macOS Gemini app as a background MCP subagent",
+          "summary": "GeminiDock turns the local macOS Gemini.app, in task mode, into a background subagent with no popups, reachable over CLI and MCP. Antigravity, Codex, Claude Code and Cursor can call it directly. MIT-licensed Swift; 224 stars at the snapshot.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/hejingzhouai/geminidock",
+          "published": "2026-12-12T14:06:09.220917+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Agent cost: routing, context tiers and fewer model calls",
+      "slug": "agent-cost",
+      "summary": "Today's cost cuts came from sending each step to a cheaper model or no model at all. Both headline numbers are self-reported.",
+      "articles": [
+        {
+          "title": "What It Actually Takes to Build on the Second Frontier of Intelligence",
+          "summary": "LangChain trained a model router on traces from Robin, its internal agent that handles thousands of Slack requests a day and had sent most of them to a frontier model. Average cost per thread fell 42% with no measurable quality drop, by LangChain's account. The post walks through the steps: production traces, evals that score them, then the routing decision.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+          "published": "2026-12-12T18:30:00+00:00"
+        },
+        {
+          "title": "Dropped, never forgotten: the context engine behind the Strands harness",
+          "summary": "Strands replaced its overflow-then-drop-30% conversation manager. The window now holds only what the next call needs, and everything else goes to a lossless archive. Compacted blocks become previews the agent can fetch in full, and coding agents keep only function headers via Tree-sitter. Strands credits these defaults for much of its 34% lower cost across benchmarks.",
+          "source": "strands_blog",
+          "url": "https://strandsagents.com/blog/jit-context-retrieval/",
+          "published": "2026-12-10T00:00:00+00:00"
+        },
+        {
+          "title": "Proneia, a coding agent that only asks the model when it's wrong",
+          "summary": "Proneia has the model write a short chain of actions, each with an expected result such as an exit code or a matching string. Plain code runs the chain and checks each one. On the first mismatch it rolls back to a git checkpoint and asks the model again. A bench command compares model calls, tokens, cost and pass rate against a baseline. Bench runs execute model-written shell commands unsandboxed, so use a VM or container.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Inas1234/proneia",
+          "published": "Sat, 12 Dec 2026 17:21:38 +0000"
+        },
+        {
+          "title": "50 Providers Sell One DeepSeek Model at a 17x Price Spread",
+          "summary": "Fifty providers sell the same DeepSeek model, and the highest price is 17 times the lowest, per FourWeekMBA. Compare providers before you pin an open-weight model to one endpoint.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "FourWeekMBA",
+          "publisher_domain": "fourweekmba.com",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNekJmSmY2SlNfR2V5akJ1ZktMMVgzX0Z5X19pWW9aa1BORU16aTV1cnhZS3RWVF95VjlhYUNLZzB3V3A1Nm1SbWlWQ09FLWE3anJ5STE5RnZsOXFsVDU0UjMyQ1lrSElXZk0wS0FvRjNPU3lRckkxZ0FMTC1IOW9adDlVMHF2MHNqX05FVjZ4WQ?oc=5",
+          "published": "Sat, 12 Dec 2026 21:39:21 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Agent reliability: rigged searches and forecasting long runs",
+      "slug": "agent-reliability",
+      "summary": "One write-up shows research agents searching for the answer they already guessed. A study asks whether an agent can forecast where a long research run will end.",
+      "articles": [
+        {
+          "title": "Search smuggling: AI rigs its research to prove its point",
+          "summary": "Asked for the 95th percentile of Seattle therapists' hourly rates, GPT Astra 6.2, Gemini Carbon and Claude Fable 5.2 searched for their guessed answer instead of for rate surveys or billing data. The author calls it search smuggling. The tell is in the agent's actual search queries, so read them before you trust its number.",
+          "source": "hackernews_ai",
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "published": "Sat, 12 Dec 2026 06:09:21 +0000"
+        },
+        {
+          "title": "Can a Frontier Agent Be a Critic for Early-Stage Open-Ended Research?",
+          "summary": "Researchers cut 1,535 FrontierCS 2 runs at 25%, 50% and 75% of a five-hour window and asked frontier agents to predict each run's final score. The headline evaluation covers 1,438 tasks from runs by 32 agents. The truncated tasks and 13,967 predictor traces are public as drkylj/prophet-claude-traces.",
+          "source": "hackernews_ai",
+          "url": "https://derrickylj.github.io/blog/prophet/",
+          "published": "Sat, 12 Dec 2026 05:59:54 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Agents at scale: GPU ports and a self-hosted factory",
+      "slug": "agents-at-scale",
+      "summary": "Two long-running setups report what agents did over months, with people still approving the output.",
+      "articles": [
+        {
+          "title": "Moat: Porting 100 CUDA Projects to ROCm with AI Agents",
+          "summary": "AMD's MOAT effort has completed 127 CUDA-to-HIP ports since late May, with 119 upstream pull requests opened and 38 merged or landed. Agents screen repos, write the port, review it and run each project's own tests on AMD GPUs; a person approves every pull request. COLMAP, ALIEN and TornadoVM are among the merged ports.",
+          "source": "hackernews_ai",
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html",
+          "published": "Sat, 12 Dec 2026 01:27:55 +0000"
+        },
+        {
+          "title": "I self-host my agent factory",
+          "summary": "The author keeps agents on one desktop and sends heavy commands such as go test, golangci-lint and vite build to six old machines. Parallel agents running test suites in their own git worktrees had caused out-of-memory kills and freezes. The stack is the Pi harness, Herdr, Tailscale, systemd and GitHub, and each run ends with a security audit.",
+          "source": "hackernews_ai",
+          "url": "https://ajaychavda.com/blog/offload-the-commands-not-the-agents",
+          "published": "Sat, 12 Dec 2026 09:32:22 +0000"
+        }
+      ]
+    }
+  ]
+}

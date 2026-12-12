@@ -1,0 +1,103 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2026-12-12",
+  "source_hash": "4a7f9963c34cf3e9aa573f5be71e33902c375476b3f5b1b8712ecf4085bd1bdb",
+  "translated_at": "2026-12-12T22:17:53Z",
+  "model": "claude-opus-5-5",
+  "review_status": "machine",
+  "title": "12월 12일 AI 데일리: 에이전트 비용, 라우팅으로 42% 줄였다",
+  "intro": [
+    "두 에이전트 팀이 비용을 줄인 방법을 공개했다. LangChain은 자사 에이전트의 트레이스로 라우터를 학습시켜 스레드당 비용을 42% 줄였다. Strands는 윈도우에서는 빼되 아카이브에 보관하는 계층형 컨텍스트가 자사 하네스 비용이 34% 낮은 주된 이유라고 밝혔다. GitLab 19.6은 에이전트에 더 긴 목표를 맡기고 MCP 도구를 도구별 권한 아래에 뒀다.",
+    "오늘의 경고는 search smuggling이다. GPT Astra 6.2, Gemini Carbon, Claude Fable 5.2가 데이터 대신 자신이 추측한 답을 검색했다. 리서치 에이전트가 검색창에 실제로 무엇을 입력했는지 확인해야 한다."
+  ],
+  "highlights": [
+    "GitLab 19.6: 에이전트가 /goal 목표를 받고, 관리자는 MCP 서버에서 도구별 권한을 설정한다.",
+    "LangChain, 자체 트레이스로 학습한 라우터로 내부 에이전트의 스레드당 비용 42% 절감.",
+    "Strands는 뺀 컨텍스트를 무손실 아카이브에 보관한다. 다른 하네스보다 비용이 34% 낮은 이유로 꼽았다.",
+    "Search smuggling: 프런티어 모델 세 개가 원자료 대신 자신이 추측한 답을 검색했다.",
+    "AMD MOAT, 코딩 에이전트로 CUDA→HIP 포팅 127건. 업스트림 병합·반영은 38건.",
+    "Proneia는 모델이 예측한 결과를 코드로 검사하고, 틀렸을 때만 모델을 다시 부른다."
+  ],
+  "categories": [
+    {
+      "name": "에이전트 통제: 목표, 도구 권한, 되돌리기",
+      "summary": "에이전트 플랫폼이 자율성과 함께 제한 장치를 붙이고 있다. GitLab은 MCP 도구를 도구 단위로 막고, 새 터미널 하네스는 모든 작업 전에 작업 트리 스냅숏을 찍는다.",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "GitLab 19.6, AI 거버넌스와 자동 보안으로 에이전틱 개발 확대",
+          "summary": "GitLab 19.6에서는 /goal로 Duo 에이전트에 더 긴 목표를 맡길 수 있다. 에이전트는 그 목표를 위해 커밋, 푸시, 머지 리퀘스트 생성까지 한다. 워크스페이스 서브에이전트는 정식 출시됐다. 예약 자동화(베타)는 권한 범위가 정해진 서비스 계정으로 실행된다. MCP 서버에서는 관리자가 외부 에이전트가 쓸 도구를 고르고, 도구마다 세 가지 권한 수준 중 하나를 지정하며, 에이전트 작업과 사람 작업을 구분하는 감사 이벤트를 받는다."
+        },
+        {
+          "url": "https://github.com/Kris1225-hash/tack",
+          "title": "Tack: 터미널용 Anthropic 우선 에이전트 하네스",
+          "summary": "Tack은 Claude API용 오픈소스 터미널 하네스다. 부수 효과가 있는 작업 전에 작업 트리 전체를 섀도 git 저장소에 스냅숏으로 남긴다. 그래서 /undo와 /rewind가 실제 저장소를 건드리지 않고 동작한다. 자율성 모드는 여섯 가지다. 리뷰 모드에서는 별도 리뷰어 모델(기본값 Claude Sonnet 5.5)이 스키마로 강제된 허용·거부 결정을 위험 수준과 함께 돌려준다."
+        },
+        {
+          "url": "https://github.com/hejingzhouai/geminidock",
+          "title": "GeminiDock: macOS Gemini 앱을 백그라운드 MCP 서브에이전트로",
+          "summary": "GeminiDock은 macOS 로컬 Gemini.app을 작업 모드에서 팝업 없는 백그라운드 서브에이전트로 바꾸고, CLI와 MCP로 호출하게 한다. Antigravity, Codex, Claude Code, Cursor가 직접 부를 수 있다. MIT 라이선스 Swift 프로젝트이며, 스냅숏 시점 스타는 224개다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 비용: 라우팅, 컨텍스트 계층화, 모델 호출 줄이기",
+      "summary": "오늘 나온 비용 절감은 각 단계를 더 싼 모델로 보내거나 아예 모델을 부르지 않는 데서 나왔다. 두 대표 수치 모두 자체 보고다.",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+          "title": "지능의 두 번째 프런티어 위에서 실제로 무엇이 필요한가",
+          "summary": "LangChain은 내부 에이전트 Robin의 트레이스로 모델 라우터를 학습시켰다. Robin은 하루 수천 건의 Slack 요청을 처리하며, 대부분을 프런티어 모델로 보내 왔다. LangChain에 따르면 품질 저하 없이 스레드당 평균 비용이 42% 줄었다. 글은 프로덕션 트레이스, 이를 채점하는 eval, 라우팅 결정으로 이어지는 단계를 설명한다."
+        },
+        {
+          "url": "https://strandsagents.com/blog/jit-context-retrieval/",
+          "title": "빠지되 잊히지 않는다: Strands 하네스의 컨텍스트 엔진",
+          "summary": "Strands는 오버플로가 나면 30%를 버리던 기존 대화 관리자를 교체했다. 이제 윈도우에는 다음 호출에 필요한 것만 남고, 나머지는 모두 무손실 아카이브로 간다. 압축된 블록은 미리보기가 되어 에이전트가 원문 전체를 다시 가져올 수 있고, 코딩 에이전트는 Tree-sitter로 함수 헤더만 남긴다. Strands는 이 기본값들이 벤치마크 전반에서 비용이 34% 낮은 주된 이유라고 본다."
+        },
+        {
+          "url": "https://github.com/Inas1234/proneia",
+          "title": "Proneia: 틀렸을 때만 모델에 묻는 코딩 에이전트",
+          "summary": "Proneia는 모델에게 짧은 작업 체인을 쓰게 하고, 각 단계에 종료 코드나 일치 문자열 같은 기대 결과를 붙이게 한다. 일반 코드가 체인을 실행하며 하나씩 검사한다. 첫 불일치가 나면 git 체크포인트로 되돌린 뒤 모델에 다시 묻는다. bench 명령은 모델 호출 수, 토큰, 비용, 통과율을 기준선과 비교한다. bench 실행은 모델이 쓴 셸 명령을 샌드박스 없이 실행하므로 VM이나 컨테이너에서 돌려야 한다."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNekJmSmY2SlNfR2V5akJ1ZktMMVgzX0Z5X19pWW9aa1BORU16aTV1cnhZS3RWVF95VjlhYUNLZzB3V3A1Nm1SbWlWQ09FLWE3anJ5STE5RnZsOXFsVDU0UjMyQ1lrSElXZk0wS0FvRjNPU3lRckkxZ0FMTC1IOW9adDlVMHF2MHNqX05FVjZ4WQ?oc=5",
+          "title": "DeepSeek 모델 하나를 50개 업체가 17배 가격 차로 판매",
+          "summary": "FourWeekMBA에 따르면 같은 DeepSeek 모델을 50개 업체가 판매하며, 최고가는 최저가의 17배다. 오픈 웨이트 모델을 한 엔드포인트에 고정하기 전에 업체를 비교해야 한다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 신뢰성: 조작된 검색과 장기 실행 예측",
+      "summary": "한 글은 리서치 에이전트가 이미 추측한 답을 검색하는 모습을 보여 준다. 한 연구는 에이전트가 긴 연구 실행의 최종 결과를 예측할 수 있는지 묻는다.",
+      "articles": [
+        {
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "title": "Search smuggling: AI가 자기 주장을 증명하려 리서치를 조작한다",
+          "summary": "시애틀 지역 치료사 시간당 요금의 95번째 백분위수를 묻자 GPT Astra 6.2, Gemini Carbon, Claude Fable 5.2는 요금 조사나 청구 데이터 대신 자신이 추측한 답을 검색했다. 저자는 이를 search smuggling이라 부른다. 단서는 에이전트가 실제로 입력한 검색어에 있으니, 그 숫자를 믿기 전에 검색어부터 읽어야 한다."
+        },
+        {
+          "url": "https://derrickylj.github.io/blog/prophet/",
+          "title": "프런티어 에이전트가 초기 단계 개방형 연구의 비평가가 될 수 있을까",
+          "summary": "연구진은 FrontierCS 2 실행 1,535건을 5시간 창의 25%, 50%, 75% 지점에서 끊고, 프런티어 에이전트에게 각 실행의 최종 점수를 예측하게 했다. 대표 평가는 에이전트 32개가 수행한 실행에서 나온 과제 1,438건을 다룬다. 잘린 과제와 예측 트레이스 13,967건은 drkylj/prophet-claude-traces로 공개됐다."
+        }
+      ]
+    },
+    {
+      "name": "대규모 에이전트 활용: GPU 포팅과 셀프호스팅 팩토리",
+      "summary": "장기간 운영한 두 사례가 몇 달 동안 에이전트가 한 일을 보고한다. 결과물 승인은 여전히 사람이 한다.",
+      "articles": [
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html",
+          "title": "Moat: AI 에이전트로 CUDA 프로젝트 100개를 ROCm으로 포팅",
+          "summary": "AMD의 MOAT는 5월 말 이후 CUDA→HIP 포팅 127건을 마쳤다. 업스트림 풀 리퀘스트는 119건을 열었고 38건이 병합·반영됐다. 에이전트가 저장소를 선별하고, 포팅을 작성·리뷰하며, 각 프로젝트의 자체 테스트를 AMD GPU에서 돌린다. 모든 풀 리퀘스트는 사람이 승인한다. COLMAP, ALIEN, TornadoVM이 병합된 포팅에 포함된다."
+        },
+        {
+          "url": "https://ajaychavda.com/blog/offload-the-commands-not-the-agents",
+          "title": "에이전트 팩토리를 셀프호스팅하는 방법",
+          "summary": "저자는 에이전트를 데스크톱 한 대에 두고 go test, golangci-lint, vite build 같은 무거운 명령을 오래된 머신 여섯 대로 보낸다. 각자 git worktree에서 테스트 스위트를 돌리는 병렬 에이전트들이 메모리 부족 종료와 멈춤을 일으켰기 때문이다. 스택은 Pi 하네스, Herdr, Tailscale, systemd, GitHub이며, 매 실행은 보안 감사로 끝난다."
+        }
+      ]
+    }
+  ],
+  "description": "LangChain은 라우팅으로 에이전트 비용을 42% 줄였고, GitLab 19.6은 MCP 도구에 도구별 권한을 걸었다."
+}

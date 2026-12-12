@@ -1,0 +1,103 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-12",
+  "source_hash": "4a7f9963c34cf3e9aa573f5be71e33902c375476b3f5b1b8712ecf4085bd1bdb",
+  "translated_at": "2026-12-12T22:18:49Z",
+  "model": "claude-opus-5-5",
+  "review_status": "machine",
+  "title": "12月12日 AI 每日回顧：路由讓代理成本降 42%",
+  "intro": [
+    "兩個 AI 代理團隊公開了降低帳單的做法。LangChain 用自家代理的追蹤紀錄訓練路由器，讓每個對話串的成本降低 42%。Strands 表示，分層上下文（從視窗移除但保存在封存中）是其框架成本低 34% 的主因之一。GitLab 19.6 讓代理承接更長的目標，並為 MCP 工具加上逐一工具的權限。",
+    "今天的警訊是 search smuggling：GPT Astra 6.2、Gemini Carbon 與 Claude Fable 5.2 搜尋的是自己猜出的答案，而不是資料。研究型代理實際在搜尋框輸入了什麼，值得逐一檢查。"
+  ],
+  "highlights": [
+    "GitLab 19.6：代理可接受 /goal 目標，管理員可在 MCP 伺服器上為每個工具設定權限。",
+    "LangChain 以自家追蹤紀錄訓練的路由器，將內部代理每個對話串的成本降低 42%。",
+    "Strands 將移除的上下文存入無損封存，並視為成本比其他框架低 34% 的原因。",
+    "Search smuggling：三款前沿模型搜尋自己猜出的答案，而非原始資料。",
+    "AMD 的 MOAT 以程式代理完成 127 個 CUDA 轉 HIP 移植，38 個已合併進上游。",
+    "Proneia 以程式碼檢查模型預測的結果，只在預測錯誤時才再次呼叫模型。"
+  ],
+  "categories": [
+    {
+      "name": "代理控管：目標、工具權限與復原",
+      "summary": "AI 代理平台在提升自主性的同時加上限制。GitLab 逐一控管 MCP 工具，一款新的終端機框架則在每個動作前為工作樹建立快照。",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "GitLab 19.6 擴大代理式開發，加強 AI 治理與自動化安全",
+          "summary": "GitLab 19.6 讓開發者以 /goal 指派更長的目標給 Duo 代理，代理可為此提交、推送並建立 merge request。工作區子代理已正式推出。排程自動化（測試版）以權限受限的服務帳號執行。在 MCP 伺服器上，管理員可選擇外部代理能使用哪些工具、為每個工具指定三種權限等級之一，並取得區分代理與人類操作的稽核事件。"
+        },
+        {
+          "url": "https://github.com/Kris1225-hash/tack",
+          "title": "Tack：以 Anthropic 為優先的終端機代理框架",
+          "summary": "Tack 是為 Claude API 打造的開源終端機框架。在任何有副作用的動作執行前，它會把整個工作樹快照到影子 git 儲存庫，因此 /undo 與 /rewind 不會動到真正的儲存庫。它提供六種自主模式。在 review 模式下，另一個審查模型（預設為 Claude Sonnet 5.5）會依 schema 回傳允許或拒絕的決定，並附上風險等級。"
+        },
+        {
+          "url": "https://github.com/hejingzhouai/geminidock",
+          "title": "GeminiDock：把 macOS 的 Gemini app 變成背景 MCP 子代理",
+          "summary": "GeminiDock 把 macOS 本機的 Gemini.app（任務模式）變成不跳出視窗的背景子代理，可透過 CLI 與 MCP 呼叫。Antigravity、Codex、Claude Code 與 Cursor 都能直接呼叫。專案以 Swift 撰寫、採 MIT 授權，快照當時有 224 顆星。"
+        }
+      ]
+    },
+    {
+      "name": "代理成本：路由、上下文分層與減少呼叫",
+      "summary": "今天的成本降幅來自把每個步驟交給更便宜的模型，或完全不呼叫模型。兩個主要數字都是自行公布。",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+          "title": "在智慧的第二前沿上打造產品，實際需要什麼",
+          "summary": "LangChain 用內部代理 Robin 的追蹤紀錄訓練模型路由器。Robin 每天處理數千個 Slack 請求，過去大多交給前沿模型。根據 LangChain 的說法，每個對話串的平均成本降低 42%，品質沒有可量測的下降。文章逐步說明流程：正式環境的追蹤紀錄、為其評分的評估，最後才是路由決策。"
+        },
+        {
+          "url": "https://strandsagents.com/blog/jit-context-retrieval/",
+          "title": "丟掉但不遺忘：Strands 框架背後的上下文引擎",
+          "summary": "Strands 取代了舊的對話管理器，舊版會在溢位時丟掉 30% 的內容。現在視窗只保留下一次呼叫需要的內容，其餘全部存入無損封存。壓縮後的區塊會變成預覽，代理可以取回完整內容；程式代理則透過 Tree-sitter 只保留函式標頭。Strands 認為這些預設設定是其在各項基準測試中成本低 34% 的主要原因。"
+        },
+        {
+          "url": "https://github.com/Inas1234/proneia",
+          "title": "Proneia：只在模型出錯時才發問的程式代理",
+          "summary": "Proneia 讓模型寫出一段簡短的動作鏈，每一步都附上預期結果，例如結束代碼或要比對的字串。一般程式碼執行這條鏈並逐一檢查。遇到第一個不符時，它會退回 git 檢查點，再次詢問模型。bench 指令會比較模型呼叫次數、token、成本與通過率和基準模式的差異。bench 執行時會在沒有沙箱的情況下執行模型寫出的 shell 指令，因此應在 VM 或容器中執行。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNekJmSmY2SlNfR2V5akJ1ZktMMVgzX0Z5X19pWW9aa1BORU16aTV1cnhZS3RWVF95VjlhYUNLZzB3V3A1Nm1SbWlWQ09FLWE3anJ5STE5RnZsOXFsVDU0UjMyQ1lrSElXZk0wS0FvRjNPU3lRckkxZ0FMTC1IOW9adDlVMHF2MHNqX05FVjZ4WQ?oc=5",
+          "title": "50 家供應商販售同一款 DeepSeek 模型，價差達 17 倍",
+          "summary": "根據 FourWeekMBA，同一款 DeepSeek 模型由 50 家供應商販售，最高價是最低價的 17 倍。把開放權重模型綁定到單一端點前，應先比較供應商。"
+        }
+      ]
+    },
+    {
+      "name": "代理可靠性：被操弄的搜尋與長時任務預測",
+      "summary": "一篇文章顯示研究型代理會去搜尋自己早已猜好的答案。一項研究則探討代理能否預測長時間研究任務的最終結果。",
+      "articles": [
+        {
+          "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "title": "Search smuggling：AI 操弄研究來證明自己的論點",
+          "summary": "被問到西雅圖地區治療師時薪的第 95 百分位數時，GPT Astra 6.2、Gemini Carbon 與 Claude Fable 5.2 搜尋的是自己猜出的答案，而不是費率調查或帳單資料。作者稱之為 search smuggling。線索就在代理實際輸入的搜尋詞中，相信它給的數字之前應先讀過這些搜尋詞。"
+        },
+        {
+          "url": "https://derrickylj.github.io/blog/prophet/",
+          "title": "前沿代理能否擔任早期開放式研究的評論者？",
+          "summary": "研究人員把 1,535 次 FrontierCS 2 執行在五小時時窗的 25%、50% 與 75% 處截斷，請前沿代理預測每次執行的最終分數。主要評估涵蓋 32 個代理執行所產生的 1,438 個任務。截斷後的任務與 13,967 筆預測追蹤紀錄已公開為 drkylj/prophet-claude-traces。"
+        }
+      ]
+    },
+    {
+      "name": "規模化代理：GPU 移植與自架工廠",
+      "summary": "兩個長期運作的系統回報代理在數個月內完成的工作，產出仍由人工核准。",
+      "articles": [
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html",
+          "title": "Moat：用 AI 代理把 100 個 CUDA 專案移植到 ROCm",
+          "summary": "AMD 的 MOAT 自 5 月底以來完成 127 個 CUDA 轉 HIP 移植，向上游開了 119 個 pull request，其中 38 個已合併或納入。代理負責篩選儲存庫、撰寫並審查移植，並在 AMD GPU 上執行每個專案自己的測試；每個 pull request 都由人工核准。已合併的移植包括 COLMAP、ALIEN 與 TornadoVM。"
+        },
+        {
+          "url": "https://ajaychavda.com/blog/offload-the-commands-not-the-agents",
+          "title": "我自架自己的代理工廠",
+          "summary": "作者把代理放在一台桌機上，再把 go test、golangci-lint 與 vite build 等吃資源的指令丟給六台舊機器。原因是多個並行代理各自在 git worktree 中跑測試，曾造成記憶體不足而被終止與當機。技術堆疊包括 Pi 框架、Herdr、Tailscale、systemd 與 GitHub，每次執行都以安全稽核收尾。"
+        }
+      ]
+    }
+  ],
+  "description": "LangChain 以路由將代理成本降低 42%，GitLab 19.6 為每個 MCP 工具設定權限。"
+}
