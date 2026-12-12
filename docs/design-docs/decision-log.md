@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-12 (Share images are deployed once, at /og/)
+
+- **Decision:** `scripts/build_site.py` no longer copies `web/og/` into `public/web/og/`. The images are still staged at `public/og/` through `ROOT_ASSET_DIRS`. `web_copy_ignore` skips `WEB_COPY_SKIP` (`lab-artifacts`, `og`) only at the top of `web/`.
+- **Context / Problem:** Workers Free allows 20,000 asset files per deploy. The build staged 16,239 files, 1,557 of them a second copy of the share images under `/web/og/`. Pages, feeds and the Worker name `https://www.llm-digest.com/og/<name>.png` only.
+- **Options considered:** Workers Paid (100,000 files at $5 a month; left to the owner). Serving older story pages from R2 or KV (more work, brings Worker requests back). Dropping old story pages (breaks links in emails and feeds).
+- **Rationale:** The copy was never requested, so removing it changes no URL and buys about two weeks of growth for free.
+- **Impact:** `scripts/build_site.py`, `tests/test_web_copy_skip.py`, `docs/deploy/cloudflare.md`. A request for `/web/og/<name>.png` now 404s; nothing in the repo makes one.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-12 (Leaf pages are served as static assets, before the Worker runs)
 
 - **Decision:** `scripts/build_site.py` moves every page in `LEAF_PAGE_DIRS` (story, storyline, daily, weekly, community daily and weekly, topic, foundations, models and skills pages, with their ko, zh-tw and ru copies) from `public/web/<dir>/<name>.html` to `public/<dir>/<name>.html`. `worker/wrangler.jsonc` sets `html_handling` to `auto-trailing-slash`, so the asset layer answers `/<dir>/<name>` before the Worker runs. The Worker route table keeps naming files; `assetRequestPath` in `worker/src/index.js` asks the asset layer for `X.html` at `/X` and `X/index.html` at `/X/`.

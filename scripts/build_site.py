@@ -63,6 +63,25 @@ def stage_skill_lab_artifacts(sources: list[Path]) -> None:
     print(f"site Lab artifacts staged: {len(sources)} referenced files")
 
 
+# Top-level folders of web/ that are not copied to public/web/. lab-artifacts
+# is staged by stage_skill_lab_artifacts. og/ is staged to /og/ below, which is
+# the only address pages use for share images; a second copy under /web/og/
+# would only count against the Workers Free cap of 20,000 files per deploy.
+WEB_COPY_SKIP = ("lab-artifacts", "og")
+
+
+def web_copy_ignore(web_root):
+    """shutil.copytree ignore that skips WEB_COPY_SKIP at the top of web/ only."""
+    web_root = Path(web_root).resolve()
+
+    def ignore(directory, names):
+        if Path(directory).resolve() != web_root:
+            return set()
+        return {name for name in names if name in WEB_COPY_SKIP}
+
+    return ignore
+
+
 def stage_leaf_pages(public_dir: Path = PUBLIC_DIR) -> int:
     """Move leaf pages from public/web/<dir> to public/<dir>; return the count."""
     moved = 0
@@ -109,7 +128,7 @@ def main() -> None:
     shutil.copytree(
         ROOT / "web",
         PUBLIC_WEB_DIR,
-        ignore=shutil.ignore_patterns("lab-artifacts"),
+        ignore=web_copy_ignore(ROOT / "web"),
     )
     stage_skill_lab_artifacts(lab_artifacts)
     print(f"site static output staged: {PUBLIC_WEB_DIR}")
