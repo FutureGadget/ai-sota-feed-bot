@@ -174,6 +174,11 @@
   "brief_source": "43e9157e119be113",
   "written_at": "2026-12-06T09:32:46.316058+00:00"
  },
+ "1cdcda48e04cd64e": {
+  "brief": "作者以 opsllama 基準測試，評估最小至 2B 參數的 Qwen 3.5 與 Gemma 4 模型，在適用於 8 GB GPU 的上下文長度下處理 Kubernetes 事件的表現，同時也測試 Grafana 新推出的 SRE 模型。先前只測過 12B 至 35B 的模型，需要 16 GB 以上 GPU 記憶體；qwen3.5:4b 在 32768 token 上下文下可放入 8 GB GPU，15 次核心執行中有 14 次找出根因，僅比預設的 27B 少一次。測試包含五種 Kubernetes 事件與三個 Service 沒有 endpoint 的案例，其中兩個案例的工具看不出原因，模型應回答原因未知。Grafana Labs 於 12 月 10 日發布的 O11y-1 Flash 以 Qwen3.8-27B 微調而成，採 Apache 2.0 授權，在 24 次試驗中 20 次通過、3 次逾時、1 次未找出根因，且沒有不實的論斷。逾時源自記憶體不足：29 GB 的 Q8 檔案加上 131072 的上下文無法放進 32 GB GPU 記憶體，每回合速度約為 Q4 基礎模型的五分之一。",
+  "brief_source": "749fd5479956ed42",
+  "written_at": "2026-12-13T02:12:33.698111+00:00"
+ },
  "1cef4ee8d1b0228d": {
   "brief": "Expert Streaming Engine（ESE）是建構於 ik_llama.cpp 與 llama.cpp 之上的本機推論引擎與桌面應用程式，可在單張 10 GB 消費級 NVIDIA GPU 上執行 26B 至 56 GiB 的 MoE 模型，上下文最長達 1M token，系統記憶體不到 16 GB，速度最高為原版的 4.84 倍。它把 GPU VRAM、系統 RAM 與 NVMe SSD 整合為三層專家串流架構，並搭配 CUDA VMM、KV 壓縮、前綴共用與推測式解碼等技術。文中示範在 RTX 3080 上，加上 --auto-vram 旗標後，750 token 的貪婪解碼從原版 ik_llama.cpp 的 26.53 tok/s 提升至 128.49 tok/s。作者指出，傳統的主機端卸載會因逐層 CPU 同步而停滯，-nkvo 會使長上下文解碼低於 1 tok/s，而單純的記憶體鎖定則會超出 16 GB 系統 RAM。測試使用 Ryzen 9 5950X、46 GiB DDR4 與三張異質 NVIDIA GPU。",
   "brief_source": "673591aa8846d739",

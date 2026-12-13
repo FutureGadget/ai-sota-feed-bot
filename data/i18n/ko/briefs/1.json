@@ -174,6 +174,11 @@
   "brief_source": "43e9157e119be113",
   "written_at": "2026-12-06T09:25:02.593396+00:00"
  },
+ "1cdcda48e04cd64e": {
+  "brief": "opsllama 벤치마크를 Qwen 3.5와 Gemma 4의 2B급까지 소형 모델에 돌려, 8 GB GPU에 들어가는 32768 토큰 컨텍스트 조건에서 평가했다. qwen3.5:4b는 핵심 15회 중 14회에서 원인을 찾아 27B 기본 모델보다 한 번 적었고, 8 GB GPU에서 구동된다. 벤치마크는 크래시 루프, Pending 파드, 503 응답, 노드 메모리 압박, GPU 고갈 등 Kubernetes 장애 5건과 엔드포인트가 0개인 Service 사례 3건으로 구성되며, 보이지 않는 원인은 모델이 모른다고 답해야 한다. 또한 Grafana Labs가 12월 10일 공개한 O11y-1 Flash(Qwen3.8-27B 파인튜닝, Apache 2.0)를 Q8_0 GGUF로 131072 토큰 컨텍스트에서 시험했다. 24회 시도 중 20회가 통과했고 3회는 시간 초과, 1회는 원인을 찾지 못했으며, 시간 초과는 29 GB Q8 파일과 큰 컨텍스트가 32 GB GPU 메모리에 맞지 않아 속도가 느려진 탓이다.",
+  "brief_source": "749fd5479956ed42",
+  "written_at": "2026-12-13T02:12:07.608825+00:00"
+ },
  "1cef4ee8d1b0228d": {
   "brief": "Expert Streaming Engine(ESE)은 ik_llama.cpp와 llama.cpp를 기반으로 만든 로컬 추론 엔진 겸 데스크톱 앱이다. NVIDIA GPU, 시스템 RAM, NVMe SSD를 하나의 CUDA Graph 기반 메모리 계층으로 묶어, 10 GB 소비자용 GPU 한 장과 16 GB 미만의 시스템 RAM으로 26B~56 GiB MoE 모델을 최대 1M 토큰 컨텍스트까지 돌린다고 한다. 속도는 기본 구현 대비 최대 4.84배다. RTX 3080 10 GB에서 750토큰 그리디 비교를 했을 때 기본 ik_llama.cpp는 26.53 tok/s였고, ESE v2.0.0에 --auto-vram 플래그 하나를 추가하자 128.49 tok/s가 나왔다. 구성 요소로는 3단계 전문가 스트리밍(VRAM, 고정 RAM, NVMe), turbo3_tcq KV 압축, 프리픽스 공유, 추측 디코딩, ESE Studio 2.0 Mission Control HUD가 있다.",
   "brief_source": "673591aa8846d739",

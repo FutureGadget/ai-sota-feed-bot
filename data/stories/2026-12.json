@@ -2269,6 +2269,18 @@
   "url": "http://arxiv.org/abs/2612.13404v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "1cdcda48e04cd64e": {
+  "content_excerpt": "We ran the opsllama benchmark on Qwen 3.5 and Gemma 4 models down to 2B parameters at a context that fits an 8 GB GPU, and on Grafana's new SRE model. qwen3.5:4b found the cause in 14 of 15 core runs, one fewer than the 27B default, and fits on an 8 GB GPU with a 32768-token context. Until now we had only tested models from 12B to 35B, which need 16 GB of GPU memory or more. Most laptops and spare workstations don't have that, so we tried smaller models. Each model ran the same benchmark as the larger ones, three times. There are five Kubernetes incidents: a crash loop with OOM kills, Pending pods, a Service returning 503, node memory pressure and GPU exhaustion. A run counts as finding the cause when its final report names the affected workload and the cause we set up, cites a tool call that succeeded in that run as evidence, and makes no claim the tool output does not support. There are also three cases where a Service has zero endpoints. In two of them the tools can't see why, and the model should say the cause is unknown. In the third the evidence is there, and the model should find it. We used Q4_K_M builds and a 32768-token context, the most that fits next to the weights on an 8 GB card. The memory figures come from nvidia-smi. Two are Ollama's own figure, marked *, which read about 0.7 GB low in our check. Grafana Labs released O11y-1 Flash on December 10. It is Qwen3.8-27B fine-tuned for triage in Grafana's LGTM stack (Loki, Grafana, Tempo and Mimir), under Apache 2.0",
+  "first_seen": "2026-12-13T02:09:15.567204+00:00",
+  "id": "2f1ee426792f2267",
+  "published": "2026-12-12T23:22:39+00:00",
+  "sid": "1cdcda48e04cd64e",
+  "source": "hackernews_ai",
+  "summary_1line": "A benchmark tests whether small LLMs under 8 GB of GPU memory can triage five Kubernetes incidents, with qwen3.5:4b finding the cause in 14 of 15 core runs.",
+  "title": "How small can the LLM be to triage Kubernetes incidents?",
+  "type": "news",
+  "url": "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash"
+ },
  "1cedb0b1743b9bad": {
   "first_seen": "2026-12-11T12:06:34.616662+00:00",
   "id": "e17c63c30ad722ff",
@@ -8839,6 +8851,22 @@
   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
   "type": "research",
   "url": "https://huggingface.co/blog/qwen4"
+ },
+ "5edb5c9dff23d2fb": {
+  "content_excerpt": "Orchestrate multiple terminal agents from one chat — stop losing context, stop copy-pasting, and save tokens with every task. trj-protocol ( Task · Report · Journal ) is a lightweight project-control building block for building your own agent harness. It bridges one chat orchestrator (Claude, Antigravity) with multiple parallel terminal agents (Claude Code, Cursor, Codex) through 3 plain Markdown contracts and a hard Stop hook. Built for project-minded vibe coders and solo builders who want structured, compound progress instead of fighting context compaction. Built-in memory and auto-compaction in Claude, Cursor, or Antigravity summarize your chat when the window fills up. Meanwhile, setting up RAG (vector DBs, embeddings, chunking) for coding workflows adds heavy infrastructure and only gives probabilistic search over old text—without enforcing execution discipline. trj-protocol takes a deterministic, zero-RAG approach: all agents share one live place of tasks, execution reports, and a chronological journal—so multiple agents coordinate in real time without RAG or copy-pasting. You don't need a heavy enterprise framework. trj-protocol gives you the core Task → Report → Journal spine so you can assemble your own personal harness around any CLI/IDE agent. 1. On SessionStart — injects only the latest journal entries and snapshots git status : 2. On Stop — if git files changed during the session and JOURNAL.md wasn't updated, exit is blocked: (Never blocks twice in a row via sto",
+  "first_seen": "2026-12-13T02:09:15.567204+00:00",
+  "id": "f3066e392a9b1d7f",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-13T00:16:40+00:00",
+  "sid": "5edb5c9dff23d2fb",
+  "source": "hackernews_ai",
+  "summary_1line": "Trj-protocol is a lightweight Markdown-based system that coordinates a chat orchestrator with parallel terminal AI agents using Task, Report and Journal contracts plus a Stop hook.",
+  "title": "Trj-protocol – Stop-hook (exit 2) loop for chat-to-terminal AI agents",
+  "type": "news",
+  "url": "https://github.com/georgyputilin-ship-it/trj-protocol",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "5f07c8a1b0937a10": {
   "content_excerpt": "readyrepo checks Git repositories for AI coding readiness and turns findings into evidence you can review and a proposed work plan. Use it for a single project or a review across several repositories, then draft agent instructions and onboarding docs when you need them. The examples below use the globally installed readyrepo command. With npx, replace readyrepo with npx readyrepo . Replace the example repository paths with your own. A scan checks repository guidance, documented commands, test and CI configuration, and other readiness signals. It produces findings with evidence, severity, and suggested actions. For one repository, open /tmp/readyrepo-review/api/scan-output/summary.md . For several repositories, start with /tmp/readyrepo-review/summary.md and index.json : they bring the per-repository results and cross-repository findings together. The CLI prints the files and what to open next. Scanning makes no AI provider request and does not execute target code or install dependencies. Keep --out outside the target to keep all output external. Targets-file example and report layout → Read the observation, assessment, source evidence, reproduction steps, and remediation before deciding what to fix. explain reads the saved findings.json ; it does not rescan. IDs belong to that report and may change on the next scan. Coding-agent mode creates only api/work-plan/AGENT_PROMPT.md . Give that prompt to your coding agent to produce the finished plan. API mode generates api/work-pla",
@@ -20514,6 +20542,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02335v1"
  },
+ "d651d001f968b80e": {
+  "content_excerpt": "DeepSeek Harness Releases v0.3.0-rc.1 Pre-Release With Code Review, Connectors and IM Plugin Pandaily",
+  "first_seen": "2026-12-13T02:11:59.594807+00:00",
+  "id": "c729b672d6393049",
+  "published": "2026-12-13T01:58:03+00:00",
+  "sid": "d651d001f968b80e",
+  "source": "search_cn_open_weight_labs",
+  "summary_1line": "DeepSeek Harness has released v0.3.0-rc.1, a pre-release version that adds code review, connectors and an IM plugin, according to a Pandaily report.",
+  "title": "DeepSeek Harness Releases v0.3.0-rc.1 Pre-Release With Code Review, Connectors and IM Plugin",
+  "type": "release",
+  "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPemJBb1ZGU011TjBRUmcyZE5ERFpkaDFkdFdnNHBqVmkxc3JqX0Zkc1A4aDRZZUx2S2l0OEFqekNBS2R6bFN0WVBoOTlMdXUwRjZqQnVXb0xVQjBmU2kxWWxFMk84SWxDVFRfa0loX0Uyc2o4bjdtSHg1UllZaXpRMS1EUXVMd3lTV0E?oc=5"
+ },
  "d65a085b508501bc": {
   "first_seen": "2026-12-01T21:06:58.559583+00:00",
   "id": "c6aaf82523d00eb8",
@@ -21716,6 +21756,22 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.4",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "e3db54afed8497af": {
+  "content_excerpt": "I used to roll my eyes when people suggested deleting your agent instructions and skills whenever a new model came out . Your AGENTS.md and skills tell your AI agent how you like it to work. If a plugin gets my coding agent to write a plan, test its code, and review the patch before handing it back to me, why would I ever want less of that? Superpowers is a popular plugin for AI coding agents like Codex and Claude Code. It gives the coding agent a set of skills and requires it to follow a specific development process. For example, the agent writes a specification for what to build and an implementation plan for how to build it before it starts coding. Superpowers has been my favorite plugin for ages, and I wanted to see whether that extra structure helped. So I tested it on 42 real coding issues. First, I needed realistic coding challenges to test Codex. I picked 30 issues from the hard split of Longtail-SWE , which covers programming languages that show up less often in coding benchmarks. I wanted issues that strong agents sometimes solved and sometimes missed, since many coding benchmarks already had frontier scores near 100% . I added 12 Python, TypeScript, and Go issues from SWE-bench-Live to see how the workflows compared on more common languages. I ran all 42 issues in Codex with Sol, Terra, and Luna with and without Superpowers. Every patch had to pass all the required checks to count as a solve. The benchmark repository has the results, methods, and instructions for r",
+  "first_seen": "2026-12-13T02:09:15.567204+00:00",
+  "id": "8833953a21dbcb51",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-13T00:33:44+00:00",
+  "sid": "e3db54afed8497af",
+  "source": "hackernews_ai",
+  "summary_1line": "A benchmark test of 42 coding issues finds the Superpowers plugin lowered solve rates for Codex's Sol and Terra models while Luna improved, and raised median token cost per issue.",
+  "title": "The Superpowers plugin is probably making your AI coding agent worse",
+  "type": "news",
+  "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "e3f5ee76ab2daf8a": {
   "content_excerpt": "InfoQ Homepage News AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys AWS relaunched Amplify at re:Invent, and the service now includes web hosting, a managed PostgreSQL database, authentication, and a Data API generated from that database, all billed on one monthly plan. It is generally available in nine regions, and existing Amplify apps keep running without code changes. The company built this version, which the developer guide calls Amplify Gen 3, with coding agents in mind as much as human developers. Under the hood, AWS dropped the AppSync and DynamoDB foundation that Gen 2 relied on. In its place, according to the AWS News Blog , sit PostgreSQL, Better Auth, and PostgREST. With the new Amplify, developers don't pick instance sizes, since the backend goes to sleep when nobody uses it and comes back within seconds on the next request. Schema changes are written as SQL migrations and committed with the app. When a signed-in user calls the API, the query runs as that user, so permissions end up as row-level security policies in PostgreSQL rather than in application code. Developers are not locked into the generated API either: psql, Drizzle, and Prisma connect directly, extensions such as pgvector and PostGIS can be switched on, and aws amplifygen3 db dump exports the data. Most day-to-day work happens through amplifygen3, a new command group in the AWS CLI. Amplify detects more than 15 frameworks, ships server-side rendering adapters f",
@@ -23724,6 +23780,22 @@
   "url": "https://x.com/dexhorthy/status/2131448933326987379",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "f9a140258e10b1b4": {
+  "first_seen": "2026-12-13T02:09:15.567204+00:00",
+  "id": "d46bc9ed8cc83ee1",
+  "matched_topics": [
+   "harness"
+  ],
+  "published": "2026-12-12T21:46:37+00:00",
+  "sid": "f9a140258e10b1b4",
+  "source": "x_hwchase17",
+  "summary": "I didn’t get it when it launched, but Claude tag’s identity/permission/memory model is actually the best way to expose your company harness in slack",
+  "summary_1line": "Harrison Chase says he initially dismissed Claude's tag launch but now argues its identity, permission, and memory model is the best way to expose a company's harness in Slack.",
+  "title": "I didn’t get it when it launched, but",
+  "type": "opinion",
+  "url": "https://x.com/hwchase17/status/2131868348388688226",
+  "why_it_matters": "Matches feed focus: harness."
+ },
  "f9cdeb4b462f8044": {
   "first_seen": "2026-12-04T08:06:07.096034+00:00",
   "id": "bc069765d7d6604f",
@@ -23873,7 +23945,7 @@
   "published": "2026-12-07T10:43:16+00:00",
   "sid": "fcf092bbf3f3094e",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: feature-extraction. Likes: 2, downloads: 721.",
+  "summary": "New model weights from tencent on Hugging Face. Task: feature-extraction. Likes: 3, downloads: 721.",
   "summary_1line": "Tencent released the tencent/WeMM-Embedding-Omni-3B-GGUF model weights on Hugging Face for feature-extraction, with no likes or downloads recorded yet.",
   "title": "tencent/WeMM-Embedding-Omni-3B-GGUF released on Hugging Face",
   "type": "release",
