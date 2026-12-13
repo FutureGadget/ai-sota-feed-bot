@@ -389,6 +389,11 @@
   "brief_source": "05b4a677274b70b9",
   "written_at": "2026-12-07T16:12:38.628051+00:00"
  },
+ "8ef904f7ac13ec7e": {
+  "brief": "The method targets two costs of looped Transformers: every prompt token passes through all R rounds, which slows time to first token, and per-round KV caches limit multi-turn concurrency. During prefill, only the final w prompt tokens run through the remaining Core rounds, attending to each layer's shared midpoint KV and a local window of width w, while Coda processes only the final prompt position without storing a KV cache. On 144M-770M eight-round dense models, decode perplexity drops 1.1%-1.4% versus standard loops, and pretrained checkpoints can be retrofitted with 2%-10% extra tokens. On 51B KDA and 69B MLA looped MoEs trained from scratch, four-benchmark averages improve by +2.78 and +1.33 points over non-loop baselines, and 128K time to first token is 1.92x-1.98x faster with near-parity decode speed.",
+  "brief_source": "1b797361bd9c1cbc",
+  "written_at": "2026-12-13T03:10:24.797357+00:00"
+ },
  "8f0c01ca7b2ee58b": {
   "brief": "The repository offers a Muse skill that handles stuck points by first checking memory, then searching GitHub when no applicable method exists. Before trying a method, Muse explains its rationale and limitations and waits for the user's approval. Methods the user accepts are saved to memory/方法.md. After a method has been used 5 times and improved twice, Muse proposes promoting it to a standalone skill, which requires separate user approval. Installation means copying the skills/muse-active-learning/ folder into Muse's skills directory and adding the AGENTS-snippet.md content to the global AGENTS.md.",
   "brief_source": "21e58de092061b92",

@@ -1,39 +1,37 @@
 {
  "date": "2026-12-13",
  "diagnostics": {
-  "admitted": 4,
-  "candidates": 188,
-  "duplicate_url": 3,
-  "items": 9,
-  "keeps": 71,
-  "new": 4,
-  "off_topic": 16,
-  "prior_story": 56,
+  "admitted": 3,
+  "candidates": 209,
+  "duplicate_url": 4,
+  "items": 12,
+  "keeps": 85,
+  "new": 3,
+  "off_topic": 17,
+  "prior_story": 65,
   "rejected_gate": {
    "insufficient_evidence": 8,
    "judge_drop": 23,
-   "off_topic": 16,
-   "score_low": 57
+   "off_topic": 17,
+   "score_low": 60
   },
   "rejected_quota": {
-   "source_quota": 4
+   "source_quota": 5
   },
   "rejected_quota_jobs": {
-   "source_quota:new": 4
+   "source_quota:new": 5
   },
-  "releases": 15,
-  "reviews": 67,
+  "releases": 18,
+  "reviews": 70,
   "role_counts": {
-   "community": 2,
-   "practitioner": 1,
-   "search": 1
+   "research": 3
   },
   "role_quota_exempted": 0,
   "run_candidates": 140,
   "source_quota_exempted": 2,
-  "stale_story": 12,
+  "stale_story": 16,
   "stamped_previous_day": 0,
-  "stories": 84,
+  "stories": 101,
   "unjudged": 8,
   "updated": 4,
   "written": true
@@ -68,6 +66,14 @@
    "published": "Sun, 13 Dec 2026 01:58:03 GMT",
    "publisher_name": "Pandaily",
    "rank_at_first_seen": 8,
+   "reader": {
+    "actionable": 0.48,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.03,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.407,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
    "seen_count": 1,
@@ -142,7 +148,7 @@
    "time_decay_factor": 0.868,
    "title": "Gemini-Bridge: 一套为gemini设计的桥接器方案，通过MCP来远程调用你PC中的文件系统，或者运行脚本。A bridge solution designed for Gemini that uses MCP to remotely access your PC's file system...",
    "traction": {
-    "github_stars": 231
+    "github_stars": 232
    },
    "type": "news",
    "url": "https://github.com/Sword-New-New/Gemini-Bridge",
@@ -203,7 +209,7 @@
    "time_decay_factor": null,
    "title": "ael: An open, machine-checked representation of a repository's intent, architecture, behavior, and reasoning, bound to source code",
    "traction": {
-    "github_stars": 227
+    "github_stars": 229
    },
    "type": "news",
    "url": "https://github.com/0xff-ai/ael",
@@ -235,7 +241,7 @@
     "release_lane": 0.26
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-13T02:11:59.594807+00:00",
+   "last_seen": "2026-12-13T03:10:22.750018+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.836,
@@ -251,7 +257,7 @@
    "reader_score": 0.1792,
    "release_tier": null,
    "score_at_first_seen": 0.1792,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -264,7 +270,7 @@
    "time_decay_factor": null,
    "title": "hangeul-gosu: 한글(HWPX) 문서를 AI로 제작하고 점검하는 오픈소스 도구",
    "traction": {
-    "github_stars": 156
+    "github_stars": 158
    },
    "type": "news",
    "url": "https://github.com/yoorrard/hangeul-gosu",
@@ -292,7 +298,7 @@
     "platform_relevant": 0.94
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-13T02:11:59.594807+00:00",
+   "last_seen": "2026-12-13T03:10:22.750018+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "harness"
@@ -311,7 +317,7 @@
    "reader_score": 0.0125,
    "release_tier": null,
    "score_at_first_seen": 0.0125,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "practitioner_posts",
    "source": "x_hwchase17",
    "source_count": 1,
@@ -328,6 +334,68 @@
    "utility_basis": "reader",
    "v2_slot": "practitioner_posts",
    "why_it_matters": "Matches feed focus: harness."
+  },
+  "story|title:loopexit prefill early exit with cache sharing for looped transformers": {
+   "admission_rank": 10,
+   "admitted_at": "2026-12-13T03:10:22.750018+00:00",
+   "also_covered": [],
+   "brief": "The method targets two costs of looped Transformers: every prompt token passes through all R rounds, which slows time to first token, and per-round KV caches limit multi-turn concurrency. During prefill, only the final w prompt tokens run through the remaining Core rounds, attending to each layer's shared midpoint KV and a local window of width w, while Coda processes only the final prompt position without storing a KV cache. On 144M-770M eight-round dense models, decode perplexity drops 1.1%-1.4% versus standard loops, and pretrained checkpoints can be retrofitted with 2%-10% extra tokens. On 51B KDA and 69B MLA looped MoEs trained from scratch, four-benchmark averages improve by +2.78 and +1.33 points over non-loop baselines, and 128K time to first token is 1.92x-1.98x faster with near-parity decode speed.",
+   "content_excerpt": "Looped Transformers deepen computation without adding parameters by iterating a shared block of layers across $R$ rounds, yet running every prompt token through all $R$ rounds inflates time to first token while per-round KV caches limit multi-turn concurrency. Existing remedies either share KV without accelerating prefill or rely on two-stage causal encoder-decoder rewrites rather than the standard Prelude-Core-Coda structure of looped models. We introduce LoopExit, which cuts prefill compute and persistent KV nearly in half without rewriting the three-stage backbone or adding parameters, exiting prefill midway while keeping all $R$ rounds during decoding. During prefill, only the final $w$ prompt tokens enter the remaining Core rounds, attending jointly to each layer's shared midpoint KV and a local window of width $w$, while Coda pairs with Prelude layers in reverse order and processes only the final prompt position without storing a KV cache. Across 144M-770M eight-round dense models, LoopExit lowers decode perplexity by 1.1%-1.4% over standard loops and retrofits pretrained checkpoints within 2%-10% extra tokens. Under matched budgets, it occupies a balanced, lossless operating point relative to same-backbone KV-sharing and heterogeneous looped encoder-decoder baselines. On from-scratch 51B KDA and 69B MLA looped MoEs, LoopExit improves four-benchmark averages by +2.78 and +1.33 points over non-loop baselines while closely matching standard loops. Further analyses confirm that midpoint exit holds across recurrence depths and requires only a fixed-width local window at long contexts, while end-to-end GPU benchmarks deliver 1.92x-1.98x 128K TTFT speedups with near-parity decode and higher fixed-memory throughput.",
+   "first_seen": "2026-12-13T03:10:22.750018+00:00",
+   "id": "485d378bd3cf5596",
+   "image_url": null,
+   "judge_category": "inference_serving",
+   "judge_category_confidence": 0.54,
+   "judge_evidence_chars": 1744,
+   "judge_judged_at": "2026-12-13T03:09:52.666335+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.92,
+   "judge_signals": {
+    "corporate_marketing": 0.03,
+    "keep": 0.92,
+    "platform_relevant": 0.97,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-13T03:10:22.750018+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.594,
+   "published": "2026-12-10T16:51:39Z",
+   "rank_at_first_seen": 10,
+   "reader": {
+    "actionable": 0.21,
+    "distance": "adjacent",
+    "job": "new",
+    "measured": 0.96,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.0939,
+   "release_tier": null,
+   "score_at_first_seen": 0.0939,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_cs_lg",
+   "source_count": 1,
+   "source_role": "research",
+   "source_summary_1line": "Looped Transformers deepen computation without adding parameters by iterating a shared block of layers across $R$ rounds, yet running every prompt token through all $R$ rounds inflates time to first token while per-round KV caches limit multi-turn concurrency. Existing remedies e",
+   "source_tune": null,
+   "story_cluster_id": "8134d5f5de1d0955",
+   "story_key": "story|title:loopexit prefill early exit with cache sharing for looped transformers",
+   "summary_1line": "LoopExit is a prefill method for looped Transformers that exits midway through the recurrent rounds, cutting prefill compute and persistent KV cache nearly in half while keeping all rounds during decoding.",
+   "time_decay_factor": null,
+   "title": "LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers",
+   "traction": {
+    "arxiv_accepted": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.17080v1",
+   "utility": 0.0939,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": ""
   },
   "story|title:muse xkit free login free x toolkit for ai agents read posts comments search x i": {
    "admission_rank": 1,
@@ -352,7 +420,7 @@
     "release_lane": 0.31
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-13T02:11:59.594807+00:00",
+   "last_seen": "2026-12-13T03:10:22.750018+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.545,
@@ -368,7 +436,7 @@
    "reader_score": 0.2472,
    "release_tier": null,
    "score_at_first_seen": 0.2472,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -381,7 +449,7 @@
    "time_decay_factor": null,
    "title": "muse-xkit: Free, login-free X toolkit for AI agents: read posts & comments, search X in 5 languages, track trends & hot lists",
    "traction": {
-    "github_stars": 325
+    "github_stars": 326
    },
    "type": "news",
    "url": "https://github.com/Jonnyhlkw/muse-xkit",
@@ -507,7 +575,7 @@
    "time_decay_factor": 0.868,
    "title": "ontology-anything: Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust...",
    "traction": {
-    "github_stars": 369
+    "github_stars": 392
    },
    "type": "news",
    "url": "https://github.com/gogoymh/ontology-anything",
@@ -515,6 +583,132 @@
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent."
+  },
+  "story|variant:embedding|title:disentangled deepfake source verification unified formulation and hyperbolic emb": {
+   "admission_rank": 12,
+   "admitted_at": "2026-12-13T03:10:22.750018+00:00",
+   "also_covered": [],
+   "brief": "The authors start from a pilot probing result showing that existing source embeddings for speech deepfake verification still carry substantial speaker and language information, so the assumption that they are independent of these factors does not hold. They formally define unified disentangled source verification and the properties an ideal system should have. Their method maps embeddings and class prototypes into negatively curved hyperbolic space and adds a geodesic additive margin via a Riemannian additive-margin softmax, with a second variant that adds sample-level cosine orthogonality, batch-level cross-correlation regularization and a progressive curriculum. Evaluation uses eight proposed protocols for source-speaker and source-language disentanglement on the SpoofCeleb and MLAAD datasets, and the code and protocols are publicly released on GitHub.",
+   "content_excerpt": "Speech deepfake source verification aims to determine whether two synthetic utterances share the same source generator. Existing systems assume that learned source embeddings are independent of speaker and language, but this assumption remains unverified. Our pilot cross-task probing experiments indicate that source embeddings retain substantial speaker and language information, suggesting entanglement between source and nuisance factors. To mitigate this, we formulate unified disentangled speech deepfake source verification, defining the task and the properties of an ideal disentangled system. We further propose a modular hyperbolic embedding framework with two novel objective functions. The first, Riemannian additive-margin softmax (RAM), maps source embeddings and class prototypes into hyperbolic space, whose negative curvature efficiently represents source-generator hierarchies in finite volume, and imposes an additive geodesic distance margin to learn more discriminative source features. The second, curriculum-disentangled RAM (CurDis-RAM), additionally integrates sample-level cosine orthogonality, batch-level cross-correlation regularization, and a progressive curriculum strategy to suppress nuisance dependencies while balancing and preserving source discriminability. Experiments on the SpoofCeleb and MLAAD datasets, using eight proposed protocols for source-speaker and source-language disentanglement, demonstrate the framework's effectiveness. The code and evaluation protocols are publicly available at https://github.com/xuanxixi/Disentangled-Source-Verification.",
+   "first_seen": "2026-12-13T03:10:22.750018+00:00",
+   "id": "7a73f33e360a4893",
+   "image_url": null,
+   "judge_category": "research_method",
+   "judge_category_confidence": 0.79,
+   "judge_evidence_chars": 1596,
+   "judge_judged_at": "2026-12-11T05:07:50.359922+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.44,
+   "judge_signals": {
+    "corporate_marketing": 0.03,
+    "keep": 0.44,
+    "platform_relevant": 0.87,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-13T03:10:22.750018+00:00",
+   "llm_category": "research",
+   "matched_topics": [
+    "evaluation"
+   ],
+   "prefilter_score": 1.595,
+   "published": "2026-12-10T17:06:06Z",
+   "rank_at_first_seen": 12,
+   "reader": {
+    "actionable": 0.21,
+    "distance": "far",
+    "job": "new",
+    "measured": 0.53,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.02,
+   "release_tier": null,
+   "score_at_first_seen": 0.02,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_cs_cl",
+   "source_count": 1,
+   "source_role": "research",
+   "source_tune": 0.0,
+   "story_cluster_id": "de8018855ba1c499",
+   "story_key": "story|variant:embedding|title:disentangled deepfake source verification unified formulation and hyperbolic emb",
+   "summary_1line": "Researchers propose a hyperbolic embedding framework and two objective functions to disentangle speech deepfake source embeddings from speaker and language information, tested on SpoofCeleb and MLAAD.",
+   "time_decay_factor": 0.722,
+   "title": "Disentangled Deepfake Source Verification: Unified Formulation and Hyperbolic Embedding Framework",
+   "traction": {
+    "arxiv_accepted": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.17114v1",
+   "utility": 0.02,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": "Matches feed focus: evaluation."
+  },
+  "story|variant:small|title:from contrastive embeddings to generative manifolds vocabulary free output heads": {
+   "admission_rank": 11,
+   "admitted_at": "2026-12-13T03:10:22.750018+00:00",
+   "also_covered": [],
+   "brief": "The authors address small language models whose large vocabulary embedding and unembedding matrices consume 50% to 94% of parameters and handle rare words poorly. Their IsoLM design takes a frozen manifold from the google/embeddinggemma-2 contrastive encoder, applies ZCA whitening with L2 normalization, a learned logit temperature, a residual adapter, and a bias MLP to make the output head generative. On TinyStories, a 4.77M-parameter Pure 2L variant reaches validation perplexity 5.53 against 5.60 for a 22.00M scratch-trained baseline, and it improves rare-word perplexity dramatically. On WikiText-103, the Pure variant stays at 4.77M parameters, about 16.9 times smaller than the 80.44M baseline, while improving top-1 accuracy. Engineers get a path to smaller models that handle out-of-vocabulary words zero-shot, with BLiMP syntax accuracy rising from 54.3% to 70.0% without retraining.",
+   "content_excerpt": "Small Language Models (SLMs) with large word vocabularies spend 50%-94% of parameters on learned embedding and unembedding matrices (V x d), inflating footprints and starving rare tail words. We introduce IsoLM (Isotropic Language Model), replacing free lexical lookup tables with a frozen semantic manifold extracted from a contrastive encoder (google/embeddinggemma-2). Because raw contrastive vectors collapse into a narrow anisotropic cone, naive cosine prediction lags; float32 ZCA whitening with L2 hypersphere normalization, learned logit temperature, a lightweight residual adapter, and an embedding-conditioned bias MLP convert the static geometry into a generative manifold. Across TinyStories (1M-180M tokens, V=24k), a 4.77M-parameter IsoLM Pure 2L outperforms a 4.6x larger Scratch 2L baseline (22.00M) on validation PPL (5.53 vs. 5.60), top-1 accuracy (58.25% vs. 57.57%), and rare-word PPL (21,440.8 vs. 32,060,876.2; 1,495x better). On WikiText-103 (V=100k, 40M tokens), Pure IsoLM stays fixed at 4.77M params (16.9x smaller than 80.44M Scratch) while improving top-1 accuracy (32.67% vs. 31.94%) and rare PPL by 75.5x. In controlled 4-layer (d=512, V=30k) tests, InOutStruct128 (15.67M) narrows the closed test gap to 1.77 PPL (56.14 vs. 54.37) with 2.8x fewer params, while a rank-32 lexical residual (HybridLex32, 16.66M) beats Scratch (43.60M) on WikiText-103 official test (47.14 vs. 54.37 PPL; 31.01 at 40M tokens). Dynamic zero-shot OOV encoding also lifts BLiMP 6-suite syntax accuracy from 54.3% (Scratch) to 70.0% (Pure) and 76.5% (HybridLex32) without retraining.",
+   "first_seen": "2026-12-13T03:10:22.750018+00:00",
+   "id": "4f39eec295fee1cc",
+   "image_url": null,
+   "judge_category": "research_method",
+   "judge_category_confidence": 0.99,
+   "judge_evidence_chars": 1590,
+   "judge_judged_at": "2026-12-11T05:07:50.360123+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.79,
+   "judge_signals": {
+    "corporate_marketing": 0.03,
+    "keep": 0.79,
+    "platform_relevant": 0.95,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-13T03:10:22.750018+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.593,
+   "published": "2026-12-10T16:38:07Z",
+   "rank_at_first_seen": 11,
+   "reader": {
+    "actionable": 0.26,
+    "distance": "adjacent",
+    "job": "new",
+    "measured": 0.96,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.0912,
+   "release_tier": null,
+   "score_at_first_seen": 0.0912,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_cs_cl",
+   "source_count": 1,
+   "source_role": "research",
+   "source_summary_1line": "Small Language Models (SLMs) with large word vocabularies spend 50%-94% of parameters on learned embedding and unembedding matrices (V x d), inflating footprints and starving rare tail words. We introduce IsoLM (Isotropic Language Model), replacing free lexical lookup tables with",
+   "source_tune": null,
+   "story_cluster_id": "38e3914ed18a2f5f",
+   "story_key": "story|variant:small|title:from contrastive embeddings to generative manifolds vocabulary free output heads",
+   "summary_1line": "IsoLM replaces a small language model's learned vocabulary embedding table with a frozen, whitened semantic manifold from the google/embeddinggemma-2 contrastive encoder, cutting parameters while matching or beating a larger baseline.",
+   "time_decay_factor": null,
+   "title": "From Contrastive Embeddings to Generative Manifolds: Vocabulary-Free Output Heads for Small Language Models",
+   "traction": {
+    "arxiv_accepted": 0,
+    "hf_upvotes": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.17062v1",
+   "utility": 0.0912,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": ""
   },
   "story|variant:small|title:how small can the llm be to triage kubernetes incidents": {
    "admission_rank": 7,
@@ -581,5 +775,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-13T02:11:59.594807+00:00"
+ "updated_at": "2026-12-13T03:10:22.750018+00:00"
 }

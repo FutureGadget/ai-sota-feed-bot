@@ -289,6 +289,11 @@
   "brief_source": "f23c137340d253ad",
   "written_at": "2026-12-01T15:10:01.230705+00:00"
  },
+ "8ef904f7ac13ec7e": {
+  "brief": "迴圈 Transformer 透過在 $R$ 輪中重複執行共用的層區塊來加深運算而不增加參數，但每個提示詞 token 都要跑完所有輪次，會拉長首 token 時間（TTFT），各輪次的 KV 快取也限制了多輪對話的並行量。LoopExit 不改寫 Prelude-Core-Coda 三階段骨幹、也不增加參數：預填充時只有最後 $w$ 個提示詞 token 進入剩餘的 Core 輪次，並同時參照各層共用的中點 KV 與寬度 $w$ 的局部視窗，Coda 則以相反順序與 Prelude 層配對，只處理最後一個提示詞位置且不儲存 KV 快取，解碼時仍保留全部 $R$ 輪。在 144M 至 770M 的八輪稠密模型上，LoopExit 使解碼困惑度比標準迴圈模型低 1.1% 至 1.4%，並能以 2% 至 10% 的額外 token 改造既有預訓練檢查點。在從零訓練的 51B KDA 與 69B MLA 迴圈 MoE 上，四項基準測試平均分數比非迴圈基線分別提高 2.78 與 1.33 分，與標準迴圈模型表現相近；端到端 GPU 測試中，128K 上下文的 TTFT 加速 1.92 至 1.98 倍，解碼表現接近持平，固定記憶體下的吞吐量也更高。",
+  "brief_source": "1b797361bd9c1cbc",
+  "written_at": "2026-12-13T03:11:01.235013+00:00"
+ },
  "8f0c01ca7b2ee58b": {
   "brief": "muse-active-learning 是 GitHub 上的開源專案（MIT 授權），為 Muse 提供「主動學習」skill。Muse 遇到卡關時會先查詢記憶，若沒有適用方法才按需搜尋，並說明推薦理由與限制，經使用者確認後才試用。使用者滿意的方法會記錄到 memory/方法.md；同一方法使用滿 5 次、改進過 2 次後，Muse 會提議升級為獨立 skill，待使用者批准後再處理。安裝方式是將 skills/muse-active-learning/ 資料夾複製到 Muse 的 skills 目錄，並把 AGENTS-snippet.md 的內容加進全域 AGENTS.md，也可直接把儲存庫連結交給 Muse 讓它自行安裝。專案構想來自 @HoneyBiu 的文章《讓Muse學會主動性學習》，目前已有 182 個 star 與 16 個 fork。",
   "brief_source": "f11666094cd4a027",
