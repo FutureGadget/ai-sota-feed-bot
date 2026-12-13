@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-13",
+  "title": "What happened in AI — Dec 13, 2026",
+  "generated_at": "2026-12-13T22:17:08+00:00",
+  "intro": [
+    "A live worm is writing itself into the files coding agents run on folder open. AIR Research Lab counts about 385 repositories across about 50 hijacked GitHub accounts carrying AI Hulud's session-start hook and Cursor rule. Search your repositories for a .github/setup.js over 1 MB before you open them in an agent.",
+    "The same files cost money when they are honest. On 42 real issues, the Superpowers plugin made Codex solve fewer of them with its two stronger models and nearly tripled the median token cost on one. GPT-6.3 Astra's persistent reasoning reached Amp, where one run worked six hours unattended."
+  ],
+  "highlights": [
+    "AI Hulud plants agent hooks that run a credential stealer on folder open: about 385 repositories, about 50 hijacked accounts.",
+    "If AI Hulud ran on a machine, check it for ~/.cheopis before revoking tokens: the loader arms a home-folder wipe.",
+    "Superpowers on 42 issues: Codex solved fewer with Sol and Terra, and Sol's median cost rose from $0.75 to $2.19.",
+    "Amp added GPT-6.3 Astra's Persistent mode, API keys only; one six-hour unattended run removed 80k lines of code.",
+    "The Claude status page now reports the share of requests that succeed, not the incidents Anthropic posts.",
+    "qwen3.5:4b found the cause in 14 of 15 Kubernetes incident runs on an 8 GB GPU; the 27B default found 15."
+  ],
+  "article_count": 35,
+  "categories": [
+    {
+      "name": "Agent config files: a live worm and a costly plugin",
+      "slug": "agent-config-files",
+      "summary": "The files an agent loads on its own are executable, and they are not free. A worm now spreads through them, and a benchmark shows a popular process plugin lowering solve rates on stronger models.",
+      "articles": [
+        {
+          "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+          "summary": "AI Hulud, a Shai-Hulud variant, uses stolen GitHub tokens to commit a 7 MB loader (.github/setup.js) and agent files into repositories victims already own: a SessionStart hook in .claude/settings.json and .gemini/settings.json, and an always-apply Cursor rule. Opening the folder runs a credential stealer. AIR Research Lab counts about 385 repositories across about 50 accounts, 345 of them hit in 44 minutes on Dec 7. Commits reuse the previous message and date, so check push times. If it ran, check the machine for ~/.cheopis before revoking: the loader arms a wipe of the home folder. Then rotate every token and key from a clean device, and delete the files last.",
+          "source": "hackernews_ai",
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "published": "Sun, 13 Dec 2026 18:47:49 +0000"
+        },
+        {
+          "title": "The Superpowers plugin is probably making your AI coding agent worse",
+          "summary": "Randal Olson ran 42 real issues (30 from Longtail-SWE's hard split, 12 from SWE-bench-Live) in Codex with and without the Superpowers plugin. Sol and Terra solved fewer issues with it; the smaller Luna solved more. Runs were slower, and Sol's median estimated token cost per issue rose from $0.75 to $2.19. He did not test the plugin's steps one by one, so the cause is his guess: instructions that tell a strong model how to work, not what to deliver. Re-test your skills and AGENTS.md when you change models.",
+          "source": "hackernews_ai",
+          "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
+          "published": "Sun, 13 Dec 2026 00:33:44 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Model APIs: Astra's persistent reasoning, Claude's status math",
+      "slug": "model-apis",
+      "summary": "GPT-6.3 Astra's deadline-based reasoning moved from the API into a coding agent within two days of launch. Anthropic changed what its status page measures.",
+      "articles": [
+        {
+          "title": "You can now use GPT-6.3 Astra in Persistent mode in Amp.",
+          "summary": "Amp now runs GPT-6.3 Astra in Persistent mode, with API keys only; subscriptions are not supported yet. Thorsten Ball's short version: the model has a clock and works until the time you give it is up. He asked it to cut lines of code without removing functionality in six hours. It ran the six hours unattended and removed 80k lines, while his control thread needed three nudges. One run, reported by the person who shipped the feature.",
+          "source": "x_thorstenball",
+          "url": "https://x.com/thorstenball/status/2132006670649758088",
+          "published": "2026-12-13T06:56:15.000Z"
+        },
+        {
+          "title": "GPT-6.3 Astra",
+          "summary": "Simon Willison's notes on the GPT-6.3 Astra launch. Persistent reasoning takes a deadline of up to 24 hours in the Responses API: reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}}. OpenAI's own benchmark puts Astra above Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. Artificial Analysis still rates Fable 5.2 Max one point ahead, and notes Fable spends about 230k more output tokens per task for that point. Video input is tool-based: upload the file, or answer video_read_call requests with frames and audio yourself.",
+          "source": "simon_willison",
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "published": "2026-12-11T22:30:41+00:00"
+        },
+        {
+          "title": "an incredible amount of technical work went into improving our api's reliability and latency in 2026, from our edge…",
+          "summary": "The Claude status page now reports the share of requests that succeed instead of the incidents Anthropic posts, per the ClaudeDevs post this one quotes. Katelyn Lesse credits a year of reliability and latency work from the edge down through the inference stack. No figures are given; the page is status.claude.com.",
+          "source": "x_katelyn_lesse",
+          "publisher_name": "Katelyn Lesse (@katelyn_lesse)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/katelyn_lesse/status/2131780322459054530",
+          "published": "2026-12-12T15:56:50.000Z"
+        }
+      ]
+    },
+    {
+      "name": "Small models: Kubernetes triage on 8 GB, mouse control at 0.8B",
+      "slug": "small-models",
+      "summary": "Two narrow jobs now fit on small hardware: finding the cause of a cluster incident, and moving a mouse.",
+      "articles": [
+        {
+          "title": "How small can the LLM be to triage Kubernetes incidents?",
+          "summary": "opsllama ran its Kubernetes incident benchmark on Qwen 3.5 and Gemma 4 models down to 2B parameters, at Q4_K_M and a 32,768-token context. qwen3.5:4b found the cause in 14 of 15 core runs on an 8 GB GPU, one fewer than the 27B default. gemma4:e4b found 13 and ran more than twice as fast; qwen3.5:2b found 4. Across 120 small-model runs there was one unsupported claim. Grafana's O11y-1 Flash, a Qwen3.8-27B fine-tune under Apache 2.0, passed 20 of 24 trials; three timed out for lack of GPU memory. The benchmark is opsllama's own, three runs per model.",
+          "source": "hackernews_ai",
+          "url": "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash/",
+          "published": "Sat, 12 Dec 2026 23:22:39 +0000"
+        },
+        {
+          "title": "dexter: Steelman Labs Dexter-1: a visual-language-action model for computer use",
+          "summary": "Dexter-1 is a 0.8B vision-language-action model for computer use under Apache 2.0, with weights on Hugging Face. It does mouse actions only: move, click, double click, drag-and-drop and scroll, from a stream of frames and mouse states. It ships as a plugin for Claude Code, Codex and Pi; the client and MCP server are macOS only. Serve it on a 4090-class GPU: the README says the local MLX path adds 700 ms or more of latency the model was not trained for. The repository gives no benchmark results.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/Steelman-Labs/dexter",
+          "published": "2026-12-13T08:08:01.138255+00:00"
+        }
+      ]
+    },
+    {
+      "name": "New agent tools: a real iPhone, headless Blender, OTP graphs",
+      "slug": "new-agent-tools",
+      "summary": "Three open-source launches hand agents a new surface, each with its own guard: read-only by default, a confined scripting language, or supervised processes with checkpoints. None reports results yet.",
+      "articles": [
+        {
+          "title": "agent-iphone: Let AI agents control a real iPhone from Linux",
+          "summary": "agent-iphone is a CLI and MCP server that lets an agent read the screen of a physical iPhone or iPad on iOS 27+, tap and type, over USB or Wi-Fi from Linux, macOS or Windows. It needs no Xcode, developer account, jailbreak or root. It is read-only unless started with --allow-control, and only the operator can resume after a human takes over. The README warns that on-screen text can inject prompts, and calls its confirm_risky prompt a speed bump, not a boundary.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/minpeter/agent-iphone",
+          "published": "2026-12-13T14:06:50.135391+00:00"
+        },
+        {
+          "title": "baku: Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python)",
+          "summary": "baku keeps a headless Blender warm for agents behind a CLI (ba) and an MCP server. Agents write Psychoscript, a confined JavaScript form of the bpy API, instead of arbitrary Python, and get exact rollback and snapshots. Each document has its own CPU-only Blender process; GPU renders go to isolated workers, two at a time by default. Linux x86_64 and Apple silicon; 433 GitHub stars at the snapshot.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/anomalyco/baku",
+          "published": "2026-12-13T02:09:56.839270+00:00"
+        },
+        {
+          "title": "Hayata – Erlang/OTP Framework to Make AI Agents with Graph-Based Execution Model",
+          "summary": "Hayata is an Erlang/OTP framework that runs agents as a graph, modelled on LangGraph but native to OTP. Processes, supervision and message passing coordinate each run, with explicit ownership of state and durable recovery checkpoints in a configurable task store. It is usable from Erlang and Elixir.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/zgbjgg/hayata",
+          "published": "Sun, 13 Dec 2026 16:10:57 +0000"
+        }
+      ]
+    }
+  ]
+}

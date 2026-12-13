@@ -1,0 +1,98 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-13",
+  "source_hash": "066a7dce9099c8cda37b036d19bbe3b6e1e2a7f310453b56b0ad696474c8bb50",
+  "translated_at": "2026-12-13T22:19:29Z",
+  "model": "claude-fable-5-2",
+  "review_status": "machine",
+  "title": "12月13日 AI 每日回顧：蠕蟲鑽進代理設定檔",
+  "intro": [
+    "一隻仍在活動的蠕蟲，正把自己寫進程式開發代理在開啟資料夾時執行的檔案。AIR Research Lab 統計，約 50 個遭盜 GitHub 帳號下約 385 個儲存庫帶有 AI Hulud 的工作階段啟動掛鉤與 Cursor 規則。用代理開啟儲存庫之前，應先搜尋是否有超過 1 MB 的 .github/setup.js。",
+    "同一類檔案即使沒有惡意也要花錢。在 42 個真實 issue 上，Superpowers 外掛讓 Codex 搭配兩個較強模型時解出的題數變少，其中一個模型的 token 成本中位數接近三倍。GPT-6.3 Astra 的持續推理進了 Amp，有一次執行在無人看管下工作了六小時。"
+  ],
+  "highlights": [
+    "AI Hulud 植入代理掛鉤，開啟資料夾就執行憑證竊取程式：約 385 個儲存庫、約 50 個遭盜帳號。",
+    "機器若跑過 AI Hulud，撤銷 token 前要先檢查 ~/.cheopis：載入器會預設清除家目錄。",
+    "Superpowers 在 42 個 issue 上：Codex 搭配 Sol 與 Terra 解出較少，Sol 的成本中位數從 $0.75 升到 $2.19。",
+    "Amp 加入 GPT-6.3 Astra 的 Persistent 模式，僅限 API 金鑰；一次六小時無人看管的執行刪掉 8 萬行程式碼。",
+    "Claude 狀態頁現在呈現請求成功的比例，而不是 Anthropic 張貼的事故。",
+    "qwen3.5:4b 在 8 GB GPU 上，15 次 Kubernetes 事故執行找出 14 次原因；27B 預設模型找出 15 次。"
+  ],
+  "categories": [
+    {
+      "name": "代理設定檔：活躍的蠕蟲與昂貴的外掛",
+      "summary": "代理自行載入的檔案是可執行的程式碼，而且並非免費。現在有蠕蟲透過這些檔案散播，另有基準測試顯示，一款熱門的流程外掛拉低了較強模型的解題率。",
+      "articles": [
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "title": "AI Hulud：鎖定 AI 代理的惡意攻擊行動正在擴散",
+          "summary": "AI Hulud 是 Shai-Hulud 的變種，利用竊得的 GitHub token，把 7 MB 的載入器（.github/setup.js）和代理檔案提交到受害者原本就擁有的儲存庫。代理檔案包括 .claude/settings.json 與 .gemini/settings.json 裡的 SessionStart 掛鉤，以及一條永遠套用的 Cursor 規則。開啟資料夾就會執行憑證竊取程式。AIR Research Lab 統計約 50 個帳號下約 385 個儲存庫受影響，其中 345 個是在 12 月 7 日的 44 分鐘內中招。提交沿用前一筆的訊息與日期，因此要檢查推送時間。若已執行過，撤銷前先檢查機器上是否有 ~/.cheopis，因為載入器會預設清除家目錄。接著從乾淨的裝置輪替所有 token 與金鑰，最後才刪除檔案。"
+        },
+        {
+          "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
+          "title": "Superpowers 外掛可能正讓 AI 程式開發代理變差",
+          "summary": "Randal Olson 在 Codex 上分別開啟與關閉 Superpowers 外掛，跑了 42 個真實 issue（30 個來自 Longtail-SWE 的 hard split，12 個來自 SWE-bench-Live）。Sol 與 Terra 用了外掛後解出的 issue 變少，較小的 Luna 則解出更多。執行變慢，Sol 每個 issue 的估計 token 成本中位數從 $0.75 升到 $2.19。他沒有逐一測試外掛的各個步驟，所以原因只是他的推測：這些指令告訴強模型怎麼做，而不是要交付什麼。更換模型時，應重新測試技能與 AGENTS.md。"
+        }
+      ]
+    },
+    {
+      "name": "模型 API：Astra 持續推理、Claude 狀態頁",
+      "summary": "GPT-6.3 Astra 以期限為基礎的推理，在發布兩天內就從 API 進到程式開發代理。Anthropic 則改變了狀態頁衡量的對象。",
+      "articles": [
+        {
+          "url": "https://x.com/thorstenball/status/2132006670649758088",
+          "title": "Amp 現在可用 Persistent 模式執行 GPT-6.3 Astra",
+          "summary": "Amp 現在能以 Persistent 模式執行 GPT-6.3 Astra，僅限 API 金鑰，尚未支援訂閱方案。Thorsten Ball 的簡短說法是：模型有了時鐘，會一直工作到給定的時間用完。他要求模型在六小時內減少程式碼行數，但不得移除功能。模型在無人看管下跑滿六小時，刪掉 8 萬行，而他的對照執行緒需要催促三次。這是單次執行，由推出該功能的人自行回報。"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "title": "GPT-6.3 Astra",
+          "summary": "Simon Willison 對 GPT-6.3 Astra 發布的筆記。持續推理在 Responses API 中可設定最長 24 小時的期限：reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}}。依 OpenAI 自己的基準測試，Astra 在 Terminal-Bench 4.1 上高於 Gemini 4 Neon 與 Claude Fable 5.2，每項任務成本為 Fable 的十分之一。Artificial Analysis 仍將 Fable 5.2 Max 評為領先一分，並指出 Fable 為這一分每項任務多花約 23 萬個輸出 token。影片輸入以工具為基礎：上傳檔案，或自行以影格與音訊回應 video_read_call 請求。"
+        },
+        {
+          "url": "https://x.com/katelyn_lesse/status/2131780322459054530",
+          "title": "2026 年為改善 API 可靠性與延遲投入了大量技術工作",
+          "summary": "Claude 狀態頁現在呈現請求成功的比例，而不是 Anthropic 張貼的事故，依據是這則貼文引用的 ClaudeDevs 貼文。Katelyn Lesse 將成果歸功於一年來從邊緣到推論堆疊的可靠性與延遲工作。貼文未提供數字；頁面網址為 status.claude.com。"
+        }
+      ]
+    },
+    {
+      "name": "小模型：8 GB 排查 K8s 事故、0.8B 操作滑鼠",
+      "summary": "兩項範圍明確的工作現在放得進小型硬體：找出叢集事故的原因，以及移動滑鼠。",
+      "articles": [
+        {
+          "url": "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash/",
+          "title": "排查 Kubernetes 事故的 LLM 可以多小？",
+          "summary": "opsllama 以自家的 Kubernetes 事故基準測試，測了 Qwen 3.5 與 Gemma 4 系列小至 2B 參數的模型，採用 Q4_K_M 與 32,768 token 的上下文。qwen3.5:4b 在 8 GB GPU 上的 15 次核心執行中找出 14 次原因，比 27B 預設模型少一次。gemma4:e4b 找出 13 次，速度快了兩倍以上；qwen3.5:2b 找出 4 次。120 次小模型執行中只有一次缺乏依據的宣稱。Grafana 的 O11y-1 Flash 是以 Apache 2.0 釋出的 Qwen3.8-27B 微調模型，24 次試驗通過 20 次，另有三次因 GPU 記憶體不足而逾時。這是 opsllama 自己的基準測試，每個模型執行三次。"
+        },
+        {
+          "url": "https://github.com/Steelman-Labs/dexter",
+          "title": "dexter：Steelman Labs 的 Dexter-1，用於電腦操作的視覺-語言-動作模型",
+          "summary": "Dexter-1 是 0.8B 的視覺-語言-動作模型，用於電腦操作，採 Apache 2.0 授權，權重放在 Hugging Face。它只做滑鼠動作：移動、點擊、雙擊、拖放與捲動，輸入是影格與滑鼠狀態的串流。它以 Claude Code、Codex 與 Pi 的外掛形式提供，用戶端與 MCP 伺服器僅支援 macOS。應在 4090 等級的 GPU 上提供服務：README 指出，本機 MLX 路徑會增加 700 ms 以上的延遲，而模型並未針對這種延遲訓練。儲存庫沒有提供基準測試結果。"
+        }
+      ]
+    },
+    {
+      "name": "新代理工具：iPhone、無頭 Blender、OTP",
+      "summary": "三個開源專案各自交給代理一個新的操作介面，也各有防護：預設唯讀、受限的腳本語言，或帶檢查點的受監督行程。目前都沒有公布成果。",
+      "articles": [
+        {
+          "url": "https://github.com/minpeter/agent-iphone",
+          "title": "agent-iphone：讓 AI 代理從 Linux 操控實體 iPhone",
+          "summary": "agent-iphone 是 CLI 與 MCP 伺服器，讓代理讀取 iOS 27 以上實體 iPhone 或 iPad 的畫面，並透過 USB 或 Wi-Fi 從 Linux、macOS 或 Windows 點按與輸入文字。不需要 Xcode、開發者帳號、越獄或 root。除非以 --allow-control 啟動，否則為唯讀；人類接手後，只有操作者能恢復執行。README 警告畫面上的文字可能進行提示詞注入，並稱 confirm_risky 確認只是減速丘，不是邊界。"
+        },
+        {
+          "url": "https://github.com/anomalyco/baku",
+          "title": "baku：代理優先的無頭 Blender，常駐 daemon、CLI 與 MCP、以 JavaScript 撰寫 bpy API（Psychoscript，不用 Python）",
+          "summary": "baku 為代理維持一個常駐的無頭 Blender，透過 CLI（ba）與 MCP 伺服器提供。代理撰寫 Psychoscript，也就是 bpy API 的受限 JavaScript 形式，而不是任意 Python，並取得精確的回復與快照。每份文件有自己的純 CPU Blender 行程；GPU 算圖交給隔離的 worker，預設同時兩個。支援 Linux x86_64 與 Apple silicon；快照時有 433 顆 GitHub 星。"
+        },
+        {
+          "url": "https://github.com/zgbjgg/hayata",
+          "title": "Hayata：以圖形執行模型打造 AI 代理的 Erlang/OTP 框架",
+          "summary": "Hayata 是 Erlang/OTP 框架，以圖的方式執行代理，參考 LangGraph，但採用 OTP 原生的執行環境。行程、監督與訊息傳遞協調每次執行。狀態的擁有權明確，可持久的復原檢查點存放在可設定的任務儲存區。可從 Erlang 與 Elixir 使用。"
+        }
+      ]
+    }
+  ],
+  "description": "AI Hulud 蠕蟲在 AI 代理設定檔植入掛鉤，開啟資料夾就執行憑證竊取程式，已波及約 385 個儲存庫、約 50 個遭盜帳號。"
+}

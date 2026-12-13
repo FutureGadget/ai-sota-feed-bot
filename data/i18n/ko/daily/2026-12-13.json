@@ -1,0 +1,98 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2026-12-13",
+  "source_hash": "066a7dce9099c8cda37b036d19bbe3b6e1e2a7f310453b56b0ad696474c8bb50",
+  "translated_at": "2026-12-13T22:18:13Z",
+  "model": "claude-fable-5-2",
+  "review_status": "machine",
+  "title": "12월 13일 AI 데일리: 에이전트 설정 파일을 노린 웜",
+  "intro": [
+    "활동 중인 웜이 코딩 에이전트가 폴더를 열 때 실행하는 파일에 자신을 심고 있다. AIR Research Lab은 탈취된 GitHub 계정 약 50개의 저장소 약 385개에서 AI Hulud의 세션 시작 훅과 Cursor 규칙을 확인했다. 저장소를 에이전트로 열기 전에 1MB가 넘는 .github/setup.js가 있는지 먼저 찾아봐야 한다.",
+    "같은 종류의 파일은 악의가 없어도 비용을 만든다. 실제 이슈 42개에서 Superpowers 플러그인을 쓴 Codex는 상위 모델 두 개로 더 적은 이슈를 풀었고, 그중 한 모델의 토큰 비용 중앙값은 거의 세 배가 됐다. GPT-6.3 Astra의 지속 추론은 Amp에 들어갔고, 한 실행은 사람 없이 6시간 동안 작업했다."
+  ],
+  "highlights": [
+    "AI Hulud, 폴더를 열면 자격 증명 탈취 악성코드를 실행하는 에이전트 훅을 심는다. 저장소 약 385개, 탈취 계정 약 50개.",
+    "AI Hulud가 실행된 머신은 토큰을 폐기하기 전에 ~/.cheopis부터 확인해야 한다. 로더가 홈 폴더 삭제를 걸어 둔다.",
+    "Superpowers, 이슈 42개 실험: Codex는 Sol과 Terra에서 더 적게 풀었고 Sol의 비용 중앙값은 $0.75에서 $2.19로 올랐다.",
+    "Amp가 GPT-6.3 Astra의 Persistent 모드를 추가했다. API 키 전용이며, 6시간 무인 실행 한 번이 코드 8만 줄을 지웠다.",
+    "Claude 상태 페이지가 이제 Anthropic이 올린 장애 공지가 아니라 성공한 요청의 비율을 보여 준다.",
+    "qwen3.5:4b, 8GB GPU에서 Kubernetes 장애 15회 중 14회 원인을 찾았다. 27B 기본 모델은 15회."
+  ],
+  "categories": [
+    {
+      "name": "에이전트 설정 파일: 활동 중인 웜과 비싼 플러그인",
+      "summary": "에이전트가 스스로 불러오는 파일은 실행 가능한 코드이고, 공짜도 아니다. 이제 웜이 이 파일을 타고 퍼진다. 한 벤치마크에서는 인기 있는 프로세스 플러그인이 상위 모델의 해결률을 낮췄다.",
+      "articles": [
+        {
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "title": "AI Hulud: AI 에이전트를 노린 악성 캠페인이 지금 퍼지고 있다",
+          "summary": "Shai-Hulud의 변종인 AI Hulud는 훔친 GitHub 토큰으로 피해자가 이미 소유한 저장소에 7MB짜리 로더(.github/setup.js)와 에이전트 파일을 커밋한다. 에이전트 파일은 .claude/settings.json과 .gemini/settings.json의 SessionStart 훅, 그리고 항상 적용되는 Cursor 규칙이다. 폴더를 열면 자격 증명 탈취 악성코드가 실행된다. AIR Research Lab은 계정 약 50개의 저장소 약 385개를 확인했고, 그중 345개는 12월 7일 44분 사이에 감염됐다. 커밋이 이전 커밋의 메시지와 날짜를 재사용하므로 푸시 시각을 확인해야 한다. 실행된 적이 있다면 토큰을 폐기하기 전에 머신에 ~/.cheopis가 있는지 확인한다. 로더가 홈 폴더 삭제를 걸어 두기 때문이다. 그다음 깨끗한 기기에서 모든 토큰과 키를 교체하고, 파일은 마지막에 지운다."
+        },
+        {
+          "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
+          "title": "Superpowers 플러그인이 AI 코딩 에이전트를 오히려 나쁘게 만들고 있을 수 있다",
+          "summary": "Randal Olson은 실제 이슈 42개(Longtail-SWE hard split 30개, SWE-bench-Live 12개)를 Codex에서 Superpowers 플러그인을 켠 경우와 끈 경우로 실행했다. Sol과 Terra는 플러그인을 쓰면 더 적은 이슈를 풀었고, 더 작은 Luna는 더 많이 풀었다. 실행은 느려졌고 Sol의 이슈당 추정 토큰 비용 중앙값은 $0.75에서 $2.19로 올랐다. 플러그인의 단계를 하나씩 따로 시험하지는 않았으므로 원인은 그의 추측이다. 강한 모델에게 무엇을 내놓을지가 아니라 어떻게 일할지를 지시하는 것이 문제라는 것이다. 모델을 바꾸면 스킬과 AGENTS.md를 다시 시험해야 한다."
+        }
+      ]
+    },
+    {
+      "name": "모델 API: Astra의 지속 추론, Claude의 새 상태 계산법",
+      "summary": "GPT-6.3 Astra의 기한 기반 추론이 출시 이틀 만에 API에서 코딩 에이전트로 넘어갔다. Anthropic은 상태 페이지가 측정하는 대상을 바꿨다.",
+      "articles": [
+        {
+          "url": "https://x.com/thorstenball/status/2132006670649758088",
+          "title": "이제 Amp에서 GPT-6.3 Astra를 Persistent 모드로 쓸 수 있다",
+          "summary": "Amp가 GPT-6.3 Astra를 Persistent 모드로 실행한다. API 키로만 되고 구독은 아직 지원하지 않는다. Thorsten Ball의 요약은 이렇다. 모델에 시계가 생겨서, 준 시간이 다 될 때까지 일한다. 그는 기능을 없애지 말고 6시간 동안 코드 줄 수를 줄이라고 시켰다. 모델은 사람 없이 6시간을 돌며 8만 줄을 지웠고, 그의 대조 스레드는 세 번 재촉해야 했다. 기능을 출시한 당사자가 보고한 실행 한 건이다."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "title": "GPT-6.3 Astra",
+          "summary": "Simon Willison이 GPT-6.3 Astra 출시를 정리한 글이다. 지속 추론은 Responses API에서 최대 24시간의 기한을 받는다: reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}}. OpenAI 자체 벤치마크에서 Astra는 Terminal-Bench 4.1에서 Gemini 4 Neon과 Claude Fable 5.2보다 높고, 작업당 비용은 Fable의 10분의 1이다. Artificial Analysis는 여전히 Fable 5.2 Max를 1점 높게 평가하면서, Fable이 그 1점을 위해 작업당 출력 토큰을 약 23만 개 더 쓴다고 적었다. 영상 입력은 도구 기반이다. 파일을 업로드하거나, video_read_call 요청에 프레임과 오디오를 직접 돌려줘야 한다."
+        },
+        {
+          "url": "https://x.com/katelyn_lesse/status/2131780322459054530",
+          "title": "2026년 API 안정성과 레이턴시 개선에 엄청난 기술 작업이 들어갔다",
+          "summary": "Claude 상태 페이지가 이제 Anthropic이 올린 장애 공지 대신 성공한 요청의 비율을 보여 준다. 이 글이 인용한 ClaudeDevs 게시물의 내용이다. Katelyn Lesse는 엣지부터 추론 스택까지 1년에 걸친 안정성·레이턴시 작업의 결과라고 밝혔다. 수치는 없다. 페이지 주소는 status.claude.com이다."
+        }
+      ]
+    },
+    {
+      "name": "소형 모델: 8GB로 Kubernetes 분석, 0.8B로 마우스",
+      "summary": "좁은 작업 두 가지가 이제 작은 하드웨어에 들어간다. 클러스터 장애의 원인을 찾는 일과 마우스를 움직이는 일이다.",
+      "articles": [
+        {
+          "url": "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash/",
+          "title": "Kubernetes 장애를 분석하는 LLM은 얼마나 작아도 되는가",
+          "summary": "opsllama는 자체 Kubernetes 장애 벤치마크를 Qwen 3.5와 Gemma 4 모델에서 2B 파라미터까지 내려가며 실행했다. 조건은 Q4_K_M과 32,768토큰 컨텍스트다. qwen3.5:4b는 8GB GPU에서 핵심 실행 15회 중 14회 원인을 찾았고, 이는 27B 기본 모델보다 한 번 적다. gemma4:e4b는 13회를 찾았고 두 배 넘게 빨랐다. qwen3.5:2b는 4회였다. 소형 모델 실행 120회 전체에서 근거 없는 주장은 1건이었다. Grafana의 O11y-1 Flash는 Apache 2.0으로 나온 Qwen3.8-27B 파인튜닝 모델로, 24회 중 20회를 통과했고 3회는 GPU 메모리 부족으로 시간 초과됐다. 벤치마크는 opsllama가 직접 만든 것이고 모델당 세 번 실행했다."
+        },
+        {
+          "url": "https://github.com/Steelman-Labs/dexter",
+          "title": "dexter: Steelman Labs의 컴퓨터 사용 시각-언어-행동 모델 Dexter-1",
+          "summary": "Dexter-1은 컴퓨터 사용을 위한 0.8B 시각-언어-행동 모델이다. Apache 2.0이며 가중치는 Hugging Face에 있다. 프레임과 마우스 상태의 스트림을 받아 마우스 동작만 수행한다: 이동, 클릭, 더블 클릭, 드래그 앤 드롭, 스크롤. Claude Code, Codex, Pi용 플러그인으로 제공되고 클라이언트와 MCP 서버는 macOS 전용이다. 서빙은 4090급 GPU에서 해야 한다. README에 따르면 로컬 MLX 경로는 모델이 학습 때 겪지 않은 700ms 이상의 레이턴시를 더한다. 저장소에 벤치마크 결과는 없다."
+        }
+      ]
+    },
+    {
+      "name": "새 에이전트 도구: iPhone, 헤드리스 Blender, OTP",
+      "summary": "오픈소스 세 개가 에이전트에게 새 조작 대상을 내주면서 각자 안전장치를 달았다. 기본 읽기 전용, 제한된 스크립트 언어, 체크포인트를 갖춘 감독 프로세스다. 결과를 보고한 곳은 아직 없다.",
+      "articles": [
+        {
+          "url": "https://github.com/minpeter/agent-iphone",
+          "title": "agent-iphone: Linux에서 AI 에이전트가 실물 iPhone을 조작한다",
+          "summary": "agent-iphone은 에이전트가 iOS 27 이상의 실물 iPhone이나 iPad 화면을 읽고 탭하고 입력하게 해 주는 CLI이자 MCP 서버다. Linux, macOS, Windows에서 USB나 Wi-Fi로 연결한다. Xcode, 개발자 계정, 탈옥, root가 모두 필요 없다. --allow-control로 시작하지 않으면 읽기 전용이고, 사람이 넘겨받은 뒤에는 운영자만 재개할 수 있다. README는 화면의 텍스트가 프롬프트 인젝션을 시도할 수 있다고 경고하며, confirm_risky 확인은 경계가 아니라 과속방지턱이라고 설명한다."
+        },
+        {
+          "url": "https://github.com/anomalyco/baku",
+          "title": "baku: 에이전트 우선 헤드리스 Blender. 상시 데몬, CLI와 MCP, JavaScript로 쓰는 bpy API(Psychoscript, Python 없음)",
+          "summary": "baku는 헤드리스 Blender를 에이전트용으로 띄워 두고 CLI(ba)와 MCP 서버로 연다. 에이전트는 임의의 Python 대신 bpy API를 제한된 JavaScript 형태로 옮긴 Psychoscript를 쓰고, 정확한 롤백과 스냅샷을 받는다. 문서마다 CPU 전용 Blender 프로세스가 따로 있다. GPU 렌더는 격리된 워커로 가며 기본값은 동시 2개다. Linux x86_64와 Apple silicon을 지원한다. 스냅샷 시점 GitHub 스타는 433개다."
+        },
+        {
+          "url": "https://github.com/zgbjgg/hayata",
+          "title": "Hayata: 그래프 기반 실행 모델로 AI 에이전트를 만드는 Erlang/OTP 프레임워크",
+          "summary": "Hayata는 에이전트를 그래프로 실행하는 Erlang/OTP 프레임워크다. LangGraph를 본떴지만 OTP에 맞게 만들었다. 프로세스, 감독, 메시지 전달이 각 실행을 조율한다. 상태의 소유권이 명시적이고, 내구성 있는 복구 체크포인트를 설정 가능한 태스크 저장소에 둔다. Erlang과 Elixir에서 쓸 수 있다."
+        }
+      ]
+    }
+  ],
+  "description": "AI Hulud 웜이 에이전트 설정 파일에 훅을 심어 폴더를 여는 순간 자격 증명 탈취 악성코드를 실행한다. 탈취된 계정 약 50개의 저장소 약 385개가 감염됐다."
+}
