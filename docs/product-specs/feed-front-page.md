@@ -293,11 +293,16 @@ Briefs:
 - The headline carries `data-brief-toggle`, `aria-expanded`, and
   `aria-controls` pointing at the panel (`fp-brief-<rank>`, `hidden` while
   closed). Screen readers hear it as a link that is expanded or collapsed.
+- The headline ends with a small "Summary" pill (`card.briefCue`) that holds
+  the chevron, so a reader can see that the headline opens a brief. The pill
+  shares the last word's unbreakable run and is `aria-hidden`.
 - Open state is a set of item keys (`openBriefKeys`), and the cards render
   from it. A feed refresh, a lens round trip, or a save/hide re-render keeps
   every open brief open, with no jump.
 - Opening a brief sends `brief_open` with the same fields as `click`. Closing
-  sends nothing. "Read the original" and modified headline clicks send
+  it sends `brief_close` with the same fields plus `open_ms` and
+  `closed_by: 'reader'`. Hiding or leaving the page with a brief open sends
+  `brief_close` with `closed_by: 'leave'`, and coming back restarts its clock. "Read the original" and modified headline clicks send
   `click`. `pipeline/auto_tune.py` counts only `click`, so a brief read never
   counts as a visit to the source.
 - Opening a brief does not select the card. Clicking anywhere else on a card
