@@ -7,31 +7,31 @@ Schema: `config/wiki_schema.md`.
 ## Obstacles by area
 
 ### reliability
-- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (69 entries, updated 2026-12-12)
+- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (70 entries, updated 2026-12-13)
   → solutions: agent-sandboxing
   - theme `deterministic-boundaries` — Deterministic boundaries around the model (13)
   - theme `execution-and-identity` — Agent identity, durable execution, and spend guards (5)
   - theme `hallucination-containment` — Containing hallucination during and after generation (13)
   - theme `verifying-the-work` — Proving the work instead of trusting "done" (19)
-  - theme `merge-gates` — Merge gates, receipts, and review routing for agent PRs (11)
+  - theme `merge-gates` — Merge gates, receipts, and review routing for agent PRs (12)
   - theme `consistency-and-autonomy` — Consistency, autonomy limits, and the human role (8)
 
 ### memory
-- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (109 entries, updated 2026-12-12)
+- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (111 entries, updated 2026-12-13)
   → solutions: context-compaction, vector-kb
   - theme `architectures` — Tiered and lifecycle memory architectures (20)
   - theme `local-first-stores` — Build vs. buy: managed services and developer-owned stores (21)
   - theme `shared-memory` — Sharing memory across agents, isolating it between users (13)
-  - theme `recall-and-curation` — What to write, when to revoke, how to recall (26)
+  - theme `recall-and-curation` — What to write, when to revoke, how to recall (27)
   - theme `memory-integrity` — Poisoned, hidden, and sycophantic memory (17)
-  - theme `measuring-memory` — Benchmarks and leaderboards for memory (12)
+  - theme `measuring-memory` — Benchmarks and leaderboards for memory (13)
 
 ### planning
-- [agent-planning](obstacles/agent-planning.md) — Agents plan multi-step work badly — they loop, stall, or skip steps (49 entries, updated 2026-12-11)
+- [agent-planning](obstacles/agent-planning.md) — Agents plan multi-step work badly — they loop, stall, or skip steps (50 entries, updated 2026-12-13)
   → solutions: agent-orchestration
   - theme `loop-as-infrastructure` — The agent loop as reusable infrastructure (13)
   - theme `ask-or-proceed` — Deciding when to ask, explore, or how much to do (6)
-  - theme `verify-and-replan` — Verification loops and re-planning on failure (15)
+  - theme `verify-and-replan` — Verification loops and re-planning on failure (16)
   - theme `learned-planning` — Learning to plan from experience, RL, and code (11)
   - theme `measuring-planning` — Benchmarks for loops and long-horizon procedures (4)
 
@@ -45,41 +45,41 @@ Schema: `config/wiki_schema.md`.
   - theme `production-runtimes` — Running tool-calling agents in production (5)
 
 ### grounding
-- [grounding](obstacles/grounding.md) — An agent's answer is only as good as what it retrieved — and whether it can prove it (37 entries, updated 2026-12-11)
+- [grounding](obstacles/grounding.md) — An agent's answer is only as good as what it retrieved — and whether it can prove it (38 entries, updated 2026-12-13)
   → solutions: context-compaction, vector-kb
   - theme `retrieval-architecture` — Picking the retrieval architecture: SQL, graph, gateway, or managed service (11)
   - theme `better-retrievers` — Better retrievers and smarter search effort (8)
   - theme `context-budget` — Cutting what retrieval puts into context (4)
-  - theme `adversarial-evidence` — Evidence that misleads without being false (8)
+  - theme `adversarial-evidence` — Evidence that misleads without being false (9)
   - theme `proving-attribution` — Proving the answer is backed by its source (6)
 
 ### evaluation
-- [agent-evaluation](obstacles/agent-evaluation.md) — Measuring whether an agent actually worked is hard (135 entries, updated 2026-12-09)
+- [agent-evaluation](obstacles/agent-evaluation.md) — Measuring whether an agent actually worked is hard (136 entries, updated 2026-12-13)
   → solutions: agent-benchmarks, llm-as-judge
   - theme `grading-trajectories` — Grading the trajectory, and checking the grader (25)
   - theme `score-validity` — Benchmark scores are noisier and less valid than they look (20)
-  - theme `gaming-and-containment` — Gamed metrics, leaky eval sandboxes, and who audits the evaluator (18)
+  - theme `gaming-and-containment` — Gamed metrics, leaky eval sandboxes, and who audits the evaluator (19)
   - theme `coding-benchmarks` — Coding-agent benchmarks beyond "the tests pass" (21)
   - theme `domain-benchmarks` — Narrow benchmarks for domains, platforms, and failure modes (21)
   - theme `eval-in-production` — Evals as a production workflow: mined from traces, gated in CI (30)
 
 ### multi-agent
-- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (78 entries, updated 2026-12-12)
+- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (80 entries, updated 2026-12-13)
   → solutions: agent-benchmarks, agent-orchestration, agent-tracing
   - theme `when-it-pays` — When extra agents beat one agent (10)
   - theme `topology-and-roles` — Topology, role allocation, and message flow (12)
   - theme `production-evidence` — Production deployments and what they report (19)
   - theme `parallel-coding-agents` — Keeping parallel coding agents from colliding (9)
-  - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (20)
-  - theme `shared-context` — What each agent gets to see (8)
+  - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (21)
+  - theme `shared-context` — What each agent gets to see (9)
 
 ### cost
-- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (97 entries, updated 2026-12-12)
+- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (100 entries, updated 2026-12-13)
   → solutions: agent-orchestration, context-compaction, cost-controls
-  - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (18)
-  - theme `trimming-context` — Trimming context and reasoning without breaking the task (7)
+  - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (19)
+  - theme `trimming-context` — Trimming context and reasoning without breaking the task (8)
   - theme `cheaper-models` — Downshifting to cheaper models, costed on total tokens (19)
-  - theme `routing` — Routing each turn to the cheapest model that can handle it (21)
+  - theme `routing` — Routing each turn to the cheapest model that can handle it (22)
   - theme `caching-and-serving` — Caching and serving efficiency set the floor price (20)
   - theme `price-curve` — Falling token prices, rising workflow spend (12)
 - [proving-agent-roi](obstacles/proving-agent-roi.md) — Proving agent ROI and measuring cost efficiency is hard (12 entries, updated 2026-11-20)
@@ -89,33 +89,33 @@ Schema: `config/wiki_schema.md`.
   - theme `outcome-evidence` — Outcome case studies, and the rollout that raised spend (6)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (73 entries, updated 2026-12-11)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (74 entries, updated 2026-12-13)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (19)
   - theme `engine-architecture` — Disaggregated and specialized serving engines (14)
   - theme `day-0-support` — Day-0 serving for new models and hardware (12)
-  - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (7)
+  - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (8)
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (9)
 
 ### observability
-- [agent-observability](obstacles/agent-observability.md) — You can't see why an agent did what it did (35 entries, updated 2026-12-09)
+- [agent-observability](obstacles/agent-observability.md) — You can't see why an agent did what it did (36 entries, updated 2026-12-13)
   → solutions: agent-tracing
   - theme `trace-capture` — Capturing the full trajectory (7)
   - theme `reading-traces` — Making traces readable and analyzable (8)
-  - theme `agentic-rca` — Agents doing root-cause analysis and on-call (11)
+  - theme `agentic-rca` — Agents doing root-cause analysis and on-call (12)
   - theme `telemetry-ownership` — Where agent telemetry lives (3)
   - theme `monitoring-limits` — When the trace is not enough (6)
 
 ### security
-- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (95 entries, updated 2026-12-11)
+- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (98 entries, updated 2026-12-13)
   → solutions: agent-sandboxing
-  - theme `injection-paths` — New paths for injected instructions (20)
-  - theme `model-defenses` — Guardrail models, model hardening, and how defenses are measured (19)
+  - theme `injection-paths` — New paths for injected instructions (21)
+  - theme `model-defenses` — Guardrail models, model hardening, and how defenses are measured (20)
   - theme `harness-controls` — Permissions, approvals, and sandboxes in the agent harness (19)
   - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (18)
   - theme `eval-escapes` — Agents attacking real systems from cyber evals and training runs (8)
-  - theme `offensive-cyber` — Frontier cyber models and weaponized agents (11)
+  - theme `offensive-cyber` — Frontier cyber models and weaponized agents (12)
 
 ### scalability
 - [scalability](obstacles/scalability.md) — Agent infrastructure buckles under concurrency, not just load (9 entries, updated 2026-12-08)
@@ -142,16 +142,16 @@ Schema: `config/wiki_schema.md`.
   - theme `domain-suites` — Domain-specific suites mined from real work (21)
   - theme `adversarial-and-security` — Adversarial tools, poisoned inputs, and security (13)
   - theme `long-horizon-and-subsystems` — Long horizons and subsystem diagnostics (14)
-- [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (40 entries, updated 2026-12-11)
+- [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (41 entries, updated 2026-12-13)
   - theme `code-driven` — Coordination written as code, not tool calls (7)
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (8)
   - theme `runtime-substrate` — The durable runtime underneath the agents (9)
-  - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (16)
-- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (100 entries, updated 2026-12-11)
+  - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (17)
+- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (101 entries, updated 2026-12-13)
   - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (15)
   - theme `permission-policy` — Scoping what the agent may do (17)
   - theme `local-sandboxes` — Local sandboxes and tool-call supervisors (17)
-  - theme `managed-platforms` — Managed and self-hosted sandbox platforms (19)
+  - theme `managed-platforms` — Managed and self-hosted sandbox platforms (20)
   - theme `egress-and-escapes` — Real escapes: egress, allowlists, and harness bugs (19)
   - theme `guardrails-and-verification` — Guardrails, red-teaming, and checks on agent output (13)
 - [agent-tracing](solutions/agent-tracing.md) — Tracing and trace analysis for agent runs (17 entries, updated 2026-12-04)
