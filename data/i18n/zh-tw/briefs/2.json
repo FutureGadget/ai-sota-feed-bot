@@ -159,6 +159,11 @@
   "brief_source": "0c2de7f621c41c4c",
   "written_at": "2026-12-07T17:13:05.000074+00:00"
  },
+ "2f6cc7e98030c257": {
+  "brief": "OpenAI 官方的 Codex 外掛可讓 Claude Code 連接 Codex CLI，使用者保留 Claude Code 為主要工具，需要另一種意見時再呼叫 Codex。外掛提供 /codex:review、/codex:adversarial-review、/codex:rescue 等斜線指令，並以 /codex:status 與 /codex:result 查看進度與結果。使用前需要 Node.js 18.18 或更新版本，以及 ChatGPT 帳號（含免費方案）或 OpenAI API 金鑰，用量計入 Codex 使用額度。作者測試了一個 JavaScript 中位數函式的小型錯誤，兩款工具每次都成功修復；在安全稽核中，Codex 對已被六位 Claude 審查者檢視過的程式碼另外找出 13 項新發現，但這是否源自模型差異仍無定論。作者建議在變更重要、方案過於複雜或 Claude 反覆卡關時再引入 Codex，並先從唯讀審查開始。",
+  "brief_source": "e813664353e49033",
+  "written_at": "2026-12-13T10:11:38.540170+00:00"
+ },
  "2fb1ea62e4cbb39e": {
   "brief": "Amazon Ergo 是一個 64 層的稀疏 MoE 解碼器模型，總參數量為 1,105.6B，啟用參數約 55B。每 4 層中有 3 層採用 512 token 滑動視窗注意力，其餘 16 層則以無位置編碼的全域注意力處理完整 1M 上下文，使 1M 上下文的 KV 儲存量比全域注意力堆疊小 4 倍。模型的路由專家以 MXFP4（626 GB）與 MXFP8（1.17 TB）預先量化，另有 BF16 版本；使用 MXFP4 檢查點時，單一 8× H200 節點即可直接部署。文中提供 8× B300 單節點的最小執行指令，所有配方預設啟用 Rust 前端；搭配 vllm-router 的 sticky_least_loaded 策略，可讓多輪對話固定在同一個 DP rank，在 DeepSWE 等代理式工作負載上達到約 98% 的前綴快取命中率。",
   "brief_source": "5c15663ee6d27fc5",

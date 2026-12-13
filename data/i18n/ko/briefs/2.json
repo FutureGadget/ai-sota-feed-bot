@@ -159,6 +159,11 @@
   "brief_source": "0c2de7f621c41c4c",
   "written_at": "2026-12-07T17:11:26.534803+00:00"
  },
+ "2f6cc7e98030c257": {
+  "brief": "Claude Code를 주 코딩 에이전트로 유지하면서 OpenAI의 공식 Codex 플러그인으로 Codex CLI를 연결해 두 번째 의견을 받는 방법을 다룬다. /codex:review, /codex:adversarial-review, /codex:rescue 같은 슬래시 명령어로 리뷰와 작업 위임을 하고, /codex:status와 /codex:result로 진행 상황과 결과를 확인한다. Node.js 18.18 이상과 ChatGPT 계정(무료 플랜 포함) 또는 OpenAI API 키가 필요하다. 작은 JavaScript 버그 테스트에서는 두 도구 모두 세 번 모두 버그를 고쳤지만, 두 번째 점검에서는 차이가 나타났다. 보안 감사에서는 Codex가 Claude 리뷰어 여섯 명이 이미 검토한 코드에서 13건의 새 문제를 찾았다. 저자들은 Claude Code를 주 도구로 두고, 중요한 변경이나 같은 문제에서 Claude가 계속 막힐 때 읽기 전용 리뷰부터 Codex를 쓰라고 권한다.",
+  "brief_source": "e813664353e49033",
+  "written_at": "2026-12-13T10:10:55.036189+00:00"
+ },
  "2fb1ea62e4cbb39e": {
   "brief": "Amazon Ergo는 64개 레이어로 구성된 희소 MoE 디코더로, 총 1,105.6B 파라미터 중 활성 파라미터는 약 55B이다. 0번 레이어는 dense ReLU² MLP이고 1~63번 레이어는 라우팅 전문가 256개(top-8)와 공유 전문가 1개를 둔 MoE 레이어다. 어텐션은 SWA-512와 전역 NoPE를 3:1로 섞은 하이브리드 구조여서, 1M 컨텍스트의 KV 저장량이 전부 전역 어텐션인 구조보다 4배 작다. 전문가 가중치는 MXFP4(626GB)와 MXFP8(1.17TB)로 사전 양자화되어 제공되며, 사전 양자화된 MXFP4 체크포인트를 쓰면 8× H200 노드 하나에서 바로 서빙할 수 있다. Rust 프런트엔드는 모든 레시피에서 기본 활성화되어 있고, vllm-router의 sticky_least_loaded 정책을 쓰면 DeepSWE 같은 에이전트 워크로드에서 프리픽스 캐시 적중률이 약 98%에 이른다.",
   "brief_source": "5c15663ee6d27fc5",
