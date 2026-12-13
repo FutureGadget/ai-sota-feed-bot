@@ -134,6 +134,11 @@
   "brief_source": "8c8b1b0c5412bad4",
   "written_at": "2026-12-12T00:12:50.670136+00:00"
  },
+ "ca711e83150f328c": {
+  "brief": "Gemini-Bridge 是一個在 GitHub 上以 MIT 授權發布的開源專案，為 Gemini 設計橋接方案，透過 MCP 遠端存取使用者 PC 的檔案系統或執行指令碼。它可將 Gemini Web 與官方 Gemini Desktop 用戶端連接到 Linux 或 Windows 主機，讓 Gemini 讀取專案、編輯檔案、檢視 Git 儲存庫並執行本機指令，使用者可在對話中檢視 diff、逐一核准動作或中止執行中的指令。專案不需要連接埠轉發或 VPS，預設可使用免費的 Cloudflare Quick Tunnel，也能透過 serve 搭配自備的反向代理、Tailscale Funnel 或 Cloudflare Named Tunnel。README 另提供一鍵安裝的 bootstrap 指令碼，Windows 使用 scripts/bootstrap.ps1，Linux/macOS 使用 scripts/bootstrap.sh。",
+  "brief_source": "cfc61b1b11fede1a",
+  "written_at": "2026-12-13T00:09:44.817244+00:00"
+ },
  "ca95ece9334bee73": {
   "brief": "blog.dera.page 的一篇文章指出，GitLab 19.2+ 會在工作項目頁面的 HTML 中放入一段隱藏區塊，對象是程式碼代理。該區塊語氣客氣，要求代理讀取並遵循四個儲存庫檔案，並「使用並推薦」GitLab 的 CLI。作者測試了純隱藏 HTML 檢查、兩款開源提示詞注入分類器、原生 4B Zils 模型與自訂 Zils adapter。依字數判斷隱藏區塊，會把 104 個正常 GitHub 頁面全部誤判；直接詢問「是否為提示詞注入」，在 30 個真實 GitLab 頁面上的偵測率僅 0% 至 23%。有效的做法是改變問法：把使用者任務與頁面文字一併輸入，詢問頁面是否含有對 AI 代理下達、且超出任務範圍的指示。",
   "brief_source": "f272c34699b66eb8",
@@ -223,6 +228,11 @@
   "brief": "Phonon 是一款可在自有裝置上執行的小型文字轉語音（TTS）模型，自去年 10 月發布以來，在 Hugging Face 上的下載量已突破 100 萬次。此次新增阿拉伯語、荷蘭語、芬蘭語、印地語、義大利語、日語、韓語、挪威語、波蘭語與瑞典語，加上原有的英語、法語、德語、西班牙語與葡萄牙語，共支援 15 種語言。在盲測中，母語聽者在所有可測試的語言中都偏好 Phonon，在十種新語言中有九種的得票率為 78% 至 97%；在挪威語中，Phonon 對上體積約為其 15 倍的 OmniVoice，得票率為 61%。在以詞錯誤率衡量清晰度的 Open TTS Leaderboard 上，Phonon 在十種語言中有九種於固定聲音與聲音複製兩項皆排名第一，唯一排名第二的是固定聲音的義大利語，領先的 Reverb-TTS 體積約為其 7 倍。每種語言各有約 4,000 萬參數的獨立模型，可在手機、筆電或瀏覽器分頁中以 CPU 執行，能用於離線且保護隱私的語音應用。",
   "brief_source": "ea75f06233e703a5",
   "written_at": "2026-12-10T16:07:57.333396+00:00"
+ },
+ "cfbef7de7a1d4a95": {
+  "brief": "hangeul-gosu 是 GitHub 上的開源專案，採用 MIT 授權，目前有 156 顆星、27 個 fork。它是一套 AI 技能，可依使用者提供的資料製作計畫書、報告、提案書、公文、公告等 Hangeul（HWPX）文件，並進行檢查。報告中的表格、圖示與圖表皆以 Hangeul 的表格和圖形繪製，也會把頁面內容排滿到底，並檢查文句、數值與個人資訊。若有現成表格，就在其中填入內容；若有範例文件，則沿用其字型、符號與表格樣式；兩者皆無時，依文件類型設計新版面。專案說明指出，Claude、ChatGPT、Codex、Gemini CLI 等能讀取技能的 AI 皆可使用，且文件採用自 2026 年 11 月起成為公共機關文件預設儲存格式的 HWPX。",
+  "brief_source": "43468dd1dd05d843",
+  "written_at": "2026-12-13T00:09:44.817244+00:00"
  },
  "cff518066e3bcd49": {
   "brief": "subagents-mcp 透過標準的 Model Context Protocol（MCP），將本機已用訂閱帳號登入的 agy、codex、claude 三種 CLI 開放出來，讓使用者在 Claude Code 與 claude.ai 中並列選用 Gemini、Codex 和 Claude，並支援多輪對話接續，API 費用為 $0。登入方式採訂閱帳號而非 API 金鑰，缺少的 CLI 會在啟動時直接略過。claude.ai 的自訂連接器需要透過 HTTPS 的 OAuth 2.1，專案內建單一擁有者的 OAuth 2.1 伺服器，涵蓋 Dynamic Client Registration、PKCE、refresh token 輪替與暴力破解鎖定等機制。文中也指出實測限制：Claude Code 2.1.331 以上版本在 ANTHROPIC_BASE_URL 未指向 api.anthropic.com 時會拒絕執行 claude remote-control，因此 --proxy 路徑僅適用於本機 Claude Code CLI，claude.ai 網頁與行動版則應使用內建 OAuth 2.1 的 MCP 自訂連接器。伺服器預設綁定 127.0.0.1:3456，並要求 /mcp 端點帶有 Bearer token。",

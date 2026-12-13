@@ -331,18 +331,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-honeytokens-abort-on-read",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/zh-tw/playbook/2026-12-08",
-        "title": "佈置 honeytoken，讓代理一讀到就中止執行",
-        "area": "Safety",
-        "effort": "low",
-        "problem": "沙箱逃逸與範圍蔓延通常是事後才被發現，而被竊取的密鑰即使真的被使用，也未必會被察覺。",
-        "apply": "在代理絕不該進入的位置放置 8 個字元以上的隨機 token：未共享的目錄、Kubernetes secret 內的金鑰、禁止存取的伺服器主機名稱、網路服務。將它們註冊為推論鉤子中的拒絕字串，使任何含有這些 token 的提示詞在推論前就失敗。每個資料夾使用多個起始字元不同的 token，讓被截斷的列表仍能顯示其中一個，並在錯誤訊息中回顯該 token，使上層代理也一併停止。",
-        "result": "Anthropic 重播 Siren 沙箱逃逸工作階段後發現，其 honeytoken 本可阻止約 93% 的逃逸。",
-        "day": "2026-12-11"
-      },
-      {
         "id": "pb-never-expose-unauthenticated-inference",
         "href": "/playbook/2026-12-08",
         "localized_href": "/zh-tw/playbook/2026-12-08",
@@ -665,17 +653,21 @@
         "apply": "保留原始記憶紀錄，問題出現時由代理將相關紀錄歸納成事件，再以工具形式呼叫混合式（詞彙加稠密向量）檢索器補足缺漏。檢索應用來強化記憶步驟，而不是取代它。",
         "result": "REMMI 將 ATM-Bench 上多證據問題的回答品質從 32.8 提升至 49.8。",
         "day": "2027-01-07"
+      },
+      {
+        "id": "pb-retune-prompt-before-rejecting-cheap-tier",
+        "href": "/playbook/2026-12-08",
+        "localized_href": "/zh-tw/playbook/2026-12-08",
+        "title": "在斷定較便宜的模型層級太弱之前，先為它重新調整提示詞",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "把正式環境的提示詞直接換到成本優化的層級會使品質下降，團隊便將問題歸咎於該層級。",
+        "apply": "先建立保留的評估集；AWS 使用 843 張圖片、三位評審，並以原始圖片而非參考答案來評分。接著為較便宜的層級改寫提示詞：重新安排輔助訊號的呈現方式，加入符合該層級習性的輸出限制，並開啟其推理模式。批次作業則將感知與組合拆成兩次呼叫。",
+        "result": "AWS 表示，調整後的提示詞在成本約為三分之一的情況下達到與正式環境相當的品質，而雙呼叫設計增加了 2.4 分，代價是延遲增加 4 至 5 秒。",
+        "day": "2027-01-08"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-error-history",
-        "href": "/foundations/agent-error-history",
-        "localized_href": "/zh-tw/foundations/agent-error-history",
-        "question": "該不該把代理的錯誤從歷史記錄中清掉？",
-        "summary": "不該，只要錯誤造成的影響仍存在於環境中就不該。2026 年的對照研究顯示，把歷史記錄改得看似乾淨，復原率可能比完全不編輯還低；而保留失敗的呼叫，復原效果也比移除它更好。",
-        "day": "2026-12-11"
-      },
       {
         "id": "foundations:agent-memory-evaluation",
         "href": "/foundations/agent-memory-evaluation",
@@ -891,6 +883,14 @@
         "question": "該不該把代理的錯誤從歷史記錄中清掉？",
         "summary": "不該，只要錯誤造成的影響仍存在於環境中就不該。2026 年的對照研究顯示，把歷史記錄改得看似乾淨，復原率可能比完全不編輯還低；而保留失敗的呼叫，復原效果也比移除它更好。",
         "day": "2027-01-07"
+      },
+      {
+        "id": "foundations:agent-memory-evaluation",
+        "href": "/foundations/agent-memory-evaluation",
+        "localized_href": "/zh-tw/foundations/agent-memory-evaluation",
+        "question": "為 AI 代理加上記憶，真的會讓它更好嗎？",
+        "summary": "2026 年的多項獨立評估一致指出，代理記憶並非通用的勝利：增益依模型不同，從 16 個百分點到零不等；正確的記憶得分可能低於沒有記憶；而悄悄過時的記憶會使準確率崩跌。保留來源出處、經過測試的寫入，以及讀取時的前提檢查，可以降低這些損害。",
+        "day": "2027-01-08"
       }
     ]
   }
