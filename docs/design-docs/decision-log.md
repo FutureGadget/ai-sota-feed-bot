@@ -4693,3 +4693,12 @@ content artifacts stay valid either way.
 - **Rationale:** The page's text nodes hold the text as written, with its real line breaks. Checked live on the affected posts; the snippet test now draws X's mention, hidden-scheme and emoji markup.
 - **Impact:** Saved text matches what the author wrote. The 2026-12-11 file was re-merged with the text re-read from each post's page. Fewer diagnostics per run.
 - **Rollback:** Revert the commit.
+
+## 2026-12-13 - Show that a front-page headline opens a brief, and log when a brief closes
+
+- **Decision:** Each of the five front-page headlines ends with a small "Summary" pill (`card.briefCue`, translated in every `config/ui/<code>.json`) that holds the chevron, in the same unbreakable run as the last word. It is `aria-hidden`, so the link's name stays the headline. Closing a brief sends `brief_close` with the `click` fields plus `open_ms` (how long it was open) and `closed_by` (`reader`, or `leave` when the page is hidden or unloaded with the brief open). Coming back to the page restarts the clock of every brief still open.
+- **Context:** In PostHog for 2026-12-05 to 12-12, leaving out one account that made 98 of the 117 opens, 6 of the 63 engaged readers who saw a front-page story opened a brief, and 3 of about 15 opens led to "Read the original". Returning readers stayed at 5 to 6 a week. Nothing on the headline said it opens a brief rather than the article, and closing sent nothing, so there was no way to tell a brief read from one opened by mistake.
+- **Rationale:** A visible cue is the cheapest way to find out whether few readers open briefs because they do not see them. `open_ms` lets the next check count briefs open long enough to read.
+- **Impact:** One more event type in PostHog, about as frequent as `brief_open`. `pipeline/auto_tune.py` counts only `click`, so ranking is unchanged. Re-measure about four weeks after the deploy: brief opens per engaged reader who saw the five, and the share of `brief_close` with `open_ms` of 5 seconds or more.
+- **Rollback:** Revert the commit and regenerate the home pages with `pipeline/render_home.py`.
+

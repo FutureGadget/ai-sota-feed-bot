@@ -52,6 +52,7 @@
         "card.alsoCovered": "其他報導來源",
         "card.boostBadge": "讀者推升",
         "card.boostTitle": "讀者的點擊與回饋提升了 {source} 的排序",
+        "card.briefCue": "摘要",
         "card.briefOriginal": "閱讀原文",
         "card.climbingLabel": "。兩次更新之間從第 {prev} 名升到第 {last} 名",
         "card.climbingTitle": "兩次更新之間從第 {prev} 名升到第 {last} 名",
@@ -3717,6 +3718,47 @@
       posthogCapture(eventType, { ...itemLinkFields(a), url: a.getAttribute('href') || null });
     }
 
+    // Open briefs by item key: the link fields and when the brief was opened
+    // (null while the page is hidden). Closing a brief, or leaving the page
+    // with it open, sends `brief_close` with how long it was open, so a brief
+    // read can be told from a brief opened by mistake.
+    const briefOpenedAt = new Map();
+    function sendBriefClose(entry, closedBy) {
+      if (entry.start === null) return;
+      posthogCapture('brief_close', {
+        ...entry.fields,
+        open_ms: Math.max(0, Math.round(performance.now() - entry.start)),
+        closed_by: closedBy,
+      });
+      entry.start = null;
+    }
+
+    // Called with the result of toggleBrief after a reader opens or closes one.
+    function trackBriefToggle(a, open) {
+      const key = a.closest('article[data-item-key]')?.dataset.itemKey;
+      if (!key) return;
+      if (open) {
+        trackItemLink(a, 'brief_open');
+        briefOpenedAt.set(key, { fields: { ...itemLinkFields(a), url: a.getAttribute('href') || null }, start: performance.now() });
+        return;
+      }
+      const entry = briefOpenedAt.get(key);
+      if (!entry) return;
+      briefOpenedAt.delete(key);
+      sendBriefClose(entry, 'reader');
+    }
+
+    // Leaving the page counts as closing every open brief; coming back starts
+    // their clocks again, so the time away is never counted as reading.
+    function closeBriefsOnLeave() {
+      for (const entry of briefOpenedAt.values()) sendBriefClose(entry, 'leave');
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') closeBriefsOnLeave();
+      else for (const entry of briefOpenedAt.values()) if (entry.start === null) entry.start = performance.now();
+    });
+    window.addEventListener('pagehide', closeBriefsOnLeave);
+
     // A card counts as seen once half of it, or half the viewport for a card
     // taller than that, stays on screen for IMPRESSION_DWELL_MS.
     const IMPRESSION_MIN_VISIBLE = 0.5;
@@ -4323,14 +4365,19 @@
     // it never wraps onto a line by itself. A word joiner does not hold an
     // inline-block in Chrome. Titles without spaces (Chinese) glue only their
     // last two characters, which keeps the rest of the headline wrappable.
-    function titleWithChevronHtml(plainTitle) {
+    // A cue ("Summary") rides in the same run, before the chevron, so readers
+    // can see the headline opens a brief. It is aria-hidden: the link's name
+    // stays the headline, and aria-expanded already says it toggles.
+    function titleWithChevronHtml(plainTitle, cue = '') {
       const text = String(plainTitle).trim();
       const cut = text.search(/\S+$/);
       let tail = cut >= 0 ? text.slice(cut) : '';
       const chars = Array.from(tail);
       if (chars.length > 12) tail = chars.slice(-2).join('');
       const head = text.slice(0, text.length - tail.length);
-      return `${esc(head)}<span class="brief-tail">${esc(tail)}<span class="brief-chev" aria-hidden="true"></span></span>`;
+      const chev = '<span class="brief-chev" aria-hidden="true"></span>';
+      const end = cue ? `<span class="brief-cue" aria-hidden="true">${esc(cue)}${chev}</span>` : chev;
+      return `${esc(head)}<span class="brief-tail">${esc(tail)}${end}</span>`;
     }
 
     function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '', folded = false } = {}) {
@@ -4446,7 +4493,7 @@
           <div class="card-main">
             <div class="card-text">
               ${frontPage === 'lead' ? `<p class="fp-kicker">${esc(kicker)}</p>` : ''}
-              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url)) : title}</a></h3>
+              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url), t('card.briefCue')) : title}</a></h3>
               ${summary && summaryClass ? `<p class="${summaryClass}"${enAttr}>${summary}</p>` : ''}
               ${briefId ? `<div class="card-brief" id="${briefId}"${briefOpen ? '' : ' hidden'}>
                 <p>${esc(brief)}</p>
@@ -5950,7 +5997,7 @@
         const plainClick = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
         if (plainClick && a?.hasAttribute('data-brief-toggle')) {
           e.preventDefault();
-          if (toggleBrief(a)) trackItemLink(a, 'brief_open');
+          trackBriefToggle(a, toggleBrief(a));
           return;
         }
 
@@ -5967,7 +6014,7 @@
         const a = e.target.closest?.('a[data-brief-toggle]');
         if (!a) return;
         e.preventDefault();
-        if (toggleBrief(a)) trackItemLink(a, 'brief_open');
+        trackBriefToggle(a, toggleBrief(a));
       });
 
       initSwipeToHide();
