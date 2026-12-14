@@ -79,6 +79,11 @@
   "brief_source": "acff253e2bd0c0ba",
   "written_at": "2026-12-10T06:07:42.424782+00:00"
  },
+ "53cf6a3fc5cced9d": {
+  "brief": "The authors train one closed-loop policy per robot without demonstrations, using only the robot's kinematic model. Training tasks are built by sampling bounded joint-space random walks and mapping them through forward kinematics, so every goal sequence is solvable without any action labels or external planner. The policy, an active-goal Transformer, is optimized with full-horizon pathwise analytic policy gradients across closed-loop rollouts, which keeps per-step compute constant regardless of sequence length. On the authors' NMG-Bench, evaluated zero-shot on 6- and 7-DoF arms, the method exceeds 98% free-space arrival at 0.30 ms per control step, while PPO reaches under 1% success under the same training budget. On 7-DoF pick-and-place it matches trajectory optimization and differential inverse kinematics, and it outperforms both on the non-redundant 6-DoF arm.",
+  "brief_source": "49a38785e9658d05",
+  "written_at": "2026-12-14T04:10:33.437100+00:00"
+ },
  "540b94edbdd225ca": {
   "brief": "The authors adapt sphere encoders, a diffusion alternative that supports single-step generation, to text-to-image tasks by working in the latent space of a standard frozen visual encoder. They add a self-compression loss that trains the one-step prediction to match the model's own few-step output from the same starting point, aiming for single-pass quality comparable to a costlier multi-step pipeline. Trained from scratch, the model scores 0.82 on GenEval in one forward pass with no guidance. Because it operates on dense visual latents, it can perform zero-shot edits such as deleting, moving, or rescaling subject tokens, remapping tokens to a painted layout, or shifting latents along attribute directions, each in one pass without inversion. With brief fine-tuning, the same model also handles one-step inpainting, outpainting, spatial control, and instruction-based editing.",
   "brief_source": "6a73a28f6d0431f1",

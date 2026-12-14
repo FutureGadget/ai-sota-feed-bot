@@ -184,6 +184,11 @@
   "brief_source": "43ee890842881abe",
   "written_at": "2026-12-06T09:24:33.433550+00:00"
  },
+ "1875e87589fdfb3c": {
+  "brief": "The authors show that many interventions on planning nodes in Qwen3 and Gemma 3 models act mainly by changing the generated article, reproducing 82-94% of the pooled effect on the planned noun's first-token log probability under article-policy changes. In Gemma 3 270M, replaying the article reproduces the top noun on 20 of 20 held-out prompts, and restoring the baseline article recovers the baseline noun on 20 of 20. Targeted patches still move nouns with the article held fixed in Gemma 3 270M-27B and Qwen3 8B-32B, so private influence is present across these sizes. A size-normalized assay finds greater private capacity at larger sizes without a consistent drop in public share. For engineers, the results mean that claims about latent plans need replay, rescue, and fixed-output controls before they can be attributed to internal state.",
+  "brief_source": "1ede5a212bcef87a",
+  "written_at": "2026-12-14T04:10:36.119268+00:00"
+ },
  "1a03236d53a37fd8": {
   "brief": "The paper proposes GlimpseBC, which trains a visual control policy from offline full-frame demonstrations while restricting the policy to a small crop at inference. A differentiable crop lets the model learn where to look during training, and a hard crop enforces the pixel constraint when the policy runs. On the RoboMimic and Push-T benchmarks, the glimpse-based models are reported to be competitive with full-frame policies of comparable architecture while lowering computation in both training and inference. The authors also use the LIBERO-Spatial benchmark to identify the situations where narrow glimpses perform poorly. Code is publicly released on GitHub.",
   "brief_source": "9c92c382886b6666",
@@ -208,6 +213,11 @@
   "brief": "The project uses an ESP32-S3 that plugs into a target computer and appears as two ordinary USB devices, a keyboard and a serial port, so no software is needed on the target. The board joins Wi-Fi and runs an MCP server, letting clients such as Claude Code call run_command to receive output and exit codes. It was built to recover a headless Ubuntu server that lost Wi-Fi after a kernel update, where SSH was unusable but a USB keyboard still worked. Users can attach a login shell over the serial port using attach_terminal and configure input_mode to serial, with optional autologin, which the documentation warns grants shell access to anyone who can reach the MCP endpoint. The access token is generated on the board at first boot, so the published firmware contains no secrets, and the keyboard layout must be set with configure when symbols are wrong.",
   "brief_source": "5534c2b3ec2ce423",
   "written_at": "2026-12-07T22:11:38.344852+00:00"
+ },
+ "1b19df867ae79864": {
+  "brief": "The write-up presents an OpenBrowser solver that clears all 48 levels of neal.fun's Not a Robot game in one headless=new Chromium session, reaching the final success screen. The game sits behind a Cloudflare challenge, so a raw HTTP request is blocked and a real browser must load the challenge and keep its cleared context alive. The solver handles a Nuxt single-page app with a Vue 2 component tree, where levels render client-side and each has a different success condition, such as grid selection, text input, canvas or WebGL scenes, and custom mini-games. Measured results include unpaced solve times of 6,935 ms and 7,858 ms across two clean runs, zero failed levels, and a pass gate requiring 48 advanced levels in under 60 seconds. For engineers, the takeaway is that browser automation needs a persistent session and per-level verification rather than a single hard-coded flow.",
+  "brief_source": "b2655aaea702c338",
+  "written_at": "2026-12-14T04:10:28.245501+00:00"
  },
  "1b5da3b0ee3bb085": {
   "brief": "The paper introduces LoopMax, a speculative decoding method designed for looped Transformers, which repeatedly apply a shared stack of blocks and therefore decode more slowly than standard models of similar size. LoopMax drafts several tokens in parallel at shallow depth by reusing the target model's pretrained weights and the final-loop prefix KV cache. It also verifies speculative proposals across recurrent depths, letting the drafter propose several blocks for a single full-depth verification pass. Across three looped transformers and seven benchmarks, it accelerates autoregressive decoding by 9.9x on average, which is 1.9x the speedup of DFlash and 2.8x that of LoopSpec. Its mean acceptance length exceeds 16 tokens, 2.8x that of DFlash and 3.5x that of LoopSpec.",
