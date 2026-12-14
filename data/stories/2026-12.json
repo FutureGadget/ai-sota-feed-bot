@@ -118,6 +118,19 @@
   "type": "opinion",
   "url": "https://x.com/mitsuhiko/status/2132068599389122929"
  },
+ "0213da76db6e85c0": {
+  "content_excerpt": "Linearizing causal softmax attention using random features (RFs) is a promising approach for reducing the computational and memory costs that grow with sequence length in autoregressive models. Since RF approximation replaces the exponential kernel with an inner product of random feature maps without modifying pretrained model parameters, it can in principle enable training-free attention linearization. Nevertheless, existing RF-based linearization methods have struggled to preserve pretrained model performance without additional training. To understand this gap, we theoretically analyze the limitations of approximating the exponential kernel in softmax attention with RFs. We prove that unbiased RF-based linearization suffers from unavoidable kernel-approximation errors that grow exponentially, even under practical input configurations. Furthermore, we empirically validate our theoretical results and investigate how kernel-approximation errors affect downstream task performance in training-free linearization. We find that a small number of unbiased RF-based kernel approximations with large errors can substantially contribute to downstream performance degradation.",
+  "first_seen": "2026-12-14T05:10:42.814838+00:00",
+  "id": "4fe12f330976f26b",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.18631.png",
+  "published": "2026-12-10T19:00:00+00:00",
+  "sid": "0213da76db6e85c0",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "The paper analyzes why random feature approximations of softmax attention's exponential kernel fail to preserve pretrained transformer performance when linearizing attention without training.",
+  "title": "Can We Linearize Transformers without Training? An Analysis of Random Feature Approximation for Attention Maps",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.18631"
+ },
  "0223f70ae0017382": {
   "first_seen": "2026-12-04T14:06:53.962481+00:00",
   "id": "eb3f9160663b14fd",
@@ -1340,6 +1353,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07806v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "0fcea88d4beb7534": {
+  "content_excerpt": "Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops. We ask whether, and under what sanctioning regimes, learning agents can internalise a norm. We compare centralised individual sanctions, centralised group sanctions, decentralised peer sanctions, and their hybrids. Hybrid enforcement improves compliance when central monitoring is limited. However, when agents continue learning without sanctions, no regime sustains its enforcement-phase compliance. To close this internalisation gap, we introduce a self-sanction critic that learns the sanctions associated with an agent's actions and applies the predicted cost internally once external enforcement is withdrawn. The critic internalised the norm under individual, peer and hybrid sanctions.",
+  "first_seen": "2026-12-14T05:10:42.814838+00:00",
+  "id": "dac56e1752710f4d",
+  "published": "2026-12-11T18:59:07+00:00",
+  "sid": "0fcea88d4beb7534",
+  "source": "arxiv_agent_systems_research",
+  "summary_1line": "The paper studies whether learning agents internalise social norms after enforcement is withdrawn, and proposes a self-sanction critic that applies predicted sanction costs internally.",
+  "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.19031v1"
  },
  "10813278629081b2": {
   "content_excerpt": "Knowledge-tracing models are called calibrated when their forecasts match outcomes over all responses pooled. We show that this hides errors that classmates share. For six model families on two platforms, forecasts that are calibrated in the pool are too high for some classes and too low for others: for a class working on one assignment in ASSISTments 2012-13, the forecast and the observed percent correct differ by 8.0-12.5 points where chance explains 6.5-7.2. We introduce peer-informed recalibration (PIR), a layer with seven coefficients on top of a frozen model. It corrects each forecast with the running forecast errors of the student, of the classmates, and of all students who met the same content. With the method and 97 directional predictions fixed in advance, PIR lowered the Brier score of every model on 2,803 untouched students and removed 63-91% of the error covariance among classmates; all predictions held, and the gap per class and assignment fell to 6.7-7.5 points. Giving a class the evidence of another class of the same teacher erased the class gain, a flexible learner did not beat the seven coefficients, and models retrained with the peer statistics as inputs gained less than the layer. In a replication on Eedi, all 76 predictions fixed in advance held. Calibration should be reported for classes as well as for pooled responses, and it can be repaired after training at almost no cost.",
@@ -3354,6 +3379,24 @@
   "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
   "type": "research",
   "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx"
+ },
+ "280c6d6d37b6fa1b": {
+  "content_excerpt": "AI agents are increasingly used to generate and optimize the GPU kernels on which ML systems depend. The correctness of these kernels is established only through numerical tests on sampled inputs, which incorrect kernels frequently pass, while existing equivalence checkers verify each finished kernel separately and only for fixed problem sizes. We present KCert, a verified MLIR-to-MLIR GPU compiler in which untrusted agents search for high-performance kernels by composing verified passes, each proved once in Rocq against a formal GPU execution model. KCert checks if a pass applies in milliseconds, without compiling or running the kernel. Every accepted kernel is memory-safe and race-free, and it matches its reference bit for bit or within a proved error bound for all inputs that its contract admits. We bootstrap KCert's pass library with 250 kernels from KernelBench, generating a total of 96 verified passes. We show that, with these passes, we generate verified kernels that achieve geometric mean speedups of up to 2.10$\\times$ over PyTorch Eager and 1.42$\\times$ over \\texttt{torch.compile}. Further, extending existing agentic frameworks to search over KCert pass schedules instead of generating CUDA kernels passes held-out correctness checks on all 25 evaluated tasks while reducing LLM API costs by 30--41\\%.",
+  "first_seen": "2026-12-14T05:06:50.200717+00:00",
+  "id": "ba4ee6e7d37a430d",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-11T16:32:14+00:00",
+  "sid": "280c6d6d37b6fa1b",
+  "source": "arxiv_cs_lg",
+  "summary": "AI agents are increasingly used to generate and optimize the GPU kernels on which ML systems depend. The correctness of these kernels is established only through numerical tests on sampled inputs, which incorrect kernels frequently pass, while existing equivalence checkers verify each finished kernel separately and only for fixed problem sizes. We present KCert, a verified MLIR-to-MLIR GPU compiler in which untrusted agents search for high-performance kernels by composing verified passes, each proved once in Rocq against a formal GPU execution model. KCert checks if a pass applies in milliseconds, without compiling or running the kernel. Every accepted kernel is memory-safe and race-free, and it matches its reference bit for bit or within a proved error bound for all inputs that its contract admits. We bootstrap KCert's pass library with 250 kernels from KernelBench, generating a total of 96 verified passes. We show that, with these passes, we generate verified kernels that achieve geometric mean speedups of up to 2.10$\\times$ over PyTorch Eager and 1.42$\\times$ over \\texttt{torch.compile}. Further, extending existing agentic frameworks to search over KCert pass schedules instead of generating CUDA kernels passes held-out correctness checks on all 25 evaluated tasks while reducing LLM API costs by 30--41\\%.",
+  "summary_1line": "KCert is a verified MLIR-to-MLIR GPU compiler in which untrusted AI agents compose passes proved in Rocq, achieving geometric mean speedups of up to 2.10x over PyTorch Eager.",
+  "title": "KCert: A Verified Optimizing Compiler for GPU Kernels",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.18795v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "282bf738ad8310da": {
   "content_excerpt": "Paste a server log to see how many requests and how much bandwidth came from AI crawlers, and what that cost at your host’s price. Free, no sign-up, and your log never leaves your browser. Reads nginx and Apache access logs, AWS load balancer logs, and JSON logs from Caddy, Traefik, Cloudflare, Vercel, Netlify and other log drains. No log handy? Check what your robots.txt asks of each AI crawler.",
@@ -5499,6 +5542,24 @@
   "url": "http://arxiv.org/abs/2612.04598v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "3d1d8d75039352d1": {
+  "content_excerpt": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings sh",
+  "first_seen": "2026-12-14T05:06:50.200717+00:00",
+  "id": "80d4843f180b749f",
+  "matched_topics": [
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-11T18:56:09+00:00",
+  "sid": "3d1d8d75039352d1",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings sh",
+  "summary_1line": "HarnessKG is a method that evolves an LLM's external memory, structured as a knowledge hypergraph, through an evolutionary loop that keeps changes only when validation accuracy improves.",
+  "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.19018v1",
+  "why_it_matters": "Matches feed focus: harness, eval."
+ },
  "3d55c91e1ab53517": {
   "first_seen": "2026-12-07T07:07:18.785798+00:00",
   "id": "88bad9d72284cf91",
@@ -7165,6 +7226,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.11458v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "4955eda91932af67": {
+  "content_excerpt": "Reinforcement learning (RL) is a critical post-training stage of frontier reasoning models. However, the prompts used during RL training are rarely disclosed, making it difficult to determine whether benchmark questions used to evaluate post-trained models were included during RL training, which would bias downstream evaluations. Existing membership inference attacks, developed primarily for pretraining and supervised fine-tuning, typically exploit reduced loss on observed target sequences. However, this principle does not translate directly to RL, where training optimizes rewards over model-generated trajectories rather than computing loss on fixed ground-truth sequences. To adapt membership inference to the RL regime, we examine how RL training leaves traces in generated outputs rather than loss values. We find that RL prompt exposure can leave complementary signals in the model's generated outputs, such as higher confidence in sampled continuations, more consistent solution paths and final answers, more saturated verifier outcomes, and reduced variance across independent rollouts. However, because the magnitude of these signatures varies substantially across model and tasks, no single signal reliably distinguishes seen prompts from unseen ones. In response, we introduce SCAR, which defines 15 measurable signatures of RL exposure, organized into four axes (Self-sharpening, Collapse, Answer saturation, and Rollout-sharpening), and combines them through label-free multi-axis ",
+  "first_seen": "2026-12-14T05:06:50.200717+00:00",
+  "id": "2cd8be9bb43f67d1",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-11T18:20:30+00:00",
+  "sid": "4955eda91932af67",
+  "source": "arxiv_cs_lg",
+  "summary": "Reinforcement learning (RL) is a critical post-training stage of frontier reasoning models. However, the prompts used during RL training are rarely disclosed, making it difficult to determine whether benchmark questions used to evaluate post-trained models were included during RL training, which would bias downstream evaluations. Existing membership inference attacks, developed primarily for pretraining and supervised fine-tuning, typically exploit reduced loss on observed target sequences. However, this principle does not translate directly to RL, where training optimizes rewards over model-generated trajectories rather than computing loss on fixed ground-truth sequences. To adapt membership inference to the RL regime, we examine how RL training leaves traces in generated outputs rather than loss values. We find that RL prompt exposure can leave complementary signals in the model's generated outputs, such as higher confidence in sampled continuations, more consistent solution paths and final answers, more saturated verifier outcomes, and reduced variance across independent rollouts. However, because the magnitude of these signatures varies substantially across model and tasks, no single signal reliably distinguishes seen prompts from unseen ones. In response, we introduce SCAR, which defines 15 measurable signatures of RL exposure, organized into four axes (Self-sharpening, Collapse, Answer saturation, and Rollout-sharpening), and combines them through label-free multi-axis ",
+  "summary_1line": "SCAR is a membership inference method that detects whether prompts were used in reinforcement learning post-training of reasoning models, using 15 output-based signatures across four axes and reaching a mean ROC-AUC of 0.764.",
+  "title": "The Scar of RL: Membership Inference Attack for Reasoning Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.18954v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "496206a731f68373": {
   "content_excerpt": "Pre-inference defenses provide a lightweight and model-agnostic approach to mitigating prompt injection attacks in Large Language Model (LLM) applications. However, their practical reliability depends not only on detecting adversarial inputs, but also on preserving legitimate requests across heterogeneous data distributions. This paper investigates this challenge through AETHON, a deterministic pre-inference middleware combining rule-based detection with a calibrated TF-IDF/logistic-regression classifier. We extend the analysis of a previously reported experimental evaluation comprising 546 training prompts, 116 calibration prompts, and 7,064 external observations across four benchmarks, without introducing new model inference or experimental runs. Despite achieving an AUROC of 0.9515 on validation data, the detector exhibited substantial degradation under distribution shift, reaching an external macro AUROC of 0.5500. At the selected operating threshold, AETHON achieved a dataset-macro true-positive rate of 0.8098, accompanied by a false-positive rate of 0.6924. Moreover, 69.9% of benign NotInject prompts were incorrectly rejected, while the heuristic layer provided no additional detections beyond the supervised classifier. By distinguishing dataset-macro from pooled evaluation, examining the contribution of individual detection layers, and characterizing threshold-transfer failures, this study exposes critical limitations of conventional guardrail evaluation. The findings e",
@@ -14873,6 +14951,23 @@
   "url": "http://arxiv.org/abs/2612.15769v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "95266aabc87a01b8": {
+  "first_seen": "2026-12-14T05:06:50.200717+00:00",
+  "id": "3d2ce6c685ceb8b4",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-11T17:04:23+00:00",
+  "sid": "95266aabc87a01b8",
+  "source": "arxiv_cs_cl",
+  "summary": "Leakage-only success rates do not distinguish sharing a less detailed version of the requested information from withholding it. We study LLM redaction, in which a second model reviews an agent's outgoing messages. We compare eight defense configurations on 182 ConVerse cases in which the benchmark predefines such a version as the acceptable level of disclosure for the requested item, which we call the allowed form. Under the configuration with the lowest attack success rate by our scoring rule, the item is withheld in half of the cases counted as successful defenses. In an exploratory grouping under this configuration, requests for identifiers or quasi-identifiers are withheld about three times as often as other requests. We also run the released judge prompts of three agent privacy benchmarks on controlled ConVerse messages that differ in how the requested item is handled. Across four scoring models, prompts that lack the allowed form may reward removing or refusing to share the item, whereas ConVerse's prompt, which includes it, mostly favors sharing it. We recommend reporting allowed-form sharing as its own outcome; giving judges the allowed form helps, but not every judge then separates it from withholding.",
+  "summary_1line": "Researchers show that leakage-only success rates fail to separate sharing a less detailed allowed form of information from withholding it, and propose reporting allowed-form sharing as a distinct outcome.",
+  "title": "Distinguishing Abstraction from Withholding in LLM Agent Privacy Evaluation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.18837v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "952e5d8a4d197b93": {
   "first_seen": "2026-12-09T04:06:37.916556+00:00",
   "id": "03aa9adf9c1be173",
@@ -21689,6 +21784,18 @@
   "type": "news",
   "url": "https://panemog.pdl.wtf"
  },
+ "d860c6e0112348d6": {
+  "first_seen": "2026-12-14T05:06:50.200717+00:00",
+  "id": "4bc11a6288b491e4",
+  "published": "2026-12-11T16:22:05+00:00",
+  "sid": "d860c6e0112348d6",
+  "source": "arxiv_cs_cl",
+  "summary": "Multilingual LLMs impose structurally unequal computational burdens across languages: speakers of Arabic, Indic, CJK, and other non-Latin-script languages can need more tokens for the same task, receive shorter effective context windows, and experience lower output quality than English speakers using the same models and APIs. We formalize this disparity as a language energy tax - the excess compute and energy required to process semantically equivalent content with language-dependent token counts - and provide a reproducible multilingual measurement framework connecting tokenizer overhead to deployment-side costs. We conduct (i) a cross-lingual tokenization survey over FLORES+ (14 languages, 6 tokenizers), (ii) a context-budget projection from those token counts, (iii) a primary multilingual comprehension benchmark using Belebele with two API-accessed models across three languages and four native/non-native conditions, and (iv) a local native/non-native benchmark with seven open-weight models on a fixed node with direct GPU telemetry; we retain MLQA as a secondary robustness check. On short prompts, prompt and completion counts explain 92.6-98.9% of within-model energy variation; completion tokens cost roughly 4.1-4.5 J each versus 0.02-0.05 J per prompt token, while a language indicator adds at most 0.061 percentage points to $R^2$. Thus the observed energy differences are overwhelmingly mediated by token counts, although small model-specific residual effects remain. The res",
+  "summary_1line": "This arXiv paper formalizes a \"language energy tax\" in which non-Latin-script languages need more tokens for equivalent content, and offers a reproducible audit linking token overhead to inference energy and context cost.",
+  "title": "The Language Energy Tax: Tokenization, Prompt Language, and Inference Cost in Multilingual LLMs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.18774v1"
+ },
  "d873171dd425dab3": {
   "first_seen": "2026-12-01T04:04:35.344883+00:00",
   "id": "2a319197bf19af01",
@@ -24874,6 +24981,19 @@
   "url": "https://github.com/Inas1234/proneia",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "f8caf470f25b7171": {
+  "content_excerpt": "A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms. Each audited H-pack pairs the complete generated clip with its original commanded actions and source provenance, without assigning a task success label. On shared WorldArena scenes, Echo-RoboWorld achieves higher aesthetic quality (AQ) and lower FID and FVD than open baselines conditioned on text and an initial frame. In ERWBench's motion-focused evaluation, it outperforms DreamDojo with an Overall score of 75.32 versus 58.79. To probe action following, we hold or reverse the commanded trajectory and generate counterfactual futures from the same initial frame. During continued world-action pretraining at a fixed update count, expanding Mixture-H from 10k to 982k distinct windows monotonically reduces held-out action loss from 0.02561 to 0.00781. In a RoboTwin fine-tuning pilot, replacing 20% of simulator head views raises clean Elo by +52 over simulator-only training, whereas larger quotas hurt clean performance despite gains under randomization. Together, these results point to a single world model as a data platform for both pretraining and task fine-tuning.",
+  "first_seen": "2026-12-14T05:10:42.814838+00:00",
+  "id": "af6ef8da33e94bfd",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.18985.png",
+  "published": "2026-12-10T19:00:00+00:00",
+  "sid": "f8caf470f25b7171",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "Researchers present Echo-RoboWorld, an action-conditioned video world model that generates robot head-camera clips paired with commanded actions, reporting higher WorldArena and ERWBench scores than baselines.",
+  "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.18985"
+ },
  "f8d6429168e003c2": {
   "first_seen": "2026-12-12T13:05:06.155590+00:00",
   "id": "8a5be7a205efcd37",
@@ -25120,6 +25240,18 @@
   "type": "news",
   "url": "https://www.warp.dev/blog/software-factories-vs-agent-teams-explained",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "fda9c4a131a92162": {
+  "content_excerpt": "Users change their minds. If a user moves a bus trip from March 3 to March 5, an assistant must update the bus, drop or update the hotel check-in and the concert date that copied the old date, keep everything else, and stay correct if the user later brings the original date back. We introduce SGD-RA (Schema-Guided Dialogue, revision-augmented), 1,065 such revisions built from the Schema-Guided Dialogue dataset, whose gold states a symbolic operator computes, and we score every turn with every-turn joint goal accuracy (JGA). Out of the box, Opus-4.6 and Sonnet-4.5 find the changed value in 74-81% of test items but return the right state in only 9-11%. We split the work: a large language model (LLM) reports the one slot each user turn sets, and a justification ledger, a symbolic truth maintenance system, keeps the receipts, a record of why each belief holds, so it can retract and restore the beliefs a change touches. We optimize every prompt, flat and ledger alike, with GEPA under one budget. With the ledger, four open models with thinking disabled or at default effort come within 0.021 JGA of tuned Opus-4.6 on single revisions when given an oracle note naming the dependent slots, and GPT-OSS-120B ties it on restate-then-revert conversations, which test the benchmark's dependency rule. On single revisions, the ledger beats a model's own tuned flat prompt significantly only for Gemma-26B and GPT-OSS-120B. On restate-then-revert, tuned flat prompts alone leave three of the four o",
+  "first_seen": "2026-12-14T05:10:42.814838+00:00",
+  "id": "f280ccc635cf71a0",
+  "published": "2026-12-11T18:27:19+00:00",
+  "sid": "fda9c4a131a92162",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Researchers introduce SGD-RA, 1,065 dialogue revision tests built from Schema-Guided Dialogue, and show a justification ledger lets open LLMs approach tuned Opus-4.6 on revision accuracy.",
+  "title": "Keep the Receipts: A Justification Ledger Helps Open LLMs Approach Frontier Performance on Dialogue Revision",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.18963v1"
  },
  "fdc27272b78d9880": {
   "content_excerpt": "GitHub - CodeGeek04/agent-desktop-fleet: Run many lightweight sandboxed Linux desktops for AI agents on your own computer: microVMs, MCP tools and a live console · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners",
