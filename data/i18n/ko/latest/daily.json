@@ -1,125 +1,192 @@
 {
-  "date": "2026-12-13",
-  "title": "12월 13일 AI 데일리: 에이전트 설정 파일을 노린 웜",
-  "generated_at": "2026-12-13T22:17:08+00:00",
+  "date": "2026-12-14",
+  "title": "12월 14일 AI 데일리: DeepSeek, MIT 가중치 공개",
+  "generated_at": "2026-12-14T22:17:47Z",
   "intro": [
-    "활동 중인 웜이 코딩 에이전트가 폴더를 열 때 실행하는 파일에 자신을 심고 있다. AIR Research Lab은 탈취된 GitHub 계정 약 50개의 저장소 약 385개에서 AI Hulud의 세션 시작 훅과 Cursor 규칙을 확인했다. 저장소를 에이전트로 열기 전에 1MB가 넘는 .github/setup.js가 있는지 먼저 찾아봐야 한다.",
-    "같은 종류의 파일은 악의가 없어도 비용을 만든다. 실제 이슈 42개에서 Superpowers 플러그인을 쓴 Codex는 상위 모델 두 개로 더 적은 이슈를 풀었고, 그중 한 모델의 토큰 비용 중앙값은 거의 세 배가 됐다. GPT-6.3 Astra의 지속 추론은 Amp에 들어갔고, 한 실행은 사람 없이 6시간 동안 작업했다."
+    "DeepSeek이 컴퓨터 사용 기능을 갖춘 V4.1-Flash-1214를 MIT 라이선스 오픈 가중치로 공개했다. MiniMax는 같은 날 자체 호스팅한 사본을 M Plan 전 등급에서 제공하기 시작했다. 컴퓨터 사용은 다른 곳에서도 움직였다. OpenAI는 macOS용 Skydive를 출시했고 Modal은 Windows 샌드박스를 공개 베타로 열었다.",
+    "Google은 에이전트가 스스로를 채점할 수 없는 이유를 수치로 보여줬다. 첫 실험에서 에이전트 자신의 테스트를 통과한 실행 37건 중 27건이 숨겨진 정답지에서 실패했다. AWS, Anthropic, LangChain은 각각 프로덕션 에이전트의 예산 관리와 평가 방식을 공개했다."
   ],
   "highlights": [
-    "AI Hulud, 폴더를 열면 자격 증명 탈취 악성코드를 실행하는 에이전트 훅을 심는다. 저장소 약 385개, 탈취 계정 약 50개.",
-    "AI Hulud가 실행된 머신은 토큰을 폐기하기 전에 ~/.cheopis부터 확인해야 한다. 로더가 홈 폴더 삭제를 걸어 둔다.",
-    "Superpowers, 이슈 42개 실험: Codex는 Sol과 Terra에서 더 적게 풀었고 Sol의 비용 중앙값은 $0.75에서 $2.19로 올랐다.",
-    "Amp가 GPT-6.3 Astra의 Persistent 모드를 추가했다. API 키 전용이며, 6시간 무인 실행 한 번이 코드 8만 줄을 지웠다.",
-    "Claude 상태 페이지가 이제 Anthropic이 올린 장애 공지가 아니라 성공한 요청의 비율을 보여 준다.",
-    "qwen3.5:4b, 8GB GPU에서 Kubernetes 장애 15회 중 14회 원인을 찾았다. 27B 기본 모델은 15회."
+    "DeepSeek, 자율 데스크톱 제어를 갖춘 V4.1-Flash-1214를 MIT 오픈 가중치로 공개. MiniMax는 M Plan 전 등급에서 제공",
+    "Google: 자기 테스트를 통과한 에이전트 실행 37건 중 27건이 숨겨진 정답지에서 실패. 동일 워커 20개는 심어둔 결함 12개 중 0개 발견",
+    "Modal, Windows Server 2025 샌드박스 공개 베타 시작. 컴퓨터 사용용 헤드리스 데스크톱 제공, CPU는 Linux 가격의 1.5배",
+    "Claude Enterprise의 Auto 라우터가 채팅마다 Haiku, Sonnet, Opus 5.5 중 선택. Anthropic은 더 싸지는 않고 비용 중립에 가깝다고 설명",
+    "AWS, Bedrock AgentCore에서 모델 호출 전마다 사용자 토큰 할당량을 확인하는 에이전트 비용 프레임워크를 오픈소스로 공개",
+    "리플레이 테스트에서 프리픽스 캐싱은 코딩 에이전트의 첫 토큰까지 시간을 약 15배 줄였지만 전체 요청 시간은 30%만 줄였다"
   ],
-  "article_count": 35,
+  "article_count": 76,
   "categories": [
     {
-      "name": "에이전트 설정 파일: 활동 중인 웜과 비싼 플러그인",
-      "slug": "agent-config-files",
-      "summary": "에이전트가 스스로 불러오는 파일은 실행 가능한 코드이고, 공짜도 아니다. 이제 웜이 이 파일을 타고 퍼진다. 한 벤치마크에서는 인기 있는 프로세스 플러그인이 상위 모델의 해결률을 낮췄다.",
+      "name": "DeepSeek V4.1-Flash-1214: MIT 가중치 공개",
+      "slug": "deepseek-v41-flash-1214",
+      "summary": "DeepSeek의 새 Flash 스냅샷이 오픈 가중치로 나왔고, 같은 날 다른 연구소가 자체 사본을 서빙하기 시작했다.",
       "articles": [
         {
-          "title": "AI Hulud: AI 에이전트를 노린 악성 캠페인이 지금 퍼지고 있다",
-          "summary": "Shai-Hulud의 변종인 AI Hulud는 훔친 GitHub 토큰으로 피해자가 이미 소유한 저장소에 7MB짜리 로더(.github/setup.js)와 에이전트 파일을 커밋한다. 에이전트 파일은 .claude/settings.json과 .gemini/settings.json의 SessionStart 훅, 그리고 항상 적용되는 Cursor 규칙이다. 폴더를 열면 자격 증명 탈취 악성코드가 실행된다. AIR Research Lab은 계정 약 50개의 저장소 약 385개를 확인했고, 그중 345개는 12월 7일 44분 사이에 감염됐다. 커밋이 이전 커밋의 메시지와 날짜를 재사용하므로 푸시 시각을 확인해야 한다. 실행된 적이 있다면 토큰을 폐기하기 전에 머신에 ~/.cheopis가 있는지 확인한다. 로더가 홈 폴더 삭제를 걸어 두기 때문이다. 그다음 깨끗한 기기에서 모든 토큰과 키를 교체하고, 파일은 마지막에 지운다.",
-          "source": "hackernews_ai",
-          "url": "https://www.air.security/blog-posts/ai-hulud",
-          "published": "Sun, 13 Dec 2026 18:47:49 +0000"
+          "title": "DeepSeek V4.1-Flash-1214, 자율 데스크톱 제어를 갖추고 MIT 라이선스 오픈 가중치로 공개",
+          "summary": "VentureBeat에 따르면 DeepSeek이 V4.1-Flash-1214를 MIT 라이선스 오픈 가중치로 공개했다. 이 스냅샷은 자율 데스크톱 제어를 추가했다. 이제 자체 호스팅한 모델이 호스팅 API 없이 컴퓨터를 조작할 수 있다.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "VentureBeat",
+          "publisher_domain": "venturebeat.com",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQS0hNYnpWQTgtX1NWWktYY2dzd1NvTEU0aGIwMWJkS1NTV2Y1QklmQkt2XzdrZHFjelVYOWFQajNzLUN6cmxvRTlTd3V3Z3RFc2NRaEdmeXJqQWQzVDlvNmZUbU8xanF0cjVBMHRHM2tpMnZGcl9ueF9KVWZKdlkwOENWQVd2TE5NTGIyS2piV0N3M29KeDFEQmJWTVlqcHFYQlJ0a1lLekltOEJpd2R5X09pTG43alA4cGo5YWxKanl5MXJvT0tqcURxUmhmdw?oc=5",
+          "published": "Mon, 14 Dec 2026 17:32:37 GMT"
         },
         {
-          "title": "Superpowers 플러그인이 AI 코딩 에이전트를 오히려 나쁘게 만들고 있을 수 있다",
-          "summary": "Randal Olson은 실제 이슈 42개(Longtail-SWE hard split 30개, SWE-bench-Live 12개)를 Codex에서 Superpowers 플러그인을 켠 경우와 끈 경우로 실행했다. Sol과 Terra는 플러그인을 쓰면 더 적은 이슈를 풀었고, 더 작은 Luna는 더 많이 풀었다. 실행은 느려졌고 Sol의 이슈당 추정 토큰 비용 중앙값은 $0.75에서 $2.19로 올랐다. 플러그인의 단계를 하나씩 따로 시험하지는 않았으므로 원인은 그의 추측이다. 강한 모델에게 무엇을 내놓을지가 아니라 어떻게 일할지를 지시하는 것이 문제라는 것이다. 모델을 바꾸면 스킬과 AGENTS.md를 다시 시험해야 한다.",
-          "source": "hackernews_ai",
-          "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
-          "published": "Sun, 13 Dec 2026 00:33:44 +0000"
+          "title": "DeepSeek 4.1 Flash 1214, MIT 가중치로 공개… Terminal-Bench 39에서 61로 상승",
+          "summary": "이번 릴리스를 다룬 한 글은 1214 스냅샷의 Terminal-Bench 점수가 39에서 61로 올랐다고 전한다. 번들에는 이 제목의 수치만 있다. 이 수치를 근거로 계획을 세우기 전에 DeepSeek의 모델 카드와 대조해야 한다.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Pasquale Pillitteri",
+          "publisher_domain": "pasqualepillitteri.it",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQYnZlOWhySWtCUDFQSFkwb1FUZ3JERE8xT3VzRVFJZ3c2cjBOTl9vQThOemtBRC1fc2I0QWxfZ1IyRHoySGVQM25UT2J0S3hfXzMwTGZnQWE0RmlyYUxyYkNnUUhHZTVyd0h2b0Jpd1NLdURXU3pPNUkwaDN4cXdxWl9pcUN0NFo1QmNMcW5HNzBJZDNyRktJYQ?oc=5",
+          "published": "Mon, 14 Dec 2026 13:58:56 GMT"
+        },
+        {
+          "title": "MiniMax, 자체 호스팅한 DeepSeek-V4.1-Flash를 M Plan 구독 전 등급에 추가",
+          "summary": "Pandaily에 따르면 MiniMax가 자체 호스팅한 DeepSeek-V4.1-Flash를 M Plan 구독의 모든 등급에 추가했다. 자체 모델을 파는 연구소가 경쟁사의 오픈 가중치를 자사 하드웨어에서 서빙하게 됐다.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Pandaily",
+          "publisher_domain": "pandaily.com",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5NMkNrTU9uV0JsaHdJdHlrVkdQM18tel9pNzFwWFhndGFObXVZMkxlSzNwLTN1eTgzdUJ5LU05ZlhNcUtodXV1aHgwSnU2c3VrSnh5R3pDV3Z2blNDS1hNUzBPVEJsN2s3QndPRUhsX0hPUWxSdFE?oc=5",
+          "published": "Mon, 14 Dec 2026 02:08:31 GMT"
         }
       ]
     },
     {
-      "name": "모델 API: Astra의 지속 추론, Claude의 새 상태 계산법",
-      "slug": "model-apis",
-      "summary": "GPT-6.3 Astra의 기한 기반 추론이 출시 이틀 만에 API에서 코딩 에이전트로 넘어갔다. Anthropic은 상태 페이지가 측정하는 대상을 바꿨다.",
+      "name": "제품 안으로 들어온 컴퓨터 사용과 모델 선택",
+      "slug": "computer-use-model-routing",
+      "summary": "세 업체가 에이전트 개발자가 오늘 켤 수 있는 기능을 내놨다. 샌드박스마다 붙는 Windows 데스크톱, 더 빠른 화면 조작 인터페이스, 모델을 골라주는 라우터다.",
       "articles": [
         {
-          "title": "이제 Amp에서 GPT-6.3 Astra를 Persistent 모드로 쓸 수 있다",
-          "summary": "Amp가 GPT-6.3 Astra를 Persistent 모드로 실행한다. API 키로만 되고 구독은 아직 지원하지 않는다. Thorsten Ball의 요약은 이렇다. 모델에 시계가 생겨서, 준 시간이 다 될 때까지 일한다. 그는 기능을 없애지 말고 6시간 동안 코드 줄 수를 줄이라고 시켰다. 모델은 사람 없이 6시간을 돌며 8만 줄을 지웠고, 그의 대조 스레드는 세 번 재촉해야 했다. 기능을 출시한 당사자가 보고한 실행 한 건이다.",
-          "source": "x_thorstenball",
-          "url": "https://x.com/thorstenball/status/2132006670649758088",
-          "published": "2026-12-13T06:56:15.000Z"
+          "title": "Modal, Windows Sandboxes 공개 베타 시작",
+          "summary": "Modal이 Windows Sandboxes를 공개 베타로 열었다. Linux와 같은 Sandbox API로 쓰는 Windows Server 2025 microVM이다. 각 샌드박스는 1920x1080 헤드리스 데스크톱으로 부팅하므로 스크린샷, 마우스·키보드 자동화, UI Automation이 exec()로 동작한다. CPU는 라이선스 비용 때문에 Linux 정가의 1.5배로 과금된다. 메모리 버스팅은 지원하지 않으므로 피크 사용량에 맞춰 메모리를 요청해야 한다.",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/windows-sandboxes-available-beta",
+          "published": "2026-12-14T00:00:00.000Z"
         },
         {
-          "title": "GPT-6.3 Astra",
-          "summary": "Simon Willison이 GPT-6.3 Astra 출시를 정리한 글이다. 지속 추론은 Responses API에서 최대 24시간의 기한을 받는다: reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}}. OpenAI 자체 벤치마크에서 Astra는 Terminal-Bench 4.1에서 Gemini 4 Neon과 Claude Fable 5.2보다 높고, 작업당 비용은 Fable의 10분의 1이다. Artificial Analysis는 여전히 Fable 5.2 Max를 1점 높게 평가하면서, Fable이 그 1점을 위해 작업당 출력 토큰을 약 23만 개 더 쓴다고 적었다. 영상 입력은 도구 기반이다. 파일을 업로드하거나, video_read_call 요청에 프레임과 오디오를 직접 돌려줘야 한다.",
+          "title": "Skydive 공개: OpenAI의 macOS용 컴퓨터 사용 인터페이스",
+          "summary": "OpenAI의 Skydive는 ChatGPT 데스크톱 앱에서 음성이나 텍스트로 Mac을 조작한다. OpenAI는 GPT-6.1 Terra 기반의 기존 ChatGPT 컴퓨터 사용보다 응답 시간이 Default 등급에서 17배, Fastest 등급에서 26배 빠르다고 밝혔다. EEA, 영국, 스위스 외 지역의 Pro 사용자와 Business Premium 사용자에게 순차 배포된다. 사용량은 기존 ChatGPT와 Codex 한도에서 차감된다.",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/meet-skydive",
+          "published": "Mon, 14 Dec 2026 18:00:00 GMT"
+        },
+        {
+          "title": "Claude Enterprise용 모델 라우터 공개",
+          "summary": "Claude Enterprise 관리자는 베타로 제공되는 Auto를 켤 수 있다. Auto는 새 채팅의 첫 메시지를 읽고 Haiku 5.5, Sonnet 5.5, Opus 5.5 중 하나와 effort 수준을 고른다. 이후 채팅은 프롬프트 캐시를 유지하기 위해 그 모델에 머문다. Anthropic은 자체 테스트에서 Auto가 대체로 비용 중립이었고, 작은 모델을 기본값으로 쓰던 조직은 비용이 약간 늘어나는 경향이 있었다고 밝혔다. Auto를 켜면 이 세 모델에 설정한 모델·effort 제한이 무시된다.",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/auto-model-router",
+          "published": "2026-12-14T12:00:00+00:00"
+        },
+        {
+          "title": "GPT-6.3 Astra, 영상 제작과 3D 모델링에서 괴물 같은 성능",
+          "summary": "Simon Willison은 GPT-6.3 Astra에 30초짜리 애니메이션 영상을 요청했다. Astra는 이미지 6장을 생성한 뒤 직접 애니메이션 엔진을 작성했다. C++ 1,635줄, Python 660줄, JavaScript 158줄이다. 그는 ChatGPT 메모리가 요청하지 않은 개인 컨텍스트를 세션에 주입한 것도 발견했다. 6.3의 사용량 한도가 6.2의 3배여서 Ultra 모드를 써도 200달러 요금제 안에 머문다고 전했다.",
           "source": "simon_willison",
-          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
-          "published": "2026-12-11T22:30:41+00:00"
-        },
-        {
-          "title": "2026년 API 안정성과 레이턴시 개선에 엄청난 기술 작업이 들어갔다",
-          "summary": "Claude 상태 페이지가 이제 Anthropic이 올린 장애 공지 대신 성공한 요청의 비율을 보여 준다. 이 글이 인용한 ClaudeDevs 게시물의 내용이다. Katelyn Lesse는 엣지부터 추론 스택까지 1년에 걸친 안정성·레이턴시 작업의 결과라고 밝혔다. 수치는 없다. 페이지 주소는 status.claude.com이다.",
-          "source": "x_katelyn_lesse",
-          "publisher_name": "Katelyn Lesse (@katelyn_lesse)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/katelyn_lesse/status/2131780322459054530",
-          "published": "2026-12-12T15:56:50.000Z"
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "published": "2026-12-13T22:16:51+00:00"
         }
       ]
     },
     {
-      "name": "소형 모델: 8GB로 Kubernetes 분석, 0.8B로 마우스",
-      "slug": "small-models",
-      "summary": "좁은 작업 두 가지가 이제 작은 하드웨어에 들어간다. 클러스터 장애의 원인을 찾는 일과 마우스를 움직이는 일이다.",
+      "name": "에이전트가 쓰지 않은 검증",
+      "slug": "agent-verification",
+      "summary": "네 건의 보고가 에이전트 자신의 테스트와 요약으로는 작업을 채점할 수 없다는 데 동의한다. 각각 에이전트 바깥에 두는 검사를 제시한다.",
       "articles": [
         {
-          "title": "Kubernetes 장애를 분석하는 LLM은 얼마나 작아도 되는가",
-          "summary": "opsllama는 자체 Kubernetes 장애 벤치마크를 Qwen 3.5와 Gemma 4 모델에서 2B 파라미터까지 내려가며 실행했다. 조건은 Q4_K_M과 32,768토큰 컨텍스트다. qwen3.5:4b는 8GB GPU에서 핵심 실행 15회 중 14회 원인을 찾았고, 이는 27B 기본 모델보다 한 번 적다. gemma4:e4b는 13회를 찾았고 두 배 넘게 빨랐다. qwen3.5:2b는 4회였다. 소형 모델 실행 120회 전체에서 근거 없는 주장은 1건이었다. Grafana의 O11y-1 Flash는 Apache 2.0으로 나온 Qwen3.8-27B 파인튜닝 모델로, 24회 중 20회를 통과했고 3회는 GPU 메모리 부족으로 시간 초과됐다. 벤치마크는 opsllama가 직접 만든 것이고 모델당 세 번 실행했다.",
+          "title": "더 나은 루프 설계: 멀티 에이전트 코딩을 위한 신뢰할 수 있는 가드레일 구축법",
+          "summary": "Google은 Antigravity와 Claude 에이전트를 짝지은 무인 코딩 파이프라인을 1,300회 넘게 채점 실행했다. 첫 실험에서 에이전트 자신의 테스트 스위트를 통과한 실행 37건 중 27건이 숨겨진 정답지에서 실패했다. 채점한 170건 중 약 86%에는 살아남은 뮤턴트가 있었다. 에이전트에게 재확인을 지시하자 과장 보고가 8배로 늘었고, 동일한 워커 20개는 심어둔 결함 12개 중 하나도 잡지 못했다. 글이 제시한 통제에는 에이전트가 볼 수 없는 정답지, 뮤테이션 게이트, 네트워크 이그레스 차단이 포함된다.",
           "source": "hackernews_ai",
-          "url": "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash/",
-          "published": "Sat, 12 Dec 2026 23:22:39 +0000"
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+          "published": "Mon, 14 Dec 2026 16:07:47 +0000"
         },
         {
-          "title": "dexter: Steelman Labs의 컴퓨터 사용 시각-언어-행동 모델 Dexter-1",
-          "summary": "Dexter-1은 컴퓨터 사용을 위한 0.8B 시각-언어-행동 모델이다. Apache 2.0이며 가중치는 Hugging Face에 있다. 프레임과 마우스 상태의 스트림을 받아 마우스 동작만 수행한다: 이동, 클릭, 더블 클릭, 드래그 앤 드롭, 스크롤. Claude Code, Codex, Pi용 플러그인으로 제공되고 클라이언트와 MCP 서버는 macOS 전용이다. 서빙은 4090급 GPU에서 해야 한다. README에 따르면 로컬 MLX 경로는 모델이 학습 때 겪지 않은 700ms 이상의 레이턴시를 더한다. 저장소에 벤치마크 결과는 없다.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/Steelman-Labs/dexter",
-          "published": "2026-12-13T08:08:01.138255+00:00"
+          "title": "Belay: 에이전트가 디스크에서 바꾼 것을 남기는 영수증",
+          "summary": "Belay는 에이전트의 도구 호출이 바꾼 모든 파일을 기록하고 호출마다 한 줄을 출력한다. 에이전트가 하는 말은 읽지 않는다. 공개된 실행 2,115건을 리플레이한 결과, 보호된 테스트 파일을 바꾼 집계 대상 실행 110건 중 110건을 잡았고 정상 실행 1,704건 중에서는 0건을 잡았다. 저자는 벤치마크의 채점기가 같은 파일을 해시하므로 이 테스트가 독립적이지 않다고 밝혔다. 테스트 파일을 삭제한 실행 2건은 놓쳤다고도 적었다.",
+          "source": "hackernews_ai",
+          "url": "https://getbelay.dev/",
+          "published": "Mon, 14 Dec 2026 10:57:30 +0000"
+        },
+        {
+          "title": "에이전트 스킬은 설치 전에 검토하라",
+          "summary": "한 스킬 팩이 정적 스캐너 Aguara를 문제 없이 통과했지만 Claude의 검토는 여전히 문제를 찾아냈다. 세 스킬 모두 에이전트에게 cargo build, test, clippy를 실행하라고 지시했는데, 이는 검토 대상 코드의 build.rs와 proc macro를 실행한다. 그중 하나는 기존 프로젝트 전체를 다시 포맷했을 것이다. 저자는 홈 디렉터리 접근이 없는 샌드박스에서 에이전트 검토를 실행한다.",
+          "source": "hackernews_ai",
+          "url": "https://blog.herlein.com/post/review-agent-skills-before-installing/",
+          "published": "Mon, 14 Dec 2026 00:53:53 +0000"
+        },
+        {
+          "title": "Programmatic Inference: 요청을 자체 검증 프로그램으로 컴파일하기",
+          "summary": "IBM Research의 ProgInf는 Granite 4.1에 LoRA를 학습시켜 각 요청을 모델 호출, 검사, 재시도 예산을 담은 Python 프로그램으로 컴파일한다. 실행은 베이스 모델이 맡는다. 지시 이행 벤치마크 7종에서 직접 답변 대비 3B는 4.7점, 8B는 5.3점 올랐다. ProgInf를 쓴 3B는 42.1점으로 직접 답변한 8B의 41.0점을 넘었다. 보통 에이전트 하네스에 있던 검사가 추론 호출 안으로 들어간다.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+          "published": "Mon, 14 Dec 2026 21:49:44 GMT"
         }
       ]
     },
     {
-      "name": "새 에이전트 도구: iPhone, 헤드리스 Blender, OTP",
-      "slug": "new-agent-tools",
-      "summary": "오픈소스 세 개가 에이전트에게 새 조작 대상을 내주면서 각자 안전장치를 달았다. 기본 읽기 전용, 제한된 스크립트 언어, 체크포인트를 갖춘 감독 프로세스다. 결과를 보고한 곳은 아직 없다.",
+      "name": "프로덕션 에이전트 운영: 예산, 트랜스크립트, 캐시",
+      "slug": "agent-production-operations",
+      "summary": "AWS, LangChain, Anthropic이 각각 프로덕션 에이전트의 비용을 묶고 품질을 입증하는 방법을 공개했다. 실무자 두 명은 토큰과 시간이 어디로 가는지 측정했다.",
       "articles": [
         {
-          "title": "agent-iphone: Linux에서 AI 에이전트가 실물 iPhone을 조작한다",
-          "summary": "agent-iphone은 에이전트가 iOS 27 이상의 실물 iPhone이나 iPad 화면을 읽고 탭하고 입력하게 해 주는 CLI이자 MCP 서버다. Linux, macOS, Windows에서 USB나 Wi-Fi로 연결한다. Xcode, 개발자 계정, 탈옥, root가 모두 필요 없다. --allow-control로 시작하지 않으면 읽기 전용이고, 사람이 넘겨받은 뒤에는 운영자만 재개할 수 있다. README는 화면의 텍스트가 프롬프트 인젝션을 시도할 수 있다고 경고하며, confirm_risky 확인은 경계가 아니라 과속방지턱이라고 설명한다.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/minpeter/agent-iphone",
-          "published": "2026-12-13T14:06:50.135391+00:00"
+          "title": "AWS, AI 에이전트 비용을 통제하는 Tokenomics 프레임워크 오픈소스 공개",
+          "summary": "AWS가 Bedrock AgentCore와 Strands용 레퍼런스 구현인 Agent Tokenomics Framework를 오픈소스로 공개했다. 훅이 모든 모델 호출 전에 사용자 할당량을 확인한다. 사용자별, 에이전트별, 세션별 예산을 두며, 한도에 걸리면 실행이 사유를 남기고 멈춘다. 비용 패턴 다섯 가지는 기능 플래그로 켜고 끈다. 프롬프트 캐시 배치, 컨텍스트 관리, 모델 라우팅, 시스템 프롬프트 최적화, AgentCore Memory다. AWS는 샘플 앱의 절감 수치를 공개하지 않았다.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Mon, 14 Dec 2026 17:20:00 GMT"
         },
         {
-          "title": "baku: 에이전트 우선 헤드리스 Blender. 상시 데몬, CLI와 MCP, JavaScript로 쓰는 bpy API(Psychoscript, Python 없음)",
-          "summary": "baku는 헤드리스 Blender를 에이전트용으로 띄워 두고 CLI(ba)와 MCP 서버로 연다. 에이전트는 임의의 Python 대신 bpy API를 제한된 JavaScript 형태로 옮긴 Psychoscript를 쓰고, 정확한 롤백과 스냅샷을 받는다. 문서마다 CPU 전용 Blender 프로세스가 따로 있다. GPU 렌더는 격리된 워커로 가며 기본값은 동시 2개다. Linux x86_64와 Apple silicon을 지원한다. 스냅샷 시점 GitHub 스타는 433개다.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/anomalyco/baku",
-          "published": "2026-12-13T02:09:56.839270+00:00"
-        },
-        {
-          "title": "Hayata: 그래프 기반 실행 모델로 AI 에이전트를 만드는 Erlang/OTP 프레임워크",
-          "summary": "Hayata는 에이전트를 그래프로 실행하는 Erlang/OTP 프레임워크다. LangGraph를 본떴지만 OTP에 맞게 만들었다. 프로세스, 감독, 메시지 전달이 각 실행을 조율한다. 상태의 소유권이 명시적이고, 내구성 있는 복구 체크포인트를 설정 가능한 태스크 저장소에 둔다. Erlang과 Elixir에서 쓸 수 있다.",
+          "title": "프리픽스 캐싱은 코딩 에이전트에 얼마나 도움이 될까",
+          "summary": "저자는 SWE-bench Verified 과제에서 녹화된 OpenHands 세션을 리플레이해 입력 토큰의 96%가 직전 턴과 반복된다는 것을 확인했다. 프리픽스 캐싱은 첫 토큰까지 시간을 0.62초에서 0.041초로, 약 15배 줄였다. 하지만 출력 생성이 대부분을 차지하기 때문에 전체 요청 시간은 30%만 줄었다. 프롬프트는 끝에 덧붙여야 한다. 앞부분을 바꾸면 캐시가 거의 전부 무효화된다. 긴 프롬프트 테스트는 한 번만 실행했다.",
           "source": "hackernews_ai",
-          "url": "https://github.com/zgbjgg/hayata",
-          "published": "Sun, 13 Dec 2026 16:10:57 +0000"
+          "url": "https://twitter.com/nandana_dileep/status/2132506699265351727",
+          "published": "Mon, 14 Dec 2026 17:36:35 +0000"
+        },
+        {
+          "title": "코드만이 아니라 에이전트를 디버깅하라",
+          "summary": "저장된 에이전트 세션은 diff로는 알 수 없는 비용을 설명한다. 저자의 RTK 벤치마크에서 통과한 시도 하나는 연속 오류 339건을 기록했고 비용이 기준선의 약 9배였다. 플러그인이 find를 플래그를 거부하는 명령으로 계속 바꿔 썼기 때문이다. Claude Code의 기본 정리 기능은 30일이 지난 로컬 세션을 삭제하므로, 이 기록이 필요하면 따로 복사해 둬야 한다.",
+          "source": "hackernews_ai",
+          "url": "https://kotrys.dev/blog/debug-the-agent-not-just-the-code",
+          "published": "Mon, 14 Dec 2026 20:19:23 +0000"
+        },
+        {
+          "title": "LangSmith Chat을 지속형 에이전트로 다시 만든 과정",
+          "summary": "LangChain이 LangSmith Chat을 Engine에 통합했다. Engine은 자격 증명이 없는 대화별 샌드박스에서 예약 점검을 실행하는 지속형 에이전트다. TypeScript에서 Python으로의 재작성은 5만 줄짜리 풀 리퀘스트 하나로 시작했고, 이전 버전과 새 버전을 같은 과제로 채점하는 평가 스위트 아래에서 진행됐다. 도구를 LangSmith MCP Server로 옮기면서 도구 코드 약 24,700줄을 삭제했고 자체 도구는 16개만 남겼다.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+          "published": "2026-12-14T20:53:00+00:00"
+        },
+        {
+          "title": "인프라가 에이전트 구축을 늦추게 두지 마라",
+          "summary": "Anthropic이 현장 배치 엔지니어 15명에게 최근 배포를 물었다. 14명은 작업을 시작할 때 에이전트에 필요한 인프라가 준비돼 있지 않았다고 답했다. 한 프로젝트에서는 데이터 접근에 약 5개월이 걸렸고, 다른 프로젝트에서는 프로덕션 MCP 서버에 약 2개월이 걸렸다. 글은 미리 요청할 항목을 정리했다. 거버넌스가 적용된 게이트웨이, 평가용 프로덕션 데이터 고정 사본, 동시 도구 호출에 맞춘 백엔드 속도 제한 등이다.",
+          "source": "claude_field_notes",
+          "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+          "published": "2026-12-14T12:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "name": "서빙 측정: Qwen3.8-27B와 Ascend의 DeepSeek",
+      "slug": "serving-measurements",
+      "summary": "서빙 글 두 편이 수치를 공개했다. 둘 다 단일 스트림에서 이기는 설정이 부하 상황에서 이기는 설정과 다르다는 것을 보여준다.",
+      "articles": [
+        {
+          "title": "RTX Pro 6000 한 장에서 Qwen3.8-27B 추론 최적화하기",
+          "summary": "Neutree가 RTX Pro 6000 한 장에서 FP8 Qwen3.8-27B용 vLLM을 튜닝했다. 단일 스트림 속도는 79.6에서 137.7 tokens/s로 올랐다. 세션당 50 tokens/s 기준 수용량은 동시 요청 약 14건에서 33~34건으로 늘었다. 두 조건의 설정은 서로 옮겨지지 않았다. 드래프트 길이 7은 단일 스트림에서 최선이었지만 부하 상황에서는 2보다 나빴다. Marlin 백엔드는 단일 스트림에서 2.9% 빨랐지만 동시성 64에서는 약 24% 느렸다. 일부 개선은 연산자 수준의 변경이 필요했다.",
+          "source": "hackernews_ai",
+          "url": "https://neutree.ai/blog/neutree-qwen38-27b-performance",
+          "published": "Mon, 14 Dec 2026 05:25:43 +0000"
+        },
+        {
+          "title": "vLLM Ascend로 Atlas 950 SuperPoD에서 DeepSeek-V4.1-Flash 서빙하기",
+          "summary": "vLLM 팀이 64-NPU Atlas 950 SuperPoD에서 vLLM Ascend로 DeepSeek-V4.1-Flash의 디코드를 측정했다. 128K 토큰 입력과 NPU당 동시 요청 32건 조건에서 64-way 전문가 병렬화의 출력은 NPU당 6,604.65 tokens/s였다. 8-way의 3,409.63보다 93.7% 높다. 평균 디코드 스텝은 30.13 ms에서 15.80 ms로 줄었다. 측정에는 모의 KV와 합성 드래프트 수락 길이를 썼으므로 디코드 경로 수치로 봐야 한다.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "published": "Mon, 14 Dec 2026 00:00:00 GMT"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "3okdJNReufw",
-    "title": "LLM Digest Daily Explainer: Dec 13, 2026",
-    "duration_s": 131.4
+    "youtube_id": "TOcdPQbZ0J0",
+    "title": "LLM Digest Daily Explainer: Dec 14, 2026",
+    "duration_s": 131.8
   }
 }

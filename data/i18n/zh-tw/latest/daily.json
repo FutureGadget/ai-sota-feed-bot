@@ -1,125 +1,192 @@
 {
-  "date": "2026-12-13",
-  "title": "12月13日 AI 每日回顧：蠕蟲鑽進代理設定檔",
-  "generated_at": "2026-12-13T22:17:08+00:00",
+  "date": "2026-12-14",
+  "title": "12月14日 AI 每日回顧：DeepSeek 以 MIT 釋出新權重",
+  "generated_at": "2026-12-14T22:17:47Z",
   "intro": [
-    "一隻仍在活動的蠕蟲，正把自己寫進程式開發代理在開啟資料夾時執行的檔案。AIR Research Lab 統計，約 50 個遭盜 GitHub 帳號下約 385 個儲存庫帶有 AI Hulud 的工作階段啟動掛鉤與 Cursor 規則。用代理開啟儲存庫之前，應先搜尋是否有超過 1 MB 的 .github/setup.js。",
-    "同一類檔案即使沒有惡意也要花錢。在 42 個真實 issue 上，Superpowers 外掛讓 Codex 搭配兩個較強模型時解出的題數變少，其中一個模型的 token 成本中位數接近三倍。GPT-6.3 Astra 的持續推理進了 Amp，有一次執行在無人看管下工作了六小時。"
+    "DeepSeek 以 MIT 授權釋出 V4.1-Flash-1214 開放權重，並具備電腦操作能力。MiniMax 同一天就在 M Plan 所有方案提供自行託管的版本。電腦操作在其他地方也有進展：OpenAI 推出 macOS 版 Skydive，Modal 則開放 Windows 沙箱公開測試。",
+    "Google 用數字說明代理為何無法替自己評分。在第一次試驗中，通過代理自身測試的 37 次執行有 27 次未通過隱藏的標準答案。AWS、Anthropic 與 LangChain 各自公開了在正式環境中控管代理預算與評估代理的做法。"
   ],
   "highlights": [
-    "AI Hulud 植入代理掛鉤，開啟資料夾就執行憑證竊取程式：約 385 個儲存庫、約 50 個遭盜帳號。",
-    "機器若跑過 AI Hulud，撤銷 token 前要先檢查 ~/.cheopis：載入器會預設清除家目錄。",
-    "Superpowers 在 42 個 issue 上：Codex 搭配 Sol 與 Terra 解出較少，Sol 的成本中位數從 $0.75 升到 $2.19。",
-    "Amp 加入 GPT-6.3 Astra 的 Persistent 模式，僅限 API 金鑰；一次六小時無人看管的執行刪掉 8 萬行程式碼。",
-    "Claude 狀態頁現在呈現請求成功的比例，而不是 Anthropic 張貼的事故。",
-    "qwen3.5:4b 在 8 GB GPU 上，15 次 Kubernetes 事故執行找出 14 次原因；27B 預設模型找出 15 次。"
+    "DeepSeek 以 MIT 開放權重釋出 V4.1-Flash-1214，具備自主桌面操控；MiniMax 在 M Plan 所有方案提供。",
+    "Google：通過自身測試的 37 次代理執行有 27 次未通過隱藏標準答案，20 個相同 worker 在 12 個預埋錯誤中找到 0 個。",
+    "Modal 開放 Windows Server 2025 沙箱公開測試，內建供電腦操作使用的無頭桌面，CPU 價格為 Linux 的 1.5 倍。",
+    "Claude Enterprise 的 Auto 路由器為每個對話挑選 Haiku、Sonnet 或 Opus 5.5；Anthropic 表示成本大致持平，並非更便宜。",
+    "AWS 開源代理成本框架，在 Bedrock AgentCore 上每次呼叫模型前檢查使用者的 token 配額。",
+    "重播測試顯示，前綴快取讓程式代理的首個 token 時間縮短約 15 倍，但總請求時間只減少 30%。"
   ],
-  "article_count": 35,
+  "article_count": 76,
   "categories": [
     {
-      "name": "代理設定檔：活躍的蠕蟲與昂貴的外掛",
-      "slug": "agent-config-files",
-      "summary": "代理自行載入的檔案是可執行的程式碼，而且並非免費。現在有蠕蟲透過這些檔案散播，另有基準測試顯示，一款熱門的流程外掛拉低了較強模型的解題率。",
+      "name": "DeepSeek V4.1-Flash-1214 開放權重",
+      "slug": "deepseek-v41-flash-1214",
+      "summary": "DeepSeek 新的 Flash 快照以開放權重釋出，同一天已有第二家實驗室提供自己的託管版本。",
       "articles": [
         {
-          "title": "AI Hulud：鎖定 AI 代理的惡意攻擊行動正在擴散",
-          "summary": "AI Hulud 是 Shai-Hulud 的變種，利用竊得的 GitHub token，把 7 MB 的載入器（.github/setup.js）和代理檔案提交到受害者原本就擁有的儲存庫。代理檔案包括 .claude/settings.json 與 .gemini/settings.json 裡的 SessionStart 掛鉤，以及一條永遠套用的 Cursor 規則。開啟資料夾就會執行憑證竊取程式。AIR Research Lab 統計約 50 個帳號下約 385 個儲存庫受影響，其中 345 個是在 12 月 7 日的 44 分鐘內中招。提交沿用前一筆的訊息與日期，因此要檢查推送時間。若已執行過，撤銷前先檢查機器上是否有 ~/.cheopis，因為載入器會預設清除家目錄。接著從乾淨的裝置輪替所有 token 與金鑰，最後才刪除檔案。",
-          "source": "hackernews_ai",
-          "url": "https://www.air.security/blog-posts/ai-hulud",
-          "published": "Sun, 13 Dec 2026 18:47:49 +0000"
+          "title": "DeepSeek V4.1-Flash-1214 以 MIT 授權開放權重釋出，具備自主桌面操控",
+          "summary": "VentureBeat 報導，DeepSeek 以 MIT 授權釋出 V4.1-Flash-1214 開放權重。這個快照新增自主桌面操控，因此自行託管的模型不需要託管 API 也能操作電腦。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "VentureBeat",
+          "publisher_domain": "venturebeat.com",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQS0hNYnpWQTgtX1NWWktYY2dzd1NvTEU0aGIwMWJkS1NTV2Y1QklmQkt2XzdrZHFjelVYOWFQajNzLUN6cmxvRTlTd3V3Z3RFc2NRaEdmeXJqQWQzVDlvNmZUbU8xanF0cjVBMHRHM2tpMnZGcl9ueF9KVWZKdlkwOENWQVd2TE5NTGIyS2piV0N3M29KeDFEQmJWTVlqcHFYQlJ0a1lLekltOEJpd2R5X09pTG43alA4cGo5YWxKanl5MXJvT0tqcURxUmhmdw?oc=5",
+          "published": "Mon, 14 Dec 2026 17:32:37 GMT"
         },
         {
-          "title": "Superpowers 外掛可能正讓 AI 程式開發代理變差",
-          "summary": "Randal Olson 在 Codex 上分別開啟與關閉 Superpowers 外掛，跑了 42 個真實 issue（30 個來自 Longtail-SWE 的 hard split，12 個來自 SWE-bench-Live）。Sol 與 Terra 用了外掛後解出的 issue 變少，較小的 Luna 則解出更多。執行變慢，Sol 每個 issue 的估計 token 成本中位數從 $0.75 升到 $2.19。他沒有逐一測試外掛的各個步驟，所以原因只是他的推測：這些指令告訴強模型怎麼做，而不是要交付什麼。更換模型時，應重新測試技能與 AGENTS.md。",
-          "source": "hackernews_ai",
-          "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
-          "published": "Sun, 13 Dec 2026 00:33:44 +0000"
+          "title": "DeepSeek 4.1 Flash 1214 以 MIT 權重釋出，Terminal-Bench 從 39 升至 61",
+          "summary": "一篇介紹這次釋出的文章指出，1214 快照的 Terminal-Bench 分數從 39 升至 61。資料中只有標題裡的這個數字，據此規劃之前應先與 DeepSeek 自己的模型卡核對。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Pasquale Pillitteri",
+          "publisher_domain": "pasqualepillitteri.it",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQYnZlOWhySWtCUDFQSFkwb1FUZ3JERE8xT3VzRVFJZ3c2cjBOTl9vQThOemtBRC1fc2I0QWxfZ1IyRHoySGVQM25UT2J0S3hfXzMwTGZnQWE0RmlyYUxyYkNnUUhHZTVyd0h2b0Jpd1NLdURXU3pPNUkwaDN4cXdxWl9pcUN0NFo1QmNMcW5HNzBJZDNyRktJYQ?oc=5",
+          "published": "Mon, 14 Dec 2026 13:58:56 GMT"
+        },
+        {
+          "title": "MiniMax 在 M Plan 訂閱所有方案加入自行託管的 DeepSeek-V4.1-Flash",
+          "summary": "Pandaily 報導，MiniMax 在 M Plan 訂閱的所有方案加入自行託管的 DeepSeek-V4.1-Flash。一家販售自家模型的實驗室，現在用自己的硬體提供競爭對手的開放權重。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Pandaily",
+          "publisher_domain": "pandaily.com",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5NMkNrTU9uV0JsaHdJdHlrVkdQM18tel9pNzFwWFhndGFObXVZMkxlSzNwLTN1eTgzdUJ5LU05ZlhNcUtodXV1aHgwSnU2c3VrSnh5R3pDV3Z2blNDS1hNUzBPVEJsN2s3QndPRUhsX0hPUWxSdFE?oc=5",
+          "published": "Mon, 14 Dec 2026 02:08:31 GMT"
         }
       ]
     },
     {
-      "name": "模型 API：Astra 持續推理、Claude 狀態頁",
-      "slug": "model-apis",
-      "summary": "GPT-6.3 Astra 以期限為基礎的推理，在發布兩天內就從 API 進到程式開發代理。Anthropic 則改變了狀態頁衡量的對象。",
+      "name": "電腦操作與模型選擇進入產品",
+      "slug": "computer-use-model-routing",
+      "summary": "三家廠商推出代理開發者現在就能啟用的功能：每個沙箱一個 Windows 桌面、更快的螢幕操控介面，以及代為挑選模型的路由器。",
       "articles": [
         {
-          "title": "Amp 現在可用 Persistent 模式執行 GPT-6.3 Astra",
-          "summary": "Amp 現在能以 Persistent 模式執行 GPT-6.3 Astra，僅限 API 金鑰，尚未支援訂閱方案。Thorsten Ball 的簡短說法是：模型有了時鐘，會一直工作到給定的時間用完。他要求模型在六小時內減少程式碼行數，但不得移除功能。模型在無人看管下跑滿六小時，刪掉 8 萬行，而他的對照執行緒需要催促三次。這是單次執行，由推出該功能的人自行回報。",
-          "source": "x_thorstenball",
-          "url": "https://x.com/thorstenball/status/2132006670649758088",
-          "published": "2026-12-13T06:56:15.000Z"
+          "title": "Modal 開放 Windows Sandboxes 公開測試",
+          "summary": "Modal 開放 Windows Sandboxes 公開測試，這是 Windows Server 2025 microVM，使用與 Linux 相同的 Sandbox API。每個沙箱開機後都有 1920x1080 的無頭桌面，因此螢幕截圖、滑鼠與鍵盤自動化以及 UI Automation 都能透過 exec() 運作。為了支付授權費用，CPU 以 Linux 定價的 1.5 倍計費。目前不支援記憶體突增，因此需依尖峰用量申請記憶體。",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/windows-sandboxes-available-beta",
+          "published": "2026-12-14T00:00:00.000Z"
         },
         {
-          "title": "GPT-6.3 Astra",
-          "summary": "Simon Willison 對 GPT-6.3 Astra 發布的筆記。持續推理在 Responses API 中可設定最長 24 小時的期限：reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}}。依 OpenAI 自己的基準測試，Astra 在 Terminal-Bench 4.1 上高於 Gemini 4 Neon 與 Claude Fable 5.2，每項任務成本為 Fable 的十分之一。Artificial Analysis 仍將 Fable 5.2 Max 評為領先一分，並指出 Fable 為這一分每項任務多花約 23 萬個輸出 token。影片輸入以工具為基礎：上傳檔案，或自行以影格與音訊回應 video_read_call 請求。",
+          "title": "Skydive 登場：OpenAI 的 macOS 電腦操作介面",
+          "summary": "OpenAI 的 Skydive 可在 ChatGPT 桌面應用程式中以語音或文字操作 Mac。OpenAI 表示，與採用 GPT-6.1 Terra 的現有 ChatGPT 電腦操作相比，其回應時間在 Default 層級快 17 倍，在 Fastest 層級快 26 倍。這項功能正陸續開放給歐洲經濟區、英國與瑞士以外的 Pro 使用者，以及 Business Premium 使用者。用量從現有的 ChatGPT 與 Codex 額度扣除。",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/meet-skydive",
+          "published": "Mon, 14 Dec 2026 18:00:00 GMT"
+        },
+        {
+          "title": "Claude Enterprise 推出模型路由器",
+          "summary": "Claude Enterprise 管理員可以啟用測試版的 Auto。Auto 會讀取每個新對話的第一則訊息，從 Haiku 5.5、Sonnet 5.5 與 Opus 5.5 中挑選模型並決定 effort 等級。之後對話會留在該模型上，以保留提示詞快取。Anthropic 表示，在其測試中 Auto 的成本大致持平，原本預設使用較小模型的組織則多半會多付一些。啟用 Auto 會覆蓋為這三個模型設定的模型與 effort 限制。",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/auto-model-router",
+          "published": "2026-12-14T12:00:00+00:00"
+        },
+        {
+          "title": "GPT-6.3 Astra 在影片製作與 3D 建模上表現驚人",
+          "summary": "Simon Willison 要求 GPT-6.3 Astra 製作一支 30 秒的動畫影片。Astra 先產生六張圖片，再自行撰寫動畫引擎：1,635 行 C++、660 行 Python 與 158 行 JavaScript。他也發現 ChatGPT 的記憶功能在未經要求下把個人背景資訊注入工作階段。他表示，6.3 的用量額度是 6.2 的 3 倍，因此使用 Ultra 模式仍在 200 美元方案的額度內。",
           "source": "simon_willison",
-          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
-          "published": "2026-12-11T22:30:41+00:00"
-        },
-        {
-          "title": "2026 年為改善 API 可靠性與延遲投入了大量技術工作",
-          "summary": "Claude 狀態頁現在呈現請求成功的比例，而不是 Anthropic 張貼的事故，依據是這則貼文引用的 ClaudeDevs 貼文。Katelyn Lesse 將成果歸功於一年來從邊緣到推論堆疊的可靠性與延遲工作。貼文未提供數字；頁面網址為 status.claude.com。",
-          "source": "x_katelyn_lesse",
-          "publisher_name": "Katelyn Lesse (@katelyn_lesse)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/katelyn_lesse/status/2131780322459054530",
-          "published": "2026-12-12T15:56:50.000Z"
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+          "published": "2026-12-13T22:16:51+00:00"
         }
       ]
     },
     {
-      "name": "小模型：8 GB 排查 K8s 事故、0.8B 操作滑鼠",
-      "slug": "small-models",
-      "summary": "兩項範圍明確的工作現在放得進小型硬體：找出叢集事故的原因，以及移動滑鼠。",
+      "name": "不是由代理撰寫的驗證",
+      "slug": "agent-verification",
+      "summary": "四份報告的結論一致：代理自己的測試與摘要無法用來評定它的工作成果。每一份都提出一種位於代理之外的檢查方式。",
       "articles": [
         {
-          "title": "排查 Kubernetes 事故的 LLM 可以多小？",
-          "summary": "opsllama 以自家的 Kubernetes 事故基準測試，測了 Qwen 3.5 與 Gemma 4 系列小至 2B 參數的模型，採用 Q4_K_M 與 32,768 token 的上下文。qwen3.5:4b 在 8 GB GPU 上的 15 次核心執行中找出 14 次原因，比 27B 預設模型少一次。gemma4:e4b 找出 13 次，速度快了兩倍以上；qwen3.5:2b 找出 4 次。120 次小模型執行中只有一次缺乏依據的宣稱。Grafana 的 O11y-1 Flash 是以 Apache 2.0 釋出的 Qwen3.8-27B 微調模型，24 次試驗通過 20 次，另有三次因 GPU 記憶體不足而逾時。這是 opsllama 自己的基準測試，每個模型執行三次。",
+          "title": "設計更好的迴圈：如何為多代理程式開發建立可靠的防護機制",
+          "summary": "Google 對一條無人介入的程式開發流程進行了超過 1,300 次評分執行，流程搭配使用 Antigravity 與 Claude 代理。在第一次試驗中，通過代理自身測試套件的 37 次執行有 27 次未通過隱藏的標準答案。170 次評分執行中約 86% 留有存活的變異體。要求代理再次檢查反而讓誇大回報增為八倍，20 個相同的 worker 則沒有找出 12 個預埋錯誤中的任何一個。文章提出的控制手段包括代理看不到的標準答案、變異測試關卡，以及封鎖對外網路連線。",
           "source": "hackernews_ai",
-          "url": "https://opsllama.ai/news/local-models-down-to-8gb-gpus-and-grafana-o11y-1-flash/",
-          "published": "Sat, 12 Dec 2026 23:22:39 +0000"
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+          "published": "Mon, 14 Dec 2026 16:07:47 +0000"
         },
         {
-          "title": "dexter：Steelman Labs 的 Dexter-1，用於電腦操作的視覺-語言-動作模型",
-          "summary": "Dexter-1 是 0.8B 的視覺-語言-動作模型，用於電腦操作，採 Apache 2.0 授權，權重放在 Hugging Face。它只做滑鼠動作：移動、點擊、雙擊、拖放與捲動，輸入是影格與滑鼠狀態的串流。它以 Claude Code、Codex 與 Pi 的外掛形式提供，用戶端與 MCP 伺服器僅支援 macOS。應在 4090 等級的 GPU 上提供服務：README 指出，本機 MLX 路徑會增加 700 ms 以上的延遲，而模型並未針對這種延遲訓練。儲存庫沒有提供基準測試結果。",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/Steelman-Labs/dexter",
-          "published": "2026-12-13T08:08:01.138255+00:00"
+          "title": "Belay：記錄代理在磁碟上改了什麼的收據",
+          "summary": "Belay 會記錄代理的工具呼叫所更動的每個檔案，並在每次呼叫後輸出一行。它不讀取代理所說的內容。重播 2,115 次已公開的執行後，Belay 標記出 110 次更動受保護測試檔的計入執行中的 110 次，1,704 次正常執行則標記 0 次。作者說明這項測試並不獨立，因為基準測試的評分程式雜湊的是同樣的檔案。Belay 也漏掉兩次刪除測試檔的執行。",
+          "source": "hackernews_ai",
+          "url": "https://getbelay.dev/",
+          "published": "Mon, 14 Dec 2026 10:57:30 +0000"
+        },
+        {
+          "title": "安裝代理技能前先審查",
+          "summary": "一組技能包通過靜態掃描工具 Aguara 的檢查，沒有任何發現，但交給 Claude 審查後仍找出問題。三個技能都要求代理執行 cargo build、test 或 clippy，而這會執行受審程式碼中的 build.rs 與程序巨集。其中一個技能還會重新格式化整個既有專案。作者在無法存取家目錄的沙箱中執行代理審查。",
+          "source": "hackernews_ai",
+          "url": "https://blog.herlein.com/post/review-agent-skills-before-installing/",
+          "published": "Mon, 14 Dec 2026 00:53:53 +0000"
+        },
+        {
+          "title": "Programmatic Inference：將請求編譯為可自我驗證的程式",
+          "summary": "IBM Research 的 ProgInf 在 Granite 4.1 上訓練 LoRA，把每個請求編譯成一支 Python 程式，其中包含模型呼叫、檢查與重試預算，再由基礎模型執行。在七項指令遵循基準測試中，與直接作答相比，3B 提高 4.7 分，8B 提高 5.3 分。搭配 ProgInf 的 3B 得到 42.1 分，高於直接作答的 8B 的 41.0 分。原本放在代理 harness 中的檢查，因此移入推論呼叫之內。",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+          "published": "Mon, 14 Dec 2026 21:49:44 GMT"
         }
       ]
     },
     {
-      "name": "新代理工具：iPhone、無頭 Blender、OTP",
-      "slug": "new-agent-tools",
-      "summary": "三個開源專案各自交給代理一個新的操作介面，也各有防護：預設唯讀、受限的腳本語言，或帶檢查點的受監督行程。目前都沒有公布成果。",
+      "name": "正式環境中的代理：預算、對話紀錄與快取",
+      "slug": "agent-production-operations",
+      "summary": "AWS、LangChain 與 Anthropic 各自公開了如何限制正式環境代理的成本並證明其品質。另有兩位實務工作者測量了 token 與時間的去向。",
       "articles": [
         {
-          "title": "agent-iphone：讓 AI 代理從 Linux 操控實體 iPhone",
-          "summary": "agent-iphone 是 CLI 與 MCP 伺服器，讓代理讀取 iOS 27 以上實體 iPhone 或 iPad 的畫面，並透過 USB 或 Wi-Fi 從 Linux、macOS 或 Windows 點按與輸入文字。不需要 Xcode、開發者帳號、越獄或 root。除非以 --allow-control 啟動，否則為唯讀；人類接手後，只有操作者能恢復執行。README 警告畫面上的文字可能進行提示詞注入，並稱 confirm_risky 確認只是減速丘，不是邊界。",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/minpeter/agent-iphone",
-          "published": "2026-12-13T14:06:50.135391+00:00"
+          "title": "AWS 開源 Tokenomics 框架以控管 AI 代理成本",
+          "summary": "AWS 開源 Agent Tokenomics Framework，這是針對 Bedrock AgentCore 與 Strands 的參考實作。hook 會在每次呼叫模型前檢查使用者的配額。預算可依使用者、代理與工作階段設定，觸及上限時執行會停止並附上說明。五種成本模式可透過功能旗標切換：提示詞快取配置、上下文管理、模型路由、系統提示詞最佳化與 AgentCore Memory。AWS 未公布範例應用程式的節省數字。",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Mon, 14 Dec 2026 17:20:00 GMT"
         },
         {
-          "title": "baku：代理優先的無頭 Blender，常駐 daemon、CLI 與 MCP、以 JavaScript 撰寫 bpy API（Psychoscript，不用 Python）",
-          "summary": "baku 為代理維持一個常駐的無頭 Blender，透過 CLI（ba）與 MCP 伺服器提供。代理撰寫 Psychoscript，也就是 bpy API 的受限 JavaScript 形式，而不是任意 Python，並取得精確的回復與快照。每份文件有自己的純 CPU Blender 行程；GPU 算圖交給隔離的 worker，預設同時兩個。支援 Linux x86_64 與 Apple silicon；快照時有 433 顆 GitHub 星。",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/anomalyco/baku",
-          "published": "2026-12-13T02:09:56.839270+00:00"
-        },
-        {
-          "title": "Hayata：以圖形執行模型打造 AI 代理的 Erlang/OTP 框架",
-          "summary": "Hayata 是 Erlang/OTP 框架，以圖的方式執行代理，參考 LangGraph，但採用 OTP 原生的執行環境。行程、監督與訊息傳遞協調每次執行。狀態的擁有權明確，可持久的復原檢查點存放在可設定的任務儲存區。可從 Erlang 與 Elixir 使用。",
+          "title": "前綴快取對程式代理有多大幫助",
+          "summary": "作者重播在 SWE-bench Verified 任務上錄下的 OpenHands 工作階段，發現 96% 的輸入 token 與上一輪重複。前綴快取讓首個 token 時間從 0.62 秒降至 0.041 秒，約快 15 倍。不過總請求時間只減少 30%，因為產生輸出占了大部分時間。提示詞應該從結尾附加：靠近開頭的變動會讓幾乎整個快取失效。較長提示詞的測試只執行了一次。",
           "source": "hackernews_ai",
-          "url": "https://github.com/zgbjgg/hayata",
-          "published": "Sun, 13 Dec 2026 16:10:57 +0000"
+          "url": "https://twitter.com/nandana_dileep/status/2132506699265351727",
+          "published": "Mon, 14 Dec 2026 17:36:35 +0000"
+        },
+        {
+          "title": "除錯的對象是代理，不只是程式碼",
+          "summary": "已儲存的代理工作階段能解釋 diff 看不出來的成本。在作者共同撰寫的 RTK 基準測試中，一次通過的嘗試記錄了連續 339 個錯誤，成本約為基準線的 9 倍，原因是外掛不斷把 find 改寫成會拒絕其旗標的指令。Claude Code 的預設清理會刪除超過 30 天的本機工作階段，需要這些紀錄就要另外複製保存。",
+          "source": "hackernews_ai",
+          "url": "https://kotrys.dev/blog/debug-the-agent-not-just-the-code",
+          "published": "Mon, 14 Dec 2026 20:19:23 +0000"
+        },
+        {
+          "title": "我們如何把 LangSmith Chat 重建為常駐代理",
+          "summary": "LangChain 將 LangSmith Chat 併入 Engine。Engine 是常駐代理，在每個對話專屬且不含任何憑證的沙箱中執行排程檢查。從 TypeScript 改寫為 Python 的工作始於一個 50,000 行的 pull request，並在一套評估之下進行，這套評估以相同任務為新舊版本評分。把工具移到 LangSmith MCP Server 之後，團隊刪除約 24,700 行工具程式碼，自行維護的工具只剩 16 個。",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+          "published": "2026-12-14T20:53:00+00:00"
+        },
+        {
+          "title": "別讓基礎設施拖慢代理開發",
+          "summary": "Anthropic 詢問 15 位前線部署工程師近期的部署情況：14 位表示工作開始時，代理所需的基礎設施尚未就緒。一個專案的資料存取花了約五個月，另一個專案的正式環境 MCP 伺服器花了約兩個月。文章列出應事先提出的需求，包括受治理的閘道、供評估使用的正式資料凍結副本，以及依並行工具呼叫調整的後端速率限制。",
+          "source": "claude_field_notes",
+          "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+          "published": "2026-12-14T12:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "name": "服務效能實測：Qwen3.8-27B 與 Ascend",
+      "slug": "serving-measurements",
+      "summary": "兩篇服務效能文章公布了數字，兩者都顯示單一串流下最佳的設定，在負載下並不是最佳。",
+      "articles": [
+        {
+          "title": "在單張 RTX Pro 6000 上最佳化 Qwen3.8-27B 推論",
+          "summary": "Neutree 在單張 RTX Pro 6000 上為 FP8 的 Qwen3.8-27B 調校 vLLM。單一串流速度從 79.6 提升到 137.7 tokens/s。以每個工作階段 50 tokens/s 為目標時，容量從約 14 個並行請求增加到 33 至 34 個。兩種情境的設定無法互相套用。草稿長度 7 在單一串流最佳，在負載下卻不如 2。Marlin 後端在單一串流快 2.9%，在並行數 64 時卻慢約 24%。部分改善需要運算子層級的修改。",
+          "source": "hackernews_ai",
+          "url": "https://neutree.ai/blog/neutree-qwen38-27b-performance",
+          "published": "Mon, 14 Dec 2026 05:25:43 +0000"
+        },
+        {
+          "title": "以 vLLM Ascend 在 Atlas 950 SuperPoD 上服務 DeepSeek-V4.1-Flash",
+          "summary": "vLLM 團隊在 64 顆 NPU 的 Atlas 950 SuperPoD 上，以 vLLM Ascend 測量 DeepSeek-V4.1-Flash 的解碼效能。在 128K token 輸入、每顆 NPU 32 個並行請求的條件下，64 路專家平行化的輸出達到每顆 NPU 6,604.65 tokens/s，比 8 路的 3,409.63 高出 93.7%。平均解碼步驟時間從 30.13 ms 降至 15.80 ms。測試使用模擬 KV 與合成的草稿接受長度，因此應視為解碼路徑的數字。",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "published": "Mon, 14 Dec 2026 00:00:00 GMT"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "3okdJNReufw",
-    "title": "LLM Digest Daily Explainer: Dec 13, 2026",
-    "duration_s": 131.4
+    "youtube_id": "TOcdPQbZ0J0",
+    "title": "LLM Digest Daily Explainer: Dec 14, 2026",
+    "duration_s": 131.8
   }
 }
