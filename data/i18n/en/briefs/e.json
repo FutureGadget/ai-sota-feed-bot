@@ -204,6 +204,11 @@
   "brief_source": "4a794f602d592416",
   "written_at": "2026-12-08T18:07:24.566632+00:00"
  },
+ "e7a632896189cd3b": {
+  "brief": "The project describes a workflow where a feature's rules are written first as a markdown contract, then each rule is checked against event traces from seeded scenario runs, a command, or path coverage. Rules with no check yet are reported as gaps and treated as not met, and the results are compiled into a manifest listing which rules are met, which fail with the seed and breaking event, and which no run can prove. The Claude Code plugin installs an MCP server, which requires Node.js 20 or later, along with two skills: one for the evidently workflow and one for writing a contract before any code. A companion tool called bugbear records what the program does at runtime to explain failures, and evidently explain renders each check in plain words generated from the check's event meanings. The check language is intentionally small, built from expect, once, never, never until, before, count, and forall with where scopes.",
+  "brief_source": "0bcfef3719300246",
+  "written_at": "2026-12-14T18:08:11.743439+00:00"
+ },
  "e7f1982e12b85e57": {
   "brief": "The paper addresses language models that call retrieval or Python tools even when their own knowledge would suffice, which adds cost and sometimes turns correct answers into wrong ones. The authors train a lightweight linear probe on the final input-token hidden state of a frozen backbone, using query-level outcomes from tool-free runs, to estimate whether the model can answer a question alone. Adaptive-TIR sends high-score queries to tool-free execution and low-score queries to TIR, and for uncertain cases generates a draft of at most 80 tokens and combines the probe score with draft entropy in a Probe-Cascade step. Tested on two 8B backbones across eight QA and math datasets with retrieval and Python tools, it matches or exceeds TIR point-estimate accuracy in 13 of 16 settings. For engineers, the reported effects are a drop in the harmful-call rate from 16.6% to 6.6% on average and estimated latency reductions of up to 31%.",
   "brief_source": "a6ca4445c43f81dd",
@@ -383,5 +388,10 @@
   "brief": "Codex 0.175.0 lets scripts run Cloud tasks with codex exec --cloud, resume existing Cloud threads, and stream results as JSON. The /diff command now shows staged, unstaged, and untracked changes across the whole worktree even when run from a subdirectory, and tui.max_conversation_width can cap conversation width on wide terminals. Agent Plugins can declare hooks in plugin.json through the existing hook approval flow, and /status displays rate limits reported by custom model providers. The release deprecates -c and --config except for legacy configuration keys, and removes the legacy codex cloud and codex apply commands, so engineers should use codex exec --cloud for non-interactive Cloud runs.",
   "brief_source": "6fd9b40541f16ae1",
   "written_at": "2026-12-09T02:09:50.446402+00:00"
+ },
+ "efdfadea931e99bb": {
+  "brief": "The author replayed recorded OpenHands sessions on SWE-bench Verified tasks so both caching-on and caching-off runs received identical requests, using MiniMax-M2.5 and Claude Sonnet 4.6 models. Across 665 agent tasks, 96% of input tokens repeated the previous turn, which is the pattern prefix caching targets. With caching enabled, median time to first token fell from 0.62 seconds to 0.041 seconds, though summed over all requests the speedup was closer to 12x. Total request time dropped only 30%, because reading the prompt was roughly a third of total time, so eliminating it could not cut more than about a third. Cache writes were under 1% of tokens yet consumed 96% of the time when caching was on, since writes are generated one token at a time. A follow-up run of 6 tasks and 206 requests on an H100 with longer prompts was planned to test the effect of prompt length.",
+  "brief_source": "04491c703bf367c4",
+  "written_at": "2026-12-14T18:08:09.882934+00:00"
  }
 }

@@ -2,140 +2,146 @@
 
 Focus: AI Platform Engineering
 
-## 1. Biaz: Baiz（白泽）· Android 应用与后端 API 本地安全审查工作台
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/Seren0721/Biaz
-- Score: 3.889 | Reliability: 1.0
+## 1. AWS Open-Sources Tokenomics Framework to Control AI Agent Costs
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 4.257 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. Don't let infrastructure slow down your agent build
-- Type: news | Source: claude_field_notes
-- URL: https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build
-- Score: 3.877 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, evaluation.
-
-## 3. Real2Sim-Anything: Video-to-OpenUSD asset reconstruction, API-guided scene refinement and model rollouts on Newton Harbor tasks
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/ucwxb/Real2Sim-Anything
-- Score: 3.866 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 4. Show HN: IQ-Stream – Resumable LLM token streams held only in memory
-- Type: news | Source: hackernews_ai
-- URL: https://iq-stream.dev/blog/iq-stream-1-0-release/
-- Score: 3.826 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
-
-## 5. Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding
-- Type: news | Source: hackernews_ai
-- URL: https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding
-- Score: 3.769 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 6. Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web
-- Type: news | Source: hackernews_ai
-- URL: https://agentjam.com
-- Score: 3.762 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, eval.
-
-## 7. Introducing a model router for Claude Enterprise
-- Type: news | Source: claude_blog
-- URL: https://claude.com/resources/articles/auto-model-router
-- Score: 2.87 | Reliability: 1.0
-- Why it matters: 
-
-## 8. DeepSeek’s New V4.1-Flash Model Can Now Use Your Computer - أراجيك - Arageek
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMiiwFBVV95cUxNclR4NTZFTi1pNTh5djlMVVBDOEVtWENsNWpYaGpsX25YX2daZWZzY2x1aV9FaExDN2x3YTIyVTh2RXpJeEk1ZmxkY3hZdlpwSmQzNzkyTi1qS1hJazNwaXBYbzhRQW9ULUpaanB3TlhkcnZsdElkaEZILTlCRjR6V05kdDlLcVhuQW13?oc=5
-- Score: 2.865 | Reliability: 1.0
-- Why it matters: 
-
-## 9. VEL: Verifiable Experiential Learning for Recursive Self-Improving Agents
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.18128v1
-- Score: 2.327 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 10. codex rust-v0.178.0-alpha.6
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.6
-- Score: 2.165 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
-
-## 11. Self-Awareness in Frontier Language Models
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.18003
-- Score: 2.028 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 12. Unpatched critical vulnerabilities in orjson
-- Type: news | Source: simon_willison
-- URL: https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/
-- Score: 2.005 | Reliability: 1.0
-- Why it matters: 
-
-## 13. From Page to Dossier: AI Agents for On-Call Operations | Paul Stack, Swamp Club
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/K_SJX3J5u_I
-- Score: 1.929 | Reliability: 0.75
-- Why it matters: Matches feed focus: agent.
-
-## 14. Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/hf-s3ream
-- Score: 1.915 | Reliability: 1.0
-- Why it matters: 
-
-## 15. ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion
-- Score: 1.767 | Reliability: 1.0
-- Why it matters: 
-
-## 16. How Anthropic's engineers turn ideas into AI agents
-- Type: news | Source: claude_field_notes
-- URL: https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents
-- Score: 1.752 | Reliability: 1.0
+## 2. How we rebuilt LangSmith Chat into a persistent agent
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent
+- Score: 3.979 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 17. Placer.ai goes real-time with Databricks
-- Type: news | Source: databricks_blog
-- URL: https://www.databricks.com/blog/placerai-goes-real-time-databricks
-- Score: 1.741 | Reliability: 1.0
-- Why it matters: 
-
-## 18. How US and Chinese LLMs Build on Each Other
-- Type: news | Source: sebastian_raschka
-- URL: https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on
-- Score: 1.69 | Reliability: 1.0
-- Why it matters: 
-
-## 19. langgraph-checkpoint-postgres==3.3.0
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.0
-- Score: 1.232 | Reliability: 1.0
-- Why it matters: 
-
-## 20. claude-code v2.1.340
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.340
-- Score: 1.106 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 21. claude-agent-sdk-python v0.2.192
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.192
-- Score: 0.949 | Reliability: 1.0
+## 3. How much does prefix caching help a coding agent?
+- Type: news | Source: hackernews_ai
+- URL: https://twitter.com/nandana_dileep/status/2132506699265351727
+- Score: 3.881 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 22. vllm v0.35.0
-- Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0
-- Score: 0.842 | Reliability: 1.0
+## 4. Don't let infrastructure slow down your agent build
+- Type: news | Source: claude_field_notes
+- URL: https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build
+- Score: 3.804 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, evaluation.
+
+## 5. Biaz: Baiz（白泽）· Android 应用与后端 API 本地安全审查工作台
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/Seren0721/Biaz
+- Score: 3.759 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 6. Real2Sim-Anything: Video-to-OpenUSD asset reconstruction, API-guided scene refinement and model rollouts on Newton Harbor tasks
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/ucwxb/Real2Sim-Anything
+- Score: 3.737 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 7. Been exploring contracts for AI dev
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/Drache93/evidently
+- Score: 3.444 | Reliability: 1.0
 - Why it matters: 
 
-## 23. Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context
-- Type: news | Source: aws_ml_blog
-- URL: https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/
-- Score: 0.719 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 8. Show HN: Substrate, have your testers talk to your local agent
+- Type: news | Source: hackernews_ai
+- URL: https://substrate.gliph.sh
+- Score: 3.413 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 9. DeepSeek V4.1-Flash-1214 arrives as open weights under MIT License with autonomous desktop control
+- Type: news | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMizgFBVV95cUxQS0hNYnpWQTgtX1NWWktYY2dzd1NvTEU0aGIwMWJkS1NTV2Y1QklmQkt2XzdrZHFjelVYOWFQajNzLUN6cmxvRTlTd3V3Z3RFc2NRaEdmeXJqQWQzVDlvNmZUbU8xanF0cjVBMHRHM2tpMnZGcl9ueF9KVWZKdlkwOENWQVd2TE5NTGIyS2piV0N3M29KeDFEQmJWTVlqcHFYQlJ0a1lLekltOEJpd2R5X09pTG43alA4cGo5YWxKanl5MXJvT0tqcURxUmhmdw?oc=5
+- Score: 3.375 | Reliability: 1.0
+- Why it matters: 
+
+## 10. Breaking the Telco AI Glass Ceilings: How AT&T Built Open Telco (OTel) 2.5 on Databricks
+- Type: news | Source: databricks_blog
+- URL: https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks
+- Score: 3.054 | Reliability: 1.0
+- Why it matters: 
+
+## 11. Introducing a model router for Claude Enterprise
+- Type: news | Source: claude_blog
+- URL: https://claude.com/resources/articles/auto-model-router
+- Score: 2.75 | Reliability: 1.0
+- Why it matters: 
+
+## 12. CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.18082v1
+- Score: 2.671 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 13. If your agent can't verify its changes end to end yet, this is how I'd start:
+- Type: opinion | Source: x_thorstenball
+- URL: https://x.com/thorstenball/status/2132445317467406703
+- Score: 2.644 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 14. A Language For Nobody
+- Type: news | Source: armin_ronacher
+- URL: https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/
+- Score: 2.499 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, codex.
+
+## 15. What Should Companies Invest in When AI Models Keep Getting Better?
+- Type: news | Source: nvidia_blog
+- URL: https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/
+- Score: 2.238 | Reliability: 1.0
+- Why it matters: 
+
+## 16. RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement
+- Type: paper | Source: huggingface_daily_papers
+- URL: https://arxiv.org/abs/2612.18769
+- Score: 2.223 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, evaluation.
+
+## 17. codex 0.178.0-alpha.6
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.6
+- Score: 2.118 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 18. Unpatched critical vulnerabilities in orjson
+- Type: news | Source: simon_willison
+- URL: https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/
+- Score: 2.038 | Reliability: 1.0
+- Why it matters: 
+
+## 19. QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/qvac/transcribepsy2
+- Score: 1.879 | Reliability: 1.0
+- Why it matters: 
+
+## 20. How Anthropic's engineers turn ideas into AI agents
+- Type: news | Source: claude_field_notes
+- URL: https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents
+- Score: 1.775 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 21. Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin
+- Score: 1.738 | Reliability: 1.0
+- Why it matters: 
+
+## 22. How US and Chinese LLMs Build on Each Other
+- Type: news | Source: sebastian_raschka
+- URL: https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on
+- Score: 1.724 | Reliability: 1.0
+- Why it matters: 
+
+## 23. Easing power grid congestion
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
+- Score: 1.438 | Reliability: 1.0
+- Why it matters: 
+
+## 24. langgraph-sdk==0.4.16
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.16
+- Score: 1.228 | Reliability: 1.0
+- Why it matters:
