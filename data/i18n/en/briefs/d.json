@@ -264,6 +264,11 @@
   "brief_source": "1f267e1812ddab44",
   "written_at": "2026-12-03T23:12:20.196053+00:00"
  },
+ "dcfb034eb904daba": {
+  "brief": "Decision models that score options in one pass can change their answers when the option order is cyclically shifted, and averaging over orderings costs dozens of passes per question. Prior masked-branch prefix sharing removes this on attention-only transformers, but Qwen3.5 mixes in Gated DeltaNet layers whose recurrent state the attention mask does not reach. The authors' Rev models run those layers along each option's path from a fresh state, so no option's score depends on the others in exact arithmetic. On 400 questions, the 4B and 27B Rev models changed at least 189 and 126 answers respectively under reordering when the attention mask alone was used, while the isolated-state Rev models changed only one. For the 4B model the trie needed about 7 times fewer forward FLOPs than one input per option, and with a canonical packing order and one nondeterministic kernel replaced, outputs were bit-identical across orderings on B200 GPUs with one software stack.",
+  "brief_source": "fb929c3ed0bd8cc2",
+  "written_at": "2026-12-14T03:12:11.819291+00:00"
+ },
  "dd86b7d77dc30664": {
   "brief": "Vals AI tested the top model from seven labs at their lowest, middle and highest reasoning settings on eight benchmarks, and found that lowering reasoning effort cut cost far more than it cut score. At the lowest setting, four of the seven models kept at least 80% of their score for half the cost or less, and in 22 of 56 model-benchmark pairs a cheaper setting scored just as high. The benefit depends on the task, since legal research gained 19 points from more reasoning while three other benchmarks gained under 6. OpenRouter's State of AI 2026 report attributes most of an 84% fall in average price per paid token to caching rather than list price cuts, with the cached share of agentic input rising from 55% to 91%. Requesty notes that caches expire after 5 minutes for Claude and 30 minutes for GPT, so engineers running long sessions with pauses can pay much more than expected.",
   "brief_source": "8923fb82f7d09d4e",

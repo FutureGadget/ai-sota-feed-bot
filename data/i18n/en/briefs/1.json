@@ -69,6 +69,11 @@
   "brief_source": "ba6d2b028754bf33",
   "written_at": "2026-12-10T01:09:08.990552+00:00"
  },
+ "13d84a0fbee44558": {
+  "brief": "The project is a UEFI Ring-0 executable written in pure x86-64 NASM with hand-assembled NVIDIA Ampere SASS, which initializes the GPU directly from cold hardware. It runs the 35B Mixture-of-Experts model Qwen4-35B-A3B with 64K context in 22 GB of VRAM, measured at 149.0 tokens per second with a peak of 150.6 on a single RTX 3090. The model can also write, compile, and hot-reload live Ring-0 C apps in a split-pane framebuffer while the system runs. The OS exposes an HTTP service on port 8080 over supported Intel e1000/e1000e and Realtek RTL8168H/RTL8111H NICs, with protected routes requiring a boot bearer token. The repository also documents porting guidance for RTX 4090 (sm89) and other GPUs.",
+  "brief_source": "070f2304b60b9614",
+  "written_at": "2026-12-14T03:12:06.073182+00:00"
+ },
  "141348233962bed3": {
   "brief": "The researchers tested how small local language models respond when a tool call fails, using a 96-task benchmark with injected failures and six harness conditions that differ only in how the failure is shown. Across 8,593 graded episodes, models often resent calls that should not be retried, with invalid-argument calls making up 87% of those repeats, while only 22.4% of temporary outages were retried. Keeping the failed call in context raised its probability for models up to 1.5B and lowered it from 3B, though this did not predict observed repetition. Removing the failed call cut pooled repetition by 5.0 points but raised repetition sharply for Llama 3.1 8B, from 21% to 61%. Replacing the error text with a generic message reduced success by 9.6 points, while a no-repeat instruction and a loop guard did not significantly change success; the harness and all 12,048 episode logs are released.",
   "brief_source": "da98a9b5a428267a",
@@ -168,6 +173,11 @@
   "brief": "The paper proposes OSCP, which improves reinforcement learning for language-model agents by reusing rollouts from the current policy and pulling out task-relevant state changes from successful trajectories. These changes are ordered in time and used as multi-step prediction targets, so the shared policy model must predict how the environment evolves until the task succeeds, alongside its usual action learning. Using Qwen2.5-7B-Instruct, the authors report 84.6% average success on ALFWorld and 73.9% on WebShop, which are 9.5 and 5.8 points above GRPO and 6.5 and 3.4 points above PaW. On ScienceWorld, OSCP reaches a 40% training success rate with 40.6% fewer collected rollouts than GRPO. Engineers gain this supervision without extra environment interaction or a separate world model, and inference cost is unchanged.",
   "brief_source": "7e022a9554735013",
   "written_at": "2026-12-09T08:09:40.070731+00:00"
+ },
+ "1801a84dd9ab2880": {
+  "brief": "The paper proposes TOAST, a defense for LLM agents that use tools and can be hijacked by instructions hidden in tool outputs. Before any tool output is read, the user request is compiled into a security requirement written in a domain-specific language. Each part of a tool output is assigned a trust level based on the tool specification, and only trusted parts may refine that requirement. A security harness checks every state-changing call against the current requirement and returns feedback on violations so the agent can revise it, and no model reads untrusted content when making that decision. On AgentDyn, across four agent models and several attacks, TOAST keeps at least 86% of undefended utility under attack and reduces attack success from 21.1-44.6% to at most 3.6%, with utility under attack up to 43.5 points above the strongest system-level baseline at comparable runtime cost.",
+  "brief_source": "5593c00553e28611",
+  "written_at": "2026-12-14T03:11:59.434810+00:00"
  },
  "1824ac98f1349191": {
   "brief": "Pulse reads each provider's HTTPS usage endpoint to show quota usage, reset times, and an observed burn rate in percentage points per hour, computed from two readings at least one minute apart. Runway is the estimated time until a window reaches 100% at that rate, and a zero burn rate yields no estimate. Its alert mode flags windows at or above a default 80% threshold and exits successfully if a provider is unavailable. Integrations for Codex and OpenCode add quota warnings to the model's context via hooks, which run only when the harness invokes them and do not send desktop notifications. Credentials are sent only to each provider's endpoint and are not refreshed or modified, and snapshots are cached with a SHA-256 fingerprint instead of tokens.",
