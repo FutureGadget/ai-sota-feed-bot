@@ -189,6 +189,11 @@
   "brief_source": "97798137003a89b3",
   "written_at": "2026-12-11T01:09:06.227377+00:00"
  },
+ "0bcb55082c56199e": {
+  "brief": "oMLX is an inference server for Macs with Apple Silicon, requiring macOS 15.0 or later and Python 3.11 to 3.13. It pins frequently used models in memory, swaps heavier models in on demand, and sets context limits, all managed from the menu bar. Its KV cache is split into a hot in-memory tier and a cold SSD tier, so past context stays reusable across requests even when the conversation context changes. For GLM-5.2, MiniMax M3, and Qwen3.5, native custom Metal kernels are needed to avoid much slower generic fallback paths; the article reports roughly 845 versus about 29 tokens per second for GLM-5.2 fused DSA prefill on an M3 Ultra. Building those kernels requires full Xcode with the Metal toolchain, while the official DMG ships them precompiled, and the server exposes an OpenAI-compatible endpoint at localhost:8000/v1.",
+  "brief_source": "c8be7099eb490442",
+  "written_at": "2026-12-14T01:10:10.640420+00:00"
+ },
  "0bd5581deb7ba8dc": {
   "brief": "Tack is an open-source agent harness for the terminal that targets Anthropic's Claude API and is designed around keeping conversation history append-only, which the author links to how thinking blocks and prompt caching work. Before any action with effects runs, it snapshots the whole working tree into a shadow git repository, including changes made through the shell, so /undo and /rewind can roll back turns without touching the user's real repository, index or refs. Autonomy is set by one of six modes (plan, ask, auto, review, trusted and yolo), with config deny rules applying in every mode and root actions plus a hard-deny list always requiring a human. The review mode routes permission prompts to a separate reviewer model, claude sonnet 5.5 by default, which returns a schema-enforced allow or deny decision with a risk level and reason. Model selection lists the models a credential can use, and fast mode, available on opus 5.5, fable 5.2 and mythos 5.2, is reported as about 2.5x faster output at premium pricing.",
   "brief_source": "81b857ab2d5821e9",
