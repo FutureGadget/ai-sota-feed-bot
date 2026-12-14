@@ -14,6 +14,11 @@
   "brief_source": "9fc2c1fc5df4b8be",
   "written_at": "2026-12-12T19:10:35.205872+00:00"
  },
+ "012b7487be04e0c0": {
+  "brief": "The paper addresses the lack of systematic methods for operationalizing, orchestrating, and evaluating agentic intelligence on edge computing infrastructure. It analyzes system capabilities, orchestration strategies, edge-specific constraints, resilience mechanisms, and evaluation approaches against stated research questions. The authors propose a taxonomy that structures agentic systems across seven lifecycle phases: instantiation, deployment, runtime operation, adaptation, migration, resilience and recovery, and retirement. The work highlights how edge latency, energy limits, and intermittent connectivity affect agent decision cycles. It concludes by naming gaps in scalable orchestration, constraint-aware autonomy, reliable governance, and current evaluation practices.",
+  "brief_source": "76cc9a9cf00b6803",
+  "written_at": "2026-12-14T09:09:17.735479+00:00"
+ },
  "015b43cc0019514f": {
   "brief": "The authors causally edit concept directions at intermediate layers of three models and train LoRA adapters to report the edited concept. Under standard correlated training, reporting accuracy is near-perfect, but under a decorrelation test where prompt content conflicts with the edit, direction-following accuracy drops to 0% and the direction-following index is -1.0 for all three models. Ablating the edited direction leaves reporting accuracy unchanged, so the learned verbalization channel is shown to be non-causal. Llama-3.1-8B also maps held-out concepts onto nearby trained ones, suggesting generalization via representational similarity rather than semantic content. For engineers, the paper concludes that verbalization accuracy alone is not evidence of introspection and that decorrelated interventions and causal ablations should be used as tests.",
   "brief_source": "568dd1870e08308a",
@@ -49,6 +54,16 @@
   "brief_source": "3614ae72d78a595d",
   "written_at": "2026-12-09T01:09:48.729991+00:00"
  },
+ "029b2efde45307b2": {
+  "brief": "The authors score every question across ten image and audio benchmarks by the least amount of media description, from none to a detailed caption, that lets at least three of five text-only models answer it correctly. They find 19.4% of questions need no description at all, including about a third of MMMU-Pro and a fifth of MMStar, even though both benchmarks were already screened for text-answerable items. The same level also tracks how much multimodal models gain from the real media: pooled over nine benchmarks, five models gained 36.6 to 68.9 points on questions at levels 1 and 2, but only 4.9 to 21.8 points at levels 0 and 4. The authors recommend that benchmarks report accuracy broken down by level, and they release the per-question levels and per-model results.",
+  "brief_source": "3562db4a35cfdd2e",
+  "written_at": "2026-12-14T09:09:23.165462+00:00"
+ },
+ "02da5cc450704381": {
+  "brief": "The authors describe a system that protects one brand by screening newly issued certificate domains in Certificate Transparency logs with a CatBoost classifier. Suspicious domains go on a watchlist and are re-crawled on a falloff schedule, so pages hidden behind benign content are rechecked when they change. Each new page version is judged by a local logo detector and two multimodal LLMs that read both the screenshot and the HTML. On 3,324 test pages, the system reports 97.6% combined accuracy under adversarial conditions, detecting 99.5% of synthetic clones, 97.6% of prompt-injected clones and all real phishing pages. The paper also shows the LLMs are easy to mislead: a banner claiming an authorized security exercise dropped the best model's detection from 97% to 4%, so engineers relying on LLM judgment need defenses against injected text. The inference cost is about 1.4 USD per thousand pages, and the dataset is released on GitHub.",
+  "brief_source": "5817be2df158c4a3",
+  "written_at": "2026-12-14T09:09:19.679982+00:00"
+ },
  "038b2d7411dc1d48": {
   "brief": "The researchers split agent workflows into Multi-Agent Decision Units, where agents exchange continuous latent states internally and only text messages cross unit boundaries. Immediately before each decision node generates its output, a trainable readout pools the latent trajectory with learned-query attention and maps it through an MLP aligner into the hidden space of a frozen Llama Guard, without decoding to text. If the risk score passes a validation-selected threshold, a safety instruction is added before generation. Across five backbones the method reports the lowest mean failure rate among evaluated latent-monitoring methods with competitive benign utility, and on Qwen3-4B it cuts mean failure rate 36.2% relative to unguarded LatentMAS. A monitor trained on one MDU structure transfers without retraining to unseen MDU sizes and communication graphs, and the authors also report results on adaptive prompt-injection attacks and agentic workflows.",
   "brief_source": "be62f53f2c888fe0",
@@ -73,6 +88,11 @@
   "brief": "GitLab has released version 19.6, which expands GitLab Duo's agentic capabilities. Developers can now assign longer-running objectives with the /goal command in Agentic Chat, and agents can commit code, push changes and create merge requests toward those goals. Workspace subagents are generally available, letting primary agents hand linting and test analysis to specialised agents with their own instructions and restricted tools. Scheduled automations, in beta, can run at intervals from every 15 minutes to monthly, each through a dedicated service account with a scoped role. For MCP server governance, administrators can control which tools external agents access, assign three permission levels per tool including Always Allow, and review audit events that distinguish agent actions from human ones.",
   "brief_source": "2d3922f39e6af07c",
   "written_at": "2026-12-12T01:09:13.389962+00:00"
+ },
+ "0422cc59f9173592": {
+  "brief": "The authors present RSI-Compass, a framework for measuring whether AI agents can improve their own research performance, which existing benchmarks handle poorly because they either freeze the agent or use short, simplified tasks. Evaluating six frontier research systems and three self-evolution paradigms, they find that no single system leads across both AI systems and scientific discovery tasks. Outer-loop self-improvement reliably helps long-horizon research, allowing a mid-tier agent to match or beat stronger static systems. However, aggressive updates can cause negative transfer when target models scale up, and harness gains weaken across different environments. The suite is plug-and-play and algorithm-agnostic, offering open tasks, verifiable containers, and a live leaderboard, with code available on GitHub.",
+  "brief_source": "f49a192fd6b84780",
+  "written_at": "2026-12-14T09:09:21.298856+00:00"
  },
  "0429edba5abce750": {
   "brief": "The author contrasts their design with Dmitry Kudryavtsev's, who runs each agent in its own Proxmox VM, while the author keeps agents on a desktop and moves resource-heavy commands such as go test, golangci-lint, and vite build onto six old machines. The reason given is that several parallel agent sessions, each running its own test suite in a git worktree, caused out-of-memory kills and hard freezes on the desktop in late September. The stack includes the Pi harness, Herdr for multiplexing, Tailscale, systemd, and GitHub, with a custom pipeline that ends each run with a security audit. The project involves an open source Go CMS and a larger Go and Vue SaaS app, where one generated GraphQL file needs about 6.4 GB of RAM to compile. The author says the laptop and phone now act only as remote terminals, so a tablet can be used for work on some days.",
