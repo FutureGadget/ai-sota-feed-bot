@@ -4,6 +4,11 @@
   "brief_source": "e9c22caf4eaa326d",
   "written_at": "2026-12-02T15:14:00.029640+00:00"
  },
+ "e0f9f127425bff49": {
+  "brief": "Tradestie-Fin-8B-Instruct 是由 Tradestie（Open-Source Finance LLM Hub）開發的開放權重語言模型，採 Apache-2.0 授權。該模型專注於量化股票、選擇權報酬結構設計，以及結構化的金融工具呼叫。它以 Qwen/Qwen2.5-7B-Instruct 為基礎，經過兩階段訓練：第一階段是上下文長度 8192 的僅助理回應完成式 SFT，第二階段是 Direct Preference Optimization。",
+  "brief_source": "a297a750ecf112de",
+  "written_at": "2026-12-14T02:10:46.312301+00:00"
+ },
  "e139230d88f71be2": {
   "brief": "Color 是一款定位為使用者 AI 守護者的助理，具備個性與聲音，會記住使用者重視的事，並能在被要求之前先處理事情。文章指出，人類口語對話雜亂、斷斷續續又常離題，助理必須理解完整的句子與論點，而不是只在停頓時反應。Color 的語音管線以 Hugging Face 的 speech-to-speech 框架為基礎，讓團隊能替換輪次偵測模型與 STT/TTS 推論引擎，並以 LiveKit Agents 作為處理房間、工具與打斷的核心協調管線。團隊也改寫了 Hugging Face 的分析器以支援 Pipecat 的 Smart Turn 模型，以及用於串流語音生成的 HTTP 用戶端。在 alpha 版本中，Silero VAD 負責偵測停頓，LiveKit 的 MultiLingual 端點模型則依逐字稿判斷輪次是否結束。",
   "brief_source": "bf5e5b1be2a08109",
@@ -63,6 +68,11 @@
   "brief": "forma 是 wrong-nebula 在 GitHub 上公開的專案，採用 GPL-3.0 授權，目前約有 7,000 顆星與 569 個 fork。它以純 Rust 重寫無頭 Blender 的 3D 網格建模、布林運算與預覽流程，並提供 CLI、WASM 與 MCP 伺服器，供 AI 代理使用。README 指出，它以單一二進位檔取代 953 MB 的桌面軟體堆疊與容易出錯的 bpy 腳本，改用名為 Forma-Pipe 的宣告式管線語言，並內建語意式邊與面選取器、預設嚴格的流形 CSG 布林運算、交易式快照，以及不需 GPU 的預覽算圖器。文中的比較表列出，冷啟動評估加 GLB 匯出約比 Blender 5.3 快 77 至 89 倍，12 個模型平均的完成 token 數也減少約 3.49 倍。",
   "brief_source": "9efaeccb55a17b60",
   "written_at": "2026-12-04T15:11:25.051852+00:00"
+ },
+ "e508269abc637732": {
+  "brief": "作者指出，技能（skill）並非單純的文件，而是 AI 代理會在使用者機器上、以使用者權限執行的指令，因此更接近 shell 指令碼而非 README。作者在把技能交給代理之前會檢查兩次：先用離線、不執行任何內容、結果可重現的靜態掃描工具 Aguara，再請 Claude 以審查陌生人 pull request 的方式檢視。本週有一個技能包通過了 Aguara 掃描，但 Claude 的審查仍發現令作者不安的內容。Aguara 自述靜態分析的限制，乾淨的報告不代表安全，因為它只能找出已有規則的模式，無法判斷看似正常的建議在特定情境下是否不當。作者因此強調兩種檢查都重要，但都無法取代自己閱讀內容並做出判斷，並在 botbrig 沙箱中進行審查，以避免審查時代理照做而造成風險。",
+  "brief_source": "6a078311f35fb822",
+  "written_at": "2026-12-14T02:10:46.312301+00:00"
  },
  "e55a1a5ba1665b28": {
   "brief": "Databricks 的共享平台上有數百個微服務服務數千個租戶，單一租戶的流量暴增或高資源消耗操作，可能透過共享服務拖累其他客戶。該公司先前已建置分散式速率限制系統作為第一道防線，但預先設定的限制無法反映即時的程序健康狀態，也難以處理執行成本差異很大的請求。為此，Databricks 打造了 Adaptive Admission Control（AAC），並直接整合進統一的 RPC 框架，能監控程序健康、動態調整本地並行度，並在過載時維持租戶公平性。AAC 在 JVM 服務（包括 Model Serving、AI Gateway 與 Genie）中預設啟用，近期也擴充至 Rust、Go 與 Python 服務。在一次過載事件中，未造成問題的租戶可用性維持在 99.79%，AAC 上線前類似事件為 91.43%，其 p90 延遲則從 327 ms 降至 52 ms。",

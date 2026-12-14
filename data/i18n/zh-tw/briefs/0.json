@@ -139,6 +139,11 @@
   "brief_source": "97798137003a89b3",
   "written_at": "2026-12-11T01:10:29.481505+00:00"
  },
+ "0bcb55082c56199e": {
+  "brief": "oMLX 是為 Mac 設計的 LLM 推論伺服器，支援連續批次處理與分層 KV 快取，並可從選單列直接管理。KV 快取同時使用記憶體中的熱層與 SSD 冷層，即使對話中途上下文改變，過去的上下文仍會保留並可跨請求重複使用，讓本機 LLM 能搭配 Claude Code 等工具處理實際的程式開發工作。作者表示，開發動機是現有伺服器要在便利性與控制權之間取捨，因此希望能常駐常用模型、按需換入較大的模型，並設定上下文上限。安裝可下載 .dmg 並拖曳至 Applications，內建自動更新，也可使用 Homebrew，需要 macOS 15.0 以上、Python 3.11–3.13 與 Apple Silicon。GLM-5.2、MiniMax M3 與 Qwen3.5 需要原生自訂 kernel，否則會退回慢得多的通用路徑；以 GLM-5.2 為例，在 M3 Ultra 上實測有 kernel 為 845 tok/s，無則約 29 tok/s。伺服器會自動探索子目錄中的 LLM、VLM、嵌入模型與 reranker，任何相容 OpenAI 的用戶端都能連線至 http://localhost:8000/v1，並內建聊天介面。",
+  "brief_source": "c8be7099eb490442",
+  "written_at": "2026-12-14T02:10:46.312301+00:00"
+ },
  "0bd5581deb7ba8dc": {
   "brief": "Tack 是一款以 Anthropic 為優先、在終端機中執行的代理框架（agent harness），採用少量精心設計的工具、僅追加不修改的對話紀錄，以及依動作可復原程度調整的自主性。由於 Claude 的 thinking block 與提示詞快取都綁定精確的前綴內容，Tack 堅持不編輯歷史紀錄。在執行任何有副作用的動作前，Tack 會把整個工作目錄快照到影子 git 儲存庫，包含透過 shell 所做的變更，且不會動到使用者真正的儲存庫；/undo 可回復上一輪，/rewind 可跳到任一檢查點，每次還原本身也能復原。權限模式分為 plan、ask、auto（預設）、review、trusted 與 yolo，設定中的拒絕規則在所有模式下都有效；review 模式會把每個權限提示交給獨立的審查模型（預設為 claude sonnet 5.5），並以 {decision, risk, reason} 的結構化格式回覆。tack models 會透過 models API 列出憑證實際可用的模型，快速模式則以 1 token 的請求探測，結果依金鑰雜湊快取一天，--fast 或 /fast 可在部分模型上開啟，輸出速度約快 2.5 倍，但價格較高。",
   "brief_source": "f4fb330b4141ffc0",
