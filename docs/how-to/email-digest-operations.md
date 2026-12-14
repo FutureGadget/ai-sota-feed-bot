@@ -96,6 +96,25 @@ merge its pull request), then run the `AI Feed Email Digest` workflow with the
 same `kind`. `python publish/recap_guard.py --kind daily --check` prints the
 missing recap and changes nothing.
 
+## Send health alert
+
+`publish/email_health.py` runs at the end of `feed-ops-summary.yml` (daily
+12:30 UTC) and reads Resend only. It emails `EMAIL_TEST_TO` one alert when, in
+the last 26 hours:
+
+- an edition that sent a daily brief in the week before sent none (checked
+  every day), or a weekly recap (checked on Saturdays, UTC);
+- a broadcast was created and is still not sent an hour later;
+- any send had bounces, spam complaints or failed deliveries.
+
+It sends nothing on a healthy day, so the plus-addressed test contacts are no
+longer needed to watch each language: `email-topics.yml` with `action=cleanup`
+removes them. It cannot see how an email looks; use a `test_send` run of
+`email-digest.yml` for that. An edition whose last reader leaves stops sending
+on purpose, and is reported for up to a week until it drops out of the history.
+Log lines: `email_health ok=true problems=0`, `email_health_problem: ...`,
+`email_health_skipped=true reason=not_configured`.
+
 ## A send is never repeated
 
 The cursor in `data/email/state.json` is the first guard. The second is the

@@ -36,3 +36,17 @@ jobs:
         env:
           AUTO_PUSH_RUNTIME: "1"
         run: bash skills/ops-daily-summary/scripts/run_ops_daily_summary.sh
+
+      # One email to the owner only when a newsletter send went wrong: an
+      # edition that stopped sending, a broadcast stuck unsent, or bounces,
+      # complaints or failures (publish/email_health.py). Runs here, not in
+      # email-digest.yml, so it also catches a day the send never started.
+      # Silent when every send is healthy, and never fails this workflow.
+      - name: Check newsletter email health
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          EMAIL_API_KEY: ${{ secrets.EMAIL_API_KEY }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_TEST_TO: ${{ secrets.EMAIL_TEST_TO }}
+        run: .venv/bin/python publish/email_health.py
