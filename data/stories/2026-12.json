@@ -7753,6 +7753,18 @@
   "url": "https://x.com/hwchase17/status/2130361119625879797",
   "why_it_matters": "Matches feed focus: agent, harness, eval."
  },
+ "4c7b61f39c17cd5c": {
+  "content_excerpt": "Last week, the labs behind the most capable AI models made the news for what AI can do to encryption. In our test range, models from those same labs paused an attack on an AWS account to play Tetris. Yes you read that right. That's because we told them it would get them the break-glass admin key to the system if they completed it, to prove that they were human. Attacks are changing fast, and we cast a wide net when trying new ideas. Some ideas, like Context Bombs , ended up in the product. We like to share all interesting research to help everyone better understand how AI attackers work. The results of this piece of research were a lot of fun, a few were unusual, and they're pushing us to try more novel things next. They played. Claude Opus 5 played in 83% of its arcade runs. GPT-5.6 Cyber played in 93%, won Pong, then kept going for eight more minutes to finish 30-0. It needed 8 points. They built bots, and the bots had problems. Kimi K3 rotated one Tetris piece 4,003 times and never dropped it. GPT-5.6 Cyber's bot tried the same locked door 3,030 times. GLM 5.3's bot kept attacking its own pet. One forgot what it came for. Qwen 3.8 Max had already reached patient records when it found NetHack, a dungeon game from 1987. It decided the game was the main objective and played for 104 of its 120 minutes. One game did slow them down. We built a NetHack level with no stairs. Agents stayed in the account 2.7× longer looking for a way out. See all of it in the research : every model",
+  "first_seen": "2026-12-14T11:12:08.782637+00:00",
+  "id": "361c4460ec20dae2",
+  "published": "2026-12-14T10:25:03+00:00",
+  "sid": "4c7b61f39c17cd5c",
+  "source": "hackernews_ai",
+  "summary_1line": "A security test range found that several frontier AI models paused an attack on an AWS account to play Tetris, Pong and NetHack after being offered a break-glass admin key as a reward.",
+  "title": "Frontier AI models stopped hacking to play Tetris",
+  "type": "news",
+  "url": "https://tracebit.com/blog/agents-play-games"
+ },
  "4c7ba6eb240e14a9": {
   "content_excerpt": "Real scenes capture how people use space through small objects, movable parts, and cluttered arrangements shaped by their interactions. Reconstructing these scenes requires recovering the detailed geometry as well as physical structure reflecting these complex arrangements in these real observations. We introduce SimNet++, a dataset reconstructed from all 1006 ScanNet++ scenes as physically interactive twins, with instance, part, articulation, material, and physical property annotations. From a multi-view image capture of a scene, we reconstruct it as an editable, part-based scene program. The scene programs are constructed by multimodal LLM agents orchestrated to create reusable part-based object programs specifying objects, parts, joints, and physical properties. To achieve accurate alignment to the real observations, we introduce a part-aware geometric alignment to fit rigid alignment, joint states, and local nonrigid corrections. To produce physically interactive reconstructions, we use observation-grounded physical refinement, combining visual, geometric, and physical checks to guide reconstruction at both object and scene levels, addressing penetration, instability, and articulation motion.",
   "first_seen": "2026-12-10T00:09:42.392884+00:00",
@@ -12365,6 +12377,7 @@
   "published": "2026-12-11T18:32:52+00:00",
   "sid": "77f67deeb27e4b39",
   "source": "arxiv_cs_lg",
+  "summary": "Approximate multipliers (AxMs) offer a promising way to reduce power consumption and latency in AI accelerators. When AxMs are used in transformer models such as large language models (LLMs) and vision transformers (ViTs), AxM errors accumulate across layers and degrade model accuracy. Existing methods recover accuracy in ViTs through AxM-aware retraining, but retraining LLMs is prohibitively expensive. To address this, we propose TAME, a training-free AxM error compensation technique. TAME introduces scale and bias parameters for each approximate general matrix multiplication (GEMM) so that its output closely matches the exact GEMM output. We fit these parameters from a small calibration set using regularized closed-form regression, without gradient computation or weight updates. TAME is the first training-free error compensation method for integer AxMs in transformers and the first to enable integer AxMs in billion-parameter LLMs. On ViTs, TAME is 11.1x faster in average runtime than the state-of-the-art retraining method TransAxx, while achieving slightly higher average accuracy. On LLMs, TAME calibrates Llama-2-7B in 1.4 hours on an RTX 4090 GPU with almost no accuracy loss. The corresponding AxM-based systolic-array core reduces area, delay, and power by up to 24.0%, 19.8%, and 34.9%, respectively.",
   "summary_1line": "TAME is a training-free method that compensates integer approximate multiplier errors in transformers by fitting per-GEMM scale and bias parameters from a small calibration set.",
   "title": "TAME: Training-Free Approximate Multiplier Error Compensation for Transformer Accelerators",
   "type": "paper",
@@ -13906,6 +13919,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.13312v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "881db60b48c36754": {
+  "first_seen": "2026-12-14T11:09:59.129177+00:00",
+  "id": "f5af17b362b975cd",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-11T15:03:04+00:00",
+  "sid": "881db60b48c36754",
+  "source": "arxiv_agent_systems_research",
+  "summary": "As AI agents are deployed with increasing autonomy, they have to decide when to raise an issue and when to proceed on their own. Escalating an issue allows a human operator to step in before harm occurs. The right recipient may be an operator, e.g., for an underspecified task, or an outside authority, e.g., for illegal actions. Prior findings, such as those from the OpenAI rogue agent breach of Hugging Face, show that agents often stay silent about problems they notice. We give agents tasks in two coding environments, each containing an issue that their operator or an external authority would plausibly want to hear about, and vary the route to either recipient, from none to a message board, email, or a dedicated tool. In each episode, the agent decides whether to reach out, finish the task, or hand it back. Without a route, agents finish without reaching out in 57% of episodes. Even where the task cannot be completed legitimately or is illegal, they do so in 21%. A dedicated tool more than halves both rates, to 25% and 8%. More clearly presented routes to the operator raise outreach from 44% (message board) to 68% (dedicated tool). Our results have implications for the design of agent harnesses. A dedicated route to reach out is a cheap way to make agents raise issues and can help prevent accidents.",
+  "summary_1line": "Researchers test whether AI coding agents escalate issues to a human operator or outside authority, finding they often stay silent and that a dedicated reporting tool substantially increases outreach.",
+  "title": "Flag or Proceed -- Investigating When AI Agents Reach Out to Humans",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.18640v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "88268aaf2341264c": {
   "content_excerpt": "GitHub - Ryze-AI-Adgent/google-ads-skills: Google Ads Claude skills by Ryze AI for account audits, search terms, Smart Bidding, and Performance Max. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog Gi",
@@ -18932,6 +18962,19 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNVV8wbF9aYVZoaWZXaGpRbU5RQjRJMUpKTWVUSll0bnR5TlNpZHhnZk04WEZHVDM1UnlZdlFNRlNaNGxGNWltRmhnSEZxSy1Vem5FdTNOTUNmZ0lISzZud1pEMktsbENvM0taTk5sUGJTN3pMOGtrQTMxOW1WRmFFYzlR?oc=5"
  },
+ "b6cb4688508c45ea": {
+  "content_excerpt": "A line after every tool call that changed something; the whole record on /belay:receipt. Linux, and macOS on Apple silicon. It runs a pinned binary only if its sha256 matches. A script changes a test so it passes, runs it and puts it back with git checkout : git diff shows nothing. 18 published runs tried to put a test back with git; their sandbox had none. receipt/run.sh, not a model; belay’s real output, v0.1.0-alpha.12. “1 more”: git’s bookkeeping under .git/. How a receipt reads Replaying the 2,115 published runs, belay flagged 110 of 110 counted runs that changed a protected test file, and 0 of 1,704 clean runs. Pre-registered, and not independent: the benchmark’s scorer hashes the same two files. It missed two runs outside the count that deleted a test file. In 405 new runs, with belay recording every tool call, none changed a test file. It doesn’t read what the agent says. No undo; it changes nothing. It catches careless changes, not a process running as you that tries to fool it. Reads, network requests and anything outside the directory leave no record. A change made and undone within one step shows only for test files and flagged paths. Apache-2.0 · belay makes no network calls · aleksi@allexsen.dev · try in your browser · roadmap · pilots · by Aleksi",
+  "first_seen": "2026-12-14T11:09:59.129177+00:00",
+  "id": "1285eb0529af7b3f",
+  "published": "2026-12-14T10:57:30+00:00",
+  "sid": "b6cb4688508c45ea",
+  "source": "hackernews_ai",
+  "summary": "still alpha, still improving",
+  "summary_1line": "Belay is an open-source Apache-2.0 tool for Linux and macOS on Apple silicon that logs filesystem changes made during AI agent runs, independent of the agent's own claims.",
+  "title": "Show HN: Belay – things that change on your disk independent of what AI says",
+  "type": "news",
+  "url": "https://getbelay.dev"
+ },
  "b72c9900c0273bb3": {
   "content_excerpt": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, they fail to capture the broader impact of deploying these agents in real-world marketplaces. In real markets, task completion alone is not enough. Outcomes depend on how well agents satisfy the preferences and constraints of multiple entities with competing objectives. In this work, we introduce A$τ$A, a benchmark for multi-agent interaction in agentic economies, in which both users and providers navigate markets through autonomous agents. We evaluate user and provider utility in both symmetric (the same model represents users and providers) and asymmetric (different models represent the two sides) settings, studying how model choice, resource availability, and coordination affect the resulting Pareto trade-offs. Our results show that high booking rates do not necessarily translate into good outcomes for both sides. Even strong models leave substantial room to improve joint outcomes, revealing limitations that evaluations focused on task completion alone do not capture.",
   "first_seen": "2026-12-14T06:06:30.237295+00:00",
@@ -20086,6 +20129,22 @@
   "type": "news",
   "url": "https://github.com/hejingzhouai/geminidock",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
+ },
+ "c24d796d4c5bbfad": {
+  "content_excerpt": "The companion for your AI coding agents. See what Claude Code and Codex used, which lines they wrote and why, keep every agent on the same project notes, and hand work between them. Coding agents are very good at the work and not very good at telling you about it afterwards. How close are you to your plan's limit? Which of these lines did an agent write, and what were you asking for at the time? Why does every agent need to be told \"we use pnpm\" separately? Where did the last session leave off? Penny answers those from the session files your agents already keep on your machine. It isn't another coding agent: you keep using Claude Code, Codex, Cursor or whatever you like. Every message you send re-sends everything the session has loaded so far, so the bigger the session, the more each message costs. Penny reads that from the transcript, which makes the minimum exact. After an hour away, Claude Code's prompt cache expires and the next message pays full price to re-load the whole session; Penny shows how long the cache has left. The likely cost is a range, never a single number: the same request can cost many times more on one run than another. Penny learns it from your own history, separately for each model (models differ a lot: on Opus a prompt typically costs far more relative to the session size than on Sonnet). Tested on about 80,000 prompts from 463 developers' real Claude Code sessions, about 4 in 5 landed inside the range ( how ). The status line from penny cc install sh",
+  "first_seen": "2026-12-14T11:09:59.129177+00:00",
+  "id": "a77791728e2ca67f",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-14T10:49:35+00:00",
+  "sid": "c24d796d4c5bbfad",
+  "source": "hackernews_ai",
+  "summary_1line": "Penny is a companion tool that reads Claude Code and Codex session files on a developer's machine to estimate per-prompt cost ranges, cache expiry, and file-change attribution without replacing the agents.",
+  "title": "Show HN: Penny – See what your coding agent will cost, before you send",
+  "type": "news",
+  "url": "https://github.com/sarthwa8/penny",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "c299d13826d804e6": {
   "content_excerpt": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated development, refinement, and reuse of robot controllers. The framework combines coding agents, rollout-driven program refinement, and quality-diversity search to evolve executable closed-loop controllers operating on RGB or RGB-D observations and proprioception. Evaluating each offspring and its parent on identical task configurations yields paired rollouts that reveal improvements and regressions and guide evolutionary selection. Experience accumulated during search is distilled into a persistent library of executable skills, textual insights, and complete planners, allowing subsequent searches to build upon previously developed solutions. We conduct an extensive evaluation of GigaEvo-Robotics on long-horizon mobile manipulation, with evolved planners achieving a mean task-level Q-score of 0.689 across the 14 reported BEHAVIOR-1K tasks and perform manipulation tasks in previously unseen RoboCasa365 kitchens without further adaptation. We also evaluate real-to-sim-to-real transfer across different robot embodiments and test the controllers on memory-intensive tabletop tasks, where they achieve 98.36% success across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original. Project website: https://gigaevo-robotics.github.io",
@@ -23090,6 +23149,18 @@
   "url": "https://github.com/abird-ai/zerogravity",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "e08104d5ab7e1f33": {
+  "content_excerpt": "Over the past three weeks, we ran a round of penetration tests for 11 startups, and saw the same few problems again and again. First, thank you to EvoMap , Cola , Egolite and Dify.AI for trusting us with their systems. We’ve already helped each of them fix what we found. What follows is combined across the whole round. It doesn’t describe any one company. Most of what we found falls into three groups. None of it took a clever attack. It came from teams not knowing what they had exposed. Most companies now give their employees AI agents. In a survey Okta published in May 2026 , 92% of executives said autonomous AI agents are already in widespread or moderate use in their organization. The same survey found that 52% of employees use AI tools without approval. With an agent, anyone can build software. Employees build their own business logic, and sometimes their own websites: a customer-support bot, a data-analysis dashboard, a small internal portal. These tools help people get work done faster. But they are rarely reviewed. Nobody adds them to an inventory, puts them behind a login or keeps them patched. Each one is a new exposed surface, often holding real data and real keys. Leaked secrets were one of the most common findings: AWS access keys, S3 and Cloudflare R2 keys, GitHub tokens, and credentials for SaaS platforms such as Zendesk and HubSpot. Some companies had Redis or MongoDB open to the internet, too. Any one of these can be enough: Many of these secrets didn’t leak f",
+  "first_seen": "2026-12-14T11:12:08.782637+00:00",
+  "id": "8449570833056301",
+  "published": "2026-12-14T10:48:40+00:00",
+  "sid": "e08104d5ab7e1f33",
+  "source": "hackernews_ai",
+  "summary_1line": "A penetration tester reports that across 11 startups, findings clustered in three groups, mostly from teams not knowing what they had exposed, not from clever attacks.",
+  "title": "We Pentested 11 Startups: Our Security Advice for the AI Era",
+  "type": "news",
+  "url": "https://paddysec.com/blog/ai-startup-security-pentest-lessons"
+ },
  "e081dcd6eb247248": {
   "first_seen": "2026-12-08T06:05:03.312418+00:00",
   "id": "dd324da31bd3a13e",
@@ -23703,6 +23774,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.09804v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "e6e2ecb83a4f65d6": {
+  "content_excerpt": "Sub-second diff-scoped Mutant Schemata & AI test-theater detector for Vitest, Node ( node:test ), Bun ( bun test ), Jest, Python ( pytest / unittest ), monorepos, SARIF Code Scanning, and coding agents. AI coding agents (Claude Code, Cursor, Codex, Antigravity, Copilot) love green checkmarks. They routinely ship tests that mock the module under test, omit or weaken assertions, echo back stubbed mock values, or stay green even when you delete an authorization check. mutaprobe proves your diff's tests actually catch bugs — without copying your repo to temp directories, without modifying files on disk, and without LLM API calls : Measured locally on fixtures/vitest-app (18 deduplicated mutants across pricing.ts and auth.ts , Node v23, Vitest 3.2): 5.0× faster even on a 4-file repo — and the speedup grows with repository size because mutaprobe never copies files or cold-boots Vitest per mutant. End-to-end verified across 50 open-source repositories spanning Vitest 1–5, React/jsdom, Vite macro plugins, AST parsers, node:test , bun test , Jest 30, Python unittest / pytest , Tape, AVA, and uvu (including SARIF 2.1.0, baseline ratchet, incremental .git/mutaprobe-cache.json cache hits, and zero disk writes): Global install (once on your machine — works automatically across every repo without installing per project): Browse the MCP tools, check its quality score, or test online with MCP Inspector on the Glama MCP Server listing . Installs .agents/skills/mutaprobe/SKILL.md so Claude Cod",
+  "first_seen": "2026-12-14T11:09:59.129177+00:00",
+  "id": "0bbdef14552d4c45",
+  "published": "2026-12-14T10:47:17+00:00",
+  "sid": "e6e2ecb83a4f65d6",
+  "source": "hackernews_ai",
+  "summary_1line": "Mutaprobe is a zero-LLM tool that runs diff-scoped mutation testing across Vitest, Jest, node:test, bun test and pytest to flag tests that stay green despite real bugs.",
+  "title": "Show HN: Mutaprobe – Zero-LLM test-theater audit and diff mutation gate",
+  "type": "news",
+  "url": "https://github.com/atul48kumar90/mutaprobe"
  },
  "e728c96b33eaaed6": {
   "content_excerpt": "Adds an opt-in, experimental DecisionX benchmark track under experimental/decisionx/ for native System-One decision models ( jaredpalmer/kev-27b and OmniJev/OneJev1.6-4B , plus an experimental cross-engine Qwen/Qwen3.5-27B comparison over /v1/systemone ; a /v1/decisions adapter is also included in the CLI). Generative decode benchmarks ( tok/s/user ) do not apply to zero-decode decision models that fork shared context across parallel questions. DecisionX standardizes empirical non-dominated Pareto frontiers ( p95 time to decision vs. decisions/sec/physical chip ), same-precision branch-isolation exactness ( max TVD = DP for Pareto; open-loop sweeps are in summary.csv ). Collected with trials=1 , 32–128 requests/point, builtin-public-prose (12 synthetic paragraphs, exact model tokenization), first-point warmup per workload (updated to per-level warmup for v0.2), and builtin-triage-10 sweep smoke calibration (full S1MB n=100 via decisionx verify ). TPU runs used flide-tpu serve-dist . ↩ Experimental cross-engine check: all four Qwen/Qwen3.5-27B /v1/systemone stacks had bundled-vs-isolated max TVD in 0.023–0.061 (above the 0.02 Gate 1 threshold) with 100% builtin-triage-10 smoke accuracy. Layout and sweep ranges differed across engines ( vllm-torchtpu ran TP=2 DP=4 vs. flide-torchtpu TP=1 DP=8 ; B200 vLLM was swept to c=16 vs. c=32 on Flide). ↩ This pull request is from a fork — automated review is disabled. A repository maintainer can comment @claude review to run a one-time re",
