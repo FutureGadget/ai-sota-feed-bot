@@ -119,6 +119,11 @@
   "brief_source": "7ad986f6a50f07de",
   "written_at": "2026-12-06T09:32:46.316058+00:00"
  },
+ "77f67deeb27e4b39": {
+  "brief": "近似乘法器（AxM）可降低 AI 加速器的功耗與延遲，但用於 LLM 與 ViT 等 Transformer 模型時，誤差會逐層累積並拉低準確度。現有方法靠重新訓練來恢復 ViT 的準確度，但重新訓練 LLM 的成本過高。研究提出 TAME，為每個近似 GEMM 加入縮放與偏置參數，使其輸出貼近精確 GEMM，並以正則化閉式迴歸從小型校準資料集擬合參數，無需計算梯度或更新權重。TAME 在 ViT 上的平均執行時間比最先進的重新訓練方法 TransAxx 快 11.1 倍，平均準確度略高；在 RTX 4090 GPU 上校準 Llama-2-7B 僅需 1.4 小時，準確度幾乎沒有損失。對應的 AxM 脈動陣列核心最多可減少 24.0% 面積、19.8% 延遲與 34.9% 功耗。",
+  "brief_source": "a46ce608ec8068f4",
+  "written_at": "2026-12-14T08:12:18.983079+00:00"
+ },
  "7873e7949cbd3c00": {
   "brief": "LangGraph 1.3.0 自 1.2.25 以來的變更包括：最佳化 StreamMessagesHandler 輸出、子圖與 v2 串流路徑，並在 stream_mode=messages 下僅掃描新的輸入訊息。修正方面，v3 run stream 現可轉發取消訊息，同步串流等待器也不再佔用 max_concurrency 的工作執行緒。新功能是從 run id 衍生沒有 id 的輸入訊息 id。langgraph、prebuilt、sdk-py 與 cli 等套件已停止支援 Python 3.10，並移除過時的相容程式碼。此外還有多項相依套件升級，以及兩項不穩定測試的修正。",
   "brief_source": "ea91d0b056b695ae",
