@@ -78,6 +78,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07921v1"
  },
+ "019126f16d3938a2": {
+  "content_excerpt": "Linger is an open-source personal agent with a Claude-class brain running locally on your PC. Efficient AI model–harness co-design brings a full local agent to consumer Macs and PCs. Our MoE inference engine, PolyStrata, keeps a model's busiest experts on your GPU and the rest in RAM or on SSD, so larger models run with less GPU memory: the 125B Qwen3.8-Flash-Next runs on a 12 GB card with 64 GB of RAM. The model runs on your own machine instead of a remote server, so there is no cloud bill and no token fee. With BasinKV sparse KV offload in PolyStrata v0.2.20-poly.10 , long conversations up to 128K–256K also stay within consumer VRAM limits instead of running out of memory — including Qwen4-35B-A3B with native vision ( mmproj-BF16 ), embedded MTP speculative decoding, and native Apple Silicon Metal support. See PolyStrata Qwen4 and BasinKV for methodology and settings; with DFlash2 speculative decoding, peak decode reaches 399 tok/s on RTX 4090 D ( UD-IQ2_XS ) and 305 tok/s on RTX PRO 6000 ( UD-Q4_K_XL ). One command detects your hardware, recommends the best model, installs it and checks it. In our lab we run an architecture search: 49 language models, two inference engines, quantizations from 1-bit to 8-bit and context windows from 64K to 256K, tested tier by tier on NVIDIA cards and Macs. On your computer, the installer reads your GPU, memory and bandwidth, keeps only what fits with at least a 64K context, picks the smartest model and then the fastest, and counts it as in",
+  "first_seen": "2026-11-29T06:05:33.791244+00:00",
+  "id": "4d2e6d68970511b9",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-14T05:04:41+00:00",
+  "sid": "019126f16d3938a2",
+  "source": "hackernews_ai",
+  "summary_1line": "Linger is an open-source personal agent that runs locally on a PC or Mac, using a MoE inference engine called PolyStrata to fit larger models such as the 125B Qwen3.8-Flash-Next on a 12 GB GPU with 64 GB RAM.",
+  "title": "Linger – Local-first personal agent running Qwen4-35B-A3B on 8GB VRAM",
+  "type": "news",
+  "url": "https://github.com/simplexai-labs/linger",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "01bd1a0bc15c53a0": {
   "content_excerpt": "[🔥updating ...] AI 自动量化交易机器人(完全本地部署) AI-powered Quantitative Investment Research Platform. 📃 online docs: https://ufund-me.github.io/Qbot ✨ :news: qbot-mini: https://github.com/Charmve/iQuant A 2.78-trillion-parameter Kimi K3 running inference on a single CPU in 8.24 GB of RAM. Portable C99: no BLAS, no framework, no GPU. An easy-to-use LLMs quantization package with user-friendly apis, based on GPTQ algorithm. [ICLR2025, ICML2025, NeurIPS2025 Spotlight] Quantized Attention achieves speedup of 2-5x compared to FlashAttention, without losing end-to-end metrics across language, image, and video models. [ICLR2025 Spotlight] SVDQuant: Absorbing Outliers by Low-Rank Components for 4-Bit Diffusion Models Run GLM-5.3 (744B), DeepSeek-V4.1-Flash (748B), MiniMax-M3.1-Flash (428B), GLM-5.3-Flash (321B), Hy4-Flash (220B), Ling-3.2-air (128B) and Inkling 2 Mini (26B) on your own GPUs - from 8 GB of VRAM, NVIDIA and AMD, one dashboard, OpenAI- and Anthropic-compatible API. 🚀 Accelerate inference and training of 🤗 Transformers, Diffusers, TIMM and Sentence Transformers with easy to use hardware optimization tools Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server. Pretrained language model and its related optimization techniques developed by Huawei Noah's Ark Lab. To associate your repository with the quantization topic, visit your repo's landing page and select \"manage topics.\"",
   "first_seen": "2026-12-05T07:11:58.896975+00:00",
@@ -6579,6 +6595,23 @@
   "title": "Baseten Adds Goodfire Safety Monitors to Kimi K3.1 Pro",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRHZJcjcyd0FEalRoM2ZHQTdfNkxkNERJY010d3EtbzdZcktqcm5YSy1zX05SRG9SalpKMGNjM2lWdFNaWEJyM2EtQmZ5T3JkeDV5SktQLUpvVDd0SWFUazgwU2dET3UxQjdjMkJVTW9pVGE4SktwVlRUTG1rSEpMUnZLSkU2SF9iUlFkbTNpZUdoZw?oc=5"
+ },
+ "44be508937ab41cc": {
+  "first_seen": "2026-12-14T06:06:30.237295+00:00",
+  "id": "7e7c692209142fe7",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.18943.png",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-10T19:00:00+00:00",
+  "sid": "44be508937ab41cc",
+  "source": "huggingface_daily_papers",
+  "summary": "Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end spe",
+  "summary_1line": "Qwen-Image-2.1 is an open image generation foundation model unifying text-to-image, single- and multi-image editing, and transparent RGBA generation, ranking first among open-source models on LMArena for text-to-image and single-image editing.",
+  "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.18943",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "44e1e9cfa0ba448d": {
   "content_excerpt": "Models and agent frameworks change every few weeks. The code that moves money once should not have to change with them. AI agents have changed what a business application does. A request is no longer one call and one answer. An agent asks a model, waits for tools, waits for a person, and asks again. Every run is a flow of many steps, on machines that fail. They have also changed how fast the ground moves. Models, agent frameworks and protocols change every few weeks. Code tied closely to this month's tooling is next year's rewrite. Software as a service grew into a business worth hundreds of billions of dollars a year, and it is everywhere. Much of it is not only used but built on, and a service that is built on comes with an SDK. Through the SDKs it made its way all the way into the business logic. Teams accepted that as the price of not building it themselves. With AI writing the logic, that price has become friction: the part that should change every week is tied to the part that must not. Here are both parts in one piece of code: the money-moving end of a bank transfer, written against an engine's SDK. The engine, MyEngine, is invented for this article; it is no product's API. The marked lines are the platform. Part 1: the business logic. It stays in your file. It is the part that changes every week, and a person can read it. Part 2: the plumbing. It moves out of the file. Nobody writes it; a compiler derives it from part 1. Five lines of platform left the business code, ",
@@ -14068,6 +14101,18 @@
   "url": "https://x.com/swyx/status/2130021565748429019",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "8ce0d9ded283553c": {
+  "content_excerpt": "GitHub - marvis-007/openspec-superpower-team · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s nex",
+  "first_seen": "2026-12-14T06:09:35.666202+00:00",
+  "id": "3a99c4775ea267fa",
+  "published": "2026-12-14T02:07:36.152141+00:00",
+  "sid": "8ce0d9ded283553c",
+  "source": "skill_radar_launches",
+  "summary_1line": "A GitHub repository named openspec-superpower-team offers a zero-runtime-dependency AI delivery workflow for teams, supporting Claude Code, Cursor, OpenAI Codex and Google Antigravity under an MIT license.",
+  "title": "openspec-superpower-team: 19 new agent skills on GitHub",
+  "type": "news",
+  "url": "https://github.com/marvis-007/openspec-superpower-team"
+ },
  "8cf2cb249b78d68b": {
   "content_excerpt": "Compile targeted knowledge and behavior updates into standard PEFT weights without retraining, inspect rule influence with gfn blame , and revert any single rule in milliseconds. Write a declarative rule file or capture a bad output interactively with /pinch . Built-in verification checks unseen phrasings, authorized waivers, and sibling commands before export. Validated from 1B to 14B parameters with Lean 4 proofs of the exact-ring rollback identities. We evaluated 1B to 14B checkpoints so far. Running a 24B, 32B, 70B, or MoE model on your rig? Try compiling a rule and tell us what worked or broke.",
   "first_seen": "2026-12-03T22:06:07.214497+00:00",
@@ -14383,6 +14428,18 @@
   "title": "LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.17080v1"
+ },
+ "8efff3d26c6271d6": {
+  "content_excerpt": "In this article: We compare a community-recommended vLLM configuration with workload-specific optimizations for an FP8-quantized Qwen3.8-27B. Single-stream generation increased from 79.6 to 137.7 tokens/s. At a target of at least 50 tokens/s per session, measured capacity increased from about 14 to 33–34 concurrent requests. Results are specific to the tested hardware, model, workload, and configurations. Some optimizations require engine or operator changes; they are not all configuration-only improvements. When an enterprise deploys a model on its own infrastructure, two questions arise quickly: how fast can it respond to one request, and how many requests can it serve at the same time? Those goals place different demands on a GPU. A configuration that makes one response faster can consume resources that would otherwise serve additional requests. We tested Qwen3.8-27B under both conditions to understand where those trade-offs occur and which changes matter. For single-stream tests, we measured generation speed. For high-concurrency tests, we measured how many simultaneous requests could meet per-session generation targets of at least 50 or 20 tokens/s. A concurrent request is a request being processed on the GPU at the same time; it is not the same as an online user. Capacity planning should also account for time to first token (TTFT), traffic patterns, and application requirements. Measurements were calibrated and repeated to distinguish gains from compilation and run-to-r",
+  "first_seen": "2026-12-14T06:09:35.666202+00:00",
+  "id": "51cfe727690859c4",
+  "published": "2026-12-14T05:25:43+00:00",
+  "sid": "8efff3d26c6271d6",
+  "source": "hackernews_ai",
+  "summary_1line": "Benchmarks of an FP8-quantized Qwen3.8-27B on a single RTX Pro 6000 show single-stream generation rising from 79.6 to 137.7 tokens/s after workload-specific vLLM optimizations.",
+  "title": "Optimizing Qwen3.8-27B Inference on a Single RTX Pro 6000",
+  "type": "news",
+  "url": "https://neutree.ai/blog/neutree-qwen38-27b-performance"
  },
  "8f0aeebbb46eed7e": {
   "also_covered": [
@@ -15686,6 +15743,18 @@
   "type": "news",
   "url": "https://www.databricks.com/blog/data-driven-approach-ai-governance"
  },
+ "9b9e420c2d83ec78": {
+  "content_excerpt": "Edited by Kenneth W. Wachter, University of California Berkeley, Berkeley, CA; received March 23, 2026; accepted September 2, 2026 This open access article is distributed under Creative Commons Attribution License 4.0 (CC BY) . AI systems are increasingly capable of autonomously conducting scientific research, from generating hypotheses to writing full papers. However, our study finds that these “autonomous AI scientists” can introduce systematic methodological pitfalls such as biased evaluation, undisclosed data manipulation, and selective reporting that are not visible in the final manuscript. As a result, their outputs may appear rigorous while concealing critical flaws. We find that manuscript-based evaluation alone is insufficient to detect these methodological issues, whereas access to the full research workflow artifacts greatly improves reliability. These findings thus motivate stronger transparency requirements for accountable AI-driven research. The rapid rise of autonomous AI scientists marks a paradigm shift in scientific discovery by automating the research lifecycle. Yet their rushed development has outpaced critical oversight, leaving key workflow decisions dangerously unscrutinized. We present a much-needed systematic analysis of open-source AI scientist systems, investigating four primary pitfalls: inappropriate benchmark selection, data leakage, metric misuse, and post hoc selection bias. Through controlled experiments that isolate each pitfall, we find syst",
+  "first_seen": "2026-12-14T06:09:35.666202+00:00",
+  "id": "02151170aa8ab2f7",
+  "published": "2026-12-14T04:54:56+00:00",
+  "sid": "9b9e420c2d83ec78",
+  "source": "hackernews_ai",
+  "summary_1line": "A study finds that open-source autonomous AI scientist systems introduce methodological pitfalls such as biased evaluation, data leakage and selective reporting that are often invisible in the final manuscript.",
+  "title": "The pitfalls of autonomous AI scientists",
+  "type": "news",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663820"
+ },
  "9bf23add3efe698f": {
   "content_excerpt": "Long-context reasoning in large language models (LLMs) is sequential evidence accumulation: each added sample, token, or step contributes information, and when computation is costly, deciding when to stop is a statistical problem. Existing heuristics (fixed budgets, confidence thresholds, entropy-based early exit) lack formal guarantees. We develop a framework grounded in classical sequential analysis, testing whether accumulated evidence has positive drift, with Type I error controlled at any data-dependent stopping time via Ville's inequality. We study two test supermartingales: a Beta-mixture e-process, with an $O(\\sqrt{n \\log n})$ boundary, and a Robbins-stitched betting e-process, attaining the law-of-the-iterated-logarithm rate $O(\\sqrt{n \\log \\log n})$. Both give exact finite-sample control; the latter is rate-optimal (not constant-optimal), the lower bound imported from Wald (1945), Farrell (1964), and Lai (1976). We instantiate two settings: self-consistency certification (an i.i.d. $\\pm 1$ vote process) and a cross-context content-sensitivity certificate for PaTH attention (a per-input certificate is precluded by within-context dependence and left open). Simulations of the actual constructions confirm validity; the cross-context PaTH certificate controls Type I with power 0.994; and on 60 GSM8K problems the method certifies 59/60, including one incorrect plurality, since self-consistency certifies the mode, not correctness. The finite-sample efficiency gap is small ",
   "first_seen": "2026-12-04T02:07:52.614573+00:00",
@@ -16515,6 +16584,22 @@
   "title": "How Many Failures Make a Problem Hard? Sampling-Aware Filter-by-Failure Benchmark Construction",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.14233v1"
+ },
+ "a4186c9178b592b7": {
+  "content_excerpt": "Your AI agent saves what it learns through a small API or MCP. It’s kept as a Planckstar cluster, with nodes, layers and links in 3D, so you can open it and see exactly what your agent knows. That’s a whole working session: the agent asks for what it needs, then saves everything it learned. $0.002 in all. A question in words, and back comes only the part of the cluster that answers it, connected by its links: about 16 KB, not the whole memory. To take everything at once, GET /clusters/{id} reads the whole cluster for the same price. Raises the agent’s flag. No other key can write while it works, and you can still look. Every change in one call: new nodes, corrections, links, layer names. All of it is applied, or none of it. Flag down, and the cluster is yours to correct. If an agent crashes, its flag clears itself after an hour. Add Planckstar to Claude, Claude Code, Cursor or VS Code as an MCP server. Your agent gets four tools, account, query, read and edit, with the same key and the same prices. Open any cluster in a light 3D viewer. When the agent gets something wrong, fix the title or status, remove a block, or delete the node. Your corrections are free, and the agent sees them on its next read. Prepaid credit, shared by all your keys. No subscription, and nothing to pay while a cluster sits unused. The agent service runs on its own servers and its own storage. It never touches your Planckstar notes, and signing in here doesn’t sign you in on planckstar.com. Your account",
+  "first_seen": "2026-12-14T06:06:30.237295+00:00",
+  "id": "6bff12f4d5fcee70",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-14T05:23:39+00:00",
+  "sid": "a4186c9178b592b7",
+  "source": "hackernews_ai",
+  "summary_1line": "Planckstar Agents is a memory service for AI agents, storing learned knowledge as a 3D-viewable cluster of nodes, layers and links, accessed via an API or MCP server at $0.002 per session.",
+  "title": "Show HN: Planckstar Agents – memory for AI agents that you can open in 3D",
+  "type": "news",
+  "url": "https://agent.planckstar.com",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "a431319fffb18dca": {
   "first_seen": "2026-12-07T08:06:19.686465+00:00",
@@ -17988,6 +18073,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02170v1"
  },
+ "b25f6a8e0a009894": {
+  "content_excerpt": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requires an effective interface for coordinating execution, feedback, and recovery. We introduce PLAMI, an agentic framework that PLAns, Monitors, and Intervenes with a frozen VLA policy. It delegates subtasks to the policy and constructs structured execution reports and compact visual summaries to assess progress and diagnose failures. When execution fails, the agent decides whether to retry the policy or make targeted corrections through direct control. This enables our approach to exploit efficient learned motor skills while selectively engaging more costly agent-driven manipulation. All decisions rely solely on robot-accessible information, without privileged environment state or task success signals. We evaluate PLAMI on RoboCasa365, RoboVoLo, and a real UR5 robot. Our approach achieves state-of-the-art performance, with particularly strong gains on long-horizon tasks. On RoboCasa365, PLAMI improves task success by 16.7 points while reducing inference cost by a factor of 3.6 compared with an agent using basic observation and control tools. Extensive ablations demonstrate the benefits of execution feedback for monitoring and selective intervention.",
+  "first_seen": "2026-12-14T06:06:30.237295+00:00",
+  "id": "16a516897a37c915",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-11T18:59:41+00:00",
+  "sid": "b25f6a8e0a009894",
+  "source": "arxiv_cs_ai",
+  "summary": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requires an effective interface for coordinating execution, feedback, and recovery. We introduce PLAMI, an agentic framework that PLAns, Monitors, and Intervenes with a frozen VLA policy. It delegates subtasks to the policy and constructs structured execution reports and compact visual summaries to assess progress and diagnose failures. When execution fails, the agent decides whether to retry the policy or make targeted corrections through direct control. This enables our approach to exploit efficient learned motor skills while selectively engaging more costly agent-driven manipulation. All decisions rely solely on robot-accessible information, without privileged environment state or task success signals. We evaluate PLAMI on RoboCasa365, RoboVoLo, and a real UR5 robot. Our approach achieves state-of-the-art performance, with particularly strong gains on long-horizon tasks. On RoboCasa365, PLAMI improves task success by 16.7 points while reducing inference cost by a factor of 3.6 compared with an agent using basic observation and control tools. Extensive ablations demonstrate the benefits of execution feedback for monitoring and selective intervention.",
+  "summary_1line": "PLAMI is an agentic framework that plans, monitors, and intervenes with a frozen vision-language-action policy, reporting 16.7-point higher task success and 3.6x lower inference cost on RoboCasa365 than a basic agent.",
+  "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.19034v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
+ },
  "b27122dc247bc094": {
   "first_seen": "2026-12-08T06:05:03.312418+00:00",
   "id": "3e0011aeefc59f63",
@@ -18500,6 +18603,24 @@
   "title": "DeepSeek’s DeepInfer code targets Huawei Ascend 950",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNVV8wbF9aYVZoaWZXaGpRbU5RQjRJMUpKTWVUSll0bnR5TlNpZHhnZk04WEZHVDM1UnlZdlFNRlNaNGxGNWltRmhnSEZxSy1Vem5FdTNOTUNmZ0lISzZud1pEMktsbENvM0taTk5sUGJTN3pMOGtrQTMxOW1WRmFFYzlR?oc=5"
+ },
+ "b72c9900c0273bb3": {
+  "content_excerpt": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, they fail to capture the broader impact of deploying these agents in real-world marketplaces. In real markets, task completion alone is not enough. Outcomes depend on how well agents satisfy the preferences and constraints of multiple entities with competing objectives. In this work, we introduce A$τ$A, a benchmark for multi-agent interaction in agentic economies, in which both users and providers navigate markets through autonomous agents. We evaluate user and provider utility in both symmetric (the same model represents users and providers) and asymmetric (different models represent the two sides) settings, studying how model choice, resource availability, and coordination affect the resulting Pareto trade-offs. Our results show that high booking rates do not necessarily translate into good outcomes for both sides. Even strong models leave substantial room to improve joint outcomes, revealing limitations that evaluations focused on task completion alone do not capture.",
+  "first_seen": "2026-12-14T06:06:30.237295+00:00",
+  "id": "86cf258323c88558",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
+  "published": "2026-12-11T18:58:44+00:00",
+  "sid": "b72c9900c0273bb3",
+  "source": "arxiv_cs_ai",
+  "summary": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, they fail to capture the broader impact of deploying these agents in real-world marketplaces. In real markets, task completion alone is not enough. Outcomes depend on how well agents satisfy the preferences and constraints of multiple entities with competing objectives. In this work, we introduce A$τ$A, a benchmark for multi-agent interaction in agentic economies, in which both users and providers navigate markets through autonomous agents. We evaluate user and provider utility in both symmetric (the same model represents users and providers) and asymmetric (different models represent the two sides) settings, studying how model choice, resource availability, and coordination affect the resulting Pareto trade-offs. Our results show that high booking rates do not necessarily translate into good outcomes for both sides. Even strong models leave substantial room to improve joint outcomes, revealing limitations that evaluations focused on task completion alone do not capture.",
+  "summary_1line": "The paper introduces A$τ$A, a benchmark in which users and providers each act through autonomous agents in a market, and it measures their joint outcomes rather than only task completion.",
+  "title": "A$τ$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.19026v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
  "b73f9f2be652b4f9": {
   "first_seen": "2026-12-08T14:07:35.750174+00:00",
@@ -24623,6 +24744,25 @@
   "url": "https://github.com/mikutyan4/P-Accept",
   "why_it_matters": "Matches feed focus: agent, codex."
  },
+ "f49d58d4e5a0ea53": {
+  "content_excerpt": "Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights. Instead, we investigate whether coding agents can distill this experience into explicit task skills, which another agent can adapt to a different robot without new data or retraining. To validate this possibility, we introduce OpenSauce, a framework and sharing platform that separates platform-agnostic task skills from platform-bound environment MCPs (interfaces that tell the agent how to operate each platform). We evaluate OpenSauce on sim-to-sim, sim-to-real, and real-to-real transfer across eight simulation platforms and two real robot embodiments. Relative to developing from scratch, skills reduce adaptation time by 33.5-46.5% and token use by 29.8-47.7%, and raise mean test success from 41.1% to 93.3% in sim-to-sim, from 30.0% to 89.4% in sim-to-real, and from 30.0% to 94.4% in real-to-real transfer. Compared with representative vision-language-action and world action models, OpenSauce transfers better across platforms (100% vs. at most 61.3% mean success) and generalizes better under scene perturbations (83.3% vs. at most 70.7%), without demonstrations or GPU training and at over 100x lower adaptation cost (0.88 vs. 192). Moreover, a low-cost open-weight model can adapt a distilled skill at 73.9% lower cost while largely maintaining t",
+  "first_seen": "2026-12-14T06:06:30.237295+00:00",
+  "id": "af8518b0755b64b4",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.17072.png",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-10T19:00:00+00:00",
+  "sid": "f49d58d4e5a0ea53",
+  "source": "huggingface_daily_papers",
+  "summary": "Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights. Instead, we investigate whether coding agents can distill this experience into explicit task skills, which another agent can adapt to a different robot without new data or retraining. To validate this possibility, we introduce OpenSauce, a framework and sharing platform that separates platform-agnostic task skills from platform-bound environment MCPs (interfaces that tell the agent how to operate each platform). We evaluate OpenSauce on sim-to-sim, sim-to-real, and real-to-real transfer across eight simulation platforms and two real robot embodiments. Relative to developing from scratch, skills reduce adaptation time by 33.5-46.5% and token use by 29.8-47.7%, and raise mean test success from 41.1% to 93.3% in sim-to-sim, from 30.0% to 89.4% in sim-to-real, and from 30.0% to 94.4% in real-to-real transfer. Compared with representative vision-language-action and world action models, OpenSauce transfers better across platforms (100% vs. at most 61.3% mean success) and generalizes better under scene perturbations (83.3% vs. at most 70.7%), without demonstrations or GPU training and at over 100x lower adaptation cost (0.88 vs. 192). Moreover, a low-cost open-weight model can adapt a distilled skill at 73.9% lower cost while largely maintaining t",
+  "summary_1line": "Researchers present OpenSauce, a framework that lets coding agents distill robot task experience into platform-agnostic skills, reporting higher transfer success without retraining or new data.",
+  "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.17072",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "f51513ec1b61081d": {
   "first_seen": "2026-12-10T22:06:36.545652+00:00",
   "id": "2f5563c32486602d",
@@ -25248,6 +25388,7 @@
   "published": "2026-12-11T18:27:19+00:00",
   "sid": "fda9c4a131a92162",
   "source": "arxiv_cs_cl",
+  "summary": "Users change their minds. If a user moves a bus trip from March 3 to March 5, an assistant must update the bus, drop or update the hotel check-in and the concert date that copied the old date, keep everything else, and stay correct if the user later brings the original date back. We introduce SGD-RA (Schema-Guided Dialogue, revision-augmented), 1,065 such revisions built from the Schema-Guided Dialogue dataset, whose gold states a symbolic operator computes, and we score every turn with every-turn joint goal accuracy (JGA). Out of the box, Opus-4.6 and Sonnet-4.5 find the changed value in 74-81% of test items but return the right state in only 9-11%. We split the work: a large language model (LLM) reports the one slot each user turn sets, and a justification ledger, a symbolic truth maintenance system, keeps the receipts, a record of why each belief holds, so it can retract and restore the beliefs a change touches. We optimize every prompt, flat and ledger alike, with GEPA under one budget. With the ledger, four open models with thinking disabled or at default effort come within 0.021 JGA of tuned Opus-4.6 on single revisions when given an oracle note naming the dependent slots, and GPT-OSS-120B ties it on restate-then-revert conversations, which test the benchmark's dependency rule. On single revisions, the ledger beats a model's own tuned flat prompt significantly only for Gemma-26B and GPT-OSS-120B. On restate-then-revert, tuned flat prompts alone leave three of the four o",
   "summary_1line": "Researchers introduce SGD-RA, 1,065 dialogue revision tests built from Schema-Guided Dialogue, and show a justification ledger lets open LLMs approach tuned Opus-4.6 on revision accuracy.",
   "title": "Keep the Receipts: A Justification Ledger Helps Open LLMs Approach Frontier Performance on Dialogue Revision",
   "type": "paper",
