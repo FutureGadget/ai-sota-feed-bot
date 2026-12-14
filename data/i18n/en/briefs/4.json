@@ -174,6 +174,11 @@
   "brief_source": "38e68a2cae31ad01",
   "written_at": "2026-12-08T03:07:59.392394+00:00"
  },
+ "456e20753cebe476": {
+  "brief": "The authors report that in the production Gated Residual model Qwen3.8-Flash-Next, the stream with the smallest read gate is in fact the most expensive to remove. Removing that stream's per-token mean, called its constant, raises loss by 4.09 nats, but substituting a fixed vector costs only 0.08 nats, so the constant mainly works as a bias. The authors attribute this to the gate and write networks having no bias terms, and to the read gate acting only on the block input, so a small gate does not show a stream can be dropped. Skipping the 18 to 28% of smallest writes caused no measurable loss, and in 12-layer models trained from scratch a tenfold bias learning rate lowered held-out loss by 0.026 nats and reduced reliance on the constants by about 40%. The paper also reports that eight public multi-stream models and the production model Raon-1 mini use stream constants in the same way.",
+  "brief_source": "662d7709113bc062",
+  "written_at": "2026-12-14T15:11:11.526882+00:00"
+ },
  "456fd504a38e3e88": {
   "brief": "The project defines a standard in which instincts sit above agent Skills: where a Skill teaches an agent how to perform a task, an Instinct governs when the agent should stop, verify its work, escalate, or avoid a predictable mistake. Instincts activate at lifecycle events, evaluate context, and intervene when a failure is likely. The repository contains only documentation and no executable code, so it is a specification layer that other agent frameworks, CLIs, plugins, or validators could later implement, and it provides no runtime enforcement yet. Built-in instincts use the namespace core, and custom instincts must use a different namespace. The author also points to a separate, maintained Agensi pack that operationalizes five instincts with triggers, intervention and escalation rules, output contracts, and three strictness profiles, installable for agents such as Claude Code, Cursor, and Copilot.",
   "brief_source": "d6be50f5dab3d44c",
