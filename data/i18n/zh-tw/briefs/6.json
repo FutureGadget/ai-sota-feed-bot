@@ -204,6 +204,11 @@
   "brief_source": "daab8f6443e378e7",
   "written_at": "2026-12-06T09:32:46.316058+00:00"
  },
+ "6bfd82d25488aa04": {
+  "brief": "這篇文章在 64 個 NPU 的 Atlas 950 SuperPoD 上，以 vLLM Ascend 評估 DeepSeek-V4.1-Flash 的 decode 表現，工作負載為 128K 輸入、1K 輸出，涵蓋六種批次大小。測試使用 DEP64（DP64 搭配 EP64 與 TP1），並採用 DSpark，每步提出三個草稿 token，合成接受長度為 3.25。在每個 NPU 32 個並行請求的設定下，輸出吞吐量從 DEP8 的 3,409.63 tok/s/NPU 提升至 DEP64 的 6,604.65 tok/s/NPU，增幅為 93.7%，平均 decode 步驟時間則從 30.13 ms 降至 15.80 ms。文章指出，EP 群組變大後，每個 NPU 上的本地專家數量減少，目標 MegaMoE 時間由 18.16 ms 降至 5.06 ms，是步驟時間縮短的主要原因。",
+  "brief_source": "5e2eab3e1aaffb05",
+  "written_at": "2026-12-14T07:11:59.938620+00:00"
+ },
  "6cad49a270ff9675": {
   "brief": "Perplexity 透過 Perplexity Computer 將代理從雲端延伸到使用者的本機，底層採用 NVIDIA 加速運算與 NVIDIA Nemotron 開放模型。代理在雲端以 NVIDIA GPU 執行，並經由 Portable Computer 在 NVIDIA DGX Spark、RTX Spark PC 與 RTX GPU 上本地運作，Nemotron 負責多模型協調與裝置端代理。Perplexity 是 Nemotron Coalition 成員，也參與即將推出的 NVIDIA Nemotron 4 模型系列，並在 Windows 版 Perplexity Portable Computer 中採用 OpenShell 安全執行環境，以沙箱隔離執行與政策治理，限制檔案系統與網路存取。內部試行已執行超過 200 萬個工作階段，平均每個工作階段 15 個代理動作，全球現場營運、GeForce 業務規劃、自駕車工程與 IT 等團隊正以它將多步驟研究與報告轉為自動化工作流程。",
   "brief_source": "b08f6eac69d6fe88",

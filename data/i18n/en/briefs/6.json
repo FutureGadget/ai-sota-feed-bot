@@ -339,6 +339,11 @@
   "brief_source": "daab8f6443e378e7",
   "written_at": "2026-12-06T09:23:55.618376+00:00"
  },
+ "6bfd82d25488aa04": {
+  "brief": "The post reports measurements of DeepSeek-V4.1-Flash decode run with vLLM-Ascend on 64 NPUs across eight nodes in DEP64 configuration, using a 128K-input and 1K-output workload with six batch sizes. Output throughput rose from 3,409.63 tok/s per NPU at DEP8 to 6,604.65 tok/s per NPU at DEP64 at 32 concurrent requests per NPU, while the mean decode step fell from 30.13 ms to 15.80 ms. Wider expert parallelism cut the local routed experts per NPU from 49 at EP8 to 7 at EP64, which reduced target MegaMoE time from 18.16 ms to 5.06 ms per step. Moving Engram from CPU offload at EP8 to HBM from EP16 onward accounted for part of the gain, with MegaMoE time reductions making up about 95% of the net step-time saving. For engineers, the results indicate that expert-parallel width and the placement of Engram are the main levers for decode performance in this setup.",
+  "brief_source": "5e2eab3e1aaffb05",
+  "written_at": "2026-12-14T07:10:59.658461+00:00"
+ },
  "6c28d4dbeeb1a913": {
   "brief": "The authors describe UnderPar, which shortens Lean 4 proofs and lowers elaboration cost while keeping their statements, under a USD 3 per-problem budget at OpenRouter list prices. Three Claude Opus 5.5 agents propose patches, and a patch is accepted only if it compiles on every listed toolchain and raises the local score. A delta conversation scheme sends only new information in cached turns, cutting uncached input from 5,793 to 175 tokens per call at the cost of 24% more input tokens per call, roughly 10% lower mean input cost. A rule-based search of eight edit families that calls no model lifts the mean score on 47 problems from 33.2 to 39.8 before any model call. The final submission of 60 proofs reached a combined leaderboard score of 84.71%, with length reduction of 74.04% and heartbeat reduction of 80.08%.",
   "brief_source": "ce9528c40637ab8a",
