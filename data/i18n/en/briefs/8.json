@@ -354,6 +354,11 @@
   "brief_source": "25bd1dcff0dd9a8b",
   "written_at": "2026-12-04T05:10:00.275008+00:00"
  },
+ "8c8eccb0d9183e61": {
+  "brief": "A maintenance fault on a packaging line currently requires technicians to search separate SCADA, historian, CMMS and manual systems, which previously needed custom integration code for each LLM tool. The Model Context Protocol standardizes this by exposing plant context once through an MCP server that any compliant host can call over JSON-RPC 2.0. The article argues the server should sit in the Industrial DMZ (Purdue Level 3.5), reading only from a historian replica, a UNS DMZ broker or a read-only CMMS mirror. It should not be placed on Level 1 or 2 with access to OPC UA port 4840 or Modbus TCP port 502, and it should withhold PLC write primitives. This boundary aims to prevent prompt injection or hallucinated parameters from changing physical setpoints, and the stated goal is to reduce the 20 to 45 minutes technicians spend diagnosing unplanned stops.",
+  "brief_source": "5c6543320ba133f5",
+  "written_at": "2026-12-14T20:10:15.796810+00:00"
+ },
  "8ce0d9ded283553c": {
   "brief": "The repository marvis-007/openspec-superpower-team, published on GitHub under the MIT license, is an AI team delivery workflow that has no runtime dependencies. It is described as having native support for four agent platforms: Claude Code, Cursor, OpenAI Codex and Google Antigravity. The README lists sections on quick start, a progress whiteboard, the rationale for the approach, platform support, a delivery loop and onboarding for existing projects. It also includes a built-in /team-dashboard offline progress whiteboard that requires no Node installation and opens no port. The repository had 161 stars, 23 forks and one open pull request when the page was captured.",
   "brief_source": "432b87953686bcd3",
@@ -363,6 +368,11 @@
   "brief": "Researchers propose HAFAR, which audits each claim in LLM-generated synthetic user profiles against the user's own behaviour and sorts claims into Supported, Contradicted, Unverifiable, or Label-Unstable categories. A three-gate filter then keeps only reliable users, supported claims, and cross-seed stable labels. On MovieLens-1M, naive augmentation raised Average Recommendation Popularity by 62.1 units and lowered Long-Tail Coverage by 0.025, while NDCG@10 improved by 0.009, so accuracy alone would favour the harmful setting. HAFAR removed 91.3% of the popularity increase and restored Long-Tail Coverage to the no-augmentation level, with NDCG@10 not significantly different from baseline. On Amazon-Books the filtered condition fell below baseline popularity, but the authors note the filter also changed item selection and training length, so the gain is not attributed to filtering alone. The filter operates only on training data and requires no change to the recommender, though only LightGCN was evaluated.",
   "brief_source": "59a1596c98759d5b",
   "written_at": "2026-12-04T19:08:32.561676+00:00"
+ },
+ "8d0fc907d526eb35": {
+  "brief": "Version 2.1.347 of claude-code adds /eval-builder, in beta on paid Claude plans, for testing /code-review against past pull requests to judge a REVIEW.md change. A new check on macOS, Linux and WSL refuses commands that would rm the home folder, the whole disk or a top-level system folder, even in scripts, except on self-hosted runners or with a temporary config folder. Enterprise admins can set inferenceIdpOidc and ANTHROPIC_BASE_URL in managed settings so users sign in through their identity provider without an apiKeyHelper script. Fixes cover auto mode ignoring user input in several cases, WebFetch allow rules not applying to pages read through subagents, and MCP tool lists going missing or stale during a session. Users can also now disable MCP tasks with CLAUDE_CODE_DISABLE_MCP_TASKS=1.",
+  "brief_source": "59fa874796dde5fc",
+  "written_at": "2026-12-14T20:10:09.899466+00:00"
  },
  "8d257cd8f08afbbd": {
   "brief": "Tinker Serving runs checkpoints trained in Tinker as LoRA adapters on the same base model used in training, so the served model matches the trained one. Engineers send requests through OpenAI- and Anthropic-compatible APIs, or token by token using the Inference SDK, and pay per token. No weights need to be merged or deployed. Thinky states it does not use customers' prompts, outputs, or checkpoints to train or fine-tune its models.",

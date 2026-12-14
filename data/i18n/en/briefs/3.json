@@ -179,6 +179,11 @@
   "brief_source": "1a9447dbfa3abfdf",
   "written_at": "2026-12-10T14:11:33.932763+00:00"
  },
+ "363dec2982b52285": {
+  "brief": "The authors argue that current 3D CT report generation benchmarks score only findings and lack reference points, so they add location and size scoring and compare each model against two anchors. The floor is a report written for the wrong patient, which shows how much a score can come from scan-independent habits, and the bar is a modular baseline built from standard components without end-to-end training. Evaluating eleven open-weight models on CT-RATE (n = 1,564) and ten on a German hospital cohort (n = 2,953), the study finds that about half of the published models do not surpass the wrong-patient floor on findings in either cohort. On CT-RATE, only three recent models consistently clear the modular bar, and the gap widens for localization and lesion measurement. Among models built from identical components, end-to-end training improves generalization and lung-lobe localization when visual tokens are pooled inside lesion masks. No evaluated model, including the authors' own, reliably states lesion sizes, and the evaluation code and generated CT-RATE reports are released.",
+  "brief_source": "3b0fcf428b336d1a",
+  "written_at": "2026-12-14T20:10:22.030992+00:00"
+ },
  "36643a2956efec0f": {
   "brief": "Causal language modeling overfits when training data is repeated, which modern recipes do often because compute now outpaces unique data. The authors add denoising objectives, such as span masking that resamples corruptions on every pass, alongside the standard CLM loss. In a scaling study across model sizes, unique data budgets, and repetition counts, they report overfitting reduced by nearly half at negligible cost for single-epoch training. Models can train for more epochs on the same data and reach lower loss than with CLM alone. The gains also reach downstream math reasoning when a small domain corpus is repeated during pretraining or midtraining, and the authors describe the change as a drop-in modification.",
   "brief_source": "99631b33b11965db",
@@ -403,6 +408,11 @@
   "brief": "Researchers examined what happens when models such as successive GPT versions are trained mostly on text produced by their predecessors, which they expect to occur as LLM output fills the web. They found that indiscriminate training on generated data causes irreversible defects, with models gradually losing the tails of the original data distribution. The effect was demonstrated in Gaussian mixture models, variational autoencoders and LLMs. Over generations, learned behaviour converges toward a point estimate with very small variance. The authors argue that genuine human-generated interaction data will become increasingly valuable for training as LLM-generated content spreads online.",
   "brief_source": "c8dca3eeb8aa4eac",
   "written_at": "2026-12-11T12:09:05.920106+00:00"
+ },
+ "3ed42d96398929be": {
+  "brief": "The post argues that scaling AWS Quick beyond a pilot raises new questions about rolling it out to thousands of employees and measuring the value it delivers. It frames Quick as an AI workspace that connects to existing tools and data, running on AWS with enterprise security and governance. The guidance comes from several production deployments, including DXC Technology, which scaled Quick to 115,000 employees in 70 countries. The four dimensions are meant to be worked on together and revisited with each new team or use case, and the article notes that a pilot changes decision-making, users, systems, support, and success criteria. DXC's experience, shared at AWS re:Invent 2026, found that its central AI council slowed new use cases, so it added AI advisors and gave employees dedicated learning time.",
+  "brief_source": "3296c31e12923f60",
+  "written_at": "2026-12-14T20:10:18.402610+00:00"
  },
  "3ed49c6dbf5a7a38": {
   "brief": "aot-llm compiles a quantized GGUF model into a single native executable, or into a C library with the --lib option, with the weights stored in a read-only binary section that the OS maps lazily. The tool supports Llama, Qwen2/2.5, Qwen3, Phi-3 (4k-context variants) and Gemma 3 models, and can fetch GGUF files directly from the Hugging Face Hub. The project states that output matches llama.cpp under greedy decoding for the same GGUF, and it targets first-response latency and packaging rather than raw throughput. Engineers need Rust 1.98 or later, and the benchmarks reported are on an Apple M1 Pro with 8 threads, compared against Ollama 0.34.4.",
