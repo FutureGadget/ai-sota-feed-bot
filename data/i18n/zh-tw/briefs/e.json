@@ -104,6 +104,11 @@
   "brief_source": "67616c02b8595520",
   "written_at": "2026-12-10T07:11:30.858453+00:00"
  },
+ "e6e2ecb83a4f65d6": {
+  "brief": "Mutaprobe 是針對 Vitest、node:test、bun test、Jest 與 Python（pytest／unittest）的變異測試與「AI 測試作秀」偵測工具，只針對 diff 範圍執行。它要處理的問題是 AI 程式碼代理常產出測試：對受測模組做 mock、省略或弱化斷言，甚至刪除授權檢查後測試仍然通過。該工具不複製儲存庫、不修改磁碟上的檔案，也不呼叫 LLM API；在 fixtures/vitest-app 上的本機測量顯示速度快 5.0 倍，且儲存庫越大優勢越明顯。作者表示已在 50 個開源儲存庫上完成端對端驗證，並提供 GitHub Actions 整合：在 PR 留下 Test Truth Score 等報告、可上傳 SARIF 2.1.0，遇到 CRITICAL 發現或分數退步時讓 CI 失敗。",
+  "brief_source": "6d328fd3622ede4a",
+  "written_at": "2026-12-14T14:12:42.036083+00:00"
+ },
  "e82017f5cd83984f": {
   "brief": "語音語言模型需將數秒音訊編碼成數百個聲學 token。研究提出 MSMTP，在訓練時將連續的語音 token 片段以遮罩取代並保留原始位置，使解碼器即使缺少部分聲學歷史，也能學會預測下一個真實 token。推論時，原生輸出頭可從最後一個真實位置與 K 個附加遮罩，一次預測最多 K+1 個 token，解碼器直接採用預測結果並從快取中移除遮罩，無需另設草稿模型或驗證階段。在 VocalNet-8B 上，四個 epoch 的訓練耗時 MSMTP 為 116 GPU 小時，TiDAR 語音改寫版為 161，YLKF 改寫版為 467。在 SEED-TTS 英文與中文上，K=2 時於 NVIDIA H800 的波形合成速度比對應的自回歸基線快 1.34-1.77 倍；在 CosyVoice 2 上英文詞錯誤率與中文字錯誤率分別上升 0.25 與 0.10 個百分點，在 CosyVoice 3 上則分別上升 1.23 與 1.38 個百分點，五位聽者的平均自然度評分介於 4.40 至 4.95（滿分五分）。",
   "brief_source": "12ad03dd1223528e",
