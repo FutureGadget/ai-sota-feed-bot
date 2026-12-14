@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/cost-controls",
-  "source_hash": "fe5e88bffff0490d031cc0ce0af265a750b67963fd8b4472d68c392ddcb8c984",
-  "translated_at": "2026-12-12T18:19:48.680913+00:00",
+  "source_hash": "cc73c57c2233eb7aa8a6be2f4b7b11301991ba2f15ddc3b59437b4bcd09c75d6",
+  "translated_at": "2026-12-14T18:16:53.264935+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "cost-controls",
@@ -34,7 +34,7 @@
       "key": "vendor-spend-controls",
       "title": "供應商主控台新增分析、權限與支出上限",
       "summary": "供應商主控台與多供應商閘道現可針對每位使用者、每個團隊與每個代理的預估支出強制執行上限；Google 新增異常根因分析，Azure AI Gateway 正式推出（GA）並支援計價預算。",
-      "count": 7
+      "count": 8
     },
     {
       "key": "attribution",
@@ -56,6 +56,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-14-claude-enterprise-auto-router",
+      "topic": "cost-controls",
+      "date": "2026-12-14",
+      "title": "Claude Enterprise 的 Auto 路由器根據第一則訊息選擇模型與推理強度，成本大致持平，並未更便宜",
+      "theme": "vendor-spend-controls",
+      "html": "<p>Anthropic 為 Claude Enterprise 推出 beta 版模型路由器。管理員啟用後，Auto 會讀取每個對話的第一則訊息，並從 Haiku 5.5、Sonnet 5.5 或 Opus 5.5 中選出模型，同時決定推理強度（effort）等級。</p>\n<ul><li><strong>刻意採用黏性設計：</strong>對話會固定使用所選模型，因為每個模型各有自己的提示詞快取，對話中途切換模型會以完整輸入價格重新處理整段對話。</li><li><strong>成本（廠商公布）：</strong>整體大致持平。原本預設使用 Sonnet 或 Haiku 的組織，費用往往略為增加。</li><li><strong>政策影響：</strong>啟用 Auto 後，會覆寫這三個模型各自的模型與 effort 限制。</li></ul>\n<p>這項功能的用途是引導前沿模型的支出方向，而非降低支出。全面推行前，建議先在新的 Analytics 頁面中與先前的預設設定比較。</p>",
+      "evidence": [
+        {
+          "sid": "e9c6b6d4486520e1",
+          "title": "Introducing a model router for Claude Enterprise"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
     {
       "id": "2026-12-09-kerf-local-spend-guard",
       "topic": "cost-controls",
@@ -622,8 +642,8 @@
       "title": "A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost"
     }
   ],
-  "entry_count": 26,
-  "latest_entry_date": "2026-12-09",
+  "entry_count": 27,
+  "latest_entry_date": "2026-12-14",
   "solutions": [],
   "obstacles": [
     {
@@ -637,6 +657,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "e9c6b6d4486520e1",
+      "title": "Introducing a model router for Claude Enterprise"
+    },
     {
       "sid": "b96f65aa2dbb1602",
       "title": "Show HN: Run time cost enforcement for AI coding agents – Claude Code and Codex"
@@ -746,7 +770,7 @@
       "title": "New usage analytics and updated spend controls for enterprises"
     }
   ],
-  "updated": "2026-12-09",
+  "updated": "2026-12-14",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -764,58 +788,60 @@
       "themes[1].summary": "8fd8a8e6f8882302",
       "themes[2].summary": "9cd2bb2ac7a4480e",
       "themes[3].summary": "74077a6535df6d7d",
-      "entries[0].title": "ca1a22ed1514e02e",
-      "entries[1].title": "5e4dd5caf19bedf7",
-      "entries[2].title": "0f5928dc1a201f35",
-      "entries[3].title": "9ee77858741532ba",
-      "entries[4].title": "76e2278bc7c0c10d",
-      "entries[5].title": "6d53a9f2d8c94268",
-      "entries[6].title": "3faf27f5f498815d",
-      "entries[7].title": "39fe4df6abb650ea",
-      "entries[8].title": "262dcca4f82dd88a",
-      "entries[9].title": "54bc8656cf83d5fd",
-      "entries[10].title": "3b153dcb05ac485b",
-      "entries[11].title": "4bb925b380efd9ea",
-      "entries[12].title": "1b86a54336056eba",
-      "entries[13].title": "4fccd3fc124284fd",
-      "entries[14].title": "77e3810fcd57b4f1",
-      "entries[15].title": "72f2dfd0bd6e068c",
-      "entries[16].title": "03b32ff4548258aa",
-      "entries[17].title": "554eead40467f799",
-      "entries[18].title": "1a33ba37c8302377",
-      "entries[19].title": "43fc7af89e137939",
-      "entries[20].title": "24e0d78c35ccd69d",
-      "entries[21].title": "3d02c5fcfa8610fe",
-      "entries[22].title": "e923a09596b48a93",
-      "entries[23].title": "dc4bf43817472eaf",
-      "entries[24].title": "b88ac04bd5fb328b",
-      "entries[25].title": "6eba9448fb25d455",
-      "entries[0].html": "3175d51eefbbbca5",
-      "entries[1].html": "65ce7b69cf8ef658",
-      "entries[2].html": "8349d85034676fc2",
-      "entries[3].html": "6814017683aaecb7",
-      "entries[4].html": "7a9057620702d7fb",
-      "entries[5].html": "50cead50e36a7a64",
-      "entries[6].html": "9af7495a9b9065c1",
-      "entries[7].html": "9c00e4586be22148",
-      "entries[8].html": "0f3625248a08c7ac",
-      "entries[9].html": "ad88df3b0d3e185f",
-      "entries[10].html": "26c49a71ab26d96a",
-      "entries[11].html": "c977566532ee37c4",
-      "entries[12].html": "3924ff79e7d9eb72",
-      "entries[13].html": "6f1675923cfc5a3e",
-      "entries[14].html": "03bf2acd5a89ae53",
-      "entries[15].html": "596aff5cb964a14d",
-      "entries[16].html": "8b487dba69698328",
-      "entries[17].html": "faab957118a2ccf3",
-      "entries[18].html": "d4bcf6c191b7c95f",
-      "entries[19].html": "4f037533fe6ed8e8",
-      "entries[20].html": "4f76226818c782cd",
-      "entries[21].html": "aafd5e775e2a103f",
-      "entries[22].html": "c94655effe322388",
-      "entries[23].html": "d626b1258f09aefc",
-      "entries[24].html": "c57e751059d711f2",
-      "entries[25].html": "1dfaf54582d51b9f"
+      "entries[0].title": "cfa3caf338316f22",
+      "entries[1].title": "ca1a22ed1514e02e",
+      "entries[2].title": "5e4dd5caf19bedf7",
+      "entries[3].title": "0f5928dc1a201f35",
+      "entries[4].title": "9ee77858741532ba",
+      "entries[5].title": "76e2278bc7c0c10d",
+      "entries[6].title": "6d53a9f2d8c94268",
+      "entries[7].title": "3faf27f5f498815d",
+      "entries[8].title": "39fe4df6abb650ea",
+      "entries[9].title": "262dcca4f82dd88a",
+      "entries[10].title": "54bc8656cf83d5fd",
+      "entries[11].title": "3b153dcb05ac485b",
+      "entries[12].title": "4bb925b380efd9ea",
+      "entries[13].title": "1b86a54336056eba",
+      "entries[14].title": "4fccd3fc124284fd",
+      "entries[15].title": "77e3810fcd57b4f1",
+      "entries[16].title": "72f2dfd0bd6e068c",
+      "entries[17].title": "03b32ff4548258aa",
+      "entries[18].title": "554eead40467f799",
+      "entries[19].title": "1a33ba37c8302377",
+      "entries[20].title": "43fc7af89e137939",
+      "entries[21].title": "24e0d78c35ccd69d",
+      "entries[22].title": "3d02c5fcfa8610fe",
+      "entries[23].title": "e923a09596b48a93",
+      "entries[24].title": "dc4bf43817472eaf",
+      "entries[25].title": "b88ac04bd5fb328b",
+      "entries[26].title": "6eba9448fb25d455",
+      "entries[0].html": "aed64f13a5b5ebce",
+      "entries[1].html": "3175d51eefbbbca5",
+      "entries[2].html": "65ce7b69cf8ef658",
+      "entries[3].html": "8349d85034676fc2",
+      "entries[4].html": "6814017683aaecb7",
+      "entries[5].html": "7a9057620702d7fb",
+      "entries[6].html": "50cead50e36a7a64",
+      "entries[7].html": "9af7495a9b9065c1",
+      "entries[8].html": "9c00e4586be22148",
+      "entries[9].html": "0f3625248a08c7ac",
+      "entries[10].html": "ad88df3b0d3e185f",
+      "entries[11].html": "26c49a71ab26d96a",
+      "entries[12].html": "c977566532ee37c4",
+      "entries[13].html": "3924ff79e7d9eb72",
+      "entries[14].html": "6f1675923cfc5a3e",
+      "entries[15].html": "03bf2acd5a89ae53",
+      "entries[16].html": "596aff5cb964a14d",
+      "entries[17].html": "8b487dba69698328",
+      "entries[18].html": "faab957118a2ccf3",
+      "entries[19].html": "d4bcf6c191b7c95f",
+      "entries[20].html": "4f037533fe6ed8e8",
+      "entries[21].html": "4f76226818c782cd",
+      "entries[22].html": "aafd5e775e2a103f",
+      "entries[23].html": "c94655effe322388",
+      "entries[24].html": "d626b1258f09aefc",
+      "entries[25].html": "c57e751059d711f2",
+      "entries[26].html": "1dfaf54582d51b9f"
     }
   }
 }

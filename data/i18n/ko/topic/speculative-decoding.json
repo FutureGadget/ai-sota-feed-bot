@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/speculative-decoding",
-  "source_hash": "6c2eebf8f14c2dfe00e2778affedd556166b5c4d8be317efaa94b1355f8817e0",
-  "translated_at": "2026-12-11T18:19:02.403584+00:00",
+  "source_hash": "fd8fe008bbd2d25af298183556bef6881190f366a7ab1887748e9d2cf715bd64",
+  "translated_at": "2026-12-14T18:16:09.108671+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding",
@@ -40,7 +40,7 @@
       "key": "draft-methods",
       "title": "모델과 가속기별로 초안 방식을 고르고 튜닝하기",
       "summary": "초안 방식은 서빙 예산에 맞춰 튜닝하는 워크로드별 선택이다. 최근 연구는 구조화된 출력, 보정된 초안, 반복적인 텍스트에서 채택률을 높이고 초안 생성과 검증을 겹쳐 수행한다.",
-      "count": 12
+      "count": 13
     },
     {
       "key": "agent-context",
@@ -50,6 +50,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-14-draft-length-flips-with-concurrency",
+      "topic": "speculative-decoding",
+      "date": "2026-12-14",
+      "title": "Qwen3.8-27B에서 드래프트 길이 7은 단일 스트림에서 가장 빠르지만, 동시성이 높아지면 길이 2에 뒤진다",
+      "theme": "draft-methods",
+      "html": "<p>Neutree는 RTX Pro 6000 한 장에서 FP8 Qwen3.8-27B용으로 vLLM을 튜닝했다(벤더 보고 수치, 워크로드 하나 기준).</p>\n<ul><li><strong>단일 스트림:</strong> 79.6에서 137.7 tokens/s로 올랐다. 주된 요인은 이동하는 데이터가 줄면서 스텝당 수락되는 토큰이 늘어난 것이다.</li><li><strong>동시성:</strong> 세션당 50 tokens/s 기준 처리 가능 요청 수가 약 14개에서 33~34개로 늘었다. 거부된 토큰도 검증 연산 비용을 쓰기 때문에 드래프트 길이 7은 2에 뒤졌다.</li><li><strong>백엔드:</strong> Marlin은 단일 스트림에서 2.9% 빨라졌지만, 동시성 64에서는 약 24% 느려졌다.</li><li><strong>메모리:</strong> 드래프터와 타깃 간 KV 블록 크기가 맞지 않아 패딩이 낭비됐다. <code>--block-size 64</code>를 적용하자 드래프트 길이 7에서 최대 동시성이 31에서 95로 늘었다.</li></ul>\n<p>서빙하는 동시성에 맞춰 추측 디코딩을 튜닝해야 한다. 일부 개선은 플래그가 아닌 엔진 변경이 필요했다.</p>",
+      "evidence": [
+        {
+          "sid": "8efff3d26c6271d6",
+          "title": "Optimizing Qwen3.8-27B Inference on a Single RTX Pro 6000"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-12-11-zaya-single-forward-self-speculation",
       "topic": "speculative-decoding",
@@ -371,6 +391,13 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-14-vllm-ascend-deepseek-v41-flash",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-12-14",
+      "title": "vLLM Ascend serves DeepSeek-V4.1-Flash at 6,605 tok/s per NPU on 64 Atlas 950 NPUs, with synthetic inputs"
+    },
+    {
       "id": "2026-11-21-rigtune-measured-serving-config",
       "topic": "agent-latency",
       "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
@@ -385,8 +412,8 @@
       "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
   ],
-  "entry_count": 18,
-  "latest_entry_date": "2026-12-11",
+  "entry_count": 19,
+  "latest_entry_date": "2026-12-14",
   "solutions": [],
   "obstacles": [
     {
@@ -396,6 +423,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "8efff3d26c6271d6",
+      "title": "Optimizing Qwen3.8-27B Inference on a Single RTX Pro 6000"
+    },
     {
       "sid": "5c78dedf260d6ba3",
       "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass"
@@ -469,7 +500,7 @@
       "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer"
     }
   ],
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -485,42 +516,44 @@
       "themes[0].summary": "5f1d32f11a2712ff",
       "themes[1].summary": "b733e8d75ab03f92",
       "themes[2].summary": "708dfc705e432f6c",
-      "entries[0].title": "4ab1051475099815",
-      "entries[1].title": "e0b8e41f1ab81edf",
-      "entries[2].title": "8f468708c02850e4",
-      "entries[3].title": "6783d7709584c5d8",
-      "entries[4].title": "1fc3691a21303493",
-      "entries[5].title": "5f63fb6e74be55e8",
-      "entries[6].title": "cbcdc34654afa11d",
-      "entries[7].title": "5048d3b03508b1b6",
-      "entries[8].title": "ff547024d15ba5c0",
-      "entries[9].title": "00e67a641d7c01ad",
-      "entries[10].title": "6b858545729e9e66",
-      "entries[11].title": "884373db7ae802fd",
-      "entries[12].title": "8786d4700d45fb03",
-      "entries[13].title": "847fcf1f6c75beaf",
-      "entries[14].title": "698d8a312f7bef40",
-      "entries[15].title": "081a45f0d217dca2",
-      "entries[16].title": "909deed84a90da5f",
-      "entries[17].title": "28ea3bff58eb937e",
-      "entries[0].html": "968521c2be3b37ff",
-      "entries[1].html": "3c27682775928b1f",
-      "entries[2].html": "a67145966007023f",
-      "entries[3].html": "7998ec6fae5bbc62",
-      "entries[4].html": "ac1294f595d9ac55",
-      "entries[5].html": "02a1b193af52b87a",
-      "entries[6].html": "bd97e675647dcf72",
-      "entries[7].html": "0a371213ac7e6062",
-      "entries[8].html": "26f94245c0544a9b",
-      "entries[9].html": "edd675e2697b8ed6",
-      "entries[10].html": "0c7b5494eadf61b8",
-      "entries[11].html": "901cc06da10ce725",
-      "entries[12].html": "7248515bfb6a7c8a",
-      "entries[13].html": "31c0999f044eab59",
-      "entries[14].html": "e153e831966b557a",
-      "entries[15].html": "ceab62c6000fff65",
-      "entries[16].html": "b178d4a726c93220",
-      "entries[17].html": "3eaaa91fbb2f27ec"
+      "entries[0].title": "fd6fb3c7526a9f2a",
+      "entries[1].title": "4ab1051475099815",
+      "entries[2].title": "e0b8e41f1ab81edf",
+      "entries[3].title": "8f468708c02850e4",
+      "entries[4].title": "6783d7709584c5d8",
+      "entries[5].title": "1fc3691a21303493",
+      "entries[6].title": "5f63fb6e74be55e8",
+      "entries[7].title": "cbcdc34654afa11d",
+      "entries[8].title": "5048d3b03508b1b6",
+      "entries[9].title": "ff547024d15ba5c0",
+      "entries[10].title": "00e67a641d7c01ad",
+      "entries[11].title": "6b858545729e9e66",
+      "entries[12].title": "884373db7ae802fd",
+      "entries[13].title": "8786d4700d45fb03",
+      "entries[14].title": "847fcf1f6c75beaf",
+      "entries[15].title": "698d8a312f7bef40",
+      "entries[16].title": "081a45f0d217dca2",
+      "entries[17].title": "909deed84a90da5f",
+      "entries[18].title": "28ea3bff58eb937e",
+      "entries[0].html": "ac5306869bd2984b",
+      "entries[1].html": "968521c2be3b37ff",
+      "entries[2].html": "3c27682775928b1f",
+      "entries[3].html": "a67145966007023f",
+      "entries[4].html": "7998ec6fae5bbc62",
+      "entries[5].html": "ac1294f595d9ac55",
+      "entries[6].html": "02a1b193af52b87a",
+      "entries[7].html": "bd97e675647dcf72",
+      "entries[8].html": "0a371213ac7e6062",
+      "entries[9].html": "26f94245c0544a9b",
+      "entries[10].html": "edd675e2697b8ed6",
+      "entries[11].html": "0c7b5494eadf61b8",
+      "entries[12].html": "901cc06da10ce725",
+      "entries[13].html": "7248515bfb6a7c8a",
+      "entries[14].html": "31c0999f044eab59",
+      "entries[15].html": "e153e831966b557a",
+      "entries[16].html": "ceab62c6000fff65",
+      "entries[17].html": "b178d4a726c93220",
+      "entries[18].html": "3eaaa91fbb2f27ec"
     }
   }
 }
