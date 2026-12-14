@@ -269,6 +269,11 @@
   "brief_source": "a4b56edd89a7a242",
   "written_at": "2026-12-09T08:10:46.892927+00:00"
  },
+ "ef8ccc98d0a5f868": {
+  "brief": "文章指出，資料表終究需要保留規則：法規如 GDPR 限制個資的保存期限，過期資料也會增加儲存成本，並干擾分析師與 AI 代理的查詢。傳統做法需為每張表撰寫排程的 DELETE 作業與 VACUUM，大規模下形同另一套管線。Auto-TTL 是 Databricks Unity Catalog 受管資料表的一行式保留政策，由 Predictive Optimization 在背景刪除過期資料列並清除儲存中的檔案，支援受管 Delta Lake 表、受管 Apache Iceberg™ 表及 Apache Spark™ Declarative Pipelines 的串流資料表。政策包含以天數表示的到期期限，以及 DATE、TIMESTAMP 或 TIMESTAMP_NTZ 類型的時間欄位。由於 DELETE 與 VACUUM 為非同步執行，各自最多可能延遲三天，加上預設七天的已刪除檔案保留期，資料並不會在第 30 天就從儲存中消失。",
+  "brief_source": "17d6763f9827cfb2",
+  "written_at": "2026-12-14T22:11:05.011264+00:00"
+ },
  "efdfadea931e99bb": {
   "brief": "程式開發代理以迴圈方式運作，每一輪都會把完整對話重新送給模型。在 665 個任務中，96% 的輸入 token 是從上一輪重複而來，因此前綴快取理應有明顯幫助。作者取得 GPU 額度後，重播 OpenHands 在 SWE-bench Verified 任務上錄下的工作階段，讓開啟與關閉快取的兩次執行收到完全相同的請求；所用的 20 個任務中，17 個來自 MiniMax、3 個來自 Claude，此測試並非 SWE-bench 分數。結果顯示，典型請求的首個 token 時間（TTFT）從 0.62 秒降到 0.041 秒，約快 15 倍，但 536 個請求的完整耗時總和只下降 30%，因為讀取提示詞原本只占約三分之一時間。開啟快取後，不到 1% 的 token 是寫入（生成）的，卻占了 96% 的時間。作者隨後在 Modal 租用的 H100 上，以 6 個任務、206 個請求、較長的提示詞另做一次較小規模的測試，以突破第一次 32K token 的上限。",
   "brief_source": "04491c703bf367c4",

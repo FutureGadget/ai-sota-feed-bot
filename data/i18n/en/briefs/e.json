@@ -384,6 +384,11 @@
   "brief_source": "a4b56edd89a7a242",
   "written_at": "2026-12-09T08:09:47.812691+00:00"
  },
+ "ef8ccc98d0a5f868": {
+  "brief": "Auto-TTL replaces the scheduled DELETE and VACUUM jobs that engineers previously had to build and maintain for each table's retention rule. A policy is declared on the table with an expiration period in days and a time-to-live column of type DATE, TIMESTAMP or TIMESTAMP_NTZ, and it can be removed with ALTER TABLE ... DROP ROW DELETION. Predictive Optimization runs DELETE then VACUUM in the background, with a PURGE step in between on tables that use deletion vectors. Because these operations are asynchronous, DELETE and VACUUM can each lag by up to three days, and rows stay reachable through time travel for the deleted-file retention duration, which defaults to seven days. The feature works on managed Delta Lake, managed Apache Iceberg and streaming tables in Spark Declarative Pipelines.",
+  "brief_source": "17d6763f9827cfb2",
+  "written_at": "2026-12-14T22:09:49.189539+00:00"
+ },
  "ef941f27734bd4e9": {
   "brief": "Codex 0.175.0 lets scripts run Cloud tasks with codex exec --cloud, resume existing Cloud threads, and stream results as JSON. The /diff command now shows staged, unstaged, and untracked changes across the whole worktree even when run from a subdirectory, and tui.max_conversation_width can cap conversation width on wide terminals. Agent Plugins can declare hooks in plugin.json through the existing hook approval flow, and /status displays rate limits reported by custom model providers. The release deprecates -c and --config except for legacy configuration keys, and removes the legacy codex cloud and codex apply commands, so engineers should use codex exec --cloud for non-interactive Cloud runs.",
   "brief_source": "6fd9b40541f16ae1",
