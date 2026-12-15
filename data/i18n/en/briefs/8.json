@@ -314,6 +314,11 @@
   "brief_source": "b6282e2ab6f5ca24",
   "written_at": "2026-12-04T21:08:11.868276+00:00"
  },
+ "89da71c6a08ddd3d": {
+  "brief": "The post addresses slow decoding on two AMD Radeon AI PRO R9700 GPUs serving Qwen3.8-27B-FP8, where a 32,768-token history takes 108.4 ms per token with the ROCM_ATTN backend. The default kernel launches only 2 work groups per GPU for one request, so at most 4 of the R9700's 64 compute units are busy while memory and bandwidth sit unused. The author compares six backends (ROCM_ATTN, TRITON_ATTN, ROCM_SEGMENTED_ATTN, ROCM_AITER_UNIFIED_ATTN, ROCM_OCTAVE and ROCM_RDNA_ATTN) that split the history across more work groups to use idle compute units. The figures apply only to this model, precision and GPUs, and split sizes and speed-ups will vary with model, prompt length and hardware.",
+  "brief_source": "fb15184f160af314",
+  "written_at": "2026-12-15T15:09:31.553318+00:00"
+ },
  "89f88b3414548777": {
   "brief": "The paper treats generative writing as learning requirements at two levels: prompt-specific objectives stored as instance keypoints, and recurring requirements stored as meta keypoints in an ontology. For each prompt, LoopWriter mines and retrieves instance keypoints, reconciles them with prior knowledge, and updates a reusable memory based on verification evidence. Regularities that pass validation are added to the ontology, which is then used to reinterpret prompts and build missing keypoints when guidance is incomplete. The authors train LoopWriter-4B with reinforcement learning using reliability-weighted keypoint rewards so the model realizes the selected requirements during generation. On WritingBench and HelloBench, LoopWriter-4B reports the highest overall scores among the systems evaluated, with rankings consistent across evaluators and performance reported as comparable to human-curated guidance.",
   "brief_source": "7f1dda7996b81f01",
@@ -418,6 +423,11 @@
   "brief": "Tinker Serving runs checkpoints trained in Tinker as LoRA adapters on the same base model used in training, so the served model matches the trained one. Engineers send requests through OpenAI- and Anthropic-compatible APIs, or token by token using the Inference SDK, and pay per token. No weights need to be merged or deployed. Thinky states it does not use customers' prompts, outputs, or checkpoints to train or fine-tune its models.",
   "brief_source": "1e96f723def25953",
   "written_at": "2026-12-10T00:10:00.010379+00:00"
+ },
+ "8d78867e5a001129": {
+  "brief": "The paper introduces DescripTok, which makes the vision tokens of large vision-language models readable by describing each token in free-form natural language. It uses a text bottleneck made of a token describer and a token encoder, trained with a learning paradigm meant to yield interpretable and expressive descriptions. According to the work, this allows finer-grained inspection of visual tokens and open-vocabulary steering of visual representations. Performance on downstream tasks stays competitive when the method is applied to the vision encoders of Qwen2.5-VL-7B or InternVL3.5-8B. The authors also report applying it to state-of-the-art vision encoders for open-vocabulary segmentation.",
+  "brief_source": "71e5382443c81595",
+  "written_at": "2026-12-15T15:09:35.529930+00:00"
  },
  "8d8f9536ccbc2d7c": {
   "brief": "The paper argues that rising benchmark scores can mislead when measuring recursive self-improvement, since they do not isolate a model's ability to produce further improvements. It proposes comparing initial and self-modified agents as editors acting on the same targets. Applied to agent harness self-modification across five models and three benchmarks, self-modification raised validation task performance for every model. However, evolved editors did not consistently produce better edits than initial editors, even when selected explicitly for editor advantage, though they did generate fewer tokens per edit. The authors also report that a simple prompt change substantially narrows the advantage of evolved editors claimed in prior work.",

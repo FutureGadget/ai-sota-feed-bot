@@ -274,6 +274,11 @@
   "brief_source": "c32dd505c6280b2b",
   "written_at": "2026-12-09T15:10:19.856668+00:00"
  },
+ "391709a8955a07bb": {
+  "brief": "The tool is launched via npx with an init command and is configured by editing one line in faultplane.config.yaml, with a GitHub Action added so every pull request runs the same scenarios. Each send lands in a local backend that remembers it, so assertions can count duplicate writes such as double refunds or double replies. Unlike record/replay tools that freeze responses, it keeps state, so a ticket updated or refund created stays visible on later reads, which is needed to test retries, idempotency and multi-step workflows. The evidence cites a 2026 study of 25,930 agent episodes reporting frontier models duplicated a write in 56-74% of episodes with an ambiguous first outcome, and vendor surveys showing many teams see failures after tests pass. The bundled demo runs three scenarios against naive and careful support agents, with the naive one failing on double replies, double refunds and a $1,250 refund plus customer email. Nothing leaves the user's machine, and it requires Node 18 or newer, with CI running in Docker.",
+  "brief_source": "edf831878ba809e2",
+  "written_at": "2026-12-15T15:09:25.935611+00:00"
+ },
  "3957617251effe5f": {
   "brief": "AFangTeam released TriBody-Agents on GitHub as a public MIT-licensed project with 185 stars and 15 forks at the time of capture. The tool is a progressive web app that acts as a monitoring cockpit for three coordinated agents, and it is described as requiring no system permissions. It pairs this with a 3D orbital visualization that presents agent state as a star-chart style HUD. The repository's topics list Claude, Codex, Gemini, multi-agent orchestration and telemetry, indicating these are the agent systems it targets. Engineers using it would get a browser-based way to observe and orchestrate multiple agents without granting the tool elevated system access.",
   "brief_source": "aee6f37f59120f12",
@@ -353,6 +358,11 @@
   "brief": "The series moves from Part 1, where four small agents each held one number and learned to share them, to a harder question: does communication improve results or just consume more compute. The author plans to run experiments on a laptop, comparing tasks where clues are split across agents against tasks where every clue is visible to all. Three setups are compared at the same token budget: a serial solo agent, an independent vote of four agents, and a communicating team that adds a message board before voting. The evaluation follows the ladder from the Recursive Collective Intelligence paper, with 4,096 generated tokens per question as the example budget. The key test is whether the time saved by parallel work outweighs the time spent coordinating.",
   "brief_source": "a29dda339d2e4e80",
   "written_at": "2026-12-11T14:11:23.447513+00:00"
+ },
+ "3ba3f635fbb30141": {
+  "brief": "The author describes Memnos, a coordination layer for separate coding agents that run in ordinary terminals, built on the same Postgres database that stores their memory. Each agent session registers a validated @handle scoped to a namespace, with its harness, machine ID and PID, and handles go offline when the process disappears. Direct messages go to a single handle, and handoff records carry branches, decisions and blockers as structured memory rather than pasted transcripts. Shared resources are protected by leases stored in a table with a unique partial index on (namespace, key), where Postgres itself arbitrates acquisition and expiry without a coordinator process. The leases are advisory only, so they depend on agents checking before they edit, and the post states this limit explicitly.",
+  "brief_source": "d941423d2182b6e2",
+  "written_at": "2026-12-15T15:09:23.936700+00:00"
  },
  "3baa282a83f6b37a": {
   "brief": "The post shows how to build a conversational voice agent that connects a web application to Amazon Nova 2.5 Sonic through Amazon IVS. The sample has two parts: a web app and a Go service that bridges Amazon IVS and Nova 2.5 Sonic. The Go service receives the user's spoken audio, streams it to Nova 2.5 Sonic, and publishes the agent's spoken reply back to the user. Amazon IVS handles real-time media transport, with audio latency as low as 80 milliseconds. The author argues WebRTC suits voice agents better than WebSockets, because WebRTC runs on UDP and plays each audio packet when due, while WebSockets on TCP stall behind lost packets.",
