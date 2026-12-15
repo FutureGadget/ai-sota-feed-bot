@@ -3037,6 +3037,18 @@
   "type": "news",
   "url": "https://derbaroser-eng.github.io/art50-marking"
  },
+ "1e8315f87ebad291": {
+  "content_excerpt": "Today we're releasing Diffusers.js , a JavaScript library that runs state-of-the-art diffusion models locally, in your browser. You can generate, edit, and upscale images, make short videos and even compose songs, all on your own GPU powered by custom WebGPU kernels. There's no server and no API key, meaning none of your prompts or generations leave your device. We released Transformers.js in February 2023 to bring 🤗 Transformers to the web. In October 2026 alone, it was downloaded over 24.5 million times on npm. Diffusers was always next on the list, but the technology wasn't ready: Now, that has changed. We recently published @huggingface/kernels : optimized WebGPU kernels on the Hub, tested and benchmarked across real devices. With today's release there are 257 of them, and Diffusers.js builds on them. Each model is implemented directly in JavaScript, so Diffusers.js reads the same checkpoint files Python does, and runs them on your GPU with those kernels. Or, on a page without a bundler, import it from a CDN such as jsDelivr . The examples below work the same way with this import: Diffusers.js is in preview, and its API may change between releases. We recommend pinning the exact version you build against (e.g., with --save-exact ). Diffusers.js needs a browser with WebGPU. For now, we recommend Chrome or Edge (or other Chromium-based browsers), but most major browsers should support WebGPU. The first run downloads the model weights (typically several gigabytes) and caches",
+  "first_seen": "2026-12-15T18:05:45.967491+00:00",
+  "id": "de505f71a5727fd5",
+  "published": "2026-12-15T00:00:00+00:00",
+  "sid": "1e8315f87ebad291",
+  "source": "huggingface_blog",
+  "summary_1line": "Hugging Face releases Diffusers.js in preview, a JavaScript library that runs diffusion models for image, video and music generation locally in browsers via WebGPU, with no server or API key.",
+  "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+  "type": "research",
+  "url": "https://huggingface.co/blog/diffusersjs"
+ },
  "1e87aa7c9f8c718f": {
   "content_excerpt": "I've spent most of 2026 at Earendil, working on the Pi coding agent and Radius , both TypeScript codebases. I've been using Pi the whole time, mainly changing which frontier models I used. With that roughly controlled experiment setup, I looked through 4k sessions and 94k Bash calls across the 6 models I used daily to see how their behavior changed over the year. In short, models have evolved to use Bash more, as they're putting more and more stuff into each tool call. At the same time, each lab has evolved its own dialect. This is pretty visceral to anyone using these models daily. The median time from prompt to final answer increased, but only by 50%. In fact, I was surprised it hasn't increased more. Part of the reason is that models got much better at packing work into fewer round trips. At the start of 2026, most Bash calls just ran a single command. By the end of the year, more than 1 in 4 Bash calls chains multiple commands. I think the most interesting part is how long these chains actually get. A 4+ command chain in one Bash call went from happening once every 300 calls to now every 16th call. The models have also grown more fond of running tests. All three of the latest frontier models ran tests in more than 80% of sessions, compared to in a bit less than half of all my sessions at the start of the year. The output of a failing test suite is a clear signal for the LLM to react to on the next turn, so this increase seems reasonable. Although each model is running wit",
   "first_seen": "2026-12-02T15:07:07.427135+00:00",
@@ -8154,6 +8166,18 @@
   "url": "https://github.com/shengshu-ai/Vidu-S3",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "470c3da240f30e89": {
+  "content_excerpt": "NVIDIA Kumo-Labs Tabular Language Prediction (TLP) is a multimodal large language model that uses NVIDIA Kumo Tabular, a tabular foundation model (TFM) encoder to make predictions on tabular data. It accepts a table together with text describing its columns, contents, and prediction task. It combines these descriptions with knowledge learned during LLM pretraining to guide predictions. In our evaluations, providing relevant descriptions reduced the number of example rows needed for accurate predictions. Kumo-Labs TLP was pre-trained on synthetic data only and is available through our open-source library under the OpenMDW-1.1 license for commercial use. Part of the NVIDIA Kumo Structured model collection, this research model is openly available on Hugging Face, with model code available on GitHub. Much of the world's operational data lives in tables: payments, claims, orders, and patient records. Making predictions from this data often depends on knowledge that sits outside the table. For example, a fraud analyst looking at four labeled payments from a new merchant also knows what each field records, which patterns signal fraud, and which rule the bank changed last week. Despite the abundance of tabular operational data, LLMs struggle to reason over large tables. To ingest tabular data, rows must be ‘textified,’ that is, converted into text format. This process can obscure structure and quickly consume the context window. Agentic approaches that call analysis libraries can be ",
+  "first_seen": "2026-12-15T18:05:45.967491+00:00",
+  "id": "cdbdf14565b5acb5",
+  "published": "2026-12-15T18:00:53+00:00",
+  "sid": "470c3da240f30e89",
+  "source": "huggingface_blog",
+  "summary_1line": "NVIDIA released Kumo-Labs Tabular Language Prediction, a multimodal LLM that pairs a tabular foundation model encoder with text descriptions to make predictions on tables, under the OpenMDW-1.1 license.",
+  "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+  "type": "research",
+  "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
+ },
  "47149a0936f31cbb": {
   "content_excerpt": "An agent skill for creating print-ready PDFs. Lekhan writes a self-contained HTML and CSS document, prints it with headless Chromium, then exports one PNG per page so you can check the layout before you send the file. Designed documents (a one-pager, a report, a proposal) start from templates/document.html and use one .page box per sheet of paper. Drafts and notes can be passed in as Markdown; the script wraps them and lets Chromium paginate. pypdfium2 is used to export page PNGs. If it is missing, the script falls back to pdftoppm from Poppler ( poppler-utils on most Linux distributions, or the Poppler package on Windows). Six samples, each rendered by scripts/render_pdf.py . Every folder under examples/ holds the source.html (or source.md ), the finished PDF, and a preview.png of page 1. All people, companies, and numbers in the samples are fictional. Copy the repository into the skills folder of the agent you use. The folder must be named lekhan so the skill name in SKILL.md matches the path. If the CLI asks which agents to install for, pick the ones you use. If it installs under a different folder name, rename that folder to lekhan . The script prints the page count, paper size, and file size, and writes warnings to stderr when a .page box overflows, content runs into a .page-footer or .foot band, or a font or image fails to load. Decorative art that should bleed off the page can be marked aria-hidden=\"true\" and is skipped by those checks. Follow SKILL.md : plan the pages",
   "first_seen": "2026-12-03T07:09:20.747282+00:00",
@@ -11049,6 +11073,7 @@
   "published": "2026-12-14T16:38:14+00:00",
   "sid": "5f23c3b094b26fc2",
   "source": "arxiv_cs_cl",
+  "summary": "System One models (SOMs) answer a question about a piece of text with a typed answer, such as yes or no, a class label and/or a probability, in a single call. Jev, a hosted SOM by TypeSafe, was released on 15 September 2026. Subsequently, open SOMs followed within weeks, as viable options for text from regulated domains, where data often may not leave the premises. The question is whether an open SOM run locally can replace Jev on regulated and sensitive text with equivalent accuracy and performance. I compared eight SOMs on identical items with frozen questions: Jev and seven open SOMs of 0.3 billion (B) to 27B parameters, on 13 core datasets (27,740 scored items) covering tax statutes, contracts, insurance policies, privacy policies, FDA recalls, pharmacovigilance, biomedical literature, central-bank communication and prompt injection. Two open 27B SOMs matched Jev on the pooled area under the ROC curve (AUROC), with a difference of +0.001 (95% CI -0.012 to +0.013) for Decider and -0.005 (-0.016 to +0.006) for InnerJev. The third open 27B SOM and the two open 9B SOMs trailed by 0.019 to 0.028, and the two SOMs under 1B parameters reached a mean AUROC of 0.63 and 0.69. On 323 peer-reviewed biomedical papers published after the release of every open SOM's base model, Jev and every open SOM of 9B or more reached an AUROC of 0.99 or higher, and on a further 66 papers published after the release of all eight SOMs, they ranked every yes/no pair correctly. Decision thresholds are ",
   "summary_1line": "A benchmark of eight System One models, one hosted (Jev) and seven open models from 0.3B to 27B parameters, across 13 datasets finds open 27B models match Jev on pooled AUROC for regulated text.",
   "title": "Benchmarking hosted and local System One models on regulated and sensitive text",
   "type": "paper",
@@ -12097,6 +12122,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.15411v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
+ "6629947499f0dfbc": {
+  "first_seen": "2026-12-15T18:05:45.967491+00:00",
+  "id": "11ec2b1549a71969",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-14T16:43:15+00:00",
+  "sid": "6629947499f0dfbc",
+  "source": "arxiv_cs_ai",
+  "summary": "Frontier AI agents perform strongly on coding and reasoning benchmarks, yet these advances have not produced reliable decision-making in economically consequential workflows such as digital marketing. We argue that this disconnect reflects a core evaluation gap: existing benchmarks reward closed-form answers or surface file completion rather than professional judgment under coupled budget, channel and compliance constraints. This paper introduces CMO-Bench, a benchmark designed to evaluate AI agents on decision-time marketing judgment across the full digital campaign lifecycle. Developed with senior marketing practitioners and grounded in the IAB Digital Media Buying and Planning Certification, CMO-Bench organizes 160 tasks across six work domains and three campaign stages. Tasks place agents in sanitized offline workspaces with post-hoc outcomes sealed out, while evaluation decouples file-delivery gates from 3,352 evidence-anchored binary criteria that credit valid alternatives. Current results expose a sharp execution-judgment chasm: across 13 frontier systems, agents pass file-delivery gates on 99.4% of attempts, yet mean scores span only 0.1272 to 0.2257 against a 0.9913 expert reference mean. Beyond ranking frontier systems, CMO-Bench provides a diagnostic instrument for closing the gap between fluent deliverable generation and commercially sound decision-making.",
+  "summary_1line": "CMO-Bench is a benchmark of 160 digital marketing tasks that tests whether AI agents make sound campaign decisions, not just produce files, finding agents pass file gates at 99.4% but score only 0.1272 to 0.2257 against a 0.9913 expert mean.",
+  "title": "CMO-Bench: Measuring Marketing Judgment of AI Agents Across the Digital Campaign Lifecycle",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22656v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "662f458f4b052a7a": {
   "first_seen": "2026-12-11T09:07:52.480660+00:00",
@@ -16789,6 +16831,23 @@
   "type": "news",
   "url": "https://blogs.nvidia.com/blog/geonemo-open-toolkit",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "8eddf7d72cac2ccd": {
+  "content_excerpt": "Changes since cli==0.5.1 release(cli): 0.5.2 ( #10190 ) fix(cli): patch minimatch in JavaScript examples ( #10178 ) chore(cli): add deprecation warning for langgraph up and billing notice ( #10110 )",
+  "first_seen": "2026-12-15T18:05:45.967491+00:00",
+  "id": "1a18120e47fb3a7c",
+  "published": "2026-12-15T17:57:10+00:00",
+  "release_highlights": [
+   "release(cli): 0.5.2",
+   "fix(cli): patch minimatch in JavaScript examples"
+  ],
+  "sid": "8eddf7d72cac2ccd",
+  "source": "langgraph_releases",
+  "summary": "Changes since cli==0.5.1 release(cli): 0.5.2 ( #10190 ) fix(cli): patch minimatch in JavaScript examples ( #10178 ) chore(cli): add deprecation warning for langgraph up and billing notice ( #10110 )",
+  "summary_1line": "langgraph-cli 0.5.2 is released, fixing minimatch in JavaScript examples and adding a deprecation warning for the `langgraph up` command plus a billing notice, changes since 0.5.1.",
+  "title": "langgraph-cli==0.5.2",
+  "type": "release",
+  "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.2"
  },
  "8ef904f7ac13ec7e": {
   "content_excerpt": "Looped Transformers deepen computation without adding parameters by iterating a shared block of layers across $R$ rounds, yet running every prompt token through all $R$ rounds inflates time to first token while per-round KV caches limit multi-turn concurrency. Existing remedies either share KV without accelerating prefill or rely on two-stage causal encoder-decoder rewrites rather than the standard Prelude-Core-Coda structure of looped models. We introduce LoopExit, which cuts prefill compute and persistent KV nearly in half without rewriting the three-stage backbone or adding parameters, exiting prefill midway while keeping all $R$ rounds during decoding. During prefill, only the final $w$ prompt tokens enter the remaining Core rounds, attending jointly to each layer's shared midpoint KV and a local window of width $w$, while Coda pairs with Prelude layers in reverse order and processes only the final prompt position without storing a KV cache. Across 144M-770M eight-round dense models, LoopExit lowers decode perplexity by 1.1%-1.4% over standard loops and retrofits pretrained checkpoints within 2%-10% extra tokens. Under matched budgets, it occupies a balanced, lossless operating point relative to same-backbone KV-sharing and heterogeneous looped encoder-decoder baselines. On from-scratch 51B KDA and 69B MLA looped MoEs, LoopExit improves four-benchmark averages by +2.78 and +1.33 points over non-loop baselines while closely matching standard loops. Further analyses confirm",
@@ -22274,6 +22333,18 @@
   "type": "release",
   "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.0"
  },
+ "bcba6ad2d4231baa": {
+  "first_seen": "2026-12-15T18:05:45.967491+00:00",
+  "id": "a6723ef506b273a5",
+  "published": "2026-12-15T18:00:37+00:00",
+  "sid": "bcba6ad2d4231baa",
+  "source": "search_cn_open_weight_labs",
+  "summary": "DeepSeek V4.1 Flash Gets Computer Use App Developer Magazine",
+  "summary_1line": "DeepSeek has added computer use capability to its V4.1 Flash model, according to a web listing that gives no details on how it works or how it performs.",
+  "title": "DeepSeek V4.1 Flash Gets Computer Use",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4wN0J0dUJqTFlVb3J1VGRpU21WaS1lejd2ZDZWa0hXRk5yZnVtZE5CTi1ia1pVN1NoOWhPSFZvRUszSERQSFpGYm9IYlN5YjRQeW45ZXVwZFBFM3dlT0JvWnFUTEVwRXBHYWx5QUJFa25vOGdsdXVDVE05RQ?oc=5"
+ },
  "bcbb126a69565177": {
   "content_excerpt": "This year has seen a huge surge in general-purpose AI agents and harnesses that help humans accomplish various computer-related tasks. As AI agents become more capable, there is an increasing need to run multiple agent tasks or sub-agents concurrently and for humans and agents to work in the same computer workspace. Concurrent execution in the same envi- ronment creates consistency and contention issues. A cleaner way is to run each agent task, and each human, in an isolated virtualized environment forked from a unified base workspace. A key challenge in this forking method is merging the work done in separate virtualized workspaces. We present TMerge, a system for efficient and correct execution of concurrent multi-agent and human-agent collaboration. The key idea is to merge an agent's work by re-executing its cheap tool calls on the latest committed workspace while reusing its expensive model calls: TMerge's validated replay reuses each recorded model reply whose rebuilt input is unchanged and calls the model again only where the input changed. Evaluation results on 40 task groups from OSWorld, WorkBench, AppWorld, TerminalBench, and WebArena show that TMerge outperforms serial execution by 32% on average and existing solutions by up to 61%, while producing results as correct as serial execution.",
   "first_seen": "2026-12-10T03:11:12.950940+00:00",
@@ -24274,6 +24345,23 @@
   "title": "China’s Kimi K3.1 Pro matches Claude Mythos 5 in cyber tests, UK researchers find — and anyone can download it",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONF90dE9VNnNJaEhlczBWQklNM19YY3l0WE9NcVAtaUs1bThUUTBjRGZabl9Td1dZUVF2SjZkMDRDUmpmTXdWRmZoM3Jxa0ZaLUNWUWM4eUFUZV9ZQzYta3NhZ1k2c0hQejZkcGNoYldZWVE5N0VINzdBa2NBa2c5b1dFUnVmRUx1SC1oVnBremlXenJQaUdwTnJhTTd3Q2w2bWdKUURaUk5GOWJKanBCb0JnV1BnaEE?oc=5"
+ },
+ "ce5b87de1a1b4b86": {
+  "first_seen": "2026-12-15T18:05:45.967491+00:00",
+  "id": "ae1c89ffee6e0039",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
+  "published": "2026-12-14T16:11:50+00:00",
+  "sid": "ce5b87de1a1b4b86",
+  "source": "arxiv_cs_ai",
+  "summary": "Cinematic audio source separation, the task of extracting dialogue, music, and effects stems from film soundtracks, is a prerequisite for speech-centric post-production workflows including dubbing, accessibility captioning, and broadcast ASR, yet is limited by the lack of realistic training and evaluation data. Existing synthetic datasets sum stems linearly without production artifacts such as sidechain ducking, where music and effects are attenuated in the presence of speech to protect dialogue intelligibility. Real mixes apply this ducking on the mix bus, so the original stems no longer sum to the output mix. We present CineAudioGen, an agentic pipeline that generates four-stem cinematic training data using a Director-Critic architecture. We also release CineAudioDB, a dataset of real cinematic audio with ground-truth stems from independent filmmakers. Fine-tuning Bandit v2, MRX, and HTDemucs on our data yields considerable improvements on cinematic content compared to baselines.",
+  "summary_1line": "Researchers introduce CineAudioGen, an agentic pipeline generating four-stem cinematic training data with sidechain ducking, and CineAudioDB, a dataset of real film audio with ground-truth stems.",
+  "title": "Cinematic Source Separation with Dialogue-Driven Sidechain Ducking",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22588v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
  "ce69ebcce37561c3": {
   "content_excerpt": "I've used Vercel's agent-browser since it shipped. And I think Chris Tate is a genius for his approach on it. Giving an agent an accessibility outline with stable element refs is a genuinely good idea, and I borrowed that model for myArc. Arc is effectively dead, so I started building myArc to keep the browsing I liked. It pairs Chromium with ungoogled-chromium patches and a fast Rust core. Since I already have the browser, launching a second Chrome for an agent felt wrong. The tabs, sessions, renderer, and accessibility tree are right there, so the CLI and MCP server can live inside it too. Then I ran a benchmark comparing agent-browser 0.45.0 with myArc 2026.12.07.10 on an Apple M5 Pro. Both were opening a webpage with a form and filling it, in a loop 100 times, alternating which tool went first, and checked the expected result every run. agent-browser finished at 129.2 ms median; myArc took 1,686.8 ms , 13× slower. 😮 Why??? The worst offender was fill , at 1,165.4 ms against 16.6 ms. That was the form typing. I had designed it for someone watching the screen. fill typed at roughly 40 ms per character, and the browser compared page outlines 250 ms apart to decide if the page had settled. On top of that, the Unix socket slept 50 ms whenever an idle accept() found no connection. Watching an agent is useful, when you want . In a background window... not so much. The fix in #10 checks whether the Agent Profile window is active on that tab. If it is, myArc keeps the human-paced ",

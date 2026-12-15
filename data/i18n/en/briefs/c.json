@@ -424,6 +424,11 @@
   "brief_source": "a1e1e9b2849173e3",
   "written_at": "2026-12-07T19:15:51.101132+00:00"
  },
+ "ce5b87de1a1b4b86": {
+  "brief": "Cinematic source separation splits film soundtracks into dialogue, music, and effects, a step needed for dubbing, captioning, and broadcast speech recognition, but training data has been scarce. Existing synthetic datasets sum stems linearly and omit sidechain ducking, where music and effects drop under speech, so their stems do not sum to the final mix. The authors propose CineAudioGen, which uses a Director-Critic agentic architecture to produce four-stem training data that includes these production artifacts. They also release CineAudioDB, real cinematic audio with ground-truth stems from independent filmmakers. Fine-tuning Bandit v2, MRX, and HTDemucs on this data yields considerable gains on cinematic content over baselines.",
+  "brief_source": "cac0466ef941046c",
+  "written_at": "2026-12-15T18:11:16.048992+00:00"
+ },
  "ce69ebcce37561c3": {
   "brief": "The author built myArc, a browser that pairs Chromium with ungoogled-chromium patches and a Rust core, and runs the agent CLI and MCP server inside it rather than launching a second Chrome. In a 100-run benchmark on an Apple M5 Pro, myArc 2026.12.07.10 took 1,686.8 ms median against agent-browser 0.45.0's 129.2 ms, mainly because fill typed at human pace and the page settle check waited 250 ms. The fix in #10 detects background windows and switches fill to one-shot Blink InsertText, reduces the settle wait to 30 ms, keeps the renderer warm for 15 seconds, and makes the Unix socket block on accept(). The -q flag skips the snapshot and the new myarc batch command runs several actions against one snapshot. On the rerun with myArc 2026.12.09.1, fill -q fell to 10.1 ms, and a default five-command run took 175.5 ms against agent-browser's 143.7 ms.",
   "brief_source": "d0976962636dadb2",

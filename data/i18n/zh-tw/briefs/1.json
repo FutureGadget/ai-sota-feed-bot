@@ -259,6 +259,11 @@
   "brief_source": "3742887bdeeecab3",
   "written_at": "2026-12-07T01:10:38.508211+00:00"
  },
+ "1e8315f87ebad291": {
+  "brief": "Hugging Face 推出 Diffusers.js，這是一個可在瀏覽器中於使用者自己的 GPU 上本機執行擴散模型的 JavaScript 函式庫，支援生成、編輯與放大圖像，也能製作短影片與編曲。它以自訂 WebGPU kernel 為基礎（目前 @huggingface/kernels 共有 257 個），無需伺服器與 API 金鑰，提示詞與生成內容不會離開裝置。各模型直接以 JavaScript 實作，讀取與 Python 相同的 checkpoint 檔案，用法與 Python 版 🤗 Diffusers 類似，先以 from_pretrained 載入再呼叫 pipeline。目前為預覽版，API 可能在版本間變動，建議鎖定確切版本；需使用支援 WebGPU 的瀏覽器，首次執行會下載數 GB 的模型權重並快取，在 Chrome 啟用 chrome://flags/#enable-unsafe-webgpu 可獲得最佳效能。首個版本提供一組經過整理與測試的模型，列入前會先比對瀏覽器與 Python Diffusers pipeline 以相同種子執行的結果。",
+  "brief_source": "b6b40b274e16041a",
+  "written_at": "2026-12-15T18:11:57.400537+00:00"
+ },
  "1efb4d30f7a130d8": {
   "brief": "跨工作階段服務同一使用者的 LLM 代理依賴持久記憶，其流程包含擷取寫入、更新修訂與問答檢索。擷取階段容易出現記憶幻覺，例如捏造使用者未說過的事實，或把助理的建議誤當成使用者偏好，這些錯誤條目會隨後續更新與檢索擴散，進而影響答案。現有以強化學習訓練的記憶代理只使用最終 QA 準確率等結果獎勵，因此碰巧支援正確答案的幻覺記憶也會獲得獎勵，擷取階段的幻覺缺乏監督。DoubtMem 改為在每個記憶操作執行時進行監督：策略在行動前先驗證候選內容的來源與依據，各操作類型依不同的忠實度面向分別最佳化，且不以下游 QA 作為訓練訊號。在 HaluMem 上，DoubtMem 達到 68.00% 的 QA 準確率與 11.83% 的幻覺率。",
   "brief_source": "c117f36b28707517",
