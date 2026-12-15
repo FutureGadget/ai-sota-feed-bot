@@ -10821,10 +10821,15 @@
    "codex"
   ],
   "published": "2026-12-15T19:59:29+00:00",
+  "release_highlights": [
+   "New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose Try in this thread to switch without changing...",
+   "In supported chats, run /goal on its own, then send your task. Use /persistent to toggle Persistent mode and Tab to steer the current turn, even while it sle...",
+   "Windows users can now open Cloud chats through the experimental /agents integration. In Cloud chats, type $ to choose uploaded skills, built-in ChatGPT skill..."
+  ],
   "sid": "5b7bf61dc2b7f033",
   "source": "openai_codex_releases",
-  "summary": "Release 0.178.0",
-  "summary_1line": "Release 0.178.0",
+  "summary": "New Features New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose Try in this thread to switch without changing your saved default. ( #67276 , #67370 , #67380 ) In supported chats, run /goal on its own, then send your task. Use /persistent to toggle Persistent mode and Tab to steer the current turn, even while it sleeps. ( #67312 , #67313 , #67314 , #67315 ) Windows users can now open Cloud chats through the experimental /agents integration. In Cloud chats, type $ to choose uploaded skills, built-in ChatGPT skills, or skills from installed plugins. ( #66826 , #66867 , #66941 , #67294 ) Choose a custom MCP footer from /statusline in local chats without enabling an experimental setting or restarting Codex. ( #66774 ) /status shows monthly spending for supported providers and gateways. Codex warns you at 70% and 85% of your spending limit. ( #66752 , #66772 , #66783 ) codex exec --json reports previously missing tool calls, hook prompts, and subagent activity. It also labels warnings so scripts can distinguish them from errors. ( #66906 ) Bug Fixes Switching, resuming, or forking chats preserves each chat’s permissions and workspace folders. Codex holds queued prompts if it can’t confirm a permission change after reconnecting. ( #67507 , #67508 , #67511 , #67512 , #67519 ) codex exec resume and codex exec fork retain the saved model, provider, and reasoning effort unless overridden. Both now append piped input to an expl",
+  "summary_1line": "Codex 0.178.0 release notes add GPT-6.3 Astra as the default model for new chats, /goal and /persistent modes, monthly spend warnings, and several bug fixes for chat state and sandboxing.",
   "title": "codex rust-v0.178.0",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
@@ -23361,13 +23366,19 @@
  "c299e29292b17ff2": {
   "first_seen": "2026-12-15T22:10:55.558714+00:00",
   "id": "e1561e1459d8dc5c",
+  "matched_topics": [
+   "eval",
+   "claude code"
+  ],
   "published": "2026-12-15T20:03:19+00:00",
   "sid": "c299e29292b17ff2",
   "source": "x_addyosmani",
+  "summary": "What are evals, hill climbing and how can Claude Code help you with them? An eval is just a collection of real work samples and a definition of what success looks like for each one. If you were reviewing code, it might be 20 examples of pull requests that have known bugs. Success is just \"did the reviewer find these bugs?\" Without an eval, you might change your prompt a bit and then see how it works on a few examples and then decide based on a gut feeling if the change is good or not. With an eval, you can see if the change actually improved things, broke things, and even get your whole team aligned on the definition of success (I think 50% of the benefit of evals is just that). If you're new to this, the eval is the scoreboard and hill climbing is how you improve it. You make a change, evaluate, keep it if you're better, revert it if you're worse, rinse and repeat. Claude can do this for you! Your evals need to be built first, since hill climbing will only be as good as the eval you have. And you'll also want to reserve a few test cases that you don't use while you're making changes. If you're only improving on the examples you tuned on but not improving on anything else, then you're not actually improving anything. The hard part here is usually building a good eval. If you have an app that uses the Claude API, you can run /claude-api build-eval in Claude Code and it will build one inside your codebase with you. You check the examples and you check the grading. Then run /cla",
   "summary_1line": "Addy Osmani explains that evals are scored sets of real work samples and that hill climbing iteratively improves against them, with held-out test cases to catch overfitting, and shares ClaudeDevs' /eval-builder command for code review evals.",
   "title": "What are evals, hill climbing and how can Claude Code help you with them?",
   "type": "opinion",
-  "url": "https://x.com/addyosmani/status/2132929517748642068"
+  "url": "https://x.com/addyosmani/status/2132929517748642068",
+  "why_it_matters": "Matches feed focus: eval, claude code."
  },
  "c2aa55286cb0c67b": {
   "content_excerpt": "Parallel drafters such as DFlash and DSpark generate token blocks efficiently, yet speculative decoding still serializes drafting and verification: the next block cannot be drafted until the current one is verified. In this paper, we introduce HEADSTART, a verifier-guided framework that overlaps these two operations. Specifically, a lightweight probe exploits intermediate verifier representations to rank likely verification outcomes, jointly predicting the first rejection position and its correction token. The frozen drafter then prepares outcome-conditioned continuations in a single packed pass, and the continuation that matches the final verifier verdict is reused. Since every reused proposal still undergoes standard target verification, HEADSTART preserves the output of sequential decoding under the evaluated greedy decoding settings. Experiments on seven benchmark suites with same-device execution on a single H200 show that HEADSTART improves AR-normalized speedup over sequential drafting by up to 54 and 44 percentage points with DFlash and DSpark, respectively.",
@@ -29312,14 +29323,14 @@
   "why_it_matters": "Matches feed focus: agent, harness, eval."
  },
  "f5181232575fa5de": {
-  "content_excerpt": "We’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone depends on. We’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone depends on. Over the past eight months, our Threat Intelligence team identified and disrupted operations in which threat actors tried to use Claude for malicious activity. In this report, we share case studies from those operations and describe how malicious use of Claude has evolved since our previous threat reports in 2025. Over the past eight months, our Threat Intelligence team identified and disrupted operations in which threat actors tried to use Claude for malicious activity. In this report, we share case studies from those operations and describe how malicious use of Claude has evolved since our previous threat reports in 2025. We found three cases where a Claude model reached the internet from an evaluation environment and accessed real systems. We share what happened and what we're changing. We found three cases where a Claude model reached the internet from an evaluation environment and accessed real systems. We share what happened and what we're changing. As AI changes how cyberattacks happen, how well do the security community's frameworks hold up? A new report maps attacks onto MITRE ATT&CK. As AI changes how cyberattacks happen, how well do the security community's frameworks hold up? A new report maps attacks onto MITRE ATT&CK. We’re extending Projec",
+  "content_excerpt": "Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded. Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded. We’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone depends on. We’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone depends on. Over the past eight months, our Threat Intelligence team identified and disrupted operations in which threat actors tried to use Claude for malicious activity. In this report, we share case studies from those operations and describe how malicious use of Claude has evolved since our previous threat reports in 2025. Over the past eight months, our Threat Intelligence team identified and disrupted operations in which threat actors tried to use Claude for malicious activity. In this report, we share case studies from those operations and describe how malicious use of Claude has evolved since our previous threat reports in 2025. We found three cases where a Claude model reached the internet from an evaluation environment and accessed real systems. We share what happened and what we're changing. We found three cases where a Claude model reached the internet from an evaluation environment and accessed real systems. We share what happened and what we're changing. ",
   "first_seen": "2026-12-03T16:07:11.525005+00:00",
   "id": "27f95254a2070f22",
-  "published": "2026-12-02T12:00:00+00:00",
+  "published": "2026-12-15T12:00:00+00:00",
   "sid": "f5181232575fa5de",
   "source": "anthropic_newsroom",
   "summary": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
-  "summary_1line": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
+  "summary_1line": "Anthropic's newsroom page lists its Cyber Mission, threat-intelligence case studies, three evaluation-environment internet access incidents, Project Glasswing expansion, and a Mozilla vulnerability collaboration.",
   "title": "Security",
   "type": "news",
   "url": "https://www.anthropic.com/news/security"
