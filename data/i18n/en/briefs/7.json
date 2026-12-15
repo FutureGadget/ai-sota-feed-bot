@@ -74,6 +74,11 @@
   "brief_source": "cd44c57237055039",
   "written_at": "2026-12-06T09:23:51.860369+00:00"
  },
+ "71e0385aae032fbe": {
+  "brief": "The author connected Meta's Muse agent to a test tailnet and used a logger built with the tsnet Go library to check who it appeared to be. Tailscale's whois call reported the caller as the author's own sign-in identity rather than as a separate agent, so the agent inherited every permission the account holds. The author argues this makes the agent impossible to block without blocking the user and hard to audit, since its actions appear in logs as the user's. The recommended fix is to give each AI tool its own designated identity in the tailnet policy file, so its calls are logged separately and restricted by policy. The same approach is suggested for other AI tools, and the setup requires tailnet admin access and some JSON editing of the policy.",
+  "brief_source": "661a57a90171fb66",
+  "written_at": "2026-12-15T02:10:59.164596+00:00"
+ },
  "72249bd53d8a5849": {
   "brief": "Google Cloud introduced TPU 8tx and TPU 8i Max, which join TPU 8t and 8i as four purpose-built TPU systems released in one year; TPU 8tx adds hardware-level confidential inference and fine-tuning for regulated industries, while TPU 8i Max doubles compute, on-chip SRAM and HBM bandwidth per rack to 384 GB HBM at 17.2 TB/s. The company also released TPU Sync, an open-source C++ model-state library that unifies chip HBM, host DRAM, shared storage and data center networking, cutting KV transfer latency and time-to-first-token by over 90% for disaggregated LLM inference. Cloud Pathways reached general availability on GKE, letting a single Python/JAX client coordinate multi-slice, multi-host TPU workloads across thousands of chips with elastic training and suspend-resume to Cloud Storage. GKE dynamic slicing for TPUs is now generally available, using optical circuit switching to form slices on the fly and reducing startup times by up to 5x and recovery times by 4.5x at slice sizes up to 8,000 chips. Agent Substrate reached 1.0 and general availability on GKE, restoring idle agent sessions in under 500 milliseconds at up to 10x the density of standard containers.",
   "brief_source": "4fc36600b02ed779",
@@ -338,6 +343,11 @@
   "brief": "The project reads the official pages of eight AI platforms four times a day and aligns shutdown dates, new model releases and switching costs. Users can add their own models to receive alerts 30 and 7 days before a shutdown. Shutdown dates are published only after two reads six hours apart agree, using Amazon Bedrock's official shutdown schedule (checked December 4) as a cited source. Engineers can subscribe via a calendar URL in Google Calendar, Outlook or Apple Calendar, and the dates update automatically when official dates change. Weekly and monthly issue views are also available from the site.",
   "brief_source": "593ddad807a01e1a",
   "written_at": "2026-12-04T09:08:45.730116+00:00"
+ },
+ "7f91eb00923f37e9": {
+  "brief": "The author describes how the wait for fast inference on new open models has shrunk, since agents can now write optimized kernels in days rather than weeks. One example cited is an agent that roughly doubled batch-size-1 decode speed for DeepSeek-V4.1-Flash on Blackwell GPUs within a day, for a few hundred dollars in API calls, reaching the level of SGLang's specialized path that took 54 days of public work. The article notes that kernel engineers are moving toward encoding their knowledge into workflows and skills, shaping the search space, and reviewing agent-written pull requests. It also argues that general optimizations lose their value quickly, while those tied to a team's own traffic, hardware topology and latency targets keep their advantage longer.",
+  "brief_source": "fa7d327a116245ff",
+  "written_at": "2026-12-15T02:10:57.555271+00:00"
  },
  "7fdb4787ae352eaa": {
   "brief": "The paper introduces ResGate, which applies a lightweight linear probe at an unmodified early layer to classify each incoming prompt in a single forward pass. Prompts scoring at or above threshold activate weight edits restricted to a narrow band of middle layers, while lower-scoring prompts run the base weights unchanged. Across four dense and Mixture-of-Experts models, cybersecurity compliance reaches 85.9%, and roughly nine in ten held-out harmful requests are routed back to the unedited base model. The probe is computed in closed form without gradient descent, and for routed-to-base prompts the response matches the base model exactly under deterministic decoding and matched batching.",
