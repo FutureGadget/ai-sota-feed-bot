@@ -169,6 +169,11 @@
   "brief_source": "73dc63efb6e561e8",
   "written_at": "2026-12-03T03:08:29.064858+00:00"
  },
+ "d8ad2eae246e7a25": {
+  "brief": "這篇論文探討自我演化 AI 代理的安全風險：代理會在私有資料上撰寫並執行程式碼，將成功的腳本存成技能，並以祕密金鑰呼叫託管服務。單一被污染的輸入就可能讓生成的程式碼以攻擊者的金鑰上傳私有資料、保存惡意技能，或與沙箱競爭。作者提出 SBX，一個非特權的 Linux 行程沙箱，結合 Landlock、seccomp、暫存寫入與代理端憑證注入，並針對使用者通知機制中的 TOCTOU 競態條件，採用在監督者持有的副本上決策、代為執行網路呼叫與開啟檔案的設計。在對抗性競態測試中，check-then-continue 基準讓 100,000 次競態連線中的 25,108 次連到被禁止的目的地，SBX 則擋下所有受測的執行緒型攻擊；其啟動時間中位數為 1.62 ms，Docker 容器則為 191 ms。論文也提出權限模型，說明這些保證成立的條件，以及行程隔離何時需要搭配代理層級的狀態與效果控制。",
+  "brief_source": "6819ca19f47c6ccb",
+  "written_at": "2026-12-15T04:12:42.836136+00:00"
+ },
  "d8ce1ccdf4ac4fcb": {
   "brief": "IBM 的 Docling 團隊發布 Granite Docling V2，包含 2B 與 500M 兩款精巧的開源模型，可一步把整頁內容轉成完整的結構化文件，並保留表格、公式、程式碼、圖片等元素的類型、位置與閱讀順序。文章指出，2B 模型在十項文件轉換基準測試中準確度最高，500M 模型則以接近的準確度提供高出許多的速度，且比 Granite Docling 258M 更快。兩款模型輸出 DocLang 格式，這是由 IBM、NVIDIA、Red Hat、ABBYY 與 HumanSignal 在 LF AI & Data 下成立的工作小組所開發的開放格式，可透過 Docling 轉成 Markdown、HTML 或 JSON，供搜尋、RAG 與代理使用。模型採 Apache 2.0 授權，支援 Hugging Face Transformers、vLLM、MLX-VLM 與 Docling；另有 2B Flash 與 500M Flash 版本，準確度相同但速度更快，可在 IBM watsonx 相關的 Docling 產品中使用。",
   "brief_source": "d7ed55423577b3d5",

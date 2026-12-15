@@ -324,6 +324,11 @@
   "brief_source": "58cea7c6aa42dcc3",
   "written_at": "2026-12-07T14:11:27.731121+00:00"
  },
+ "ada40f2a3d0f42f0": {
+  "brief": "The authors release QVăn-30B, a single-repository model of about 29B parameters that combines a LoRA-merged PhoWhisper-large speech encoder, a Qwen3.8-27B backbone expanded by 6,144 Chu Nôm ideographs, and a 6-tone prosody projector paired with 48 kHz VieNeu-TTS-v3-Turbo. The model reduces Chu Nôm token fertility from 1.118 to 0.950 tokens per character, a 1.177x improvement. On held-out H100 NVL benchmarks it reaches 16.83% CER on NomNaOCR woodblocks, 16.56% CER on Nôm to Quốc ngữ, and a 95.56% empty-system-prompt guardrail pass rate. The authors also describe a Triton TurboQuant kernel that compresses only attention KV tensors, giving 5.172x KV compression and 16.31 tokens/s end-to-end throughput. Documented v1.0 limitations include Whisper 30-second padding hallucination in zero-shot audio-in ASR and over-decomposition of Vietnamese reduplicatives into single characters, which the authors plan to address in v1.1.",
+  "brief_source": "5426a5420a238372",
+  "written_at": "2026-12-15T04:10:07.419992+00:00"
+ },
  "adb11d28a2b533cb": {
   "brief": "The authors introduce Column-wise Mixture of Experts (CMoE), which splits each feedforward weight matrix column-wise across E experts and uses a router to activate only k of them per token, reducing compute and weight data movement by k/E. They apply the same routing idea to multi-head attention by treating heads as experts. A logit biasing technique encourages routers to reuse the same experts across consecutive tokens, which adds data movement savings beyond the sparsity baseline. Tests on 1B-parameter LLaMA 2 and Falcon models at 50% and 75% sparsity show compute and data movement savings with only a modest perplexity cost. The authors report that these savings and end-to-end inference speedups hold for models from 250M to 13B parameters.",
   "brief_source": "9fc20ff7172dd68e",
