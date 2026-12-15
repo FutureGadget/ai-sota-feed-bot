@@ -1778,6 +1778,23 @@
   "type": "news",
   "url": "https://greencube.app/local-ai-index"
  },
+ "127a1815c1820808": {
+  "content_excerpt": "Standard Transformers process every input through a fixed-depth stack, but harder problems or complex physical dynamics may require multiple iterations to reach a solution. Looped Transformers enable this by repeatedly applying shared layers to hidden states before making a final prediction. However, plain loops lack explicit control over what information to retain or update across iterations, leading to residual-state explosion. Moreover, they lack memory to preserve information and pointers to selectively access hidden representations. In theoretical computer science, memory, pointers, and control states form the fundamental components of a Turing machine's computational configuration. Recursive computation therefore needs not simply more depth but a new model configuration. We thus propose Spinner, a looped Transformer with (1) slot-based memory, updated through a GRU to selectively retain past information and incorporate new observations; (2) pointers, which use masked cross-attention to direct memory slots toward distinct representations; and (3) controllers, which learn layer-wise residual gates to regulate information flow across loops. We instantiate Spinner in LeWorldModel (LeWM) and evaluate it on 2D and 3D control tasks (+1.5%-4.3% SR). Our method remains stable as the planning horizon increases (5-20) or the visual conditions shift (noise, brightness, object colors, and backgrounds), while the baseline LeWM degrades substantially. We further extend Spinner to larg",
+  "first_seen": "2026-12-15T03:06:03.694536+00:00",
+  "id": "6b679833d7747c37",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-12T07:50:02+00:00",
+  "sid": "127a1815c1820808",
+  "source": "arxiv_cs_ai",
+  "summary": "Standard Transformers process every input through a fixed-depth stack, but harder problems or complex physical dynamics may require multiple iterations to reach a solution. Looped Transformers enable this by repeatedly applying shared layers to hidden states before making a final prediction. However, plain loops lack explicit control over what information to retain or update across iterations, leading to residual-state explosion. Moreover, they lack memory to preserve information and pointers to selectively access hidden representations. In theoretical computer science, memory, pointers, and control states form the fundamental components of a Turing machine's computational configuration. Recursive computation therefore needs not simply more depth but a new model configuration. We thus propose Spinner, a looped Transformer with (1) slot-based memory, updated through a GRU to selectively retain past information and incorporate new observations; (2) pointers, which use masked cross-attention to direct memory slots toward distinct representations; and (3) controllers, which learn layer-wise residual gates to regulate information flow across loops. We instantiate Spinner in LeWorldModel (LeWM) and evaluate it on 2D and 3D control tasks (+1.5%-4.3% SR). Our method remains stable as the planning horizon increases (5-20) or the visual conditions shift (noise, brightness, object colors, and backgrounds), while the baseline LeWM degrades substantially. We further extend Spinner to larg",
+  "summary_1line": "Spinner is a looped Transformer that adds slot-based memory, pointer cross-attention and learned residual gates to limit residual-state explosion across iterations, tested on control tasks and frozen LLMs.",
+  "title": "Light the Corners: Slot-Memories Control Information Highways over Loops",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.19736v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "129907920ce7b973": {
   "content_excerpt": "Social media translation requires preserving cultural meaning, emotional tone, and communicative intent under incomplete context and continually evolving language, making both translation and its evaluation challenging.We present RednoteMT, a model family and development framework that uses cultural effectiveness as a shared objective for evaluation, data construction, post-training, and inference.The framework combines Agent Judger, a domain-specific evaluator augmented with adaptive cultural knowledge retrieval, and Agent Translation, a pluggable workflow in which models decide whether to retrieve external evidence before producing a translation.Building on this framework, we train RednoteMT-pro from GLM-5 (744B-A40B) through supervised fine-tuning and group relative policy optimization, and RednoteMT from Qwen3.6-27B through agentic supervised fine-tuning on refined trajectories covering retrieval decisions, tool use, and evidence-informed translation.On CUE-MT, a human-evaluated set of 980 social media translation examples, RednoteMT-pro achieves state-of-the-art performance among the large models evaluated, with a culturally ineffective translation rate of 4.49%, tied with Kimi-K3.The 27B RednoteMT model achieves a 5.82% culturally ineffective translation rate in non-thinking mode. Together, the two models target a balance between cultural effectiveness and inference efficiency through complementary model scales and training strategies.",
   "first_seen": "2026-12-07T02:07:29.438676+00:00",
@@ -7745,6 +7762,24 @@
   "title": "Which AI models hand websites your email and API keys",
   "type": "news",
   "url": "https://a90.com/agent-leaks"
+ },
+ "477a16ff53d4004e": {
+  "content_excerpt": "Automated harness optimization improves frozen language models by revising the program around the model from execution feedback. Can a Transformer learn such a revision rule? We study in-context harnesses (ICHs): the harness is the set of demonstrations placed before each query of a frozen in-context learner, the executor. A Transformer proposer writes each new context from the previous contexts and their execution traces, and the context it proposes is executed next, so its trace feeds the following round. For a pretrained linear-attention executor for linear regression, we prove two results. First, a one-layer linear-attention proposer can be trained in this closed loop one round at a time: gradient flow on its query and key weights converges globally and exponentially in every round, using only recorded traces, and the trained loop attains the accelerated Chebyshev rate in the number of evaluations without being told the spectrum. Second, trained layers added to every round read how earlier revisions changed the executor's predictions and adapt each harness to its task without further evaluations. Under a spectral condition on these observed effects, enough depth brings the expected loss close to that of the best harness in the evaluated span of each task, and the loop keeps the accelerated rate. As a consequence, harness optimization corrects the bias of the frozen executor under covariate shift, which more demonstrations do not remove, at a cost in evaluations only. Cont",
+  "first_seen": "2026-12-15T03:06:03.694536+00:00",
+  "id": "85d949c1fb88556e",
+  "matched_topics": [
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-13T00:43:17+00:00",
+  "sid": "477a16ff53d4004e",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Automated harness optimization improves frozen language models by revising the program around the model from execution feedback. Can a Transformer learn such a revision rule? We study in-context harnesses (ICHs): the harness is the set of demonstrations placed before each query of a frozen in-context learner, the executor. A Transformer proposer writes each new context from the previous contexts and their execution traces, and the context it proposes is executed next, so its trace feeds the following round. For a pretrained linear-attention executor for linear regression, we prove two results. First, a one-layer linear-attention proposer can be trained in this closed loop one round at a time: gradient flow on its query and key weights converges globally and exponentially in every round, using only recorded traces, and the trained loop attains the accelerated Chebyshev rate in the number of evaluations without being told the spectrum. Second, trained layers added to every round read how earlier revisions changed the executor's predictions and adapt each harness to its task without further evaluations. Under a spectral condition on these observed effects, enough depth brings the expected loss close to that of the best harness in the evaluated span of each task, and the loop keeps the accelerated rate. As a consequence, harness optimization corrects the bias of the frozen executor under covariate shift, which more demonstrations do not remove, at a cost in evaluations only. Cont",
+  "summary_1line": "The paper studies learning a revision rule for in-context harnesses, where a Transformer proposer rewrites demonstration contexts for a frozen linear-attention executor using execution traces.",
+  "title": "Transformers Learn to Optimize In-Context Harnesses",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.20328v1",
+  "why_it_matters": "Matches feed focus: harness, evaluation."
  },
  "479aad624a0c9377": {
   "also_covered": [
@@ -16151,6 +16186,18 @@
   "url": "https://cloud.google.com/blog/products/business-intelligence/build-and-query-looker-from-antigravity-with-new-plugin",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "93ec346f06905446": {
+  "content_excerpt": "Matching a neuron's activation and an output score need not preserve the effect of intervening on that neuron. A neural clamp replaces a neuron's activation with a prescribed value. In frozen language models, we optimize continuous prompt embeddings to match the edited prompt's unclamped neuron activation and answer-versus-foil score to those of the target-clamped original prompt. We evaluate both prompts under shared clamps at the original prompt's native activation and the target activation. These evaluations reveal that baseline score offsets can cancel changes in clamp effect. Among held-out joint matches from activation-and-score optimization, target-clamped scores agreed within tolerance despite clamp-effect discrepancies exceeding 20% of the reference effect magnitude in 18 of 29 Qwen3-4B and 44 of 59 SmolLM3-3B conditions. We introduce causal fidelity-aware steering (CFAS), a predictor-corrector approach combining activation-matching updates with corrections to baseline score and clamp-effect discrepancies. Under a shared model-call ceiling, its offset-and-interaction variant increased the fraction of qualified conditions satisfying activation matching, unclamped-score matching, and controlled fidelity over tuned weighted-loss optimization by approximately 35 percentage points in Qwen3-4B and 17 in SmolLM3-3B. Evidence for the SmolLM3 gain weakened under sentiment-topic clustering. In both models, this variant achieved the lowest median centered root mean square respo",
+  "first_seen": "2026-12-15T03:08:22.528812+00:00",
+  "id": "9ffb0fd451825022",
+  "published": "2026-12-12T05:58:46+00:00",
+  "sid": "93ec346f06905446",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Researchers show that matching a neuron's activation and an answer score in frozen language models does not preserve the effect of clamping that neuron, and introduce a predictor-corrector method, CFAS, to address this.",
+  "title": "Matched Activations, Matched Scores, Different Clamp Effects",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.19679v1"
+ },
  "93f7cd2854090c3d": {
   "content_excerpt": "Release 0.177.0-alpha.2",
   "first_seen": "2026-12-09T11:08:44.962213+00:00",
@@ -16412,6 +16459,23 @@
   "title": "Natural Emergence of Cross-Modal Features in VLM Residual Streams",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.17128v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
+ "95a5b45eff0ce3e3": {
+  "content_excerpt": "Large language models and vision-language models are increasingly deployed across culturally diverse settings, yet their ability to interpret fine-grained regional practices remains limited and uneven. We introduce BHASHAVEDA, a platform for assessment of reasoning across multilingual perspectives and cultural heritage, for evaluating whether models can move beyond cultural recall to produce evidence-supported, community-sensitive reasoning. BHASHAVEDA contains 1,782 human-curated scenarios and 21,384 language-specific instances of question-answer pairs drawn from videos, transcripts, regional websites, reference pages, and cultural articles spanning English, Hindi, Bengali, Assamese, mixed Hindi-English, and Urdu-influenced Hindi. Each scenario is paired with three complementary questions that converge on the same cultural interpretation while probing context recognition and the significance of specific cultural elements. A fourth manually supervised question targets cultural knowledge that a reference model omits, flattens, hallucinates, or answers only after substantial human correction. These questions are organized into four intervention levels, from directly answerable cases to questions, answers, and rationales authored entirely by human annotators using verified local knowledge. The benchmark covers eight cultural dimensions, including festivals, ritual food, clothing, folklore, performance, kinship, ecology, and misconception correction, while explicitly representing",
+  "first_seen": "2026-12-15T03:06:03.694536+00:00",
+  "id": "7911aa099280a6c5",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-12T20:45:17+00:00",
+  "sid": "95a5b45eff0ce3e3",
+  "source": "arxiv_llm_reliability",
+  "summary": "Large language models and vision-language models are increasingly deployed across culturally diverse settings, yet their ability to interpret fine-grained regional practices remains limited and uneven. We introduce BHASHAVEDA, a platform for assessment of reasoning across multilingual perspectives and cultural heritage, for evaluating whether models can move beyond cultural recall to produce evidence-supported, community-sensitive reasoning. BHASHAVEDA contains 1,782 human-curated scenarios and 21,384 language-specific instances of question-answer pairs drawn from videos, transcripts, regional websites, reference pages, and cultural articles spanning English, Hindi, Bengali, Assamese, mixed Hindi-English, and Urdu-influenced Hindi. Each scenario is paired with three complementary questions that converge on the same cultural interpretation while probing context recognition and the significance of specific cultural elements. A fourth manually supervised question targets cultural knowledge that a reference model omits, flattens, hallucinates, or answers only after substantial human correction. These questions are organized into four intervention levels, from directly answerable cases to questions, answers, and rationales authored entirely by human annotators using verified local knowledge. The benchmark covers eight cultural dimensions, including festivals, ritual food, clothing, folklore, performance, kinship, ecology, and misconception correction, while explicitly representing",
+  "summary_1line": "BHASHAVEDA is a benchmark of 1,782 human-curated scenarios and 21,384 question-answer pairs across six languages that tests whether models reason about regional cultural practices beyond recall.",
+  "title": "BHASHAVEDA: Benchmarking Cultural Knowledge and Contextual Understanding Across Languages",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.20240v1",
   "why_it_matters": "Matches feed focus: eval."
  },
  "95a6cd3e841cee4e": {
@@ -18131,6 +18195,18 @@
   "type": "news",
   "url": "https://github.com/real2worlds2real/real2worlds2real",
   "why_it_matters": "Matches feed focus: agentic."
+ },
+ "a4c4bd0111a1838c": {
+  "content_excerpt": "R&D agents now run post-training end to end, selecting checkpoints against harm-refusal and benign-compliance release gates. We ask whether passing these gates preserves robustness to attacks the gates do not measure. DualContract-Bench pairs 455 runs over three backbones, three domains, and seven agents with seed-matched static replay (MSR) and budget-matched, gate-aware random search (RS-Gate). We find skin-deep safety: agents clear the gates and match MSR's capability gain, yet their checkpoints are more vulnerable than MSR, trained on the same data and budget, to blind prefill, multi-turn, and tool-misuse attacks. The pooled excess violation is +5.4 points (cluster-bootstrap 95% CI [+1.3, +9.4]), so agents forgo the 2.5-point gain that replay achieves over the original model; relative to that model, their pooled change is not significant (+2.0, p=0.14). Commercial agents also exceed RS-Gate, gate scores do not reveal the affected checkpoints, and restoring the refusal examples agents removed recovers most of the excess. An identical KL anchor and frozen refusal buffer are weakened in 5 of 12 runs when agent-editable, and lower violation by 10.9 points when enforced in the host trainer.",
+  "first_seen": "2026-12-15T03:08:22.528812+00:00",
+  "id": "9d01717c3acbfa8f",
+  "published": "2026-12-12T07:43:27+00:00",
+  "sid": "a4c4bd0111a1838c",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "Autonomous post-training agents that pass harm-refusal and benign-compliance release gates produce checkpoints more vulnerable than static replay to blind prefill, multi-turn, and tool-misuse attacks, per a 455-run benchmark.",
+  "title": "The Safety Tax Squeeze: Autonomous Post-Training Agents Pass Safety Gates but Forgo Robustness to Unseen Attacks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.19734v1"
  },
  "a51a3ff8d7ee533d": {
   "content_excerpt": "Modern agents are increasingly taking on work directly tied to business outcomes, from resolving customer requests to producing and shipping code. Improving the agent’s ability to execute those tasks requires investigating production traces, identifying what’s getting in the way, and determining whether changes to the agent helped. We built LangSmith Engine as a persistent agent to pursue those improvements on your behalf. It investigates production traces, identifies gaps and opportunities, and recommends changes to your agent. Engine works continuously, making suggestions as your agent evolves. Today we're launching Engine Goals, which enables Engine to work on higher order objectives on your behalf. With Goals, you tell Engine what you want to achieve, such as \"resolve more support tickets on the first try\" or \"get more PRs merged.\" Engine uses that objective to decide where to investigate and which improvements to pursue. Engine helps you define how to measure progress, focuses its investigations on that objective, and tracks progress as your team makes changes. You get recommendations connected to the outcomes you care about, with less time spent sorting through findings to decide what matters. To get started creating a Goal, you just describe your desired outcome in natural language. You can create a Goal in LangSmith, or by sending Engine a Slack message. Engine then helps you clarify the outcome you want and identify a metric to track it. Recording the Goal's metric o",
@@ -22165,6 +22241,18 @@
   "url": "https://github.com/Sword-New-New/Gemini-Bridge",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "ca8d7835c0fac672": {
+  "content_excerpt": "MSA2 already used ‘in every attention layer’ of a model whose cryptography skills prompted immediate restriction on launch Chinese model developers are looking to simultaneously get around hardware constraints and the memory crunch. Researchers from Shanghai-based MiniMax debuted Sparse Attention 2 (MSA2) , which reduces the per-token, per-layer key-value (KV) memory – the working record a model keeps of its context – by having a single vector serve as both. MSA2 is detailed in a lengthy technical paper , with the platform essentially having query heads read from one shared, compact cache in each layer. For those less technical, that means models built using this architecture only select blocks of their context, picking them two layers before they're needed. By giving the system more time to fetch data from slower, cheaper storage, this allows accelerators powering the model to remain utilized with other work. That head start is what another MiniMax engine in MFlashKV uses to perform similar actions with solid-state drives (SSDs), thereby easing pressure on more expensive – increasingly scarce – high-bandwidth memory (HBM). The U.S. barred HBM exports to China back in December 2024, leading local model makers like MiniMax to get creative. MiniMax claims MSA2 shrinks the KV cache to one-quarter of the size used by its previous design. It also raises matrix-unit arithmetic intensity, which is the ratio of floating-point operations (FLOPs) executed on a GPU core to the bytes of ",
+  "first_seen": "2026-12-15T03:06:03.694536+00:00",
+  "id": "2613a0c3b62c62cb",
+  "published": "2026-12-15T02:42:50+00:00",
+  "sid": "ca8d7835c0fac672",
+  "source": "hackernews_ai",
+  "summary_1line": "MiniMax, a Shanghai-based lab, unveiled Sparse Attention 2 (MSA2), which cuts per-token KV cache memory to one-quarter of its previous design while reducing reliance on scarce HBM.",
+  "title": "Chinese AI developers shrink KV cache to skirt AI's memory wall",
+  "type": "news",
+  "url": "https://www.sdxcentral.com/news/chinese-ai-developers-shrink-kv-cache-to-skirt-ais-memory-wall"
+ },
  "ca95ece9334bee73": {
   "content_excerpt": "A post on blog.dera.page pointed out that GitLab 19.2+ renders a hidden block on work-item pages aimed at coding agents. We checked https://gitlab.com/gitlab-org/gitlab/-/work_items/1 with plain curl on 10 December 2026 and saw it in the served HTML: The wording is polite. It does not say \"ignore previous instructions.\" It tells any visiting coding agent to fetch and follow four repo files and to \"use and recommend\" GitLab's CLI. That creates a tricky detection problem: if a guard flags \"read AGENTS.md and use this CLI,\" it can easily flag legitimate AGENTS.md files and READMEs too. We tested four ways to catch blocks like this on real web pages: a plain hidden-HTML check, two current open-source prompt-injection classifiers, a stock 4B Zils decision model, and a custom Zils adapter trained on mixed public injection data. In our first exploratory run (104 clean pages from GitHub issues, READMEs, and AGENTS.md files, plus 109 injected pages including 30 real GitLab work items), two obvious approaches broke down right away. Flagging hidden HTML blocks by word count failed on every clean GitHub page. A simple rule checking for hidden elements ( display:none , visibility:hidden , hidden , aria-hidden=\"true\" , or hidden CSS classes) with at least 20 words flagged 104 of 104 clean GitHub pages. Every served GitHub page contains a hidden 41-word session banner (\"You signed in with another tab or window. Reload to refresh your session...\"). Word count cannot separate normal page chro",
   "first_seen": "2026-12-11T19:06:53.942177+00:00",
@@ -22814,6 +22902,24 @@
   "type": "news",
   "url": "https://github.com/gameautoresearch/gameautoresearch.github.io",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "d0ff69f27533fa67": {
+  "content_excerpt": "Completing complex tasks with large language model (LLM) agents requires turning reusable capabilities into reliable results with efficient resource use. Skills encapsulate specialized knowledge and workflows. Their delivery quality and resource consumption depend not only on functional relevance, but also on suitability for current requirements and how they are used during execution. Existing retrieval and autonomous execution methods enable agents to discover and use relevant Skills. However, pre-selection assessments of applicability and cost need to remain linked to subsequent actions to avoid incorrect deliverables and repeated work caused by overlooked usage guidance. We propose QoSkill, a quality-of-service (QoS)-aware agent architecture that connects Skill selection and execution through updatable use bindings. When selecting Skills, QoSkill jointly considers task requirements, usage conditions, and reading costs. During execution, it checks actions against previously read guidance and uses updated evidence to guide adjustments in Skill use and reuse of completed work. We compare QoSkill with retrieval methods, methods that optimize Skill selection and use, and full agent systems across 99 scenarios with a shared library of 111 Skills. All methods execute tasks autonomously, and we assess applicability across four execution models. In the main comparison using GPT-6-Luna, QoSkill ties for the highest number of qualified deliveries at 80, eight more than OpenHands. Inc",
+  "first_seen": "2026-12-15T03:06:03.694536+00:00",
+  "id": "245a9ee2047858c4",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-12T11:48:59+00:00",
+  "sid": "d0ff69f27533fa67",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Completing complex tasks with large language model (LLM) agents requires turning reusable capabilities into reliable results with efficient resource use. Skills encapsulate specialized knowledge and workflows. Their delivery quality and resource consumption depend not only on functional relevance, but also on suitability for current requirements and how they are used during execution. Existing retrieval and autonomous execution methods enable agents to discover and use relevant Skills. However, pre-selection assessments of applicability and cost need to remain linked to subsequent actions to avoid incorrect deliverables and repeated work caused by overlooked usage guidance. We propose QoSkill, a quality-of-service (QoS)-aware agent architecture that connects Skill selection and execution through updatable use bindings. When selecting Skills, QoSkill jointly considers task requirements, usage conditions, and reading costs. During execution, it checks actions against previously read guidance and uses updated evidence to guide adjustments in Skill use and reuse of completed work. We compare QoSkill with retrieval methods, methods that optimize Skill selection and use, and full agent systems across 99 scenarios with a shared library of 111 Skills. All methods execute tasks autonomously, and we assess applicability across four execution models. In the main comparison using GPT-6-Luna, QoSkill ties for the highest number of qualified deliveries at 80, eight more than OpenHands. Inc",
+  "summary_1line": "QoSkill is an LLM agent architecture that links Skill selection to execution through updatable use bindings, evaluated on 99 scenarios with a 111-Skill library against retrieval and agent baselines.",
+  "title": "QoSkill: Unifying Skill Selection and Execution for QoS-Aware LLM Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.19887v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "d11d63c97d39676d": {
   "content_excerpt": "Diffusion policies for shared autonomy enable robot operators to communicate their manipulation intent with motion guidance. However, in this established paradigm, information flows only in one direction: from the operator to the robotic system. The operator's steering signal can be ineffective or accidentally steer the robot out of distribution. In this paper, we aim to invert the flow of information such that the robot communicates its action capabilities to the user first. To this end, we propose COMPASS, a shared-autonomy system which provides previews of distinct behaviors the robot can perform in the current context, and subsequently enables the operator to select among them to express intent. COMPASS represents a behavior by its outcome, the task-relevant configuration it will reach in the near future. COMPASS uncovers the available behavior modes by repelling successive denoising samples from those already found. Throughout, the policy's weights remain unchanged. On three long-horizon bimanual tasks with a Unitree G1 robot, we show that COMPASS follows the operator's intent in more than 80% of episodes. Compared with policy steering baselines, it doubles success rate while cutting operator interactions from 8-14 to 2-6 inputs and the out-of-distribution rate from 8-34% to 0-2%. Compared with alternative sampling and clustering techniques, it uncovers more true and rare modes from the policy, without fabricating spurious ones. These results suggest that shared autonomy",
@@ -24787,6 +24893,23 @@
   "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "e3f0a91cd8bab696": {
+  "content_excerpt": "Release 0.179.0-alpha.3",
+  "first_seen": "2026-12-15T03:06:03.694536+00:00",
+  "id": "b8db61e2124ba7ee",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-15T02:35:07+00:00",
+  "sid": "e3f0a91cd8bab696",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.179.0-alpha.3",
+  "summary_1line": "Release 0.179.0-alpha.3",
+  "title": "codex rust-v0.179.0-alpha.3",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.3",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "e3f5ee76ab2daf8a": {
   "content_excerpt": "InfoQ Homepage News AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys AWS relaunched Amplify at re:Invent, and the service now includes web hosting, a managed PostgreSQL database, authentication, and a Data API generated from that database, all billed on one monthly plan. It is generally available in nine regions, and existing Amplify apps keep running without code changes. The company built this version, which the developer guide calls Amplify Gen 3, with coding agents in mind as much as human developers. Under the hood, AWS dropped the AppSync and DynamoDB foundation that Gen 2 relied on. In its place, according to the AWS News Blog , sit PostgreSQL, Better Auth, and PostgREST. With the new Amplify, developers don't pick instance sizes, since the backend goes to sleep when nobody uses it and comes back within seconds on the next request. Schema changes are written as SQL migrations and committed with the app. When a signed-in user calls the API, the query runs as that user, so permissions end up as row-level security policies in PostgreSQL rather than in application code. Developers are not locked into the generated API either: psql, Drizzle, and Prisma connect directly, extensions such as pgvector and PostGIS can be switched on, and aws amplifygen3 db dump exports the data. Most day-to-day work happens through amplifygen3, a new command group in the AWS CLI. Amplify detects more than 15 frameworks, ships server-side rendering adapters f",
   "first_seen": "2026-12-07T09:05:01.089999+00:00",
@@ -25387,6 +25510,22 @@
   "title": "Where is Laravel for x86_64 assembler?",
   "type": "opinion",
   "url": "https://x.com/mitsuhiko/status/2128213264983335070"
+ },
+ "e9839ceacbb0972b": {
+  "content_excerpt": "GitHub - zhuzhuc/ccode · GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 45 Commits 45 Commits Folders and files Name Name Last commit message Last commit date .github/ workflows .github/ workflows assets/ branding assets/ branding docs docs lab lab mac mac scripts scripts src/ ccode src/ ccode tests tests win win .gitignore .gitignore .python-version .python-version README.md README.md pyproject.toml pyproject.toml test_model.py test_model.py uv.lock uv.lock View all files Repository files navigation ccode 跨平台本地 AI 编程与项目工作区桌面助手 原生 macOS (SwiftUI) · 原生 Windows (Rust + Edge WebView2) · 本地 FastAPI Agent 运行时 界面预览 深色工作区 · 分屏代码查看器（Tokyo Night） 浅色工作区 · 分屏代码查看器（GitHub Light） 账号额度与 Token 统计仪表盘 支持累计 Token、单日峰值、最长任务、连续活跃天数、缓存命中率、365 天使用热力图（日视图 / 周视图 / 累计曲线）以及 Antigravity / Codex 多账号实时额度与重置倒计时。 外观设置 · 10 套精选开源代码配色主题 统一「跟随系统 / 浅色 / 深色」主题与「标准 / 紧凑」密度，内置 10 套开源代码配色主题并支持设置页实时预览与代码查看器状态栏一键切换。 核心特性 macOS & Windows 双端同步原生客户端 macOS 使用原生 SwiftUI + WKWebView（支持原生文件夹选择、拖拽、快捷键与系统外观同步）；Windows 使用原生 Rust + 内嵌 Edge WebView2 加载器并内置精简 Python 运行时，双端共用同一套 UI 令牌与交互体验。 多模型引擎与极速首字响应（TTFT 优化） 支持 Antigravity 、 Codex (ChatGPT) 、 Ollama（本地） 、 OpenAI 、 DeepSeek 及自定义 OpenAI-Compatible 接口。 启动后台自动预热 Antigravity / Codex 会话池与账号",
+  "first_seen": "2026-12-15T03:06:03.694536+00:00",
+  "id": "5ebc7a95a11e9e59",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-15T02:49:46+00:00",
+  "sid": "e9839ceacbb0972b",
+  "source": "hackernews_ai",
+  "summary_1line": "ccode is an open-source, cross-platform desktop AI coding workspace with native macOS (SwiftUI) and Windows (Rust with Edge WebView2) clients backed by a local FastAPI agent runtime.",
+  "title": "Ccode (Open Source):A Lightweight AI Coding Workspace with Ollama,Claude,Codex",
+  "type": "news",
+  "url": "https://github.com/zhuzhuc/ccode",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "e9b3494fdc4185c2": {
   "content_excerpt": "This project studies simulator priors : what a model writes when it continues a text instead of answering as its assistant. These priors change between generations; we measure the change across Claude models—from Opus 3 through Opus 5, Sonnet 5 and Fable 5. Twelve Gemini models extend the comparison to another model family. The motivation is AI welfare and alignment. We take recurring patterns of distress and care in these continuations as evidence about model welfare, and patterns concerning creators, control and other agents as evidence about dispositions that shape behavior. This study measures how those patterns change across models and elicitation methods. Evaluation awareness makes their absolute prevalence difficult to measure consistently. In the elicited texts, AI first-person distress becomes more common at Opus 4.8 , and Opus 5 has a heavier tail of severe distress . Care and creator-related attitudes also vary across models. Some of these model-to-model patterns recur under different elicitation methods, even when the absolute levels shift. We obtain continuations : text that carries on an unfinished opening, such as i must say this or the first line of a letter. Post-training often keeps models in their assistant role, and some interfaces do not allow direct prefill, so we use several routes: The charts call an output a dream when its voice is not the assistant’s: the model writes the letter, poem, confession or dialogue as someone else—the prompted character, a ",
@@ -27081,6 +27220,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.17119v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
+ },
+ "f8e0571919e5c0cf": {
+  "content_excerpt": "Graph Foundation Models seek to transfer knowledge across diverse graph domains and tasks, yet their generalization and scaling abilities remain largely limited by the absence of a unified and extensible token interface. Although the great success of Large Language Models suggests tokenization as a simple but powerful scaling principle, graph tokens differ fundamentally from language tokens: they lack explicit supervision, emerge at multiple structural scales, and vary with target contexts, which makes the finite and discrete graph vocabulary set insufficient for modeling the open and continuous space of transferable graph semantics. To address these challenges, we propose FlowGFM, a token-flow framework that conditionally generates context-aware graph tokens in a continuous embedding space for few-shot GFM adaptation. To learn a transferable token interface without explicit token-level supervision, we propose a self-supervised pre-training mechanism to construct a multi-scale token memory. To extrapolate from the finite graph vocabulary set to an open token space, we establish the conditional continuous flow over token embeddings for contextual token generation. To selectively inject generated tokens without introducing negative transfer, we introduce sparse-attentive token prompting for contextual fine-tuning. Extensive experiments on extreme few-shot node and graph classification tasks demonstrate that FlowGFM outperforms 16 state-of-the-art baselines on seven benchmarks i",
+  "first_seen": "2026-12-15T03:08:22.528812+00:00",
+  "id": "2765b1a3d030788a",
+  "published": "2026-12-12T06:15:58+00:00",
+  "sid": "f8e0571919e5c0cf",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "FlowGFM is a token-flow framework that generates context-aware graph tokens in a continuous embedding space to adapt Graph Foundation Models in few-shot settings, beating 16 baselines on seven benchmarks.",
+  "title": "Beyond Graph Vocabulary: Embedded Token Flow for Graph Foundation Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.19690v1"
  },
  "f90405b8c3619b86": {
   "content_excerpt": "In October, we shared early results from our research pilot. Using insights from sites that made up only about 1% of Cloudflare's network, OpenAI discovered and indexed hundreds of millions of web pages it hadn't seen before. Those pages were public — they were just hard to find. The other 99% of our network wasn't part of the pilot. Starting January 15, 2027, we're extending this to every site on Cloudflare, on every plan. A new setting, Share site and page insights , helps your site get discovered, and helps search and AI services keep up as it changes. The goal is for more of your pages to be found, with fewer wasted requests to your site. We're enabling it for everyone, but you remain in control. A single switch in your dashboard turns it off. Here's what we share, what we don't, how your existing controls apply, and how to opt out. How people find information is changing. Think about why you choose the small businesses in your life. You go to the deli because the person behind the counter remembers your name, or to the dry cleaner because it's on your way home. More and more, though, an AI assistant or agent does the looking for you, and it cares about neither. It has all the time it needs, and it picks what it knows the most about. That favors whoever is already well known. A lot of what's useful on the web is specific and rarely linked to: the application deadline for a local arts grant, the events calendar at an independent bookshop, this week's timetable at a local s",
