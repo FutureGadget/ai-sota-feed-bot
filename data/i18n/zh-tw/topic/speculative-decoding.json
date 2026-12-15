@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/speculative-decoding",
-  "source_hash": "fd8fe008bbd2d25af298183556bef6881190f366a7ab1887748e9d2cf715bd64",
-  "translated_at": "2026-12-14T18:17:00.255399+00:00",
+  "source_hash": "a0178ed65d914c14bd37508dafd1dbb4c9cc6db9191a5a973d81b45a46878792",
+  "translated_at": "2026-12-15T18:20:26.669028+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "speculative-decoding",
@@ -46,10 +46,30 @@
       "key": "agent-context",
       "title": "針對代理長上下文的推測式解碼",
       "summary": "草稿器的接受率會隨與所需文字的距離增加而下降；研究方向包括共用快取，以及讓草稿器與驗證器看到不同的上下文。",
-      "count": 2
+      "count": 3
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-15-coda-lossless-kv-offload",
+      "topic": "speculative-decoding",
+      "date": "2026-12-15",
+      "title": "Coda 結合自我推測解碼與主機記憶體 KV 卸載，每次驗證階段只載入一次完整快取",
+      "theme": "agent-context",
+      "html": "<p>將 KV 快取卸載到主機記憶體，會受限於主機與 GPU 之間的連結頻寬，而有損的稀疏化或量化又會犧牲品質。Coda 在 GPU 上保留一小部分 KV，用於稀疏注意力的草稿生成，並且每次驗證階段只擷取一次完整快取，因此輸出維持無損。</p>\n<ul><li>採用日誌結構式快取，將 GPU 記憶體打包成大型、對齊頁面的區段，以進行合併傳輸。</li><li>具備頻寬感知的排程器，在同一次前向傳遞中混合處理草稿生成與驗證請求。</li><li>逐層管線化的預取，讓資料擷取與運算重疊進行。</li></ul>\n<p>該系統建構於 vLLM 之內。論文報告相較 vLLM 的吞吐量：在 PCIe H100 NVL 上為 <strong>1.30-2.79 倍</strong>，在 GH200 上為 <strong>2.16-3.44 倍</strong>，並比最佳的無損卸載系統高出 23-48%。</p>\n<p>在這裡，推測式解碼正是讓卸載變得划算的關鍵，為長上下文啟用它又多了一個理由。</p>",
+      "evidence": [
+        {
+          "sid": "a3e899a035c1bc5d",
+          "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-12-14-draft-length-flips-with-concurrency",
       "topic": "speculative-decoding",
@@ -412,8 +432,8 @@
       "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
   ],
-  "entry_count": 19,
-  "latest_entry_date": "2026-12-14",
+  "entry_count": 20,
+  "latest_entry_date": "2026-12-15",
   "solutions": [],
   "obstacles": [
     {
@@ -423,6 +443,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "a3e899a035c1bc5d",
+      "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading"
+    },
     {
       "sid": "8efff3d26c6271d6",
       "title": "Optimizing Qwen3.8-27B Inference on a Single RTX Pro 6000"
@@ -500,7 +524,7 @@
       "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer"
     }
   ],
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -516,44 +540,46 @@
       "themes[0].summary": "5f1d32f11a2712ff",
       "themes[1].summary": "b733e8d75ab03f92",
       "themes[2].summary": "708dfc705e432f6c",
-      "entries[0].title": "fd6fb3c7526a9f2a",
-      "entries[1].title": "4ab1051475099815",
-      "entries[2].title": "e0b8e41f1ab81edf",
-      "entries[3].title": "8f468708c02850e4",
-      "entries[4].title": "6783d7709584c5d8",
-      "entries[5].title": "1fc3691a21303493",
-      "entries[6].title": "5f63fb6e74be55e8",
-      "entries[7].title": "cbcdc34654afa11d",
-      "entries[8].title": "5048d3b03508b1b6",
-      "entries[9].title": "ff547024d15ba5c0",
-      "entries[10].title": "00e67a641d7c01ad",
-      "entries[11].title": "6b858545729e9e66",
-      "entries[12].title": "884373db7ae802fd",
-      "entries[13].title": "8786d4700d45fb03",
-      "entries[14].title": "847fcf1f6c75beaf",
-      "entries[15].title": "698d8a312f7bef40",
-      "entries[16].title": "081a45f0d217dca2",
-      "entries[17].title": "909deed84a90da5f",
-      "entries[18].title": "28ea3bff58eb937e",
-      "entries[0].html": "ac5306869bd2984b",
-      "entries[1].html": "968521c2be3b37ff",
-      "entries[2].html": "3c27682775928b1f",
-      "entries[3].html": "a67145966007023f",
-      "entries[4].html": "7998ec6fae5bbc62",
-      "entries[5].html": "ac1294f595d9ac55",
-      "entries[6].html": "02a1b193af52b87a",
-      "entries[7].html": "bd97e675647dcf72",
-      "entries[8].html": "0a371213ac7e6062",
-      "entries[9].html": "26f94245c0544a9b",
-      "entries[10].html": "edd675e2697b8ed6",
-      "entries[11].html": "0c7b5494eadf61b8",
-      "entries[12].html": "901cc06da10ce725",
-      "entries[13].html": "7248515bfb6a7c8a",
-      "entries[14].html": "31c0999f044eab59",
-      "entries[15].html": "e153e831966b557a",
-      "entries[16].html": "ceab62c6000fff65",
-      "entries[17].html": "b178d4a726c93220",
-      "entries[18].html": "3eaaa91fbb2f27ec"
+      "entries[0].title": "61b281a2e3d7d2c0",
+      "entries[1].title": "fd6fb3c7526a9f2a",
+      "entries[2].title": "4ab1051475099815",
+      "entries[3].title": "e0b8e41f1ab81edf",
+      "entries[4].title": "8f468708c02850e4",
+      "entries[5].title": "6783d7709584c5d8",
+      "entries[6].title": "1fc3691a21303493",
+      "entries[7].title": "5f63fb6e74be55e8",
+      "entries[8].title": "cbcdc34654afa11d",
+      "entries[9].title": "5048d3b03508b1b6",
+      "entries[10].title": "ff547024d15ba5c0",
+      "entries[11].title": "00e67a641d7c01ad",
+      "entries[12].title": "6b858545729e9e66",
+      "entries[13].title": "884373db7ae802fd",
+      "entries[14].title": "8786d4700d45fb03",
+      "entries[15].title": "847fcf1f6c75beaf",
+      "entries[16].title": "698d8a312f7bef40",
+      "entries[17].title": "081a45f0d217dca2",
+      "entries[18].title": "909deed84a90da5f",
+      "entries[19].title": "28ea3bff58eb937e",
+      "entries[0].html": "a051da0d657e5ce1",
+      "entries[1].html": "ac5306869bd2984b",
+      "entries[2].html": "968521c2be3b37ff",
+      "entries[3].html": "3c27682775928b1f",
+      "entries[4].html": "a67145966007023f",
+      "entries[5].html": "7998ec6fae5bbc62",
+      "entries[6].html": "ac1294f595d9ac55",
+      "entries[7].html": "02a1b193af52b87a",
+      "entries[8].html": "bd97e675647dcf72",
+      "entries[9].html": "0a371213ac7e6062",
+      "entries[10].html": "26f94245c0544a9b",
+      "entries[11].html": "edd675e2697b8ed6",
+      "entries[12].html": "0c7b5494eadf61b8",
+      "entries[13].html": "901cc06da10ce725",
+      "entries[14].html": "7248515bfb6a7c8a",
+      "entries[15].html": "31c0999f044eab59",
+      "entries[16].html": "e153e831966b557a",
+      "entries[17].html": "ceab62c6000fff65",
+      "entries[18].html": "b178d4a726c93220",
+      "entries[19].html": "3eaaa91fbb2f27ec"
     }
   }
 }

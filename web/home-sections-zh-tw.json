@@ -224,13 +224,13 @@
     {
       "id": "map",
       "href": "/map",
-      "updated_at": "2026-12-14",
+      "updated_at": "2026-12-15",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
         "map:agent-benchmarks",
-        "map:agent-latency",
-        "map:agent-observability"
+        "map:agent-cost",
+        "map:agent-latency"
       ],
       "items": [
         {
@@ -239,9 +239,19 @@
           "localized_href": "/zh-tw/topic/agent-benchmarks",
           "title": "代理基準測試：以固定任務檢驗真實工具使用",
           "area": "",
-          "added": "ITDRBench：429 次事件應變嘗試中，僅 2 次同時阻止了資料外洩並維持服務正常運作",
-          "date": "2026-12-14",
-          "entry_count": 95
+          "added": "LangChain 以相同的評估任務為新舊版本評分，不到一個月就重寫了 Engine 代理",
+          "date": "2026-12-15",
+          "entry_count": 96
+        },
+        {
+          "id": "map:agent-cost",
+          "href": "/topic/agent-cost",
+          "localized_href": "/zh-tw/topic/agent-cost",
+          "title": "AI 代理的 token 成本難以預測，且容易失控",
+          "area": "cost",
+          "added": "自我改進的 harness 搜尋在 15 組方法與基準測試的組合中，只有 3 組能在品質相同下減少 token",
+          "date": "2026-12-15",
+          "entry_count": 102
         },
         {
           "id": "map:agent-latency",
@@ -249,19 +259,9 @@
           "localized_href": "/zh-tw/topic/agent-latency",
           "title": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴",
           "area": "latency",
-          "added": "vLLM Ascend 在 64 顆 Atlas 950 NPU 上部署 DeepSeek-V4.1-Flash，使用合成輸入，每顆 NPU 達 6,605 tok/s",
-          "date": "2026-12-14",
-          "entry_count": 75
-        },
-        {
-          "id": "map:agent-observability",
-          "href": "/topic/agent-observability",
-          "localized_href": "/zh-tw/topic/agent-observability",
-          "title": "你看不出代理為何做出那些行為",
-          "area": "observability",
-          "added": "完整的明文日誌無法保證監督有效：去除聲母的拼音雖然可見，稽核人員卻讀不懂",
-          "date": "2026-12-14",
-          "entry_count": 37
+          "added": "以物理下限檢查發現，vLLM 中「很慢」的 all-reduce 其實是 GPU 在等待停滯的主機端",
+          "date": "2026-12-15",
+          "entry_count": 79
         }
       ]
     },

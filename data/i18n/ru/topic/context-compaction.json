@@ -1,8 +1,8 @@
 {
   "locale": "ru",
   "source_path": "/topic/context-compaction",
-  "source_hash": "312911b41eaedef7715ad037083e55bc947d62872d8cf71c34a134ec045e7f37",
-  "translated_at": "2026-12-12T18:19:42.697166+00:00",
+  "source_hash": "7cdbef3da5e0f8dcb867f4839e9cbb64f2dfc7cf5180bc10b7aa3749d023e768",
+  "translated_at": "2026-12-15T18:19:50.166652+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "context-compaction",
@@ -40,7 +40,7 @@
       "key": "compaction-safety",
       "title": "Компактор как поверхность для атак",
       "summary": "Саммари могут незаметно терять ограничения безопасности, переносить инструкции, которые модель написала сама, или сохранять неверные значения, записанные агентом, поэтому к результату компактификации нужно относиться с тем же недоверием, что и к любому недоверенному вводу.",
-      "count": 5
+      "count": 6
     },
     {
       "key": "skipping-compaction",
@@ -56,6 +56,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-15-evidence-retention-benchmark",
+      "topic": "context-compaction",
+      "date": "2026-12-15",
+      "title": "При одинаковой экономии токенов компрессоры контекста сохраняли от нуля до всех данных, нужных для ответа",
+      "theme": "compaction-safety",
+      "html": "<p>В этом бенчмарке для каждого случая задан эталонный набор данных, на которых должен основываться ответ. Все компрессоры сравниваются при примерно одинаковой экономии, а сохранившиеся данные оцениваются отдельно от самого ответа.</p>\n<ul><li><strong>Размеченные логи и код:</strong> их сохраняли фильтры на основе маркеров.</li><li><strong>Структурированные записи:</strong> их сохраняло сохранение с учётом структуры записей.</li><li><strong>Факты, рассеянные по тексту:</strong> ни один метод не сохранил больше примерно двух третей.</li><li><strong>Длинные записи работы агента:</strong> позиционное усечение сохранило большую часть, потому что решающие имена повторяются.</li></ul>\n<p>Для безопасности важны два вида сбоев. Резюме, написанное моделью, добавило имена, которых не было в записях. Обученный токен-прунер почти не сохранил фразы дословно, но агент ответил почти так же хорошо.</p>\n<p>Случаи, эталонные наборы и записи запусков опубликованы. Компрессор стоит выбирать под тип контента и измерять сохранность данных на собственных трассах.</p>",
+      "evidence": [
+        {
+          "sid": "26c17901f8c4861f",
+          "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
     {
       "id": "2026-12-12-strands-lossless-archive",
       "topic": "context-compaction",
@@ -641,6 +661,13 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-15-kv-cheese-learned-eviction",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-12-15",
+      "title": "KV-Cheese evicts about 60% of an agent's KV cache without the extra turns that heuristic eviction causes"
+    },
+    {
       "id": "2026-12-10-mega-prompt-declarative-context",
       "topic": "agent-cost",
       "topic_title": "Agent token costs are unpredictable and easily run away",
@@ -718,8 +745,8 @@
       "title": "Stream processing with Kafka and Flink drives dynamic memory tiering for agents"
     }
   ],
-  "entry_count": 30,
-  "latest_entry_date": "2026-12-12",
+  "entry_count": 31,
+  "latest_entry_date": "2026-12-15",
   "solutions": [],
   "obstacles": [
     {
@@ -741,6 +768,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "26c17901f8c4861f",
+      "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark"
+    },
     {
       "sid": "9a3202b3bb155544",
       "title": "Dropped, never forgotten: the context engine behind the Strands harness"
@@ -862,7 +893,7 @@
       "title": "Show HN: Memory system for AI agents with associations, forgetting, synthesis"
     }
   ],
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -880,66 +911,68 @@
       "themes[1].summary": "7838119f99c55b0e",
       "themes[2].summary": "ad33753d9fc6454f",
       "themes[3].summary": "25b7fb902c24ad5e",
-      "entries[0].title": "b87d600dc1f1eaff",
-      "entries[1].title": "ea2de64c72184133",
-      "entries[2].title": "ccb64383325db1c4",
-      "entries[3].title": "33a9267ee855a743",
-      "entries[4].title": "cb1a52e453d6223c",
-      "entries[5].title": "470778fd1c7d33a2",
-      "entries[6].title": "2f64ac8ba3736a5b",
-      "entries[7].title": "1929fcf919c88efe",
-      "entries[8].title": "daf1461defa37ae9",
-      "entries[9].title": "c3d520c0ae600c84",
-      "entries[10].title": "1d3875a474d3db0c",
-      "entries[11].title": "6638784dda4bc1de",
-      "entries[12].title": "821cc7addbcb9b7a",
-      "entries[13].title": "d0b684d1014d1b39",
-      "entries[14].title": "d7af39a36393a734",
-      "entries[15].title": "156d51e6d5122e61",
-      "entries[16].title": "5ee02477cdadeadf",
-      "entries[17].title": "b653a9bbdf050e1c",
-      "entries[18].title": "1371d84226facda9",
-      "entries[19].title": "b9e4ab372ce00ac1",
-      "entries[20].title": "399b55f20f015675",
-      "entries[21].title": "0b4dced91a3e57bb",
-      "entries[22].title": "55f61a649a081269",
-      "entries[23].title": "b8f893620f1d5d83",
-      "entries[24].title": "2f22ef52acdd1de9",
-      "entries[25].title": "4a6d94151887332a",
-      "entries[26].title": "c8f1db3ab053cfce",
-      "entries[27].title": "3b5aff5ec6e310fa",
-      "entries[28].title": "17ca2d8c9766ffca",
-      "entries[29].title": "dc295b978ea28edc",
-      "entries[0].html": "cc6169609b69790a",
-      "entries[1].html": "21d086dceec98a81",
-      "entries[2].html": "5778c7c1ba19461f",
-      "entries[3].html": "4ea11a81d926a069",
-      "entries[4].html": "f11b5c9032e17563",
-      "entries[5].html": "56ade0f7ab96d9df",
-      "entries[6].html": "0fe7181582b635e8",
-      "entries[7].html": "5faece2c88be883b",
-      "entries[8].html": "a0dc3624d380f9cb",
-      "entries[9].html": "66655bfe3d8294dd",
-      "entries[10].html": "c6059fbd81ca5a8f",
-      "entries[11].html": "0943320de52d45e9",
-      "entries[12].html": "e9f293dc547f4c9e",
-      "entries[13].html": "7a64b91e4602b9cf",
-      "entries[14].html": "e94aa2c3ccbc85d3",
-      "entries[15].html": "641d7abe31c06bd4",
-      "entries[16].html": "e7badc5e3d0cb91b",
-      "entries[17].html": "9a354d3f2395fd7e",
-      "entries[18].html": "d7a110e32a186368",
-      "entries[19].html": "9d6a541459cbb4ca",
-      "entries[20].html": "7f35d546ea7f1ff7",
-      "entries[21].html": "e804d52c427d193b",
-      "entries[22].html": "077c7d4cf62f3e26",
-      "entries[23].html": "197e4dd6f5722cc0",
-      "entries[24].html": "de2cc9f9549f5a55",
-      "entries[25].html": "6eecc873a9a4cf59",
-      "entries[26].html": "8486a1f1f0c28995",
-      "entries[27].html": "11d7bd4701c4ab91",
-      "entries[28].html": "9c16b72679b7d72d",
-      "entries[29].html": "057f771d6093ec56"
+      "entries[0].title": "2601468276ed39d4",
+      "entries[1].title": "b87d600dc1f1eaff",
+      "entries[2].title": "ea2de64c72184133",
+      "entries[3].title": "ccb64383325db1c4",
+      "entries[4].title": "33a9267ee855a743",
+      "entries[5].title": "cb1a52e453d6223c",
+      "entries[6].title": "470778fd1c7d33a2",
+      "entries[7].title": "2f64ac8ba3736a5b",
+      "entries[8].title": "1929fcf919c88efe",
+      "entries[9].title": "daf1461defa37ae9",
+      "entries[10].title": "c3d520c0ae600c84",
+      "entries[11].title": "1d3875a474d3db0c",
+      "entries[12].title": "6638784dda4bc1de",
+      "entries[13].title": "821cc7addbcb9b7a",
+      "entries[14].title": "d0b684d1014d1b39",
+      "entries[15].title": "d7af39a36393a734",
+      "entries[16].title": "156d51e6d5122e61",
+      "entries[17].title": "5ee02477cdadeadf",
+      "entries[18].title": "b653a9bbdf050e1c",
+      "entries[19].title": "1371d84226facda9",
+      "entries[20].title": "b9e4ab372ce00ac1",
+      "entries[21].title": "399b55f20f015675",
+      "entries[22].title": "0b4dced91a3e57bb",
+      "entries[23].title": "55f61a649a081269",
+      "entries[24].title": "b8f893620f1d5d83",
+      "entries[25].title": "2f22ef52acdd1de9",
+      "entries[26].title": "4a6d94151887332a",
+      "entries[27].title": "c8f1db3ab053cfce",
+      "entries[28].title": "3b5aff5ec6e310fa",
+      "entries[29].title": "17ca2d8c9766ffca",
+      "entries[30].title": "dc295b978ea28edc",
+      "entries[0].html": "d1ecd1d3a21c7d7e",
+      "entries[1].html": "cc6169609b69790a",
+      "entries[2].html": "21d086dceec98a81",
+      "entries[3].html": "5778c7c1ba19461f",
+      "entries[4].html": "4ea11a81d926a069",
+      "entries[5].html": "f11b5c9032e17563",
+      "entries[6].html": "56ade0f7ab96d9df",
+      "entries[7].html": "0fe7181582b635e8",
+      "entries[8].html": "5faece2c88be883b",
+      "entries[9].html": "a0dc3624d380f9cb",
+      "entries[10].html": "66655bfe3d8294dd",
+      "entries[11].html": "c6059fbd81ca5a8f",
+      "entries[12].html": "0943320de52d45e9",
+      "entries[13].html": "e9f293dc547f4c9e",
+      "entries[14].html": "7a64b91e4602b9cf",
+      "entries[15].html": "e94aa2c3ccbc85d3",
+      "entries[16].html": "641d7abe31c06bd4",
+      "entries[17].html": "e7badc5e3d0cb91b",
+      "entries[18].html": "9a354d3f2395fd7e",
+      "entries[19].html": "d7a110e32a186368",
+      "entries[20].html": "9d6a541459cbb4ca",
+      "entries[21].html": "7f35d546ea7f1ff7",
+      "entries[22].html": "e804d52c427d193b",
+      "entries[23].html": "077c7d4cf62f3e26",
+      "entries[24].html": "197e4dd6f5722cc0",
+      "entries[25].html": "de2cc9f9549f5a55",
+      "entries[26].html": "6eecc873a9a4cf59",
+      "entries[27].html": "8486a1f1f0c28995",
+      "entries[28].html": "11d7bd4701c4ab91",
+      "entries[29].html": "9c16b72679b7d72d",
+      "entries[30].html": "057f771d6093ec56"
     }
   }
 }

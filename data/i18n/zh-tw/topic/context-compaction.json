@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/context-compaction",
-  "source_hash": "312911b41eaedef7715ad037083e55bc947d62872d8cf71c34a134ec045e7f37",
-  "translated_at": "2026-12-12T18:19:59.030773+00:00",
+  "source_hash": "7cdbef3da5e0f8dcb867f4839e9cbb64f2dfc7cf5180bc10b7aa3749d023e768",
+  "translated_at": "2026-12-15T18:20:19.772587+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "context-compaction",
@@ -40,7 +40,7 @@
       "key": "compaction-safety",
       "title": "作為安全攻擊面的壓縮器",
       "summary": "摘要可能悄悄遺漏安全限制、帶入模型自己寫下的指令，或保留代理記錄下的錯誤值，因此壓縮輸出應與任何不受信任的輸入一樣，抱持不信任的態度。",
-      "count": 5
+      "count": 6
     },
     {
       "key": "skipping-compaction",
@@ -56,6 +56,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-15-evidence-retention-benchmark",
+      "topic": "context-compaction",
+      "date": "2026-12-15",
+      "title": "在相同的 token 節省幅度下，上下文壓縮器保留的答案所需證據，從完全沒有到全部保留都有",
+      "theme": "compaction-safety",
+      "html": "<p>此基準測試為每個案例設定一組黃金證據集，即答案必須依據的證據，並讓所有壓縮器的節省幅度大致相同，再將保留下來的證據與答案分開評分。</p>\n<ul><li><strong>有標記的日誌與程式碼：</strong>以標記為基礎的過濾器能保留這些內容。</li><li><strong>結構化記錄：</strong>能辨識記錄結構的保留方式可保住這些內容。</li><li><strong>散布在散文中的事實：</strong>沒有任何方法能保留超過約三分之二。</li><li><strong>長篇代理記錄：</strong>依位置截斷的方式保留了大部分內容，因為關鍵名稱會反覆出現。</li></ul>\n<p>有兩種失敗模式與安全性相關。一是模型撰寫的摘要加入了記錄中從未出現的名稱。二是學習式 token 剪枝器逐字保留的片語很少，代理的回答表現卻幾乎一樣好。</p>\n<p>案例、黃金證據集與執行記錄均已公開。建議依內容類型選擇壓縮器，並在自己的軌跡資料上衡量保留率。</p>",
+      "evidence": [
+        {
+          "sid": "26c17901f8c4861f",
+          "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
     {
       "id": "2026-12-12-strands-lossless-archive",
       "topic": "context-compaction",
@@ -641,6 +661,13 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-15-kv-cheese-learned-eviction",
+      "topic": "agent-latency",
+      "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "date": "2026-12-15",
+      "title": "KV-Cheese evicts about 60% of an agent's KV cache without the extra turns that heuristic eviction causes"
+    },
+    {
       "id": "2026-12-10-mega-prompt-declarative-context",
       "topic": "agent-cost",
       "topic_title": "Agent token costs are unpredictable and easily run away",
@@ -718,8 +745,8 @@
       "title": "Stream processing with Kafka and Flink drives dynamic memory tiering for agents"
     }
   ],
-  "entry_count": 30,
-  "latest_entry_date": "2026-12-12",
+  "entry_count": 31,
+  "latest_entry_date": "2026-12-15",
   "solutions": [],
   "obstacles": [
     {
@@ -741,6 +768,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "26c17901f8c4861f",
+      "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark"
+    },
     {
       "sid": "9a3202b3bb155544",
       "title": "Dropped, never forgotten: the context engine behind the Strands harness"
@@ -862,7 +893,7 @@
       "title": "Show HN: Memory system for AI agents with associations, forgetting, synthesis"
     }
   ],
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -880,66 +911,68 @@
       "themes[1].summary": "7838119f99c55b0e",
       "themes[2].summary": "ad33753d9fc6454f",
       "themes[3].summary": "25b7fb902c24ad5e",
-      "entries[0].title": "b87d600dc1f1eaff",
-      "entries[1].title": "ea2de64c72184133",
-      "entries[2].title": "ccb64383325db1c4",
-      "entries[3].title": "33a9267ee855a743",
-      "entries[4].title": "cb1a52e453d6223c",
-      "entries[5].title": "470778fd1c7d33a2",
-      "entries[6].title": "2f64ac8ba3736a5b",
-      "entries[7].title": "1929fcf919c88efe",
-      "entries[8].title": "daf1461defa37ae9",
-      "entries[9].title": "c3d520c0ae600c84",
-      "entries[10].title": "1d3875a474d3db0c",
-      "entries[11].title": "6638784dda4bc1de",
-      "entries[12].title": "821cc7addbcb9b7a",
-      "entries[13].title": "d0b684d1014d1b39",
-      "entries[14].title": "d7af39a36393a734",
-      "entries[15].title": "156d51e6d5122e61",
-      "entries[16].title": "5ee02477cdadeadf",
-      "entries[17].title": "b653a9bbdf050e1c",
-      "entries[18].title": "1371d84226facda9",
-      "entries[19].title": "b9e4ab372ce00ac1",
-      "entries[20].title": "399b55f20f015675",
-      "entries[21].title": "0b4dced91a3e57bb",
-      "entries[22].title": "55f61a649a081269",
-      "entries[23].title": "b8f893620f1d5d83",
-      "entries[24].title": "2f22ef52acdd1de9",
-      "entries[25].title": "4a6d94151887332a",
-      "entries[26].title": "c8f1db3ab053cfce",
-      "entries[27].title": "3b5aff5ec6e310fa",
-      "entries[28].title": "17ca2d8c9766ffca",
-      "entries[29].title": "dc295b978ea28edc",
-      "entries[0].html": "cc6169609b69790a",
-      "entries[1].html": "21d086dceec98a81",
-      "entries[2].html": "5778c7c1ba19461f",
-      "entries[3].html": "4ea11a81d926a069",
-      "entries[4].html": "f11b5c9032e17563",
-      "entries[5].html": "56ade0f7ab96d9df",
-      "entries[6].html": "0fe7181582b635e8",
-      "entries[7].html": "5faece2c88be883b",
-      "entries[8].html": "a0dc3624d380f9cb",
-      "entries[9].html": "66655bfe3d8294dd",
-      "entries[10].html": "c6059fbd81ca5a8f",
-      "entries[11].html": "0943320de52d45e9",
-      "entries[12].html": "e9f293dc547f4c9e",
-      "entries[13].html": "7a64b91e4602b9cf",
-      "entries[14].html": "e94aa2c3ccbc85d3",
-      "entries[15].html": "641d7abe31c06bd4",
-      "entries[16].html": "e7badc5e3d0cb91b",
-      "entries[17].html": "9a354d3f2395fd7e",
-      "entries[18].html": "d7a110e32a186368",
-      "entries[19].html": "9d6a541459cbb4ca",
-      "entries[20].html": "7f35d546ea7f1ff7",
-      "entries[21].html": "e804d52c427d193b",
-      "entries[22].html": "077c7d4cf62f3e26",
-      "entries[23].html": "197e4dd6f5722cc0",
-      "entries[24].html": "de2cc9f9549f5a55",
-      "entries[25].html": "6eecc873a9a4cf59",
-      "entries[26].html": "8486a1f1f0c28995",
-      "entries[27].html": "11d7bd4701c4ab91",
-      "entries[28].html": "9c16b72679b7d72d",
-      "entries[29].html": "057f771d6093ec56"
+      "entries[0].title": "2601468276ed39d4",
+      "entries[1].title": "b87d600dc1f1eaff",
+      "entries[2].title": "ea2de64c72184133",
+      "entries[3].title": "ccb64383325db1c4",
+      "entries[4].title": "33a9267ee855a743",
+      "entries[5].title": "cb1a52e453d6223c",
+      "entries[6].title": "470778fd1c7d33a2",
+      "entries[7].title": "2f64ac8ba3736a5b",
+      "entries[8].title": "1929fcf919c88efe",
+      "entries[9].title": "daf1461defa37ae9",
+      "entries[10].title": "c3d520c0ae600c84",
+      "entries[11].title": "1d3875a474d3db0c",
+      "entries[12].title": "6638784dda4bc1de",
+      "entries[13].title": "821cc7addbcb9b7a",
+      "entries[14].title": "d0b684d1014d1b39",
+      "entries[15].title": "d7af39a36393a734",
+      "entries[16].title": "156d51e6d5122e61",
+      "entries[17].title": "5ee02477cdadeadf",
+      "entries[18].title": "b653a9bbdf050e1c",
+      "entries[19].title": "1371d84226facda9",
+      "entries[20].title": "b9e4ab372ce00ac1",
+      "entries[21].title": "399b55f20f015675",
+      "entries[22].title": "0b4dced91a3e57bb",
+      "entries[23].title": "55f61a649a081269",
+      "entries[24].title": "b8f893620f1d5d83",
+      "entries[25].title": "2f22ef52acdd1de9",
+      "entries[26].title": "4a6d94151887332a",
+      "entries[27].title": "c8f1db3ab053cfce",
+      "entries[28].title": "3b5aff5ec6e310fa",
+      "entries[29].title": "17ca2d8c9766ffca",
+      "entries[30].title": "dc295b978ea28edc",
+      "entries[0].html": "d1ecd1d3a21c7d7e",
+      "entries[1].html": "cc6169609b69790a",
+      "entries[2].html": "21d086dceec98a81",
+      "entries[3].html": "5778c7c1ba19461f",
+      "entries[4].html": "4ea11a81d926a069",
+      "entries[5].html": "f11b5c9032e17563",
+      "entries[6].html": "56ade0f7ab96d9df",
+      "entries[7].html": "0fe7181582b635e8",
+      "entries[8].html": "5faece2c88be883b",
+      "entries[9].html": "a0dc3624d380f9cb",
+      "entries[10].html": "66655bfe3d8294dd",
+      "entries[11].html": "c6059fbd81ca5a8f",
+      "entries[12].html": "0943320de52d45e9",
+      "entries[13].html": "e9f293dc547f4c9e",
+      "entries[14].html": "7a64b91e4602b9cf",
+      "entries[15].html": "e94aa2c3ccbc85d3",
+      "entries[16].html": "641d7abe31c06bd4",
+      "entries[17].html": "e7badc5e3d0cb91b",
+      "entries[18].html": "9a354d3f2395fd7e",
+      "entries[19].html": "d7a110e32a186368",
+      "entries[20].html": "9d6a541459cbb4ca",
+      "entries[21].html": "7f35d546ea7f1ff7",
+      "entries[22].html": "e804d52c427d193b",
+      "entries[23].html": "077c7d4cf62f3e26",
+      "entries[24].html": "197e4dd6f5722cc0",
+      "entries[25].html": "de2cc9f9549f5a55",
+      "entries[26].html": "6eecc873a9a4cf59",
+      "entries[27].html": "8486a1f1f0c28995",
+      "entries[28].html": "11d7bd4701c4ab91",
+      "entries[29].html": "9c16b72679b7d72d",
+      "entries[30].html": "057f771d6093ec56"
     }
   }
 }

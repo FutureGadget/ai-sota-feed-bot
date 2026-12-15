@@ -1,8 +1,8 @@
 {
   "locale": "ru",
   "source_path": "/topic/cost-controls",
-  "source_hash": "cc73c57c2233eb7aa8a6be2f4b7b11301991ba2f15ddc3b59437b4bcd09c75d6",
-  "translated_at": "2026-12-14T18:16:28.693463+00:00",
+  "source_hash": "d28d958add5544ca32587e27958dda121b5ad9a4b9bb67019a65de647f58d665",
+  "translated_at": "2026-12-15T18:19:56.686757+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "cost-controls",
@@ -46,7 +46,7 @@
       "key": "hard-caps",
       "title": "Жёсткие лимиты срабатывают до вызова, а не после счёта",
       "summary": "Проверки бюджета переезжают в путь выполнения: по процессам, по сессиям, в мультиагентных запусках и для платежей, которые инициируют агенты; при этом звучат призывы включать лимиты по умолчанию.",
-      "count": 10
+      "count": 11
     },
     {
       "key": "caching-and-filtering",
@@ -56,6 +56,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-15-aws-agent-tokenomics-framework",
+      "topic": "cost-controls",
+      "date": "2026-12-15",
+      "title": "Эталонная реализация AWS Agent Tokenomics проверяет квоту пользователя в хуке перед каждым вызовом модели",
+      "theme": "hard-caps",
+      "html": "<p>AWS открыла исходный код Agent Tokenomics Framework для Bedrock AgentCore. Исходная посылка проста: данные о биллинге отстают на часы, поэтому зациклившийся агент успевает устроить скачок расходов раньше, чем сработает оповещение.</p>\n<ul><li><strong>Контроль внутри цикла:</strong> хук Strands <code>BeforeModelCallEvent</code> перед каждым вызовом проверяет дневные и месячные квоты пользователя, поминутное ограничение частоты, потолки для отдельных агентов и бюджет сессии. Сработавший лимит останавливает запуск и сообщает, какой именно лимит был превышен.</li><li><strong>Атрибуция:</strong> на каждом шаге в EventBridge, а затем в DynamoDB публикуются число токенов, идентификатор модели и стоимость в долларах — так можно считать расходы по агентам, пользователям и периодам.</li><li><strong>A/B-бенчмарк:</strong> воспроизводит одни и те же диалоги, переключая через feature flag размещение кэша, управление контекстом, маршрутизацию или изменения в промптах.</li></ul>\n<p>AWS не приводит данных об экономии для примера приложения. Его стоит воспринимать как образец архитектуры, который можно взять за основу.</p>",
+      "evidence": [
+        {
+          "sid": "7afc06f0f0eeb0cb",
+          "title": "AWS Open-Sources Tokenomics Framework to Control AI Agent Costs"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
     {
       "id": "2026-12-14-claude-enterprise-auto-router",
       "topic": "cost-controls",
@@ -642,8 +662,8 @@
       "title": "A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost"
     }
   ],
-  "entry_count": 27,
-  "latest_entry_date": "2026-12-14",
+  "entry_count": 28,
+  "latest_entry_date": "2026-12-15",
   "solutions": [],
   "obstacles": [
     {
@@ -657,6 +677,10 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "7afc06f0f0eeb0cb",
+      "title": "AWS Open-Sources Tokenomics Framework to Control AI Agent Costs"
+    },
     {
       "sid": "e9c6b6d4486520e1",
       "title": "Introducing a model router for Claude Enterprise"
@@ -770,7 +794,7 @@
       "title": "New usage analytics and updated spend controls for enterprises"
     }
   ],
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -788,60 +812,62 @@
       "themes[1].summary": "8fd8a8e6f8882302",
       "themes[2].summary": "9cd2bb2ac7a4480e",
       "themes[3].summary": "74077a6535df6d7d",
-      "entries[0].title": "cfa3caf338316f22",
-      "entries[1].title": "ca1a22ed1514e02e",
-      "entries[2].title": "5e4dd5caf19bedf7",
-      "entries[3].title": "0f5928dc1a201f35",
-      "entries[4].title": "9ee77858741532ba",
-      "entries[5].title": "76e2278bc7c0c10d",
-      "entries[6].title": "6d53a9f2d8c94268",
-      "entries[7].title": "3faf27f5f498815d",
-      "entries[8].title": "39fe4df6abb650ea",
-      "entries[9].title": "262dcca4f82dd88a",
-      "entries[10].title": "54bc8656cf83d5fd",
-      "entries[11].title": "3b153dcb05ac485b",
-      "entries[12].title": "4bb925b380efd9ea",
-      "entries[13].title": "1b86a54336056eba",
-      "entries[14].title": "4fccd3fc124284fd",
-      "entries[15].title": "77e3810fcd57b4f1",
-      "entries[16].title": "72f2dfd0bd6e068c",
-      "entries[17].title": "03b32ff4548258aa",
-      "entries[18].title": "554eead40467f799",
-      "entries[19].title": "1a33ba37c8302377",
-      "entries[20].title": "43fc7af89e137939",
-      "entries[21].title": "24e0d78c35ccd69d",
-      "entries[22].title": "3d02c5fcfa8610fe",
-      "entries[23].title": "e923a09596b48a93",
-      "entries[24].title": "dc4bf43817472eaf",
-      "entries[25].title": "b88ac04bd5fb328b",
-      "entries[26].title": "6eba9448fb25d455",
-      "entries[0].html": "aed64f13a5b5ebce",
-      "entries[1].html": "3175d51eefbbbca5",
-      "entries[2].html": "65ce7b69cf8ef658",
-      "entries[3].html": "8349d85034676fc2",
-      "entries[4].html": "6814017683aaecb7",
-      "entries[5].html": "7a9057620702d7fb",
-      "entries[6].html": "50cead50e36a7a64",
-      "entries[7].html": "9af7495a9b9065c1",
-      "entries[8].html": "9c00e4586be22148",
-      "entries[9].html": "0f3625248a08c7ac",
-      "entries[10].html": "ad88df3b0d3e185f",
-      "entries[11].html": "26c49a71ab26d96a",
-      "entries[12].html": "c977566532ee37c4",
-      "entries[13].html": "3924ff79e7d9eb72",
-      "entries[14].html": "6f1675923cfc5a3e",
-      "entries[15].html": "03bf2acd5a89ae53",
-      "entries[16].html": "596aff5cb964a14d",
-      "entries[17].html": "8b487dba69698328",
-      "entries[18].html": "faab957118a2ccf3",
-      "entries[19].html": "d4bcf6c191b7c95f",
-      "entries[20].html": "4f037533fe6ed8e8",
-      "entries[21].html": "4f76226818c782cd",
-      "entries[22].html": "aafd5e775e2a103f",
-      "entries[23].html": "c94655effe322388",
-      "entries[24].html": "d626b1258f09aefc",
-      "entries[25].html": "c57e751059d711f2",
-      "entries[26].html": "1dfaf54582d51b9f"
+      "entries[0].title": "160d4a942b5e5cb8",
+      "entries[1].title": "cfa3caf338316f22",
+      "entries[2].title": "ca1a22ed1514e02e",
+      "entries[3].title": "5e4dd5caf19bedf7",
+      "entries[4].title": "0f5928dc1a201f35",
+      "entries[5].title": "9ee77858741532ba",
+      "entries[6].title": "76e2278bc7c0c10d",
+      "entries[7].title": "6d53a9f2d8c94268",
+      "entries[8].title": "3faf27f5f498815d",
+      "entries[9].title": "39fe4df6abb650ea",
+      "entries[10].title": "262dcca4f82dd88a",
+      "entries[11].title": "54bc8656cf83d5fd",
+      "entries[12].title": "3b153dcb05ac485b",
+      "entries[13].title": "4bb925b380efd9ea",
+      "entries[14].title": "1b86a54336056eba",
+      "entries[15].title": "4fccd3fc124284fd",
+      "entries[16].title": "77e3810fcd57b4f1",
+      "entries[17].title": "72f2dfd0bd6e068c",
+      "entries[18].title": "03b32ff4548258aa",
+      "entries[19].title": "554eead40467f799",
+      "entries[20].title": "1a33ba37c8302377",
+      "entries[21].title": "43fc7af89e137939",
+      "entries[22].title": "24e0d78c35ccd69d",
+      "entries[23].title": "3d02c5fcfa8610fe",
+      "entries[24].title": "e923a09596b48a93",
+      "entries[25].title": "dc4bf43817472eaf",
+      "entries[26].title": "b88ac04bd5fb328b",
+      "entries[27].title": "6eba9448fb25d455",
+      "entries[0].html": "21516444bf9861b8",
+      "entries[1].html": "aed64f13a5b5ebce",
+      "entries[2].html": "3175d51eefbbbca5",
+      "entries[3].html": "65ce7b69cf8ef658",
+      "entries[4].html": "8349d85034676fc2",
+      "entries[5].html": "6814017683aaecb7",
+      "entries[6].html": "7a9057620702d7fb",
+      "entries[7].html": "50cead50e36a7a64",
+      "entries[8].html": "9af7495a9b9065c1",
+      "entries[9].html": "9c00e4586be22148",
+      "entries[10].html": "0f3625248a08c7ac",
+      "entries[11].html": "ad88df3b0d3e185f",
+      "entries[12].html": "26c49a71ab26d96a",
+      "entries[13].html": "c977566532ee37c4",
+      "entries[14].html": "3924ff79e7d9eb72",
+      "entries[15].html": "6f1675923cfc5a3e",
+      "entries[16].html": "03bf2acd5a89ae53",
+      "entries[17].html": "596aff5cb964a14d",
+      "entries[18].html": "8b487dba69698328",
+      "entries[19].html": "faab957118a2ccf3",
+      "entries[20].html": "d4bcf6c191b7c95f",
+      "entries[21].html": "4f037533fe6ed8e8",
+      "entries[22].html": "4f76226818c782cd",
+      "entries[23].html": "aafd5e775e2a103f",
+      "entries[24].html": "c94655effe322388",
+      "entries[25].html": "d626b1258f09aefc",
+      "entries[26].html": "c57e751059d711f2",
+      "entries[27].html": "1dfaf54582d51b9f"
     }
   }
 }
