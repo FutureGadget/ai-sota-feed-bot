@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-15",
+  "title": "What happened in AI — Dec 15, 2026",
+  "generated_at": "2026-12-15T22:19:05Z",
+  "intro": [
+    "Google and NVIDIA both shipped decision models: you send the input and a fixed list of options, and get probabilities back with no generated text. Gemini Decision 2 keeps its $0.10 per 1M input tokens with no output fee. NVIDIA's open 8B Nemotron 3.5 Decision runs locally at about 18 ms per decision.",
+    "Evals moved onto live traffic. Databricks and AWS released graders that score production traces on a schedule, and Google showed its built-in rater catching 13 to 18 of the same 19 broken sessions depending on the rerun."
+  ],
+  "highlights": [
+    "Gemini Decision 2 ties for first on the Artificial Analysis Decision Index at 79, at $0.10 per 1M input tokens and no output fee.",
+    "NVIDIA released Nemotron 3.5 Decision, an open 8B decision model at about 18 ms per decision on one RTX PRO 6000.",
+    "Databricks Issue Detection and SageMaker online monitoring both grade production traces on a schedule.",
+    "Google's built-in AutoRater caught 13 to 18 of 19 broken agent sessions across three reruns of the same data.",
+    "GitHub reports Copilot Fusion Max at $6.02 per Terminal-Bench 4.1 attempt against $14.30 for Claude Code with Opus 5.5 Max.",
+    "Ten popular repos bind-mount ~/.claude writable into a Dev Container; 117 of 1,037 sampled pre-approve risky Bash commands."
+  ],
+  "article_count": 70,
+  "categories": [
+    {
+      "name": "Decision models and new model routes",
+      "slug": "decision-models-model-routes",
+      "summary": "Google and NVIDIA each shipped a model that returns probabilities for a fixed list of options, not text. Two Chinese-lab models also reached Copilot and OpenRouter.",
+      "articles": [
+        {
+          "title": "Gemini Decision 2: A frontier decision model",
+          "summary": "Gemini Decision 2 returns a probability for each option of a yes/no, multiple-choice or rubric question over text, images, audio, video or PDFs. Google reports a tie for first on the Artificial Analysis Decision Index at 79 and 120-170 ms end-to-end latency. The price stays $0.10 per 1M input tokens with no output fee, in AI Studio now and in public preview in Gemini for business.",
+          "source": "google_deepmind_blog",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "published": "Tue, 15 Dec 2026 09:55:26 +0000"
+        },
+        {
+          "title": "Nvidia Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+          "summary": "Nemotron 3.5 Decision is NVIDIA's first decision model: open, 8B parameters, customizable. NVIDIA cites a median of about 18 ms per decision on one RTX PRO 6000, the fastest of the 5-10B models on the Decision Index. Fast mode reads the input once for every question; accurate mode rereads it per question.",
+          "source": "hackernews_ai",
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "published": "Tue, 15 Dec 2026 19:15:36 +0000"
+        },
+        {
+          "title": "Kimi K3.1 Pro is now available in GitHub Copilot",
+          "summary": "Moonshot AI's Kimi K3.1 Pro is now a model option in GitHub Copilot, per the GitHub Blog. The bundle holds only the announcement, so check plan availability in the post.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "The GitHub Blog",
+          "publisher_domain": "blog.github.com",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUWhDWmcxYS1ZQXpBejJTRk1pNWd3eWk4amdYX3lWVGthTnpjZG56Qkc4dFg0bl9PS1Noa0VTc0FNMWZOZFZYNTZUQkQ4ekg2QU8wTnRqdHJacnlSUF9CZi1IMGdSV0c0Y2huVzN4bnA0SV9iWnlYbjZzTGZqU0JxVFc0dk1fS2ZkNFlGeDZLVUpJcGVHWTdFOHVR?oc=5",
+          "published": "Tue, 15 Dec 2026 21:31:11 GMT"
+        },
+        {
+          "title": "DeepSeek V4.1 Flash Lands on OpenRouter",
+          "summary": "DeepSeek V4.1 Flash, released as MIT open weights yesterday, is now listed on OpenRouter, remio reports. The evidence here is the headline only: confirm pricing and providers on the model page.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "remio",
+          "publisher_domain": "remio.ai",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9WWTdINmR2dWtmbkQ0V3p3amIwZGdCMUFrdVJiSnFJcXBOYXVFblU2M1AybjFibnFwdEtPcjJWTXRSLTc0YXRwdVBGT2pBbEVnYjdOUjVaaUVmZ09INzlCYTJHMG04YzVQNWxkZmJIRndtbUdZQ0RkcA?oc=5",
+          "published": "Tue, 15 Dec 2026 04:55:28 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Evals move onto production traces",
+      "slug": "production-trace-evals",
+      "summary": "Databricks and AWS shipped graders that run on live traffic on a schedule, and Google and Anthropic showed how to build the grader from an agent's own failures.",
+      "articles": [
+        {
+          "title": "Building self-improving agents with Issue Detection powered by MLflow",
+          "summary": "Issue Detection runs on a schedule over production traces in MLflow, clusters related failures, names a root cause, recommends a fix and watches for regressions. It covers eight failure categories and accepts custom ones. Marking a finding \"Not an issue\" feeds later runs. MLflow tracing supports more than 20 frameworks, including the OpenAI Agent SDK, LangGraph and the Claude Agent SDK.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
+          "published": "Tue, 15 Dec 2026 15:00:00 GMT"
+        },
+        {
+          "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
+          "summary": "SageMaker AI now samples live requests and responses as often as every 5 minutes, scores each with a built-in LLM judge, your own judge prompt or a Lambda scorer, and writes pass rates to CloudWatch for alarms. It covers SageMaker endpoints and Bedrock, and can score a shadow variant separately. Traces hold full prompts, so set retention and KMS encryption on the log group.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+          "published": "Tue, 15 Dec 2026 19:22:56 +0000"
+        },
+        {
+          "title": "Tuning evaluation metrics to your agent's domain",
+          "summary": "Google graded 24 simulated bookings by hand: 19 had a failure. Its built-in AutoRater, with no setup, caught 13 to 18 of the 19 across three reruns, and all 8 crashes every time. Good for triage, too unstable to hill-climb on. The post adds StepBasedLLMMetric for multi-agent traces and a coding-agent skill that writes domain-tuned graders.",
+          "source": "hackernews_ai",
+          "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+          "published": "Tue, 15 Dec 2026 05:12:29 +0000"
+        },
+        {
+          "title": "Ben Holmes: reverts and incidents are the eval set for auto-merging agent PRs",
+          "summary": "Ben Holmes points to Anthropic's write-up on which agent PRs still need human review. ClaudeDevs says it merged 7x as many changes from June to October while the revert rate fell by two thirds. The part to copy: a year of real reverts and incidents became the eval set for the PR risk classifier.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2132658590620221781",
+          "published": "2026-12-15T02:06:45.000Z"
+        }
+      ]
+    },
+    {
+      "name": "What an agent harness costs, measured",
+      "slug": "harness-cost-measurements",
+      "summary": "Four reports put numbers on harness design: model routing cut cost, per-stage subagents raised it, and nearly every token an agent handles is context it reads.",
+      "articles": [
+        {
+          "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+          "summary": "On Terminal-Bench 4.1 (66 tasks, 5 attempts each), GitHub reports Copilot Fusion Max passed 235 of 330 attempts at $6.02 each; Claude Code with Opus 5.5 Max passed 217 at $14.30. The 41% energy saving is an estimate from token counts, not telemetry. Fusion routes between models and can have a second model check a cheap draft. This is the vendor's own analysis.",
+          "source": "github_blog_ai_ml",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+          "published": "Tue, 15 Dec 2026 16:00:00 +0000"
+        },
+        {
+          "title": "Warp benchmark: subagents per stage cost 40% more with no quality gain",
+          "summary": "Ben Holmes shared Zach Lloyd's benchmark on Warp's setup: giving each factory stage its own subagents cost 40% more than a simpler approach, with no meaningful quality gain. One setup, not a general result.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2132904652157100032",
+          "published": "2026-12-15T18:24:31.000Z"
+        },
+        {
+          "title": "Harrison Chase: Deep Agents benchmarked against Codex, Claude Code and Pi",
+          "summary": "LangChain ran Deep Agents against Codex, Claude Code and Pi on Terminal Bench, Terminal Bench Science, Legal AI Benchmark and APEX Agents. It reports comparable scores at lower cost \"often\". The numbers are self-reported and sit in the linked thread, not this post.",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2132899733375160542",
+          "published": "2026-12-15T18:04:58.000Z"
+        },
+        {
+          "title": "The State of AI Coding in 2026",
+          "summary": "TokenMaxxer's usage logs from 40 heavy users: 1.31 trillion tokens in 2026, $725,000 at list prices. Models wrote 0.3% of them, and cache reads were 96.9%. Sessions of 200+ turns were 18% of Claude Code sessions and 93% of its tokens. The median Claude Code turn read 121K tokens of context in July and 227K in December. The group is small and self-selected.",
+          "source": "hackernews_ai",
+          "url": "https://tokenmaxxer.xyz/blog/state-of-ai-coding-2026",
+          "published": "Tue, 15 Dec 2026 19:37:53 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Agent platforms: pinned extensions and a bank's MCP server",
+      "slug": "agent-platform-tools",
+      "summary": "Google's agent CLI now takes other frameworks as pinned extensions, and a bank put payments behind MCP with a human approval on every one.",
+      "articles": [
+        {
+          "title": "Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI",
+          "summary": "Since v1.15.0, Agents CLI ships framework templates and lifecycle hooks as a separate extensions catalog on GitHub and PyPI. Teams pin them in CI with version ranges and SHA-256 digests without forking the CLI. LangGraph and Claude Agent SDK templates are experimental. A custom pre-deploy governance hook goes in agents-cli-extension.yaml.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
+          "published": "Tue, 15 Dec 2026 17:00:00 +0000"
+        },
+        {
+          "title": "Brazil's Nubank will provide an MCP server for AI agents",
+          "summary": "Nubank's MCP server (mcp.nubank.com.br/mcp) lets an MCP client such as ChatGPT or Claude read account and card data and initiate payments. The agent only prepares the request: each payment needs approval in the Nubank app, under per-payment and daily limits the customer sets. For now it pays only Pix purchases at online stores. Access is by waitlist in Brazil.",
+          "source": "hackernews_ai",
+          "url": "https://nu-mcp.nubank.com.br/?lang=en",
+          "published": "Tue, 15 Dec 2026 01:24:02 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Inference: check the profile before the rewrite",
+      "slug": "inference-profiling",
+      "summary": "Three write-ups found idle GPUs where the profile pointed at compute, and each fix was in scheduling or work layout, not hardware.",
+      "articles": [
+        {
+          "title": "When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM",
+          "summary": "A TP8 trace blamed all-reduce for nearly half of prefill time. A roofline bound said the transfer needs 0.16-0.26 ms, against 7.81 ms observed, so the collective was waiting. The cause was on the host: incomplete HIP graph capture and CPU contention idled the GPUs 130-160 ms at a time. After the fix, throughput on an 8-GPU MI355X node rose up to 63% on decode-heavy and 48% on prefill-heavy workloads over the earlier published baseline.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+          "published": "Tue, 15 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon",
+          "summary": "On two Radeon AI PRO R9700 cards serving Qwen3.8-27B-FP8, a 32,768-token history made each new token take 108.4 ms with ROCM_ATTN: the kernel launched 2 work groups and used at most 4 of 64 compute units. ROCM_SEGMENTED_ATTN splits the history into 32 pieces and cut per-layer attention time from 4.37 ms to 0.099 ms. All numbers are for one model.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-14-radeon-attention",
+          "published": "Mon, 14 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs",
+          "summary": "Snap and Google Cloud cut an RL training step from 53.4s to 19.9s on the same 8-GPU H100 node. The GPUs were repeating identical work in training and waiting on throttled CPUs during generation. The fixes: reuse the shared input computation across 32 candidates, and clear the Ray head pod. They report 63% fewer GPU-hours for 500 steps.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/",
+          "published": "Tue, 15 Dec 2026 17:00:00 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Security: agent config leaks and borrowed identity",
+      "slug": "agent-security",
+      "summary": "Agent setups hand out more access than their owners meant to, in committed config and in network identity. OpenAI also showed a model making a hard exploit reliable.",
+      "articles": [
+        {
+          "title": "What AI coding agents leave behind in 20k popular GitHub repos",
+          "summary": "A scan of 20,000 highly starred repos found agent files in 4,638 (23.2%). Ten Dev Container configs bind-mount ~/.claude writable. In a separate 1,037-repo sample, 124 committed settings.local.json, 117 pre-approved risky Bash commands and 14 held a credential-like value. Check your own repo for all three.",
+          "source": "hackernews_ai",
+          "url": "https://offleash-sec.github.io/offleash/",
+          "published": "Tue, 15 Dec 2026 13:55:22 +0000"
+        },
+        {
+          "title": "The AI that logged in as me",
+          "summary": "A Tailscale engineer connected Meta's Muse agent to a test tailnet and asked whois who was calling: it returned the engineer's own sign-in email, with every permission they hold. Agent actions then appear in audit logs as yours. The post shows how to give the agent node its own tagged identity and a policy file that blocks it from reconnecting as you.",
+          "source": "hackernews_ai",
+          "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
+          "published": "Tue, 15 Dec 2026 01:50:05 +0000"
+        },
+        {
+          "title": "Dynamic Weird Machine Programming",
+          "summary": "OpenAI describes an exploit that keeps a model in the loop to adapt the payload to the live target's state, such as disclosed heap contents. Against an NGINX HTTP/2 vulnerability, GPT-6 Cyber reached code execution in every trial where a conventional exploit consistently failed. OpenAI's advice: stop treating \"too hard to exploit\" as a reason to defer a fix.",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "published": "Tue, 15 Dec 2026 18:00:00 GMT"
+        }
+      ]
+    }
+  ]
+}
