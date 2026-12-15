@@ -99,6 +99,11 @@
   "brief_source": "2df9265995ad1abb",
   "written_at": "2026-12-07T13:09:42.781615+00:00"
  },
+ "752545146336f133": {
+  "brief": "視覺幻覺仍是大型視覺語言模型（LVLM）可靠性的一大挑戰，現有緩解方法不是需要重複進行多模態運算，就是依賴輸入樣本以外的控制訊號。研究分析發現，LM-head 語義比原始注意力更能可靠地找出與查詢相關的視覺座標，而且正確預測在解碼器各層之間的證據支持恢復程度，高於出現幻覺的預測。據此，作者提出免訓練框架 InVEST，利用當前影像與指令組合的內部視覺證據來引導生成：先建立樣本專屬的證據子空間，生成時監測經提示詞校準的證據支持，僅在支持不足惡化時介入。每次更新都限制在證據張成空間內，並在 KKT 條件下有唯一的封閉形式最小範數解，因此不需迭代最佳化或額外的多模態前向傳遞。實驗顯示，InVEST 在多種 LVLM 上穩定提升視覺忠實度並保留通用多模態能力，在 LLaVA-1.5-7B 上使 MME 提升 23.90 分，程式碼與資料已公開於 GitHub。",
+  "brief_source": "b47087144a503f2b",
+  "written_at": "2026-12-15T05:11:46.528994+00:00"
+ },
  "7553400e248b1c99": {
   "brief": "這項研究提出 Semantic Gravity Fields（SGF），可在不訓練、不修改模型的前提下取代 transformer 的 KV 快取。SGF 以固定大小的場表示模型讀過的整段歷史，並把日後可能需要的精確細節寫入磁碟上的軌道記憶，需要時再召回到上下文中。在 Gemma 4 E2B 上，從 4K 到 4M token 的常駐狀態都約為 19 MB；在 13 項 RULER 任務中，128K 時得分 87.1，完整 KV 為 72.5，4M 時仍有 82.4，而完整 KV 快取需 25.8 GB。兩段約 840 萬與 920 萬 token 的 2 萬輪對話，記憶體、速度與人工檢查的失敗率皆維持平穩。在為期四年、2M token 的對話中，E2B 對 424 個問題答對 71%，作者認為剩餘錯誤多與模型使用召回內容的方式有關，更大的模型應能提升分數。",
   "brief_source": "9dad7ec312a68acc",
@@ -158,6 +163,11 @@
   "brief": "本期 AINews 發布於 2026 年 12 月 7 日，內容是雪梨 NeurIPS 的現場筆記。該會議主軌投稿數為 30,709 篇，較去年成長 42%。在與 alphaXiv 合作的最佳論文單集中，來賓各自推薦了一篇論文，包括 Finetuning with Sampling、LeJEPA、Recursive Language Models，以及小米的 MiMo-V2.6。作者認為，研究討論已轉回模型的建構與訓練，擴散架構、預訓練與中期訓練、可解釋性、持續學習等主題反覆出現。Nemotron-Cascade 因逐一領域分階段進行 RL 而獲得 Best Paper，Sejnowski–Hinton Prize 則頒給 2017 年的 elastic weight consolidation 論文。",
   "brief_source": "8053f9082a349096",
   "written_at": "2026-12-08T05:10:54.569820+00:00"
+ },
+ "7a09cdcd69230b26": {
+  "brief": "文字嵌入流程通常會加入 API 任務旗標、行內指令、截斷與前置文件標題，使模型品質與包裝層的選擇混在一起。研究在 Gemini-001、Gemini-2、BGE-small、E5-small 與 TF-IDF 上，以 SciFact、STS-B、Banking77 和 20 Newsgroups 區分這些因素。API 探測顯示，Gemini-001 會對 taskType 與 title 產生反應，Gemini-2 雖接受兩個參數，回傳的向量卻沒有變化。當行內指令與旗標衝突時，文字會覆蓋旗標，使每個編碼器在 SciFact 的 nDCG@10 下降 3.5 至 9.8 點。在 Matryoshka 切片下，768 維向量能維持品質；128 維搭配一致旗標時，粗粒度任務接近未加旗標的 3072 維水準，但以內文為基礎的檢索則明顯下滑。",
+  "brief_source": "562f1e9e9d371988",
+  "written_at": "2026-12-15T05:11:46.528994+00:00"
  },
  "7a899d929ee0ad8a": {
   "brief": "ontology-anything 是 gogoymh 在 GitHub 上的開源專案，採用 Apache-2.0 授權，目前約有 369 顆星與 50 個 fork。專案定位為單一的無狀態 Rust 微服務，提供 CLI，以及 HTTP 與 gRPC 引擎。它可將文字、PDF、Office、HWP、圖片、音訊與影片轉換為以 schema 為基礎的實體與關係，並為每項事實保留來源追溯。儲存庫內含 crates/oa-convert、proto、bench、datasets、docs、examples 等目錄，並附有 Dockerfile 與 config.example.toml。主題標籤涵蓋 ai-agents、knowledge-graph、json-ld、mcp、rag 與 rust 等。",

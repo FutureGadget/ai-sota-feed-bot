@@ -59,6 +59,11 @@
   "brief_source": "1bc65eb1fc381632",
   "written_at": "2026-12-11T02:10:58.915477+00:00"
  },
+ "f1b4dd15b2fb2566": {
+  "brief": "AIRun 是 eBay 的生產環境資料存取伺服器，透過 Model Context Protocol（MCP）對外提供訊息基礎架構的可觀測性能力，供值班工程師使用的 LLM 事件調查代理呼叫。論文整理六個月的建置與營運經驗，指出代理常見的失敗模式包括遺漏關鍵查詢條件、誤解含糊的結構描述說明，以及逾時時無聲失敗。團隊據此採用「instrument、observe、diagnose、remediate、verify」的循環，並分成五個部署里程碑：工具使用檢測、依根本原因歸類失敗、以反模式範例改進工具描述、為長時間查詢引入非同步執行，以及在工具增多時降低 token 負擔。作者指出後期里程碑是針對其部署限制的補救措施，並非每個團隊都需要。在 1,200 多筆生產環境代理查詢與 89 項已記錄的失敗中，執行成功率在 2026 年 1 至 3 月的結構化衡量期間由 60% 升至 85%，分區篩選條件遺漏率由 75% 降至 5%；2026 年 12 月的閘道日誌快照顯示，21 個工程師帳號共 1,446 次呼叫，成功率為 93.6%。",
+  "brief_source": "f0684389e28bbf58",
+  "written_at": "2026-12-15T05:11:46.528994+00:00"
+ },
  "f1ebec7dc1c05ced": {
   "brief": "claude-code v2.1.340 在受管理設定中新增 lockedEffortLevel，讓管理員能為整個組織鎖定 effort 等級。對於使用 Vertex AI 且透過 Anthropic Enterprise Admin Console 管理的組織，/login 現可使用 Google 登入，取代使用者自己的 gcloud 憑證。閘道方面新增 managed.require_loaded_settings，會拒絕未載入組織設定的 Claude Code 所發出的請求；稽核事件也加入登入紀錄，以及每個請求的 IP 位址與 user agent。此版本另修正多項問題，包括在搭載 Apple silicon 的 Mac 上於 Intel (x64) Linux 容器中當機、git 無回應時 Claude Code 卡住、貼上文字遺失，以及 MCP 工具與 HTTP hook 的相關錯誤。",
   "brief_source": "fffe26b0bd3f6d87",

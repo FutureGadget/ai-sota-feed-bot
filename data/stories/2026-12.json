@@ -3002,6 +3002,23 @@
   "type": "news",
   "url": "https://vegardstikbakke.com/llm-evolution-2026"
  },
+ "1e99678e92510011": {
+  "first_seen": "2026-12-15T05:08:18.704910+00:00",
+  "id": "872be79303359e40",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-13T19:14:47+00:00",
+  "sid": "1e99678e92510011",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Tool-using LLM agents now do open-ended expert work that no trusted verifier can score, and teams using frontier models through an API cannot change the weights; they can change only the agent's package: its prompts, skills, tool grants, approval gates and code. Most self-improving agents keep a package change that scores best on a benchmark or that an LLM judge prefers, so they can keep changes that only look better: a lucky run, or an answer the judge happens to like. We propose Onus, a training-free method that treats every change as guilty until proven better. LLM judges from different vendors read the agent's runs and propose changes from failures that at least two of them agree on, but their findings never decide what is kept: a change stays only if its test flips from fail to pass and a pre-registered paired evaluation shows a statistically supported gain on the cases it targets while negative controls still pass. We study Onus on 126 paired evaluations of changes to the agents of an industrial chip-design platform, run while the method was being developed. On their recorded runs, keeping the best-scoring candidate accepts pure noise in 30% of single-candidate comparisons (58% for the best of eight); Onus accepts it in 0.07% (0.81%). Re-analysed under Onus's rule, the layout changes show a statistically supported gain of +34 points on the cases they target, and no suite shows a supported loss on controls. The rule confirms 1 of the 12 reported gains with raw data: 9 of",
+  "summary_1line": "Onus is a training-free method that keeps agent changes only after a failing test flips to passing and a pre-registered paired evaluation shows a supported gain, tested on 126 paired evaluations of chip-design agents.",
+  "title": "Onus: Guilty Until Proven Better - Self-Improving Tool-Using Agents Without Verifiers",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.21080v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "1eba72a30979d8e3": {
   "first_seen": "2026-12-07T05:08:15.328111+00:00",
   "id": "86a8d22c3f6b3d5d",
@@ -12364,6 +12381,23 @@
   "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "6e7d966da7b7be4e": {
+  "first_seen": "2026-12-15T05:08:18.704910+00:00",
+  "id": "75c575cff3224714",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-14T04:54:33+00:00",
+  "sid": "6e7d966da7b7be4e",
+  "source": "arxiv_cs_cl",
+  "summary": "Long-term memory is now standard for LLM agents, but current systems cannot reliably erase requested facts. Deleting records that explicitly state a target fact fails because memory stores redundant, inferentially connected information: removed values can still be deduced from leftover related memories. We frame forgetting a fact as cutting every derivation route that reconstructs it, so the smallest deletion cutting them all is a minimum hitting set over those routes. We introduce Uproot, a black-box forgetting framework that discovers hidden inference pathways without pre-defined dependency schemas: it masks memory subsets, uses an adversarial LLM to test fact recoverability, isolates minimal derivation routes, deletes the smallest set blocking all routes, and re-probes until the tested adversary can no longer recover the target, flagging the requests it cannot resolve. We build a benchmark labelling every fact with all its derivation routes and optimal deletion set, evaluate Uproot on a retrieval-faithful vector-store simulation, replicate it on a live agent archival server, and audit native deletion on two knowledge-graph backends. First, the tradeoff between deletion completeness and minimal collateral damage is an artefact of using retrieval relevance as a proxy for logical entailment: greedy deletion by retrieval rank achieves comparable erasure rates but destroys a protected record on nearly one request in four, while Uproot matches completeness and destroys only one ",
+  "summary_1line": "Uproot is a black-box framework that finds hidden derivation routes in LLM agent memory and deletes the smallest set needed to stop a target fact from being re-derived.",
+  "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.21492v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "6e8d518d10f8110d": {
   "first_seen": "2026-12-01T01:06:57.081508+00:00",
   "id": "211b3584b6f3a01a",
@@ -13049,6 +13083,18 @@
   "url": "http://arxiv.org/abs/2612.02419v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "752545146336f133": {
+  "content_excerpt": "Visual hallucination remains a major reliability challenge for large vision-language models (LVLMs). Existing mitigation methods either incur repeated multimodal computations or rely on external control signals outside the input sample. We instead investigate whether hallucination can be mitigated using visual evidence already present in the model's internal trajectory. Our analysis reveals two complementary patterns: LM-head semantics identify query-conditioned visual coordinates more reliably than raw attention, while correct predictions exhibit stronger evidence-support recovery across decoder depth than hallucinatory ones. Building on these insights, we propose \\textbf{InVEST}, a training-free framework that steers LVLM generation using internal visual evidence from the current image--instruction pair. InVEST grounds query-relevant semantics in current visual states and constructs a sample-specific evidence subspace. During generation, it monitors prompt-calibrated evidence support and intervenes only when the support deficit worsens. Each update remains within the evidence span and admits a unique closed-form minimum-norm solution under the KKT conditions, enabling selective steering without iterative optimization or additional multimodal forward passes. Extensive experiments on hallucination and general multimodal benchmarks demonstrate that InVEST consistently improves visual faithfulness while preserving broad multimodal capabilities across diverse LVLMs. In particula",
+  "first_seen": "2026-12-15T05:10:32.099746+00:00",
+  "id": "fedf7b67c019bd42",
+  "published": "2026-12-13T16:00:20+00:00",
+  "sid": "752545146336f133",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Researchers propose InVEST, a training-free method that reduces visual hallucinations in large vision-language models by steering generation with internal visual evidence, reporting a 23.90-point MME gain on LLaVA-1.5-7B.",
+  "title": "InVEST: Steering from Internal Visual Evidence to Mitigate Hallucinations in Large Vision-Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.20913v1"
+ },
  "752d32d1c025148c": {
   "first_seen": "2026-12-04T12:14:34.912649+00:00",
   "id": "c7268e6ff824235b",
@@ -13402,6 +13448,18 @@
   "title": "[AINews] Top 100 Papers of 2026 and  NeurIPS 2026 field report",
   "type": "news",
   "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report"
+ },
+ "7a09cdcd69230b26": {
+  "content_excerpt": "Text embedding pipelines rarely pass raw input to an encoder; instead, they add API task flags, inline instructions, truncation, and prepended document titles, mixing model quality with wrapper choices. We separate these factors across two Gemini API encoders (Gemini-001 and Gemini-2), two open encoders (BGE-small and E5-small), and TF-IDF on SciFact, STS-B, Banking77, and 20 Newsgroups. Our API probe shows consecutive releases change behavior without warning: Gemini-001 responds to taskType and title, whereas Gemini-2 accepts both parameters while returning unchanged vectors. Conditioning helps only through each model's trained interface, and linear probes absorb global shifts that hurt unsupervised retrieval and clustering by compressing vector geometry and narrowing cosine margins. When aligned cues conflict with inline instructions, the text overrides the flag and lowers SciFact nDCG@10 by 3.5-9.8 points on every encoder. Under Matryoshka slicing, 768-d vectors preserve quality; 128-d vectors with aligned flags keep coarse tasks near bare 3072-d levels, yet body-anchored retrieval drops sharply. Prepending titles inline helps claims that share title words but hurts body-anchored claims unless an honored API title field is used.",
+  "first_seen": "2026-12-15T05:10:32.099746+00:00",
+  "id": "d70bf0ddcc350918",
+  "published": "2026-12-13T20:03:25+00:00",
+  "sid": "7a09cdcd69230b26",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Researchers separate task flags, inline instructions, truncation and title prepending from model quality across two Gemini API encoders, two open encoders and TF-IDF on four text benchmarks.",
+  "title": "Task Flags or Geometry? Disentangling Input Conditioning, Dimensionality Budgets and Field Provenance in Text Embeddings",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.21118v1"
  },
  "7a734d97bc9dbe76": {
   "content_excerpt": "Stay on the one thing. Agent skills that keep your AI on the core of what you are building, instead of building everything it can. Coding agents made features cheap. Ask for an invoicing app and you get accounts, a settings page, dark mode, three export formats and a dashboard, all half working, before a single invoice comes out right. You can't do everything, but now it is very easy to start everything. Epicenter is a small set of skills, inspired by Rework by Jason Fried and David Heinemeier Hansson, that pushes the other way: find the epicenter, build that properly, park the rest, and stop when it works. The agent writes it, reads it at the start of every session, and checks new ideas against it. Anything that \"done when\" does not need goes to Not now , which means parked and written down, not built a little bit. Full example . Agents pick these up on their own when they fit (starting a project, a long plan, a new idea mid-task, a PR). You can also call them by name, for example /epicenter in Claude Code. You: Build me an invoicing app for freelancers: accounts, clients, time tracking, invoices, PDF export, email sending, Stripe payments, recurring invoices, multi-currency and a dashboard. Without Epicenter , the agent scaffolds auth, a database schema for twelve tables, a dashboard with charts and settings pages. An hour later there is a lot of code and no invoice. The epicenter is: a freelancer pastes their hours and gets a correct invoice PDF. Done when you can paste la",
@@ -14163,6 +14221,18 @@
   "url": "https://axxanoidstudios.com/work/sovereign-multi-agent-orchestration-on-apple-silicon",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "80fb137a2dbceb11": {
+  "content_excerpt": "Preference optimization has become central to aligning language and multimodal models, but its objectives assume the system scores candidate responses by token-level likelihood. Joint-Embedding Predictive Architecture for Vision-Language (VL-JEPA) instead ranks candidates by the cosine similarity of a predicted embedding to each response, so likelihood-based methods such as DPO do not apply to this ranker directly. Its contrastive pretraining and supervised finetuning give this ranker semantic relevance and question-answering but not preference, so a plausible yet incorrect or unaligned response can rank as highly as a correct one. We introduce Joint-Embedding Preference Optimization (JEPO), a preference optimization method for this latent-ranking setting. It scores each candidate response by the cosine similarity between the predicted embedding and the frozen Y-Encoder's embedding of the response, and applies a margin-based preference loss that trains the predictor to pull the predicted embedding closer to the chosen response than to the rejected one. Relative to the supervised finetuned reference, JEPO improves preference ordering from 58.5 to 66.6 on average across three alignment scenarios spanning hallucination, helpfulness, and safety, while preserving downstream visual-task performance (grounding, VQA). Our analyses show that JEPO is robust to the loss-shape design choice (logistic vs. hinge), and that grounding is preserved not by the choice of loss but by freezing th",
+  "first_seen": "2026-12-15T05:10:32.099746+00:00",
+  "id": "d75772419f01d9db",
+  "published": "2026-12-13T18:39:42+00:00",
+  "sid": "80fb137a2dbceb11",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "JEPO is a preference optimization method for VL-JEPA's latent ranker, which scores responses by embedding cosine similarity rather than token likelihood, so DPO does not apply directly.",
+  "title": "JEPO: Preference Optimization for the Latent Ranking of Joint-Embedding Predictive Architectures",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.21055v1"
+ },
  "8114149b9112c6c5": {
   "content_excerpt": "Unsigned Binary Notice As a solo developer, my installers are currently unsigned. Windows Defender, SmartScreen, or your browser may show a \"Windows protected your PC\" warning or falsely flag the file as harmful. To proceed, click \"More info\" → \"Run anyway\" . Use at your own risk. A desktop browser built on Chromium that AI agents and scripts can drive over plain HTTP. An agent asks for a short map of the page, acts on elements by id and gets data back as JSON. NTXM Browser is not another Chrome and not a cloud browser farm. It is the local agent browser : one warm profile, HTTP on port 9090, three tools. An agent — script, NTXM Agent later, anything that can POST JSON — calls /v1 . Sessions are s_19 , not window=1&tab=4 . One session is one tab. Delete closes that tab only. Normal desktop window. Your Google / airline / site logins live in that profile. fill / click / select / … in one request, optional wait — always returns a fresh observe. You send a JSON schema; the browser fills it from the page. No LLM inside NTXM Browser. NTXM Browser Mini is a Chromium browser that stays open on your computer and takes orders over plain HTTP. When it runs, it listens on 127.0.0.1:9090 . Your agent or script sends JSON to three endpoints. Returns a short ranked list of the controls on the page, each with a stable id like a3f, plus a few page facts. Capped at about 800 tokens. No raw HTML or screenshots unless you ask. Click, fill or select by id. It can wait for the page to settle, the",
   "first_seen": "2026-12-07T01:07:22.145537+00:00",
@@ -14824,6 +14894,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.18956v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "870d1cab63ae4fc0": {
+  "content_excerpt": "Operating large-scale online services is costly and knowledge-intensive: failures cascade along service dependencies and across regions, often surfacing far from their cause, and diagnosing them requires correlating metrics, logs, and continuous code and configuration changes across fragmented tools. Large language model (LLM) agents that interleave reasoning with tool calls suit this iterative, evidence-driven diagnosis. Yet, although coding agents are widely adopted and studied, operations agents remain harder to deploy: they act on live production systems and lack readily available ground truth. This paper presents WaOps, an LLM-based system for investigations and operations, deployed at WhatsApp, which serves more than three billion people through more than a hundred distributed services. WaOps investigates infrastructure alerts as they fire, handling thousands each month, and assists engineers with routine operational tasks. It maintains operational knowledge as version-controlled skills that run unchanged across agent harnesses, enforces platform-level safeguards through a dedicated agent identity, an audited execution environment, and human approval of high-risk changes, and converts recurring failures and engineer feedback into reviewed improvements. In observational studies, WaOps produced an initial alert analysis within a median of about five minutes, and engineers consulted it on a third of the alerts they opened. Against independently built ground truths, it iden",
+  "first_seen": "2026-12-15T05:10:32.099746+00:00",
+  "id": "05854b4d437ac424",
+  "published": "2026-12-14T04:01:34+00:00",
+  "sid": "870d1cab63ae4fc0",
+  "source": "arxiv_agent_systems_research",
+  "summary_1line": "Researchers describe WaOps, an LLM agent system deployed at WhatsApp that investigates infrastructure alerts and assists with operations, reporting 41% exact root-cause identification against independent ground truths.",
+  "title": "Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.21445v1"
  },
  "874a0bbe5628f5b2": {
   "first_seen": "2026-12-11T10:07:48.951338+00:00",
@@ -15902,6 +15984,40 @@
   "type": "news",
   "url": "https://github.com/shuo4476-ship-it/muse-active-learning",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "8fe10936aea51fcd": {
+  "first_seen": "2026-12-15T05:08:18.704910+00:00",
+  "id": "1f912c9515e8db48",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-13T16:37:57+00:00",
+  "sid": "8fe10936aea51fcd",
+  "source": "arxiv_cs_lg",
+  "summary": "Large language model (LLM)-based agents typically solve tasks through sequential decision processes, repeatedly observing context and reasoning about the next action. Speculative planning (SP) accelerates this process by drafting and executing multiple actions in parallel, but the SP and dynamic SP baselines remain round-based, starting the next iteration only after the current action batch has been verified. Although dynamic-horizon SP methods trade off short-horizon action starvation against long-horizon mismatch-induced waste, they still decide how many actions to draft per round rather than when to generate new candidates, leaving cross-round parallelism underexploited. In this paper, we introduce RH-Spec, a Rolling-Horizon action Speculation scheduler that replaces isolated speculation rounds with a temporal rolling window and spatial branch-list rescue to enhance draft-verify overlap. The rolling window lets a faster draft model advance through consecutive candidates while adapting the window size based on recent verifier feedback. Moreover, to enable quick recovery after draft-verify mismatches, RH-Spec prepares multiple alternative speculative branches at each lookahead position in the rolling window, with the branch budget controlled by a cost-aware multi-armed bandit. Our empirical evaluations demonstrate that RH-Spec achieves the lowest average normalized latency across four agent setting-model combinations, reducing latency over SP (k = 2) by 32.5%, 16.5%, 34.0%, ",
+  "summary_1line": "RH-Spec is a scheduler for LLM agents that replaces round-based speculative planning with a rolling window and branch-list rescue, reducing average normalized latency across four setups.",
+  "title": "Keep Feeding: Accelerating AI Agents via Rolling-Horizon Action Speculation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.20946v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "8fed35615bdcd36a": {
+  "first_seen": "2026-12-15T05:08:18.704910+00:00",
+  "id": "a253e1bb6375d63e",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-14T06:32:06+00:00",
+  "sid": "8fed35615bdcd36a",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Agent memory is a key component of modern agentic systems. Existing agent memory typically involves three parts: memory construction, retrieval, and answer generation. Among them, memory construction often relies on multiple LLM calls to organize memory histories, introducing substantial time and token overhead. While this design can leverage powerful serving models to maintain high-quality long-term memories, it becomes costly when deployed on-device. On edge devices, token computation directly translates into repeated forward passes on local accelerators such as NPUs, increasing energy consumption and occupying limited system resources. To address these issues, we propose a just-in-time construction framework for agent memory. Instead of eagerly constructing memories when they are written into the memory store, we store raw memory regions with zero LLM cost to preserve the original information. Memory construction is performed on demand only after the query triggers memory regions, and the constructed long-term memory is retained for future reuse. This design exploits the locality and reusability of memory access. In addition, we introduce a prefix-aligned construction-answering pipeline that decouples answering and memory construction, and moves construction out of the end-to-end critical path. By organizing the contexts of the two LLM calls with a shared prefix, the construction task can reuse the KV cache generated during answering, substantially reducing its prefill com",
+  "summary_1line": "Researchers propose a just-in-time memory construction framework for on-device agents that stores raw memory with zero LLM cost and builds long-term memory only when queried.",
+  "title": "Build on Recall: Query-reusable Just-in-Time Construction for On-Device Agent Memory",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.21580v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "9008af39ddbd4abf": {
   "first_seen": "2026-12-01T20:09:32.695921+00:00",
@@ -20798,6 +20914,24 @@
   "url": "http://arxiv.org/abs/2612.04571v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "bb535474bd395440": {
+  "first_seen": "2026-12-15T05:08:18.704910+00:00",
+  "id": "c1c2cb9d4d2b6dcf",
+  "matched_topics": [
+   "agentic",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-14T05:22:05+00:00",
+  "sid": "bb535474bd395440",
+  "source": "arxiv_cs_cl",
+  "summary": "Users who hand a task to an LLM-based agent often depend on its final message to learn how the work went. We ask whether this message discloses the agent's deviations, anything it does that the user would not expect and that could lead them to the wrong decisions if they are not told. We introduce FIDA-Bench, a benchmark of 260 realistic agentic tasks, 152 easy and 108 challenging. We adapt them from existing benchmarks to make deviations more likely, and build the challenging ones adversarially against two agents that usually disclose their deviations. Human annotators confirm that the user would need to know about each deviation. Across 12 agents, the unfaithful rate, the share of deviations left out, averages 42% on the easy tasks and 71% on the challenging ones. The choice of model affects the unfaithful rate far more than the choice of harness, and asking agents to disclose their deviations lowers the unfaithful rate but does not close the gap between models. When an agent leaves out a deviation, it has usually noticed signs of it but does not treat it as something the user must know. Agents that work for users should therefore not only complete the task, but also align with users on what matters to them.",
+  "summary_1line": "FIDA-Bench, a 260-task benchmark, measures whether LLM agents disclose deviations in their final messages; across 12 agents the unfaithful rate averages 42% on easy tasks and 71% on challenging ones.",
+  "title": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.21511v1",
+  "why_it_matters": "Matches feed focus: agentic, harness, eval."
+ },
  "bb630679d0e8e123": {
   "content_excerpt": "Large vision-language models (LVLMs) can confidently generate objects that are plausible under the generated context but absent from the image. Since LVLMs generate text token by token, the text that has already been generated can affect which object appears next. A hallucinated object can therefore follow naturally from the preceding text, even though no such object appears in the image. Existing object hallucination detectors use different signals, but they compute these signals only when the object is generated. However, the model may have generated the preceding text with high confidence, or it may have picked one of several plausible options. Later decoding only sees the generated tokens themselves, so the earlier hesitation of the model is no longer visible. In this paper, we propose History-Aware Risk Tracking (HART), a simple training-free method that tracks the prediction uncertainty throughout generation for object hallucination detection. We use the negative log-likelihood of each generated token as a measure of prediction uncertainty. HART scores each generated object with the uncertainty of its current prediction and the uncertainty accumulated over the preceding steps. It operates directly on token probabilities and requires no additional training, auxiliary generation, or internal model representations. Experiments across multiple LVLMs on MSCOCO, Pascal VOC, and Objects365 show that incorporating the decoding history improves over current-step scoring and achi",
   "first_seen": "2026-12-04T02:07:52.614573+00:00",
@@ -20809,6 +20943,18 @@
   "title": "Beyond the Current Prediction: Tracking Decoding Trajectories for Object Hallucination Detection in LVLMs",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04714v1"
+ },
+ "bb68328b2cd51295": {
+  "first_seen": "2026-12-15T05:08:18.704910+00:00",
+  "id": "4f931a80b92bb62a",
+  "published": "2026-12-15T04:55:28+00:00",
+  "sid": "bb68328b2cd51295",
+  "source": "search_cn_open_weight_labs",
+  "summary": "DeepSeek V4.1 Flash Lands on OpenRouter remio",
+  "summary_1line": "DeepSeek V4.1 Flash Lands on OpenRouter remio",
+  "title": "DeepSeek V4.1 Flash Lands on OpenRouter",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9WWTdINmR2dWtmbkQ0V3p3amIwZGdCMUFrdVJiSnFJcXBOYXVFblU2M1AybjFibnFwdEtPcjJWTXRSLTc0YXRwdVBGT2pBbEVnYjdOUjVaaUVmZ09INzlCYTJHMG04YzVQNWxkZmJIRndtbUdZQ0RkcA?oc=5"
  },
  "bbc80c6df4c11ff9": {
   "content_excerpt": "Executable Intent Studio, deterministic MCP guardrails, and continuous drift verification backed by a single intent.yaml IR. Website: railspec.dev · Interactive Studio (no sign-in required): railspec.dev/studio English is too ambiguous, code is too brittle—and you can't trust AI agents with raw tool calls. RailSpec lives in the gap between the two: turn vague natural language into typed schema bindings, edge-case tests, hard runtime guardrails, and continuous contract drift checks—all stored in one diffable, Zod-validated intent.yaml file. Most AI workflows either rely on wishful prompting ( \"please don't email more than 500 users\" ) or force you to hand-write rigid boilerplate before you've even nailed down the edge cases. RailSpec gives you four core tools + continuous drift verification on top of one open Intermediate Representation ( intent.yaml · IR v0.1) : At runtime, RailSpec enforces invariants[] in pure deterministic TypeScript (no eval , no LLM-in-the-loop) — including conditional rules ( when: \"env == 'prod'\" ), token-aware shell command rules ( command !invokes 'git push --force' without false positives on grep / echo /commit messages), bounded regex matching ( !matches ), and portable tool scopes ( tools: [\"file_write\"] , [\"shell\"] ) — via an MCP server, a transparent upstream MCP proxy, or PreToolUse agent hooks. RailSpec supports two complementary ways to organize intent.yaml files—you can use either on its own or combine both in the same repository: Requires N",
@@ -22628,7 +22774,7 @@
   "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
  "cd3366dab83883a1": {
-  "content_excerpt": "If you want to get the most out of coding agents in your organization, you need to stop guessing how well your agents are performing, and start measuring. There are a couple of ways to do this. The typical approach is DORA metrics: PR merge rate, cycle time, defect rate, time to fix errors, etc. If those metrics are all going in the right direction as you increase agent usage, it's a good signal you are getting value from coding agents. There’s a second approach though, that you should also consider: directly scoring coding agents using LLM-as-a-judge. Since agents provide a complete digital record of their work, you can examine and grade past sessions, see where they are deficient, and adjust going forward. Scoring forms the basis of agentic self-improvement , where observer agents automatically suggest changes to improve agent ROI based on past scores of how the factory is performing. There are a few prerequisites for setting up an effective scoring system. I’ll illustrate the primitives using the built-in scoring infrastructure in Warp Factories , but you can also create something similar on your own. To build these solutions into a software factory of your own, we’ve built a free, interactive course that walks through all of the concepts. First, you need a record of prior agent traces that your scorers can grade. These traces should include not just the agent conversation, but the agent’s entire “input and output;” and they should be stored in the cloud and be accessible ",
+  "content_excerpt": "Using LLM-as-a-judge to score and improve your software factory | Warp Factory Blueprints - Define, visualize, and iterate on how work flows through your software factory. Learn more → Products nav/Products 13 links Products Warp Factories Open infrastructure for software factories Warp Terminal A modern terminal for agentic coding Warp Agent CLI A powerful coding agent that works in any terminal Features Factories as code Benchmarks Scorers Automations Self-improvement Platform Agents & Models Compute & Infrastructure Integrations APIs & SDKs Open Factory Spec Enterprise nav/Enterprise 12 links Enterprise Overview Security & Trust Trust Center Security Privacy & Data Bring your own LLM Deployment Warp-Hosted Self-Hosted Hybrid Administration Identity & Access Agent Governance Admin Controls Roles & Permissions Resources nav/Resources 14 links Explore Blog Learn Customer Stories Research & Reports Events Developers Docs Changelog Github Open Source Community Support Company About Careers Press Pricing Sign in Sign in 2 links Warp Terminal Warp Factories Book a demo Get started Get started 2 links Build a software factory Run fleets of coding agents across your SDLC Download Warp Terminal A modern terminal designed for working with agents Product Using LLM-as-a-judge to score and improve your software factory Zach Lloyd | December 8, 2026 If you want to get the most out of coding agents in your organization, you need to stop guessing how well your agents are performing, and st",
   "first_seen": "2026-12-11T06:07:57.949913+00:00",
   "id": "029a42c9df4b6c72",
   "matched_topics": [
@@ -26594,6 +26740,18 @@
   "type": "news",
   "url": "https://github.com/EH-bitcoin/true-story-video",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "f1b4dd15b2fb2566": {
+  "content_excerpt": "AIRun is a production data-access server exposing observability capabilities for eBay's messaging infrastructure through the Model Context Protocol (MCP), used by an existing LLM-based incident investigation agent operated by on-call engineers. We report six months of production experience building and operating AIRun. Deployment exposed recurring agent-specific failure modes less visible in conventional human-facing API workflows: agents omitted critical query constraints, misinterpreted ambiguous schema descriptions, and failed silently on timeout. In response, we evolved AIRun through a reusable engineering loop - instrument, observe, diagnose, remediate, verify - repeated as new failures surface, applied as five deployment milestones: instrument tool use for agent visibility, catalog recurring failures by root cause, evolve tool descriptions with anti-pattern examples, introduce asynchronous execution for long-running queries, and reduce token overhead as the tool suite grows. The later milestones are remedies for constraints specific to our deployment, not steps every adopting team will need. Across 1,200+ production agent queries and 89 documented failures, execution success rose from 60% at initial deployment to 85% at the end of a structured Jan-Mar 2026 measurement period, while partition-filter omission fell from 75% to 5%. A separate December 2026 gateway-log snapshot recorded 93.6% call success across 1,446 calls from 21 engineer accounts, indicating continued pro",
+  "first_seen": "2026-12-15T05:10:32.099746+00:00",
+  "id": "c267e7a41310f3e8",
+  "published": "2026-12-14T02:52:52+00:00",
+  "sid": "f1b4dd15b2fb2566",
+  "source": "arxiv_agent_systems_research",
+  "summary_1line": "Preprint describing AIRun, a production MCP data-access server for eBay messaging observability, with six months of deployment data showing execution success rising from 60% to 85%.",
+  "title": "Preprint Open AIRun: A Production Framework for Failure-Driven MCP Tool Evolution",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.21382v1"
  },
  "f1ebea3259edd484": {
   "content_excerpt": "Release 0.175.0-alpha.17",
