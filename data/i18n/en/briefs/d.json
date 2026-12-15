@@ -19,6 +19,11 @@
   "brief_source": "eb43685eb1684fd1",
   "written_at": "2026-12-15T03:08:17.119184+00:00"
  },
+ "d1140021db4b4dcd": {
+  "brief": "The paper presents COHPB, a decoding method for multimodal large language models that tries to stop a false object premise from spreading through the rest of a long generated caption. It combines three parts: VCAF, which learns a visual re-grounding query from paired factual and visual-substitution rollouts; ACIO, which masks selected text attention edges and substitutes a sharpened visual contribution; and C-MFCA, which trains a PPO-style intervention gate with a leave-one-out soft-min control variate. At inference all modules are frozen, no hallucination labels or policy updates are used, and only gated steps run one masked suffix replay for the current token. Against the strongest tested baseline, object-level CHAIR_i falls from 24.0 to 21.2, the adjusted CBSR rises from 47.2% to 62.4%, and standard CBSR rises from 58.4% to 73.4%, with caption quality reported as preserved. The authors state that VCAF's past-token score is a recoverability heuristic rather than a causal effect, so the results support targeted propagation blocking and not causal discovery.",
+  "brief_source": "68049dc3bf13d455",
+  "written_at": "2026-12-15T06:12:29.879551+00:00"
+ },
  "d11d63c97d39676d": {
   "brief": "Existing diffusion-policy shared autonomy only lets operators steer robots, which can be ineffective or push the robot out of distribution. COMPASS reverses this flow by first showing the operator the distinct behavior modes the robot can execute in the current context, each represented by the task-relevant configuration it will reach in the near future. It finds these modes by repelling successive denoising samples from those already found, and it leaves the policy weights unchanged. On three long-horizon bimanual tasks with a Unitree G1 robot, COMPASS follows operator intent in more than 80% of episodes. Compared with policy steering baselines, it doubles success rate, reduces operator inputs from 8-14 to 2-6, and lowers the out-of-distribution rate from 8-34% to 0-2%.",
   "brief_source": "02fe1ade3633a5c4",
@@ -169,6 +174,11 @@
   "brief_source": "659f424957e053c6",
   "written_at": "2026-12-14T21:11:08.762911+00:00"
  },
+ "d755ea6fca2b2aa7": {
+  "brief": "The authors observe that independent sampling explores more diverse solutions but cannot use prior failures, while sequential revision uses failures but loses diversity and gets stuck in failed reasoning. They study four ways to combine the two and introduce FLEx, which extrapolates the difference between token-level logits from independent and sequential generation. Across six math, coding, and instruction-following benchmarks and eight models from 4B to 235B parameters, FLEx improves solve@8 by 3.3pp over independent sampling and 11.5pp over sequential sampling on average. On four math benchmarks it raises the fraction of unique answers by 5.9pp, rising to 7.3pp on problems all three methods fail. Trajectories collected with FLEx for rejection sampling yield higher downstream accuracy than independently sampled ones.",
+  "brief_source": "8e29b8a1951a9f37",
+  "written_at": "2026-12-15T06:12:36.241942+00:00"
+ },
  "d7aba4635ac68639": {
   "brief": "The authors study attention misalignment, where AI assistants bury the content a user needs under extra material in otherwise on-topic replies. Their benchmark covers 40,375 real-world turns, and the user's focus falls before the reply ends in nearly half of them, while new content after that point is taken up proactively under 1% of the time. Controlled multi-turn experiments show that restricting how much of each reply a user can take in degrades task success and can collapse collaboration, while moving the precisely predicted focus to the front without changing reply text reduces dialogue turns and restores completion. Every evaluated LLM scores below 46% top-1 hit rate on mid-response turns, and accuracy does not reliably rise with general capability. User profiling, long-term memory and personal agent frameworks yield limited gains, and supervised fine-tuning captures partial signal but introduces position shortcuts and catastrophic forgetting.",
   "brief_source": "376189786ba82aca",
@@ -298,6 +308,11 @@
   "brief": "Researchers introduced HalluFDB, a benchmark of 2,000 samples in English and Chinese covering semantic content, acoustic perception, interaction behavior, and safety, with 500 attack-control pairs per language. The evaluation aligns transcripts with interaction timelines, checks claims against only the evidence available when the model speaks, and separately scores whether the model speaks, stops, or stays silent at the right moments. Ten models were tested, six open-source and four commercial, and hallucination rates were high, averaging 73.33% for English acoustic perception and 68.10% for Chinese semantic scenarios. Even on matched controls answered correctly, models hallucinated on 56.28% of English attacks. In multi-speaker interaction, the top content model reached only 20% response accuracy and average silence accuracy was 1.33%, indicating that engineers building full-duplex systems cannot rely on correct turn-taking to imply grounded answers.",
   "brief_source": "c0ecdd5c22f8e40e",
   "written_at": "2026-12-08T02:07:05.217831+00:00"
+ },
+ "dc80fe3eaae65853": {
+  "brief": "The authors built a benchmark that is refreshed periodically with tasks derived from performance-improving pull requests merged into widely used open-source repositories. Each task pairs an unoptimized source implementation with the maintainer-reviewed gold implementation that shipped, and asks whether a coding agent can match that performance while keeping results correct. The first release contains 160 tasks from 10 production repositories covering CUDA and Triton. On NVIDIA H100, eight contemporary agentic systems were tested, and the best one produced correct kernels for 92% of tasks but matched or exceeded gold performance on only 58%. The benchmark code is available at github.com/IBM/swe-kernel-bench.",
+  "brief_source": "17068a97d2794b5a",
+  "written_at": "2026-12-15T06:12:25.804872+00:00"
  },
  "dcb0df87255cc513": {
   "brief": "The paper proposes Action Decision Models, which learn to rank competing candidate actions for computer-use tasks. A teacher with privileged lookahead compares short continuations of each action, and a student learns to predict these preferences from the current observation and interaction history alone. Across three web benchmarks, ADM-based decisions raise mean task success by over 5% with local browsers and 7.2% with stealth browsers, including about 10% on WebVoyager. A Qwen3.5-9B model trained with SFT and ADM reaches 60.1% success on OSWorld-Verified, and a 4M-parameter head matches a 4B decoder's web success with about 40% fewer system FLOPs. The learned preferences also improve actor training, adding 5.7% through offline preference training and up to 8% over outcome-only baselines in online RL on Online-Mind2Web.",
