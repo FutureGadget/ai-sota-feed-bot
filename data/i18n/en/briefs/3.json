@@ -64,6 +64,11 @@
   "brief_source": "edbc48685d652f6e",
   "written_at": "2026-12-04T22:07:25.217076+00:00"
  },
+ "3291df94acd19e2a": {
+  "brief": "Engagement signals such as clicks and purchases are sparse, delayed, and skewed toward popular items, so the authors use multimodal LLMs to produce relevance labels instead. They align an LLM annotator to expert judgments using curated examples, reasoning-based prompting, and self-consistent inference. A multimodal offline teacher trained on these labels is distilled into a three-tower student model that runs at low latency for online retrieval filtering. In offline tests, multimodal inputs and rationale supervision improved relevance classification, mainly for partially relevant and irrelevant items. In live A/B tests, the deployed student model reduced irrelevant candidates at retrieval and improved downstream search conversion when used in ranking.",
+  "brief_source": "cecd4bd05ff1f847",
+  "written_at": "2026-12-15T07:10:35.553128+00:00"
+ },
  "32a12b50a36d6891": {
   "brief": "The vLLM team reports that running Kimi K3.1 Pro with vLLM and Dynamo on a Vera Rubin NVL72 rack reaches 103.5K tokens/s per GPU at 238 tokens/s per user, and peaks at 175.8K tokens/s per GPU, with a single request running at 885 tokens/s per user. The model is a 2.78T-parameter MoE with about 105B active parameters per token. Parallelism layouts are chosen by load: TP8 with DCP8 for prefill at low concurrency, and DEP8 or DEP16 with Distributed Weight Data Parallelism (DWDP, from TensorRT LLM) at high throughput. Plain DEP8 runs out of memory, so DWDP shards the dense weights and fetches the rest over NVLink, and DEP16 + DWDP16 wins at maximum throughput because KV capacity becomes the binding constraint.",
   "brief_source": "fa4cb08de58dd12a",

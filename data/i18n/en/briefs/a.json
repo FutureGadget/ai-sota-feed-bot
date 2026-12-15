@@ -84,6 +84,11 @@
   "brief_source": "99494c6baa0f1a1a",
   "written_at": "2026-12-11T05:08:13.802918+00:00"
  },
+ "a3e899a035c1bc5d": {
+  "brief": "The paper presents Coda, an inference engine for long-context LLM serving that addresses the host-GPU interconnect bottleneck in KV cache offloading without the quality loss of lossy sparsity or quantization. It pairs self-speculative decoding, where sparse attention drafts using a small KV subset kept on the GPU, with full KV loads from host memory only once per verification pass. Coda adds a log-structured KV cache that groups memory into large page-aligned segments for coalesced DMA transfers, a bandwidth-aware scheduler that mixes drafting and verifying requests, and layer-pipelined prefetching that overlaps KV fetches with computation. Implemented within vLLM and evaluated on PCIe-attached H100 NVL and NVLink-C2C GH200 systems, Coda improves token generation throughput by 1.30x to 2.79x and 2.16x to 3.44x over vLLM respectively, and outperforms the state-of-the-art lossless offloading system by 23% to 48%.",
+  "brief_source": "8fe9faa2852d876a",
+  "written_at": "2026-12-15T07:10:34.120467+00:00"
+ },
  "a3fa6e37c59c5ef1": {
   "brief": "Benchmarks built by keeping only problems a reference model fails still contain many problems the model solves on fresh attempts, with residual accuracy of 15-24% after one failure across four open-weight models and up to 2,400 math problems. The residual accuracy after n failures equals the discrete hazard of the pass@k curve, estimable via a ratio of unbiased pass@k estimates or a zero-inflated Beta-binomial fit, and these estimates track measured values on fresh seeds within 0.006 at most n. Under matched settings, four to five failed attempts bring residual accuracy to about 5% on mixed pools at the main token budgets as point estimates, while 32k-token budgets need six to seven. The findings are limited to the reference model and the pools used for estimation, with the effect persisting for thinking-disabled and a 32B model. Targets of 1% are not resolvable with 8-16 attempts and require 128 attempts on rarely solved problems, where hybrid interval coverage is unverified.",
   "brief_source": "7a35adcaf9c415d1",
