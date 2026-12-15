@@ -24,6 +24,11 @@
   "brief_source": "3d69547fe5b7bfbb",
   "written_at": "2026-12-14T19:07:49.293914+00:00"
  },
+ "f07b8697094654c5": {
+  "brief": "The paper proposes organizing agentic robots around atomic actions, short motions with one checkable effect, rather than calling an LLM at every control step. An LLM planner turns the instruction into a task-level plan, and each atom is executed by either an analytic primitive or a frozen VLA depending on which performs better for that atom type. The LLM agent is invoked only when recovery from failure is needed. On LIBERO-PRO and RoboTwin 2.0, the approach raises the success rate of a frozen π0.5 by 48.0 and 15.8 points respectively, without task memory or fine-tuning. On LIBERO-PRO it matches Harness VLA while using one seventh of the LLM calls and about 80 times fewer input tokens.",
+  "brief_source": "bfebf3ca1ffc7ec4",
+  "written_at": "2026-12-15T12:10:38.305460+00:00"
+ },
  "f09b7b0d0b73383e": {
   "brief": "The paper addresses the difficulty language models have in turning earlier task trajectories into reusable knowledge, since memory harnesses often record task-specific details instead of generalizable rules. The authors train a separate notebook model with a two-stage approach: supervised fine-tuning on teacher-generated notebook updates, then reinforcement learning on short task streams where each update is credited only with rewards from subsequent tasks it influences. On 40-task streams from AppWorld, ALFWorld, and MiniGrid, with Qwen3.5-9B solving the tasks, the trained 9B notebook model raises average held-out success from 33.6 to 53.8, beating prior memory harnesses on the untrained model and several much larger notebook models. The reported gains extend to held-out tools and environments, trajectories from other task models, longer streams, and most other benchmarks. The authors also report that their causal accumulated reward learns more efficiently than the trajectory-outcome and next-task rewards used in prior work, because knowledge often pays off several tasks later.",
   "brief_source": "eba22978da9ca0b4",

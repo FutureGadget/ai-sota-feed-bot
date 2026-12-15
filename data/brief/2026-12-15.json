@@ -2,41 +2,41 @@
  "date": "2026-12-15",
  "diagnostics": {
   "admitted": 1,
-  "candidates": 484,
+  "candidates": 491,
   "duplicate_url": 7,
-  "items": 74,
-  "keeps": 256,
+  "items": 75,
+  "keeps": 260,
   "new": 1,
-  "off_topic": 45,
-  "prior_story": 38,
+  "off_topic": 46,
+  "prior_story": 39,
   "rejected_gate": {
    "insufficient_evidence": 13,
    "judge_drop": 34,
-   "off_topic": 45,
-   "score_low": 113
+   "off_topic": 46,
+   "score_low": 114
   },
   "rejected_quota": {
-   "role_quota": 122,
+   "role_quota": 123,
    "source_quota": 8
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 122,
+   "role_quota:new": 123,
    "source_quota:new": 7,
    "source_quota:noise": 1
   },
-  "releases": 23,
-  "reviews": 133,
+  "releases": 24,
+  "reviews": 134,
   "role_counts": {
-   "community": 1
+   "practitioner": 1
   },
   "role_quota_exempted": 3,
   "run_candidates": 140,
   "source_quota_exempted": 10,
-  "stale_story": 30,
+  "stale_story": 32,
   "stamped_previous_day": 0,
-  "stories": 277,
+  "stories": 282,
   "unjudged": 13,
-  "updated": 8,
+  "updated": 9,
   "written": true
  },
  "items": {
@@ -59,7 +59,7 @@
     "platform_relevant": 0.8
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-15T11:10:42.841004+00:00",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "claude code"
@@ -78,7 +78,7 @@
    "reader_score": 0.6283,
    "release_tier": null,
    "score_at_first_seen": 0.6283,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_posts",
    "source": "x_addyosmani",
    "source_count": 1,
@@ -666,7 +666,7 @@
     "release_lane": 0.95
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-15T11:10:42.841004+00:00",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.986,
@@ -682,7 +682,7 @@
    "reader_score": 0.1756,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "infra_runtime_releases",
    "source": "vllm_releases",
    "source_count": 1,
@@ -788,7 +788,7 @@
     "release_lane": 0.09
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-15T11:10:42.841004+00:00",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.999,
@@ -804,7 +804,7 @@
    "reader_score": 0.6097,
    "release_tier": null,
    "score_at_first_seen": 0.6097,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "practitioner_analysis",
    "source": "latent_space",
    "source_count": 1,
@@ -1122,8 +1122,8 @@
    "time_decay_factor": 0.989,
    "title": "Brazil's Nubank will provide an MCP server for AI agents",
    "traction": {
-    "hn_comments": 24,
-    "hn_points": 57
+    "hn_comments": 30,
+    "hn_points": 66
    },
    "type": "news",
    "url": "https://nu-mcp.nubank.com.br/?lang=en",
@@ -1131,6 +1131,63 @@
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
+  },
+  "story|title:can you trust hugging face downloads as a metric of success": {
+   "admission_rank": 75,
+   "admitted_at": "2026-12-15T12:10:40.165814+00:00",
+   "also_covered": [],
+   "brief": "Download counts on Hugging Face have long served as the main adoption measure for open models, but the author argues they have become muddled. Every HTTP GET or HEAD request to a query file is counted as a download, so one model can be tallied differently depending on its files. A tooling change now makes Transformers and vLLM calls to model.from_pretrained pass a resolve_revision flag that skips counting cached models, which has lowered totals, largely from automated CI/CD traffic. Downloads have slowed overall while adoption of local models in the GGUF format has risen sharply. The author says the Relative Adoption Metric helps control for the tendency of small models to outpace large ones.",
+   "content_excerpt": "So-called “downloads” of a model from Hugging Face have long been the most popular adoption metric across the open model ecosystem in its entirety. For a few years, we have carefully monitored the downloads of all the most popular LLMs to understand the growth and balance of influence across open models. In recent months we’ve been seeing two clear (new) trends: An overall slowdown in downloads, calibrating to tooling changes by the Hugging Face team. A large surge in adoption of local models, e.g. GGML Universal File (GGUF) 1 — the most popular format for local models. This has made analytics fairly muddled recently, but it tells some interesting stories about how people are using open models. The other trends, such as small models getting way more downloads than large models, have been easier to control for, with methods like our Relative Adoption Metric (RAM) . To start, let us recall the definition of a download, which colloquially can be thought of as any web request to get information from a file in the Hugging Face repository. For the specific definition, see the download docs : Counting the number of downloads for models is not a trivial task, as a single model repository might contain multiple files, including multiple model weight files (e.g., with sharded models) and different formats depending on the library (GGUF, PyTorch, TensorFlow, etc.). To avoid double counting downloads (e.g., counting a single download of a model as multiple downloads), the Hub uses a set of query files that are employed for download counting. No information is sent from the user, and no additional calls are made for this. The count is done server-side as the Hub serves files for downloads. Every HTTP request to these files, including GET and HEAD , will be counted as a download. By default, when no library is specified, the Hub uses config.json as the default query file. Otherwise, the query file depends on each library, and the Hub might examine files such as pytorch_model.bin or adapter_config.json . There has been one core change in tooling that caused the download numbers to change. Previously, every time a model was loaded with Transformers or vLLM like model.from_pretrained(…) , it would count as a download. Now, these commands pass a flag resolve_revision , which checks for a cached model on the infrastructure. If the model is cached, it no longer counts as a download. With many downloads coming from automated systems like CI/CD, this has caused a meaningful dec",
+   "first_seen": "2026-12-15T12:10:40.165814+00:00",
+   "id": "2e71ecb260db5f70",
+   "image_url": "https://substackcdn.com/image/fetch/$s_!JuP8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F62d27714-28aa-4685-899e-65a5daf8e439_3240x1634.png",
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.71,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-15T12:10:00.658151+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.79,
+   "judge_signals": {
+    "corporate_marketing": 0.08,
+    "keep": 0.79,
+    "platform_relevant": 0.79,
+    "release_lane": 0.07
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.999,
+   "published": "Tue, 15 Dec 2026 12:02:51 GMT",
+   "rank_at_first_seen": 75,
+   "reader": {
+    "actionable": 0.13,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.5,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.3413,
+   "release_tier": null,
+   "score_at_first_seen": 0.3413,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "interconnects",
+   "source_count": 1,
+   "source_role": "practitioner",
+   "source_tune": 0.0,
+   "story_cluster_id": "c5b7644b770b8d92",
+   "story_key": "story|title:can you trust hugging face downloads as a metric of success",
+   "summary_1line": "Interconnects examines whether Hugging Face download counts remain a reliable adoption metric, citing a recent slowdown in downloads and a surge in local GGUF model use.",
+   "time_decay_factor": 0.999,
+   "title": "Can you trust Hugging Face downloads as a metric of success?",
+   "type": "news",
+   "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+   "utility": 0.3413,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": ""
   },
   "story|title:causaldamper zero dep cli for ai agent pr churn and abandonment": {
    "admission_rank": 70,
@@ -2473,7 +2530,7 @@
     "release_lane": 0.25
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-15T09:10:39.303896+00:00",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.849,
@@ -2489,7 +2546,7 @@
    "reader_score": 0.0123,
    "release_tier": null,
    "score_at_first_seen": 0.0123,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "cloud_platform_updates",
    "source": "databricks_blog",
    "source_count": 1,
@@ -3083,7 +3140,7 @@
     "platform_relevant": 0.18
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-15T11:10:42.841004+00:00",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.925,
@@ -3100,7 +3157,7 @@
    "reader_score": 0.0019,
    "release_tier": null,
    "score_at_first_seen": 0.0019,
-   "seen_count": 10,
+   "seen_count": 11,
    "slot": "practitioner_posts",
    "source": "x_kzdagoof",
    "source_count": 1,
@@ -3137,7 +3194,7 @@
     "platform_relevant": 0.94
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-15T11:10:42.841004+00:00",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -3158,7 +3215,7 @@
    "reader_score": 0.51,
    "release_tier": null,
    "score_at_first_seen": 0.51,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "practitioner_posts",
    "source": "x_bholmesdev",
    "source_count": 1,
@@ -3637,7 +3694,7 @@
     "release_lane": 0.28
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-15T11:10:42.841004+00:00",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.757,
@@ -3653,7 +3710,7 @@
    "reader_score": 0.2341,
    "release_tier": null,
    "score_at_first_seen": 0.2341,
-   "seen_count": 12,
+   "seen_count": 13,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -4199,7 +4256,7 @@
     "release_lane": 0.06
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-15T10:10:56.100660+00:00",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.878,
@@ -4216,7 +4273,7 @@
    "reader_score": 0.1914,
    "release_tier": null,
    "score_at_first_seen": 0.1914,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "research_watch",
    "source": "arxiv_cs_cl",
    "source_count": 1,
@@ -4567,7 +4624,7 @@
     "release_lane": 0.84
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-15T11:10:42.841004+00:00",
+   "last_seen": "2026-12-15T12:10:40.165814+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.719,
@@ -4583,7 +4640,7 @@
    "reader_score": 0.0698,
    "release_tier": "major",
    "score_at_first_seen": 1.55,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "open_weight_releases",
    "source": "hf_tencent_hunyuan_releases",
    "source_count": 1,
@@ -4605,5 +4662,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-15T11:10:42.841004+00:00"
+ "updated_at": "2026-12-15T12:10:40.165814+00:00"
 }
