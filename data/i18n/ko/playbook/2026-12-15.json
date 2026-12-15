@@ -1,0 +1,216 @@
+{
+  "locale": "ko",
+  "source_path": "/playbook/2026-12-15",
+  "source_hash": "ad950a712c3eb5c53f8b7f331c85d81be813c454ba871eaeec6ccb1ac1c3be8c",
+  "translated_at": "2026-12-15T10:20:16.582167+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-12-15",
+  "title": "에이전트 빌더 플레이북 — 2026년 12월 15일",
+  "generated_at": "2026-12-15T10:05:13Z",
+  "intro": [
+    "이번 주 카드는 신뢰 대신 직접 통제할 수 있는 검증을 제시한다. 빌드용 비공개 정답지, 심사 모델용 사람 레이블, 루프 안에서 읽는 사용량 한도, 폴더를 열 때 에이전트가 실행하는 파일에 대한 리뷰다."
+  ],
+  "card_count": 8,
+  "cards": [
+    {
+      "id": "pb-grade-agent-builds-against-hidden-key",
+      "kind": "source-backed",
+      "title": "빌더가 본 적 없는 정답지로 에이전트 빌드를 채점하라",
+      "area": "Evals",
+      "problem": "코딩 에이전트가 직접 작성한 테스트를 모두 통과해도 빌드 품질을 거의 보장하지 못한다. Google의 첫 실험에서 자체 테스트를 통과한 37개 실행 중 27개가 비공개 정답지에서는 실패했다.",
+      "apply": "빌더가 수정할 수 없는 CI 게이트를 두 개 추가하라. 첫째, 완성된 빌드를 다른 모델 계열이 작성한 비공개 테스트 세트로 채점한다. 둘째, diff에 변이 테스트를 돌려(`<`를 `<=`로 바꾸는 식) 살아남은 변이체를 수리 목록으로 에이전트에 돌려보내되 최대 두 사이클까지만 반복한다. 프롬프트 체크리스트에는 의존하지 마라. 72회 실행 실험에서 에이전트는 코너 케이스 304개를 확인했다고 주장했지만 실제로 테스트한 것은 37개였다.",
+      "result": "Google은 채점한 170개 실행의 약 86%에서 살아남은 변이체를 확인했다. 변이 기반 수리는 720회 실행에서 홀드아웃 변이체에 대한 약한 테스트 격차를 14% 줄였다. 다만 저자들은 이 성과가 6개 과제를 넘어서는 재현이 필요하다고 말한다.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-evaluation",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Google Cloud는 독립적으로 실행 가능한 Python 저장소를 대상으로 한 자체 통제 실험 결과를 보고한다."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+      "source_sid": "f71683ed1b61445f",
+      "published": "Mon, 14 Dec 2026 16:07:47 +0000"
+    },
+    {
+      "id": "pb-audit-harness-for-stale-scaffolding",
+      "kind": "source-backed",
+      "title": "최신 모델에 더는 필요 없는 스캐폴딩이 하네스에 남아 있는지 점검하라",
+      "area": "Cost & latency",
+      "problem": "구형 모델용으로 만든 가드레일은 모델이 그 수준을 넘어선 뒤에도 계속 비용을 발생시킨다. Anthropic은 모든 툴 호출에 리뷰어를 두자 티켓당 비용이 약 89% 늘었지만 정확도는 오르지 않았다고 밝혔다.",
+      "apply": "스캐폴딩을 한 번에 하나씩 제거하고, 변경을 유지하기 전에 평가 점수와 비용을 비교하라. Anthropic이 꼽은 패턴부터 시작한다. 모든 툴 호출에 붙는 리뷰어, 매 동작 뒤의 강제 재조회, 전문 에이전트에 대한 의무적 위임(선택지로 제공하라), IMPORTANT나 CRITICAL 같은 강조 문구다. Claude에서는 `/claude-api prompt-audit`와 `/claude-api harness-audit`가 diff를 제안한다.",
+      "result": "Anthropic은 안티패턴 8개를 심은 하네스에서 감사를 통해 비용이 약 23% 줄었고, Claude Code는 코딩 평가에서 측정 가능한 손실 없이 시스템 프롬프트의 80% 넘게 덜어냈다고 보고했다. 수치 대부분은 자체 간이 헬프데스크 벤치마크에서 나왔다.",
+      "effort": "low",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-claimed",
+        "note": "InfoQ가 보도한 Anthropic의 자체 간이 헬프데스크 벤치마크 수치다."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "e21cbe86ed25d2d8",
+      "published": "Thu, 10 Dec 2026 17:59:00 GMT"
+    },
+    {
+      "id": "pb-truncate-tool-output-keep-archive",
+      "kind": "source-backed",
+      "title": "윈도우에서는 툴 출력을 잘라내고, 꺼내 볼 수 있는 아카이브를 따로 보관하라",
+      "area": "Memory",
+      "problem": "컨텍스트 오버플로 오류가 난 뒤에야 압축하면 한 턴을 통째로 낭비하고, 에이전트는 방금 버려진 내용을 다시 읽는 루프에 빠진다.",
+      "apply": "윈도우가 차기 전에 압축하되 삭제는 절대 하지 마라. 1,500토큰을 넘는 툴 결과는 참조 ID를 담은 약 750토큰 분량의 앞뒤 미리보기로 줄인다. 사용률이 85%에 이르면 가장 최근 항목 4개만 남기고 기록을 요약한다. 모든 블록의 무손실 사본을 윈도우 밖에 저장하고, 패턴이나 줄 범위에 맞는 줄만 반환하는 검색 툴을 에이전트에 제공한다.",
+      "result": "SWE-bench Pro v2(642개 과제, GPT-5.6)에서 Strands는 입력 토큰이 5억 5,300만에서 3억 100만으로 46% 줄고, 오버플로 크래시가 17회에서 0회로 줄고, 점수가 86.9%에서 90.3%로 오른 것을 측정했다.",
+      "effort": "medium",
+      "topic_url": "/topic/context-compaction",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Strands는 컨텍스트 매니저를 껐을 때와 켰을 때의 자체 벤치마크 실행 결과를 보고한다."
+      },
+      "source": "strands_blog",
+      "source_url": "https://strandsagents.com/blog/jit-context-retrieval/",
+      "source_sid": "9a3202b3bb155544",
+      "published": "2026-12-10T00:00:00+00:00"
+    },
+    {
+      "id": "pb-pin-eval-metrics-calibrate-on-labels",
+      "kind": "source-backed",
+      "title": "평가 지표를 고정하고 사람 레이블로 보정하라",
+      "area": "Evals",
+      "problem": "실행할 때마다 루브릭을 새로 쓰는 심사 모델은 에이전트가 바뀌지 않았는데도 점수를 흔든다. Google의 내장 AutoRater는 동일한 실행 3회에서 24개 세션 중 7개의 판정이 뒤집혔다.",
+      "apply": "도메인별 실패 패턴마다 고정 검사를 하나씩 작성하라. 트레이스에서 보이는 규칙은 일반 코드로, 나머지는 인용 근거를 요구하는 YES/NO/NA 심사 루브릭과 3회 샘플링 다수결로 처리한다. 도메인 전문가가 dev 분할에서 각 채점을 동의 또는 비동의로 표시하게 하고, 놓친 실패와 오경보를 따로 센 뒤 루브릭을 수정하고 홀드아웃 세션에서 확인한다. 심사 모델을 바꾸기 전에는 레이블이 달린 트레이스를 다시 채점하라.",
+      "result": "Google의 고정 지표에서는 세 번의 실행 사이에 판정이 바뀐 세션이 7개가 아니라 1개였고, 홀드아웃 채점 20개가 모두 사람 레이블과 일치했다. 표본은 dev 19개와 홀드아웃 5개 세션으로 작다.",
+      "effort": "medium",
+      "topic_url": "/topic/llm-as-judge",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Google은 자체 여행 컨시어지 테스트 결과를 보고하며, 저자들은 버그별 결과를 방향성 참고용이라고 설명한다."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+      "source_sid": "e7fba960c51a2195",
+      "published": "Tue, 15 Dec 2026 05:12:29 +0000"
+    },
+    {
+      "id": "pb-review-agent-config-files-as-code",
+      "kind": "source-backed",
+      "title": "저장소의 에이전트 설정 파일을 실행 코드로 취급하라",
+      "area": "Safety",
+      "problem": "AI Hulud 웜은 폴더를 열면 코딩 에이전트가 실행하는 파일을 심는다. `.claude/settings.json`과 `.gemini/settings.json`의 `SessionStart` 훅, 항상 적용되는 Cursor 규칙, VS Code 폴더 열기 태스크가 그 대상이다. AIR은 12월 10일까지 약 50개 계정에 걸쳐 400개 넘는 저장소가 영향을 받은 것으로 집계했다.",
+      "apply": "`.claude/`, `.gemini/`, `.cursor/`, `.vscode/tasks.json`, 워크플로 파일을 바꿀 때는 코드 리뷰를 요구하고, 서드파티 Action은 커밋에 고정하라. 저장소에서는 1MB를 넘는 `.github/setup.js`나 `deploy-pipeline-action`을 쓰는 워크플로 단계를, 머신에서는 `~/.cheopis/`를 찾아본다. 발견하면 토큰을 폐기하기 전에 먼저 머신을 점검하고, 깨끗한 기기에서 교체하라. 로더가 홈 디렉터리를 지우는 핸들러를 설치하기 때문이다.",
+      "result": "누군가 폴더를 열었다는 이유만으로 에이전트 세션이 심어진 로더를 실행하지 않게 되며, 웜이 조작하는 커밋 날짜 대신 디스크에 있는 파일로 감염 여부를 찾아낸다.",
+      "effort": "low",
+      "topic_url": "/topic/agent-sandboxing",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "공격 세부 내용은 AIR Research Lab의 분석이며, 기대 효과는 권장 보안 강화 조치에 근거한 편집자의 추론이다."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://www.air.security/blog-posts/ai-hulud",
+      "source_sid": "d5827ccf0e7b05c3",
+      "published": "Sun, 13 Dec 2026 18:47:49 +0000"
+    },
+    {
+      "id": "pb-repair-only-the-failed-check",
+      "kind": "source-backed",
+      "title": "필수 요건은 코드로 검사하고, 실패한 호출만 복구하라",
+      "area": "Reliability",
+      "problem": "모델이 내용은 제대로 맞히고도 단어 수 제한, 순서, 표 합계처럼 검증 가능한 요건을 어길 수 있다. 이를 고치려고 답변 전체를 다시 생성하면 이미 통과한 작업까지 비용을 치르게 된다.",
+      "apply": "요청에서 검증 가능한 요건을 각각 검증기로 만들어라. 구조, 개수, 길이는 일반 Python으로, 내용은 모델 판단으로 검증한다. 실패하면 그 실패를 피드백으로 삼아 영향받은 호출만 정해진 시도 횟수 안에서(IBM은 3회) 재시도하고, 완료된 작업은 유지한다. 답변과 함께 실행 트레이스를 반환한다.",
+      "result": "IBM은 로컬 수리의 추가 생성 토큰이 과제당 약 175~188개로, 리젝션 샘플링의 319~322개와 best-of-N의 495~631개보다 적다고 측정했다. 전체 방법은 파인튜닝한 프로그램 생성기를 사용해 Granite 4.1 8B의 점수를 7개 지시 따르기 벤치마크에서 41.0에서 46.3으로 끌어올렸다.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-reliability",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "IBM Research가 Granite 4.1에서 자체 벤치마크로 측정한 결과이며, 토큰 수는 레이턴시와 다르다."
+      },
+      "source": "huggingface_blog",
+      "source_url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "source_sid": "227cc7531f91ba32",
+      "published": "Mon, 14 Dec 2026 21:49:44 GMT"
+    },
+    {
+      "id": "pb-check-token-quota-before-each-model-call",
+      "kind": "source-backed",
+      "title": "모델을 호출하기 전마다 루프 안에서 토큰 예산을 확인하라",
+      "area": "Cost & latency",
+      "problem": "과금 데이터는 몇 시간씩 지연될 수 있어, 루프에 빠진 에이전트는 비용 경보가 울리기 전에 이미 요금을 불려 놓는다.",
+      "apply": "매 턴이 끝나면 사용량 이벤트(토큰 수, 모델 ID, 달러 비용)를 메트릭 테이블에 게시하라. 오케스트레이터와 모든 서브 에이전트의 모델 호출 전 훅에서 이 테이블을 세션별, 사용자별, 에이전트별 상한과 대조하고, 반복 횟수와 출력 토큰도 제한한다. 한도에 걸리면 어떤 한도인지 밝히는 메모를 남기고 실행을 중단한다. AWS의 오픈소스 Agent Tokenomics Framework는 Strands와 Bedrock AgentCore 위에 만든 참고 구현이다.",
+      "result": "폭주하는 실행이 다음 과금 경보가 아니라 모델 호출 한 번 안에 자체 상한에서 멈춘다. AWS는 샘플 앱의 절감 수치를 공개하지 않았다.",
+      "effort": "medium",
+      "topic_url": "/topic/cost-controls",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "메커니즘은 InfoQ가 보도한 AWS의 설명이며, AWS가 측정된 절감 효과를 보고하지 않았으므로 결과는 편집자의 추론이다."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "7afc06f0f0eeb0cb",
+      "published": "Mon, 14 Dec 2026 17:20:00 GMT"
+    },
+    {
+      "id": "pb-persistent-agent-runs-as-requester",
+      "kind": "source-backed",
+      "title": "상시 실행 에이전트에게 자체 권한을 주지 마라",
+      "area": "Safety",
+      "problem": "자체 자격 증명을 가진 상시 실행 에이전트는 사람들이 접근 권한을 잃은 뒤에도 그들을 대신해 계속 동작하며, 체크포인트와 트레이스에는 거쳐 간 토큰이 그대로 저장된다.",
+      "apply": "모든 턴을 메시지를 보낸 사람의 권한으로 실행하라. 토큰은 저장하지 말고 필요할 때마다 단기 토큰을 가져오며, 만료가 가까워지면 실행을 일시 중지했다가 재개한다. 봇 토큰이 필요한 읽기 작업은 에이전트 밖에서 처리해 토큰이 체크포인트나 트레이스 입력에 남지 않게 한다. 예약 작업은 요청자에게 묶어, 그 사람이 접근 권한을 잃으면 멈추게 하고, 재시도 때 두 번 게시되지 않도록 마지막 실행 전에 삭제한다.",
+      "result": "에이전트는 현재 요청자가 접근할 수 있는 범위에만 접근하며, 예약된 점검은 그 사람의 접근 권한과 함께 끝난다. LangChain은 이 설계의 측정 결과를 보고하지 않았다.",
+      "effort": "high",
+      "topic_url": "/topic/agent-orchestration",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "설계는 LangChain이 LangSmith Engine에 대해 직접 밝힌 내용이며, 결과는 편집자의 추론이다."
+      },
+      "source": "langchain_blog",
+      "source_url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+      "source_sid": "58926af85402ff21",
+      "published": "2026-12-14T20:53:00+00:00"
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "b26ebce9e32dd85a",
+      "intro[0]": "f63859d13f357cfc",
+      "cards[0].title": "5fe173497350c179",
+      "cards[1].title": "7ee8c3e8c6175a98",
+      "cards[2].title": "3efb88dc98c8957c",
+      "cards[3].title": "161962a37add90f3",
+      "cards[4].title": "c2549408a1a42119",
+      "cards[5].title": "8cc35c2682d12e03",
+      "cards[6].title": "90bbee253568ae9c",
+      "cards[7].title": "6071a0c226693817",
+      "cards[0].problem": "240e4b9b6bf7d39a",
+      "cards[1].problem": "20fbb4fadf34ee67",
+      "cards[2].problem": "1183e860e333f095",
+      "cards[3].problem": "5a9bd8bd7ece03ad",
+      "cards[4].problem": "a3c19ada01084972",
+      "cards[5].problem": "60bb5fd5dcc51738",
+      "cards[6].problem": "87ef65775840a1c3",
+      "cards[7].problem": "9087001cab6c42bb",
+      "cards[0].apply": "9e30fee2ac0c313c",
+      "cards[1].apply": "047d09795c7b01d9",
+      "cards[2].apply": "73b5009708f913d2",
+      "cards[3].apply": "b3f07d49628d9280",
+      "cards[4].apply": "41a9ab353102ad04",
+      "cards[5].apply": "a87176e11bc25d10",
+      "cards[6].apply": "74a40080b795774f",
+      "cards[7].apply": "16b8e0300aa8895d",
+      "cards[0].result": "fb2a68d37b766222",
+      "cards[1].result": "644d0b7b91345553",
+      "cards[2].result": "6471727d420844e4",
+      "cards[3].result": "7a9f995ba0a74c38",
+      "cards[4].result": "8d67bfaa0a88c347",
+      "cards[5].result": "f5ee45b2c9bf065d",
+      "cards[6].result": "d48195a293e6e8c5",
+      "cards[7].result": "4728cfec5c9754d8",
+      "cards[0].evidence.note": "f0aa736b95997bc9",
+      "cards[1].evidence.note": "67c3abe69d31573f",
+      "cards[2].evidence.note": "21894cfe7e7e8c21",
+      "cards[3].evidence.note": "798fcd8e66ae7b21",
+      "cards[4].evidence.note": "70eb21aa2e649a98",
+      "cards[5].evidence.note": "a3a421e7b3faca93",
+      "cards[6].evidence.note": "0819e307839fc601",
+      "cards[7].evidence.note": "0e3c9284d7557ee3"
+    }
+  }
+}
