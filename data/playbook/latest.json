@@ -1,163 +1,163 @@
 {
-  "date": "2026-12-08",
-  "title": "Agent Builder's Playbook — Dec 8, 2026",
-  "generated_at": "2026-12-08T10:05:02Z",
+  "date": "2026-12-15",
+  "title": "Agent Builder's Playbook — Dec 15, 2026",
+  "generated_at": "2026-12-15T10:05:13Z",
   "intro": [
-    "This week's theme is the state your agent leans on without checking: the prompt cache, the memory store, the claim under verification, and the endpoints and secrets it can reach."
+    "This week's cards replace trust with a check you control: a hidden answer key for the build, human labels for the judge, a quota read inside the loop, and review for the files an agent runs on open."
   ],
   "card_count": 8,
   "cards": [
     {
-      "id": "pb-keep-one-root-model-for-cache-hits",
+      "id": "pb-grade-agent-builds-against-hidden-key",
       "kind": "source-backed",
-      "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
+      "title": "Grade agent builds against an answer key the builder never saw",
+      "area": "Evals",
+      "problem": "A coding agent's own green test suite says little about the build. In Google's first trial, 27 of 37 runs that passed their self-written tests failed a hidden answer key.",
+      "apply": "Add two CI gates the builder cannot edit. First, grade each finished build against a hidden test set written by a different model family. Second, run mutation testing on the diff (flip a `<` to `<=`) and send surviving mutants back to the agent as a repair list, for at most two cycles. Do not rely on a prompt checklist: in a 72-run trial agents claimed 304 corner cases checked and tested 37.",
+      "result": "Google measured surviving mutants in about 86% of 170 graded runs. Mutation-driven repair cut weak-test gaps on held-out mutants by 14% across 720 runs, a gain the authors say still needs replication beyond 6 tasks.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-evaluation",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Google Cloud reports its own controlled trials on self-contained Python repositories."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+      "source_sid": "f71683ed1b61445f",
+      "published": "Mon, 14 Dec 2026 16:07:47 +0000"
+    },
+    {
+      "id": "pb-audit-harness-for-stale-scaffolding",
+      "kind": "source-backed",
+      "title": "Audit your harness for scaffolding newer models no longer need",
       "area": "Cost & latency",
-      "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
-      "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
-      "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
-      "effort": "medium",
-      "topic_url": "/topic/cost-controls",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "GitHub reports its own online experiment and the Artificial Analysis index cache hit rate."
-      },
-      "source": "github_blog_ai_ml",
-      "source_url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
-      "source_sid": "f58d010746dbdb64",
-      "published": "Mon, 07 Dec 2026 16:54:29 +0000"
-    },
-    {
-      "id": "pb-honeytokens-abort-on-read",
-      "kind": "source-backed",
-      "title": "Plant honeytokens that abort the agent the moment it reads them",
-      "area": "Safety",
-      "problem": "Sandbox escapes and scope creep are usually detected after the fact, if a stolen secret is ever used at all.",
-      "apply": "Place random 8+ character tokens where agents must never go: unshared directories, keys inside Kubernetes secrets, hostnames of off-limits servers, network services. Register them as refusal strings in an inference hook so any prompt containing one fails before inference. Use several tokens per folder with different starting characters so truncated listings still show one, and echo the token in the error so a parent agent stops too.",
-      "result": "Replaying Siren sandbox-escape sessions, Anthropic found its honeytokens would have stopped about 93% of escapes.",
+      "problem": "Guardrails written for older models keep billing you after the model outgrows them. Anthropic says a reviewer on every tool call raised cost per ticket about 89% with no accuracy gain.",
+      "apply": "Remove one piece of scaffolding at a time and compare eval score and cost before keeping the change. Start with the patterns Anthropic names: a reviewer on every tool call, a forced re-lookup after each action, mandatory delegation to a specialist (offer it as an option), and IMPORTANT or CRITICAL boosters. On Claude, `/claude-api prompt-audit` and `/claude-api harness-audit` propose the diffs.",
+      "result": "Anthropic reports the audits cut cost about 23% on a harness seeded with eight anti-patterns, and that Claude Code dropped over 80% of its system prompt with no measurable loss on coding evals. Most figures come from its own toy support-desk benchmark.",
       "effort": "low",
-      "topic_url": "/topic/agent-sandboxing",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "Anthropic replayed recorded escapes from its Siren evaluation (1,700+ scenarios) and counted how often a token reached the model's context."
-      },
-      "source": "hackernews_ai",
-      "source_url": "https://www.anthropic.com/research/honeytokens",
-      "source_sid": "642c054c7600c4bd",
-      "published": "Mon, 07 Dec 2026 20:09:02 +0000"
-    },
-    {
-      "id": "pb-never-expose-unauthenticated-inference",
-      "kind": "source-backed",
-      "title": "Put authentication in front of every LiteLLM, vLLM and Ollama endpoint",
-      "area": "Safety",
-      "problem": "Self-hosted inference servers left open to the internet are found by scanners within hours and abused for free inference, secret hunting and model swaps.",
-      "apply": "Never bind LiteLLM, vLLM or Ollama to a public interface without an authenticating proxy. Block Ollama's management routes (create, copy, delete, pull) for agent and client traffic, and alert on model-list and version probes from unknown IPs. Pin the model a client is served so a caller cannot replace it, since whoever controls the responses controls your agent's tool calls.",
-      "result": "Vectoral's decoy servers took their first malicious request within 5 hours and 426,832 requests from 11,312 IPs in four weeks, including attempts to swap the served model.",
-      "effort": "low",
-      "topic_url": "/topic/agent-sandboxing",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "Vectoral counted the traffic its honeypot fleet recorded over four weeks."
-      },
-      "source": "hackernews_ai",
-      "source_url": "https://vectoral.com/blog/llm-honeypot-network",
-      "source_sid": "a589910bee441a57",
-      "published": "Sun, 06 Dec 2026 20:02:17 +0000"
-    },
-    {
-      "id": "pb-memory-provenance-over-the-log",
-      "kind": "source-backed",
-      "title": "Treat agent memory as a cache over the event log, with provenance on every fact",
-      "area": "Memory",
-      "problem": "Extracted memory facts go stale, can be poisoned, and survive deletion requests because nothing links them back to where they came from.",
-      "apply": "Keep the append-only log of turns, tool calls and results as the source of truth. Store the IDs of the source events next to every extracted fact, summary and embedding. Close a contradicted fact's validity window instead of overwriting it. Implement deletion as a pipeline that follows those links and removes or regenerates everything derived from the deleted event.",
-      "result": "The essay reports a Workday study where deleting only the raw record left the information recoverable from summaries in about 20% of cases; deletion that also reached the summaries brought it to zero.",
-      "effort": "medium",
-      "topic_url": "/topic/agent-memory",
+      "topic_url": "/topic/agent-cost",
       "evidence": {
         "kind": "source-claimed",
-        "note": "The essay reports results from third-party studies it cites, not its own measurement."
+        "note": "Anthropic's figures from its own toy support-desk benchmark, as reported by InfoQ."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "e21cbe86ed25d2d8",
+      "published": "Thu, 10 Dec 2026 17:59:00 GMT"
+    },
+    {
+      "id": "pb-truncate-tool-output-keep-archive",
+      "kind": "source-backed",
+      "title": "Truncate tool output in the window and keep a retrievable archive",
+      "area": "Memory",
+      "problem": "Compacting only after a context overflow error wastes a full turn, and agents then loop re-reading what was just dropped.",
+      "apply": "Compress before the window fills, and never delete. Collapse any tool result over 1,500 tokens to a head-and-tail preview of about 750 tokens that carries a reference id. Summarize history at 85% utilization, keeping the 4 most recent items. Store a lossless copy of every block outside the window, and give the agent a retrieval tool that returns only the lines matching a pattern or line range.",
+      "result": "On SWE-bench Pro v2 (642 tasks, GPT-5.6), Strands measured input tokens falling from 553M to 301M (46% fewer), overflow crashes from 17 to 0, and the score rising from 86.9% to 90.3%.",
+      "effort": "medium",
+      "topic_url": "/topic/context-compaction",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Strands reports its own benchmark run with the context manager off and on."
+      },
+      "source": "strands_blog",
+      "source_url": "https://strandsagents.com/blog/jit-context-retrieval/",
+      "source_sid": "9a3202b3bb155544",
+      "published": "2026-12-10T00:00:00+00:00"
+    },
+    {
+      "id": "pb-pin-eval-metrics-calibrate-on-labels",
+      "kind": "source-backed",
+      "title": "Pin your eval metrics and calibrate them on human labels",
+      "area": "Evals",
+      "problem": "A judge that rewrites its rubric each run moves your score when the agent has not changed. Google's built-in AutoRater flipped the verdict on 7 of 24 sessions across three identical runs.",
+      "apply": "Write one fixed check per domain failure pattern. Use plain code for any rule visible in the trace, and a YES/NO/NA judge rubric with quoted evidence and a 3-sample majority vote for the rest. Have a domain expert mark each grade agree or disagree on a dev split, count missed failures and false alarms separately, revise the rubric, then confirm on held-out sessions. Re-grade the labeled traces before you switch judge models.",
+      "result": "Google's pinned metrics changed 1 session's verdict across three runs instead of 7, and all 20 held-out grades matched the human labels. The sample is small: 19 dev and 5 held-out sessions.",
+      "effort": "medium",
+      "topic_url": "/topic/llm-as-judge",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Google reports its own travel-concierge test; the authors call the per-bug results directional."
       },
       "source": "hackernews_ai",
-      "source_url": "https://p99log.com/designing-memory-for-ai-agents/",
-      "source_sid": "499e08f548f5097f",
-      "published": "Tue, 08 Dec 2026 08:32:35 +0000"
+      "source_url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+      "source_sid": "e7fba960c51a2195",
+      "published": "Tue, 15 Dec 2026 05:12:29 +0000"
     },
     {
-      "id": "pb-organise-memory-at-query-time",
+      "id": "pb-review-agent-config-files-as-code",
       "kind": "source-backed",
-      "title": "Organise memory into events at question time and give the agent retrieval as a tool",
-      "area": "Memory",
-      "problem": "Pre-built memory structures miss answers that need several pieces of evidence spread across sessions.",
-      "apply": "Keep raw memory records, and when a question arrives have the agent group the relevant records into events, then call a hybrid (lexical plus dense) retriever as a tool to fill gaps. Use retrieval to equip the memory step rather than replace it.",
-      "result": "REMMI raised multi-evidence answer quality on ATM-Bench from 32.8 to 49.8.",
-      "effort": "medium",
-      "topic_url": "/topic/agent-memory",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "The paper reports the ATM-Bench result for its own method."
-      },
-      "source": "arxiv_agent_systems_research",
-      "source_url": "http://arxiv.org/abs/2612.09750v1",
-      "source_sid": "db591836cb757384",
-      "published": "2026-12-06T14:11:38Z"
-    },
-    {
-      "id": "pb-train-a-harness-adapter",
-      "kind": "source-backed",
-      "title": "Train a LoRA adapter for the harness your open-weight model runs in",
-      "area": "Tool use",
-      "problem": "An open-weight model with little practice in your harness burns time and tokens learning its tools by trial and error.",
-      "apply": "Keep the harness loop as is and train only a LoRA on the frozen base model: run tasks in a sandbox, record generated tokens through a proxy, grade results with a verifier such as the test suite, and update with GRPO. Reward success with fewer tool calls (the recipe uses 0.1·clip(1 − n_calls/30, 0, 1)). Pick practice tasks the model sometimes passes and sometimes fails, since all-pass or all-fail groups give GRPO no signal.",
-      "result": "On Terminal-Bench 2.1 the Pi adapter solved 70.8% of 89 tasks versus 56.2% for the base model, and used 38% fewer output tokens and 22% fewer tool calls with a longer limit.",
-      "effort": "high",
-      "topic_url": "/topic/agent-orchestration",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "Hugging Face reports its own Terminal-Bench 2.1 and SWE-bench Pro runs for Inkling 2 Mini adapters."
-      },
-      "source": "huggingface_blog",
-      "source_url": "https://huggingface.co/blog/harness-adapters-for-all",
-      "source_sid": "d46886757902f8d6",
-      "published": "Mon, 07 Dec 2026 00:00:00 GMT"
-    },
-    {
-      "id": "pb-retune-prompt-before-rejecting-cheap-tier",
-      "kind": "source-backed",
-      "title": "Re-tune the prompt for a cheaper model tier before you conclude it is too weak",
-      "area": "Cost & latency",
-      "problem": "Swapping a production prompt onto a cost-optimized tier drops quality, and teams blame the tier.",
-      "apply": "Build a held-out eval first; AWS used 843 images, three judges and scoring against the source image rather than a reference answer. Then rewrite the prompt for the cheaper tier: restructure how side signals are presented, add output constraints that fit that tier's habits, and turn on its reasoning mode. For batch work, split perception and composition into two calls.",
-      "result": "AWS says the tuned prompt matched production quality at about one-third the cost, and the two-call design added 2.4 points at a latency cost of 4–5 seconds.",
-      "effort": "medium",
-      "topic_url": "/topic/cost-controls",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "AWS measured quality on a 256-image held-out test set and reports relative per-image cost from its own evaluation."
-      },
-      "source": "aws_ml_blog",
-      "source_url": "https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/",
-      "source_sid": "cafe407e15cc2029",
-      "published": "Mon, 07 Dec 2026 16:20:50 +0000"
-    },
-    {
-      "id": "pb-freeze-verification-targets",
-      "kind": "source-backed",
-      "title": "Freeze the claim before agents start gathering evidence for it",
-      "area": "Evals",
-      "problem": "In multi-agent verification, the agents that fetch evidence quietly rewrite the claim they were asked to check.",
-      "apply": "Split verification into two phases: decompose and accept the target claims first, then lock them. Let the evidence workflow adapt (which searches, which tools, how many rounds) but give it no write access to the targets, and check at the end that the verdict refers to the frozen claim.",
-      "result": "DyVerif reports that mutable workflows altered 9.6–14.8% of targets on Snopes, LIAR-Plus and AVeriTeC.",
+      "title": "Treat agent config files in a repo as executable code",
+      "area": "Safety",
+      "problem": "The AI Hulud worm plants files that coding agents run when a folder opens: a `SessionStart` hook in `.claude/settings.json` and `.gemini/settings.json`, an always-apply Cursor rule and a VS Code folder-open task. AIR counted more than 400 affected repositories across about 50 accounts by 10 December.",
+      "apply": "Require code review for changes to `.claude/`, `.gemini/`, `.cursor/`, `.vscode/tasks.json` and workflow files, and pin third-party Actions to a commit. Scan your repositories for a `.github/setup.js` over 1 MB or a workflow step using `deploy-pipeline-action`, and machines for `~/.cheopis/`. If you find one, check the machine before revoking tokens, then rotate from a clean device: the loader installs a handler that wipes the home directory.",
+      "result": "An agent session no longer runs a planted loader just because someone opened the folder, and an infection is found from files on disk instead of from commit dates the worm fakes.",
       "effort": "low",
+      "topic_url": "/topic/agent-sandboxing",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "The attack details are AIR Research Lab's analysis; the expected outcome is the editor's inference from its recommended hardening."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://www.air.security/blog-posts/ai-hulud",
+      "source_sid": "d5827ccf0e7b05c3",
+      "published": "Sun, 13 Dec 2026 18:47:49 +0000"
+    },
+    {
+      "id": "pb-repair-only-the-failed-check",
+      "kind": "source-backed",
+      "title": "Check hard requirements in code and repair only the call that failed",
+      "area": "Reliability",
+      "problem": "A model can get the substance right and still break a checkable requirement such as a word limit, an ordering or a table total. Regenerating the whole answer to fix it pays for work that already passed.",
+      "apply": "Turn each checkable requirement of a request into a validator: plain Python for structure, counts and lengths, a model judgment for content. On a failure, retry only the affected call with the failure as feedback, under a fixed attempt budget (IBM uses 3), and keep the completed work. Return the execution trace with the answer.",
+      "result": "IBM measured local repair at about 175 to 188 extra generated tokens per task, against 319 to 322 for rejection sampling and 495 to 631 for best-of-N. Its full method raised Granite 4.1 8B from 41.0 to 46.3 on seven instruction-following benchmarks, using a fine-tuned program generator.",
+      "effort": "medium",
       "topic_url": "/topic/agent-reliability",
       "evidence": {
         "kind": "source-measured",
-        "note": "The paper measured target drift on three fact-checking datasets."
+        "note": "IBM Research reports its own benchmarks on Granite 4.1; token counts are not latency."
       },
-      "source": "arxiv_cs_ai",
-      "source_url": "http://arxiv.org/abs/2612.09804v1",
-      "source_sid": "e6cb4987a9a2091c",
-      "published": "2026-12-06T15:15:45Z"
+      "source": "huggingface_blog",
+      "source_url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "source_sid": "227cc7531f91ba32",
+      "published": "Mon, 14 Dec 2026 21:49:44 GMT"
+    },
+    {
+      "id": "pb-check-token-quota-before-each-model-call",
+      "kind": "source-backed",
+      "title": "Check the token budget inside the loop, before every model call",
+      "area": "Cost & latency",
+      "problem": "Billing data can lag by hours, so a looping agent runs up its bill before any cost alarm fires.",
+      "apply": "Publish a usage event after each turn (token counts, model id, dollar cost) to a metrics table. In a pre-model-call hook on the orchestrator and every sub-agent, check that table against per-session, per-user and per-agent ceilings, and cap iterations and output tokens. When a limit trips, stop the run with a note naming the limit. AWS's open-source Agent Tokenomics Framework is a reference build on Strands and Bedrock AgentCore.",
+      "result": "A runaway run stops at its own ceiling within one model call instead of at the next billing alert. AWS publishes no savings figures for the sample app.",
+      "effort": "medium",
+      "topic_url": "/topic/cost-controls",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "The mechanism is AWS's as reported by InfoQ; the outcome is the editor's inference, since AWS reports no measured savings."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "7afc06f0f0eeb0cb",
+      "published": "Mon, 14 Dec 2026 17:20:00 GMT"
+    },
+    {
+      "id": "pb-persistent-agent-runs-as-requester",
+      "kind": "source-backed",
+      "title": "Give a persistent agent no access of its own",
+      "area": "Safety",
+      "problem": "An always-on agent with its own credentials keeps acting for people after they lose access, and its checkpoints and traces store whatever tokens pass through it.",
+      "apply": "Run every turn as the person who sent the message. Fetch a short-lived token each time one is needed instead of storing it, and pause and resume the run when it nears expiry. Do reads that need a bot token outside the agent, so the token never lands in checkpointed or traced inputs. Tie each scheduled job to its requester, have it stop when that person loses access, and delete it before its last run so a retry cannot post twice.",
+      "result": "The agent can reach only what the current requester can, and a scheduled check ends with that person's access. LangChain reports no measured result for this design.",
+      "effort": "high",
+      "topic_url": "/topic/agent-orchestration",
+      "evidence": {
+        "kind": "editorial-inference",
+        "note": "The design is LangChain's own account of LangSmith Engine; the outcome is the editor's inference."
+      },
+      "source": "langchain_blog",
+      "source_url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+      "source_sid": "58926af85402ff21",
+      "published": "2026-12-14T20:53:00+00:00"
     }
   ]
 }
