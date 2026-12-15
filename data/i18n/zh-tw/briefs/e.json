@@ -119,6 +119,11 @@
   "brief_source": "c7716a96c3e61c0a",
   "written_at": "2026-12-15T09:11:43.126656+00:00"
  },
+ "e8168087e7b54f50": {
+  "brief": "vLLM 團隊在 TP8 的 rocprof trace 中看到 QuickReduce 佔了近一半的 prefill 時間，原本打算重寫 all-reduce 實作。但 roofline 分析顯示資料傳輸理論上只需 0.16–0.26 ms，trace 卻顯示各 rank 之間有 7.81 ms 的延遲，代表集合通訊主要在等待。真正的原因在主機端：HIP graph 擷取不完整加上 CPU 競爭，使 GPU 每次閒置 130–160 ms。修正後，新的分析結果指出實際的 GPU 瓶頸是 W4A8 grouped MoE GEMM。透過 vLLM 與 AMD AITER 的軟體最佳化，在單一 8 GPU 的 AMD Instinct MI355X 節點上，相較先前公布的基準，decode 密集工作負載的吞吐量最高提升 63%，prefill 密集工作負載最高提升 48%。測試以 gpt-oss-120b 為工作負載，文章並強調 profiling trace 只能顯示時間花在哪裡，無法說明原因，需靠 roofline 分析補足。",
+  "brief_source": "2021780187ff9cc2",
+  "written_at": "2026-12-15T17:11:02.077586+00:00"
+ },
  "e82017f5cd83984f": {
   "brief": "語音語言模型需將數秒音訊編碼成數百個聲學 token。研究提出 MSMTP，在訓練時將連續的語音 token 片段以遮罩取代並保留原始位置，使解碼器即使缺少部分聲學歷史，也能學會預測下一個真實 token。推論時，原生輸出頭可從最後一個真實位置與 K 個附加遮罩，一次預測最多 K+1 個 token，解碼器直接採用預測結果並從快取中移除遮罩，無需另設草稿模型或驗證階段。在 VocalNet-8B 上，四個 epoch 的訓練耗時 MSMTP 為 116 GPU 小時，TiDAR 語音改寫版為 161，YLKF 改寫版為 467。在 SEED-TTS 英文與中文上，K=2 時於 NVIDIA H800 的波形合成速度比對應的自回歸基線快 1.34-1.77 倍；在 CosyVoice 2 上英文詞錯誤率與中文字錯誤率分別上升 0.25 與 0.10 個百分點，在 CosyVoice 3 上則分別上升 1.23 與 1.38 個百分點，五位聽者的平均自然度評分介於 4.40 至 4.95（滿分五分）。",
   "brief_source": "12ad03dd1223528e",

@@ -7520,6 +7520,18 @@
   "url": "https://github.com/Bhanuj-AI/context-coherence",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "440fecda3ab782e1": {
+  "content_excerpt": "Most teams that add AI to their product start in the same place: a Q&A box wired to a knowledge base. It answers, “what’s our refund policy?” from a set of documents, and for a while that feels like magic. Then the questions get harder. “Okay, so process my refund.” “Actually, has it shipped yet?” And the box only keeps quoting the policy back. That gap between answering a question and actually doing something about it is the whole reason AWS Quick chat agents exist. A chat agent still answers questions, but it also remembers the conversation, pulls context from more than one system, and takes action. It can look up the order, start the return, and send the confirmation email, all in the same exchange. This post is for anyone deciding whether that jump is worth making. You might be an independent software vendor (ISV) product owner, an enterprise platform lead, or setting up your first assistant. We’ll be honest about what changes, what doesn’t, where the real engineering effort goes, and how the economics shift. It’s deliberately short. You can read it before your coffee gets cold. One way to think about it: knowledge-base Q&A is a search box that talks. A chat agent is a colleague who can act as well. Three things are genuinely different, and they matter more than the marketing bullets suggest. 1. It keeps state – Q&A treats every question as new. A chat agent carries the thread, so “has it shipped yet?” resolves against the order the user just mentioned, without them repea",
+  "first_seen": "2026-12-15T17:09:46.476180+00:00",
+  "id": "26bc91259ac780d7",
+  "published": "2026-12-15T16:39:10+00:00",
+  "sid": "440fecda3ab782e1",
+  "source": "aws_ml_blog",
+  "summary_1line": "An AWS Machine Learning Blog post argues that teams moving from knowledge-base Q&A to AWS Quick chat agents gain conversation memory, cross-system queries, and the ability to take actions.",
+  "title": "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
+  "type": "news",
+  "url": "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick"
+ },
  "44237630968b75ff": {
   "content_excerpt": "Softmax and linear attention sit at opposite ends of a memory tradeoff because they compare tokens with different kernels. The former uses an exponential kernel and caches every token, growing memory linearly with length; the latter uses a linear kernel, which factorizes so that the past compresses into a fixed-size recurrent state, at the cost of limited recall. In both cases the kernel is fixed, so neither adapts computation or memory to the input. We introduce Attention Routing Kernels (Ark), an architecture that chooses the kernel separately for each token, in every layer and KV group. A learned router sends each token to exactly one of two memories: tokens that need the exponential kernel stay in a KV cache, and the rest are folded into a fixed-size recurrent state. Every query reads both memories. The routing split governs cost: training combines a linear-time recurrent pass with pairwise attention over retained keys, while inference carries a fixed-size recurrent state plus the retained entries in the KV cache. Across 400M--2B parameters, Ark is competitive with Transformers and with hybrids that interleave softmax- and linear-attention layers, while storing about 90% and 25--53% less memory, respectively. Ark's smaller memory thus speeds up long-context decoding: at 64K, the 2B model is $1.8\\times$ faster than a GLA hybrid and $3.8\\times$ faster than FlashAttention-4. Code is available at https://github.com/goombalab/ark.",
   "first_seen": "2026-12-04T11:07:30.509942+00:00",
@@ -12186,6 +12198,23 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.7",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "67735fc32ae92619": {
+  "first_seen": "2026-12-15T17:06:50.886971+00:00",
+  "id": "c4c97954e76e2ccf",
+  "image_url": "https://i.ytimg.com/vi/QZ0YH0QQjV8/hq720.jpg",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-15T16:04:31+00:00",
+  "sid": "67735fc32ae92619",
+  "source": "ai_native_dev",
+  "summary": "Agents can generate code far faster than anyone can review it, and big batches are the enemy of a good night's sleep. Bryan Finster, Principal Architect at ACI Worldwide, argues that a software factory is really continuous delivery: small batches, a clear definition of done, and an automated code review cycle that runs deterministic checks first. He shares how he's applying it at a 50-year-old payments company. Recorded at AI DevCon New York 2026. What we cover: – Why constant rework and giant PRs are delivery problems – Lessons from moving from quarterly to two-week delivery – Why reviewing agent code at human speed doesn't scale – An automated code review cycle: deterministic checks first – What the human owns: definition of done, quality controls and outcomes – Applying it at a 50-year-old payments company Chapters: 00:00:00 - Introduction: optimize for sleep 00:01:19 - Constant rework and giant PRs 00:03:20 - Lessons from moving to two-week delivery 00:08:45 - The same problems, now with agents 00:12:00 - Agents write faster than we can review 00:13:49 - An automated code review cycle 00:16:50 - What the human owns 00:17:44 - In practice at ACI Worldwide 00:21:47 - More code doesn't mean faster delivery 00:25:09 - Q&A: model selection Register now for AI DevCon London 2027, June 7–9 at The Brewery, Moorgate: https://tessl.co/c3e Try Tessl today and build a software factory you can trust: https://tessl.co/n1x 🔔 Subscribe for weekly videos on AI-native development What does",
+  "summary_1line": "Bryan Finster of ACI Worldwide argues a software factory is continuous delivery, built on small batches, a clear definition of done, and deterministic checks run before human review of agent-written code.",
+  "title": "Your Software Factory Is Continuous Delivery | Bryan Finster, ACI Worldwide",
+  "type": "video",
+  "url": "https://youtu.be/QZ0YH0QQjV8",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "67d9edadc5400cce": {
   "content_excerpt": "0.1.1-alpha. An early release. Formats, rules and outputs work and are tested ( irtex validate ), but option names and output columns can still change before 1.0. Confirm findings on the affected hosts. Issues and rule contributions are welcome. IRTEX reads web server and proxy access logs and points you to the requests and IPs worth your time. It focuses on AI agent attack frameworks such as ARTEX: their reconnaissance, exploitation, account abuse and, above all, the data they take. Start with summary.txt , then open timeline.csv in a timeline viewer or a spreadsheet. Install. Download the bundle for your system from the releases page and extract it. The binary sits next to its rules/ , config/ , iocs/ and kev/ folders. Nothing else is needed to scan. The updater ( tools/irtex_update.py ) needs Python 3.8+ and PyYAML. Reads every log. It finds log files under the folders you give, reads .gz .bz2 .xz .zst .zip by their magic bytes, and detects the format per line. Supported formats: Runs the rules. Each distinct URL, user agent, referrer and so on is tested once, against all rules at the same time. URLs are tested both as logged and fully URL-decoded, so double encoding is caught. Rates by the server's answer. The answer to each request is classed as SUCCESS, SOFT-404, REDIRECT, DENIED, NOT-FOUND, REJECTED, SERVER-ERROR or UNKNOWN. Finds default pages (soft 404s). A 2xx answer of exactly the same size for 20+ different paths in 5+ top folders, on the same host, is the catch-a",
   "first_seen": "2026-12-11T12:06:34.616662+00:00",
@@ -16423,6 +16452,18 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.19",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "8d0f95c0917fcc47": {
+  "first_seen": "2026-12-15T17:06:50.886971+00:00",
+  "id": "e69a7a7bc2fd2945",
+  "published": "2026-12-14T12:24:32+00:00",
+  "sid": "8d0f95c0917fcc47",
+  "source": "arxiv_llm_reliability",
+  "summary": "Large language models are often asked to explain their answers, yet it remains unclear whether they stand behind the claims made in those explanations. We investigate this question in chain-of-thought and post-hoc explanations by extracting commitments, claims asserted as true that stand on their own, and asking the generating model to judge them in isolation. Across five instruction-tuned models and three benchmarks, we find that models reject 10.8% of their commitments, with 46.6% of explanations containing at least one rejected commitment. These rejections persist across validity checks, occur even in explanations of correct answers, and are not simply corrections of factual mistakes: 71% of rejected commitments are true according to independent LLM judges. Investigating this inconsistency, we find that presenting the original question again, even without the answer or explanation, restores endorsement of 63-86% of previously rejected commitments, substantially more than unrelated or lexically similar questions. Our findings reveal a form of explanation inconsistency distinct from factual incorrectness and faithfulness: models can assert claims as reasons for their answers without consistently endorsing those same claims when asked about them independently.",
+  "summary_1line": "A study finds that five instruction-tuned models reject 10.8% of the claims they make in their own explanations when judged in isolation, with 46.6% of explanations containing at least one rejected claim.",
+  "title": "Language Models Reject Claims Made in Their Own Explanations",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22117v1"
+ },
  "8d0fc907d526eb35": {
   "content_excerpt": "What's changed Added /eval-builder (beta on paid Claude plans) to test /code-review on your past pull requests and see if a REVIEW.md change helps Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press ctrl+x y to always allow it or ctrl+x o to allow it once Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling out) Added a check on macOS, Linux and WSL that refuses to rm your home folder, the whole disk or a top-level system folder, even in a script; not on self-hosted runners or with a temporary config folder Added /desktop and claude --desktop for people signed in with an API key or a Console account; /desktop asks before it copies your session to Claude Desktop Added company sign-in through device management: set inferenceIdpOidc and ANTHROPIC_BASE_URL in managed settings, and people sign in through your identity provider with no apiKeyHelper script Added skills from MCP servers (beta) on Bedrock, Vertex, Foundry and other clouds, though not in claude -p , if an admin sets disableDirectMcpSkills to false in managed settings Added MCP tasks (long-running tool calls) in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry; CLAUDE_CODE_DISABLE_MCP_TASKS=1 turns them off Added a warning in the last 7 days before an Enterprise Admin Console sign-in expires: at sta",
   "first_seen": "2026-12-14T20:07:19.777273+00:00",
@@ -18598,6 +18639,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.16865v1",
   "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
+ },
+ "9ec102d0819d0c76": {
+  "content_excerpt": "Production AI agents need an execution environment that manages resources, preserves state, and limits access to data and tools. Designing that environment is part of harness engineering. This three-part series uses Deep Insight, a multi-agent system that turns uploaded CSV data and analysis questions into DOCX reports, to explore the engineering choices involved. Part 2 covered context engineering for agents working over extended sessions. This post explains how workload separation, external storage, and layered security can support those agents in production. It uses Deep Insight to illustrate the implementation of these principles and examines the behavior observed in one execution. Between late 2024 and early 2026, AI agents moved past the proof of concept (PoC) stage and met the practical challenges of production. Gartner projects a third of enterprise software will incorporate agentic AI by 2028. During the same period, guidance such as Anthropic’s “ Building Effective Agents ” and interoperability standards like Model Context Protocol (MCP) and Agent-to-Agent (A2A) took shape. Alongside reasoning and orchestration, teams also need to address production infrastructure and operations. Agents can produce different results across runs, maintain long sessions, and call external tools autonomously. These characteristics make their operating environment an engineering concern in its own right. Research includes empirical findings on how the surrounding harness affects system ",
+  "first_seen": "2026-12-15T17:06:50.886971+00:00",
+  "id": "b40dec31b643bcee",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-15T16:34:45+00:00",
+  "sid": "9ec102d0819d0c76",
+  "source": "aws_ml_blog",
+  "summary": "Moving an AI agent from prototype to production raises hard questions: where to run the code it generates, how to keep session state across components, and how to keep sensitive data off the internet. This post shares how Deep Insight answers them with code execution on AWS Fargate, Amazon S3 as a shared data hub, and a layered VPC security design.",
+  "summary_1line": "This AWS ML blog post, the third in a series, explains how workload separation, external storage, and layered security support production AI agents, using the Deep Insight multi-agent system as its example.",
+  "title": "Harness engineering in practice: moving Deep Insight from development to production",
+  "type": "news",
+  "url": "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "9ed3d0d54ab1133a": {
   "content_excerpt": "Imagine a world where we could ask our robots, \"what if you had chosen differently?\" We offer a way to not only ask this question but also direct a robot to act on it. In doing so, we offer quantifiable trustworthiness of robot explanations and steering outcomes beyond correlational measures. Robot policies can reach a stated goal without depending on the stated explanation making correlational explanations and ignorable steering inputs less trustworthy. We propose Command by Counterfactual (CbC), a training method for reinforcement learning and post-training diffusion policies in which a policy causally achieves outcomes under human-interpretable concepts. CbC rolls out natural and counterfactual trajectories from the policy's own states under shared random numbers, rewarding each for its intended outcome, which also yields direct estimates of each concept's probability of necessity and sufficiency. Preliminary results in four simulated domains, from grid worlds to a Franka Panda arm, show that CbC makes policies' explanations necessary and sufficient for their outcomes, and thus causal handles for commanding the policy mid-task over human-meaningful concepts. Overall, CbC enables us to ask a robot \"what if?\", verify its answer causally, and direct it accordingly.",
@@ -20962,6 +21021,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06841v1"
  },
+ "b294fcbd0821dc14": {
+  "content_excerpt": "Have you tried to use an agent in your repository? I suppose so - many companies are explicitly telling their people to use it. Here I want to help you make those agents more controllable and predictable. I introduced this technique in our team, and we've been using it for the past ~year and are now seeing great results. I created this showcase repository for you to check and get inspired by. TLDR",
+  "first_seen": "2026-12-15T17:09:46.476180+00:00",
+  "id": "955539dbc8f4fdc3",
+  "published": "2026-12-15T10:02:53+00:00",
+  "sid": "b294fcbd0821dc14",
+  "source": "hackernews_ai",
+  "summary_1line": "The post introduces a technique for making coding agents more controllable and predictable, which the author says their team has used for about a year, and links a showcase repository.",
+  "title": "Service Level Tests: How to steer an agent to better outcomes",
+  "type": "news",
+  "url": "https://blog.sivak.eu/en/20261215-slt-ai-harness"
+ },
  "b29d49d08655f1d3": {
   "first_seen": "2026-12-08T06:05:03.312418+00:00",
   "id": "b1f28554030cd30b",
@@ -21819,6 +21890,23 @@
   "type": "news",
   "url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "b911487498c2fafa": {
+  "first_seen": "2026-12-15T17:06:50.886971+00:00",
+  "id": "ed20fabd3a3291fd",
+  "image_url": "https://storage.googleapis.com/gweb-cloudblog-publish/images/snap-rl-learning-savings-gke.max-600x600.png",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-15T17:00:00+00:00",
+  "sid": "b911487498c2fafa",
+  "source": "google_cloud_blog",
+  "summary": "Snap aims to help people discover relevant content and connect with friends on Snapchat. This case study focuses on improving the computational efficiency of a video recommendation model used in the recommendation workflow. Generative retrieval is one component of the video recommendation workflow, generating candidates for downstream recommendation processes. To begin with, Snap employs a compact model (Qwen3-0.6B) that uses viewing-history signals to generate Semantic IDs representing potentially relevant video candidates. These are then mapped back to individual videos, and because it’s crucial that those candidates are as relevant as possible, Snap trains and evaluates the model with reinforcement learning (RL) on top of earlier fine-tuning stages. These days, most open-source RL tools are built for chatbots and reasoning models, meaning users submit a short prompt and get a long answer in response. But Snap is turning that dynamic inside-out. With its system, a long sequence is submitted that generates a tiny 3-token code. In baseline configurations, GPU utilization and extended training time were limited by redundant computation and CPU scheduling bottlenecks. But with two targeted fixes on the exact same 8-GPU H100 node on Google Kubernetes Engine (GKE) , Snap and Google Cloud achieved a 2.68x speedup in RL training step execution (53.4s to 19.9s). That’s equivalent to reducing 500 steps from 7.4 hours to 2.8 hours with 63% fewer GPU-hours under the benchmarked configu",
+  "summary_1line": "Snap and Google Cloud report a 2.68x speedup in RL training step time for a Qwen3-0.6B video recommendation model on an 8-GPU H100 GKE node, cutting step time from 53.4s to 19.9s.",
+  "title": "How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs",
+  "type": "news",
+  "url": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "b912c76ae7f76185": {
   "first_seen": "2026-12-05T01:06:20.402821+00:00",
@@ -27063,6 +27151,19 @@
   "url": "https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "e8168087e7b54f50": {
+  "content_excerpt": "We nearly rewrote the all-reduce implementation in vLLM when a TP8 rocprof trace showed that QuickReduce cost nearly half of the prefill time, making it appear to be the main bottleneck. However, based on roofline analysis, one calculation stopped us: the data transfer should take only 0.16–0.26 ms, while the trace showed a 7.81 ms delay between ranks. This suggested that the collective was not slow, but was spending most of the time waiting. Figure 1 shows this difference at one all-reduce site. The delay actually originated on the host side. Incomplete HIP graph capture and CPU contention caused the GPUs to remain idle for 130–160 ms at a time. After resolving this issue, a new profile revealed the actual GPU bottleneck: the W4A8 grouped MoE GEMM. Roofline analysis then helped identify the key optimization opportunities for both decode and prefill. Software optimizations in vLLM and AMD AITER increased throughput versus the previously published AMD Instinct™ MI355X baseline by up to 63% on decode-heavy workloads and up to 48% on prefill-heavy workloads on a single 8-GPU AMD Instinct™ MI355X node. 1 The baseline is the set of MI355X vLLM results that the InferenceX dashboard published before this work, and the comparison covers the 32 test configs for which it has a result. The lesson extends beyond this case. A profiling trace shows where the time is spent, but it does not show why. This post demonstrates how we bridge the gap between the profiling trace and the real causes",
+  "first_seen": "2026-12-15T17:06:50.886971+00:00",
+  "id": "5e643d044ef81a12",
+  "published": "2026-12-15T00:00:00+00:00",
+  "sid": "e8168087e7b54f50",
+  "source": "vllm_blog",
+  "summary": "A trace blamed all-reduce in tensor-parallel vLLM. A transfer bound showed that the bytes could not explain the delay. The real causes were graph capture and the MoE GEMM.",
+  "summary_1line": "A vLLM blog post shows that a TP8 rocprof trace blaming QuickReduce all-reduce for half of prefill time was misleading, because roofline bounds showed the collective's data transfer takes only 0.16–0.26 ms.",
+  "title": "When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce"
+ },
  "e81c88043e6f4c03": {
   "first_seen": "2026-12-01T09:05:56.614834+00:00",
   "id": "7860302c95abf4e0",
@@ -27471,6 +27572,18 @@
   "title": "Characterizing Latent Reasoning Dynamics in LLMs",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02425v1"
+ },
+ "ebeb5557610f3065": {
+  "first_seen": "2026-12-15T17:09:46.476180+00:00",
+  "id": "0a650ed17ac497ca",
+  "image_url": "https://storage.googleapis.com/gweb-cloudblog-publish/images/hero_2436x1200.max-600x600.jpg",
+  "published": "2026-12-15T17:00:00+00:00",
+  "sid": "ebeb5557610f3065",
+  "source": "google_cloud_blog",
+  "summary_1line": "Google Cloud's Agents CLI v1.15.0 adds a standalone extensions catalog that packages framework templates and lifecycle hooks, letting teams pin them without forking the core CLI.",
+  "title": "Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI",
+  "type": "news",
+  "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli"
  },
  "ec0ca61f13f2fc36": {
   "content_excerpt": "A skill is a Markdown file that teaches an AI agent to do one job well, such as creating a pull request, querying a metrics store, or outlining a weekly sales presentation. Skills are one of the building blocks of Uber's software factory . Uber's shared skills marketplace grew from 1 skill in October 2025 to more than 5,000 in just one year. Thousands of people have written a skill, and agents invoked skills more than 1 million times in just one month. At enterprise scale, skill management, quality, efficiency, and distribution raise many challenges and opportunities. This post is for teams that are rolling out agents across a company. We share how to improve AI enablement and how to use agents to help. A skill is a workflow, and \"the atomic unit of the enterprise is the workflow.\" [1] A skill packages one workflow: a runbook, a team's process, or a task an expert does by hand. It can be as short as editing a Linear® issue or as long as a full root-cause analysis. On disk, a skill is a directory. Its SKILL.md file has a name, a description, and a body of instructions. The directory can also hold scripts and reference files. An agent loads it in three stages, so thousands of skills cost only a short description each: Figure 1: A skill folder, and when an agent loads each part of it. The Agent Skills specification describes the open format in detail. We created one place for everyone to put skills, where they load easily wherever people use agents. The best place turned out to ",

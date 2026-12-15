@@ -234,6 +234,11 @@
   "brief_source": "05d5a87b44a24cd5",
   "written_at": "2026-12-04T06:08:33.497385+00:00"
  },
+ "e8168087e7b54f50": {
+  "brief": "The author's team nearly rewrote vLLM's all-reduce after a TP8 rocprof trace suggested QuickReduce consumed nearly half of prefill time. A roofline check showed the 39 MB two-pass BF16 transfer should take only 0.16–0.26 ms, while the trace showed 7.81 ms of waiting between ranks, meaning the collective was mostly idle rather than slow. The real cause was on the host side: incomplete HIP graph capture and CPU contention left GPUs idle for 130–160 ms at a time. After fixing that, the profile pointed to the W4A8 grouped MoE GEMM as the actual GPU bottleneck. Using gpt-oss-120b on a single 8-GPU AMD Instinct MI355X node, combined vLLM and AMD AITER optimizations raised throughput by up to 63% on decode-heavy workloads and up to 48% on prefill-heavy workloads versus the prior InferenceX baseline across 32 test configs.",
+  "brief_source": "2021780187ff9cc2",
+  "written_at": "2026-12-15T17:09:43.088081+00:00"
+ },
  "e82017f5cd83984f": {
   "brief": "The authors introduce Mask-Driven Speech Multi-Token Prediction (MSMTP), which replaces contiguous spans of speech tokens with masks at their original positions so the decoder learns to predict the next real token despite missing acoustic history. At inference, the native output head predicts up to K+1 tokens from the final real position and K appended masks, and those predictions are committed directly without a separate draft model or verification stage. On VocalNet-8B, four epochs took 116 GPU-hours for MSMTP, compared with 161 for the TiDAR speech adaptation and 467 for the YLKF adaptation. With K=2, generating up to three speech tokens per forward pass accelerated waveform synthesis by 1.34-1.77x over matched autoregressive baselines on an NVIDIA H800 on SEED-TTS English and Chinese. Word and character error rates rose by 0.25 and 0.10 points on CosyVoice 2 and by 1.23 and 1.38 points on CosyVoice 3, with mean naturalness scores from five listeners between 4.40 and 4.95 out of five.",
   "brief_source": "12ad03dd1223528e",
@@ -333,6 +338,11 @@
   "brief": "The paper introduces RoMem, a memory framework for LLM-based multi-agent systems that stores each agent's records in owner-specific raw memory pools rather than shared task or episode histories. Collaboration traces are represented with a SegmentGraph, and recurring patterns are turned into private, pairwise, and subteam insights. At retrieval time, full raw records are visible only to their owners, while graph-hop retrieval exposes controlled graph views and scoped insights. On MARBLE/MultiAgentBench and G-Memory, RoMem reports an overall average of 67.94, 5.69 points above the strongest baseline. Across nine framework-task settings under AutoGen, DyLAN, and MacNet, it achieves the best result in eight, and the authors argue that multi-agent memory should preserve record ownership and collaboration structure.",
   "brief_source": "e5d343a5c7dade4e",
   "written_at": "2026-12-11T05:08:15.543776+00:00"
+ },
+ "ebeb5557610f3065": {
+  "brief": "Google Cloud describes how Agents CLI, which now supports Agent Development Kit templates in Python, Go, and experimental Java, Kotlin, and TypeScript, can be extended to handle LangChain/LangGraph and Claude Agent SDK agents. Since v1.15.0, first-party framework templates and lifecycle hooks are distributed through the google/agents-cli-extensions GitHub repository and the google-agents-cli-extensions PyPI package. Teams can pin these extensions with version ranges and SHA-256 digests in CI/CD, keeping one core CLI rather than maintaining separate pipelines or forking upstream tooling. Each extension is defined by an agents-cli-extension.yaml manifest that overrides six command paths while leaving the rest of the CLI intact. In v1.17.0, the bundled coding-agent skills were rewritten to be 54% shorter and framework-neutral.",
+  "brief_source": "f975ae857b6478f4",
+  "written_at": "2026-12-15T17:09:48.552560+00:00"
  },
  "ec0ca61f13f2fc36": {
   "brief": "Uber describes skills as Markdown files, each a SKILL.md with a name, description, and instructions plus optional scripts and reference files, that teach an agent to do one workflow. Its shared marketplace is a Git repository, which gives each skill an owner, review, and history. Agents load skills in stages so that thousands of skills cost only a short description each. The marketplace is split into three tiers, and skills must pass Uber's eval system and quality and usefulness checks to graduate to higher tiers. The post also notes that skills work across several agents, including Claude Code, OpenCode, Codex, and Uber's internal agent.",

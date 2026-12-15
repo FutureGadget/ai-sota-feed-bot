@@ -84,6 +84,11 @@
   "brief_source": "300d43dc7f53a624",
   "written_at": "2026-12-07T02:09:43.886986+00:00"
  },
+ "b294fcbd0821dc14": {
+  "brief": "The author describes a method called service level tests for steering an AI agent working in a code repository, aimed at making its behavior more controllable and predictable. The author says they introduced the technique on their team roughly a year ago and report good results since then. A showcase repository is provided so readers can examine an example implementation. The post does not give specific metrics, tooling details, or the exact mechanics of how the tests constrain the agent, so the concrete outcomes remain unquantified in the text.",
+  "brief_source": "fe47d7e2ed9ce502",
+  "written_at": "2026-12-15T17:09:50.086765+00:00"
+ },
  "b29d49d08655f1d3": {
   "brief": "The paper proposes BenchCT, which uses confidential VMs to meet four goals at once: keeping benchmarks out of training data, confirming the benchmark ran as described, recording every benchmark tested, and letting the public verify scores without trusting the evaluator. It introduces a model authority, analogous to a certificate authority, that issues publicly verifiable performance certificates without exposing model weights or benchmark contents. The model authority must pre-register every analysis before benchmarking begins, and each certificate is written to an append-only log so the public can detect cherry-picking and other gaming. The authors evaluated Qwen2.5-7B, Llama-3.1-8B, and Mistral-7B on MMLU, HumanEval, and SWE-bench Lite, running each on identical hardware inside and outside the confidential VM. Runtime overhead was 7.9-32.1%, which the authors attribute most likely to their CPU-only inference, and benchmark scores were unchanged.",
   "brief_source": "98cbc51519cd967b",
@@ -278,6 +283,11 @@
   "brief": "Ahmad, Kim and Le Van, from the alphaXiv team, were interviewed for Latent Space ahead of NeurIPS in Sydney and asked which 2026 papers they would revisit. Their picks include Recursive Language Models, which lets a model break up long prompts and spend more compute on hard sections, and Finetuning with Sampling, which reshapes expert examples to be closer to the model's own outputs. The team also highlights DFlash, a diffusion-based token drafter, paired with DSpark, which adjusts verification as server load rises. Two looped-transformer papers, Fixed-Point Reasoners and How Much Is One Recurrence Worth?, examine when to stop looping and how much capacity a reused layer adds. The interview also covers LeJEPA, MiMo-V2.6, and a call for a major version bump for DeepSeek-V4.1-Flash, citing its causal encoder–decoder and much smaller KV cache.",
   "brief_source": "df21f5697cd5d724",
   "written_at": "2026-12-06T19:09:59.000756+00:00"
+ },
+ "b911487498c2fafa": {
+  "brief": "Snap trains a compact Qwen3-0.6B model that generates three-token Semantic IDs for video candidates from viewing history, using GRPO on the open-source veRL framework. Profiling on GKE H100 nodes showed the GPUs were not compute-bound but were repeating identical work during training and waiting on throttled CPUs during generation. Two targeted fixes on the same 8-GPU node cut each RL training step from 53.4s to 19.9s. The article says this equals 500 steps falling from 7.4 hours to 2.8 hours, with 63% fewer GPU-hours under the benchmarked configuration. Engineers working on long-input, short-output RL workloads can apply the same approach to gain similar efficiency.",
+  "brief_source": "6913a2c490c04ef7",
+  "written_at": "2026-12-15T17:09:39.872783+00:00"
  },
  "b9416413df239376": {
   "brief": "The authors argue that multi-agent swarms need more evaluation, citing the OpenAI-HuggingFace incidents and a Navier-Stokes case as early examples. They define swarms as populations of agents powered by the same LLM, running concurrently in a shared environment with no predefined hierarchy. Each agent runs in its own Docker sandbox using the native harness of its model provider, such as Codex for OpenAI and Claude Code for Anthropic, with default settings. The team audited popular parallel-container benchmarks and found many expose shared sockets, shared files, or shared memory, which can let agents communicate. The study runs 2,700 trials on 30 coding tasks across possible, distributed, and impossible regimes with 4, 8, and 16 agents, exposing one unintended channel per run.",
