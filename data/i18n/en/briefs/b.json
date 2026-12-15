@@ -249,6 +249,11 @@
   "brief_source": "5e12e1fbcba0253a",
   "written_at": "2026-12-14T03:12:02.804340+00:00"
  },
+ "b86ca8b0e4c9eeb8": {
+  "brief": "The paper presents DEFECT, which compresses the key-value cache of long-context language model serving by treating each pre-RoPE coordinate pair as the basic unit for codebook learning, precision allocation, storage layout and decoding. Offline, it learns two-dimensional codebooks for every RoPE pair and weights reconstruction error by query energy, then a global solver allocates mixed precision across all heads under a configurable key-cache budget. At runtime it stores pair-major label bands and reconstructs keys inside a fused Triton attention decoder. At 2.13 bits per element, the authors report results competitive with baselines at 2.41 to 4.61 bits on retrieval and reasoning tasks, along with 7.33 times lower measured KV-cache storage than BF16. On a single NVIDIA A800, end-to-end measurements show up to 1.59 times speedup at large batch sizes, and the system supports longer contexts within the same memory budget.",
+  "brief_source": "e7cbeed6ff3971e7",
+  "written_at": "2026-12-15T10:10:48.562580+00:00"
+ },
  "b8e046f8f19eeeee": {
   "brief": "Ahmad, Kim and Le Van, from the alphaXiv team, were interviewed for Latent Space ahead of NeurIPS in Sydney and asked which 2026 papers they would revisit. Their picks include Recursive Language Models, which lets a model break up long prompts and spend more compute on hard sections, and Finetuning with Sampling, which reshapes expert examples to be closer to the model's own outputs. The team also highlights DFlash, a diffusion-based token drafter, paired with DSpark, which adjusts verification as server load rises. Two looped-transformer papers, Fixed-Point Reasoners and How Much Is One Recurrence Worth?, examine when to stop looping and how much capacity a reused layer adds. The interview also covers LeJEPA, MiMo-V2.6, and a call for a major version bump for DeepSeek-V4.1-Flash, citing its causal encoder–decoder and much smaller KV cache.",
   "brief_source": "df21f5697cd5d724",

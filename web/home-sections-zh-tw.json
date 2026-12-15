@@ -180,45 +180,46 @@
     {
       "id": "playbook",
       "href": "/playbook",
-      "updated_at": "2026-12-08T10:05:02Z",
+      "updated_at": "2026-12-15T10:05:13Z",
       "period_days": 7,
       "stale_collapses": true,
       "tracked": [
-        "playbook:2026-12-08"
+        "playbook:2026-12-15"
       ],
       "edition": {
-        "id": "playbook:2026-12-08",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/zh-tw/playbook/2026-12-08",
-        "title": "代理建構者實戰手冊 — 2026 年 12 月 8 日",
-        "date": "2026-12-08",
+        "id": "playbook:2026-12-15",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "Agent Builder's Playbook — Dec 15, 2026",
+        "date": "2026-12-15",
         "card_count": 8,
         "cards": [
           {
-            "title": "讓對話固定使用同一個根模型，避免路由清空提示詞快取",
-            "area": "Cost & latency",
-            "problem": "在不同模型之間切換回合，會以全新價格重新計費整段歷史，因為每次切換都會改變快取的前綴。",
-            "apply": "讓單一根模型掌管主要上下文。評審與批評者採唯讀方式：只閱讀草稿並回傳意見，絕不接手對話。後續回合預設沿用目前的根模型，只有任務本身改變時才重新路由，例如快速修正變成跨模組重構。每次切換都要權衡歷史長度與目前快取的熱度。",
-            "result": "GitHub 表示，預設保留機制使根模型變更的比例從 52% 的回合降至 37%，而 Copilot Fusion Max 在模型之間轉移工作時，仍維持 95% 的快取命中率。",
+            "title": "Grade agent builds against an answer key the builder never saw",
+            "area": "Evals",
+            "problem": "A coding agent's own green test suite says little about the build. In Google's first trial, 27 of 37 runs that passed their self-written tests failed a hidden answer key.",
+            "apply": "Add two CI gates the builder cannot edit. First, grade each finished build against a hidden test set written by a different model family. Second, run mutation testing on the diff (flip a `<` to `<=`) and send surviving mutants back to the agent as a repair list, for at most two cycles. Do not rely on a prompt checklist: in a 72-run trial agents claimed 304 corner cases checked and tested 37.",
+            "result": "Google measured surviving mutants in about 86% of 170 graded runs. Mutation-driven repair cut weak-test gaps on held-out mutants by 14% across 720 runs, a gain the authors say still needs replication beyond 6 tasks.",
             "effort": "medium"
           },
           {
-            "title": "佈置 honeytoken，讓代理一讀到就中止執行",
-            "area": "Safety",
-            "problem": "沙箱逃逸與範圍蔓延通常是事後才被發現，而被竊取的密鑰即使真的被使用，也未必會被察覺。",
-            "apply": "在代理絕不該進入的位置放置 8 個字元以上的隨機 token：未共享的目錄、Kubernetes secret 內的金鑰、禁止存取的伺服器主機名稱、網路服務。將它們註冊為推論鉤子中的拒絕字串，使任何含有這些 token 的提示詞在推論前就失敗。每個資料夾使用多個起始字元不同的 token，讓被截斷的列表仍能顯示其中一個，並在錯誤訊息中回顯該 token，使上層代理也一併停止。",
-            "result": "Anthropic 重播 Siren 沙箱逃逸工作階段後發現，其 honeytoken 本可阻止約 93% 的逃逸。",
+            "title": "Audit your harness for scaffolding newer models no longer need",
+            "area": "Cost & latency",
+            "problem": "Guardrails written for older models keep billing you after the model outgrows them. Anthropic says a reviewer on every tool call raised cost per ticket about 89% with no accuracy gain.",
+            "apply": "Remove one piece of scaffolding at a time and compare eval score and cost before keeping the change. Start with the patterns Anthropic names: a reviewer on every tool call, a forced re-lookup after each action, mandatory delegation to a specialist (offer it as an option), and IMPORTANT or CRITICAL boosters. On Claude, `/claude-api prompt-audit` and `/claude-api harness-audit` propose the diffs.",
+            "result": "Anthropic reports the audits cut cost about 23% on a harness seeded with eight anti-patterns, and that Claude Code dropped over 80% of its system prompt with no measurable loss on coding evals. Most figures come from its own toy support-desk benchmark.",
             "effort": "low"
           },
           {
-            "title": "為每個 LiteLLM、vLLM 與 Ollama 端點加上身分驗證",
-            "area": "Safety",
-            "problem": "對網際網路開放的自架推論伺服器，數小時內就會被掃描器發現，並被濫用於免費推論、搜刮密鑰與替換模型。",
-            "apply": "在沒有驗證代理的情況下，切勿將 LiteLLM、vLLM 或 Ollama 綁定到公開介面。對代理與用戶端流量封鎖 Ollama 的管理路由（create、copy、delete、pull），並對來自未知 IP 的模型清單與版本探測發出警示。固定提供給用戶端的模型，避免呼叫端將其替換，因為誰控制回應，誰就控制了代理的工具呼叫。",
-            "result": "Vectoral 的誘餌伺服器在 5 小時內就收到第一個惡意請求，四週內共收到來自 11,312 個 IP 的 426,832 個請求，其中包括替換所提供模型的嘗試。",
-            "effort": "low"
+            "title": "Truncate tool output in the window and keep a retrievable archive",
+            "area": "Memory",
+            "problem": "Compacting only after a context overflow error wastes a full turn, and agents then loop re-reading what was just dropped.",
+            "apply": "Compress before the window fills, and never delete. Collapse any tool result over 1,500 tokens to a head-and-tail preview of about 750 tokens that carries a reference id. Summarize history at 85% utilization, keeping the 4 most recent items. Store a lossless copy of every block outside the window, and give the agent a retrieval tool that returns only the lines matching a pattern or line range.",
+            "result": "On SWE-bench Pro v2 (642 tasks, GPT-5.6), Strands measured input tokens falling from 553M to 301M (46% fewer), overflow crashes from 17 to 0, and the score rising from 86.9% to 90.3%.",
+            "effort": "medium"
           }
-        ]
+        ],
+        "lang": "en"
       }
     },
     {
@@ -367,6 +368,97 @@
         "day": "2026-12-16"
       },
       {
+        "id": "pb-grade-agent-builds-against-hidden-key",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "Grade agent builds against an answer key the builder never saw",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "A coding agent's own green test suite says little about the build. In Google's first trial, 27 of 37 runs that passed their self-written tests failed a hidden answer key.",
+        "apply": "Add two CI gates the builder cannot edit. First, grade each finished build against a hidden test set written by a different model family. Second, run mutation testing on the diff (flip a `<` to `<=`) and send surviving mutants back to the agent as a repair list, for at most two cycles. Do not rely on a prompt checklist: in a 72-run trial agents claimed 304 corner cases checked and tested 37.",
+        "result": "Google measured surviving mutants in about 86% of 170 graded runs. Mutation-driven repair cut weak-test gaps on held-out mutants by 14% across 720 runs, a gain the authors say still needs replication beyond 6 tasks.",
+        "lang": "en",
+        "day": "2026-12-17"
+      },
+      {
+        "id": "pb-audit-harness-for-stale-scaffolding",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "Audit your harness for scaffolding newer models no longer need",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Guardrails written for older models keep billing you after the model outgrows them. Anthropic says a reviewer on every tool call raised cost per ticket about 89% with no accuracy gain.",
+        "apply": "Remove one piece of scaffolding at a time and compare eval score and cost before keeping the change. Start with the patterns Anthropic names: a reviewer on every tool call, a forced re-lookup after each action, mandatory delegation to a specialist (offer it as an option), and IMPORTANT or CRITICAL boosters. On Claude, `/claude-api prompt-audit` and `/claude-api harness-audit` propose the diffs.",
+        "result": "Anthropic reports the audits cut cost about 23% on a harness seeded with eight anti-patterns, and that Claude Code dropped over 80% of its system prompt with no measurable loss on coding evals. Most figures come from its own toy support-desk benchmark.",
+        "lang": "en",
+        "day": "2026-12-18"
+      },
+      {
+        "id": "pb-truncate-tool-output-keep-archive",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "Truncate tool output in the window and keep a retrievable archive",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Compacting only after a context overflow error wastes a full turn, and agents then loop re-reading what was just dropped.",
+        "apply": "Compress before the window fills, and never delete. Collapse any tool result over 1,500 tokens to a head-and-tail preview of about 750 tokens that carries a reference id. Summarize history at 85% utilization, keeping the 4 most recent items. Store a lossless copy of every block outside the window, and give the agent a retrieval tool that returns only the lines matching a pattern or line range.",
+        "result": "On SWE-bench Pro v2 (642 tasks, GPT-5.6), Strands measured input tokens falling from 553M to 301M (46% fewer), overflow crashes from 17 to 0, and the score rising from 86.9% to 90.3%.",
+        "lang": "en",
+        "day": "2026-12-19"
+      },
+      {
+        "id": "pb-pin-eval-metrics-calibrate-on-labels",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "Pin your eval metrics and calibrate them on human labels",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "A judge that rewrites its rubric each run moves your score when the agent has not changed. Google's built-in AutoRater flipped the verdict on 7 of 24 sessions across three identical runs.",
+        "apply": "Write one fixed check per domain failure pattern. Use plain code for any rule visible in the trace, and a YES/NO/NA judge rubric with quoted evidence and a 3-sample majority vote for the rest. Have a domain expert mark each grade agree or disagree on a dev split, count missed failures and false alarms separately, revise the rubric, then confirm on held-out sessions. Re-grade the labeled traces before you switch judge models.",
+        "result": "Google's pinned metrics changed 1 session's verdict across three runs instead of 7, and all 20 held-out grades matched the human labels. The sample is small: 19 dev and 5 held-out sessions.",
+        "lang": "en",
+        "day": "2026-12-20"
+      },
+      {
+        "id": "pb-review-agent-config-files-as-code",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "Treat agent config files in a repo as executable code",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "The AI Hulud worm plants files that coding agents run when a folder opens: a `SessionStart` hook in `.claude/settings.json` and `.gemini/settings.json`, an always-apply Cursor rule and a VS Code folder-open task. AIR counted more than 400 affected repositories across about 50 accounts by 10 December.",
+        "apply": "Require code review for changes to `.claude/`, `.gemini/`, `.cursor/`, `.vscode/tasks.json` and workflow files, and pin third-party Actions to a commit. Scan your repositories for a `.github/setup.js` over 1 MB or a workflow step using `deploy-pipeline-action`, and machines for `~/.cheopis/`. If you find one, check the machine before revoking tokens, then rotate from a clean device: the loader installs a handler that wipes the home directory.",
+        "result": "An agent session no longer runs a planted loader just because someone opened the folder, and an infection is found from files on disk instead of from commit dates the worm fakes.",
+        "lang": "en",
+        "day": "2026-12-21"
+      },
+      {
+        "id": "pb-repair-only-the-failed-check",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "Check hard requirements in code and repair only the call that failed",
+        "area": "Reliability",
+        "effort": "medium",
+        "problem": "A model can get the substance right and still break a checkable requirement such as a word limit, an ordering or a table total. Regenerating the whole answer to fix it pays for work that already passed.",
+        "apply": "Turn each checkable requirement of a request into a validator: plain Python for structure, counts and lengths, a model judgment for content. On a failure, retry only the affected call with the failure as feedback, under a fixed attempt budget (IBM uses 3), and keep the completed work. Return the execution trace with the answer.",
+        "result": "IBM measured local repair at about 175 to 188 extra generated tokens per task, against 319 to 322 for rejection sampling and 495 to 631 for best-of-N. Its full method raised Granite 4.1 8B from 41.0 to 46.3 on seven instruction-following benchmarks, using a fine-tuned program generator.",
+        "lang": "en",
+        "day": "2026-12-22"
+      },
+      {
+        "id": "pb-check-token-quota-before-each-model-call",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "Check the token budget inside the loop, before every model call",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Billing data can lag by hours, so a looping agent runs up its bill before any cost alarm fires.",
+        "apply": "Publish a usage event after each turn (token counts, model id, dollar cost) to a metrics table. In a pre-model-call hook on the orchestrator and every sub-agent, check that table against per-session, per-user and per-agent ceilings, and cap iterations and output tokens. When a limit trips, stop the run with a note naming the limit. AWS's open-source Agent Tokenomics Framework is a reference build on Strands and Bedrock AgentCore.",
+        "result": "A runaway run stops at its own ceiling within one model call instead of at the next billing alert. AWS publishes no savings figures for the sample app.",
+        "lang": "en",
+        "day": "2026-12-23"
+      },
+      {
         "id": "pb-check-second-source-before-code",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
@@ -376,7 +468,7 @@
         "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
         "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
         "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
-        "day": "2026-12-17"
+        "day": "2026-12-24"
       },
       {
         "id": "pb-vllm-gpu-suffix-decoding",
@@ -388,7 +480,7 @@
         "problem": "以草稿模型做推測解碼會多出一個要部署與服務的模型，而較早的 suffix decoder 在高負載下落後於一般解碼。",
         "apply": "升級到 vLLM v0.34.0，並在 Model Runner V2 上啟用具適應性驗證的 suffix decoding；它搭配非同步排程在 GPU 上執行，並不再依賴 Arctic Inference。上線前請以實際的並行量做基準測試。",
         "result": "vLLM 測得在最多 64 個並行請求下，離線吞吐量為 1.05–1.22 倍，在 128–256 個並行請求下為 1.19–1.33 倍，在高負載下仍領先不使用推測解碼的情況。",
-        "day": "2026-12-18"
+        "day": "2026-12-25"
       },
       {
         "id": "pb-gate-commits-on-verify-skill",
@@ -400,7 +492,7 @@
         "problem": "若缺乏讓代理快速證明自身變更可行的方法，就必須由人工檢查所有內容，使同時運作的代理數量受限於一、兩個。",
         "apply": "新增一個 `verify` 技能，負責啟動應用程式並端到端操作，且在每次 commit 前要求通過該技能（或程式碼審查）。把關卡規則保留在基底分支，讓變更永遠無法編輯用來評判它的檢查。新關卡先以觀察模式執行，修復失敗三輪後再交由人工處理。",
         "result": "Anthropic 指出，獨立的評分標準評分器使其結構化檔案任務的成功率最多提升 10 個百分點，驗證迴圈則讓團隊能平行執行數十個代理。",
-        "day": "2026-12-19"
+        "day": "2026-12-26"
       },
       {
         "id": "pb-flex-tier-for-non-streaming-loops",
@@ -412,7 +504,7 @@
         "problem": "程式碼代理即使在取得完整回應後才會行動，仍須支付即時 token 價格。",
         "apply": "若代理只使用完整回應，預設以 `service_tier: \"flex\"` 傳送請求，並保留一個指令即可切回即時層級的開關，以應對佇列壅塞。凡是會串流部分輸出，或依據部分工具呼叫行動的情況，仍使用即時層級。",
         "result": "在作者的配對測試中，flex 的 token 費率低 24–27%，端到端延遲中位數僅從 4.48 秒增至 4.84 秒；首 token 延遲則從 0.17 秒增至 4.84 秒。",
-        "day": "2026-12-20"
+        "day": "2026-12-27"
       },
       {
         "id": "pb-check-endpoint-output-caps-and-tool-schemas",
@@ -424,7 +516,7 @@
         "problem": "約四分之一的託管開放權重端點，得分低於同一模型的參考部署。主因是輸出上限與 schema 錯誤，而非 FP4 量化。",
         "apply": "選擇供應商前，先查看其最大輸出 token 數，確認上限容得下最長的推理軌跡。執行金絲雀測試，傳送字串型別的工具參數（如 ID），並斷言回傳時仍為字串。",
         "result": "在 Artificial Analysis 的指數中，輸出 token 上限約 32K 的端點在 HLE-250 得分為 22–29%，參考部署則為 55%。有兩個端點把字串參數以數字送出，在 BFCL 降至 50–51%，參考部署為 59%。",
-        "day": "2026-12-21"
+        "day": "2026-12-28"
       },
       {
         "id": "pb-unread-message-guard-for-peer-agents",
@@ -436,90 +528,6 @@
         "problem": "當每位使用者的代理針對共用預算、行事曆或團體訂單行動時，團體結果比由單一代理協調時更差。",
         "apply": "讓下單或動用預算等動作工具，在代理仍有未讀同儕訊息時拒絕執行。對於共用預算，指定一個主導代理依價值排序工作並分配，其他代理向其回報。",
         "result": "在 Anthropic 的環境中，未讀訊息防護機制挽救的失敗團體訂單，多於重新執行。指定優先順序明確的主導代理，也改善了共用預算的結果。",
-        "day": "2026-12-22"
-      },
-      {
-        "id": "pb-ab-test-recovery-advice-vs-neutral",
-        "href": "/playbook/2026-11-17",
-        "localized_href": "/zh-tw/playbook/2026-11-17",
-        "title": "以 A/B 測試比較工具失敗復原建議與中性提醒",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "團隊會假設復原提示有幫助，而在工具錯誤訊息中加入，但這些提示可能降低任務成功率。",
-        "apply": "在兩種條件下，以真實注入的工具故障執行代理：你的復原建議與中性提醒。依最終系統狀態而非代理的自我回報評分，且只有在建議勝過對照組時才上線。",
-        "result": "在 AgentFaultBench 中，通用建議相對於對照組使成功率變動 −8.33 至 +1.06 個百分點。修訂後的策略在最終狀態正確數上達到 161/192，對照為 142/192。",
-        "day": "2026-12-23"
-      },
-      {
-        "id": "pb-pin-judge-and-prompt-in-memory-evals",
-        "href": "/playbook/2026-11-17",
-        "localized_href": "/zh-tw/playbook/2026-11-17",
-        "title": "比較記憶系統前，先固定評審與回答提示詞",
-        "area": "Evals",
-        "effort": "low",
-        "problem": "LoCoMo 等記憶基準測試的分數會隨評審與回答提示詞而變動，因此所回報的進步可能來自設定，而非記憶本身。",
-        "apply": "比較記憶設計時，固定回答模型、回答提示詞與評審，並在完全相同的設定下重新執行整段對話的基準。回報配對差異及其信賴區間。",
-        "result": "僅更換評審，就使 LoCoMo 分數最多變動 7.2 分；僅更換回答提示詞，則最多變動 9.3 分。",
-        "day": "2026-12-24"
-      },
-      {
-        "id": "pb-pass-full-task-to-every-subagent",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "title": "在多代理管線中，將完整任務檔案傳給每個代理",
-        "area": "Orchestration",
-        "effort": "low",
-        "problem": "規劃者–開發者–審查者團隊通過了 25.7% 的隱藏驗收測試，單一代理則為 56.8%，原因是只有規劃者看過任務內容。",
-        "apply": "除了規劃者的摘要，也將原始任務檔案提供給開發者與審查者。保留額外角色之前，先在相同花費下將團隊與單一代理做基準測試比較。",
-        "result": "在原始實驗中，共用任務檔案使團隊提升至 54.1%，與單一代理持平，但成本仍然較高。",
-        "day": "2026-12-25"
-      },
-      {
-        "id": "pb-compact-to-short-context",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "title": "將代理歷程壓縮成精簡上下文，而非為長視窗付費",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "長上下文服務的每 token 定價最高貴 7 倍，但代理很少用到多出來的視窗。",
-        "apply": "以固定頻率摘要代理歷程，並將工作上下文限制在約 16K token。切換之前，先自行對照完整上下文基準線做評估。",
-        "result": "NVIDIA 報告指出，在 16K 並頻繁壓縮的情況下，Claude Opus 4.5 與 GPT 5.6 Sol 的準確度幾乎沒有下降，而服務成本只有一小部分。",
-        "day": "2026-12-26"
-      },
-      {
-        "id": "pb-audit-handoff-summaries",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "title": "稽核壓縮摘要中，歷程從未授予的權限",
-        "area": "Safety",
-        "effort": "medium",
-        "problem": "代理自行撰寫的交接摘要，可能寫出原始紀錄並不支持的權限或需求，下一個步驟隨後便會照做。",
-        "apply": "將摘要視為不受信任的輸入：把其中任何涉及權限、核准或政策的句子與來源歷程比對差異，恢復執行前剔除沒有依據的部分。",
-        "result": "經過壓縮的執行不再繼承憑空捏造的授權，因此工具呼叫的閘門能持續符合使用者實際核准的內容。",
-        "day": "2026-12-27"
-      },
-      {
-        "id": "pb-idempotent-approved-tool-calls",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "title": "讓已核准的工具呼叫在當機後最多只執行一次",
-        "area": "Reliability",
-        "effort": "medium",
-        "problem": "在當機並依文件說明恢復後，LangGraph、Pydantic AI 和 OpenAI Agents SDK 中有一筆已核准的付款被執行了兩次。",
-        "apply": "以冪等性 ID 作為每個已核准且有副作用呼叫的鍵，並在執行前先記錄。恢復時，略過已記錄的 ID。",
-        "result": "來源宣稱已核准的工具呼叫最多只執行一次，使當機後的重試變得安全。",
-        "day": "2026-12-28"
-      },
-      {
-        "id": "pb-propagate-acl-into-agent-memory",
-        "href": "/playbook/2026-11-10",
-        "localized_href": "/zh-tw/playbook/2026-11-10",
-        "title": "將來源 ACL 帶到代理合成的每一則記憶筆記上",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "中繼資料過濾能擋下 100% 未授權的原始區塊查詢，但跨文件合成在 3 項背景任務中有 2 項洩漏了上層機密。",
-        "apply": "為每則合成的記憶筆記標上其來源權限的交集，並以與原始檢索相同的方式，依請求使用者過濾記憶回想。",
-        "result": "無特權使用者不再能透過衍生筆記取得主管資料。重新執行基準測試 linter，以確認洩漏率為 0%。",
         "day": "2026-12-29"
       },
       {
@@ -655,15 +663,16 @@
         "day": "2027-01-09"
       },
       {
-        "id": "pb-check-second-source-before-code",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/zh-tw/playbook/2026-12-01",
-        "title": "要求代理在寫程式前，先以第二個來源確認 API 細節",
-        "area": "Tool use",
-        "effort": "low",
-        "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
-        "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
-        "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
+        "id": "pb-grade-agent-builds-against-hidden-key",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "Grade agent builds against an answer key the builder never saw",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "A coding agent's own green test suite says little about the build. In Google's first trial, 27 of 37 runs that passed their self-written tests failed a hidden answer key.",
+        "apply": "Add two CI gates the builder cannot edit. First, grade each finished build against a hidden test set written by a different model family. Second, run mutation testing on the diff (flip a `<` to `<=`) and send surviving mutants back to the agent as a repair list, for at most two cycles. Do not rely on a prompt checklist: in a 72-run trial agents claimed 304 corner cases checked and tested 37.",
+        "result": "Google measured surviving mutants in about 86% of 170 graded runs. Mutation-driven repair cut weak-test gaps on held-out mutants by 14% across 720 runs, a gain the authors say still needs replication beyond 6 tasks.",
+        "lang": "en",
         "day": "2027-01-10"
       }
     ],

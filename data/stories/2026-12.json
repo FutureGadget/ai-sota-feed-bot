@@ -10167,6 +10167,23 @@
   "url": "https://x.com/badlogicgames/status/2129298900251263188",
   "why_it_matters": "Matches feed focus: harness."
  },
+ "5ab29682fe522381": {
+  "first_seen": "2026-12-15T10:08:15.152769+00:00",
+  "id": "44400cb355e87e41",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-14T16:43:38+00:00",
+  "sid": "5ab29682fe522381",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Differentiable simulators let gradient methods fit dynamical systems to data, yet multi-agent systems have largely stayed outside this development. We define the multi-agent differentiable simulator (MADS) by six characteristics, namely differentiability through discrete decisions, multiple agent types, typed relations, agent-aggregate feedback, a ranked structural prior and confined learning. Known domain facts enter in four certainty tiers, from exact invariants to behavioural closures, and gradients update only what that prior leaves open. We enforce this contract before compilation in mads-jax, a reusable JAX library, and build the Differentiable Agent-Based Simulator (DABS), a macro-micro economic engine evaluated on France (38,219 agents across firms, households and banks) with zero accounting faults and zero gaps. Reverse-mode differentiation computes the eight-forecast Jacobian for 84 parameters in 27.94 milliseconds on one GH200 graphics processor (2.80 forward runs against 85 for finite differences). Across 12 rolling refits from 33 starts (48 origins, 2008Q1 to 2019Q4), training lowers per-origin loss by 0.0545 (90 per cent interval [-0.0804, -0.0287]) and improves output and consumption forecasts. On identical 96-core Xeon silicon, DABS calibrates 84 parameters 520 to 4,159 times faster per start than the seven-parameter benchmark of Wiese et al. (2,741 to 21,924 times on a 700-watt H200). All 33 trained models pass four held-out regularities, conformal calibratio",
+  "summary_1line": "Researchers define a multi-agent differentiable simulator (MADS) by six characteristics and release mads-jax, a JAX library that enforces this contract, used to build the DABS macro-micro economic engine.",
+  "title": "Multi-Agent Differentiable Simulators",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22657v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "5ac8f71934eeda94": {
   "first_seen": "2026-12-10T22:09:02.306206+00:00",
   "id": "3d38fd90238cde74",
@@ -11643,6 +11660,22 @@
   "title": "Building Persistent Agents",
   "type": "news",
   "url": "https://www.langchain.com/blog/building-persistent-agents",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "6601895a8ad03f3a": {
+  "first_seen": "2026-12-15T10:08:15.152769+00:00",
+  "id": "88f903e011d493cf",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-14T17:43:06+00:00",
+  "sid": "6601895a8ad03f3a",
+  "source": "arxiv_cs_ai",
+  "summary": "Autonomous coding agents fail at forward-pass-free Weight-Space Programming because modification requires edits on unobserved activations. We build wsp_toolkit, an open-source toolkit that provides primitives across five static-algebra families (contrast profiling, static weight forensics, surgical steering, hardware compilation, and preflight patch verification) for coding agents to consume via MCP, CLI, and Python SDK. Across 222 verified runs on 20 unmodified WeightBench tasks with Claude Haiku 5.5, Claude Sonnet 5.5, and gpt-6-astra, wsp_toolkit lifts Sonnet on Reasoning-Loop Repair (Variant 3) from 0.110 raw to 0.542, moves Haiku on Dead-Neuron Pruning from 0/3 timeouts to 3/3 solves (15x faster than hints), reaches zero-variance Outlier Migration at 13-15x lower cost than raw Sonnet, and transfers to gpt-6-astra; no run that called the primitives triggered a forward-chain quarantine.",
+  "summary_1line": "Researchers present wsp_toolkit, an open-source toolkit of static-algebra primitives for coding agents doing Weight-Space Programming, reporting gains across 222 verified runs on 20 WeightBench tasks.",
+  "title": "Weight-Space Programming Needs a Standard Library",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22773v1",
   "why_it_matters": "Matches feed focus: agent."
  },
  "660bca48587263f5": {
@@ -16018,6 +16051,31 @@
   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
   "type": "research",
   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+ },
+ "8d9b001c3713daea": {
+  "also_covered": [
+   {
+    "source": "arxiv_agent_systems_research",
+    "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+    "url": "http://arxiv.org/abs/2612.21970v1"
+   }
+  ],
+  "first_seen": "2026-12-15T10:08:15.152769+00:00",
+  "id": "6690e653caa6b0af",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.21970.png",
+  "matched_topics": [
+   "agentic",
+   "harness"
+  ],
+  "published": "2026-12-13T19:00:00+00:00",
+  "sid": "8d9b001c3713daea",
+  "source": "huggingface_daily_papers",
+  "summary": "Agentic reinforcement learning (RL) on long-horizon tasks is now a key stage of LLM training. As the policy improves, more fixed tasks become trivially solved, while those out of reach stay unsolved; neither provides a learning signal, and performance plateaus. We introduce ArtRL (Adaptively Rewriting Tasks Online for Agentic RL), a new paradigm in which every training task adapts its difficulty to the policy. When a task gives no signal, a coding agent reads its rollouts and rewrites the task's instruction, environment, reference solution, and verifier. Yet doing this well online is hard: each rewrite must exercise a real skill, match the policy's ability, and stay correctly graded, without stalling training. ArtRL meets this with four designs: trace-guided rewriting adds scaffolding where attempts get stuck and real domain requirements where all pass; two-level task memory, spanning each task's history and results on other tasks, calibrates difficulty; decoupled verification has a second agent write the verifier blind to the reference solution, so it checks what is asked, not how; and asynchronous task refresh runs alongside RL, adding zero wall-clock time. With RL alone (no SFT) on only 1,235 seed tasks, ArtRL lifts Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1, more than doubling the gain of fixed-task RL (31.0%) and setting open-source SOTA at this scale, with over 4x the gain of Tmax-9B, trained on 15K tasks (26.5%). On 35B-A3B and 122B-A10B, it rises from 31.7% ",
+  "summary_1line": "ArtRL is a paradigm where a coding agent rewrites stalled agentic RL training tasks online, lifting Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1 with RL only.",
+  "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.21970",
+  "why_it_matters": "Matches feed focus: agentic, harness."
  },
  "8db1581d241bfe14": {
   "content_excerpt": "Persistent memory creates risks beyond retrieval error: agent systems must govern what they store, expose and repair. We present Stability and Safety Governed Memory (SSGM), a framework and evaluation protocol for gated writes, scoped reads, contradiction quarantine and ledger-grounded repair. The protocol evaluates structured governance, raw-to-record induction, provenance stress and benign long-memory utility separately. With trusted structured control fields, SSGM achieves 0% observed risky-write acceptance and leakage success across three stratified 500-scenario LME-Gov resamples, while preserving 99.63--100.00% benign-write acceptance. In the representative Qwen3.5-9B setting, a memory-utility proxy on LongMemEval decreases by 0.10 percentage points relative to write-through, while a separate LoCoMo QA evaluation yields near-baseline answer F1. Raw LME-Gov identifies errors in recovering keys and provenance as the main observed source of unsafe admission. These results support auditable governance of persistent memory under explicit trust assumptions.",
@@ -20571,6 +20629,22 @@
   "url": "https://github.com/hi-harness/hi-harness",
   "why_it_matters": "Matches feed focus: agent, harness, codex."
  },
+ "b496ef12f31049e4": {
+  "first_seen": "2026-12-15T10:08:15.152769+00:00",
+  "id": "d4e8f2f71c7e690b",
+  "matched_topics": [
+   "claude code"
+  ],
+  "published": "2026-12-15T07:18:54+00:00",
+  "sid": "b496ef12f31049e4",
+  "source": "x_addyosmani",
+  "summary": "TL;DR: Be ambitious. Pick the task you think is too big for Claude and ask for all of it. Then give Claude a way to verify its own work, like letting it run the app and try it. When Claude gets stuck, ask what it was missing and fix that, so next time it can go further without you. I just built a Christmas snowboarding game with Claude Code, called Shred The Halls. I wanted to take this as an opportunity to walk you through one of the ways I use Claude for building apps. Hopefully some of the advice helps. 0:45 In the game, you ride down a sunny peak as Clawd, the Claude Code mascot, jump a moving train, grind through an ice cave, then land in a village beneath the aurora, all within a browser tab. Clawd, mid-Clawdcopter. The screens are real Claude Code. The gameplay is the real game. The coolest part of the game for me is Claude gave itself the ability to play it. This is part of my verification loop. For this post, it made 36 runs down the mountain, taking about 10 seconds total, and discovered that two of the four riders can win the race by just holding the up arrow. Normally I'd have to discover this myself and then send a second message. If a session needs a prompt every five minutes, you can run two or three. If it's a couple times a day, you can run dozens. So whenever I do need to jump in, I ask myself, “What was Claude missing?” and do my best to provide that the next time. Here are 10 tips for the terminal and desktop app, local and cloud. I'll be using this side",
+  "summary_1line": "Addy Osmani shares a walkthrough of how he uses Claude Code to build apps, urging users to request ambitious tasks, give Claude a way to verify its own work, and fix what it was missing when it gets stuck.",
+  "title": "How I use Claude Code to build apps",
+  "type": "opinion",
+  "url": "https://x.com/addyosmani/status/2132737146096353512",
+  "why_it_matters": "Matches feed focus: claude code."
+ },
  "b497d3273fee1468": {
   "content_excerpt": "Inference-time interventions improve VLM accuracy on discriminative hallucination benchmarks, but an accuracy gain does not show that the intervention adds sample-specific information about the ground-truth answer. We measure this information as Residual Intervention Value (RIV): the held-out log-loss reduction when a label predictor also receives the intervention response (the change in the Yes-No margin). Measured RIV depends on three choices: retained baseline information, source-image grouping, and predictor family. A compressed baseline creates apparent value even when the response is fully determined by the baseline state, because the response restores what was omitted. Our matched-predictor evaluation declares all three choices, matches folds, preprocessing, and selection between the two predictors, and allows selection to return the response-free predictor. On POPE, XGBoost NLL-RIV ($10^{-3}$) for LLaVA-1.5/VGA falls from $+57.5$ in a compressed, question-level setting to $-0.9$ once the baseline margin is retained and images are grouped. PAI, M3ID, and VGA on a 13B backbone show the same drop. The gap repeats across partitions and is not reproduced by logistic, spline-logistic, or MLP predictors. The evaluation does not return zero by construction: on AMBER, three of four backbone-intervention pairs keep positive NLL-RIV across alternative references and repeated grouped partitions, including LLaVA-1.5/VAF, which lowers accuracy. RIV therefore complements accuracy ra",
   "first_seen": "2026-12-10T03:08:35.990315+00:00",
@@ -21077,6 +21151,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.18376v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "b86ca8b0e4c9eeb8": {
+  "first_seen": "2026-12-15T10:08:15.152769+00:00",
+  "id": "c752c37c1c21415c",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-14T17:14:39+00:00",
+  "sid": "b86ca8b0e4c9eeb8",
+  "source": "arxiv_cs_cl",
+  "summary": "Long-context LLM serving is increasingly constrained by the memory capacity and bandwidth required to store and stream the KV cache. Existing low-bit KV-cache methods often apply rotations to keys or allocate precision heuristically for each key dimension, although key errors affect attention scores through the distribution of incoming queries and RoPE couples key dimensions in fixed two-dimensional pairs. We present DEFECT, a query-calibrated mixed-precision KV-cache compression system for efficient long-context LLM serving. DEFECT uses each pre-RoPE coordinate pair as the common unit for codebook learning, precision allocation, storage layout, and fused decoding. During offline calibration, it learns candidate two-dimensional codebooks for every RoPE pair and weights their reconstruction errors by query energy. A global allocation solver then assigns mixed precision across all heads under a configurable target key-cache budget. At runtime, DEFECT stores pair-major label bands and reconstructs keys inside a fused Triton attention decoder. At 2.13 bits per element (BPE) for the KV cache, DEFECT remains competitive with compressed baselines operating at 2.41--4.61 BPE on retrieval and reasoning tasks while reducing measured KV-cache storage by $7.33\\times$ relative to the BF16 cache. On a single NVIDIA A800, end-to-end measurements show up to $1.59\\times$ speedup at large batch sizes, while DEFECT supports longer contexts within the same memory budget. Overall, DEFECT offers a",
+  "summary_1line": "DEFECT is a query-calibrated mixed-precision KV-cache compression system that reaches 2.13 bits per element and cuts measured KV-cache storage 7.33 times versus BF16 on long-context LLM serving.",
+  "title": "DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22714v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "b87a722e47ef7b16": {
   "content_excerpt": "Release 0.176.0-alpha.13",
@@ -24044,6 +24134,23 @@
   "type": "opinion",
   "url": "https://x.com/OfirPress/status/2129005615586456044"
  },
+ "d45faa62633720a4": {
+  "content_excerpt": "GitHub - IdentityCop/car-negotiation-skill · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next ",
+  "first_seen": "2026-12-15T10:08:15.152769+00:00",
+  "id": "5bb54df3e375769d",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-15T08:11:27.519140+00:00",
+  "sid": "d45faa62633720a4",
+  "source": "skill_radar_launches",
+  "summary": "New agent skill repository on GitHub: IdentityCop/car-negotiation-skill, created 2026-12-15. 235 stars in 0 days (235 a day). 1 skill: car-negotiation-skill. License: MIT.",
+  "summary_1line": "IdentityCop has published car-negotiation-skill, a public MIT-licensed Claude skill on GitHub that handles a vehicle purchase as an email and research process rather than an in-person showroom negotiation.",
+  "title": "car-negotiation-skill: 1 new agent skill on GitHub",
+  "type": "news",
+  "url": "https://github.com/IdentityCop/car-negotiation-skill",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "d46886757902f8d6": {
   "content_excerpt": "The community is training harness adapters to make open-weight models work better in the tools people already use. We’ll show what we learned from training Inkling 2 Mini adapters for six harnesses, how we chose tasks and evaluated the results, and how to use the same recipe to train an adapter for your own model and harness. Harness adapters are small sets of weights that you add to a language model to help it use a particular harness. They can improve performance in specific domains and help the model use the harness’s tools more efficiently. When an open-weight model has had little practice with your harness, it can spend more time figuring out how to use its tools by trial and error. For example, on Terminal-Bench 2.1, the Inkling 2 Mini Pi adapter solved 70.8% of the 89 tasks in at least one of three attempts, compared with 56.2% for the base model. Both used Pi at high reasoning effort with a one-hour limit per attempt. The training recipes are available to try. Community members are already building their own, including Hermes Agent adapters and 3D coding models , and you can browse ~200 published runs under the harness-adapter tag on the Hub. To see where to start, it helps to look at what the adapter learns during training. It’s common to try the same model in Pi and Codex CLI and get different results. Each harness gives the model different prompts, tools, and ways to work through the task. In our harness adapter experiments , we kept the harness loop in place and t",
   "first_seen": "2026-12-07T16:10:28.128052+00:00",
@@ -26736,6 +26843,23 @@
   "type": "news",
   "url": "https://github.com/minpeter/agent-iphone",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "ecbcd2a9e8fcd8fa": {
+  "first_seen": "2026-12-15T10:08:15.152769+00:00",
+  "id": "be1b6fc01cdbf7b9",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-14T18:59:16+00:00",
+  "sid": "ecbcd2a9e8fcd8fa",
+  "source": "arxiv_cs_lg",
+  "summary": "World models have become foundational environments for agent training, as training in imagination is more efficient than collecting expensive real-world interactions. However, no existing mechanism can verify whether a deployed agent originated from a specific world model. We propose DreamPrint, the first method to trace agents to the world model they were trained in. We watermark the world model by planting key-dependent signals into the policies of agents trained inside it. The watermark can later be recovered by querying the agent alone to determine whether the agent was trained in a given world model. To embed the watermark, the owner of a world model uses a secret key to select certain latent states, referred to as anchor latents, and pairs each anchor latent with an anchor action. The world model is then slightly biased whenever an agent takes the anchor action near an anchor latent. Through ordinary reinforcement learning, the agent absorbs a preference for the anchor actions near those latents. We evaluate our method across five state-of-the-art world models and obtain high detection rates at low false-positive rates, while retaining the task performance of the marked agents.",
+  "summary_1line": "DreamPrint is a method that watermarks a world model with secret-key-selected anchor latents so that agents trained inside it can later be traced back to that world model by querying them.",
+  "title": "Provenance Tracing for World Models: Was This Agent Trained in My World Model?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22953v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "ed1a9ad8ada3ba7d": {
   "content_excerpt": "JEPA world models plan well from pixels at the short horizon of their benchmarks. We reproduce Hamiltonian JEPA and find its success on PushT drops from 92% to 31% and 17% (500 test episodes) when the goal is moved from 25 to 50 and 75 environment steps away. The simulator reveals two failures. With the standard short horizon, the planner makes little progress toward a distant goal, even with the true simulator as its model; with a horizon long enough to reach the goal, prediction errors grow quickly and the planner exploits them. In our tests, planning further ahead, searching beyond the default budget and averaging trained models do not help at long horizons. We therefore plan over a graph of offline data and let the world model plan only short hops toward its waypoints. The latent decides which states are linked, but paths cost one per recorded transition and two per neighbour edge: summed latent distances make far goals look close where the latent saturates (TwoRoom) and favour routes that keep switching episodes (PushT). Without additional training, the planner raises HamJEPA's success on 200 paired episodes at 50 steps from 29% to 70% and at 75 steps from 15% to 63% (three seeds), within one point of direct planning in the standard setting. It also improves TwoRoom and transfers with the same settings to LeWM and Sub-JEPA.",
