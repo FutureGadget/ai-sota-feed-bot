@@ -69,6 +69,11 @@
   "brief_source": "edbc48685d652f6e",
   "written_at": "2026-12-04T22:07:25.217076+00:00"
  },
+ "3242e6b9801efa0f": {
+  "brief": "The paper finds that freezing a task's private adapter does not keep its predictions stable in shared-private parameter-efficient fine-tuning, because later tasks update the shared LoRA parameters that the earlier task also uses. The authors call this effect shared drift. Their method, Private Functional Maintenance, stores target inputs and logits after initial training, then at scheduled repairs holds the shared state fixed and retunes only the earlier task's private adapter by knowledge distillation. In a 36-run TweetEval grid, 28 runs showed persistent harm without maintenance, and estimated score gains with the method were positive in all 28. In a controlled mixed-task stream, periodic maintenance raised QNLI accuracy from 79.74% to 92.51%, and under hard routing each private repair left non-target outputs unchanged.",
+  "brief_source": "53aceda7ff989e6a",
+  "written_at": "2026-12-15T13:09:22.036275+00:00"
+ },
  "3291df94acd19e2a": {
   "brief": "Engagement signals such as clicks and purchases are sparse, delayed, and skewed toward popular items, so the authors use multimodal LLMs to produce relevance labels instead. They align an LLM annotator to expert judgments using curated examples, reasoning-based prompting, and self-consistent inference. A multimodal offline teacher trained on these labels is distilled into a three-tower student model that runs at low latency for online retrieval filtering. In offline tests, multimodal inputs and rationale supervision improved relevance classification, mainly for partially relevant and irrelevant items. In live A/B tests, the deployed student model reduced irrelevant candidates at retrieval and improved downstream search conversion when used in ranking.",
   "brief_source": "cecd4bd05ff1f847",
