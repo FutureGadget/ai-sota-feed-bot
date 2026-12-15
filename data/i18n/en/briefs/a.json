@@ -169,6 +169,11 @@
   "brief_source": "a6d34695a3ee36b5",
   "written_at": "2026-12-10T18:10:21.789468+00:00"
  },
+ "a6bab3ee5a997a9d": {
+  "brief": "The paper addresses long-horizon tool-using agents, where exploratory reasoning and tool observations fill over two-thirds of resident context and cause GPU memory exhaustion and prefix-cache thrashing. Its KV-CHEESE design combines a lightweight Dual-Delta controller, which tracks episode history and committed removals in constant-size recurrent memory, with a runtime that keeps logical prefix reuse, decodes without re-prefill, and asynchronously reclaims freed physical slots. On SWE-Bench Pro V2 with roughly 60% of the KV cache evicted, it matches FULL-KV pass rate with modest extra turns and tool calls, whereas training-free eviction heuristics add considerably more of both. In multi-turn serving, turning evicted KV directly into reusable capacity raises peak throughput by around 40% over an elastically pooled no-eviction baseline, and on Hard-51 it delivers nearly 3x the full-batch solved-task throughput of FULL-KV.",
+  "brief_source": "6bb70e98f2191483",
+  "written_at": "2026-12-15T09:10:34.135139+00:00"
+ },
  "a726cbb41d8dd488": {
   "brief": "The langcore-live2d-studio repository, published by Misakago on GitHub, provides a WebGL2 Live2D studio built without an SDK for LangCore. It includes a 47-part Nano Banana 3 rig, Physics3 physics support, and local ARKit 52 face tracking that runs on the user's device rather than sending face data elsewhere. The studio ships with a desktop and mobile UI available in five languages, plus an Agent Skill located in the repository's .agents/skills/nb3-live2d-studio folder. The repository has 260 stars, 22 forks, and 10 commits, and is hosted on the Cloudflare Workers domain langcore-live2d-studio.togetherconsider.workers.dev.",
   "brief_source": "9b8255ae6607cec9",
@@ -349,6 +354,11 @@
   "brief_source": "9fc20ff7172dd68e",
   "written_at": "2026-12-08T05:10:06.235859+00:00"
  },
+ "add3a60d46acf8e2": {
+  "brief": "The release introduces three open-source tools, Vek-Sync 0.3.3, Via 0.4.3 and Vex 0.8.9, aimed at managing AI stacks. Together they let engineers keep one set of tool settings across several AI editors and share tasks and facts between AI tools. Vex handles moving AI memory between 14 databases without data loss. In a single-machine test, moving 2,000 memories with 32-number vectors took 195 ms to write into a local Typesense instance and 282 ms into Valkey.",
+  "brief_source": "8e09d85358b4ea1e",
+  "written_at": "2026-12-15T09:10:41.495803+00:00"
+ },
  "ae1d6ed7a3729b5c": {
   "brief": "The authors adapt an agent that proposes code changes, runs experiments, and keeps only those that improve a frozen held-out evaluation harness, applied to time-series forecasting. On the M5 competition benchmark, the agent's sequence of experiments lowers the official 12-level dollar-weighted WRMSSE from 0.807 to 0.542. Its largest single gain came from rebuilding the deterministic SNAP calendar signal from information available at the forecast origin, without reading the prohibited calendar table. The run settled on a global gradient-boosted model, short autoregressive lags, Tweedie loss, and zero-masking for inactive items, while rejecting item-level categorical features, yearly-seasonality lags, and Poisson loss. The authors caution that gains measured against a single empirical holdout need stronger validation across windows and datasets, and they release the system as an open-source package.",
   "brief_source": "505fa729ecb41daa",
@@ -363,6 +373,11 @@
   "brief": "Bineric has released Heimdal, a model that replaces personal data in text with placeholders before the text is sent to any LLM, then puts the real values back into the model's answer, covering 25 European languages. On the third-party REDACT benchmark across 13 European languages, Heimdal left 7.9% of personal-data characters visible, compared with 12.9% for GLiNER2 and 16.0% for OpenAI privacy-filter, and it had the lowest leakage in all 13 languages. The authors also report lower leakage than GLiNER2 on every benchmark used and at most half the leakage of OpenAI privacy-filter, including on Gretel multilingual and nor-check, a new Norwegian benchmark. The article notes that Heimdal is not best everywhere, since bardsai v3 wins on Gretel English, and that all benchmarks are synthetic. Engineers evaluating PII redaction should weigh these results against the synthetic nature of the test data and the reported losses.",
   "brief_source": "f1d03d773dbfc633",
   "written_at": "2026-12-09T06:10:24.214519+00:00"
+ },
+ "ae90554bf665e570": {
+  "brief": "The study examines whether recursive self-improvement can lower the total token cost of an agent's full workflow, rather than only shortening individual responses, while keeping quality close to baseline. The authors adapt five methods to revise agent harnesses with the model held fixed, selecting low-cost revisions that meet a quality constraint. Across five benchmarks with independent repetitions, three of 15 method-benchmark pairs with candidates tested in both runs used fewer tokens at equal or higher mean test quality. AFlow reduced token use by 79.7% on HotpotQA by sending fewer repeated demonstrations, and RRSI reduced it by 22.7% on ALFWorld by shortening checker responses, with call counts changing little in both cases. On HotpotQA, initial AFlow revisions missed the quality threshold in both runs, while later revisions met it and cut tokens further; whether inheriting from prior revisions beats direct edits at equal cost is left unresolved.",
+  "brief_source": "c1c4e3a273156eb3",
+  "written_at": "2026-12-15T09:10:32.165346+00:00"
  },
  "aea38a39a1d77d37": {
   "brief": "The author proposes running transformer inference deterministically across GPUs from different vendors by building on Nock, a deterministic language of unsigned integers and binary trees with 12 opcodes. Opcode 11 is used to dispatch heavy matrix multiplication to faster lower-level code, such as SPIR-V, while still required to return exactly the same result as the Nock definition, a mechanism called a jet. Nock is also meant to enforce an exact Q16.16 fixed-point (32-bit) arithmetic contract, since floating-point operations are cited as the source of cross-GPU numerical drift. Running values as scaled fixed-point integers on the hardware's 32-bit units, with wider Q32.32 accumulators when needed, is presented as the way to keep results locked across devices. The post frames this architecture as the answer to both determinism and cross-vendor portability for matrix-heavy workloads.",

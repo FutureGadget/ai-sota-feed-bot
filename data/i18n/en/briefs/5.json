@@ -154,6 +154,11 @@
   "brief_source": "ceb73f10e4209cf2",
   "written_at": "2026-12-09T03:08:47.480329+00:00"
  },
+ "5682476f4c6b745d": {
+  "brief": "The paper presents BigRabbit, a local serving engine for mixture-of-experts models whose weights exceed GPU memory, so only an expert cache is kept on the GPU. It uses a performance model that predicts expert misses from two workload parameters and has a unique optimal batch size, and an online learner that tracks that optimum without knowing future request arrivals or output lengths. A CUDA virtual-memory pool shifts GPU memory between request state and the expert cache without copying, and surplus requests are paused to host memory rather than recomputed. Tested on three consumer GPUs with MoE models from 35B to 320B parameters, the engine averages 1.4% more decode time than an offline schedule that knows request lengths in advance. It delivers up to 1.75x the decode throughput of Strata and completes a multi-agent build 1.13x faster than tuned Strata and up to 6.58x faster than other local engines.",
+  "brief_source": "e4ddebec32447a40",
+  "written_at": "2026-12-15T09:10:39.135445+00:00"
+ },
  "56ba270b44f2e9ac": {
   "brief": "GitHub Agentic Workflows let agents handle recurring repo upkeep such as docs, tests, refactoring and dependency updates by running continuously in GitHub Actions. Landon Cox, Senior Principal Researcher at GitHub Next and Microsoft Research, who leads security for the project, describes three principles: agents never touch secrets, untrusted content is filtered, and every write goes through deterministic safe outputs. The talk also covers keeping auth tokens away from agents using proxies and gateways, and logging all activity for security, debugging and token efficiency. Cox previews enclave agents with information budgets for cross-repo workflows that involve private code.",
   "brief_source": "a9f52321ee3de49a",
@@ -418,6 +423,11 @@
   "brief": "The project is a local-first epistemic ledger and deterministic checkpoint renderer built for MCP-compatible clients and CLI-capable agents. It records findings in four categories: verified (成立), borderline (边缘), disproved dead ends (阴性), and open unverified tasks (未验证). These entries are kept in auditable local files, namely library.json and handoff notes. Structured checkpoints are produced deterministically, with no LLM calls during rendering, which is presented as a way to mitigate context compaction loss. The evidence is a truncated project description and does not report benchmark results or the 0% file-reference figure named in the title.",
   "brief_source": "5bbc37f877e09996",
   "written_at": "2026-12-12T21:11:48.266201+00:00"
+ },
+ "5f73d776a709d37a": {
+  "brief": "The paper describes a world model called JiT-World that generates an explorable environment as the user moves, rather than authoring it in advance. Coding agents create 3D boxes and programs for non-player characters on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. A streaming video model then produces each clip from those 2D boxes plus past clips retrieved by camera pose. The authors note that 2D boxes can be tracked from in-the-wild videos, so the video model can be trained without expensive 3D annotations or scene reconstruction. According to the paper, the combined system supports on-demand construction, persistent user and NPC interaction, and out-of-sight dynamics, which neither video models nor coding agents achieve alone.",
+  "brief_source": "9671aef13652b0e0",
+  "written_at": "2026-12-15T09:10:37.520111+00:00"
  },
  "5f8b253c73b59bf5": {
   "brief": "The paper addresses errors in multi-shot audio-video generation, where identity, action, dialogue, or audio mistakes in one shot persist in memory and carry into later shots. GenViC trains a Director to choose actions such as memory selection, prompt rewriting, generation, acceptance, repair, and commitment, based on verification evidence checked against visual, action, and audio requirements. Only accepted, quality-screened shots enter trusted memory. The Director is first trained by supervised fine-tuning on human tool-use demonstrations and then optimized with GRPO, using Restorable-Prefix Group Policy Optimization to restore verified story prefixes instead of replaying each story from the beginning. The authors report the best overall performance across compared methods, with notable gains in visual and action compliance, plus the highest human preference, and show that the decision interface can be paired with Seedance 2.0 as a different generator.",

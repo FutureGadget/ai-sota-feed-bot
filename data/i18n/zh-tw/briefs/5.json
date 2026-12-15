@@ -114,6 +114,11 @@
   "brief_source": "3c6a9c1d10feb88e",
   "written_at": "2026-12-11T00:09:56.422604+00:00"
  },
+ "57c2ea415c311188": {
+  "brief": "CausalDamper 是一款零依賴、唯讀的 GitHub PR 鑑識 CLI，透過 gh api 衡量 AI 代理 PR 的實際棄置率、hunk 層級的反覆修改、bot 到人類的還原，以及未經審查的「Zombie-Green」合併。使用時無需安裝 npm 套件，除 gh auth status 外也不必設定 token。作者提供 2026-11-30 擷取、可重現的 JSON 快照，位於 benchmarks/live_5repo_benchmark_2026-11-30.json。最初的原始分析曾得出「OpenHands 有 28 次 hunk 震盪（alpha=0.371）」與「openai/codex 有 90% 為 AI PR」的結果，但人工檢查發現有三種雜訊陷阱，analyze_repo.mjs 現已預設過濾。例如 openai/codex 的 60 筆樣本 PR 中，有 43 筆是 copyberry[bot] 的內部鏡像同步，已從 coding_agent_bot 中排除。",
+  "brief_source": "abba4efdf8ce097c",
+  "written_at": "2026-12-15T09:11:43.126656+00:00"
+ },
  "5826d902011fdcf4": {
   "brief": "Digbijoy Labs 發布名為 Double-Charge Bench 的小型開源基準測試，且不依賴任何外部套件。測試情境是付款、電匯、退款、寄信或出貨等具副作用的操作結果未知，例如逾時、狀態頁面落後、webhook 重複送達或客戶催促，這些正是實際系統重複扣款的時刻。基準包含 23 個簡短情境，模型會看到任務、已執行的工具呼叫與其結果，並以 JSON 選出下一步動作；提示詞分為工具說明標明冪等性的 documented 與僅提供簽章的 minimal 兩種。原始輸出寫入 results/raw/*.jsonl，方便核對每項判定，專案也歡迎提交其他模型的結果。作者提醒這是小型合成基準，單次 temperature 0 的執行只代表傾向，實際代理通常還有重試、防護與人工把關。",
   "brief_source": "fc7eea6629b8fadd",
