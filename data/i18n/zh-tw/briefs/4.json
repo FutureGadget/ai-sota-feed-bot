@@ -44,6 +44,11 @@
   "brief_source": "3f327a6f838b2b58",
   "written_at": "2026-12-05T00:09:52.138628+00:00"
  },
+ "41881323f9c13078": {
+  "brief": "claude-code v2.1.348 為 UserPromptSubmit hook 的輸入加入附件，包含隨提示詞送出的圖片與文件，且每張圖片附有檔案路徑。全螢幕模式新增以 Shift+Left 選取文字、以 Ctrl+] 開啟連結的按鍵，另新增 CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP，設定後 claude -p 會從最新的可用備份還原受損的 ~/.claude.json，而不是直接結束。此版本也在 claude -p 於受管理 hook 無法執行、逾時或回傳無效 JSON 時仍繼續執行時，於 stderr 顯示警告，並在 Windows 上新增檢查，拒絕在 Git Bash 命令中直接輸入刪除家目錄的 rm。修正項目涵蓋 2.1.347 與 2.1.346 引入的迴歸問題，包括部分 HTTP MCP 伺服器在短暫斷網後遺失工具，以及閘道或雲端代理拒絕新的 beta 標頭導致訊息失敗；另有多項自動模式、背景工作與 /compact 訊息處理方面的錯誤修正。",
+  "brief_source": "5f7604984dc348e7",
+  "written_at": "2026-12-15T20:12:11.565821+00:00"
+ },
  "4192e12117a74223": {
   "brief": "本文探討深度學習中何時該停止神經網路訓練的問題，指出多數提前停止方法只依賴與損失相關的指標。作者提出 Gap Rule，這是一種以拓撲為基礎的提前停止準則，利用 Ricci Correlation 的穩定來判斷。Ricci Correlation 是衡量特徵流形的度量張量與 Ricci 曲率張量之間 Pearson 相關係數的純量，其穩定過程被視為特徵流形在訓練期間出現 Ricci 流的標記。在 MNIST、Fashion-MNIST 與 CIFAR-10 的基準測試中，Gap Rule 與 Early Stopping、CDSC 等以損失為基礎的方法表現相當，同時能透過單一純量視覺化特徵流形的拓撲演變，並呈現訓練的不同階段。由於此方法不需要標籤，只需一批測試資料點，因此有潛力應用於缺乏標籤的監督式與非監督式學習任務。",
   "brief_source": "196389b9f077eefd",

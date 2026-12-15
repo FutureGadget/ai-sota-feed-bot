@@ -34,6 +34,11 @@
   "brief_source": "80555447e7355492",
   "written_at": "2026-12-04T17:09:28.274587+00:00"
  },
+ "514ddf759f52e82e": {
+  "brief": "The paper identifies two weaknesses in audio-visual LLMs: attention that favors visual over audio input, and decoding interference from the modality the user instruction does not target. To address these, it introduces ABC, which has two parts. Inter-Modality Attention Balancing intervenes in visual key representations to reduce the visual-audio attention imbalance, while Selective Cross-Modal Correction uses instruction-conditioned modality relevance and branch confidence to restore target-modality evidence and suppress non-target interference. Tested with VideoLLaMA2-AV and video-SALMONN2+ on MMA-Bench and AVHBench, ABC outperforms prior methods, improving the base models by 10.69 pp on MMA-Bench and by 3.37 pp in QA accuracy and 0.39 in GAVIE-A on AVHBench on average. Because it needs no retraining, engineers can apply it at inference time to existing AV-LLMs.",
+  "brief_source": "b1bed8585900a01a",
+  "written_at": "2026-12-15T20:10:49.376109+00:00"
+ },
  "51695ae249816b5b": {
   "brief": "Online RL tuning of text-to-image flow models makes images for one prompt converge on a single composition; on SD3.5-Medium with DiffusionNFT, held-out CLIP diversity drops to 38% of the base model's. By switching the adapter off at different noise levels, the authors find the collapse occurs in the first few high-noise steps, where the reward added is largely redundant because later steps recover it from the base model. Late activation lets the base model compose the image and hands over to the adapter below a noise level τ, requiring no retraining and no extra network evaluations. It keeps 96% of NFT's reward gain with 25% higher CLIP diversity and 23% less drift, and matches annealed guidance at half its sampling time. The authors also report that a stronger training tilt combined with this method improves reward and diversity together over default NFT across ten training seeds per arm.",
   "brief_source": "327f53fdd6e5ad29",
