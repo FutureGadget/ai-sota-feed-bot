@@ -5,131 +5,143 @@ Focus: AI Platform Engineering
 ## 1. [AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use
 - Type: news | Source: latent_space
 - URL: https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/
-- Score: 3.505 | Reliability: 1.0
+- Score: 3.387 | Reliability: 1.0
 - Why it matters: 
 
-## 2. Do We Need Specialized Prompt Optimizers Anymore? A Prompt Harness for Turning Coding Agents into Prompt Scientists
+## 2. RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.22663v1
-- Score: 3.955 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.22670v1
+- Score: 3.715 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness, evaluation.
 
-## 3. AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle
+## 3. From Zero to Evolved: Autonomous Model Development for Self-Improvement with Zevo
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.22634v1
-- Score: 3.945 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, evaluation.
+- URL: http://arxiv.org/abs/2612.22933v1
+- Score: 3.671 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation.
 
-## 4. Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.22688v1
-- Score: 3.82 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 4. FRAME: Fact-Grounded Reasoning and Arbitration for Multiple Embodied Agents on Edge Devices
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.22655v1
+- Score: 3.53 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
 ## 5. This is definitely worth a read if you're exploring automatically approving / merging agent PRs.
 - Type: opinion | Source: x_bholmesdev
 - URL: https://x.com/BHolmesDev/status/2132658590620221781
-- Score: 3.445 | Reliability: 0.9
+- Score: 3.316 | Reliability: 0.9
 - Why it matters: Matches feed focus: agent, eval, claude code.
 
-## 6. live2d-from-image: An Agent Skill for building Live2D avatars from illustrations with PSD2Live, layer registration, rig calibration and motion QA
+## 6. irodori-cpu: CPU だけで動く Irodori-TTS 向けの高速ランタイム。Muse でも使えます / A fast CPU-only runtime for Irodori-TTS v5 that works on Muse
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/shino369/live2d-from-image
-- Score: 3.224 | Reliability: 1.0
+- URL: https://github.com/nyosegawa/irodori-cpu
+- Score: 3.095 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
 ## 7. GPT-6.3 Astra is a beast at video creation and 3D modeling
 - Type: news | Source: simon_willison
 - URL: https://simonwillison.net/2026/Dec/13/astra-is-a-beast/
-- Score: 3.055 | Reliability: 1.0
+- Score: 2.967 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, codex.
 
 ## 8. claude-agent-sdk-python v0.2.194
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194
-- Score: 2.437 | Reliability: 1.0
+- Score: 2.315 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
 ## 9. Unhobbling agent harnesses
 - Type: news | Source: claude_dev_blog
 - URL: https://claude.dev/blog/unhobbling-agent-harnesses/
-- Score: 2.305 | Reliability: 1.0
+- Score: 2.299 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness.
 
-## 10. tencent/LIVoice-Simul-4B released on Hugging Face
+## 10. The guide to real-time data processing tools in 2027
+- Type: news | Source: databricks_blog
+- URL: https://www.databricks.com/blog/guide-real-time-data-processing-tools-2027
+- Score: 2.201 | Reliability: 1.0
+- Why it matters: 
+
+## 11. GLOBALVQA: Benchmarking Global Visual and Textual Perception in Vision-Language Models
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.22627v1
+- Score: 3.384 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 12. PreferTripPlan: Benchmarking Preference-Aware Planning with LLMs
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.22794v1
+- Score: 3.346 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, evaluation.
+
+## 13. tencent/LIVoice-Simul-4B released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/LIVoice-Simul-4B
-- Score: 2.285 | Reliability: 1.0
+- Score: 2.197 | Reliability: 1.0
 - Why it matters: 
 
-## 11. Evaluating and Improving Search Relevance in Two-sided Marketplaces with Human-Aligned Multimodal LLMs
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.22527v1
-- Score: 3.509 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 12. Preserving Data Sovereignty in Federated Chatbot Architectures Using Solid
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.22184v1
-- Score: 3.296 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 13. How to implement data retention policies with Auto-TTL
-- Type: news | Source: databricks_blog
-- URL: https://www.databricks.com/blog/how-implement-data-retention-policies-auto-ttl
-- Score: 2.111 | Reliability: 1.0
+## 14. langgraph-checkpoint==4.4.0
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0
+- Score: 2.146 | Reliability: 1.0
 - Why it matters: 
 
-## 14. codex 0.178.0-alpha.7
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.7
-- Score: 2.071 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
+## 15. GPT-6.3 Astra
+- Type: news | Source: simon_willison
+- URL: https://simonwillison.net/2026/Dec/11/gpt-63-astra/
+- Score: 2.127 | Reliability: 1.0
+- Why it matters: 
 
-## 15. Our PRs doubled every 45 days. Here's how code review kept up.
+## 16. Windows Sandboxes: a window into the software that powers the world
+- Type: news | Source: modal_blog
+- URL: https://modal.com/blog/windows-sandboxes-available-beta
+- Score: 2.116 | Reliability: 1.0
+- Why it matters: 
+
+## 17. Our PRs doubled every 45 days. Here's how code review kept up.
 - Type: news | Source: claude_dev_blog
 - URL: https://claude.dev/blog/our-prs-doubled-every-45-days/
-- Score: 2.053 | Reliability: 1.0
+- Score: 2.047 | Reliability: 1.0
 - Why it matters: Matches feed focus: claude code.
 
-## 16. sqlite-utils 4.4
-- Type: release | Source: simon_willison
-- URL: https://simonwillison.net/2026/Dec/14/sqlite-utils/
-- Score: 2.029 | Reliability: 1.0
+## 18. codex rust-v0.180.0-alpha.1
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.1
+- Score: 2.011 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 19. vllm v0.36.0rc0
+- Type: release | Source: vllm_releases
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc0
+- Score: 1.972 | Reliability: 1.0
 - Why it matters: 
 
-## 17. Accurate, robust transcription for real-world audio
+## 20. Accurate, robust transcription for real-world audio
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/
-- Score: 1.9 | Reliability: 1.0
+- Score: 1.894 | Reliability: 1.0
 - Why it matters: 
 
-## 18. Any Image, Any GPU, One Command
-- Type: news | Source: modal_blog
-- URL: https://modal.com/blog/any-image-any-gpu
-- Score: 1.877 | Reliability: 1.0
+## 21. How to build a software factory that self-improves
+- Type: news | Source: warp_blog
+- URL: https://www.warp.dev/blog/build-self-improving-software-factory
+- Score: 1.811 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 22. Easing power grid congestion
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
+- Score: 1.684 | Reliability: 1.0
 - Why it matters: 
 
-## 19. langgraph-checkpoint-conformance==0.0.3
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointconformance%3D%3D0.0.3
-- Score: 1.777 | Reliability: 1.0
+## 23. From pilot to production: What it takes to deploy AWS Quick at enterprise scale
+- Type: news | Source: aws_ml_blog
+- URL: https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/
+- Score: 1.431 | Reliability: 1.0
 - Why it matters: 
 
-## 20. NeurIPS 2026 Keynote - Evals: The Rest of the Iceberg and Horizons to Explore
-- Type: news | Source: eugene_yan
-- URL: https://eugeneyan.com/speaking/neurips-2026
-- Score: 1.759 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 21. claude-code v2.1.346
+## 24. claude-code v2.1.340
 - Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.346
-- Score: 1.601 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval, claude code.
-
-## 22. What Should Companies Invest in When AI Models Keep Getting Better?
-- Type: news | Source: nvidia_blog
-- URL: https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/
-- Score: 1.482 | Reliability: 1.0
-- Why it matters:
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.340
+- Score: 1.176 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
