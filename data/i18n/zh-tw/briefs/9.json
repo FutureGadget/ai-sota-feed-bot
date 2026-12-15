@@ -14,6 +14,11 @@
   "brief_source": "bd2298bf5cb2db8f",
   "written_at": "2026-12-12T00:12:50.670136+00:00"
  },
+ "9187cbda0576c309": {
+  "brief": "現有的影像鑑識方法多針對特定偽造形式設計，仰賴各類型專屬的痕跡，例如局部竄改影像的邊界與雜訊不一致，或 AI 生成影像的結構與頻率異常，因此難以延伸到其他偽造情境。研究提出 TRACER 框架，核心觀點是偽造過程會使影像偏離真實影像的分佈，並從細粒度與邏輯兩種視角共同捕捉這種偏離。TRACER 採用雙串流架構，由 Bidirectional Evidence Sharing 促進兩串流間的資訊交換，Hybrid Layer Interaction 控制交換發生在哪些特徵深度，並以 Progressive Evidence Training 逐步啟動跨串流互動。在涵蓋多種偽造情境的基準測試中，TRACER 的平均證據定位 mIoU 提升 8.5%，判斷準確率提升 21.7%，對近期生成器產生的合成影像與影片也達到 93.6% 的零樣本準確率。程式碼已公開於 GitHub。",
+  "brief_source": "053c384171c65be7",
+  "written_at": "2026-12-15T00:13:57.963797+00:00"
+ },
  "92195b5b104c61f7": {
   "brief": "作者稽核 Sikemux 後發現，框架中數千行 Rust 程式碼試圖超越模型的判斷，包括英文關鍵詞記憶引擎、背景 LLM 摘要器、編譯式協調器提示詞、會把規則攔腰截斷的固定字元上限，以及預先載入的 70 個 MCP 工具。團隊刪除這些鷹架，改以最精簡的代理核心重建：Rust 負責確定性的作業系統原語，認知則交給純 Markdown 與可編輯的技能。核心掌管執行緒日誌與工作區狀態，因此 Claude Code、Codex 與 Gemini 都能作為可替換的驅動。實測（Apple Silicon、macOS APFS、tiktoken o200k_base）顯示，將工具家族合併為多工工具，使直接 MCP 目錄縮減 62.9%（70 個降至 26 個）；把角色手冊移入隨需載入的 Markdown 技能，則使協調器提示詞縮短 84.9%（1,009 個 token 降至 152 個）。記憶改存於有上限索引下的純 Markdown，並以耗時不到 10 毫秒、不耗 token 的確定性 linter 檢查索引過大、失效連結、洩漏的 API 金鑰與過時的程式碼錨點。",
   "brief_source": "ec3b77323d820931",
@@ -98,6 +103,16 @@
   "brief": "irodori-cpu 是 nyosegawa 在 GitHub 上公開的專案，讓日文語音合成模型 Irodori-TTS 的 v5-Small 與 v5-Small-MF 能在沒有 GPU 的電腦上執行，採用 Apache-2.0 授權。它可以用參照音訊的聲音朗讀，也能以文字描述指定聲音與說話方式。據專案說明，在 4 vCPU 的 AMD EPYC 上，v5-Small-MF 每秒可產生 2.7 秒的音訊，約為以 CPU 執行 speech.cpp 時的 7 倍；改用 --precision int8 則可達 7.7 秒。它以單一執行檔運作，不需要 Python 或 CUDA，模型會在首次使用時自動下載，並與 speech.cpp 的 worker 使用相同的 JSON Lines 格式；但不支援接續前段音訊與串流，單次請求最長產生 60 秒音訊。安裝方式為在 x86-64 的 Linux（glibc 2.34 以上）執行 install.sh。",
   "brief_source": "62e05800f5b8d5b9",
   "written_at": "2026-12-14T03:14:00.442597+00:00"
+ },
+ "963e6a145ca82a56": {
+  "brief": "live2d-from-image 是 shino369 在 GitHub 上公開的 Agent Skill，採用 MIT 授權，用於把角色插畫製作成已綁定骨架的 Live2D 虛擬形象。輸入可以是單張插畫、已分離的 PNG 或分層 PSD，並透過 PSD2Live 處理圖層對位、骨架校準與動作 QA。輸出包含 Cubism 5 模型（.moc3）、VTube Studio 資料夾與 WebGL 預覽。專案提供 30 秒示範影片，以角色 E-chan 展示圖層分離、對齊、重建與綁定骨架的流程，並提供英文、日文與繁體中文版 README。截至頁面顯示，該儲存庫有 156 顆星、11 個 fork 與 31 筆提交。",
+  "brief_source": "6cd4bd0a55b46e41",
+  "written_at": "2026-12-15T00:13:57.963797+00:00"
+ },
+ "97216324d33d6781": {
+  "brief": "這篇論文指出，影片世界模型雖能學到豐富的運動表徵，但線性可解碼並不保證能進行因果控制。研究者在簡化的合成測試環境（16 幀單圓盤影片）中分析凍結的 V-JEPA 2 編碼器，發現方向、速度與加速度都高度可線性解碼，冗餘程度也相近，差異在於拓撲：速度與加速度位於開放曲線上，方向則形成封閉環。這個環造成兩種線性操控失效：直線編輯穿過環的空心中心而產生「幽靈狀態」，且即使在第 16 層直接跳到有效方向，後續編碼器注意力也會將其轉走，四個區塊後僅剩 25% 的位移。相對地，針對週期樣條的單次流形上編輯在四個區塊後仍保留 76%，並能讓 V-JEPA 2 的 12 層潛在預測器達到 89% 的可達增益，線性操控僅 6.6%。作者提醒，在複雜的自然影片中差距可能有所變化。",
+  "brief_source": "166f862b5c55452a",
+  "written_at": "2026-12-15T00:13:57.963797+00:00"
  },
  "97276f5c115fb4da": {
   "brief": "Claude Code v2.1.335 新增 `claude mcp add --web`，讓付費方案使用者能從終端機將遠端 MCP 伺服器加入為 claude.ai connector。更新也為 /model、/effort、/mcp 等指令的參數加入 Tab 補全，並支援在全螢幕模式下點擊檔案路徑，於對話旁檢視檔案。此外，新增 Linux 桌面版的 /desktop 與 claude --desktop、用於稽核舊模型 agent harness 程式碼的 /claude-api harness-audit，以及 Interrupt hook 事件、/access 等功能。修正項目包含行動版 App 的模型按鈕、自架 runner 的工作階段狀態回報、/schedule 未列出自架環境，以及圖表誤讀部分儲存格等問題。",

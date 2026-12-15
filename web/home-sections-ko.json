@@ -330,18 +330,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-memory-provenance-over-the-log",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/ko/playbook/2026-12-08",
-        "title": "에이전트 메모리를 이벤트 로그 위의 캐시로 보고, 모든 사실에 출처(provenance)를 남긴다",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "추출된 메모리 사실은 낡아지고, 오염될 수 있으며, 출처와 연결되어 있지 않아 삭제 요청 후에도 남는다.",
-        "apply": "턴, 도구 호출, 결과로 이루어진 추가 전용(append-only) 로그를 기준 원본으로 유지한다. 추출된 모든 사실, 요약, 임베딩 옆에 원본 이벤트의 ID를 저장한다. 모순된 사실은 덮어쓰지 않고 유효 기간을 닫는다. 삭제는 이 링크를 따라가 삭제된 이벤트에서 파생된 모든 것을 제거하거나 다시 생성하는 파이프라인으로 구현한다.",
-        "result": "에세이는 Workday 연구를 인용해, 원본 레코드만 삭제했을 때 약 20%의 경우 요약에서 정보를 복원할 수 있었고, 요약까지 삭제하면 0이 됐다고 전한다.",
-        "day": "2026-12-13"
-      },
-      {
         "id": "pb-organise-memory-at-query-time",
         "href": "/playbook/2026-12-08",
         "localized_href": "/ko/playbook/2026-12-08",
@@ -664,17 +652,21 @@
         "apply": "검증을 두 단계로 나눈다. 먼저 대상 주장을 분해해 확정한 뒤 잠근다. 증거 수집 워크플로(어떤 검색, 어떤 도구, 몇 라운드)는 유연하게 두되 대상에 대한 쓰기 권한은 주지 않고, 마지막에 판정이 고정된 주장을 가리키는지 확인한다.",
         "result": "DyVerif는 가변 워크플로가 Snopes, LIAR-Plus, AVeriTeC에서 대상의 9.6~14.8%를 바꿨다고 보고한다.",
         "day": "2027-01-09"
+      },
+      {
+        "id": "pb-check-second-source-before-code",
+        "href": "/playbook/2026-12-01",
+        "localized_href": "/ko/playbook/2026-12-01",
+        "title": "에이전트가 코드를 작성하기 전에 API 세부 사항을 두 번째 출처로 확인하도록 지시한다",
+        "area": "Tool use",
+        "effort": "low",
+        "problem": "에이전트는 문서 두 페이지가 서로 모순된다는 것을 알아채고도 오래된 쪽을 따르는 경우가 많고, 조용히 발생한 실수가 \"완료\"로 표시되어 돌아올 수 있다.",
+        "apply": "코딩 에이전트의 시스템 프롬프트나 스킬에 지시를 추가한다. API를 대상으로 코드를 작성하기 전에 설정이나 엔드포인트를 두 번째 출처(레퍼런스 페이지, `--help`, 스키마)로 교차 확인하고, 어느 쪽을 썼는지 밝히게 한다. 직접 관리하는 문서의 모순은 원본에서 고친다.",
+        "result": "약 140회 실행에서 두 번째 출처를 확인한 에이전트는 한 번도 잘못 이끌리지 않았고, 틀린 페이지를 따른 에이전트는 복구에 토큰을 최대 38% 더 썼다.",
+        "day": "2027-01-10"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:llm-cache-integrity",
-        "href": "/foundations/llm-cache-integrity",
-        "localized_href": "/ko/foundations/llm-cache-integrity",
-        "question": "프롬프트 캐시와 KV 캐시는 왜 오류 없이 실패하며, 이를 어떻게 잡아낼 수 있을까?",
-        "summary": "프롬프트 캐시와 KV 캐시는 실제로 동작하는지와 상관없이 성공으로 보고한다. 잘못 설정한 프롬프트 캐싱은 조용히 비용을 키우고, 잘못 처리한 KV 캐시는 다른 테넌트의 데이터를 유출한 적이 있다. 캐시 동작은 상태 코드가 아니라 실측한 히트율과 카나리로 검증해야 한다.",
-        "day": "2026-12-13"
-      },
       {
         "id": "foundations:agent-stateful-permissions",
         "href": "/foundations/agent-stateful-permissions",
@@ -890,6 +882,14 @@
         "question": "프롬프트 캐시와 KV 캐시는 왜 오류 없이 실패하며, 이를 어떻게 잡아낼 수 있을까?",
         "summary": "프롬프트 캐시와 KV 캐시는 실제로 동작하는지와 상관없이 성공으로 보고한다. 잘못 설정한 프롬프트 캐싱은 조용히 비용을 키우고, 잘못 처리한 KV 캐시는 다른 테넌트의 데이터를 유출한 적이 있다. 캐시 동작은 상태 코드가 아니라 실측한 히트율과 카나리로 검증해야 한다.",
         "day": "2027-01-09"
+      },
+      {
+        "id": "foundations:agent-stateful-permissions",
+        "href": "/foundations/agent-stateful-permissions",
+        "localized_href": "/ko/foundations/agent-stateful-permissions",
+        "question": "단일 도구 호출에 대한 권한 검사가 맞더라도, 여러 호출에 걸쳐 에이전트가 규칙을 어기게 되는 이유는 무엇일까?",
+        "summary": "도구 호출을 각각 따로 검사하는 정책은 매번 올바르게 동작하면서도, 연속된 호출에서 에이전트가 한도를 넘는 것을 막지 못할 수 있다. AWS의 Dogwood 사례에서는 발급된 요청이 아니라 정산된 응답을 집계하는 바람에, 2,000달러 이체 3건이 동시에 실행되어 5,000달러 한도가 뚫린다.",
+        "day": "2027-01-10"
       }
     ]
   }

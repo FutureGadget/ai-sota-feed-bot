@@ -89,6 +89,11 @@
   "brief_source": "7a35adcaf9c415d1",
   "written_at": "2026-12-10T03:11:26.718469+00:00"
  },
+ "a40257016a325c78": {
+  "brief": "Version 4.4 of sqlite-utils lets table.transform() and table.extract() accept a before_swap= callback. The callback runs after rows are copied into the replacement table but before that table takes the place of the original, so developers can inspect or change it at that point. The change is tracked as issue #1064. According to the release notes, the feature was suggested by GPT-6.3 Astra to resolve an edge case in column extraction for Datasette.",
+  "brief_source": "0696a2767900d26e",
+  "written_at": "2026-12-15T00:11:59.922491+00:00"
+ },
  "a4186c9178b592b7": {
   "brief": "Planckstar has released an agent memory service in which an agent saves what it learns as a cluster of nodes, layers and links that a user can open and inspect in a 3D viewer. A query returns only the part of the cluster that answers a question, about 16 KB, and a full read of a cluster through GET /clusters/{id} costs the same $0.002. An agent sets a write flag so no other key can write while it works, and that flag clears itself after an hour if the agent crashes. Edits are applied atomically, and users can correct titles, status, blocks or nodes for free, with the agent seeing those corrections on its next read. The service works through MCP with Claude, Claude Code, Cursor or VS Code, uses prepaid shared credit with no subscription, and runs on separate servers from Planckstar notes, with a separate sign-in from planckstar.com.",
   "brief_source": "c3a54b18fecd4a7b",
@@ -188,6 +193,11 @@
   "brief": "The paper introduces HarnessWorld, which treats edits to an agent's harness software as state transitions and jointly predicts agent behavior and task performance. Instead of scoring each edit in isolation, it proposes follow-up edits from predicted successor states, ranks paths by a weighted average of predicted task scores, and runs only the first edit of the top path on real tasks. The model is updated online with transitions observed from accepted and rejected edits, which addresses both the undervaluation of edits that enable later gains and accuracy loss as distributions shift. Compared with exhaustive evaluation, the authors report higher overall Task Goal Completion on AppWorld and higher overall Mean Final Score on ScienceWorld. The approach reduces scored task executions by over 60% on each benchmark and cuts end-to-end GPU hours by 44.2% on AppWorld and 42.9% on ScienceWorld.",
   "brief_source": "e239399a022dde3f",
   "written_at": "2026-12-10T05:10:50.059937+00:00"
+ },
+ "a961005aebaa08b1": {
+  "brief": "The guide covers operational streaming workloads, where a machine acts on each event within about a second, such as blocking a payment or changing a recommendation. It explains that many teams have run a second engine, most often Apache Flink, alongside Spark, which means two codebases, governance models and on-call rotations. Its recommendation for most teams in 2027 is to keep one stack. According to the guide, Real-Time Mode in Spark Structured Streaming and Spark Declarative Pipelines processes events up to 100x faster than micro-batch mode and up to 92% faster than Apache Flink in Databricks benchmarks. Moving a streaming pipeline to real time is a configuration change, and the code stays the same.",
+  "brief_source": "e62dad188abf50b2",
+  "written_at": "2026-12-15T00:11:58.847475+00:00"
  },
  "a967f180f64d5b6a": {
   "brief": "The framework addresses the risk that hallucinated LLM knowledge degrades optimization, which prior LLM-assisted Bayesian optimization methods rarely checked against data. LLM mechanism hypotheses enter the surrogate as human-inspectable basis functions, jointly modeled with a residual Gaussian process so that observations can weight each hypothesis. The KL divergence between the mechanism-only and mechanism-residual posteriors serves as a discrepancy signal that steers sampling toward regions where the two branches disagree. Evidence from each evaluation is fed back to the LLM to revise the mechanisms for the next iteration. Experiments on 6 synthetic benchmarks, hyperparameter optimization tasks, and chemical optimization problems report better optimization efficiency and surrogate accuracy in high-performing regions, with robustness to unreliable LLM-generated hypotheses.",

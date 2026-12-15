@@ -330,18 +330,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-memory-provenance-over-the-log",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/zh-tw/playbook/2026-12-08",
-        "title": "將代理記憶視為事件日誌之上的快取，每筆事實都附上來源出處",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "擷取出的記憶事實會過時、可能遭到污染，而且在收到刪除請求後仍會殘留，因為沒有任何連結能追溯到它們的來源。",
-        "apply": "保留僅能附加的回合、工具呼叫與結果日誌，作為事實的唯一來源。在每個擷取出的事實、摘要與嵌入旁，儲存來源事件的 ID。事實遭到反駁時，應關閉其有效期間，而不是覆寫。刪除則實作為沿著這些連結進行的流程，移除或重新產生所有由被刪除事件衍生的內容。",
-        "result": "該文章引述 Workday 的一項研究：只刪除原始紀錄時，約 20% 的情況下仍可從摘要中還原資訊；若刪除同時涵蓋摘要，則降為零。",
-        "day": "2026-12-13"
-      },
-      {
         "id": "pb-organise-memory-at-query-time",
         "href": "/playbook/2026-12-08",
         "localized_href": "/zh-tw/playbook/2026-12-08",
@@ -664,17 +652,21 @@
         "apply": "將驗證拆成兩個階段：先分解並接受目標主張，再將其鎖定。證據工作流程可以調整（搜尋哪些內容、使用哪些工具、進行幾輪），但不得擁有目標的寫入權限，並在最後檢查結論所指涉的是否為凍結的主張。",
         "result": "DyVerif 報告指出，在 Snopes、LIAR-Plus 與 AVeriTeC 上，可變動的工作流程改動了 9.6% 至 14.8% 的目標。",
         "day": "2027-01-09"
+      },
+      {
+        "id": "pb-check-second-source-before-code",
+        "href": "/playbook/2026-12-01",
+        "localized_href": "/zh-tw/playbook/2026-12-01",
+        "title": "要求代理在寫程式前，先以第二個來源確認 API 細節",
+        "area": "Tool use",
+        "effort": "low",
+        "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
+        "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
+        "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
+        "day": "2027-01-10"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:llm-cache-integrity",
-        "href": "/foundations/llm-cache-integrity",
-        "localized_href": "/zh-tw/foundations/llm-cache-integrity",
-        "question": "為什麼提示詞快取與 KV 快取失效時不會拋出錯誤？又該如何察覺？",
-        "summary": "提示詞快取與 KV 快取無論是否真正運作，都會回報成功。設定錯誤的提示詞快取會在不知不覺中增加成本；處理不當的 KV 快取曾外洩其他租戶的資料。應以實際量測的命中率與 canary 來驗證快取行為，而不是依賴狀態碼。",
-        "day": "2026-12-13"
-      },
       {
         "id": "foundations:agent-stateful-permissions",
         "href": "/foundations/agent-stateful-permissions",
@@ -890,6 +882,14 @@
         "question": "為什麼提示詞快取與 KV 快取失效時不會拋出錯誤？又該如何察覺？",
         "summary": "提示詞快取與 KV 快取無論是否真正運作，都會回報成功。設定錯誤的提示詞快取會在不知不覺中增加成本；處理不當的 KV 快取曾外洩其他租戶的資料。應以實際量測的命中率與 canary 來驗證快取行為，而不是依賴狀態碼。",
         "day": "2027-01-09"
+      },
+      {
+        "id": "foundations:agent-stateful-permissions",
+        "href": "/foundations/agent-stateful-permissions",
+        "localized_href": "/zh-tw/foundations/agent-stateful-permissions",
+        "question": "為什麼對單一工具呼叫正確的權限檢查，仍會讓代理在多次呼叫中違反規則？",
+        "summary": "逐一獨立檢查每次工具呼叫的政策，可能每次判斷都正確，卻仍讓代理在一連串呼叫中突破限制。AWS 的 Dogwood 示範了這種情況：當規則以已結算的回應而非已發出的請求來計算時，5,000 美元的上限會被三筆同時進行的 2,000 美元轉帳突破。",
+        "day": "2027-01-10"
       }
     ]
   }
