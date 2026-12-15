@@ -10,6 +10,20 @@
       "title": "How I use Claude Code to build apps"
     },
     {
+      "handle": "addyosmani",
+      "url": "https://x.com/addyosmani/status/2132929517748642068",
+      "text": "What are evals, hill climbing and how can Claude Code help you with them?\n\nAn eval is just a collection of real work samples and a definition of what success looks like for each one. If you were reviewing code, it might be 20 examples of pull requests that have known bugs. Success is just \"did the reviewer find these bugs?\"\n\nWithout an eval, you might change your prompt a bit and then see how it works on a few examples and then decide based on a gut feeling if the change is good or not. With an eval, you can see if the change actually improved things, broke things, and even get your whole team aligned on the definition of success (I think 50% of the benefit of evals is just that).\n\nIf you're new to this, the eval is the scoreboard and hill climbing is how you improve it. You make a change, evaluate, keep it if you're better, revert it if you're worse, rinse and repeat. Claude can do this for you!\n\nYour evals need to be built first, since hill climbing will only be as good as the eval you have.\n\nAnd you'll also want to reserve a few test cases that you don't use while you're making changes. If you're only improving on the examples you tuned on but not improving on anything else, then you're not actually improving anything.\n\nThe hard part here is usually building a good eval. \n\nIf you have an app that uses the Claude API, you can run /claude-api build-eval in Claude Code and it will build one inside your codebase with you. You check the examples and you check the grading. Then run /claude-api hillclimb to improve your app against it, one change at a time. It keeps some examples held out, so it can catch you (or itself!) overfitting.\n\nFor code review, the /eval-builder command is a great way to build an eval from actual bugs in the codebase that you shipped and then fixed. It will find the pull requests that introduced the bug, you confirm it's correct, and then it will run /code-review on those pull requests and let you see what the review found, what it didn't find, and how noisy it was on similar PRs with no known bugs.\n\nOnce you have that, try and find one of the bugs it didn't find, write a rule to REVIEW.md for that kind of bug, and then run the eval again to see if the rule is worth it.",
+      "published": "2026-12-15T20:03:19.000Z",
+      "author": "Addy Osmani",
+      "kind": "quote",
+      "quoted": {
+        "text": "We're making it easier to build your own code review evals.\n\n/eval-builder in Claude Code turns your past pull requests into an eval. It runs /code-review on PRs with known bugs and shows you which bugs it caught and which it missed.",
+        "url": "https://x.com/ClaudeDevs/status/2132635379463537078",
+        "handle": "ClaudeDevs",
+        "author": "ClaudeDevs"
+      }
+    },
+    {
       "handle": "badlogicgames",
       "url": "https://x.com/badlogicgames/status/2132607396484895135",
       "text": "did they just mog thinking machines? neat regardless.",
@@ -52,6 +66,20 @@
       }
     },
     {
+      "handle": "badlogicgames",
+      "url": "https://x.com/badlogicgames/status/2132897980189638669",
+      "text": "recommended reading.",
+      "published": "2026-12-15T17:58:00.000Z",
+      "author": "Mario Zechner",
+      "kind": "quote",
+      "quoted": {
+        "text": "Dario said Jensen and Zuck don't fully understand AI. He's right. But he doesn't either!\n\nAnthropic spends its days pushing the frontier on the scariest corners of AI: cyber, recursive self improvement, bio wet labs. So when he says \"AI is dangerous\", what he means is \"Anthropic's AI is dangerous\". It's like a weapons manufacturer saying \"metal is dangerous\", forgetting that metal is used not only to build weapons but also to build bridges.\n\nMost of AI looks nothing like what Anthropic is doing! The 20M builders on @huggingface ship useful, mundane, low risk things in the open every day. \n\nToday's example: WeatherNext 2 is now in Transformers. The first weather forecasting model in the library.\n- Open weights, Apache 2.0 code\n- Global ensemble forecasts out to 15 days\n- Mini version runs on a single GPU, even a CPU\n- LoRA fine-tune on ~4% of params and it predicts ocean waves\n- On Hurricane Milton it gives you the odds of dangerous winds, not one guess\n\nNobody is building a bioweapon with a hurricane forecast. Some AI is dangerous. Most AI is weather\n\nFull blogpost here: https://huggingface.co/blog/huggingface/forecasting-weather-with-transformers",
+        "url": "https://x.com/ClementDelangue/status/2132859833208434885",
+        "handle": "ClementDelangue",
+        "author": "clem 🤗"
+      }
+    },
+    {
       "handle": "bholmesdev",
       "url": "https://x.com/BHolmesDev/status/2132658590620221781",
       "text": "This is definitely worth a read if you're exploring automatically approving / merging agent PRs.\n\nBiggest learning: They use reverts / incidents to build an eval set to train their classifier for PR risk.",
@@ -66,10 +94,146 @@
       }
     },
     {
+      "handle": "bholmesdev",
+      "url": "https://x.com/BHolmesDev/status/2132853493459484988",
+      "text": "We're experimenting with an \"auto-merge\" step in our software factory.\n\nIt uses a separate agent + context window to assess the risk of a PR across 5 criteria: impact, verification, alignment, error detection, and rollback cost.\n\nWe gate auto-merging to changes assessed as \"low-risk,\" also requiring UI verification checks , avoidance of security surfaces, and a small overall scope (flag flips, small UI fixes, etc).\n\nWe're tracking revert rate for auto-merged vs. manually merged PRs, using reverts as signal to tune this stage over time. The goal is to build trust and ramp up the amount of work that gets merged without human approval, where policy allows.\n\nWe'll share updates as we go! We want to bring best practices like this to every software factory.",
+      "published": "2026-12-15T15:01:13.000Z",
+      "author": "Ben Holmes",
+      "kind": "post"
+    },
+    {
+      "handle": "bholmesdev",
+      "url": "https://x.com/BHolmesDev/status/2132853505367191765",
+      "text": "We've open sourced an early version of the risk assessment skill here for others to try:",
+      "published": "2026-12-15T15:01:16.000Z",
+      "author": "Ben Holmes",
+      "kind": "post",
+      "link": {
+        "title": "Merge Risk: assess risk before you merge",
+        "domain": "warp.dev"
+      }
+    },
+    {
+      "handle": "bholmesdev",
+      "url": "https://x.com/BHolmesDev/status/2132885209217470571",
+      "text": "Do this, but don't stop at code review! Eval every part of the agent pipeline:\n\n- Whether adding a research agent yields better first-pass code\n- Whether specs improve code quality (and at what cost)\n- Whether agents can assess risk to auto-merge their work",
+      "published": "2026-12-15T17:07:15.000Z",
+      "author": "Ben Holmes",
+      "kind": "quote",
+      "quoted": {
+        "text": "We're making it easier to build your own code review evals.\n\n/eval-builder in Claude Code turns your past pull requests into an eval. It runs /code-review on PRs with known bugs and shows you which bugs it caught and which it missed.",
+        "url": "https://x.com/ClaudeDevs/status/2132635379463537078",
+        "handle": "ClaudeDevs",
+        "author": "ClaudeDevs"
+      }
+    },
+    {
+      "handle": "bholmesdev",
+      "url": "https://x.com/BHolmesDev/status/2132904652157100032",
+      "text": "Here's a recent eval we ran on subagent orchestration:",
+      "published": "2026-12-15T18:24:31.000Z",
+      "author": "Ben Holmes",
+      "kind": "quote",
+      "quoted": {
+        "text": "I benchmarked whether it was more or less effective and efficient to have different factory stages use their own subagents.\n\nOn Warp's setup, the subagent approach was 40% more expensive compared to using a simpler approach, with no meaningful quality gain. This matches the online narrative on subagents, but still it was cool to prove with real data.\n\nSharing a video around the results and what it looks like to do some factory engineering on our own setup.",
+        "url": "https://x.com/zachlloydtweets/status/2124592480674779605",
+        "handle": "zachlloydtweets",
+        "author": "Zach Lloyd"
+      }
+    },
+    {
+      "handle": "bholmesdev",
+      "url": "https://x.com/BHolmesDev/status/2132913586183815168",
+      "text": "And we're live! Come join us if you're curious about the Open Factory Spec: https://github.com/warpdotdev/open-factory-spec/",
+      "published": "2026-12-15T19:00:01.000Z",
+      "author": "Ben Holmes",
+      "kind": "quote",
+      "quoted": {
+        "text": "We open-sourced the spec for defining software factories. I'm hosting a live session to show how it works! We'll cover:\n\n- How to describe factories as a state machine\n- How to enforce verification steps\n- Best practices from Warp's own factory\n\nhttps://luma.com/warp-qz9c",
+        "url": "https://x.com/BHolmesDev/status/2131171622937567550",
+        "handle": "BHolmesDev",
+        "author": "Ben Holmes"
+      }
+    },
+    {
+      "handle": "dexhorthy",
+      "url": "https://x.com/dexhorthy/status/2132875287608304106",
+      "text": "something very exciting happening today @factory 👀",
+      "published": "2026-12-15T16:27:50.000Z",
+      "author": "dex",
+      "kind": "post"
+    },
+    {
+      "handle": "dexhorthy",
+      "url": "https://x.com/dexhorthy/status/2132901437520924925",
+      "text": "perfect of articulation of what I love about the @factory team and culture \n\nrather than playing house with a bunch of human-inspired roles, workstreams gives me primitives that help me organize agents around *outcomes* \n\nI've talked to tons of software leaders and heads of developer productivity recently, and the resounding chorus is around two key points: \n\n> we have several very senior engineers all building personal software factories and trying to push them out to their team(s)\n\n> we as an org don't think there will be one software factory across the company - our job in developer productivity is to give people building blocks so every team can build a factory-shaped system\n\nI believe strongly that workstreams is that building block \n\nlaunch a session, describe the work, whether ongoing maintainance, migration, backlog burndown, or some large feature/product\n\nand an orchestrator agent uses all the platform's primitive building blocks (which @factory team has been working on for years) to design a *custom factory* for whatever type of work you need \n\nwe use workstreams for everything - the multiplayer feature means it has kind of replaced a lot of what we used to use slack for even",
+      "published": "2026-12-15T18:11:44.000Z",
+      "author": "dex",
+      "kind": "quote",
+      "quoted": {
+        "text": "Introducing Workstreams.\n\nMultiplayer cloud agents for your entire team that run continuously towards an outcome for days, weeks, and even months.",
+        "url": "https://x.com/factory/status/2132899014794490058",
+        "handle": "factory",
+        "author": "Factory"
+      }
+    },
+    {
+      "handle": "dexhorthy",
+      "url": "https://x.com/dexhorthy/status/2132903222796866031",
+      "text": "AI Coding for Normies: 🦄 AI That Works #85",
+      "published": "2026-12-15T18:18:50.000Z",
+      "author": "dex",
+      "kind": "post",
+      "link": {
+        "title": "dex",
+        "domain": ""
+      }
+    },
+    {
       "handle": "GoogleCloudTech",
       "url": "https://x.com/GoogleCloudTech/status/2132692217512829205",
       "text": "How does Google train across thousands of TPUs from a single Python process?\n\nGoogle Cloud AI Advocate Ivan Nardini and Cloud Pathways Software Engineer Sujeeth Jinesh explain how Cloud Pathways (now GA) enables single-controller orchestration for JAX on TPUs: https://goo.gle/4AnItG4",
       "published": "2026-12-15T04:20:22.000Z",
+      "author": "Google Cloud Tech",
+      "kind": "post"
+    },
+    {
+      "handle": "GoogleCloudTech",
+      "url": "https://x.com/GoogleCloudTech/status/2132842193371230600",
+      "text": "On this week's livestream, hosts @MollzMP and @lukeschlangen sit down with Dale Markowitz, Holt Skinner, Pedro Melendez, Debanshu Das, @SmithaKolan  Kolan, and @anniewangtech for 7 live demos showing how to teach Gemini for business how you work.",
+      "published": "2026-12-15T14:16:19.000Z",
+      "author": "Google Cloud Tech",
+      "kind": "post",
+      "link": {
+        "title": "Google Cloud Tech",
+        "domain": ""
+      }
+    },
+    {
+      "handle": "GoogleCloudTech",
+      "url": "https://x.com/GoogleCloudTech/status/2132894351852232961",
+      "text": "On day 15 of Advent of Agents, @Saboo_Shubham_ shows you how to build an event launch kit. 🎁\n\nLearn more → https://goo.gle/4AYY5Rq",
+      "published": "2026-12-15T17:43:35.000Z",
+      "author": "Google Cloud Tech",
+      "kind": "post"
+    },
+    {
+      "handle": "GoogleCloudTech",
+      "url": "https://x.com/GoogleCloudTech/status/2132928880562299342",
+      "text": "On this week's livestream, learn how to teach Gemini how you work with skills, memory and workflow demos.",
+      "published": "2026-12-15T20:00:47.000Z",
+      "author": "Google Cloud Tech",
+      "kind": "post",
+      "link": {
+        "title": "Google Cloud Tech",
+        "domain": ""
+      }
+    },
+    {
+      "handle": "GoogleCloudTech",
+      "url": "https://x.com/GoogleCloudTech/status/2132935442076958812",
+      "text": "Moving agents to production on GKE? Start by deciding where the reasoning loop runs relative to the secure sandboxes where it executes work.\n\nCompare 3 topologies (co-located, decoupled & multi-agent handoff) and how to implement on Agent Substrate + AX → https://goo.gle/4jNlden",
+      "published": "2026-12-15T20:26:52.000Z",
       "author": "Google Cloud Tech",
       "kind": "post"
     },
@@ -80,6 +244,20 @@
       "published": "2026-12-15T00:28:17.000Z",
       "author": "Hamel Husain",
       "kind": "post"
+    },
+    {
+      "handle": "hwchase17",
+      "url": "https://x.com/hwchase17/status/2132899733375160542",
+      "text": "we get asked a bunch for benchmarks of deepagents against other harnesses\n\nwe ran it on four datasets (terminal bench, terminal bench science, Legal AI Benchmark, APEX Agents)\n\ncompared to codex, claude code, pi\n\nresults 👇",
+      "published": "2026-12-15T18:04:58.000Z",
+      "author": "Harrison Chase",
+      "kind": "quote",
+      "quoted": {
+        "text": "We benchmarked Deep Agents against Pi, Codex and Claude Code\n\nWe found that compared to provider-native harnesses, Deep Agents often achieves a comparable score for lower cost\n\nMore details in thread 👇",
+        "url": "https://x.com/LangChain/status/2132898661306712098",
+        "handle": "LangChain",
+        "author": "LangChain"
+      }
     },
     {
       "handle": "kzdagoof",
@@ -115,6 +293,34 @@
         "url": "https://x.com/OpenAI/status/2131466959531442389",
         "handle": "OpenAI",
         "author": "Daniel Vogel"
+      }
+    },
+    {
+      "handle": "kzdagoof",
+      "url": "https://x.com/kzdagoof/status/2132789057445101940",
+      "text": "Yo @valvesoftware plz make the steam app faster and make the browsing native instead of using goofy webpage iframes\n\nIt prob takes a couple prompts man",
+      "published": "2026-12-15T10:45:11.000Z",
+      "author": "Kevin Z",
+      "kind": "quote",
+      "quoted": {
+        "text": "Two weeks after making the XBOX PC app 60% faster, a small team rewrote it in Rust. It now boots in under two seconds and uses 70% less memory. We’re still testing it, but you can try a build in XBOX LABS here: https://labs.xbox.com/xbox-pc-app/",
+        "url": "https://x.com/asha_shar/status/2132591019980124628",
+        "handle": "asha_shar",
+        "author": "ASHA"
+      }
+    },
+    {
+      "handle": "mitsuhiko",
+      "url": "https://x.com/mitsuhiko/status/2132946472564113594",
+      "text": "Why are we getting this but not Vienna, San Francisco?",
+      "published": "2026-12-15T21:10:41.000Z",
+      "author": "Armin Ronacher ⇌",
+      "kind": "quote",
+      "quoted": {
+        "text": "🔴 From 2 December 2027, Austrian Airlines will launch the first non-stop scheduled service by a European airline to Australia. The route connects Vienna with Perth three times weekly with a Boeing 787-9; the flight duration is approximately 16 hours and 20 minutes.",
+        "url": "https://x.com/airwaysmagazine/status/2132809861469716698",
+        "handle": "airwaysmagazine",
+        "author": "Airways Magazine"
       }
     },
     {
@@ -158,6 +364,20 @@
       }
     },
     {
+      "handle": "poteto",
+      "url": "https://x.com/poteto/status/2132948132262727718",
+      "text": "enjoy more efficient bots!",
+      "published": "2026-12-15T21:17:17.000Z",
+      "author": "lauren",
+      "kind": "quote",
+      "quoted": {
+        "text": "Your Grok Bot usage now goes much further.\n\nUsing code mode, we transform routines into repeatable scripts. Routines now run twice as fast and uses 30% fewer tokens on complex tasks.",
+        "url": "https://x.com/bot/status/2132945446033133958",
+        "handle": "bot",
+        "author": "Grok Bot"
+      }
+    },
+    {
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2132643502832169199",
       "text": "6 months ago computer use was regarded as \"so slow\" that a new training paradigm was needed",
@@ -184,6 +404,56 @@
       "url": "https://x.com/thorstenball/status/2132763736528261421",
       "text": "Threw a video at Astra 6.3, just to see what it can do.\n\nThis is insane, man.",
       "published": "2026-12-15T09:04:34.000Z",
+      "author": "Thorsten Ball",
+      "kind": "post"
+    },
+    {
+      "handle": "thorstenball",
+      "url": "https://x.com/thorstenball/status/2132779351691473163",
+      "text": "Okay, the QR code goes to our homepage because I forgot to tell Amp where it should go.\n\nHere's the actual Christmas present:\n\nA free month of Amp Megawatt for the first 20 people!",
+      "published": "2026-12-15T10:06:37.000Z",
+      "author": "Thorsten Ball",
+      "kind": "post",
+      "link": {
+        "title": "Redeem on Amp →",
+        "domain": "ampcode.com"
+      }
+    },
+    {
+      "handle": "thorstenball",
+      "url": "https://x.com/thorstenball/status/2132789825375715611",
+      "text": "Recorded a video walkthrough of my gym.\n\nAsked Astra 6.3 in Amp to identify all the equipment.\n\nThis is just wild, man.",
+      "published": "2026-12-15T10:48:14.000Z",
+      "author": "Thorsten Ball",
+      "kind": "post"
+    },
+    {
+      "handle": "thorstenball",
+      "url": "https://x.com/thorstenball/status/2132820124369633741",
+      "text": "Isn't it ironic?",
+      "published": "2026-12-15T12:48:38.000Z",
+      "author": "Thorsten Ball",
+      "kind": "post"
+    },
+    {
+      "handle": "thorstenball",
+      "url": "https://x.com/thorstenball/status/2132833473010303374",
+      "text": "\"Most things I've spent time learning, in life and in work, have followed a linear path: Slow incremental improvement over a long period of time. [...]\n\nAI is different. Stepped exponential jumps. Repeated S-curves.\n\nThe most recent jump, and for me the biggest, has been Amp.\"\n\n❤️",
+      "published": "2026-12-15T13:41:40.000Z",
+      "author": "Thorsten Ball",
+      "kind": "quote",
+      "quoted": {
+        "text": "Biggest jump in my AI workflow this year has been switching to @AmpCode — it's the first time I've been able to build complete systems with agents, rather than just individual workflows\n\nVery difficult to imagine going back to fragile local setups\n\nhttps://john.onolan.org/ampcode/",
+        "url": "https://x.com/JohnONolan/status/2132827572568482146",
+        "handle": "JohnONolan",
+        "author": "John O'Nolan"
+      }
+    },
+    {
+      "handle": "thorstenball",
+      "url": "https://x.com/thorstenball/status/2132878525631959288",
+      "text": "\"Scaling issues are good issues to have\"",
+      "published": "2026-12-15T16:40:42.000Z",
       "author": "Thorsten Ball",
       "kind": "post"
     }
