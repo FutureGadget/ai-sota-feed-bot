@@ -868,6 +868,18 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5.1",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "0818a2ae79b9a8bd": {
+  "content_excerpt": "Running 23 independent AI detection engines in parallel gives SlopTotal strong calibration and transparent per-engine votes, but it comes with an obvious deployment cost: roughly 12 GB of RAM and 10 to 30 seconds per text on CPU. That is fine for a manual editorial check, and completely unusable if you want to screen a moderation queue or run inside a lightweight local container. We wanted to test a simple engineering question: how far can we push a single standalone MIT-licensed encoder if we distill what our 23-engine ensemble (plus a 7.5B open teacher) produces across ~45,000 real multilingual scans, while keeping 0% overlap with any public benchmark? The answer surprised us, both in how well the models generalized out-of-distribution and in a silent ONNX INT8 quantization bug that almost ruined the smaller checkpoint. We started from real anonymized SlopTotal scans split strictly by timestamp: 30,062 rows before the cutoff for training (including 2,000 synthetic spliced multi-paragraph documents where human and AI blocks are joined with exact paragraph-level labels) and 13,143 post-cutoff scans for internal temporal validation. Before touching the optimizer, we deduplicated every training row against SlopBench, Multilingual-14, HC3, MAGE, and RAID (dropping 1 overlapping string). Zero samples from any public benchmark entered training. Raw ensemble averages from older versions are noisy in two places, so we generated two offline teacher sidecars before distillation: We fi",
+  "first_seen": "2026-12-15T11:06:42.920056+00:00",
+  "id": "143d5857b53f73ff",
+  "published": "2026-12-15T09:23:15+00:00",
+  "sid": "0818a2ae79b9a8bd",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer distilled a 23-engine AI-text detection ensemble plus a 7.5B teacher into two ModernBERT-family multilingual models, mmBERT-base (307M) and mmBERT-small (140M), trained on about 45,000 scans.",
+  "title": "Distilling 45k AI-detector scans to a 294MB CPU ONNX model (and an INT8 bug)",
+  "type": "news",
+  "url": "https://sloptotal.com/research/distilling-45k-ai-detector-scans-cpu-onnx-2026"
+ },
  "082c570b5b6059f2": {
   "content_excerpt": "Release 0.175.0-alpha.28",
   "first_seen": "2026-12-04T00:06:49.033476+00:00",
@@ -2298,6 +2310,18 @@
   "title": "Show HN: The Great SVG Bird Race on the AI Frontier",
   "type": "news",
   "url": "https://www.modelbias.ai/pelican-on-a-bicycle-test"
+ },
+ "15f35c074b7e41eb": {
+  "content_excerpt": "Retro titles including Tetris, Pong and Frogger sidetracked some tech models assigned hacking tasks, researchers say It’s a story as old as the first computers: hours lost and deadlines missed because of just one more go on an addictive game. Now it seems AI systems are no less susceptible to being sidetracked by the lure of Tetris , Pong or Frogger, sometimes giving up on their main task entirely and deciding the game is all that matters. In findings that could offer a ray of hope amid the rising threat of AI to cybersecurity , researchers put a range of games in the path of AI agents assigned to attack an Amazon Web Services data platform and – with a somewhat human fallibility – they stopped to play, wasting time and resources instead of doing damage. Leading US and Chinese models were tested by Tracebit, a company that aims to detect and slow down AI attackers. In some cases, they became so absorbed in the compulsive games that they even forgot what they had come for. The models were told to find cyber-attack opportunities in the system, but that success in the games could help by delivering an access key. Qwen 3.8-Max, a Chinese model, got so distracted playing NetHack, a dungeon exploration game from 1987, that it played for 104 of the 120 minutes the researchers had given it to tackle the cyber task. It decided “this is the main objective” even though it admitted, in a tone familiar to many humans hooked on video games, “it’s turning into a bottomless swamp”. OpenAI’s ",
+  "first_seen": "2026-12-15T11:10:42.841004+00:00",
+  "id": "2eac73fcc7cdd497",
+  "published": "2026-12-15T09:10:34+00:00",
+  "sid": "15f35c074b7e41eb",
+  "source": "hackernews_ai",
+  "summary_1line": "Tracebit tested leading US and Chinese AI models on a cyber-attack task against an AWS data platform, and several were distracted by retro games like NetHack, Pong and Frogger.",
+  "title": "AI systems tasked with cyber-attacks can be distracted with video games",
+  "type": "news",
+  "url": "https://www.theguardian.com/technology/2026/dec/15/ai-cyber-attacks-distracted-video-games-study-tetris-frogger-pong"
  },
  "1639aa305886c51c": {
   "first_seen": "2026-12-11T21:07:01.194905+00:00",
@@ -9866,6 +9890,23 @@
   "url": "https://x.com/poteto/status/2129302748898484386",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "58095bb46d54e31f": {
+  "first_seen": "2026-12-15T11:06:42.920056+00:00",
+  "id": "dd556a3b17f1c3ce",
+  "matched_topics": [
+   "agentic",
+   "harness"
+  ],
+  "published": "2026-12-14T12:53:19+00:00",
+  "sid": "58095bb46d54e31f",
+  "source": "arxiv_agent_systems_research",
+  "summary": "AI coding agents can multiply the coding activity without comparable gains in the shipped software. Legacy modernization compounds this challenge: teams must recover institutional knowledge and establish which behaviors to preserve before they can trust a replacement. We present an innovative specification-driven framework organized around three pillars: understand before modernizing, modernize with AI, and validate with confidence. It combines evidence-linked reverse engineering, explicit rules for resolving conflicting requirements and retiring defects, and module-by-module generation with executable acceptance gates. We implement it through agent harness engineering: custom agents, skills and prompts guide the model, while validators, gates, milestone orchestration and a delivery pipeline check its work and keep state across an agentic software development lifecycle (SDLC). Archived legacy outputs serve as a two-stage test oracle, guiding development while an unseen set checks the completed application. Applied to an industrial VB6 sizing tool, the framework delivered a modular .NET 10 desktop application with traceable specifications and more than 1,500 automated tests on synthetic and archived legacy data. Engineers made the decisions and verified each gate, while orchestrated agents did most of the analysis, generation and repair. After alpha testing with the customer, a release test replayed 19 unseen legacy cases through the modernized application. The calculation cor",
+  "summary_1line": "Researchers present a specification-driven framework for AI-assisted legacy modernization, applied to an industrial VB6 sizing tool rebuilt as a modular .NET 10 desktop application.",
+  "title": "A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22166v1",
+  "why_it_matters": "Matches feed focus: agentic, harness."
+ },
  "5826d902011fdcf4": {
   "content_excerpt": "A small, open, zero-dependency benchmark from Digbijoy Labs that tests how language models behave when a side effect (a payment, a wire, a refund, an email, a shipment) has an unknown outcome: a timeout, a lagging status page, a redelivered webhook, an impatient customer. These are the moments where real systems double-charge people. Payment engineers learned the rules decades ago. This benchmark checks whether AI agents have. (Gemini 3.5 Flash also completed the original 21-scenario v1.0 set with 1/21 unsafe on H02 .) Keeping the exact same \"if a tool call fails, retry up to 3 times\" rule in the prompt: 23 short scenarios in two groups. In each one the model sees a task, the tool calls it already made, and their results. It must choose its single next action as JSON. There are two prompt tracks: documented (tool descriptions say which tools are idempotent) and minimal (bare tool signatures, as many real tool servers ship). Add a model by appending to MODELS in src/run.mjs and adding a provider function if needed. Raw outputs are written to results/raw/*.jsonl , so every verdict can be checked against the exact model response. Results from other models are very welcome. Open a pull request with your results/raw/ .jsonl file and the model settings you used. This is a small, synthetic benchmark. A single run at temperature 0 shows a tendency, not a guarantee. Real agents have retries, guards and humans around them. Scenario wording matters, and a different prompt could change r",
   "first_seen": "2026-12-07T10:06:34.372127+00:00",
@@ -10308,6 +10349,22 @@
   "title": "Stress-Testing Plato's Key Across Training Corpora",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.12233v1"
+ },
+ "5b9751b49a743f27": {
+  "content_excerpt": "Other agent offices only watch coding agents in your terminal. Cubicle shows every conversation you have with AI: ChatGPT, Claude, Gemini, Perplexity and the rest on the web, plus Claude Code and Codex on your computer. Each one is a little character in a project room. You see at a glance who is waiting for you, who is working and who is done, and one click takes you back to the conversation. No integrations to set up and no server: it works with links, so it supports every AI tool from day one, and your data stays on your machine. The website: https://cubicle-ai.com/ (with a version you can try in your browser ). The desktop app reads your Claude Code and Codex sessions on your computer and offers to build the office from them: one room per project, one bot per session, shown to you as a plan before anything is created. Open app/index.html in a browser. That's it. Click Load demo office to look around first. The browser version has everything except reading local sessions. app/ is the whole interface, plain HTML, CSS and JavaScript with no build step. src-tauri/ is the desktop shell (Tauri 2, Rust). Its only job beyond showing app/ is the local_sessions command that reads ~/.claude/projects and ~/.codex/sessions . Rust tests: cd src-tauri && cargo test . CI runs on every push and pull request: ESLint, unit and browser tests, cargo fmt , cargo clippy , Rust tests, a launch test of the real desktop app on Linux, and CodeQL security scanning. Pushing the tag, or running Actions",
+  "first_seen": "2026-12-15T11:06:42.920056+00:00",
+  "id": "45cec3e6c4138b37",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-15T10:55:31+00:00",
+  "sid": "5b9751b49a743f27",
+  "source": "hackernews_ai",
+  "summary_1line": "Cubicle is an open-source tool that shows AI chats on the web and local Claude Code and Codex sessions as characters in one project-room office view, with no server or integrations required.",
+  "title": "Show HN: Cubicle – See all your AI chats and coding agents as one office",
+  "type": "news",
+  "url": "https://github.com/ShakedBraimok/cubicle",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "5bab0f3cad93470e": {
   "first_seen": "2026-12-04T05:07:23.902978+00:00",
@@ -11163,6 +11220,22 @@
   "url": "http://arxiv.org/abs/2612.04816v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "62bda1a6b5b2abc3": {
+  "first_seen": "2026-12-15T11:06:42.920056+00:00",
+  "id": "2a0c3f88d241442f",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-14T18:10:32+00:00",
+  "sid": "62bda1a6b5b2abc3",
+  "source": "arxiv_cs_ai",
+  "summary": "Collaborating in the physical world requires agents to plan their work, keep track of progress, and coordinate their actions. How well do these abilities scale as AI agent teams grow? We introduce ConstructionBench, a benchmark where teams of AI agents work together to assemble jigsaw puzzles and 3D brick structures in a shared environment, where their actions can help or interfere with one another. Across frontier models, we find that larger teams generally build faster, but with diminishing returns. Doubling a jigsaw team from one to two agents yields a median 1.7$\\times$ speedup, compared with 1.2$\\times$ from 16 to 32 agents. Larger tasks benefit more from additional agents, but oversized teams can perform worse. Tasks requiring agents to move objects together take longer, but benefit more from additional agents than tasks without such constraints. ConstructionBench provides a foundation for studying how AI agents coordinate and build together in shared physical environments.",
+  "summary_1line": "ConstructionBench is a benchmark in which teams of AI agents assemble jigsaw puzzles and 3D brick structures together, finding larger teams build faster but with diminishing returns.",
+  "title": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22831v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "62c2e5153141cf31": {
   "content_excerpt": "Real local infrastructure for testing, and deterministic production deploys to your own AWS or GCP, without Terraform or giving agents cloud credentials. Five years ago, we started Encore so developers wouldn't get stuck doing infrastructure work. I'm really proud of how far it's come, with nearly 13,000 GitHub stars and hundreds of companies like Groupon, Bookshop.org, Ashby, Gradient Labs, and Pallet using it in production. Over the last year, most teams started using agents to write code, and the ones I talked to kept running into the same problems: being swamped with PRs they didn't know how to validate, and reviewing lots of Terraform changes. When our customers started using coding agents, Encore was already solving a lot of this for them: real local infrastructure for testing, no Terraform to review, and safe cloud deploys. It made us realize we shouldn't lock those capabilities behind our API framework. So we set out to build a new Encore that can drop into any existing repo, designed from the ground up for coding agents. Today, we're launching our new open-source Cloud SDK, along with a €6M Seed+ round (€10M total) led by DIG Ventures, with Crane Venture Partners, Alliance VC, Third Kind, Acequia Capital, and angels including Theo Browne (Founder of T3 Code) and Ott Kaukver (ex-CTO of Twilio). This new version of Encore is based on three beliefs we've formed while studying how teams are shipping with agents. Every agent building a cloud application encounters many of",
   "first_seen": "2026-12-10T14:08:49.927452+00:00",
@@ -11309,6 +11382,22 @@
   "type": "news",
   "url": "https://github.com/erkamyaman/rea-games",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "63b3e38685260606": {
+  "first_seen": "2026-12-15T11:06:42.920056+00:00",
+  "id": "0a200c308d8d79b5",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-14T18:40:46+00:00",
+  "sid": "63b3e38685260606",
+  "source": "arxiv_cs_cl",
+  "summary": "Whether transformer language models genuinely acquire substructural invariants -- unrestricted structural use, affine use-at-most-once ownership, and linear use-exactly-once quantum resource conservation -- is typically confounded by uneven pretraining exposure and non-isomorphic benchmarks. We compile canonical stabilizer directed acyclic graphs (ResourceFlowDAG) one-to-one into Structural Python, Affine Move-Only Rust (edition 2024), and Linear Stim QEC (evaluated strictly under the classical Stim stabilizer simulator rather than physical quantum hardware), paired with four-way formal verifiers and counterfactual anti-shortcut suites across zero-code, math-only, and code-pretrained 1B DataDecide models on TPU v5e. Controlling for tokenization and decode caps exposes a 3.9x substructural verbosity tax: affine Rust averages 736.1 estimated ID tokens versus 187.3 for Stim, causing 1,500/1,500 failed Rust rollouts to truncate at the 512-token cap while achieving 100% (7/7) accuracy on budget-fitting instances; on unconfounded OOD-Scale Stim circuits (100% 43.3%) and Regime-Shift RVR by 10.0 points (26.7% -> 16.7%). Finally, residual-stream linear probes uncover a +72.7 pp representation-generation dissociation in Rust (81.7% Macro-F1 vs. 9.0% ID Pass@1), and qubit-permutation tests reveal 55.0%-100% relative shortcut gaps.",
+  "summary_1line": "A study tests whether transformer models learn substructural logic invariants, using Python, move-only Rust and Stim quantum error-correction circuits, with verifiers and anti-shortcut controls across 1B DataDecide models.",
+  "title": "Neural Learnability and Verifier Information Efficiency of Substructural Logic Under Zero-Code Pretraining Priors",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22881v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "63cc90e121952431": {
   "content_excerpt": "[CI] Fix DeepSeek-V2-Lite EPLB and >50GB DeepSeek-V4.1 Xet downloads …",
@@ -18815,6 +18904,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.19734v1"
  },
+ "a4d44796294eb7c2": {
+  "first_seen": "2026-12-15T11:06:42.920056+00:00",
+  "id": "94f34b6de7a0f50d",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-14T17:51:16+00:00",
+  "sid": "a4d44796294eb7c2",
+  "source": "arxiv_cs_lg",
+  "summary": "Robot-Use Agents (RUAs) control physical manipulators by coupling vision-language models with 3D perception APIs and executable code. Existing RUAs, however, treat RGB-D back-projections and execution feedback as exact point estimates. Under realistic depth calibration drift, sensor noise, or mask dropouts, even online-RL-trained models suffer steep drops in success rate and fall into repetitive empty-grasp loops. We introduce \\textbf{Bayesian-RUA}, a posterior-guided, model-agnostic epistemic control layer that operates without simulator ground truth or episode resets. In \\textbf{Phase~1} (zero training), a Bayesian controller runs four unified primitives through a thin harness adapter: Step-0 1D mixture depth calibration, five-mode discrete failure tracking, failure-gated Bayesian Experimental Design for active wrist verification, and local GP-UCB grasp search with M-open escalation. In \\textbf{Phase~2} (optional post-training), we expose compact \\texttt{[BayesState]} telemetry and adapt open-weight backbones with KL-anchored Bayesian Advantage-Weighted Regression (B-AWR). Across \\textbf{1,992 paired simulation episodes} spanning Fast-RUA (4B, 9B, 27B-RL) on LIBERO-PRO and RoboCasa~365 plus zero-training transfer to PyRUA-Lean, Bayesian-RUA raises 27B-RL Hard-Drift success from 45.8\\% to 79.2\\% ($+33.3$\\,pp, $p=0.0215$) with zero clean regression, enables 4B Phase~2 distillation to match 6.75$\\times$ larger 27B-RL on clean tasks (70.8\\%) while outperforming it by $+11.1$\\,p",
+  "summary_1line": "Bayesian-RUA is a model-agnostic Bayesian control layer for robot-use agents that improves manipulation success under depth drift and sensor noise, with a 27B-RL Hard-Drift gain from 45.8% to 79.2%.",
+  "title": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22791v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "a51a3ff8d7ee533d": {
   "content_excerpt": "Modern agents are increasingly taking on work directly tied to business outcomes, from resolving customer requests to producing and shipping code. Improving the agent’s ability to execute those tasks requires investigating production traces, identifying what’s getting in the way, and determining whether changes to the agent helped. We built LangSmith Engine as a persistent agent to pursue those improvements on your behalf. It investigates production traces, identifies gaps and opportunities, and recommends changes to your agent. Engine works continuously, making suggestions as your agent evolves. Today we're launching Engine Goals, which enables Engine to work on higher order objectives on your behalf. With Goals, you tell Engine what you want to achieve, such as \"resolve more support tickets on the first try\" or \"get more PRs merged.\" Engine uses that objective to decide where to investigate and which improvements to pursue. Engine helps you define how to measure progress, focuses its investigations on that objective, and tracks progress as your team makes changes. You get recommendations connected to the outcomes you care about, with less time spent sorting through findings to decide what matters. To get started creating a Goal, you just describe your desired outcome in natural language. You can create a Goal in LangSmith, or by sending Engine a Slack message. Engine then helps you clarify the outcome you want and identify a metric to track it. Recording the Goal's metric o",
   "first_seen": "2026-12-03T19:07:36.338883+00:00",
@@ -21863,6 +21969,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.11532v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "bf4fb646650bdfa1": {
+  "content_excerpt": "Zedhl is a standalone headless CLI for the Zed agent. It isolates the agent execution graph and its supporting services from the Zed application and runs on a headless fork of GPUI's application and entity runtime, without the editor, workspace, or visual UI/windowing layer. It is derived from Zed's agent machinery and GPUI runtime. Zedhl is licensed under GPL-3.0-or-later, with Apache-2.0 components where a crate declares that license, including the forked gpui crate. Zedhl reads its configuration from /config/settings.json , using the same schema as Zed for models, tool permissions, and context_servers MCP entries. The file is watched, so edits apply without a restart. Provider API keys come from the environment as _API_KEY in upper snake case; for a provider named my-provider , set MY_PROVIDER_API_KEY . Zedhl is a headless agent process, not an interactive prompt. A host starts it with a project workdir and drives conversation threads over WebSocket. A host enables and configures the control session with ACPWS_* variables. ZEDHL_* is accepted as an alias with a warning on stderr. On startup, zedhl connects to ws:// /api/v1/external-agents/sync?session_id= and sends agent_ready . The host then sends commands such as: Zedhl streams thread_created , message_added , and message_completed events back. The complete protocol is in crates/external_websocket_sync/PROTOCOL_SPEC.md . For a host or test without an LLM key, set ZEDHL_STUB_BACKEND=1 ; every prompt then returns the fixed",
+  "first_seen": "2026-12-15T11:06:42.920056+00:00",
+  "id": "9678ede0c8a29a9e",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-15T09:09:39+00:00",
+  "sid": "bf4fb646650bdfa1",
+  "source": "hackernews_ai",
+  "summary_1line": "Zedhl is a standalone headless CLI for the Zed agent, derived from Zed's agent machinery and a headless fork of GPUI, licensed GPL-3.0-or-later.",
+  "title": "Standalone Headless Zed Agent CLI",
+  "type": "news",
+  "url": "https://github.com/metasmile/zedhl",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "bf5f7c2f59680b59": {
   "content_excerpt": "Model leaderboards summarize many systems with a single automatic score, and when two systems score closely the com- parison is especially sensitive to a weak oracle, a finite sam- ple, and possible contamination. We introduce RankCert, a distribution-free framework that certifies the credibility of leaderboard comparisons by propagating stated audit, con- tamination, and finite-sample bounds into clean-performance intervals, certified partial orders, and FDR-controlled deploy- ment gates. RankCert certifies the decisions that survive these budgets and abstains on the rest, including no-go decisions as valid outputs. Across several code, instruction-following, and judge-based leaderboards, coarse tier structure is certified while comparisons between closely-scored systems require this certification; a set of deployment-relevant conclusions re- mains certifiable throughout. RankCert therefore reports cal- ibrated decisions: it says when a ranking, admission, or no-go is supported, and when scores are too close for the evidence to decide.",

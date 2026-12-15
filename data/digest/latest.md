@@ -5,137 +5,143 @@ Focus: AI Platform Engineering
 ## 1. a0lite: Agent Zero Lite - the most efficient AI agent
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/agent0ai/a0lite
-- Score: 4.16 | Reliability: 1.0
+- Score: 4.025 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. car-negotiation-skill: 1 new agent skill on GitHub
+## 2. matter: The best way to control Claude Code, Codex and more from any computer or phone
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/IdentityCop/car-negotiation-skill
-- Score: 3.759 | Reliability: 1.0
+- URL: https://github.com/current/matter
+- Score: 3.676 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, codex, claude code.
+
+## 3. Standalone Headless Zed Agent CLI
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/metasmile/zedhl
+- Score: 3.36 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 3. DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.22714v1
-- Score: 3.246 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 4. Show HN: Cubicle – See all your AI chats and coding agents as one office
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/ShakedBraimok/cubicle
+- Score: 3.357 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 4. ArtRL: Adaptively Rewriting Tasks Online for Agentic RL
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.21970
-- Score: 3.203 | Reliability: 1.0
+## 5. A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.22166v1
+- Score: 3.318 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic, harness.
 
-## 5. [AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use
+## 6. Distilling 45k AI-detector scans to a 294MB CPU ONNX model (and an INT8 bug)
+- Type: news | Source: hackernews_ai
+- URL: https://sloptotal.com/research/distilling-45k-ai-detector-scans-cpu-onnx-2026/
+- Score: 3.166 | Reliability: 1.0
+- Why it matters: 
+
+## 7. [AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use
 - Type: news | Source: latent_space
 - URL: https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/
-- Score: 3.176 | Reliability: 1.0
+- Score: 3.084 | Reliability: 1.0
 - Why it matters: 
 
-## 6. Weight-Space Programming Needs a Standard Library
+## 8. ConstructionBench: How Does Collaborative Visual Construction Scale?
 - Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.22773v1
-- Score: 3.166 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.22831v1
+- Score: 2.957 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 7. This is definitely worth a read if you're exploring automatically approving / merging agent PRs.
+## 9. This is definitely worth a read if you're exploring automatically approving / merging agent PRs.
 - Type: opinion | Source: x_bholmesdev
 - URL: https://x.com/BHolmesDev/status/2132658590620221781
-- Score: 3.069 | Reliability: 0.9
+- Score: 2.95 | Reliability: 0.9
 - Why it matters: Matches feed focus: agent, eval, claude code.
 
-## 8. How I use Claude Code to build apps
+## 10. How I use Claude Code to build apps
 - Type: opinion | Source: x_addyosmani
 - URL: https://x.com/addyosmani/status/2132737146096353512
-- Score: 3.065 | Reliability: 1.0
+- Score: 2.938 | Reliability: 1.0
 - Why it matters: Matches feed focus: claude code.
 
-## 9. Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend
+## 11. Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash
-- Score: 2.945 | Reliability: 1.0
+- Score: 2.936 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 10. GPT-6.3 Astra
-- Type: news | Source: simon_willison
-- URL: https://simonwillison.net/2026/Dec/11/gpt-63-astra/
-- Score: 2.072 | Reliability: 1.0
+## 12. Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.22791v1
+- Score: 2.933 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 13. Neural Learnability and Verifier Information Efficiency of Substructural Logic Under Zero-Code Pretraining Priors
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.22881v1
+- Score: 2.887 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 14. Programmatic Inference: Compiling Requests into Self-Verifying Programs
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/ibm-research/programmatic-inference
+- Score: 2.872 | Reliability: 1.0
 - Why it matters: 
 
-## 11. Provenance Tracing for World Models: Was This Agent Trained in My World Model?
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.22953v1
-- Score: 3.112 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
+## 15. GPT-6.3 Astra is a beast at video creation and 3D modeling
+- Type: news | Source: simon_willison
+- URL: https://simonwillison.net/2026/Dec/13/astra-is-a-beast/
+- Score: 2.807 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, codex.
 
-## 12. Multi-Agent Differentiable Simulators
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.22657v1
-- Score: 3.002 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
+## 16. The guide to real-time data processing tools in 2027
+- Type: news | Source: databricks_blog
+- URL: https://www.databricks.com/blog/guide-real-time-data-processing-tools-2027
+- Score: 2.033 | Reliability: 1.0
+- Why it matters: 
 
-## 13. tencent/LIVoice-Simul-4B released on Hugging Face
+## 17. Windows Sandboxes: a window into the software that powers the world
+- Type: news | Source: modal_blog
+- URL: https://modal.com/blog/windows-sandboxes-available-beta
+- Score: 2.033 | Reliability: 1.0
+- Why it matters: 
+
+## 18. tencent/LIVoice-Simul-4B released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/LIVoice-Simul-4B
-- Score: 2.024 | Reliability: 1.0
+- Score: 1.941 | Reliability: 1.0
 - Why it matters: 
 
-## 14. langgraph-checkpoint==4.4.0
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0
-- Score: 1.989 | Reliability: 1.0
-- Why it matters: 
-
-## 15. codex 0.178.0-alpha.5.2
+## 19. codex 0.178.0-alpha.5.1
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5.2
-- Score: 1.945 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.5.1
+- Score: 1.902 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 16. How to implement data retention policies with Auto-TTL
-- Type: news | Source: databricks_blog
-- URL: https://www.databricks.com/blog/how-implement-data-retention-policies-auto-ttl
-- Score: 1.94 | Reliability: 1.0
-- Why it matters: 
+## 20. How Anthropic's engineers turn ideas into AI agents
+- Type: news | Source: claude_field_notes
+- URL: https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents
+- Score: 1.727 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 17. sqlite-utils 4.4
-- Type: release | Source: simon_willison
-- URL: https://simonwillison.net/2026/Dec/14/sqlite-utils/
-- Score: 1.908 | Reliability: 1.0
-- Why it matters: 
+## 21. NeurIPS 2026 Keynote - Evals: The Rest of the Iceberg and Horizons to Explore
+- Type: news | Source: eugene_yan
+- URL: https://eugeneyan.com/speaking/neurips-2026
+- Score: 1.698 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 18. Any Image, Any GPU, One Command
-- Type: news | Source: modal_blog
-- URL: https://modal.com/blog/any-image-any-gpu
-- Score: 1.823 | Reliability: 1.0
-- Why it matters: 
-
-## 19. vllm v0.36.0rc0
+## 22. vllm v0.36.0rc0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc0
-- Score: 1.76 | Reliability: 1.0
+- Score: 1.659 | Reliability: 1.0
 - Why it matters: 
 
-## 20. Easing power grid congestion
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
-- Score: 1.641 | Reliability: 1.0
+## 23. langgraph-checkpoint-conformance==0.0.3
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointconformance%3D%3D0.0.3
+- Score: 1.507 | Reliability: 1.0
 - Why it matters: 
 
-## 21. From pilot to production: What it takes to deploy AWS Quick at enterprise scale
-- Type: news | Source: aws_ml_blog
-- URL: https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/
-- Score: 1.312 | Reliability: 1.0
-- Why it matters: 
-
-## 22. claude-code v2.1.345
+## 24. claude-code v2.1.346
 - Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.345
-- Score: 1.248 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 23. claude-agent-sdk-python v0.2.191
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.191
-- Score: 1.015 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.346
+- Score: 1.47 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval, claude code.
