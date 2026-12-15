@@ -94,6 +94,11 @@
   "brief_source": "cfe5d499094934af",
   "written_at": "2026-12-08T22:07:50.344183+00:00"
  },
+ "f1eed586489adc73": {
+  "brief": "Dense sliders render a separate generation for each edit strength, so they cost many times more than a single edit even though the frames are highly redundant. SliderField addresses this by treating the velocities on the strength-by-denoising-step grid as a smooth field, fitting a Gaussian random field during sampling to predict the velocities of skipped cells from computed ones. The field's uncertainty decides which cells the network evaluates next. Tested on image and video models, with one- and two-attribute sliders and 4 to 50 sampling steps, it uses about four to five times fewer model calls. At the same cost, its output is 3.5 to 27 times closer to the fully computed slider than the best step-caching method, and it produces fewer double exposures than interpolating between keyframes. Participants in a human study preferred it overall over the accelerated baselines.",
+  "brief_source": "1f341e568323e96b",
+  "written_at": "2026-12-15T14:09:25.735927+00:00"
+ },
  "f217562206f8d659": {
   "brief": "The authors describe SPELL, a system that supports planning for authorized red-team cyber assessments, with a Colored Petri Net encoding capability requirements and outcomes and a schema-driven property graph recording target knowledge. Typed capability tokens connect the two, while deterministic routines check bindings and search category-level dependencies, and LLMs assist with extraction and candidate selection. Historical LLM planning agreement against an enumerator-derived reference ranges from 32% to 68%, which the authors state does not measure validated correctness. A 24-case finite diagnostic found infeasible proposals from both the unchanged enumerator and GPT-4o. The authors note that production contract validation, binding preservation through execution, and integrated temporal revalidation remain outstanding.",
   "brief_source": "a7769a093624cf32",
