@@ -164,6 +164,11 @@
   "brief_source": "4b1b787c13618926",
   "written_at": "2026-12-10T03:11:49.810856+00:00"
  },
+ "1a4883f965b85a12": {
+  "brief": "claude-agent-sdk-python 0.2.194는 새 옵션 두 가지를 추가했다. wait_for_background_agents를 켜면 receive_response()가 ResultMessage 이후에도 백그라운드 서브 에이전트가 끝날 때까지 계속 읽으며 결과를 전달한다. 이 옵션이 없으면 disconnect() 시 Claude가 시작한 백그라운드 작업이 조용히 유실될 수 있었으며, 실행 중인 CLI를 중단해야 할 때는 SDK가 경고를 로그로 남긴다. ask_when_auto_mode_cannot_check는 auto 권한 모드에서 CLI가 안전 검사에 접근하지 못할 때 거부되던 도구 호출을 context.auto_mode_unchecked를 True로 설정해 can_use_tool로 넘겨 사람이 결정하게 하며, 기본값은 꺼짐이다. 또한 receive_response()나 receive_messages() 루프가 메시지를 처리하는 중에 disconnect()를 호출해도 anyio.ClosedResourceError가 발생하지 않도록 고쳤고, 번들된 Claude CLI는 2.1.345에서 2.1.347로 올렸다.",
+  "brief_source": "a6f3c9377fd47279",
+  "written_at": "2026-12-15T01:11:21.294874+00:00"
+ },
  "1a5607ec421d2b37": {
   "brief": "과거 상담 사례를 검색해 감정 지원 응답을 생성하는 RAG는 사례 전체의 의미 유사도에 의존하는데, 이는 사건과 주제의 겹침이 우선되어 같은 인지적 문제를 다루는 사례가 검색된다는 보장이 없다. 이 논문은 인지 왜곡이 식별되는 사례를 위한 Co-RAG를 제안한다. Co-RAG는 검색 단위를 세분화된 인지 왜곡 단위로 재정의하고, 이를 사람이 작성한 응답의 순서 있는 지원 전략 시퀀스와 원문 근거로 연결한다. 새 게시글에서 이런 단위를 찾아 대응하는 항목을 검색하고, 그 시퀀스를 선택적인 구성 가이드로 활용한다. PsyQA에서 직접 생성, Naive-RAG, LightRAG보다 자동 평가에서 앞서고 블라인드 평가에서도 전반적 품질 평균 순위가 가장 좋았으며, ESConv와 SMILEChat 전이 실험에서는 대화 맥락이 충분할 때 가장 일관된 개선을 보였다. 응답 생성기를 과제별로 파인튜닝하지는 않았다.",
   "brief_source": "e40c54bcd47bdbbe",

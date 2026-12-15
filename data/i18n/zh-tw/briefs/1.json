@@ -164,6 +164,11 @@
   "brief_source": "4b1b787c13618926",
   "written_at": "2026-12-10T03:14:05.699386+00:00"
  },
+ "1a4883f965b85a12": {
+  "brief": "claude-agent-sdk-python v0.2.194 新增 wait_for_background_agents 選項。啟用後，receive_response() 會在收到 ResultMessage 之後繼續讀取，直到背景子代理執行完畢並回傳結果，避免 disconnect() 時遺失 Claude 啟動的背景工作；SDK 也會在必須停止仍在執行的 CLI 時記錄警告。另一個新選項 ask_when_auto_mode_cannot_check 針對自動權限模式：當 CLI 無法連上安全檢查時，原本需要檢查的工具呼叫會被拒絕，啟用此選項後則會交給 can_use_tool，並將 context.auto_mode_unchecked 設為 True，由人工決定，預設為關閉。錯誤修正方面，在 receive_response() 或 receive_messages() 迴圈處理訊息時呼叫 disconnect()，不再拋出 anyio.ClosedResourceError，迴圈會正常結束。此外，內建的 Claude CLI 由 2.1.345 更新至 2.1.347。",
+  "brief_source": "a6f3c9377fd47279",
+  "written_at": "2026-12-15T01:12:01.854112+00:00"
+ },
  "1a5607ec421d2b37": {
   "brief": "檢索增強生成可利用歷史支持案例來產生情緒支持回應，但完整案例之間的語意相似度只是間接的檢索目標，事件與主題的重疊可能佔主導，無法確保檢索到的案例處理的是相同的認知問題。研究提出 Co-RAG，針對可辨識認知扭曲的案例，不是為完整案例加上標籤，而是把每個可檢索條目重新定義為細粒度的認知扭曲單元，並透過來源證據連結到人類回應中依序排列的支持策略序列。面對新貼文時，系統會辨識這類單元、檢索對應條目，並將其策略序列作為可選的組織性指引。在 PsyQA 上，Co-RAG 的自動評估優於直接生成、Naive-RAG 與 LightRAG，盲測評估中的整體品質平均排名也最佳。在英文 ESConv 與中文 SMILEChat 的遷移實驗中，當有足夠的對話上下文時增益最為一致，且無需對回應生成器進行特定任務的微調。",
   "brief_source": "e40c54bcd47bdbbe",
