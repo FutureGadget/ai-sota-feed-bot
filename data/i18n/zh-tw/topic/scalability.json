@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/scalability",
-  "source_hash": "21526e9bb8f8bbacda5449af0483137b6e157f8f98bde33db5d6c47d1d61c223",
-  "translated_at": "2026-12-11T18:19:58.245512+00:00",
+  "source_hash": "bf7fe64f424a8d770cc3f00db966aaa3ce9bfbf86ba8ffb808d2ae36e697b85e",
+  "translated_at": "2026-12-16T18:19:26.903385+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "scalability",
@@ -36,7 +36,7 @@
       "key": "concurrent-serving",
       "title": "同時服務多個代理，且不浪費填充開銷",
       "summary": "分頁式 KV cache 與緊密打包批次處理，讓多個並行代理共用批次時，首個 token 時間維持平穩；但共用同一個快取 slot 的代理會互相逐出前綴，等待長達數十秒。",
-      "count": 3
+      "count": 4
     },
     {
       "key": "fleet-density",
@@ -48,10 +48,50 @@
       "key": "durable-state",
       "title": "將代理狀態移入共用的持久儲存",
       "summary": "當多個行程共用代理狀態時，單一檔案儲存會出現停滯；團隊在引擎一致性測試的把關下改用 Postgres，以較高的中位數延遲換取大幅降低的尾端延遲。",
-      "count": 1
+      "count": 2
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-16-dbos-durable-objects",
+      "topic": "scalability",
+      "date": "2026-12-16",
+      "title": "DBOS 新增 durable objects：代理身分與狀態存放於 Postgres，方法即為持久化工作流程",
+      "theme": "durable-state",
+      "html": "<p>DBOS 發布 durable objects，以開源形式提供 Python、TypeScript 和 Go 版本。durable object 和一般物件一樣具有身分、狀態與方法，其狀態持久化於 Postgres，方法則是持久化工作流程。</p>\n<p>DBOS 的論點是，對於永不結束的代理而言，單一長時間執行的工作流程並不適合：對話歷史存在於一個必須持續執行的工作流程之中。採用 durable object 後，由實體保存狀態，每個方法可獨立執行，時間從數毫秒到數個月皆可。</p>\n<ul><li><strong>基礎架構：</strong>在應用程式內部執行並使用 Postgres，無須另外部署其他元件。</li><li><strong>模型：</strong>採用 Orleans 和 Akka 的 actor 模式。</li></ul>\n<p>這篇文章是產品發表公告，未提供基準測試。對已經在使用 Postgres 的團隊而言，它提供了每個代理一份狀態的基本元件。</p>",
+      "evidence": [
+        {
+          "sid": "b432e337de2bece0",
+          "title": "Durable Objects: Build AI Agents That Can Run Forever"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-orchestration",
+          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-bigrabbit-right-sized-batching",
+      "topic": "scalability",
+      "date": "2026-12-16",
+      "title": "BigRabbit 依專家快取之後剩餘的 GPU 記憶體決定批次大小，表現優於 continuous batching",
+      "theme": "concurrent-serving",
+      "html": "<p>在消費級 GPU 上自行代管的 MoE 模型，只會在 GPU 上保留專家快取，而專家快取與請求狀態會爭用記憶體。因此，解碼吞吐量會在中間的某個批次大小達到峰值，且該批次大小會隨上下文變長而縮小。序列式執行最多會損失 6.35 倍吞吐量，資料中心式的 continuous batching 則最多損失 1.86 倍。</p>\n<p>BigRabbit 根據兩個工作負載參數預測專家未命中，並在線上追蹤最佳批次大小，且能在請求狀態與專家快取之間移動 GPU 記憶體而不需複製。多餘的請求會暫停並移到主機記憶體，而不必重新計算。</p>\n<ul><li><strong>結果：</strong>在三款消費級 GPU 與 35B 至 320B 的模型上，解碼吞吐量最高達最快的開源基準 Strata 的 1.75 倍。</li><li><strong>多代理建置：</strong>比調校後的 Strata 快 1.13 倍。</li></ul>\n<p>在本地 MoE 模型上，更高的並行度不一定更快。</p>",
+      "evidence": [
+        {
+          "sid": "5682476f4c6b745d",
+          "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-12-08-vllm-sleep-checkpoint",
       "topic": "scalability",
@@ -257,8 +297,8 @@
       "title": "Postgres as the agent memory layer: JSONB, HNSW vectors, and row-level locking"
     }
   ],
-  "entry_count": 9,
-  "latest_entry_date": "2026-12-08",
+  "entry_count": 11,
+  "latest_entry_date": "2026-12-16",
   "solutions": [
     {
       "slug": "agent-sandboxing",
@@ -268,6 +308,14 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "b432e337de2bece0",
+      "title": "Durable Objects: Build AI Agents That Can Run Forever"
+    },
+    {
+      "sid": "5682476f4c6b745d",
+      "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching"
+    },
     {
       "sid": "acaf7f17f3ed1766",
       "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB"
@@ -305,7 +353,7 @@
       "title": "Beyond Kubernetes at Modal: How to Scale 1 Million Concurrent Sandboxes in Seconds"
     }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-16",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -322,24 +370,28 @@
       "themes[1].summary": "21700417d03f856d",
       "themes[2].summary": "8e1a64c7d4deef29",
       "themes[3].summary": "1ab1a68a6fce9286",
-      "entries[0].title": "85022d06c82e8706",
-      "entries[1].title": "03f03bdfc4916e72",
-      "entries[2].title": "5569e58280def9ed",
-      "entries[3].title": "d64e4a35864ad3cb",
-      "entries[4].title": "c4c8005d8fee93de",
-      "entries[5].title": "7d374ddb2662087c",
-      "entries[6].title": "5d13aedbd1cf8b3b",
-      "entries[7].title": "c893d8ee23264f88",
-      "entries[8].title": "17c45cce8cc51026",
-      "entries[0].html": "ac258502957fb8d0",
-      "entries[1].html": "dc370fdb7c9d5706",
-      "entries[2].html": "b5170a58aa191a9e",
-      "entries[3].html": "4c2310ce0dcca69e",
-      "entries[4].html": "5fbc70d578717b33",
-      "entries[5].html": "75a7a8c57c65876e",
-      "entries[6].html": "e2545a77e2904191",
-      "entries[7].html": "fc811bfd009f954f",
-      "entries[8].html": "361a6ba8da8e59e4"
+      "entries[0].title": "6cd3911ba8417829",
+      "entries[1].title": "478d6c56e82dfbba",
+      "entries[2].title": "85022d06c82e8706",
+      "entries[3].title": "03f03bdfc4916e72",
+      "entries[4].title": "5569e58280def9ed",
+      "entries[5].title": "d64e4a35864ad3cb",
+      "entries[6].title": "c4c8005d8fee93de",
+      "entries[7].title": "7d374ddb2662087c",
+      "entries[8].title": "5d13aedbd1cf8b3b",
+      "entries[9].title": "c893d8ee23264f88",
+      "entries[10].title": "17c45cce8cc51026",
+      "entries[0].html": "5229cdfb6c404d3f",
+      "entries[1].html": "eb1c107ce35e3a56",
+      "entries[2].html": "ac258502957fb8d0",
+      "entries[3].html": "dc370fdb7c9d5706",
+      "entries[4].html": "b5170a58aa191a9e",
+      "entries[5].html": "4c2310ce0dcca69e",
+      "entries[6].html": "5fbc70d578717b33",
+      "entries[7].html": "75a7a8c57c65876e",
+      "entries[8].html": "e2545a77e2904191",
+      "entries[9].html": "fc811bfd009f954f",
+      "entries[10].html": "361a6ba8da8e59e4"
     }
   }
 }

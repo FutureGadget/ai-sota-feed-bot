@@ -1,8 +1,8 @@
 {
   "locale": "ru",
   "source_path": "/topic/agent-observability",
-  "source_hash": "a37e524bd37dbd85eda12ebce18324033de08194923551785995433d9448355e",
-  "translated_at": "2026-12-15T18:19:44.693269+00:00",
+  "source_hash": "3004b4d1c7cb15cb0827a9e6bd9d7beb04d6f9d5cb5dc7dacd657178492ad525",
+  "translated_at": "2026-12-16T18:18:52.200986+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-observability",
@@ -30,19 +30,19 @@
       "key": "trace-capture",
       "title": "Сбор полной траектории",
       "summary": "Обвязки, платформы сервинга и CLI теперь нативно выдают спаны агентов через OpenTelemetry, и для текста, и для голоса, но настройки полезной нагрузки, обрезки и хранения по умолчанию зависят от инструмента.",
-      "count": 7
+      "count": 8
     },
     {
       "key": "reading-traces",
       "title": "Как сделать трейсы читаемыми и пригодными для анализа",
       "summary": "Сбор данных больше не узкое место: модели теперь читают трейсы и находят паттерны сбоев, а средства просмотра показывают сессию как единый читаемый поток, а не как дерево спанов.",
-      "count": 8
+      "count": 9
     },
     {
       "key": "agentic-rca",
       "title": "Агенты для анализа первопричин и дежурств",
       "summary": "Агенты для анализа первопричин и триажа в продакшене работают, когда телеметрия заранее скоррелирована, а изменения утверждает человек; бенчмарки показывают, что сквозная точность на задачах дежурств всё ещё низкая.",
-      "count": 13
+      "count": 14
     },
     {
       "key": "telemetry-ownership",
@@ -58,6 +58,61 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-16-saved-sessions-retry-loop",
+      "topic": "agent-observability",
+      "date": "2026-12-16",
+      "title": "Сохранённые сессии кодингового агента объяснили прогон, который прошёл после 339 ошибок при девятикратной стоимости",
+      "theme": "trace-capture",
+      "html": "<p>Кодинговый агент может выполнить задачу и при этом израсходовать почти весь бюджет впустую. Автор статьи предлагает хранить транскрипты сессий, чтобы отлаживать инструменты, инструкции и настройки, от которых зависит следующий запуск.</p>\n<ul><li><strong>Пример:</strong> в бенчмарке RTK автора одна попытка прошла после 339 ошибок подряд и обошлась примерно в 9 раз дороже базового уровня. Траектория показала, что плагин переписывал <code>find</code> в <code>rtk find</code>, тот отклонял флаг и советовал обычный <code>find</code>, а повторная попытка снова переписывалась.</li><li><strong>Хранение:</strong> стандартная очистка в Claude Code удаляет локальные сессии старше 30 дней, включая результаты вызовов инструментов.</li><li><strong>Ограничения:</strong> в транскрипте может не быть вывода инструментов, ранний контекст может быть заменён сжатым резюме, а состояния репозитория для воспроизведения команды может не хватать.</li></ul>\n<p>Автор советует архивировать сессии вместе с итоговым диффом и результатами тестов.</p>",
+      "evidence": [
+        {
+          "sid": "d72c085250e2294c",
+          "title": "Debug the agent, not just the code"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-rca-harness-analysis-split",
+      "topic": "agent-observability",
+      "date": "2026-12-16",
+      "title": "В агентном анализе первопричин результаты на 30 моделях зависят от того, кто проводит анализ — модель или обвязка",
+      "theme": "agentic-rca",
+      "html": "<p>В контролируемом исследовании проверяют, должен ли RCA-агент сам анализировать сырую телеметрию, запуская код, или проверять свидетельства, которые обвязка уже вычислила. Для этого взяли 47 случаев с инъекцией сбоев из трёх микросервисных систем RCAEval и три режима доступа:</p>\n<ul><li>без телеметрии;</li><li>постоянная песочница Python с доступом к сырым данным;</li><li>инструменты только для чтения, которые показывают ранжирование метрик по BARO, статистическому методу RCA, без его итогового решения.</li></ul>\n<p>Один BARO служит эталоном без LLM. Авторы прогнали 17 локальных моделей из семи семейств и 13 размещённых моделей.</p>\n<p>Вывод авторов: результат нельзя объяснять только возможностями модели, а распределение аналитической работы между моделью и обвязкой нужно оценивать как проектное решение. В аннотации нет оценок по режимам, поэтому перед выбором подхода стоит прочитать саму статью.</p>",
+      "evidence": [
+        {
+          "sid": "a40b0e417c7a8e49",
+          "title": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-16-mlflow-issue-detection",
+      "topic": "agent-observability",
+      "date": "2026-12-16",
+      "title": "MLflow Issue Detection группирует сбои в продакшен-трассах в кластеры и ранжирует их для разбора разработчиком",
+      "theme": "reading-traces",
+      "html": "<p>Databricks представила Issue Detection на базе MLflow. Инструмент по расписанию обрабатывает новые продакшен-трассы, группирует связанные сбои в кластеры, объединяет дубликаты, ранжирует проблемы по серьёзности, предлагает первопричины и исправления и отслеживает регрессии.</p>\n<ul><li><strong>Цель:</strong> сбои, которые пропускают эталонные наборы оценок, в том числе скрытые за ответом HTTP 200: качество ответа, настроение пользователя, эффективность использования токенов, повторные вызовы инструментов.</li><li><strong>Цикл:</strong> трассировка, обнаружение, проверка и исправление, мониторинг. Найденные закономерности становятся новым покрытием оценок.</li><li><strong>Хранение:</strong> в Databricks трассы попадают в таблицы Delta в Unity Catalog в облачном хранилище клиента, и к ним можно обращаться через SQL.</li></ul>\n<p>Решение о том, какие проблемы исправлять, по-прежнему принимает разработчик. В публикации нет данных о precision и recall кластеризации, поэтому перед превращением кластеров в eval-кейсы стоит вручную проверить выборку.</p>",
+      "evidence": [
+        {
+          "sid": "46d723742f05168c",
+          "title": "Building self-improving agents with Issue Detection powered by MLflow"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
     {
       "id": "2026-12-15-whatsapp-waops-alert-investigation",
       "topic": "agent-observability",
@@ -772,8 +827,8 @@
       "title": "A parallel subagent's test escaped an unsandboxed Mac and spoke aloud on the host"
     }
   ],
-  "entry_count": 38,
-  "latest_entry_date": "2026-12-15",
+  "entry_count": 41,
+  "latest_entry_date": "2026-12-16",
   "solutions": [
     {
       "slug": "agent-tracing",
@@ -783,6 +838,18 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "d72c085250e2294c",
+      "title": "Debug the agent, not just the code"
+    },
+    {
+      "sid": "a40b0e417c7a8e49",
+      "title": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis"
+    },
+    {
+      "sid": "46d723742f05168c",
+      "title": "Building self-improving agents with Issue Detection powered by MLflow"
+    },
     {
       "sid": "870d1cab63ae4fc0",
       "title": "Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp"
@@ -936,7 +1003,7 @@
       "title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in Microservice Failure Diagnosis"
     }
   ],
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -955,82 +1022,88 @@
       "themes[2].summary": "e2c168a1d4870f25",
       "themes[3].summary": "1cd55deaec0c9f43",
       "themes[4].summary": "6563ced17e80030a",
-      "entries[0].title": "f273982ac6d9d0bd",
-      "entries[1].title": "1bb2950d071f84fe",
-      "entries[2].title": "2d168c3dcab3fb38",
-      "entries[3].title": "599d455b4c1e1cad",
-      "entries[4].title": "54bf932746ebddba",
-      "entries[5].title": "34882b32ebf5e743",
-      "entries[6].title": "cd63521e849da288",
-      "entries[7].title": "0b3da6dcb646b7dc",
-      "entries[8].title": "46d502846c11d69f",
-      "entries[9].title": "a2860f4c3b0d520a",
-      "entries[10].title": "86960280949ad816",
-      "entries[11].title": "17153bcb279ba3f7",
-      "entries[12].title": "313167a5d4f002f2",
-      "entries[13].title": "8137e4b8808cee00",
-      "entries[14].title": "3840153d34b695a2",
-      "entries[15].title": "c95b4888c3227f90",
-      "entries[16].title": "cc23fd0169666739",
-      "entries[17].title": "dc3d162b00bc23d5",
-      "entries[18].title": "b89f014f74997562",
-      "entries[19].title": "72c520959fd5d712",
-      "entries[20].title": "70c98f90ebba0ce8",
-      "entries[21].title": "fb638cfbd511ecc1",
-      "entries[22].title": "a45ac68a79dc8c3d",
-      "entries[23].title": "3e97e7246e756e1e",
-      "entries[24].title": "0f9470411c6da922",
-      "entries[25].title": "b52e2b2d23dd3b6c",
-      "entries[26].title": "06b36632d6df7461",
-      "entries[27].title": "1420849d81a8c100",
-      "entries[28].title": "c0d45224f6c60d02",
-      "entries[29].title": "c57bd4a00423261d",
-      "entries[30].title": "a1cfe73a15b155a9",
-      "entries[31].title": "89b0d5245e62bff6",
-      "entries[32].title": "dff0510ccc93b8ce",
-      "entries[33].title": "a257c89e98c19352",
-      "entries[34].title": "1c3d45393a7a5238",
-      "entries[35].title": "f2db25bb6643eb23",
-      "entries[36].title": "a5f6b36991f6ddfe",
-      "entries[37].title": "b2a87276458d6380",
-      "entries[0].html": "186b27bdff538d93",
-      "entries[1].html": "3ccce4dfaf72d3f1",
-      "entries[2].html": "a7f88c5976af16d6",
-      "entries[3].html": "21d4f4d750393e45",
-      "entries[4].html": "9bf2dc56802bfa70",
-      "entries[5].html": "516043a046a23cf5",
-      "entries[6].html": "a7885c12ddd7ba67",
-      "entries[7].html": "59e54366f262e7e2",
-      "entries[8].html": "a7147d080db094d5",
-      "entries[9].html": "b2f1a46bdf904278",
-      "entries[10].html": "a79436cd95f0d8db",
-      "entries[11].html": "63ba9fd5e67af2e1",
-      "entries[12].html": "73d1376b4a17bdc0",
-      "entries[13].html": "5c613510238fbe98",
-      "entries[14].html": "66a1c6f52bb2aeb1",
-      "entries[15].html": "5760b445533addd7",
-      "entries[16].html": "eb0a70d77a2183d3",
-      "entries[17].html": "f1053b6c6e9dfe7a",
-      "entries[18].html": "1939aecef8c5e81e",
-      "entries[19].html": "7c5d36ab7cf49ab7",
-      "entries[20].html": "394847014e56b78b",
-      "entries[21].html": "3b53390300bd1a89",
-      "entries[22].html": "59ec39ff79e1be16",
-      "entries[23].html": "fa56284f7763b7e3",
-      "entries[24].html": "e81cb7b9e8e0f24e",
-      "entries[25].html": "a8cb9817b691a6ed",
-      "entries[26].html": "239f46d5f8a5b392",
-      "entries[27].html": "84576e33480d35ab",
-      "entries[28].html": "35b4b9eda4622974",
-      "entries[29].html": "793e2c6cfb70eb77",
-      "entries[30].html": "ec98b96b2763acfd",
-      "entries[31].html": "758188a1a2534b21",
-      "entries[32].html": "af575cf98c22806d",
-      "entries[33].html": "5b8ed5a5a4c6afe8",
-      "entries[34].html": "eb0c07e3596a00da",
-      "entries[35].html": "3ea649a001e25fbc",
-      "entries[36].html": "7f9ac81c9535bd49",
-      "entries[37].html": "4cea445ebc81d53d"
+      "entries[0].title": "059c2990fad3c1db",
+      "entries[1].title": "289170bbd51e6137",
+      "entries[2].title": "b2205dc58f2a429c",
+      "entries[3].title": "f273982ac6d9d0bd",
+      "entries[4].title": "1bb2950d071f84fe",
+      "entries[5].title": "2d168c3dcab3fb38",
+      "entries[6].title": "599d455b4c1e1cad",
+      "entries[7].title": "54bf932746ebddba",
+      "entries[8].title": "34882b32ebf5e743",
+      "entries[9].title": "cd63521e849da288",
+      "entries[10].title": "0b3da6dcb646b7dc",
+      "entries[11].title": "46d502846c11d69f",
+      "entries[12].title": "a2860f4c3b0d520a",
+      "entries[13].title": "86960280949ad816",
+      "entries[14].title": "17153bcb279ba3f7",
+      "entries[15].title": "313167a5d4f002f2",
+      "entries[16].title": "8137e4b8808cee00",
+      "entries[17].title": "3840153d34b695a2",
+      "entries[18].title": "c95b4888c3227f90",
+      "entries[19].title": "cc23fd0169666739",
+      "entries[20].title": "dc3d162b00bc23d5",
+      "entries[21].title": "b89f014f74997562",
+      "entries[22].title": "72c520959fd5d712",
+      "entries[23].title": "70c98f90ebba0ce8",
+      "entries[24].title": "fb638cfbd511ecc1",
+      "entries[25].title": "a45ac68a79dc8c3d",
+      "entries[26].title": "3e97e7246e756e1e",
+      "entries[27].title": "0f9470411c6da922",
+      "entries[28].title": "b52e2b2d23dd3b6c",
+      "entries[29].title": "06b36632d6df7461",
+      "entries[30].title": "1420849d81a8c100",
+      "entries[31].title": "c0d45224f6c60d02",
+      "entries[32].title": "c57bd4a00423261d",
+      "entries[33].title": "a1cfe73a15b155a9",
+      "entries[34].title": "89b0d5245e62bff6",
+      "entries[35].title": "dff0510ccc93b8ce",
+      "entries[36].title": "a257c89e98c19352",
+      "entries[37].title": "1c3d45393a7a5238",
+      "entries[38].title": "f2db25bb6643eb23",
+      "entries[39].title": "a5f6b36991f6ddfe",
+      "entries[40].title": "b2a87276458d6380",
+      "entries[0].html": "a84b69c16628a68e",
+      "entries[1].html": "2f9d7892f3a1e2b4",
+      "entries[2].html": "da1e94db7abfbcb0",
+      "entries[3].html": "186b27bdff538d93",
+      "entries[4].html": "3ccce4dfaf72d3f1",
+      "entries[5].html": "a7f88c5976af16d6",
+      "entries[6].html": "21d4f4d750393e45",
+      "entries[7].html": "9bf2dc56802bfa70",
+      "entries[8].html": "516043a046a23cf5",
+      "entries[9].html": "a7885c12ddd7ba67",
+      "entries[10].html": "59e54366f262e7e2",
+      "entries[11].html": "a7147d080db094d5",
+      "entries[12].html": "b2f1a46bdf904278",
+      "entries[13].html": "a79436cd95f0d8db",
+      "entries[14].html": "63ba9fd5e67af2e1",
+      "entries[15].html": "73d1376b4a17bdc0",
+      "entries[16].html": "5c613510238fbe98",
+      "entries[17].html": "66a1c6f52bb2aeb1",
+      "entries[18].html": "5760b445533addd7",
+      "entries[19].html": "eb0a70d77a2183d3",
+      "entries[20].html": "f1053b6c6e9dfe7a",
+      "entries[21].html": "1939aecef8c5e81e",
+      "entries[22].html": "7c5d36ab7cf49ab7",
+      "entries[23].html": "394847014e56b78b",
+      "entries[24].html": "3b53390300bd1a89",
+      "entries[25].html": "59ec39ff79e1be16",
+      "entries[26].html": "fa56284f7763b7e3",
+      "entries[27].html": "e81cb7b9e8e0f24e",
+      "entries[28].html": "a8cb9817b691a6ed",
+      "entries[29].html": "239f46d5f8a5b392",
+      "entries[30].html": "84576e33480d35ab",
+      "entries[31].html": "35b4b9eda4622974",
+      "entries[32].html": "793e2c6cfb70eb77",
+      "entries[33].html": "ec98b96b2763acfd",
+      "entries[34].html": "758188a1a2534b21",
+      "entries[35].html": "af575cf98c22806d",
+      "entries[36].html": "5b8ed5a5a4c6afe8",
+      "entries[37].html": "eb0c07e3596a00da",
+      "entries[38].html": "3ea649a001e25fbc",
+      "entries[39].html": "7f9ac81c9535bd49",
+      "entries[40].html": "4cea445ebc81d53d"
     }
   }
 }

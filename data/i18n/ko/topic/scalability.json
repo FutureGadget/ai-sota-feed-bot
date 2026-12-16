@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/scalability",
-  "source_hash": "21526e9bb8f8bbacda5449af0483137b6e157f8f98bde33db5d6c47d1d61c223",
-  "translated_at": "2026-12-11T18:18:58.543258+00:00",
+  "source_hash": "bf7fe64f424a8d770cc3f00db966aaa3ce9bfbf86ba8ffb808d2ae36e697b85e",
+  "translated_at": "2026-12-16T18:18:34.609573+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "scalability",
@@ -36,7 +36,7 @@
       "key": "concurrent-serving",
       "title": "패딩 낭비 없이 많은 에이전트를 동시에 서빙하기",
       "summary": "페이지드 KV 캐시와 패킹된 배칭은 동시 에이전트가 배치를 공유해도 첫 토큰까지의 시간을 일정하게 유지한다. 하지만 캐시 슬롯 하나를 함께 쓰는 에이전트는 서로의 프리픽스를 밀어내 수십 초를 기다린다.",
-      "count": 3
+      "count": 4
     },
     {
       "key": "fleet-density",
@@ -48,10 +48,50 @@
       "key": "durable-state",
       "title": "에이전트 상태를 공유 영속 저장소로 옮기기",
       "summary": "여러 프로세스가 에이전트 상태를 공유하면 단일 파일 저장소는 멈춰 선다. 팀들은 엔진 패리티 테스트를 갖춘 뒤 Postgres로 옮기며, 중앙값 레이턴시는 높아지지만 테일은 크게 낮아진다.",
-      "count": 1
+      "count": 2
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-16-dbos-durable-objects",
+      "topic": "scalability",
+      "date": "2026-12-16",
+      "title": "DBOS, 듀러블 오브젝트 추가: 에이전트 ID와 상태를 Postgres에 저장하고 메서드를 듀러블 워크플로로 실행",
+      "theme": "durable-state",
+      "html": "<p>DBOS가 Python, TypeScript, Go용 오픈소스 듀러블 오브젝트(durable objects)를 공개했다. 듀러블 오브젝트는 일반 객체처럼 ID, 상태, 메서드를 갖는다. 상태는 Postgres에 저장되고, 메서드는 듀러블 워크플로로 실행된다.</p>\n<p>DBOS는 끝나지 않는 에이전트에 하나의 장기 실행 워크플로를 쓰는 것은 맞지 않는 구조라고 주장한다. 이 방식에서는 대화 기록이 계속 실행되어야 하는 단일 워크플로 안에 들어 있기 때문이다. 듀러블 오브젝트에서는 엔티티가 상태를 보관하고, 각 메서드가 밀리초에서 몇 달까지 독립적으로 실행된다.</p>\n<ul><li><strong>인프라:</strong> 애플리케이션 내부에서 실행되며 Postgres를 사용한다. 따로 배포할 구성 요소는 없다.</li><li><strong>모델:</strong> Orleans와 Akka의 액터 패턴을 따른다.</li></ul>\n<p>이 글은 벤치마크 없이 출시를 알리는 발표문이다. 이미 Postgres를 운영하는 팀에 에이전트별 상태 프리미티브를 제공한다.</p>",
+      "evidence": [
+        {
+          "sid": "b432e337de2bece0",
+          "title": "Durable Objects: Build AI Agents That Can Run Forever"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-orchestration",
+          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-bigrabbit-right-sized-batching",
+      "topic": "scalability",
+      "date": "2026-12-16",
+      "title": "BigRabbit, 전문가 캐시를 제외하고 남은 GPU 메모리에 맞춰 배치 크기를 정해 연속 배칭을 앞서다",
+      "theme": "concurrent-serving",
+      "html": "<p>소비자용 GPU에서 MoE 모델을 자체 호스팅하면 GPU에는 전문가 캐시만 남기게 되는데, 이 캐시가 요청 상태와 메모리를 두고 경쟁한다. 그 결과 디코드 처리량은 중간 지점의 배치 크기에서 정점을 찍고, 컨텍스트가 길어질수록 그 크기는 줄어든다. 직렬 실행은 처리량을 최대 6.35배까지 놓치고, 데이터센터식 연속 배칭(continuous batching)은 최대 1.86배를 잃는다.</p>\n<p>BigRabbit은 두 가지 워크로드 파라미터로 전문가 미스를 예측하고, 최적 배치 크기를 온라인으로 추적하며, 복사 없이 GPU 메모리를 요청 상태와 전문가 캐시 사이에서 옮긴다. 초과 요청은 다시 계산하지 않고 호스트 메모리로 일시 중지한다.</p>\n<ul><li><strong>결과:</strong> 소비자용 GPU 3종과 35B~320B 모델에서, 가장 빠른 오픈소스 베이스라인인 Strata보다 디코드 처리량이 최대 1.75배 높았다.</li><li><strong>멀티 에이전트 빌드:</strong> 튜닝된 Strata보다 1.13배 빨랐다.</li></ul>\n<p>로컬 MoE 모델에서는 동시성을 높인다고 항상 더 빨라지는 것은 아니다.</p>",
+      "evidence": [
+        {
+          "sid": "5682476f4c6b745d",
+          "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-12-08-vllm-sleep-checkpoint",
       "topic": "scalability",
@@ -257,8 +297,8 @@
       "title": "Postgres as the agent memory layer: JSONB, HNSW vectors, and row-level locking"
     }
   ],
-  "entry_count": 9,
-  "latest_entry_date": "2026-12-08",
+  "entry_count": 11,
+  "latest_entry_date": "2026-12-16",
   "solutions": [
     {
       "slug": "agent-sandboxing",
@@ -268,6 +308,14 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "b432e337de2bece0",
+      "title": "Durable Objects: Build AI Agents That Can Run Forever"
+    },
+    {
+      "sid": "5682476f4c6b745d",
+      "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching"
+    },
     {
       "sid": "acaf7f17f3ed1766",
       "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB"
@@ -305,7 +353,7 @@
       "title": "Beyond Kubernetes at Modal: How to Scale 1 Million Concurrent Sandboxes in Seconds"
     }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-16",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -322,24 +370,28 @@
       "themes[1].summary": "21700417d03f856d",
       "themes[2].summary": "8e1a64c7d4deef29",
       "themes[3].summary": "1ab1a68a6fce9286",
-      "entries[0].title": "85022d06c82e8706",
-      "entries[1].title": "03f03bdfc4916e72",
-      "entries[2].title": "5569e58280def9ed",
-      "entries[3].title": "d64e4a35864ad3cb",
-      "entries[4].title": "c4c8005d8fee93de",
-      "entries[5].title": "7d374ddb2662087c",
-      "entries[6].title": "5d13aedbd1cf8b3b",
-      "entries[7].title": "c893d8ee23264f88",
-      "entries[8].title": "17c45cce8cc51026",
-      "entries[0].html": "ac258502957fb8d0",
-      "entries[1].html": "dc370fdb7c9d5706",
-      "entries[2].html": "b5170a58aa191a9e",
-      "entries[3].html": "4c2310ce0dcca69e",
-      "entries[4].html": "5fbc70d578717b33",
-      "entries[5].html": "75a7a8c57c65876e",
-      "entries[6].html": "e2545a77e2904191",
-      "entries[7].html": "fc811bfd009f954f",
-      "entries[8].html": "361a6ba8da8e59e4"
+      "entries[0].title": "6cd3911ba8417829",
+      "entries[1].title": "478d6c56e82dfbba",
+      "entries[2].title": "85022d06c82e8706",
+      "entries[3].title": "03f03bdfc4916e72",
+      "entries[4].title": "5569e58280def9ed",
+      "entries[5].title": "d64e4a35864ad3cb",
+      "entries[6].title": "c4c8005d8fee93de",
+      "entries[7].title": "7d374ddb2662087c",
+      "entries[8].title": "5d13aedbd1cf8b3b",
+      "entries[9].title": "c893d8ee23264f88",
+      "entries[10].title": "17c45cce8cc51026",
+      "entries[0].html": "5229cdfb6c404d3f",
+      "entries[1].html": "eb1c107ce35e3a56",
+      "entries[2].html": "ac258502957fb8d0",
+      "entries[3].html": "dc370fdb7c9d5706",
+      "entries[4].html": "b5170a58aa191a9e",
+      "entries[5].html": "4c2310ce0dcca69e",
+      "entries[6].html": "5fbc70d578717b33",
+      "entries[7].html": "75a7a8c57c65876e",
+      "entries[8].html": "e2545a77e2904191",
+      "entries[9].html": "fc811bfd009f954f",
+      "entries[10].html": "361a6ba8da8e59e4"
     }
   }
 }

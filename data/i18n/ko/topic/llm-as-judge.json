@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/llm-as-judge",
-  "source_hash": "9574d8b309186697b21ff4060e246ed6dca877c948ee1a848d6384d79cb5edb2",
-  "translated_at": "2026-12-15T18:19:29.345736+00:00",
+  "source_hash": "e39dbef3a1cc97a5d7514b603437f03f900bed07ed7c80975b04aadb37d45489",
+  "translated_at": "2026-12-16T18:18:28.719323+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "llm-as-judge",
@@ -40,7 +40,7 @@
       "key": "cheaper-judges",
       "title": "모든 트레이스에 돌릴 수 있을 만큼 judge 비용 낮추기",
       "summary": "파인튜닝한 소형 judge, 인코더 분류기, 공유 백본 헤드가 judge 비용과 레이턴시를 1~2자릿수 줄인다.",
-      "count": 10
+      "count": 11
     },
     {
       "key": "trusting-the-judge",
@@ -58,10 +58,54 @@
       "key": "correcting-judge-error",
       "title": "judge 오류를 측정하고 그에 맞춰 점수 보정하기",
       "summary": "하나의 전역 judge 정확도는 에이전트, 언어, 트래픽 슬라이스 전반에 적용되지 않는다. 슬라이스별로 레이블된 판정을 재현하고, 점수 보정을 위해 소규모 무작위 사람 감사를 유지해야 한다.",
-      "count": 4
+      "count": 5
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-16-raven-1-trajectory-model",
+      "topic": "llm-as-judge",
+      "date": "2026-12-16",
+      "title": "LangChain의 raven-1, 70M 모델로 전체 궤적을 읽고 그 프로젝션을 판정한다",
+      "theme": "cheaper-judges",
+      "html": "<p>LangChain이 에이전트 궤적(trajectory)용 판정기 raven-1을 공개했다. 모든 프로덕션 실행에 돌릴 수 있는 가격을 목표로 했으며, 관련 부분을 찾는 단계와 그 부분을 추론하는 단계를 분리한다.</p>\n<ul><li><strong>프로젝션:</strong> 70M 파라미터 모델이 궤적을 128토큰 단위로 나눠 평가 질문에 대해 점수를 매긴다. 한 예시는 23,300토큰에서 1,400토큰으로 줄어든다.</li><li><strong>판정:</strong> 40개 레이어 중 8개를 제거한 Qwen3.6-35B-A3B 판정 모델이 한 번의 요청으로 여러 질문에 답하고, 원본 히스토리를 가리키는 근거 발췌를 함께 반환한다.</li><li><strong>벤더 보고, 자체 벤치마크:</strong> Opus 5.5 정확도의 90%를 450배 낮은 비용으로 달성했다.</li></ul>\n<p>긴 트레이스를 판정기의 윈도우에 맞춰 잘라내면 근거가 사라지지만, 학습된 프로젝션은 이를 보존한다. 다만 이 벤치마크는 LangChain이 직접 만든 것이므로, 레이블이 달린 자체 트레이스로 검증해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "fdeaa102d18ad729",
+          "title": "raven-1: a model for evaluating agent trajectories"
+        },
+        {
+          "sid": "27f57409d37e1e76",
+          "title": "How we built raven-1 to evaluate million-token agent trajectories"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-judge-metric-reporting-standard",
+      "topic": "llm-as-judge",
+      "date": "2026-12-16",
+      "title": "판정기가 보고한 공격 성공률 34%를 판정 오류로 보정하면 27%가 되며, 신뢰구간은 훨씬 넓어진다",
+      "theme": "correcting-judge-error",
+      "html": "<p>평가에서는 보통 LLM 판정기의 원시 통과율을 판정기에 오류가 없다고 가정한 신뢰구간과 함께 보고한다. 이 논문은 표준 보정 방법을 다시 정리하고, 이를 실제 결과에 적용하면 어떻게 달라지는지 보여준다.</p>\n<ul><li><strong>적용 사례:</strong> 보정하면 결과가 배포 임계값을 넘나들고 신뢰구간은 거의 6배 넓어진다.</li><li><strong>JailbreakBench:</strong> 판정기가 보고한 GPT-4의 공격 성공률 34.0%는 27.0%(95% CI 15.1%~39.0%)로 보정된다.</li><li><strong>조사:</strong> 발표된 판정기 기반 평가 7건 중 대부분이 보정에 필요한 클래스별 판정 오류율을 밝히지 않았다.</li></ul>\n<p>저자들은 6개 항목으로 구성된 최소 보고 표준을 제안한다. 릴리스 게이트에서는 판정기의 일치율뿐 아니라 레이블된 데이터에서 측정한 위양성률과 위음성률을 기록해야 한다.</p>",
+      "evidence": [
+        {
+          "sid": "9502a1c5c1d0802c",
+          "title": "From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
     {
       "id": "2026-12-15-gemini-autorater-run-variance",
       "topic": "llm-as-judge",
@@ -833,6 +877,13 @@
   ],
   "cross_entries": [
     {
+      "id": "2026-12-16-as1bench-decision-models",
+      "topic": "agent-benchmarks",
+      "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "date": "2026-12-16",
+      "title": "AS1Bench: decision models score lowest on agent-native checks such as verifying long-trajectory completion"
+    },
+    {
       "id": "2026-12-10-decision-model-tool-call-guards",
       "topic": "prompt-injection",
       "topic_title": "Untrusted input and tools can hijack an agent",
@@ -952,8 +1003,8 @@
       "title": "Checking 100 human-annotated traces shows automated evals diverge from human raters"
     }
   ],
-  "entry_count": 44,
-  "latest_entry_date": "2026-12-15",
+  "entry_count": 46,
+  "latest_entry_date": "2026-12-16",
   "solutions": [],
   "obstacles": [
     {
@@ -967,6 +1018,18 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "fdeaa102d18ad729",
+      "title": "raven-1: a model for evaluating agent trajectories"
+    },
+    {
+      "sid": "27f57409d37e1e76",
+      "title": "How we built raven-1 to evaluate million-token agent trajectories"
+    },
+    {
+      "sid": "9502a1c5c1d0802c",
+      "title": "From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics"
+    },
     {
       "sid": "e7fba960c51a2195",
       "title": "Tuning evaluation metrics to your agent's domain"
@@ -1144,7 +1207,7 @@
       "title": "Building a 100x Cheaper Trace Judge with Fireworks"
     }
   ],
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -1164,94 +1227,98 @@
       "themes[2].summary": "b10bf534fa6a74ca",
       "themes[3].summary": "219fe2209aed22d1",
       "themes[4].summary": "6f795e00d61bfb6b",
-      "entries[0].title": "3794986c27038f32",
-      "entries[1].title": "724b8bf1a0f76470",
-      "entries[2].title": "16a5246984dd79ab",
-      "entries[3].title": "12d444b62324ff79",
-      "entries[4].title": "8d29731daaa86d36",
-      "entries[5].title": "9da525151881322f",
-      "entries[6].title": "a7883cbcde9575bd",
-      "entries[7].title": "095a1090308ae874",
-      "entries[8].title": "f504cd0a7a4329c0",
-      "entries[9].title": "21f404eda0226ee8",
-      "entries[10].title": "a99bee9c0092d946",
-      "entries[11].title": "58baabe2b01a626d",
-      "entries[12].title": "8fbd786e9d3570cb",
-      "entries[13].title": "9d325ed3c9bb99fa",
-      "entries[14].title": "f5fc26f93c4a8a7f",
-      "entries[15].title": "ac059ab09d5893e7",
-      "entries[16].title": "77e8a5af457520cf",
-      "entries[17].title": "4bd4f2056d1c1e77",
-      "entries[18].title": "cfe370736c2cc6be",
-      "entries[19].title": "56025a6ce85e4181",
-      "entries[20].title": "d0296bdcde94ad10",
-      "entries[21].title": "93e11054d50d6b34",
-      "entries[22].title": "76eda8020c8d6aa3",
-      "entries[23].title": "7a5300738e0ec222",
-      "entries[24].title": "6cb24966564c6f7c",
-      "entries[25].title": "c18be3d0492db0ed",
-      "entries[26].title": "0ddbf3701ab31791",
-      "entries[27].title": "66fe6c6c292be5d1",
-      "entries[28].title": "b4ff5059022323a5",
-      "entries[29].title": "cf08111d23445d49",
-      "entries[30].title": "e03c19863c109181",
-      "entries[31].title": "266adbf1e757787f",
-      "entries[32].title": "c411bfa1849a8c2e",
-      "entries[33].title": "45458fb3500883cf",
-      "entries[34].title": "4e56922a3c2a0737",
-      "entries[35].title": "930a38e0f286443a",
-      "entries[36].title": "c1039b591c00f522",
-      "entries[37].title": "daeae63edb53cefb",
-      "entries[38].title": "f97d16b2cee1f0b2",
-      "entries[39].title": "26e924ab34571839",
-      "entries[40].title": "192beb0a2302591b",
-      "entries[41].title": "b3a6cc133d9ab650",
-      "entries[42].title": "40921a819d5e566f",
-      "entries[43].title": "f28d2ea13f3c72c0",
-      "entries[0].html": "6da903b574bcf4c3",
-      "entries[1].html": "e2c98cd87f24fc99",
-      "entries[2].html": "21226a69d4413042",
-      "entries[3].html": "98d341d05f68bf5a",
-      "entries[4].html": "615e1afb36580119",
-      "entries[5].html": "d4f7c9b71b832fe8",
-      "entries[6].html": "cd29231e84c1434b",
-      "entries[7].html": "ab9ba4693c4885c4",
-      "entries[8].html": "3ad6f27e4a77f472",
-      "entries[9].html": "24a1cf5248808af5",
-      "entries[10].html": "8d7ffd2e4ff8ab8f",
-      "entries[11].html": "00757e70007f9cab",
-      "entries[12].html": "753b85261c5c5ac7",
-      "entries[13].html": "7b983e7bc0ea64b9",
-      "entries[14].html": "5944207cb40abb8b",
-      "entries[15].html": "0b2cb843435b7434",
-      "entries[16].html": "38c6fc211684b76c",
-      "entries[17].html": "d7204e8f0d1a2126",
-      "entries[18].html": "9f572673d0998d3c",
-      "entries[19].html": "eeb7ae41ac7b6fae",
-      "entries[20].html": "4dd9bb2d01c26d33",
-      "entries[21].html": "ff03c80eb21ed900",
-      "entries[22].html": "31f06ae3131c081e",
-      "entries[23].html": "30e3a07affb0f451",
-      "entries[24].html": "e1856a13290d20e0",
-      "entries[25].html": "ba8d84c9f5ece118",
-      "entries[26].html": "38c1399fbc5e2a32",
-      "entries[27].html": "dc56aef0ad0064ac",
-      "entries[28].html": "4855822f5e2274e1",
-      "entries[29].html": "7406ff8b9b44e600",
-      "entries[30].html": "a5ea871c75fb99dd",
-      "entries[31].html": "0e4af5d865bf6185",
-      "entries[32].html": "de126d5a07c4d127",
-      "entries[33].html": "f36616f45769e3f1",
-      "entries[34].html": "5305d7d0eacc6048",
-      "entries[35].html": "7ef29be03bbdf371",
-      "entries[36].html": "5c15b07dcd6589ca",
-      "entries[37].html": "cad52c97af638325",
-      "entries[38].html": "aae5eb00edab6189",
-      "entries[39].html": "f20f3d60e4524483",
-      "entries[40].html": "d1a8c06aef21376d",
-      "entries[41].html": "484ee9600d6c228e",
-      "entries[42].html": "b5e877debaa5caa2",
-      "entries[43].html": "328870d0a8b5cde8"
+      "entries[0].title": "5326709d7513c44c",
+      "entries[1].title": "2f2b55585040877f",
+      "entries[2].title": "3794986c27038f32",
+      "entries[3].title": "724b8bf1a0f76470",
+      "entries[4].title": "16a5246984dd79ab",
+      "entries[5].title": "12d444b62324ff79",
+      "entries[6].title": "8d29731daaa86d36",
+      "entries[7].title": "9da525151881322f",
+      "entries[8].title": "a7883cbcde9575bd",
+      "entries[9].title": "095a1090308ae874",
+      "entries[10].title": "f504cd0a7a4329c0",
+      "entries[11].title": "21f404eda0226ee8",
+      "entries[12].title": "a99bee9c0092d946",
+      "entries[13].title": "58baabe2b01a626d",
+      "entries[14].title": "8fbd786e9d3570cb",
+      "entries[15].title": "9d325ed3c9bb99fa",
+      "entries[16].title": "f5fc26f93c4a8a7f",
+      "entries[17].title": "ac059ab09d5893e7",
+      "entries[18].title": "77e8a5af457520cf",
+      "entries[19].title": "4bd4f2056d1c1e77",
+      "entries[20].title": "cfe370736c2cc6be",
+      "entries[21].title": "56025a6ce85e4181",
+      "entries[22].title": "d0296bdcde94ad10",
+      "entries[23].title": "93e11054d50d6b34",
+      "entries[24].title": "76eda8020c8d6aa3",
+      "entries[25].title": "7a5300738e0ec222",
+      "entries[26].title": "6cb24966564c6f7c",
+      "entries[27].title": "c18be3d0492db0ed",
+      "entries[28].title": "0ddbf3701ab31791",
+      "entries[29].title": "66fe6c6c292be5d1",
+      "entries[30].title": "b4ff5059022323a5",
+      "entries[31].title": "cf08111d23445d49",
+      "entries[32].title": "e03c19863c109181",
+      "entries[33].title": "266adbf1e757787f",
+      "entries[34].title": "c411bfa1849a8c2e",
+      "entries[35].title": "45458fb3500883cf",
+      "entries[36].title": "4e56922a3c2a0737",
+      "entries[37].title": "930a38e0f286443a",
+      "entries[38].title": "c1039b591c00f522",
+      "entries[39].title": "daeae63edb53cefb",
+      "entries[40].title": "f97d16b2cee1f0b2",
+      "entries[41].title": "26e924ab34571839",
+      "entries[42].title": "192beb0a2302591b",
+      "entries[43].title": "b3a6cc133d9ab650",
+      "entries[44].title": "40921a819d5e566f",
+      "entries[45].title": "f28d2ea13f3c72c0",
+      "entries[0].html": "11383f350c95b0c5",
+      "entries[1].html": "6acb204b6b696f62",
+      "entries[2].html": "6da903b574bcf4c3",
+      "entries[3].html": "e2c98cd87f24fc99",
+      "entries[4].html": "21226a69d4413042",
+      "entries[5].html": "98d341d05f68bf5a",
+      "entries[6].html": "615e1afb36580119",
+      "entries[7].html": "d4f7c9b71b832fe8",
+      "entries[8].html": "cd29231e84c1434b",
+      "entries[9].html": "ab9ba4693c4885c4",
+      "entries[10].html": "3ad6f27e4a77f472",
+      "entries[11].html": "24a1cf5248808af5",
+      "entries[12].html": "8d7ffd2e4ff8ab8f",
+      "entries[13].html": "00757e70007f9cab",
+      "entries[14].html": "753b85261c5c5ac7",
+      "entries[15].html": "7b983e7bc0ea64b9",
+      "entries[16].html": "5944207cb40abb8b",
+      "entries[17].html": "0b2cb843435b7434",
+      "entries[18].html": "38c6fc211684b76c",
+      "entries[19].html": "d7204e8f0d1a2126",
+      "entries[20].html": "9f572673d0998d3c",
+      "entries[21].html": "eeb7ae41ac7b6fae",
+      "entries[22].html": "4dd9bb2d01c26d33",
+      "entries[23].html": "ff03c80eb21ed900",
+      "entries[24].html": "31f06ae3131c081e",
+      "entries[25].html": "30e3a07affb0f451",
+      "entries[26].html": "e1856a13290d20e0",
+      "entries[27].html": "ba8d84c9f5ece118",
+      "entries[28].html": "38c1399fbc5e2a32",
+      "entries[29].html": "dc56aef0ad0064ac",
+      "entries[30].html": "4855822f5e2274e1",
+      "entries[31].html": "7406ff8b9b44e600",
+      "entries[32].html": "a5ea871c75fb99dd",
+      "entries[33].html": "0e4af5d865bf6185",
+      "entries[34].html": "de126d5a07c4d127",
+      "entries[35].html": "f36616f45769e3f1",
+      "entries[36].html": "5305d7d0eacc6048",
+      "entries[37].html": "7ef29be03bbdf371",
+      "entries[38].html": "5c15b07dcd6589ca",
+      "entries[39].html": "cad52c97af638325",
+      "entries[40].html": "aae5eb00edab6189",
+      "entries[41].html": "f20f3d60e4524483",
+      "entries[42].html": "d1a8c06aef21376d",
+      "entries[43].html": "484ee9600d6c228e",
+      "entries[44].html": "b5e877debaa5caa2",
+      "entries[45].html": "328870d0a8b5cde8"
     }
   }
 }

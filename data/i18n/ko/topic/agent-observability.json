@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/agent-observability",
-  "source_hash": "a37e524bd37dbd85eda12ebce18324033de08194923551785995433d9448355e",
-  "translated_at": "2026-12-15T18:19:17.081315+00:00",
+  "source_hash": "3004b4d1c7cb15cb0827a9e6bd9d7beb04d6f9d5cb5dc7dacd657178492ad525",
+  "translated_at": "2026-12-16T18:18:24.976028+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-observability",
@@ -30,19 +30,19 @@
       "key": "trace-capture",
       "title": "전체 궤적 수집하기",
       "summary": "하니스, 서빙 플랫폼, CLI가 이제 텍스트와 음성 전반에서 에이전트 스팬을 OpenTelemetry로 기본 제공하지만, 페이로드 기본값, 잘림, 보존 정책은 도구마다 다르다.",
-      "count": 7
+      "count": 8
     },
     {
       "key": "reading-traces",
       "title": "트레이스를 읽고 분석할 수 있게 만들기",
       "summary": "수집은 더 이상 병목이 아니다. 이제 모델이 트레이스를 읽어 실패 패턴을 찾아내고, 뷰어는 세션을 스팬 트리 대신 하나의 읽기 쉬운 스레드로 보여준다.",
-      "count": 8
+      "count": 9
     },
     {
       "key": "agentic-rca",
       "title": "근본 원인 분석과 온콜을 수행하는 에이전트",
       "summary": "프로덕션 RCA·트리아지 에이전트는 텔레메트리의 상관관계가 사전에 맞춰져 있고 사람이 변경을 승인할 때 동작한다. 벤치마크에서는 종단 간 온콜 정확도가 여전히 낮다.",
-      "count": 13
+      "count": 14
     },
     {
       "key": "telemetry-ownership",
@@ -58,6 +58,61 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-16-saved-sessions-retry-loop",
+      "topic": "agent-observability",
+      "date": "2026-12-16",
+      "title": "저장해 둔 코딩 에이전트 세션으로, 오류 339번 끝에 통과하고 비용이 9배 든 실행의 원인을 설명할 수 있었다",
+      "theme": "trace-capture",
+      "html": "<p>A coding agent can pass the task and still waste most of the budget. This post argues for keeping session transcripts to debug the tools, instructions and settings behind the next run.</p>\n<ul><li><strong>Example:</strong> in the author&#x27;s RTK benchmark, one attempt passed after 339 consecutive errors and cost about 9x the baseline. The trajectory showed a plugin rewriting <code>find</code> to <code>rtk find</code>, which rejected a flag and advised plain <code>find</code>; the retry was rewritten again.</li><li><strong>Retention:</strong> Claude Code&#x27;s default cleanup removes local sessions older than 30 days, including tool results.</li><li><strong>Limits:</strong> a transcript may omit tool output, replace earlier context with a compacted summary, or lack the repository state needed to reproduce a command.</li></ul>\n<p>Archive sessions with the final diff and test results.</p>",
+      "evidence": [
+        {
+          "sid": "d72c085250e2294c",
+          "title": "Debug the agent, not just the code"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-rca-harness-analysis-split",
+      "topic": "agent-observability",
+      "date": "2026-12-16",
+      "title": "에이전트 기반 근본 원인 분석(RCA)에서는 분석 주체가 모델이냐 하니스냐에 따라 30개 모델의 결과가 달라진다",
+      "theme": "agentic-rca",
+      "html": "<p>한 통제 연구는 RCA 에이전트가 코드를 실행해 원시 텔레메트리를 직접 분석해야 하는지, 아니면 하니스가 이미 계산한 증거를 검증해야 하는지를 묻는다. 연구는 RCAEval의 마이크로서비스 시스템 3개에서 가져온 장애 주입 사례 47건과 세 가지 접근 방식을 사용한다.</p>\n<ul><li>텔레메트리 없음</li><li>원시 데이터를 다루는 영속적 Python 샌드박스</li><li>통계적 RCA 기법인 BARO의 메트릭 순위를 최종 판단 없이 노출하는 읽기 전용 도구</li></ul>\n<p>BARO 단독 결과가 LLM을 쓰지 않는 기준선이다. 저자들은 7개 계열의 로컬 모델 17개와 호스팅 모델 13개를 실행했다.</p>\n<p>저자들은 성능을 모델 능력만으로 설명할 수 없으며, 모델과 하니스가 분석 작업을 나누는 방식을 설계상의 선택으로 평가해야 한다고 결론짓는다. 초록에는 모드별 점수가 없으므로, 어느 쪽을 택할지 정하기 전에 논문을 읽어 볼 필요가 있다.</p>",
+      "evidence": [
+        {
+          "sid": "a40b0e417c7a8e49",
+          "title": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-16-mlflow-issue-detection",
+      "topic": "agent-observability",
+      "date": "2026-12-16",
+      "title": "MLflow Issue Detection은 프로덕션 트레이스의 실패를 클러스터링하고 순위를 매겨 개발자가 우선순위를 판단하도록 돕는다",
+      "theme": "reading-traces",
+      "html": "<p>Databricks가 MLflow에서 동작하는 Issue Detection을 공개했다. 이 기능은 새로 쌓인 프로덕션 트레이스를 일정에 따라 분석해 관련 실패를 클러스터링하고, 중복을 병합하며, 심각도 순으로 이슈를 정렬한다. 또한 근본 원인과 수정안을 제안하고 회귀 여부를 모니터링한다.</p>\n<ul><li><strong>대상:</strong> 골든 평가 세트가 놓치는 실패, 특히 HTTP 200 뒤에 숨은 응답 품질, 사용자 감정, 토큰 효율, 도구 호출 재시도 같은 문제를 겨냥한다.</li><li><strong>루프:</strong> 트레이스, 탐지, 검증 및 수정, 모니터링 순으로 진행한다. 탐지된 패턴은 새로운 평가 범위가 된다.</li><li><strong>저장:</strong> Databricks에서는 트레이스가 고객 클라우드 스토리지의 Unity Catalog Delta 테이블에 저장되며 SQL로 쿼리할 수 있다.</li></ul>\n<p>어떤 이슈를 처리할지는 여전히 개발자가 결정한다. 글은 클러스터링의 정밀도나 재현율을 제시하지 않으므로, 클러스터를 평가 케이스로 만들기 전에 일부를 직접 검토하는 편이 좋다.</p>",
+      "evidence": [
+        {
+          "sid": "46d723742f05168c",
+          "title": "Building self-improving agents with Issue Detection powered by MLflow"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-evaluation",
+          "title": "Measuring whether an agent actually worked is hard"
+        }
+      ]
+    },
     {
       "id": "2026-12-15-whatsapp-waops-alert-investigation",
       "topic": "agent-observability",
@@ -772,8 +827,8 @@
       "title": "A parallel subagent's test escaped an unsandboxed Mac and spoke aloud on the host"
     }
   ],
-  "entry_count": 38,
-  "latest_entry_date": "2026-12-15",
+  "entry_count": 41,
+  "latest_entry_date": "2026-12-16",
   "solutions": [
     {
       "slug": "agent-tracing",
@@ -783,6 +838,18 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "d72c085250e2294c",
+      "title": "Debug the agent, not just the code"
+    },
+    {
+      "sid": "a40b0e417c7a8e49",
+      "title": "Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis"
+    },
+    {
+      "sid": "46d723742f05168c",
+      "title": "Building self-improving agents with Issue Detection powered by MLflow"
+    },
     {
       "sid": "870d1cab63ae4fc0",
       "title": "Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp"
@@ -936,7 +1003,7 @@
       "title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in Microservice Failure Diagnosis"
     }
   ],
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -955,82 +1022,87 @@
       "themes[2].summary": "e2c168a1d4870f25",
       "themes[3].summary": "1cd55deaec0c9f43",
       "themes[4].summary": "6563ced17e80030a",
-      "entries[0].title": "f273982ac6d9d0bd",
-      "entries[1].title": "1bb2950d071f84fe",
-      "entries[2].title": "2d168c3dcab3fb38",
-      "entries[3].title": "599d455b4c1e1cad",
-      "entries[4].title": "54bf932746ebddba",
-      "entries[5].title": "34882b32ebf5e743",
-      "entries[6].title": "cd63521e849da288",
-      "entries[7].title": "0b3da6dcb646b7dc",
-      "entries[8].title": "46d502846c11d69f",
-      "entries[9].title": "a2860f4c3b0d520a",
-      "entries[10].title": "86960280949ad816",
-      "entries[11].title": "17153bcb279ba3f7",
-      "entries[12].title": "313167a5d4f002f2",
-      "entries[13].title": "8137e4b8808cee00",
-      "entries[14].title": "3840153d34b695a2",
-      "entries[15].title": "c95b4888c3227f90",
-      "entries[16].title": "cc23fd0169666739",
-      "entries[17].title": "dc3d162b00bc23d5",
-      "entries[18].title": "b89f014f74997562",
-      "entries[19].title": "72c520959fd5d712",
-      "entries[20].title": "70c98f90ebba0ce8",
-      "entries[21].title": "fb638cfbd511ecc1",
-      "entries[22].title": "a45ac68a79dc8c3d",
-      "entries[23].title": "3e97e7246e756e1e",
-      "entries[24].title": "0f9470411c6da922",
-      "entries[25].title": "b52e2b2d23dd3b6c",
-      "entries[26].title": "06b36632d6df7461",
-      "entries[27].title": "1420849d81a8c100",
-      "entries[28].title": "c0d45224f6c60d02",
-      "entries[29].title": "c57bd4a00423261d",
-      "entries[30].title": "a1cfe73a15b155a9",
-      "entries[31].title": "89b0d5245e62bff6",
-      "entries[32].title": "dff0510ccc93b8ce",
-      "entries[33].title": "a257c89e98c19352",
-      "entries[34].title": "1c3d45393a7a5238",
-      "entries[35].title": "f2db25bb6643eb23",
-      "entries[36].title": "a5f6b36991f6ddfe",
-      "entries[37].title": "b2a87276458d6380",
-      "entries[0].html": "186b27bdff538d93",
-      "entries[1].html": "3ccce4dfaf72d3f1",
-      "entries[2].html": "a7f88c5976af16d6",
-      "entries[3].html": "21d4f4d750393e45",
-      "entries[4].html": "9bf2dc56802bfa70",
-      "entries[5].html": "516043a046a23cf5",
-      "entries[6].html": "a7885c12ddd7ba67",
-      "entries[7].html": "59e54366f262e7e2",
-      "entries[8].html": "a7147d080db094d5",
-      "entries[9].html": "b2f1a46bdf904278",
-      "entries[10].html": "a79436cd95f0d8db",
-      "entries[11].html": "63ba9fd5e67af2e1",
-      "entries[12].html": "73d1376b4a17bdc0",
-      "entries[13].html": "5c613510238fbe98",
-      "entries[14].html": "66a1c6f52bb2aeb1",
-      "entries[15].html": "5760b445533addd7",
-      "entries[16].html": "eb0a70d77a2183d3",
-      "entries[17].html": "f1053b6c6e9dfe7a",
-      "entries[18].html": "1939aecef8c5e81e",
-      "entries[19].html": "7c5d36ab7cf49ab7",
-      "entries[20].html": "394847014e56b78b",
-      "entries[21].html": "3b53390300bd1a89",
-      "entries[22].html": "59ec39ff79e1be16",
-      "entries[23].html": "fa56284f7763b7e3",
-      "entries[24].html": "e81cb7b9e8e0f24e",
-      "entries[25].html": "a8cb9817b691a6ed",
-      "entries[26].html": "239f46d5f8a5b392",
-      "entries[27].html": "84576e33480d35ab",
-      "entries[28].html": "35b4b9eda4622974",
-      "entries[29].html": "793e2c6cfb70eb77",
-      "entries[30].html": "ec98b96b2763acfd",
-      "entries[31].html": "758188a1a2534b21",
-      "entries[32].html": "af575cf98c22806d",
-      "entries[33].html": "5b8ed5a5a4c6afe8",
-      "entries[34].html": "eb0c07e3596a00da",
-      "entries[35].html": "3ea649a001e25fbc",
-      "entries[36].html": "7f9ac81c9535bd49",
-      "entries[37].html": "4cea445ebc81d53d"
+      "entries[0].title": "059c2990fad3c1db",
+      "entries[1].title": "289170bbd51e6137",
+      "entries[2].title": "b2205dc58f2a429c",
+      "entries[3].title": "f273982ac6d9d0bd",
+      "entries[4].title": "1bb2950d071f84fe",
+      "entries[5].title": "2d168c3dcab3fb38",
+      "entries[6].title": "599d455b4c1e1cad",
+      "entries[7].title": "54bf932746ebddba",
+      "entries[8].title": "34882b32ebf5e743",
+      "entries[9].title": "cd63521e849da288",
+      "entries[10].title": "0b3da6dcb646b7dc",
+      "entries[11].title": "46d502846c11d69f",
+      "entries[12].title": "a2860f4c3b0d520a",
+      "entries[13].title": "86960280949ad816",
+      "entries[14].title": "17153bcb279ba3f7",
+      "entries[15].title": "313167a5d4f002f2",
+      "entries[16].title": "8137e4b8808cee00",
+      "entries[17].title": "3840153d34b695a2",
+      "entries[18].title": "c95b4888c3227f90",
+      "entries[19].title": "cc23fd0169666739",
+      "entries[20].title": "dc3d162b00bc23d5",
+      "entries[21].title": "b89f014f74997562",
+      "entries[22].title": "72c520959fd5d712",
+      "entries[23].title": "70c98f90ebba0ce8",
+      "entries[24].title": "fb638cfbd511ecc1",
+      "entries[25].title": "a45ac68a79dc8c3d",
+      "entries[26].title": "3e97e7246e756e1e",
+      "entries[27].title": "0f9470411c6da922",
+      "entries[28].title": "b52e2b2d23dd3b6c",
+      "entries[29].title": "06b36632d6df7461",
+      "entries[30].title": "1420849d81a8c100",
+      "entries[31].title": "c0d45224f6c60d02",
+      "entries[32].title": "c57bd4a00423261d",
+      "entries[33].title": "a1cfe73a15b155a9",
+      "entries[34].title": "89b0d5245e62bff6",
+      "entries[35].title": "dff0510ccc93b8ce",
+      "entries[36].title": "a257c89e98c19352",
+      "entries[37].title": "1c3d45393a7a5238",
+      "entries[38].title": "f2db25bb6643eb23",
+      "entries[39].title": "a5f6b36991f6ddfe",
+      "entries[40].title": "b2a87276458d6380",
+      "entries[1].html": "2f9d7892f3a1e2b4",
+      "entries[2].html": "da1e94db7abfbcb0",
+      "entries[3].html": "186b27bdff538d93",
+      "entries[4].html": "3ccce4dfaf72d3f1",
+      "entries[5].html": "a7f88c5976af16d6",
+      "entries[6].html": "21d4f4d750393e45",
+      "entries[7].html": "9bf2dc56802bfa70",
+      "entries[8].html": "516043a046a23cf5",
+      "entries[9].html": "a7885c12ddd7ba67",
+      "entries[10].html": "59e54366f262e7e2",
+      "entries[11].html": "a7147d080db094d5",
+      "entries[12].html": "b2f1a46bdf904278",
+      "entries[13].html": "a79436cd95f0d8db",
+      "entries[14].html": "63ba9fd5e67af2e1",
+      "entries[15].html": "73d1376b4a17bdc0",
+      "entries[16].html": "5c613510238fbe98",
+      "entries[17].html": "66a1c6f52bb2aeb1",
+      "entries[18].html": "5760b445533addd7",
+      "entries[19].html": "eb0a70d77a2183d3",
+      "entries[20].html": "f1053b6c6e9dfe7a",
+      "entries[21].html": "1939aecef8c5e81e",
+      "entries[22].html": "7c5d36ab7cf49ab7",
+      "entries[23].html": "394847014e56b78b",
+      "entries[24].html": "3b53390300bd1a89",
+      "entries[25].html": "59ec39ff79e1be16",
+      "entries[26].html": "fa56284f7763b7e3",
+      "entries[27].html": "e81cb7b9e8e0f24e",
+      "entries[28].html": "a8cb9817b691a6ed",
+      "entries[29].html": "239f46d5f8a5b392",
+      "entries[30].html": "84576e33480d35ab",
+      "entries[31].html": "35b4b9eda4622974",
+      "entries[32].html": "793e2c6cfb70eb77",
+      "entries[33].html": "ec98b96b2763acfd",
+      "entries[34].html": "758188a1a2534b21",
+      "entries[35].html": "af575cf98c22806d",
+      "entries[36].html": "5b8ed5a5a4c6afe8",
+      "entries[37].html": "eb0c07e3596a00da",
+      "entries[38].html": "3ea649a001e25fbc",
+      "entries[39].html": "7f9ac81c9535bd49",
+      "entries[40].html": "4cea445ebc81d53d"
     }
   }
 }

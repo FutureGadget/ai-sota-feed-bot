@@ -1,8 +1,8 @@
 {
   "locale": "ru",
   "source_path": "/topic/scalability",
-  "source_hash": "21526e9bb8f8bbacda5449af0483137b6e157f8f98bde33db5d6c47d1d61c223",
-  "translated_at": "2026-12-11T18:19:27.556877+00:00",
+  "source_hash": "bf7fe64f424a8d770cc3f00db966aaa3ce9bfbf86ba8ffb808d2ae36e697b85e",
+  "translated_at": "2026-12-16T18:19:00.433943+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "scalability",
@@ -36,7 +36,7 @@
       "key": "concurrent-serving",
       "title": "Сервинг множества агентов одновременно без потерь на padding",
       "summary": "Страничные KV-кэши и плотное batching удерживают время до первого токена на одном уровне, пока конкурентные агенты делят батч, но агенты на одном слоте кэша вытесняют префиксы друг друга и ждут десятки секунд.",
-      "count": 3
+      "count": 4
     },
     {
       "key": "fleet-density",
@@ -48,10 +48,50 @@
       "key": "durable-state",
       "title": "Перенос состояния агентов в общее надёжное хранилище",
       "summary": "Хранилища в одном файле начинают тормозить, когда состояние агентов делят несколько процессов; команды переходят на Postgres, подкрепляя переход тестами на паритет движков, и получают более высокую медианную задержку, но заметно более низкий хвост.",
-      "count": 1
+      "count": 2
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-16-dbos-durable-objects",
+      "topic": "scalability",
+      "date": "2026-12-16",
+      "title": "DBOS добавляет durable objects: идентичность и состояние агента хранятся в Postgres, а методами служат устойчивые workflow",
+      "theme": "durable-state",
+      "html": "<p>DBOS выпустила durable objects — открытую реализацию на Python, TypeScript и Go. У durable object, как у обычного объекта, есть идентичность, состояние и методы. Его состояние хранится в Postgres, а методы являются устойчивыми workflow.</p>\n<p>По мнению DBOS, один долгоживущий workflow не подходит для агента, который никогда не завершается: история диалога живёт внутри единственного workflow, который должен работать постоянно. В случае с durable object состояние хранит сама сущность, а каждый метод выполняется самостоятельно — от миллисекунд до месяцев.</p>\n<ul><li><strong>Инфраструктура:</strong> работает внутри приложения и использует Postgres; ничего дополнительно разворачивать не нужно.</li><li><strong>Модель:</strong> паттерн акторов из Orleans и Akka.</li></ul>\n<p>Публикация — анонс релиза, бенчмарков в ней нет. Она предлагает командам, которые уже используют Postgres, примитив для хранения состояния каждого агента.</p>",
+      "evidence": [
+        {
+          "sid": "b432e337de2bece0",
+          "title": "Durable Objects: Build AI Agents That Can Run Forever"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-orchestration",
+          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-bigrabbit-right-sized-batching",
+      "topic": "scalability",
+      "date": "2026-12-16",
+      "title": "BigRabbit подбирает размер батча по памяти GPU, оставшейся после кэша экспертов, и обходит continuous batching",
+      "theme": "concurrent-serving",
+      "html": "<p>Самостоятельно развёрнутые модели MoE на потребительских GPU держат на GPU только кэш экспертов, и он конкурирует с состоянием запросов за память. Поэтому пропускная способность декодирования достигает пика при некотором промежуточном размере батча, который уменьшается с ростом контекстов. Последовательное выполнение теряет до 6,35x пропускной способности, а continuous batching в стиле дата-центров — до 1,86x.</p>\n<p>BigRabbit предсказывает промахи по экспертам по двум параметрам нагрузки, отслеживает оптимальный размер батча в онлайне и перераспределяет память GPU между состоянием запросов и кэшем экспертов без копирования. Лишние запросы приостанавливаются и переносятся в память хоста, а не пересчитываются заново.</p>\n<ul><li><strong>Результат:</strong> до 1,75x пропускной способности декодирования по сравнению со Strata — самой быстрой открытой базовой системой — на трёх потребительских GPU и моделях от 35B до 320B.</li><li><strong>Мультиагентная сборка:</strong> в 1,13x быстрее настроенной Strata.</li></ul>\n<p>На локальной модели MoE больше параллелизма — не всегда быстрее.</p>",
+      "evidence": [
+        {
+          "sid": "5682476f4c6b745d",
+          "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-12-08-vllm-sleep-checkpoint",
       "topic": "scalability",
@@ -257,8 +297,8 @@
       "title": "Postgres as the agent memory layer: JSONB, HNSW vectors, and row-level locking"
     }
   ],
-  "entry_count": 9,
-  "latest_entry_date": "2026-12-08",
+  "entry_count": 11,
+  "latest_entry_date": "2026-12-16",
   "solutions": [
     {
       "slug": "agent-sandboxing",
@@ -268,6 +308,14 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "b432e337de2bece0",
+      "title": "Durable Objects: Build AI Agents That Can Run Forever"
+    },
+    {
+      "sid": "5682476f4c6b745d",
+      "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching"
+    },
     {
       "sid": "acaf7f17f3ed1766",
       "title": "vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB"
@@ -305,7 +353,7 @@
       "title": "Beyond Kubernetes at Modal: How to Scale 1 Million Concurrent Sandboxes in Seconds"
     }
   ],
-  "updated": "2026-12-08",
+  "updated": "2026-12-16",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -322,24 +370,28 @@
       "themes[1].summary": "21700417d03f856d",
       "themes[2].summary": "8e1a64c7d4deef29",
       "themes[3].summary": "1ab1a68a6fce9286",
-      "entries[0].title": "85022d06c82e8706",
-      "entries[1].title": "03f03bdfc4916e72",
-      "entries[2].title": "5569e58280def9ed",
-      "entries[3].title": "d64e4a35864ad3cb",
-      "entries[4].title": "c4c8005d8fee93de",
-      "entries[5].title": "7d374ddb2662087c",
-      "entries[6].title": "5d13aedbd1cf8b3b",
-      "entries[7].title": "c893d8ee23264f88",
-      "entries[8].title": "17c45cce8cc51026",
-      "entries[0].html": "ac258502957fb8d0",
-      "entries[1].html": "dc370fdb7c9d5706",
-      "entries[2].html": "b5170a58aa191a9e",
-      "entries[3].html": "4c2310ce0dcca69e",
-      "entries[4].html": "5fbc70d578717b33",
-      "entries[5].html": "75a7a8c57c65876e",
-      "entries[6].html": "e2545a77e2904191",
-      "entries[7].html": "fc811bfd009f954f",
-      "entries[8].html": "361a6ba8da8e59e4"
+      "entries[0].title": "6cd3911ba8417829",
+      "entries[1].title": "478d6c56e82dfbba",
+      "entries[2].title": "85022d06c82e8706",
+      "entries[3].title": "03f03bdfc4916e72",
+      "entries[4].title": "5569e58280def9ed",
+      "entries[5].title": "d64e4a35864ad3cb",
+      "entries[6].title": "c4c8005d8fee93de",
+      "entries[7].title": "7d374ddb2662087c",
+      "entries[8].title": "5d13aedbd1cf8b3b",
+      "entries[9].title": "c893d8ee23264f88",
+      "entries[10].title": "17c45cce8cc51026",
+      "entries[0].html": "5229cdfb6c404d3f",
+      "entries[1].html": "eb1c107ce35e3a56",
+      "entries[2].html": "ac258502957fb8d0",
+      "entries[3].html": "dc370fdb7c9d5706",
+      "entries[4].html": "b5170a58aa191a9e",
+      "entries[5].html": "4c2310ce0dcca69e",
+      "entries[6].html": "5fbc70d578717b33",
+      "entries[7].html": "75a7a8c57c65876e",
+      "entries[8].html": "e2545a77e2904191",
+      "entries[9].html": "fc811bfd009f954f",
+      "entries[10].html": "361a6ba8da8e59e4"
     }
   }
 }
