@@ -319,17 +319,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-organise-memory-at-query-time",
-        "href": "/playbook/2026-12-08",
-        "title": "Organise memory into events at question time and give the agent retrieval as a tool",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "Pre-built memory structures miss answers that need several pieces of evidence spread across sessions.",
-        "apply": "Keep raw memory records, and when a question arrives have the agent group the relevant records into events, then call a hybrid (lexical plus dense) retriever as a tool to fill gaps. Use retrieval to equip the memory step rather than replace it.",
-        "result": "REMMI raised multi-evidence answer quality on ATM-Bench from 32.8 to 49.8.",
-        "day": "2026-12-14"
-      },
-      {
         "id": "pb-retune-prompt-before-rejecting-cheap-tier",
         "href": "/playbook/2026-12-08",
         "title": "Re-tune the prompt for a cheaper model tier before you conclude it is too weak",
@@ -625,16 +614,20 @@
         "apply": "Add two CI gates the builder cannot edit. First, grade each finished build against a hidden test set written by a different model family. Second, run mutation testing on the diff (flip a `<` to `<=`) and send surviving mutants back to the agent as a repair list, for at most two cycles. Do not rely on a prompt checklist: in a 72-run trial agents claimed 304 corner cases checked and tested 37.",
         "result": "Google measured surviving mutants in about 86% of 170 graded runs. Mutation-driven repair cut weak-test gaps on held-out mutants by 14% across 720 runs, a gain the authors say still needs replication beyond 6 tasks.",
         "day": "2027-01-10"
+      },
+      {
+        "id": "pb-audit-harness-for-stale-scaffolding",
+        "href": "/playbook/2026-12-15",
+        "title": "Audit your harness for scaffolding newer models no longer need",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Guardrails written for older models keep billing you after the model outgrows them. Anthropic says a reviewer on every tool call raised cost per ticket about 89% with no accuracy gain.",
+        "apply": "Remove one piece of scaffolding at a time and compare eval score and cost before keeping the change. Start with the patterns Anthropic names: a reviewer on every tool call, a forced re-lookup after each action, mandatory delegation to a specialist (offer it as an option), and IMPORTANT or CRITICAL boosters. On Claude, `/claude-api prompt-audit` and `/claude-api harness-audit` propose the diffs.",
+        "result": "Anthropic reports the audits cut cost about 23% on a harness seeded with eight anti-patterns, and that Claude Code dropped over 80% of its system prompt with no measurable loss on coding evals. Most figures come from its own toy support-desk benchmark.",
+        "day": "2027-01-11"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-stateful-permissions",
-        "href": "/foundations/agent-stateful-permissions",
-        "question": "Why can a permission check that's correct for a single tool call still let an agent break the rules across many?",
-        "summary": "A policy that checks each tool call in isolation can be right every time and still let an agent break a limit across a sequence. AWS's Dogwood shows a $5,000 cap beaten by three concurrent $2,000 transfers when it counts settled responses, not issued requests.",
-        "day": "2026-12-14"
-      },
       {
         "id": "foundations:llm-judge-reliability",
         "href": "/foundations/llm-judge-reliability",
@@ -823,6 +816,13 @@
         "question": "Why can a permission check that's correct for a single tool call still let an agent break the rules across many?",
         "summary": "A policy that checks each tool call in isolation can be right every time and still let an agent break a limit across a sequence. AWS's Dogwood shows a $5,000 cap beaten by three concurrent $2,000 transfers when it counts settled responses, not issued requests.",
         "day": "2027-01-10"
+      },
+      {
+        "id": "foundations:llm-judge-reliability",
+        "href": "/foundations/llm-judge-reliability",
+        "question": "Can you trust an LLM-as-judge score?",
+        "summary": "An LLM judge is a measurement instrument with its own biases, not ground truth — validate it the same way you validate the agent it grades, and for agent trajectories with checkable evidence, consider a deterministic scorer instead.",
+        "day": "2027-01-11"
       }
     ]
   }

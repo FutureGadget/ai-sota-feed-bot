@@ -104,6 +104,11 @@
   "brief_source": "acff253e2bd0c0ba",
   "written_at": "2026-12-10T06:07:42.424782+00:00"
  },
+ "53b38697f225b580": {
+  "brief": "The post covers running the 2.8T hybrid Kimi K3.1 Pro on AMD Instinct MI355X GPUs (288 GB HBM3E) using multi-node Disaggregated Inference in vLLM, after earlier Day-0 support was limited to a single 8-GPU node. Splitting prefill and decode across nodes lets each phase use its own GPU ratio and parallelism, and lets evicted KV history be offloaded to about 1.8 TB of host DRAM per node instead of being recomputed. Against single-node MI355X results at $1.50/GPU-hr, the reported configurations lift per-GPU throughput and tokens per dollar by 21.9% to 48.4% across overlapping interactivity points. The 2P3D configuration at c264 reaches 63.08M tokens per dollar, 15.1% above the single-node peak, while also delivering 55.2 tokens/s/user against 30.9 for that peak. Engineers serving multi-turn agentic workloads can use the published InferenceX sweeps to choose a prefill-to-decode node ratio for their concurrency target.",
+  "brief_source": "0b38378af8794d27",
+  "written_at": "2026-12-16T00:07:35.821068+00:00"
+ },
  "53cf6a3fc5cced9d": {
   "brief": "The authors train one closed-loop policy per robot without demonstrations, using only the robot's kinematic model. Training tasks are built by sampling bounded joint-space random walks and mapping them through forward kinematics, so every goal sequence is solvable without any action labels or external planner. The policy, an active-goal Transformer, is optimized with full-horizon pathwise analytic policy gradients across closed-loop rollouts, which keeps per-step compute constant regardless of sequence length. On the authors' NMG-Bench, evaluated zero-shot on 6- and 7-DoF arms, the method exceeds 98% free-space arrival at 0.30 ms per control step, while PPO reaches under 1% success under the same training budget. On 7-DoF pick-and-place it matches trajectory optimization and differential inverse kinematics, and it outperforms both on the non-redundant 6-DoF arm.",
   "brief_source": "49a38785e9658d05",

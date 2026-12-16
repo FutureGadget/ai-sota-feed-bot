@@ -331,18 +331,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-organise-memory-at-query-time",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/zh-tw/playbook/2026-12-08",
-        "title": "在提問時才將記憶整理成事件，並以工具形式提供代理檢索能力",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "預先建好的記憶結構，會漏掉需要整合多段分散在不同工作階段的證據才能回答的問題。",
-        "apply": "保留原始記憶紀錄，問題出現時由代理將相關紀錄歸納成事件，再以工具形式呼叫混合式（詞彙加稠密向量）檢索器補足缺漏。檢索應用來強化記憶步驟，而不是取代它。",
-        "result": "REMMI 將 ATM-Bench 上多證據問題的回答品質從 32.8 提升至 49.8。",
-        "day": "2026-12-14"
-      },
-      {
         "id": "pb-retune-prompt-before-rejecting-cheap-tier",
         "href": "/playbook/2026-12-08",
         "localized_href": "/zh-tw/playbook/2026-12-08",
@@ -665,17 +653,21 @@
         "apply": "新增兩道建置者無法修改的 CI 關卡。第一，用由不同模型家族撰寫的隱藏測試集，為每個完成的建置評分。第二，對差異內容執行突變測試（例如把 `<` 改成 `<=`），並將存活的突變體作為修復清單回傳給代理，最多進行兩輪。不要依賴提示詞檢查清單：在一項 72 次執行的試驗中，代理宣稱檢查了 304 個邊角案例，實際只測試了 37 個。",
         "result": "Google 在 170 次評分的執行中，約 86% 測得存活的突變體。在 720 次執行中，由突變驅動的修復使保留突變體上的弱測試缺口減少 14%，作者表示這項成效仍需在 6 項任務之外複現。",
         "day": "2027-01-10"
+      },
+      {
+        "id": "pb-audit-harness-for-stale-scaffolding",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "檢查你的 harness 是否殘留新模型已不再需要的鷹架",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "為舊模型寫的護欄，在模型進步後仍持續讓你付費。Anthropic 指出，對每次工具呼叫都加上審查者，使每張工單的成本提高約 89%，準確度卻沒有提升。",
+        "apply": "一次移除一項鷹架，並在保留變更前比較評估分數與成本。先從 Anthropic 點名的做法開始：對每次工具呼叫加審查者、每個動作後強制重新查詢、強制委派給專家（改為作為選項提供），以及 IMPORTANT 或 CRITICAL 之類的強調字眼。在 Claude 上，`/claude-api prompt-audit` 與 `/claude-api harness-audit` 會提出修改差異。",
+        "result": "Anthropic 報告指出，在植入八種反模式的 harness 上，這些稽核使成本降低約 23%；而 Claude Code 刪減了超過 80% 的系統提示詞，在程式碼評估上沒有可測得的損失。多數數字來自其自有的簡化版客服台基準測試。",
+        "day": "2027-01-11"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-stateful-permissions",
-        "href": "/foundations/agent-stateful-permissions",
-        "localized_href": "/zh-tw/foundations/agent-stateful-permissions",
-        "question": "為什麼對單一工具呼叫正確的權限檢查，仍會讓代理在多次呼叫中違反規則？",
-        "summary": "逐一獨立檢查每次工具呼叫的政策，可能每次判斷都正確，卻仍讓代理在一連串呼叫中突破限制。AWS 的 Dogwood 示範了這種情況：當規則以已結算的回應而非已發出的請求來計算時，5,000 美元的上限會被三筆同時進行的 2,000 美元轉帳突破。",
-        "day": "2026-12-14"
-      },
       {
         "id": "foundations:llm-judge-reliability",
         "href": "/foundations/llm-judge-reliability",
@@ -891,6 +883,14 @@
         "question": "為什麼對單一工具呼叫正確的權限檢查，仍會讓代理在多次呼叫中違反規則？",
         "summary": "逐一獨立檢查每次工具呼叫的政策，可能每次判斷都正確，卻仍讓代理在一連串呼叫中突破限制。AWS 的 Dogwood 示範了這種情況：當規則以已結算的回應而非已發出的請求來計算時，5,000 美元的上限會被三筆同時進行的 2,000 美元轉帳突破。",
         "day": "2027-01-10"
+      },
+      {
+        "id": "foundations:llm-judge-reliability",
+        "href": "/foundations/llm-judge-reliability",
+        "localized_href": "/zh-tw/foundations/llm-judge-reliability",
+        "question": "LLM-as-judge 的評分可以信任嗎？",
+        "summary": "LLM 評審是帶有自身偏誤的測量工具，並非基準真相。驗證評審的方式，應與驗證被其評分的代理相同；對於有可檢查證據的代理軌跡，可考慮改用確定性評分器。",
+        "day": "2027-01-11"
       }
     ]
   }

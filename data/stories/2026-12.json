@@ -557,6 +557,18 @@
   "type": "opinion",
   "url": "https://x.com/swyx/status/2129719320594812968"
  },
+ "04a35c1659d4972a": {
+  "content_excerpt": "Dynamic recommendation systems rely on evolving user-item interaction graphs and increasingly shape users' exposure and opportunities over time. Although recent studies have investigated fairness-aware dynamic graph learning, most of them focus on mitigating prediction disparity at individual snapshots, leaving the temporal formation mechanism of unfairness insufficiently explored. This limitation is particularly important in dynamic recommendation, where unfairness is not merely a static outcome but can be gradually amplified through evolving interactions, degree accumulation, and neighborhood dependencies. However, diagnosing such evolving unfairness is challenging because it requires distinguishing the effects of temporal structural changes from ordinary prediction variation, identifying the stages at which disparity emerges, and localizing the structural factors that contribute to its formation. To address this problem, we propose CLiF-DyG, a temporal counterfactual learning framework for diagnosing evolving unfairness in dynamic recommendations. CLiF-DyG constructs factual and counterfactual structural trajectories within a temporal horizon and compares their prediction distributions via energy distance, to capture temporal diagnostic signals and learn local responsibility scores. Experiments on three public datasets show that CLiF-DyG provides explainable unfairness diagnosis and supports targeted structural intervention, achieving disparity reduction while preserving c",
+  "first_seen": "2026-12-16T00:07:35.908226+00:00",
+  "id": "c09bb0426d74540b",
+  "published": "2026-12-14T12:09:03+00:00",
+  "sid": "04a35c1659d4972a",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Researchers propose CLiF-DyG, a temporal counterfactual learning framework that diagnoses how unfairness forms over time in dynamic recommendation graphs, reporting disparity reduction on three public datasets.",
+  "title": "Evolving Structural Unfairness Diagnosis in Dynamic Recommendation Graphs via Counterfactual Learning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22090v1"
+ },
  "051ceb5e5e73128a": {
   "content_excerpt": "GitHub - chingswy/unrender: Agent skill that turns a photo into Blender Python code, then renders it photorealistically in Cycles. No 3D reconstruction, no imported models: every mesh, material and light is code. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer su",
   "first_seen": "2026-12-10T03:08:35.990315+00:00",
@@ -3273,13 +3285,20 @@
  "205f1235b98c595c": {
   "first_seen": "2026-12-15T22:10:55.558714+00:00",
   "id": "a479cb26037d5256",
+  "matched_topics": [
+   "agent",
+   "eval",
+   "claude code"
+  ],
   "published": "2026-12-15T17:07:15+00:00",
   "sid": "205f1235b98c595c",
   "source": "x_bholmesdev",
+  "summary": "Do this, but don't stop at code review! Eval every part of the agent pipeline: - Whether adding a research agent yields better first-pass code - Whether specs improve code quality (and at what cost) - Whether agents can assess risk to auto-merge their work Quoting ClaudeDevs (@ClaudeDevs): We're making it easier to build your own code review evals. /eval-builder in Claude Code turns your past pull requests into an eval. It runs /code-review on PRs with known bugs and shows you which bugs it caught and which it missed. (https://x.com/ClaudeDevs/status/2132635379463537078)",
   "summary_1line": "Ben Holmes urges teams to evaluate every stage of their agent pipeline, not just code review, including whether research agents, specs, and risk assessment improve or enable auto-merged work.",
   "title": "Do this, but don't stop at code review! Eval every part of the agent pipeline:",
   "type": "opinion",
-  "url": "https://x.com/BHolmesDev/status/2132885209217470571"
+  "url": "https://x.com/BHolmesDev/status/2132885209217470571",
+  "why_it_matters": "Matches feed focus: agent, eval, claude code."
  },
  "20cbc9df2dcaf8e9": {
   "first_seen": "2026-12-15T06:09:37.025863+00:00",
@@ -9899,6 +9918,19 @@
   "url": "http://arxiv.org/abs/2612.15189v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "53b38697f225b580": {
+  "content_excerpt": "Multi-turn agentic workloads like AgentX are fundamentally a total-cost-of-ownership (TCO) challenge. Coding agents replay 100K+ token histories across dozens of tool-use turns while expecting fast token streaming once generation begins. Serving cost per token comes down to one ratio: usable tokens produced per GPU-hour divided by chip-hour cost . On a 2.8T hybrid model like Kimi K3.1 Pro , every active session couples sparse-attention KV pages, linear recurrent checkpoints, and speculative-drafter sliding-window KV. Our Day-0 Kimi K3.1 Pro release established single-node MI355X support, but coupling prefill and decode on one 8-GPU node forces both phases to share a single parallelism layout and HBM pool—stranding compute at low concurrency and exhausting KV capacity under heavy multi-turn load. Moving to multi-node Disaggregated Inference (DI) in vLLM unlocks four system-level TCO levers on AMD Instinct™ MI355X ( 288 GB HBM3E ): (1) right-sizing prefill-to-decode GPU ratios and parallelism per regime, (2) offloading evicted KV history to ~1.8 TB/node host DRAM instead of burning GPU-hours on recomputation, (3) pairing TP-collective-free prefill EP8 with deep HBM KV pools, and (4) matching narrow-batch and wide-batch decode to specialized FlyDSL kernels. Throughout this post, x P y D denotes x prefill and y decode 8-GPU nodes at client concurrency c N , and P90 Interactivity ( 1 / p90 ITL ) measures post-first-token generation speed per user. Figure 1 and Table 1 compare all ",
+  "first_seen": "2026-12-16T00:05:20.444224+00:00",
+  "id": "f2be538efe7c5052",
+  "published": "2026-12-16T00:00:00+00:00",
+  "sid": "53b38697f225b580",
+  "source": "vllm_blog",
+  "summary": "Multi-node vLLM Disaggregated Inference scales Kimi K3.1 Pro on AMD Instinct MI355X to 63.1M tok/$ (+21.9%–48.4% vs. Single-Node) and 335 tok/s/user.",
+  "summary_1line": "vLLM's blog reports that multi-node Disaggregated Inference on AMD Instinct MI355X raises per-GPU throughput and tokens per dollar for Kimi K3.1 Pro over single-node serving on SemiAnalysis InferenceX.",
+  "title": "Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x"
+ },
  "53cf6a3fc5cced9d": {
   "content_excerpt": "Developing robotic controllers for multi-stage manipulation requires both efficient learning and precise, reactive motion execution. Existing neural motion planners rely on imitating costly trajectory datasets from offline solvers, while model-free reinforcement learning methods are sample-intensive and struggle to meet tight position and orientation tolerances across sequential stages. To address these limitations, we propose Neural Motion Generator (NMG), which trains one closed-loop policy per robot from scratch using only the robot's kinematic model to reach ordered sequences of joint-space and gripper goals without demonstrations. To construct feasible training tasks without an external planner, NMG reverses task generation by mapping bounded joint-space random walks through forward kinematics and discarding the paths, ensuring that every goal sequence is solvable with zero action labels. NMG then optimizes an active-goal Transformer via full-horizon pathwise analytic policy gradients (APG) across closed-loop rollouts, keeping per-step compute constant regardless of sequence length and satisfying strict multi-goal tolerances where PPO achieves less than 1% success under the same training budget. Evaluated zero-shot on unseen requests in our multi-arm benchmark (NMG-Bench) across 6- and 7-DoF arms, NMG exceeds 98% free-space arrival at 0.30 ms per control step, runs several times faster per query than GPU trajectory optimization, generalizes to longer unseen sequences, an",
   "first_seen": "2026-12-14T04:08:23.534519+00:00",
@@ -13192,6 +13224,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.15",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "6c76f98fe9cfb863": {
+  "content_excerpt": "Rewards for learned robot policies are generally designed for trainability and against reward hacking, not to state the semantic intent of the task. Signal Temporal Logic (STL) states the intent of complex behaviors directly, as requirements over bounded time windows, so a runtime monitor of an STL specification checks what the robot does against what the task demands. An exact online STL monitor decides a bounded specification once the observed prefix settles it, while learned monitors commit earlier with statistical guarantees that are not checked exactly against it. We build learned STL monitors that are model-checked against the exact monitor, and we extend recurrent differentiable ternary logic gate networks (R-DTLGN) in three ways to do so. First, a gating mechanism, a fixed ternary multiplexer on the state update, gives the recurrence an additive path across the unroll and extends the network to long-horizon specifications with nested windows of up to $26$ ticks. Second, we harden the gated network into a finite-state circuit over Kleene's three values and certify it by bounded model checking in the Z3 solver against the exact online monitor, synthesized as a circuit of the same kind. The certified property lets the circuit's eight-trit thermometer code of the robustness err by at most a fixed number of thresholds against a verdict the exact monitor has decided, and $k$-induction extends a certificate to every horizon. A composite, the exact monitor overriding the lear",
+  "first_seen": "2026-12-16T00:07:35.908226+00:00",
+  "id": "9263e2f1dc77e5dd",
+  "published": "2026-12-14T18:06:01+00:00",
+  "sid": "6c76f98fe9cfb863",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Researchers present learned runtime monitors for Signal Temporal Logic specifications on robots, model-checked in Z3 against an exact online STL monitor and demonstrated on a Boston Dynamics Spot quadruped and an aircraft collision-avoidance simulator.",
+  "title": "Runtime Monitoring of Robot Behavior with Model-Checked Differentiable Ternary Logic Networks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22822v1"
  },
  "6cad49a270ff9675": {
   "content_excerpt": "Perplexity is extending agents from the cloud to users’ local machines with Perplexity Computer, running NVIDIA accelerated computing and NVIDIA Nemotron open models. Perplexity’s agents run on NVIDIA GPUs in the cloud and, through Portable Computer, locally on NVIDIA DGX Spark, RTX Spark PCs and RTX GPUs, with NVIDIA Nemotron powering multi-model orchestration and the on-device agent. For enterprises, each layer handles a distinct part of the job: generating answers, choosing where work runs and controlling what an agent can access. Orchestrating and running models at scale requires high-throughput, low-latency infrastructure across both the data center and the desktop. Perplexity uses NVIDIA technology for each: Perplexity is a member of the Nemotron Coalition and a contributor to the upcoming NVIDIA Nemotron 4 model family , announced at NVIDIA GTC Washington, D.C. Also announced at the event, Perplexity is harnessing OpenShell secure runtime to enforce isolated sandbox execution and policy governance for Perplexity Portable Computer on Windows. OpenShell establishes strict boundaries around file-system and network access, ensuring agent interactions with enterprise systems remain secure, auditable and compliant. Following an internal pilot, which ran more than two million sessions averaging 15 agent actions each, teams across worldwide field operations, GeForce business planning, autonomous vehicle engineering and IT are using Perplexity Computer to turn multi-step resear",
@@ -17793,6 +17837,26 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.41",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "94add46c7fde580e": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_lg",
+    "title": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+    "url": "http://arxiv.org/abs/2612.22658v1"
+   }
+  ],
+  "content_excerpt": "World action models often struggle with synthesizing redundant pixels rather than modeling object physical dynamics. To address this, we introduce ScaleMore, a new framework that shifts the focus from pixel generation to spatiotemporal, object-centric motion generation. Our approach comprises three key components: 1) an embodiment-agnostic spatiotemporal motion representation extracting object dynamics from 3D foundation models without cross-embodiment alignment; 2) a large-scale motion pretraining paradigm on unannotated, multi-source videos that exhibits predictable empirical scaling laws; and 3) a joint motion-action post-training integrating motion priors into downstream robot policies via bidirectional attention. By enabling anticipated object dynamics to guide action generation, ScaleMore significantly improves physical reasoning and control. Extensive experiments across diverse simulated and real-world manipulation benchmarks demonstrate that grounding robot policies in scalable object motion representations yields superior generalization and execution performance.",
+  "first_seen": "2026-12-16T00:07:35.908226+00:00",
+  "id": "e2adc1cc4898b9b4",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.22658.png",
+  "published": "2026-12-13T19:00:00+00:00",
+  "sid": "94add46c7fde580e",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "ScaleMore is a framework that shifts world action models from pixel generation to object-centric spatiotemporal motion generation, pretrained on unannotated multi-source videos to guide robot manipulation policies.",
+  "title": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.22658"
  },
  "94c587d502ac6dc5": {
   "content_excerpt": "AI is proving to be an accelerant for attackers and defenders alike. Researchers recently used AI to uncover PHP2Shell , a vulnerability in the software behind most of the world's websites. Security teams around the globe raced to patch it. And while patching has rightly risen to the top of most security teams' priority lists, it's just one of many actions teams must take to prepare for new threats. The cryptography that protects an organization's data needs attention too, as we explained in our joint statement on post-quantum cryptography . The balance between attackers and defenders could still tip either way, but defenders have real advantages. They know their own systems, and they can use AI to find and close security gaps before anyone exploits them. Many of these gaps are being discovered by increasingly powerful AI, but they have been there all along and can be addressed by tightening existing security controls. We're working with our customers and the wider security community to help. This post, the first in a series, covers the steps defenders can take today. In September 2025, we first discussed our work on using AI for defensive cybersecurity. This year, in prerelease testing, Claude Mythos Preview found and exploited zero-day vulnerabilities in every major operating system and every major web browser. We expected similar capabilities to become widespread over time, so through Project Glasswing we limited access to the model to give defenders a head start. Claude M",
@@ -23209,6 +23273,18 @@
   "type": "news",
   "url": "https://github.com/sahiljain443/eventlex"
  },
+ "c0b5a4012e7b984b": {
+  "content_excerpt": "Routing among small language models is often motivated by the oracle gap: the accuracy a perfect per-query selector would gain over the best single model in a fixed pool. We ask what bounds that gain when every model is small. Across 22 instruction-tuned models from 0.27B to 4.3B parameters on four benchmarks, the binding constraint is zero coverage: items that no pool member answers correctly. In two-model pools near 0.3B, 43-63% of items receive no correct answer from any member in one attempt each; by 4B this falls to 5% on GSM8K but remains 22% on MATH-500. On free-response tasks the normalized oracle gap grows with scale under every gating regime we test, though its magnitude is sensitive to which bands are included. It grows because the uncovered set shrinks, not because models become more complementary: the share of items one model rescues for another stays roughly flat. We also show that near-chance members can produce large apparent oracle gaps on multiple-choice tasks, and give a difficulty-aware permutation test that detects this.",
+  "first_seen": "2026-12-16T00:07:35.908226+00:00",
+  "id": "89b1464e4ae9153d",
+  "published": "2026-12-14T18:46:24+00:00",
+  "sid": "c0b5a4012e7b984b",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "An arXiv preprint finds that for routing among 22 small instruction-tuned models (0.27B to 4.3B parameters), the main limit is zero coverage, meaning items no pool member answers correctly.",
+  "title": "Where Zero Coverage Stops Binding: Single-Shot Routing from 0.27B to 4.3B",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22896v1"
+ },
  "c12124686e5f2467": {
   "content_excerpt": "Robotic foundation models require post-training for contact-rich manipulation, ideally in one multi-task policy instead of per-task specialists. Yet simply pooling task data often collapses precision skills and leaves positive transfer unrealized. Analyzing how cross-task gradients interact during post-training reveals two properties. First, transfer flips sign across action-denoising noise levels: tasks that aid coarse motion at high noise can interfere with fine control at low noise. Second, transfer differs across vision, language, and action modules: tasks cooperating in one module can clash in another, while larger modules mask these local clashes in the whole-model gradient. Guided by these findings, we present SuGA (Surgical Gradient Alignment), an online post-training framework with zero inference overhead. On the forward pass, a constrained controller jointly schedules task probabilities and per-task noise distributions without degrading individual tasks. On the backward pass, module-wise gradient gating and task-routed LoRA damp conflicting trunk updates and isolate task-specific adaptations only where modules clash. Across $π_{0.5}$, ABC-DiT, and 5B XR-1, SuGA closes 51%-95% of the simulation specialist gap on conflicting skills and gains up to 12.8 points over joint fine-tuning under visual randomization with zero added parameters. On physical bimanual robots, SuGA raises success from 20.0% to 55.0% on $π_{0.5}$ and from 55.0% to 66.7% on XR-1, where it outperform",
   "first_seen": "2026-12-05T06:52:55.841979+00:00",
@@ -23944,6 +24020,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.6",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "c8042ac3a07c2f96": {
+  "content_excerpt": "We present an independent reimplementation of PROF-GRPO (Ye et al., 2025), a process-reward filtering method for RLVR in mathematical reasoning, and evaluate it with diagnostics beyond average accuracy: pass@k against a base-model anchor, paired bootstrap tests, and cross-family Reasoning-Answer Consistency (RAC) judging. On MATH-500, our baseline GRPO run does not measurably improve pass@1 over the base model (p=0.88; 95% CI [-1.4, +1.2] pp). PROF-filtered training reliably outperforms this baseline (+2.9 pp, p<0.001), but the comparison cannot show that PROF mitigates entropy collapse: the collapse signature is a pass@1 gain paid for with a pass@k loss, and our baseline has no gain to pay with. A 50-step bf16 pilot shows why the baseline does not learn: gradients flow and entropy moves, yet up to 70% of rollout groups have zero reward variance and contribute no gradient, which points to effective batch size rather than a broken pipeline. Two RAC judges from different model families disagree on the sign of the PROF-GRPO gap and are nearly uncorrelated (r=0.12), and one has a pronounced length bias. Average accuracy hides all of this. We argue that pass@k against a base-model anchor, paired significance tests, and multi-judge faithfulness scores should accompany accuracy claims for RLVR methods.",
+  "first_seen": "2026-12-16T00:07:35.908226+00:00",
+  "id": "4f6ce01fe1e68f71",
+  "published": "2026-12-14T17:52:54+00:00",
+  "sid": "c8042ac3a07c2f96",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "An independent reimplementation of PROF-GRPO finds its baseline GRPO run does not beat the base model on MATH-500, so the reported gain cannot show entropy collapse mitigation.",
+  "title": "Does PROF Fix What It Claims? A Diagnostic Evaluation of Process Consistency Filtering in RLVR",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22800v1"
  },
  "c83b3afb5e7b4783": {
   "content_excerpt": "Given a single text and a simple zero-shot prompt, frontier models can answer “who wrote this?” at three increasingly specific levels: Accuracy on both labels climbed from 27% for GPT-4o in 2024 and 59% for GPT-5.2 in 2025 to 91% for present-day frontier models. We create a dataset of short stories, news articles, and op-eds generated by 34 models from 11 labs. Fable 5.2, Opus 5.5 and Argon can identify text from OpenAI, Anthropic, and Google with 98% accuracy or more. Moonshot's Kimi K3 is usually mistaken for Claude, and Alibaba's Qwen3.8 models for GPT. Claude Fable 5.2 recognizes most texts from earlier Kimi and Qwen releases, but attributes nearly every Kimi K3 and GLM‑5.3 text to Claude and most Qwen3.8 27B and Grok 4.7 texts to GPT. These errors are consistent with public reports of distillation. A model trained on another lab's outputs can inherit that lab's style, so a detector may name the lab it learned from. The first reports named labs but not models, and did not say when the campaigns ran. Anthropic reported distillation of Claude by MiniMax in February, the month MiniMax M2.5 came out, and the detectors attribute M2.5 mostly to Claude. Later reports name Kimi K3 and GLM‑5.3, and date campaigns against Claude shortly before their release. TASK: Judge which human author wrote the attached piece of writing. Name the author as precisely as you can ( the full name they publish under ). Give your best answer even when you are unsure […] Summary. The paper proposes a ",
@@ -27774,6 +27862,18 @@
   "type": "news",
   "url": "https://openai.com/index/dynamic-weird-machine-programming"
  },
+ "e87bd7c6609b9505": {
+  "content_excerpt": "Explainable AI (XAI) methods are increasingly required for ensuring that AI systems are considered trustworthy. Yet the dominant XAI paradigm -additive feature attribution (AFA) - conflates two distinct notions: how much a feature matters in a given context, and whether its current value is favourable or unfavourable. SHAP, the leading AFA method, assigns near-zero attributions to critically important features whenever their values are close to the implicit reference against which SHAP measures them. This happens frequently, as shown on credit-scoring and house-price benchmarks. Contextual Importance and Utility (CIU), a framework grounded in Multi-Attribute Utility Theory, keeps importance and utility apart as bounded, interpretable quantities. SHAP values are influence values, from which neither can be recovered. From a single definition, CIU addresses five central explanation questions identified in human-centred XAI research: why, why not, what if, how to and why A rather than B.",
+  "first_seen": "2026-12-16T00:07:35.908226+00:00",
+  "id": "6d30023e413b0f9c",
+  "published": "2026-12-14T10:06:24+00:00",
+  "sid": "e87bd7c6609b9505",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "A preprint argues that SHAP-style additive feature attribution conflates feature importance with whether a feature's value is favourable, and proposes Contextual Importance and Utility as a fix.",
+  "title": "Importance is not influence: separating what matters from what is favourable in explainable AI",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.21883v1"
+ },
  "e882eaae837a7526": {
   "content_excerpt": "Constructing reliable chemical-process simulations from natural-language requirements requires coordinated decisions about flowsheet topology, thermodynamic models, degrees of freedom, and numerical initialization. Prior text-to-simulation agents have introduced debugging loops, but systems built around proprietary process simulators primarily repair models through external execution feedback. Because the intended flowsheet and intermediate modeling decisions remain implicit, failures are difficult to attribute systematically to planning, specification, or implementation decisions. We present ChemFlowAgent, a LangGraph-based, inspectable workflow for generating IDAES simulations. A Planner translates each request into a structured, machine-checkable Process Specification that explicitly represents the intended unit-operation and stream topology. An IDAES skill library, developed from executable examples in the official IDAES repository, provides reusable patterns for unit construction and initialization. Stage-specific validators examine execution outcomes, while a validation-routed Debug Agent attributes failures to the plan, Process Specification, or generated code and directs repair to the corresponding artifact. We also introduce ChemFlowBench, a benchmark comprising 340 unique natural-language process-simulation requests written by chemical engineering experts. Under a strict evaluation requiring successful IDAES execution, solver convergence, a non-empty official IDAES ",
   "first_seen": "2026-12-08T03:07:50.848186+00:00",
@@ -28629,6 +28729,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06134v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
+ },
+ "f040c7b89bdd6bb8": {
+  "content_excerpt": "Physics problems often leave standard idealisations unstated, such as a frictionless ramp or a uniform rod, and a solver can match the reference key simply by filling in the usual convention. Final-answer grading cannot see that choice. We study this silent completion across four frontier language models by pairing each physics problem with two single-edit versions: one that deletes a physical premise and one that injects a physical contradiction. Across all four models, solvers catch nearly every contradiction yet leave deleted premises largely unflagged, even on open gaps that textbook conventions do not settle. Asking solvers to compare two explicit readings restores gap flagging without raising false alarms, and flagging drops away when the alternative reading does not change the physical answer. Asking models to state their assumptions before solving has a different effect: it makes the adopted premise visible in worked solutions far more often, yet raises false alarms on intact problems and does not improve gap detection. Recording assumption disclosure and gap flags alongside accuracy lets physics benchmarks see which physical choices a model makes, instead of grading only whether it shares an unstated convention.",
+  "first_seen": "2026-12-16T00:07:35.908226+00:00",
+  "id": "92714a8388650c40",
+  "published": "2026-12-14T18:59:13+00:00",
+  "sid": "f040c7b89bdd6bb8",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Researchers test four frontier language models on physics problems with deleted or contradictory premises, finding solvers catch contradictions but rarely flag unstated premises that final-answer grading cannot detect.",
+  "title": "Silent Completion: What Language Models Do with Unstated Physical Premises",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.22952v1"
  },
  "f048c50bdf8b45c7": {
   "content_excerpt": "GitHub - DrCintas/quantum-safe: Agent skill that migrates any codebase to post-quantum cryptography (hybrid ML-KEM, ML-DSA, SLH-DSA) without breaking it. Finds weak crypto, fixes it, verifies with tests and TLS checks. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Custo",
@@ -29828,7 +29940,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "fa69651be4e5a506": {
-  "content_excerpt": "GitHub - crispens/fanqiecli: 番茄CLI（fanqiecli）：番茄小说全平台阅读与批量下载工具 — 在线书城阅读器 + 免依赖单文件跨平台 CLI + AI Agent Skill（Claude Code / Codex / Cursor / Antigravity）。无需模拟器与 App，打开网页或一行命令搜书、看目录、并发导出 TXT。 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Stat",
+  "content_excerpt": "GitHub - crispens/fanqiecli: 🍅 番茄小说下载器 & 免费在线阅读器 · 单文件 CLI 与 AI Agent Skill | Fanqie Novel Downloader · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for dev",
   "first_seen": "2026-12-14T20:07:19.777273+00:00",
   "id": "ce200f0f2e0e6efd",
   "matched_topics": [
