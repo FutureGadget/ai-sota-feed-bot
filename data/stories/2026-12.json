@@ -3061,6 +3061,24 @@
   "url": "https://agentic.tracebit.com/agents-play-games",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "1de0bc7e87151abb": {
+  "first_seen": "2026-12-16T06:06:53.114568+00:00",
+  "id": "4306dc51367a9408",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-15T18:36:47+00:00",
+  "sid": "1de0bc7e87151abb",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Agent harnesses govern consequential runtime decisions around language models, including tool invocation, persistent-state modification, and error recovery. Optimizing these decisions jointly is challenging: intervention placement determines what can be observed and executed, signals and policies must be designed together, and local modifications interact through downstream trajectories. We introduce AnchorOpt, a structured runtime optimization framework that decomposes this coupled runtime-control problem into tractable local decisions within a fixed agent loop. First, backward localization identifies consequential decisions from residual failures, while runtime boundaries constrain observable signals and feasible interventions. Second, the optimizer searches for local policies under available signals and expands the signal representation when search stalls. Third, accepted controllers are installed sequentially, with residuals re-mined and candidates evaluated against the evolving incumbent by their downstream task value. The resulting controllers have explicit runtime activation and execution semantics. Experiments on BFCL Agent Memory and AppWorld demonstrate improvements across multiple host models and environments. We further show that local runtime optimization can complement global prompt optimization, yielding additional gains when composed with GEPA. Finally, we evaluate optimization and deployment costs, cross-host transfer, repeated-execution reliability, and cons",
+  "summary_1line": "AnchorOpt is a runtime optimization framework that decomposes joint control of tool calls, state changes and error recovery in agent harnesses into local decisions, tested on BFCL, Agent Memory and AppWorld.",
+  "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.25069v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
+ },
  "1e14fddfb140df8f": {
   "content_excerpt": "Release 0.176.0-alpha.17",
   "first_seen": "2026-12-05T12:07:53.434833+00:00",
@@ -3958,6 +3976,7 @@
   "why_it_matters": "Matches feed focus: evaluation."
  },
  "258c179b5029265e": {
+  "content_excerpt": "Conventional key-value (KV) caches grow linearly in GPU memory with context length $T$. We introduce SpillKV, a four-tier memory architecture for hybrid recurrent-attention LLMs built on one principle: forgetting is affordable when information is recoverable. SpillKV bounds GPU memory and per-step cache reads to $O(1)$ across recent tokens (L0), a fixed recurrent summary (L1), and learned verbatim passages (L2), while mirroring the full transcript as host text (L3). Through frozen-prefill reinforcement learning over internal cache-status cues, the model learns to tell what it remembers from what has faded or overflowed--answering directly when facts fit in GPU memory, or searching L3 and re-reading excerpts without prefix recomputation. On Qwen3.5-9B and Qwen3.6-35B-A3B, SpillKV yields three findings: (i) general skill is preserved (comparable five-benchmark averages); (ii) forgetting stays recoverable across millions of tokens--reaching 8/9 boundary-exact (5/9 strict) paired 4M recall on 9B in flat GPU memory vs. 1/9 for 16x YaRN, and adaptively shifting 9B 1M lookups from 0% to 100% across 1--10,000 facts; and (iii) selective memory strengthens long-horizon agents, more than doubling 35B-A3B LongMemEval over a matched sliding-window agent (20.5 to 45.3 at $KV \\le 768$, ~130x smaller than 100K Full-GQA KV).",
   "first_seen": "2026-12-16T05:07:02.519293+00:00",
   "id": "9fcbeb1fade90d7b",
   "matched_topics": [
@@ -12425,6 +12444,18 @@
   "type": "news",
   "url": "https://github.com/csa7mdm/mizan",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "64ef75f2dd63b939": {
+  "content_excerpt": "Zero Trust Architecture (ZTA) requires continuous verification of users, devices, and active sessions to enforce least-privilege access. However, most existing access control approaches evaluate trust only at initial authorization, leaving active sessions vulnerable to post-authentication cyber attacks such as device posture drift, credential cloning, insider command injection, and sensor telemetry fabrication. Extending our prior Agentic-ZTA framework, this paper presents a Retrieval-Augmented Generation (RAG) grounded multi-agent architecture for continuous cyber attack detection and autonomous threat mitigation. A central Policy Engine (PE) agent orchestrates specialized core and supporting LLM agents that continuously monitor live session telemetry, retrieve relevant security policies, system logs, and cyber threat intelligence (CTI), and fuse risk assessments through a confidence-weighted trust algorithm to trigger automated containment actions. We evaluate the framework on a five-zone Internet of Battlefield Things (IoBT) coalition testbed across four MITRE ATT&CK-mapped post-authentication attack scenarios. Across 602 evaluation samples, Agentic-ZTA achieves 95.7% overall detection accuracy, 94.9% precision, 97.7% recall, and a 96.2% F1-score with a 6.9% false positive rate, demonstrating reliable, auditable, and autonomous post-authentication defense.",
+  "first_seen": "2026-12-16T06:09:10.775390+00:00",
+  "id": "7ac2bd30511dd0a1",
+  "published": "2026-12-15T18:20:46+00:00",
+  "sid": "64ef75f2dd63b939",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "A RAG-grounded multi-agent framework uses a central Policy Engine to continuously detect post-authentication attacks in active sessions and trigger automated containment, reaching 95.7% accuracy.",
+  "title": "Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.25038v1"
  },
  "65201cff03b1542b": {
   "content_excerpt": "Long-context inference with large language models (LLMs) incurs substantial latency and memory costs. Attention-based prompt compression offers a training-free solution by retaining tokens with high attention scores. However, it implicitly assumes that attention scores faithfully reflect token importance. Through controlled experiments, we identify two failure modes that violate this assumption. First, attention scores are strongly biased toward tokens favored by position or local structure. Second, tokens in the same phrase are not treated equally, which causes phrase fragmentation. Further analysis reveals substantial query-agnostic attention variation associated with position and intrinsic token properties. Based on these observations, we propose \\textbf{D}ebiased \\textbf{A}ttention-based \\textbf{P}rompt \\textbf{C}ompression (\\textbf{DAPC}), a training-free framework that addresses both failure modes. The first component, Contrast-based Attention Debiasing (CAD), constructs a task-agnostic negative query to suppress shared background attention and emphasize task-relevant signal. The second component, Anchor2Span (A2S), treats high-scoring tokens as approximate phrase boundaries and expands them into candidate spans, lifting the extraction granularity from individual tokens to coherent phrases. Together, CAD and A2S mitigate attention bias and the associated phrase fragmentation. Experiments on LongBench, InfiniteBench, and DenseNeedle demonstrate consistent improvements ov",
@@ -26111,13 +26142,20 @@
   "content_excerpt": "A memory plugin inside another agent's harness does not own the transcript: the host replays, retries, merges and restarts it. How can such a plugin show that it loses no message and stores no silent copy? Our answer: against a definition of one message occurrence and an audit of its store against the host's transcript. We give both for LCM-X, our Lossless Context Management (LCM) plugin for Hermes Agent, through v0.30.4. We state the retention half of losslessness as an occurrence contract: each occurrence in the host's transcript is stored, a replay creates none, and doubt favours a marked copy; some cases stay open. Against a stub host, its cases reproduced one known shipped loss: a changed reply without timestamp or message id was not stored. In twelve chats on a real gateway, every final-transcript row had a stored match, but retries, undos and outside deliveries often left visible second copies. A storage audit of v0.30.4 and v0.30.3 printed FAIL on 3 and 2 pairs of rows; a later hand check explained all five, and a log check found a distinct stored match for each of the 932 prompts sent per version in 938 calls. LCM-X's leaderboard rows cannot stand in for that audit: these v0.28.0-era rows ran no compaction and no host ingest path, and test full-text plus vector retrieval over raw messages and a 1,200-character prefix of each session, not LCM. Among reproduced scores, they placed second of 13 on LongMemEval (used in development), led OmniMemEval BEAM by 1.08 and 3.57 ",
   "first_seen": "2026-12-16T05:09:11.421861+00:00",
   "id": "99f56366806e6b85",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
   "published": "2026-12-15T18:20:59+00:00",
   "sid": "d412c07a03debe4c",
   "source": "arxiv_agent_systems_research",
+  "summary": "A memory plugin inside another agent's harness does not own the transcript: the host replays, retries, merges and restarts it. How can such a plugin show that it loses no message and stores no silent copy? Our answer: against a definition of one message occurrence and an audit of its store against the host's transcript. We give both for LCM-X, our Lossless Context Management (LCM) plugin for Hermes Agent, through v0.30.4. We state the retention half of losslessness as an occurrence contract: each occurrence in the host's transcript is stored, a replay creates none, and doubt favours a marked copy; some cases stay open. Against a stub host, its cases reproduced one known shipped loss: a changed reply without timestamp or message id was not stored. In twelve chats on a real gateway, every final-transcript row had a stored match, but retries, undos and outside deliveries often left visible second copies. A storage audit of v0.30.4 and v0.30.3 printed FAIL on 3 and 2 pairs of rows; a later hand check explained all five, and a log check found a distinct stored match for each of the 932 prompts sent per version in 938 calls. LCM-X's leaderboard rows cannot stand in for that audit: these v0.28.0-era rows ran no compaction and no host ingest path, and test full-text plus vector retrieval over raw messages and a 1,200-character prefix of each session, not LCM. Among reproduced scores, they placed second of 13 on LongMemEval (used in development), led OmniMemEval BEAM by 1.08 and 3.57 ",
   "summary_1line": "The paper proposes an occurrence contract and storage audit to show that LCM-X, a memory plugin for Hermes Agent through v0.30.4, stores every message occurrence without silent copies, and reports audit failures and benchmark caveats.",
   "title": "Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage Audit for Agent Memory",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.25039v1"
+  "url": "http://arxiv.org/abs/2612.25039v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
  },
  "d41e813b2dfaac59": {
   "first_seen": "2026-12-07T05:08:15.328111+00:00",
@@ -28642,6 +28680,23 @@
   "url": "http://arxiv.org/abs/2612.15488v1",
   "why_it_matters": "Matches feed focus: agent, harness, eval."
  },
+ "e914ce16b4803468": {
+  "first_seen": "2026-12-16T06:06:53.114568+00:00",
+  "id": "5cdabc037e06b3ea",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-15T18:59:39+00:00",
+  "sid": "e914ce16b4803468",
+  "source": "arxiv_cs_ai",
+  "summary": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames. We present a training-free agentic framework that equips a multimodal large language model with tools to look, track, and reconsider. The agent combines visual inspection, point-based mask editing, track propagation, and editable written memory to follow the original referring expression. Current predictions and a short visual history inform its decisions, while its notes record observations, uncertainty, and plans for subsequent checks. It can review a corrected mask, reconsider its target choice, mark the target as absent, and choose when to inspect again. The tracker produces a mask for every frame between inspections. During inference, the agent uses only current and past observations, receives no annotations, and cannot revise predictions already emitted. Unlike approaches that select evidence from the complete video before answering, our framework allows the agent to reconsider its track as the video unfolds. We evaluate the framework on ReasonVOS, MeViS, and Long-RVOS. The framework achieves 79.6% J&F on ReasonVOS, 88.1% on MeViS, and 77.1% on Long-RVOS. In a controlled study on a set of ReasonVOS videos with Qwen3-VL-8B, later decisions yield an absolute J&F gain of 7.5 percenta",
+  "summary_1line": "ReSight is a training-free agentic framework that equips a multimodal LLM with tools to inspect, track, and revise masks, reaching 79.6% J&F on ReasonVOS, 88.1% on MeViS, and 77.1% on Long-RVOS.",
+  "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.25148v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
+ },
  "e91bac90ea473a13": {
   "content_excerpt": "An agent skill that makes your AI agent hunt for the breakthrough instead of the consensus answer. It works in any domain: code, research, writing, product, strategy, management, life. Left alone, a model gives the most probable answer, and the most probable answer is what everyone already does. delusional pulls it off that path. The agent: \"100x\" is read the way people mean it: not a number to measure, but a target so far away that tuning the current approach can't get there. Works with Claude Code, Cursor, Codex, OpenCode, Copilot and the other agents the skills CLI supports. It also triggers on \"think out of the box\", \"go big\", \"blow my mind\", \"rethink from scratch\", \"we're stuck\". On small tasks it runs a one-minute version and adds one bold option next to the work you asked for. Most of what people call \"impractical\" was priced for human effort. An agent can read a field in an hour, write thousands of lines, run dozens of experiments in parallel and build the tool it wishes existed. The skill tells it to re-price effort for itself. Delusional about what is possible, never about what is true. No faked results or unsupported claims. Destructive, costly or public actions still need your yes. With money, health, career or relationships it tests bold ideas in small reversible steps. It does not trigger on mental-health questions about delusions, or when you ask for a sober risk review. The test cases live outside the skill folder so installs stay clean. They use the format cl",
   "first_seen": "2026-12-09T12:07:39.364080+00:00",
@@ -29952,6 +30007,19 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04156v1"
  },
+ "f37ec12bed0b7396": {
+  "content_excerpt": "December 15, 2026 — Four documents in 20 minutes. What happens if you leave a few pieces out? In October 2011, DARPA offered $50,000 to anyone who could answer a few questions about five shredded handwritten documents. Nearly 9,000 teams signed up for the Shredder Challenge . They got scans of over 10,000 pieces . It took 33 days for one team to solve all five puzzles. The winning team was, wonderfully, All Your Shreds Are Belong to U.S. Their software proposed matches and humans verified them. Writing the code and putting the pieces together took nearly 600 person-hours . Fifteen years later, Thijs Simonian tried the same trick on GPT-6.3 Astra . He fed a W-9, a sample Social Security card, an invoice and a photo of his dog Albert through a P-4 cross-cut shredder . He says Astra put all four back together from an overhead scan in 20 minutes , without knowing what he’d shredded or how many pages to look for. Reconstruct images from shuffled square patches using visual compatibility and probabilistic inference. Solving jigsaws becomes a way to teach neural networks visual representations without human labels. Over 90% adjacency accuracy on 100 mixed strip-shredded documents containing 2,292 fragments. Multimodal LLMs evaluated on 756 documents, with substantial degradation as fragmentation increases. Thijs reports perfectly recovering four cross-cut documents from one overhead scan in 20 minutes. Google Gemini Decision 2 : Google released its second-generation single-pass deci",
+  "first_seen": "2026-12-16T06:06:53.114568+00:00",
+  "id": "fd870f438e24cfda",
+  "published": "2026-12-16T05:10:37+00:00",
+  "sid": "f37ec12bed0b7396",
+  "source": "latent_space",
+  "summary": "December 15, 2026 — Four documents in 20 minutes. What happens if you leave a few pieces out?",
+  "summary_1line": "A reported test found GPT-6.3 Astra reassembled four cross-cut shredded documents from one overhead scan in 20 minutes, against the 2011 DARPA Shredder Challenge's 33 days.",
+  "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+  "type": "news",
+  "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123"
+ },
  "f3974462df947178": {
   "content_excerpt": "ProbeLab measures how network protocols behave in practice. For several years that has meant monitoring decentralized peer-to-peer networks such as IPFS, Ethereum and Filecoin, and publishing what we find . This autumn we started a survey of a different kind of decentralized network: the websites that publish information for AI agents. AI agents increasingly act on the web on behalf of a user. To do that well, an agent needs information about what a site offers: which APIs it has, whether it runs an MCP server, whether it hosts agents that other agents can talk to. A number of proposals, several of them in front of the IETF, define a standard place where a site can publish that information. A site might put a file at a well-known path , or publish a DNS record under a reserved name. Together these proposals are known as agent discovery. What has been missing is data on how many sites do any of this and what proposals they are adopting. Our survey tool, amphion , fills that gap. Each run starts from a list of domains and, for each domain, amphion : The Tranco list (Tranco 467YX) ranks the top 1 million domains by popularity, combining several sources of traffic data. The random sample comes from the Common Crawl host graph. It is drawn uniformly from the 132 million domains in Common Crawl's host ranks outside the Tranco top 1 million, and represents the long tail of the web. We will repeat the survey regularly from now on. Each run produces a snapshot; a series of runs will s",
   "first_seen": "2026-12-07T11:10:49.327692+00:00",
@@ -29976,6 +30044,22 @@
   "title": "MergePipe: A Budget-Aware Data Management System for Scalable LLM Merging",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04074v1"
+ },
+ "f3de7969978b9a51": {
+  "first_seen": "2026-12-16T06:06:53.114568+00:00",
+  "id": "6ced9342a4281b77",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-15T18:50:58+00:00",
+  "sid": "f3de7969978b9a51",
+  "source": "arxiv_cs_lg",
+  "summary": "Graphs naturally represent a variety of real-world connected data. Many graph problems map to predictive tasks on nodes and edges. Classical algorithmic methods and supervised machine learning models such as graph neural networks have been used to solve such problems. However, they often underperform, are bottlenecked by expressiveness, or require significant end-user expertise. Recent advances in prior-data fitted networks on tabular data have revolutionized classification and regression on this similar modality. In this paper, we introduce NeoGFM. It is a transformer-based model with neighbour attention trained on synthetic graph prior that support node and link tasks. We introduce a general graph prior generating scheme that creates diverse graphs with complex interactions between node features, targets and topology. We benchmark on 41 real-world datasets using comprehensive evaluation protocols, against classical methods, graph neural networks and other graph foundation models. NeoGFM consistently ranks among the top, while having faster inference and lower memory overhead. We provide detailed analysis of our prior, architecture and training process. All code and weights are open-sourced.",
+  "summary_1line": "NeoGFM is a transformer-based graph foundation model with neighbour attention, trained on synthetic graph priors, that handles node and link prediction tasks and is benchmarked on 41 real-world datasets.",
+  "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.25112v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "f3e05accee559217": {
   "also_covered": [
@@ -30068,6 +30152,19 @@
   "type": "news",
   "url": "https://github.com/goshitsarch-eng/GoshCoder",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "f476cf28aa602ec0": {
+  "content_excerpt": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling",
+  "first_seen": "2026-12-16T06:06:53.114568+00:00",
+  "id": "45273a5896724146",
+  "published": "2026-12-15T18:38:29+00:00",
+  "sid": "f476cf28aa602ec0",
+  "source": "arxiv_cs_lg",
+  "summary": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling",
+  "summary_1line": "Researchers present ServeRoofline, a tool that estimates LLM serving time per output token for unmeasured GPUs and models, using a roofline bound with learned corrections.",
+  "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.25078v1"
  },
  "f47fec1af154a3a6": {
   "content_excerpt": "GitHub - mikutyan4/P-Accept: Calibrated paper acceptance probability & positioning for top AI conferences (ICLR, NeurIPS, ICML) with zero-shot transfer to architecture venues — blind peer-anchored ranking, local Web GUI, and Codex/Claude/Gemini Agent Skill. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Cust",
