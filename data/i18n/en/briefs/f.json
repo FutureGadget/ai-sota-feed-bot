@@ -204,10 +204,20 @@
   "brief_source": "2440824fdc30bdc4",
   "written_at": "2026-12-14T06:09:31.757169+00:00"
  },
+ "f49f8908cfd66af2": {
+  "brief": "The authors pretrain Theta without labels on 170B weight tokens drawn from 50,000 open-weight models curated from more than 3.2 million Hugging Face models. Each model compresses an arbitrary network's weights 2x into a smooth, differentiable latent space and decodes latents back into working weights. Trained only on reconstruction, Theta already supports embedding, reconstruction with refinement, and latent optimization. The paper reports that larger Theta models perform better on most tasks, and that at equal compute, adding parameters helps more than adding training tokens.",
+  "brief_source": "5b7ef8b4674f60df",
+  "written_at": "2026-12-16T09:11:29.195286+00:00"
+ },
  "f4a6c4cb88ef7710": {
   "brief": "The article explains that operational dashboards can miss quality failures in generative AI, since bad answers still return HTTP 200 with normal latency. Amazon SageMaker AI's online model monitoring scores live request-response pairs against a pass condition and writes results to Amazon CloudWatch, where alarms can be set. Evaluators can be a built-in LLM judge, a custom LLM-as-a-judge prompt, or an AWS Lambda scorer, and it works on SageMaker endpoints and Amazon Bedrock, including per-variant scoring for shadow variants. Engineers must enable trace capture on the endpoint, and because traces contain full prompts and responses, the article advises setting a log group retention period and encrypting it with an AWS KMS key. The walkthrough uses a Qwen3-32B ecommerce support assistant to test whether a cheaper model can replace production, using SageMaker AI optimizer with approval steps.",
   "brief_source": "12704074f2f84697",
   "written_at": "2026-12-15T20:10:47.616518+00:00"
+ },
+ "f4b79dc056a77f73": {
+  "brief": "The post explains how TikTok runs OneTrans, a six-layer decoder-only Transformer that retrieves products, short videos, and livestreams for e-commerce, on the vLLM-GR engine. A proxy uses consistent hashing on the user ID to route repeat requests to the same replica so cached results and prefixes can be reused, and it spills over to another replica when the preferred one is heavily loaded. Each replica runs one Batcher that serves cache hits directly and groups misses into batches for GPU workers, with a fallback to nearline precomputed candidates when the Batcher overloads or an RPC fails. Workers on the same replica share prefix KV blocks through host memory. The post also covers a low-overhead request path that avoids the per-batch round trip between the API frontend and EngineCore, and how model weights and the product catalog are updated while traffic continues.",
+  "brief_source": "ecc60a9ed457309e",
+  "written_at": "2026-12-16T09:11:31.400291+00:00"
  },
  "f500d56f6301a6f9": {
   "brief": "The authors introduce FHT to learn from distributed, high-velocity data streams without centralizing the data, which privacy rules and performance limits can prevent. They compare a global aggregation star topology with a decentralized bidirectional P2P ring and find the P2P ring reaches the same predictive accuracy as the star while removing the single point of failure. Across five benchmarks, FHT approaches the centralized upper bound and keeps Macro F1 stable from IID data to extreme label skew by merging the leaf statistics of local trees into one shared tree. The reported Macro F1 improvements reach 38% over FedTree, 54% over Federated Random Forest, 28% over Fed-VFDT, and 19% over a voting ensemble. For engineers, this suggests a streaming federated tree that tolerates non-IID data and can run without a central aggregator.",
