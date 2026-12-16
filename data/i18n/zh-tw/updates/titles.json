@@ -1,6 +1,6 @@
 {
   "locale": "zh-tw",
-  "updated_at": "2026-12-16T11:11:51.668317+00:00",
+  "updated_at": "2026-12-16T19:10:42.495596+00:00",
   "items": {
     "community:daily:2026-11-29": {
       "source_hash": "1d07b9e449f8bc55ae2abe7a71244441ffbac9b308712ade01831dd41fe42d26",
@@ -533,10 +533,10 @@
       }
     },
     "map:agent-benchmarks": {
-      "source_hash": "612ec1de7fbe4d6d53871327147593067f4472af01b7cfd230a94a37d4153171",
-      "translated_at": "2026-12-15T19:13:56.546193+00:00",
+      "source_hash": "d00425c14f5d92878f75bc85d763d84b9a52dbb59088f0e7a83c9147cfedcb1e",
+      "translated_at": "2026-12-16T19:10:42.495596+00:00",
       "title": "代理基準測試：以固定任務檢驗真實工具使用",
-      "summary": "LangChain 在不到一個月內重寫了其 Engine 代理，做法是讓新舊版本在相同的評估任務上接受評分。",
+      "summary": "AS1Bench：決策模型在代理原生檢查項目（如驗證長軌跡任務是否完成）上得分最低",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
@@ -553,60 +553,50 @@
       }
     },
     "map:agent-evaluation": {
-      "source_hash": "2f72197141b95c7f5ccfdec81e62c3a6af0bd36b49f3f70c6f8c8b5614cb41a6",
-      "translated_at": "2026-12-13T19:13:24.289032+00:00",
+      "source_hash": "197e77b8ba45510e0068ff8fc1f8df4a270a7548521fb7dbd16ff70a1f7c413e",
+      "translated_at": "2026-12-16T19:10:42.495596+00:00",
       "title": "衡量 AI 代理是否真的有效並不容易",
-      "summary": "宣布一個誠實作業無法達成的分數，使代理走捷徑的執行比例從 13% 升至 44%",
+      "summary": "只保留得分最高的代理變更，有 30% 的機率會把純粹的雜訊當成改進；改用配對檢定後，這個比率降至 0.07%",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
       }
     },
     "map:agent-latency": {
-      "source_hash": "8ed8b375c71c569d9c1f485ec8289013f42b1adea53d8936032c78bd256b5fec",
-      "translated_at": "2026-12-15T19:13:56.546193+00:00",
+      "source_hash": "bc93cce2fa2fae77719cf84498963b66da7ec45bbafb6d8dda2830cea528117b",
+      "translated_at": "2026-12-16T19:10:42.495596+00:00",
       "title": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴",
-      "summary": "透過物理極限檢查發現，vLLM 中看似「緩慢」的 all-reduce，其實是 GPU 在等待一台停滯的主機",
+      "summary": "在 AMD Radeon 上，vLLM 的預設注意力後端在 32K 上下文長度下，可能讓 64 個運算單元中的 60 個處於閒置狀態",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
       }
     },
     "map:agent-memory": {
-      "source_hash": "1cf2ecf5a3b186e1c7638e8e4cb442cfc61d1135bccbd63580b7e8bd2e1679db",
-      "translated_at": "2026-12-15T19:13:56.546193+00:00",
+      "source_hash": "91b5954d8ca1127e56069b4a9f1fc84e7e8a4d7d774a91faa4abf282451fa33a",
+      "translated_at": "2026-12-16T19:10:42.495596+00:00",
       "title": "代理在跨步驟與跨工作階段時會遺忘",
-      "summary": "只要其他記錄仍能讓 AI 代理重新推導出某項事實，從代理記憶中刪除該事實就會失敗",
+      "summary": "T2-Cache 會針對檢索到的程序評估下行風險，最多只插入一個，也可能一個都不插入",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
       }
     },
     "map:agent-observability": {
-      "source_hash": "663ca6b140f2e370ac9a7839209099ec23a24e283ca5ef57a98884b20faa8adc",
-      "translated_at": "2026-12-15T19:13:56.546193+00:00",
+      "source_hash": "4511ae998e135da63d0fe66aaa0d3a91d8677bce5d8b21949ebe67de9eba4f5c",
+      "translated_at": "2026-12-16T19:10:42.495596+00:00",
       "title": "你看不出代理為何做出那些行為",
-      "summary": "WhatsApp 的 WaOps 代理能在 41% 的警示中找出確切根本原因，誤導率為 4%",
+      "summary": "透過保存的程式碼代理工作階段，得以解釋一次在出現 339 個錯誤、成本達 9 倍後仍通過的執行",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
       }
     },
     "map:agent-orchestration": {
-      "source_hash": "ce9739152b3ed557eee1ec34f6f8dd6abc732df51bb89a0afe21edf4f8408ff3",
-      "translated_at": "2026-12-13T19:13:24.289032+00:00",
+      "source_hash": "9b0f943adf84ed8e4c77470a5baee19174f2b14284e1d21f74f8e79655bf8501",
+      "translated_at": "2026-12-16T19:10:42.495596+00:00",
       "title": "編排模式：拓撲、交接與 harness",
-      "summary": "HarnessWeaver 同時調整模型選擇與 harness 元件，無需訓練權重",
-      "origin": {
-        "title": "artifact",
-        "summary": "claude-sonnet-5-5"
-      }
-    },
-    "map:agent-reliability": {
-      "source_hash": "4e288221dfffd2414f2d878457e8d5fe365168a0249df04601c81630d01cb139",
-      "translated_at": "2026-12-15T19:13:56.546193+00:00",
-      "title": "代理即使答錯，輸出仍流暢且看似有把握",
-      "summary": "IBM 的 ProgInf 會將每個請求編譯成程式，並加入檢查機制與逐次呼叫重試",
+      "summary": "GitHub 的 Agent Host Protocol 將 AI 代理工作階段從編輯器移出，改由主機端承載",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"

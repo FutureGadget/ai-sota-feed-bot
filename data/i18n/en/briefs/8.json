@@ -404,6 +404,11 @@
   "brief_source": "570cc70f9d2ec0a7",
   "written_at": "2026-12-12T00:10:16.549369+00:00"
  },
+ "8bfe94fe27accd68": {
+  "brief": "LivenDB keeps each memory as an ordinary record holding text, an embedding that the application must generate, optional metadata, and creation and expiry timestamps, so memories can sit beside the events that produced them and keep source IDs for tracing. Recall runs approximate nearest-neighbor search through an HNSW index over int8 embeddings, and the writing and querying store must use the same embedding model and vector dimensions. Recall is placed immediately after the source stream and followed by filter and limit stages, with more candidates requested than the final limit when a downstream filter is expected to drop some. Short-lived facts can be given a time to live, and expired memories are hidden on read. Forgetting writes a tombstone and removes the memory from recall, but prior versions remain in history, so data needing irrecoverable deletion requires separate retention and key-scope design; the embedded Rust API also offers recall_as_of for reconstructing earlier store contents within scan limits.",
+  "brief_source": "d4117967e20c4863",
+  "written_at": "2026-12-16T19:09:51.977295+00:00"
+ },
  "8c1e5b65f0c0181f": {
   "brief": "The post argues that a software factory should centralize a team's agent setup in one shared definition instead of individual local configurations, so learnings can be shared and best practices compound. A shared store of agent conversations makes it possible to see where agents perform well or poorly, and agents can then be used to find improvement opportunities. Teams are advised to first record baseline metrics resembling DORA metrics, which help catch outliers such as excessive token spend from wait times or sandboxing issues. Those same metrics serve as benchmarks, so a change like switching models or adding agent configuration rules can be judged by its effect on spend per merged PR. The author points readers to a companion post and to Unit 3 of the Warp Learn course for deeper coverage of measurement.",
   "brief_source": "91415db56ea4a2c6",
