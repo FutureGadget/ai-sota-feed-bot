@@ -1,5 +1,12 @@
 # Decision Log
 
+## 2026-12-16 - Add the AI Engineer YouTube channel to `video_watch`
+
+- **Decision:** Add `ai_engineer` (`@aiDotEngineer`, channel `UCLKPca3kwwd-B59HNr-_lvA`, long-form playlist `UULFLKPca3kwwd-B59HNr-_lvA`) to `config/sources/fetched.yaml` as a `youtube_channel` source with `include_shorts: false` and no `transcript_feed`, map it into `video_watch` in both `config/ranking.yaml` and `config/presets/balanced.yaml`, give it `source_bias: 0.00`, and list it as `practitioner` in `config/editorial.yaml` and `lib/editorial.js`. Owner-requested.
+- **Rationale:** The channel publishes the talks and workshops from the AI Engineer conferences (Code Summit, World's Fair, the city summits), which are close to the feed's mission: agent workflows, evals, coding agents, from the engineers who built them. Some talks are sponsor demos, and `video_watch` is judge-gated, so the judge decides which take a seat. `0.00` matches the other unproven owner-requested sources (`ai_native_dev`, `github_next`): no hand lift until it has a track record. The `UULF` playlist takes out Shorts and the multi-hour livestreams. No podcast feed with `podcast:transcript` was found for the channel, so the judge reads the YouTube show notes.
+- **Impact:** The channel posts about three long-form videos a day, so the 15-entry playlist feed sits inside the 240-hour window. `pool_reserve: 8` stays: each new video is among the channel's eight freshest for about two and a half days, so every video reaches the judge while it is fresh. The lane keeps `max_items: 2` and `max_per_source: 1` across four channels. The source has no collected items until the first hourly run after merge.
+- **Rollback:** Remove the `ai_engineer` entry from `config/sources/fetched.yaml`, its name from the `video_watch` source lists in both ranking configs, its `source_bias` lines, and its `practitioner` lines in `config/editorial.yaml` and `lib/editorial.js`, then run `pipeline/render_home.py`.
+
 ## 2026-12-12 (Share images are deployed once, at /og/)
 
 - **Decision:** `scripts/build_site.py` no longer copies `web/og/` into `public/web/og/`. The images are still staged at `public/og/` through `ROOT_ASSET_DIRS`. `web_copy_ignore` skips `WEB_COPY_SKIP` (`lab-artifacts`, `og`) only at the top of `web/`.
