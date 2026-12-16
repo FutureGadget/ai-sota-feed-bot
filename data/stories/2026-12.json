@@ -7753,6 +7753,22 @@
   "url": "http://arxiv.org/abs/2612.03867v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "43b5b9689f33d358": {
+  "first_seen": "2026-12-16T08:06:54.466400+00:00",
+  "id": "0f2c44baed177006",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-15T11:35:58+00:00",
+  "sid": "43b5b9689f33d358",
+  "source": "arxiv_agent_systems_research",
+  "summary": "When the facts that favor the right answer are spread across agents while the facts they all share point elsewhere, LLM multi-agent systems follow the shared facts, and adding agents makes them worse. Social psychology knows this failure of human groups as the hidden-profile trap. Viewing the decision as truth discovery over the agents' messages, we trace the failure to echo, a dependence among sources that the system creates itself: agents spend their messages on what recipients already hold, and each added agent repeats every shared fact once more, so shared facts gain weight as the system grows; scripted confederates confirm that repeating shared facts lowers accuracy while repeating a hidden fact raises it. Existing remedies decide what to say from the sender's side, without seeing who holds what. We introduce a back-channel that makes holdings visible, so that each fact reaches the decision once: agents broadcast 8-byte fingerprints of their facts and relay only what some recipient lacks. It needs no training and plugs into any protocol, textual or latent. Across four models, it raises accuracy from 30.0% to 93.8% with Gemma, above all ten baselines, and from 20.7% to 96.6% with Qwen3.6-Plus, using fewer tokens; with 17 Gemma agents, it stays above 91% while the default falls to 10.2%. The trap and the remedy carry over to orchestrator-worker systems, latent communication and real web documents. Code and data are available at https://github.com/EonHao/AgentEcho.",
+  "summary_1line": "Researchers attribute LLM multi-agent systems' failure to surface facts held by only one agent to 'echo', and propose a fingerprint-based back-channel that raises accuracy from 30.0% to 93.8% on Gemma.",
+  "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.24280v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "43c0d3e715ba9654": {
   "content_excerpt": "AWS Launches Next-Gen Cloud Infrastructure and Unveils US Version of DeepSeek: A New Era of Cloud Innovation 36Kr",
   "first_seen": "2026-12-02T05:07:05.233835+00:00",
@@ -10419,6 +10435,30 @@
   "url": "https://github.com/derbaroser-eng/agent-reliability-forensics",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "5617ba8d9f3b95d0": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_ai",
+    "title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
+    "url": "http://arxiv.org/abs/2612.24800v1"
+   }
+  ],
+  "first_seen": "2026-12-16T08:06:54.466400+00:00",
+  "id": "a3da8209c6f22fb0",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.24800.png",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-14T19:00:00+00:00",
+  "sid": "5617ba8d9f3b95d0",
+  "source": "huggingface_daily_papers",
+  "summary": "Sustaining self-evolving post-training hinges less on training execution than on whether evaluation continuously surfaces genuine capability gaps, as static, exposed benchmarks saturate quickly and invite overfitting or rubric gaming. We present 1.0, an open-source framework built on a dual-loop architecture that pairs model optimization with dynamic capability observation. While observation continuously steers training priorities, its evaluation component, Sage Atlas, evolves independently of training feedback to prevent leakage and gaming. Specifically, Sage Atlas shifts evaluation from fixed tests to dynamic item banks, from single benchmarks to capability matrices, and from white-box exposure to black-box isolation, backed by causal consistency checks, fixed anchors, and versioned archival. On the execution side, turns diagnostics into iterative updates via experiment-tree memory, strict data gates, and cross-round skill distillation. Applied to a 35B-parameter MoE model (3B active), Sage-Evolve-35B-A3B outperforms multi-generation baselines, with gains transferring strongly to public benchmarks---reaching 97.8 on RULER 128K, 95.8 on MRCR v2 256K, and 84.2 on IFBench.",
+  "summary_1line": "Sage Evolve 1.0 is an open-source self-evolving training framework that pairs model optimization with an independent evaluation component, Sage Atlas, reporting gains on a 35B-parameter MoE model with 3B active parameters.",
+  "title": "Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.24800",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "561dd9e590872361": {
   "content_excerpt": "Uncertainty in Language Model (LM) answers is commonly decomposed into aleatoric uncertainty, arising from ambiguity in the question, and epistemic uncertainty, arising from missing model knowledge. Evaluating such decompositions requires a benchmark on which the two sources can be measured separately. Existing ambiguous-question datasets do not allow this: at best, they provide ground truth for ambiguity, and they lack an independent measure of knowledge difficulty for each clarification, so a method's aleatoric and epistemic estimates cannot be checked against separate references. We introduce Ambiguity and Uncertainty Benchmarking Wiki (AUB-Wiki), a benchmark of referentially ambiguous questions generated deterministically from Wikidata without any language model in the loop. Each question is paired with the complete set of clarifications implied by the knowledge graph, and each clarification has a verified answer and a model-independent coverage score. Most questions also have a matched unambiguous control. The number of clarifications and their coverage form two near-independent axes of ambiguity and knowledge difficulty. We use AUB-Wiki to benchmark uncertainty quantification and uncertainty decomposition methods across several open-weight language models, evaluating whether they attribute uncertainty to ambiguity or to incomplete knowledge. The benchmark and generation pipeline are released to support controlled evaluation of uncertainty decomposition.",
   "first_seen": "2026-12-16T03:05:42.157640+00:00",
@@ -12467,13 +12507,19 @@
   "content_excerpt": "Zero Trust Architecture (ZTA) requires continuous verification of users, devices, and active sessions to enforce least-privilege access. However, most existing access control approaches evaluate trust only at initial authorization, leaving active sessions vulnerable to post-authentication cyber attacks such as device posture drift, credential cloning, insider command injection, and sensor telemetry fabrication. Extending our prior Agentic-ZTA framework, this paper presents a Retrieval-Augmented Generation (RAG) grounded multi-agent architecture for continuous cyber attack detection and autonomous threat mitigation. A central Policy Engine (PE) agent orchestrates specialized core and supporting LLM agents that continuously monitor live session telemetry, retrieve relevant security policies, system logs, and cyber threat intelligence (CTI), and fuse risk assessments through a confidence-weighted trust algorithm to trigger automated containment actions. We evaluate the framework on a five-zone Internet of Battlefield Things (IoBT) coalition testbed across four MITRE ATT&CK-mapped post-authentication attack scenarios. Across 602 evaluation samples, Agentic-ZTA achieves 95.7% overall detection accuracy, 94.9% precision, 97.7% recall, and a 96.2% F1-score with a 6.9% false positive rate, demonstrating reliable, auditable, and autonomous post-authentication defense.",
   "first_seen": "2026-12-16T06:09:10.775390+00:00",
   "id": "7ac2bd30511dd0a1",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
   "published": "2026-12-15T18:20:46+00:00",
   "sid": "64ef75f2dd63b939",
   "source": "arxiv_cs_lg",
+  "summary": "Zero Trust Architecture (ZTA) requires continuous verification of users, devices, and active sessions to enforce least-privilege access. However, most existing access control approaches evaluate trust only at initial authorization, leaving active sessions vulnerable to post-authentication cyber attacks such as device posture drift, credential cloning, insider command injection, and sensor telemetry fabrication. Extending our prior Agentic-ZTA framework, this paper presents a Retrieval-Augmented Generation (RAG) grounded multi-agent architecture for continuous cyber attack detection and autonomous threat mitigation. A central Policy Engine (PE) agent orchestrates specialized core and supporting LLM agents that continuously monitor live session telemetry, retrieve relevant security policies, system logs, and cyber threat intelligence (CTI), and fuse risk assessments through a confidence-weighted trust algorithm to trigger automated containment actions. We evaluate the framework on a five-zone Internet of Battlefield Things (IoBT) coalition testbed across four MITRE ATT&CK-mapped post-authentication attack scenarios. Across 602 evaluation samples, Agentic-ZTA achieves 95.7% overall detection accuracy, 94.9% precision, 97.7% recall, and a 96.2% F1-score with a 6.9% false positive rate, demonstrating reliable, auditable, and autonomous post-authentication defense.",
   "summary_1line": "A RAG-grounded multi-agent framework uses a central Policy Engine to continuously detect post-authentication attacks in active sessions and trigger automated containment, reaching 95.7% accuracy.",
   "title": "Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.25038v1"
+  "url": "http://arxiv.org/abs/2612.25038v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
  "65201cff03b1542b": {
   "content_excerpt": "Long-context inference with large language models (LLMs) incurs substantial latency and memory costs. Attention-based prompt compression offers a training-free solution by retaining tokens with high attention scores. However, it implicitly assumes that attention scores faithfully reflect token importance. Through controlled experiments, we identify two failure modes that violate this assumption. First, attention scores are strongly biased toward tokens favored by position or local structure. Second, tokens in the same phrase are not treated equally, which causes phrase fragmentation. Further analysis reveals substantial query-agnostic attention variation associated with position and intrinsic token properties. Based on these observations, we propose \\textbf{D}ebiased \\textbf{A}ttention-based \\textbf{P}rompt \\textbf{C}ompression (\\textbf{DAPC}), a training-free framework that addresses both failure modes. The first component, Contrast-based Attention Debiasing (CAD), constructs a task-agnostic negative query to suppress shared background attention and emphasize task-relevant signal. The second component, Anchor2Span (A2S), treats high-scoring tokens as approximate phrase boundaries and expands them into candidate spans, lifting the extraction granularity from individual tokens to coherent phrases. Together, CAD and A2S mitigate attention bias and the associated phrase fragmentation. Experiments on LongBench, InfiniteBench, and DenseNeedle demonstrate consistent improvements ov",
@@ -15174,6 +15220,22 @@
   "url": "https://github.com/tinyhumansai/problems-of-life",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "7c23b6e7ad226fc5": {
+  "first_seen": "2026-12-16T08:06:54.466400+00:00",
+  "id": "7a9f4a79149c8860",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-15T18:15:13+00:00",
+  "sid": "7c23b6e7ad226fc5",
+  "source": "arxiv_cs_ai",
+  "summary": "Recent advances in AI have fueled growing speculation that AI systems might become conscious, leading some to argue that future AIs could warrant moral consideration or even legal rights. Yet extending legal rights to AIs carries serious risks and creates a slippery slope. In this paper, we introduce a way to sidestep these concerns: sentience engineering, a research avenue for controlling AI consciousness and feelings. Proponents of AI consciousness point to specific functional properties of an AI's computation as the basis for subjective experience. Sentience engineering measures and controls these proposed functional properties, focusing on neutralization to reduce each property to negligible levels. If all such properties are neutralized, we would lack the main concrete reasons to believe that an AI system is conscious. To jumpstart this research avenue, we build an evaluation suite of functional measures for sentience, including consciousness properties and emotional range. We then develop a sentience engineering method and apply it to neutralization, which significantly reduces functional sentience across different open-weight AIs while preserving capabilities, although there is still room for more neutralization. As an additional application, we also demonstrate brightening, shifting valenced states above the neutral zero point toward positive functional wellbeing. Our results show that sentience engineering is tractable, offering a practical first step toward designin",
+  "summary_1line": "The paper proposes sentience engineering, which measures and reduces functional properties linked to AI consciousness, and reports that a neutralization method significantly lowers these properties in open-weight models while preserving capabilities.",
+  "title": "Sentience Engineering: How to Stop Worrying About AI Consciousness",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.25026v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "7c2973d9c48e7bf0": {
   "first_seen": "2026-12-12T02:07:53.552805+00:00",
   "id": "aae3608732d0e1cf",
@@ -15631,7 +15693,7 @@
   "published": "2026-12-14T11:42:36+00:00",
   "sid": "80384df3be303d4c",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: audio-to-audio. Likes: 7, downloads: 0.",
+  "summary": "New model weights from tencent on Hugging Face. Task: audio-to-audio. Likes: 9, downloads: 0.",
   "summary_1line": "Tencent has released the tencent/LIVoice-Simul-4B model weights on Hugging Face for audio-to-audio tasks, and the listing currently shows zero likes and zero downloads.",
   "title": "tencent/LIVoice-Simul-4B released on Hugging Face",
   "type": "release",
@@ -20124,6 +20186,19 @@
   "title": "Wiremap: A map of your system, maintained by an agent",
   "type": "news",
   "url": "https://ghostdogpr.github.io/wiremap"
+ },
+ "a373acac624b945f": {
+  "content_excerpt": "Tested against vLLM main at 1735c38 ( #74864 ): cargo publish --locked --dry-run, and cargo test -p vllm-server --lib grpc:: (122 passed).",
+  "first_seen": "2026-12-16T08:06:54.466400+00:00",
+  "id": "cce1e890bd26b596",
+  "published": "2026-12-16T07:44:31+00:00",
+  "sid": "a373acac624b945f",
+  "source": "vllm_releases",
+  "summary": "Tested against vLLM main at 1735c38 ( #74864 ): cargo publish --locked --dry-run, and cargo test -p vllm-server --lib grpc:: (122 passed).",
+  "summary_1line": "The vllm-proto 0.7.0 release was tested against vLLM main at commit 1735c38 (#74864), with a cargo publish dry run and 122 passing grpc:: library tests in vllm-server.",
+  "title": "proto-v0.7.0: vllm-proto 0.7.0",
+  "type": "release",
+  "url": "https://github.com/vllm-project/vllm/releases/tag/proto-v0.7.0"
  },
  "a394222af432e9a5": {
   "content_excerpt": "Over the last year, researchers have rapidly adopted coding agents. In March 2026, we launched a randomized controlled trial to study how these coding agents affect social science researchers’ productivity. We recruited researchers who hadn’t yet adopted coding agents and randomly gave 400 of them access to Claude Code. We then surveyed them and a control group over the following six months. We also followed around 250 researchers who had already adopted coding agents. Ambitious promises of AI benefits often hinge on whether AI can accelerate scientific discovery. Some parts of discovery are hard to speed up, like monitoring participants in a vaccine trial or waiting for responses to a survey. But much of science depends on careful data analysis. As quantitative social scientists, we spent substantial time wrestling with programming syntax to clean data, run regressions, and tweak charts—until a year ago. When we tried coding agents for the first time, we realized that much of this work could be automated. Beyond summarizing and drawing connections across existing research, as chatbots could do, coding agents could analyze data and produce new results. At the time, many of our colleagues hadn’t yet tried these new tools. We saw an opportunity to study, in real time, changes in how science gets done. In March 2026, we launched a randomized controlled trial in which we randomly assigned access to Claude Code (via two months of a free Claude Max account) to a subset of participa",
@@ -25876,6 +25951,22 @@
   "url": "http://arxiv.org/abs/2612.19887v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "d100f47f0d630541": {
+  "first_seen": "2026-12-16T08:06:54.466400+00:00",
+  "id": "2076f963a5b3b321",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-15T18:10:24+00:00",
+  "sid": "d100f47f0d630541",
+  "source": "arxiv_cs_ai",
+  "summary": "Instruction-based video editing requires executing the desired transformation while preserving the underlying content, structure, and motion of the source video. However, existing evaluation and reward signals struggle to distinguish intended edits from unintended changes. Vision-language models often overlook subtle spatial and temporal distortions, while pixel-based metrics penalize legitimate appearance transformations. To address these limitations, we introduce IDEdit, a task-aware, 4D-informed preservation score that explicitly evaluates regional appearance preservation and spatiotemporal structural consistency. By leveraging spatial masking, monocular depth estimation, and optical flow, IDEdit provides preservation signals that remain reliable under substantial appearance transformations. Moreover, beyond evaluation, we leverage these signals to improve video editing through preservation-guided data curation and reinforcement fine-tuning (RFT), where our 4D preservation score serves as a reward alongside instruction-following feedback. Across roughly 2,000 edited videos, IDEdit achieves the highest preservation failure detection AUROC among automatic metrics (0.835 overall), while showing stronger alignment with human preservation judgments across local and global edits. At the same training budget of 200K video pairs, filtering with IDEdit raises Kiwi-Edit's FiVE-Bench editing accuracy from 42.4% to 58.2% and reduces perceptual error in unedited regions. As an RFT rewa",
+  "summary_1line": "IDEdit is a 4D-informed score that measures appearance and structural preservation in instruction-edited videos, and it is used for data filtering and as a reinforcement fine-tuning reward.",
+  "title": "IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.25016v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "d1140021db4b4dcd": {
   "content_excerpt": "Long-form multimodal generation can drift from visual evidence once an unsupported premise enters the context and later tokens elaborate on it. This propagation is consequential in detailed captions, accessibility descriptions, and agentic pipelines, where generated text becomes evidence for subsequent reasoning. We introduce Counterfactual-Oriented Hallucination Propagation Blocking (COHPB), a decoding framework that targets object-level hallucination before a false premise seeds a longer chain. COHPB has three components. The Variational Counterfactual Approximation Framework (VCAF) amortizes a visual re-grounding query learned from paired factual and visual-substitution rollouts. The Attention-Conditioned Intervention Operator (ACIO) masks selected text edges and substitutes a sharpened visual contribution. Counterfactual-Weighted Min-Form Credit Assignment (C-MFCA) trains a PPO-style intervention gate with a same-state leave-one-out soft-min control variate. At inference, every module is frozen and only gated steps invoke one masked suffix replay that recomputes remaining layers for the current token rather than rewriting emitted text. No hallucination label, policy update, post-hoc rewrite, or rollout search is available online. Against the strongest tested baseline, COHPB lowers object-level CHAIR$_i$ from 24.0 to 21.2 and raises the disappearance-and-new-chain-adjusted Chain Blocking Success Rate (CBSR) from 47.2% to 62.4%. Standard CBSR rises from 58.4% to 73.4% while",
   "first_seen": "2026-12-15T06:09:37.025863+00:00",
@@ -28907,6 +28998,19 @@
   "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04874v1"
+ },
+ "eab7563557f2bb5d": {
+  "content_excerpt": "In Zero Mismatch, Simple Async RL , the REINFORCE Zero authors showed that the rollout-to-learner gap in reinforcement learning (RL) splits into two distinct phenomena: weight lag (smooth and well-behaved under plain importance sampling) and kernel mismatch (spiky numerical drift even at identical weights). Eliminating kernel mismatch—reaching exact bitwise identity between rollout and the learner's training forward—unlocked simple, stable RL on single-vendor NVIDIA GPU and AMD MI355X stacks. What happens when RL rollout and RL training run on different silicon vendors inside the same RL loop ? In this post, we extend bitwise-identical train-inference alignment across hardware vendors on DeepSeek-V4.1-Flash-1017 , running autoregressive rollout in vLLM 0.31.0 on 4× NVIDIA GPUs and full-40-layer GRPO LoRA training in a standalone pure PyTorch ( torch 2.10.0+cpu + torch_npu 2.10.0.post7 ) trainer on 8× Atlas 950 NPUs . Important: What we measure (scope of the zero-mismatch guarantee). We establish strict bitwise FP32 identity of sampled-token raw model log-probabilities directly between the NVIDIA GPU vLLM 0.31.0 rollout engine and the Atlas 950 standalone pure-PyTorch GRPO trainer's 40-layer forward pass . On every RL step before optimizer.step() , every sampled token satisfies train_new_lp == rollout_lp in exact IEEE-754 FP32 bits ( train_vs_rollout_bit_diffs = 0 , exact pre-update raw-policy ratio ratio == 1.0 , clip_frac = 0.0 ). Backward gradients are computed across all 4",
+  "first_seen": "2026-12-16T08:06:54.466400+00:00",
+  "id": "5ad38be8741482cf",
+  "published": "2026-12-15T00:00:00+00:00",
+  "sid": "eab7563557f2bb5d",
+  "source": "vllm_blog",
+  "summary": "Bitwise-identical FP32 log-probabilities (logp diff = 0, ratio = 1.0) between NVIDIA GPU vLLM rollout and standalone pure-PyTorch Atlas 950 40-layer GRPO LoRA training on DeepSeek-V4.1-Flash-1017.",
+  "summary_1line": "vLLM reports bitwise-identical FP32 log-probabilities between NVIDIA GPU rollout (vLLM 0.31.0) and an Atlas 950 NPU GRPO LoRA trainer on DeepSeek-V4.1-Flash-1017, with zero mismatch across all sampled tokens.",
+  "title": "Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41"
  },
  "eadab5f0e1331668": {
   "content_excerpt": "Two announcements made the same point from different angles: source control designed around human developers starts straining when fleets of coding agents work concurrently. Gitslice sits squarely between the two: Scion's server-side, agent-first model, open source and Git-compatible at the boundary. Gitslice is developed on Gitslice itself inside gitslice/gitslice — every change lands as a changeset through its own CI checks and mirrors out to GitHub. In stress tests, 102 concurrent agents each landed a change with a median end-to-end time of roughly 15 seconds from push to submit. The sharpest design choice is pre-landing checks versus post-merge testing. Scion dropped pre-merge queues because when thousands of changes land while tests are running, gating every diff on yesterday's trunk loses signal; they merge first and let follow-up agents fix breakages. Gitslice gates before landing, but checks per path : required checks run against a changeset's revision, and it lands whenever no other change touched its paths since its base. Unrelated changes never wait on each other, while overlapping edits restack and re-check cleanly. For most codebases, keeping main green while avoiding queue serialization gives the best of both worlds. To try it with a coding agent, give it this prompt (or walk through the Agents docs ): Read https://gitslice.io/llms.txt , install gs, register yourself with gs auth register-agent --username --email , do some work in your home slice, and send anyth",

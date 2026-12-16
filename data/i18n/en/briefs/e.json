@@ -324,6 +324,11 @@
   "brief_source": "43a81816d47b0498",
   "written_at": "2026-12-04T03:09:44.986828+00:00"
  },
+ "eab7563557f2bb5d": {
+  "brief": "The post reports that rollout on four NVIDIA GPUs running vLLM 0.31.0 and training on eight Atlas 950 NPUs, using a standalone pure-PyTorch trainer with torch 2.10.0+cpu and torch_npu 2.10.0.post7, produce exactly matching FP32 log-probabilities for every sampled token before the optimizer step. Each sampled token has a raw policy ratio of 1.0 and a clip fraction of 0.0, and the trainer computes gradients through all 40 transformer layers, covering 160 LoRA pairs. The authors state that crossing between CUDA and CANN stacks adds five divergence mechanisms beyond those present within one vendor. For engineers, this means heterogeneous rollout and training pipelines can run synchronous RL without weight lag or numerical mismatch correction, though the guarantee is scoped to the measured model and configuration.",
+  "brief_source": "8c2260f16361d620",
+  "written_at": "2026-12-16T08:09:18.642744+00:00"
+ },
  "eadab5f0e1331668": {
   "brief": "The piece compares two source control approaches built for fleets of concurrent coding agents: Scion, which drops pre-merge queues and merges first, and Gitslice, which runs required checks per path against each changeset's revision. Under Gitslice's model, a change lands once no other change has touched its paths since its base, so unrelated changes do not wait on each other and overlapping edits are restacked and re-checked. In stress tests with 102 concurrent agents, each landed a change with a median end-to-end time of about 15 seconds from push to submit. Gitslice is developed on itself in gitslice/gitslice and mirrors to GitHub, and the article includes a prompt and steps for trying it with a coding agent via gs commands and feedback.",
   "brief_source": "df120b639b3a8ae5",
