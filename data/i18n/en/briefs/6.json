@@ -189,6 +189,11 @@
   "brief_source": "2441d869e6bd2f96",
   "written_at": "2026-12-11T08:07:32.393648+00:00"
  },
+ "653d71324fd85fc9": {
+  "brief": "The article argues that trusting an AI agent means trusting a multi-step loop rather than a single decision, since a 99.9 percent per-step success rate yields only about 37 percent correctness over 1,000 uncaught steps. It notes that human approval of every step slows work and can become a rubber stamp, and that prompts guide agents without enforcing rules. Trust in Depth addresses this at four lifecycle points: Scope limits what an agent can reach, Know links each action to a specific agent and its authorizer, Bound enforces rules outside the agent where it cannot alter them, and Observe records actions for review. The framework is illustrated with an airline rebooking agent handling a family of four flying together, including an infant.",
+  "brief_source": "4c38241c8b1508b0",
+  "written_at": "2026-12-16T17:09:23.923203+00:00"
+ },
  "653ed0580246feea": {
   "brief": "Block diffusion models are bidirectional within fixed-size blocks but autoregressive across blocks, which lets them use KV caching and variable-length generation. The authors find that when a fact spans two blocks, reverse-direction accuracy falls from 68-82% within a block to at most 0.8%, a failure they call the block boundary curse. Reordering fixes and mask-based fixes each fail, because either the model completes partly masked targets from visible fragments or later clean blocks echo the entity back. FoldBlock fine-tunes on a mix of unchanged documents and single-stream reverse views that fold shuffled later sentences before a heavily masked target block. On six benchmarks it raises overall reverse recall from 0.8-5.3% to 55.7-63.1% while keeping forward recall and adding no inference parameters.",
   "brief_source": "9a0d746ff5cd6b73",
@@ -338,6 +343,11 @@
   "brief": "The paper presents MintZero, a system for fine-tuning many LoRA adapters concurrently over one frozen shared model, where each GPU runs batches without waiting on peers. Each GPU reads base weight shards from peers without their participation, and sends compact adapter gradients to host shared memory after each microbatch while the host CPU runs optimizer updates asynchronously. Any idle GPU can run any ready session's next microbatch, requests of varying lengths are packed into multi-LoRA batches, and tail batches are stolen by idle GPUs, all while keeping step order per session. On Qwen3.5-9B and Qwen3.8-27B, the authors report 1.00x-1.06x FSDP2 throughput for a single session, up to 1.90x in concurrent training with one sample per GPU, and up to 5.58x with fewer samples than GPUs. Under bursty arrivals the system reports 1.63x-1.67x the throughput of static GPU binding and 98.2% active GPU utilization.",
   "brief_source": "aa7174d137a387ec",
   "written_at": "2026-12-11T01:09:11.794487+00:00"
+ },
+ "6975bd1651651b32": {
+  "brief": "Anthropic now lets users create accounts or sign in to supported plugins using their Claude account, so new users who hit a signup step when Claude suggests a plugin can avoid managing another login. Developers can add Claude as a sign-in option from their plugin's MCP server or on the login page of their own app or website, and eligible organizations on Claude Platform can link billing. The option works alongside auto-connect, which lets Team and Enterprise admins connect plugins for their whole organization. Plugins from Airtable, Apollo, Zapier, Vercel and about twenty other services are listed as supported, with HubSpot and Plaud coming soon. Signing in with Claude covers account creation and login only and does not include Claude credits or usage from a Claude plan.",
+  "brief_source": "ec3abe8232bd08c4",
+  "written_at": "2026-12-16T17:09:25.380868+00:00"
  },
  "69cd72de2c049531": {
   "brief": "The researchers present BanDiT, a method that turns a pretrained Diffusion Transformer into one whose compute can be adjusted without changing its base weights. Components are ranked by how much they affect the final generated sample, and any target sparsity is reached by removing the lowest-ranked units first. Because the same frozen weights serve every sparsity, the sparsity can even differ from one sampling step to the next. A small adapter, containing 0.9% of the parameters and conditioned on the current sparsity, is trained to recover quality lost to pruning. On ImageNet 256x256, a frozen DiT-XL/2 with 40% of its compute removed is reported to reach near-dense quality and to outperform pruning methods that correct weights separately for each sparsity.",

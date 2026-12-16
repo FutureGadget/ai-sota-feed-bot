@@ -289,6 +289,11 @@
   "brief_source": "8fd32144b9dc9eeb",
   "written_at": "2026-12-04T05:09:13.103032+00:00"
  },
+ "f7a5e9db02c43a75": {
+  "brief": "Researchers at WhyIQ AI Radar collected weekly answers from ChatGPT, Perplexity, Google AI Overviews, Claude and Gemini between April 29 and December 13, 2026, covering 965 unique questions and 42 commercial websites. Across 9,530 consecutive weekly comparisons on the same prompt and engine, the #1 cited domain changed 65.6% of the time. ChatGPT had the fastest turnover at 72.5%. Single prompt checks also frequently contradicted themselves within the same week. For teams that monitor AI search visibility, a one-off screenshot is an unreliable proxy for ranking position, and sampling needs to be repeated over time.",
+  "brief_source": "4a00c6e1b4121a02",
+  "written_at": "2026-12-16T17:09:42.097862+00:00"
+ },
  "f7d237ef28e85e89": {
   "brief": "The authors extend Delta N-gram, which writes facts into a sparse N-gram table using forward passes while backbone weights stay frozen, by closing the loop with autoregressive generation as the memory address. At question time, a recite-then-answer readout restates supporting facts, and each generated token forms the next 1-3-gram address before decoder layer 2, pulling stored continuations into the residual stream. On frozen Qwen3-8B across 3,095 unseen questions, Mean-Slot answered 499 of 1,307 memory questions versus 21 closed-book and 916 with full context, and beat full context on two-hop bAbI QA2 (66.7% vs. 40.0%). Engineers should note the trade-off: Bucket-Delta handled a single write better (95.8% vs. 25.0% for Mean-Slot after 16 overwrite rounds), and the method failed on natural text such as HotpotQA and LoCoMo. On the Qwen3.8-Flash-Next native table, gains were smaller, with above-line drift and HotpotQA answers falling from 38 to 29 of 97.",
   "brief_source": "20a3cd06c1b95987",
@@ -403,6 +408,11 @@
   "brief": "The tool draws each agent as a character whose movements map to real telemetry events, such as walking to tool stations, handing off work and reacting to errors. Its Insights feature answers questions like why an agent is stuck, which agent causes most latency, whether two agents call each other in a loop, and whether the latest version performs worse, with each answer tied to its underlying events. It also gives a read-only view of locally installed Claude Code, Codex CLI and Gemini CLI sessions, built from their saved transcripts, with optional answers from a local offline LLM. The backend uses FastAPI and SQLite with the Akshauhini Event Protocol (AOEP), and the frontend uses React and PixiJS. Every command can also run as python -m akshauhini, which helps on Windows when Smart App Control or an App Control policy blocks the unsigned akshauhini.exe launcher.",
   "brief_source": "3d68386867bb8f33",
   "written_at": "2026-12-03T23:10:54.724169+00:00"
+ },
+ "fdeaa102d18ad729": {
+  "brief": "LangChain has released raven-1, a model designed specifically to evaluate agent trajectories, which are the chronological records of an agent's messages, tool calls, and results. The company says raven-1 improves the accuracy-cost tradeoff so it is cheap enough to run on all production agent traffic, rather than the small samples teams typically review when using frontier LLMs. It can analyze trajectories spanning millions of tokens, answer several evaluation questions at once, and point to the exact evidence behind each answer. The article contrasts this with general-purpose models that read trajectories as flat text and may miss relevant content when long trajectories are truncated. Engineers can use raven-1 to continuously answer questions such as whether a user was frustrated, whether an agent got stuck in a loop, or whether it recovered from a tool failure.",
+  "brief_source": "c320c446cd81cb64",
+  "written_at": "2026-12-16T17:09:15.345683+00:00"
  },
  "fdf977ea371c1f2b": {
   "brief": "DPO training for multimodal LLMs can lower the probability of both chosen and rejected responses, which shifts probability mass toward language-prior answers that ignore the image. The proposed method, Visual Guided Direct Preference Optimization (VGDPO), scales back updates on rejected responses according to a multimodal squeezing risk. That risk combines token-level visual dependency with phrase-level hallucination localization to give each rejected response a hallucination ratio. The same reweighting principle is applied to a visual contrastive objective that adds supervision for chosen responses under the original image. Reported experiments across four hallucination benchmarks and five MLLM backbones show improved DPO log probability dynamics and less hallucination while responses remain informative.",
