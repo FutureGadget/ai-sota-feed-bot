@@ -269,15 +269,23 @@
     {
       "id": "foundations",
       "href": "/foundations",
-      "updated_at": "2026-12-11",
+      "updated_at": "2026-12-16",
       "period_days": 7,
       "stale_collapses": false,
       "tracked": [
+        "foundations:agent-context-lifecycle",
         "foundations:agent-skill-regressions",
-        "foundations:agent-error-history",
-        "foundations:agent-eval-design"
+        "foundations:agent-error-history"
       ],
       "items": [
+        {
+          "id": "foundations:agent-context-lifecycle",
+          "href": "/foundations/agent-context-lifecycle",
+          "localized_href": "/zh-tw/foundations/agent-context-lifecycle",
+          "question": "為什麼增加更多上下文有時反而會損害代理？",
+          "summary": "多數正式環境中的 AI 代理失敗，根源在於未受管理的上下文，而非推理能力不足。應將上下文視為生命週期來管理，並讓原始歷史紀錄能在視窗之外被檢索：壓縮（compaction）會在代理尚不知道後續步驟需要哪項事實之前，就先決定保留什麼。",
+          "updated": "2026-12-16"
+        },
         {
           "id": "foundations:agent-skill-regressions",
           "href": "/foundations/agent-skill-regressions",
@@ -292,14 +300,6 @@
           "localized_href": "/zh-tw/foundations/agent-error-history",
           "question": "該不該把代理的錯誤從歷史記錄中清掉？",
           "summary": "不該，只要錯誤造成的影響仍存在於環境中就不該。2026 年的對照研究顯示，把歷史記錄改得看似乾淨，復原率可能比完全不編輯還低；而保留失敗的呼叫，復原效果也比移除它更好。",
-          "updated": "2026-12-09"
-        },
-        {
-          "id": "foundations:agent-eval-design",
-          "href": "/foundations/agent-eval-design",
-          "localized_href": "/zh-tw/foundations/agent-eval-design",
-          "question": "代理評估究竟該衡量什麼？",
-          "summary": "有用的代理評估不只對輸出評分，也要評估執行軌跡；評分器的成本要配合檢查頻率，每種設定要重複執行，而且評估本身要像代理一樣嚴格審查：修正一項評估後，分數從 42% 升到 95%。",
           "updated": "2026-12-09"
         }
       ]
@@ -722,7 +722,7 @@
         "href": "/foundations/agent-context-lifecycle",
         "localized_href": "/zh-tw/foundations/agent-context-lifecycle",
         "question": "為什麼增加更多上下文有時反而會損害代理？",
-        "summary": "多數正式環境中的代理失敗，根源在於未經管理的上下文，而非推理能力不足。將上下文視為一個生命週期，依序進行架構設計、擷取、範圍界定、預先預測與壓縮，能讓 token 成本維持線性而非二次成長，同時不必犧牲準確度。",
+        "summary": "多數正式環境中的 AI 代理失敗，根源在於未受管理的上下文，而非推理能力不足。應將上下文視為生命週期來管理，並讓原始歷史紀錄能在視窗之外被檢索：壓縮（compaction）會在代理尚不知道後續步驟需要哪項事實之前，就先決定保留什麼。",
         "day": "2026-12-21"
       },
       {

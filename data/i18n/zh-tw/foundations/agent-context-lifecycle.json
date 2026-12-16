@@ -1,29 +1,29 @@
 {
   "locale": "zh-tw",
   "source_path": "/foundations/agent-context-lifecycle",
-  "source_hash": "98a0bd25c9225760440ad764974e6bd464dcaf3ce57b7354757539bc7541d7d4",
-  "translated_at": "2026-12-06T08:55:32.111647+00:00",
+  "source_hash": "d1c04aebb6bb99b3f3fc8120e039d67e22f94954de67b1ce9aa623687f6a254c",
+  "translated_at": "2026-12-16T10:19:41.318754+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-context-lifecycle",
   "title": "為什麼增加更多上下文有時反而會損害代理？",
-  "question": "Why does adding more context sometimes hurt an agent?",
-  "summary": "多數正式環境中的代理失敗，根源在於未經管理的上下文，而非推理能力不足。將上下文視為一個生命週期，依序進行架構設計、擷取、範圍界定、預先預測與壓縮，能讓 token 成本維持線性而非二次成長，同時不必犧牲準確度。",
+  "question": "為什麼增加更多上下文有時反而會損害代理？",
+  "summary": "多數正式環境中的 AI 代理失敗，根源在於未受管理的上下文，而非推理能力不足。應將上下文視為生命週期來管理，並讓原始歷史紀錄能在視窗之外被檢索：壓縮（compaction）會在代理尚不知道後續步驟需要哪項事實之前，就先決定保留什麼。",
   "status": "active",
   "cluster": "memory",
   "cluster_label": "Memory and context",
-  "updated": "2026-10-23",
-  "latest_evidence_added": "2026-10-23",
+  "updated": "2026-12-16",
+  "latest_evidence_added": "2026-12-16",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
     {
       "heading": "Builder consequence",
-      "html": "<p>代理在長時間執行或較大型的任務中失敗時，通常的解法是重新調整上下文中的內容，而不是讓它推理得更好。單靠摘要器只處理了五階段生命週期中的一個階段，往往是以可靠性換取較低的 token 數量，並未解決根本原因。</p>"
+      "html": "<p>AI 代理在長時間執行的任務中失敗時，解方通常是重新安排上下文中的內容，而不是讓它推理得更好。單靠摘要器只處理了五階段生命週期中的一個階段。它還會在代理尚不知道後續步驟需要什麼之前，就決定哪些內容保留，因此應讓完整歷史紀錄能在視窗之外被檢索，而不是只信任摘要。</p>"
     },
     {
       "heading": "Short answer",
-      "html": "<p>正式環境中的代理失敗大多來自未經管理的上下文，而非推理能力不足。應把上下文視為需要架構設計、擷取、界定範圍、預先預測與壓縮的對象，而不是填滿後才截斷的日誌。</p>\n<ul><li>單純累積會使 token 成本隨輪數呈二次成長。</li><li>單純摘要能讓成本變成線性，但超過某個門檻後會遺失事實。</li><li>依據必須保留的內容進行驗證的壓縮，能在維持線性成本的同時避免準確度下降。</li></ul>\n<p>保留多少上下文是一項可靠性參數：一項裁剪研究發現，預算在 25% 以下時，失敗機率比預算在 50% 以上時高出近 11 倍。</p>"
+      "html": "<p>正式環境中的代理失敗多半源自未受管理的上下文，而非推理能力薄弱。應把上下文當作需要設計、匯入、界定範圍、預先因應並壓縮的對象，而不是在滿了之後才截斷的日誌。</p>\n<ul><li>單純累積會使 token 成本隨輪數呈平方成長。</li><li>單純摘要能讓成本變成線性，但超過一定門檻後會遺失事實。</li><li>壓縮是在問題出現之前下的賭注。在 CATCH 基準測試中，先行固定上下文的路線成功率僅 0-26.3%；事後對原始歷史進行檢索則達到 81.3-98.8%。</li></ul>\n<p>應縮小視窗，但保留一份代理可以查詢的無損封存。視窗預算仍是影響可靠度的參數：一項裁剪研究發現，預算在 25% 以下時，失敗機率提高近 11 倍。</p>"
     },
     {
       "heading": "Builder model",
@@ -31,15 +31,15 @@
     },
     {
       "heading": "Mechanism",
-      "html": "<p><strong>成本呈二次成長。</strong>每一輪都會重新傳送或對累積的歷史進行注意力運算，因此每輪成本持續上升，整個工作階段的總成本與輪數的平方成正比。</p>\n<p><strong>摘要具有損失性，且存在斷崖。</strong>壓縮歷史能讓成本趨於線性，但每次處理都可能丟失具體數字、精確事實以及事實的來源。效能在遺失過多之前都能維持，之後便會急遽下降。解法是依據必須保留的內容檢查壓縮結果，而這項檢查唯有在架構、擷取與範圍界定已先限制壓縮器可能遺失的內容時才有效。</p>\n<p><strong>框架（harness）的選擇看起來像能力限制。</strong>OpenAI 的 ARC-AGI-3 報告顯示，預設的 harness 在每一步之後都會丟棄模型的私有推理，使模型每輪都從零開始。跨輪保留推理，並以摘要取代硬性截斷後，GPT-5.6 Sol 從 13.3% 提升至 38.3%，輸出 token 減少約 6 倍（廠商自行回報）。從零重啟與硬性截斷，正是生命週期觀點所預測會表現不佳的未管理模式。</p>\n<p><strong>裁掉對的 token 勝過裁掉最多的 token。</strong>在保留協定的裁剪研究中，以時間近度、相關性與摘要為基礎的策略節省了約 60% 的 token，但任務成功率僅達 66.6-77.3%。保留互動協定所依賴狀態的裁剪達到 92.2%；加上自適應預算下限後達到 96.0%，同時仍節省 56%。失敗開始激增的預算門檻會隨工作流程複雜度上升，因此以簡單工作流程調校出的下限，對複雜工作流程會配置不足。</p>"
+      "html": "<p><strong>成本呈平方成長。</strong>每一輪都會重新送出累積的歷史紀錄，因此整個工作階段的總成本與輪數的平方成正比。</p>\n<p><strong>摘要有損，且存在斷崖。</strong>將歷史壓縮後，成本可降為線性，但每次壓縮都可能遺失精確數字與事實的來源。效能在遺失過多之前都能維持，之後便會急遽下滑。</p>\n<p><strong>壓縮器在問題出現之前就做出選擇。</strong>CATCH 讓每條上下文路線在後期探測問題揭曉之前，就先決定哪些內容仍可存取。主動上下文路線的配對成功率為 0-26.3%；在探測問題出現後對原始歷史進行檢索，則達到 81.3-98.8%。沒有任何摘要能對照一個尚未有人提出的需求來驗證。僅有原始資料存取也不夠：在語意困難的探測問題上，詞彙式與稠密檢索降至 13.8-21.3%，而由模型生成查詢的路線達到 86.3%。</p>\n<p><strong>相同的節省幅度掩蓋了不同的損失。</strong>一項證據保留基準測試讓各壓縮器的 token 節省量大致相同，但保留下來的關鍵證據比例從零到全部都有。哪種方法勝出取決於證據所在位置；對於散布在散文中的事實，沒有任何方法保留超過約三分之二。</p>\n<p><strong>封存讓損失可以挽回。</strong>Strands 會把龐大的工具輸出替換為預覽，並將完整內容區塊保存在儲存空間中，供代理取回。在 642 項 SWE-bench Pro v2 任務上，輸入 token 減少 46%，溢位當機從 17 次降為 0 次，準確率差距在 0.6 個百分點以內（廠商自行執行）。</p>\n<p><strong>測試框架的選擇看起來像能力限制。</strong>OpenAI 的 ARC-AGI-3 說明文章顯示，預設框架會在每一步之後丟棄模型的推理內容。保留推理並改用摘要而非硬性截斷後，GPT-5.6 Sol 從 13.3% 提升至 38.3%（廠商自行回報）。</p>\n<p><strong>剪掉對的 token，勝過剪掉最多的 token。</strong>在一項裁剪研究中，依時間近度、相關性與摘要的策略約節省 60% 的 token，但任務成功率僅 66.6-77.3%。保留協定的裁剪達到 92.2%，而自適應預算下限在節省 56% 的情況下達到 96.0%。安全下限會隨工作流程複雜度而提高。</p>"
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>先選定上下文結構。</strong>在撰寫摘要器之前，先決定採用工作階段日誌還是結構化事實儲存庫；這個選擇決定了日後哪些內容可以復原。</li><li><strong>監看每輪的 token 成本。</strong>每輪邊際成本上升，是單純累積最早出現的徵兆。</li><li><strong>以必要事實測試壓縮。</strong>檢查下游步驟所依賴的特定事實是否能被召回，而不是摘要讀起來是否通順。</li><li><strong>跨輪傳遞推理。</strong>優先採用回應串接或保留狀態，而不是重播原始歷史。</li><li><strong>依門檻進行摘要；視窗填滿時不要硬性截斷</strong>最舊的訊息。</li><li><strong>保留預算維持在 50% 以上。</strong>若必須更低，應使用感知協定的裁剪，而非僅依時間近度或相關性。</li><li><strong>依工作流程複雜度類別設定下限</strong>，而不是所有代理共用單一門檻。</li><li><strong>同時衡量延遲、token 成本與召回率</strong>；LongMemEval 與 LoCoMo 的分數無法反映正式環境的成本。</li></ul>"
+      "html": "<ul><li><strong>先選定上下文結構。</strong>在撰寫摘要器之前，先在工作階段日誌與結構化事實儲存之間做出決定；這個選擇決定了日後能復原什麼。</li><li><strong>在視窗之外保留無損封存。</strong>將大型工具結果替換為預覽加上參照，並提供代理一個能依模式或行範圍取回完整內容區塊的工具。</li><li><strong>讓壓縮器適配資料類型。</strong>日誌與程式碼使用標記過濾器，結構化紀錄使用能辨識紀錄的保留方式。散布在散文中的事實預期會損失最多。</li><li><strong>將保留度與答案分開評分。</strong>先指明後續步驟需要的證據，執行壓縮，再計算留下了多少。測試問題要等到壓縮完成後才揭曉。</li><li><strong>以改寫後的查詢測試封存檢索。</strong>在 CATCH 中，關鍵字與嵌入搜尋漏掉了大多數語意困難的探測問題。</li><li><strong>依使用率門檻進行壓縮</strong>，在溢位錯誤浪費一輪之前就先處理。</li><li><strong>跨輪次保留推理。</strong>優先採用回應串接或保留狀態，而非重播原始歷史。</li><li><strong>保留預算維持在 50% 以上。</strong>若必須更低，應採用感知協定的裁剪，並依工作流程複雜度類別設定下限。</li><li><strong>延遲與 token 成本要與召回率一併衡量。</strong>留意每輪 token 成本：邊際成本上升是單純累積最早出現的徵兆。</li></ul>"
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li>把「加一個摘要器」當成完整解法，卻任由擷取與範圍界定不受管控。</li><li>將召回基準測試的勝出視為已可上線的證明。</li><li>把二次成長的成本視為可用快取或批次處理解決的部署與服務問題。</li><li>在輪次之間丟棄推理，並把由此造成的從零重啟歸咎於模型。</li><li>把自行回報、使用自家 harness 的分數躍升當成經過驗證的能力提升。</li><li>只為了節省 token 而最佳化裁剪：節省幅度最高的策略，任務成功率反而最低。</li><li>對複雜度不同的工作流程使用同一個固定的保留上下文下限。</li></ul>"
+      "html": "<ul><li>把「加一個摘要器」當作完整解方，而匯入與範圍界定仍未受管控。</li><li>只用壓縮器執行時已知的問題來驗證它。</li><li>以節省的 token 數對照任務分數來比較壓縮器：相同的節省量下，保留的證據可能從零到全部不等。</li><li>把模型撰寫的摘要當成紀錄來信任。在某項基準測試中，它加入了來源中從未出現的名稱。</li><li>儲存了封存，卻只給代理對它做關鍵字搜尋的能力。</li><li>把平方成長的成本視為可用快取或批次處理解決的服務問題。</li><li>在輪次之間丟棄推理內容，卻把由此造成的冷啟動歸咎於模型。</li><li>把自行回報、使用自家框架的分數躍升當作經過驗證的能力提升。</li><li>對不同複雜度的工作流程使用同一個固定的保留上下文下限。</li></ul>"
     },
     {
       "heading": "Related",
@@ -47,6 +47,36 @@
     }
   ],
   "evidence": [
+    {
+      "id": "chen-2026-catch-trajectory-context",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents",
+      "note": "AAAI 2027 benchmark in which each of fourteen context-management routes commits what stays accessible before the probe is revealed, over 32K-128K-token trajectories. Pre-probe active-context routes reach 0-26.3% paired compositional success; post-probe retrieval over raw history reaches 81.3-98.8%. On the semantic-hard split, lexical and dense retrieval fall to 13.8-21.3% while one generated-query route reaches 86.3%. Structured-memory routes recover more state-correct pairs than state-and-action-correct pairs.",
+      "added": "2026-12-16",
+      "url": "http://arxiv.org/abs/2612.15367v1",
+      "sid": "684924110d5a2da3"
+    },
+    {
+      "id": "sokolov-2026-evidence-retention-compression",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+      "note": "Holds every compressor to about the same token savings and scores surviving gold evidence separately from the answer. Retention ran from none to all of the evidence, and the best method depended on where evidence sat: marker filters kept logs and code, record-aware preservation kept structured records, and no method kept more than about two thirds of facts spread through prose. A model-written summary added names the agent records never contained. Single-author preprint; cases and frozen predictions released.",
+      "added": "2026-12-16",
+      "url": "http://arxiv.org/abs/2612.22551v1",
+      "sid": "26c17901f8c4861f"
+    },
+    {
+      "id": "strands-2026-context-archive",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Dropped, never forgotten: the context engine behind the Strands harness",
+      "note": "The Strands harness cuts tool results over 1,500 tokens to a 750-token preview, summarizes at 85% window utilization, and keeps a lossless archive the agent retrieves from by pattern or line range. On 642 SWE-bench Pro v2 tasks with GPT-5.6, input tokens fell 46% (553M to 301M) and overflow crashes went from 17 to 0; score excluding errored trials was 90.0% without it and 90.6% with it. Vendor-run benchmark on its own harness.",
+      "added": "2026-12-16",
+      "url": "https://strandsagents.com/blog/jit-context-retrieval",
+      "sid": "9a3202b3bb155544"
+    },
     {
       "id": "langchain-2026-context-engineering-retrieval",
       "kind": "production-field-report",
@@ -104,6 +134,10 @@
     {
       "slug": "agent-cost",
       "title": "Agent token costs are unpredictable and easily run away"
+    },
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
     }
   ],
   "related_playbook_cards": [
@@ -114,13 +148,14 @@
     "version": 1,
     "fields": {
       "title": "a6f39f8b248a7dfb",
-      "summary": "c6f07fb856ec611b",
-      "sections[0].html": "ca88a015a405249b",
-      "sections[1].html": "38a86250695270cf",
+      "question": "a6f39f8b248a7dfb",
+      "summary": "402b04373f501063",
+      "sections[0].html": "d4fcfc2e35437f82",
+      "sections[1].html": "9eb853b4ad4ba9ea",
       "sections[2].html": "30a302cab4610a97",
-      "sections[3].html": "c8d8ef7a0bf35eba",
-      "sections[4].html": "79674adec72488e4",
-      "sections[5].html": "bf6a7cde26329520",
+      "sections[3].html": "860e9cfe6f0b00eb",
+      "sections[4].html": "c5d2a73e0d117b30",
+      "sections[5].html": "dbfee1130d59f55e",
       "sections[6].html": "f71a801a04faffbc"
     }
   }

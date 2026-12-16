@@ -1,29 +1,29 @@
 {
   "locale": "ko",
   "source_path": "/foundations/agent-context-lifecycle",
-  "source_hash": "98a0bd25c9225760440ad764974e6bd464dcaf3ce57b7354757539bc7541d7d4",
-  "translated_at": "2026-12-07T15:47:04.877062+00:00",
+  "source_hash": "d1c04aebb6bb99b3f3fc8120e039d67e22f94954de67b1ce9aa623687f6a254c",
+  "translated_at": "2026-12-16T10:18:52.103504+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-context-lifecycle",
   "title": "에이전트에 컨텍스트를 더 넣으면 오히려 성능이 떨어지는 이유",
   "question": "에이전트에 컨텍스트를 더 넣으면 오히려 성능이 떨어지는 이유",
-  "summary": "프로덕션 에이전트 실패는 대부분 추론 능력 부족이 아니라 관리되지 않은 컨텍스트에서 비롯된다. 컨텍스트를 설계(architect), 수집(ingest), 범위 지정(scope), 예측(anticipate), 압축(compact)하는 생애주기로 다루면 정확도를 희생하지 않고도 토큰 비용을 제곱이 아닌 선형으로 유지할 수 있다.",
+  "summary": "프로덕션 에이전트 실패 대부분은 약한 추론이 아니라 관리되지 않은 컨텍스트에서 비롯된다. 컨텍스트를 라이프사이클로 관리하고, 원본 히스토리는 윈도우 밖에서 조회할 수 있게 보관해야 한다. 컴팩션은 이후 단계에서 어떤 사실이 필요한지 에이전트가 알기 전에 무엇을 남길지 확정해 버린다.",
   "status": "active",
   "cluster": "memory",
   "cluster_label": "Memory and context",
-  "updated": "2026-10-23",
-  "latest_evidence_added": "2026-10-23",
+  "updated": "2026-12-16",
+  "latest_evidence_added": "2026-12-16",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
     {
       "heading": "Builder consequence",
-      "html": "<p>에이전트가 장시간 실행되거나 규모가 큰 작업에서 실패할 때, 해결책은 대개 모델이 더 잘 추론하게 만드는 것이 아니라 컨텍스트에 담긴 내용을 재구성하는 것이다. 요약기만 도입하면 5단계 생애주기 중 한 단계만 다루는 셈이며, 근본 원인은 해결하지 못한 채 토큰 수를 줄이는 대가로 신뢰성을 잃는 경우가 많다.</p>"
+      "html": "<p>에이전트가 장시간 작업에서 실패할 때는 추론 능력을 높이는 것보다 컨텍스트에 담긴 내용을 재배치하는 것이 대개 해법이다. 요약기만으로는 5단계 라이프사이클 중 한 단계만 다룬다. 요약기는 이후 단계에 무엇이 필요할지 에이전트가 알기 전에 남길 내용을 정해 버리므로, 요약을 믿기보다 전체 히스토리를 윈도우 밖에서 조회할 수 있게 유지해야 한다.</p>"
     },
     {
       "heading": "Short answer",
-      "html": "<p>프로덕션 에이전트 실패는 대부분 추론 능력 부족이 아니라 관리되지 않은 컨텍스트에서 나온다. 컨텍스트는 가득 차면 잘라내는 로그가 아니라, 설계하고 수집하고 범위를 정하고 예측하고 압축하는 대상으로 다뤄야 한다.</p>\n<ul><li>단순 누적은 턴 수에 따라 토큰 비용이 제곱으로 늘어난다.</li><li>단순 요약은 비용을 선형으로 만들지만, 일정 임계점을 넘으면 사실을 잃는다.</li><li>반드시 남겨야 할 내용을 기준으로 검증하는 압축은 정확도 손실 없이 선형 비용을 달성한다.</li></ul>\n<p>컨텍스트를 얼마나 유지하느냐는 신뢰성 파라미터다. 한 트리밍 연구에서는 유지 예산이 25% 이하일 때 50% 이상일 때보다 실패 확률이 거의 11배 높아졌다.</p>"
+      "html": "<p>프로덕션 에이전트 실패는 대부분 약한 추론이 아니라 관리되지 않은 컨텍스트에서 나온다. 컨텍스트는 가득 차면 잘라내는 로그가 아니라, 설계(architect)하고 수집(ingest)하고 범위를 정하고(scope) 예측하고(anticipate) 컴팩션(compact)하는 대상으로 다뤄야 한다.</p>\n<ul><li>단순 누적은 턴 수에 따라 토큰 비용이 제곱으로 늘어난다.</li><li>단순 요약은 비용을 선형으로 만들지만, 일정 임계점을 넘으면 사실을 잃는다.</li><li>컴팩션은 질문이 오기 전에 거는 내기다. CATCH 벤치마크에서 컨텍스트를 먼저 확정한 경로는 성공률이 0~26.3%였고, 이후 원본 히스토리를 검색한 경로는 81.3~98.8%였다.</li></ul>\n<p>윈도우는 줄이되, 에이전트가 질의할 수 있는 무손실 아카이브를 두어야 한다. 윈도우 예산도 여전히 신뢰성 파라미터다. 한 트리밍 연구에서는 예산이 25% 이하일 때 실패 확률이 거의 11배 높아졌다.</p>"
     },
     {
       "heading": "Builder model",
@@ -31,15 +31,15 @@
     },
     {
       "heading": "Mechanism",
-      "html": "<p><strong>비용이 제곱으로 늘어난다.</strong> 매 턴마다 누적된 히스토리를 다시 보내거나 어텐션을 계산하므로 턴당 비용이 계속 오르고, 세션 전체 비용은 턴 수의 제곱에 비례해 커진다.</p>\n<p><strong>요약은 손실이 있고 임계점이 있다.</strong> 히스토리를 접으면 비용은 선형으로 평평해지지만, 요약할 때마다 구체적인 수치, 정확한 사실, 사실의 출처가 빠질 수 있다. 성능은 너무 많이 사라질 때까지 유지되다가 급격히 떨어진다. 해결책은 보존해야 할 내용을 기준으로 검증하는 압축이며, 이 검증은 설계, 수집, 범위 지정이 압축기가 잃어도 되는 것을 이미 제한하고 있을 때만 작동한다.</p>\n<p><strong>하니스 선택이 능력 한계처럼 보인다.</strong> OpenAI의 ARC-AGI-3 글에 따르면 기본 하니스는 매 수 이후 모델의 비공개 추론을 버려서, 모델이 매 턴 처음부터 다시 시작했다. 턴 간에 추론을 유지하고 강제로 자르는 대신 요약하자 GPT-5.6 Sol의 점수가 13.3%에서 38.3%로 올랐고 출력 토큰은 약 6배 줄었다(벤더 보고). 콜드 리스타트와 강제 절단은 생애주기 관점에서 성능이 떨어질 것으로 예측되는, 관리되지 않은 패턴 그대로다.</p>\n<p><strong>가장 많이 자르는 것보다 올바른 토큰을 자르는 것이 낫다.</strong> 프로토콜 보존 트리밍 연구에서 최신성, 관련성, 요약 기반 전략은 토큰을 약 60% 절약했지만 작업 성공률은 66.6~77.3%에 그쳤다. 상호작용 프로토콜이 의존하는 상태를 보존하는 트리밍은 92.2%에 도달했고, 여기에 적응형 예산 하한을 더하면 56%를 절약하면서 96.0%에 도달했다. 실패가 급증하는 예산 기준선은 워크플로 복잡도가 높을수록 올라가므로, 단순한 워크플로에 맞춘 하한은 복잡한 워크플로에서 부족하게 된다.</p>"
+      "html": "<p><strong>비용이 제곱으로 증가한다.</strong> 매 턴마다 누적된 히스토리를 다시 보내므로, 세션 전체 비용은 턴 수의 제곱에 비례해 늘어난다.</p>\n<p><strong>요약은 손실이 있고 절벽이 있다.</strong> 히스토리를 압축하면 비용은 선형으로 평평해지지만, 요약할 때마다 정확한 수치와 사실의 출처가 빠질 수 있다. 성능은 너무 많이 사라지기 전까지는 유지되다가 급격히 떨어진다.</p>\n<p><strong>컴팩터는 질문이 생기기 전에 선택한다.</strong> CATCH는 각 컨텍스트 경로가 나중에 공개되는 프로브 이전에 무엇을 접근 가능하게 남길지 확정하도록 한다. 활성 컨텍스트 경로의 짝지은 성공률은 0~26.3%였고, 프로브 이후 원본 히스토리를 검색한 경로는 81.3~98.8%였다. 아직 아무도 말하지 않은 필요에 맞춰 요약을 검증할 수는 없다. 원본에 접근할 수 있다고 충분한 것도 아니다. 의미적으로 어려운 프로브에서는 어휘 기반 검색과 밀집 검색이 13.8~21.3%로 떨어졌지만, 생성된 쿼리를 쓰는 경로는 86.3%에 도달했다.</p>\n<p><strong>같은 절감량이 같은 손실을 뜻하지는 않는다.</strong> 증거 보존 벤치마크에서는 압축기들의 토큰 절감량을 거의 같게 맞췄는데도, 정답 증거를 유지한 비율은 전무한 경우부터 전부인 경우까지 갈렸다. 어떤 방법이 우세한지는 증거의 위치에 따라 달랐고, 산문 곳곳에 흩어진 사실은 어떤 방법도 약 3분의 2 넘게 보존하지 못했다.</p>\n<p><strong>아카이브가 있으면 손실을 복구할 수 있다.</strong> Strands는 부피가 큰 도구 출력을 미리보기로 대체하고 전체 블록은 저장소에 두어 에이전트가 가져올 수 있게 한다. SWE-bench Pro v2 작업 642개에서 입력 토큰은 46% 줄고 오버플로 크래시는 17건에서 0건이 됐으며, 정확도 차이는 0.6포인트 이내였다(벤더 자체 실행).</p>\n<p><strong>하니스 선택이 능력 한계처럼 보인다.</strong> OpenAI의 ARC-AGI-3 글은 기본 하니스가 매 수마다 모델의 추론을 버리는 사례를 보여 준다. 추론을 유지하고 강제 절단 대신 요약하자 GPT-5.6 Sol은 13.3%에서 38.3%로 올랐다(벤더 보고).</p>\n<p><strong>가장 많이 자르는 것보다 올바른 토큰을 자르는 것이 낫다.</strong> 한 트리밍 연구에서 최신성, 관련성, 요약 전략은 토큰을 약 60% 절감했지만 작업 성공률은 66.6~77.3%에 그쳤다. 프로토콜을 보존하는 트리밍은 92.2%, 적응형 예산 하한은 56% 절감에서 96.0%에 도달했다. 안전한 하한은 워크플로 복잡도가 높을수록 올라간다.</p>"
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>컨텍스트 구조를 먼저 정한다.</strong> 요약기를 만들기 전에 세션 로그와 구조화된 사실 저장소 중 무엇을 쓸지 정한다. 이 선택이 나중에 무엇을 복구할 수 있는지 결정한다.</li><li><strong>턴당 토큰 비용을 지켜본다.</strong> 턴당 한계 비용이 오르는 것이 단순 누적의 가장 이른 신호다.</li><li><strong>필수 사실을 기준으로 압축을 테스트한다.</strong> 요약이 잘 읽히는지가 아니라 후속 단계가 의존하는 특정 사실의 재현율을 확인한다.</li><li><strong>턴 간에 추론을 이어간다.</strong> 원본 히스토리를 재전송하기보다 응답 체이닝이나 유지된 상태를 선호한다.</li><li><strong>임계값 기준으로 요약하고, 윈도우가 차도 가장 오래된 메시지를 강제로 자르지 않는다.</strong></li><li><strong>유지 예산을 50% 이상으로 둔다.</strong> 더 낮춰야 한다면 최신성이나 관련성만 쓰지 말고 프로토콜 인지형 트리밍을 쓴다.</li><li><strong>워크플로 복잡도 등급별로 하한을 설정한다.</strong> 모든 에이전트에 하나의 임계값을 쓰지 않는다.</li><li><strong>재현율과 함께 레이턴시와 토큰 비용을 측정한다.</strong> LongMemEval과 LoCoMo 점수는 프로덕션 비용에 대해 아무것도 알려주지 않는다.</li></ul>"
+      "html": "<ul><li><strong>컨텍스트 구조부터 정한다.</strong> 요약기를 만들기 전에 세션 로그로 갈지 구조화된 사실 저장소로 갈지 결정한다. 이 선택이 나중에 무엇을 복구할 수 있는지 좌우한다.</li><li><strong>윈도우 밖에 무손실 아카이브를 둔다.</strong> 큰 도구 결과는 미리보기와 참조로 대체하고, 패턴이나 줄 범위로 전체 블록을 가져오는 도구를 에이전트에 제공한다.</li><li><strong>자료에 맞는 압축기를 쓴다.</strong> 로그와 코드에는 마커 필터를, 구조화된 레코드에는 레코드 인식 보존 방식을 쓴다. 산문에 흩어진 사실이 가장 많이 손실될 것으로 예상해야 한다.</li><li><strong>보존율은 답변과 별도로 평가한다.</strong> 이후 단계에 필요한 증거를 지정하고, 컴팩션한 뒤 남은 것을 센다. 테스트 질문은 컴팩션이 끝난 뒤에 공개한다.</li><li><strong>아카이브 검색은 바꿔 쓴 쿼리로 테스트한다.</strong> CATCH에서 키워드 검색과 임베딩 검색은 의미적으로 어려운 프로브 대부분을 놓쳤다.</li><li><strong>사용률 임계값에서 컴팩션한다.</strong> 오버플로 오류로 한 턴을 낭비하기 전에 실행한다.</li><li><strong>턴 사이에 추론을 이어 간다.</strong> 원본 히스토리를 재전송하기보다 응답 체이닝이나 유지된 상태를 선호한다.</li><li><strong>유지 예산을 50% 이상으로 둔다.</strong> 더 낮춰야 한다면 프로토콜 인식 트리밍을 쓰고, 워크플로 복잡도 등급별로 하한을 정한다.</li><li><strong>레이턴시와 토큰 비용을 재현율과 함께 측정한다.</strong> 턴당 토큰 비용을 지켜본다. 한계 비용의 상승은 단순 누적의 가장 빠른 신호다.</li></ul>"
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li>수집과 범위 지정은 통제하지 않은 채 \"요약기를 추가한다\"를 전체 해결책으로 여기는 것.</li><li>재현율 벤치마크 우위를 프로덕션 준비 완료의 증거로 해석하는 것.</li><li>제곱 비용 증가를 캐싱이나 배칭으로 풀 수 있는 서빙 문제로 보는 것.</li><li>턴 사이에 추론을 버리고, 그 결과로 생긴 콜드 리스타트를 모델 탓으로 돌리는 것.</li><li>자체 보고된, 자사 하니스 기준 점수 상승을 검증된 능력 향상으로 인용하는 것.</li><li>토큰 절약만을 목표로 트리밍을 최적화하는 것. 절약 폭이 가장 큰 전략이 작업 성공률은 가장 낮았다.</li><li>복잡도가 다른 워크플로에 하나의 고정된 유지 컨텍스트 하한을 쓰는 것.</li></ul>"
+      "html": "<ul><li>\"요약기를 추가한다\"를 전체 해법으로 보면서 수집과 범위 설정은 관리하지 않는 것.</li><li>컴팩터를 실행 시점에 이미 알려진 질문으로만 검증하는 것.</li><li>절약한 토큰 수와 작업 점수만으로 압축기를 비교하는 것. 같은 절감량이어도 증거가 전혀 남지 않은 경우부터 전부 남은 경우까지 있었다.</li><li>모델이 쓴 요약을 기록으로 믿는 것. 한 벤치마크에서는 원문에 없던 이름이 추가됐다.</li><li>아카이브를 저장해 두고도 에이전트에는 키워드 검색만 제공하는 것.</li><li>제곱 비용 증가를 캐싱이나 배칭으로 해결할 수 있는 서빙 문제로 보는 것.</li><li>턴 사이에 추론을 버리고, 그로 인한 콜드 리스타트를 모델 탓으로 돌리는 것.</li><li>자체 보고된, 자체 하니스 기준의 점수 상승을 검증된 능력 향상으로 인용하는 것.</li><li>복잡도가 다른 워크플로에 고정된 유지 컨텍스트 하한 하나를 쓰는 것.</li></ul>"
     },
     {
       "heading": "Related",
@@ -47,6 +47,36 @@
     }
   ],
   "evidence": [
+    {
+      "id": "chen-2026-catch-trajectory-context",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents",
+      "note": "AAAI 2027 benchmark in which each of fourteen context-management routes commits what stays accessible before the probe is revealed, over 32K-128K-token trajectories. Pre-probe active-context routes reach 0-26.3% paired compositional success; post-probe retrieval over raw history reaches 81.3-98.8%. On the semantic-hard split, lexical and dense retrieval fall to 13.8-21.3% while one generated-query route reaches 86.3%. Structured-memory routes recover more state-correct pairs than state-and-action-correct pairs.",
+      "added": "2026-12-16",
+      "url": "http://arxiv.org/abs/2612.15367v1",
+      "sid": "684924110d5a2da3"
+    },
+    {
+      "id": "sokolov-2026-evidence-retention-compression",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+      "note": "Holds every compressor to about the same token savings and scores surviving gold evidence separately from the answer. Retention ran from none to all of the evidence, and the best method depended on where evidence sat: marker filters kept logs and code, record-aware preservation kept structured records, and no method kept more than about two thirds of facts spread through prose. A model-written summary added names the agent records never contained. Single-author preprint; cases and frozen predictions released.",
+      "added": "2026-12-16",
+      "url": "http://arxiv.org/abs/2612.22551v1",
+      "sid": "26c17901f8c4861f"
+    },
+    {
+      "id": "strands-2026-context-archive",
+      "kind": "production-field-report",
+      "tier": "production field-report-backed",
+      "title": "Dropped, never forgotten: the context engine behind the Strands harness",
+      "note": "The Strands harness cuts tool results over 1,500 tokens to a 750-token preview, summarizes at 85% window utilization, and keeps a lossless archive the agent retrieves from by pattern or line range. On 642 SWE-bench Pro v2 tasks with GPT-5.6, input tokens fell 46% (553M to 301M) and overflow crashes went from 17 to 0; score excluding errored trials was 90.0% without it and 90.6% with it. Vendor-run benchmark on its own harness.",
+      "added": "2026-12-16",
+      "url": "https://strandsagents.com/blog/jit-context-retrieval",
+      "sid": "9a3202b3bb155544"
+    },
     {
       "id": "langchain-2026-context-engineering-retrieval",
       "kind": "production-field-report",
@@ -104,6 +134,10 @@
     {
       "slug": "agent-cost",
       "title": "Agent token costs are unpredictable and easily run away"
+    },
+    {
+      "slug": "context-compaction",
+      "title": "Context compaction: summarize, compress, and curate the working set"
     }
   ],
   "related_playbook_cards": [
@@ -115,13 +149,13 @@
     "fields": {
       "title": "a6f39f8b248a7dfb",
       "question": "a6f39f8b248a7dfb",
-      "summary": "c6f07fb856ec611b",
-      "sections[0].html": "ca88a015a405249b",
-      "sections[1].html": "38a86250695270cf",
+      "summary": "402b04373f501063",
+      "sections[0].html": "d4fcfc2e35437f82",
+      "sections[1].html": "9eb853b4ad4ba9ea",
       "sections[2].html": "30a302cab4610a97",
-      "sections[3].html": "c8d8ef7a0bf35eba",
-      "sections[4].html": "79674adec72488e4",
-      "sections[5].html": "bf6a7cde26329520",
+      "sections[3].html": "860e9cfe6f0b00eb",
+      "sections[4].html": "c5d2a73e0d117b30",
+      "sections[5].html": "dbfee1130d59f55e",
       "sections[6].html": "f71a801a04faffbc"
     }
   }

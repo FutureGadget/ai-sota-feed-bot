@@ -261,15 +261,22 @@
     {
       "id": "foundations",
       "href": "/foundations",
-      "updated_at": "2026-12-11",
+      "updated_at": "2026-12-16",
       "period_days": 7,
       "stale_collapses": false,
       "tracked": [
+        "foundations:agent-context-lifecycle",
         "foundations:agent-skill-regressions",
-        "foundations:agent-error-history",
-        "foundations:agent-eval-design"
+        "foundations:agent-error-history"
       ],
       "items": [
+        {
+          "id": "foundations:agent-context-lifecycle",
+          "href": "/foundations/agent-context-lifecycle",
+          "question": "Why does adding more context sometimes hurt an agent?",
+          "summary": "Most production agent failures trace back to unmanaged context, not weak reasoning. Manage context as a lifecycle and keep the raw history retrievable outside the window: compaction commits to what survives before the agent knows which fact a later step needs.",
+          "updated": "2026-12-16"
+        },
         {
           "id": "foundations:agent-skill-regressions",
           "href": "/foundations/agent-skill-regressions",
@@ -282,13 +289,6 @@
           "href": "/foundations/agent-error-history",
           "question": "Should you clean an agent's mistakes out of its history?",
           "summary": "No, not while the mistake's effect is still in the world. Controlled 2026 studies show a history edited to look clean can lower recovery below no edit at all, and that a retained failed call recovers better than a removed one.",
-          "updated": "2026-12-09"
-        },
-        {
-          "id": "foundations:agent-eval-design",
-          "href": "/foundations/agent-eval-design",
-          "question": "What should an agent eval actually measure?",
-          "summary": "A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%.",
           "updated": "2026-12-09"
         }
       ]
@@ -675,7 +675,7 @@
         "id": "foundations:agent-context-lifecycle",
         "href": "/foundations/agent-context-lifecycle",
         "question": "Why does adding more context sometimes hurt an agent?",
-        "summary": "Most production agent failures trace back to unmanaged context, not weak reasoning. Treating context as a lifecycle to architect, ingest, scope, anticipate, and compact keeps token cost linear instead of quadratic without paying for it in accuracy.",
+        "summary": "Most production agent failures trace back to unmanaged context, not weak reasoning. Manage context as a lifecycle and keep the raw history retrievable outside the window: compaction commits to what survives before the agent knows which fact a later step needs.",
         "day": "2026-12-21"
       },
       {
