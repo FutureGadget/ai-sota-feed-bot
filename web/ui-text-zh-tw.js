@@ -291,6 +291,7 @@ window.UI = {
     "/storyline/gemini-3-8": "/zh-tw/storyline/gemini-3-8",
     "/storyline/gemini-4-argon-launch": "/zh-tw/storyline/gemini-4-argon-launch",
     "/storyline/gemini-agent-global-rollout-for-business": "/zh-tw/storyline/gemini-agent-global-rollout-for-business",
+    "/storyline/gemini-decision": "/zh-tw/storyline/gemini-decision",
     "/storyline/gemini-flash": "/zh-tw/storyline/gemini-flash",
     "/storyline/gemini-neon": "/zh-tw/storyline/gemini-neon",
     "/storyline/general-availability": "/zh-tw/storyline/general-availability",
@@ -417,6 +418,7 @@ window.UI = {
     "/storyline/shared-memory": "/zh-tw/storyline/shared-memory",
     "/storyline/silent-errors": "/zh-tw/storyline/silent-errors",
     "/storyline/simulation-language": "/zh-tw/storyline/simulation-language",
+    "/storyline/single-rtx": "/zh-tw/storyline/single-rtx",
     "/storyline/skill-evolution": "/zh-tw/storyline/skill-evolution",
     "/storyline/skill-turns": "/zh-tw/storyline/skill-turns",
     "/storyline/software-development": "/zh-tw/storyline/software-development",
@@ -451,6 +453,7 @@ window.UI = {
     "/storyline/windows-linux": "/zh-tw/storyline/windows-linux",
     "/storyline/z-ai-alpha": "/zh-tw/storyline/z-ai-alpha",
     "/storyline/z-ai-glm": "/zh-tw/storyline/z-ai-glm",
+    "/storyline/zero-dep-cli": "/zh-tw/storyline/zero-dep-cli",
     "/storyline/zhipu-s-zcode-data-privacy-controversy": "/zh-tw/storyline/zhipu-s-zcode-data-privacy-controversy"
   }
 };
