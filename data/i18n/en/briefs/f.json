@@ -284,6 +284,11 @@
   "brief_source": "8fd32144b9dc9eeb",
   "written_at": "2026-12-04T05:09:13.103032+00:00"
  },
+ "f7d237ef28e85e89": {
+  "brief": "The authors extend Delta N-gram, which writes facts into a sparse N-gram table using forward passes while backbone weights stay frozen, by closing the loop with autoregressive generation as the memory address. At question time, a recite-then-answer readout restates supporting facts, and each generated token forms the next 1-3-gram address before decoder layer 2, pulling stored continuations into the residual stream. On frozen Qwen3-8B across 3,095 unseen questions, Mean-Slot answered 499 of 1,307 memory questions versus 21 closed-book and 916 with full context, and beat full context on two-hop bAbI QA2 (66.7% vs. 40.0%). Engineers should note the trade-off: Bucket-Delta handled a single write better (95.8% vs. 25.0% for Mean-Slot after 16 overwrite rounds), and the method failed on natural text such as HotpotQA and LoCoMo. On the Qwen3.8-Flash-Next native table, gains were smaller, with above-line drift and HotpotQA answers falling from 38 to 29 of 97.",
+  "brief_source": "20a3cd06c1b95987",
+  "written_at": "2026-12-16T11:11:07.002869+00:00"
+ },
  "f8473c0bd71cf673": {
   "brief": "Proneia has the model emit a short chain of actions, each with an expected result such as an exit code or a matching string. A plain-code harness runs the chain and checks every expectation, stopping at the first mismatch and rolling the workspace back to a git checkpoint before asking the model again with a compact report. The tool accepts any model that can produce JSON, using native tool calling, JSON-schema output or a forgiving text parser, and shortens chains to one step per call for models whose predictions often fail. A bench command runs five small tasks in both run-ahead and baseline modes and reports model calls, tokens, cost and pass rate. Bench runs execute model-written shell commands automatically and unsandboxed under the user's account, so the documentation advises running them in a VM or container. Building from source requires Rust 1.89 or newer, and git must be on the PATH.",
   "brief_source": "4aa82c2be872665a",
