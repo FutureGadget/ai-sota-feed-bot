@@ -89,6 +89,11 @@
   "brief_source": "4367b3c554c8837b",
   "written_at": "2026-12-11T10:10:31.010807+00:00"
  },
+ "f1b482c414e825c8": {
+  "brief": "The paper studies whether inference-time associative updates, which adjust MLP incoming weights as activations are computed rather than through prediction error, can teach a pretrained model more than simple facts. Using Qwen2.5-1.5B, the authors report that the updated model recalled 504 of 512 invented facts (98.4%), versus 0% for the frozen model, storing 32 facts at a time. On nine invented math operator and rule combinations, held-out accuracy rose from 3.0% to 66.5% with solved-example training and to 81.0% with rule-guided training. In a third experiment, the updated model reproduced 100% of stories from their titles, compared with 1.1% of tokens for the frozen baseline. The authors say the approach reaches performance comparable to AdamW at substantially lower update cost.",
+  "brief_source": "52b821c09a1148ea",
+  "written_at": "2026-12-16T03:08:06.108725+00:00"
+ },
  "f1b4dd15b2fb2566": {
   "brief": "eBay built AIRun, an MCP server exposing observability data for its messaging infrastructure to an LLM-based incident investigation agent used by on-call engineers. The team found agent-specific failures such as omitted query constraints, misread ambiguous schema descriptions, and silent timeouts, and responded with a repeated instrument, observe, diagnose, remediate, verify loop. Across 1,200+ production queries and 89 documented failures, execution success rose from 60% to 85% during January to March 2026, and partition-filter omission fell from 75% to 5%. The authors note that the later milestones, including asynchronous execution and token reduction, address constraints specific to their deployment rather than steps every adopting team will need. A December 2026 gateway-log snapshot reported 93.6% call success across 1,446 calls from 21 engineer accounts.",
   "brief_source": "f0684389e28bbf58",
@@ -334,6 +339,11 @@
   "brief_source": "6e722dffe9f7816e",
   "written_at": "2026-12-09T07:09:46.051349+00:00"
  },
+ "fd32bdeee4fbc00c": {
+  "brief": "The authors adapt a pretrained video-diffusion 3D point tracker into a manipulation policy that takes one RGB-D observation and an instruction, forecasts dense 3D scene motion, and reads those motion latents at task-relevant points to output robot poses and gripper commands. The model is trained solely on synthetic data yet transfers zero-shot to real-world tasks involving occlusion, distractors, and pouring, where it reportedly outperforms a video-generation pipeline and a simulation-trained VLM-based policy. With ten demonstrations it can learn new tasks and adapt to layouts where every baseline fails. The evidence also reports that keeping dense track supervision during action learning improves both forecasting accuracy and task success, which is a design choice engineers building similar policies would need to retain.",
+  "brief_source": "43b5ecfcc0ec391f",
+  "written_at": "2026-12-16T03:08:13.243465+00:00"
+ },
  "fd3adaf61b2e5733": {
   "brief": "The piece argues that the two are not symmetrical options: an agent team is a way of dividing a task, while a software factory is the surrounding system that runs it. A factory can contain an agent team, such as the default Warp Factories setup where a foreman agent splits work across triage, spec, implementation, and review subagents. The main gap of an agent team alone is that it offers no durable place to record lessons, so fixes end up only in the next prompt. Warp reports that its own engineering team automates 20–30% of its PRs through factories, which the article presents as a steadily growing share of repeatable work rather than full autonomy. The article also points to factory benchmarks, which hold tasks fixed and vary one variable, as a way to compare configurations.",
   "brief_source": "190b6ca3460c0e10",
@@ -383,6 +393,11 @@
   "brief": "Existing Kimi Delta Attention inference kernels were written only for GPUs, and naively porting them to Intel AMX CPUs incurs large latency penalties in both prefill and decode. The authors attribute the gap to three architectural mismatches: explicit matrix inversion during prefill, off-chip staging between chunks, and intra-head slicing that forces barriers during decode. Their redesign keeps each attention head within a core's private L2 cache, using a head-owned chunk-serial recurrence with sync-free value-dimension parallelism for prefill and fused sequential whole-head execution for decode. On Kimi Linear 48B-A3B running on 64 Xeon AMX cores, the kernels deliver 2.66 to 3.21 times faster prefill and 1.17 to 1.59 times faster decode than the GPU-flow CPU baselines.",
   "brief_source": "1dfc89bced5dda1e",
   "written_at": "2026-12-09T04:08:49.184836+00:00"
+ },
+ "ff6aeed32f8bbbe2": {
+  "brief": "The reav project is an agent skill that analyzes any video across its hook, pacing, edit, camera, look, text and sound, attaching timecoded evidence to each finding. It also writes a recipe that describes how to make a video like the one analyzed. The GitHub repository is public and licensed under MIT, with 169 stars, 14 forks, and 2 open pull requests at the time of capture. The repo contains a skills/reav directory, a docs/launch-film directory, and a .no-mistakes.yaml configuration file. The evidence does not describe the installation steps or which agent platforms the skill supports.",
+  "brief_source": "15c8adc27b580628",
+  "written_at": "2026-12-16T03:07:48.640778+00:00"
  },
  "ffc6c4f4d609031e": {
   "brief": "The ohmyrust repository on GitHub provides an AI coding agent skill and a zero-dependency command-line toolkit aimed at Rust developers. According to its description, the toolkit covers build caching, fast iteration, strict Clippy lints, a GPU GUI called rune, and verified porting. The project is released under the MIT license and lists agent integrations including Claude Code, Codex, Cursor and Antigravity among its topics. The repository has 8 commits, 160 stars and 7 forks at the time the page was captured, and its documentation is hosted at agnogad.github.io/ohmyrust/.",
