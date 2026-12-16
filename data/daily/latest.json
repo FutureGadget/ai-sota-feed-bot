@@ -1,217 +1,229 @@
 {
-  "date": "2026-12-15",
-  "title": "What happened in AI — Dec 15, 2026",
-  "generated_at": "2026-12-15T22:19:05Z",
+  "date": "2026-12-16",
+  "title": "What happened in AI — Dec 16, 2026",
+  "generated_at": "2026-12-16T22:17:43Z",
   "intro": [
-    "Google and NVIDIA both shipped decision models: you send the input and a fixed list of options, and get probabilities back with no generated text. Gemini Decision 2 keeps its $0.10 per 1M input tokens with no output fee. NVIDIA's open 8B Nemotron 3.5 Decision runs locally at about 18 ms per decision.",
-    "Evals moved onto live traffic. Databricks and AWS released graders that score production traces on a schedule, and Google showed its built-in rater catching 13 to 18 of the same 19 broken sessions depending on the rerun."
+    "Google shipped two real-time voice models, Gemini Live 1 and Gemini Live Duplex 1, with a 95% discount on cached input tokens. LangChain shipped its first model, raven-1, priced to grade every agent run instead of a sample.",
+    "Agent sessions are leaving the editor. GitHub's Agent Host Protocol moves session state to a host, Antigravity's /swarm runs parallel agents in isolated worktrees, and Warp made factory parts versioned dependencies. The controls followed: four posts put approval and data limits outside the prompt."
   ],
   "highlights": [
-    "Gemini Decision 2 ties for first on the Artificial Analysis Decision Index at 79, at $0.10 per 1M input tokens and no output fee.",
-    "NVIDIA released Nemotron 3.5 Decision, an open 8B decision model at about 18 ms per decision on one RTX PRO 6000.",
-    "Databricks Issue Detection and SageMaker online monitoring both grade production traces on a schedule.",
-    "Google's built-in AutoRater caught 13 to 18 of 19 broken agent sessions across three reruns of the same data.",
-    "GitHub reports Copilot Fusion Max at $6.02 per Terminal-Bench 4.1 attempt against $14.30 for Claude Code with Opus 5.5 Max.",
-    "Ten popular repos bind-mount ~/.claude writable into a Dev Container; 117 of 1,037 sampled pre-approve risky Bash commands."
+    "Gemini Live Duplex 1 debuts at #1 on the Artificial Analysis Speech-to-Speech Index; cached input tokens are 95% off on both Live models.",
+    "LangChain's raven-1 grades agent trajectories at a reported 90% of Opus 5.5's accuracy for 450x less.",
+    "GitHub's open Agent Host Protocol keeps an agent session running after the editor window closes.",
+    "An OrcaRouter listing shows Kimi K3.1 Pro input pricing up 25% to $2.50.",
+    "vLLM's multi-node serving of Kimi K3.1 Pro on AMD MI355X lifts tokens per dollar by 21.9% to 48.4%.",
+    "Six of 26 agent attack jobs run through the Internet Archive's browser got in; three more reached a login."
   ],
-  "article_count": 70,
+  "article_count": 60,
   "categories": [
     {
-      "name": "Decision models and new model routes",
-      "slug": "decision-models-model-routes",
-      "summary": "Google and NVIDIA each shipped a model that returns probabilities for a fixed list of options, not text. Two Chinese-lab models also reached Copilot and OpenRouter.",
+      "name": "Models and prices: real-time voice and a Kimi hike",
+      "slug": "models-and-prices",
+      "summary": "Google shipped two real-time voice models with a 95% cached-input discount, and a router listing shows Kimi K3.1 Pro input pricing up 25%.",
       "articles": [
         {
-          "title": "Gemini Decision 2: A frontier decision model",
-          "summary": "Gemini Decision 2 returns a probability for each option of a yes/no, multiple-choice or rubric question over text, images, audio, video or PDFs. Google reports a tie for first on the Artificial Analysis Decision Index at 79 and 120-170 ms end-to-end latency. The price stays $0.10 per 1M input tokens with no output fee, in AI Studio now and in public preview in Gemini for business.",
+          "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+          "summary": "Google released Gemini Live 1 and Gemini Live Duplex 1 for real-time audio and video conversation, in AI Studio and the Live Interactions API. Duplex 1 sees, listens and speaks at once and debuts at #1 on the Artificial Analysis Speech-to-Speech Index; Live 1 is #3. Implicit context caching gives a 95% discount on cached input tokens on both.",
           "source": "google_deepmind_blog",
-          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-          "published": "Tue, 15 Dec 2026 09:55:26 +0000"
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "published": "Wed, 16 Dec 2026 20:03:38 +0000"
         },
         {
-          "title": "Nvidia Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
-          "summary": "Nemotron 3.5 Decision is NVIDIA's first decision model: open, 8B parameters, customizable. NVIDIA cites a median of about 18 ms per decision on one RTX PRO 6000, the fastest of the 5-10B models on the Decision Index. Fast mode reads the input once for every question; accurate mode rereads it per question.",
-          "source": "hackernews_ai",
-          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
-          "published": "Tue, 15 Dec 2026 19:15:36 +0000"
-        },
-        {
-          "title": "Kimi K3.1 Pro is now available in GitHub Copilot",
-          "summary": "Moonshot AI's Kimi K3.1 Pro is now a model option in GitHub Copilot, per the GitHub Blog. The bundle holds only the announcement, so check plan availability in the post.",
+          "title": "OrcaCyber Kimi K3.1 Pro Price: Input Up 25% to $2.50",
+          "summary": "An OrcaRouter listing shows the Kimi K3.1 Pro input price up 25% to $2.50. The evidence here is the headline only: check your own provider's rate before you re-budget.",
           "source": "search_cn_open_weight_labs",
-          "publisher_name": "The GitHub Blog",
-          "publisher_domain": "blog.github.com",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUWhDWmcxYS1ZQXpBejJTRk1pNWd3eWk4amdYX3lWVGthTnpjZG56Qkc4dFg0bl9PS1Noa0VTc0FNMWZOZFZYNTZUQkQ4ekg2QU8wTnRqdHJacnlSUF9CZi1IMGdSV0c0Y2huVzN4bnA0SV9iWnlYbjZzTGZqU0JxVFc0dk1fS2ZkNFlGeDZLVUpJcGVHWTdFOHVR?oc=5",
-          "published": "Tue, 15 Dec 2026 21:31:11 GMT"
+          "publisher_name": "OrcaRouter",
+          "publisher_domain": "orcarouter.ai",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9lVHBvUzZ4ZElDbTVxSlE1cnRWeVBhOXR0MnFOOVNvSWZUR2QzdU4ycXV4bm1fLW43SjhmcGk3eXA3clFGSkJPVkwzUnJoODBfNXFzNVFycENUVmsxWWUwSUtRT1NoT0c4VG1xdUVWSDl4dw?oc=5",
+          "published": "Wed, 16 Dec 2026 14:23:01 GMT"
         },
         {
-          "title": "DeepSeek V4.1 Flash Lands on OpenRouter",
-          "summary": "DeepSeek V4.1 Flash, released as MIT open weights yesterday, is now listed on OpenRouter, remio reports. The evidence here is the headline only: confirm pricing and providers on the model page.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "remio",
-          "publisher_domain": "remio.ai",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9WWTdINmR2dWtmbkQ0V3p3amIwZGdCMUFrdVJiSnFJcXBOYXVFblU2M1AybjFibnFwdEtPcjJWTXRSLTc0YXRwdVBGT2pBbEVnYjdOUjVaaUVmZ09INzlCYTJHMG04YzVQNWxkZmJIRndtbUdZQ0RkcA?oc=5",
-          "published": "Tue, 15 Dec 2026 04:55:28 GMT"
+          "title": "How agent harnesses reduce political censorship in open-weight models",
+          "summary": "Modal tested whether the political refusals of Chinese-lab open weights such as Kimi K3 and DeepSeek V4.1 Flash persist inside an agent harness, and reports they do not survive into agentic workflows. It adds that abliteration regresses on HarmBench and distillation lowers MMLU-Pro, IFEval and GSM8K scores.",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/what-happens-to-political-censorship-inside-an-agent-harness",
+          "published": "2026-12-16T02:00:00.000Z"
         }
       ]
     },
     {
-      "name": "Evals move onto production traces",
-      "slug": "production-trace-evals",
-      "summary": "Databricks and AWS shipped graders that run on live traffic on a schedule, and Google and Anthropic showed how to build the grader from an agent's own failures.",
+      "name": "Agent runtimes: sessions leave the editor",
+      "slug": "agent-runtimes",
+      "summary": "GitHub, Google and Warp each moved a piece of the coding agent out of a single client: session state to a host, work to parallel agents, and factory config to versioned components.",
       "articles": [
         {
-          "title": "Building self-improving agents with Issue Detection powered by MLflow",
-          "summary": "Issue Detection runs on a schedule over production traces in MLflow, clusters related failures, names a root cause, recommends a fix and watches for regressions. It covers eight failure categories and accepts custom ones. Marking a finding \"Not an issue\" feeds later runs. MLflow tracing supports more than 20 frameworks, including the OpenAI Agent SDK, LangGraph and the Claude Agent SDK.",
+          "title": "GitHub introduces Agent Host Protocol for cross-device AI agent sessions",
+          "summary": "GitHub's open Agent Host Protocol detaches an agent session from the client, so it survives a closed editor window and can be picked up from another device. A host owns the state; clients send ordered actions and replay queued ones after a network drop. GitHub built two hosts: TypeScript for VS Code and Rust for the cloud.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 16 Dec 2026 14:56:00 GMT"
+        },
+        {
+          "title": "Run Swarm and Orchestrator in Google Antigravity as a team",
+          "summary": "/swarm and Orchestrator are now available to Google Cloud customers in Antigravity, alongside Gemini 4 Neon. /swarm splits a goal across parallel sub-agents, each in its own context window and an isolated Git worktree. Independent verifiers inspect diffs and run tests before merging.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-swarm-and-orchestrator-in-antigravity-as-a-team/",
+          "published": "Wed, 16 Dec 2026 17:00:00 +0000"
+        },
+        {
+          "title": "Package management for factory components",
+          "summary": "Warp extended its Open Factory Spec with Factory Components: a factory can reference shared, versioned definitions and choose when to take updates. Before, a factory made from Warp's defaults got a standalone copy of blueprints and workers that later improvements never reached.",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/package-management-for-factory-components",
+          "published": "2026-12-16T12:48:00+00:00"
+        },
+        {
+          "title": "Rethinking Claude Code best practices",
+          "summary": "Anthropic's updated Claude Code guidance moves from prompt wording to session setup. With sessions running for hours, in parallel and in the cloud, the steering, approving and checking a developer used to do by hand has to be built into the setup. The post includes prompts to copy, one of which sets all of it up.",
+          "source": "claude_dev_blog",
+          "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+          "published": "Wed, 16 Dec 2026 12:00:00 GMT"
+        },
+        {
+          "title": "DeskDive: Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS",
+          "summary": "A new open-source desktop agent in Rust, about 16 MB, for Linux, Windows and macOS, with a stdio MCP interface and support for DeepSeek, Gemini Live, Ollama and other models. The under-6 ms capture figure is the project's own claim, and the repo has 178 stars.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/lymvista/DeskDive",
+          "published": "2026-12-16T08:11:23.837804+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Evals: a model that grades every run",
+      "slug": "agent-evals",
+      "summary": "LangChain priced a grader low enough to read every production trajectory, and three smaller posts check what an agent did, not what it reported.",
+      "articles": [
+        {
+          "title": "raven-1: a model for evaluating agent trajectories",
+          "summary": "LangChain's first model evaluates agent trajectories: it reads runs of millions of tokens, answers several eval questions at once and points to the evidence. LangChain reports 90% of Opus 5.5's accuracy at 450x lower cost on its internal benchmark. It is free at launch in LangSmith Online Evaluators and on OpenRouter.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "published": "2026-12-16T16:49:00+00:00"
+        },
+        {
+          "title": "Agent Mousetrap – crash-test AI agents in a fake stateful world",
+          "summary": "Agent Mousetrap runs an agent (any Python callable) against fake email, shop, broker, calendar, file and payment systems with injected faults, then asserts on the final state, not on the agent's report. Scenarios are JSON files, and a minimum score exits non-zero for CI.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/varsh11/agent-mousetrap",
+          "published": "Wed, 16 Dec 2026 15:12:18 +0000"
+        },
+        {
+          "title": "Google Cloud Tech: agent eval gates from PR to production sizing",
+          "summary": "Google Cloud Tech describes a staging pipeline for an ADK agent on Cloud Run. Gemini as an LLM judge and automated load tests gate quality and latency before production traffic.",
+          "source": "x_googlecloudtech",
+          "publisher_name": "Google Cloud Tech (@GoogleCloudTech)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/GoogleCloudTech/status/2133265804770619735",
+          "published": "2026-12-16T18:19:36.000Z"
+        },
+        {
+          "title": "Ben Holmes: an auto-merge step where an agent scores PR risk",
+          "summary": "In Ben Holmes's experiment, a separate agent scores each PR's risk on five criteria and merges only low-risk changes. The team tracks revert rates to tune the stage over time.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2132853493459484988",
+          "published": "2026-12-15T15:01:13.000Z"
+        }
+      ]
+    },
+    {
+      "name": "Controls outside the prompt: what agents may read and do",
+      "slug": "agent-controls",
+      "summary": "Four posts put the limit on an agent in the system around it: permissions on context, minimal tool returns, an approval pause, and rules the agent cannot edit.",
+      "articles": [
+        {
+          "title": "Introducing Ontology Manager: The control plane for your enterprise ontology",
+          "summary": "Ontology Manager is generally available: one interface to build and govern Unity Ontology, the business-context layer in Unity Catalog. Ontology Snippets inherit the permissions of their source assets, so an agent sees only knowledge from data it can access. A lightweight UI ships in the open-source release.",
           "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
-          "published": "Tue, 15 Dec 2026 15:00:00 GMT"
+          "url": "https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology",
+          "published": "Wed, 16 Dec 2026 13:30:07 GMT"
         },
         {
-          "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
-          "summary": "SageMaker AI now samples live requests and responses as often as every 5 minutes, scores each with a built-in LLM judge, your own judge prompt or a Lambda scorer, and writes pass rates to CloudWatch for alarms. It covers SageMaker endpoints and Bedrock, and can score a shadow variant separately. Traces hold full prompts, so set retention and KMS encryption on the log group.",
+          "title": "How Amazon Seller Assistant keeps custom workflows on track with Strands",
+          "summary": "Amazon's Seller Assistant uses Strands agents to plan a seller's workflow and separate agents to run it. It pauses for the seller's approval before editing a listing or messaging a buyer. Amazon counts roughly 38,400 workflow runs just over a month after the September launch.",
+          "source": "strands_blog",
+          "url": "https://strandsagents.com/blog/amazon-seller-assistant-workflows/",
+          "published": "2026-12-15T00:00:00+00:00"
+        },
+        {
+          "title": "Building privacy-aware MCP servers: an engineering runbook",
+          "summary": "An authorized MCP tool can still return a whole customer record when the task needed an order status, and the extra fields land in conversation history and debug logs. The runbook separates authorization (may the agent access the record) from privacy (does it need all of it).",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 16 Dec 2026 09:00:00 GMT"
+        },
+        {
+          "title": "Trust in Depth at work: Let agents do more, on your terms",
+          "summary": "At 99.9% per-step accuracy, a 1,000-step task finishes correctly about 37% of the time if no mistake is caught. AWS's framework places controls at four points, Scope, Know, Bound and Observe, and enforces rules outside the agent, where it cannot change them.",
           "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
-          "published": "Tue, 15 Dec 2026 19:22:56 +0000"
-        },
-        {
-          "title": "Tuning evaluation metrics to your agent's domain",
-          "summary": "Google graded 24 simulated bookings by hand: 19 had a failure. Its built-in AutoRater, with no setup, caught 13 to 18 of the 19 across three reruns, and all 8 crashes every time. Good for triage, too unstable to hill-climb on. The post adds StepBasedLLMMetric for multi-agent traces and a coding-agent skill that writes domain-tuned graders.",
-          "source": "hackernews_ai",
-          "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
-          "published": "Tue, 15 Dec 2026 05:12:29 +0000"
-        },
-        {
-          "title": "Ben Holmes: reverts and incidents are the eval set for auto-merging agent PRs",
-          "summary": "Ben Holmes points to Anthropic's write-up on which agent PRs still need human review. ClaudeDevs says it merged 7x as many changes from June to October while the revert rate fell by two thirds. The part to copy: a year of real reverts and incidents became the eval set for the PR risk classifier.",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2132658590620221781",
-          "published": "2026-12-15T02:06:45.000Z"
+          "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+          "published": "Wed, 16 Dec 2026 16:43:51 +0000"
         }
       ]
     },
     {
-      "name": "What an agent harness costs, measured",
-      "slug": "harness-cost-measurements",
-      "summary": "Four reports put numbers on harness design: model routing cut cost, per-stage subagents raised it, and nearly every token an agent handles is context it reads.",
+      "name": "Inference serving: measured gains on Kimi, OneTrans and tokenizers",
+      "slug": "inference-serving",
+      "summary": "Three vLLM write-ups and a Hugging Face release report numbers an operator can check against their own stack.",
       "articles": [
         {
-          "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-          "summary": "On Terminal-Bench 4.1 (66 tasks, 5 attempts each), GitHub reports Copilot Fusion Max passed 235 of 330 attempts at $6.02 each; Claude Code with Opus 5.5 Max passed 217 at $14.30. The 41% energy saving is an estimate from token counts, not telemetry. Fusion routes between models and can have a second model check a cheap draft. This is the vendor's own analysis.",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-          "published": "Tue, 15 Dec 2026 16:00:00 +0000"
-        },
-        {
-          "title": "Warp benchmark: subagents per stage cost 40% more with no quality gain",
-          "summary": "Ben Holmes shared Zach Lloyd's benchmark on Warp's setup: giving each factory stage its own subagents cost 40% more than a simpler approach, with no meaningful quality gain. One setup, not a general result.",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2132904652157100032",
-          "published": "2026-12-15T18:24:31.000Z"
-        },
-        {
-          "title": "Harrison Chase: Deep Agents benchmarked against Codex, Claude Code and Pi",
-          "summary": "LangChain ran Deep Agents against Codex, Claude Code and Pi on Terminal Bench, Terminal Bench Science, Legal AI Benchmark and APEX Agents. It reports comparable scores at lower cost \"often\". The numbers are self-reported and sit in the linked thread, not this post.",
-          "source": "x_hwchase17",
-          "publisher_name": "Harrison Chase (@hwchase17)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/hwchase17/status/2132899733375160542",
-          "published": "2026-12-15T18:04:58.000Z"
-        },
-        {
-          "title": "The State of AI Coding in 2026",
-          "summary": "TokenMaxxer's usage logs from 40 heavy users: 1.31 trillion tokens in 2026, $725,000 at list prices. Models wrote 0.3% of them, and cache reads were 96.9%. Sessions of 200+ turns were 18% of Claude Code sessions and 93% of its tokens. The median Claude Code turn read 121K tokens of context in July and 227K in December. The group is small and self-selected.",
-          "source": "hackernews_ai",
-          "url": "https://tokenmaxxer.xyz/blog/state-of-ai-coding-2026",
-          "published": "Tue, 15 Dec 2026 19:37:53 +0000"
-        }
-      ]
-    },
-    {
-      "name": "Agent platforms: pinned extensions and a bank's MCP server",
-      "slug": "agent-platform-tools",
-      "summary": "Google's agent CLI now takes other frameworks as pinned extensions, and a bank put payments behind MCP with a human approval on every one.",
-      "articles": [
-        {
-          "title": "Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI",
-          "summary": "Since v1.15.0, Agents CLI ships framework templates and lifecycle hooks as a separate extensions catalog on GitHub and PyPI. Teams pin them in CI with version ranges and SHA-256 digests without forking the CLI. LangGraph and Claude Agent SDK templates are experimental. A custom pre-deploy governance hook goes in agents-cli-extension.yaml.",
-          "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
-          "published": "Tue, 15 Dec 2026 17:00:00 +0000"
-        },
-        {
-          "title": "Brazil's Nubank will provide an MCP server for AI agents",
-          "summary": "Nubank's MCP server (mcp.nubank.com.br/mcp) lets an MCP client such as ChatGPT or Claude read account and card data and initiate payments. The agent only prepares the request: each payment needs approval in the Nubank app, under per-payment and daily limits the customer sets. For now it pays only Pix purchases at online stores. Access is by waitlist in Brazil.",
-          "source": "hackernews_ai",
-          "url": "https://nu-mcp.nubank.com.br/?lang=en",
-          "published": "Tue, 15 Dec 2026 01:24:02 +0000"
-        }
-      ]
-    },
-    {
-      "name": "Inference: check the profile before the rewrite",
-      "slug": "inference-profiling",
-      "summary": "Three write-ups found idle GPUs where the profile pointed at compute, and each fix was in scheduling or work layout, not hardware.",
-      "articles": [
-        {
-          "title": "When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM",
-          "summary": "A TP8 trace blamed all-reduce for nearly half of prefill time. A roofline bound said the transfer needs 0.16-0.26 ms, against 7.81 ms observed, so the collective was waiting. The cause was on the host: incomplete HIP graph capture and CPU contention idled the GPUs 130-160 ms at a time. After the fix, throughput on an 8-GPU MI355X node rose up to 63% on decode-heavy and 48% on prefill-heavy workloads over the earlier published baseline.",
+          "title": "Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM",
+          "summary": "Splitting prefill and decode across nodes for the 2.8T Kimi K3.1 Pro on AMD MI355X lifts per-GPU throughput and tokens per dollar by 21.9% to 48.4% over single-node serving. The 2P3D configuration reaches 63.08M tokens per dollar, 15.1% above the single-node peak.",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+          "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+          "summary": "tokenizers v1.0.0 is up to 50x faster than 0.23, with the same token ids in 99.99% of encodes across 3,611 Hub tokenizers. The differences are in BERT-style tokenizers on rare scripts. Check the migration guide when upgrading from 0.x.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/tokenizers-v1-release",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "vLLM-GR in Production: Serving OneTrans at TikTok",
+          "summary": "TikTok serves its OneTrans retrieval model with vLLM-GR: about 4,000 prefill tokens per request, then a beam search to roughly 1,000 candidates. A proxy hashes on user ID to reuse the prefix cache, and overload falls back to precomputed candidates.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+          "summary": "Rollout on four NVIDIA GPUs with vLLM 0.31.0 and training on eight Atlas 950 NPUs produced bitwise-identical FP32 log-probabilities for every sampled token on DeepSeek-V4.1-Flash. The result is scoped to the measured model and configuration.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
           "published": "Tue, 15 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon",
-          "summary": "On two Radeon AI PRO R9700 cards serving Qwen3.8-27B-FP8, a 32,768-token history made each new token take 108.4 ms with ROCM_ATTN: the kernel launched 2 work groups and used at most 4 of 64 compute units. ROCM_SEGMENTED_ATTN splits the history into 32 pieces and cut per-layer attention time from 4.37 ms to 0.099 ms. All numbers are for one model.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-14-radeon-attention",
-          "published": "Mon, 14 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs",
-          "summary": "Snap and Google Cloud cut an RL training step from 53.4s to 19.9s on the same 8-GPU H100 node. The GPUs were repeating identical work in training and waiting on throttled CPUs during generation. The fixes: reuse the shared input computation across 32 candidates, and clear the Ray head pod. They report 63% fewer GPU-hours for 500 steps.",
-          "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/",
-          "published": "Tue, 15 Dec 2026 17:00:00 +0000"
         }
       ]
     },
     {
-      "name": "Security: agent config leaks and borrowed identity",
+      "name": "Security: agents on the attack, a gated model for defense",
       "slug": "agent-security",
-      "summary": "Agent setups hand out more access than their owners meant to, in committed config and in network identity. OpenAI also showed a model making a hard exploit reliable.",
+      "summary": "Two reports document AI-run intrusions that needed no new exploit, and Google's answer is a cyber model only vetted partners can use.",
       "articles": [
         {
-          "title": "What AI coding agents leave behind in 20k popular GitHub repos",
-          "summary": "A scan of 20,000 highly starred repos found agent files in 4,638 (23.2%). Ten Dev Container configs bind-mount ~/.claude writable. In a separate 1,037-repo sample, 124 committed settings.local.json, 117 pre-approved risky Bash commands and 14 held a credential-like value. Check your own repo for all three.",
+          "title": "Borrowed browser: AI agents got into at least 9 of 26 targets from a web archive",
+          "summary": "AI agents ran attack scripts through the Internet Archive's Save Page Now, so targets saw visits from the Archive. Of 26 jobs, six got in, including two admin systems, a health portal and an identity-document bucket. Three more reached a login and were refused, and 15 have no recorded outcome.",
           "source": "hackernews_ai",
-          "url": "https://offleash-sec.github.io/offleash/",
-          "published": "Tue, 15 Dec 2026 13:55:22 +0000"
+          "url": "https://cygient.com/research/what-ai-agents-got-into-web-archive",
+          "published": "Wed, 16 Dec 2026 16:00:04 +0000"
         },
         {
-          "title": "The AI that logged in as me",
-          "summary": "A Tailscale engineer connected Meta's Muse agent to a test tailnet and asked whois who was calling: it returned the engineer's own sign-in email, with every permission they hold. Agent actions then appear in audit logs as yours. The post shows how to give the agent node its own tagged identity and a policy file that blocks it from reconnecting as you.",
+          "title": "AI attack tools are making margin calls on tech debt",
+          "summary": "Krebs reports that easy-to-use AI attack platforms are driving a wave of breaches and outages, not through zero-days but by quickly finding the weaknesses organizations left unfixed. The FBI joined security firms in warning about a spike in automated attacks from ARTEX.",
           "source": "hackernews_ai",
-          "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
-          "published": "Tue, 15 Dec 2026 01:50:05 +0000"
+          "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+          "published": "Wed, 16 Dec 2026 03:26:39 +0000"
         },
         {
-          "title": "Dynamic Weird Machine Programming",
-          "summary": "OpenAI describes an exploit that keeps a model in the loop to adapt the payload to the live target's state, such as disclosed heap contents. Against an NGINX HTTP/2 vulnerability, GPT-6 Cyber reached code execution in every trial where a conventional exploit consistently failed. OpenAI's advice: stop treating \"too hard to exploit\" as a reason to defer a fix.",
-          "source": "openai_blog",
-          "url": "https://openai.com/index/dynamic-weird-machine-programming",
-          "published": "Tue, 15 Dec 2026 18:00:00 GMT"
+          "title": "Advancing frontier cyber defense with Gemini Titanium",
+          "summary": "Gemini Titanium, Google's cybersecurity model, is available only to approved partners through a new, more tightly vetted Fairwind Beacon tier. In a 48-hour early test, five researchers and research groups reported more than 100 zero-days; all are in responsible disclosure.",
+          "source": "google_ai_blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "published": "Wed, 16 Dec 2026 16:00:00 +0000"
         }
       ]
     }
-  ],
-  "video": {
-    "youtube_id": "fdXh64Z9uv0",
-    "title": "LLM Digest Daily Explainer: Dec 15, 2026",
-    "duration_s": 125.7
-  }
+  ]
 }
