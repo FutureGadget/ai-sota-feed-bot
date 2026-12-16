@@ -1,217 +1,234 @@
 {
-  "date": "2026-12-15",
-  "title": "12月15日 AI 每日回顧：Google 與 NVIDIA 推出決策模型",
-  "generated_at": "2026-12-15T22:19:05Z",
+  "date": "2026-12-16",
+  "title": "12月16日 AI 每日回顧：Google 推出兩款即時語音模型",
+  "generated_at": "2026-12-16T22:17:43Z",
   "intro": [
-    "Google 與 NVIDIA 同日推出決策模型：送入輸入內容與一組固定選項，模型不產生文字，只回傳機率。Gemini Decision 2 維持每 100 萬輸入 token $0.10、不收輸出費用。NVIDIA 的開放 8B 模型 Nemotron 3.5 Decision 可在本機執行，每次決策約 18 ms。",
-    "評估移到了線上流量。Databricks 與 AWS 推出定期為正式環境 trace 評分的工具。Google 則指出，其內建評分器對同樣 19 個故障工作階段，每次重跑抓到 13 到 18 個不等。"
+    "Google 推出兩款即時語音模型 Gemini Live 1 與 Gemini Live Duplex 1，快取輸入 token 享 95% 折扣。LangChain 發布首款模型 raven-1，定價低到可以評分每一次代理執行，而不只是抽樣。",
+    "AI 代理的工作階段正在離開編輯器。GitHub 的 Agent Host Protocol 把工作階段狀態移到主機端。Antigravity 的 /swarm 在隔離的 worktree 中平行執行代理，Warp 則把工廠元件變成有版本的相依套件。管控機制隨之而來：四篇文章把核准與資料限制放到提示詞之外。"
   ],
   "highlights": [
-    "Gemini Decision 2 以 79 分並列 Artificial Analysis Decision Index 第一，每百萬輸入 token $0.10，輸出免費。",
-    "NVIDIA 發布開放的 8B 決策模型 Nemotron 3.5 Decision，單張 RTX PRO 6000 上每次決策約 18 ms。",
-    "Databricks Issue Detection 與 SageMaker 線上監控都能定期為正式環境 trace 評分。",
-    "Google 內建的 AutoRater 對同一批資料重跑三次，19 個故障代理工作階段中抓到 13 到 18 個。",
-    "GitHub：Terminal-Bench 4.1 每次嘗試，Copilot Fusion Max $6.02，Claude Code 搭 Opus 5.5 Max $14.30。",
-    "10 個熱門儲存庫把 ~/.claude 以可寫入方式掛進 Dev Container；1,037 個樣本中有 117 個預先核准高風險 Bash 指令。"
+    "Gemini Live Duplex 1 首登 Artificial Analysis Speech-to-Speech Index 即第 1；兩款 Live 快取輸入折 95%。",
+    "LangChain 的 raven-1 評分代理軌跡，自稱達 Opus 5.5 準確率的 90%，成本低 450 倍。",
+    "GitHub 的開放協定 Agent Host Protocol 讓代理工作階段在編輯器視窗關閉後繼續執行。",
+    "OrcaRouter 的上架資訊顯示，Kimi K3.1 Pro 輸入價格上漲 25%，來到 $2.50。",
+    "vLLM 在 AMD MI355X 上以多節點方式服務 Kimi K3.1 Pro，每美元 token 數提升 21.9% 至 48.4%。",
+    "經 Internet Archive 瀏覽器發動的 26 件代理攻擊中有 6 件入侵成功，另有 3 件抵達登入頁。"
   ],
-  "article_count": 70,
+  "article_count": 60,
   "categories": [
     {
-      "name": "決策模型與新的模型管道",
-      "slug": "decision-models-model-routes",
-      "summary": "Google 與 NVIDIA 各自推出回傳固定選項機率而非文字的模型。兩款中國實驗室的模型也上架 Copilot 與 OpenRouter。",
+      "name": "模型與價格：即時語音與 Kimi 漲價",
+      "slug": "models-and-prices",
+      "summary": "Google 推出兩款即時語音模型，快取輸入折扣 95%；某路由器的上架資訊顯示 Kimi K3.1 Pro 輸入價格上漲 25%。",
       "articles": [
         {
-          "title": "Gemini Decision 2：前沿決策模型",
-          "summary": "Gemini Decision 2 可針對文字、圖片、音訊、影片或 PDF，回傳是非題、選擇題或評分規準題各選項的機率。Google 表示該模型以 79 分並列 Artificial Analysis Decision Index 第一，端到端延遲為 120 至 170 ms。價格維持每 100 萬輸入 token $0.10，不收輸出費用。目前已可在 AI Studio 使用，Gemini for business 則為公開預覽。",
+          "title": "Gemini Live 1 與 Gemini Live Duplex 1 推進自然對話的極限",
+          "summary": "Google 推出用於即時語音與視訊對話的 Gemini Live 1 與 Gemini Live Duplex 1，可在 AI Studio 與 Live Interactions API 使用。Duplex 1 能同時看、聽、說，首次上榜即登上 Artificial Analysis Speech-to-Speech Index 第 1 名；Live 1 排名第 3。兩款模型的隱式上下文快取都讓快取輸入 token 享 95% 折扣。",
           "source": "google_deepmind_blog",
-          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-          "published": "Tue, 15 Dec 2026 09:55:26 +0000"
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "published": "Wed, 16 Dec 2026 20:03:38 +0000"
         },
         {
-          "title": "NVIDIA Nemotron 3.5 Decision 為 AI 代理帶來快速且準確的決策",
-          "summary": "Nemotron 3.5 Decision 是 NVIDIA 第一款決策模型：開放、8B 參數、可自訂。NVIDIA 指出，在單張 RTX PRO 6000 上每次決策的中位數約 18 ms，是 Decision Index 上 5 至 10B 模型中最快的。fast 模式只讀一次輸入就回答所有問題；accurate 模式則針對每個問題重新讀取輸入。",
-          "source": "hackernews_ai",
-          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
-          "published": "Tue, 15 Dec 2026 19:15:36 +0000"
-        },
-        {
-          "title": "Kimi K3.1 Pro 已可在 GitHub Copilot 中使用",
-          "summary": "根據 GitHub Blog，Moonshot AI 的 Kimi K3.1 Pro 已成為 GitHub Copilot 的模型選項。本次資料僅有公告本身，各方案的提供情況需以原文為準。",
+          "title": "OrcaCyber Kimi K3.1 Pro 價格：輸入上漲 25% 至 $2.50",
+          "summary": "OrcaRouter 的上架資訊顯示，Kimi K3.1 Pro 輸入價格上漲 25%，來到 $2.50。目前的依據只有標題，重新編列預算前應先確認自家供應商的費率。",
           "source": "search_cn_open_weight_labs",
-          "publisher_name": "The GitHub Blog",
-          "publisher_domain": "blog.github.com",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUWhDWmcxYS1ZQXpBejJTRk1pNWd3eWk4amdYX3lWVGthTnpjZG56Qkc4dFg0bl9PS1Noa0VTc0FNMWZOZFZYNTZUQkQ4ekg2QU8wTnRqdHJacnlSUF9CZi1IMGdSV0c0Y2huVzN4bnA0SV9iWnlYbjZzTGZqU0JxVFc0dk1fS2ZkNFlGeDZLVUpJcGVHWTdFOHVR?oc=5",
-          "published": "Tue, 15 Dec 2026 21:31:11 GMT"
+          "publisher_name": "OrcaRouter",
+          "publisher_domain": "orcarouter.ai",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9lVHBvUzZ4ZElDbTVxSlE1cnRWeVBhOXR0MnFOOVNvSWZUR2QzdU4ycXV4bm1fLW43SjhmcGk3eXA3clFGSkJPVkwzUnJoODBfNXFzNVFycENUVmsxWWUwSUtRT1NoT0c4VG1xdUVWSDl4dw?oc=5",
+          "published": "Wed, 16 Dec 2026 14:23:01 GMT"
         },
         {
-          "title": "DeepSeek V4.1 Flash 上架 OpenRouter",
-          "summary": "remio 報導，昨日以 MIT 開放權重釋出的 DeepSeek V4.1 Flash 已上架 OpenRouter。此處的依據只有標題，價格與供應商需到模型頁面確認。",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "remio",
-          "publisher_domain": "remio.ai",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9WWTdINmR2dWtmbkQ0V3p3amIwZGdCMUFrdVJiSnFJcXBOYXVFblU2M1AybjFibnFwdEtPcjJWTXRSLTc0YXRwdVBGT2pBbEVnYjdOUjVaaUVmZ09INzlCYTJHMG04YzVQNWxkZmJIRndtbUdZQ0RkcA?oc=5",
-          "published": "Tue, 15 Dec 2026 04:55:28 GMT"
+          "title": "代理 harness 如何降低開放權重模型的政治審查",
+          "summary": "Modal 測試 Kimi K3、DeepSeek V4.1 Flash 等中國實驗室開放權重模型的政治拒答，在代理 harness 中是否依然存在。結果顯示，這類拒答在代理式工作流程中不會延續。Modal 另指出，abliteration 會讓 HarmBench 表現退步，蒸餾則會拉低 MMLU-Pro、IFEval 與 GSM8K 分數。",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/what-happens-to-political-censorship-inside-an-agent-harness",
+          "published": "2026-12-16T02:00:00.000Z"
         }
       ]
     },
     {
-      "name": "評估移到正式環境 trace 上",
-      "slug": "production-trace-evals",
-      "summary": "Databricks 與 AWS 推出依排程在線上流量上執行的評分器。Google 與 Anthropic 則示範如何用代理自身的失敗案例建立評分器。",
+      "name": "代理執行環境：工作階段離開編輯器",
+      "slug": "agent-runtimes",
+      "summary": "GitHub、Google 與 Warp 各自把程式開發代理的一部分移出單一用戶端：工作階段狀態交給主機，工作交給平行代理，工廠設定改為有版本的元件。",
       "articles": [
         {
-          "title": "以 MLflow 驅動的 Issue Detection 打造自我改進的代理",
-          "summary": "Issue Detection 依排程分析 MLflow 中的正式環境 trace，將相關失敗分群、指出根本原因、建議修正方式，並監控是否再次發生。它涵蓋八種失敗類別，也接受自訂類別。將發現標記為「Not an issue」後，後續執行會納入這項回饋。MLflow tracing 支援超過 20 種框架，包括 OpenAI Agent SDK、LangGraph 與 Claude Agent SDK。",
+          "title": "GitHub 推出 Agent Host Protocol，支援跨裝置的 AI 代理工作階段",
+          "summary": "GitHub 的開放協定 Agent Host Protocol 把代理工作階段與用戶端分離，編輯器視窗關閉後工作階段仍在，也能從另一台裝置接手。狀態由主機掌管。用戶端送出有順序的動作，網路中斷恢復後重送佇列中的動作。GitHub 做了兩個主機：VS Code 用 TypeScript，雲端用 Rust。",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 16 Dec 2026 14:56:00 GMT"
+        },
+        {
+          "title": "在 Google Antigravity 中以團隊方式執行 Swarm 與 Orchestrator",
+          "summary": "/swarm 與 Orchestrator 現已在 Antigravity 中開放給 Google Cloud 客戶，同時提供 Gemini 4 Neon。/swarm 把一個目標拆給平行的子代理，每個子代理有自己的上下文視窗與隔離的 Git worktree。獨立的驗證代理在合併前檢查 diff 並執行測試。",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-swarm-and-orchestrator-in-antigravity-as-a-team/",
+          "published": "Wed, 16 Dec 2026 17:00:00 +0000"
+        },
+        {
+          "title": "工廠元件的套件管理",
+          "summary": "Warp 為 Open Factory Spec 加入 Factory Components：工廠可以參照共用且有版本的定義，並自行決定何時接受更新。過去以 Warp 預設值建立的工廠拿到的是藍圖與 worker 的獨立副本，後續的改進不會同步過去。",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/package-management-for-factory-components",
+          "published": "2026-12-16T12:48:00+00:00"
+        },
+        {
+          "title": "重新思考 Claude Code 最佳實務",
+          "summary": "Anthropic 更新的 Claude Code 指引，把重點從提示詞措辭移到工作階段設定。工作階段會連續執行數小時，而且平行、在雲端進行，過去由開發者手動完成的引導、核准與檢查，必須內建在設定中。文中附有可直接複製的提示詞，其中一則可一次完成全部設定。",
+          "source": "claude_dev_blog",
+          "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+          "published": "Wed, 16 Dec 2026 12:00:00 GMT"
+        },
+        {
+          "title": "DeskDive：16 MB 的 Rust 開源 OpenAI Skydive 替代方案，支援 Linux、Windows 與 macOS",
+          "summary": "這是一款以 Rust 撰寫、約 16 MB 的新開源桌面代理，支援 Linux、Windows 與 macOS，提供 stdio MCP 介面，並支援 DeepSeek、Gemini Live、Ollama 等模型。擷取時間低於 6 ms 是專案自己的說法，儲存庫目前有 178 顆星。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/lymvista/DeskDive",
+          "published": "2026-12-16T08:11:23.837804+00:00"
+        }
+      ]
+    },
+    {
+      "name": "評估：為每次執行評分的模型",
+      "slug": "agent-evals",
+      "summary": "LangChain 把評分模型的價格壓到足以讀完每一條正式環境軌跡；另有三篇較小的文章檢查代理實際做了什麼，而不是它回報了什麼。",
+      "articles": [
+        {
+          "title": "raven-1：評估代理軌跡的模型",
+          "summary": "LangChain 的首款模型用來評估代理軌跡：可讀取長達數百萬 token 的執行紀錄，一次回答多個評估問題，並指出依據所在。LangChain 表示，在內部基準測試中，它以低 450 倍的成本達到 Opus 5.5 準確率的 90%。上線初期在 LangSmith Online Evaluators 與 OpenRouter 免費提供。",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "published": "2026-12-16T16:49:00+00:00"
+        },
+        {
+          "title": "Agent Mousetrap：在有狀態的假世界中對 AI 代理做撞擊測試",
+          "summary": "Agent Mousetrap 讓代理（任何 Python callable）在植入故障的假電子郵件、商店、券商、行事曆、檔案與付款系統中執行，再針對最終狀態下斷言，而不是看代理的回報。情境以 JSON 檔案定義，未達最低分數時會以非零代碼結束，可用於 CI。",
+          "source": "hackernews_ai",
+          "url": "https://github.com/varsh11/agent-mousetrap",
+          "published": "Wed, 16 Dec 2026 15:12:18 +0000"
+        },
+        {
+          "title": "Google Cloud Tech：從 PR 到正式環境容量規劃的代理評估關卡",
+          "summary": "Google Cloud Tech 說明一條在 Cloud Run 上執行 ADK 代理的預備環境管線。以 Gemini 擔任 LLM 評審，加上自動化負載測試，在正式流量進來前把關品質與延遲。",
+          "source": "x_googlecloudtech",
+          "publisher_name": "Google Cloud Tech (@GoogleCloudTech)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/GoogleCloudTech/status/2133265804770619735",
+          "published": "2026-12-16T18:19:36.000Z"
+        },
+        {
+          "title": "Ben Holmes：由代理評估 PR 風險的自動合併步驟",
+          "summary": "在 Ben Holmes 的實驗中，另一個代理依五項標準為每個 PR 的風險評分，只合併低風險的變更。團隊追蹤還原率，逐步調整這個階段。",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2132853493459484988",
+          "published": "2026-12-15T15:01:13.000Z"
+        }
+      ]
+    },
+    {
+      "name": "提示詞之外的管控：代理能讀什麼、做什麼",
+      "slug": "agent-controls",
+      "summary": "四篇文章把對代理的限制放在周邊系統：上下文的權限、最小化的工具回傳、核准暫停，以及代理無法修改的規則。",
+      "articles": [
+        {
+          "title": "Ontology Manager 登場：企業本體的控制平面",
+          "summary": "Ontology Manager 正式上線，提供單一介面來建立與治理 Unity Ontology，也就是 Unity Catalog 中的業務上下文層。Ontology Snippets 會繼承來源資產的權限，因此代理只看得到來自它有權存取之資料的知識。開源版本附帶輕量版 UI。",
           "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
-          "published": "Tue, 15 Dec 2026 15:00:00 GMT"
+          "url": "https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology",
+          "published": "Wed, 16 Dec 2026 13:30:07 GMT"
         },
         {
-          "title": "以 SageMaker AI optimizer 的生成式 AI 線上模型監控來監控、比較並改進模型",
-          "summary": "SageMaker AI 現在最快每 5 分鐘抽樣一次線上請求與回應。每筆回應由內建 LLM 評審、自訂評審提示詞或 Lambda 評分函式評分，通過率寫入 CloudWatch 供設定警示。它支援 SageMaker 端點與 Bedrock，也能單獨為 shadow variant 評分。trace 內含完整提示詞，因此記錄群組需設定保留期限與 KMS 加密。",
+          "title": "Amazon Seller Assistant 如何用 Strands 讓自訂工作流程不脫軌",
+          "summary": "Amazon 的 Seller Assistant 用 Strands 代理規劃賣家的工作流程，再由另一組代理執行。在編輯商品頁面或傳訊息給買家之前，它會暫停並等待賣家核准。Amazon 統計，自 9 月推出後一個多月內，已完成約 38,400 次工作流程執行。",
+          "source": "strands_blog",
+          "url": "https://strandsagents.com/blog/amazon-seller-assistant-workflows/",
+          "published": "2026-12-15T00:00:00+00:00"
+        },
+        {
+          "title": "打造重視隱私的 MCP 伺服器：工程實戰手冊",
+          "summary": "已通過授權的 MCP 工具，仍可能在任務只需要訂單狀態時回傳整筆客戶紀錄，多出來的欄位就留在對話紀錄與除錯日誌裡。這份手冊區分授權（代理能否存取這筆紀錄）與隱私（它是否需要整筆紀錄）。",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 16 Dec 2026 09:00:00 GMT"
+        },
+        {
+          "title": "Trust in Depth 實務：依自訂條件讓代理做更多事",
+          "summary": "即使每一步準確率達 99.9%，若沒有任何錯誤被攔下，1,000 步的任務只有約 37% 的機率正確完成。AWS 的框架把管控放在 Scope、Know、Bound、Observe 四個點，並在代理之外強制執行規則，讓代理無法更動。",
           "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
-          "published": "Tue, 15 Dec 2026 19:22:56 +0000"
-        },
-        {
-          "title": "依代理的領域調整評估指標",
-          "summary": "Google 人工評分 24 筆模擬訂位，其中 19 筆有失敗。內建的 AutoRater 在未做任何設定下重跑三次，抓到 19 筆中的 13 到 18 筆，8 筆當機則每次全數抓到。這樣的結果適合初步分類，但不夠穩定，無法據以逐步調升分數。文中另介紹用於多代理 trace 的 StepBasedLLMMetric，以及一個能撰寫領域專屬評分器的程式代理技能。",
-          "source": "hackernews_ai",
-          "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
-          "published": "Tue, 15 Dec 2026 05:12:29 +0000"
-        },
-        {
-          "title": "Ben Holmes：還原與事故紀錄就是自動合併代理 PR 的評估集",
-          "summary": "Ben Holmes 推薦 Anthropic 一篇說明哪些代理 PR 仍需人工審查的文章。ClaudeDevs 表示，6 月到 10 月間合併的變更數量成長為 7 倍，還原率則下降三分之二。值得借鏡之處：一整年的真實還原與事故紀錄，成為 PR 風險分類器的評估集。",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2132658590620221781",
-          "published": "2026-12-15T02:06:45.000Z"
+          "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+          "published": "Wed, 16 Dec 2026 16:43:51 +0000"
         }
       ]
     },
     {
-      "name": "代理 harness 的成本實測",
-      "slug": "harness-cost-measurements",
-      "summary": "四份報告為 harness 設計提供數字：模型路由降低成本，各階段配置子代理則提高成本，而代理處理的 token 幾乎全是讀入的上下文。",
+      "name": "推論服務：Kimi、OneTrans、tokenizers",
+      "slug": "inference-serving",
+      "summary": "三篇 vLLM 文章與一個 Hugging Face 版本提出了維運人員可拿來對照自家環境的數字。",
       "articles": [
         {
-          "title": "GitHub Copilot Fusion 如何為程式代理任務節省能源",
-          "summary": "GitHub 表示，在 Terminal-Bench 4.1（66 項任務，每項嘗試 5 次）上，Copilot Fusion Max 在 330 次嘗試中通過 235 次，每次 $6.02；Claude Code 搭配 Opus 5.5 Max 通過 217 次，每次 $14.30。節能 41% 是依 token 數量估算，並非遙測資料。Fusion 會在模型之間路由，並可由第二個模型檢查低成本模型的草稿。這是廠商自行進行的分析。",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-          "published": "Tue, 15 Dec 2026 16:00:00 +0000"
-        },
-        {
-          "title": "Warp 基準測試：各階段配置子代理成本多 40%，品質未提升",
-          "summary": "Ben Holmes 分享 Zach Lloyd 在 Warp 環境上進行的基準測試。為工廠的每個階段配置專屬子代理，成本比較簡單的做法高出 40%，品質沒有明顯提升。這只是單一環境的結果，不是通則。",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2132904652157100032",
-          "published": "2026-12-15T18:24:31.000Z"
-        },
-        {
-          "title": "Harrison Chase：Deep Agents 與 Codex、Claude Code、Pi 的基準比較",
-          "summary": "LangChain 在 Terminal Bench、Terminal Bench Science、Legal AI Benchmark 與 APEX Agents 上，將 Deep Agents 與 Codex、Claude Code 及 Pi 進行比較。該公司表示 Deep Agents「經常」以較低成本取得相近分數。數字為自行回報，且放在連結的討論串中，不在這則貼文裡。",
-          "source": "x_hwchase17",
-          "publisher_name": "Harrison Chase (@hwchase17)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/hwchase17/status/2132899733375160542",
-          "published": "2026-12-15T18:04:58.000Z"
-        },
-        {
-          "title": "2026 年 AI 程式開發現況",
-          "summary": "TokenMaxxer 統計 40 位重度使用者的用量紀錄：2026 年共使用 1.31 兆 token，以定價計算為 $725,000。其中模型寫出的 token 只占 0.3%，快取讀取占 96.9%。200 輪以上的工作階段占 Claude Code 工作階段的 18%，卻占其 token 的 93%。Claude Code 每輪讀取的上下文中位數，7 月為 121K token，12 月為 227K。樣本數少，且為自願參與。",
-          "source": "hackernews_ai",
-          "url": "https://tokenmaxxer.xyz/blog/state-of-ai-coding-2026",
-          "published": "Tue, 15 Dec 2026 19:37:53 +0000"
-        }
-      ]
-    },
-    {
-      "name": "代理平台：可鎖定版本的擴充與銀行 MCP 伺服器",
-      "slug": "agent-platform-tools",
-      "summary": "Google 的代理 CLI 現在以可鎖定版本的擴充形式接納其他框架。一家銀行則把付款放在 MCP 之後，每一筆都需要人工核准。",
-      "articles": [
-        {
-          "title": "用 Agents CLI 執行 LangGraph、Claude Agent SDK 與自訂 hook",
-          "summary": "自 v1.15.0 起，Agents CLI 將框架範本與生命週期 hook 獨立成擴充目錄，發布於 GitHub 與 PyPI。團隊可在 CI 中以版本範圍與 SHA-256 摘要鎖定擴充，不必 fork CLI。LangGraph 與 Claude Agent SDK 範本仍屬實驗性質。部署前的自訂治理 hook 寫在 agents-cli-extension.yaml 中。",
-          "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
-          "published": "Tue, 15 Dec 2026 17:00:00 +0000"
-        },
-        {
-          "title": "巴西 Nubank 將為 AI 代理提供 MCP 伺服器",
-          "summary": "Nubank 的 MCP 伺服器（mcp.nubank.com.br/mcp）讓 ChatGPT 或 Claude 等 MCP 用戶端讀取帳戶與卡片資料，並發起付款。代理只負責準備請求：每筆付款都需在 Nubank app 中核准，並受客戶自訂的單筆與每日上限約束。目前只能支付線上商店的 Pix 購物。巴西用戶需加入候補名單才能取得存取權。",
-          "source": "hackernews_ai",
-          "url": "https://nu-mcp.nubank.com.br/?lang=en",
-          "published": "Tue, 15 Dec 2026 01:24:02 +0000"
-        }
-      ]
-    },
-    {
-      "name": "推論：重寫之前先驗證 profile",
-      "slug": "inference-profiling",
-      "summary": "三篇文章都在 profile 指向運算的地方找到閒置的 GPU，而修正之處都在排程或工作配置，不在硬體。",
-      "articles": [
-        {
-          "title": "當 trace 把問題歸咎於 all-reduce：在 vLLM 中以物理上限檢驗 profiler",
-          "summary": "一份 TP8 trace 把近一半的 prefill 時間歸咎於 all-reduce。roofline 上限顯示傳輸只需 0.16 至 0.26 ms，實際觀測卻是 7.81 ms，可見 collective 是在等待。原因出在主機端：HIP graph capture 不完整，加上 CPU 爭用，讓 GPU 每次閒置 130 至 160 ms。修正後，8-GPU MI355X 節點的吞吐量相較先前公布的基準，在 decode 為主的工作負載上最多提升 63%，在 prefill 為主的工作負載上最多提升 48%。",
+          "title": "在 AMD Instinct MI355X 上以 vLLM 多節點分離式推論擴展 Kimi K3.1 Pro",
+          "summary": "在 AMD MI355X 上服務 2.8T 的 Kimi K3.1 Pro 時，把 prefill 與 decode 拆到不同節點，每顆 GPU 的吞吐量與每美元 token 數比單節點高出 21.9% 至 48.4%。2P3D 配置達到每美元 6,308 萬 token，比單節點峰值高 15.1%。",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+          "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "tokenizers v1.0.0：更快、正確、無所不在",
+          "summary": "tokenizers v1.0.0 比 0.23 最多快 50 倍，在 3,611 個 Hub tokenizer 上有 99.99% 的編碼結果 token id 相同。差異出現在處理罕見文字的 BERT 類 tokenizer。從 0.x 升級時應查閱遷移指南。",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/tokenizers-v1-release",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "正式環境中的 vLLM-GR：TikTok 的 OneTrans 服務",
+          "summary": "TikTok 以 vLLM-GR 服務其檢索模型 OneTrans：每個請求先 prefill 約 4,000 個 token，再以 beam search 產生約 1,000 個候選。代理伺服器依使用者 ID 做雜湊以重複利用前綴快取，過載時改用預先計算的候選。",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "DeepSeek-V4.1-Flash 在 NVIDIA GPU 與 Atlas 950 之間零差異",
+          "summary": "在四顆執行 vLLM 0.31.0 的 NVIDIA GPU 上做 rollout、在八顆 Atlas 950 NPU 上訓練，DeepSeek-V4.1-Flash 每個取樣 token 的 FP32 對數機率逐位元相同。這項結果僅適用於實測的模型與配置。",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
           "published": "Tue, 15 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "分割、共享、壓縮：vLLM 注意力後端如何在 AMD Radeon 上讀取 KV 快取",
-          "summary": "以兩張 Radeon AI PRO R9700 部署 Qwen3.8-27B-FP8 時，對話歷史達 32,768 個 token 後，ROCM_ATTN 產生每個新 token 需要 108.4 ms：kernel 只啟動 2 個 work group，64 個運算單元最多只用到 4 個。ROCM_SEGMENTED_ATTN 把歷史切成 32 段，將每層注意力時間從 4.37 ms 降到 0.099 ms。所有數字都只針對單一模型。",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-14-radeon-attention",
-          "published": "Mon, 14 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "Snap 如何以相同 GPU 在 GKE 上將強化學習時間縮短 2.7 倍",
-          "summary": "Snap 與 Google Cloud 在同一個 8-GPU H100 節點上，把 RL 訓練步驟從 53.4 秒縮短到 19.9 秒。GPU 在訓練時重複相同的運算，在生成時則等待被節流的 CPU。修正方式有兩項：讓 32 個候選共用輸入端的運算結果，並清空 Ray head pod。兩家公司表示，500 個步驟的 GPU 時數減少 63%。",
-          "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/",
-          "published": "Tue, 15 Dec 2026 17:00:00 +0000"
         }
       ]
     },
     {
-      "name": "資安：代理設定外洩與借來的身分",
+      "name": "資安：代理發動攻擊，防禦模型限定開放",
       "slug": "agent-security",
-      "summary": "代理環境透過已提交的設定與網路身分，交出比擁有者預期更多的存取權。OpenAI 也展示了模型如何讓困難的漏洞利用變得可靠。",
+      "summary": "兩份報告記錄了不需要新漏洞利用的 AI 入侵行動，Google 的回應則是只有通過審查的夥伴才能使用的資安模型。",
       "articles": [
         {
-          "title": "AI 程式代理在 2 萬個熱門 GitHub 儲存庫留下了什麼",
-          "summary": "掃描 20,000 個高星數儲存庫後，在 4,638 個（23.2%）中發現代理檔案。有 10 份 Dev Container 設定以可寫入方式 bind mount ~/.claude。在另一組 1,037 個儲存庫的樣本中，124 個提交了 settings.local.json，117 個預先核准高風險 Bash 指令，14 個含有疑似憑證的值。自己的儲存庫應檢查這三項。",
+          "title": "借來的瀏覽器：AI 代理經網頁典藏服務入侵 26 個目標中至少 9 個",
+          "summary": "AI 代理透過 Internet Archive 的 Save Page Now 執行攻擊腳本，目標看到的是來自 Archive 的造訪。26 件任務中有 6 件入侵成功，包括兩套管理系統、一個健康入口網站與一個存放身分證件的 bucket。另有 3 件抵達登入頁後遭拒，15 件沒有留下結果紀錄。",
           "source": "hackernews_ai",
-          "url": "https://offleash-sec.github.io/offleash/",
-          "published": "Tue, 15 Dec 2026 13:55:22 +0000"
+          "url": "https://cygient.com/research/what-ai-agents-got-into-web-archive",
+          "published": "Wed, 16 Dec 2026 16:00:04 +0000"
         },
         {
-          "title": "以我的身分登入的 AI",
-          "summary": "一名 Tailscale 工程師把 Meta 的 Muse 代理接上測試用 tailnet，並用 whois 查詢呼叫者是誰。回傳的是工程師本人的登入電子郵件，以及他擁有的所有權限。如此一來，代理的行為在稽核記錄中會顯示為使用者本人所為。文章說明如何給代理節點專屬的標籤身分，以及如何用政策檔阻止它以使用者身分重新連線。",
+          "title": "AI 攻擊工具正對技術債發出追繳保證金通知",
+          "summary": "Krebs 報導，容易上手的 AI 攻擊平台正引發一波資料外洩與服務中斷，靠的不是零時差漏洞，而是快速找出組織一直沒修補的弱點。FBI 也與多家資安業者一同示警，來自 ARTEX 的自動化攻擊激增。",
           "source": "hackernews_ai",
-          "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
-          "published": "Tue, 15 Dec 2026 01:50:05 +0000"
+          "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+          "published": "Wed, 16 Dec 2026 03:26:39 +0000"
         },
         {
-          "title": "Dynamic Weird Machine Programming",
-          "summary": "OpenAI 描述一種讓模型留在迴圈中的漏洞利用手法，可依實際目標的狀態（例如外洩的 heap 內容）調整 payload。針對一個 NGINX HTTP/2 漏洞，GPT-6 Cyber 在傳統漏洞利用程式持續失敗的條件下，每次試驗都達成程式碼執行。OpenAI 的建議是：別再把「太難利用」當成延後修補的理由。",
-          "source": "openai_blog",
-          "url": "https://openai.com/index/dynamic-weird-machine-programming",
-          "published": "Tue, 15 Dec 2026 18:00:00 GMT"
+          "title": "以 Gemini Titanium 推進前沿資安防禦",
+          "summary": "Google 的資安模型 Gemini Titanium 只透過新設、審查更嚴格的 Fairwind Beacon 層級提供給核准的夥伴。在 48 小時的早期測試中，五組研究人員與研究團隊回報了超過 100 個零時差漏洞，全部都在負責任揭露流程中。",
+          "source": "google_ai_blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "published": "Wed, 16 Dec 2026 16:00:00 +0000"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "fdXh64Z9uv0",
-    "title": "LLM Digest Daily Explainer: Dec 15, 2026",
-    "duration_s": 125.7
+    "youtube_id": "sH8D-O3TGdw",
+    "title": "LLM Digest Daily Explainer: Dec 16, 2026",
+    "duration_s": 130.0
   }
 }

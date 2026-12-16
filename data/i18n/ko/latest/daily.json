@@ -1,217 +1,234 @@
 {
-  "date": "2026-12-15",
-  "title": "12월 15일 AI 데일리: Google·NVIDIA, 결정 모델 출시",
-  "generated_at": "2026-12-15T22:19:05Z",
+  "date": "2026-12-16",
+  "title": "12월 16일 AI 데일리: Google 실시간 음성 모델 2종 출시",
+  "generated_at": "2026-12-16T22:17:43Z",
   "intro": [
-    "Google과 NVIDIA가 나란히 결정 모델을 출시했다. 입력과 정해진 선택지 목록을 보내면 텍스트 생성 없이 확률만 돌려받는 모델이다. Gemini Decision 2는 입력 토큰 100만 개당 $0.10, 출력 요금 없음을 그대로 유지한다. NVIDIA의 오픈 8B 모델 Nemotron 3.5 Decision은 로컬에서 결정 하나당 약 18ms에 동작한다.",
-    "평가(eval)는 실제 트래픽으로 옮겨갔다. Databricks와 AWS는 프로덕션 트레이스를 주기적으로 채점하는 도구를 내놨다. Google은 내장 채점기가 같은 고장 세션 19건 중 재실행마다 13건에서 18건을 잡아낸다는 결과를 공개했다."
+    "Google이 실시간 음성 모델 Gemini Live 1과 Gemini Live Duplex 1을 출시했다. 두 모델 모두 캐시된 입력 토큰을 95% 할인한다. LangChain은 첫 모델 raven-1을 내놨다. 표본이 아니라 모든 에이전트 실행을 채점할 수 있는 가격이다.",
+    "에이전트 세션이 에디터 밖으로 나가고 있다. GitHub의 Agent Host Protocol은 세션 상태를 호스트로 옮겼다. Antigravity의 /swarm은 격리된 워크트리에서 에이전트를 병렬로 돌리고, Warp는 팩토리 부품을 버전이 붙은 의존성으로 만들었다. 통제 장치도 뒤따랐다. 글 네 편이 승인과 데이터 제한을 프롬프트 밖에 뒀다."
   ],
   "highlights": [
-    "Gemini Decision 2, Artificial Analysis Decision Index 79점으로 공동 1위. 입력 토큰 100만 개당 $0.10, 출력 요금 없음.",
-    "NVIDIA, 오픈 8B 결정 모델 Nemotron 3.5 Decision 공개. RTX PRO 6000 한 장에서 결정당 약 18ms.",
-    "Databricks Issue Detection과 SageMaker 온라인 모니터링, 둘 다 프로덕션 트레이스를 주기적으로 채점.",
-    "Google 내장 AutoRater, 같은 데이터를 세 번 돌려 고장 난 에이전트 세션 19건 중 13~18건 포착.",
-    "GitHub: Terminal-Bench 4.1 시도당 Copilot Fusion Max $6.02, Claude Code + Opus 5.5 Max $14.30.",
-    "인기 저장소 10곳이 ~/.claude를 쓰기 가능하게 Dev Container에 마운트. 표본 1,037곳 중 117곳은 위험한 Bash 명령을 사전 승인."
+    "Gemini Live Duplex 1, Artificial Analysis Speech-to-Speech Index 1위 데뷔. 두 Live 모델 모두 캐시 입력 토큰 95% 할인",
+    "LangChain raven-1, Opus 5.5 정확도의 90%를 450배 낮은 비용으로 낸다고 자체 보고",
+    "GitHub의 공개 Agent Host Protocol, 에디터 창을 닫아도 에이전트 세션이 계속 돈다",
+    "OrcaRouter 등재 정보상 Kimi K3.1 Pro 입력 가격이 25% 올라 $2.50",
+    "vLLM, AMD MI355X에서 Kimi K3.1 Pro 멀티 노드 서빙으로 달러당 토큰 21.9~48.4% 향상",
+    "Internet Archive 브라우저를 거친 에이전트 공격 26건 중 6건이 침투했고, 3건은 로그인까지 도달"
   ],
-  "article_count": 70,
+  "article_count": 60,
   "categories": [
     {
-      "name": "결정 모델과 새 모델 경로",
-      "slug": "decision-models-model-routes",
-      "summary": "Google과 NVIDIA가 각각 텍스트가 아니라 정해진 선택지 목록의 확률을 돌려주는 모델을 출시했다. 중국 연구소 모델 두 개도 Copilot과 OpenRouter에 올라왔다.",
+      "name": "모델과 가격: 실시간 음성, Kimi 가격 인상",
+      "slug": "models-and-prices",
+      "summary": "Google이 캐시된 입력을 95% 할인하는 실시간 음성 모델 2종을 출시했다. 한 라우터 등재 정보에는 Kimi K3.1 Pro 입력 가격이 25% 오른 것으로 나온다.",
       "articles": [
         {
-          "title": "Gemini Decision 2: 프런티어 결정 모델",
-          "summary": "Gemini Decision 2는 텍스트, 이미지, 오디오, 비디오, PDF를 입력으로 받아 예/아니오, 객관식, 루브릭 질문의 선택지별 확률을 돌려준다. Google은 Artificial Analysis Decision Index에서 79점으로 공동 1위, 엔드투엔드 레이턴시 120~170ms라고 밝혔다. 가격은 입력 토큰 100만 개당 $0.10에 출력 요금 없음으로 유지된다. AI Studio에서 지금 쓸 수 있고 Gemini for business에서는 공개 프리뷰다.",
+          "title": "Gemini Live 1과 Gemini Live Duplex 1, 자연스러운 대화의 한계를 넓히다",
+          "summary": "Google이 실시간 음성·영상 대화용 모델 Gemini Live 1과 Gemini Live Duplex 1을 AI Studio와 Live Interactions API로 출시했다. Duplex 1은 보고, 듣고, 말하기를 동시에 하며 Artificial Analysis Speech-to-Speech Index 1위로 데뷔했다. Live 1은 3위다. 두 모델 모두 암시적 컨텍스트 캐싱으로 캐시된 입력 토큰을 95% 할인한다.",
           "source": "google_deepmind_blog",
-          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-          "published": "Tue, 15 Dec 2026 09:55:26 +0000"
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "published": "Wed, 16 Dec 2026 20:03:38 +0000"
         },
         {
-          "title": "NVIDIA Nemotron 3.5 Decision, AI 에이전트에 빠르고 정확한 결정을 제공",
-          "summary": "Nemotron 3.5 Decision은 NVIDIA의 첫 결정 모델이다. 오픈 모델이고 파라미터는 8B이며 커스터마이즈할 수 있다. NVIDIA는 RTX PRO 6000 한 장에서 결정당 중앙값 약 18ms를 제시했고, 이는 Decision Index의 5~10B 모델 중 가장 빠르다. fast 모드는 입력을 한 번 읽고 모든 질문에 답한다. accurate 모드는 질문마다 입력을 다시 읽는다.",
-          "source": "hackernews_ai",
-          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
-          "published": "Tue, 15 Dec 2026 19:15:36 +0000"
-        },
-        {
-          "title": "Kimi K3.1 Pro, GitHub Copilot에서 사용 가능",
-          "summary": "GitHub Blog에 따르면 Moonshot AI의 Kimi K3.1 Pro를 이제 GitHub Copilot의 모델 옵션으로 고를 수 있다. 번들에는 발표 사실만 있으므로 요금제별 제공 여부는 원문에서 확인해야 한다.",
+          "title": "OrcaCyber Kimi K3.1 Pro 가격: 입력 25% 인상, $2.50",
+          "summary": "OrcaRouter 등재 정보에 Kimi K3.1 Pro 입력 가격이 25% 오른 $2.50로 나온다. 근거는 헤드라인뿐이다. 예산을 다시 짜기 전에 사용 중인 제공자의 요율을 확인해야 한다.",
           "source": "search_cn_open_weight_labs",
-          "publisher_name": "The GitHub Blog",
-          "publisher_domain": "blog.github.com",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUWhDWmcxYS1ZQXpBejJTRk1pNWd3eWk4amdYX3lWVGthTnpjZG56Qkc4dFg0bl9PS1Noa0VTc0FNMWZOZFZYNTZUQkQ4ekg2QU8wTnRqdHJacnlSUF9CZi1IMGdSV0c0Y2huVzN4bnA0SV9iWnlYbjZzTGZqU0JxVFc0dk1fS2ZkNFlGeDZLVUpJcGVHWTdFOHVR?oc=5",
-          "published": "Tue, 15 Dec 2026 21:31:11 GMT"
+          "publisher_name": "OrcaRouter",
+          "publisher_domain": "orcarouter.ai",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9lVHBvUzZ4ZElDbTVxSlE1cnRWeVBhOXR0MnFOOVNvSWZUR2QzdU4ycXV4bm1fLW43SjhmcGk3eXA3clFGSkJPVkwzUnJoODBfNXFzNVFycENUVmsxWWUwSUtRT1NoT0c4VG1xdUVWSDl4dw?oc=5",
+          "published": "Wed, 16 Dec 2026 14:23:01 GMT"
         },
         {
-          "title": "DeepSeek V4.1 Flash, OpenRouter에 등록",
-          "summary": "remio에 따르면 어제 MIT 오픈 가중치로 공개된 DeepSeek V4.1 Flash가 이제 OpenRouter에 올라왔다. 여기서 확인된 근거는 제목뿐이다. 가격과 제공사는 모델 페이지에서 확인해야 한다.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "remio",
-          "publisher_domain": "remio.ai",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9WWTdINmR2dWtmbkQ0V3p3amIwZGdCMUFrdVJiSnFJcXBOYXVFblU2M1AybjFibnFwdEtPcjJWTXRSLTc0YXRwdVBGT2pBbEVnYjdOUjVaaUVmZ09INzlCYTJHMG04YzVQNWxkZmJIRndtbUdZQ0RkcA?oc=5",
-          "published": "Tue, 15 Dec 2026 04:55:28 GMT"
+          "title": "에이전트 하네스는 오픈 웨이트 모델의 정치적 검열을 어떻게 줄이는가",
+          "summary": "Modal은 Kimi K3, DeepSeek V4.1 Flash 같은 중국 연구소 오픈 웨이트 모델의 정치적 응답 거부가 에이전트 하네스 안에서도 유지되는지 시험했다. 결과는 에이전트 워크플로에서는 유지되지 않는다는 것이다. Modal은 abliteration이 HarmBench에서 퇴행하고, 증류는 MMLU-Pro, IFEval, GSM8K 점수를 낮춘다고 덧붙였다.",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/what-happens-to-political-censorship-inside-an-agent-harness",
+          "published": "2026-12-16T02:00:00.000Z"
         }
       ]
     },
     {
-      "name": "평가가 프로덕션 트레이스로 옮겨간다",
-      "slug": "production-trace-evals",
-      "summary": "Databricks와 AWS는 실제 트래픽을 주기적으로 채점하는 도구를 출시했다. Google과 Anthropic은 에이전트 자신의 실패 사례로 채점기를 만드는 방법을 보여줬다.",
+      "name": "에이전트 런타임: 세션이 에디터를 떠난다",
+      "slug": "agent-runtimes",
+      "summary": "GitHub, Google, Warp가 각각 코딩 에이전트의 한 부분을 단일 클라이언트 밖으로 옮겼다. 세션 상태는 호스트로, 작업은 병렬 에이전트로, 팩토리 설정은 버전이 붙은 컴포넌트로 갔다.",
       "articles": [
         {
-          "title": "MLflow 기반 Issue Detection으로 스스로 개선하는 에이전트 만들기",
-          "summary": "Issue Detection은 MLflow의 프로덕션 트레이스를 주기적으로 분석한다. 관련 실패를 묶고 근본 원인을 짚은 뒤 수정안을 추천하고 회귀를 감시한다. 실패 범주 8개를 다루며 커스텀 범주도 추가할 수 있다. 발견 항목을 \"Not an issue\"로 표시하면 이후 실행에 반영된다. MLflow 트레이싱은 OpenAI Agent SDK, LangGraph, Claude Agent SDK를 포함해 20개 이상의 프레임워크를 지원한다.",
+          "title": "GitHub, 기기 간 AI 에이전트 세션을 위한 Agent Host Protocol 공개",
+          "summary": "GitHub의 공개 프로토콜 Agent Host Protocol은 에이전트 세션을 클라이언트에서 분리한다. 에디터 창을 닫아도 세션이 살아 있고 다른 기기에서 이어받을 수 있다. 상태는 호스트가 소유한다. 클라이언트는 순서가 있는 액션을 보내고, 네트워크가 끊겼다 돌아오면 대기 중이던 액션을 다시 보낸다. GitHub은 호스트를 두 개 만들었다. VS Code용은 TypeScript, 클라우드용은 Rust다.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 16 Dec 2026 14:56:00 GMT"
+        },
+        {
+          "title": "Google Antigravity에서 Swarm과 Orchestrator를 팀으로 실행하기",
+          "summary": "/swarm과 Orchestrator가 Gemini 4 Neon과 함께 Antigravity에서 Google Cloud 고객에게 제공된다. /swarm은 목표 하나를 병렬 서브에이전트에 나눠 맡긴다. 서브에이전트마다 자체 컨텍스트 윈도우와 격리된 Git 워크트리를 쓴다. 독립된 검증 에이전트가 병합 전에 diff를 살피고 테스트를 돌린다.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-swarm-and-orchestrator-in-antigravity-as-a-team/",
+          "published": "Wed, 16 Dec 2026 17:00:00 +0000"
+        },
+        {
+          "title": "팩토리 컴포넌트를 위한 패키지 관리",
+          "summary": "Warp가 Open Factory Spec에 Factory Components를 추가했다. 팩토리는 공유되고 버전이 붙은 정의를 참조하고, 업데이트를 받을 시점을 고를 수 있다. 이전에는 Warp 기본값으로 만든 팩토리가 블루프린트와 워커의 독립 사본을 받았고, 이후 개선 사항이 거기에 닿지 않았다.",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/package-management-for-factory-components",
+          "published": "2026-12-16T12:48:00+00:00"
+        },
+        {
+          "title": "Claude Code 모범 사례를 다시 생각하다",
+          "summary": "Anthropic의 새 Claude Code 가이드는 초점을 프롬프트 문구에서 세션 설정으로 옮겼다. 세션이 몇 시간씩, 병렬로, 클라우드에서 돈다. 그래서 개발자가 손으로 하던 조종, 승인, 확인을 설정에 넣어야 한다. 글에는 복사해 쓸 프롬프트가 있고, 그중 하나는 이 전부를 한 번에 설정한다.",
+          "source": "claude_dev_blog",
+          "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+          "published": "Wed, 16 Dec 2026 12:00:00 GMT"
+        },
+        {
+          "title": "DeskDive: OpenAI Skydive를 대체하는 16 MB Rust 오픈소스, Linux·Windows·macOS 지원",
+          "summary": "Rust로 만든 약 16 MB의 새 오픈소스 데스크톱 에이전트다. Linux, Windows, macOS에서 돌고 stdio MCP 인터페이스를 제공하며 DeepSeek, Gemini Live, Ollama 등 여러 모델을 지원한다. 캡처 6 ms 미만이라는 수치는 프로젝트의 자체 주장이고, 저장소 스타는 178개다.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/lymvista/DeskDive",
+          "published": "2026-12-16T08:11:23.837804+00:00"
+        }
+      ]
+    },
+    {
+      "name": "평가: 모든 실행을 채점하는 모델",
+      "slug": "agent-evals",
+      "summary": "LangChain이 프로덕션 궤적을 전부 읽을 수 있을 만큼 싼 채점 모델을 내놨다. 작은 글 세 편은 에이전트의 보고가 아니라 실제로 한 일을 검사한다.",
+      "articles": [
+        {
+          "title": "raven-1: 에이전트 궤적을 평가하는 모델",
+          "summary": "LangChain의 첫 모델은 에이전트 궤적을 평가한다. 수백만 토큰짜리 실행을 읽고, 평가 질문 여러 개에 한 번에 답하며, 근거가 된 부분을 짚어 준다. LangChain은 내부 벤치마크에서 Opus 5.5 정확도의 90%를 450배 낮은 비용으로 냈다고 보고했다. 출시 시점에는 LangSmith Online Evaluators와 OpenRouter에서 무료다.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "published": "2026-12-16T16:49:00+00:00"
+        },
+        {
+          "title": "Agent Mousetrap: 상태를 가진 가짜 세계에서 AI 에이전트를 충돌 시험하기",
+          "summary": "Agent Mousetrap은 에이전트(임의의 Python callable)를 결함을 주입한 가짜 이메일, 쇼핑몰, 증권사, 캘린더, 파일, 결제 시스템에서 실행한다. 그런 다음 에이전트의 보고가 아니라 최종 상태를 검증한다. 시나리오는 JSON 파일이고, 최소 점수에 못 미치면 0이 아닌 코드로 종료해 CI에 쓸 수 있다.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/varsh11/agent-mousetrap",
+          "published": "Wed, 16 Dec 2026 15:12:18 +0000"
+        },
+        {
+          "title": "Google Cloud Tech: PR부터 프로덕션 사이징까지, 에이전트 평가 게이트",
+          "summary": "Google Cloud Tech가 Cloud Run 위 ADK 에이전트의 스테이징 파이프라인을 설명했다. LLM 심사자로 쓰는 Gemini와 자동 부하 테스트가 프로덕션 트래픽 전에 품질과 레이턴시를 걸러 낸다.",
+          "source": "x_googlecloudtech",
+          "publisher_name": "Google Cloud Tech (@GoogleCloudTech)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/GoogleCloudTech/status/2133265804770619735",
+          "published": "2026-12-16T18:19:36.000Z"
+        },
+        {
+          "title": "Ben Holmes: 에이전트가 PR 위험도를 매기는 자동 병합 단계",
+          "summary": "Ben Holmes의 실험에서는 별도 에이전트가 PR마다 다섯 가지 기준으로 위험도를 매기고 위험이 낮은 변경만 병합한다. 팀은 되돌림 비율을 추적해 이 단계를 계속 조정한다.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2132853493459484988",
+          "published": "2026-12-15T15:01:13.000Z"
+        }
+      ]
+    },
+    {
+      "name": "프롬프트 밖의 통제: 에이전트가 읽고 할 수 있는 것",
+      "slug": "agent-controls",
+      "summary": "글 네 편이 에이전트의 한계를 주변 시스템에 뒀다. 컨텍스트 권한, 최소한의 도구 반환값, 승인 대기, 에이전트가 고칠 수 없는 규칙이다.",
+      "articles": [
+        {
+          "title": "Ontology Manager 공개: 엔터프라이즈 온톨로지를 위한 컨트롤 플레인",
+          "summary": "Ontology Manager가 정식 출시됐다. Unity Catalog의 비즈니스 컨텍스트 계층인 Unity Ontology를 만들고 관리하는 단일 인터페이스다. Ontology Snippets는 원본 자산의 권한을 물려받는다. 그래서 에이전트는 자신이 접근할 수 있는 데이터에서 나온 지식만 본다. 오픈소스 릴리스에는 경량 UI가 들어간다.",
           "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
-          "published": "Tue, 15 Dec 2026 15:00:00 GMT"
+          "url": "https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology",
+          "published": "Wed, 16 Dec 2026 13:30:07 GMT"
         },
         {
-          "title": "SageMaker AI optimizer의 생성형 AI 온라인 모델 모니터링으로 모델을 감시·비교·개선",
-          "summary": "SageMaker AI가 실제 요청과 응답을 최소 5분 간격으로 샘플링한다. 각 응답은 내장 LLM 심사자, 직접 작성한 심사 프롬프트, Lambda 채점기 중 하나로 채점하고, 통과율을 CloudWatch에 기록해 알람을 걸 수 있다. SageMaker 엔드포인트와 Bedrock을 지원하며 섀도 variant도 따로 채점한다. 트레이스에는 프롬프트 전문이 담기므로 로그 그룹에 보존 기간과 KMS 암호화를 설정해야 한다.",
+          "title": "Amazon Seller Assistant는 Strands로 어떻게 맞춤 워크플로를 궤도에 유지하나",
+          "summary": "Amazon의 Seller Assistant는 Strands 에이전트로 판매자의 워크플로를 계획하고, 별도 에이전트로 실행한다. 상품 목록을 수정하거나 구매자에게 메시지를 보내기 전에는 멈춰서 판매자의 승인을 기다린다. Amazon은 9월 출시 후 한 달 남짓 동안 워크플로 실행이 약 38,400건이라고 집계했다.",
+          "source": "strands_blog",
+          "url": "https://strandsagents.com/blog/amazon-seller-assistant-workflows/",
+          "published": "2026-12-15T00:00:00+00:00"
+        },
+        {
+          "title": "프라이버시를 고려한 MCP 서버 구축: 엔지니어링 런북",
+          "summary": "권한이 있는 MCP 도구도 주문 상태만 필요한 작업에 고객 레코드 전체를 돌려줄 수 있다. 남는 필드는 대화 기록과 디버그 로그에 쌓인다. 이 런북은 인가(에이전트가 레코드에 접근해도 되는가)와 프라이버시(레코드 전체가 필요한가)를 구분한다.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 16 Dec 2026 09:00:00 GMT"
+        },
+        {
+          "title": "Trust in Depth 실전: 에이전트에게 더 많은 일을, 내 조건대로",
+          "summary": "단계별 정확도가 99.9%여도 실수가 하나도 잡히지 않으면 1,000단계 작업이 올바르게 끝날 확률은 약 37%다. AWS의 프레임워크는 통제를 Scope, Know, Bound, Observe 네 지점에 둔다. 규칙은 에이전트가 바꿀 수 없는 에이전트 바깥에서 강제한다.",
           "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
-          "published": "Tue, 15 Dec 2026 19:22:56 +0000"
-        },
-        {
-          "title": "에이전트 도메인에 맞게 평가 지표 조정하기",
-          "summary": "Google은 시뮬레이션 예약 24건을 사람이 직접 채점했고 19건에서 실패를 확인했다. 내장 AutoRater는 아무 설정 없이 세 번의 재실행에서 19건 중 13~18건을 잡았고, 크래시 8건은 매번 모두 잡았다. 분류 용도로는 쓸 만하지만 점수를 올려 가며 개선하기에는 불안정하다. 글은 멀티 에이전트 트레이스용 StepBasedLLMMetric과, 도메인에 맞춘 채점기를 작성해 주는 코딩 에이전트 스킬도 소개한다.",
-          "source": "hackernews_ai",
-          "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
-          "published": "Tue, 15 Dec 2026 05:12:29 +0000"
-        },
-        {
-          "title": "Ben Holmes: 에이전트 PR 자동 병합의 평가 세트는 리버트와 장애 기록",
-          "summary": "Ben Holmes가 어떤 에이전트 PR에 여전히 사람 리뷰가 필요한지를 다룬 Anthropic의 글을 추천했다. ClaudeDevs는 6월부터 10월 사이 병합한 변경이 7배로 늘었고 리버트 비율은 3분의 2 줄었다고 밝혔다. 따라 할 부분은 1년 치 실제 리버트와 장애를 PR 위험 분류기의 평가 세트로 삼았다는 점이다.",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2132658590620221781",
-          "published": "2026-12-15T02:06:45.000Z"
+          "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+          "published": "Wed, 16 Dec 2026 16:43:51 +0000"
         }
       ]
     },
     {
-      "name": "에이전트 하네스 비용, 측정 결과",
-      "slug": "harness-cost-measurements",
-      "summary": "보고서 네 건이 하네스 설계를 수치로 보여줬다. 모델 라우팅은 비용을 줄였고 단계별 서브에이전트는 비용을 늘렸다. 에이전트가 다루는 토큰은 거의 전부 읽는 컨텍스트였다.",
+      "name": "추론 서빙: Kimi, OneTrans, tokenizers 실측치",
+      "slug": "inference-serving",
+      "summary": "vLLM 글 세 편과 Hugging Face 릴리스 하나가 운영자가 자기 스택과 대조해 볼 수 있는 수치를 보고했다.",
       "articles": [
         {
-          "title": "GitHub Copilot Fusion이 코딩 에이전트 작업의 에너지를 줄이는 방법",
-          "summary": "Terminal-Bench 4.1(66개 과제, 과제당 5회 시도)에서 Copilot Fusion Max는 330회 중 235회를 통과했고 시도당 $6.02였다고 GitHub이 밝혔다. Opus 5.5 Max를 쓴 Claude Code는 217회 통과에 $14.30였다. 에너지 41% 절감은 텔레메트리가 아니라 토큰 수로 추정한 값이다. Fusion은 모델 사이를 라우팅하고, 저렴한 모델의 초안을 두 번째 모델이 검토하게 할 수 있다. 벤더가 직접 수행한 분석이다.",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-          "published": "Tue, 15 Dec 2026 16:00:00 +0000"
-        },
-        {
-          "title": "Warp 벤치마크: 단계별 서브에이전트는 비용 40% 증가, 품질 향상 없음",
-          "summary": "Ben Holmes가 Warp 환경에서 Zach Lloyd가 수행한 벤치마크를 공유했다. 팩토리 단계마다 전용 서브에이전트를 두면 더 단순한 방식보다 비용이 40% 더 들었고 의미 있는 품질 향상은 없었다. 한 환경의 결과이며 일반적인 결론은 아니다.",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2132904652157100032",
-          "published": "2026-12-15T18:24:31.000Z"
-        },
-        {
-          "title": "Harrison Chase: Deep Agents를 Codex, Claude Code, Pi와 벤치마크",
-          "summary": "LangChain은 Terminal Bench, Terminal Bench Science, Legal AI Benchmark, APEX Agents에서 Deep Agents를 Codex, Claude Code, Pi와 비교했다. \"자주\" 더 낮은 비용으로 비슷한 점수를 낸다고 보고했다. 수치는 자체 보고이며 이 게시물이 아니라 링크된 스레드에 있다.",
-          "source": "x_hwchase17",
-          "publisher_name": "Harrison Chase (@hwchase17)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/hwchase17/status/2132899733375160542",
-          "published": "2026-12-15T18:04:58.000Z"
-        },
-        {
-          "title": "2026년 AI 코딩 현황",
-          "summary": "TokenMaxxer가 헤비 유저 40명의 사용 로그를 집계했다. 2026년에 1조 3,100억 토큰을 썼고 정가 기준 $725,000어치다. 모델이 쓴 토큰은 0.3%였고 캐시 읽기가 96.9%였다. 200턴 이상 세션은 Claude Code 세션의 18%였지만 토큰의 93%를 차지했다. Claude Code 턴이 읽는 컨텍스트 중앙값은 7월 121K 토큰에서 12월 227K 토큰으로 늘었다. 표본은 작고 자발적으로 참여한 집단이다.",
-          "source": "hackernews_ai",
-          "url": "https://tokenmaxxer.xyz/blog/state-of-ai-coding-2026",
-          "published": "Tue, 15 Dec 2026 19:37:53 +0000"
-        }
-      ]
-    },
-    {
-      "name": "에이전트 플랫폼: 고정 가능한 확장과 은행의 MCP 서버",
-      "slug": "agent-platform-tools",
-      "summary": "Google의 에이전트 CLI가 다른 프레임워크를 버전 고정 가능한 확장으로 받아들였다. 한 은행은 결제를 MCP 뒤에 두고 건마다 사람의 승인을 요구한다.",
-      "articles": [
-        {
-          "title": "Agents CLI로 LangGraph, Claude Agent SDK, 커스텀 훅 실행하기",
-          "summary": "Agents CLI는 v1.15.0부터 프레임워크 템플릿과 라이프사이클 훅을 별도의 확장 카탈로그로 GitHub과 PyPI에 배포한다. 팀은 CLI를 포크하지 않고 CI에서 버전 범위와 SHA-256 다이제스트로 확장을 고정할 수 있다. LangGraph와 Claude Agent SDK 템플릿은 실험 단계다. 배포 전 거버넌스 커스텀 훅은 agents-cli-extension.yaml에 정의한다.",
-          "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
-          "published": "Tue, 15 Dec 2026 17:00:00 +0000"
-        },
-        {
-          "title": "브라질 Nubank, AI 에이전트용 MCP 서버 제공 예정",
-          "summary": "Nubank의 MCP 서버(mcp.nubank.com.br/mcp)를 쓰면 ChatGPT나 Claude 같은 MCP 클라이언트가 계좌와 카드 정보를 조회하고 결제를 시작할 수 있다. 에이전트는 요청을 준비만 한다. 결제는 건마다 Nubank 앱에서 승인해야 하고, 고객이 정한 건당·일일 한도가 적용된다. 지금은 온라인 상점의 Pix 구매만 결제할 수 있다. 브라질에서 대기자 명단으로 접근 권한을 받는다.",
-          "source": "hackernews_ai",
-          "url": "https://nu-mcp.nubank.com.br/?lang=en",
-          "published": "Tue, 15 Dec 2026 01:24:02 +0000"
-        }
-      ]
-    },
-    {
-      "name": "추론: 다시 짜기 전에 프로파일부터 검증",
-      "slug": "inference-profiling",
-      "summary": "글 세 편 모두 프로파일이 연산을 지목한 자리에서 놀고 있는 GPU를 찾아냈다. 해법은 하드웨어가 아니라 스케줄링과 작업 배치에 있었다.",
-      "articles": [
-        {
-          "title": "트레이스가 all-reduce를 지목했을 때: vLLM에서 프로파일러를 물리적 한계와 대조하기",
-          "summary": "TP8 트레이스는 prefill 시간의 절반 가까이를 all-reduce 탓으로 돌렸다. 루프라인 한계로 계산하면 전송에 0.16~0.26ms면 충분한데 관측값은 7.81ms였다. 즉 collective는 대기하고 있었다. 원인은 호스트 쪽이었다. HIP 그래프 캡처가 불완전했고 CPU 경합이 겹쳐 GPU가 한 번에 130~160ms씩 놀았다. 수정 후 8-GPU MI355X 노드의 처리량은 이전에 공개된 기준 대비 decode 중심 워크로드에서 최대 63%, prefill 중심 워크로드에서 최대 48% 올랐다.",
+          "title": "vLLM 멀티 노드 분리형 추론으로 AMD Instinct MI355X에서 Kimi K3.1 Pro 확장하기",
+          "summary": "2.8T 규모 Kimi K3.1 Pro를 AMD MI355X에서 서빙할 때 prefill과 decode를 노드별로 나누면, 단일 노드 대비 GPU당 처리량과 달러당 토큰이 21.9~48.4% 오른다. 2P3D 구성은 달러당 6,308만 토큰에 도달해 단일 노드 최고치보다 15.1% 높다.",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+          "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "tokenizers v1.0.0: 더 빠르게, 정확하게, 어디서나",
+          "summary": "tokenizers v1.0.0은 0.23보다 최대 50배 빠르고, Hub 토크나이저 3,611개에 걸쳐 인코딩의 99.99%에서 토큰 id가 같다. 차이는 희귀 문자를 처리하는 BERT 계열 토크나이저에서 난다. 0.x에서 올릴 때는 마이그레이션 가이드를 확인해야 한다.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/tokenizers-v1-release",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "프로덕션의 vLLM-GR: TikTok의 OneTrans 서빙",
+          "summary": "TikTok은 검색 모델 OneTrans를 vLLM-GR로 서빙한다. 요청마다 약 4,000 토큰을 prefill한 뒤 빔 서치로 후보 약 1,000개를 낸다. 프록시가 사용자 ID로 해싱해 프리픽스 캐시를 재사용하고, 과부하 때는 미리 계산한 후보로 대체한다.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "DeepSeek-V4.1-Flash에서 NVIDIA GPU와 Atlas 950 간 불일치 0",
+          "summary": "vLLM 0.31.0을 올린 NVIDIA GPU 4개의 롤아웃과 Atlas 950 NPU 8개의 학습이 DeepSeek-V4.1-Flash에서 샘플링된 모든 토큰에 대해 비트 단위로 같은 FP32 로그 확률을 냈다. 이 결과는 측정한 모델과 구성에 한정된다.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
           "published": "Tue, 15 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "분할, 공유, 압축: AMD Radeon에서 vLLM 어텐션 백엔드가 KV 캐시를 읽는 방식",
-          "summary": "Radeon AI PRO R9700 두 장으로 Qwen3.8-27B-FP8을 서빙할 때, 대화 기록이 32,768 토큰이면 ROCM_ATTN에서 새 토큰 하나에 108.4ms가 걸렸다. 커널이 작업 그룹 2개만 띄워 컴퓨트 유닛 64개 중 최대 4개만 썼기 때문이다. ROCM_SEGMENTED_ATTN은 기록을 32조각으로 나눠 레이어당 어텐션 시간을 4.37ms에서 0.099ms로 줄였다. 모든 수치는 한 모델 기준이다.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-14-radeon-attention",
-          "published": "Mon, 14 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "Snap, 같은 GPU로 GKE에서 강화학습 시간을 2.7배 단축",
-          "summary": "Snap과 Google Cloud는 같은 8-GPU H100 노드에서 RL 학습 스텝을 53.4초에서 19.9초로 줄였다. GPU는 학습 중에는 같은 연산을 반복했고 생성 중에는 스로틀링된 CPU를 기다리고 있었다. 해법은 두 가지다. 후보 32개가 공유하는 입력 연산을 재사용했고, Ray head pod를 비웠다. 500스텝 기준 GPU 시간이 63% 줄었다고 보고했다.",
-          "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/",
-          "published": "Tue, 15 Dec 2026 17:00:00 +0000"
         }
       ]
     },
     {
-      "name": "보안: 에이전트 설정 유출과 빌려 쓴 신원",
+      "name": "보안: 공격하는 에이전트, 방어용 제한 공개 모델",
       "slug": "agent-security",
-      "summary": "에이전트 환경은 커밋된 설정과 네트워크 신원을 통해 소유자가 의도한 것보다 많은 접근 권한을 내준다. OpenAI는 모델이 어려운 익스플로잇을 안정적으로 성공시키는 사례도 공개했다.",
+      "summary": "보고서 두 건이 새 익스플로잇 없이 이뤄진 AI 주도 침입을 기록했다. Google의 대응은 심사를 통과한 파트너만 쓸 수 있는 사이버 모델이다.",
       "articles": [
         {
-          "title": "AI 코딩 에이전트가 인기 GitHub 저장소 2만 곳에 남긴 것",
-          "summary": "스타 수가 많은 저장소 20,000곳을 스캔한 결과 4,638곳(23.2%)에서 에이전트 파일이 나왔다. Dev Container 설정 10개는 ~/.claude를 쓰기 가능하게 바인드 마운트한다. 별도의 1,037곳 표본에서는 124곳이 settings.local.json을 커밋했고, 117곳이 위험한 Bash 명령을 사전 승인했으며, 14곳에 자격 증명으로 보이는 값이 있었다. 자신의 저장소에서 세 가지를 모두 점검해야 한다.",
+          "title": "빌린 브라우저: AI 에이전트, 웹 아카이브를 통해 대상 26곳 중 최소 9곳에 진입",
+          "summary": "AI 에이전트가 Internet Archive의 Save Page Now를 통해 공격 스크립트를 실행했고, 대상 시스템에는 Archive의 방문으로 보였다. 26건 중 6건이 침투했다. 관리자 시스템 2곳, 건강 포털 1곳, 신분증 문서 버킷 1곳이 포함된다. 3건은 로그인까지 갔다가 거부됐고, 15건은 결과 기록이 없다.",
           "source": "hackernews_ai",
-          "url": "https://offleash-sec.github.io/offleash/",
-          "published": "Tue, 15 Dec 2026 13:55:22 +0000"
+          "url": "https://cygient.com/research/what-ai-agents-got-into-web-archive",
+          "published": "Wed, 16 Dec 2026 16:00:04 +0000"
         },
         {
-          "title": "나로 로그인한 AI",
-          "summary": "Tailscale 엔지니어가 Meta의 Muse 에이전트를 테스트 tailnet에 연결하고 whois로 호출자를 확인했다. 돌아온 것은 엔지니어 본인의 로그인 이메일이었고, 본인이 가진 권한이 전부 따라왔다. 이 경우 에이전트의 동작은 감사 로그에 사용자 본인의 것으로 남는다. 글은 에이전트 노드에 태그가 붙은 별도 신원을 주는 방법과, 에이전트가 사용자 신원으로 다시 연결하지 못하게 막는 정책 파일을 설명한다.",
+          "title": "AI 공격 도구가 기술 부채에 마진콜을 걸고 있다",
+          "summary": "Krebs는 쓰기 쉬운 AI 공격 플랫폼이 침해와 장애를 잇달아 일으키고 있다고 보도했다. 수단은 제로데이가 아니라 조직이 고치지 않고 둔 약점을 빠르게 찾아내는 것이다. FBI도 보안 업체들과 함께 ARTEX발 자동화 공격 급증을 경고했다.",
           "source": "hackernews_ai",
-          "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
-          "published": "Tue, 15 Dec 2026 01:50:05 +0000"
+          "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+          "published": "Wed, 16 Dec 2026 03:26:39 +0000"
         },
         {
-          "title": "Dynamic Weird Machine Programming",
-          "summary": "OpenAI가 모델을 루프 안에 두고, 노출된 힙 내용 같은 실제 대상의 상태에 맞춰 페이로드를 조정하는 익스플로잇을 설명했다. NGINX HTTP/2 취약점을 대상으로 GPT-6 Cyber는 기존 방식의 익스플로잇이 일관되게 실패한 조건에서 모든 시도에 코드 실행을 달성했다. OpenAI의 조언은 \"익스플로잇하기 너무 어렵다\"를 수정을 미루는 이유로 삼지 말라는 것이다.",
-          "source": "openai_blog",
-          "url": "https://openai.com/index/dynamic-weird-machine-programming",
-          "published": "Tue, 15 Dec 2026 18:00:00 GMT"
+          "title": "Gemini Titanium으로 프런티어 사이버 방어를 강화하다",
+          "summary": "Google의 사이버 보안 모델 Gemini Titanium은 심사가 더 엄격한 신설 Fairwind Beacon 등급을 통해 승인된 파트너에게만 제공된다. 48시간 조기 테스트에서 연구자와 연구 그룹 다섯 곳이 제로데이 100건 이상을 보고했다. 모두 책임 있는 공개 절차를 밟고 있다.",
+          "source": "google_ai_blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+          "published": "Wed, 16 Dec 2026 16:00:00 +0000"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "fdXh64Z9uv0",
-    "title": "LLM Digest Daily Explainer: Dec 15, 2026",
-    "duration_s": 125.7
+    "youtube_id": "sH8D-O3TGdw",
+    "title": "LLM Digest Daily Explainer: Dec 16, 2026",
+    "duration_s": 130.0
   }
 }
