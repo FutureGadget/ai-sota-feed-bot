@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:06:07.837814+00:00",
+  "generated_at": "2026-12-16T10:09:43.006826+00:00",
   "clusters": [
     {
       "slug": "prompting",
@@ -73,6 +73,33 @@
   ],
   "recent_evidence": [
     {
+      "concept": "agent-context-lifecycle",
+      "concept_title": "Why does adding more context sometimes hurt an agent?",
+      "id": "strands-2026-context-archive",
+      "title": "Dropped, never forgotten: the context engine behind the Strands harness",
+      "tier": "production field-report-backed",
+      "kind": "production-field-report",
+      "added": "2026-12-16"
+    },
+    {
+      "concept": "agent-context-lifecycle",
+      "concept_title": "Why does adding more context sometimes hurt an agent?",
+      "id": "sokolov-2026-evidence-retention-compression",
+      "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-16"
+    },
+    {
+      "concept": "agent-context-lifecycle",
+      "concept_title": "Why does adding more context sometimes hurt an agent?",
+      "id": "chen-2026-catch-trajectory-context",
+      "title": "CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-16"
+    },
+    {
       "concept": "agent-skill-regressions",
       "concept_title": "Why do reusable skills sometimes make an agent worse?",
       "id": "skill-optimizers-2026-simple-rewriting",
@@ -116,33 +143,6 @@
       "tier": "benchmark/result-backed",
       "kind": "benchmark-result",
       "added": "2026-12-09"
-    },
-    {
-      "concept": "agent-error-history",
-      "concept_title": "Should you clean an agent's mistakes out of its history?",
-      "id": "vendor-onboarding-2026-held-state-not-checked",
-      "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-09"
-    },
-    {
-      "concept": "agent-error-history",
-      "concept_title": "Should you clean an agent's mistakes out of its history?",
-      "id": "retry-repeat-quit-2026-small-local-agents",
-      "title": "Retry, Repeat or Quit: What Small Local Agents Do After a Tool Call Fails",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-09"
-    },
-    {
-      "concept": "speculative-decoding",
-      "concept_title": "How does speculative decoding speed up LLM inference?",
-      "id": "vllm-dspark-dflash2-draft-kv-2026",
-      "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
-      "tier": "production field-report-backed",
-      "kind": "production-field-report",
-      "added": "2026-12-04"
     }
   ],
   "concepts": {
@@ -150,22 +150,22 @@
       "slug": "agent-context-lifecycle",
       "title": "Why does adding more context sometimes hurt an agent?",
       "question": "Why does adding more context sometimes hurt an agent?",
-      "summary": "Most production agent failures trace back to unmanaged context, not weak reasoning. Treating context as a lifecycle to architect, ingest, scope, anticipate, and compact keeps token cost linear instead of quadratic without paying for it in accuracy.",
+      "summary": "Most production agent failures trace back to unmanaged context, not weak reasoning. Manage context as a lifecycle and keep the raw history retrievable outside the window: compaction commits to what survives before the agent knows which fact a later step needs.",
       "status": "active",
       "cluster": "memory",
       "cluster_label": "Memory and context",
-      "updated": "2026-10-23",
-      "latest_evidence_added": "2026-10-23",
+      "updated": "2026-12-16",
+      "latest_evidence_added": "2026-12-16",
       "audience": "strong-software-engineer",
       "math_depth": "",
       "sections": [
         {
           "heading": "Builder consequence",
-          "html": "<p>When an agent fails on long-running or larger tasks, the fix is usually rearranging what is in its context, not making it reason better. A summarizer alone treats one stage of a five-stage lifecycle and often trades reliability for a lower token count without fixing the root cause.</p>"
+          "html": "<p>When an agent fails on long-running tasks, the fix is usually rearranging what is in its context, not making it reason better. A summarizer alone treats one stage of a five-stage lifecycle. It also decides what survives before the agent knows what a later step will need, so keep the full history retrievable outside the window instead of trusting the summary.</p>"
         },
         {
           "heading": "Short answer",
-          "html": "<p>Production agent failures mostly come from unmanaged context, not weak reasoning. Treat context as something you architect, ingest, scope, anticipate, and compact, not a log you truncate when it fills up.</p>\n<ul><li>Naive accumulation grows token cost quadratically with turns.</li><li>Plain summarization makes cost linear but loses facts past a threshold.</li><li>Compaction validated against what must survive gets linear cost without the accuracy loss.</li></ul>\n<p>How much context you keep is a reliability parameter: one trimming study found budgets at or below 25% raised failure odds nearly 11-fold versus 50% or more.</p>"
+          "html": "<p>Production agent failures mostly come from unmanaged context, not weak reasoning. Treat context as something you architect, ingest, scope, anticipate, and compact, not a log you truncate when it fills up.</p>\n<ul><li>Naive accumulation grows token cost quadratically with turns.</li><li>Plain summarization makes cost linear but loses facts past a threshold.</li><li>Compaction is a bet placed before the question arrives. In the CATCH benchmark, routes that committed their context first reached 0-26.3% success; retrieval over raw history afterwards reached 81.3-98.8%.</li></ul>\n<p>Shrink the window, but keep a lossless archive the agent can query. The window budget is still a reliability parameter: one trimming study found budgets at or below 25% raised failure odds nearly 11-fold.</p>"
         },
         {
           "heading": "Builder model",
@@ -173,15 +173,15 @@
         },
         {
           "heading": "Mechanism",
-          "html": "<p><strong>Cost grows quadratically.</strong> Each turn re-sends or attends over the accumulated history, so per-turn cost keeps rising and total session cost grows with the square of turn count.</p>\n<p><strong>Summarization is lossy with a cliff.</strong> Collapsing history flattens cost to linear, but each pass can drop specific numbers, exact facts, and where a fact came from. Performance holds until too much is gone, then falls sharply. The fix is compaction checked against what must be preserved, and that check only works if architecture, ingestion, and scope already constrain what the compactor may lose.</p>\n<p><strong>Harness choices look like capability limits.</strong> OpenAI&#x27;s ARC-AGI-3 write-up shows a stock harness discarding the model&#x27;s private reasoning after every move, so the model restarted cold each turn. Retaining reasoning across turns and summarizing instead of hard-truncating took GPT-5.6 Sol from 13.3% to 38.3% with about 6x fewer output tokens (vendor-reported). Cold restarts and hard truncation are exactly the unmanaged patterns the lifecycle view predicts will underperform.</p>\n<p><strong>Cutting the right tokens beats cutting the most.</strong> In the protocol-preserving trimming study, recency, relevance, and summarization strategies saved about 60% of tokens but reached only 66.6-77.3% task success. Trimming that preserves state the interaction protocol depends on reached 92.2%; adding an adaptive budget floor reached 96.0% while still saving 56%. The budget below which failures spike rises with workflow complexity, so a floor tuned on simple workflows under-provisions complex ones.</p>"
+          "html": "<p><strong>Cost grows quadratically.</strong> Each turn re-sends the accumulated history, so total session cost grows with the square of turn count.</p>\n<p><strong>Summarization is lossy with a cliff.</strong> Collapsing history flattens cost to linear, but each pass can drop exact numbers and where a fact came from. Performance holds until too much is gone, then falls sharply.</p>\n<p><strong>The compactor chooses before the question exists.</strong> CATCH makes each context route commit what stays accessible before a late probe is revealed. Active-context routes reached 0-26.3% paired success; retrieval over the raw history after the probe reached 81.3-98.8%. No summary can be validated against a need nobody has stated yet. Raw access is not enough either: on semantically hard probes, lexical and dense retrieval fell to 13.8-21.3% while a generated-query route reached 86.3%.</p>\n<p><strong>Equal savings hide unequal losses.</strong> An evidence-retention benchmark held compressors to about the same token savings, and the share of gold evidence kept ran from none to all. Which method won depended on where the evidence sat; none kept more than about two thirds of facts spread through prose.</p>\n<p><strong>An archive makes the loss recoverable.</strong> Strands replaces bulky tool output with a preview and keeps the full block in storage for the agent to fetch. On 642 SWE-bench Pro v2 tasks, input tokens fell 46% and overflow crashes went from 17 to 0, with accuracy within 0.6 points (vendor-run).</p>\n<p><strong>Harness choices look like capability limits.</strong> OpenAI&#x27;s ARC-AGI-3 write-up shows a stock harness discarding the model&#x27;s reasoning after every move. Retaining it and summarizing instead of hard-truncating took GPT-5.6 Sol from 13.3% to 38.3% (vendor-reported).</p>\n<p><strong>Cutting the right tokens beats cutting the most.</strong> In a trimming study, recency, relevance, and summarization strategies saved about 60% of tokens but reached only 66.6-77.3% task success. Protocol-preserving trimming reached 92.2%, and an adaptive budget floor reached 96.0% at 56% savings. The safe floor rises with workflow complexity.</p>"
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li><strong>Choose the context structure first.</strong> Decide between a session log and a structured fact store before writing a summarizer; that choice determines what is recoverable later.</li><li><strong>Watch per-turn token cost.</strong> Rising marginal cost per turn is the earliest sign of naive accumulation.</li><li><strong>Test compaction against required facts.</strong> Check recall on the specific facts downstream steps depend on, not whether the summary reads well.</li><li><strong>Carry reasoning across turns.</strong> Prefer response chaining or retained state over replaying raw history.</li><li><strong>Summarize on a threshold; do not hard-truncate</strong> the oldest messages when the window fills.</li><li><strong>Keep retained budgets at 50% or more.</strong> If you must go lower, use protocol-aware trimming, not recency or relevance alone.</li><li><strong>Set the floor per workflow-complexity class</strong>, not one threshold for every agent.</li><li><strong>Measure latency and token cost next to recall</strong>; LongMemEval and LoCoMo scores say nothing about production cost.</li></ul>"
+          "html": "<ul><li><strong>Choose the context structure first.</strong> Decide between a session log and a structured fact store before writing a summarizer; that choice determines what is recoverable later.</li><li><strong>Keep a lossless archive outside the window.</strong> Replace large tool results with a preview plus a reference, and give the agent a tool that fetches the full block by pattern or line range.</li><li><strong>Match the compressor to the material.</strong> Use marker filters for logs and code and record-aware preservation for structured records. Expect facts spread through prose to lose the most.</li><li><strong>Score retention separately from the answer.</strong> Name the evidence a later step needs, compact, then count what survived. Reveal the test question only after compaction ran.</li><li><strong>Test archive retrieval on paraphrased queries.</strong> Keyword and embedding search missed most semantically hard probes in CATCH.</li><li><strong>Compact on a utilization threshold</strong>, before an overflow error wastes a turn.</li><li><strong>Carry reasoning across turns.</strong> Prefer response chaining or retained state over replaying raw history.</li><li><strong>Keep retained budgets at 50% or more.</strong> If you must go lower, use protocol-aware trimming, and set the floor per workflow-complexity class.</li><li><strong>Measure latency and token cost next to recall.</strong> Watch per-turn token cost: a rising marginal cost is the earliest sign of naive accumulation.</li></ul>"
         },
         {
           "heading": "Failure modes",
-          "html": "<ul><li>Treating &quot;add a summarizer&quot; as the whole fix while ingestion and scoping stay ungoverned.</li><li>Reading a recall-benchmark win as proof of production readiness.</li><li>Treating quadratic cost growth as a serving problem that caching or batching can fix.</li><li>Discarding reasoning between turns and blaming the resulting cold restarts on the model.</li><li>Citing a self-reported, own-harness score jump as a verified capability gain.</li><li>Optimizing trimming for token savings alone: the highest-savings strategies had the lowest task success.</li><li>Using one fixed retained-context floor for workflows of different complexity.</li></ul>"
+          "html": "<ul><li>Treating &quot;add a summarizer&quot; as the whole fix while ingestion and scoping stay ungoverned.</li><li>Validating a compactor only on questions that were known when it ran.</li><li>Comparing compressors by tokens saved against a task score: equal savings kept anywhere from none to all of the evidence.</li><li>Trusting a model-written summary as a record. In one benchmark it added names the source never contained.</li><li>Storing an archive but giving the agent only keyword search over it.</li><li>Treating quadratic cost growth as a serving problem that caching or batching can fix.</li><li>Discarding reasoning between turns and blaming the resulting cold restarts on the model.</li><li>Citing a self-reported, own-harness score jump as a verified capability gain.</li><li>Using one fixed retained-context floor for workflows of different complexity.</li></ul>"
         },
         {
           "heading": "Related",
@@ -189,6 +189,36 @@
         }
       ],
       "evidence": [
+        {
+          "id": "chen-2026-catch-trajectory-context",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents",
+          "note": "AAAI 2027 benchmark in which each of fourteen context-management routes commits what stays accessible before the probe is revealed, over 32K-128K-token trajectories. Pre-probe active-context routes reach 0-26.3% paired compositional success; post-probe retrieval over raw history reaches 81.3-98.8%. On the semantic-hard split, lexical and dense retrieval fall to 13.8-21.3% while one generated-query route reaches 86.3%. Structured-memory routes recover more state-correct pairs than state-and-action-correct pairs.",
+          "added": "2026-12-16",
+          "url": "http://arxiv.org/abs/2612.15367v1",
+          "sid": "684924110d5a2da3"
+        },
+        {
+          "id": "sokolov-2026-evidence-retention-compression",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+          "note": "Holds every compressor to about the same token savings and scores surviving gold evidence separately from the answer. Retention ran from none to all of the evidence, and the best method depended on where evidence sat: marker filters kept logs and code, record-aware preservation kept structured records, and no method kept more than about two thirds of facts spread through prose. A model-written summary added names the agent records never contained. Single-author preprint; cases and frozen predictions released.",
+          "added": "2026-12-16",
+          "url": "http://arxiv.org/abs/2612.22551v1",
+          "sid": "26c17901f8c4861f"
+        },
+        {
+          "id": "strands-2026-context-archive",
+          "kind": "production-field-report",
+          "tier": "production field-report-backed",
+          "title": "Dropped, never forgotten: the context engine behind the Strands harness",
+          "note": "The Strands harness cuts tool results over 1,500 tokens to a 750-token preview, summarizes at 85% window utilization, and keeps a lossless archive the agent retrieves from by pattern or line range. On 642 SWE-bench Pro v2 tasks with GPT-5.6, input tokens fell 46% (553M to 301M) and overflow crashes went from 17 to 0; score excluding errored trials was 90.0% without it and 90.6% with it. Vendor-run benchmark on its own harness.",
+          "added": "2026-12-16",
+          "url": "https://strandsagents.com/blog/jit-context-retrieval",
+          "sid": "9a3202b3bb155544"
+        },
         {
           "id": "langchain-2026-context-engineering-retrieval",
           "kind": "production-field-report",
@@ -246,6 +276,10 @@
         {
           "slug": "agent-cost",
           "title": "Agent token costs are unpredictable and easily run away"
+        },
+        {
+          "slug": "context-compaction",
+          "title": "Context compaction: summarize, compress, and curate the working set"
         }
       ],
       "related_playbook_cards": [
