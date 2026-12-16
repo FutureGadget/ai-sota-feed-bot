@@ -539,6 +539,11 @@
   "brief_source": "21e58de092061b92",
   "written_at": "2026-12-08T21:10:48.854183+00:00"
  },
+ "8f87927fb01d51c5": {
+  "brief": "The authors introduce AV-DuplexBench to evaluate whether an AI assistant, while speaking or silent, correctly changes or preserves its behavior in response to audio and visual cues. The benchmark organizes interactions along assistant state (speaking vs. silent), cue modality (audio vs. visual), and expected behavior (change vs. preserve), instantiated as nine tasks over 845 curated audio-video clips. Task-specific metrics score change and preservation, and paired results are combined with harmonic means into an overall interaction score. Evaluations of existing real-time audio-visual systems show large gaps, particularly in grounding decisions in continuous visual streams while speaking and in balancing timely change with robust preservation. The benchmark is intended to guide development of more natural full-duplex audio-visual assistants.",
+  "brief_source": "b81c4fdc402cf19e",
+  "written_at": "2026-12-16T04:10:43.814862+00:00"
+ },
  "8f8e5493b6b64a5c": {
   "brief": "vLLM v0.34.0 introduces a new suffix decoding speculator that runs entirely on the GPU inside Model Runner V2 and works with async scheduling, removing the need for the Arctic Inference package. The earlier version queried a CPU suffix tree for every request at every step, which required the latest sampled tokens on the host and so only ran on the V1 model runner with async scheduling disabled. The new design requires no draft model: each decode step it proposes num_speculative_tokens draft tokens by matching the longest earlier occurrence of the recent text, both in the request's own prompt and output (up to 24 tokens deep) and in a corpus of finished responses, then keeps the better candidate. In offline throughput measurements with adaptive verification, it ran 1.05–1.22 times faster than the previous implementation at up to 64 concurrent requests and 1.19–1.33 times faster at 128–256 requests on the same attention backend. It also stays faster than running without speculation at high load, where the previous implementation fell behind.",
   "brief_source": "dd5d23061a144dac",

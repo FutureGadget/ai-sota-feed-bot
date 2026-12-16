@@ -389,6 +389,16 @@
   "brief_source": "250648ac03719e83",
   "written_at": "2026-12-16T03:08:02.936095+00:00"
  },
+ "bd09d12f8be39954": {
+  "brief": "The paper argues that existing agent memories assume every conflict among stored facts has one winner, which fails when evidence only partially orders versions, such as late, unverified, or undated facts, or when a fact depends on a value that has since changed. The proposed system, CertMem, stores facts extracted from each session as versions under key constraints, dependency rules, and deletions, and orders them by a partial priority based on source and valid time. It returns a value only if that value holds in every preferred repair of the memory, and otherwise reports that the answer is not determined and gives the reason. The authors report that certain answers are sound regardless of write order and computable in polynomial time for rooted path queries. In experiments across three benchmarks, two agent harnesses, and three LLM backbones, the authors report far fewer wrong answers under dependency changes, deletions, and partially ordered evidence, parity with the strongest baselines on standard conflicts, and several times fewer tokens per question than full-context reading. Code and data are released at the project's GitHub repository.",
+  "brief_source": "5a0f1f3a0bf0b7a6",
+  "written_at": "2026-12-16T04:10:34.753405+00:00"
+ },
+ "bd484c2aa52dc51f": {
+  "brief": "The researchers built Anneal by parameter-efficiently adapting a single frozen 15.2B Cosmos 3 Mixture-of-Transformers model, so one forward pass per clip yields action language, 3D hand skeletons and metric camera motion instead of chaining separate detectors, SLAM and VLMs. On a 16-second clip it takes 6.7 seconds on one GPU, and it requires no hand detector because bidirectional temporal context handles occlusion. Across ARCTIC, HOT3D and EgoStandard it reports 1.000, 0.992 and 1.000 hand frame accuracy and 15.33, 15.22 and 9.19 mm penalized 3D pose error. On the new 49-clip AnnealBench it scores 69.33 overall, 7.47 above unadapted Cosmos 3, and the authors report that scaling training data to 20,000 hours cuts wrist error from 57.9 to 22.5 mm and finger error from 12.7 to 6.6 mm, log-linearly.",
+  "brief_source": "6baa5be7de6ac92c",
+  "written_at": "2026-12-16T04:10:48.047137+00:00"
+ },
  "bd765e599faaf5c5": {
   "brief": "Built-in ADK metrics such as tool_trajectory_avg_score and response_match_score often penalize valid NL2SQL outputs, because they require exact SQL strings or reward word overlap. The post proposes a three-layer evaluation: trajectory checks using IN_ORDER matching with ignore_args set to true, a custom deterministic metric that normalizes gold and predicted result sets to compare data equivalence at zero LLM token cost, and a rubric_based_final_response_quality_v1 judge for extra context columns and summary accuracy. It identifies five SQL evaluation traps that cause false negatives in standard benchmarks and walks through building and running a custom semantic SQL evaluator in ADK. Engineers who test BigQuery-connected agents would use this approach to avoid rejecting correct queries that differ only in aliasing or added helpful columns.",
   "brief_source": "afe5744ad9b52aa6",
