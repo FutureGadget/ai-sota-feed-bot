@@ -104,6 +104,11 @@
   "brief_source": "d2fb68adab087d69",
   "written_at": "2026-12-06T16:11:10.601295+00:00"
  },
+ "5661a0ff3e308504": {
+  "brief": "바이오메디컬 AI 에이전트는 반복적인 추론, 검색, 도구 사용, 코드 실행으로 연구 과제를 푸는데, 기존 평가는 최종 답의 정확도에 치중하고 전체 자원 사용량은 잘 보지 않는다. 연구진은 오픈소스 Biomni 프레임워크를 계측해 결과, 토큰, 라운드, 모델 호출 및 실행 시간, 도구 활동을 단계별로 정렬한 트레이스로 기록하고, 네 가지 추론 모델 조건을 Biomni Eval1-100과 CompBioBench-100에서 벤치마크했다. Eval1에서는 메인 모델 평균 토큰이 17배 차이 나도 정확도는 62~68%로 비슷했고, CompBioBench에서는 정확도(39~78%), 완료율, 장시간 실행에서 편차가 더 컸다. 또한 개발용 트레이스 쌍에서 재사용 가능한 효율 지침을 도출하는 TraceCoach를 제안했으며, Eval1-100에서 정확도를 거의 유지한 채(62%에서 63%) 메인 모델 토큰을 31.8% 줄였다. 다만 held-out CompBioBench에서는 자원 사용 변화가 점추정상 긍정적이었으나 대부분의 구간이 0을 포함했고, 두 평가 모두 정확도 차이는 통계적 불확실성 범위 안이었다.",
+  "brief_source": "c572091cfaec9f70",
+  "written_at": "2026-12-16T02:09:19.587451+00:00"
+ },
  "56d181441129aabe": {
   "brief": "Claude Code v2.1.336 릴리스 노트다. Anthropic Enterprise Admin Console로 관리되는 조직에는 hooks와 상태 표시줄 적용, Amazon Bedrock·Mantle·Google Cloud Agent Platform·Microsoft Foundry 연결의 base URL 지원, Bedrock 프록시용 ID 제공자 로그인, /status 항목 추가 등이 더해졌다. 그 밖에 Remote Control에서 인프로세스 에이전트 팀원의 권한 프롬프트에 응답하는 기능, /help 명령 목록 검색, claude plugin validate 경고, CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS와 BASH_DEFAULT_BACKGROUND_TIMEOUT_MS 환경 변수, allowedAdminConsoleOrgUUIDs 관리 설정이 추가됐다. 수정 사항으로는 수천 줄을 바꾸는 편집 시 멈춤 현상, git이 느릴 때 worktree 세션 종료와 서브에이전트·/clear 시작이 지연되던 문제, HTTP MCP 서버의 도구 표시가 최대 25초 늦어지던 문제 등이 있다.",
   "brief_source": "3146f06cff9381e6",
@@ -243,6 +248,11 @@
   "brief": "viral-topic-distill은 YouTube, TikTok, Reddit에서 한 분야의 인기 콘텐츠, 벤치마크 채널, 인기 댓글을 수집한 뒤 이 데이터를 근거로 주제 10개를 만들어 주는 도구다. 저장소에는 웹 워크벤치와 Claude Code 같은 에이전트용 Agent skill이 들어 있으며, 둘 다 Monid의 데이터 API를 사용한다. YouTube, TikTok, Reddit 호출은 무료이고 X, 小红书, 抖音는 호출당 요금이 붙는다. 무료 API에는 시간당 50회, 하루 200회 한도가 있다. 웹 버전은 Monid Key를 입력해 쓰며, Key는 중계 서비스(app/worker.js)를 거쳐 api.monid.ai로 전달된다. 중계 서비스는 Key를 저장하거나 기록하지 않는다고 설명하며, 직접 로컬에 배포하는 방법도 안내한다. 저장소는 MIT 라이선스이고 스타 152개, 포크 37개를 기록했다.",
   "brief_source": "73680ff2f3d64613",
   "written_at": "2026-12-15T00:12:21.415954+00:00"
+ },
+ "5d058c0228735cee": {
+  "brief": "AI 서비스를 쓰면 사용자의 생각이 평문으로 운영자에게 넘어가 저장·학습·수익화에 쓰이게 된다는 문제의식에서 출발한다. Confer는 채팅 기록 암호화에 이어 추론 단계를 다루며, GPU 서버가 대화의 종단이 되어야 하는 문제를 컨피덴셜 컴퓨팅으로 해결한다. 추론은 컨피덴셜 VM 안에서 실행되고, 프롬프트는 Noise Pipes로 기기에서 TEE까지 직접 암호화되어 전달되며 응답도 암호화되어 돌아오므로 호스트는 평문을 볼 수 없다. 내부에서 실행되는 코드를 검증하기 위해 원격 증명을 사용하며, dm-verity로 루트 파일시스템 전체를 측정값에 포함한다. 또한 nix와 mkosi로 비트 단위까지 재현 가능한 빌드를 만들어 누구나 측정값을 재현할 수 있게 한다.",
+  "brief_source": "409a563b7cc28463",
+  "written_at": "2026-12-16T02:09:19.587451+00:00"
  },
  "5d0dbb55e91cfe42": {
   "brief": "Federico Simionato가 X에 올린 글은 Bending Spoons의 AI 코딩 지출이 90% 줄었다고 전한다. 400명 이상인 SWE 팀의 엔지니어당 PR 수는 4배 넘게 늘었다. 풀 리퀘스트당 추론 비용은 2026년 상반기에 7배 올랐다가 약 두 달 만에 90% 넘게 떨어졌다. 3분기 보고서에 따르면 회사는 작업별로 적합한 모델을 자동 선택하는 자체 AI 하네스를 개선했다. 대부분의 작업에는 자체 호스팅 오픈 웨이트 모델을 쓰고, 가장 복잡하거나 중요한 작업과 하위 모델 감독에는 더 비싼 클로즈드 웨이트 모델을 쓴다. 모델에 구애받지 않는 이 하네스 덕에 특정 외부 벤더에 종속되지 않는다고 회사는 밝혔다.",

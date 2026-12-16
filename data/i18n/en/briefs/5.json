@@ -169,6 +169,11 @@
   "brief_source": "ceb73f10e4209cf2",
   "written_at": "2026-12-09T03:08:47.480329+00:00"
  },
+ "5661a0ff3e308504": {
+  "brief": "The authors instrumented the open-source Biomni framework to record each agent run as a step-aligned trace of outcomes, tokens, rounds, model-call and execution time, and tool activity. Across four reasoning-model conditions, Eval1-100 accuracy stayed between 62% and 68% even though mean main-model tokens differed 17-fold, while CompBioBench-100 showed accuracy from 39% to 78% along with wide variation in completion and long-running execution. Costly and incomplete trajectories accounted for a disproportionate share of resource use and used different execution mechanisms depending on the task regime. TraceCoach derives reusable efficiency guidance from paired development traces for a frozen target model; it reduced main-model tokens by 31.8% on Eval1-100 with accuracy moving from 62% to 63%. On held-out CompBioBench, resource changes favored TraceCoach in point estimates but most intervals included zero, and accuracy differences were within statistical uncertainty.",
+  "brief_source": "c572091cfaec9f70",
+  "written_at": "2026-12-16T02:08:55.664501+00:00"
+ },
  "5682476f4c6b745d": {
   "brief": "The paper presents BigRabbit, a local serving engine for mixture-of-experts models whose weights exceed GPU memory, so only an expert cache is kept on the GPU. It uses a performance model that predicts expert misses from two workload parameters and has a unique optimal batch size, and an online learner that tracks that optimum without knowing future request arrivals or output lengths. A CUDA virtual-memory pool shifts GPU memory between request state and the expert cache without copying, and surplus requests are paused to host memory rather than recomputed. Tested on three consumer GPUs with MoE models from 35B to 320B parameters, the engine averages 1.4% more decode time than an offline schedule that knows request lengths in advance. It delivers up to 1.75x the decode throughput of Strata and completes a multi-agent build 1.13x faster than tuned Strata and up to 6.58x faster than other local engines.",
   "brief_source": "e4ddebec32447a40",
@@ -398,6 +403,11 @@
   "brief": "The lonely-dance-lab project viral-topic-distill collects viral videos, competitor channels and hot comments from YouTube, TikTok and Reddit for a given niche. It then produces 10 topic suggestions, each tied to the collected data. The tool ships in two forms: a web workbench at topic.aigce.com, which needs only a Monid Key and no installation, and an Agent skill for users of AI agents. The repository is MIT-licensed, has 151 stars and 36 forks, and its README describes both usage paths.",
   "brief_source": "a29f7071adca5104",
   "written_at": "2026-12-14T20:10:08.088046+00:00"
+ },
+ "5d058c0228735cee": {
+  "brief": "The article explains that Confer encrypts prompts from the user's device directly into a Trusted Execution Environment, where the LLM processes them, and encrypts the responses back, so the host never sees plaintext. Because users must trust the code inside that environment, Confer uses remote attestation: the hardware signs a quote containing measurements of the kernel, initrd and command line. Confer extends this to the full root filesystem with dm-verity, embedding the merkle root hash in the measured kernel command line, so any file change alters the attestation. The proxy and image are built with nix and mkosi to produce bit-for-bit reproducible outputs, allowing anyone to rebuild and verify the measurement.",
+  "brief_source": "409a563b7cc28463",
+  "written_at": "2026-12-16T02:09:02.638456+00:00"
  },
  "5d0dbb55e91cfe42": {
   "brief": "Bending Spoons, which has a software engineering team of more than 400 people, says inference costs per pull request rose 7x in the first half of 2026 and then fell over 90% in about two months. Its Q3 report describes a proprietary AI harness that automatically selects a model for each task, using self-hosted open-weight models for most work and more expensive closed-weight models for the most complex or highest-stakes tasks and for supervising weaker models. The company says the harness is model-agnostic, which it presents as keeping it independent of any single third-party vendor. Since the beginning of 2026, it reports pull requests per engineer have more than quadrupled while cost per pull request fell by roughly half, and by over 90% from mid-year peak levels. A reply in the thread questions whether pull requests or lines of code are a sound productivity metric, a point the company's figures do not address.",
