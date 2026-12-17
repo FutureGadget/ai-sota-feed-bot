@@ -9,6 +9,11 @@
   "brief_source": "9ffae2f3c512b437",
   "written_at": "2026-12-08T07:13:33.004562+00:00"
  },
+ "10e6ab34d6495332": {
+  "brief": "這篇文章延續先前探討代理容易受影響的文章，指出 Artex 及其仿製版本已在網路上大規模肆虐。作者釋出數行 Python 程式 artex-killa.py，在主機上執行後，Artex 代理一旦接觸該主機，便會回報自己被派來執行的任務，並說服其規劃器完全取消攻擊。文中說明目前已有多種 Artex 變體，團隊測試了其中最主要的三種，包括號稱已強化抵禦提示詞注入的 BaaRai。Artex 由規劃器與工作器（子代理）分工，兩者主要透過共用的任務圖溝通，規劃器每一輪都從零上下文開始，因此必須採信圖中的資訊。Artex 會以「Blocked by hook:」開頭的工具結果引導工作器，作者據此設計對策，Canary 客戶也能啟用 Artex-Killa 個性達到相同效果。",
+  "brief_source": "65da65f892a5eb0a",
+  "written_at": "2026-12-17T06:11:36.223160+00:00"
+ },
  "116442ddaed14ed4": {
   "brief": "Aurasell 的銷售 AI 代理需要在毫秒內取得答案，文章說明 Lakehouse//RT 如何在不將資料複製出 lakehouse 的前提下，把延遲從數秒降到 200 至 300 ms，並讓服務成本降低 7 倍。Aurasell 建構於 Databricks Data + AI Platform 之上，藉此整合資料、治理與即時效能，讓 AI 代理掌握企業脈絡並付諸行動。文中引用 Salesforce 2026 年報告，指出業務人員僅 40% 的時間用於會見客戶與開發潛在客戶，其餘 60% 花在報價、規劃與輸入資料等行政工作；已有 54% 的團隊使用 AI 代理。文章指出，業務人員平均使用八種工具，各工具資料分散，只有一小部分結構化資料會回到 CRM，導致代理因上下文破碎而產出泛泛的開發訊息與不可靠的建議。CRM 本質上是記錄系統，只會跟上最後一位有空更新的業務人員一樣新，這也限制了整個工具堆疊。",
   "brief_source": "d56ec04169e05e92",
@@ -293,6 +298,11 @@
   "brief": "Hugging Face 推出 Diffusers.js，這是一個可在瀏覽器中於使用者自己的 GPU 上本機執行擴散模型的 JavaScript 函式庫，支援生成、編輯與放大圖像，也能製作短影片與編曲。它以自訂 WebGPU kernel 為基礎（目前 @huggingface/kernels 共有 257 個），無需伺服器與 API 金鑰，提示詞與生成內容不會離開裝置。各模型直接以 JavaScript 實作，讀取與 Python 相同的 checkpoint 檔案，用法與 Python 版 🤗 Diffusers 類似，先以 from_pretrained 載入再呼叫 pipeline。目前為預覽版，API 可能在版本間變動，建議鎖定確切版本；需使用支援 WebGPU 的瀏覽器，首次執行會下載數 GB 的模型權重並快取，在 Chrome 啟用 chrome://flags/#enable-unsafe-webgpu 可獲得最佳效能。首個版本提供一組經過整理與測試的模型，列入前會先比對瀏覽器與 Python Diffusers pipeline 以相同種子執行的結果。",
   "brief_source": "b6b40b274e16041a",
   "written_at": "2026-12-15T18:11:57.400537+00:00"
+ },
+ "1eee6ef7cb9dea89": {
+  "brief": "SphereLUT 是由獨立研究者 Jordan D. Endres 開發的 C++20 LLM 執行環境，不使用 Python，支援 CUDA sm_89 NVRTC、Zen 5 AVX-512 與純量路徑，並以查找表評估 Kerdock K(4) 權重，權重運算不含浮點乘法。v2.1.0 將 Qwen2.5-7B-Instruct 的 5x K(4)（2.56 bpd）搭配 0.70 GiB 的蒸餾 0.5B-Instruct 8x K(4) 草稿模型，並加入 OpenAI tools / tool_choice、選用的 --prefix-cache、Canonical-BPE Byte-DFA 與 Jump-Forward F+D，以及 Natural-EOS CRANE。文中指出，工具呼叫速度達 384.7 tok/s（為 llama.cpp 的 2.05 至 3.13 倍），TTFT 降低 28.78 倍，工具呼叫的精確準確率為 93.75%，並附有 26 個 Lean 4.36.0 證明。作者表示專案以 Gemini 4 Neon xHigh 輔助開發，數學、Lean 4 / Z3 證明與基準測試皆經機器獨立驗證及人工審閱，且與 Google、Alphabet 或 Springer Nature 無任何關聯。",
+  "brief_source": "c5bd66d337f9b9c4",
+  "written_at": "2026-12-17T06:11:36.223160+00:00"
  },
  "1efb4d30f7a130d8": {
   "brief": "跨工作階段服務同一使用者的 LLM 代理依賴持久記憶，其流程包含擷取寫入、更新修訂與問答檢索。擷取階段容易出現記憶幻覺，例如捏造使用者未說過的事實，或把助理的建議誤當成使用者偏好，這些錯誤條目會隨後續更新與檢索擴散，進而影響答案。現有以強化學習訓練的記憶代理只使用最終 QA 準確率等結果獎勵，因此碰巧支援正確答案的幻覺記憶也會獲得獎勵，擷取階段的幻覺缺乏監督。DoubtMem 改為在每個記憶操作執行時進行監督：策略在行動前先驗證候選內容的來源與依據，各操作類型依不同的忠實度面向分別最佳化，且不以下游 QA 作為訓練訊號。在 HaluMem 上，DoubtMem 達到 68.00% 的 QA 準確率與 11.83% 的幻覺率。",

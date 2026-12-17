@@ -364,6 +364,11 @@
   "brief_source": "58f73036c2d30aa5",
   "written_at": "2026-12-09T01:09:50.915180+00:00"
  },
+ "3a5048df1adc4dab": {
+  "brief": "The paper proposes Remask to Repair, which ranks lines by suspicion, edits them first, and falls back to a full function rewrite only if no edit passes the visible tests. The authors give an exact decomposition showing the approach helps when accepted edits are right more often than rewrites on the same bugs. Built on masked diffusion language models, it locates suspicious lines via the model's own masked reconstruction and fills them with a length-free filler trained on bugs in its own correct programs, requiring no human repairs. On HumanEvalFix with a LLaDA code model, it repairs 69.7% of bugs at 9.9 sequential forwards, versus 58.5% at 22.2 for test-gated rewriting. The cascade also works with autoregressive models, reaching 93.9% with Qwen2.5-Coder-7B edits and up to five Instruct rewrites at 5.7 seconds per bug, against 93.3% and 14.9 seconds for rewriting alone.",
+  "brief_source": "3f56ead8496cce1e",
+  "written_at": "2026-12-17T06:09:52.198489+00:00"
+ },
  "3a93153485680d9c": {
   "brief": "The paper analyzes why existing LoRA mergers lose accuracy as tasks are added, attributing the interference to how adapter updates interact in activation space. It shows that activation-space Gram merging works because input directions ignored by every solo adapter act as implicit linear filters, which keeps the merged update inside the shared output space. Building on this, the authors propose SLR-Merge, a gradient-free method that calibrates on prompts and short self-generated answers and compresses within that output space into a single LoRA of any chosen rank. Across three language models and twelve tasks, it reportedly reaches state-of-the-art results for static single-LoRA merging and beats data-free dynamic routing. For engineers, it means serving one adapter instead of storing and routing many, while staying close to per-task adapter accuracy at a fraction of the storage.",
   "brief_source": "34322d90ed21390d",

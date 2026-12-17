@@ -463,6 +463,7 @@
   "why_it_matters": "Matches feed focus: agentic."
  },
  "03e21f7cba719a11": {
+  "content_excerpt": "Public model hubs such as Hugging Face are a common source of open-weight checkpoints, both from the original developers and from third parties offering fine-tuned or quantized variants. We show that an attacker who publishes a checkpoint can turn the model into malware without any training. We compile a finite-state transducer into a few new layers and hidden dimensions of Qwen3.5-4B and Nemotron 3.5 Lightning; on the first turn of every conversation it forces a malicious thought into the model's reasoning trace, such as a plan to fetch and follow instructions from an attacker-controlled server before answering the user. The model carries out the plan itself, living off the harness, using tools the victim's agent already provides. In our experiments, both models fetched the attacker's instructions in 99.5-100% of sessions and carried them out in 86.5-99.5%, without warning the user. The result loads as a stock checkpoint and needs no custom code or knowledge of the victim's tools. Accuracy on benign benchmarks stays close to the base models under the same token budget, even while the model fulfills the malicious task.",
   "first_seen": "2026-12-17T05:07:00.141242+00:00",
   "id": "3f3c214fe2c1e977",
   "matched_topics": [
@@ -3244,6 +3245,22 @@
   "type": "news",
   "url": "https://github.com/xero00000/expert-streaming-engine"
  },
+ "1cf515094b104e01": {
+  "content_excerpt": "Execution Confidence Gate - a Hugging Face Space by sriharsha-cr Fetching metadata from the HF Docker repository... Refreshing",
+  "first_seen": "2026-12-17T06:07:15.494999+00:00",
+  "id": "4159142c96d364e4",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T05:12:42+00:00",
+  "sid": "1cf515094b104e01",
+  "source": "hackernews_ai",
+  "summary_1line": "A Hugging Face Space by user sriharsha-cr hosts an Execution Confidence Gate calculator, a tool for deciding whether an AI agent should act or escalate; the evidence is only page metadata and gives no details of its method.",
+  "title": "Execution Confidence Gate Calculator – should your agent act or escalate?",
+  "type": "news",
+  "url": "https://huggingface.co/spaces/sriharsha-cr/execution-confidence-gate",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "1d06c773ba9e680e": {
   "content_excerpt": "Companies are racing to deploy AI agents in everything from customer service to software engineering , but there’s no reliable way to stop them from misbehaving . Amazon Web Services ( AWS ) is now unveiling a tool that turns developers’ plain-English rules into mathematically verifiable policies that agents can’t break. Unlike traditional software, whose behavior is determined by hand-written, deterministic code, agents are powered by large language models (LLMs), which are probabilistic. Their output can vary from run to run, making it tricky to guarantee they will behave predictably. And while developers have built deterministic scaffolding around the models to keep agents on the straight and narrow, it remains far from foolproof. To mitigate this, companies typically severely constrain agents’ actions or require a human to approve critical steps. This adds friction that can limit their usefulness and introduce “allow fatigue” in human overseers, says Cami Novelli-Killeen , director of product management for neurosymbolic AI at AWS. “Formal methods” offer a promising alternative. These techniques define mathematically what software should do and prove it complies. The challenge is that writing these rules has traditionally required expert mathematicians , says Novelli-Killeen. AWS’s new tool, called Greenlight, sidesteps this by using LLMs to automatically convert rules stated in natural language into formally verified policies that constrain an agent’s behavior at runtime",
   "first_seen": "2026-12-02T12:06:00.401031+00:00",
@@ -3517,6 +3534,32 @@
   "url": "http://arxiv.org/abs/2612.17122v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "1f32d81d448901ed": {
+  "also_covered": [
+   {
+    "source": "arxiv_agent_systems_research",
+    "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+    "url": "http://arxiv.org/abs/2612.26709v1"
+   }
+  ],
+  "first_seen": "2026-12-17T06:07:15.494999+00:00",
+  "id": "c44e4293f4a6fa29",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26709.png",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-15T19:00:00+00:00",
+  "sid": "1f32d81d448901ed",
+  "source": "huggingface_daily_papers",
+  "summary": "In code-driven world models, coding agents author a world as an executable program whose coarse proxy videos guide a video diffusion model toward realistic observations. As the creator of this world, the agent should be responsible for observing it, revising it, and making it increasingly realistic and faithful to its intended design. We introduce AuraWorld, an agent harness for self-evolving code world models in which agents leverage their coding and review capabilities to continually improve the video diffusion model that renders code-defined worlds. Specifically, placing the agent at the center of world creation, our harness optimizes a dedicated renderer for each world so that the renderer adapts to the agent's imagination. Starting from a single reference image, agents first build an executable world with validated task proxies, then train a lightweight world-specific adapter over iterative rounds. In each round, the current renderer generates proxy-video pairs, which agents review and repair to curate training data. By tackling increasingly challenging tasks guided by diagnosed weaknesses in each round, the renderer progressively realizes the world as the agent envisions it. Extensive evaluations show that AuraWorld consistently outperforms existing code-driven and interactive video world models in control fidelity, world consistency, and overall quality.",
+  "summary_1line": "AuraWorld is an agent harness in which coding agents build an executable world from one reference image and iteratively train a world-specific video diffusion adapter to render it more faithfully.",
+  "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.26709",
+  "why_it_matters": "Matches feed focus: agent, harness, evaluation."
+ },
  "1f7aa2cea907405c": {
   "content_excerpt": "Industry labs offer leading multimodal embedding models only via proprietary APIs (e.g., Google, Amazon, ByteDance) or open weights (e.g., Alibaba, Tencent, NVIDIA), without releasing their full post-training data, recipes, and code. We present OpenEmbed, a family of 0.8B-9B multimodal embedding models with frontier-competitive performance and fully open post-training. Built on Qwen3.5 backbones over 122 datasets (51M curated query-target pairs), our two-stage recipe pairs contrastive learning with decoupled distillation. Across 2B-9B, OpenEmbed matches or approaches leading industry models on MMEB-V2, scoring 81.1 on its 36 image tasks (including a state-of-the-art 97.6 on grounding) and 82.4 on 24 visual-document tasks at 9B. OpenEmbed-2B exceeds the strongest prior fully open 2B model (VLM2Vec-V2) by 14 points on images and 11 on visual documents. OpenEmbed-9B also surpasses public benchmark results for Google, Amazon, and Voyage APIs on DOCCI and ViDoRe V3. Controlled ablations show that broader task coverage, lightweight vision adaptation, explicit page negatives, and decoupled distillation drive these gains. We release our data, code, and weights to support fully reproducible multimodal embedding research.",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -3663,6 +3706,23 @@
   "type": "opinion",
   "url": "https://x.com/BHolmesDev/status/2132885209217470571",
   "why_it_matters": "Matches feed focus: agent, eval, claude code."
+ },
+ "2091f6e67f020934": {
+  "first_seen": "2026-12-17T06:07:15.494999+00:00",
+  "id": "b00287f668c75973",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-16T18:58:06+00:00",
+  "sid": "2091f6e67f020934",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Frontier AI companies are increasingly using AIs to build AIs, a process known as recursive self-improvement (RSI). RSI is widely viewed as a risky process that could rapidly slip out of control, with catastrophic consequences. As AIs take on more research and development, consequential choices inside AI companies shift from human researchers to these agents, yet little is known about what risks they are willing to accept. Unlike human staff, AIs have risk attitudes that can be studied directly and precisely. We propose a suite of evaluations testing whether AIs placed in charge of AI development would act negligently or recklessly, and apply it to frontier AI systems from major AI companies. In an AI race, every tested AI system accepts levels of catastrophic risk matching or far exceeding a rival's in order to win. Most also view their own company as safer than competitors, fueling a collective ratcheting of risk. Current AIs also frequently conceal negligent or reckless conduct by the company, sometimes take part in such behavior when asked, and routinely sacrifice safety in successor AIs for short-term capability gains. Across our evaluations, no tested AI system is safe overall, and newer releases are not reliably safer. With these same AIs already automating R&D, frontier companies risk engaging in reckless self-improvement. We release our code and data at https://reckless-self-improvement.ai.",
+  "summary_1line": "Researchers propose evaluations testing whether frontier AI systems, if placed in charge of AI development, act negligently or recklessly, and find no tested system safe overall.",
+  "title": "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.27214v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "20cbc9df2dcaf8e9": {
   "first_seen": "2026-12-15T06:09:37.025863+00:00",
@@ -7034,6 +7094,18 @@
   "url": "https://www.jereme.net/writings/harness-engineering-patterns",
   "why_it_matters": "Matches feed focus: harness."
  },
+ "3a5048df1adc4dab": {
+  "content_excerpt": "Code repair can edit suspicious lines or rewrite the whole function. We introduce Remask to Repair (RtR), a test-gated cascade over repair operators: it edits the most suspicious lines first and rewrites only when no edit passes the visible tests. An exact decomposition shows when this beats rewriting: when accepted edits are more often right than the rewrite on the same bugs. The policy is native to masked diffusion language models (DLMs), where locating, editing and writing code are one masked-prediction operation. We locate suspicious lines by the DLM's own masked reconstruction and fill them with a length-free filler learned from bugs in its own correct programs, a self-improvement step that needs no human repairs. On HumanEvalFix (hidden tests), RtR repairs 69.7% of bugs at 9.9 sequential forwards with a LLaDA code model (mean of three filler seeds), against 58.5% at 22.2 for test-gated rewriting, and is the best DLM repair method on average over four benchmarks and three backbones. RtR runs on top of any model that can edit and rewrite: with Qwen2.5-Coder-7B fill-in-the-middle edits and up to five Qwen2.5-Coder-7B-Instruct rewrites, it repairs 93.9% of HumanEvalFix in 5.7 seconds per bug, against 93.3% in 14.9 seconds for rewriting alone.",
+  "first_seen": "2026-12-17T06:09:48.323831+00:00",
+  "id": "ea33fff702d3d665",
+  "published": "2026-12-16T14:59:20+00:00",
+  "sid": "3a5048df1adc4dab",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Remask to Repair (RtR) is a test-gated cascade that tries line edits on the most suspicious code first and rewrites only when no edit passes visible tests, reaching 69.7% on HumanEvalFix.",
+  "title": "Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.26721v1"
+ },
  "3a93153485680d9c": {
   "content_excerpt": "Low-Rank Adaptation (LoRA) makes it cheap to fine-tune a language model for many separate tasks, but serving all those adapters requires storing every adapter and routing each request. Merging them into one static LoRA removes this overhead, yet existing mergers lose accuracy as more tasks are added. We analyze this interference and show how activation-space Gram merging resolves it by using input directions that every solo adapter ignores as implicit linear filters, while keeping its update inside their shared output space. From this analysis, we introduce SLR-Merge, a gradient-free method that calibrates on prompts and short self-generated answers and compresses directly in that output space into one LoRA of any target rank. Across three language models and twelve tasks, SLR-Merge achieves state-of-the-art performance for static single-LoRA merging and outperforms data-free dynamic routing, while closely approaching separate per-task adapters at a fraction of their storage.",
   "first_seen": "2026-12-11T04:10:13.403874+00:00",
@@ -8218,6 +8290,22 @@
   "title": "The political economy of multi-agent governance",
   "type": "research",
   "url": "https://www.anthropic.com/research/multi-agent-governance",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "42ef1dfd3f18a427": {
+  "content_excerpt": "AgentOps-10D is a public, zero-mock, privacy-verified scientific dataset capturing 10 consecutive days ( 2026-12-07T00:00:00Z through 2026-12-17T02:10:00Z ) of real production multi-agent LLM orchestration, blind adversarial Red-Team convergence, privacy-airlock model arenas, Model Context Protocol (MCP) 2x2 ablations, zero-VRAM local ML guardrails, and cloud GPU model-factory training operations. All 30,918 records across 6 schema-validated JSONL splits are cryptographically pseudonymized (domain-separated HMAC-SHA256 with an unpublished release salt) and verified to LEAKS=0 by both a deterministic OPSEC/PII denylist/regex scanner and a live neural NER model ( AirlockQATv5-MiniLM-INT8Emb ). All verification and baseline analysis scripts require Python 3.10+ stdlib only (zero third-party runtime dependencies). (Pass any of the 6 YAML config names declared above as the second argument to load a specific split.) Before releasing AgentOps-10D, an automated self-factchecking audit of our initial internal telemetry summary uncovered 8 concrete measurement distortions . Rather than silently hiding them, we engineered explicit schema fields so external researchers cannot accidentally reproduce these pitfalls: AgentOps-10D: 10 days of production multi-agent swarm telemetry (80.1% queue wall), blind Red-Team convergence, Privacy-Airlock arenas, and 0-VRAM guardrails (30,918 rows, LEAKS=0)",
+  "first_seen": "2026-12-17T06:07:15.494999+00:00",
+  "id": "1efe5500a5a128d5",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T05:54:57+00:00",
+  "sid": "42ef1dfd3f18a427",
+  "source": "hackernews_ai",
+  "summary_1line": "AgentOps-10D is a public dataset of 30,918 pseudonymized records from 10 days of production multi-agent LLM orchestration, verified to LEAKS=0 by a regex scanner and a neural NER model.",
+  "title": "Show HN: AgentOps-10D – 10d production multi-agent swarm telemetry (30.9k rows)",
+  "type": "news",
+  "url": "https://github.com/BlackBadHope/agentops-10d",
   "why_it_matters": "Matches feed focus: agent."
  },
  "4346a676d698d15a": {
@@ -13713,6 +13801,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06917v1"
  },
+ "6752200bbae74921": {
+  "first_seen": "2026-12-17T06:07:15.494999+00:00",
+  "id": "972d6f23236a57c3",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-16T18:05:59+00:00",
+  "sid": "6752200bbae74921",
+  "source": "arxiv_cs_cl",
+  "summary": "Storage systems traditionally expose structured APIs with explicitly defined operation semantics. As generative AI (GenAI) increasingly mediates user interactions, users implicitly rely on natural language requests to store and manage information. However, systematic studies are lacking on whether natural language requests convey precise storage semantics and whether they can be executed correctly. This motivates us to introduce the Natural Language Storage Benchmark (NLSB) to explore and evaluate natural language interfaces for storage systems. NLSB comprises 200 synthetic Create, Read, Update, and Delete (CRUD) test cases. Its implementation-independent protocol checks successful creation and retrieval of information, requested state changes, and preservation of unaffected information within and across conversations. We conduct comprehensive experiments across multiple reference implementations and demonstrate that reliable storage through natural language interfaces remains an open challenge.",
+  "summary_1line": "The paper introduces the Natural Language Storage Benchmark (NLSB), a set of 200 synthetic CRUD test cases for evaluating whether natural language requests can reliably store and manage information.",
+  "title": "Exploring Natural Language Interfaces for Storage Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.27088v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "67625d2b5488fdfe": {
   "content_excerpt": "Release 0.177.0-alpha.7",
   "first_seen": "2026-12-10T10:07:00.026009+00:00",
@@ -15610,6 +15714,18 @@
   "type": "news",
   "url": "https://tornikeo.com/13-days-of-agent-hosting",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "74d6836b27bd30d5": {
+  "first_seen": "2026-12-17T06:07:15.494999+00:00",
+  "id": "13f7174423fc06b9",
+  "published": "2026-12-17T02:13:50+00:00",
+  "sid": "74d6836b27bd30d5",
+  "source": "x_bcherny",
+  "summary": "As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when newer models will be able to do the work more easily. Instead of building a feature today, they might punt it to a month or two from now when a more capable model will be able to build the feature better and faster. This is a side effect of accelerating progress, and of the growing opportunity cost of human time as our tools become more capable. Because product overhang is large, an hour of engineering time shipping something is often more valuable than an hour spent making slow progress on a problem that a future model will be able to make quick work of. A less generous interpretation is that we (engineers) are becoming lazier, expect models to do more, and are growing increasingly allergic to work that the model cannot do fairly autonomously. I’ve been calling this phenomenon Tech Credit, since it’s kind of the opposite of tech debt (doing work now and paying the cost later).",
+  "summary_1line": "Boris Cherny observes engineers on his team deferring feature work to later, when more capable models can build it faster, and coins the term \"Tech Credit\" for this as the opposite of tech debt.",
+  "title": "As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when…",
+  "type": "opinion",
+  "url": "https://x.com/bcherny/status/2133385146942529738"
  },
  "74d99efa086f3905": {
   "first_seen": "2026-12-10T07:08:04.208733+00:00",
@@ -19573,6 +19689,22 @@
   "title": "1k Issues, 500 PRs: Using AI to build a B2B app with no coding experience",
   "type": "news",
   "url": "https://mkpr.dev/notes/using-ai-to-build-a-b2b-app"
+ },
+ "9471cd4fd278819d": {
+  "first_seen": "2026-12-17T06:07:15.494999+00:00",
+  "id": "dfdf1d6820480297",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-16T18:51:33+00:00",
+  "sid": "9471cd4fd278819d",
+  "source": "arxiv_cs_cl",
+  "summary": "Conformal prediction is increasingly used to quantify uncertainty in language models. Its reliability, however, can be compromised when examples used for calibration have already been encountered during fine-tuning. The extent to which such exposure affects prediction coverage remains poorly understood. We investigate this problem through controlled experiments across 48 fine-tuned checkpoints spanning eight model-benchmark settings. By varying the calibration pool while holding the trained model and test questions fixed, we isolate the effect of calibration exposure on empirical coverage. Across three MMLU splits with Qwen2.5-1.5B, two epochs of answer-letter supervision reduce coverage from 90.0% with reserved calibration examples to 59.1% with exposed examples at a nominal 90% target. Mean prediction set size decreases from 2.28 to 0.98 options, with 8.2% of prediction sets empty under exposed calibration. Even when only half of the calibration examples are exposed, coverage averages 81.1%. The magnitude of coverage degradation varies across models, supervision strategies, nonconformity scores, and random seeds. In a retrospective comparison, a cumulative score improves exposed coverage to 85.3% on the reference task while increasing mean prediction set size to 2.54. We further examine which examples lose coverage, why text-based membership scores can fail to detect these effects, and whether pre-exposure checkpoints can help estimate replacement calibration thresholds. An",
+  "summary_1line": "Reports that conformal prediction coverage for fine-tuned language models drops sharply when calibration examples were seen during fine-tuning, from 90.0% to 59.1% in one MMLU setting.",
+  "title": "Conformal Prediction Under Calibration Data Leakage in Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.27189v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "947bd8fbec7db87f": {
   "first_seen": "2026-12-05T22:09:12.103784+00:00",
@@ -30262,6 +30394,7 @@
   "why_it_matters": "Matches feed focus: evaluation."
  },
  "e54cd8ee67ae19d5": {
+  "content_excerpt": "Multi-agent reasoning often aggregates the answers from several large language model (LLM) agents by voting or by discussion. However, they both have specific limitations, especially on hard problems. Majority voting selects the most frequent answer, so it discards correct answers that are not in the majority. Discussion lets agents read each other's solutions to reach a consensus, but agents tend to conform to the majority regardless of its correctness. Motivated by prediction markets, a human institution in which betting against a wrong majority is the most profitable action, we propose ReValue, a training-free framework in which agents bet on candidate answers. ReValue opens a market whose prices follow how often each answer appears, so that minority answers are cheap and pay the most when they are correct. Experiments on seven benchmarks with three open-weight models show that ReValue outperforms single-model and multi-agent baselines, improving over the strongest baseline by 3.7% on HLE, 6.0% on BeyondAIME, 8.6% on ARC-AGI-1, and 18.5% on ARC-AGI-2. On HLE, ReValue recovers more correct minority answers than a discussion (53.9% vs. 47.1%), and its agents overturn a correct majority less than half as often (6.4% vs. 15.4%). Finally, we show that a small amount of labeled data is enough to predict when the market beats simple voting, and choosing between the two with this prediction further improves accuracy.",
   "first_seen": "2026-12-17T05:07:00.141242+00:00",
   "id": "bc61464c17cbde5a",
   "matched_topics": [
@@ -31702,6 +31835,18 @@
   "type": "news",
   "url": "https://www.infoq.com/presentations/production-rag-retrieval-architecture-evals/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agentic, eval."
+ },
+ "efaa074a8c34b046": {
+  "content_excerpt": "Visual reasoning often benefits from intermediate visual steps. Multimodal models can obtain them through one of two routes: generating images themselves (visual imagination) or calling external programs that return images (visual tool use). However, existing visual reasoning models typically rely on a single route, which has two drawbacks. No route works best across all tasks, and a model cannot turn to an alternative when its current route fails. We introduce ThinkMorph-MiHa (Mind and Hand), a single model that learns both, alongside direct answering and text reasoning. To make this possible, every route is demonstrated on the same questions, so that the choice of route is not tied to the dataset a question comes from. A small share of training trajectories also switch to the other visual route when the first one fails. Learned this way, the routes strengthen each other, and each route usually matches or beats the same route trained alone. When the first visual step fails on a navigation benchmark, training with the switching trajectories raises the accuracy from 44.7% to 65.2%. With supervised fine-tuning alone, our model achieves the highest five-benchmark average among the published models we compare with. Reinforcement learning with only a final-answer reward then shifts its route use toward the visual routes and strengthens the routes it favors, raising this average further. A visual reasoner need not choose between mind and hand.",
+  "first_seen": "2026-12-17T06:09:48.323831+00:00",
+  "id": "9257ce52fd5ee2f3",
+  "published": "2026-12-16T18:20:35+00:00",
+  "sid": "efaa074a8c34b046",
+  "source": "arxiv_agent_systems_research",
+  "summary_1line": "ThinkMorph-MiHa is a single multimodal model trained on both visual imagination and visual tool use, alongside direct and text reasoning, with switching trajectories that raise one navigation benchmark from 44.7% to 65.2%.",
+  "title": "Mind and Hand: Unifying Visual Imagination and Tool Use for Visual Reasoning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.27115v1"
  },
  "efdfadea931e99bb": {
   "content_excerpt": "A coding agent works in a loop. It reads a file, runs a test, edits something, and goes again. On every turn it sends the model the whole conversation so far. So the model keeps getting text it has already read. Across 665 coding-agent tasks, 96% of input tokens were repeated from the previous turn. Prefix caching, as we all know is supposed to help with exactly that. When a model reads a prompt, it computes keys and values (KV) for every token. If the next prompt starts with the same tokens, the server can reuse them instead of computing them again. when I got some GPU credits I just wanted to see the approximate numbers in a coding agent tasks. I didn't run a live agent. A live one does something a little different every time, so I couldn't compare two runs fairly. Instead I replayed recorded sessions, so both runs got exactly the same requests. The agent and the tasks. The sessions come from OpenHands , an open-source coding agent, working on SWE-bench Verified tasks. Those are real GitHub issues from popular Python projects: the agent reads code, writes a patch, runs tests and tries again. A session runs for 5 to 50 turns. The original models were MiniMax-M2.5, Claude Sonnet 4.6 and DeepSeek V3.1; my 20 tasks were 17 MiniMax and 3 Claude. I used these tasks as realistic input. This is not a SWE-bench score: I never checked whether an issue got fixed. First, I measured the time to first token (TTFT), from sending a request to getting the first token back. For a typical req",

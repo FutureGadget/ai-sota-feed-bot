@@ -94,6 +94,11 @@
   "brief_source": "a2a3308d9d81d437",
   "written_at": "2026-12-09T18:10:40.638955+00:00"
  },
+ "42ef1dfd3f18a427": {
+  "brief": "The release covers ten consecutive days of production multi-agent LLM activity from 2026-12-07 to 2026-12-17, spanning orchestration, blind Red-Team convergence, privacy-airlock model arenas, Model Context Protocol 2x2 ablations, zero-VRAM local ML guardrails, and cloud GPU model-factory training. The 30,918 records are split across six schema-validated JSONL files and pseudonymized with domain-separated HMAC-SHA256 under an unpublished salt. Both a deterministic OPSEC/PII scanner and the AirlockQATv5-MiniLM-INT8Emb NER model were used to verify zero leaks. The verification and baseline scripts need only Python 3.10+ standard library. Before release, the authors' self-audit found eight measurement distortions, which they encoded as explicit schema fields so researchers can avoid reproducing them.",
+  "brief_source": "e675ae53141773eb",
+  "written_at": "2026-12-17T06:09:39.956732+00:00"
+ },
  "4346a676d698d15a": {
   "brief": "Developers can now send a system_input step before a user_input at any turn to add system instruction or tool changes, and it carries the same authority as the top-level system instruction. Earlier turns stay cached because the new step appends at the current turn boundary, and the top-level system_instruction and tools list should be kept unchanged across turns. Each system_input stays active for the rest of the session, and when newer instructions conflict with earlier ones the model favors the most recent. For tools, the article recommends using added_tools and removed_tools to change which function tools are available, since changing the top-level tools list breaks the cache; MCP server tools are not yet supported this way. Multi-turn traces become easier to audit because each system_input appears in order in client.interactions.get output.",
   "brief_source": "7977e579e18f249c",

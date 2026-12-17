@@ -199,6 +199,11 @@
   "brief_source": "428696d69180250d",
   "written_at": "2026-12-11T03:14:42.260959+00:00"
  },
+ "993634218a19fe4c": {
+  "brief": "Keyhole 是從零以 Rust 開發的推論引擎，目標是執行超出 GPU 記憶體容量的 mixture-of-experts 模型。在 16 GB Radeon 搭配 32 GB RAM 的 PC 上，Qwen4-35B-A3B 的生成速度為 252 tok/s，讀取 100,000 token 提示詞的速度為 1,445 tok/s；1,250 億權重、檔案大小 102 GB 的 Qwen3.8-Flash-Next 則為 52 tok/s。專案附有可下載模型、啟動引擎並讓模型在使用者資料夾中工作的應用程式。作者與 Vulkan 上的 llama.cpp b13358 比較，並列出各項數字的指令與其他 PC 的結果，例如 RX 9070 XT 搭配 Ryzen 7 9800X3D 為 309.3 tok/s。其做法是讓每個 token 所需的少數專家隨時就近可用而不必等待；Flash-Next 的預設模式會替只存在 SSD 的專家做替代，在 249 個位置中有 233 至 244 個維持相同的最可能 token。測試僅在 Windows 11 與 16 GB AMD 顯示卡上驗證，其他環境尚未確認。",
+  "brief_source": "4deabe5868017a94",
+  "written_at": "2026-12-17T06:11:36.223160+00:00"
+ },
  "99cdd4eb137f25ef": {
   "brief": "open-daytona 是 andylizf 在 GitHub 上發布的開源專案，採用 Apache-2.0 授權，作者為普林斯頓大學的 Zhifei Li。它能在一般 Slurm 作業內執行隔離的 Linux 沙箱，供代理式強化學習使用，不需 root 權限，也不需 Docker。沙箱透過與 Daytona 相容的 API 提供服務，可直接搭配未經修改的 daytona 2.3.0 SDK。專案採用無 root 的 gVisor，並提供閘道、節點服務、Slurm 腳本與代理技能等目錄。README 說明這是以代理為核心的儲存庫，Claude Code、Codex 等程式碼代理可依 AGENTS.md 的規則在叢集上部署資源池。專案與 Daytona Platforms, Inc. 無關聯，也未獲其背書。",
   "brief_source": "38fd044c6d076fab",
