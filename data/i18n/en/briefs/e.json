@@ -469,6 +469,11 @@
   "brief_source": "2ebb9eb2d0ae8867",
   "written_at": "2026-12-04T05:09:30.634282+00:00"
  },
+ "ee706ac258555a12": {
+  "brief": "IBM retrained the Decision adapter for Granite 4.1 8B and 30B using a new objective that rewards ranking the correct option first and producing probabilities that match the model's confidence. On the Jev Decision Index, the 30B LoRA rose from 53.8 to 67.6 and the 8B LoRA from 48.2 to 64.4, with similar gains for the aLoRA versions. The adapter can be called through vLLM's newly supported /v1/systemone endpoint, which returns calibrated probabilities for each labelled option without prompt engineering or custom readout code. Engineers can also use the Decision aLoRA in live chat, where it activates on the user turn carrying the question and lets earlier turns share a prompt cache with the main model. The article describes AskIBM, which routes about 20,000 daily chats and currently uses Claude Sonnet 5 at a median of 8.5 seconds per routing call, and reports that a composed Granite Switch 4.1 8B model was tested as a faster alternative on one GPU.",
+  "brief_source": "645cb731bac6909b",
+  "written_at": "2026-12-17T19:09:32.203275+00:00"
+ },
  "ee7f4ee70697233b": {
   "brief": "The authors argue that language models keep a persistent tendency to give plausible but unsupported answers, even with error-free training data and explicit abstention examples, which they call overcommitment. Their method, UnCommit, identifies a low-dimensional representation subspace where this tendency can be separated from legitimate answering and general instruction-following. It then trains a small LoRA adapter to steer overcommitted representations toward abstention while keeping desired behaviours intact. Across dense and Mixture-of-Experts models and several benchmarks, the approach lowers the false commitment rate by 9.6 percentage points relative to the strongest baseline. It also reduces hallucinated responses on unseen factual benchmarks while largely preserving correct answering.",
   "brief_source": "48f1de24774ad977",
