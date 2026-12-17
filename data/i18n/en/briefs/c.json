@@ -309,6 +309,11 @@
   "brief_source": "170c658dd3167890",
   "written_at": "2026-12-15T06:12:34.746967+00:00"
  },
+ "c9d99decfff83b38": {
+  "brief": "Attackers gave stolen maintainer access to an ARTEX agent, which pushed six unsigned commits straight to main on PKU-Alignment/safe-rlhf as calico-1226, a past contributor. One commit added a workflow that wrote secrets, the job's GITHUB_TOKEN and an OIDC token into the agent's directory, and a later workflow run succeeded in 40 seconds and copied every readable GitHub Actions secret to an attacker-controlled machine. The commits also added workflows to Sakura-Path/leiyu under the account of Tianhao Huang, though SafeDep cannot confirm whether those ran. The working-directory path in the commits matches the ARTEX source code line by line, which identifies the tool used. Engineers who run CI on repositories with stored secrets should audit unsigned pushes to protected branches and workflows that can read all secrets.",
+  "brief_source": "fa8307cbfb6c996a",
+  "written_at": "2026-12-17T13:09:14.290392+00:00"
+ },
  "c9dade4125d1ce56": {
   "brief": "Retrieval evaluations that rely on one or a few LLM relevance judges usually build confidence intervals by resampling only queries, which keeps the judges fixed. The authors instead resample the judge layer from a reference pool kept separate from the test panel, targeting the system difference under a stated pool of 33 LLMJudge runs from seven teams on TREC DL 2023. In pre-specified tests with one judge and 10 to 25 queries, the query-only interval covered the pool difference 0.84 to 0.89 of the time, while the reference-pool interval covered it 0.98 to 0.99 of the time. Post hoc analyses using reference judges from other teams or other model families on TREC DL 2020 and 2019 gave average coverage of 0.92 to 0.97, exceeding the query interval at every panel size tested, at the cost of wider intervals. The authors recommend that evaluations name the judge pool and report a reference-pool interval, and that released per-judge labels be kept so later comparisons can resample the judge layer.",
   "brief_source": "6ea224e69d83e1c3",
