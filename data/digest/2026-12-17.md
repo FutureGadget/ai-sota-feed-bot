@@ -5,131 +5,125 @@ Focus: AI Platform Engineering
 ## 1. PaperDraw: PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/xzx34/PaperDraw
-- Score: 4.125 | Reliability: 1.0
+- Score: 3.992 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness, codex.
 
-## 2. Skydive Duo: Bridge, Don't Swallow -- A Differentiable Latent Harness for Frozen-LM Multimodality and Full-Duplex Speech
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.27098v1
-- Score: 2.916 | Reliability: 1.0
-- Why it matters: Matches feed focus: harness.
-
-## 3. Do Language Models Cite What They Say? Evidence from ViOMuRe, a Vietnamese Benchmark for Citation-Grounded Question Answering
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.27085v1
-- Score: 2.914 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 4. [AINews] GPT-6.3 Unshreds Paper and Shreds Minds
-- Type: news | Source: latent_space
-- URL: https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/
-- Score: 2.701 | Reliability: 1.0
-- Why it matters: 
-
-## 5. As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when…
-- Type: opinion | Source: x_bcherny
-- URL: https://x.com/bcherny/status/2133385146942529738
-- Score: 2.668 | Reliability: 0.9
-- Why it matters: 
-
-## 6. Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x
-- Score: 2.645 | Reliability: 1.0
-- Why it matters: 
-
-## 7. Act to See: Evolving Articulated Memory for Vision-Language Manipulation
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.27082v1
-- Score: 2.635 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 8. Agent eval gates: From PR to production sizing
-- Type: opinion | Source: x_googlecloudtech
-- URL: https://x.com/GoogleCloudTech/status/2133265804770619735
-- Score: 2.619 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
-
-## 9. Gemini Decision 2: A frontier decision model
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/
-- Score: 2.61 | Reliability: 1.0
-- Why it matters: 
-
-## 10. Our first model!
-- Type: opinion | Source: x_hwchase17
-- URL: https://x.com/hwchase17/status/2133260418638622734
-- Score: 2.602 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 11. Your Software Factory Is Continuous Delivery | Bryan Finster, ACI Worldwide
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/QZ0YH0QQjV8
-- Score: 2.467 | Reliability: 0.75
-- Why it matters: Matches feed focus: agent.
-
-## 12. claude-code v2.1.349
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.349
-- Score: 2.433 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 13. How Google overcame innovators dilemma | Inside Google's successful new AI strategy
-- Type: video | Source: lennys_podcast
-- URL: https://youtu.be/fWtz2rP38vs
-- Score: 2.166 | Reliability: 0.792
-- Why it matters: Matches feed focus: agent.
-
-## 14. Unhobbling agent harnesses
-- Type: news | Source: claude_dev_blog
-- URL: https://claude.dev/blog/unhobbling-agent-harnesses/
-- Score: 2.13 | Reliability: 1.0
+## 2. MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.27067v1
+- Score: 3.382 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness.
 
-## 15. Windows Sandboxes: a window into the software that powers the world
-- Type: news | Source: modal_blog
-- URL: https://modal.com/blog/windows-sandboxes-available-beta
-- Score: 1.948 | Reliability: 1.0
+## 3. Fast Weight External Memory
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.27029v1
+- Score: 3.265 | Reliability: 1.0
 - Why it matters: 
+
+## 4. In case you missed it: we launched the Gemini Decisions API 2 days ago.
+- Type: opinion | Source: x__philschmid
+- URL: https://x.com/_philschmid/status/2133468323325325703
+- Score: 3.204 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 5. ExpertFetch: An Autonomous Engine for Predictive Prefetching and Deterministic Caching in LLMs
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.27039v1
+- Score: 3.05 | Reliability: 1.0
+- Why it matters: 
+
+## 6. [AINews] GPT-6.3 Unshreds Paper and Shreds Minds
+- Type: news | Source: latent_space
+- URL: https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/
+- Score: 2.69 | Reliability: 1.0
+- Why it matters: 
+
+## 7. How agent harnesses reduce political censorship in open-weight models
+- Type: news | Source: modal_blog
+- URL: https://modal.com/blog/what-happens-to-political-censorship-inside-an-agent-harness
+- Score: 2.671 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 8. As models have gotten smarter, a new thing I have noticed is people on the team deferring work to the future, when…
+- Type: opinion | Source: x_bcherny
+- URL: https://x.com/bcherny/status/2133385146942529738
+- Score: 2.568 | Reliability: 0.9
+- Why it matters: 
+
+## 9. the goal of agents shouldn't be to automate creativity, but to enable entirely new creative processes
+- Type: opinion | Source: x_trq212
+- URL: https://x.com/trq212/status/2133367730829152601
+- Score: 2.567 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, codex.
+
+## 10. claude-code v2.1.348
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.348
+- Score: 2.382 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
+
+## 11. Safety Handshakes: Bidirectional Assurances for Hierarchical Embodied Systems
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.27056v1
+- Score: 2.929 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
+
+## 12. Unhobbling agent harnesses
+- Type: news | Source: claude_dev_blog
+- URL: https://claude.dev/blog/unhobbling-agent-harnesses/
+- Score: 2.12 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 13. Accurate, robust transcription for real-world audio
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/
+- Score: 2.093 | Reliability: 1.0
+- Why it matters: 
+
+## 14. langgraph==1.3.4
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.4
+- Score: 1.979 | Reliability: 1.0
+- Why it matters: 
+
+## 15. A Language For Nobody
+- Type: news | Source: armin_ronacher
+- URL: https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/
+- Score: 1.923 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, codex.
 
 ## 16. Our PRs doubled every 45 days. Here's how code review kept up.
 - Type: news | Source: claude_dev_blog
 - URL: https://claude.dev/blog/our-prs-doubled-every-45-days/
-- Score: 1.904 | Reliability: 1.0
+- Score: 1.895 | Reliability: 1.0
 - Why it matters: Matches feed focus: claude code.
 
-## 17. langgraph-cli==0.5.2
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.2
-- Score: 1.858 | Reliability: 1.0
-- Why it matters: 
-
-## 18. claude-agent-sdk-python v0.2.197
+## 17. claude-agent-sdk-python v0.2.196
 - Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.197
-- Score: 1.8 | Reliability: 1.0
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.196
+- Score: 1.771 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 19. codex 0.179.0-alpha.5
+## 18. codex 0.180.0-alpha.2
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.5
-- Score: 1.724 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2
+- Score: 1.754 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 20. A more helpful creative agent in Google Flow
-- Type: news | Source: google_ai_blog
-- URL: https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/
-- Score: 1.337 | Reliability: 1.0
+## 19. When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick
+- Type: news | Source: aws_ml_blog
+- URL: https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/
+- Score: 1.244 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 21. tencent/LIVoice-Simul-4B released on Hugging Face
+## 20. tencent/LIVoice-Simul-4B released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/LIVoice-Simul-4B
-- Score: 1.25 | Reliability: 1.0
+- Score: 1.242 | Reliability: 1.0
 - Why it matters: 
 
-## 22. proto-v0.7.0: vllm-proto 0.7.0
+## 21. proto-v0.7.0: vllm-proto 0.7.0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/proto-v0.7.0
-- Score: 1.01 | Reliability: 1.0
+- Score: 0.998 | Reliability: 1.0
 - Why it matters:
