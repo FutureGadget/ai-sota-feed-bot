@@ -3077,6 +3077,22 @@
   "url": "https://x.com/hwchase17/status/2131144436881223877",
   "why_it_matters": "Matches feed focus: agent, harness, eval."
  },
+ "1b7a5314b6c4da9b": {
+  "first_seen": "2026-12-17T07:07:12.189865+00:00",
+  "id": "8974df50d095650b",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-16T18:16:10+00:00",
+  "sid": "1b7a5314b6c4da9b",
+  "source": "arxiv_cs_cl",
+  "summary": "Synthesizing tabular data sets with structured columns (numerical and categorical) alongside free-text columns (unconstrained-length text) presents challenges in fidelity, privacy, and computational and monetary cost. Privacy risks often restrict sharing or analysis of such data. Existing large language model (LLM)-based approaches do not resolve these risks, exposing sensitive records during training or inference, and are themselves suboptimal for structured-data generation. We introduce Neighborhood-Informed Free-text Tabular Synthesis (NIFTSy), a privacy-aware, training-free, modular framework that separates structured synthesis from free-text generation. A differentially private non-parametric Gaussian copula generates structured columns independently, while an LLM module synthesizes free text using retrieved examples that serve as few-shot context, shaping length, vocabulary, style, and content without fine-tuning on each data set or accessing sensitive records. NIFTSy supports the generation of diverse free-text column types with the use of local or hosted LLMs. Across nine data sets, NIFTSy generally achieves higher structured fidelity than the evaluated fine-tuned LLM baseline. Retrieved examples outperform random and no examples in distribution and consistency with the structured attributes. Our evaluation reveals trade-offs across metrics and substantial variation among LLM judges, highlighting the need for complementary measures and multiple judges to assess synthe",
+  "summary_1line": "NIFTSy is a training-free framework that pairs a differentially private Gaussian copula for structured columns with retrieved-example few-shot LLM generation for free-text columns, tested across nine data sets.",
+  "title": "NIFTSy: Combining Private Tabular Synthesis with Context-Aware Language Model-Generated Tex",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.27110v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "1bab2b05a44c8db6": {
   "content_excerpt": "Clustering is a fundamental operation in statistics and data science. It has recently been shown that in high-dimensional, high-noise regimes, Lloyd's widely used algorithm cannot improve on its initial partition with high probability. Hartigan's algorithm is a greedy alternative that does not suffer from the same pathology but, unlike Lloyd's algorithm, has to iterate sample-by-sample. To exploit the parallelism of Lloyd-style batch updates, we investigate whether Hartigan's reassignment criterion can be applied to multiple samples at once. Such iterations do not inherit the monotonicity of Lloyd's and Hartigan's algorithms; empirically, applying Hartigan's reassignment criterion to all samples at once is prone to several types of failures. We propose Hogwild Hartigan, which applies Hartigan's reassignment criterion to mini-batches. In our synthetic experiments, a GPU-parallelized Hogwild Hartigan achieves normalized mutual information comparable to that of a Hartigan's algorithm CPU baseline, with runtime speedups on the order of 100-fold in computationally intensive regimes.",
   "first_seen": "2026-12-17T00:07:42.133574+00:00",
@@ -9599,6 +9615,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.02240v1"
  },
+ "4a46d59f35cd41f3": {
+  "first_seen": "2026-12-17T07:07:12.189865+00:00",
+  "id": "4c4bc6e9a250e91f",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-16T18:10:16+00:00",
+  "sid": "4a46d59f35cd41f3",
+  "source": "arxiv_cs_ai",
+  "summary": "Single-target benchmarks offer limited insight into how LLM-based penetration testing agents combine exploration and exploitation across hosts. We present CyberMaze, a framework that automatically converts existing vulnerable environments into reusable capture-the-flag (CTF) challenges. It assembles them into multi-host scenarios with configurable topologies and access dependencies and collects execution traces from both the agent and its environment. We use CyberMaze with DeepSeek V4.1 Flash to generate CTF challenges from 50 vulnerable environments. We then evaluate OpenCode with the same model in controlled scenarios that vary one factor at a time. The agent writes scripts to automate repetitive traversal and exploitation, avoids cycles, and backtracks when a route is blocked. Decoy hosts increase exploration effort, and discovering credentials before the corresponding hosts are reachable can hinder scripted traversal. To test how well the agent combines these capabilities, we select four targets it consistently solves in isolation and embed them in heterogeneous mazes. We add side branches to increase maze size while preserving the original access dependencies. Flag retrieval falls from 12 of 12 runs in isolation to 10 of 12 in 10-host mazes and 4 of 12 in 30-host mazes. Across maze sizes, execution traces show that the agent reaches the flag host in 13 of the 20 failed CTF-maze runs. Success in isolation can therefore overstate how reliably an agent recovers flags across",
+  "summary_1line": "CyberMaze is a framework that turns existing vulnerable environments into multi-host capture-the-flag scenarios for evaluating LLM penetration testing agents, and shows flag retrieval drops as maze size grows.",
+  "title": "CyberMaze: Automatically Crafting Multi-Host CTF Scenarios for AI Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.27096v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "4ad0871203b8c5a7": {
   "content_excerpt": "End-of-turn detectors decide when a caller has finished speaking. We train one architecture, a fine-tuned Whisper-tiny encoder fused with the Smart Turn v3.2 score, on seven sources (eot-bench's own calls in other languages, task-call, casual, meeting and synthetic corpora), which also differ in labels and channel. We test on eot-bench and on 4,303 customer turns from independent, role-played call-centre dialogues (AppTek), with a decision rule fixed in advance. In English, the model trained on eot-bench's source beats all four outside sources on eot-bench (SpokenWOZ +388 ms [86, 675] at a 5% false-cutoff budget). On AppTek at 5% its lead over task-call speech is not detectable (-48 ms [-192, 13]), so our pre-declared hypothesis is not supported; at 10% the lead is small but detectable (+47 ms [24, 79]). Casual and meeting corpora trail by 222 to 252 ms at 5%, less for two of them in a post-hoc rerun with a matched recipe and three seeds. On the 1,888 English rows that eot-bench v1.1 added, a post-hoc test shows the lead over SpokenWOZ again (+258 ms [105, 418]), mostly on accented turns; it cannot tell a pipeline effect from an advantage on agent-directed speech. NVT-Ext, trained only on outside data but selected on earlier eot-bench rows, is sixth of 16 systems on those new rows and fourth at 5% on all v1.1 English rows; its text models need about 250 ms of GPU time per new word, which the benchmark does not charge. Benchmark gains should be confirmed on calls recorded thro",
   "first_seen": "2026-12-11T05:06:22.366329+00:00",
@@ -9993,13 +10026,18 @@
   "content_excerpt": "GitHub - erick-hj010/muse-self-guide: 把 Muse 用成班子：一个技能装上，她自己盘点、逐个问确认、一步步落地立班子，再逐个推荐安装可选技能，每日自升级等主人审核。 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for dev",
   "first_seen": "2026-12-17T00:07:42.133574+00:00",
   "id": "2377fc9aeb715adf",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-16T14:14:36.000198+00:00",
   "sid": "4d22f3e7b5ee9e8a",
   "source": "skill_radar_launches",
+  "summary": "把 Muse 用成班子：一个技能装上，她自己盘点、逐个问确认、一步步落地立班子，再逐个推荐安装可选技能，每日自升级等主人审核。 New agent skill repository on GitHub: erick-hj010/muse-self-guide, created 2026-12-13. 152 stars in 3 days (46 a day). 1 skill: muse-self-guide. License: MIT.",
   "summary_1line": "The muse-self-guide repository on GitHub is a public Chinese-language agent skill that, once installed, has Muse inventory itself, confirm steps with the owner, set up a team, and recommend optional skills.",
   "title": "muse-self-guide: 把 Muse 用成班子：一个技能装上，她自己盘点、逐个问确认、一步步落地立班子，再逐个推荐安装可选技能，每日自升级等主人审核",
   "type": "news",
-  "url": "https://github.com/erick-hj010/muse-self-guide"
+  "url": "https://github.com/erick-hj010/muse-self-guide",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "4d233fcb8e8623e4": {
   "content_excerpt": "While a robot's low-level controls run on board, the AI models driving them often can't. Vision-Language-Action models (VLAs) are currently the standard for this kind of task, effectively being the \"brain\" of the robot. All of these compete for computing and memory on a board already busy enough running the controller's stack (movement, perception, energy management etc.). The cloud is the usual workaround, but it ties every decision to a network link that adds delay and can drop out. Our solution? Ash, a compact VLA built by applying our CompactifAI technology to π0.5, one of the leading open-source robotic models pioneered by Physical Intelligence. It comes in two versions, Ash-Droid and Ash-Libero, both about 60% smaller than the original. Each scores higher on public benchmarks and runs in 40-50% less time with half the memory. Most importantly, it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory. * With stock PyTorch and TensorRT on JetPack 6.2.1, at full precision. See the speed section for details. Benchmark scores are from our own runs of both models. The parameter count of π0.5 is that of its released checkpoint. Latency is with TensorRT; where the original has two values, they are its DROID and LIBERO versions. A language model can live in a data center. A robot model usually cannot. It has to answer several times per second, on the computer inside the robot, next to the cameras and the motors. The best open robot models we",
@@ -10947,6 +10985,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06311v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "540d45359c4a40b4": {
+  "content_excerpt": "FundSpec is an open standard for publishing investment criteria so AI agents can match founders with investors, using information published directly by the investors themselves. FundSpec is a proposed convention, open for comment. No agent is known to read these files by default yet, the path is not registered with IANA, and nobody verifies what a profile claims. Fill in the generator . Six fields are required: version, name, website, investor type, status and the date you last reviewed it. Everything else is optional. Or let your coding agent do it . Serve the file over HTTPS from your own domain, at one fixed path. If your website builder cannot do that, a link tag on your home page works too. Change the round and see how it compares with a published profile. Each line names the published field it rests on. Where the profile does not settle a question, the answer is “confirm”, not a guess. The investors are fictional. Shown for context only. Profiles publish a check range, so this is never compared. USD 500,000 is within the published range of USD 250,000 to USD 1,500,000, bounds included. Exclusions are free text and cannot be compared mechanically. Read them against the company. The investor welcomes unsolicited approaches at its published application URL. https://halcyon.example/pitch (fictional) The investor lists 4 investments: 3 active and 1 past. 2 share a sector with the company: Tallyfold Example (active), Ledgerline Example (past). That can be a sign of interest o",
+  "first_seen": "2026-12-17T07:07:12.189865+00:00",
+  "id": "05f46b12b4a051ea",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T06:26:46+00:00",
+  "sid": "540d45359c4a40b4",
+  "source": "hackernews_ai",
+  "summary_1line": "FundSpec is a proposed open standard, open for comment, that lets investors publish investment criteria in a file so AI agents can match them with founders.",
+  "title": "Help AI agents find the right investors",
+  "type": "news",
+  "url": "https://fundspec.org",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "54355ff6fdced226": {
   "content_excerpt": "You say what the business needs. ACTAVA agent cloud does the rest: it builds the agents, proves every version and runs them in production. “A phone line for my clinic that books new patients , and texts them only after I approve .” actava-cloud One connector carries each call with your key, and keeps nothing: no key, no org data, no session. Each new version is benchmarked against the live one on",
@@ -15452,6 +15506,18 @@
   "title": "The AI that logged in as me",
   "type": "news",
   "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy"
+ },
+ "72038bdf5e6193d0": {
+  "content_excerpt": "Local codebase intelligence for AI coding tools—and the developers who use them. AI coding tools (Claude Code, OpenCode, Copilot CLI) need a lot of information about your code before they can change it safely: what calls this method, what implements this interface, which other repositories depend on this file, which files usually change together, which tests to run, and why the build failed. Today they gather it with grep , file reads, and raw build logs, which cannot tell overloads apart, do not follow inheritance or other repositories, and do not see git history. dx answers those questions directly, from a local index of your code, compiled classes, build files, and git history. Every answer starts with a # header that says how far to trust it ( exact , import-resolved , syntax , name-match , git , detected , convention ). It also builds a self-contained, shareable offline HTML report ( dx insights report ) that lets you visually inspect hotspots, code age, complexity trends, dependency graphs, hidden git coupling, ownership and bus factor, and multi-repo version skew across your repositories. Everything runs on your laptop: no remote server, no cloud, no account. In live benchmarks across 15 models from 8 makers (identical prompts, never mentioning dx ), dx lowered cost or tokens on 13/15 models (median 14% lower , up to 68% cheaper / 42% fewer tokens ), raised accuracy on 11/15 (reaching 90%–99% ), and ran faster on 9/15 (up to 47% faster ). The package installs two ident",
+  "first_seen": "2026-12-17T07:07:12.189865+00:00",
+  "id": "ae325c95b6ed8cb1",
+  "published": "2026-12-17T06:50:53+00:00",
+  "sid": "72038bdf5e6193d0",
+  "source": "hackernews_ai",
+  "summary_1line": "dx is a local, offline tool that indexes source code, compiled classes, build files and git history to answer impact questions for AI coding tools, such as callers, implementers and tests to re-run.",
+  "title": "Show HN: Dx it, increasing Accuracy and Saving tokens for AI based coding tools",
+  "type": "news",
+  "url": "https://github.com/mrsachindixit/dxit"
  },
  "7209cb649fe43ad6": {
   "content_excerpt": "Release 0.175.0-alpha.24",
@@ -27789,6 +27855,23 @@
   "type": "research",
   "url": "https://huggingface.co/blog/phonon-15-languages"
  },
+ "cfbb4aea5ab21a5c": {
+  "first_seen": "2026-12-17T07:07:12.189865+00:00",
+  "id": "4593001c46d57314",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-16T18:59:31+00:00",
+  "sid": "cfbb4aea5ab21a5c",
+  "source": "arxiv_cs_ai",
+  "summary": "Humans often experience daily events without knowing which details a later request will need. Motivated by this, we formulate late-bound manipulation, where a robot collects experience before receiving its task instruction. In this setting, the current observation alone is insufficient, and only a task-dependent part of history is useful. Existing memory policies typically process the full history, yet more history is not better. Irrelevant past events distract execution while driving up GPU memory use and latency. To this end, prior methods commonly compress the entire history, which is lossy and drops fine details before the task is known. To study this problem, we introduce MOSAIC, a benchmark that pairs a shared history and starting state with different later instructions, along with ground-truth annotations of the relevant events. We further introduce ReWAM, a sparse-retrieval framework for world-action modeling, with three baselines (ReWAM-Native, ReWAM-Sup, and ReWAM-Agent). Each baseline retains detailed visual history in memory and reads a few task-relevant chunks at inference. Experiments show that full-history conditioning works for simple tasks, whereas temporal, relational, and trajectory tasks benefit from selective recall. Controlled interventions further separate failures in finding past evidence from failures in using it, while sparse access keeps inference latency nearly constant over long histories.",
+  "summary_1line": "MOSAIC is a benchmark for late-bound robotic manipulation, where a robot gathers experience before its task instruction arrives, and ReWAM is a sparse-retrieval framework evaluated on it.",
+  "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.27226v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "cfbef7de7a1d4a95": {
   "content_excerpt": "GitHub - yoorrard/hangeul-gosu: 한글(HWPX) 문서를 AI로 제작하고 점검하는 오픈소스 도구. 보고서·계획서·제안서·안내문의 표·도식·그래프를 한글 표와 도형으로 그리고, 쪽을 아래까지 채우고, 문장·수치·개인정보를 점검합니다. Claude 스킬, ChatGPT·Gemini·MCP 지원 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company ",
   "first_seen": "2026-12-13T00:08:59.269608+00:00",
@@ -28967,6 +29050,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.11688v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "d947cdcd13b953a2": {
+  "content_excerpt": "It watches the world's new papers for you. Tell it your problem. Every morning at 8, the few papers that matter arrive. I run LLM inference in production and want to keep up with new methods for speed-ups and compression. As a drop-in vLLM plugin, it speeds up DeepSeek-R1-Distill-Llama-8B 1.27× with 38% higher throughput on AIME25. I'm a PhD student working on perovskite solar cell stability and want to see new results from peers first. Lead-based cells reach 26.53% efficiency (up from 24.97%) and keep about 88% of it after more than 1,000 hours at 85 °C. I build medical AI products and want to know which imaging-diagnosis research is close to deployment. Local fine-tuning lifts cross-hospital accuracy from 53.6% to 85.4%; in a prospective study its sensitivity for malignant nodules was 13.95 points higher than radiologists', at 34 s per case.",
+  "first_seen": "2026-12-17T07:07:12.189865+00:00",
+  "id": "d2de3484ac0e2a70",
+  "published": "2026-12-17T07:01:32+00:00",
+  "sid": "d947cdcd13b953a2",
+  "source": "hackernews_ai",
+  "summary_1line": "A research-monitoring service that scans new papers and delivers a daily digest of those matching a user's stated problem, with example use cases in LLM inference, perovskite solar cells, and medical imaging AI.",
+  "title": "AI-Powered Research Intelligence",
+  "type": "news",
+  "url": "https://paper.nowosoft.ai/web"
  },
  "d96055b8d0cf4e72": {
   "content_excerpt": "InfoQ Homepage News Github Introduces Agent Host Protocol for Cross-Device AI Agent Sessions GitHub has introduced the Agent Host Protocol (AHP), an open protocol that enables AI agent sessions to continue across editors, applications, mobile devices, and cloud environments. Initially developed in Visual Studio Code (VS Code), AHP separates agent sessions from individual clients, allowing developers to interact with the same session from different devices. It addresses a limitation in which agents running inside editor extensions could stop when the editor window closed or restarted. GitHub's earlier Copilot implementation bundled its agent harness within the VS Code extension, tying the agent lifecycle to the editor. Meanwhile, the Copilot app and GitHub mobile apps required separate integrations with cloud agents. A shared protocol provides a common interface across these clients without requiring individual integrations for each combination. AHP uses URI-identified channels to represent functionality. Required channels include root, session, and chat, while optional channels support terminals, Model Context Protocol (MCP) additions, and OpenTelemetry reporting. Each channel maintains reducer-based state. Clients send ordered actions to the host, which acts as the authority for state changes and broadcasts updates. After a network interruption, clients replay queued actions and wait for the host to reconcile and acknowledge them. Adopting AHP in VS Code required a new agent",
@@ -31843,6 +31938,7 @@
   "published": "2026-12-16T18:20:35+00:00",
   "sid": "efaa074a8c34b046",
   "source": "arxiv_agent_systems_research",
+  "summary": "Visual reasoning often benefits from intermediate visual steps. Multimodal models can obtain them through one of two routes: generating images themselves (visual imagination) or calling external programs that return images (visual tool use). However, existing visual reasoning models typically rely on a single route, which has two drawbacks. No route works best across all tasks, and a model cannot turn to an alternative when its current route fails. We introduce ThinkMorph-MiHa (Mind and Hand), a single model that learns both, alongside direct answering and text reasoning. To make this possible, every route is demonstrated on the same questions, so that the choice of route is not tied to the dataset a question comes from. A small share of training trajectories also switch to the other visual route when the first one fails. Learned this way, the routes strengthen each other, and each route usually matches or beats the same route trained alone. When the first visual step fails on a navigation benchmark, training with the switching trajectories raises the accuracy from 44.7% to 65.2%. With supervised fine-tuning alone, our model achieves the highest five-benchmark average among the published models we compare with. Reinforcement learning with only a final-answer reward then shifts its route use toward the visual routes and strengthens the routes it favors, raising this average further. A visual reasoner need not choose between mind and hand.",
   "summary_1line": "ThinkMorph-MiHa is a single multimodal model trained on both visual imagination and visual tool use, alongside direct and text reasoning, with switching trajectories that raise one navigation benchmark from 44.7% to 65.2%.",
   "title": "Mind and Hand: Unifying Visual Imagination and Tool Use for Visual Reasoning",
   "type": "paper",
