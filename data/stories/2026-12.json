@@ -363,6 +363,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.20963v1"
  },
+ "030735b9419d019e": {
+  "content_excerpt": "LLMs have become increasingly capable of generating 3D geometry, with frontier models now creating large multi-body assemblies, making mechanical design a natural next application. However, mechanical engineering extends beyond 3D modeling: a machine must work in reality, not only in virtual models. A feasible assembly order must exist, and the machine must operate under real manufacturing tolerances. Current benchmarks evaluate only the perfect, already-assembled model, omitting the design rules that ensure its practical feasibility. To close this gap, we introduce WatchYourSTEP, a benchmark comprising 20 open-ended design tasks, ranging from a hydraulic pump to a planetary drive, some with over 280 bodies. A deterministic validator judges each submission through 44 checks grounded in machine-design literature and standards, without needing a reference solution or an AI judge. We find that frontier agents are largely able to model mechanisms that work in principle but omit the engineering design rules that make designs work in reality: function categories pass in 63-86% of runs across four agents, design-rule categories only in 23-41%. A design-rule checklist raises design-rule pass rates from 42% to 73% for Claude Opus and from 32% to 44% for GPT-6 Astra, whereas higher reasoning effort and geometric tools barely help. We conclude that current agents can build machines that work in an idealized virtual setting but lack the engineering knowledge to produce designs that work ",
+  "first_seen": "2026-12-17T04:11:39.018922+00:00",
+  "id": "ed5633675327edd9",
+  "published": "2026-12-16T11:06:54+00:00",
+  "sid": "030735b9419d019e",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "WatchYourSTEP is a reference-free benchmark of 20 mechanical design tasks, judged by a deterministic validator running 44 checks, which finds frontier LLM agents pass design-rule checks in only 23-41% of runs.",
+  "title": "Can LLM Agents Design Real Machines? A Reference-Free Benchmark for Mechanical Assemblies",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.26367v1"
+ },
  "0371d506e444b253": {
   "first_seen": "2026-12-03T06:05:58.816045+00:00",
   "id": "b5f0f3dbf19e02b6",
@@ -4111,6 +4123,32 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.15396v1"
  },
+ "247e7d2b3f47be07": {
+  "also_covered": [
+   {
+    "source": "arxiv_agent_systems_research",
+    "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
+    "url": "http://arxiv.org/abs/2612.25663v1"
+   }
+  ],
+  "content_excerpt": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming to improve agent capabilities through iterative harness modifications without updating model weights. In practice, however, Agent RSI must balance multiple competing objectives, including task utility, safety, token consumption, and tool-call cost. This raises two fundamental questions: (1) Can existing Agent RSI identify the right optimization direction? (2) Once the direction is identified, can it effectively modify the harness to achieve reliable multi-objective gains? To address these questions, we propose NavRSI, a closed-loop framework for multi-objective Agent RSI. The framework uses the evolving Pareto frontier to dynamically guide search, improving underperforming objectives while exploring under-covered trade-off regions. We further introduce NavSkill, a lightweight, evolving skill base that distills per-objective experience from previous successes and failures to guide targeted hook modifications while preserving previous gains. Experiments across four agent benchmarks and five backbone models under matched optimization token budgets demonstrate that our approach outperforms representative baselines in both best-harness overall score and Pareto frontier hypervolume, while exhibiting strong cross-benchmark generalization and robustness to alternative proposers and agent harnesses.",
+  "first_seen": "2026-12-17T04:08:15.328107+00:00",
+  "id": "3a11c893ddbf940e",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.25663.png",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-15T19:00:00+00:00",
+  "sid": "247e7d2b3f47be07",
+  "source": "huggingface_daily_papers",
+  "summary": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming to improve agent capabilities through iterative harness modifications without updating model weights. In practice, however, Agent RSI must balance multiple competing objectives, including task utility, safety, token consumption, and tool-call cost. This raises two fundamental questions: (1) Can existing Agent RSI identify the right optimization direction? (2) Once the direction is identified, can it effectively modify the harness to achieve reliable multi-objective gains? To address these questions, we propose NavRSI, a closed-loop framework for multi-objective Agent RSI. The framework uses the evolving Pareto frontier to dynamically guide search, improving underperforming objectives while exploring under-covered trade-off regions. We further introduce NavSkill, a lightweight, evolving skill base that distills per-objective experience from previous successes and failures to guide targeted hook modifications while preserving previous gains. Experiments across four agent benchmarks and five backbone models under matched optimization token budgets demonstrate that our approach outperforms representative baselines in both best-harness overall score and Pareto frontier hypervolume, while exhibiting strong cross-benchmark generalization and robustness to alternative proposers and agent harnesses.",
+  "summary_1line": "NavRSI is a closed-loop framework for optimizing LLM agent harnesses against several competing objectives, using an evolving Pareto frontier and a skill base to guide modifications.",
+  "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.25663",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "24846219aa172af7": {
   "content_excerpt": "Reactive Agent Filesystem (RAF) is a filesystem interface for reactive Pi Durable agents. An agent directory under agents/ merges a read-only lower directory with an agent-local upper directory. RAF exists to give agents a uniform way to access the rest of the system. Today, Pi Durable supplies the underlying agent runtime as an SDK. The long-term goal is to turn that runtime into an operating-system capability available to every application. The filesystem is the right abstraction for that role. It is mature, universally available, and already understood by software written in any language. Agents cannot reasonably absorb every capability, and turning each one into a built-in tool would produce a closed, ever-growing surface. RAF instead makes the filesystem the integration boundary: external capabilities appear to agents as files and directories, while remaining usable by conventional applications. The bridge consumes /.raf/events.jsonl ; the Go daemon owns filesystem events and the TypeScript bridge owns Durable sessions and runtimes. Install macFUSE 5.3 or newer and enable its FSKit extension in System Settings before installing RAF. The package includes universal macOS arm64/amd64 rafd and raf-exec binaries. The root-owned setuid helper is installed automatically through a single sudo prompt on the first raf mount . The helper installation copies the active Node executable to /usr/local/libexec/raf-node-bin and installs /usr/local/libexec/raf-node as a root-owned wrapper",
   "first_seen": "2026-12-05T16:06:19.754136+00:00",
@@ -5698,6 +5736,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.24829v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "319381b81662a241": {
+  "first_seen": "2026-12-17T04:08:15.328107+00:00",
+  "id": "2b64970c64942bca",
+  "published": "2026-12-16T10:53:29+00:00",
+  "sid": "319381b81662a241",
+  "source": "arxiv_cs_lg",
+  "summary": "Looped Transformers increase effective depth by applying the same layers repeatedly to each token. A prediction from an early loop lets the model start processing the next token while later loops finish the current one. Predicting several tokens at once could hide more decoding latency, but an early error invalidates every subsequent prediction along the same path. We introduce LoopFlash, a self-speculative decoder that applies trained low-rank adapters only at temporary noise positions, enabling the target model's own shallow loops to predict multiple future tokens in parallel. When a suffix repeats, LoopFlash instead copies its earlier continuation from the request history. The frozen target verifies both types of draft at full depth. On Ouro-1.4B, when no history match is found, our shallow drafter correctly predicts an average of 4.56 consecutive tokens beyond the first prediction, out of seven additional tokens. Across five models and five benchmarks, LoopFlash achieves geometric mean speedups of $5.56$--$13.24\\times$ over greedy autoregression and $2.03$--$2.51\\times$ over dual-proposal LoopSpec.",
+  "summary_1line": "LoopFlash is a self-speculative decoder for Looped Transformers that drafts several future tokens in parallel using low-rank adapters and history reuse, reporting 5.56 to 13.24 times geometric mean speedup over greedy decoding.",
+  "title": "LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.26350v1"
  },
  "31bd90d504e28d18": {
   "content_excerpt": "Pick up mid-task across Claude Code, Codex, DeepSeek Harness, and Pi—without re-explaining context or losing uncommitted work. Interoperable Context , done right — beyond static AGENTS.md and SKILL.md , carry the living session itself (history, tool trace, skills, and workspace) across harnesses with zero tokens. Watch Claude Code hand a half-finished edit to Codex (20 seconds) Native CLI output e",
@@ -8316,13 +8366,18 @@
   "first_seen": "2026-12-16T21:11:12.702530+00:00",
   "id": "5dcf2c202da644e9",
   "image_url": "https://i.ytimg.com/vi/d9EXwn1Eshs/hq720.jpg",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-16T20:00:29+00:00",
   "sid": "44303b7f7a8f640d",
   "source": "ai_engineer",
+  "summary": "Code can pass a review and still violate the behavior a business needs. Taylor demonstrates Gitar with three pull requests in a ticketing application, moving from an initial review to contextual rules and automated fixes. Ticket transfers, hidden fees and repeat scans show why intent matters alongside tests. The workshop also covers CI failure diagnosis, merge controls and checks across repositories and pull requests. Speaker info: - https://ai.engineer/speakers/taylor-luttrell-williams - https://github.com/sonar-samples/workshop-gitar-nov Timestamps: 0:00 - Introduction 0:58 - Setup and workshop goals 4:26 - Why code verification matters 8:03 - Context, review rules and CI 10:40 - Forking the Boxoffice workshop repository 13:30 - Opening the three pull requests 16:19 - Stage 1: Reviewing ticket transfers 20:14 - Finding and fixing the cancellation bug 23:30 - Stage 2: Adding business context and rules 29:38 - Stage 3: Configuring automatic merges 33:07 - Diagnosing the QR ticket CI failure 36:24 - Automatic fixes and merges 38:48 - Functional validation and integrations 40:31 - Cross repository checks and security 43:26 - Wrap up",
   "summary_1line": "A workshop by Sonar's Taylor Luttrell-Williams demonstrates Gitar, an AI code verification agent for CI, using three pull requests in a ticketing application.",
   "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar",
   "type": "video",
-  "url": "https://youtu.be/d9EXwn1Eshs"
+  "url": "https://youtu.be/d9EXwn1Eshs",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "44319a7d482ff544": {
   "content_excerpt": "Gated DeltaNet maintains a recurrent state matrix for every active request. With the model weights fixed, we calibrate a value basis shared across layers and requests and pair it with a low-rank residual that adapts during generation. Each write introduces at most one new direction. The model reads from the updated factors before reducing the residual by spectral truncation (Spectral) or a single plane rotation (Plane). On Qwen3.5-2B, sharing uses 11.4% less persistent recurrent storage at batch eight than a fully adaptive factorization matched for FP32 storage at batch one. The fully adaptive control scores slightly higher on RULER and similarly on LongBench. Packing the coefficients in INT8 gives $9.17\\times$ compression relative to dense FP32 states at batch eight, including bases and scales. With 4K prompt budgets, Spectral and Plane score 0.09 and 0.26 points below dense on RULER, respectively, and both are within 0.11 points on LongBench. On Qwen3.5-4B at batch one, Plane compresses the recurrent states by $7.21\\times$ and scores 0.04 points below dense on RULER and 0.12 below on LongBench. At batch 64 on Qwen3.5-2B, INT8 Plane reaches $9.49\\times$ compression with near-dense decode throughput under CUDA Graph replay.",
@@ -12317,6 +12372,25 @@
   "type": "news",
   "url": "https://vssinghh.github.io/leaktap/ai-coding-tools-disk-audit.html"
  },
+ "5fe0736b48b38815": {
+  "content_excerpt": "We propose ProSeek-Bench, a benchmark for online need commitment that jointly evaluates implicit-need recognition, evidence acquisition, and intervention timing in proactive mobile assistance. To examine whether plausible need predictions translate into timely, evidence-supported assistance, we construct 373 replayable episodes across GUI-Only, Active, and Long-Term settings, pairing GUI streams with evolving, queryable user-specific phone worlds. This design distinguishes available facts from evidence the agent actually acquires. Without explicit requests, agents Search through read-only queries, Wait, or Commit proposals. Human-adjudicated references support nested Need-Time-Evidence scoring that checks whether proposals match a need, fall within option-specific intervention windows, and resolve decisive requirements with factual premises supported by evidence acquired before commitment. Across 13 multimodal models under a shared harness, the strongest achieves 61.0 Need F1 but only 42.6 Evidence F1, revealing failures beyond need recognition. Ablations show that Search particularly benefits Active episodes, while removing persistent state reduces Long-Term Evidence F1 by 63.9-78.2% across four models. Models nevertheless continue to miss warranted opportunities and make unnecessary commitments. By connecting each proposal to its timing and acquired evidence, ProSeek-Bench provides a diagnostic testbed for developing reliable proactive mobile agents.",
+  "first_seen": "2026-12-17T04:08:15.328107+00:00",
+  "id": "14d1ca11dc34b518",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-16T13:17:04+00:00",
+  "sid": "5fe0736b48b38815",
+  "source": "arxiv_llm_reliability",
+  "summary": "We propose ProSeek-Bench, a benchmark for online need commitment that jointly evaluates implicit-need recognition, evidence acquisition, and intervention timing in proactive mobile assistance. To examine whether plausible need predictions translate into timely, evidence-supported assistance, we construct 373 replayable episodes across GUI-Only, Active, and Long-Term settings, pairing GUI streams with evolving, queryable user-specific phone worlds. This design distinguishes available facts from evidence the agent actually acquires. Without explicit requests, agents Search through read-only queries, Wait, or Commit proposals. Human-adjudicated references support nested Need-Time-Evidence scoring that checks whether proposals match a need, fall within option-specific intervention windows, and resolve decisive requirements with factual premises supported by evidence acquired before commitment. Across 13 multimodal models under a shared harness, the strongest achieves 61.0 Need F1 but only 42.6 Evidence F1, revealing failures beyond need recognition. Ablations show that Search particularly benefits Active episodes, while removing persistent state reduces Long-Term Evidence F1 by 63.9-78.2% across four models. Models nevertheless continue to miss warranted opportunities and make unnecessary commitments. By connecting each proposal to its timing and acquired evidence, ProSeek-Bench provides a diagnostic testbed for developing reliable proactive mobile agents.",
+  "summary_1line": "ProSeek-Bench is a benchmark of 373 replayable episodes that tests whether mobile agents recognize implicit user needs, gather evidence, and time interventions; the strongest of 13 models reaches 61.0 Need F1 but only 42.6 Evidence F1.",
+  "title": "ProSeek-Bench: Do Mobile Agents Know What to Seek and When to Proact?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.26541v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
+ },
  "607cde5f1b7c2a8c": {
   "first_seen": "2026-12-08T22:07:52.349843+00:00",
   "id": "b511aeea8c035557",
@@ -15208,6 +15282,23 @@
   "url": "https://github.com/Intelfy-Co/virality-skills",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "72562b934ef004f4": {
+  "content_excerpt": "Tool-using LLM agents often look reliable because their answers are fluent. I tested what they do when their search tool fails. Each of 150 HotpotQA questions was run under six conditions that differ only in what the tool returns, across eight model configurations (7,199 episodes). When the failure was visible, agents almost always stopped: only 1.2% answered after a tool error and 1.8% after an empty result. When the gold evidence was removed but the tool still returned normal-looking paragraphs (C1), they answered in 33.9% of episodes, and 78% of those answers were wrong by the primary EM/F1 label (61% by the lenient containment label). A larger model did not help: Qwen 3.5 showed no monotonic improvement from 2B to 9B. Thinking did: on Qwen 3.5 9B it cut C1 silent failures from 52.0% to 12.7%, and in an exploratory analysis the thinking model used its full 3-search budget in 96.9% of C1-C3 episodes, against 2.4% without thinking. Checking answers afterwards worked only in part. On the pre-registered set covering all six conditions, a different model caught more failures than the agent checking itself (43.4% vs. 38.5% recall, p < 0.001), and with thinking on, Qwen's self-check caught only 8.5% of its failures, against 27.7% for the cross-check. A string-matching support check passed 42.0% of C1 silent failures because the answer appeared verbatim in a returned distractor. On C1-C3 silent failures alone (exploratory), self-checking and cross-checking did not differ significa",
+  "first_seen": "2026-12-17T04:08:15.328107+00:00",
+  "id": "a3c9ae8377c5a248",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-16T15:13:58+00:00",
+  "sid": "72562b934ef004f4",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Tool-using LLM agents often look reliable because their answers are fluent. I tested what they do when their search tool fails. Each of 150 HotpotQA questions was run under six conditions that differ only in what the tool returns, across eight model configurations (7,199 episodes). When the failure was visible, agents almost always stopped: only 1.2% answered after a tool error and 1.8% after an empty result. When the gold evidence was removed but the tool still returned normal-looking paragraphs (C1), they answered in 33.9% of episodes, and 78% of those answers were wrong by the primary EM/F1 label (61% by the lenient containment label). A larger model did not help: Qwen 3.5 showed no monotonic improvement from 2B to 9B. Thinking did: on Qwen 3.5 9B it cut C1 silent failures from 52.0% to 12.7%, and in an exploratory analysis the thinking model used its full 3-search budget in 96.9% of C1-C3 episodes, against 2.4% without thinking. Checking answers afterwards worked only in part. On the pre-registered set covering all six conditions, a different model caught more failures than the agent checking itself (43.4% vs. 38.5% recall, p < 0.001), and with thinking on, Qwen's self-check caught only 8.5% of its failures, against 27.7% for the cross-check. A string-matching support check passed 42.0% of C1 silent failures because the answer appeared verbatim in a returned distractor. On C1-C3 silent failures alone (exploratory), self-checking and cross-checking did not differ significa",
+  "summary_1line": "An arXiv study finds tool-using LLM agents often answer confidently when the search tool returns plausible but wrong evidence, with 33.9% of episodes ending in silent failures.",
+  "title": "Silent Failures in Tool-Using LLM Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.26750v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "72798cc835b81e26": {
   "first_seen": "2026-12-01T02:05:40.537837+00:00",
   "id": "9ad824e508b198e7",
@@ -16965,6 +17056,18 @@
   "type": "news",
   "url": "https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories"
  },
+ "8241552cc00c6363": {
+  "content_excerpt": "Keep Claude Code, Antigravity and Codex CLI as they are. Let them hand work to each other and review each other's code. peer-bridge ( pbridge ) is an npm package with zero dependencies (0.11.2: 137 kB tarball): one local daemon ( pbridged ), a CLI, an optional MCP server and a terminal UI. It runs Claude Code , Google Antigravity and OpenAI Codex CLI headless under the logins you already have, on macOS, Linux, and Windows . There is no desktop app to install and no CLI config file to edit. peer-bridge 0.11.1 on macOS, recorded in real time. One prompt to Claude Code: Antigravity wrote the code and tests, Codex CLI approved them in round 1, and node --test passed 3 of 3, 37 s after the prompt. How it was recorded: docs/promo/demo/ . Install once ( npm install -g peer-bridge --allow-scripts=peer-bridge ), configure nothing. The universal peer-bridge AI skill is automatically installed into your coding CLIs without touching settings.json , hooks, or .mcp.json , so it burns 0 idle context tokens on MCP tool schemas. Simply mention peer-bridge in any prompt to break single-model blind spots ( model monoculture ) with multi-round cross-reviews, verified disk artifacts, and parallel fan-out audits. peer-bridge is not an all-in-one agent app. The three vendors already ship remote access, mobile clients, worktrees and cloud runs for their own agents, and Cua Driver lets any agent operate desktop GUI apps. None of them hands a task from one vendor's agent to another vendor's agent. pee",
+  "first_seen": "2026-12-17T04:08:15.328107+00:00",
+  "id": "d2ed4a97ecc120f2",
+  "published": "2026-12-17T04:01:58+00:00",
+  "sid": "8241552cc00c6363",
+  "source": "hackernews_ai",
+  "summary_1line": "peer-bridge is a zero-dependency npm package that runs Claude Code, Google Antigravity and OpenAI Codex CLI headless so they can hand tasks to and review each other's code.",
+  "title": "New AI orchestrator:Peer-bridge. and I would appreciate your feedback and help",
+  "type": "news",
+  "url": "https://github.com/hwanyong/peer-bridge"
+ },
  "824bd2d423d609db": {
   "first_seen": "2026-12-07T22:11:43.713702+00:00",
   "id": "5ca7aafce48be7d4",
@@ -18197,6 +18300,26 @@
   "type": "news",
   "url": "https://github.com/christopherrobertbrooks-tech/legacy-gpu-llm-notes"
  },
+ "8c3f5e0ff56d0ede": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_ai",
+    "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
+    "url": "http://arxiv.org/abs/2612.26079v1"
+   }
+  ],
+  "content_excerpt": "Frontier AI agents now excel in competition math, coding, and static visual reasoning. However, on the simplest physical interactions humans master in early childhood, they still struggle dramatically. Existing benchmarks either test passive perception without manipulation or entangle basic actions with domain knowledge, long-horizon planning, and robot embodiments, leaving basic action abilities largely undiagnosed. Grounded in early-childhood play, we separate Information Use -- recognizing visible properties (L1: Perception) and executing precise movements (L2: Control) -- from Information Acquisition -- uncovering hidden states (L3: Exploration) and inferring reusable rules from feedback (L4: Induction). We operationalize this taxonomy in Toy Challenge, 107 interactive tasks derived from real children's toys under pure visual feedback with zero textual state or reward hints. Evaluating 10 frontier models across 22 reasoning configurations initially looks strong on static cues, yet collapses once active discovery is required: even GPT-6.2 Astra drops from 100.0% on L1 to 60.5% on L4, while six of ten models score below 15% on L4. Moreover, scaling test-time reasoning improves Information Use far more than Information Acquisition, and solved L4 tasks remain fragile across identical repeats. Together, these results pinpoint closing the perception-action loop as the central bottleneck -- frontier agents reason strongly over given scenes, yet still struggle to seek missing evi",
+  "first_seen": "2026-12-17T04:11:39.018922+00:00",
+  "id": "5c299b4949440960",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.26079.png",
+  "published": "2026-12-15T19:00:00+00:00",
+  "sid": "8c3f5e0ff56d0ede",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "Toy Challenge is a benchmark of 107 interactive tasks from children's toys that tests visual agents on basic action abilities, with frontier models scoring well on static perception but poorly on active discovery.",
+  "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.26079"
+ },
  "8c4e103a8b6113df": {
   "content_excerpt": "General-purpose agents excel at reasoning, planning, and tool use, yet reliable physical task completion remains challenging. World-action models (WAMs) can bridge this gap, but physical capability alone does not make them reliably accessible to an agent. We identify steerability as a core WAM requirement in agentic systems: correctly executing the current instruction across temporal granularities and under instruction updates. Pretraining steerable WAMs at scale faces two challenges: episode-level supervision rarely covers multi-granularity instructions, and missing action labels and embodiment heterogeneity hinder capability transfer. We present Kairos 3.2, a steerability-centric foundation WAM that scales egocentric pretraining to 200K hours. Hierarchical instruction trees align behaviors with instructions spanning atomic motions, subtasks, and long-horizon goals. We extract complementary 32-dim latent actions and 256-dim Omni Unified Action Space (OmniUAS) actions, and introduce Latent2Real to transfer large-scale motion priors into cross-embodiment control. A nested MoT-in-MoT architecture combines selective parameter sharing, single-pass future video prediction, and latent-physical action co-denoising; an action-conditioned world model guides action selection in the agent loop. Scaling pretraining from 50K to 200K hours raises real-robot few-shot success from 46.4% to 75.0% (vs. 50.0% real-only) and sequential-subtask success from 46.7% to 63.3%, with strong out-of-dist",
   "first_seen": "2026-12-03T02:07:07.799741+00:00",
@@ -18916,6 +19039,18 @@
   "title": "Refining ARUQULA vs. Rebuilding It from Scratch at Text2SPARQL 2026: When Less Is Not (Yet) More",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.26198v1"
+ },
+ "90f522eea7356bc2": {
+  "content_excerpt": "Large language models (LLMs) increasingly inform consequential decisions, where erroneous outputs risk harm and withholding a response forfeits potential benefits. Yet prior studies report mixed findings on whether and how LLMs respond to prompted stakes (e.g., point incentives, monetary payoffs, or health and social consequences), leaving unresolved whether such cues alter factual accuracy, confidence monitoring, or the decision threshold for abstaining. Drawing on metacognitive and decision theory, we design a three-stage experiment. Models first answer forced-choice questions independently under neutral and staked prompts to test accuracy; locking each model's neutral answer, downstream stages then elicit verbal confidence and test submit-or-abstain decisions with or without that confidence report. Across GPT-5.2, Claude Sonnet 5.5, DeepSeek-V3, and Gemma 3 27B, higher stakes leave forced-choice accuracy unchanged and shift confidence only weakly and inconsistently, yet consistently increase abstention, even when confidence is held constant. Prompted expected-value calculation and native test-time reasoning attenuate or eliminate this high-stakes caution, especially when consequences are quantified rather than qualitative, suggesting that direct, non-reasoning caution reflects a default heuristic response to high-stakes cues rather than stable risk and loss preferences or a reasoning-invariant value-alignment constraint. Critically, the stricter submission thresholds do no",
+  "first_seen": "2026-12-17T04:11:39.018922+00:00",
+  "id": "a9c8571bf1eb59c9",
+  "published": "2026-12-16T13:24:17+00:00",
+  "sid": "90f522eea7356bc2",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "An arXiv study finds that higher prompted stakes raise LLM abstention rates across four models without changing forced-choice accuracy or improving correct-decision rates.",
+  "title": "Beyond Confidence: Consequences Shift Decision Thresholds in Large Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.26552v1"
  },
  "90fd01de203f35f6": {
   "first_seen": "2026-12-06T06:06:04.582156+00:00",
@@ -23174,6 +23309,23 @@
   "type": "news",
   "url": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "af510893a5148f03": {
+  "content_excerpt": "LLM coding agents have made it practical to generate fast workload-specialized query engines without high-cost manual engineering. Yet existing approaches leave assumptions implicit and blindly trust the agent to decide them, leading to over-specialization that risks correctness and under-specialization that misses optimizations. We introduce ACES, the first agent system to address this problem through an assumptions as specification paradigm that states user-permitted assumptions explicitly as part of a specialization contract. To support this paradigm, we design an abstract relational assumption model that expresses data properties as machine-checkable predicates, enabling ACES to combine refinement-based verification and witness-guided optimization to prevent over-specialization and mitigate under-specialization. On TPC-H across five frontier LLMs, ACES generates engines that correctly exploit 67.9%-85.8% of assumptions versus at most 26.8% for prior approaches, with 2.1x-5.9x geometric mean speedups over them and up to 23.9x over DuckDB.",
+  "first_seen": "2026-12-17T04:08:15.328107+00:00",
+  "id": "9f6b5ece878fce14",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-16T16:30:46+00:00",
+  "sid": "af510893a5148f03",
+  "source": "arxiv_agent_systems_research",
+  "summary": "LLM coding agents have made it practical to generate fast workload-specialized query engines without high-cost manual engineering. Yet existing approaches leave assumptions implicit and blindly trust the agent to decide them, leading to over-specialization that risks correctness and under-specialization that misses optimizations. We introduce ACES, the first agent system to address this problem through an assumptions as specification paradigm that states user-permitted assumptions explicitly as part of a specialization contract. To support this paradigm, we design an abstract relational assumption model that expresses data properties as machine-checkable predicates, enabling ACES to combine refinement-based verification and witness-guided optimization to prevent over-specialization and mitigate under-specialization. On TPC-H across five frontier LLMs, ACES generates engines that correctly exploit 67.9%-85.8% of assumptions versus at most 26.8% for prior approaches, with 2.1x-5.9x geometric mean speedups over them and up to 23.9x over DuckDB.",
+  "summary_1line": "ACES is an agent system that generates workload-specialized query engines under explicitly stated assumption contracts, using machine-checkable predicates to verify assumptions before specializing.",
+  "title": "ACES: Specializing Query Engines with AI Agents under Assumption Contracts",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.26905v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "af7897c2abd6fc33": {
   "content_excerpt": "For autonomous robots to operate effectively in dynamic and social environments, they must possess an understanding of their physical capabilities and the objects they can interact with, to determine which action possibilities they afford (affordances). While ontologies provide an interpretable foundation for knowledge representation in robotics, existing approaches often struggle to combine low-level hardware descriptions with high-level multi-agent reasoning and human-understandable explainability. In this paper, we present a consolidated view of previous contributions that together form a neurosymbolic framework integrating hardware grounding, formal Description Logic reasoning, and explanation verbalization into an end-to-end affordance pipeline. First, raw robot hardware descriptions are automatically abstracted through an Large Language Model (LLM)-guided pipeline into a populated knowledge graph to capture embodiment morphology. Second, cascaded ontological rules and matching patterns infer single-agent functional affordances and multi-agent cooperative affordances. Third, to bridge formal logic with human operators, we leverage LLMs to translate raw Web Ontology Language (OWL) justification traces into fluent natural language explanations. By unifying hardware-grounded semantic models, single and multi-agent affordance reasoning, and natural language justification, our framework advances transparent, trustworthy knowledge-driven autonomy for collaborative robotics.",
