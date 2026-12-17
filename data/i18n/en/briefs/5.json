@@ -69,6 +69,16 @@
   "brief_source": "778f43b82dfa0135",
   "written_at": "2026-12-11T07:09:43.366070+00:00"
  },
+ "5217fe6c7ae6bf72": {
+  "brief": "The paper finds that scientific agents built on large language models can complete a workflow without errors yet choose a method that departs from field best practice, producing grossly incorrect values, and that this problem worsens under realistic use. Methodologically inappropriate options can crowd out the correct choice even when the correct one is available. The authors fix this by supervising the model's weights specifically at the points where it deviates, using deterministic, executable checks drawn from the scientific literature. Under long context and with the same number of training trajectories and gradient steps, this approach improves correct method selection more than standard rejection-sampling fine-tuning does.",
+  "brief_source": "62cf3c52a389e48b",
+  "written_at": "2026-12-17T15:11:17.376547+00:00"
+ },
+ "521901d7e42d9a5d": {
+  "brief": "The engine-tuning-kit repository provides a transferable knowledge base for LLM inference engine tuning, covering general methodology, executable tools, and specialized technical approaches. It is organized into modules including a tuning playbook skill for baselining, bottleneck analysis, prioritization, A/B testing, and acceptance checks, and a kernel-iteration skill with tooling for screening many kernel versions at low cost. The repository also includes a complete worked case, case-ninfer-4080s, and a stated aim of capturing principles, criteria, and anti-patterns that apply across GPUs and engines rather than engine-specific parameters. The README is written mainly in Chinese, and the evidence does not describe further details beyond the module overview.",
+  "brief_source": "dcecc7b06de7cf72",
+  "written_at": "2026-12-17T15:11:06.288477+00:00"
+ },
  "5232e4b68b587092": {
   "brief": "Hugging Face introduced hf-s3ream, an open-source tool that copies large datasets from S3 into a Hugging Face Storage Bucket, run as parallel jobs on HF Jobs so the data never passes through the user's machine or network. It can be started from the hf CLI as an extension or from the hf-s3ream Space, and the copy keeps running if the terminal or browser is closed, with progress and cost shown live and a plan with estimated time and cost given before starting. Writes use Xet, which uploads only chunks the storage does not already hold, so retries and reruns avoid re-uploading stored data. In the largest test, the tool copied more than 1,000 TiB across 11.7 million files in under 6 hours for less than $1 of Jobs per TiB.",
   "brief_source": "ba4b2670d8e5b712",
@@ -283,6 +293,11 @@
   "brief": "Existing fuzzers for agent frameworks test individual APIs in isolation, which misses bugs that emerge when APIs are composed into a full agent workflow. α-Smith instead generates diverse workflows in a unified workflow language that abstracts mechanisms common across heterogeneous frameworks, using contract-guided synthesis to produce well-formed workflows. Each workflow is translated into an equivalent agent application run on the framework under test, and a reference semantics defines expected behavior so that any deviation signals a bug. Evaluated on seven widely used agent frameworks, α-Smith detected 4.5 times as many bugs as the best baseline in a 24-hour budget per framework, with 100% precision versus 26%, and reached 1.7 to 19.5 times the edge coverage. Across further campaigns it found 108 bugs, none detected by the baselines, of which 89 were previously unknown, with 44 confirmed and 27 fixed by developers.",
   "brief_source": "8d59ed5e60632389",
   "written_at": "2026-12-15T04:10:12.777465+00:00"
+ },
+ "586936654117ddc3": {
+  "brief": "Impulse AI describes an ML agent that runs the full machine learning lifecycle, including data preparation, training and evaluating several models, deploying the best one as an API endpoint, and retraining when data drifts. It connects to Claude, Codex, or any MCP-capable agent, and the company says it is free to start without a credit card. On MLE-bench, the company reports medaling on 10 of 15 High tasks (66.7%, versus 46.7% for the best leaderboard agent) and 19 of 22 Lite tasks (86.4%, versus 80.3%), while Claude Code and Codex scored 14 and 13 of 22 on Lite in the company's own fresh runs. The company notes it is not on the official leaderboard because it ran after OpenAI closed submissions, and that newer model versions did not raise its medal rate. The product does not yet support deep learning tasks, which make up most of the High set, and the company says support is coming.",
+  "brief_source": "67cec6f2abacb7db",
+  "written_at": "2026-12-17T15:11:09.984632+00:00"
  },
  "587a9049c7e1bd56": {
   "brief": "Kumar's essay stored every conversation turn verbatim in SQLite with an FTS5 index and gave the agent read-only search and SQL tools over that log, reporting matching or beating specialised memory systems on five benchmarks. On DolphinBench the raw-log agent scored 87.2% on GPT-6 Luna and 93.8% on GPT-6.1 Sol, and a nightly wiki added nothing for the two strongest models tested. The response agrees that the raw record should be kept and treated as the source for everything else. It disputes the claim that the log is the memory, noting that the benchmarks do not measure latency or query cost at millions of sessions, handling of conflicting facts, erasure of one person's data from every copy, or work done before a query is asked. It concludes that a hierarchy of derived views over the log is needed for some agents.",
