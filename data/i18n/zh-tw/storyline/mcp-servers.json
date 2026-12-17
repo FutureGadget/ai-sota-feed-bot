@@ -1,40 +1,24 @@
 {
   "locale": "zh-tw",
   "source_path": "/storyline/mcp-servers",
-  "source_hash": "73155f78bbfc28067c71278d044e0d547e491793e29c880aa50713b0058f49b0",
-  "translated_at": "2026-12-10T00:24:48.660975+00:00",
+  "source_hash": "f3b33db5c2e8b667396789060f1428077f51b1a754ea0b0b8827a2831071c05f",
+  "translated_at": "2026-12-17T00:21:59.666030+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "mcp-servers",
   "label": "MCP Servers",
   "item_count": 4,
   "day_count": 3,
-  "source_count": 4,
-  "first_seen": "2026-11-24T13:00:07+00:00",
-  "last_updated": "2026-12-09T14:08:00+00:00",
-  "generated_at": "2026-12-10T00:11:38.151843+00:00",
+  "source_count": 3,
+  "first_seen": "2026-11-26T11:38:29+00:00",
+  "last_updated": "2026-12-16T09:00:00+00:00",
+  "generated_at": "2026-12-17T00:11:37.465826+00:00",
   "sources": [
-    "ai_native_dev",
     "arxiv_agent_systems_research",
     "hackernews_ai",
     "infoq_ai_ml"
   ],
   "days": [
-    {
-      "date": "2026-11-24",
-      "items": [
-        {
-          "title": "Ten MCP Servers, Still Too Little Context | Birgitta Boeckeler",
-          "url": "https://youtu.be/kB9qXsHb6bY",
-          "source": "ai_native_dev",
-          "type": "video",
-          "summary_1line": "Birgitta Boeckeler, a principal engineer at Unblocked, discusses context engineering with Simon Maple, splitting context into codified context authors write and ambient context agents pull from the environment.",
-          "why_it_matters": "Matches feed focus: agent, eval.",
-          "sid": "97756b33dce79098",
-          "published": "2026-11-24T13:00:07+00:00"
-        }
-      ]
-    },
     {
       "date": "2026-11-26",
       "items": [
@@ -63,7 +47,7 @@
       "date": "2026-12-09",
       "items": [
         {
-          "title": "PayPal MCP Gateway Handles 3.6M Tool Calls Across Nearly 200 Servers",
+          "title": "PayPal MCP Gateway Handles 3.6M Tool Calls across Nearly 200 Servers",
           "url": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
           "source": "infoq_ai_ml",
           "type": "news",
@@ -72,65 +56,24 @@
           "published": "2026-12-09T14:08:00+00:00"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        {
+          "title": "Article: Building Privacy-Aware MCP Servers: An Engineering Runbook",
+          "url": "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "infoq_ai_ml",
+          "type": "news",
+          "summary_1line": "An InfoQ runbook argues that MCP servers should limit returned data to what each task needs, since default full-record returns expose personal data to model context, history and logs.",
+          "sid": "459f8900e00c36f4",
+          "published": "2026-12-16T09:00:00+00:00"
+        }
+      ]
     }
   ],
-  "editorial": {
-    "tldr": "11 月 1 日一篇基準測試文章指出，使用相同模型的不同代理在 21 個 MCP 伺服器上相差 17 個百分點。11 月 2 日，一個 Show HN 專案提出以密碼學方式驗證代理身分，Uber 則介紹了管理 800 多個伺服器的 MCP Gateway。",
-    "stale": true,
-    "whats_new": "11 月 4 日的一篇文章報導，AI 程式碼代理會安裝已無人維護、且有已知安全問題的 MCP 伺服器，為代理端 MCP 信任的討論再添供應鏈風險。",
-    "why_it_matters": "MCP 信任目前有三個待解的面向：由哪個用戶端執行伺服器、伺服器出示何種身分，以及代理究竟可以安裝哪些伺服器。",
-    "take_for_builders": "應以允許清單管理 MCP 伺服器，而非讓程式碼代理自行挑選；同時稽核已安裝的伺服器是否已停止維護或有已知安全公告，並在 MCP 評估中將代理用戶端與模型一併固定版本。",
-    "status": {
-      "state": "持續發展中",
-      "tone": "alert",
-      "changed": "2026-11-04",
-      "detail": "代理差異、身分與閘道治理之外，現在又出現代理安裝有漏洞伺服器的報告。"
-    },
-    "beats": [
-      {
-        "kicker": "衡量",
-        "tone": "launch",
-        "headline": "模型相同、代理不同：在 21 個 MCP 伺服器上相差 17 個百分點",
-        "sids": []
-      },
-      {
-        "kicker": "治理",
-        "tone": "rising",
-        "headline": "Arken 提出代理身分機制；Uber 以閘道管控 800 多個伺服器",
-        "sids": []
-      },
-      {
-        "kicker": "風險",
-        "tone": "alert",
-        "headline": "程式碼代理正在安裝已停止維護且有已知安全問題的 MCP 伺服器",
-        "sids": []
-      }
-    ],
-    "open_questions": [
-      "其他大型工程組織是否會公開 MCP 閘道在探索、驗證與稽核方面的設計？",
-      "17 個百分點的代理用戶端差距，能否在其他 MCP 伺服器組合上重現？",
-      "代理用戶端或登錄庫是否會在安裝前標示已停止維護或有漏洞的 MCP 伺服器？"
-    ],
-    "generated_at": "2026-11-05T00:12:40+00:00"
-  },
   "translated_from": {
     "version": 1,
-    "fields": {
-      "editorial.status.state": "b30e268906d5c578",
-      "editorial.status.detail": "7746654866e1fb61",
-      "editorial.whats_new": "5da1973c430af32e",
-      "editorial.take_for_builders": "6c2ac2b4d72ed89f",
-      "editorial.why_it_matters": "6f29b6c75c883d95",
-      "editorial.tldr": "52e8a1a6bc58c21f",
-      "editorial.beats[0].kicker": "0bb2241e31a9f7eb",
-      "editorial.beats[1].kicker": "25def4a66dec8c22",
-      "editorial.beats[2].kicker": "0021ec158a497012",
-      "editorial.beats[0].headline": "e56d18913863364e",
-      "editorial.beats[1].headline": "8df34bc7379adaf7",
-      "editorial.beats[2].headline": "efc46bf64faf0dda",
-      "editorial.open_questions[0]": "7dfe0d6e0415ca13",
-      "editorial.open_questions[1]": "217b864cabd21db1",
-      "editorial.open_questions[2]": "15a0fde5010b6c53"
-    }
+    "fields": {}
   }
 }

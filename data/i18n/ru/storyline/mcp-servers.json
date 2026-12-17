@@ -1,40 +1,24 @@
 {
   "locale": "ru",
   "source_path": "/storyline/mcp-servers",
-  "source_hash": "73155f78bbfc28067c71278d044e0d547e491793e29c880aa50713b0058f49b0",
-  "translated_at": "2026-12-10T00:24:37.290606+00:00",
+  "source_hash": "f3b33db5c2e8b667396789060f1428077f51b1a754ea0b0b8827a2831071c05f",
+  "translated_at": "2026-12-17T00:21:45.454986+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "mcp-servers",
   "label": "MCP Servers",
   "item_count": 4,
   "day_count": 3,
-  "source_count": 4,
-  "first_seen": "2026-11-24T13:00:07+00:00",
-  "last_updated": "2026-12-09T14:08:00+00:00",
-  "generated_at": "2026-12-10T00:11:38.151843+00:00",
+  "source_count": 3,
+  "first_seen": "2026-11-26T11:38:29+00:00",
+  "last_updated": "2026-12-16T09:00:00+00:00",
+  "generated_at": "2026-12-17T00:11:37.465826+00:00",
   "sources": [
-    "ai_native_dev",
     "arxiv_agent_systems_research",
     "hackernews_ai",
     "infoq_ai_ml"
   ],
   "days": [
-    {
-      "date": "2026-11-24",
-      "items": [
-        {
-          "title": "Ten MCP Servers, Still Too Little Context | Birgitta Boeckeler",
-          "url": "https://youtu.be/kB9qXsHb6bY",
-          "source": "ai_native_dev",
-          "type": "video",
-          "summary_1line": "Birgitta Boeckeler, a principal engineer at Unblocked, discusses context engineering with Simon Maple, splitting context into codified context authors write and ambient context agents pull from the environment.",
-          "why_it_matters": "Matches feed focus: agent, eval.",
-          "sid": "97756b33dce79098",
-          "published": "2026-11-24T13:00:07+00:00"
-        }
-      ]
-    },
     {
       "date": "2026-11-26",
       "items": [
@@ -63,7 +47,7 @@
       "date": "2026-12-09",
       "items": [
         {
-          "title": "PayPal MCP Gateway Handles 3.6M Tool Calls Across Nearly 200 Servers",
+          "title": "PayPal MCP Gateway Handles 3.6M Tool Calls across Nearly 200 Servers",
           "url": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
           "source": "infoq_ai_ml",
           "type": "news",
@@ -72,65 +56,24 @@
           "published": "2026-12-09T14:08:00+00:00"
         }
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "items": [
+        {
+          "title": "Article: Building Privacy-Aware MCP Servers: An Engineering Runbook",
+          "url": "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "infoq_ai_ml",
+          "type": "news",
+          "summary_1line": "An InfoQ runbook argues that MCP servers should limit returned data to what each task needs, since default full-record returns expose personal data to model context, history and logs.",
+          "sid": "459f8900e00c36f4",
+          "published": "2026-12-16T09:00:00+00:00"
+        }
+      ]
     }
   ],
-  "editorial": {
-    "tldr": "1 ноября в посте с бенчмарком сообщили о разрыве в 17 пунктов между агентами на одной и той же модели на 21 MCP-сервере. 2 ноября в проекте Show HN предложили криптографическую идентичность агентов, а Uber описал MCP Gateway, управляющий более чем 800 серверами.",
-    "stale": true,
-    "whats_new": "В материале от 4 ноября сообщается, что ИИ-агенты для написания кода устанавливают заброшенные MCP-серверы с известными проблемами безопасности. Это добавляет риск для цепочки поставок в обсуждение доверия к MCP на стороне агента.",
-    "why_it_matters": "У доверия к MCP теперь три открытых направления: какой клиент запускает сервер, какую идентичность он предъявляет и какие серверы агенту вообще разрешено устанавливать.",
-    "take_for_builders": "Использовать allowlist MCP-серверов, а не позволять агентам для кода выбирать их самостоятельно, проверять установленные серверы на заброшенность и известные уязвимости и фиксировать версию клиента агента вместе с моделью в оценках MCP.",
-    "status": {
-      "state": "Развивается",
-      "tone": "alert",
-      "changed": "2026-11-04",
-      "detail": "К теме вариативности агентов, идентичности и управления через шлюзы добавились сообщения о том, что агенты устанавливают уязвимые серверы."
-    },
-    "beats": [
-      {
-        "kicker": "ИЗМЕРЕНИЕ",
-        "tone": "launch",
-        "headline": "Одна модель, разные агенты: разница в 17 пунктов на 21 MCP-сервере",
-        "sids": []
-      },
-      {
-        "kicker": "УПРАВЛЕНИЕ",
-        "tone": "rising",
-        "headline": "Arken предлагает идентичность агентов; Uber ограничивает доступ к 800+ серверам через шлюз",
-        "sids": []
-      },
-      {
-        "kicker": "РИСК",
-        "tone": "alert",
-        "headline": "Агенты для написания кода устанавливают заброшенные MCP-серверы с известными проблемами безопасности",
-        "sids": []
-      }
-    ],
-    "open_questions": [
-      "Опубликуют ли другие крупные инженерные организации архитектуры MCP-шлюзов для обнаружения, аутентификации и аудита?",
-      "Воспроизведётся ли разрыв в 17 пунктов между клиентами агентов на других наборах MCP-серверов?",
-      "Начнут ли клиенты агентов или реестры помечать заброшенные или уязвимые MCP-серверы до установки?"
-    ],
-    "generated_at": "2026-11-05T00:12:40+00:00"
-  },
   "translated_from": {
     "version": 1,
-    "fields": {
-      "editorial.status.state": "b30e268906d5c578",
-      "editorial.status.detail": "7746654866e1fb61",
-      "editorial.whats_new": "5da1973c430af32e",
-      "editorial.take_for_builders": "6c2ac2b4d72ed89f",
-      "editorial.why_it_matters": "6f29b6c75c883d95",
-      "editorial.tldr": "52e8a1a6bc58c21f",
-      "editorial.beats[0].kicker": "0bb2241e31a9f7eb",
-      "editorial.beats[1].kicker": "25def4a66dec8c22",
-      "editorial.beats[2].kicker": "0021ec158a497012",
-      "editorial.beats[0].headline": "e56d18913863364e",
-      "editorial.beats[1].headline": "8df34bc7379adaf7",
-      "editorial.beats[2].headline": "efc46bf64faf0dda",
-      "editorial.open_questions[0]": "7dfe0d6e0415ca13",
-      "editorial.open_questions[1]": "217b864cabd21db1",
-      "editorial.open_questions[2]": "15a0fde5010b6c53"
-    }
+    "fields": {}
   }
 }
