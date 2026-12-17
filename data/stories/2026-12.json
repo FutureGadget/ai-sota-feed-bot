@@ -5081,6 +5081,22 @@
   "url": "http://arxiv.org/abs/2612.06138v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "2a314de7e8671607": {
+  "content_excerpt": "We fine-tuned Nemotron 3.5 Decision to predict when a coding agent can hand off execution to a different model. Compared with using the capable model alone, Switchyard handoffs guided by Nemotron 3.5 Decision cut actor API spend by 44.2% on Terminal-Bench 2.1 with a similar solve rate, and by 39.0% on DeepSWE 1.1, with a solve rate 2.95 percentage points lower. For example, in Terminal-Bench 2.1’s fix-git task, a developer couldn’t find recent website edits after switching branches. The capable model located the missing commit with git reflog . Switchyard handed off to the efficient model, which resolved a merge conflict and restored the edits. The agent solved the task in both runs with each approach. Handoff cut average API cost from $0.22 to $0.08 per run, a 65% reduction . This approach follows AgentBaton by NVIDIA Research, which found that a single, well-timed handoff from a capable model to an efficient one preserves most of the accuracy. Here we build the same kind of readiness detector on Nemotron 3.5 Decision and run it inside Switchyard. The capable model starts each task. After each tool turn, Switchyard sends Nemotron the original task, all tool calls and results so far, and prior NOT_READY decisions. Nemotron uses this history to score two options. When the READY probability exceeds the threshold, Switchyard routes the next request to the efficient model. The handoff is one-way, so the efficient model handles all remaining requests with the full conversation his",
+  "first_seen": "2026-12-17T23:05:29.913253+00:00",
+  "id": "7190156b5fc43f6e",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T22:51:03+00:00",
+  "sid": "2a314de7e8671607",
+  "source": "huggingface_blog",
+  "summary_1line": "Hugging Face describes a fine-tuned Nemotron 3.5 Decision model that predicts when a coding agent can hand execution from a capable model to a cheaper one, cutting API spend by 44.2% on Terminal-Bench 2.1.",
+  "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+  "type": "research",
+  "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "2a3dc20019c6a4be": {
   "content_excerpt": "GitHub - EL4CTEO/fast-anything: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrat",
   "first_seen": "2026-12-04T18:30:06.839240+00:00",
@@ -7332,13 +7348,18 @@
   "content_excerpt": "Code repair can edit suspicious lines or rewrite the whole function. We introduce Remask to Repair (RtR), a test-gated cascade over repair operators: it edits the most suspicious lines first and rewrites only when no edit passes the visible tests. An exact decomposition shows when this beats rewriting: when accepted edits are more often right than the rewrite on the same bugs. The policy is native to masked diffusion language models (DLMs), where locating, editing and writing code are one masked-prediction operation. We locate suspicious lines by the DLM's own masked reconstruction and fill them with a length-free filler learned from bugs in its own correct programs, a self-improvement step that needs no human repairs. On HumanEvalFix (hidden tests), RtR repairs 69.7% of bugs at 9.9 sequential forwards with a LLaDA code model (mean of three filler seeds), against 58.5% at 22.2 for test-gated rewriting, and is the best DLM repair method on average over four benchmarks and three backbones. RtR runs on top of any model that can edit and rewrite: with Qwen2.5-Coder-7B fill-in-the-middle edits and up to five Qwen2.5-Coder-7B-Instruct rewrites, it repairs 93.9% of HumanEvalFix in 5.7 seconds per bug, against 93.3% in 14.9 seconds for rewriting alone.",
   "first_seen": "2026-12-17T06:09:48.323831+00:00",
   "id": "ea33fff702d3d665",
+  "matched_topics": [
+   "eval"
+  ],
   "published": "2026-12-16T14:59:20+00:00",
   "sid": "3a5048df1adc4dab",
   "source": "arxiv_cs_cl",
+  "summary": "Code repair can edit suspicious lines or rewrite the whole function. We introduce Remask to Repair (RtR), a test-gated cascade over repair operators: it edits the most suspicious lines first and rewrites only when no edit passes the visible tests. An exact decomposition shows when this beats rewriting: when accepted edits are more often right than the rewrite on the same bugs. The policy is native to masked diffusion language models (DLMs), where locating, editing and writing code are one masked-prediction operation. We locate suspicious lines by the DLM's own masked reconstruction and fill them with a length-free filler learned from bugs in its own correct programs, a self-improvement step that needs no human repairs. On HumanEvalFix (hidden tests), RtR repairs 69.7% of bugs at 9.9 sequential forwards with a LLaDA code model (mean of three filler seeds), against 58.5% at 22.2 for test-gated rewriting, and is the best DLM repair method on average over four benchmarks and three backbones. RtR runs on top of any model that can edit and rewrite: with Qwen2.5-Coder-7B fill-in-the-middle edits and up to five Qwen2.5-Coder-7B-Instruct rewrites, it repairs 93.9% of HumanEvalFix in 5.7 seconds per bug, against 93.3% in 14.9 seconds for rewriting alone.",
   "summary_1line": "Remask to Repair (RtR) is a test-gated cascade that tries line edits on the most suspicious code first and rewrites only when no edit passes visible tests, reaching 69.7% on HumanEvalFix.",
   "title": "Remask to Repair: Efficient Test-Gated Edit-First Code Repair for Diffusion and Autoregressive Models",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.26721v1"
+  "url": "http://arxiv.org/abs/2612.26721v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "3a93153485680d9c": {
   "content_excerpt": "Low-Rank Adaptation (LoRA) makes it cheap to fine-tune a language model for many separate tasks, but serving all those adapters requires storing every adapter and routing each request. Merging them into one static LoRA removes this overhead, yet existing mergers lose accuracy as more tasks are added. We analyze this interference and show how activation-space Gram merging resolves it by using input directions that every solo adapter ignores as implicit linear filters, while keeping its update inside their shared output space. From this analysis, we introduce SLR-Merge, a gradient-free method that calibrates on prompts and short self-generated answers and compresses directly in that output space into one LoRA of any target rank. Across three language models and twelve tasks, SLR-Merge achieves state-of-the-art performance for static single-LoRA merging and outperforms data-free dynamic routing, while closely approaching separate per-task adapters at a fraction of their storage.",
@@ -28830,13 +28851,18 @@
   "content_excerpt": "A support agent that handles a million conversations a month leaves behind about 1 TB of trace data, roughly 1,000 times more than the tickets it resolves. Popular observability tools keep traces for about two weeks (15 days in Datadog APM, 14 in LangSmith), so most of that record of how the agent actually worked expires by default. The more sophisticated AI teams already know the limit is rarely the model, which is commoditizing fast, but how well they feed it their own data as context. Yet even these teams tend to overlook the data their own agents generate. Each request an agent handles produces a trace: a detailed history of the model calls, data retrievals and tool use behind the result. A typical agentic request generates dozens of individual records, known as spans, each capturing its inputs, outputs, timing, resource consumption, execution status and quality assessments. It's tempting to treat traces as engineering exhaust. In traditional software, where behavior is largely predetermined, telemetry is mostly useful for troubleshooting: Why is the app slow? Why did this transaction fail? There was little reason to keep it for long. Those questions still matter, but what we trace has changed. Product analytics spent decades studying how people use software. As agents take on more of the work and act on people's behalf, we also need to understand how the software itself behaves, and that behavior varies from one request to the next. Traces are the durable record of what ",
   "first_seen": "2026-12-17T20:12:30.336458+00:00",
   "id": "a16d5faf048d7ced",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-17T18:00:00+00:00",
   "sid": "d02bd9b7843470bc",
   "source": "databricks_blog",
+  "summary": "A support agent that handles a million conversations a month leaves behind about 1 TB of trace data, roughly 1...",
   "summary_1line": "The post argues that AI agent traces are an underused data asset, noting that a support agent handling a million conversations a month generates about 1 TB of trace data, while popular tools retain traces for only about two weeks.",
   "title": "The Most Underestimated Dataset In Your Data Estate",
   "type": "news",
-  "url": "https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate"
+  "url": "https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "d02f88447adf3203": {
   "content_excerpt": "TL;DR. Improving AI systems through recursive self-improvement (RSI) is bottlenecked by evaluation: agents spend 60% to 95% of their wall-clock time waiting for GPU tests to finish. Today, testing even a one-line code change in a GPU engine like vLLM requires killing the process and booting the entire system from scratch, waiting several minutes to reload model weights and re-initialize the GPUs before a single test prompt can run. We introduce RSIBox , a runtime sandbox and execution environment that makes GPU systems live-editable . Instead of restarting the engine on every edit, RSIBox keeps the heavy GPU state alive inside a fault-isolated sandbox, hot-reloads only the small piece of the system that the edit actually changed, and rolls back or recovers from broken edits without losing warm GPU state. Paired with rapid targeted testing, RSIBox shrinks the time to test an edit in vLLM from 228 s to 2.4 s ( up tp 95x faster ), lets an agent reach a 6-hour vLLM optimization target 2.3x sooner , and generalizes across six major AI engines ( vLLM , SGLang , Megatron-LM , FastVideo , veRL , and Miles ) to deliver up to 1.52x end-to-end workload speedups with near-zero cold restarts. Imagine you are a developer sitting at your keyboard fixing a bug or tuning a kernel in an AI engine. You tweak a few lines of code, run a quick check to see whether it helps, and either keep the change or revert and try something else. As a project grows larger, however, evaluating even a single lin",
@@ -34729,10 +34755,15 @@
    "codex"
   ],
   "published": "2026-12-17T21:04:26+00:00",
+  "release_highlights": [
+   "Press Ctrl+X then o to hide both sidebars and focus on the conversation without losing your draft",
+   "Use Vim-style motions to copy transcript text and press Enter to open links in select mode. ( #67780 , #67667 )",
+   "Pin Cloud tasks in the agents overview, with device-local pins available when shared sections are unavailable. ( #68016 , #68029 )"
+  ],
   "sid": "fdbc306787800d20",
   "source": "openai_codex_releases",
-  "summary": "Release 0.179.0",
-  "summary_1line": "Release 0.179.0",
+  "summary": "New Features Press Ctrl+X then o to hide both sidebars and focus on the conversation without losing your draft. ( #68006 ) Use Vim-style motions to copy transcript text and press Enter to open links in select mode. ( #67780 , #67667 ) Pin Cloud tasks in the agents overview, with device-local pins available when shared sections are unavailable. ( #68016 , #68029 ) Open files and reveal them in your desktop file manager from the TUI sidebar on macOS and Linux. ( #68082 , #68294 ) Expand individual commands within grouped transcript entries. ( #68270 ) Autocomplete MCP server names when using /mcp login . ( #67641 ) Bug Fixes Require separate approval when retrying a sandboxed command without sandbox restrictions. ( #67933 ) Preserve read-only sandbox restrictions when accessing directories through symlinks. ( #68036 ) Restore MCP tools on subsequent turns after temporary HTTP startup failures. ( #67948 ) Keep mouse-wheel scrolling working when TUI mouse capture is disabled. ( #67596 ) Fix pasting clipboard images that are available only as PNGs in WSL. ( #67665 ) Prevent duplicate or incomplete replies from appearing after reconnecting to Cloud threads. ( #67796 , #68277 ) Documentation Refresh the $openai-docs skill’s model migration and prompting guidance, including how to update reasoning and Fast mode settings. ( #67984 ) Chores Bundle a statically linked ripgrep binary for Linux ARM64 so file searches work on Alpine Linux. ( #68001 ) Reduce startup overhead by overlapping ",
+  "summary_1line": "OpenAI released Codex 0.179.0, adding TUI sidebar and transcript navigation features, MCP and Cloud task improvements, bug fixes, and startup and connection-reuse performance changes.",
   "title": "codex rust-v0.179.0",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
