@@ -74,6 +74,11 @@
   "brief_source": "5a918acaa705c89d",
   "written_at": "2026-12-04T09:09:02.424049+00:00"
  },
+ "6361291743c94119": {
+  "brief": "在以 LLM 為基礎的多代理系統中，早期錯誤會隨著對話輪次擴散，最後導致任務失敗。失敗歸因要找出最早的決定性錯誤由哪個代理造成（WHO）以及發生在哪一步（WHEN），但現有方法需要重複查詢 LLM、取得標準答案、重新執行任務、微調模型或存取模型內部，且未對可觀察的步驟轉移建模。ModCue 每條軌跡只呼叫一次 LLM 來擷取 <Agent, Action, State> 三元組，從已標註的失敗軌跡學習詞彙可疑度分數、將步驟歸為抽象狀態，並估計離散時間馬可夫鏈（DTMC）。面對新軌跡時，它依代理加總內容分數以判定 WHO，再以 DTMC 轉移意外度加權，無需額外 LLM 查詢即可定位 WHEN。在 Who&When 的三種 LLM 骨幹上，ModCue 的整體 WHO 與精確 WHEN 準確率均優於 CHIEF、FALAT 與 FAMAS，搭配 DeepSeek-V4-Flash 時達到 68.37% 與 37.77%；token 用量較 CHIEF 減少 84.3%–85.2%，較 FALAT 減少 48.8%–53.2%，而 FAMAS 的用量則為其 241 至 289 倍。",
+  "brief_source": "05f8cf87a5ea2a94",
+  "written_at": "2026-12-17T03:11:45.274145+00:00"
+ },
  "638751a4bc9cb018": {
   "brief": "claude-code v2.1.337 新增多項功能。終端機中可使用 /plugin install，輸入或貼上 git@、https:// 或 owner/repo 位址即可安裝外掛並立即使用。模組方面新增 overflowY=\"scroll\"、Progress 的轉圈圖示，以及可在 Button 中放入 Box 與 Image 的圖片卡片；Desktop、雲端與 Remote Control 工作階段中，執行中的技能也可「在背景執行」（第三方供應商除外）。此外，鉤子收到的 MCP 伺服器詳細資訊新增 built_in 欄位。此版本另修正大量問題，包括 git 分支與狀態在壓縮後遺失、多行指令貼上後無法正確執行、長 diff 造成當機、排程任務在分岔工作階段後重複執行，以及 /diff 在特定 git 色彩設定下顯示「No diff content」等。",
   "brief_source": "96a89af91dc15b2a",

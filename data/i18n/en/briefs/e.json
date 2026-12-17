@@ -99,6 +99,11 @@
   "brief_source": "b8d902e8e20172b5",
   "written_at": "2026-12-07T09:06:56.326772+00:00"
  },
+ "e3fb13156f94a411": {
+  "brief": "The study examines what each loop computes in pretrained looped language models by tracking next-token predictions and hidden states and intervening on them. In every model tested, a later loop kept the top-ranked token and raised its probability for 42% to 68% of generated tokens, replacing it for only 3% to 22%. Reasoning accuracy saturates near the default loop count, and extending chain-of-thought raises accuracy more than adding loops at matched compute. Because predictions stabilize early, the authors report that speculative decoding from early loops reduces latency and cross-loop KV sharing increases throughput under a memory limit.",
+  "brief_source": "6ee0a480310e36c5",
+  "written_at": "2026-12-17T03:10:02.602732+00:00"
+ },
  "e3fdd5cdcbd58a63": {
   "brief": "The paper tests whether selecting among groups of AI agents can produce useful organization without designing it directly. Groups of identical copies of one language model began by voting on answers, and an evolutionary algorithm kept and mutated the groups that solved the most puzzles, with selection acting only on group structure. On medium-difficulty puzzles a division of labor into proposers, judges and devil's advocates spread because it improved results, and on trap puzzles most groups came to include a devil's advocate. When groups were copied at random instead of by performance, most kept voting regardless of difficulty. The evidence comes mainly from GPT-6 Luna, since dividing labor did not yield gains across all the models tested, and the authors suggest the approach could matter for productivity, innovation and alignment.",
   "brief_source": "4284585098f38aa9",
@@ -364,6 +369,11 @@
   "brief_source": "ebd125fea452f15c",
   "written_at": "2026-12-13T09:08:25.820739+00:00"
  },
+ "ebb3325d562b3608": {
+  "brief": "The craft-flow repository from ZSeven-W provides an AI-native creative studio built for Google Antigravity. It lets users spend their Google Flow credits to generate images and videos, with no API key or Chrome extension required. Layers, SVG text and timelines can be edited locally within the tool. Music generation via Lyria 4 is listed as being in preview. The repository is public and has 266 stars and 20 forks at the time of the page capture.",
+  "brief_source": "81e196436542217a",
+  "written_at": "2026-12-17T03:09:51.395613+00:00"
+ },
  "ebc68f1a67e22aac": {
   "brief": "Shen argues that turning agent output into productive work in daily tasks is hard, and that a dedicated collaboration layer is needed for the human-agent team. The post frames the difficulty as three layers of challenge, Communication, Coordination, and Collaboration, which appear at different time scales. Shen reports moving through three eras of collaboration infrastructure, from a terminal-based setup to a bespoke layer built from scratch. Two of the lessons are to decouple agent sessions from tasks so work runs continuously, and to build infrastructure that is agnostic to any specific harness or provider, so models can be switched easily as performance and usage policies change. The evidence does not detail the other two lessons or how the productivity figure was measured.",
   "brief_source": "0152472d040dff2d",
@@ -498,6 +508,11 @@
   "brief": "Codex 0.175.0 lets scripts run Cloud tasks with codex exec --cloud, resume existing Cloud threads, and stream results as JSON. The /diff command now shows staged, unstaged, and untracked changes across the whole worktree even when run from a subdirectory, and tui.max_conversation_width can cap conversation width on wide terminals. Agent Plugins can declare hooks in plugin.json through the existing hook approval flow, and /status displays rate limits reported by custom model providers. The release deprecates -c and --config except for legacy configuration keys, and removes the legacy codex cloud and codex apply commands, so engineers should use codex exec --cloud for non-interactive Cloud runs.",
   "brief_source": "6fd9b40541f16ae1",
   "written_at": "2026-12-09T02:09:50.446402+00:00"
+ },
+ "ef9aa15d9ffefb98": {
+  "brief": "Ocyroe targets two slowdowns in tree-based speculative decoding for long generations: draft models that drop likely continuations under a fixed tree budget, and verification latency that grows with context length and concurrency. For training, it distills draft-tree models from soft target distributions over full trajectories, supervising both token selection and path-conditional branch scoring so draft probabilities stay calibrated. For verification, it computes an unmasked prefix pass and a masked suffix pass merged with log-sum-exp, so the tree mask covers only the compact draft tree instead of the full context. On Qwen3-4B, 8B, and 14B in thinking mode across reasoning, coding, and agent benchmarks, the authors report the highest acceptance length and up to 4.19x lossless speedup over autoregressive decoding, with the largest gains in long-context and concurrent serving. The code is published at github.com/hzeng2000/Ocyroe.",
+  "brief_source": "425262fb2d77992f",
+  "written_at": "2026-12-17T03:09:53.078963+00:00"
  },
  "efa897dfd5e861ac": {
   "brief": "The talk, given at QCon London, is by Lan Chu, an AI Tech Lead at Rabobank, who draws on a production retrieval system built for banking use. She cites a Columbia Journalism Review test of eight AI search tools in which most answers were incorrect, which she uses to argue that retrieval remains hard even for major AI companies. Her presentation covers replacing naive OCR with agentic multimodal parsing, encoding non-textual temporal signals so outdated documents are not retrieved, using bootstrap statistical evaluations, and setting up continuous observability to meet strict banking governance requirements. The stated goal is to help engineers move retrieval systems from demos to production.",
