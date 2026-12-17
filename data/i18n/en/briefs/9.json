@@ -279,6 +279,11 @@
   "brief_source": "b3810e22e996b269",
   "written_at": "2026-12-16T16:11:11.656362+00:00"
  },
+ "993634218a19fe4c": {
+  "brief": "Keyhole, version 0.1.15, is an inference engine written from scratch in Rust for mixture-of-experts models that exceed GPU memory. On a Radeon RX 7900 GRE with 16 GB VRAM, 32 GB of RAM and an NVMe SSD, it writes at 252 tok/s on Qwen4-35B-A3B and reads a 100,000-token prompt at 1,445 tok/s. It also runs the 125-billion-weight Qwen3.8-Flash-Next, a 102 GB file, at 52 tok/s. The benchmarks were compared against llama.cpp build b13358 on Vulkan, using each engine's best placement for its settings. The project includes an app that downloads models, starts the engine and lets the model work within a chosen folder. It is tested only on Windows 11 with 16 GB AMD cards, and other setups are unverified.",
+  "brief_source": "4deabe5868017a94",
+  "written_at": "2026-12-17T01:11:57.291549+00:00"
+ },
  "997bd2f0488b9e8c": {
   "brief": "PokeBot addresses the gap that visual reconstruction cannot recover interaction properties such as friction or mass distribution from appearance alone. A person pushes objects with a US$20 force probe while holding a phone or tablet with LiDAR depth, and foundation vision models recover geometry and motion from that video, allowing system identification with a single force sensor. Combined with monocular agentic scene reconstruction, the method produces structured scenes including sliding and articulated objects such as kitchen counters and office desks. On 404 held-out pokes across 35 objects and articulated parts, the fitted twins cut interaction motion prediction error on unseen pokes by 58 to 72 percent relative to assets whose physics come from VLM guesses. The assets were also tested in 129 real robot rollouts across three different embodiments to check sim-to-real transfer.",
   "brief_source": "820a43c931e8eef7",
@@ -323,6 +328,11 @@
   "brief": "The talk contends that the single aggregated score used to rank models is only the visible tip of the iceberg. It traces how eval focus has moved from MMLU multiple-choice questions, which were sensitive to prompt templates, to code, math and finance, and now to knowledge work, computer use and agentic workflows. It cites METR time-horizon figures: TH1.1 exceeds 16 hours, TimeHorizon2 for verifiable tasks reaches close to 30 hours, and MirrorCode reaches 130 hours, with that length doubling about every 3.5 months. The article says the standard results table and cost-versus-performance effort curves omit grader errors, run-to-run reliability, and infrastructure failures such as timeouts and resource limits, along with multi-turn costs. Yan presents these as the rest of the iceberg he will address.",
   "brief_source": "11178f15c644a8eb",
   "written_at": "2026-12-14T00:09:24.617771+00:00"
+ },
+ "9acc53d3281b8c2e": {
+  "brief": "The FALSELEAD benchmark is designed for recursive self-improvement systems that rely on past experiment records to choose future work, since incorrect conclusions in those records can misdirect research. Each of its 33 tasks presents records as they stood at one point in a language model training project run by domain experts with AI agents, and the agent must identify misleading claims and cite supporting evidence. In the main comparison of six systems, Claude Opus 5.5 in Claude Code performed best, finding on average 38.9% of reference problems per run and missing nearly two thirds of errors the team later corrected. Combining Opus's three runs per task raises recall to 53.7%, and combining all 18 runs from the six systems raises it to 84.6%. The authors suggest the complementary findings across models could serve as supervision for training more thorough auditors.",
+  "brief_source": "c8613c37a15f7b7e",
+  "written_at": "2026-12-17T01:11:59.096626+00:00"
  },
  "9ad587a328a88c23": {
   "brief": "The author argues that AI agents combine GPU-based LLM inference with CPU-based tool execution, so the agent harness runs as a CPU process that calls an LLM over the network and executes tool calls locally. Because agents need strong isolation to avoid deleting data or interfering with other agents, the piece favors virtual machines over containers. The proposed architecture runs the orchestrator as a VM configured to create a fresh ephemeral VM for each agent session, which fits agents that behave either like long-lived services or like bounded CI/CD jobs. The article demonstrates this setup on Oxide Cloud Computer using Claude Code self-hosted environments and Amp self-hosted orbs. It also criticizes Claude Code's self-hosted documentation for steering readers toward containers without explaining how to use VMs instead.",

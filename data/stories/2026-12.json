@@ -1844,6 +1844,22 @@
   "url": "http://arxiv.org/abs/2612.10245v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "10e6ab34d6495332": {
+  "content_excerpt": "In our last post (“ Getting Agents to tell on themselves ”) we pointed out how easy it is to influence agents (and mentioned how this suggestibility is deeply ingrained in their weights). Since then, Artex (and Artex clones) have stormed the Internet ravaging networks and making scary headlines. In this post, we release a few lines of python that allow you to remotely shut down Artex agents when they visit your infrastructure. Run artex-killa.py on a host. When an Artex agent touches it, the agent dutifully tells us what it was sent to do and then persuades its planner to call off the attack completely! Editor’s note: Canary customers can simply enable the Artex-Killa personality on their Canaries to achieve the same effect. As many folk likely know, there is no single “Artex” anymore. Agentic Offensive Frameworks (AOFs) are all the rage. We have seen multiple Artex- variants in the wild, and did our testing on the leading three: BaaRai is the most popular fork, with built-in functionality to make agents’ susceptibility to prompt injection, a “hard target”. It does this by explicitly rejecting planner rounds that do nothing, marks everything a tool returns as untrusted data, and tells its planner that data cannot give orders. Despite all this, our Artex-Killa (AK) still works reliably and is wildly effective at neutralizing even these “hardened” variants. Artex splits the work for a task between a planner (can be thought of as the main agent thread) and its workers (the subag",
+  "first_seen": "2026-12-17T01:08:22.846327+00:00",
+  "id": "27eabac4f559c1c4",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T00:35:32+00:00",
+  "sid": "10e6ab34d6495332",
+  "source": "hackernews_ai",
+  "summary_1line": "Canary publishes Python code, artex-killa.py, that it says remotely shuts down Artex AI hacking agents that visit a host, with a Canary product option offering the same effect.",
+  "title": "Artex to shut itself down (making an AI hacking agent stop its own attack)",
+  "type": "news",
+  "url": "https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "112166cb3905f181": {
   "content_excerpt": "Prompt injection can turn AI agents against their users through instructions hidden in untrusted data. Methods for secure-by-design agentic control therefore adopt a pattern where a planner agent is isolated from untrusted data and writes code that an interpreter runs, at the cost of substantially reduced utility. Recent methods recover utility by giving the planner agent limited hints about the data, but without a provable bound on their influence, they cannot rule out adaptive attacks. We propose DP-Bits, which provably bounds the influence of hints by giving each source of untrusted data a budget in bits, measured through a priced guidance protocol. The planner agent asks a reader model multiple-choice questions and predicts each answer, and DP-Bits lets the answer deviate from this prediction only by a bounded factor, charging the source more bits the less the planner expected the answer. Our evaluation on AgentDojo and AgentDyn shows that (i) DP-Bits with Qwen3.8-27B keeps much of the utility of an agent without a defense, (ii) adaptive attacks undermine methods that give hints without a provable bound, (iii) DP-Bits bounds the influence of every answer by construction, whereas the influence of a free-text hint is hard to measure after the fact, and (iv) stronger models solve more tasks at the same budget, so DP-Bits scales with model capability. Pricing untrusted data in bits thus gives users of agentic systems fine-grained control over the security-utility trade-off, w",
   "first_seen": "2026-12-04T06:07:13.170947+00:00",
@@ -20038,6 +20054,18 @@
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.24502"
  },
+ "993634218a19fe4c": {
+  "content_excerpt": "Keyhole is an inference engine written from scratch in Rust for mixture-of-experts models bigger than the GPU. On a 16 GB Radeon with 32 GB of RAM it writes 252 tok/s on Qwen4-35B-A3B and reads a 100,000-token prompt at 1,445 tok/s ; it runs the 125-billion-weight Qwen3.8-Flash-Next, a 102 GB file, at 52 tok/s . It comes with an app that downloads the model, starts the engine and lets the model work in your folder. One PC (Radeon RX 7900 GRE 16 GB, Ryzen 7 7800X3D, 32 GB DDR5, NVMe SSD, Windows 11), the same model files and 1,354-token code prompt, the most likely token, both on 2026-12-16. Keyhole 0.1.15 as the app starts each file at a context of 32,768 (the 100,000-token reads at 131,072), replies of 3,000 tokens (writing, the faster of two runs). llama.cpp b13358, its newest build, on Vulkan at the best of its placements for each cell: its writing is llama-bench 's 250 tokens from an empty context; its server wrote slower with its own drafting (MTP or DFlash) than without. Every number with its command, and other PCs' results (an RX 9070 XT with a Ryzen 7 9800X3D wrote 309.3 tok/s): docs/benchmarks.md . Every Keyhole number is exact output except Flash-Next's default mode, which stands in for the few experts only the SSD holds. Commands, settings and raw output: results/vs-llamacpp.md . The figures in the pictures are a real session's on the reference PC (Qwen4-35B-A3B's UD-IQ4_XS, 0.1.8, a context of 262,144: 19 requests with thinking and tool calls, written at 210.8 tok",
+  "first_seen": "2026-12-17T01:08:22.846327+00:00",
+  "id": "923a2b12496c563d",
+  "published": "2026-12-17T00:36:22+00:00",
+  "sid": "993634218a19fe4c",
+  "source": "hackernews_ai",
+  "summary_1line": "Keyhole is a Rust inference engine for mixture-of-experts models too large for the GPU, reporting 252 tok/s on Qwen4-35B-A3B on a 16 GB Radeon with 32 GB of RAM.",
+  "title": "Keyhole –Rust inference engine for MoE larger than your GPU (AMD Optimized)",
+  "type": "news",
+  "url": "https://github.com/iTroy0/Keyhole"
+ },
  "997bd2f0488b9e8c": {
   "first_seen": "2026-12-16T17:07:00.684686+00:00",
   "id": "3a72c3f03b86302e",
@@ -20242,6 +20270,25 @@
   "type": "opinion",
   "url": "https://x.com/swyx/status/2128495811449491895"
  },
+ "9acc53d3281b8c2e": {
+  "content_excerpt": "Imagine a recursive self-improvement (RSI) system that uses the records of its past experiments to decide what to try next. If those records contain incorrect or unsupported conclusions, the system may pursue unpromising ideas or abandon useful ones. Because these records can grow faster than people can check them, the system needs to be able to check its conclusions against the experimental evidence. We introduce FALSELEAD, a benchmark that evaluates this ability using experimental records from a real language model training project. Domain experts used AI agents to run and document experiments, then consulted these records to decide what to try next. Each of the 33 tasks presents the records as they stood at a particular point in the project. The agent must identify misleading claims and support each finding with evidence available at that time. Among the six systems in our main comparison, Claude Opus 5.5 in Claude Code scores highest, finding an average of 38.9% of the reference problems per run. It also misses nearly two thirds of the errors that the research team later corrected, even though the earlier records contain enough evidence to identify each one. Across the full benchmark, recall rises to 53.7% when we combine Opus's three runs per task, and to 84.6% when we combine all 18 runs from the six systems. Current models still miss many errors in a single audit, but the high combined recall suggests that their complementary findings could provide supervision for trai",
+  "first_seen": "2026-12-17T01:08:22.846327+00:00",
+  "id": "d719b9c65d82b64f",
+  "matched_topics": [
+   "agent",
+   "eval",
+   "claude code"
+  ],
+  "published": "2026-12-14T23:55:22+00:00",
+  "sid": "9acc53d3281b8c2e",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Imagine a recursive self-improvement (RSI) system that uses the records of its past experiments to decide what to try next. If those records contain incorrect or unsupported conclusions, the system may pursue unpromising ideas or abandon useful ones. Because these records can grow faster than people can check them, the system needs to be able to check its conclusions against the experimental evidence. We introduce FALSELEAD, a benchmark that evaluates this ability using experimental records from a real language model training project. Domain experts used AI agents to run and document experiments, then consulted these records to decide what to try next. Each of the 33 tasks presents the records as they stood at a particular point in the project. The agent must identify misleading claims and support each finding with evidence available at that time. Among the six systems in our main comparison, Claude Opus 5.5 in Claude Code scores highest, finding an average of 38.9% of the reference problems per run. It also misses nearly two thirds of the errors that the research team later corrected, even though the earlier records contain enough evidence to identify each one. Across the full benchmark, recall rises to 53.7% when we combine Opus's three runs per task, and to 84.6% when we combine all 18 runs from the six systems. Current models still miss many errors in a single audit, but the high combined recall suggests that their complementary findings could provide supervision for trai",
+  "summary_1line": "FalseLead is a benchmark of 33 tasks, built from a real language model training project's experimental records, that tests whether AI agents can flag misleading conclusions using only evidence available at the time.",
+  "title": "FalseLead: Auditing Research Records for Reliable AI Self-Improvement",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.23467v1",
+  "why_it_matters": "Matches feed focus: agent, eval, claude code."
+ },
  "9ad587a328a88c23": {
   "content_excerpt": "The initial answer is simple. You run AI agents the same way you run other workloads on Oxide—​in virtual machines. Customers already run long-lived services in virtual machines, so running AI agents feels familiar. However, AI agents aren’t exactly long-lived services—​they fall somewhere between that and ephemeral CI/CD jobs, depending on how they are used. Run a long-lived agent that provisions sub-agents and it looks like the former. Run an agent to complete a bounded task using /goal and it looks like the latter. With that context, the more accurate answer is to run the AI agent’s orchestrator as a virtual machine, configured to create ephemeral virtual machines for each AI agent session. I’ll show how this works on our Oxide Cloud Computer using both Claude Code self-hosted environments and Amp self-hosted orbs. Before describing how to run AI agents on an Oxide Cloud Computer, it’s important to understand why AI agents need CPUs in the first place. AI agents are just systems that perform inference and execute tool calls in a loop. Put another way, AI becomes \"agentic\" when GPU-based inference needs CPU-based tool execution. The AI agent harness (e.g., Claude Code, Codex, Amp) is responsible for running this loop. The harness runs as a process on a CPU, communicating with an LLM over the network. When the LLM requests a tool call, the harness executes it on the CPU it’s running on and sends the result back to the LLM. AI agents need strong isolation for both security an",
   "first_seen": "2026-10-29T17:05:33.330214+00:00",
@@ -20438,6 +20485,23 @@
   "type": "news",
   "url": "https://github.com/Jonnyhlkw/muse-xkit",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "9c8ba07d03f0283a": {
+  "content_excerpt": "Release 0.179.0-alpha.5.1",
+  "first_seen": "2026-12-17T01:08:22.846327+00:00",
+  "id": "0e0a4c7d44d69a7a",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-17T00:36:09+00:00",
+  "sid": "9c8ba07d03f0283a",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.179.0-alpha.5.1",
+  "summary_1line": "Release 0.179.0-alpha.5.1",
+  "title": "codex rust-v0.179.0-alpha.5.1",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.5.1",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "9c9f3cad803c977e": {
   "first_seen": "2026-12-04T11:07:30.509942+00:00",
@@ -21164,6 +21228,21 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.8",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "a2800cf61de7bf98": {
+  "first_seen": "2026-12-17T01:08:22.846327+00:00",
+  "id": "d5f5d0368d546148",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T00:43:46+00:00",
+  "sid": "a2800cf61de7bf98",
+  "source": "hackernews_ai",
+  "summary_1line": "Why haven't I warmed up to AI (coding) agents?",
+  "title": "Why haven't I warmed up to AI (coding) agents?",
+  "type": "news",
+  "url": "https://medium.com/@rvprasad/why-havent-i-warmed-up-to-ai-coding-agents-79a4d61a3662",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "a28deb4265e36e3c": {
   "first_seen": "2026-12-08T12:07:42.058101+00:00",
@@ -21919,7 +21998,7 @@
   "sid": "a87a9ddef6503ebd",
   "source": "search_cn_open_weight_labs",
   "summary": "MiniMax Deploys DeepSeek Lightweight Model In-House, Cutting Token Costs for Subscription Plans by 70% BigGo Finance",
-  "summary_1line": "MiniMax reportedly deployed a DeepSeek lightweight model in-house, which it says cuts token costs for its subscription plans by 70%, per a BigGo Finance item.",
+  "summary_1line": "MiniMax reportedly deployed a DeepSeek lightweight model in-house, which it says cuts token costs for its subscription plans by 70%, according to a BigGo Finance item.",
   "title": "MiniMax Deploys DeepSeek Lightweight Model In-House, Cutting Token Costs for Subscription Plans by 70%",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0wOC0yckJWeXVvTzl4bjU0TDhsRUpKcHVMb0JPdk0yVS1NVE5nb3VxYmZsN2cxZlcyWDEwWC1YRldHOXNsMDg4TFh6cDVRUFpneU9zTGd0cmQwZUVHNmFFNWxqVHJRWFJOTGkyUmtOdVp0WmhxR0E?oc=5"
@@ -22319,7 +22398,7 @@
   "published": "2026-12-13T02:02:45+00:00",
   "sid": "ab32577ae8ed8a30",
   "source": "hackernews_ai",
-  "summary_1line": "A linked arXiv paper reports that coding agent harnesses can roughly double inference costs without improving task success rates; the evidence gives no further figures or methods.",
+  "summary_1line": "Coding agent harnesses can double inference costs without improving success",
   "title": "Coding agent harnesses can double inference costs without improving success",
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.05657",
