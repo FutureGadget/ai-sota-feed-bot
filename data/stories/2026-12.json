@@ -4602,6 +4602,18 @@
   "url": "https://github.com/zgbjgg/hayata",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "26040c66e29ca444": {
+  "content_excerpt": "A few weeks ago we released Molmo 3 , an update to the Molmo 2 vision-language model (VLM) that supports many new 3D and grounding tasks. Molmo 3 features a new architectural approach to grounding where the model uses attention-based pointing and segmentation heads to build points and masks. I will leave the details of Molmo 3 to the original post and the tech report . Here, I am going to describe my adventure porting Molmo 3 into vLLM, a codebase for optimized LLM and VLM inference. vLLM is a great open-source tool, but it is not set up to accommodate these kinds of modeling changes, so this involved a number of hacks to sneak the components Molmo 3 needs into its model pipeline. I will also discuss my experience coding the project and the more general issue of how code infrastructure affects AI model design. First, a quick overview of Molmo 3 and how the pointing and segmentation heads work. Molmo 3 follows a pretty standard VLM approach that combines a language model , a vision transformer (ViT), and a connector , as shown above. Typical VLMs point by outputting image coordinates in literal text (e.g., generating “x=64.2, y=45.2”). In MolmoPoint we argued that this is an inherently clunky and inefficient approach, and found that using an attention-based pointing head improved performance and learning efficiency. Molmo 3 uses this approach and extends it to support segmentation. The way it works is: There are many additional details, including RoPE embeddings for the query ",
+  "first_seen": "2026-12-17T20:10:00.394160+00:00",
+  "id": "0ed3275ac1ff54c1",
+  "published": "2026-12-17T19:24:18+00:00",
+  "sid": "26040c66e29ca444",
+  "source": "huggingface_blog",
+  "summary_1line": "A Hugging Face blog post describes porting the Molmo 3 vision-language model into vLLM, which required hacks because vLLM's structure does not support its attention-based pointing and segmentation heads.",
+  "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+  "type": "research",
+  "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+ },
  "261e674bd0077213": {
   "content_excerpt": "It’s been 3.5 years since the Rise of the AI Engineer , and, one million AI Engineers later , I confess that I’ve become a bit disillusioned with typical AI Engineering discourse: A lot of social-media-driven hyperbole seeking adoption and validation, that nevertheless tracks real progress. At the same time, as Satya noted in our pod , where is the impact? While there’s a lot of ”Canadian Girlfriend” AI Productivity theater out there, I will defend that it -IS- showing up - in model labs that have tripled revenue per employee , in agent labs that are growing faster than any startup in history , in tiny teams like Jeff Dean’s new Discovery Loop that are nimble enough to replace git in a day . Great for them, but for the broader world, CFOs can’t show ROI on exploding AI spend , and Goldman Sachs and the Federal Reserve estimate AI lifting GDP by just 0.1% in 2026. The common answer is some kind of hot poteto blame game — “everyone is a product engineer now”, or taste is the bottleneck, understanding is the bottleneck, or ambition is the bottleneck, or, if you’re feeling particularly spicy, “ LLMs and RLHF were a mistake ”. It’s vibes based, which is authentic and truthful, but anecdotal, unscientific, and unserious. I would consider our field a failure if the only thing we do at AIEs is point fingers at {strawman of the day}. Real “engineers” and “architects” think that what we do is sloppy by comparison. You need only look at some awesome engineering stories to remind yoursel",
   "first_seen": "2026-12-06T23:06:20.087767+00:00",
@@ -4969,6 +4981,18 @@
   "title": "DeepSeek Open-Sources Production-Grade AI Code: Disrupting NVIDIA’s Dominant Cornerstone in AI Infrastructure",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBGTXRTZ0kzQzZ4SlNmeTl5Q196S3RGaVRhaWk3bjM3b2FrdG85Ty1hQ2kybF8tN0oyakhxNHJFT0dQMmhvWWZpcUF1cXdEMXB1akVz?oc=5"
+ },
+ "29cf8ae1c86c689d": {
+  "content_excerpt": "Mistral releases Nano and Flash 5 open models to take on DeepSeek and Kimi Startup Fortune",
+  "first_seen": "2026-12-17T20:12:30.336458+00:00",
+  "id": "1edaa021a6cc81ac",
+  "published": "2026-12-17T19:36:19+00:00",
+  "sid": "29cf8ae1c86c689d",
+  "source": "search_cn_open_weight_labs",
+  "summary_1line": "Mistral has released two open models, Nano and Flash 5, positioned as competitors to DeepSeek and Kimi; the evidence gives no parameter counts, benchmarks, or licence terms.",
+  "title": "Mistral releases Nano and Flash 5 open models to take on DeepSeek and Kimi",
+  "type": "release",
+  "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQT1gxM2xKUlZYZU1pQ3ljSWI2dnVob0E4T1VnMUw5LXcyMlBkWXdvTm8waFRSeGMwZUd3OE5mVTNNZjIzbVNRNDh2Uk81QXQ4X0JiMFRmb19HUGlOXy00NmhvMENyWXVkZG1ZTW93LWRYaE9tMjc0Z0pfMkFUQTBjbHQxX1ByNkZJeElUMzhvbjFueUNxSzB2dndHMHBWSjliclA5Mw?oc=5"
  },
  "29fce70488a95351": {
   "content_excerpt": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 1, downloads: 0.",
@@ -9399,6 +9423,23 @@
   "type": "news",
   "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning"
  },
+ "4736e12329d686fe": {
+  "content_excerpt": "GitHub - xuliang2024/lowb: AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Storie",
+  "first_seen": "2026-12-17T20:10:00.394160+00:00",
+  "id": "1cc1f4911b6faf03",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T14:11:58.392677+00:00",
+  "sid": "4736e12329d686fe",
+  "source": "skill_radar_launches",
+  "summary": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker. New agent skill repository on GitHub: xuliang2024/lowb, created 2026-12-16. 186 stars in 1 days (186 a day). 1 skill: cli. Capability: tooling-mcp. License: NOASSERTION.",
+  "summary_1line": "The lowb repository on GitHub is a public tracker that compares AI subscription and API relay prices across 1,400+ resale sites, covering 39,500+ listings.",
+  "title": "lowb: AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API...",
+  "type": "news",
+  "url": "https://github.com/xuliang2024/lowb",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "474ddafed98542ea": {
   "first_seen": "2026-12-05T17:07:39.737830+00:00",
   "id": "9f727b89a9d299db",
@@ -13105,6 +13146,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.24695v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "60e1bf137b7659c1": {
+  "content_excerpt": "Earnings just printed. The head of research wants to know which holdings moved furthest from the team's estimates. Consensus data alone can't answer that. The answer lives in the firm's own holdings, estimates and ratings, and pulling it together across attribution systems and research records normally takes days. Every firm can use the same AI models, and trusted market data gives every firm a shared view of the market. That shared view matters, but it isn't what sets a firm apart. An analyst uploading documents into a chat window one question at a time, then starting over the next morning, is activity. It isn't a return on AI. What no one else has is the firm's own record: its house estimates, its ratings, its research history and the judgment behind every adjustment its analysts make. That's the edge, and today it's scattered across attribution systems, research platforms and spreadsheets. That gap is why we built Investment Research Intelligence. On December 10, Databricks launched Genie for Financial Services , the first offering in Genie for Industries. Genie is Databricks’ data-smart AI coworker for business users, grounded in governed enterprise context. Genie for Financial Services brings it to the core workflows of banks, insurers and capital markets firms through Genie Context Engines, which pair proven industry definitions and metrics with the firm's own trusted data. Investment Research Intelligence is the Context Engine for asset managers. It gives Heads of Rese",
+  "first_seen": "2026-12-17T20:12:30.336458+00:00",
+  "id": "521797ae3f4f5f2d",
+  "published": "2026-12-17T18:10:00+00:00",
+  "sid": "60e1bf137b7659c1",
+  "source": "databricks_blog",
+  "summary_1line": "Databricks introduces Investment Research Intelligence, a pre-modeled ontology that maps a firm's own holdings, estimates and ratings data into a live Genie Agent for asset managers.",
+  "title": "AI for investment research, built on your own data",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/ai-investment-research-built-your-own-data"
  },
  "60ee756463265e5c": {
   "content_excerpt": "The efficiency of decoder-only LLMs is routinely improved by making attention cheaper per token: reducing KV-cache size, restricting the receptive field, or replacing the attention operator. All of these leave the number of tokens flowing through the network unchanged, so the FFNs and the token-wise projections continue to scale with full sequence length, and in most cases the attention cost does as well. Existing approaches that do shorten the sequence pay for it elsewhere, through restructured generation, separate decoders, or compression applied post hoc to a frozen model. We show that neither is necessary: a single normalization-projection module between the embedding layer and an otherwise unchanged transformer trunk suffices to pretrain a decoder-only LLM that operates natively on a compressed sequence, including the tokens it generates. A training construction that covers every autoregressive decoding state exactly once eliminates train-inference mismatch and requires no hyperparameters beyond the compression factor $X$. In controlled experiments at 79M--537M scale, with throughput measured up to 7B parameters, quality approaches parity with the uncompressed baseline as models grow (near parity at $2\\times$ compression and 537M parameters), while sequence length compression accelerates prefill, decode, and training simultaneously, and stacks multiplicatively with GQA, with prefill speedups approaching $X^2$ at 1M context, all without requiring new inference kernels. Se",
@@ -25792,6 +25845,23 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5NMkNrTU9uV0JsaHdJdHlrVkdQM18tel9pNzFwWFhndGFObXVZMkxlSzNwLTN1eTgzdUJ5LU05ZlhNcUtodXV1aHgwSnU2c3VrSnh5R3pDV3Z2blNDS1hNUzBPVEJsN2s3QndPRUhsX0hPUWxSdFE?oc=5"
  },
+ "b9a77b20348f4d56": {
+  "content_excerpt": "Much of an enterprise’s knowledge lives in unstructured documents, from financial statements and regulatory filings to internal reports. As AI agents become increasingly capable of answering questions over enterprise data, we need to ensure that they can effectively reason over these documents. At Databricks, we use benchmarks like OfficeQA Pro V2 to measure and improve document reasoning capabilities for Genie One , our AI coworker that gives every team instant access to governed data and AI, with business context built in. In collaboration with NVIDIA, we explored several techniques for improving agent performance on this benchmark. NVIDIA developed a reference agent using NVIDIA Object-Oriented Agents (NOOA) and NVIDIA Nemotron™ Embed, building on documents parsed with Databricks’ Databricks Parse API . We then evaluated selected techniques from NVIDIA’s approach within our Genie research harness. This work illustrates a core principle behind NVIDIA Agent Knowledge Foundation: agents need enterprise knowledge with the context required to use it. For document reasoning, that means preserving the relationship between a table and its headings, explaining domain-specific conventions, and giving agents tools to inspect and calculate over the underlying evidence. Together, these capabilities help turn enterprise documents into agent-ready data. By integrating these techniques into Genie, we have achieved a new state-of-the-art accuracy of 79% on OfficeQA Pro V2 (see past results",
+  "first_seen": "2026-12-17T20:10:00.394160+00:00",
+  "id": "ca1cfb4969a1326e",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-17T20:00:00+00:00",
+  "sid": "b9a77b20348f4d56",
+  "source": "databricks_blog",
+  "summary": "Much of an enterprise’s knowledge lives in unstructured documents, from financial...",
+  "summary_1line": "Databricks reports that integrating techniques developed with NVIDIA lifted its Genie agent to 79% accuracy on the OfficeQA Pro V2 document reasoning benchmark, an 11.2-point gain.",
+  "title": "Beyond retrieval: Improving document reasoning with Databricks and NVIDIA",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "b9d3f056ab720e4d": {
   "content_excerpt": "Agent platforms hold tool calls for human approval, and LLM guardrails could cut this load by letting low-risk calls run unreviewed. We measure how many approvals such guardrails save on 1,540 approval requests that humans decided on a production agent platform. We show these requests to commercial and open LLMs of several families and sizes, prompted to judge the risk of each request. We assume that requests a guardrail lets through would run without approval, and count a false negative when the human had declined such a request. Guardrails traded saved approvals for false negatives. The strongest model skipped 33.2% of approvals but let through 13.1% of the declined requests. Letting no declined request through would have saved almost no approvals. The best guardrails ranked declined requests above approved ones better than chance (AUC up to 0.73), but not well enough to separate them. Nearly half of the approved requests that the strongest model held were daily client reports, which it flagged as external communication, as its prompt directed. Using a guardrail to save approvals therefore means choosing how many declined requests to let through.",
   "first_seen": "2026-12-15T06:12:36.927700+00:00",
@@ -28615,6 +28685,18 @@
   "type": "news",
   "url": "https://github.com/aattaran/subagents-mcp",
   "why_it_matters": "Matches feed focus: agent, codex."
+ },
+ "d02bd9b7843470bc": {
+  "content_excerpt": "A support agent that handles a million conversations a month leaves behind about 1 TB of trace data, roughly 1,000 times more than the tickets it resolves. Popular observability tools keep traces for about two weeks (15 days in Datadog APM, 14 in LangSmith), so most of that record of how the agent actually worked expires by default. The more sophisticated AI teams already know the limit is rarely the model, which is commoditizing fast, but how well they feed it their own data as context. Yet even these teams tend to overlook the data their own agents generate. Each request an agent handles produces a trace: a detailed history of the model calls, data retrievals and tool use behind the result. A typical agentic request generates dozens of individual records, known as spans, each capturing its inputs, outputs, timing, resource consumption, execution status and quality assessments. It's tempting to treat traces as engineering exhaust. In traditional software, where behavior is largely predetermined, telemetry is mostly useful for troubleshooting: Why is the app slow? Why did this transaction fail? There was little reason to keep it for long. Those questions still matter, but what we trace has changed. Product analytics spent decades studying how people use software. As agents take on more of the work and act on people's behalf, we also need to understand how the software itself behaves, and that behavior varies from one request to the next. Traces are the durable record of what ",
+  "first_seen": "2026-12-17T20:12:30.336458+00:00",
+  "id": "a16d5faf048d7ced",
+  "published": "2026-12-17T18:00:00+00:00",
+  "sid": "d02bd9b7843470bc",
+  "source": "databricks_blog",
+  "summary_1line": "The post argues that AI agent traces are an underused data asset, noting that a support agent handling a million conversations a month generates about 1 TB of trace data, while popular tools retain traces for only about two weeks.",
+  "title": "The Most Underestimated Dataset In Your Data Estate",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate"
  },
  "d02f88447adf3203": {
   "content_excerpt": "TL;DR. Improving AI systems through recursive self-improvement (RSI) is bottlenecked by evaluation: agents spend 60% to 95% of their wall-clock time waiting for GPU tests to finish. Today, testing even a one-line code change in a GPU engine like vLLM requires killing the process and booting the entire system from scratch, waiting several minutes to reload model weights and re-initialize the GPUs before a single test prompt can run. We introduce RSIBox , a runtime sandbox and execution environment that makes GPU systems live-editable . Instead of restarting the engine on every edit, RSIBox keeps the heavy GPU state alive inside a fault-isolated sandbox, hot-reloads only the small piece of the system that the edit actually changed, and rolls back or recovers from broken edits without losing warm GPU state. Paired with rapid targeted testing, RSIBox shrinks the time to test an edit in vLLM from 228 s to 2.4 s ( up tp 95x faster ), lets an agent reach a 6-hour vLLM optimization target 2.3x sooner , and generalizes across six major AI engines ( vLLM , SGLang , Megatron-LM , FastVideo , veRL , and Miles ) to deliver up to 1.52x end-to-end workload speedups with near-zero cold restarts. Imagine you are a developer sitting at your keyboard fixing a bug or tuning a kernel in an AI engine. You tweak a few lines of code, run a quick check to see whether it helps, and either keep the change or revert and try something else. As a project grows larger, however, evaluating even a single lin",
@@ -32262,13 +32344,18 @@
   "content_excerpt": "Release 0.180.0-alpha.3",
   "first_seen": "2026-12-17T19:09:34.323407+00:00",
   "id": "e873c6c4fdd24266",
+  "matched_topics": [
+   "codex"
+  ],
   "published": "2026-12-17T17:53:51+00:00",
   "sid": "eca54c438946db64",
   "source": "openai_codex_releases",
+  "summary": "Release 0.180.0-alpha.3",
   "summary_1line": "Release 0.180.0-alpha.3",
   "title": "codex rust-v0.180.0-alpha.3",
   "type": "release",
-  "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.3"
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.3",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "ecbcd2a9e8fcd8fa": {
   "first_seen": "2026-12-15T10:08:15.152769+00:00",
@@ -34145,6 +34232,23 @@
   "title": "Making sites using Cloudflare easier to find",
   "type": "news",
   "url": "https://blog.cloudflare.com/ai-discovery"
+ },
+ "f9241f1575b4185d": {
+  "content_excerpt": "PyPI: https://pypi.org/project/claude-agent-sdk/0.2.199/ pip install claude-agent-sdk==0.2.199",
+  "first_seen": "2026-12-17T20:10:00.394160+00:00",
+  "id": "d3b3fc2fe6995224",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T19:27:35+00:00",
+  "sid": "f9241f1575b4185d",
+  "source": "claude_agent_sdk_python_releases",
+  "summary": "PyPI: https://pypi.org/project/claude-agent-sdk/0.2.199/ pip install claude-agent-sdk==0.2.199",
+  "summary_1line": "Version 0.2.199 of the claude-agent-sdk Python package is published on PyPI and can be installed with pip install claude-agent-sdk==0.2.199.",
+  "title": "claude-agent-sdk-python v0.2.199",
+  "type": "release",
+  "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.199",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "f97e915c16f19070": {
   "first_seen": "2026-12-11T22:08:04.218658+00:00",
