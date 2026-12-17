@@ -332,18 +332,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-retune-prompt-before-rejecting-cheap-tier",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/ko/playbook/2026-12-08",
-        "title": "더 저렴한 모델 티어가 너무 약하다고 결론 내리기 전에 프롬프트를 다시 튜닝한다",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "프로덕션 프롬프트를 비용 최적화 티어에 그대로 옮기면 품질이 떨어지고, 팀은 그 티어를 탓한다.",
-        "apply": "먼저 홀드아웃 평가를 만든다. AWS는 이미지 843장, 심사자 3명, 참조 답안 대신 원본 이미지 기준 채점을 사용했다. 그다음 더 저렴한 티어에 맞게 프롬프트를 다시 쓴다. 보조 신호를 제시하는 방식을 재구성하고, 해당 티어의 습관에 맞는 출력 제약을 추가하며, 추론 모드를 켠다. 배치 작업에서는 인식과 구성을 두 번의 호출로 나눈다.",
-        "result": "AWS는 튜닝한 프롬프트가 프로덕션과 같은 품질을 약 3분의 1 비용으로 냈고, 두 번 호출하는 설계는 레이턴시가 4~5초 늘어나는 대신 2.4점을 더했다고 밝혔다.",
-        "day": "2026-12-15"
-      },
-      {
         "id": "pb-freeze-verification-targets",
         "href": "/playbook/2026-12-08",
         "localized_href": "/ko/playbook/2026-12-08",
@@ -666,17 +654,21 @@
         "apply": "스캐폴딩을 한 번에 하나씩 제거하고, 변경을 유지하기 전에 평가 점수와 비용을 비교하라. Anthropic이 꼽은 패턴부터 시작한다. 모든 툴 호출에 붙는 리뷰어, 매 동작 뒤의 강제 재조회, 전문 에이전트에 대한 의무적 위임(선택지로 제공하라), IMPORTANT나 CRITICAL 같은 강조 문구다. Claude에서는 `/claude-api prompt-audit`와 `/claude-api harness-audit`가 diff를 제안한다.",
         "result": "Anthropic은 안티패턴 8개를 심은 하네스에서 감사를 통해 비용이 약 23% 줄었고, Claude Code는 코딩 평가에서 측정 가능한 손실 없이 시스템 프롬프트의 80% 넘게 덜어냈다고 보고했다. 수치 대부분은 자체 간이 헬프데스크 벤치마크에서 나왔다.",
         "day": "2027-01-11"
+      },
+      {
+        "id": "pb-truncate-tool-output-keep-archive",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/ko/playbook/2026-12-15",
+        "title": "윈도우에서는 툴 출력을 잘라내고, 꺼내 볼 수 있는 아카이브를 따로 보관하라",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "컨텍스트 오버플로 오류가 난 뒤에야 압축하면 한 턴을 통째로 낭비하고, 에이전트는 방금 버려진 내용을 다시 읽는 루프에 빠진다.",
+        "apply": "윈도우가 차기 전에 압축하되 삭제는 절대 하지 마라. 1,500토큰을 넘는 툴 결과는 참조 ID를 담은 약 750토큰 분량의 앞뒤 미리보기로 줄인다. 사용률이 85%에 이르면 가장 최근 항목 4개만 남기고 기록을 요약한다. 모든 블록의 무손실 사본을 윈도우 밖에 저장하고, 패턴이나 줄 범위에 맞는 줄만 반환하는 검색 툴을 에이전트에 제공한다.",
+        "result": "SWE-bench Pro v2(642개 과제, GPT-5.6)에서 Strands는 입력 토큰이 5억 5,300만에서 3억 100만으로 46% 줄고, 오버플로 크래시가 17회에서 0회로 줄고, 점수가 86.9%에서 90.3%로 오른 것을 측정했다.",
+        "day": "2027-01-12"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:llm-judge-reliability",
-        "href": "/foundations/llm-judge-reliability",
-        "localized_href": "/ko/foundations/llm-judge-reliability",
-        "question": "LLM-as-judge 점수를 신뢰할 수 있을까?",
-        "summary": "LLM judge는 정답이 아니라 고유한 편향을 지닌 측정 도구다. 채점 대상인 에이전트를 검증하듯 judge도 똑같이 검증해야 하며, 확인 가능한 증거가 있는 에이전트 궤적에는 결정론적 스코어러를 고려할 만하다.",
-        "day": "2026-12-15"
-      },
       {
         "id": "foundations:prompt-injection-enforcement",
         "href": "/foundations/prompt-injection-enforcement",
@@ -892,6 +884,14 @@
         "question": "LLM-as-judge 점수를 신뢰할 수 있을까?",
         "summary": "LLM judge는 정답이 아니라 고유한 편향을 지닌 측정 도구다. 채점 대상인 에이전트를 검증하듯 judge도 똑같이 검증해야 하며, 확인 가능한 증거가 있는 에이전트 궤적에는 결정론적 스코어러를 고려할 만하다.",
         "day": "2027-01-11"
+      },
+      {
+        "id": "foundations:prompt-injection-enforcement",
+        "href": "/foundations/prompt-injection-enforcement",
+        "localized_href": "/ko/foundations/prompt-injection-enforcement",
+        "question": "툴을 쓰는 에이전트의 프롬프트 인젝션을 더 나은 프롬프트나 탐지기로 막을 수 없는 이유",
+        "summary": "프롬프트 인젝션은 구조적인 문제다. 모델은 공격자의 텍스트를 작업과 같은 채널로 읽는다. 모델이 공격을 알아채도록 하는 방어는 적응형 공격자 앞에서 무너지고, 각 쓰기 작업의 대상을 사용자 요청에 묶어 코드로 강제하는 방어는 버틴다.",
+        "day": "2027-01-12"
       }
     ]
   }

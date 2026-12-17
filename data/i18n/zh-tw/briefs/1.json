@@ -184,6 +184,11 @@
   "brief_source": "1ede5a212bcef87a",
   "written_at": "2026-12-14T04:11:37.489309+00:00"
  },
+ "19e0042f228372be": {
+  "brief": "well-architected 是 DrHazemAli 在 GitHub 上發布的公開儲存庫，定位為關鍵任務軟體的完整架構框架。內容涵蓋原則、參考資料、決策紀錄、SLI 與錯誤預算、確定性檢查、工具、護欄與 CLI，用於設計、驗證與營運，並涵蓋區域故障、資料損毀、過載與身分遭入侵等情境。專案採用 MIT 授權，目前有 173 個星標、18 個 fork，共 7 筆提交。主題標籤包括 AI 代理、零信任、可觀測性與分散式系統等，儲存庫中另有 skills、references、templates、tools、tests 與 packages/cli 等目錄。",
+  "brief_source": "d2020aad38515c19",
+  "written_at": "2026-12-17T00:11:11.146819+00:00"
+ },
  "1a1b21ffd1ad602d": {
   "brief": "這項研究針對代理網際網路（IoA）中異質自主代理的分散式任務執行，指出任務能否完成同時取決於無線通訊與運算資源，以及代理本身的感知、推理和執行能力。作者提出資源與能力感知的任務分配框架，以資源能力描述檔刻畫代理，並判斷任務需求與供給之間是否可行。分配問題被建模為單位需求拍賣，並設計以可行性為導向的神經拍賣機制，學習隨機化分配與需求端支付規則，目標是最大化平台預期營收，同時滿足事後個體理性。為更可靠地估計遺憾值，研究結合全域探索與局部梯度精修，發展出混合式多起點最佳謊報搜尋方法。實驗顯示，該方法將平均經驗遺憾降低 97.9%，營收僅減少 2.0%，且在下游任務中優於三種基準方法。",
   "brief_source": "4b1b787c13618926",
@@ -228,6 +233,11 @@
   "brief": "作者利用手上的時間與 Modal 額度，從頭端到端訓練了一個 LLM，命名為 Malama。這是一個 1B 參數的模型，採用 GLM 分詞器，結合 Kimi Delta Attention 與完整注意力，以 100B token 預訓練後，再針對程式問題進行 SFT 與 RL。作者指出模型相對於其規模訓練不足，在 HumanEval 與 MBPP 上於同等規模下具競爭力，但在 LiveCodeBench 上落後近期模型。訓練主要使用既有資料集，SFT 階段以 Qwen3-30B-A3B 等較大的開源模型產生推理軌跡，RL 的獎勵則來自在沙箱中執行單元測試。作者另外蒐集約 1B token 的歐盟文件，卻發現這些低資訊密度的樣板內容反而讓模型變差，因而認為未來的關鍵突破將來自高品質、資訊密集的資料，或提升既有資料的樣本效率。",
   "brief_source": "9eae7c74efa2e427",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
+ },
+ "1bab2b05a44c8db6": {
+  "brief": "分群是統計與資料科學的基本運算。近期研究顯示，在高維度、高雜訊的情境下，廣泛使用的 Lloyd 演算法幾乎無法改善初始分割，而 Hartigan 演算法雖無此問題，卻必須逐一樣本迭代。為了利用 Lloyd 式批次更新的平行性，研究探討能否一次對多個樣本套用 Hartigan 的重新分配準則；這類迭代不具單調性，若對所有樣本一次套用，實證上容易出現多種失敗。研究因此提出 Hogwild Hartigan，只對小批次套用該準則。在合成實驗中，以 GPU 平行化的 Hogwild Hartigan 達到與 Hartigan 演算法 CPU 基準相當的正規化互資訊，在運算密集的情境下執行時間加速約 100 倍。",
+  "brief_source": "a3eb785dd4206e7e",
+  "written_at": "2026-12-17T00:11:11.146819+00:00"
  },
  "1bee0502ce2fd6ba": {
   "brief": "WinPod 是一個免安裝、不需管理員權限的單一 Windows .exe，內建 Tailscale（tsnet），透過 Tailscale Funnel 提供 MCP（Streamable HTTP）伺服器，讓 AI 代理查看並操作閒置的 Windows 電腦。存取以 OAuth 2.0 把關，支援 Device Flow 與 authorization-code + PKCE S256，權限範圍分為 pc:read 與 pc:control；每次執行與每次成功配對後，配對碼都會更換。其 OAuth、MCP、Funnel 與配對機制沿用 DroidPod 的 tsfunnel Go 程式碼，並以純 Go 實作的 Win32 後端取代 Android 無障礙後端。狀態儲存在 %APPDATA%\\WinPod，只保存雜湊後的權杖；主控台視窗可輸入 status、pause、revoke 等指令管理連線。非 Windows 版本使用 stub 後端，測試套件即以此在 Linux 上執行。",

@@ -320,17 +320,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-retune-prompt-before-rejecting-cheap-tier",
-        "href": "/playbook/2026-12-08",
-        "title": "Re-tune the prompt for a cheaper model tier before you conclude it is too weak",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "Swapping a production prompt onto a cost-optimized tier drops quality, and teams blame the tier.",
-        "apply": "Build a held-out eval first; AWS used 843 images, three judges and scoring against the source image rather than a reference answer. Then rewrite the prompt for the cheaper tier: restructure how side signals are presented, add output constraints that fit that tier's habits, and turn on its reasoning mode. For batch work, split perception and composition into two calls.",
-        "result": "AWS says the tuned prompt matched production quality at about one-third the cost, and the two-call design added 2.4 points at a latency cost of 4–5 seconds.",
-        "day": "2026-12-15"
-      },
-      {
         "id": "pb-freeze-verification-targets",
         "href": "/playbook/2026-12-08",
         "title": "Freeze the claim before agents start gathering evidence for it",
@@ -626,16 +615,20 @@
         "apply": "Remove one piece of scaffolding at a time and compare eval score and cost before keeping the change. Start with the patterns Anthropic names: a reviewer on every tool call, a forced re-lookup after each action, mandatory delegation to a specialist (offer it as an option), and IMPORTANT or CRITICAL boosters. On Claude, `/claude-api prompt-audit` and `/claude-api harness-audit` propose the diffs.",
         "result": "Anthropic reports the audits cut cost about 23% on a harness seeded with eight anti-patterns, and that Claude Code dropped over 80% of its system prompt with no measurable loss on coding evals. Most figures come from its own toy support-desk benchmark.",
         "day": "2027-01-11"
+      },
+      {
+        "id": "pb-truncate-tool-output-keep-archive",
+        "href": "/playbook/2026-12-15",
+        "title": "Truncate tool output in the window and keep a retrievable archive",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "Compacting only after a context overflow error wastes a full turn, and agents then loop re-reading what was just dropped.",
+        "apply": "Compress before the window fills, and never delete. Collapse any tool result over 1,500 tokens to a head-and-tail preview of about 750 tokens that carries a reference id. Summarize history at 85% utilization, keeping the 4 most recent items. Store a lossless copy of every block outside the window, and give the agent a retrieval tool that returns only the lines matching a pattern or line range.",
+        "result": "On SWE-bench Pro v2 (642 tasks, GPT-5.6), Strands measured input tokens falling from 553M to 301M (46% fewer), overflow crashes from 17 to 0, and the score rising from 86.9% to 90.3%.",
+        "day": "2027-01-12"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:llm-judge-reliability",
-        "href": "/foundations/llm-judge-reliability",
-        "question": "Can you trust an LLM-as-judge score?",
-        "summary": "An LLM judge is a measurement instrument with its own biases, not ground truth — validate it the same way you validate the agent it grades, and for agent trajectories with checkable evidence, consider a deterministic scorer instead.",
-        "day": "2026-12-15"
-      },
       {
         "id": "foundations:prompt-injection-enforcement",
         "href": "/foundations/prompt-injection-enforcement",
@@ -824,6 +817,13 @@
         "question": "Can you trust an LLM-as-judge score?",
         "summary": "An LLM judge is a measurement instrument with its own biases, not ground truth — validate it the same way you validate the agent it grades, and for agent trajectories with checkable evidence, consider a deterministic scorer instead.",
         "day": "2027-01-11"
+      },
+      {
+        "id": "foundations:prompt-injection-enforcement",
+        "href": "/foundations/prompt-injection-enforcement",
+        "question": "Why can't a better prompt or detector stop prompt injection in a tool-using agent?",
+        "summary": "Prompt injection is structural: the model reads attacker text through the same channel as the task. Defenses that ask a model to notice the attack fail under adaptive attackers; defenses that bind each write's target to the user's request, enforced in code, hold.",
+        "day": "2027-01-12"
       }
     ]
   }

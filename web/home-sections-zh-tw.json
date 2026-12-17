@@ -332,18 +332,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-retune-prompt-before-rejecting-cheap-tier",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/zh-tw/playbook/2026-12-08",
-        "title": "在斷定較便宜的模型層級太弱之前，先為它重新調整提示詞",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "把正式環境的提示詞直接換到成本優化的層級會使品質下降，團隊便將問題歸咎於該層級。",
-        "apply": "先建立保留的評估集；AWS 使用 843 張圖片、三位評審，並以原始圖片而非參考答案來評分。接著為較便宜的層級改寫提示詞：重新安排輔助訊號的呈現方式，加入符合該層級習性的輸出限制，並開啟其推理模式。批次作業則將感知與組合拆成兩次呼叫。",
-        "result": "AWS 表示，調整後的提示詞在成本約為三分之一的情況下達到與正式環境相當的品質，而雙呼叫設計增加了 2.4 分，代價是延遲增加 4 至 5 秒。",
-        "day": "2026-12-15"
-      },
-      {
         "id": "pb-freeze-verification-targets",
         "href": "/playbook/2026-12-08",
         "localized_href": "/zh-tw/playbook/2026-12-08",
@@ -666,17 +654,21 @@
         "apply": "一次移除一項鷹架，並在保留變更前比較評估分數與成本。先從 Anthropic 點名的做法開始：對每次工具呼叫加審查者、每個動作後強制重新查詢、強制委派給專家（改為作為選項提供），以及 IMPORTANT 或 CRITICAL 之類的強調字眼。在 Claude 上，`/claude-api prompt-audit` 與 `/claude-api harness-audit` 會提出修改差異。",
         "result": "Anthropic 報告指出，在植入八種反模式的 harness 上，這些稽核使成本降低約 23%；而 Claude Code 刪減了超過 80% 的系統提示詞，在程式碼評估上沒有可測得的損失。多數數字來自其自有的簡化版客服台基準測試。",
         "day": "2027-01-11"
+      },
+      {
+        "id": "pb-truncate-tool-output-keep-archive",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "在視窗中截斷工具輸出，並保留可檢索的封存",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "等到上下文溢位錯誤出現才壓縮，會浪費整整一輪，之後代理還會陷入迴圈，重複讀取剛被丟棄的內容。",
+        "apply": "在視窗填滿前先壓縮，而且絕不刪除。將超過 1,500 個 token 的工具結果收合為約 750 個 token 的頭尾預覽，並附上參照 ID。在使用率達 85% 時摘要歷史紀錄，保留最近 4 項。把每個區塊的無損副本存放在視窗之外，並提供代理一個檢索工具，只回傳符合特定模式或行範圍的行。",
+        "result": "在 SWE-bench Pro v2（642 項任務，GPT-5.6）上，Strands 測得輸入 token 從 5.53 億降至 3.01 億（減少 46%），溢位當機從 17 次降至 0 次，分數從 86.9% 升至 90.3%。",
+        "day": "2027-01-12"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:llm-judge-reliability",
-        "href": "/foundations/llm-judge-reliability",
-        "localized_href": "/zh-tw/foundations/llm-judge-reliability",
-        "question": "LLM-as-judge 的評分可以信任嗎？",
-        "summary": "LLM 評審是帶有自身偏誤的測量工具，並非基準真相。驗證評審的方式，應與驗證被其評分的代理相同；對於有可檢查證據的代理軌跡，可考慮改用確定性評分器。",
-        "day": "2026-12-15"
-      },
       {
         "id": "foundations:prompt-injection-enforcement",
         "href": "/foundations/prompt-injection-enforcement",
@@ -892,6 +884,14 @@
         "question": "LLM-as-judge 的評分可以信任嗎？",
         "summary": "LLM 評審是帶有自身偏誤的測量工具，並非基準真相。驗證評審的方式，應與驗證被其評分的代理相同；對於有可檢查證據的代理軌跡，可考慮改用確定性評分器。",
         "day": "2027-01-11"
+      },
+      {
+        "id": "foundations:prompt-injection-enforcement",
+        "href": "/foundations/prompt-injection-enforcement",
+        "localized_href": "/zh-tw/foundations/prompt-injection-enforcement",
+        "question": "為什麼更好的提示詞或偵測器，無法阻止使用工具的 AI 代理遭受提示詞注入？",
+        "summary": "提示詞注入是結構性問題：模型透過與任務相同的管道讀取攻擊者的文字。要求模型自行察覺攻擊的防禦，在自適應攻擊者面前會失效；將每次寫入的目標綁定至使用者請求、並在程式碼中強制執行的防禦，則能守住。",
+        "day": "2027-01-12"
       }
     ]
   }

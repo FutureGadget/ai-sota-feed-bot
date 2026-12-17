@@ -24,6 +24,11 @@
   "brief_source": "5514966c9b9ed500",
   "written_at": "2026-12-15T20:10:44.160627+00:00"
  },
+ "80d75f8fd96aa675": {
+  "brief": "The researchers introduce Plann3r, which estimates a cost at every pixel, measured as geodesic distance to a chosen subgoal, instead of a single scalar per image. They argue that prior learned approaches either overfit to scene layout or lack geometric understanding, and that image-level scalars are too coarse to steer a robot. Plann3r is embedded in VGGT-Nav in two ways: offline, it generates subgoals and global costmaps for reference images, and during execution it handles localization and planning together to produce local costmaps that condition a learned control policy. The authors report that Plann3r and VGGT-Nav substantially outperform baselines on planning and navigation tasks in an existing prior-traversal navigation benchmark. They also show real-world demonstrations of sim-to-real deployment, with code, models and demos publicly released.",
+  "brief_source": "b6a6bf8db9074e72",
+  "written_at": "2026-12-17T00:07:58.894770+00:00"
+ },
  "80d8b941396df7ef": {
   "brief": "The author contends that AI coding tools have made it cheap to get software to \"it runs,\" but not to the point where other people can rely on it, and that gap is now harder to see. Drawing on Fred Brooks's 1975 distinction between a program and a programming product, the author notes that generalizing inputs, testing edges and writing documentation historically cost at least three times as much as the working program. The essay further argues that polish no longer signals finished work, since models can produce a finished-looking interface in minutes. The author concludes that operationalization, including integration tests, load tests, security assessments and infrastructure, should be treated as the main body of work rather than a cleanup step at the end.",
   "brief_source": "12a33c25fab4d7bf",
@@ -188,6 +193,11 @@
   "brief": "Researchers studying how language models learn words usually summarise each word's surprisal over training by a slope, a final level or a category. The authors show these summaries often track which contexts were sampled for a word more than the word itself. Most words are rare, so their averages rest on few contexts and separate words poorly. When surprisal is split into word-specific and context-specific parts, the measured trend depends little on the word-specific part. In a published set of word categories, nearly all words in atypical categories rest on fewer than five contexts and change when the masked positions are redrawn. The authors recommend reporting between-word reliability, the two terms separately, and categorical agreement across independent context draws.",
   "brief_source": "ad3e6563698d7693",
   "written_at": "2026-12-06T09:24:09.363657+00:00"
+ },
+ "8539db5679a85ed6": {
+  "brief": "The authors study a guardrail design in which a fast local encoder, UltraBERT-150M fine-tuned on ToxicChat, scores every prompt and sends only its least-confident prompts to the closed JEV model. With a 10% validation budget, about 8% of ToxicChat test prompts are deferred, lifting F1 to 83.5 for the single encoder and 84.8 for the ensemble, compared with 79.8 for UltraBERT alone and 81.0 for JEV alone. Random routing with the same number of JEV calls yields F1 of 79.9, so the gain is attributed to the confidence signal rather than the extra calls. Mean latency drops from 256.7 to 38.7 ms per prompt, a 6.6-fold reduction. On 1,097 JailbreakBench attack prompts, detection rises from 61.3% for the encoder to 83.2-85.9% after deferring 43% of prompts, but out of domain JEV alone remains more accurate, and remaining misses are confident encoder errors on adversarial-suffix attacks.",
+  "brief_source": "2fb8853015e38be5",
+  "written_at": "2026-12-17T00:07:40.768940+00:00"
  },
  "85431052e266b55a": {
   "brief": "The authors argue that existing transfer laws, which account for width via maximal-update parameterization and depth via depth-based scaling, miss architectures whose merge rules differ. They build a framework around a graph-aware complexity coefficient that combines local merge semantics with global path structure, and show it implies a -1/2 power law for the target learning rate. They also find that depth alone cannot explain optimal learning rates once merge semantics vary across architecture families. The framework is tested on controlled graph families and lightweight architectures using uniform sum, residual-aware sum, concat, weighted fusion, and hybrid merges. Engineers transferring learning rates across such designs could use the resulting graph coefficients in place of depth-only heuristics.",
