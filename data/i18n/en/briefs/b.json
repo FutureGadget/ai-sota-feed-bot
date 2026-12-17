@@ -454,6 +454,11 @@
   "brief_source": "0cccd4f88807b916",
   "written_at": "2026-12-07T22:11:36.552631+00:00"
  },
+ "be4946e8cc76efa7": {
+  "brief": "The method trains a LoRA adapter while the model serves queries, masking document tokens in attention and using the block-wise residual as the target for ridge regression, so training runs mostly within a single forward pass. Using a fused kernel, the training pass cost about 4% more compute than a pure inference pass on vLLM, and about 50 requests were enough for the model to near convergence, after which the document can be removed from context. Once served as an adapter, the approach is reported to be 26.6% to 46.9% cheaper than a statically KV-cached document, and 75.5% to 90% cheaper under production cache-hit scenarios. The adapter occupies about 80 MiB of VRAM compared with about 1 GiB of KV-cache for an 8K-token document, freeing memory for more cache or larger models. The authors state that training breaks even within 3 requests after the switch.",
+  "brief_source": "795cdb2493198ed3",
+  "written_at": "2026-12-17T16:10:43.808531+00:00"
+ },
  "be5a5cf1041ca4c1": {
   "brief": "The gemini-pc-agent repository offers an MCP server paired with a local admin dashboard, intended to let Gemini Web operate a Windows or Linux computer. It is published under the MIT license and includes a security policy file. The repository has 77 commits, 2 open issues, and a docs folder, along with Windows start, status and stop scripts. The evidence shows the project's structure and metadata but does not detail the specific control features or safety mechanisms beyond the description.",
   "brief_source": "3155d3210a4c1a35",

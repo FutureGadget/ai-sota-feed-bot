@@ -264,6 +264,11 @@
   "brief_source": "5a666e2d0e36b259",
   "written_at": "2026-11-30T22:09:49.396950+00:00"
  },
+ "5c8eda3f0ea97798": {
+  "brief": "학습 작업이 여러 GPU 노드에 걸치면 매 스텝마다 네트워크 대기가 발생하고 모든 GPU가 함께 기다린다. 저자들은 p5en.48xlarge 노드 2대로 한 내부 테스트에서 layout 선택 하나로 처리량이 47% 줄었고, EFA에서 TCP 소켓으로 조용히 폴백되면 64%가 줄었다고 밝혔다. 네트워크 비용은 모델을 GPU에 나누는 방식(layout)과 작업이 실행될 노드(placement)에 달려 있는데, 이 노드에서는 layout이 거의 모든 것을 결정했고 placement는 거의 영향이 없었다. 글은 Amazon EKS와 SageMaker HyperPod(대안으로 Slurm, AWS ParallelCluster)에서 모든 멀티 노드 학습 작업에 적용할 5단계 워크플로를 제시하며, 이 중 전송 방식 확인과 layout 선택이 성능 향상 대부분을 차지한다. 이 워크플로는 8노드 EKS 클러스터와 Slurm 클러스터에서 NVIDIA NeMo Framework 컨테이너(Megatron-LM)로 검증했고, 추론을 다루는 2부에서는 결론이 달라진다.",
+  "brief_source": "9dac19a4b7430db7",
+  "written_at": "2026-12-17T16:10:54.282443+00:00"
+ },
  "5c99b62df7ecdc0d": {
   "brief": "저자는 NGINX 실력은 기본 수준이지만, 아키텍처 평가와 시스템 구축에 더 관심이 있다고 밝힌다. 개인 정보를 공개 서비스에 맡기기 꺼려 로컬 AI 환경을 구축했고, 에이전트 nanoclaw에 홈랩 접근 권한을 단계적으로 넓혀 Proxmox API 토큰까지 주었다. 컨트롤 플레인 1대, 워커 2대, NGINX Gateway Fabric, DNS·IPAM 항목, 클러스터와 토폴로지를 보여 주는 상태 페이지를 요청하는 몇 줄짜리 프롬프트만 보냈는데, 설정 파일이나 런북 없이 에이전트가 나머지를 알아서 처리했다. 에이전트는 홈 LAN과 겹치지 않도록 파드 CIDR을 직접 골랐고, 컨트롤 플레인 엔드포인트를 IP 대신 DNS 이름으로 지정했다. 마지막 검증에서는 호스트명으로 페이지를 curl하고, 잘못된 Host 헤더로 요청해 404가 반환되는지까지 확인했다.",
   "brief_source": "43eaeeeefb9dcc81",

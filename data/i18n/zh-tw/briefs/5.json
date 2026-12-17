@@ -264,6 +264,11 @@
   "brief_source": "5a666e2d0e36b259",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "5c8eda3f0ea97798": {
+  "brief": "訓練工作跨越多個 GPU 節點時，每個步驟都有一部分時間在等網路，所有 GPU 也跟著等待。AWS 在兩個 p5en.48xlarge 節點上的內部測試中發現，某種 layout 讓同一個模型損失 47% 的吞吐量，而從 Elastic Fabric Adapter（EFA）無聲退回 TCP socket 則損失 64%。文章提出適用於每個多節點訓練工作的五個步驟，其中驗證傳輸層與選擇 layout 貢獻最大的效益，其餘三步讓 placement 更有意識，對訓練影響不大，但在第 2 部分的推論中更重要。這套流程已在八節點的 Amazon EKS 叢集與 Slurm 叢集上，搭配 NVIDIA NeMo Framework 容器（Megatron-LM）驗證，文中或所連結的 AWS 範例包含所有指令。",
+  "brief_source": "9dac19a4b7430db7",
+  "written_at": "2026-12-17T16:11:23.079341+00:00"
+ },
  "5c99b62df7ecdc0d": {
   "brief": "作者自評 NGINX 技能僅屬基礎，近來更關注架構評估與系統建置。他在家中測試多種代理，其中 nanoclaw 最為順手，並因不願把私人資訊放上公有服務而建立了本地 AI。他逐步開放代理存取家庭實驗室，最後交給它 Proxmox API token。接著他只用幾行提示詞，要求建立一個控制平面節點、兩個工作節點、NGINX Gateway Fabric、DNS 與 IPAM 記錄，以及顯示叢集拓撲的狀態頁面，沒有提供設定檔或操作手冊。代理自行完成其餘工作：因 Calico 預設的 192.168.0.0/16 與家用區網衝突而手動選定 pod CIDR，並讓控制平面端點指向 DNS 名稱而非 IP。最後它還從叢集外以主機名稱 curl 頁面，並送出錯誤的 Host 標頭確認回傳 404，驗證 Gateway 依主機名稱路由。",
   "brief_source": "43eaeeeefb9dcc81",
