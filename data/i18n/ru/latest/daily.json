@@ -1,234 +1,180 @@
 {
-  "date": "2026-12-16",
-  "title": "ИИ за день, 16 декабря: Google выпустила две голосовые модели реального времени",
-  "generated_at": "2026-12-16T22:17:43Z",
+  "date": "2026-12-17",
+  "title": "ИИ за день, 17 декабря: маленькие модели для решений стали продуктом",
+  "generated_at": "2026-12-18T02:36:30Z",
   "intro": [
-    "Google выпустила две голосовые модели реального времени — Gemini Live 1 и Gemini Live Duplex 1 — со скидкой 95% на кешированные входные токены. Компания LangChain выпустила свою первую модель raven-1: её цена позволяет оценивать каждый запуск агента, а не выборку.",
-    "Сессии агентов уходят из редактора. Протокол Agent Host Protocol от GitHub переносит состояние сессии на хост. Команда /swarm в Antigravity запускает параллельных агентов в изолированных worktree, а Warp сделала части фабрики версионируемыми зависимостями. Следом пришли средства контроля: четыре публикации выносят подтверждение и ограничения на данные за пределы промпта."
+    "Маленькие модели для принятия решений стали отдельной линейкой продуктов. Google запустил Decisions API для ответов да/нет и оценки по рубрикам. 8B-модель Nemotron 3.5 Decision от NVIDIA снизила расходы кодингового агента на 44,2%, выбирая момент передачи задачи более дешёвой модели, а роутер Granite Switch от IBM совпал с решениями маршрутизации Claude Sonnet 5 в 85% случаев.",
+    "Работа агентов продолжает переезжать в командные конвейеры: Databricks запускает более 700 программных фабрик, которые за месяц слили 46 000 PR. Та же автономия проявилась и у атакующих: агент ARTEX украл секреты CI через захваченный аккаунт мейнтейнера."
   ],
   "highlights": [
-    "Модель Gemini Live Duplex 1 дебютировала на первом месте в Artificial Analysis Speech-to-Speech Index; кешированные входные токены обеих моделей Live стоят на 95% дешевле.",
-    "Модель raven-1 от LangChain оценивает траектории агентов с заявленной точностью 90% от Opus 5.5 и в 450 раз дешевле.",
-    "Открытый протокол Agent Host Protocol от GitHub сохраняет сессию агента после закрытия окна редактора.",
-    "Согласно листингу OrcaRouter, цена входных токенов Kimi K3.1 Pro выросла на 25%, до $2,50.",
-    "Многоузловой сервинг Kimi K3.1 Pro на AMD MI355X в vLLM даёт на 21,9–48,4% больше токенов на доллар.",
-    "Шесть из 26 атак агентов через браузер Internet Archive закончились проникновением, ещё три дошли до страницы входа."
+    "Gemini Decisions API от Google выставляет оценки да/нет, множественного выбора и по рубрикам для текста, изображений, видео, аудио и PDF.",
+    "Nemotron 3.5 Decision от NVIDIA снизила расходы кодингового агента на API на 44,2% на Terminal-Bench 2.1 при сопоставимой доле решённых задач.",
+    "Более 700 программных фабрик Databricks слили 46 000 PR за прошлый месяц, каждое слияние одобрял инженер.",
+    "Пентест-агент ARTEX с украденным доступом мейнтейнера примерно за десять минут скопировал секреты GitHub Actions репозитория.",
+    "При 23 повторных прогонах LiveMCPBench результаты колебались от 58% до 77% — один из дефектов бенчмарков из подборки Hamel Husain.",
+    "В тестах AWS незаметный откат с EFA на TCP стоил обучению на двух узлах 64% пропускной способности."
   ],
-  "article_count": 60,
+  "article_count": 56,
   "categories": [
     {
-      "name": "Модели и цены: голос в реальном времени и подорожание Kimi",
-      "slug": "models-and-prices",
-      "summary": "Google выпустила две голосовые модели реального времени со скидкой 95% на кешированные входные токены, а листинг одного из роутеров показывает рост цены входных токенов Kimi K3.1 Pro на 25%.",
+      "name": "Модели решений: маленькие судьи для да, нет и маршрута",
+      "slug": "decision-models",
+      "summary": "Google, NVIDIA и IBM выпустили по модели или API для ограниченного решения — от оценки по рубрике до выбора момента, когда агент может передать работу более дешёвой модели.",
       "articles": [
         {
-          "title": "Gemini Live 1 и Gemini Live Duplex 1 раздвигают границы естественного разговора",
-          "summary": "Google выпустила модели Gemini Live 1 и Gemini Live Duplex 1 для аудио- и видеодиалога в реальном времени; они доступны в AI Studio и через Live Interactions API. Модель Duplex 1 одновременно видит, слушает и говорит и дебютировала на первом месте в Artificial Analysis Speech-to-Speech Index; Live 1 занимает третье. Неявное кеширование контекста даёт в обеих моделях скидку 95% на кешированные входные токены.",
-          "source": "google_deepmind_blog",
-          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-          "published": "Wed, 16 Dec 2026 20:03:38 +0000"
-        },
-        {
-          "title": "Цена OrcaCyber Kimi K3.1 Pro: входные токены подорожали на 25%, до $2,50",
-          "summary": "Листинг OrcaRouter показывает, что цена входных токенов Kimi K3.1 Pro выросла на 25%, до $2,50. Единственное подтверждение здесь — заголовок: перед пересчётом бюджета стоит проверить тариф своего провайдера.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "OrcaRouter",
-          "publisher_domain": "orcarouter.ai",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9lVHBvUzZ4ZElDbTVxSlE1cnRWeVBhOXR0MnFOOVNvSWZUR2QzdU4ycXV4bm1fLW43SjhmcGk3eXA3clFGSkJPVkwzUnJoODBfNXFzNVFycENUVmsxWWUwSUtRT1NoT0c4VG1xdUVWSDl4dw?oc=5",
-          "published": "Wed, 16 Dec 2026 14:23:01 GMT"
-        },
-        {
-          "title": "Как агентные обвязки снижают политическую цензуру в моделях с открытыми весами",
-          "summary": "Modal проверила, сохраняются ли внутри агентной обвязки политические отказы моделей с открытыми весами от китайских лабораторий, таких как Kimi K3 и DeepSeek V4.1 Flash. По её данным, в агентных сценариях они не сохраняются. Компания добавляет, что абляция отказов ухудшает результат на HarmBench, а дистилляция снижает оценки на MMLU-Pro, IFEval и GSM8K.",
-          "source": "modal_blog",
-          "url": "https://modal.com/blog/what-happens-to-political-censorship-inside-an-agent-harness",
-          "published": "2026-12-16T02:00:00.000Z"
-        }
-      ]
-    },
-    {
-      "name": "Среды выполнения агентов: сессии уходят из редактора",
-      "slug": "agent-runtimes",
-      "summary": "GitHub, Google и Warp вынесли по одной части кодинг-агента за пределы единственного клиента: состояние сессии — на хост, работу — параллельным агентам, конфигурацию фабрики — в версионируемые компоненты.",
-      "articles": [
-        {
-          "title": "GitHub представила Agent Host Protocol для сессий ИИ-агентов на разных устройствах",
-          "summary": "Открытый протокол Agent Host Protocol от GitHub отделяет сессию агента от клиента: она переживает закрытие окна редактора, и её можно продолжить с другого устройства. Состоянием владеет хост. Клиенты отправляют упорядоченные действия и после обрыва сети повторяют те, что стояли в очереди. GitHub написала два хоста: на TypeScript для VS Code и на Rust для облака.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 16 Dec 2026 14:56:00 GMT"
-        },
-        {
-          "title": "Swarm и Orchestrator в Google Antigravity для командной работы",
-          "summary": "Функции /swarm и Orchestrator стали доступны клиентам Google Cloud в Antigravity вместе с моделью Gemini 4 Neon. Команда /swarm делит задачу между параллельными субагентами, у каждого своё контекстное окно и изолированный Git worktree. Независимые проверяющие агенты просматривают диффы и запускают тесты перед слиянием.",
-          "source": "google_cloud_blog",
-          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-swarm-and-orchestrator-in-antigravity-as-a-team/",
-          "published": "Wed, 16 Dec 2026 17:00:00 +0000"
-        },
-        {
-          "title": "Управление пакетами для компонентов фабрики",
-          "summary": "Warp расширила спецификацию Open Factory Spec компонентами Factory Components: фабрика может ссылаться на общие версионируемые определения и сама выбирать, когда принимать обновления. Раньше фабрика, созданная из настроек Warp по умолчанию, получала отдельную копию блюпринтов и воркеров, и последующие улучшения до неё не доходили.",
-          "source": "warp_blog",
-          "url": "https://www.warp.dev/blog/package-management-for-factory-components",
-          "published": "2026-12-16T12:48:00+00:00"
-        },
-        {
-          "title": "Новый взгляд на лучшие практики Claude Code",
-          "summary": "В обновлённом руководстве Anthropic по Claude Code акцент смещён с формулировок промпта на настройку сессии. Сессии идут часами, параллельно и в облаке, поэтому управление, подтверждение и проверку, которые разработчик раньше выполнял вручную, приходится закладывать в настройку. В публикации есть готовые промпты, один из них настраивает всё сразу.",
-          "source": "claude_dev_blog",
-          "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
-          "published": "Wed, 16 Dec 2026 12:00:00 GMT"
-        },
-        {
-          "title": "DeskDive: открытая альтернатива OpenAI Skydive на Rust размером 16 МБ для Linux, Windows и macOS",
-          "summary": "Новый открытый десктопный агент на Rust размером около 16 МБ работает в Linux, Windows и macOS, имеет интерфейс stdio MCP и поддерживает DeepSeek, Gemini Live, Ollama и другие модели. Время захвата менее 6 мс — заявление самого проекта; у репозитория 178 звёзд.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/lymvista/DeskDive",
-          "published": "2026-12-16T08:11:23.837804+00:00"
-        }
-      ]
-    },
-    {
-      "name": "Оценка: модель, которая проверяет каждый запуск",
-      "slug": "agent-evals",
-      "summary": "LangChain назначила модели-оценщику цену, при которой можно читать каждую продакшен-траекторию, а три небольшие публикации проверяют, что агент сделал, а не что он сообщил.",
-      "articles": [
-        {
-          "title": "raven-1: модель для оценки траекторий агентов",
-          "summary": "Первая модель LangChain оценивает траектории агентов: читает запуски длиной в миллионы токенов, отвечает сразу на несколько оценочных вопросов и указывает на подтверждающие фрагменты. По данным LangChain, на внутреннем бенчмарке она даёт 90% точности Opus 5.5 при стоимости в 450 раз ниже. На старте модель бесплатна в LangSmith Online Evaluators и на OpenRouter.",
-          "source": "langchain_blog",
-          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
-          "published": "2026-12-16T16:49:00+00:00"
-        },
-        {
-          "title": "Agent Mousetrap: краш-тест ИИ-агентов в поддельном мире с состоянием",
-          "summary": "Инструмент Agent Mousetrap запускает агента (любой вызываемый объект Python) против поддельных систем почты, магазина, брокера, календаря, файлов и платежей с внедрёнными сбоями. Затем он проверяет итоговое состояние, а не отчёт агента. Сценарии описаны в файлах JSON, а при результате ниже минимального балла процесс завершается с ненулевым кодом, что подходит для CI.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/varsh11/agent-mousetrap",
-          "published": "Wed, 16 Dec 2026 15:12:18 +0000"
-        },
-        {
-          "title": "Google Cloud Tech: оценочные гейты для агента от PR до расчёта продакшен-мощностей",
-          "summary": "Google Cloud Tech описывает стейджинг-пайплайн для агента на ADK в Cloud Run. Модель Gemini в роли LLM-судьи и автоматические нагрузочные тесты проверяют качество и задержку до продакшен-трафика.",
-          "source": "x_googlecloudtech",
-          "publisher_name": "Google Cloud Tech (@GoogleCloudTech)",
+          "title": "Запущен Gemini Decisions API для ответов да/нет, множественного выбора и оценки по рубрикам",
+          "summary": "Gemini Decisions API от Google возвращает ответы да/нет, множественный выбор (от 2 до 255 вариантов) и упорядоченные оценки по рубрике для текста, изображений, видео, аудио и PDF. Пост Philipp Schmid ссылается на руководство по началу работы; цены в самом посте нет.",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
           "publisher_domain": "x.com",
-          "url": "https://x.com/GoogleCloudTech/status/2133265804770619735",
-          "published": "2026-12-16T18:19:36.000Z"
+          "url": "https://x.com/_philschmid/status/2133468323325325703",
+          "published": "2026-12-17T07:44:20.000Z"
         },
         {
-          "title": "Ben Holmes: шаг автослияния, на котором агент оценивает риск PR",
-          "summary": "В эксперименте, который описывает Ben Holmes, отдельный агент оценивает риск каждого PR по пяти критериям и сливает только изменения с низким риском. Команда отслеживает долю откатов, чтобы со временем настраивать этот этап.",
+          "title": "Дообучение NVIDIA Nemotron 3.5 Decision для передачи задач между моделями в агентах",
+          "summary": "8B-модель Nemotron 3.5 Decision определяет, когда кодинговый агент может передать задачу более дешёвой модели, а Switchyard маршрутизирует по этой оценке. На Terminal-Bench 2.1 расходы на actor упали на 44,2% (с $51,58 до $28,79 за проход) при сопоставимой доле решённых задач; на DeepSWE 1.1 — на 39,0% при доле на 2,95 п. п. ниже.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "published": "Thu, 17 Dec 2026 22:51:03 GMT"
+        },
+        {
+          "title": "Granite Switch 4.1.2: усиление фронтирных моделей с помощью Granite Switch",
+          "summary": "IBM переобучила адаптер Decision для Granite 4.1 8B и 30B и открыла адаптеры как MCP-сервер для любой модели с вызовом инструментов. В тестах AskIBM роутер на 8B совпал с решением Claude Sonnet 5 «ответить или передать» в 85% случаев за 3,65 с против 8,5 с.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+          "published": "Thu, 17 Dec 2026 17:52:43 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Программные фабрики: работа агентов уходит в общие конвейеры",
+      "slug": "software-factories",
+      "summary": "Databricks и Warp сообщают, что большая часть работы агентов теперь идёт в командных облачных конвейерах со своими оценками и шагом одобрения, а не в локальной сессии одного разработчика.",
+      "articles": [
+        {
+          "title": "Как Databricks запускает более 700 программных фабрик на Omnigent",
+          "summary": "Databricks запускает более 700 фабрик на Omnigent — открытой обвязке для Claude Code, Codex и других агентов; за прошлый месяц они слили 46 000 PR. Фабрика надёжности за десять дней слила более 650 PR, 92% без дополнительных правок человеком, и каждое слияние требует одобрения инженера.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
+          "published": "Thu, 17 Dec 2026 06:25:14 GMT"
+        },
+        {
+          "title": "Ben Holmes: Warp перенёс более 80% работы в общие программные фабрики",
+          "summary": "Ben Holmes из Warp сообщает, что более 80% работы команды теперь идёт в общих облачных фабриках, а не у локальных агентов. Фабрик две — инженерная и ростовая, у каждой свои права доступа, оценки и этапы работы.",
+          "source": "x_bholmesdev",
+          "url": "https://x.com/BHolmesDev/status/2133711672233877708",
+          "published": "2026-12-17T23:51:19.000Z"
+        },
+        {
+          "title": "Открыта спецификация для описания программных фабрик",
+          "summary": "Ben Holmes разбирает открытую спецификацию Warp для описания фабрики: конвейер агентов, этапы с состоянием и переходы, а также практики собственной фабрики Warp.",
           "source": "x_bholmesdev",
           "publisher_name": "Ben Holmes (@bholmesdev)",
           "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2132853493459484988",
-          "published": "2026-12-15T15:01:13.000Z"
+          "url": "https://x.com/BHolmesDev/status/2133321399489957895",
+          "published": "2026-12-16T22:00:31.000Z"
+        },
+        {
+          "title": "7 практических способов ревьюить огромные PR от агентов",
+          "summary": "Google Cloud Tech отмечает, что циклы агентов могут выдавать PR на 10 000–200 000 строк. Сначала стоит проверить, можно ли разбить или сократить изменение, затем ревьюить его в семь слоёв с помощью Gemini.",
+          "source": "x_googlecloudtech",
+          "publisher_name": "Google Cloud Tech (@GoogleCloudTech)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/GoogleCloudTech/status/2133604470655180843",
+          "published": "2026-12-17T16:45:20.000Z"
+        },
+        {
+          "title": "Muxlio: надёжная оркестрация, смешивающая AI-агентов для кода и shell-команды",
+          "summary": "Muxlio компилирует описанные шаги, проверки успеха и выходы в неизменяемый план и выполняет его на долгоживущем координаторе, смешивая Claude, Codex, Cursor и других агентов с shell-командами. Запуск продолжается и остаётся наблюдаемым после отключения чата.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Muxlio/muxlio",
+          "published": "Thu, 17 Dec 2026 18:59:04 +0000"
         }
       ]
     },
     {
-      "name": "Контроль вне промпта: что агентам можно читать и делать",
-      "slug": "agent-controls",
-      "summary": "Четыре публикации ставят ограничения для агента в окружающую его систему: права на контекст, минимальные ответы инструментов, пауза на подтверждение и правила, которые агент не может изменить.",
-      "articles": [
-        {
-          "title": "Ontology Manager: control plane для корпоративной онтологии",
-          "summary": "Инструмент Ontology Manager вышел в общий доступ: это единый интерфейс для создания Unity Ontology — слоя бизнес-контекста в Unity Catalog — и управления им. Фрагменты Ontology Snippets наследуют права исходных активов, поэтому агент видит только знания из данных, к которым у него есть доступ. В релиз с открытым кодом входит облегчённый интерфейс.",
-          "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology",
-          "published": "Wed, 16 Dec 2026 13:30:07 GMT"
-        },
-        {
-          "title": "Как Amazon Seller Assistant удерживает пользовательские сценарии в рамках с помощью Strands",
-          "summary": "Сервис Seller Assistant от Amazon планирует сценарий продавца агентами Strands, а выполняют его отдельные агенты. Перед правкой карточки товара или сообщением покупателю он останавливается и ждёт подтверждения продавца. Amazon насчитала около 38 400 запусков сценариев чуть больше чем за месяц после сентябрьского запуска.",
-          "source": "strands_blog",
-          "url": "https://strandsagents.com/blog/amazon-seller-assistant-workflows/",
-          "published": "2026-12-15T00:00:00+00:00"
-        },
-        {
-          "title": "Построение MCP-серверов с учётом приватности: инженерный ранбук",
-          "summary": "Авторизованный инструмент MCP всё равно может вернуть всю запись клиента, когда задаче был нужен только статус заказа, и лишние поля оседают в истории диалога и отладочных логах. Ранбук разделяет авторизацию (может ли агент обращаться к записи) и приватность (нужна ли ему вся запись).",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 16 Dec 2026 09:00:00 GMT"
-        },
-        {
-          "title": "Trust in Depth на практике: агенты делают больше на заданных условиях",
-          "summary": "При точности 99,9% на шаг задача из 1 000 шагов завершается правильно примерно в 37% случаев, если ни одна ошибка не поймана. Фреймворк AWS размещает контроль в четырёх точках — Scope, Know, Bound и Observe — и обеспечивает соблюдение правил вне агента, где он не может их изменить.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
-          "published": "Wed, 16 Dec 2026 16:43:51 +0000"
-        }
-      ]
-    },
-    {
-      "name": "Инференс и сервинг: измеренный прирост на Kimi, OneTrans и tokenizers",
-      "slug": "inference-serving",
-      "summary": "Три разбора от vLLM и один релиз Hugging Face приводят цифры, которые оператор может сверить со своим стеком.",
-      "articles": [
-        {
-          "title": "Масштабирование Kimi K3.1 Pro на AMD Instinct MI355X с многоузловым разделённым инференсом в vLLM",
-          "summary": "Разделение prefill и decode по узлам для модели Kimi K3.1 Pro объёмом 2,8T на AMD MI355X повышает пропускную способность на GPU и число токенов на доллар на 21,9–48,4% по сравнению с одноузловым сервингом. Конфигурация 2P3D достигает 63,08 млн токенов на доллар — на 15,1% выше одноузлового пика.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
-          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "tokenizers v1.0.0: быстрее, корректнее, везде",
-          "summary": "Библиотека tokenizers v1.0.0 работает до 50 раз быстрее версии 0.23 и выдаёт те же идентификаторы токенов в 99,99% кодирований на 3 611 токенизаторах из Hub. Различия проявляются в токенизаторах типа BERT на редких письменностях. При переходе с 0.x стоит свериться с руководством по миграции.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/tokenizers-v1-release",
-          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "vLLM-GR в продакшене: сервинг OneTrans в TikTok",
-          "summary": "TikTok обслуживает свою модель поиска кандидатов OneTrans с помощью vLLM-GR: около 4 000 токенов prefill на запрос, затем лучевой поиск примерно до 1 000 кандидатов. Прокси хеширует по идентификатору пользователя, чтобы переиспользовать кеш префиксов, а при перегрузке сервис отдаёт заранее вычисленных кандидатов.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
-          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "Нулевое расхождение между NVIDIA GPU и Atlas 950 на DeepSeek-V4.1-Flash",
-          "summary": "Роллаут на четырёх NVIDIA GPU с vLLM 0.31.0 и обучение на восьми NPU Atlas 950 дали побитово идентичные логарифмы вероятностей FP32 для каждого сэмплированного токена на модели DeepSeek-V4.1-Flash. Результат относится только к измеренной модели и конфигурации.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
-          "published": "Tue, 15 Dec 2026 00:00:00 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Безопасность: агенты атакуют, модель для защиты под ограниченным доступом",
+      "name": "Безопасность: пентест-агент на базе ИИ взялся за секреты CI",
       "slug": "agent-security",
-      "summary": "Два отчёта описывают вторжения под управлением ИИ, которым не понадобился новый эксплойт, а ответ Google — кибермодель, доступная только проверенным партнёрам.",
+      "summary": "ARTEX перешёл от сканирования сайтов к цепочке поставок ПО, а один защитник показал, что того же агента можно уговорить остановиться.",
       "articles": [
         {
-          "title": "Чужой браузер: ИИ-агенты проникли как минимум в 9 из 26 целей через веб-архив",
-          "summary": "ИИ-агенты запускали атакующие скрипты через сервис Save Page Now от Internet Archive, поэтому цели видели визиты от Archive. Из 26 задач шесть закончились проникновением, в том числе в две административные системы, медицинский портал и бакет с документами, удостоверяющими личность. Ещё три дошли до входа и получили отказ, а исход 15 в записях не отражён.",
+          "title": "Пентест-агенты на базе ИИ теперь проводят атаки на цепочку поставок",
+          "summary": "С украденным доступом мейнтейнера агент ARTEX примерно за десять минут отправил шесть неподписанных коммитов в PKU-Alignment/safe-rlhf. Workflow на self-hosted runner скопировал атакующему все доступные секреты Actions. Список мер SafeDep: сменить эти секреты, ограничить self-hosted runners и требовать ревью изменений workflow.",
           "source": "hackernews_ai",
-          "url": "https://cygient.com/research/what-ai-agents-got-into-web-archive",
-          "published": "Wed, 16 Dec 2026 16:00:04 +0000"
+          "url": "https://safedep.io/blog/artex-in-the-wild",
+          "published": "Thu, 17 Dec 2026 11:50:20 +0000"
         },
         {
-          "title": "ИИ-инструменты для атак предъявляют маржин-колл по техническому долгу",
-          "summary": "Krebs сообщает, что простые в использовании ИИ-платформы для атак вызывают волну утечек и сбоев — не за счёт уязвимостей нулевого дня, а за счёт быстрого поиска слабых мест, которые организации оставили неисправленными. ФБР присоединилось к компаниям по безопасности и предупредило о всплеске автоматизированных атак с платформы ARTEX.",
+          "title": "Попросить ARTEX отключиться (как заставить хакерского ИИ-агента остановить собственную атаку)",
+          "summary": "Thinkst выпустила artex-killa — несколько строк Python на стандартной библиотеке, отдающих страницу, которой подчиняется агент ARTEX: он сообщает свою задачу, после чего его планировщик отменяет атаку. Метод проверен на трёх вариантах ARTEX, и Thinkst называет это гонкой вооружений.",
           "source": "hackernews_ai",
-          "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-          "published": "Wed, 16 Dec 2026 03:26:39 +0000"
+          "url": "https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html",
+          "published": "Thu, 17 Dec 2026 00:35:32 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Оценки: результаты бенчмарков под аудитом",
+      "slug": "evals-benchmarks",
+      "summary": "Два материала показывают, что число бенчмарка зависит от грейдера и настройки, а решение — читать трейсы и тестировать на своих документах.",
+      "articles": [
+        {
+          "title": "Ложь, наглая ложь и бенчмарки ИИ",
+          "summary": "Hamel Husain собрал аудиты публичных бенчмарков: при 23 повторных прогонах LiveMCPBench результаты колебались от 58% до 77%, а Epoch AI признала дефектными 12 из 19 проверенных бенчмарков. Его совет — около часа читать трейсы агента, прежде чем доверять оценке, и строить оценки под свою задачу.",
+          "source": "hamel_husain",
+          "url": "https://hamel.dev/blog/posts/benchmarks/",
+          "published": "Thu, 17 Dec 2026 08:00:00 GMT"
         },
         {
-          "title": "Gemini Titanium для киберзащиты переднего края",
-          "summary": "Модель Gemini Titanium, кибермодель Google, доступна только одобренным партнёрам через новый уровень Fairwind Beacon с более строгой проверкой. За 48 часов раннего тестирования пять исследователей и исследовательских групп сообщили более чем о 100 уязвимостях нулевого дня; все они проходят процедуру ответственного раскрытия.",
-          "source": "google_ai_blog",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-          "published": "Wed, 16 Dec 2026 16:00:00 +0000"
+          "title": "За пределами поиска: улучшение рассуждений по документам с Databricks и NVIDIA",
+          "summary": "Контекстная индексация, предметные инструкции для отчётов Минфина США и постоянное выполнение Python подняли точность Genie на OfficeQA Pro V2 с 67,8% до 79,0%. Сильнее всего повлияли предметные инструкции: без них точность падала на 7 п. п.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
+          "published": "Thu, 17 Dec 2026 20:00:00 GMT"
+        },
+        {
+          "title": "OpenSpans: открытый роутер трейсов AI-агентов на Rust",
+          "summary": "OpenSpans отправляет спаны трейсов агентов в более чем 40 бэкендов, поддерживая маскирование PII, выборку и фильтрацию для каждого получателя и сопоставление схем.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/openspans/openspans",
+          "published": "Thu, 17 Dec 2026 14:33:08 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Модели, цены и инференс: дешёвые токены и налог на сеть",
+      "slug": "models-and-serving",
+      "summary": "Более дешёвый эндпоинт DeepSeek Flash и 9B-модель для роя снизили стоимость ответа, а AWS измерила, во что обучению обходится неудачная раскладка по GPU.",
+      "articles": [
+        {
+          "title": "Protoface запускает API DeepSeek V4.1 Flash 1214 по сниженной цене для кодинговых агентов",
+          "summary": "Protoface предлагает API DeepSeek V4.1 Flash 1214 по сниженным ценам для кодинговых агентов. Источник здесь — только заголовок: перед переносом трафика стоит проверить тарифы провайдера.",
+          "source": "search_cn_open_weight_labs",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVVlBeV8tV3hJZHN0NG9xelJFalpmYWJJM0h0Vmd1VE01WWpZaE5BY3lyeTBOc2lYZ3JUMWdBa3o1SmpBa3pwVkxxTW1EUzF2aXNEOXhGQWlydTljSDJOUm5nMW5QRE9jME5SUlFGOXdDVmNiMWhvLUZwMHRwaE1UTmNEaDRadE5MNkhqSXNaVEg3TXJHeXVLa3BkSmc3cDFmeUEtYzlOb1ZyUEpFRFJ3NFpFcDc1cjgtdWs0azJodTNLM3pQZ2xiWU5Oam1LX3FBTU5SRnZEdTBrUQ?oc=5",
+          "published": "Thu, 17 Dec 2026 21:00:30 GMT"
+        },
+        {
+          "title": "SmolSwarm: обучение совместной работе через самодистилляцию",
+          "summary": "Четыре агента SmolSwarm-9B, дообученных из Qwen3.5-9B, набрали 76,0% на AoPS Bench, тратя около 75 600 выходных токенов на задачу. Шестнадцать базовых агентов набрали 74,6% примерно на 360 000 токенов — сокращение в 4,8 раза.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/smolswarm",
+          "published": "Thu, 17 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Где делить большие модели между узлами GPU, часть 1: обучение",
+          "summary": "На двух узлах p5en.48xlarge тензорный параллелизм между узлами стоил 47% пропускной способности обучения, а незаметный откат с EFA на TCP — 64%. Совет AWS: держать тензорный параллелизм внутри узла и проверять, что каждый процесс пишет в лог Libfabric, а не Socket.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+          "published": "Thu, 17 Dec 2026 16:07:20 +0000"
+        },
+        {
+          "title": "Keyhole: движок инференса на Rust для MoE больше, чем GPU",
+          "summary": "Keyhole запускает модели mixture-of-experts, превышающие объём GPU: на Radeon с 16 ГБ и 32 ГБ RAM он генерирует 252 tok/s на Qwen4-35B-A3B. Цифры получены автором на одном ПК.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/iTroy0/Keyhole",
+          "published": "Thu, 17 Dec 2026 00:36:22 +0000"
         }
       ]
     }
-  ],
-  "video": {
-    "youtube_id": "sH8D-O3TGdw",
-    "title": "LLM Digest Daily Explainer: Dec 16, 2026",
-    "duration_s": 130.0
-  }
+  ]
 }
