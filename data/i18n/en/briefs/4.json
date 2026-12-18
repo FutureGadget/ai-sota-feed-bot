@@ -79,6 +79,11 @@
   "brief_source": "4b5631346c3adc26",
   "written_at": "2026-12-16T05:09:13.298558+00:00"
  },
+ "423e102750d04617": {
+  "brief": "The paper examines self-evolving large multimodal models, where a Proposer and a Solver built on a shared backbone train each other without human labels. The authors report two failure modes: the Proposer can reward invalid questions, and the Solver can reinforce errors it shares with itself, with unanimous errors making up 14.5% to 76.7% of wrong majority answers on POPE and HallusionBench across seven checkpoints. To address this, a frozen detector grounds candidate questions in visual evidence and builds supported answer sets in place of Solver consensus, and the Proposer earns credit only when its questions produce greater Solver progress on separate probe images. On eleven standard benchmarks, the method raises Qwen3.5-9B's average accuracy from 75.58% to 78.61%, with gains of +4.85 on CV-Bench and +4.80 on MMBench, and also improves Qwen2.5-VL-7B (+2.88) and Qwen3-VL-8B (+2.60). The authors attribute 2.43 points to evidence-grounded targets over majority-vote targets and 1.30 points to a learned Proposer over a frozen one.",
+  "brief_source": "3cd7e04775365837",
+  "written_at": "2026-12-18T09:11:04.288682+00:00"
+ },
  "424689dbdc3cf053": {
   "brief": "The repository provides LocalMCP (本地智控), described as a guarded, stateless MCP server paired with a cross-platform desktop client. Its stated features include smart tunneling and cross-agent orchestration. The project is public and licensed under Apache-2.0, and it has 305 commits on its main branch. The repository includes a desktop directory, a src directory, a tools/tsfunnel component, and a skills/localmcp directory. The page itself does not describe how the tunneling or orchestration is implemented, so those details are not covered here.",
   "brief_source": "43de844c8f1e737a",
@@ -414,6 +419,11 @@
   "brief_source": "5893c462cf39581b",
   "written_at": "2026-12-07T22:11:39.762431+00:00"
  },
+ "483f84b583e7c669": {
+  "brief": "The study examines LLMs used as automated evaluators in candidate screening and content ranking, where the same meaning is presented in neutral, polite, and assertive tones. Across the tested models, the evaluators reliably identify top candidates but produce unstable global rankings when tone changes. Weak prompt-level control improves ranking consistency for every model tested, while strong control often reduces performance, reflecting a trade-off between structural constraints and reasoning flexibility. Controllability varies by model, and some models fail basic ranking constraints under every control condition tested. Engineers deploying LLM evaluators in consequential settings should test for tone sensitivity and can use lightweight prompt design as a mitigation. The experimental prompts and scripts are publicly available on GitHub.",
+  "brief_source": "92b32a56cdfc9f12",
+  "written_at": "2026-12-18T09:11:11.337768+00:00"
+ },
  "4843b09d84595faa": {
   "brief": "The authors study on-policy self-distillation, a post-training method in which a student model learns from a copy that is given privileged context such as the ground-truth answer, and which has been reported to match GRPO while producing much shorter reasoning. Using usable (V-)information, they find that the longer and more relevant the privileged context, the more the student shortens its reasoning, and that this shortening becomes collapse when the context is a model-generated rollout, most strongly the model's own. They explain the effect with the controlled versus automatic distinction from cognitive neuroscience: OPSD can make reasoning automatic, so the model gains little usable information from its reasoning and cuts effort most where it reasoned longest before training. The result is degraded performance as task difficulty rises, even outside the training domain. The paper also reports that students inherit the teacher's trust in context, which makes them easier to misalign when that context is malicious.",
   "brief_source": "e2aa99bf4b8d5ba5",
@@ -613,6 +623,11 @@
   "brief": "The author contends that agent frameworks are fine in principle but were misapplied to a fixed sequence of steps. A sports-media company replaced LangGraph with asyncio.gather and one bounded semaphore, which made the pipeline cheaper because each game's expensive context was cached once and reused by eight other calls at a tenth of the price. The piece draws the line between workflows, where code sets the path, and agents, where the model directs it, and says most production systems are deterministic pipelines with narrow, schema-validated LLM calls. It also lists three failure modes of agents: unpredictable paths that only traces reveal, token costs that cannot be budgeted because the loop sets the number of calls, and reliability that cannot be dated.",
   "brief_source": "e7607f2201b058ed",
   "written_at": "2026-12-08T18:07:35.903412+00:00"
+ },
+ "4d83b2ef1cae3dff": {
+  "brief": "The MiG-NJU team has released MiniSkydive, an open-source project on GitHub that describes itself as an exploration of OpenAI's Skydive. The repository is licensed under Apache-2.0 and currently has 174 stars, 13 forks, 45 commits, and one watcher. It includes a Python package under src/skydive_agent, along with app, plugin, scripts, tests, and Windows directories, plus install and start scripts and a config.toml file. The README is available in English and Simplified Chinese, and the project links to a dedicated homepage at miniskydive.github.io.",
+  "brief_source": "a80ce9a4a1fc6240",
+  "written_at": "2026-12-18T09:10:54.469319+00:00"
  },
  "4d84bf141bf16280": {
   "brief": "The paper introduces CouncilAttack, an automated red-teaming method in which several attacker LLMs each propose multi-turn dialogues, cross-critique and rank one another's proposals, and a chairman model merges the result into the final attack. Rankings are aggregated with a Borda tie-breaking rule, and a 0-5 harm judge in the loop guides each next turn. On HarmBench against four open-weight targets, one configuration reaches 96% ASR at harm score 4 or above on gpt-oss:20b, and the union of five configurations reaches 98-100% across all four. Under the stricter mistral-large judge the hardest target falls to 64%, only narrowly above re-scored FITD (62%) and Crescendo (56%). Removing the cross-critique stage drops attack success from 86% to 48%, and same-model councils significantly beat a single attacker at a matched query budget while heterogeneous rosters did not.",
