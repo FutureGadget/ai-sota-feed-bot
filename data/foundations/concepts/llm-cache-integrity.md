@@ -2,16 +2,30 @@
 slug: llm-cache-integrity
 title: "Why do LLM caches fail silently?"
 question: "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?"
-summary: "Prompt caches and KV caches report success whether or not they work. Misconfigured prompt caching quietly costs money; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries, not status codes."
+summary: "Prompt caches and KV caches report success whether or not they work. Broken prefixes, eager context edits, and overload thrashing quietly cost money or capacity; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries."
 status: active
 cluster: operations
-updated: 2026-11-27
+updated: 2026-12-19
 audience: "strong-software-engineer"
 math_depth: none
 related_topics: [agent-cost, cost-controls, scalability]
 related_playbook_cards: []
 related_storylines: []
 evidence:
+  - id: arxiv-2612-29390-prefix-cache-thrashing
+    kind: benchmark-result
+    title: "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving"
+    url: "https://arxiv.org/abs/2612.29390"
+    sid: "bd8bd7bf4f54f383"
+    added: 2026-12-19
+    note: "SGLang and vLLM under FCFS scheduling. Above the engine's all-miss throughput, a 1-minute surge of 200 agent sessions caused persistent KV-cache thrashing in 30 of 30 runs, raising median session latency at least 20.8x and uncached prefill 9.5-25.9x. A queueing model proves the stability threshold equals all-miss capacity. Capping concurrent sessions prevented collapse; load-aware routing spread one surge to all four replicas."
+  - id: arxiv-2612-28038-lazysweep
+    kind: benchmark-result
+    title: "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents"
+    url: "https://arxiv.org/abs/2612.28038"
+    sid: "36c4383f3924dd80"
+    added: 2026-12-19
+    note: "Treats removing dead tool results as rent-or-buy: dead tokens pay cache-read rent each call, a sweep pays to recompute what follows. LazySweep, which sweeps once rent paid reaches the recompute price, stayed within 6.8% of the hindsight optimum across 7,215 sessions. In five preregistered SWE-bench Verified runs it solved as many issues within 2 points, while eager masking paid 1.6-2.3x as much for input."
   - id: vllm-2026-agentic-kv-cache-nvme
     kind: benchmark-result
     title: "Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe"
@@ -61,6 +75,10 @@ Agent traffic makes the hit rate the dominant cost term. In vLLM's replay of Cla
 
 KV cache bugs are state-handoff bugs. Cloudflare's incident arose when a prompt exceeded the prefill pool. The engine substituted a placeholder, sent "transfer complete" to the decode node, and the decode node trusted that message. It attended over cache pages still holding earlier requests' data. A success message stood in for verified content.
 
+Overload turns hit rate into a cliff. A queueing study of SGLang and vLLM proves the stable load limit is the engine's **all-miss throughput**, however cheap a hit is: above it, each session's prefix is evicted before its next turn, hits stop, and queues grow linearly. A 1-minute surge of 200 sessions thrashed in 30 of 30 runs and stayed thrashed. The engine raises no error; it recomputes.
+
+Harness context edits are misses you schedule yourself. Stubbing an old tool result invalidates every cached token after it. In the LazySweep study, masking each dead result at once paid 1.6-2.3x as much input as batching removals, at the same solve rate.
+
 ## How to apply
 - **Alert on cache-hit rate.** Log cached versus uncached input tokens per call and alert when the ratio drops after a deploy. On agent traffic, alert on a one-point drop.
 - **Keep the prefix stable.** Put system prompt and tool definitions first, in fixed order, and put timestamps and per-user data last.
@@ -68,6 +86,8 @@ KV cache bugs are state-handoff bugs. Cloudflare's incident arose when a prompt 
 - **Run a canary on shared inference.** Send a unique marker with a long prompt, then confirm it never appears in other tenants' or sessions' output.
 - **Match pool size to context length** if you self-host, and make over-length requests fail with an error.
 - **Size the KV pool for session retention**, not just capacity: it must still hold a session's prefix when its next turn arrives.
+- **Cap concurrent sessions per replica.** Admit a session only while the pool can hold every admitted prefix; queue or shed the rest.
+- **Batch context edits.** Mark dead tool results when they appear; remove them once their cache-read cost reaches the price of a recompute.
 
 ## Failure modes
 - **Assuming "it's enabled" means "it's working."** Without hit-rate metrics, a broken cache is invisible.
@@ -75,6 +95,8 @@ KV cache bugs are state-handoff bugs. Cloudflare's incident arose when a prompt 
 - **Testing only short prompts.** The Cloudflare bug appeared only above 681,280 tokens.
 - **Copying one provider's cache setup to another.**
 - **Evicting idle agent sessions early.** A 1.8 TB DRAM pool held under an hour of KV in vLLM's runs, so sessions that pause longer pay full prefill.
+- **Spilling a surge across replicas.** Load-aware routing spread one 400-session surge's thrashing to all four replicas.
+- **Masking every stale tool result immediately.** Each edit re-prices the context after it.
 
 ## Related
 See `/topic/agent-cost` for cost controls.
