@@ -224,34 +224,24 @@
     {
       "id": "map",
       "href": "/map",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-18",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
-        "map:agent-benchmarks",
-        "map:agent-evaluation",
-        "map:agent-latency"
+        "map:agent-cost",
+        "map:agent-latency",
+        "map:agent-observability"
       ],
       "items": [
         {
-          "id": "map:agent-benchmarks",
-          "href": "/topic/agent-benchmarks",
-          "localized_href": "/zh-tw/topic/agent-benchmarks",
-          "title": "代理基準測試：以固定任務檢驗真實工具使用",
-          "area": "",
-          "added": "AS1Bench：決策模型在代理原生檢查項目上得分最低，例如驗證長軌跡是否完成",
-          "date": "2026-12-16",
-          "entry_count": 97
-        },
-        {
-          "id": "map:agent-evaluation",
-          "href": "/topic/agent-evaluation",
-          "localized_href": "/zh-tw/topic/agent-evaluation",
-          "title": "衡量 AI 代理是否真的有效並不容易",
-          "area": "evaluation",
-          "added": "保留得分最高的代理變更，有 30% 的機率接受純雜訊；改用配對檢定可將此機率降至 0.07%",
-          "date": "2026-12-16",
-          "entry_count": 137
+          "id": "map:agent-cost",
+          "href": "/topic/agent-cost",
+          "localized_href": "/zh-tw/topic/agent-cost",
+          "title": "AI 代理的 token 成本難以預測，且容易失控",
+          "area": "cost",
+          "added": "在每個推理層級都訓練的 LoRA 駕馭層轉接器，使每個成功解決的程式任務的輸出 token 減少 21%",
+          "date": "2026-12-18",
+          "entry_count": 104
         },
         {
           "id": "map:agent-latency",
@@ -259,24 +249,42 @@
           "localized_href": "/zh-tw/topic/agent-latency",
           "title": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴",
           "area": "latency",
-          "added": "在 AMD Radeon 上，vLLM 預設的注意力後端在 32K 上下文下可能讓 64 個運算單元中的 60 個閒置",
-          "date": "2026-12-16",
-          "entry_count": 86
+          "added": "vLLM Ascend 逐層即時遷移熱門 MoE 專家，解碼不中斷",
+          "date": "2026-12-18",
+          "entry_count": 88
+        },
+        {
+          "id": "map:agent-observability",
+          "href": "/topic/agent-observability",
+          "localized_href": "/zh-tw/topic/agent-observability",
+          "title": "你看不出代理為何做出那些行為",
+          "area": "observability",
+          "added": "遙測資料漏掉了隱蔽的漏洞利用：19 種偵測器中表現最好的一種，分辨攻擊成功與被攔截的準確率僅 6.7%",
+          "date": "2026-12-18",
+          "entry_count": 43
         }
       ]
     },
     {
       "id": "foundations",
       "href": "/foundations",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-19",
       "period_days": 7,
       "stale_collapses": false,
       "tracked": [
+        "foundations:llm-cache-integrity",
         "foundations:agent-context-lifecycle",
-        "foundations:agent-skill-regressions",
-        "foundations:agent-error-history"
+        "foundations:agent-skill-regressions"
       ],
       "items": [
+        {
+          "id": "foundations:llm-cache-integrity",
+          "href": "/foundations/llm-cache-integrity",
+          "localized_href": "/zh-tw/foundations/llm-cache-integrity",
+          "question": "為什麼提示詞快取與 KV 快取失效時不會拋出錯誤？又該如何察覺？",
+          "summary": "提示詞快取（prompt cache）與 KV 快取不論是否真的生效，都會回報成功。前綴失效、過早編輯上下文，以及過載造成的快取抖動（thrashing），會在不知不覺中增加成本或消耗容量；KV 快取處理不當，也曾導致其他租戶的資料外洩。應透過實測命中率與 canary 來驗證快取行為。",
+          "updated": "2026-12-19"
+        },
         {
           "id": "foundations:agent-context-lifecycle",
           "href": "/foundations/agent-context-lifecycle",
@@ -292,14 +300,6 @@
           "question": "為什麼可重複使用的技能有時反而讓代理表現更差？",
           "summary": "若以平均任務成功率的提升來評分程序性技能，會掩蓋其代價：表現最好的技能主要是靠減少對代理原本就能解決的任務造成退步而勝出，而不是解決更多任務；而且大多數退步都可追溯到技能改變了原本不該觸及的行為。",
           "updated": "2026-12-11"
-        },
-        {
-          "id": "foundations:agent-error-history",
-          "href": "/foundations/agent-error-history",
-          "localized_href": "/zh-tw/foundations/agent-error-history",
-          "question": "該不該把代理的錯誤從歷史記錄中清掉？",
-          "summary": "不該，只要錯誤造成的影響仍存在於環境中就不該。2026 年的對照研究顯示，把歷史記錄改得看似乾淨，復原率可能比完全不編輯還低；而保留失敗的呼叫，復原效果也比移除它更好。",
-          "updated": "2026-12-09"
         }
       ]
     },
@@ -857,7 +857,7 @@
         "href": "/foundations/llm-cache-integrity",
         "localized_href": "/zh-tw/foundations/llm-cache-integrity",
         "question": "為什麼提示詞快取與 KV 快取失效時不會拋出錯誤？又該如何察覺？",
-        "summary": "提示詞快取與 KV 快取無論是否真正運作，都會回報成功。設定錯誤的提示詞快取會在不知不覺中增加成本；處理不當的 KV 快取曾外洩其他租戶的資料。應以實際量測的命中率與 canary 來驗證快取行為，而不是依賴狀態碼。",
+        "summary": "提示詞快取（prompt cache）與 KV 快取不論是否真的生效，都會回報成功。前綴失效、過早編輯上下文，以及過載造成的快取抖動（thrashing），會在不知不覺中增加成本或消耗容量；KV 快取處理不當，也曾導致其他租戶的資料外洩。應透過實測命中率與 canary 來驗證快取行為。",
         "day": "2027-01-09"
       },
       {

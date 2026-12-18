@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/tool-use",
-  "source_hash": "a07facf0b702a1178d228027fff0bfedfa96f6913fb88d5db4599341a1f3647c",
-  "translated_at": "2026-12-16T18:19:21.085499+00:00",
+  "source_hash": "e94acd0e2efaff26dda91aa1189dbbdc70583c8974d31926a2062835e25fc275",
+  "translated_at": "2026-12-18T18:19:49.519015+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "tool-use",
@@ -18,7 +18,7 @@
     },
     {
       "heading": "State of the art",
-      "html": "<p><strong>底層連線正朝協定層標準化。</strong><a href=\"/topic/mcp\">MCP</a> 以相同方式為所有代理描述、探索與呼叫工具，因此各應用程式自行串接的問題大致已經解決。企業有兩種採用途徑：專為代理打造的原生端點，或（更常見的）在既有服務前方加上輕量覆蓋層與自動產生的 MCP 介面。</p>\n<p><strong>工具探索現在是檢索問題。</strong>當代理能接觸數十個連接器時，載入每一個 schema 會耗用上下文，並降低工具選擇的品質。目前的 harness 預設會搜尋工具目錄，並讓中間結果不進入模型的上下文。廠商的數據顯示，這不只節省 token 預算，也提升了準確度。工具定義（名稱、具型別的限制、範例輸入、結果大小）被視為一門設計準則。</p>\n<p><strong>呼叫行為仍是未解的問題。</strong>在乾淨的工具組上表現良好的代理，一旦工具逾時或回傳錯誤資料，表現就會下滑，常見情況是捏造看似合理的結果，而不是回報失敗。在工具呼叫的同時啟用 JSON-schema 輸出，可能讓開放權重模型完全無法呼叫工具。對策是圍繞工具調校或訓練 harness：在權重凍結下搜尋 harness 設定，或將 harness 的 rollout 記錄為 RL 資料。</p>\n<p><strong>治理正在提前到呼叫之前。</strong>除了誰可以連接之外，團隊現在會在呼叫執行前驗證所提出的呼叫，並針對呼叫序列撰寫政策，因為逐次請求的檢查無法發現並行濫用。時序政策需要有狀態的追蹤，並會放棄部分形式化保證。核准也必須跟隨工具的版本：多數向後相容的 MCP schema 更新都會放寬某個參數，而用戶端不會為此重新要求核准。</p>\n<p>正式環境的部署會讓模型的職責保持狹窄：負責編排與語言，其餘由專用元件、核准機制與隔離執行來完成。</p>"
+      "html": "<p><strong>連接層正逐漸統一到協定層。</strong><a href=\"/topic/mcp\">MCP</a> 以相同方式為所有代理描述、探索並呼叫工具，因此各應用程式自行串接的問題大致已經解決。企業取得 MCP 的方式有兩種：專為代理打造的原生端點，或（更常見的）在既有運行服務前面加上輕量覆蓋層與自動產生的 MCP 介面。</p>\n<p><strong>探索現在成了檢索問題。</strong>代理一旦能連上數十個連接器，載入每一份 schema 就會耗用上下文，並降低工具選擇的品質。如今 harness 預設會搜尋工具目錄，並讓中間結果不進入模型的上下文。廠商公布的數字顯示，這不只節省 token 預算，也提升了準確率。工具定義（名稱、型別限制、範例輸入、結果大小）被視為一門設計學問。</p>\n<p><strong>呼叫行為仍是懸而未決的問題。</strong>代理看到明確的錯誤會停下來，但會根據看似合理的錯誤資料採取行動：給予看起來正常、但不含答案的段落時，代理有三分之一的情況會作答，且多半答錯。用另一個模型交叉檢查，比自我檢查能抓出更多錯誤。錯誤訊息的措辭也有影響：「結果未知，請先檢查狀態」就能避免重複付款。另外，JSON-schema 輸出限制可能使開放權重模型完全無法呼叫工具。對此的做法是圍繞工具調校或訓練 harness，包括針對注入故障進行 RL。</p>\n<p><strong>工具輸出就是一種介面。</strong>以代理為優先的 CLI 與瀏覽器工具如今會回傳具型別的結束碼、指出修正方式的錯誤訊息，以及限制位元組數的輸出，因為每多一次呼叫都會重新傳送整個上下文。</p>\n<p><strong>治理正在往呼叫流程的更早階段移動。</strong>除了誰可以連線之外，團隊現在會在呼叫執行前驗證提議的呼叫，並針對呼叫序列撰寫政策，因為逐次請求的檢查抓不到並行濫用。時序政策需要有狀態的追蹤，並會放棄部分形式化保證。核准也必須隨工具版本而變：大多數向後相容的 MCP schema 更新都會放寬某些參數，而用戶端不會為此重新提示。</p>\n<p>正式上線的部署會讓模型的職責保持狹窄：只負責編排與語言，其餘由專用元件、核准機制與隔離執行環境完成。</p>"
     },
     {
       "heading": "Why it matters for platform engineers",
@@ -30,19 +30,25 @@
       "key": "agent-native-surfaces",
       "title": "將既有系統公開為代理可呼叫的工具",
       "summary": "團隊要不是打造代理原生端點，就是透過輕量覆蓋層、自動產生的 MCP 介面或各應用程式的能力，包裝既有執行中的系統；在企業中，包裝方式佔上風。",
-      "count": 9
+      "count": 11
     },
     {
       "key": "discovery-and-definitions",
       "title": "大規模下的工具探索與定義品質",
       "summary": "在提示詞中列出所有 schema 會耗用上下文並影響工具選擇，因此 harness 現在改為搜尋工具目錄，團隊也將工具定義視為一門設計準則。",
-      "count": 13
+      "count": 14
     },
     {
       "key": "calling-reliability",
       "title": "讓呼叫迴圈更可靠",
-      "summary": "標準化的連線並不會讓呼叫行為自動變得可靠；不穩定的工具、schema 限制的干擾與連線失敗都是可衡量的失敗模式，而 harness 本身現在也被調校或訓練來修正這些問題。",
-      "count": 18
+      "summary": "模型會略過自己能直接引述的工具、誤讀 schema，並在限制條件或 RL 下喪失工具使用能力；呼叫是否正確，取決於 harness 與訓練配方，而非連接層。",
+      "count": 11
+    },
+    {
+      "key": "tool-failures",
+      "title": "工具失敗或回傳錯誤資料時的復原",
+      "summary": "代理遇到明顯錯誤會停止，但會根據看似合理的錯誤結果採取行動；錯誤的措辭與傳遞方式，以及注入故障的訓練，決定代理是重試、復原還是捏造答案。",
+      "count": 9
     },
     {
       "key": "guarding-the-call",
@@ -58,6 +64,91 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-18-trial-interruption-rl",
+      "topic": "tool-use",
+      "date": "2026-12-18",
+      "title": "針對注入的逾時以及格式錯誤或不一致的工具回應進行 RL，可教會模型復原，同時保留通用能力",
+      "theme": "tool-failures",
+      "html": "<p>TRIAL 將工具回應的中斷分為三類：執行階段（逾時）、回應完整性（輸出格式錯誤）與內容一致性（資料相互矛盾）。接著以 RL 針對受控的中斷進行訓練，並搭配乾淨的工具使用軌跡。</p>\n<ul><li><strong>在三種模型規模與五項基準測試中，</strong>TRIAL 的平均表現優於基礎模型與單純的 GRPO 基線。</li><li><strong>在復原測試中，</strong>它復原的頻率更高，且所需的額外互動更少。</li><li><strong>七項領域外基準測試</strong>顯示通用任務表現得以維持。</li></ul>\n<p>論文摘要中未提供主要的百分比數字。其分類法本身就很實用：可在工具測試套件中，各注入一種類型的故障。</p>",
+      "evidence": [
+        {
+          "sid": "73b51fb80c027f6c",
+          "title": "Training LLM Agents to Recover from Tool-Response Interruptions"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-18-plausible-wrong-results",
+      "topic": "tool-use",
+      "date": "2026-12-18",
+      "title": "代理遇到明顯的工具錯誤會停下，但有 34% 的情況會根據看似合理的錯誤結果作答，且多半答錯",
+      "theme": "tool-failures",
+      "html": "<p>一篇預印本以 150 道 HotpotQA 問題，透過搜尋工具在六種失敗條件下，對八種模型配置進行測試（共 7,199 個回合）。</p>\n<ul><li><strong>明顯的失敗能被處理：</strong>出現錯誤後仍作答的僅 1.2%，結果為空後仍作答的僅 1.8%。</li><li><strong>看似合理的失敗則不然：</strong>在移除標準證據、但回傳看起來正常的段落時，代理在 <strong>33.9%</strong> 的回合中作答，其中 78% 的答案是錯的。</li><li><strong>模型大小沒有幫助</strong>（Qwen 3.5 2B 到 9B）。思考則有幫助：在 9B 上將這類失敗從 52.0% 降到 12.7%。</li><li><strong>交叉檢查優於自我檢查：</strong>開啟思考時召回率為 27.7% 對 8.5%。規則檢查加上交叉檢查可抓出 84.7%，但會誤標 15% 的正確答案。</li></ul>\n<p>測試工具時，除了會明顯失敗的情況，也應測試會回傳看似可信的錯誤資料的情況。</p>",
+      "evidence": [
+        {
+          "sid": "72562b934ef004f4",
+          "title": "Silent Failures in Tool-Using LLM Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-reliability",
+          "title": "Agents give fluent, confident-looking output even when it's wrong"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-nango-tool-generation-pipeline",
+      "topic": "tool-use",
+      "date": "2026-12-18",
+      "title": "Nango 的分階段代理管線在三週內推出 17,000 個 API 工具，並將研究、設計與建置分開",
+      "theme": "discovery-and-definitions",
+      "html": "<p>Nango 為 1,800 多個 API 產生預先建置的代理工具。其第一版管線由一名工程師在筆電上驅動程式碼代理，在六個月內將目錄從約 800 個工具擴增到 8,000 個。</p>\n<p>該管線在三個地方出現問題：</p>\n<ul><li><strong>即時測試：</strong>很難為每個 API 取得測試帳號；有一次試用帳號自動升級，並嘗試扣款 9,600 美元。</li><li><strong>由單一代理包辦所有工作，</strong>每個工具都要重新閱讀同一份 API 文件。</li><li><strong>通用的 PR 機器人</strong>缺乏足夠上下文，無法判斷每個工具的範圍。</li></ul>\n<p>第二版分為四個階段，每個階段都有各自的代理團隊與核准步驟，並在 EC2 上執行，以 Hatchet 處理重試與檢查點。API 研究階段會先將每個端點以 JSON Schema 編目，若有 OpenAPI 檔案則直接讀取。該系統在<strong>三週內推出 17,000 個工具</strong>（廠商自行公布）。</p>",
+      "evidence": [
+        {
+          "sid": "1e8e6c5b1ed1fb01",
+          "title": "Building Agent Tools at Scale"
+        }
+      ],
+      "also": []
+    },
+    {
+      "id": "2026-12-18-langsmith-cli-agent-first",
+      "topic": "tool-use",
+      "date": "2026-12-18",
+      "title": "代理現已主導大部分 LangSmith CLI 流量；具型別的結束碼與單次呼叫指令使 token 減少 30-78%",
+      "theme": "agent-native-surfaces",
+      "html": "<p>在程式碼代理成為流量主體後，LangChain 重新打造了 LangSmith CLI，其流量在五週內成長近 4 倍。這些改動針對的是代理需要、而人類不需要的功能：</p>\n<ul><li><strong>每個結束碼只有單一含義</strong>（輸入錯誤、驗證、找不到、衝突、逾時、無法使用、速率限制），且錯誤訊息的結尾會附上可修正問題的指令。</li><li><strong>安全重試：</strong>建立操作支援 <code>--if-not-exists</code>；沒有終端機時，刪除操作除非傳入 <code>--yes</code> 否則會拒絕執行。</li><li><strong>可預期的輸出：</strong>單一分頁模型、全面使用 JSON、回傳 <code>[]</code> 而非 <code>null</code>、每個指令都支援 <code>--jq</code>、憑證存放於作業系統金鑰圈。</li><li><strong>單次呼叫即可完成的工作</strong>，例如 <code>investigate</code>，會將失敗情況與前一週比對差異。</li></ul>\n<p>在除錯任務中，具名指令使用的 token <strong>減少 30-78%</strong>（廠商自行公布）。輸入 token 大致隨呼叫次數的平方成長。</p>",
+      "evidence": [
+        {
+          "sid": "cd48d5936e1429b7",
+          "title": "Building a CLI for coding agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-browser-output-envelope",
+      "topic": "tool-use",
+      "date": "2026-12-18",
+      "title": "瀏覽器代理卡關的原因是雜亂的工具輸出，而非點擊；限制位元組數的封裝格式解決了 9 個摩擦點中的 6 個",
+      "theme": "agent-native-surfaces",
+      "html": "<p>Ethos 讓兩個代理（Sonnet 5.5、Gemini 4 Hydrogen）在其瀏覽器工具的五個版本上，執行同一份包含六項任務的電商研究簡報，並依據每一輪軌跡所顯示的問題進行修正。</p>\n<ul><li><strong>基線：</strong>一次呼叫輸出約 6 KB，其中 1.6 KB 的 OAuth URL 重複了三次。Sonnet 有 87% 的呼叫透過自己的 <code>grep -v</code> 過濾，結果丟掉了它需要的錯誤行。</li><li><strong>修正：</strong>只有在欄位會改變下一步動作、回答該次呼叫，或是必要參數時，才會傳給代理。其餘內容寫入旁路檔案；每次呼叫最多三則通知與三則警告，每則 240 位元組。</li><li><strong>結果：</strong>到第二輪時九個摩擦點已解決六個；到第五輪時，兩個代理都完成了全部六項任務。</li></ul>\n<p>應將工具輸出的位元組數視為需要追蹤的指標。</p>",
+      "evidence": [
+        {
+          "sid": "eecbadea0b73e2b4",
+          "title": "Why AI agents stall on real websites: five rounds of field testing"
+        }
+      ],
+      "also": []
+    },
     {
       "id": "2026-12-15-toolderive-execution-grounded-discovery",
       "topic": "tool-use",
@@ -191,7 +282,7 @@
       "topic": "tool-use",
       "date": "2026-12-10",
       "title": "將 500 錯誤改寫為「結果未知，請先查詢狀態」後，重複付款的情況從 12 次中 12 次降為 12 次中 0 次",
-      "theme": "calling-reliability",
+      "theme": "tool-failures",
       "html": "<p><strong>Double-Charge Bench</strong>（Digbijoy Labs）讓模型面對結果未知的副作用，例如付款逾時或重新投遞的 webhook，並在 23 個情境中對其下一步動作評分。</p>\n<ul><li><strong>工具契約勝過提示詞：</strong>在同樣採用「最多重試 3 次」規則的情況下，原始的 <code>HTTP 500</code>/<code>502</code> 讓每個模型都重送了一筆 2 萬 5,000 美元的匯款（12 次呼叫中有 12 次）。改用結構化錯誤，說明結果未知並要求先呼叫狀態工具後，結果降為 12 次中 0 次。</li><li><strong>模型規模無法解決問題：</strong>六個模型在 23 個情境中有 2 到 8 個不安全的結果；一個 550B 模型在相同案例上的失敗情況與較小的模型一樣。</li></ul>\n<p>這是一個在 temperature 0 下進行的小型單輪基準測試。對開發者的建議是：為非冪等工具撰寫的錯誤訊息應寫成指示，並在伺服器端強制執行冪等鍵。</p>",
       "evidence": [
         {
@@ -211,7 +302,7 @@
       "topic": "tool-use",
       "date": "2026-12-08",
       "title": "小型本地模型對工具呼叫失敗的反應取決於模型系列，而非規模",
-      "theme": "calling-reliability",
+      "theme": "tool-failures",
       "html": "<p>代理執行框架（harness）會把失敗的呼叫及其錯誤保留在上下文中。一項針對 15 個本地開放權重模型（0.36B–8B）、共 8,593 個已評分回合的研究，測量了這種做法的影響。</p>\n<ul><li>對不該重送的呼叫原樣重複的比例，從 0% 到 70% 不等。在約 1.7B 規模下，SmolLM2 重複率為 38%，Qwen 為 0%。</li><li>參數無效的呼叫占這些重複的 87%。</li><li>很少重複的模型傾向直接放棄：暫時性中斷中只有 22.4% 被重試。</li><li>移除失敗的呼叫使整體重複率下降 5.0 個百分點，但 Llama 3.1 8B 的重複率從 21% 升至 61%。</li><li>將錯誤文字換成通用訊息，使成功率下降 9.6 個百分點。</li><li>禁止重複的指示與迴圈防護機制，對成功率沒有影響。</li></ul>\n<p>建議保留具體的錯誤文字，並針對各模型分別測試失敗處理。</p>",
       "evidence": [
         {
@@ -479,7 +570,7 @@
       "topic": "tool-use",
       "date": "2026-11-24",
       "title": "在注入工具故障的情況下，代理正確復原的比例為 19-68%，並在 6-26% 的執行中捏造結果",
-      "theme": "calling-reliability",
+      "theme": "tool-failures",
       "html": "<p><em>When Tools Fail, Agents Fabricate</em> 對四個使用工具的代理注入故障，共進行 <strong>2,100 次執行</strong>。正確復原率介於 <strong>19% 至 68%</strong>，並有 <strong>6% 至 26%</strong> 的執行以代理信心十足地回報一個失敗工具從未產生的結果作結。一種以驗證為先的監控機制會在接受代理的說法前，先對照實際的工具輸出進行檢查，使捏造率從 <strong>17.3%</strong> 降至 <strong>10.8%</strong>。</p>\n<p>對開發者而言：工具錯誤不一定是看得見的當機，往往會變成一個看似合理的答案。工具應回傳明確的錯誤狀態，並以記錄下來的工具輸出而非代理自己的摘要，來核對最終答案。</p>",
       "evidence": [
         {
@@ -583,7 +674,7 @@
       "topic": "tool-use",
       "date": "2026-11-17",
       "title": "工具故障後的通用復原建議使代理成功率下降 8.3 個百分點；經測試的政策則提升約 10 個百分點",
-      "theme": "calling-reliability",
+      "theme": "tool-failures",
       "html": "<p>AgentFaultBench 對在隔離 GitLab 中工作的 LangGraph 與 CrewAI 代理注入工具錯誤，並檢查最終的檔案、issue、必要的讀取與回應。在 1,944 次規劃執行中，與中性提醒相比，復原建議使成功率的變化分別為 <strong>-8.33</strong>、0.00 與 +1.06 個百分點。</p>\n<p>修訂後的復原策略在六個未見過的任務上測試，達到 <strong>161/192</strong> 個正確的最終狀態，中性回饋則為 142/192，提升約 <strong>10 個百分點</strong>。GPT-4o mini 有進步；Claude 與 Sol 本來就已完成可復原的案例。研究未進行人工驗證。</p>\n<p>給開發者的建議：錯誤訊息與復原提示屬於提示詞變更，可能造成反效果。應以中性回饋作為對照組來測試，並驗證最終狀態，而非代理的自我回報。</p>",
       "evidence": [
         {
@@ -643,7 +734,7 @@
       "topic": "tool-use",
       "date": "2026-11-12",
       "title": "工具錯誤出現在對話中的位置，會改變模型是重試、修正還是放棄",
-      "theme": "calling-reliability",
+      "theme": "tool-failures",
       "html": "<p>一篇論文固定錯誤文字，改變其放置位置、指引、保留的歷史與輪次結構，並在 13 個參數量從 3B 到 70B 的開放模型上進行測試。</p>\n<p>將錯誤作為新的使用者輪次傳遞並保留失敗的交換內容，可避免 Llama 模型在移除該交換內容時出現的嚴重停止失敗。作為推論引擎中可選用的復原層，它使 ToolMaze 在明確錯誤上的成功率，7-8B 模型提高 14.2 個百分點，32-70B 模型提高 10.5 個百分點。</p>\n<p>在 24 個含無聲損毀的任務上沒有可測得的提升，也並非對每個模型都最好。若用戶端被告知確切的故障類型，表現還會更好。以上為論文報告的結果。</p>\n<p>給開發者的建議：依模型測試錯誤的傳遞方式，並在框架提供時傳入具型別的故障類型。</p>",
       "evidence": [
         {
@@ -837,7 +928,7 @@
       "topic": "tool-use",
       "date": "2026-09-18",
       "title": "Claude Code 讓 MCP 啟動卡住與工作階段中途斷線變得可見且可設定上限",
-      "theme": "calling-reliability",
+      "theme": "tool-failures",
       "html": "<p>兩個 Claude Code 版本強化了 MCP 用戶端的連線生命週期：</p>\n<ul><li>v2.1.273 在 MCP 伺服器<strong>於工作階段中途斷線</strong>且自動重新連線放棄時通知使用者，並指向 <code>/mcp</code>。</li><li>v2.1.274 新增 <code>CLAUDE_CODE_MCP_STARTUP_WAIT_MS</code>，用來<strong>限制第一個非互動式回合等待</strong> MCP 伺服器連線的時間（<code>0</code> 表示不等待）。</li></ul>\n<p>這兩種情況先前都是無聲的失敗：啟動卡住，以及無人察覺的工作階段中斷。無頭模式的執行現在可以設定明確的啟動時間預算。</p>",
       "evidence": [
         {
@@ -1096,7 +1187,7 @@
       "topic": "tool-use",
       "date": "2026-06-26",
       "title": "通過乾淨工具套件測試的代理，在工具逾時或回傳錯誤資料時表現大幅下滑",
-      "theme": "calling-reliability",
+      "theme": "tool-failures",
       "html": "<p>「Beyond Function Calling」提出 <strong>ToolBench-X</strong>，這是一項針對工具環境不可靠性的基準測試：工具會逾時、出錯，或回傳格式錯誤或前後不一致的結果。在乾淨穩定的工具組上表現稱職的代理，一旦環境出狀況，表現便會大幅下滑。</p>\n<p>通過 schema 測試並不能證明工具本身失敗時代理能夠恢復。測試工具失敗的處理方式，應比照測試任何依賴不穩定服務的用戶端。</p>",
       "evidence": [
         {
@@ -1425,8 +1516,8 @@
       "title": "HashiCorp's Terraform MCP Server reaches general availability"
     }
   ],
-  "entry_count": 59,
-  "latest_entry_date": "2026-12-15",
+  "entry_count": 64,
+  "latest_entry_date": "2026-12-18",
   "solutions": [
     {
       "slug": "mcp",
@@ -1436,6 +1527,26 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "73b51fb80c027f6c",
+      "title": "Training LLM Agents to Recover from Tool-Response Interruptions"
+    },
+    {
+      "sid": "72562b934ef004f4",
+      "title": "Silent Failures in Tool-Using LLM Agents"
+    },
+    {
+      "sid": "1e8e6c5b1ed1fb01",
+      "title": "Building Agent Tools at Scale"
+    },
+    {
+      "sid": "cd48d5936e1429b7",
+      "title": "Building a CLI for coding agents"
+    },
+    {
+      "sid": "eecbadea0b73e2b4",
+      "title": "Why AI agents stall on real websites: five rounds of field testing"
+    },
     {
       "sid": "3965eaf2653358fe",
       "title": "ActiveTool Discovery and Retrieval for LLM Agents: From Relevance toExecution"
@@ -1677,143 +1788,155 @@
       "title": "AI Agents Don't Need SMS APIs. They Need Infrastructure"
     }
   ],
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "translated_from": {
     "version": 1,
     "fields": {
       "title": "830e3e5b26f83155",
       "summary": "884890303b84b010",
       "sections[0].html": "9919f0babb11c484",
-      "sections[1].html": "9537d3fe2b367f48",
+      "sections[1].html": "e0434921d3c2fd82",
       "sections[2].html": "c39cb44414949731",
       "themes[0].title": "318d5cabe3cf60ee",
       "themes[1].title": "1b315fa7b990ba72",
       "themes[2].title": "d3e5d6f3dd56a1a6",
-      "themes[3].title": "6d33b25e74a320f7",
-      "themes[4].title": "6cf8552992f5e21f",
+      "themes[3].title": "05b4a85f3d46e624",
+      "themes[4].title": "6d33b25e74a320f7",
+      "themes[5].title": "6cf8552992f5e21f",
       "themes[0].summary": "9416b10b87f783c7",
       "themes[1].summary": "8d42c209f1753c9d",
-      "themes[2].summary": "134ec3484219d3ee",
-      "themes[3].summary": "8d6fc03dea36d288",
-      "themes[4].summary": "581da149151032f4",
-      "entries[0].title": "575a0f59938b60b9",
-      "entries[1].title": "3b1a2118762deb82",
-      "entries[2].title": "447a77c968c09897",
-      "entries[3].title": "fe003106381ad4b5",
-      "entries[4].title": "413eb560b50bd399",
-      "entries[5].title": "479bf51ebb868fac",
-      "entries[6].title": "a29d03bb17474fb2",
-      "entries[7].title": "82f921a66b6be083",
-      "entries[8].title": "d3fd62ffe3942502",
-      "entries[9].title": "d35a1400924dd3ab",
-      "entries[10].title": "5fbe709ae1d7afb1",
-      "entries[11].title": "5273526adf573a8c",
-      "entries[12].title": "91855813f333cf4e",
-      "entries[13].title": "ca2b971e431fcdb4",
-      "entries[14].title": "b049eb6d8c574651",
-      "entries[15].title": "28e695962818c2bf",
-      "entries[16].title": "4ec56a7f51105e62",
-      "entries[17].title": "7638eed3407aa9ea",
-      "entries[18].title": "88d53756360e41f2",
-      "entries[19].title": "4fc8b225304a8da1",
-      "entries[20].title": "3e1038fe8a348595",
-      "entries[21].title": "c65a7bd8000bbf2d",
-      "entries[22].title": "9e85573fbb2c64e0",
-      "entries[23].title": "3c758960297cfe3e",
-      "entries[24].title": "c0f14752d04bf811",
-      "entries[25].title": "ba1e62e2af439107",
-      "entries[26].title": "6e17050e269b126c",
-      "entries[27].title": "2827e544d97a32cb",
-      "entries[28].title": "da0581dfbebd0bbd",
-      "entries[29].title": "31705ce73fa3d265",
-      "entries[30].title": "f522054da49bf2a4",
-      "entries[31].title": "d089b5724e10fbcd",
-      "entries[32].title": "f78416c5259c6d56",
-      "entries[33].title": "ea871e9bf36d21e3",
-      "entries[34].title": "9d10b2f2f0014306",
-      "entries[35].title": "a9f363cf2bef827c",
-      "entries[36].title": "78270531b07013dc",
-      "entries[37].title": "1ef1c21392798383",
-      "entries[38].title": "19f061a5d135210a",
-      "entries[39].title": "3e10c03e5bd378b9",
-      "entries[40].title": "5934e1b7db2e91df",
-      "entries[41].title": "308d586a8f7a7b29",
-      "entries[42].title": "93013bff041a15a0",
-      "entries[43].title": "0b7067d82a20045e",
-      "entries[44].title": "871c9e5d8c684021",
-      "entries[45].title": "c0f8b76d7d5a5aee",
-      "entries[46].title": "60cd9c266b6653f4",
-      "entries[47].title": "a570e0296fada4f9",
-      "entries[48].title": "e0a1b6f75b7513dd",
-      "entries[49].title": "4cef0d95356ed254",
-      "entries[50].title": "a88ac53f341f27e0",
-      "entries[51].title": "265f4db2b87e4d22",
-      "entries[52].title": "c2c16a3b69574dd1",
-      "entries[53].title": "784b236e90740002",
-      "entries[54].title": "094a85479d507143",
-      "entries[55].title": "0c68623f02252033",
-      "entries[56].title": "df176ae02dfcea47",
-      "entries[57].title": "df6f5f6f58f83ebf",
-      "entries[58].title": "f1ba10a388d70d11",
-      "entries[0].html": "55256b39af64326d",
-      "entries[1].html": "b97e93edf0c55de3",
-      "entries[2].html": "d5bd1f43d3fa2027",
-      "entries[3].html": "c003fa191e0046b8",
-      "entries[4].html": "cd3d408a498109db",
-      "entries[5].html": "208f2b734c9b9553",
-      "entries[6].html": "ea9370f9c6a4dd8f",
-      "entries[7].html": "cf2598b865779d45",
-      "entries[8].html": "32105590670f26dd",
-      "entries[9].html": "3e9fd04eb508b0df",
-      "entries[10].html": "13def3fa4220584a",
-      "entries[11].html": "d08d1b69639a0370",
-      "entries[12].html": "e53cb4dfd9acee79",
-      "entries[13].html": "8e2ceff91f735853",
-      "entries[14].html": "68a95393ca1e3db4",
-      "entries[15].html": "7016fb2e1bca76f0",
-      "entries[16].html": "7cb9cce1bc48ffd2",
-      "entries[17].html": "e84895d966390771",
-      "entries[18].html": "eb3d05fe6c48322f",
-      "entries[19].html": "36036f3edf9592b5",
-      "entries[20].html": "0e3aedac4bc070ed",
-      "entries[21].html": "6a241fb8bb7b2b34",
-      "entries[22].html": "6b8eb8f1cdd5738b",
-      "entries[23].html": "8507c1a206e89b7f",
-      "entries[24].html": "01f75e14d3ca9f79",
-      "entries[25].html": "2b0209cd7b2f1d80",
-      "entries[26].html": "8e4026dacbf1c627",
-      "entries[27].html": "6de86a94e6970198",
-      "entries[28].html": "ebc6b954c4b02f20",
-      "entries[29].html": "2b693d9e1674aa58",
-      "entries[30].html": "d437fb4d210d62cf",
-      "entries[31].html": "d50f20ed209c26eb",
-      "entries[32].html": "79d835a759754c7a",
-      "entries[33].html": "765809951298faf6",
-      "entries[34].html": "41d2ecf136f6f0ca",
-      "entries[35].html": "d37f77fdb5520e42",
-      "entries[36].html": "64eb6b18be4de171",
-      "entries[37].html": "f9353293f0f9ab02",
-      "entries[38].html": "830ef25f16e5fffb",
-      "entries[39].html": "89671f8cc01ddf1f",
-      "entries[40].html": "de47f7785fb0106f",
-      "entries[41].html": "1f93dff4eb001979",
-      "entries[42].html": "fa4d7f8fcd254177",
-      "entries[43].html": "698c62066e98f9b3",
-      "entries[44].html": "55dc9f15e4ae4e7a",
-      "entries[45].html": "b3d77c120dc4de47",
-      "entries[46].html": "157dc9b7e6377583",
-      "entries[47].html": "3d731c27fad17b45",
-      "entries[48].html": "5c6320e29028a58c",
-      "entries[49].html": "19076409756dbff1",
-      "entries[50].html": "9b9fd3a8497a0efd",
-      "entries[51].html": "26bd5ea258649ecb",
-      "entries[52].html": "bc629d277e9af7e6",
-      "entries[53].html": "244ced5b9f99055b",
-      "entries[54].html": "06dc797c70b7cb94",
-      "entries[55].html": "8a2bb12aee23aa42",
-      "entries[56].html": "b78938d121b6645b",
-      "entries[57].html": "b4bc47d88811d172",
-      "entries[58].html": "2731623545a4e6e7"
+      "themes[2].summary": "af4de1ca3ff39004",
+      "themes[3].summary": "f50f03429b638522",
+      "themes[4].summary": "8d6fc03dea36d288",
+      "themes[5].summary": "581da149151032f4",
+      "entries[0].title": "f5a9e30bf9b5b383",
+      "entries[1].title": "2f2b93365e010d0f",
+      "entries[2].title": "e01565049362f429",
+      "entries[3].title": "22c5fe5a583a00e2",
+      "entries[4].title": "d278bd221f8b5efb",
+      "entries[5].title": "575a0f59938b60b9",
+      "entries[6].title": "3b1a2118762deb82",
+      "entries[7].title": "447a77c968c09897",
+      "entries[8].title": "fe003106381ad4b5",
+      "entries[9].title": "413eb560b50bd399",
+      "entries[10].title": "479bf51ebb868fac",
+      "entries[11].title": "a29d03bb17474fb2",
+      "entries[12].title": "82f921a66b6be083",
+      "entries[13].title": "d3fd62ffe3942502",
+      "entries[14].title": "d35a1400924dd3ab",
+      "entries[15].title": "5fbe709ae1d7afb1",
+      "entries[16].title": "5273526adf573a8c",
+      "entries[17].title": "91855813f333cf4e",
+      "entries[18].title": "ca2b971e431fcdb4",
+      "entries[19].title": "b049eb6d8c574651",
+      "entries[20].title": "28e695962818c2bf",
+      "entries[21].title": "4ec56a7f51105e62",
+      "entries[22].title": "7638eed3407aa9ea",
+      "entries[23].title": "88d53756360e41f2",
+      "entries[24].title": "4fc8b225304a8da1",
+      "entries[25].title": "3e1038fe8a348595",
+      "entries[26].title": "c65a7bd8000bbf2d",
+      "entries[27].title": "9e85573fbb2c64e0",
+      "entries[28].title": "3c758960297cfe3e",
+      "entries[29].title": "c0f14752d04bf811",
+      "entries[30].title": "ba1e62e2af439107",
+      "entries[31].title": "6e17050e269b126c",
+      "entries[32].title": "2827e544d97a32cb",
+      "entries[33].title": "da0581dfbebd0bbd",
+      "entries[34].title": "31705ce73fa3d265",
+      "entries[35].title": "f522054da49bf2a4",
+      "entries[36].title": "d089b5724e10fbcd",
+      "entries[37].title": "f78416c5259c6d56",
+      "entries[38].title": "ea871e9bf36d21e3",
+      "entries[39].title": "9d10b2f2f0014306",
+      "entries[40].title": "a9f363cf2bef827c",
+      "entries[41].title": "78270531b07013dc",
+      "entries[42].title": "1ef1c21392798383",
+      "entries[43].title": "19f061a5d135210a",
+      "entries[44].title": "3e10c03e5bd378b9",
+      "entries[45].title": "5934e1b7db2e91df",
+      "entries[46].title": "308d586a8f7a7b29",
+      "entries[47].title": "93013bff041a15a0",
+      "entries[48].title": "0b7067d82a20045e",
+      "entries[49].title": "871c9e5d8c684021",
+      "entries[50].title": "c0f8b76d7d5a5aee",
+      "entries[51].title": "60cd9c266b6653f4",
+      "entries[52].title": "a570e0296fada4f9",
+      "entries[53].title": "e0a1b6f75b7513dd",
+      "entries[54].title": "4cef0d95356ed254",
+      "entries[55].title": "a88ac53f341f27e0",
+      "entries[56].title": "265f4db2b87e4d22",
+      "entries[57].title": "c2c16a3b69574dd1",
+      "entries[58].title": "784b236e90740002",
+      "entries[59].title": "094a85479d507143",
+      "entries[60].title": "0c68623f02252033",
+      "entries[61].title": "df176ae02dfcea47",
+      "entries[62].title": "df6f5f6f58f83ebf",
+      "entries[63].title": "f1ba10a388d70d11",
+      "entries[0].html": "3722e88c7605cdb3",
+      "entries[1].html": "16208d663d3d374a",
+      "entries[2].html": "086e25a7db1f8cf9",
+      "entries[3].html": "416a0ab32a7d6c92",
+      "entries[4].html": "1c62b285d6a211db",
+      "entries[5].html": "55256b39af64326d",
+      "entries[6].html": "b97e93edf0c55de3",
+      "entries[7].html": "d5bd1f43d3fa2027",
+      "entries[8].html": "c003fa191e0046b8",
+      "entries[9].html": "cd3d408a498109db",
+      "entries[10].html": "208f2b734c9b9553",
+      "entries[11].html": "ea9370f9c6a4dd8f",
+      "entries[12].html": "cf2598b865779d45",
+      "entries[13].html": "32105590670f26dd",
+      "entries[14].html": "3e9fd04eb508b0df",
+      "entries[15].html": "13def3fa4220584a",
+      "entries[16].html": "d08d1b69639a0370",
+      "entries[17].html": "e53cb4dfd9acee79",
+      "entries[18].html": "8e2ceff91f735853",
+      "entries[19].html": "68a95393ca1e3db4",
+      "entries[20].html": "7016fb2e1bca76f0",
+      "entries[21].html": "7cb9cce1bc48ffd2",
+      "entries[22].html": "e84895d966390771",
+      "entries[23].html": "eb3d05fe6c48322f",
+      "entries[24].html": "36036f3edf9592b5",
+      "entries[25].html": "0e3aedac4bc070ed",
+      "entries[26].html": "6a241fb8bb7b2b34",
+      "entries[27].html": "6b8eb8f1cdd5738b",
+      "entries[28].html": "8507c1a206e89b7f",
+      "entries[29].html": "01f75e14d3ca9f79",
+      "entries[30].html": "2b0209cd7b2f1d80",
+      "entries[31].html": "8e4026dacbf1c627",
+      "entries[32].html": "6de86a94e6970198",
+      "entries[33].html": "ebc6b954c4b02f20",
+      "entries[34].html": "2b693d9e1674aa58",
+      "entries[35].html": "d437fb4d210d62cf",
+      "entries[36].html": "d50f20ed209c26eb",
+      "entries[37].html": "79d835a759754c7a",
+      "entries[38].html": "765809951298faf6",
+      "entries[39].html": "41d2ecf136f6f0ca",
+      "entries[40].html": "d37f77fdb5520e42",
+      "entries[41].html": "64eb6b18be4de171",
+      "entries[42].html": "f9353293f0f9ab02",
+      "entries[43].html": "830ef25f16e5fffb",
+      "entries[44].html": "89671f8cc01ddf1f",
+      "entries[45].html": "de47f7785fb0106f",
+      "entries[46].html": "1f93dff4eb001979",
+      "entries[47].html": "fa4d7f8fcd254177",
+      "entries[48].html": "698c62066e98f9b3",
+      "entries[49].html": "55dc9f15e4ae4e7a",
+      "entries[50].html": "b3d77c120dc4de47",
+      "entries[51].html": "157dc9b7e6377583",
+      "entries[52].html": "3d731c27fad17b45",
+      "entries[53].html": "5c6320e29028a58c",
+      "entries[54].html": "19076409756dbff1",
+      "entries[55].html": "9b9fd3a8497a0efd",
+      "entries[56].html": "26bd5ea258649ecb",
+      "entries[57].html": "bc629d277e9af7e6",
+      "entries[58].html": "244ced5b9f99055b",
+      "entries[59].html": "06dc797c70b7cb94",
+      "entries[60].html": "8a2bb12aee23aa42",
+      "entries[61].html": "b78938d121b6645b",
+      "entries[62].html": "b4bc47d88811d172",
+      "entries[63].html": "2731623545a4e6e7"
     }
   }
 }

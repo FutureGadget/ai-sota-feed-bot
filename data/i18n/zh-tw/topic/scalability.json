@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/scalability",
-  "source_hash": "bf7fe64f424a8d770cc3f00db966aaa3ce9bfbf86ba8ffb808d2ae36e697b85e",
-  "translated_at": "2026-12-16T18:19:26.903385+00:00",
+  "source_hash": "03f062d30d5433192c2cedf90f6ade397dc03c4e7e3351da75d9b163bff0ccf2",
+  "translated_at": "2026-12-18T18:19:26.321394+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "scalability",
@@ -36,7 +36,7 @@
       "key": "concurrent-serving",
       "title": "同時服務多個代理，且不浪費填充開銷",
       "summary": "分頁式 KV cache 與緊密打包批次處理，讓多個並行代理共用批次時，首個 token 時間維持平穩；但共用同一個快取 slot 的代理會互相逐出前綴，等待長達數十秒。",
-      "count": 4
+      "count": 5
     },
     {
       "key": "fleet-density",
@@ -52,6 +52,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-18-prefix-cache-thrashing",
+      "topic": "scalability",
+      "date": "2026-12-18",
+      "title": "代理服務吞吐量一旦超過全部未命中的水準，就會陷入 KV 快取抖動；限制工作階段數量可避免此問題",
+      "theme": "concurrent-serving",
+      "html": "<p>多輪對話的 AI 代理會不斷重送越來越長的上下文，並仰賴前綴快取（prefix cache）命中。一篇預印本指出，這存在一個硬性的穩定性上限：當負載超過引擎在每次查找都未命中時所能處理的量，快取命中就會停止，佇列隨之持續增長。</p>\n<ul><li><strong>實測：</strong>在 SGLang 或 vLLM（FCFS）上，一分鐘內湧入 200 個工作階段會造成抖動，且每次初始執行直到結束都持續存在，使工作階段延遲中位數上升 <strong>20.8-35.4 倍</strong>。</li><li><strong>理論：</strong>在 FCFS/LRU 模型中，不論命中成本多高，臨界值都等於全部未命中時的處理容量。</li><li><strong>解法：</strong>限制並行工作階段數量後，30 次執行全部維持了快取命中。在四個副本之間採用負載感知路由，可將突發流量分散到全部四個副本；而各副本單獨設定上限則無法做到。</li></ul>\n<p>准入控制（admission control）應依據快取未命中時的吞吐量來規劃容量，而非依據平穩時期所見的命中率吞吐量。</p>",
+      "evidence": [
+        {
+          "sid": "bd8bd7bf4f54f383",
+          "title": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs"
+        }
+      ]
+    },
     {
       "id": "2026-12-16-dbos-durable-objects",
       "topic": "scalability",
@@ -297,8 +317,8 @@
       "title": "Postgres as the agent memory layer: JSONB, HNSW vectors, and row-level locking"
     }
   ],
-  "entry_count": 11,
-  "latest_entry_date": "2026-12-16",
+  "entry_count": 12,
+  "latest_entry_date": "2026-12-18",
   "solutions": [
     {
       "slug": "agent-sandboxing",
@@ -308,6 +328,10 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "bd8bd7bf4f54f383",
+      "title": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving"
+    },
     {
       "sid": "b432e337de2bece0",
       "title": "Durable Objects: Build AI Agents That Can Run Forever"
@@ -353,7 +377,7 @@
       "title": "Beyond Kubernetes at Modal: How to Scale 1 Million Concurrent Sandboxes in Seconds"
     }
   ],
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -370,28 +394,30 @@
       "themes[1].summary": "21700417d03f856d",
       "themes[2].summary": "8e1a64c7d4deef29",
       "themes[3].summary": "1ab1a68a6fce9286",
-      "entries[0].title": "6cd3911ba8417829",
-      "entries[1].title": "478d6c56e82dfbba",
-      "entries[2].title": "85022d06c82e8706",
-      "entries[3].title": "03f03bdfc4916e72",
-      "entries[4].title": "5569e58280def9ed",
-      "entries[5].title": "d64e4a35864ad3cb",
-      "entries[6].title": "c4c8005d8fee93de",
-      "entries[7].title": "7d374ddb2662087c",
-      "entries[8].title": "5d13aedbd1cf8b3b",
-      "entries[9].title": "c893d8ee23264f88",
-      "entries[10].title": "17c45cce8cc51026",
-      "entries[0].html": "5229cdfb6c404d3f",
-      "entries[1].html": "eb1c107ce35e3a56",
-      "entries[2].html": "ac258502957fb8d0",
-      "entries[3].html": "dc370fdb7c9d5706",
-      "entries[4].html": "b5170a58aa191a9e",
-      "entries[5].html": "4c2310ce0dcca69e",
-      "entries[6].html": "5fbc70d578717b33",
-      "entries[7].html": "75a7a8c57c65876e",
-      "entries[8].html": "e2545a77e2904191",
-      "entries[9].html": "fc811bfd009f954f",
-      "entries[10].html": "361a6ba8da8e59e4"
+      "entries[0].title": "ef2f265fbba01eb8",
+      "entries[1].title": "6cd3911ba8417829",
+      "entries[2].title": "478d6c56e82dfbba",
+      "entries[3].title": "85022d06c82e8706",
+      "entries[4].title": "03f03bdfc4916e72",
+      "entries[5].title": "5569e58280def9ed",
+      "entries[6].title": "d64e4a35864ad3cb",
+      "entries[7].title": "c4c8005d8fee93de",
+      "entries[8].title": "7d374ddb2662087c",
+      "entries[9].title": "5d13aedbd1cf8b3b",
+      "entries[10].title": "c893d8ee23264f88",
+      "entries[11].title": "17c45cce8cc51026",
+      "entries[0].html": "7fcaabf3ddcc194a",
+      "entries[1].html": "5229cdfb6c404d3f",
+      "entries[2].html": "eb1c107ce35e3a56",
+      "entries[3].html": "ac258502957fb8d0",
+      "entries[4].html": "dc370fdb7c9d5706",
+      "entries[5].html": "b5170a58aa191a9e",
+      "entries[6].html": "4c2310ce0dcca69e",
+      "entries[7].html": "5fbc70d578717b33",
+      "entries[8].html": "75a7a8c57c65876e",
+      "entries[9].html": "e2545a77e2904191",
+      "entries[10].html": "fc811bfd009f954f",
+      "entries[11].html": "361a6ba8da8e59e4"
     }
   }
 }

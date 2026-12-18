@@ -224,34 +224,24 @@
     {
       "id": "map",
       "href": "/map",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-18",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
-        "map:agent-benchmarks",
-        "map:agent-evaluation",
-        "map:agent-latency"
+        "map:agent-cost",
+        "map:agent-latency",
+        "map:agent-observability"
       ],
       "items": [
         {
-          "id": "map:agent-benchmarks",
-          "href": "/topic/agent-benchmarks",
-          "localized_href": "/ko/topic/agent-benchmarks",
-          "title": "에이전트 벤치마크: 실제 도구 사용을 시험하는 고정 과제",
-          "area": "",
-          "added": "AS1Bench: 의사결정 모델은 긴 궤적의 완료 여부 검증 같은 에이전트 고유 검사에서 가장 낮은 점수를 받았다",
-          "date": "2026-12-16",
-          "entry_count": 97
-        },
-        {
-          "id": "map:agent-evaluation",
-          "href": "/topic/agent-evaluation",
-          "localized_href": "/ko/topic/agent-evaluation",
-          "title": "에이전트가 실제로 제대로 작동했는지 측정하기는 어렵다",
-          "area": "evaluation",
-          "added": "최고 점수 에이전트 변경만 채택하면 순수 노이즈를 30% 확률로 받아들이지만, 쌍체 검정을 쓰면 0.07%로 줄어든다",
-          "date": "2026-12-16",
-          "entry_count": 137
+          "id": "map:agent-cost",
+          "href": "/topic/agent-cost",
+          "localized_href": "/ko/topic/agent-cost",
+          "title": "에이전트 토큰 비용은 예측하기 어렵고 쉽게 폭주한다",
+          "area": "cost",
+          "added": "모든 추론 수준에서 학습한 LoRA 하니스 어댑터, 코딩 작업 하나를 해결할 때 쓰는 출력 토큰을 21% 줄였다",
+          "date": "2026-12-18",
+          "entry_count": 104
         },
         {
           "id": "map:agent-latency",
@@ -259,24 +249,42 @@
           "localized_href": "/ko/topic/agent-latency",
           "title": "에이전트 루프는 호출당 레이턴시를 곱절로 키워 느리고 비싼 실행을 만든다",
           "area": "latency",
-          "added": "AMD Radeon에서 vLLM의 기본 어텐션 백엔드는 32K 컨텍스트일 때 컴퓨트 유닛 64개 중 60개를 놀리게 만들 수 있다",
-          "date": "2026-12-16",
-          "entry_count": 86
+          "added": "vLLM Ascend, 디코딩을 멈추지 않고 레이어 단위로 핫 MoE 전문가를 실시간 이동",
+          "date": "2026-12-18",
+          "entry_count": 88
+        },
+        {
+          "id": "map:agent-observability",
+          "href": "/topic/agent-observability",
+          "localized_href": "/ko/topic/agent-observability",
+          "title": "에이전트가 왜 그런 행동을 했는지 볼 수 없다",
+          "area": "observability",
+          "added": "텔레메트리는 조용한 익스플로잇을 놓친다: 19개 탐지기 중 최고 성능도 공격 성공과 차단을 구분하는 비율이 6.7%에 그쳤다",
+          "date": "2026-12-18",
+          "entry_count": 43
         }
       ]
     },
     {
       "id": "foundations",
       "href": "/foundations",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-19",
       "period_days": 7,
       "stale_collapses": false,
       "tracked": [
+        "foundations:llm-cache-integrity",
         "foundations:agent-context-lifecycle",
-        "foundations:agent-skill-regressions",
-        "foundations:agent-error-history"
+        "foundations:agent-skill-regressions"
       ],
       "items": [
+        {
+          "id": "foundations:llm-cache-integrity",
+          "href": "/foundations/llm-cache-integrity",
+          "localized_href": "/ko/foundations/llm-cache-integrity",
+          "question": "프롬프트 캐시와 KV 캐시는 왜 오류 없이 실패하며, 이를 어떻게 잡아낼 수 있을까?",
+          "summary": "프롬프트 캐시와 KV 캐시는 실제로 작동하든 아니든 성공으로 보고한다. 깨진 프리픽스, 성급한 컨텍스트 수정, 과부하로 인한 스래싱은 눈에 띄지 않게 비용이나 용량을 갉아먹으며, KV 캐시를 잘못 처리해 다른 테넌트의 데이터가 유출된 사례도 있었다. 캐시 동작은 측정한 히트율과 카나리로 검증해야 한다.",
+          "updated": "2026-12-19"
+        },
         {
           "id": "foundations:agent-context-lifecycle",
           "href": "/foundations/agent-context-lifecycle",
@@ -292,14 +300,6 @@
           "question": "재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?",
           "summary": "평균 태스크 성공률 향상만으로 절차형 스킬을 평가하면 그 비용이 가려진다. 성능이 가장 좋은 스킬은 더 많은 태스크를 해결해서가 아니라, 에이전트가 이미 풀던 태스크에서 덜 퇴보해서 이긴다. 그리고 대부분의 퇴보는 스킬이 건드리지 말았어야 할 동작을 바꾸는 데서 비롯된다.",
           "updated": "2026-12-11"
-        },
-        {
-          "id": "foundations:agent-error-history",
-          "href": "/foundations/agent-error-history",
-          "localized_href": "/ko/foundations/agent-error-history",
-          "question": "에이전트의 실수를 히스토리에서 지워야 할까?",
-          "summary": "아니다. 실수의 영향이 세상에 남아 있는 동안에는 지우면 안 된다. 2026년의 통제된 연구들에 따르면 깨끗해 보이도록 편집한 히스토리는 아예 편집하지 않았을 때보다 복구율을 떨어뜨릴 수 있고, 실패한 호출을 남겨 두면 지웠을 때보다 복구가 더 잘 된다.",
-          "updated": "2026-12-09"
         }
       ]
     },
@@ -857,7 +857,7 @@
         "href": "/foundations/llm-cache-integrity",
         "localized_href": "/ko/foundations/llm-cache-integrity",
         "question": "프롬프트 캐시와 KV 캐시는 왜 오류 없이 실패하며, 이를 어떻게 잡아낼 수 있을까?",
-        "summary": "프롬프트 캐시와 KV 캐시는 실제로 동작하는지와 상관없이 성공으로 보고한다. 잘못 설정한 프롬프트 캐싱은 조용히 비용을 키우고, 잘못 처리한 KV 캐시는 다른 테넌트의 데이터를 유출한 적이 있다. 캐시 동작은 상태 코드가 아니라 실측한 히트율과 카나리로 검증해야 한다.",
+        "summary": "프롬프트 캐시와 KV 캐시는 실제로 작동하든 아니든 성공으로 보고한다. 깨진 프리픽스, 성급한 컨텍스트 수정, 과부하로 인한 스래싱은 눈에 띄지 않게 비용이나 용량을 갉아먹으며, KV 캐시를 잘못 처리해 다른 테넌트의 데이터가 유출된 사례도 있었다. 캐시 동작은 측정한 히트율과 카나리로 검증해야 한다.",
         "day": "2027-01-09"
       },
       {

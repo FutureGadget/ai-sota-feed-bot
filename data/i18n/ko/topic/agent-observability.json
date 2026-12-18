@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/agent-observability",
-  "source_hash": "3004b4d1c7cb15cb0827a9e6bd9d7beb04d6f9d5cb5dc7dacd657178492ad525",
-  "translated_at": "2026-12-17T00:21:39.615805+00:00",
+  "source_hash": "6bf2cd939602fa54a2860b1ea9c1bf1f191aedd813ccdcfaf7924062a53dc549",
+  "translated_at": "2026-12-18T18:17:42.514571+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-observability",
@@ -42,7 +42,7 @@
       "key": "agentic-rca",
       "title": "근본 원인 분석과 온콜을 수행하는 에이전트",
       "summary": "프로덕션 RCA·트리아지 에이전트는 텔레메트리의 상관관계가 사전에 맞춰져 있고 사람이 변경을 승인할 때 동작한다. 벤치마크에서는 종단 간 온콜 정확도가 여전히 낮다.",
-      "count": 14
+      "count": 15
     },
     {
       "key": "telemetry-ownership",
@@ -54,10 +54,54 @@
       "key": "monitoring-limits",
       "title": "트레이스만으로 부족할 때",
       "summary": "완전한 대화 기록도 잠재적 협력을 놓칠 수 있으며, 모니터의 측정된 미탐지율은 공격 기록을 어떻게 생성했는지에 따라 0.5%에서 20.8%까지 달라진다.",
-      "count": 7
+      "count": 8
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-18-loghub3-quiet-exploits",
+      "topic": "agent-observability",
+      "date": "2026-12-18",
+      "title": "텔레메트리는 조용한 익스플로잇을 놓친다: 19개 탐지기 중 최고 성능도 공격 성공과 차단을 구분하는 비율이 6.7%에 그쳤다",
+      "theme": "monitoring-limits",
+      "html": "<p>Loghub-3.0은 오픈소스 제품 27개로 구성된 플랫폼에서 실제 CVE 40건을 410회 실행으로 재현하며, 각 요청을 취약한 빌드와 패치된 빌드에 모두 보낸다.</p>\n<ul><li><strong>조용한 실패:</strong> 컨테이너가 정상이고 리소스 사용량도 일정한 상태에서, 서비스가 형식은 올바르지만 권한이 없는 요청을 받아들일 수 있다.</li><li>AIOps 및 보안 탐지기 19개 중 최고 성능은 60.8%(공격 대 정상)에서 <strong>6.7%</strong>(성공한 공격 대 차단된 공격)로 떨어졌다.</li><li>로그, 메트릭, 패킷, 트레이스, 규칙을 결합하면 CVE 40건 중 9건을 잡아냈다. 근본 원인 분석 방법 12개는 개선 효과가 전혀 없었다.</li><li><strong>근본 원인:</strong> 텔레메트리는 요청 문법과 리소스 영향만 기록할 뿐 인가 결정은 기록하지 않는다. CVE 40건 중 30건은 로그로 남길 검사 자체가 없었다.</li></ul>\n<p>추출한 행동 컨텍스트를 의도한 정책과 대조하자, 조용한 CVE 30건 중 12건을 오탐 없이 구분했다.</p>",
+      "evidence": [
+        {
+          "sid": "20047ca98b36f754",
+          "title": "Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use"
+        },
+        {
+          "slug": "prompt-injection",
+          "title": "Untrusted input and tools can hijack an agent"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-lakebase-slayer-factory",
+      "topic": "agent-observability",
+      "date": "2026-12-18",
+      "title": "Databricks의 SLAyer는 경보 기준에 못 미치는 가용성 하락을 매시간 조사하고, 원인이 검증된 경우에만 수정 PR을 연다",
+      "theme": "agentic-rca",
+      "html": "<p>Databricks는 누구에게도 호출을 보내지 않는 Lakebase의 작은 가용성 하락을 조사하기 위해 SLAyer를 만들었다. 매시간 각 하락을 Postgres에 케이스로 등록하므로, 개별 에이전트 세션이 끊겨도 작업이 유지된다.</p>\n<ul><li><strong>분리된 검증:</strong> 한 에이전트 그룹이 원인을 제안하면 다른 그룹이 이를 검증한다. 에이전트가 처음 만난 오류를 원인으로 잡는 경향이 있어, CLI는 에이전트의 작성 내용이 아니라 기록된 쿼리를 바탕으로 신뢰도를 계산한다.</li><li><strong>엔지니어가 각 원인을 확정하거나 기각하며,</strong> 수정 워커는 기각되지 않았고 일주일간 불량 엔드포인트 시간이 5분을 넘는 원인에 대해서만 PR을 연다. 팀당 열려 있는 팩토리 PR은 최대 3개다.</li><li><strong>시그니처:</strong> 원인이 같은 확정 케이스가 3건 쌓이면 코드로 검증하는 단축 경로가 되며, 이로써 조사 비용이 약 35% 줄었다(벤더 발표 기준).</li></ul>\n<p>모든 PR에는 여전히 사람의 승인이 필요하며, 자동으로 배포되는 것은 없다.</p>",
+      "evidence": [
+        {
+          "sid": "001c2f7f08ab332e",
+          "title": "Using Lakebase to make Lakebase more reliable"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-orchestration",
+          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+        }
+      ]
+    },
     {
       "id": "2026-12-16-saved-sessions-retry-loop",
       "topic": "agent-observability",
@@ -827,8 +871,8 @@
       "title": "A parallel subagent's test escaped an unsandboxed Mac and spoke aloud on the host"
     }
   ],
-  "entry_count": 41,
-  "latest_entry_date": "2026-12-16",
+  "entry_count": 43,
+  "latest_entry_date": "2026-12-18",
   "solutions": [
     {
       "slug": "agent-tracing",
@@ -838,6 +882,14 @@
   "obstacles": [],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "20047ca98b36f754",
+      "title": "Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems"
+    },
+    {
+      "sid": "001c2f7f08ab332e",
+      "title": "Using Lakebase to make Lakebase more reliable"
+    },
     {
       "sid": "d72c085250e2294c",
       "title": "Debug the agent, not just the code"
@@ -1003,7 +1055,7 @@
       "title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in Microservice Failure Diagnosis"
     }
   ],
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "translated_from": {
     "version": 1,
     "fields": {
@@ -1022,88 +1074,92 @@
       "themes[2].summary": "e2c168a1d4870f25",
       "themes[3].summary": "1cd55deaec0c9f43",
       "themes[4].summary": "6563ced17e80030a",
-      "entries[0].title": "059c2990fad3c1db",
-      "entries[1].title": "289170bbd51e6137",
-      "entries[2].title": "b2205dc58f2a429c",
-      "entries[3].title": "f273982ac6d9d0bd",
-      "entries[4].title": "1bb2950d071f84fe",
-      "entries[5].title": "2d168c3dcab3fb38",
-      "entries[6].title": "599d455b4c1e1cad",
-      "entries[7].title": "54bf932746ebddba",
-      "entries[8].title": "34882b32ebf5e743",
-      "entries[9].title": "cd63521e849da288",
-      "entries[10].title": "0b3da6dcb646b7dc",
-      "entries[11].title": "46d502846c11d69f",
-      "entries[12].title": "a2860f4c3b0d520a",
-      "entries[13].title": "86960280949ad816",
-      "entries[14].title": "17153bcb279ba3f7",
-      "entries[15].title": "313167a5d4f002f2",
-      "entries[16].title": "8137e4b8808cee00",
-      "entries[17].title": "3840153d34b695a2",
-      "entries[18].title": "c95b4888c3227f90",
-      "entries[19].title": "cc23fd0169666739",
-      "entries[20].title": "dc3d162b00bc23d5",
-      "entries[21].title": "b89f014f74997562",
-      "entries[22].title": "72c520959fd5d712",
-      "entries[23].title": "70c98f90ebba0ce8",
-      "entries[24].title": "fb638cfbd511ecc1",
-      "entries[25].title": "a45ac68a79dc8c3d",
-      "entries[26].title": "3e97e7246e756e1e",
-      "entries[27].title": "0f9470411c6da922",
-      "entries[28].title": "b52e2b2d23dd3b6c",
-      "entries[29].title": "06b36632d6df7461",
-      "entries[30].title": "1420849d81a8c100",
-      "entries[31].title": "c0d45224f6c60d02",
-      "entries[32].title": "c57bd4a00423261d",
-      "entries[33].title": "a1cfe73a15b155a9",
-      "entries[34].title": "89b0d5245e62bff6",
-      "entries[35].title": "dff0510ccc93b8ce",
-      "entries[36].title": "a257c89e98c19352",
-      "entries[37].title": "1c3d45393a7a5238",
-      "entries[38].title": "f2db25bb6643eb23",
-      "entries[39].title": "a5f6b36991f6ddfe",
-      "entries[40].title": "b2a87276458d6380",
-      "entries[0].html": "a84b69c16628a68e",
-      "entries[1].html": "2f9d7892f3a1e2b4",
-      "entries[2].html": "da1e94db7abfbcb0",
-      "entries[3].html": "186b27bdff538d93",
-      "entries[4].html": "3ccce4dfaf72d3f1",
-      "entries[5].html": "a7f88c5976af16d6",
-      "entries[6].html": "21d4f4d750393e45",
-      "entries[7].html": "9bf2dc56802bfa70",
-      "entries[8].html": "516043a046a23cf5",
-      "entries[9].html": "a7885c12ddd7ba67",
-      "entries[10].html": "59e54366f262e7e2",
-      "entries[11].html": "a7147d080db094d5",
-      "entries[12].html": "b2f1a46bdf904278",
-      "entries[13].html": "a79436cd95f0d8db",
-      "entries[14].html": "63ba9fd5e67af2e1",
-      "entries[15].html": "73d1376b4a17bdc0",
-      "entries[16].html": "5c613510238fbe98",
-      "entries[17].html": "66a1c6f52bb2aeb1",
-      "entries[18].html": "5760b445533addd7",
-      "entries[19].html": "eb0a70d77a2183d3",
-      "entries[20].html": "f1053b6c6e9dfe7a",
-      "entries[21].html": "1939aecef8c5e81e",
-      "entries[22].html": "7c5d36ab7cf49ab7",
-      "entries[23].html": "394847014e56b78b",
-      "entries[24].html": "3b53390300bd1a89",
-      "entries[25].html": "59ec39ff79e1be16",
-      "entries[26].html": "fa56284f7763b7e3",
-      "entries[27].html": "e81cb7b9e8e0f24e",
-      "entries[28].html": "a8cb9817b691a6ed",
-      "entries[29].html": "239f46d5f8a5b392",
-      "entries[30].html": "84576e33480d35ab",
-      "entries[31].html": "35b4b9eda4622974",
-      "entries[32].html": "793e2c6cfb70eb77",
-      "entries[33].html": "ec98b96b2763acfd",
-      "entries[34].html": "758188a1a2534b21",
-      "entries[35].html": "af575cf98c22806d",
-      "entries[36].html": "5b8ed5a5a4c6afe8",
-      "entries[37].html": "eb0c07e3596a00da",
-      "entries[38].html": "3ea649a001e25fbc",
-      "entries[39].html": "7f9ac81c9535bd49",
-      "entries[40].html": "4cea445ebc81d53d"
+      "entries[0].title": "9649b32d1e2791b2",
+      "entries[1].title": "0eed5c7574601bb4",
+      "entries[2].title": "059c2990fad3c1db",
+      "entries[3].title": "289170bbd51e6137",
+      "entries[4].title": "b2205dc58f2a429c",
+      "entries[5].title": "f273982ac6d9d0bd",
+      "entries[6].title": "1bb2950d071f84fe",
+      "entries[7].title": "2d168c3dcab3fb38",
+      "entries[8].title": "599d455b4c1e1cad",
+      "entries[9].title": "54bf932746ebddba",
+      "entries[10].title": "34882b32ebf5e743",
+      "entries[11].title": "cd63521e849da288",
+      "entries[12].title": "0b3da6dcb646b7dc",
+      "entries[13].title": "46d502846c11d69f",
+      "entries[14].title": "a2860f4c3b0d520a",
+      "entries[15].title": "86960280949ad816",
+      "entries[16].title": "17153bcb279ba3f7",
+      "entries[17].title": "313167a5d4f002f2",
+      "entries[18].title": "8137e4b8808cee00",
+      "entries[19].title": "3840153d34b695a2",
+      "entries[20].title": "c95b4888c3227f90",
+      "entries[21].title": "cc23fd0169666739",
+      "entries[22].title": "dc3d162b00bc23d5",
+      "entries[23].title": "b89f014f74997562",
+      "entries[24].title": "72c520959fd5d712",
+      "entries[25].title": "70c98f90ebba0ce8",
+      "entries[26].title": "fb638cfbd511ecc1",
+      "entries[27].title": "a45ac68a79dc8c3d",
+      "entries[28].title": "3e97e7246e756e1e",
+      "entries[29].title": "0f9470411c6da922",
+      "entries[30].title": "b52e2b2d23dd3b6c",
+      "entries[31].title": "06b36632d6df7461",
+      "entries[32].title": "1420849d81a8c100",
+      "entries[33].title": "c0d45224f6c60d02",
+      "entries[34].title": "c57bd4a00423261d",
+      "entries[35].title": "a1cfe73a15b155a9",
+      "entries[36].title": "89b0d5245e62bff6",
+      "entries[37].title": "dff0510ccc93b8ce",
+      "entries[38].title": "a257c89e98c19352",
+      "entries[39].title": "1c3d45393a7a5238",
+      "entries[40].title": "f2db25bb6643eb23",
+      "entries[41].title": "a5f6b36991f6ddfe",
+      "entries[42].title": "b2a87276458d6380",
+      "entries[0].html": "b2b296a92fab6991",
+      "entries[1].html": "d5a8eab8c0ceef2d",
+      "entries[2].html": "a84b69c16628a68e",
+      "entries[3].html": "2f9d7892f3a1e2b4",
+      "entries[4].html": "da1e94db7abfbcb0",
+      "entries[5].html": "186b27bdff538d93",
+      "entries[6].html": "3ccce4dfaf72d3f1",
+      "entries[7].html": "a7f88c5976af16d6",
+      "entries[8].html": "21d4f4d750393e45",
+      "entries[9].html": "9bf2dc56802bfa70",
+      "entries[10].html": "516043a046a23cf5",
+      "entries[11].html": "a7885c12ddd7ba67",
+      "entries[12].html": "59e54366f262e7e2",
+      "entries[13].html": "a7147d080db094d5",
+      "entries[14].html": "b2f1a46bdf904278",
+      "entries[15].html": "a79436cd95f0d8db",
+      "entries[16].html": "63ba9fd5e67af2e1",
+      "entries[17].html": "73d1376b4a17bdc0",
+      "entries[18].html": "5c613510238fbe98",
+      "entries[19].html": "66a1c6f52bb2aeb1",
+      "entries[20].html": "5760b445533addd7",
+      "entries[21].html": "eb0a70d77a2183d3",
+      "entries[22].html": "f1053b6c6e9dfe7a",
+      "entries[23].html": "1939aecef8c5e81e",
+      "entries[24].html": "7c5d36ab7cf49ab7",
+      "entries[25].html": "394847014e56b78b",
+      "entries[26].html": "3b53390300bd1a89",
+      "entries[27].html": "59ec39ff79e1be16",
+      "entries[28].html": "fa56284f7763b7e3",
+      "entries[29].html": "e81cb7b9e8e0f24e",
+      "entries[30].html": "a8cb9817b691a6ed",
+      "entries[31].html": "239f46d5f8a5b392",
+      "entries[32].html": "84576e33480d35ab",
+      "entries[33].html": "35b4b9eda4622974",
+      "entries[34].html": "793e2c6cfb70eb77",
+      "entries[35].html": "ec98b96b2763acfd",
+      "entries[36].html": "758188a1a2534b21",
+      "entries[37].html": "af575cf98c22806d",
+      "entries[38].html": "5b8ed5a5a4c6afe8",
+      "entries[39].html": "eb0c07e3596a00da",
+      "entries[40].html": "3ea649a001e25fbc",
+      "entries[41].html": "7f9ac81c9535bd49",
+      "entries[42].html": "4cea445ebc81d53d"
     }
   }
 }

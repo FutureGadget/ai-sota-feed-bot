@@ -1,19 +1,19 @@
 {
   "locale": "ko",
   "source_path": "/foundations/llm-cache-integrity",
-  "source_hash": "3f2a95a470cf47ab30037357391e0aca7b5e1ace640370dcea123c5e4d300360",
-  "translated_at": "2026-12-07T15:47:58.088607+00:00",
+  "source_hash": "52f20ec357e1245880ec9741b0d9d4e7eb177165fb43cdd476e424e68cf8f6d7",
+  "translated_at": "2026-12-18T18:17:51.619871+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "llm-cache-integrity",
   "title": "LLM 캐시는 왜 조용히 실패하는가",
   "question": "프롬프트 캐시와 KV 캐시는 왜 오류 없이 실패하며, 이를 어떻게 잡아낼 수 있을까?",
-  "summary": "프롬프트 캐시와 KV 캐시는 실제로 동작하는지와 상관없이 성공으로 보고한다. 잘못 설정한 프롬프트 캐싱은 조용히 비용을 키우고, 잘못 처리한 KV 캐시는 다른 테넌트의 데이터를 유출한 적이 있다. 캐시 동작은 상태 코드가 아니라 실측한 히트율과 카나리로 검증해야 한다.",
+  "summary": "프롬프트 캐시와 KV 캐시는 실제로 작동하든 아니든 성공으로 보고한다. 깨진 프리픽스, 성급한 컨텍스트 수정, 과부하로 인한 스래싱은 눈에 띄지 않게 비용이나 용량을 갉아먹으며, KV 캐시를 잘못 처리해 다른 테넌트의 데이터가 유출된 사례도 있었다. 캐시 동작은 측정한 히트율과 카나리로 검증해야 한다.",
   "status": "active",
   "cluster": "operations",
   "cluster_label": "Cost, latency, and operations",
-  "updated": "2026-11-27",
-  "latest_evidence_added": "2026-11-27",
+  "updated": "2026-12-19",
+  "latest_evidence_added": "2026-12-19",
   "audience": "strong-software-engineer",
   "math_depth": "none",
   "sections": [
@@ -31,15 +31,15 @@
     },
     {
       "heading": "Mechanism",
-      "html": "<p>프롬프트 캐싱은 캐시된 프리픽스가 바이트 단위로 동일하고 최소 길이, 명시적 마커 같은 제공자별 규칙을 충족할 때만 히트한다. 프롬프트 앞부분의 타임스탬프, 순서가 바뀐 도구 목록, 누락된 마커는 일치를 깨뜨린다. 그래도 요청은 정가로 성공한다. 사용량 필드도 제공자마다 달라서, 캐시 읽기 수치를 읽을 때 잘못 집계될 수 있다.</p>\n<p>에이전트 트래픽에서는 히트율이 비용을 좌우하는 가장 큰 요소가 된다. vLLM이 Claude Code 세션을 재현한 실험에서 중앙값 14만 2천 토큰짜리 턴의 96% 이상은 서버가 이미 본 프리픽스였고, 히트율 1%포인트는 처리량 약 10%에 해당했다. 미스가 나면 프리픽스 전체를 다시 계산하므로, 히트율이 조금만 떨어져도 원인을 알 수 없는 큰 용량 손실로 나타난다.</p>\n<p>KV 캐시 버그는 상태 인계 버그다. Cloudflare의 사고는 프롬프트가 프리필 풀을 초과하면서 발생했다. 엔진이 플레이스홀더로 대체한 뒤 디코드 노드에 &quot;전송 완료&quot;를 보냈고, 디코드 노드는 그 메시지를 믿었다. 그 결과 이전 요청들의 데이터가 남아 있던 캐시 페이지를 대상으로 어텐션을 수행했다. 검증된 내용 대신 성공 메시지가 그 자리를 차지한 것이다.</p>"
+      "html": "<p>프롬프트 캐싱은 캐시된 프리픽스가 바이트 단위로 동일하고 최소 길이, 명시적 마커 같은 제공자별 규칙을 충족해야만 히트한다. 프롬프트 앞부분의 타임스탬프, 순서가 바뀐 도구 목록, 빠진 마커 하나만으로도 매칭이 깨진다. 이때도 요청은 성공하지만 정가로 처리된다. 사용량 필드도 제공자마다 달라서, 값을 읽을 때 캐시 읽기가 잘못 집계될 수 있다.</p>\n<p>에이전트 트래픽에서는 히트율이 비용을 좌우하는 가장 큰 요인이 된다. vLLM이 Claude Code 세션을 재현한 실험에서, 중앙값이 142K 토큰인 턴의 96% 이상이 서버가 이미 본 프리픽스였고, 히트율 1%p는 처리량 약 10%에 해당했다. 미스가 나면 프리픽스 전체를 다시 계산하므로, 히트율이 조금만 떨어져도 원인을 알 수 없는 큰 용량 손실로 나타난다.</p>\n<p>KV 캐시 버그는 상태 인계 버그다. Cloudflare의 사고는 프롬프트가 prefill 풀을 초과하면서 시작됐다. 엔진이 플레이스홀더로 대체한 뒤 디코드 노드에 &quot;transfer complete&quot;를 보냈고, 디코드 노드는 이 메시지를 그대로 믿었다. 그 결과 이전 요청들의 데이터가 남아 있던 캐시 페이지를 어텐션 대상으로 삼았다. 검증된 내용 대신 성공 메시지가 쓰인 것이다.</p>\n<p>과부하가 오면 히트율은 절벽이 된다. SGLang과 vLLM을 대상으로 한 큐잉 이론 연구는 안정적인 부하 한계가 히트가 아무리 저렴해도 엔진의 <strong>all-miss throughput</strong>이라는 점을 증명한다. 이 한계를 넘으면 각 세션의 프리픽스가 다음 턴 전에 축출되어 히트가 멈추고 큐가 선형으로 늘어난다. 200개 세션이 1분간 몰린 급증은 30번 중 30번 모두 스래싱을 일으켰고 그 상태가 계속됐다. 엔진은 오류를 내지 않고 재계산만 한다.</p>\n<p>하니스의 컨텍스트 수정은 스스로 일정을 잡아 만드는 미스다. 오래된 도구 결과를 스텁으로 바꾸면 그 뒤에 캐시된 토큰이 모두 무효화된다. LazySweep 연구에서 불필요해진 결과를 발생 즉시 마스킹한 방식은 제거를 모아서 처리한 방식보다 같은 해결률에서 입력 비용이 1.6~2.3배 들었다.</p>"
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>캐시 히트율에 알림을 건다.</strong> 호출마다 캐시된 입력 토큰과 캐시되지 않은 입력 토큰을 기록하고, 배포 후 비율이 떨어지면 알림을 보낸다. 에이전트 트래픽에서는 1%포인트 하락에도 알림을 건다.</li><li><strong>프리픽스를 안정적으로 유지한다.</strong> 시스템 프롬프트와 도구 정의를 고정된 순서로 앞에 두고, 타임스탬프와 사용자별 데이터는 마지막에 둔다.</li><li><strong>제공자별 규칙을 각각 테스트한다.</strong> 절감 추정치를 믿기 전에 최소 길이, 마커, 사용량 보고 방식을 확인한다.</li><li><strong>공유 추론 환경에서는 카나리를 돌린다.</strong> 긴 프롬프트에 고유 마커를 넣어 보낸 뒤, 그 마커가 다른 테넌트나 세션의 출력에 나타나지 않는지 확인한다.</li><li><strong>직접 호스팅한다면 풀 크기를 컨텍스트 길이에 맞추고</strong>, 길이를 초과한 요청은 오류로 실패하게 만든다.</li><li><strong>KV 풀 크기는 용량만이 아니라 세션 유지 기준으로 정한다.</strong> 세션의 다음 턴이 도착했을 때도 그 세션의 프리픽스를 보유하고 있어야 한다.</li></ul>"
+      "html": "<ul><li><strong>캐시 히트율에 알림을 걸 것.</strong> 호출마다 캐시된 입력 토큰과 캐시되지 않은 입력 토큰을 기록하고, 배포 후 비율이 떨어지면 알림을 보낸다. 에이전트 트래픽에서는 1%p 하락에도 알림을 건다.</li><li><strong>프리픽스를 안정적으로 유지할 것.</strong> 시스템 프롬프트와 도구 정의를 고정된 순서로 맨 앞에 두고, 타임스탬프와 사용자별 데이터는 맨 뒤에 둔다.</li><li><strong>제공자별 규칙을 각각 테스트할 것.</strong> 절감 추정치를 믿기 전에 최소 길이, 마커, 사용량 보고 방식을 확인한다.</li><li><strong>공유 추론 환경에서 카나리를 돌릴 것.</strong> 긴 프롬프트에 고유한 마커를 실어 보낸 뒤, 다른 테넌트나 세션의 출력에 나타나지 않는지 확인한다.</li><li><strong>직접 호스팅한다면 풀 크기를 컨텍스트 길이에 맞출 것.</strong> 길이를 초과한 요청은 오류로 실패하게 한다.</li><li><strong>KV 풀은 용량만이 아니라 세션 유지 기준으로 산정할 것.</strong> 세션의 다음 턴이 도착했을 때도 그 프리픽스가 풀에 남아 있어야 한다.</li><li><strong>레플리카당 동시 세션 수를 제한할 것.</strong> 풀이 받아들인 모든 프리픽스를 담을 수 있는 동안에만 세션을 받고, 나머지는 큐에 대기시키거나 버린다.</li><li><strong>컨텍스트 수정을 모아서 처리할 것.</strong> 불필요해진 도구 결과는 나타나는 즉시 표시만 해 두고, 캐시 읽기 비용이 재계산 비용에 이를 때 제거한다.</li></ul>"
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li><strong>&quot;활성화했다&quot;를 &quot;잘 동작한다&quot;로 착각한다.</strong> 히트율 지표가 없으면 고장 난 캐시는 보이지 않는다.</li><li><strong>프리필과 디코드 사이의 전송 완료 신호를 토큰 수 확인 없이 신뢰한다.</strong></li><li><strong>짧은 프롬프트만 테스트한다.</strong> Cloudflare 버그는 681,280 토큰을 넘을 때만 나타났다.</li><li><strong>한 제공자의 캐시 설정을 다른 제공자에 그대로 복사한다.</strong></li><li><strong>유휴 에이전트 세션을 너무 일찍 축출한다.</strong> vLLM 실험에서 1.8 TB DRAM 풀이 보유한 KV는 1시간 미만 분량이었으므로, 그보다 오래 멈춘 세션은 프리필 비용을 전부 치른다.</li></ul>"
+      "html": "<ul><li><strong>&quot;켜져 있다&quot;를 &quot;작동한다&quot;로 착각하는 것.</strong> 히트율 지표가 없으면 깨진 캐시는 보이지 않는다.</li><li><strong>토큰 수를 확인하지 않고 prefill과 디코드 사이의 전송 완료 신호를 믿는 것.</strong></li><li><strong>짧은 프롬프트만 테스트하는 것.</strong> Cloudflare 버그는 681,280 토큰을 넘을 때만 나타났다.</li><li><strong>한 제공자의 캐시 설정을 다른 제공자에 그대로 복사하는 것.</strong></li><li><strong>유휴 에이전트 세션을 너무 일찍 축출하는 것.</strong> vLLM 실험에서 1.8 TB DRAM 풀이 보관한 KV는 1시간 미만 분량이었으므로, 그보다 오래 멈추는 세션은 prefill 전체 비용을 낸다.</li><li><strong>급증한 트래픽을 레플리카 여러 대로 분산시키는 것.</strong> 부하 인지형 라우팅은 400개 세션이 몰린 한 번의 급증에서 발생한 스래싱을 레플리카 4대 모두로 퍼뜨렸다.</li><li><strong>오래된 도구 결과를 즉시 모두 마스킹하는 것.</strong> 수정할 때마다 그 뒤 컨텍스트의 비용이 다시 매겨진다.</li></ul>"
     },
     {
       "heading": "Related",
@@ -47,6 +47,26 @@
     }
   ],
   "evidence": [
+    {
+      "id": "arxiv-2612-29390-prefix-cache-thrashing",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving",
+      "note": "SGLang and vLLM under FCFS scheduling. Above the engine's all-miss throughput, a 1-minute surge of 200 agent sessions caused persistent KV-cache thrashing in 30 of 30 runs, raising median session latency at least 20.8x and uncached prefill 9.5-25.9x. A queueing model proves the stability threshold equals all-miss capacity. Capping concurrent sessions prevented collapse; load-aware routing spread one surge to all four replicas.",
+      "added": "2026-12-19",
+      "url": "https://arxiv.org/abs/2612.29390",
+      "sid": "bd8bd7bf4f54f383"
+    },
+    {
+      "id": "arxiv-2612-28038-lazysweep",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents",
+      "note": "Treats removing dead tool results as rent-or-buy: dead tokens pay cache-read rent each call, a sweep pays to recompute what follows. LazySweep, which sweeps once rent paid reaches the recompute price, stayed within 6.8% of the hindsight optimum across 7,215 sessions. In five preregistered SWE-bench Verified runs it solved as many issues within 2 points, while eager masking paid 1.6-2.3x as much for input.",
+      "added": "2026-12-19",
+      "url": "https://arxiv.org/abs/2612.28038",
+      "sid": "36c4383f3924dd80"
+    },
     {
       "id": "vllm-2026-agentic-kv-cache-nvme",
       "kind": "benchmark-result",
@@ -107,13 +127,13 @@
     "fields": {
       "title": "e3184f4bb089d032",
       "question": "75ea50be75c5bddb",
-      "summary": "cea484ab99d4cd12",
+      "summary": "0d0debcfebd7fc70",
       "sections[0].html": "cd087c60c95bd2aa",
       "sections[1].html": "b193755605c424f2",
       "sections[2].html": "e77c8dca37a946e0",
-      "sections[3].html": "dea101fad3995d96",
-      "sections[4].html": "27850a2d5a268182",
-      "sections[5].html": "cf90db78400d4cfb",
+      "sections[3].html": "722f8be55ff0b3b3",
+      "sections[4].html": "cf868c10c2e621d4",
+      "sections[5].html": "eb2337465248d133",
       "sections[6].html": "3fdf8c1911bd7698"
     }
   }

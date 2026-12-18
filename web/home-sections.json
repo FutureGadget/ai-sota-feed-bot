@@ -219,56 +219,63 @@
     {
       "id": "map",
       "href": "/map",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-18",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
-        "map:agent-benchmarks",
-        "map:agent-evaluation",
-        "map:agent-latency"
+        "map:agent-cost",
+        "map:agent-latency",
+        "map:agent-observability"
       ],
       "items": [
         {
-          "id": "map:agent-benchmarks",
-          "href": "/topic/agent-benchmarks",
-          "title": "Agent benchmarks: fixed tasks that exercise real tool use",
-          "area": "",
-          "added": "AS1Bench: decision models score lowest on agent-native checks such as verifying long-trajectory completion",
-          "date": "2026-12-16",
-          "entry_count": 97
-        },
-        {
-          "id": "map:agent-evaluation",
-          "href": "/topic/agent-evaluation",
-          "title": "Measuring whether an agent actually worked is hard",
-          "area": "evaluation",
-          "added": "Keeping the best-scoring agent change accepts pure noise 30% of the time; a paired test cuts it to 0.07%",
-          "date": "2026-12-16",
-          "entry_count": 137
+          "id": "map:agent-cost",
+          "href": "/topic/agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away",
+          "area": "cost",
+          "added": "A LoRA harness adapter trained at every reasoning level cuts output tokens 21% per solved coding task",
+          "date": "2026-12-18",
+          "entry_count": 104
         },
         {
           "id": "map:agent-latency",
           "href": "/topic/agent-latency",
           "title": "Agent loops multiply per-call latency into slow, expensive runs",
           "area": "latency",
-          "added": "On AMD Radeon, vLLM's default attention backend can leave 60 of 64 compute units idle at 32K context",
-          "date": "2026-12-16",
-          "entry_count": 86
+          "added": "vLLM Ascend moves hot MoE experts live, layer by layer, without stalling decode",
+          "date": "2026-12-18",
+          "entry_count": 88
+        },
+        {
+          "id": "map:agent-observability",
+          "href": "/topic/agent-observability",
+          "title": "You can't see why an agent did what it did",
+          "area": "observability",
+          "added": "Telemetry misses quiet exploits: the best of 19 detectors tells success from a block 6.7% of the time",
+          "date": "2026-12-18",
+          "entry_count": 43
         }
       ]
     },
     {
       "id": "foundations",
       "href": "/foundations",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-19",
       "period_days": 7,
       "stale_collapses": false,
       "tracked": [
+        "foundations:llm-cache-integrity",
         "foundations:agent-context-lifecycle",
-        "foundations:agent-skill-regressions",
-        "foundations:agent-error-history"
+        "foundations:agent-skill-regressions"
       ],
       "items": [
+        {
+          "id": "foundations:llm-cache-integrity",
+          "href": "/foundations/llm-cache-integrity",
+          "question": "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?",
+          "summary": "Prompt caches and KV caches report success whether or not they work. Broken prefixes, eager context edits, and overload thrashing quietly cost money or capacity; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries.",
+          "updated": "2026-12-19"
+        },
         {
           "id": "foundations:agent-context-lifecycle",
           "href": "/foundations/agent-context-lifecycle",
@@ -282,13 +289,6 @@
           "question": "Why do reusable skills sometimes make an agent worse?",
           "summary": "Grading a procedural skill by average task-success improvement hides its cost: the best-performing skills win mainly by regressing less on tasks the agent already solved, not by solving more — and most regressions trace to the skill changing behavior it was never meant to touch.",
           "updated": "2026-12-11"
-        },
-        {
-          "id": "foundations:agent-error-history",
-          "href": "/foundations/agent-error-history",
-          "question": "Should you clean an agent's mistakes out of its history?",
-          "summary": "No, not while the mistake's effect is still in the world. Controlled 2026 studies show a history edited to look clean can lower recovery below no edit at all, and that a retained failed call recovers better than a removed one.",
-          "updated": "2026-12-09"
         }
       ]
     },
@@ -793,7 +793,7 @@
         "id": "foundations:llm-cache-integrity",
         "href": "/foundations/llm-cache-integrity",
         "question": "Why do prompt caches and KV caches fail without raising an error, and how do you catch it?",
-        "summary": "Prompt caches and KV caches report success whether or not they work. Misconfigured prompt caching quietly costs money; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries, not status codes.",
+        "summary": "Prompt caches and KV caches report success whether or not they work. Broken prefixes, eager context edits, and overload thrashing quietly cost money or capacity; a mishandled KV cache once leaked other tenants' data. Verify cache behavior with measured hits and canaries.",
         "day": "2027-01-09"
       },
       {

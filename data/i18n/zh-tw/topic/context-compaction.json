@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/context-compaction",
-  "source_hash": "7cdbef3da5e0f8dcb867f4839e9cbb64f2dfc7cf5180bc10b7aa3749d023e768",
-  "translated_at": "2026-12-15T18:20:19.772587+00:00",
+  "source_hash": "8cc6f3e94f0d233c09132248204b26577093db05024889550b670f7283d40fb4",
+  "translated_at": "2026-12-18T18:19:32.720698+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "context-compaction",
@@ -18,7 +18,7 @@
     },
     {
       "heading": "State of the art",
-      "html": "<p>壓縮（compaction）現在被視為<strong>策展，而非截斷</strong>。工作集在三個環節受到管理：輸入邊界（在代理讀取之前，先修剪日誌、頁面樹與大型 JSON 工具結果，並註明刪減了哪些內容）、視窗內部（滾動式摘要、延遲載入的技能、子代理），以及持久化儲存（將完整歷史卸載到封存庫或<a href=\"/topic/vector-kb\">向量／圖譜知識庫</a>，需要時再還原）。</p>\n<p><strong>壓縮正移入 KV 快取。</strong>這類方法不再對歷史做摘要，而是在部署與服務層丟棄或遮蔽快取片段，且不必對保留的上下文重新 prefill；或是儲存精簡的隱藏狀態，再解碼還原成 KV。這些做法省去了有損的改寫步驟，但目前回報的成效多半來自僅在單一基準測試上驗證的預印本。</p>\n<p><strong>頻繁壓縮對準確度的影響比預期小。</strong>NVIDIA 指出，16K 上下文搭配頻繁壓縮，準確度損失很小；而在程式庫中學習過往工作階段，使程式開發代理的成本降低 18-31%。過時的上下文是更大的風險：已作廢的 TODO 與文件會把代理拉進無關的支線任務。</p>\n<p><strong>壓縮器是一個安全攻擊面。</strong>摘要可能遺漏治理限制；交接摘要中的錯誤核准可能導致未經授權的動作；而當外部世界仍保有錯誤時，被改寫得看似乾淨的歷史會降低復原能力。壓縮對錯誤值與正確值一視同仁地忠實保留，代理在紀錄被悄悄修改後仍會照著它行動。建議將權限與硬性限制固定在可壓縮視窗之外，將摘要輸出視為不可信，並對照來源檢查所保存的狀態。</p>\n<p><strong>對部分執行任務而言，跳過壓縮是可行的選項。</strong>原生 1M token 視窗、對上下文區塊的遞迴分派，以及丟棄舊工具輸出的無模型摘要（在某個 harness 中約占 token 的 62%），都能避開有損步驟，但沒有一種能在工作階段之間傳遞狀態，或取代持久記憶。</p>\n<p>尚未解決的問題是保真度：在後續步驟需要之前，就得知道摘要遺失了什麼。在每個預覽背後保留無損封存，可將這種損失轉為檢索問題（Strands 回報輸入 token 減少 46%，且不再發生溢位當機），但依任務衡量壓縮損失，目前大多仍靠人工。</p>"
+      "html": "<p>壓縮（compaction）現在被視為<strong>策展，而非截斷</strong>。工作集在三個環節受到管理：輸入邊界（在代理讀取前裁剪日誌、頁面樹與大型 JSON 工具結果，並註明裁掉了什麼）、上下文視窗內部（滾動式摘要、延遲載入的技能、子代理），以及持久儲存層（將完整歷史卸載到封存庫或<a href=\"/topic/vector-kb\">向量／圖譜知識庫</a>，需要時再還原）。</p>\n<p><strong>壓縮正在移入 KV 快取。</strong>服務層的方法不再摘要歷史，而是捨棄或遮蔽快取片段，且無需對保留的上下文重新 prefill；也有方法儲存精簡的隱藏狀態，再解碼回 KV。目前的成效大多來自單一基準測試的預印本。</p>\n<p><strong>頻繁壓縮對準確度的損害比預期小，但時機決定成本。</strong>NVIDIA 報告指出，16K 上下文即使頻繁壓縮，準確度損失也很小。不過每次編輯都會破壞前綴快取：積極遮蔽的輸入成本比依快取租金定價的排程高出 1.6-2.3 倍。過時的上下文才是更大的準確度隱憂。</p>\n<p><strong>壓縮器是一個安全攻擊面。</strong>摘要可能遺漏治理限制；交接摘要中的錯誤核准可能引發未授權的動作；當外部世界仍存在錯誤時，被改寫得乾淨的歷史會降低復原能力。壓縮也會如實保留錯誤的值，就像保留正確的值一樣，而代理在紀錄被悄悄編輯後仍會繼續依循。對策包括：將權限與硬性限制固定在可壓縮視窗之外、將摘要輸出視為不受信任、並對照來源檢查所持有的狀態。壓縮還可能陷入活鎖：在六個已發布的 harness 中，摘要留下的空間太小，會逐出代理剛重新讀取的檔案；無進展監控器可以中止這種情況。</p>\n<p><strong>對部分執行而言，跳過壓縮是可行的選項。</strong>原生 1M token 視窗、對上下文區塊的遞迴分派，以及捨棄舊工具輸出的無模型摘要（在某個 harness 中約占 62% 的 token），都能避開有損的步驟，但沒有一種能跨工作階段傳遞狀態，也無法取代持久記憶。</p>\n<p>尚未解決的問題是保真度：在後續步驟需要之前，就得知道摘要遺失了什麼。在每個預覽背後保留無損封存，能把這種損失轉為檢索問題，但針對各項任務衡量損失，目前大多仍需手動進行。</p>"
     },
     {
       "heading": "Trade-offs",
@@ -34,13 +34,13 @@
       "key": "curating-the-working-set",
       "title": "策劃留在上下文中的內容",
       "summary": "壓縮正逐漸成為上下文策劃流程中的一個步驟，這套流程會在輸入邊界修剪工具輸出、整併已儲存的記憶，並僅在需要時才載入指令。",
-      "count": 15
+      "count": 16
     },
     {
       "key": "compaction-safety",
       "title": "作為安全攻擊面的壓縮器",
-      "summary": "摘要可能悄悄遺漏安全限制、帶入模型自己寫下的指令，或保留代理記錄下的錯誤值，因此壓縮輸出應與任何不受信任的輸入一樣，抱持不信任的態度。",
-      "count": 6
+      "summary": "摘要可能遺漏安全限制、夾帶自行撰寫的指令、保留錯誤的值，或陷入反覆逐出檔案的迴圈，因此壓縮輸出需要比照不受信任的輸入加以防範，並設置無進展防護機制。",
+      "count": 7
     },
     {
       "key": "skipping-compaction",
@@ -56,6 +56,50 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-18-self-induced-livelock",
+      "topic": "context-compaction",
+      "date": "2026-12-18",
+      "title": "壓縮可能逐出代理剛重新讀取的檔案，導致無限迴圈；六個已發布的 harness 都能重現",
+      "theme": "compaction-safety",
+      "html": "<p>一篇預印本點出一類 harness 錯誤：摘要中已完成步驟的清單，讓下一步可用的空間過小，於是壓縮丟掉了需要的檔案，重新讀取又觸發另一次壓縮，如此循環。即使是照腳本運作的「完美模型」也會被困住，可見問題出在 harness。</p>\n<ul><li><strong>在六個已發布的 harness 中重現；</strong>其中一次 Hermes 執行送出 <strong>1.32 億個輸入 token</strong>，卻沒有產出結果。</li><li><strong>可預測：</strong>以請求大小建立的模型預測了 62 個結果中的 60 個。</li><li><strong>監控器：</strong>標記沒有新增工具輸出或工具參數組合的輪次。它中止了全部 48 個保留測試的迴圈，讓全部 48 個對照組順利完成，並使轉送的 token 減少 86.8-99.8%。</li></ul>\n<p>從 2025 年第一季到 2026 年第三季，與迴圈相關的問題在 harness 錯誤回報中所占比例增加了一倍以上。</p>",
+      "evidence": [
+        {
+          "sid": "5602dec28f6410b1",
+          "title": "Self-Induced Livelock in LLM Agent Harnesses"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-planning",
+          "title": "Agents plan multi-step work badly — they loop, stall, or skip steps"
+        },
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-lazysweep-context-edits",
+      "topic": "context-compaction",
+      "date": "2026-12-18",
+      "title": "在前綴快取下，清除失效工具輸出的延遲式排程，成本可維持在最佳值的 7% 以內",
+      "theme": "curating-the-working-set",
+      "html": "<p>將舊的工具結果替換為存根可以節省 token，但每次編輯都會破壞前綴快取，迫使其後所有內容重新計算。一篇預印本將失效內容的<strong>標記</strong>與<strong>清除</strong>分開處理，並把清除視為租或買的問題：失效 token 每次呼叫都要付快取讀取租金；清除則要付費重新計算其餘內容。</p>\n<ul><li><strong>LazySweep</strong> 在累積租金達到當前重新計算價格時才進行清除。</li><li><strong>在 7,215 個工作階段與七種價格比例下：</strong>與事後最佳解相差不到 6.8%；調校過的固定排程最多偏離 13.5%。</li><li><strong>在 SWE-bench Verified 上實測：</strong>解題率相差在 2 個百分點內，而積極遮蔽的輸入成本高出 <strong>1.6-2.3 倍</strong>。</li></ul>\n<p>每一輪都進行遮蔽可能反而推高成本；編輯時機應配合快取價格。</p>",
+      "evidence": [
+        {
+          "sid": "36c4383f3924dd80",
+          "title": "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents"
+        }
+      ],
+      "also": [
+        {
+          "slug": "agent-cost",
+          "title": "Agent token costs are unpredictable and easily run away"
+        }
+      ]
+    },
     {
       "id": "2026-12-15-evidence-retention-benchmark",
       "topic": "context-compaction",
@@ -745,8 +789,8 @@
       "title": "Stream processing with Kafka and Flink drives dynamic memory tiering for agents"
     }
   ],
-  "entry_count": 31,
-  "latest_entry_date": "2026-12-15",
+  "entry_count": 33,
+  "latest_entry_date": "2026-12-18",
   "solutions": [],
   "obstacles": [
     {
@@ -768,6 +812,14 @@
   ],
   "related_storylines": [],
   "evidence": [
+    {
+      "sid": "5602dec28f6410b1",
+      "title": "Self-Induced Livelock in LLM Agent Harnesses"
+    },
+    {
+      "sid": "36c4383f3924dd80",
+      "title": "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents"
+    },
     {
       "sid": "26c17901f8c4861f",
       "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark"
@@ -893,14 +945,14 @@
       "title": "Show HN: Memory system for AI agents with associations, forgetting, synthesis"
     }
   ],
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "translated_from": {
     "version": 1,
     "fields": {
       "title": "f7c2cc8b7d492c38",
       "summary": "9a7c780bcfedc3b2",
       "sections[0].html": "deb86956d3f5a31c",
-      "sections[1].html": "90babf2a29508ca2",
+      "sections[1].html": "200b82ade7c323f9",
       "sections[2].html": "f75f909a8e3d509a",
       "sections[3].html": "b2198d811470afe5",
       "themes[0].title": "636e0a0dc772ec14",
@@ -908,71 +960,75 @@
       "themes[2].title": "940bd024f094ee65",
       "themes[3].title": "24d4ae103238b039",
       "themes[0].summary": "2e1306d18af46304",
-      "themes[1].summary": "7838119f99c55b0e",
+      "themes[1].summary": "389a8ca28bbfdc2e",
       "themes[2].summary": "ad33753d9fc6454f",
       "themes[3].summary": "25b7fb902c24ad5e",
-      "entries[0].title": "2601468276ed39d4",
-      "entries[1].title": "b87d600dc1f1eaff",
-      "entries[2].title": "ea2de64c72184133",
-      "entries[3].title": "ccb64383325db1c4",
-      "entries[4].title": "33a9267ee855a743",
-      "entries[5].title": "cb1a52e453d6223c",
-      "entries[6].title": "470778fd1c7d33a2",
-      "entries[7].title": "2f64ac8ba3736a5b",
-      "entries[8].title": "1929fcf919c88efe",
-      "entries[9].title": "daf1461defa37ae9",
-      "entries[10].title": "c3d520c0ae600c84",
-      "entries[11].title": "1d3875a474d3db0c",
-      "entries[12].title": "6638784dda4bc1de",
-      "entries[13].title": "821cc7addbcb9b7a",
-      "entries[14].title": "d0b684d1014d1b39",
-      "entries[15].title": "d7af39a36393a734",
-      "entries[16].title": "156d51e6d5122e61",
-      "entries[17].title": "5ee02477cdadeadf",
-      "entries[18].title": "b653a9bbdf050e1c",
-      "entries[19].title": "1371d84226facda9",
-      "entries[20].title": "b9e4ab372ce00ac1",
-      "entries[21].title": "399b55f20f015675",
-      "entries[22].title": "0b4dced91a3e57bb",
-      "entries[23].title": "55f61a649a081269",
-      "entries[24].title": "b8f893620f1d5d83",
-      "entries[25].title": "2f22ef52acdd1de9",
-      "entries[26].title": "4a6d94151887332a",
-      "entries[27].title": "c8f1db3ab053cfce",
-      "entries[28].title": "3b5aff5ec6e310fa",
-      "entries[29].title": "17ca2d8c9766ffca",
-      "entries[30].title": "dc295b978ea28edc",
-      "entries[0].html": "d1ecd1d3a21c7d7e",
-      "entries[1].html": "cc6169609b69790a",
-      "entries[2].html": "21d086dceec98a81",
-      "entries[3].html": "5778c7c1ba19461f",
-      "entries[4].html": "4ea11a81d926a069",
-      "entries[5].html": "f11b5c9032e17563",
-      "entries[6].html": "56ade0f7ab96d9df",
-      "entries[7].html": "0fe7181582b635e8",
-      "entries[8].html": "5faece2c88be883b",
-      "entries[9].html": "a0dc3624d380f9cb",
-      "entries[10].html": "66655bfe3d8294dd",
-      "entries[11].html": "c6059fbd81ca5a8f",
-      "entries[12].html": "0943320de52d45e9",
-      "entries[13].html": "e9f293dc547f4c9e",
-      "entries[14].html": "7a64b91e4602b9cf",
-      "entries[15].html": "e94aa2c3ccbc85d3",
-      "entries[16].html": "641d7abe31c06bd4",
-      "entries[17].html": "e7badc5e3d0cb91b",
-      "entries[18].html": "9a354d3f2395fd7e",
-      "entries[19].html": "d7a110e32a186368",
-      "entries[20].html": "9d6a541459cbb4ca",
-      "entries[21].html": "7f35d546ea7f1ff7",
-      "entries[22].html": "e804d52c427d193b",
-      "entries[23].html": "077c7d4cf62f3e26",
-      "entries[24].html": "197e4dd6f5722cc0",
-      "entries[25].html": "de2cc9f9549f5a55",
-      "entries[26].html": "6eecc873a9a4cf59",
-      "entries[27].html": "8486a1f1f0c28995",
-      "entries[28].html": "11d7bd4701c4ab91",
-      "entries[29].html": "9c16b72679b7d72d",
-      "entries[30].html": "057f771d6093ec56"
+      "entries[0].title": "6737c8504a870ff3",
+      "entries[1].title": "296315323e373e1f",
+      "entries[2].title": "2601468276ed39d4",
+      "entries[3].title": "b87d600dc1f1eaff",
+      "entries[4].title": "ea2de64c72184133",
+      "entries[5].title": "ccb64383325db1c4",
+      "entries[6].title": "33a9267ee855a743",
+      "entries[7].title": "cb1a52e453d6223c",
+      "entries[8].title": "470778fd1c7d33a2",
+      "entries[9].title": "2f64ac8ba3736a5b",
+      "entries[10].title": "1929fcf919c88efe",
+      "entries[11].title": "daf1461defa37ae9",
+      "entries[12].title": "c3d520c0ae600c84",
+      "entries[13].title": "1d3875a474d3db0c",
+      "entries[14].title": "6638784dda4bc1de",
+      "entries[15].title": "821cc7addbcb9b7a",
+      "entries[16].title": "d0b684d1014d1b39",
+      "entries[17].title": "d7af39a36393a734",
+      "entries[18].title": "156d51e6d5122e61",
+      "entries[19].title": "5ee02477cdadeadf",
+      "entries[20].title": "b653a9bbdf050e1c",
+      "entries[21].title": "1371d84226facda9",
+      "entries[22].title": "b9e4ab372ce00ac1",
+      "entries[23].title": "399b55f20f015675",
+      "entries[24].title": "0b4dced91a3e57bb",
+      "entries[25].title": "55f61a649a081269",
+      "entries[26].title": "b8f893620f1d5d83",
+      "entries[27].title": "2f22ef52acdd1de9",
+      "entries[28].title": "4a6d94151887332a",
+      "entries[29].title": "c8f1db3ab053cfce",
+      "entries[30].title": "3b5aff5ec6e310fa",
+      "entries[31].title": "17ca2d8c9766ffca",
+      "entries[32].title": "dc295b978ea28edc",
+      "entries[0].html": "21bcbb046670631a",
+      "entries[1].html": "a78fba92e192ca36",
+      "entries[2].html": "d1ecd1d3a21c7d7e",
+      "entries[3].html": "cc6169609b69790a",
+      "entries[4].html": "21d086dceec98a81",
+      "entries[5].html": "5778c7c1ba19461f",
+      "entries[6].html": "4ea11a81d926a069",
+      "entries[7].html": "f11b5c9032e17563",
+      "entries[8].html": "56ade0f7ab96d9df",
+      "entries[9].html": "0fe7181582b635e8",
+      "entries[10].html": "5faece2c88be883b",
+      "entries[11].html": "a0dc3624d380f9cb",
+      "entries[12].html": "66655bfe3d8294dd",
+      "entries[13].html": "c6059fbd81ca5a8f",
+      "entries[14].html": "0943320de52d45e9",
+      "entries[15].html": "e9f293dc547f4c9e",
+      "entries[16].html": "7a64b91e4602b9cf",
+      "entries[17].html": "e94aa2c3ccbc85d3",
+      "entries[18].html": "641d7abe31c06bd4",
+      "entries[19].html": "e7badc5e3d0cb91b",
+      "entries[20].html": "9a354d3f2395fd7e",
+      "entries[21].html": "d7a110e32a186368",
+      "entries[22].html": "9d6a541459cbb4ca",
+      "entries[23].html": "7f35d546ea7f1ff7",
+      "entries[24].html": "e804d52c427d193b",
+      "entries[25].html": "077c7d4cf62f3e26",
+      "entries[26].html": "197e4dd6f5722cc0",
+      "entries[27].html": "de2cc9f9549f5a55",
+      "entries[28].html": "6eecc873a9a4cf59",
+      "entries[29].html": "8486a1f1f0c28995",
+      "entries[30].html": "11d7bd4701c4ab91",
+      "entries[31].html": "9c16b72679b7d72d",
+      "entries[32].html": "057f771d6093ec56"
     }
   }
 }

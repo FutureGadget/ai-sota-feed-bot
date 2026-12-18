@@ -1,19 +1,19 @@
 {
   "locale": "zh-tw",
   "source_path": "/foundations/llm-cache-integrity",
-  "source_hash": "3f2a95a470cf47ab30037357391e0aca7b5e1ace640370dcea123c5e4d300360",
-  "translated_at": "2026-12-07T15:49:08.322613+00:00",
+  "source_hash": "52f20ec357e1245880ec9741b0d9d4e7eb177165fb43cdd476e424e68cf8f6d7",
+  "translated_at": "2026-12-18T18:19:26.108046+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "llm-cache-integrity",
   "title": "為什麼 LLM 快取會無聲失效？",
   "question": "為什麼提示詞快取與 KV 快取失效時不會拋出錯誤？又該如何察覺？",
-  "summary": "提示詞快取與 KV 快取無論是否真正運作，都會回報成功。設定錯誤的提示詞快取會在不知不覺中增加成本；處理不當的 KV 快取曾外洩其他租戶的資料。應以實際量測的命中率與 canary 來驗證快取行為，而不是依賴狀態碼。",
+  "summary": "提示詞快取（prompt cache）與 KV 快取不論是否真的生效，都會回報成功。前綴失效、過早編輯上下文，以及過載造成的快取抖動（thrashing），會在不知不覺中增加成本或消耗容量；KV 快取處理不當，也曾導致其他租戶的資料外洩。應透過實測命中率與 canary 來驗證快取行為。",
   "status": "active",
   "cluster": "operations",
   "cluster_label": "Cost, latency, and operations",
-  "updated": "2026-11-27",
-  "latest_evidence_added": "2026-11-27",
+  "updated": "2026-12-19",
+  "latest_evidence_added": "2026-12-19",
   "audience": "strong-software-engineer",
   "math_depth": "none",
   "sections": [
@@ -31,15 +31,15 @@
     },
     {
       "heading": "Mechanism",
-      "html": "<p>提示詞快取只有在快取前綴逐位元組完全相同，且符合各供應商特定規則（例如最小長度與明確標記）時才會命中。提示詞開頭附近的時間戳記、工具清單順序變動或缺少標記，都會導致比對失敗。請求仍會成功，只是按全額計費。各供應商的用量欄位也不同，因此讀取時可能誤算快取讀取量。</p>\n<p>代理流量使命中率成為最主要的成本因素。在 vLLM 重播 Claude Code 工作階段的測試中，中位數為 142K token 的單次回合裡，超過 96% 是伺服器已經見過的前綴，命中率每提高一個百分點約可帶來 10% 的吞吐量。一旦未命中，整個前綴都得重新計算，因此命中率小幅下降，就會表現為難以解釋的大幅容量損失。</p>\n<p>KV 快取錯誤屬於狀態交接錯誤。Cloudflare 的事件起因於提示詞超過了 prefill 資源池的容量。引擎以佔位符取代，並向 decode 節點送出「傳輸完成」，而 decode 節點信任了這則訊息。結果它對仍保存著先前請求資料的快取頁面進行了注意力運算。成功訊息取代了經過驗證的內容。</p>"
+      "html": "<p>提示詞快取只有在快取前綴逐位元組完全相同，且符合各供應商的規則（例如最短長度與明確標記）時才會命中。提示詞開頭附近只要出現時間戳記、工具清單順序改變或缺少標記，就會導致比對失敗。請求仍會成功，只是以全額計費。各供應商的用量欄位也不盡相同，因此讀取時可能誤計快取讀取量。</p>\n<p>代理式流量讓命中率成為成本的主導因素。在 vLLM 重播 Claude Code 工作階段的實驗中，中位數 14.2 萬 token 的一輪對話裡，超過 96% 是伺服器先前已見過的前綴，命中率每提高一個百分點，約可帶來 10% 的吞吐量。一次未命中就必須重新計算整個前綴，因此命中率小幅下滑，就會造成大幅且難以解釋的容量損失。</p>\n<p>KV 快取的錯誤屬於狀態交接（state-handoff）錯誤。Cloudflare 的事故起因於提示詞超出了 prefill 資源池的容量。引擎以佔位內容取代，並向 decode 節點送出「傳輸完成」訊息，而 decode 節點信任了這則訊息，結果對仍存有先前請求資料的快取頁面執行了注意力運算。成功訊息被當成了已驗證的內容。</p>\n<p>過載會讓命中率出現斷崖式下跌。一項針對 SGLang 與 vLLM 的排隊理論研究證明，不論命中的成本有多低，穩定負載的上限都是引擎的<strong>全未命中吞吐量（all-miss throughput）</strong>：超過這個上限，每個工作階段的前綴會在下一輪對話之前就被逐出，命中隨之消失，佇列則呈線性增長。一次持續 1 分鐘、含 200 個工作階段的突增流量，在 30 次執行中全部出現抖動，且一直無法恢復。引擎不會回報任何錯誤，只是不斷重新計算。</p>\n<p>代理框架（harness）對上下文的編輯，等於自己排程的未命中。把舊的工具結果替換成佔位內容，會使其後所有已快取的 token 失效。在 LazySweep 研究中，立即遮蔽每個失效結果所付出的輸入成本，是批次移除的 1.6 至 2.3 倍，而解題率相同。</p>"
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>針對快取命中率設定警示。</strong>記錄每次呼叫中已快取與未快取的輸入 token，並在部署後比率下降時發出警示。對於代理流量，命中率下降一個百分點就應警示。</li><li><strong>保持前綴穩定。</strong>將系統提示詞與工具定義以固定順序放在最前面，時間戳記與各使用者專屬資料則放在最後。</li><li><strong>測試各供應商的規則。</strong>在相信節省成本的估算之前，先確認最小長度、標記，以及用量的回報方式。</li><li><strong>在共用推論環境中執行 canary。</strong>以長提示詞送出獨特標記，再確認它不會出現在其他租戶或工作階段的輸出中。</li><li><strong>自行代管時，讓資源池大小與上下文長度相符</strong>，並讓超長請求以錯誤失敗。</li><li><strong>KV 資源池的大小要以工作階段保留為考量</strong>，而不只是容量：它必須在工作階段的下一個回合到來時，仍保有該階段的前綴。</li></ul>"
+      "html": "<ul><li><strong>針對快取命中率設定警示。</strong>記錄每次呼叫中已快取與未快取的輸入 token，並在部署後比例下降時發出警示。對於代理式流量，命中率下降一個百分點就應觸發警示。</li><li><strong>保持前綴穩定。</strong>將系統提示詞與工具定義放在最前面並固定順序，時間戳記與每位使用者的資料則放在最後。</li><li><strong>測試各供應商的規則。</strong>在相信節省成本的估算之前，先確認最短長度、標記，以及用量的回報方式。</li><li><strong>在共用推論環境中執行 canary。</strong>以長提示詞送出獨特的標記，再確認它不會出現在其他租戶或工作階段的輸出中。</li><li><strong>自行託管時，讓資源池大小與上下文長度相符</strong>，並讓超過長度的請求以錯誤失敗。</li><li><strong>依工作階段保留需求規劃 KV 資源池大小</strong>，不能只看容量：下一輪對話到來時，資源池仍須保有該工作階段的前綴。</li><li><strong>限制每個副本的並行工作階段數。</strong>只有在資源池能容納所有已接納的前綴時，才接納新的工作階段；其餘的排隊或捨棄。</li><li><strong>批次處理上下文編輯。</strong>工具結果失效時先加上標記，等到其快取讀取成本達到重新計算的價格時再移除。</li></ul>"
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li><strong>誤以為「已啟用」就等於「正常運作」。</strong>沒有命中率指標，壞掉的快取是看不見的。</li><li><strong>信任 prefill 與 decode 之間的傳輸完成訊號</strong>，卻不檢查 token 數量。</li><li><strong>只測試短提示詞。</strong>Cloudflare 的錯誤只在超過 681,280 個 token 時才會出現。</li><li><strong>把某個供應商的快取設定照搬到另一個供應商。</strong></li><li><strong>過早逐出閒置的代理工作階段。</strong>在 vLLM 的測試中，1.8 TB 的 DRAM 資源池保存的 KV 不到一小時，因此暫停更久的工作階段必須付出完整 prefill 的成本。</li></ul>"
+      "html": "<ul><li><strong>以為「已啟用」就等於「有效」。</strong>沒有命中率指標，壞掉的快取根本看不出來。</li><li><strong>信任 prefill 與 decode 之間的傳輸完成訊號</strong>，卻不檢查 token 數量。</li><li><strong>只測試短提示詞。</strong>Cloudflare 的錯誤只有在超過 681,280 個 token 時才會出現。</li><li><strong>把某個供應商的快取設定直接套用到另一個供應商。</strong></li><li><strong>過早逐出閒置的代理工作階段。</strong>在 vLLM 的實驗中，1.8 TB 的 DRAM 資源池只能保存不到一小時的 KV，因此暫停更久的工作階段必須支付完整的 prefill 成本。</li><li><strong>將突增流量分散到各副本。</strong>負載感知路由讓一次 400 個工作階段的突增所造成的抖動，蔓延到全部四個副本。</li><li><strong>立即遮蔽每個過時的工具結果。</strong>每次編輯都會讓其後的上下文重新計價。</li></ul>"
     },
     {
       "heading": "Related",
@@ -47,6 +47,26 @@
     }
   ],
   "evidence": [
+    {
+      "id": "arxiv-2612-29390-prefix-cache-thrashing",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving",
+      "note": "SGLang and vLLM under FCFS scheduling. Above the engine's all-miss throughput, a 1-minute surge of 200 agent sessions caused persistent KV-cache thrashing in 30 of 30 runs, raising median session latency at least 20.8x and uncached prefill 9.5-25.9x. A queueing model proves the stability threshold equals all-miss capacity. Capping concurrent sessions prevented collapse; load-aware routing spread one surge to all four replicas.",
+      "added": "2026-12-19",
+      "url": "https://arxiv.org/abs/2612.29390",
+      "sid": "bd8bd7bf4f54f383"
+    },
+    {
+      "id": "arxiv-2612-28038-lazysweep",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents",
+      "note": "Treats removing dead tool results as rent-or-buy: dead tokens pay cache-read rent each call, a sweep pays to recompute what follows. LazySweep, which sweeps once rent paid reaches the recompute price, stayed within 6.8% of the hindsight optimum across 7,215 sessions. In five preregistered SWE-bench Verified runs it solved as many issues within 2 points, while eager masking paid 1.6-2.3x as much for input.",
+      "added": "2026-12-19",
+      "url": "https://arxiv.org/abs/2612.28038",
+      "sid": "36c4383f3924dd80"
+    },
     {
       "id": "vllm-2026-agentic-kv-cache-nvme",
       "kind": "benchmark-result",
@@ -107,13 +127,13 @@
     "fields": {
       "title": "e3184f4bb089d032",
       "question": "75ea50be75c5bddb",
-      "summary": "cea484ab99d4cd12",
+      "summary": "0d0debcfebd7fc70",
       "sections[0].html": "cd087c60c95bd2aa",
       "sections[1].html": "b193755605c424f2",
       "sections[2].html": "e77c8dca37a946e0",
-      "sections[3].html": "dea101fad3995d96",
-      "sections[4].html": "27850a2d5a268182",
-      "sections[5].html": "cf90db78400d4cfb",
+      "sections[3].html": "722f8be55ff0b3b3",
+      "sections[4].html": "cf868c10c2e621d4",
+      "sections[5].html": "eb2337465248d133",
       "sections[6].html": "3fdf8c1911bd7698"
     }
   }
