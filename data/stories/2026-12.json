@@ -1462,6 +1462,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.21640v1"
  },
+ "0b4e90362a377f76": {
+  "first_seen": "2026-12-18T08:06:59.340971+00:00",
+  "id": "22e24bf0bc08104e",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-17T18:59:57+00:00",
+  "sid": "0b4e90362a377f76",
+  "source": "arxiv_cs_ai",
+  "summary": "Video world models require many expensive neural evaluations along their sampling trajectories. Caching skips some of them, but each approximate output alters the subsequent trajectory, and its error is unobservable precisely when the evaluation is skipped. We introduce the Defect-Adaptive Reanchoring Controller (DARC), a training-free method that uses every fresh evaluation twice: as an anchor for predicting complete model outputs, and as feedback on the forecast it replaces. DARC predicts outputs from recent anchors using latent-state and timestep geometry, calibrates this predictor from pre-call forecast errors, and reanchors once accumulated exposure indicates that further prediction is unreliable. It adds no neural evaluation on skipped steps and leaves the native schedule and solver unchanged. Its routing signal tracks the reuse error more closely than those of prior caches (Spearman $ρ{=}0.95$ against each method's own error, versus at most $0.50$, and $0.61$ against a common error, versus at most $0.36$). Across four world-model families and seven benchmarks, DARC is faster and more energy-efficient than prior caches on every family, reaching 2.4-3.0$\\times$ end-to-end speedup with 59-70\\% lower energy on the edge-class Jetson AGX Thor and up to 3.8$\\times$ across five GPU platforms, with near-reference quality. When all caches are tuned to the same speed, DARC stays closest to the unaccelerated model on all seven benchmarks.",
+  "summary_1line": "Researchers introduce DARC, a training-free caching method for video world models that predicts skipped model outputs from recent anchors and reanchors when prediction error accumulates.",
+  "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29444v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "0b4eba360696c482": {
   "first_seen": "2026-12-13T22:10:46.124837+00:00",
   "id": "1aaee750ea8f7ebe",
@@ -12883,6 +12899,23 @@
   "type": "news",
   "url": "https://fieldmappings.com/blog/2026/give-the-agent-a-link-and-let-the-server-decide"
  },
+ "5bb7e1516f9b1dee": {
+  "first_seen": "2026-12-18T08:06:59.340971+00:00",
+  "id": "cebb5b57eaa50c7a",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-17T18:58:00+00:00",
+  "sid": "5bb7e1516f9b1dee",
+  "source": "arxiv_cs_ai",
+  "summary": "Real-world video production requires an agent to close the entire loop: comprehend raw multimodal footage, plan cuts, invoke code or editing tools, and render a finished video. Existing benchmarks, however, isolate visual subtasks, short-clip diffusion edits, or text-only proxies. We introduce FrontierCutBench, an end-to-end benchmark of 225 real-world tasks across 9 categories spanning everyday post-production on short-to-long audiovisual footage alongside frontier Code2Video and programmatic creation, with editable project delivery and an analyzable evaluation protocol. Tasks are organized into three tiers of ground-truth determinacy: Deterministic tasks graded programmatically against exact targets (L1), Reference-Guided tasks combining reference checks with independent defect deduction (L2), and Open-Ended tasks evaluated through evidence-grounded rubrics calibrated to human judgment (L3). Across 13 evaluated agents, no system reaches 60/100 overall. Manus 2.0 ranks first overall, followed closely by GPT-6.3-astra and Gemini 4 Neon in the leading tier, with clear specialization across creative narrative editing (Manus 2.0), exact restoration and Code2Video synthesis (GPT-6.3-astra), and balanced cross-tier execution (Gemini 4 Neon). Across the vast majority of evaluated agents, programmatic video creation consistently outpaces real-footage post-production and long-horizon cutting, revealing fine-grained spatiotemporal precision and sustained narrative control as the decis",
+  "summary_1line": "FrontierCutBench is an end-to-end benchmark of 225 real-world video tasks across 9 categories, graded in three determinacy tiers, on which no 13 evaluated agents reaches 60/100 overall.",
+  "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29424v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "5bc191e2ef558032": {
   "first_seen": "2026-12-08T12:07:42.058101+00:00",
   "id": "b00aff6a8c98eeb2",
@@ -13441,6 +13474,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.01798v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
+ "5f96d054621b6b91": {
+  "first_seen": "2026-12-18T08:06:59.340971+00:00",
+  "id": "d4a583ecf914dcc8",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-17T18:56:59+00:00",
+  "sid": "5f96d054621b6b91",
+  "source": "arxiv_cs_cl",
+  "summary": "Sparse autoencoder (SAE) features are used in practice through their descriptions. While features fire at a prevalence of $10^{-4}$, LLM descriptions are evaluated on balanced accuracy. Rescored at natural prevalence, descriptions collapse to 0.01-0.05 $F_1$ and describe concepts that are 40-200$\\times$ more prevalent than the feature. In this work, we show that annotating a feature is equivalent to learning a Boolean function over the one-hot encoding of a token and its context. We annotate every feature of three GemmaScope dictionaries by learning this function using a monotone linear threshold function (LTF) over (offset, token) literals, and evaluate it directly as a per-token detector on held-out text. These annotations outscore LLM descriptions on the field's own benchmarks, and score $\\sim$5-24$\\times$ higher at natural prevalence. Scored at this scale, the dictionary resolves into strata that balanced evaluation cannot distinguish, and the LTF weights expose multilingual concepts, boilerplate templates, and superposition directly. Applied without modification to a protein language model, the same method recovers established structural motifs such as zinc-finger spacing, Kelch repeats, and P-loop motifs from sequence-only representations. 147k features across the three Gemma dictionaries are annotated and evaluated in 7 hours on one quad-GH200 node, with no LLM in the pipeline. Code and annotations available at: https://github.com/ansingh1214/feature-dissection.",
+  "summary_1line": "Researchers show that labeling sparse autoencoder features can be done by learning a Boolean function over tokens and context, outscoring LLM descriptions at natural prevalence.",
+  "title": "Executable annotations of SAE features",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29416v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "5f9e1d63784a7c44": {
   "content_excerpt": "Reliable action execution is increasingly important for task-oriented agents. Therefore, action-conditioned world models (AWMs) have been proposed to predict action outcomes for planning. Unfortunately, the environment dynamics in practical applications are usually changed, which makes it difficult for the agent to achieve adaptation during the employment time. Existing methods address this issue by continually recalibrating transition predictions from the observation under historical actions. However, indiscriminately applying an executed action would not attribute the accurate effect of environmental dynamics on the current state. To address this problem, we propose \\textbf{PAIRS}, a test-time adaptation framework that applies \\emph{executed counterfactual supervision} to adapt action selection under changed dynamics. Specifically, we apply the potential outcomes framework to compare alternative action sequences by executing them from the same restored decision context. Subsequently, we convert their measured outcome differences into preferences and then train a lightweight policy adapter while keeping the pretrained world model and base controller fixed. Overall, \\textbf{PAIRS} learns reusable action corrections from paired task outcomes, avoiding repeated alternative executions at subsequent decisions. Across eight tasks, \\textbf{PAIRS} achieves state-of-the-art average success among the compared AWM adaptation methods under changed dynamics, improving over frozen control",
@@ -14829,6 +14878,22 @@
   "type": "video",
   "url": "https://youtu.be/QZ0YH0QQjV8",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "6780f9e90672dc3e": {
+  "first_seen": "2026-12-18T08:06:59.340971+00:00",
+  "id": "281652502d52c625",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-17T18:24:14+00:00",
+  "sid": "6780f9e90672dc3e",
+  "source": "arxiv_cs_cl",
+  "summary": "How often does a frozen speech recognizer reproduce an emerging name, and when does an external vocabulary update help? We evaluate eight frozen ASR models across five architectures and four eras (2023-2026)--Whisper-large-v3, SeACo-Paraformer, SenseVoiceSmall, Whisper-v3-turbo, GLM-ASR-Nano-2512, FireRedASR2-AED, and Qwen3-ASR-0.6B/1.7B--on 119 dated review clips (Horizon 49), a 159-clip breadth set (Breadth 84, 52 families), and PureCoinage-24 (24 late-2024-2026 coinages and non-serial product compounds, 41 positives, 20 negatives). After context-free Mandarin numeral normalization, all six autoregressive models converge into a narrow 45-51% unaided ceiling on Public 57 (28-35% on OpenClaw), while non-autoregressive models trail at 24-32%. Stripping serial versions, acronyms, homophones, and standalone mature brands in PureCoinage-24 drops unaided recall across all eight models to 9.7-37.8% (0.0 pp ITN lift). With three title-free prompt slots, daily catalog refresh raises Qwen3-ASR-1.7B recall on Horizon 49 from 79.2% to 90.0% over a 30-day cycle (+10.8 pp), concentrated in the launch window. Without titles, pinyin-Metaphone Top-3 retrieval lifts Qwen3-ASR-1.7B from 45.9% to 85.9% on Breadth 84 (+45.3 pp family-weighted, 0/28 FP), scaling to 71.6% (+32.9 pp, 0/28 FP) at 10,000 distractors; on PureCoinage-24, it lifts 1.7B to 91.7% (+53.8 pp [35.1, 71.9]) and 0.6B to 86.5% (+58.0 pp) with 0/20 FP (63.9% at 10,000 distractors), outperforming SeACo-Paraformer hotwords (17.0% ",
+  "summary_1line": "Evaluates eight frozen ASR models on dated clips of emerging names and coinages, finding unaided recall drops sharply for non-serial compounds and that external vocabulary retrieval lifts recall by large margins.",
+  "title": "How Often Should ASR Systems Refresh Their Vocabulary? Evidence from Emerging Names and Repeated Rare Words",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29323v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "67d9edadc5400cce": {
   "content_excerpt": "0.1.1-alpha. An early release. Formats, rules and outputs work and are tested ( irtex validate ), but option names and output columns can still change before 1.0. Confirm findings on the affected hosts. Issues and rule contributions are welcome. IRTEX reads web server and proxy access logs and points you to the requests and IPs worth your time. It focuses on AI agent attack frameworks such as ARTEX: their reconnaissance, exploitation, account abuse and, above all, the data they take. Start with summary.txt , then open timeline.csv in a timeline viewer or a spreadsheet. Install. Download the bundle for your system from the releases page and extract it. The binary sits next to its rules/ , config/ , iocs/ and kev/ folders. Nothing else is needed to scan. The updater ( tools/irtex_update.py ) needs Python 3.8+ and PyYAML. Reads every log. It finds log files under the folders you give, reads .gz .bz2 .xz .zst .zip by their magic bytes, and detects the format per line. Supported formats: Runs the rules. Each distinct URL, user agent, referrer and so on is tested once, against all rules at the same time. URLs are tested both as logged and fully URL-decoded, so double encoding is caught. Rates by the server's answer. The answer to each request is classed as SUCCESS, SOFT-404, REDIRECT, DENIED, NOT-FOUND, REJECTED, SERVER-ERROR or UNKNOWN. Finds default pages (soft 404s). A 2xx answer of exactly the same size for 20+ different paths in 5+ top folders, on the same host, is the catch-a",
@@ -19657,6 +19722,23 @@
   "title": "codex 0.176.0-alpha.25",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
+  "why_it_matters": "Matches feed focus: codex."
+ },
+ "8b3ab1cf59458ed8": {
+  "content_excerpt": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription. Tags: openai , llm",
+  "first_seen": "2026-12-18T08:06:59.340971+00:00",
+  "id": "10e16d7e9c6a329e",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-18T07:10:13+00:00",
+  "sid": "8b3ab1cf59458ed8",
+  "source": "simon_willison",
+  "summary": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription. Tags: openai , llm",
+  "summary_1line": "Simon Willison released llm-openai-via-codex 0.1a1, a plugin that uses an existing OpenAI Codex/ChatGPT session to access models billed to the user's subscription, fixed for the latest LLM releases.",
+  "title": "llm-openai-via-codex 0.1a1",
+  "type": "release",
+  "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex",
   "why_it_matters": "Matches feed focus: codex."
  },
  "8b64a72aeb199806": {
@@ -29359,13 +29441,18 @@
   "content_excerpt": "Full attention lets language models access any past token, but its key-value (KV) cache grows with context length. Kimi Delta Attention (KDA) avoids this growth by compressing key-value pairs into a fixed-size recurrent state, but later updates can overwrite earlier associations before a relevant query arrives, impairing long-range retrieval. We propose Kwen (KDA reborn in Qwen), a fully recurrent model obtained by converting post-trained Qwen3.5 teachers. Kwen replaces the teacher's Gated Delta Network (GDN) layers with ordinary KDA and the teacher's full-attention layers with expanded-state KDA (ES-KDA), doubling the recurrent state capacity at those former attention layers. We transfer compatible teacher projections and GDN decay parameters, then adapt the replacement mixers under teacher supervision before fine-tuning the full model. Together, state expansion and parameter transfer support capability recovery after full attention is removed. At 2B and 4B scales, the converted models recover substantial performance on knowledge, mathematics, and coding tasks, with particularly strong recovery on knowledge and mathematics. Reasoning-intensive tasks improve more gradually. On RULER, Kwen 4B averages 96.5% over nine tasks and six input lengths from 4K to 128K while keeping request-state allocation fixed. At 128K input tokens, its request cache is 131 MiB compared with 4,158 MiB for Qwen3.5-4B, while optimized end-to-end runtime is 1.65 times faster. These results characterize",
   "first_seen": "2026-12-18T05:10:11.192190+00:00",
   "id": "95de18c1159f2dc7",
+  "matched_topics": [
+   "eval"
+  ],
   "published": "2026-12-17T14:55:13+00:00",
   "sid": "cdbc456359295edb",
   "source": "arxiv_cn_open_weight_reports",
+  "summary": "Full attention lets language models access any past token, but its key-value (KV) cache grows with context length. Kimi Delta Attention (KDA) avoids this growth by compressing key-value pairs into a fixed-size recurrent state, but later updates can overwrite earlier associations before a relevant query arrives, impairing long-range retrieval. We propose Kwen (KDA reborn in Qwen), a fully recurrent model obtained by converting post-trained Qwen3.5 teachers. Kwen replaces the teacher's Gated Delta Network (GDN) layers with ordinary KDA and the teacher's full-attention layers with expanded-state KDA (ES-KDA), doubling the recurrent state capacity at those former attention layers. We transfer compatible teacher projections and GDN decay parameters, then adapt the replacement mixers under teacher supervision before fine-tuning the full model. Together, state expansion and parameter transfer support capability recovery after full attention is removed. At 2B and 4B scales, the converted models recover substantial performance on knowledge, mathematics, and coding tasks, with particularly strong recovery on knowledge and mathematics. Reasoning-intensive tasks improve more gradually. On RULER, Kwen 4B averages 96.5% over nine tasks and six input lengths from 4K to 128K while keeping request-state allocation fixed. At 128K input tokens, its request cache is 131 MiB compared with 4,158 MiB for Qwen3.5-4B, while optimized end-to-end runtime is 1.65 times faster. These results characterize",
   "summary_1line": "Researchers present Kwen, a fully recurrent model made by converting post-trained Qwen3.5 teachers into fixed-state KDA layers, reporting RULER averages of 96.5% for Kwen 4B and a 131 MiB cache at 128K tokens.",
   "title": "Kwen: From Post-Trained Qwen to Fixed-State Recurrence",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.28848v1"
+  "url": "http://arxiv.org/abs/2612.28848v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "cde4142287dc7cfd": {
   "content_excerpt": "xe-serve is a standalone C++20 LLM inference engine built directly on Intel Level-Zero with prebuilt 0-spill Xe2 kernels for discrete Intel Arc Battlemage GPUs ( B570 , B580 , Pro B50 , Pro B60 , Pro B65 , Pro B70 ) on Linux . No Intel oneAPI, no SYCL compiler, no Python, and no PyTorch required. Prefer zero-build Docker? Pull ghcr.io/sergiiob/xe-serve:latest (see docs/HARDWARE-SETUP-GUIDE.md for the docker run flags; local prebuilt tarballs also work with ./install.sh --prebuilt --bundle ). (On 10–16 GB cards, --moe-host-gb caps pinned host RAM for cold experts and --moe-hot-profile is auto-created on first run to keep your hottest experts warm in VRAM; --no-vision frees ~1 GiB VRAM on 10–12 GB cards.) Real third-party community machines alongside our 1× / 2× Arc Pro B70 reference rig (full curves, quality KL tables, and exact commands in docs/BENCHMARKS.md and CHANGELOG.md ): xe-serve is built by a solo developer with limited test hardware. If you (or your coding agent) just installed or upgraded xe-serve on a B570, B580, Pro B50, Pro B60, Pro B65, multi-GPU rig, or 16 GB RAM PC , running this optional sanitized report helps us compare real-sampling speed across cards on every release: Inspect hardware_report.md and paste it into Native Hardware Benchmark Report (or run the gh issue create command printed at the end). Note for coding agents: strictly optional — ask the user before running or submitting. Standalone C++20 / Intel Level Zero LLM inference engine and OpenAI HTT",
@@ -32754,7 +32841,7 @@
   "published": "2026-12-17T11:44:28+00:00",
   "sid": "e78a97558934b2b2",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: text-generation. Likes: 4, downloads: 0.",
+  "summary": "New model weights from tencent on Hugging Face. Task: text-generation. Likes: 5, downloads: 0.",
   "summary_1line": "Tencent has released model weights named tencent/Qwen4-35B-A3B-DSpine2-b8 on Hugging Face for text generation, which had 4 likes and no recorded downloads at the time.",
   "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face",
   "type": "release",
@@ -33662,6 +33749,7 @@
   "why_it_matters": "Matches feed focus: codex."
  },
  "ee3f40e000580baf": {
+  "content_excerpt": "A multi-step tool-use LLM agent must end a step before any operation with an observation dependency: it cannot determine how it uses an intermediate result until it observes that result. Existing agents such as vanilla CodeAct satisfy this dependency only implicitly: they stop after every short block of code and pay for a new round of model reasoning at every stop. Fusing regardless removes those stops, but the agent then acts on evidence it has not seen. We introduce ODFuse, a prompt-only extension of CodeAct agents that constructs each execution step according to observation dependency: it fuses observation-resolved operations and defers unresolved ones until their required evidence has been observed. On two popular tool-use benchmarks (AppWorld and MCP-Universe) with four backbones, ODFuse takes 27-78% fewer steps than vanilla CodeAct, which cuts per-task cost by up to 50% in most settings at a limited loss of accuracy. It also commits 86% fewer over-fusions on average than an agent that fuses regardless, on the benchmark where that agent errs most.",
   "first_seen": "2026-12-18T03:07:24.691122+00:00",
   "id": "11e118dc9d5371b5",
   "matched_topics": [
