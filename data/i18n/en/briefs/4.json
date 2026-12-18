@@ -244,6 +244,11 @@
   "brief_source": "38e68a2cae31ad01",
   "written_at": "2026-12-08T03:07:59.392394+00:00"
  },
+ "45645c5c5f60316c": {
+  "brief": "The study introduces LACE to measure how low-rank factorization affects workflow generation, tool use, complex instruction following, long-context understanding, and interactive real-world application in LLM agents. Several factorization methods reduced scores across these capabilities, most sharply on the long-context and interactive benchmarks. Compressed agents were observed to fail to reuse information already in their interaction history and to repeat actions after receiving error feedback. The authors link this to compressed query/key projections shifting attention-weight distributions away from the full model's. They propose AttnAlign, which aligns the compressed model's attention distributions with the full model's and improves agent performance in most tested settings without added parameters or inference-time operations.",
+  "brief_source": "5adfc654e845868a",
+  "written_at": "2026-12-18T02:09:42.666649+00:00"
+ },
  "456e20753cebe476": {
   "brief": "The authors report that in the production Gated Residual model Qwen3.8-Flash-Next, the stream with the smallest read gate is in fact the most expensive to remove. Removing that stream's per-token mean, called its constant, raises loss by 4.09 nats, but substituting a fixed vector costs only 0.08 nats, so the constant mainly works as a bias. The authors attribute this to the gate and write networks having no bias terms, and to the read gate acting only on the block input, so a small gate does not show a stream can be dropped. Skipping the 18 to 28% of smallest writes caused no measurable loss, and in 12-layer models trained from scratch a tenfold bias learning rate lowered held-out loss by 0.026 nats and reduced reliance on the constants by about 40%. The paper also reports that eight public multi-stream models and the production model Raon-1 mini use stream constants in the same way.",
   "brief_source": "662d7709113bc062",
@@ -393,6 +398,11 @@
   "brief": "The release adds SPECTER3, four embedding models ranging from 270 million to 4 billion parameters, along with training datasets and evaluation code for scientific search and patent retrieval. The models convert papers and patents into vectors so retrieval systems can rank documents by proximity, and they adapt modern large language model based embedders to the search tasks scientists and research agents perform. SPECTER3 succeeds SPECTER2, which has been downloaded more than 12 million times from Hugging Face and is used by OpenReview for matching submissions with reviewers. Engineers building literature search or prior-art tools gain new model sizes and benchmark resources to evaluate retrieval quality across tasks and domains.",
   "brief_source": "c87312a0e0495238",
   "written_at": "2026-12-08T20:10:03.980788+00:00"
+ },
+ "4821681e79753a9e": {
+  "brief": "The paper addresses bootstrap search-and-learn, where an algorithm learns from unsolved problems using search guided by learned policies. It proposes √LTS, which performs time sharing over virtual LTS instances rooted at each visited node, and a learnable rerooter that implicitly splits the task into soft subtasks. The authors claim a formal exponential speedup over LTS, a normalization that keeps it competitive in the worst case, and a convex surrogate loss that jointly trains the policy and rerooter on a single CPU server. Reported results include solving all random 4×4×4 Rubik's Cubes, learning to solve 100% of random Rubik's Cubes from 3,000 unsolved problems in one minute, and using six times fewer expansions than prior bootstrap methods on Boxoban Hard. The method also reportedly solves all test instances of a partially observable 19×19 Lights Out after softly dampening rerooting weights on duplicate observations.",
+  "brief_source": "065623610c1877fc",
+  "written_at": "2026-12-18T02:09:52.882324+00:00"
  },
  "483bcfaa2ccaca1f": {
   "brief": "Data scientists can now submit PyTorch and Ray training jobs and deploy models through single-page forms with a live YAML preview in SageMaker Studio, instead of writing Kubernetes manifests and running kubectl commands. Model sources include Amazon SageMaker JumpStart, Amazon S3, and Amazon FSx. The SageMaker HyperPod Observability add-on shows metrics and logs in the detail pages alongside Kubernetes conditions, Kubernetes events, and CloudWatch logs, removing the need to switch between Amazon Managed Grafana and CloudWatch consoles. Users with additional permissions can define reusable compute configurations as validated presets and manage workload priority through a unified task queue view using SageMaker HyperPod task governance.",
