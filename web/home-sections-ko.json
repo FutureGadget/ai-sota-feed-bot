@@ -66,13 +66,13 @@
     {
       "id": "radar",
       "href": "/models",
-      "updated_at": "2026-12-17T20:12:05.909901+00:00",
+      "updated_at": "2026-12-17T23:43:35.016403+00:00",
       "period_days": 0.25,
       "stale_collapses": true,
       "tracked": [],
       "models": {
         "href": "/models",
-        "updated_at": "2026-12-17T19:08:06.652337+00:00",
+        "updated_at": "2026-12-17T23:43:35.016403+00:00",
         "attribution": [
           {
             "name": "Artificial Analysis",
@@ -330,18 +330,6 @@
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-freeze-verification-targets",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/ko/playbook/2026-12-08",
-        "title": "에이전트가 증거를 모으기 시작하기 전에 주장을 고정한다",
-        "area": "Evals",
-        "effort": "low",
-        "problem": "멀티 에이전트 검증에서 증거를 가져오는 에이전트가 검증하라고 받은 주장을 조용히 고쳐 쓴다.",
-        "apply": "검증을 두 단계로 나눈다. 먼저 대상 주장을 분해해 확정한 뒤 잠근다. 증거 수집 워크플로(어떤 검색, 어떤 도구, 몇 라운드)는 유연하게 두되 대상에 대한 쓰기 권한은 주지 않고, 마지막에 판정이 고정된 주장을 가리키는지 확인한다.",
-        "result": "DyVerif는 가변 워크플로가 Snopes, LIAR-Plus, AVeriTeC에서 대상의 9.6~14.8%를 바꿨다고 보고한다.",
-        "day": "2026-12-16"
-      },
       {
         "id": "pb-grade-agent-builds-against-hidden-key",
         "href": "/playbook/2026-12-15",
@@ -665,17 +653,21 @@
         "apply": "윈도우가 차기 전에 압축하되 삭제는 절대 하지 마라. 1,500토큰을 넘는 툴 결과는 참조 ID를 담은 약 750토큰 분량의 앞뒤 미리보기로 줄인다. 사용률이 85%에 이르면 가장 최근 항목 4개만 남기고 기록을 요약한다. 모든 블록의 무손실 사본을 윈도우 밖에 저장하고, 패턴이나 줄 범위에 맞는 줄만 반환하는 검색 툴을 에이전트에 제공한다.",
         "result": "SWE-bench Pro v2(642개 과제, GPT-5.6)에서 Strands는 입력 토큰이 5억 5,300만에서 3억 100만으로 46% 줄고, 오버플로 크래시가 17회에서 0회로 줄고, 점수가 86.9%에서 90.3%로 오른 것을 측정했다.",
         "day": "2027-01-12"
+      },
+      {
+        "id": "pb-pin-eval-metrics-calibrate-on-labels",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/ko/playbook/2026-12-15",
+        "title": "평가 지표를 고정하고 사람 레이블로 보정하라",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "실행할 때마다 루브릭을 새로 쓰는 심사 모델은 에이전트가 바뀌지 않았는데도 점수를 흔든다. Google의 내장 AutoRater는 동일한 실행 3회에서 24개 세션 중 7개의 판정이 뒤집혔다.",
+        "apply": "도메인별 실패 패턴마다 고정 검사를 하나씩 작성하라. 트레이스에서 보이는 규칙은 일반 코드로, 나머지는 인용 근거를 요구하는 YES/NO/NA 심사 루브릭과 3회 샘플링 다수결로 처리한다. 도메인 전문가가 dev 분할에서 각 채점을 동의 또는 비동의로 표시하게 하고, 놓친 실패와 오경보를 따로 센 뒤 루브릭을 수정하고 홀드아웃 세션에서 확인한다. 심사 모델을 바꾸기 전에는 레이블이 달린 트레이스를 다시 채점하라.",
+        "result": "Google의 고정 지표에서는 세 번의 실행 사이에 판정이 바뀐 세션이 7개가 아니라 1개였고, 홀드아웃 채점 20개가 모두 사람 레이블과 일치했다. 표본은 dev 19개와 홀드아웃 5개 세션으로 작다.",
+        "day": "2027-01-13"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:prompt-injection-enforcement",
-        "href": "/foundations/prompt-injection-enforcement",
-        "localized_href": "/ko/foundations/prompt-injection-enforcement",
-        "question": "툴을 쓰는 에이전트의 프롬프트 인젝션을 더 나은 프롬프트나 탐지기로 막을 수 없는 이유",
-        "summary": "프롬프트 인젝션은 구조적인 문제다. 모델은 공격자의 텍스트를 작업과 같은 채널로 읽는다. 모델이 공격을 알아채도록 하는 방어는 적응형 공격자 앞에서 무너지고, 각 쓰기 작업의 대상을 사용자 요청에 묶어 코드로 강제하는 방어는 버틴다.",
-        "day": "2026-12-16"
-      },
       {
         "id": "foundations:agent-memory-poisoning",
         "href": "/foundations/agent-memory-poisoning",
@@ -891,6 +883,14 @@
         "question": "툴을 쓰는 에이전트의 프롬프트 인젝션을 더 나은 프롬프트나 탐지기로 막을 수 없는 이유",
         "summary": "프롬프트 인젝션은 구조적인 문제다. 모델은 공격자의 텍스트를 작업과 같은 채널로 읽는다. 모델이 공격을 알아채도록 하는 방어는 적응형 공격자 앞에서 무너지고, 각 쓰기 작업의 대상을 사용자 요청에 묶어 코드로 강제하는 방어는 버틴다.",
         "day": "2027-01-12"
+      },
+      {
+        "id": "foundations:agent-memory-poisoning",
+        "href": "/foundations/agent-memory-poisoning",
+        "localized_href": "/ko/foundations/agent-memory-poisoning",
+        "question": "에이전트가 기억하는 내용을 신뢰할 수 있을까?",
+        "summary": "영속적인 에이전트 메모리는 한 번 쓰면 여러 번 재생되는 공격 표면이다. 2026년 벤치마크에 따르면 공격자는 에이전트 자신의 추론 이력을 위조하거나 이메일 같은 일상적인 콘텐츠로 오염된 사실을 심을 수 있으며, 실제 에이전트 스택을 상대로 높은 성공률을 보인다. 키워드 기반 방어나 합의 기반 방어로는 이를 막지 못한다.",
+        "day": "2027-01-13"
       }
     ]
   }

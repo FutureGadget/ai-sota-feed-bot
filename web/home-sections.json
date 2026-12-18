@@ -63,13 +63,13 @@
     {
       "id": "radar",
       "href": "/models",
-      "updated_at": "2026-12-17T20:12:05.909901+00:00",
+      "updated_at": "2026-12-17T23:43:35.016403+00:00",
       "period_days": 0.25,
       "stale_collapses": true,
       "tracked": [],
       "models": {
         "href": "/models",
-        "updated_at": "2026-12-17T19:08:06.652337+00:00",
+        "updated_at": "2026-12-17T23:43:35.016403+00:00",
         "attribution": [
           {
             "name": "Artificial Analysis",
@@ -318,17 +318,6 @@
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-freeze-verification-targets",
-        "href": "/playbook/2026-12-08",
-        "title": "Freeze the claim before agents start gathering evidence for it",
-        "area": "Evals",
-        "effort": "low",
-        "problem": "In multi-agent verification, the agents that fetch evidence quietly rewrite the claim they were asked to check.",
-        "apply": "Split verification into two phases: decompose and accept the target claims first, then lock them. Let the evidence workflow adapt (which searches, which tools, how many rounds) but give it no write access to the targets, and check at the end that the verdict refers to the frozen claim.",
-        "result": "DyVerif reports that mutable workflows altered 9.6–14.8% of targets on Snopes, LIAR-Plus and AVeriTeC.",
-        "day": "2026-12-16"
-      },
       {
         "id": "pb-grade-agent-builds-against-hidden-key",
         "href": "/playbook/2026-12-15",
@@ -625,16 +614,20 @@
         "apply": "Compress before the window fills, and never delete. Collapse any tool result over 1,500 tokens to a head-and-tail preview of about 750 tokens that carries a reference id. Summarize history at 85% utilization, keeping the 4 most recent items. Store a lossless copy of every block outside the window, and give the agent a retrieval tool that returns only the lines matching a pattern or line range.",
         "result": "On SWE-bench Pro v2 (642 tasks, GPT-5.6), Strands measured input tokens falling from 553M to 301M (46% fewer), overflow crashes from 17 to 0, and the score rising from 86.9% to 90.3%.",
         "day": "2027-01-12"
+      },
+      {
+        "id": "pb-pin-eval-metrics-calibrate-on-labels",
+        "href": "/playbook/2026-12-15",
+        "title": "Pin your eval metrics and calibrate them on human labels",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "A judge that rewrites its rubric each run moves your score when the agent has not changed. Google's built-in AutoRater flipped the verdict on 7 of 24 sessions across three identical runs.",
+        "apply": "Write one fixed check per domain failure pattern. Use plain code for any rule visible in the trace, and a YES/NO/NA judge rubric with quoted evidence and a 3-sample majority vote for the rest. Have a domain expert mark each grade agree or disagree on a dev split, count missed failures and false alarms separately, revise the rubric, then confirm on held-out sessions. Re-grade the labeled traces before you switch judge models.",
+        "result": "Google's pinned metrics changed 1 session's verdict across three runs instead of 7, and all 20 held-out grades matched the human labels. The sample is small: 19 dev and 5 held-out sessions.",
+        "day": "2027-01-13"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:prompt-injection-enforcement",
-        "href": "/foundations/prompt-injection-enforcement",
-        "question": "Why can't a better prompt or detector stop prompt injection in a tool-using agent?",
-        "summary": "Prompt injection is structural: the model reads attacker text through the same channel as the task. Defenses that ask a model to notice the attack fail under adaptive attackers; defenses that bind each write's target to the user's request, enforced in code, hold.",
-        "day": "2026-12-16"
-      },
       {
         "id": "foundations:agent-memory-poisoning",
         "href": "/foundations/agent-memory-poisoning",
@@ -823,6 +816,13 @@
         "question": "Why can't a better prompt or detector stop prompt injection in a tool-using agent?",
         "summary": "Prompt injection is structural: the model reads attacker text through the same channel as the task. Defenses that ask a model to notice the attack fail under adaptive attackers; defenses that bind each write's target to the user's request, enforced in code, hold.",
         "day": "2027-01-12"
+      },
+      {
+        "id": "foundations:agent-memory-poisoning",
+        "href": "/foundations/agent-memory-poisoning",
+        "question": "Can you trust what your agent remembers?",
+        "summary": "Persistent agent memory is a write-once, replay-many attack surface. 2026 benchmarks show attackers can forge an agent's own reasoning history or plant poisoned facts through routine content like email, with high success against real agent stacks, and keyword or consensus defenses do not stop it.",
+        "day": "2027-01-13"
       }
     ]
   }

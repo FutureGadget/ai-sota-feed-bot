@@ -66,13 +66,13 @@
     {
       "id": "radar",
       "href": "/models",
-      "updated_at": "2026-12-17T20:12:05.909901+00:00",
+      "updated_at": "2026-12-17T23:43:35.016403+00:00",
       "period_days": 0.25,
       "stale_collapses": true,
       "tracked": [],
       "models": {
         "href": "/models",
-        "updated_at": "2026-12-17T19:08:06.652337+00:00",
+        "updated_at": "2026-12-17T23:43:35.016403+00:00",
         "attribution": [
           {
             "name": "Artificial Analysis",
@@ -330,18 +330,6 @@
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-freeze-verification-targets",
-        "href": "/playbook/2026-12-08",
-        "localized_href": "/zh-tw/playbook/2026-12-08",
-        "title": "在代理開始蒐集證據之前，先凍結待驗證的主張",
-        "area": "Evals",
-        "effort": "low",
-        "problem": "在多代理驗證中，負責取得證據的代理會悄悄改寫原本要求它們查核的主張。",
-        "apply": "將驗證拆成兩個階段：先分解並接受目標主張，再將其鎖定。證據工作流程可以調整（搜尋哪些內容、使用哪些工具、進行幾輪），但不得擁有目標的寫入權限，並在最後檢查結論所指涉的是否為凍結的主張。",
-        "result": "DyVerif 報告指出，在 Snopes、LIAR-Plus 與 AVeriTeC 上，可變動的工作流程改動了 9.6% 至 14.8% 的目標。",
-        "day": "2026-12-16"
-      },
       {
         "id": "pb-grade-agent-builds-against-hidden-key",
         "href": "/playbook/2026-12-15",
@@ -665,17 +653,21 @@
         "apply": "在視窗填滿前先壓縮，而且絕不刪除。將超過 1,500 個 token 的工具結果收合為約 750 個 token 的頭尾預覽，並附上參照 ID。在使用率達 85% 時摘要歷史紀錄，保留最近 4 項。把每個區塊的無損副本存放在視窗之外，並提供代理一個檢索工具，只回傳符合特定模式或行範圍的行。",
         "result": "在 SWE-bench Pro v2（642 項任務，GPT-5.6）上，Strands 測得輸入 token 從 5.53 億降至 3.01 億（減少 46%），溢位當機從 17 次降至 0 次，分數從 86.9% 升至 90.3%。",
         "day": "2027-01-12"
+      },
+      {
+        "id": "pb-pin-eval-metrics-calibrate-on-labels",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "固定評估指標，並以人工標註校準",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "每次執行都改寫評分標準的評審，即使代理沒有變動，也會讓分數跟著波動。在三次相同的執行中，Google 內建的 AutoRater 在 24 個工作階段中有 7 個翻轉了判定。",
+        "apply": "為每種領域失敗模式撰寫一項固定檢查。凡是能在追蹤紀錄中看出的規則，就用一般程式碼處理；其餘則使用附引用證據的 YES/NO/NA 評審評分標準，並以 3 個樣本進行多數決。請領域專家在開發切分上標註每個評分為同意或不同意，分別計算漏掉的失敗與誤報，修訂評分標準，再用保留的工作階段確認。切換評審模型之前，先重新評分已標註的追蹤紀錄。",
+        "result": "Google 固定指標後，三次執行中僅 1 個工作階段的判定改變，先前為 7 個；20 項保留評分全部與人工標註一致。樣本很小：19 個開發工作階段與 5 個保留工作階段。",
+        "day": "2027-01-13"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:prompt-injection-enforcement",
-        "href": "/foundations/prompt-injection-enforcement",
-        "localized_href": "/zh-tw/foundations/prompt-injection-enforcement",
-        "question": "為什麼更好的提示詞或偵測器，無法阻止使用工具的 AI 代理遭受提示詞注入？",
-        "summary": "提示詞注入是結構性問題：模型透過與任務相同的管道讀取攻擊者的文字。要求模型自行察覺攻擊的防禦，在自適應攻擊者面前會失效；將每次寫入的目標綁定至使用者請求、並在程式碼中強制執行的防禦，則能守住。",
-        "day": "2026-12-16"
-      },
       {
         "id": "foundations:agent-memory-poisoning",
         "href": "/foundations/agent-memory-poisoning",
@@ -891,6 +883,14 @@
         "question": "為什麼更好的提示詞或偵測器，無法阻止使用工具的 AI 代理遭受提示詞注入？",
         "summary": "提示詞注入是結構性問題：模型透過與任務相同的管道讀取攻擊者的文字。要求模型自行察覺攻擊的防禦，在自適應攻擊者面前會失效；將每次寫入的目標綁定至使用者請求、並在程式碼中強制執行的防禦，則能守住。",
         "day": "2027-01-12"
+      },
+      {
+        "id": "foundations:agent-memory-poisoning",
+        "href": "/foundations/agent-memory-poisoning",
+        "localized_href": "/zh-tw/foundations/agent-memory-poisoning",
+        "question": "你能信任代理所記住的內容嗎？",
+        "summary": "持久性代理記憶是一個「寫入一次、重放多次」的攻擊面。2026 年的基準測試顯示，攻擊者可以偽造代理自己的推理歷程，或透過電子郵件等日常內容植入遭污染的事實，對真實的代理堆疊成功率很高，而關鍵字或共識式防禦都無法阻擋。",
+        "day": "2027-01-13"
       }
     ]
   }
