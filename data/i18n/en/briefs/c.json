@@ -474,6 +474,11 @@
   "brief_source": "47933eb7c2f343d1",
   "written_at": "2026-12-15T09:10:28.960174+00:00"
  },
+ "cdbc456359295edb": {
+  "brief": "The authors convert post-trained Qwen3.5 models so that the Gated Delta Network layers become standard Kimi Delta Attention and the full-attention layers become expanded-state KDA, which doubles recurrent state capacity at those layers. Compatible teacher projections and GDN decay parameters are transferred, the replacement mixers are adapted under teacher supervision, and then the whole model is fine-tuned. At 2B and 4B scales the converted models recover much of the teacher's performance, most strongly on knowledge and mathematics, while reasoning-intensive tasks improve more slowly. On RULER, Kwen 4B averages 96.5% across nine tasks and input lengths from 4K to 128K with fixed request-state allocation. At 128K tokens its request cache is 131 MiB versus 4,158 MiB for Qwen3.5-4B, and optimized end-to-end runtime is 1.65 times faster, which the authors present as evidence for deploying fixed-state models converted from hybrid teachers.",
+  "brief_source": "2ebecd1c398c3ed9",
+  "written_at": "2026-12-18T05:10:17.240813+00:00"
+ },
  "cde4142287dc7cfd": {
   "brief": "xe-serve runs LLM inference directly on Intel Level Zero using prebuilt 0-spill Xe2 kernels, so it needs no Intel oneAPI, SYCL compiler, Python or PyTorch. It supports discrete Arc Battlemage cards including the B570, B580, Pro B50, Pro B60, Pro B65 and Pro B70 on Linux, and is available as a Docker image at ghcr.io/sergiiob/xe-serve:latest or as local prebuilt tarballs via ./install.sh --prebuilt --bundle. On 10 to 16 GB cards, the --moe-host-gb flag caps pinned host RAM for cold experts, and --moe-hot-profile keeps the hottest experts in VRAM, while --no-vision frees about 1 GiB on 10 to 12 GB cards. The project is maintained by a solo developer, and it invites users to optionally submit a sanitized hardware benchmark report to compare real-sampling speed across cards.",
   "brief_source": "27822bfbec1eb039",

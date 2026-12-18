@@ -5,113 +5,95 @@ Focus: AI Platform Engineering
 ## 1. Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb
-- Score: 4.278 | Reliability: 1.0
+- Score: 4.171 | Reliability: 1.0
 - Why it matters: 
 
 ## 2. Building a CLI for coding agents
 - Type: news | Source: langchain_blog
 - URL: https://www.langchain.com/blog/building-a-cli-for-coding-agents
-- Score: 4.155 | Reliability: 1.0
+- Score: 4.047 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 3. REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.27713
-- Score: 3.185 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 4. COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.27404
-- Score: 3.13 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
-
-## 5. How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day
-- Type: news | Source: github_blog_ai_ml
-- URL: https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/
-- Score: 2.976 | Reliability: 1.0
-- Why it matters: 
-
-## 6. Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
-- Score: 2.926 | Reliability: 1.0
-- Why it matters: 
-
-## 7. HyperBeam: Codebook-based beamforming for NextG networks
+## 3. GCFSim: Learning Goal-Conditioned Functional Similarity for Mobile GUI Navigation
 - Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.29033v1
-- Score: 2.902 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 8. raven-1: a model for evaluating agent trajectories
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories
-- Score: 2.79 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.28910v1
+- Score: 3.867 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 9. The path to an AI-native SDLC: where and how to start
-- Type: opinion | Source: x_addyosmani
-- URL: https://x.com/addyosmani/status/2133626124265816114
-- Score: 2.49 | Reliability: 1.0
-- Why it matters: Matches feed focus: claude code.
-
-## 10. Don't let infrastructure slow down your agent build
-- Type: news | Source: claude_field_notes
-- URL: https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build
-- Score: 2.324 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, evaluation.
-
-## 11. Stability of deep test-time-training memories: divergence and silent collapse
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.29065v1
-- Score: 2.889 | Reliability: 1.0
-- Why it matters: 
-
-## 12. Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar
-- Type: video | Source: ai_engineer
-- URL: https://youtu.be/d9EXwn1Eshs
-- Score: 2.311 | Reliability: 0.875
-- Why it matters: Matches feed focus: agent.
-
-## 13. codex 0.180.0-alpha.4
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.4
-- Score: 2.274 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
-
-## 14. From Hard-Coded Intents to AI Agents | Akhil Sharma (Meta) & Sudipta Mohapatra (ChartHop)
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/rq4wDs3RN2s
-- Score: 2.165 | Reliability: 0.875
-- Why it matters: Matches feed focus: agent.
-
-## 15. claude-code v2.1.349
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.349
-- Score: 2.062 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 16. Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI
-- Type: news | Source: google_cloud_blog
-- URL: https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/
-- Score: 1.876 | Reliability: 1.0
+## 4. EvoSynth: Self-Evolving Data Synthesis for Tool-Use Agents via Capability Diagnosis
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.29131v1
+- Score: 3.81 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, evaluation.
 
-## 17. langgraph-cli==0.5.2
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.2
-- Score: 1.58 | Reliability: 1.0
-- Why it matters: 
-
-## 18. claude-agent-sdk-python v0.2.198
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.198
-- Score: 1.566 | Reliability: 1.0
+## 5. Negotiation-Based Attacks on Language Model Agents
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.29325v1
+- Score: 3.683 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 19. vllm v0.36.0rc0
+## 6. How we built raven-1 to evaluate million-token agent trajectories
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories
+- Score: 3.004 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 7. How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day
+- Type: news | Source: github_blog_ai_ml
+- URL: https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/
+- Score: 2.881 | Reliability: 1.0
+- Why it matters: 
+
+## 8. Gemini Decision 2: A frontier decision model
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/
+- Score: 2.46 | Reliability: 1.0
+- Why it matters: 
+
+## 9. 7 practical ways to review massive agent-generated PRs
+- Type: opinion | Source: x_googlecloudtech
+- URL: https://x.com/GoogleCloudTech/status/2133604470655180843
+- Score: 2.431 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 10. codex 0.180.0-alpha.5
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5
+- Score: 2.258 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 11. daVinci-Searcher: Eliciting Deep Research Capabilities Data Efficiently
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.29038v1
+- Score: 3.655 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation.
+
+## 12. When One Sequence Stops: Stopping Semantics and Batched Expert Computation in Diffusion Language Model Serving
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.29041v1
+- Score: 3.525 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 13. langgraph==1.3.4
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.4
+- Score: 1.676 | Reliability: 1.0
+- Why it matters: 
+
+## 14. claude-agent-sdk-python v0.2.197
+- Type: release | Source: claude_agent_sdk_python_releases
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.197
+- Score: 1.513 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 15. claude-code v2.1.351
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.351
+- Score: 1.455 | Reliability: 1.0
+- Why it matters: 
+
+## 16. vllm v0.35.0
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc0
-- Score: 0.618 | Reliability: 1.0
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.35.0
+- Score: 0.762 | Reliability: 1.0
 - Why it matters:

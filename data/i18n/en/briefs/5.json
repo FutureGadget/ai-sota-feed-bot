@@ -324,6 +324,11 @@
   "brief_source": "c8205c0c0e52e26a",
   "written_at": "2026-12-15T15:09:20.206662+00:00"
  },
+ "589fe853e162f11b": {
+  "brief": "The authors ask whether a small set of high-quality trajectories can teach deep research skills through supervised fine-tuning alone. They build verifiable multi-entity questions from Wikidata, using obfuscated entities and cross-entity constraints to control difficulty and push agents into sustained search. They also find that teacher trajectories often loop, revisiting the same hypotheses in very long assistant turns, and filter these out using maximum per-turn reasoning length as a proxy, without requiring correct final answers. They report a practical sweet spot at 2,000 training trajectories across 4B and 35B students, with no consistent gains from further scaling. The 35B agent scores 66.4% on BrowseComp, 60.8% on BrowseComp-zh, and a 62.8% macro average across six benchmarks, outperforming the same backbone trained on the larger S1-DR and Red-Searcher datasets.",
+  "brief_source": "48769b264b9da0af",
+  "written_at": "2026-12-18T05:10:09.393702+00:00"
+ },
  "58db7144a609064a": {
   "brief": "The paper introduces ExpertFetch, a hardware caching unit placed alongside the GPU L2 cache to speed up Mixture-of-Experts language models by loading expert weights before they are needed. A compact neural predictor forecasts which experts will be selected and adapts online through near-memory computation. A prefetch controller limits interference between prefetch traffic and the memory accesses of running inference kernels. Kernel metadata keeps expert weights resident until the kernels finish and reclaims cache space afterward. In trace-driven simulations using real BurstGPT workloads, mean time-to-first-token fell by 29.4%, time-per-output-token by 40.2%, and end-to-end latency by 37.5%.",
   "brief_source": "8f610fb322e13f47",
@@ -523,6 +528,11 @@
   "brief": "The Ablagent repository from Blackfrost-AI, published under the Apache-2.0 license, offers a synthetic reference runtime and a real CPU executor for small dense Hugging Face checkpoints. It also includes a worked example called Inkling-2-Mini-Derisked. The project is tagged with abliteration, interpretability, and refusal-direction, and it extends research in those areas. The repository has 33 commits, one open pull request, and a documentation site at blackfrost-ai.github.io/Ablagent/. The page excerpt is mostly GitHub navigation, so it gives no further details on the protocol's internals or benchmark results.",
   "brief_source": "2070e4768355c372",
   "written_at": "2026-12-05T02:08:32.724509+00:00"
+ },
+ "5d91a1fa0be3d9b0": {
+  "brief": "The paper argues that binary success rewards make reinforcement learning for robot-use agents expensive, because they cannot tell near-misses from total failures or brief reasoning from long reasoning. PEAR-Go addresses this with Atomic-Task Training, which splits demonstrations into short verifiable tasks, and a Thinking Allowance Reward that discounts successes only when reasoning exceeds a per-turn allowance. At inference, Action-aware Context Dropping removes the reasoning and images of finished subtasks to keep context short. On LIBERO, the authors report training costs reduced by over 80% and inference token costs cut by 78%, with success rising from 73.4% to 76.5%. On the zero-shot RoboLab benchmark, inference token costs fall by 80% and success rises from 20.4% to 26.8%.",
+  "brief_source": "669d94420b2feb12",
+  "written_at": "2026-12-18T05:10:20.389035+00:00"
  },
  "5db8e32bd8020191": {
   "brief": "A developer wrote a bare-metal inference engine in pure C with Cell SPU intrinsics for the 2006 Sony PlayStation 3, targeting its Cell Broadband Engine with one PPE and six active SPEs and about 215 MiB of usable memory. The engine runs HuggingFaceTB/SmolLM2-135M-Instruct using 4-bit block-32 quantization and a MAX_SEQ=512 Q8 KV cache, with a .cbin v1 model format. In benchmarks run with --bench 7 on the live PS3 desktop, clean runs reached 154.5 to 155.2 tokens per second at batch size 1, 288 to 289.5 tokens per second prefill, and 192.8 tokens per second with --spec. The author reports these results against upstream llama.cpp compiled natively on the PS3, whose best score was 1.10 tokens per second at n_threads=2, and the comparison is measured on the same hardware.",
