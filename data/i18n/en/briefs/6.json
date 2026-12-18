@@ -334,6 +334,11 @@
   "brief_source": "9960cc560acbe3fd",
   "written_at": "2026-12-18T08:08:53.217297+00:00"
  },
+ "67ca65acbc3b1194": {
+  "brief": "Wang argued that identity systems assume a human behind each credential, which breaks down when agents act for many users, spawn subagents and run unsupervised for hours. She illustrated the problem with a flawed vendor library used by payroll, billing and orders services, where the fix had reached payroll but billing ran two versions and orders stayed on the old one. Drawing on an internal OpenAI security sprint in which more than 250 people closed 53 high-priority issues on day one and 37% of findings were duplicates, she said the agent's task was to verify that a fix runs everywhere. She described two common access patterns as failing: a reused service account with read access across services, and giving the agent the engineer's own access, which can yield a truthful but incomplete report. Her proposed design starts from the request, with a coordinator asking each affected service the same question through that service's own worker, so each service decides whether to allow the check.",
+  "brief_source": "9a3efdc9a996f14e",
+  "written_at": "2026-12-18T17:09:55.329677+00:00"
+ },
  "67d9edadc5400cce": {
   "brief": "Irtex is an early alpha release, version 0.1.1-alpha, that reads web server and proxy access logs and points analysts to suspicious requests and IP addresses, with a focus on AI-agent attack frameworks like ARTEX and their data theft. It scans compressed logs (.gz, .bz2, .xz, .zst, .zip) and detects each line's format automatically, then tests every distinct URL, user agent and referrer against all rules, including fully URL-decoded forms to catch double encoding. Each response is classed as SUCCESS, SOFT-404, REDIRECT, DENIED, NOT-FOUND, REJECTED, SERVER-ERROR or UNKNOWN, and catch-all pages are marked SOFT-404 and excluded from success counts and data volumes. Each IP is checked against 37 behavioural checks and threat intelligence lists, and IPs are ranked by level and score, with only exact IP matches able to reach HIGH or CRITICAL. Option names and output columns may still change before 1.0, so findings should be confirmed on affected hosts.",
   "brief_source": "8ba576d1bd17410a",
