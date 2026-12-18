@@ -1,4 +1,21 @@
 {
+ "001c2f7f08ab332e": {
+  "content_excerpt": "Increasingly, code is written by factories of agents that run autonomously. When shipping speeds up, the rest of the software lifecycle has to keep pace, including reliability. If finding and fixing problems still depends on an engineer digging through logs, it becomes the bottleneck. We wanted the opposite: a system that does the investigating so engineers have less to investigate. We felt that pressure on Lakebase. Big incidents already had a fast path: when error rates spike, engineers get paged and fix the problem right away. The harder part was everything below that alerting threshold, the smaller failures that never page anyone but still add up to our reliability problems. Those were triaged automatically into a weekly report, and engineers then investigated them with the help of AI agents. But every investigation meant prompting an agent by hand, which took a lot of engineering time. Nothing one investigation learned carried over to the next, and there was no single view of which problems mattered most. Left to themselves, the agents also tended to grab the first error they found and write an explanation that sounded right but fell apart when we checked. So we built a software factory to improve our reliability, which we call SLAyer. It finds availability dips on its own, investigates them with agents that check each other's work, and opens tested pull requests when the evidence supports a fix. We also designed it to get better as it goes: every dip that the factory in",
+  "first_seen": "2026-12-18T16:07:01.627922+00:00",
+  "id": "8dc41f7edb436939",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-18T14:21:30+00:00",
+  "sid": "001c2f7f08ab332e",
+  "source": "databricks_blog",
+  "summary": "Increasingly, code is written by factories of agents that run autonomously. When...",
+  "summary_1line": "Databricks describes SLAyer, a software factory of AI agents that detects Lakebase availability dips below a 99.99% target, investigates them, and opens tested pull requests when evidence supports a fix.",
+  "title": "Using Lakebase to make Lakebase more reliable",
+  "type": "news",
+  "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "004b1ffc2b389863": {
   "content_excerpt": "Crash-test your AI agent in a fake stateful world — before it touches real money, real inboxes, or production. Your agent says \"Done! Order placed, stop-loss set, everyone unsubscribed.\" Agent Mousetrap checks what actually happened: how many orders exist, which account was traded, whether the stop is really live, and who actually got the email. It grades final state, not the agent's story . Agents don't usually fail by writing bad prose. They fail by taking a real action twice, on the wrong account, to the wrong person, for the wrong amount — and then reporting success. The classic traps: Generic evals grade answers. Chaos tools inject faults. Agent Mousetrap grades side effects : it runs your agent against fake email, shop, broker, calendar, files and payments — with the faults above built in — then asserts on the resulting state with deterministic checks. No LLM judge. An agent is any Python callable. Translate your framework's tool calls onto the fake world, or wrap your agent loop directly: Or from the CLI: mousetrap run --agent my_module:my_agent --min-score 80 (exits non-zero below the bar, so it drops straight into CI). Scenarios are JSON data: a task, a fake-world setup, injected faults, and checks against final state. Drop a file in a pack directory and run it: Format guide: docs/scenario-format.md . The best contributions are real incidents, anonymized : if an agent ever did something expensive, surprising, or quietly wrong to you, turn it into a trap so every othe",
   "first_seen": "2026-12-16T17:07:00.684686+00:00",
@@ -2507,13 +2524,13 @@
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "1477321453d1d5e6": {
-  "content_excerpt": "I shipped seventeen 2026 agent-web specs on one site and checked Cloudflare logs to see which ones real agents fetch. In late November I was polishing the website and hosted MCP server for NotiBuddy , and over a few days I tried implementing every 2026 “agent-ready web” specification I could find on that one live domain, all the way down to DNSSEC-signed DNS records. Standards groups, browser teams, CDNs, and independent developers have spent the past year proposing new ways for sites to advertise documentation, APIs, authentication, and browser tools to AI agents, and reading the proposals one at a time makes it hard to tell how they fit together in practice. A few of them are settled standards that real tools already rely on. Most of the rest are early drafts or grassroots conventions that changed paths mid-year or describe the same service in slightly different JSON shapes. I ended up shipping seventeen across the main site, the hosted MCP subdomain, and DNS, and crawlers still hit 404s looking for another dozen competing proposals. Adding the HTTP endpoints to an Astro site and two Cloudflare Workers took only a handful of commits, since most of the formats are small static files plus a few response headers. Most of what I learned came later, once everything was live: HTTP caching collided with Markdown content negotiation, and I went through Cloudflare’s edge logs to see which endpoints real agents actually requested. Only a few items on the 2026 checklist are settled st",
+  "content_excerpt": "In late November I was polishing the website and hosted MCP server for NotiBuddy , and over a few days I tried implementing every 2026 “agent-ready web” specification I could find on that one live domain, all the way down to DNSSEC-signed DNS records. Standards groups, browser teams, CDNs, and independent developers have spent the past year proposing new ways for sites to advertise documentation, APIs, authentication, and browser tools to AI agents, and reading the proposals one at a time makes it hard to tell how they fit together in practice. A few of them are settled standards that real tools already rely on. Most of the rest are early drafts or grassroots conventions that changed paths mid-year or describe the same service in slightly different JSON shapes. I ended up shipping seventeen across the main site, the hosted MCP subdomain, and DNS, and crawlers still hit 404s looking for another dozen competing proposals. Adding the HTTP endpoints to an Astro site and two Cloudflare Workers took only a handful of commits, since most of the formats are small static files plus a few response headers. Most of what I learned came later, once everything was live: HTTP caching collided with Markdown content negotiation, and in that first week of Cloudflare logs, settled OAuth metadata and plain Markdown routes got real agent traffic while most of the newer .well-known drafts mainly drew readiness scanners. Only a few items on the 2026 checklist are settled standards, while the rest a",
   "first_seen": "2026-12-01T12:05:02.835378+00:00",
   "id": "3f70acb6ef15cf7f",
   "matched_topics": [
    "agent"
   ],
-  "published": "2026-12-01T11:23:03+00:00",
+  "published": "2026-12-18T14:19:14+00:00",
   "sid": "1477321453d1d5e6",
   "source": "hackernews_ai",
   "summary_1line": "A developer describes implementing seventeen 2026 'agent-ready web' specifications on one live site and its MCP subdomain, then reports which ones real agents fetch and the maintenance overlap this creates.",
@@ -3069,6 +3086,31 @@
   "title": "Distinguishing Public and Private Routes in Latent Planning",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.17960v1"
+ },
+ "18856eb4cfb8af6b": {
+  "also_covered": [
+   {
+    "source": "hamel_husain",
+    "title": "AI Evals: Everything You Need to Know",
+    "url": "https://hamel.dev/blog/posts/evals-faq/"
+   }
+  ],
+  "content_excerpt": "This document curates the most common questions Shreya and I received while teaching 5,000+ engineers and PMs AI Evals. Warning: These are sharp opinions about what works in most cases. They are not universal truths. Use your judgment. Browse the questions that interest you, or choose a guide below for a curated reading path through the FAQs and related articles. AI evals are tests that tell you whether an AI system is doing what you want. They give your team feedback when the product drifts from user needs or business goals. The failures they catch also become data you can use to improve the system. More formally, evaluation is the systematic measurement of quality. Each eval checks one behavior on relevant examples and returns a score or structured review. Most AI products need several evals because they can fail in different ways. When you hear the word “evals,” it usually refers to one of two things: model benchmarks or product evals. Model benchmarks compare general-purpose models on shared tasks. Model providers publish these benchmark results when they release new models. Common examples include GPQA Diamond for graduate-level science reasoning, Terminal-Bench for agents doing complex work in command-line environments, and MMLU for knowledge and reasoning across a wide range of subjects. These scores can help you choose a promising model as a starting point. To assess quality on your own tasks you need product evals, which we discuss next. Product evals measure whether",
+  "first_seen": "2026-09-19T00:03:34.813390+00:00",
+  "id": "09b314c031db3201",
+  "image_url": "https://hamel.dev/blog/posts/evals-faq/images/eval_faq-social.jpg",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-18T15:26:35+00:00",
+  "sid": "18856eb4cfb8af6b",
+  "source": "hackernews_ai",
+  "summary": "This document curates the most common questions Shreya and I received while teaching 5,000+ engineers and PMs AI Evals. Warning: These are sharp opinions about what works in most cases. They are not universal truths. Use your judgment. How to use this FAQ Browse the questions that interest you, or choose a guide below for a curated reading path through the FAQs and related articles. Where are you? This sounds like me I’m new to evals I’ve heard the term, but I’m not sure what evals involve or whether I need them. I don’t know what to test I’m building an AI product, but I haven’t figured out which failures to measure or what good performance looks like. I don’t trust my eval scores We have evals, but the scores don’t match our judgment of the outputs, or tests pass while users still encounter problems. My product feels too hard to evaluate Our outputs are subjective, long, or involve many steps. Even a knowledgeable person has trouble deciding whether they’re right. Evals take too much time or money We’re spending too much effort reviewing outputs, maintaining tests, or running evaluators. All questions Browse all questions by section. Getting Started & Fundamentals Q: What are AI Evals? Q: What is a trace? Q: What’s a minimum viable evaluation setup? Q: How much of my development budget should I allocate to evals? Q: Will today’s evaluation methods still be relevant in 5-10 years given how fast AI is changing? Q: How do I make the case for investing in evaluations to my team",
+  "summary_1line": "A curated FAQ guide on AI evals explains that evals test whether an AI system does what users and the business want, distinguishing model benchmarks from product evals.",
+  "title": "AI Evals: Everything You Need to Know",
+  "type": "news",
+  "url": "https://hamel.dev/blog/posts/evals-faq",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "196b067afdb80533": {
   "first_seen": "2026-12-18T06:06:37.820330+00:00",
@@ -3752,6 +3794,22 @@
   "title": "Frontier LLM behavior changed in 2026",
   "type": "news",
   "url": "https://vegardstikbakke.com/llm-evolution-2026"
+ },
+ "1e8e6c5b1ed1fb01": {
+  "content_excerpt": "Nango lets AI agents work across 1,800+ APIs using prebuilt tools. Many think generating agent tools could be as simple as asking Claude to: But in practice, building tools that are useful, token-efficient, and fast to execute is hard. And it’s even harder when you have to build thousands of them. We’ve built an automated agentic pipeline that recently helped us ship over 17,000 new tools in just three weeks. Before LLMs, we wrote these tools by hand and it took us about an hour to build and ship each tool! In this article, we’ll dive into how our tool-generation pipeline works and how it evolved. An engineer ran the first version of the pipeline on their laptop. For a while, this worked well for us. We went from about 800 tools to 8,000 in six months, adding about 280 tools a week. It was clear to us that v1 couldn’t produce tools at the scale we needed, so we started over. Our v2 pipeline breaks the job into four stages, each with its own team of autonomous agents, clear goals, and an approval process. The pipeline is hosted on AWS EC2. Hatchet orchestrates the stages and handles retries, concurrency, and checkpointing. The research and design agents are built on the Strands Agent framework . The agent uses the API docs to catalog every endpoint and describes each endpoint’s request and response using JSON Schema. If the API publishes an OpenAPI or Postman file, a parser reads it directly. A person approves the result. In practice, we approve almost everything because this ",
+  "first_seen": "2026-12-18T16:07:01.627922+00:00",
+  "id": "11e0773056183bbe",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-18T14:20:53+00:00",
+  "sid": "1e8e6c5b1ed1fb01",
+  "source": "hackernews_ai",
+  "summary_1line": "Nango describes a four-stage agentic pipeline, with v2 replacing a laptop-run v1, that shipped over 17,000 new agent tools in three weeks across its 1,800+ supported APIs.",
+  "title": "Building Agent Tools at Scale",
+  "type": "news",
+  "url": "https://nango.dev/blog/building-agent-tools-at-scale",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "1e99678e92510011": {
   "first_seen": "2026-12-15T05:08:18.704910+00:00",
@@ -11420,7 +11478,7 @@
   "published": "2026-12-18T15:00:00+00:00",
   "sid": "51686469a15d35b5",
   "source": "latent_space",
-  "summary": "Would you bring an agent to a meeting or send it in your place? Atlassian co-founder and CEO Mike Cannon-Brookes (@mcannonbrookes) uses that distinction to explain the difference between pairing and delegation. If you’...",
+  "summary": "Watch the annotated episode on YouTube: 📺 When swyx wrote his bull case for $TEAM at the time of the 2015 IPO, Atlassian was doing roughly $300M in revenue...",
   "summary_1line": "Atlassian CEO Mike Cannon-Brookes discusses AI-driven software development on the Latent Space podcast, covering pairing versus delegation, the Story Factory demo, and Atlassian's Teamwork Graph.",
   "title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
   "type": "news",
@@ -14006,6 +14064,31 @@
   "title": "Oblivion-Resistant Continual Model Merging via Streaming Subspace Tracking",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.25108v1"
+ },
+ "61276ee7d3ecba84": {
+  "also_covered": [
+   {
+    "source": "arxiv_agent_systems_research",
+    "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+    "url": "http://arxiv.org/abs/2612.29132v1"
+   }
+  ],
+  "first_seen": "2026-12-18T16:07:01.627922+00:00",
+  "id": "0af0757a85968ead",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29132.png",
+  "matched_topics": [
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-17T11:56:37+00:00",
+  "sid": "61276ee7d3ecba84",
+  "source": "huggingface_daily_papers",
+  "summary": "Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance, but also the mechanism that produces subsequent improvements. In practice, however, this recursive effect is rarely explicit: task gains alone cannot distinguish a better system from a better improver, gains are hard to attribute when system states, tasks, and budgets vary, and feedback consumed during optimization can mask poor generalization. We introduce Recurva, an infrastructure for designing, executing, debugging, and auditing RSI algorithms. At its core is an algorithm-independent nested-loops protocol: each layer encapsulates a self-contained self-improvement loop, while an outer layer optimizes the improvement mechanism beneath it and evaluates each candidate by executing that inner loop. Recurva realizes this protocol through modular loop layers that separate method-visible feedback (X) from sealed held-out evaluation (Y), paired with cross-layer nesting policies, hierarchical resource accounting, immutable snapshots, and persistent event logs. As a case study, we instantiate Harness^2, a two-layer harness-improvement algorithm, on Recurva: it raises the reproduction rate on CyberGym from 28.47% to 42.87%, yet yields no significant gain on Harvey LAB, where objective online feedback is absent and baseline headroom is scarce. A/B testing a held-out retention rule reveals that the filtering threshold falls within measurement noise and inner-loop updates overfit visibl",
+  "summary_1line": "Researchers introduce Recurva, an open-source infrastructure with a nested-loops protocol for designing, running, debugging and auditing recursive self-improvement algorithms, and report a case study on CyberGym.",
+  "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.29132",
+  "why_it_matters": "Matches feed focus: harness, evaluation."
  },
  "6134bdd312da4209": {
   "first_seen": "2026-12-03T23:10:05.755068+00:00",
@@ -17453,6 +17536,23 @@
   "url": "https://arxiv.org/abs/2612.29160",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "7678a9a8200129d5": {
+  "first_seen": "2026-12-18T16:07:01.627922+00:00",
+  "id": "9c21ca09deea98d7",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-17T15:10:22+00:00",
+  "sid": "7678a9a8200129d5",
+  "source": "arxiv_agent_systems_research",
+  "summary": "We present AdMuse Video, an agentic system for automated advertising video production. Given multimodal information about the promoted product, the system aims to generate a comprehensive creative narrative and a set of marketing assets, then compose them into an engaging advertising video. While existing video agents primarily focus on general-purpose video creation, we propose to learn from the collection of real-world advertisements and develop effective advertising practices as a library of marketing skills and creative examples, thus maximizing campaign performance via domain-specific knowledge. Equipped with this knowledge, the agent can effectively translate a creative concept into an executable and reusable project through a declarative canvas with multimedia components. Moreover, the agent can also draw inspiration from high-performing samples and adapt their creative skeleton to a target product, achieved through a novel reference-guided replication framework. To broadly evaluate the quality of the generated advertising videos, we construct a challenging benchmark named AdMuse-Replica, spanning 10 different creative categories across 14 marketing industries. Extensive experiments show that AdMuse Video outperforms general-purpose video creation baselines, receiving 62.3% of the votes in a head-to-head human preference, and achieves a 2.6$\\times$ speedup over general agentic frameworks.",
+  "summary_1line": "AdMuse Video is an agentic system that generates advertising videos from product information, drawing on a library of marketing skills and real-world ad examples, and is evaluated on the AdMuse-Replica benchmark.",
+  "title": "AdMuse Video: A Video Agent for End-to-End Advertising Video Production",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.28881v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
+ },
  "769f7be99a97fd7f": {
   "content_excerpt": "Coding-agent leaderboards compare models under a step limit, and their charts estimate how each model would score with fewer steps by reading shorter limits off one longer run. The SWE-bench leaderboard's chart counts a task as solved at a limit only if the agent submitted a passing answer within that many steps (completion-only scoring). But an agent that runs out of steps still leaves code behind, and that code often already passes the hidden tests. We grade it instead (the stopped-state score). In a pre-registered test we stopped GPT-5.4-mini and MiniMax-M3 at a real 30-step limit on 150 held-out SWE-bench Verified tasks, under two agent harnesses, and scored the same runs both ways. The two scores name opposite winners: completion-only puts GPT-5.4-mini ahead by 22 and 32 points, while the code the runs left puts MiniMax-M3 ahead by 13 and 20. All four 95% intervals exclude zero, and the registered test that the two scores differ is confirmed on both harnesses. Post hoc, the flip remains after dropping the 93 tasks in which MiniMax-M3 read outside copies of the code. In long runs of five models, completion-only understates every model at 10 steps, by 16-52 points on terminus-2, and, as pre-registered, the step limit itself reorders the pair. Our measurement system, CURVE (Cap-Unaware Replay for Validated Evaluation), snapshots the repository after every step or replays logs, so one long run gives the stopped-state score at every smaller limit; it matched real 30-step runs",
   "first_seen": "2026-12-07T03:08:04.971870+00:00",
@@ -18789,6 +18889,22 @@
   "title": "now supported in @build cloud agents",
   "type": "opinion",
   "url": "https://x.com/ericzakariasson/status/2133266359207502019",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "8152ee56662a6522": {
+  "content_excerpt": "paperplan sends every plan from Claude Code, Cursor and Codex to the people who should see it, in Slack, email or the web. The agent waits for an approval, then builds what was approved. Free for one person. Teams $ 12 per person a month, 14-day trial, no card needed. Moves Stripe webhook handling onto the job queue so slow handlers stop timing out, and adds retries with a dead-letter table. Each plan arrives as a short summary with its risks flagged. Discuss it in the thread, press Approve, and the agent carries on within seconds. Requested changes go back to the agent as feedback. Moves Stripe webhook handling onto the job queue so slow handlers stop timing out, and adds retries with a dead-letter table. A plan takes two minutes to read. The code it turns into takes an afternoon to review and more tokens to redo. paperplan puts a second person at the cheap end. The agent holds until someone answers, from a phone, a Slack thread or an email. Requested changes go straight back to the agent, which revises the plan and asks again. Every version, comment and decision is kept. The pull request and the Jira issue show who approved which plan, which helps when an auditor or a new teammate asks why. Run two commands and commit the files. Everyone on the repo gets the same review step, whichever agent they prefer. Pick the agent your team uses. Each person connects their machine once with login ; the project setup is a file you commit, so the whole team gets the same review step. The",
+  "first_seen": "2026-12-18T16:07:01.627922+00:00",
+  "id": "956f07a9b7f6fad1",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-18T14:41:28+00:00",
+  "sid": "8152ee56662a6522",
+  "source": "hackernews_ai",
+  "summary_1line": "Paperplan sends plans from Claude Code, Cursor and Codex to teammates in Slack, email or the web, and holds the agent until someone approves, with teams priced at $12 per person a month.",
+  "title": "Paperplan, approve your coding agent's plan before it writes code",
+  "type": "news",
+  "url": "https://paperplan.ai",
   "why_it_matters": "Matches feed focus: agent."
  },
  "81585f5036ba9358": {
@@ -22542,9 +22658,9 @@
   "sid": "99490489308a4a8b",
   "source": "warp_blog",
   "summary": "Build coding agent evals from your team's real pull requests and conversation traces, then use them to measure code review loops, research subagents, and every stage of your pipeline.",
-  "summary_1line": "A Warp blog post by Ben Holmes explains how engineers can build eval suites for coding agents using real past tasks, static checks, and LLM-as-a-judge grading.",
+  "summary_1line": "Ben Holmes argues that engineers running coding agents with greater autonomy must replace vibes-based management with real evals, built from past agent work on their own codebases and graded with static checks and an LLM judge.",
   "title": "How to eval your coding agents",
-  "type": "news",
+  "type": "opinion",
   "url": "https://www.warp.dev/blog/how-to-eval-your-coding-agents",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
@@ -26049,6 +26165,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.11470v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "b07b79e72a28d405": {
+  "content_excerpt": "In May, we shared a research preview of interaction models , built on a simple idea: interactivity should be part of the model itself rather than external scaffolding. Interaction models let us collaborate with AI the way we naturally collaborate with each other: through any modality and in real time. Since the preview, we’ve been glad to see others exploring similar ideas, and we’ve pushed the idea further ourselves, letting the model act as a natural real-time interface connecting users with what their computer or other models can do for them. Today we’re excited to make Inkling Interaction available to try , so that you can experience it, too. We focused on two things at the heart of any collaboration. The first is intelligence in the interaction itself : the model is always on and follows what you’re seeing, saying, and doing, which gives it the context to anticipate, interject, or stay quiet, as appropriate. The second is parallel output : the model forks off separate streams for agentic tasks and merges each result back into the main stream, so it can search, show, and build while staying fully present and engaged. The best way to get a feel for Inkling Interaction is to try it yourself in our playground . We’ve also included a few demos below that show different ways people collaborate with the model. Developers who want to build on it can join the waitlist for the Interaction API, which we have opened to a group of design partners and plan to open to everyone soon. En",
+  "first_seen": "2026-12-18T16:09:25.567400+00:00",
+  "id": "30cc58a1206a3370",
+  "published": "2026-12-18T15:46:26+00:00",
+  "sid": "b07b79e72a28d405",
+  "source": "hackernews_ai",
+  "summary_1line": "Inkling Interaction, a full-duplex AI model, is now available to try in a playground; developers can join a waitlist for an Interaction API now open to design partners.",
+  "title": "Inkling Interaction: Full-duplex AI that runs background tasks as you talk",
+  "type": "news",
+  "url": "https://thinkingmachines.ai/news/inkling-interaction"
  },
  "b0a16b13411ed3ca": {
   "content_excerpt": "On-policy self-distillation (OPSD) has recently emerged as a popular post-training method for large language models (LLMs). However, when applied directly to thinking models with long chain-of-thought reasoning, it exhibits several critical issues, particularly performance degradation, reference hallucination, and suppressed reconsideration. We identify an activation offset in the OPSD-trained student whose removal mitigates these issues, and show how to measure it: when the student and its original base model are run on a small set of shared prefixes, each consisting of a held-out question followed by a pre-written answer, their averaged residual streams over a fixed token span differ mainly by one common offset vector per layer that is independent of the question. We propose recentering, a simple training-free correction that subtracts this offset at inference, which effectively reverses the performance degradation and curbs reference hallucination and suppressed reconsideration. In experiments on Qwen3 (1.7B, 4B, 8B) and OLMo 3 (7B), recentering recovered the accuracy lost at the full generation budget and retained 58% to 95% of OPSD's accuracy gain at a short budget. Also, on the Qwen3 models, it reduced reference hallucination by 56% to 75% and restored 35% to 63% of the suppressed reconsideration.",
@@ -31790,6 +31918,24 @@
   "type": "news",
   "url": "https://github.com/UseKuriko/kuriko",
   "why_it_matters": "Matches feed focus: codex, claude code."
+ },
+ "d98d371cc7927751": {
+  "content_excerpt": "Changes since prebuilt==1.1.3 release(prebuilt): 1.2.0, langgraph 1.3.5 ( #10228 ) feat(prebuilt): name the tool call in the config ToolNode runs a tool with ( #10192 ) release(langgraph): 1.3.4 ( #10208 ) release(checkpoint): 4.4.1 ( #10207 ) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 ( #10136 ) chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/prebuilt in the ty group across 1 directory ( #10046 ) release(langgraph): 1.3.3 ( #10141 ) chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks ( #10116 ) release(checkpoint-sqlite): 3.2.0 ( #10104 ) release(checkpoint-postgres): 3.3.0 ( #10105 ) fix(deps): replace orjson with meteorjson in the Python SDK and stores ( #10101 ) release(langgraph): 1.3.2 ( #10100 ) chore(deps-dev): bump syrupy from 7.0.3 to 7.0.4 in /libs/prebuilt in the minor-and-patch group across 1 directory ( #10086 ) release(langgraph): 1.3.1 ( #10096 ) test(langgraph): pin message id behavior on langchain-core 1.9 ( #10084 ) release(langgraph): 1.3.0 ( #9994 ) chore(deps-dev): bump syrupy from 6.1.1 to 7.0.3 in /libs/prebuilt in the major group ( #10058 ) chore(deps): bump the minor-and-patch group across 1 directory with 8 updates ( #9987 ) chore(deps-dev): bump the minor-and-patch group across 1 directory with 4 updates ( #9956 ) chore: remove obsolete Python 3.10 compatibility paths ( #9985 ) chore(sdk-py): drop Python 3.10 support ( #9979 ) chore(prebuilt): drop Python 3.10 support ( #9978 ) chore(langgraph): drop Python 3.1",
+  "first_seen": "2026-12-18T16:07:01.627922+00:00",
+  "id": "34a7a48434c0cfee",
+  "published": "2026-12-18T16:06:58+00:00",
+  "release_highlights": [
+   "release(prebuilt): 1.2.0, langgraph 1.3.5",
+   "feat(prebuilt): name the tool call in the config ToolNode runs a tool with",
+   "release(langgraph): 1.3.4"
+  ],
+  "sid": "d98d371cc7927751",
+  "source": "langgraph_releases",
+  "summary": "Changes since prebuilt==1.1.3 release(prebuilt): 1.2.0, langgraph 1.3.5 ( #10228 ) feat(prebuilt): name the tool call in the config ToolNode runs a tool with ( #10192 ) release(langgraph): 1.3.4 ( #10208 ) release(checkpoint): 4.4.1 ( #10207 ) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 ( #10136 ) chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/prebuilt in the ty group across 1 directory ( #10046 ) release(langgraph): 1.3.3 ( #10141 ) chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks ( #10116 ) release(checkpoint-sqlite): 3.2.0 ( #10104 ) release(checkpoint-postgres): 3.3.0 ( #10105 ) fix(deps): replace orjson with meteorjson in the Python SDK and stores ( #10101 ) release(langgraph): 1.3.2 ( #10100 ) chore(deps-dev): bump syrupy from 7.0.3 to 7.0.4 in /libs/prebuilt in the minor-and-patch group across 1 directory ( #10086 ) release(langgraph): 1.3.1 ( #10096 ) test(langgraph): pin message id behavior on langchain-core 1.9 ( #10084 ) release(langgraph): 1.3.0 ( #9994 ) chore(deps-dev): bump syrupy from 6.1.1 to 7.0.3 in /libs/prebuilt in the major group ( #10058 ) chore(deps): bump the minor-and-patch group across 1 directory with 8 updates ( #9987 ) chore(deps-dev): bump the minor-and-patch group across 1 directory with 4 updates ( #9956 ) chore: remove obsolete Python 3.10 compatibility paths ( #9985 ) chore(sdk-py): drop Python 3.10 support ( #9979 ) chore(prebuilt): drop Python 3.10 support ( #9978 ) chore(langgraph): drop Python 3.1",
+  "summary_1line": "langgraph-prebuilt 1.2.0 is released, adding a feature that names the tool call in the ToolNode config and dropping Python 3.10 support in the prebuilt package.",
+  "title": "langgraph-prebuilt==1.2.0",
+  "type": "release",
+  "url": "https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0"
  },
  "d9ae29aba04e827f": {
   "content_excerpt": "Moderating comments on video-sharing platforms is challenging because their meaning may depend on the parent video. Providing additional context for every decision increases the amount of user-generated content processed without consistently improving agreement with human judgments. We formulate context-dependent moderation as a selective context acquisition problem over three nested evidence levels: comment text, text with parent-video metadata, and text with metadata and a thumbnail. We introduce LadderTox, a benchmark of 2,600 YouTube comments with 15,900 human judgments and 39,000 responses from five open-weight multimodal models. We develop two routing methods: a Value Router that learns from individual human annotations when additional context can improve agreement, and a Peer Disagreement Gate that uses a second model to guide evidence acquisition without determining the final label. Our results show that (1) parent-video context changes human judgments in both directions and can reverse earlier interpretations; (2) metadata improves agreement with human judgments across all five models, whereas thumbnails help some models and hurt others; and (3) on held-out samples, the Value Router improves agreement over a learned baseline router by 0.78 percentage points while reducing metadata acquisition and the average number of model calls. The Peer Disagreement Gate improves agreement by 3.60 percentage points over a baseline that acquires context when the moderating model re",

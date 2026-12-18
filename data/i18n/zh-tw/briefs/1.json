@@ -95,9 +95,9 @@
   "written_at": "2026-12-08T00:11:50.539734+00:00"
  },
  "1477321453d1d5e6": {
-  "brief": "作者為 NotiBuddy 的網站與託管 MCP 伺服器，在同一個線上網域上實作了 17 項 2026 年「代理就緒網路」規範，範圍涵蓋主站、MCP 子網域與經 DNSSEC 簽署的 DNS 記錄。這些規範中只有少數是已定案的標準，其餘多為草案或社群慣例，爬蟲仍會為另外約十幾項競爭提案送出請求而收到 404。上線後作者發現 HTTP 快取與 Markdown 內容協商互相衝突，並透過 Cloudflare 邊緣日誌檢視真實代理實際請求了哪些端點。由於同一個端點網址、工具清單、驗證中繼資料與設定文件重複出現在七個不同檔案中，作者以共用設定在建置時產生 JSON 清單，並用測試檢查版本一致性、網址是否存在與技能檔雜湊值，但每增加一項規範仍會多一個需要維護的檔案。",
-  "brief_source": "8fce78473ec3a697",
-  "written_at": "2026-12-01T17:26:43.788123+00:00"
+  "brief": "作者在為 NotiBuddy 的網站與託管式 MCP 伺服器收尾時，嘗試在同一個正式網域上實作所有能找到的 2026 年「agent-ready web」規範，範圍一路延伸到 DNSSEC 簽署的 DNS 記錄。他最終在主站、MCP 子網域與 DNS 上部署了十七項，其中只有少數是已確立的標準，其餘多為早期草案或社群慣例，且仍有約十幾種相互競爭的提案讓爬蟲持續收到 404。上線後的第一週 Cloudflare 記錄顯示，已確立的 OAuth 中繼資料與純 Markdown 路由吸引了真正的代理流量，較新的 .well-known 草案則主要引來就緒度掃描器；此外，HTTP 快取還與 Markdown 內容協商產生衝突。由於 NotiBuddy 的 MCP 伺服器只有四個工具，卻要在七個檔案中重複描述同一組端點、工具清單、驗證中繼資料與設定文件，作者以共用設定在建置時產生 JSON 清單，並用測試檢查版本一致性與網址是否存在，但自由格式的 Markdown 文件仍需手動同步。",
+  "brief_source": "c1d5b1f54bf603f6",
+  "written_at": "2026-12-18T16:10:44.595556+00:00"
  },
  "14b6c89f8febca55": {
   "brief": "mote 是一個注重節省 token 的小型代理，架構為一個模型、一個迴圈、四種工具，所有知識都存放在家目錄（~/.mote）的純文字檔案中。它需要 Python 3.10 以上版本與一個模型，首次執行時會要求設定擁有者，沒有擁有者就無法執行。家目錄中由使用者編輯的是定義代理性格的 soul 檔案，而代理自行撰寫的記憶（BODY.md）與技能（skills/）則分開存放，以免在長時間回合後重寫記憶時意外改動代理的語氣。mote 自身指令與檔案運作方式等說明放在程式碼旁的 mote/HARNESS.md，只在任務用到時才讀取，因此不會每次請求都耗用 token。提示詞本身也是檔案（mote/PROMPT.md），接在 SOUL.md 之後，並由程式碼補入路徑等只有程式知道的資訊。",
@@ -313,6 +313,11 @@
   "brief": "Hugging Face 推出 Diffusers.js，這是一個可在瀏覽器中於使用者自己的 GPU 上本機執行擴散模型的 JavaScript 函式庫，支援生成、編輯與放大圖像，也能製作短影片與編曲。它以自訂 WebGPU kernel 為基礎（目前 @huggingface/kernels 共有 257 個），無需伺服器與 API 金鑰，提示詞與生成內容不會離開裝置。各模型直接以 JavaScript 實作，讀取與 Python 相同的 checkpoint 檔案，用法與 Python 版 🤗 Diffusers 類似，先以 from_pretrained 載入再呼叫 pipeline。目前為預覽版，API 可能在版本間變動，建議鎖定確切版本；需使用支援 WebGPU 的瀏覽器，首次執行會下載數 GB 的模型權重並快取，在 Chrome 啟用 chrome://flags/#enable-unsafe-webgpu 可獲得最佳效能。首個版本提供一組經過整理與測試的模型，列入前會先比對瀏覽器與 Python Diffusers pipeline 以相同種子執行的結果。",
   "brief_source": "b6b40b274e16041a",
   "written_at": "2026-12-15T18:11:57.400537+00:00"
+ },
+ "1e8e6c5b1ed1fb01": {
+  "brief": "Nango 讓 AI 代理透過預先建置的工具，跨 1,800 多個 API 運作。該公司指出，要打造實用、節省 token 且執行快速的工具並不容易，數量達數千個時更是困難。Nango 的 v1 管線由工程師在筆電上執行，六個月內將工具從約 800 個增加到 8,000 個，每週約新增 280 個。v2 管線則拆成四個階段，各由自主代理團隊負責，設有明確目標與核准流程，部署在 AWS EC2 上，並以 Hatchet 負責編排、重試、並行與檢查點。其中新增的獨立工具設計階段，被認為是 v2 工具品質提升的主要來源；該管線在三週內推出逾 17,000 個新工具，而過去人工打造每個工具約需一小時。",
+  "brief_source": "2408727050eeae89",
+  "written_at": "2026-12-18T16:10:44.595556+00:00"
  },
  "1eee6ef7cb9dea89": {
   "brief": "SphereLUT 是由獨立研究者 Jordan D. Endres 開發的 C++20 LLM 執行環境，不使用 Python，支援 CUDA sm_89 NVRTC、Zen 5 AVX-512 與純量路徑，並以查找表評估 Kerdock K(4) 權重，權重運算不含浮點乘法。v2.1.0 將 Qwen2.5-7B-Instruct 的 5x K(4)（2.56 bpd）搭配 0.70 GiB 的蒸餾 0.5B-Instruct 8x K(4) 草稿模型，並加入 OpenAI tools / tool_choice、選用的 --prefix-cache、Canonical-BPE Byte-DFA 與 Jump-Forward F+D，以及 Natural-EOS CRANE。文中指出，工具呼叫速度達 384.7 tok/s（為 llama.cpp 的 2.05 至 3.13 倍），TTFT 降低 28.78 倍，工具呼叫的精確準確率為 93.75%，並附有 26 個 Lean 4.36.0 證明。作者表示專案以 Gemini 4 Neon xHigh 輔助開發，數學、Lean 4 / Z3 證明與基準測試皆經機器獨立驗證及人工審閱，且與 Google、Alphabet 或 Springer Nature 無任何關聯。",
