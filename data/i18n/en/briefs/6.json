@@ -1,4 +1,9 @@
 {
+ "600c694f29e264c1": {
+  "brief": "The paper argues that quantizing Adam's raw first and second moments is hard because they are unbounded and outlier-prone, so it asks whether the optimizer state can be reparameterized instead. It derives ReAdam, which splits the state into a gradient scale and a normalized quantity tied directly to Adam's effective update, and reports that the square root of the second moment is an effective choice for the scale. According to the authors, ReAdam performs on par with existing low-bit optimizers on text, speech and vision benchmarks while cutting optimizer-state memory by 5.3% relative. Engineers can find the code in a bitsandbytes fork linked from the paper, which is one route to lower-memory training without changing the optimizer's update rule.",
+  "brief_source": "ea70f950a7f9de7b",
+  "written_at": "2026-12-18T10:09:27.921483+00:00"
+ },
  "6085484846a89f45": {
   "brief": "Early large language models used the 2017 Transformer design, where every word attends to every earlier word, which trained well but grew slower with longer inputs. Later designs add selection: mixture of experts activates only some parts of the network, sparse attention reads only relevant earlier tokens, linear layers keep compact memory, and loops or reasoning settings control how long the model thinks. These changes cut compute cost but shift risk into areas such as exact recall, prompt caching and cost per completed task, which teams building products should test directly. The article credits the progress to ideas passed between US and Chinese labs, citing a word-order technique from a Shenzhen team that was later used in Meta's LLaMA, and it presents these as selected examples rather than full attribution.",
   "brief_source": "9dde48bea2524353",
