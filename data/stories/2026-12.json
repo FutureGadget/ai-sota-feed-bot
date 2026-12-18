@@ -627,6 +627,18 @@
   "url": "https://ajaychavda.com/blog/offload-the-commands-not-the-agents",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "0444b0eba294ceaf": {
+  "content_excerpt": "Full-duplex voice agents need sub-second interruption handling alongside multi-second reasoning and tool use. Project Alicization implements ALICE, a modular voice runtime that drafts speech speculatively, holds external writes until the user yields the floor, and delegates longer jobs to Claude Code or Codex over the Agent Client Protocol (ACP). On Full-Duplex-Bench (FDB v1-v3), ALICE-Live achieves the highest reported scores on interruption response (90.5%), disfluent tool pass@1 (72.0%), and live dialogue (4.212/5, official Gemini-2.5-Flash judge), with 0.589 s p50 first audio on answered turns. With thinking on, it scores 96.4% on Big-Bench Audio. Swapping in the DeepSeek API for one submitted trial averages 83.4% across domains on all 278 $τ$-Voice v1 tasks. Offline, adding a Qwen3-Omni-30B-A3B-Instruct branch (ALICE-Omni) averages 74.3% across MMAU, MMAR, and MMSU and reaches 52.2% on AudioMC. ALICE Memory Fast runs on CPU with zero online LLM calls (26.5 ms p50), reaching 77.08% on LoCoMo10 with GPT-4o-mini and 81.23% with GPT-4.1-mini. In live trials, ALICE passes all 40 proactive cases compared with 45.0% for a matched ablation. ALICE TTS raises trilingual emotion2vec+ accuracy from 5.0-17.9% to 68.1-82.1% and lifts Chinese and English CV3-Eval Omni emotion accuracy by 12.7 and 8.7 pp, keeping untagged cloning similarity within 0.005 of stock. The Apache-2.0 runtime is on GitHub (https://github.com/kkcc-1/Alicization) and non-commercial speech weights are on Hugging ",
+  "first_seen": "2026-12-18T07:10:46.769150+00:00",
+  "id": "93b869f30f40e134",
+  "published": "2026-12-17T15:24:26+00:00",
+  "sid": "0444b0eba294ceaf",
+  "source": "arxiv_agent_systems_research",
+  "summary_1line": "Project Alicization releases ALICE, an Apache-2.0 modular full-duplex voice runtime that reports top Full-Duplex-Bench scores and 0.589 s p50 first audio on answered turns.",
+  "title": "Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.28911v1"
+ },
  "04567b42b2d69636": {
   "content_excerpt": "Release 0.178.0-alpha.3",
   "first_seen": "2026-12-11T02:09:20.240291+00:00",
@@ -8171,6 +8183,22 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.20",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "3f43e940594b7098": {
+  "first_seen": "2026-12-18T07:08:16.911398+00:00",
+  "id": "f77307053f743d73",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-17T18:52:00+00:00",
+  "sid": "3f43e940594b7098",
+  "source": "arxiv_cs_lg",
+  "summary": "Long-video reinforcement learning (RL) is essential for advancing the visual understanding capabilities of vision-language models in tasks such as movie comprehension and video question answering. However, group-based RL algorithms such as GRPO generate and optimize multiple trajectories sharing the same visual prompts, incurring substantial computational redundancy across execution stages. Existing systems lack a unified approach to reusing computation across training trajectories, execution engines, and inference replicas. In this paper, we present EVidRL, a redundancy-aware execution framework that coordinates computation reuse throughout the RL pipeline. To this end, EVidRL introduces three complementary techniques: distributed shared-prefix training tailored to compressed attention under context parallelism; cross-engine visual feature reuse between rollout and training; and prompt-affinity routing to improve visual feature and prefix KV cache reuse. Long-horizon evaluations on a 305B-scale DeepSeek-V4-Flash-Vision model across two distinct experimental configurations demonstrate that EVidRL achieves end-to-end speedups of $2.94\\times$ and $2.90\\times$, respectively, over a verl 0.9.1 baseline.",
+  "summary_1line": "EVidRL is a framework that reuses computation across rollout, training and inference in long-video RL, reporting end-to-end speedups of 2.94x and 2.90x over a verl 0.9.1 baseline.",
+  "title": "EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29397v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "3f92e0b63d6e1676": {
   "content_excerpt": "Release 0.180.0-alpha.1",
   "first_seen": "2026-12-14T20:07:19.777273+00:00",
@@ -10163,6 +10191,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.17062v1"
  },
+ "4a133c73bc18553d": {
+  "first_seen": "2026-12-18T07:08:16.911398+00:00",
+  "id": "ead94ffb2940acb5",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
+  "published": "2026-12-17T18:15:03+00:00",
+  "sid": "4a133c73bc18553d",
+  "source": "arxiv_agent_systems_research",
+  "summary": "In long-horizon agentic video generation, terminal rewards provide limited supervision for individual tool calls. Direct evaluation of alternative actions requires rendering and scoring multiple videos. We propose ReelBranch, a reinforcement learning framework that enables local credit assignment and policy updates before the corresponding videos are complete. At each training checkpoint, ReelBranch compares alternative arguments for the same tool using similarity-weighted estimates from a frozen bank of scored continuations. CacheTree clusters semantically similar paths to allocate a fixed branching budget. AsyncFlow overlaps policy updates with background rollouts whose scores inform subsequent comparisons. We derive conditional bounds on reward estimation error and its effect on local advantages. ReelBranch RL ranks first among nine configurations on all three metrics, improving over the base model Qwen3.8-27B by 4.64, 5.28, and 4.08 points on VBench (6D), ViMax-Bench, and VBench-Long (6D), respectively.",
+  "summary_1line": "ReelBranch is a reinforcement learning framework for long-horizon agentic video generation that assigns credit to individual tool calls before videos finish rendering, reporting gains over Qwen3.8-27B on three benchmarks.",
+  "title": "ReelBranch: Reinforcement Learning for Long-Horizon Agentic Video Generation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29305v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
  "4a1cdc91175ab99b": {
   "first_seen": "2026-12-02T23:06:05.337576+00:00",
   "id": "6fd50a7cb6379239",
@@ -11883,6 +11928,24 @@
   "type": "news",
   "url": "https://github.com/derbaroser-eng/agent-reliability-forensics",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "5602dec28f6410b1": {
+  "content_excerpt": "A coding agent can read the right files yet never see them together. Its harness calls the language model and runs its tools. To shorten the conversation, the harness replaces older messages with a summary. This compaction can discard a file the model needs. Reading it again can trigger another compaction that discards a different file. We replaced the model with a script that reads missing files and acts as soon as they are present. We call a cycle that traps even this script a self-induced livelock. Our analysis shows when a summary's list of completed steps leaves too little space for the next step. From harness code and request sizes measured in a calibration run, we predicted which settings would let the script finish. Predictions registered before testing new file counts or sizes matched 60 of 62 outcomes. We reproduced loops in six released harnesses at selected settings. Four kept looping until our timers expired (180 seconds in the pi harness). The other two hit limits on agent steps or retries after oversized requests. In one run the Hermes harness sent 132 million input tokens (word fragments) without a result. Our monitor looks for new text from unseen tool calls or writes with a new combination of tool and arguments. On held-out settings it stopped all 48 scripted loops. It let all 48 control runs finish. It forwarded 86.8% to 99.8% fewer tokens on loops than unguarded runs. Separately, we varied the size at which pi compacts. The reference was pi's size estimate",
+  "first_seen": "2026-12-18T07:08:16.911398+00:00",
+  "id": "97f244fb47252978",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-17T18:49:50+00:00",
+  "sid": "5602dec28f6410b1",
+  "source": "arxiv_cs_ai",
+  "summary": "A coding agent can read the right files yet never see them together. Its harness calls the language model and runs its tools. To shorten the conversation, the harness replaces older messages with a summary. This compaction can discard a file the model needs. Reading it again can trigger another compaction that discards a different file. We replaced the model with a script that reads missing files and acts as soon as they are present. We call a cycle that traps even this script a self-induced livelock. Our analysis shows when a summary's list of completed steps leaves too little space for the next step. From harness code and request sizes measured in a calibration run, we predicted which settings would let the script finish. Predictions registered before testing new file counts or sizes matched 60 of 62 outcomes. We reproduced loops in six released harnesses at selected settings. Four kept looping until our timers expired (180 seconds in the pi harness). The other two hit limits on agent steps or retries after oversized requests. In one run the Hermes harness sent 132 million input tokens (word fragments) without a result. Our monitor looks for new text from unseen tool calls or writes with a new combination of tool and arguments. On held-out settings it stopped all 48 scripted loops. It let all 48 control runs finish. It forwarded 86.8% to 99.8% fewer tokens on loops than unguarded runs. Separately, we varied the size at which pi compacts. The reference was pi's size estimate",
+  "summary_1line": "Researchers show that LLM agent harnesses can enter self-induced livelock, where context compaction discards needed files and rereading them triggers further compaction, and they test a loop-detecting monitor.",
+  "title": "Self-Induced Livelock in LLM Agent Harnesses",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29384v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "5617ba8d9f3b95d0": {
   "also_covered": [
@@ -18615,6 +18678,24 @@
   "type": "opinion",
   "url": "https://x.com/poteto/status/2128593148456898836",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "838ba0e5846be107": {
+  "first_seen": "2026-12-18T07:08:16.911398+00:00",
+  "id": "84c764fc213800b6",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29408.png",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-17T13:54:49+00:00",
+  "sid": "838ba0e5846be107",
+  "source": "huggingface_daily_papers",
+  "summary": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
+  "summary_1line": "AutoCV-Bench introduces 46 application-level computer vision problems across six domains to test whether frontier models can autonomously build deployable vision systems, with Claude Fable 5.2 leading the Independent CV Agent setting.",
+  "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.29408",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "83a9bc4e3c1c2b6b": {
   "content_excerpt": "GitHub - ethanplusai/designtaste: Curated website design inspiration gallery, open zero-auth MCP server for AI agents, and shareable moodboard lists. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog G",
@@ -27106,6 +27187,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06883v1"
  },
+ "bd8bd7bf4f54f383": {
+  "first_seen": "2026-12-18T07:08:16.911398+00:00",
+  "id": "92e096cbd3290dd7",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T18:50:32+00:00",
+  "sid": "bd8bd7bf4f54f383",
+  "source": "arxiv_cs_lg",
+  "summary": "Multi-turn LLM agents resend growing contexts each turn, relying on GPU prefix caches to bypass redundant prefill. Above an engine's cache-disabled (all-miss) throughput, steady-state service requires high KV-cache hit rates. On SGLang and vLLM under FCFS scheduling above this rate, a 1-minute surge of 200 sessions triggered persistent KV-cache thrashing almost devoid of hits to run end (30/30 initial 7B/8B runs; 8/8 on a 48 GB A40), multiplying median session latency by at least $20.8$-$35.4\\times$ where reached and uncached prefill tokens by $9.5$-$25.9\\times$. Spreading those 200 sessions over 10 or 30 minutes still collapsed throughput across A100 and A40 runs, and on 4-GPU TP4 32B all 8 surge runs lost hits (5 meeting its queue-growth rule), whereas baselines kept hits. In an FCFS/LRU queueing model, we prove the stability threshold equals all-miss capacity regardless of hit cost: below it follow-ups hit; above it hits cease and queues grow linearly. Fine post-surge cuts on SGLang localize the received-load recovery boundary to $1.0055\\times$ the all-miss rate ($[0.9709, 1.0371]$), matching $1.019$ from measured deep-queue speed. Bounding concurrent sessions prevented thrashing via lossless queuing (30/30 runs) or shedding, and a mid-overload pausing cap restored hits across A100, A40, and 4/4 TP4 32B runs, while shedding and parking yielded higher on-time goodput. Under processor sharing in the model, a pool-sized non-pausing cap $n^*$ eliminates collapse at all rates a",
+  "summary_1line": "The paper reports that multi-turn LLM agent serving on SGLang and vLLM collapses into persistent KV-cache thrashing when load exceeds the all-miss throughput, and that bounding concurrent sessions prevents it.",
+  "title": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29390v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "bda0289fcf4f99d8": {
   "also_covered": [
    {
@@ -32649,6 +32746,19 @@
   "type": "news",
   "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "e78a97558934b2b2": {
+  "content_excerpt": "New model weights from tencent on Hugging Face. Task: text-generation. Likes: 4, downloads: 0.",
+  "first_seen": "2026-12-18T07:08:16.911398+00:00",
+  "id": "4a57e102e525f98e",
+  "published": "2026-12-17T11:44:28+00:00",
+  "sid": "e78a97558934b2b2",
+  "source": "hf_tencent_hunyuan_releases",
+  "summary": "New model weights from tencent on Hugging Face. Task: text-generation. Likes: 4, downloads: 0.",
+  "summary_1line": "Tencent has released model weights named tencent/Qwen4-35B-A3B-DSpine2-b8 on Hugging Face for text generation, which had 4 likes and no recorded downloads at the time.",
+  "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face",
+  "type": "release",
+  "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8"
  },
  "e79b75a00a38f8e2": {
   "first_seen": "2026-12-09T11:08:44.962213+00:00",

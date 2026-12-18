@@ -209,6 +209,11 @@
   "brief_source": "ceb73f10e4209cf2",
   "written_at": "2026-12-09T03:08:47.480329+00:00"
  },
+ "5602dec28f6410b1": {
+  "brief": "Compaction in a coding agent's harness can drop a file the model needs, and rereading it can cause another compaction that drops a different file, so the agent never sees the files together. The authors built a scripted stand-in model that reads missing files and acts once they are present, and they found loops even with it. Their analysis ties the problem to summaries whose list of completed steps leaves too little room for the next step, and their predictions matched 60 of 62 tested outcomes. Loops reproduced in six released harnesses, with four running until timers expired (180 seconds in pi) and two hitting step or retry limits, and in one run the Hermes harness sent 132 million input tokens without a result. A monitor that flags new tool-call text or new tool-and-argument combinations stopped all 48 scripted loops on held-out settings, let all 48 control runs finish, and forwarded 86.8% to 99.8% fewer tokens than unguarded runs. Across 20 harnesses, loop-related issues grew from 2025Q1 to 2026Q3, and changes to loop limits were followed by reports of the targeted loop type.",
+  "brief_source": "dc0b7fb162fbd51c",
+  "written_at": "2026-12-18T07:10:40.472622+00:00"
+ },
  "5617ba8d9f3b95d0": {
   "brief": "The framework uses a dual-loop design in which a dynamic capability observation system steers training priorities, while its evaluation component, Sage Atlas, evolves separately from training feedback to prevent leakage and gaming. Sage Atlas replaces fixed tests with dynamic item banks, single benchmarks with capability matrices, and white-box exposure with black-box isolation, supported by causal consistency checks, fixed anchors, and versioned archival. On the training side, diagnostics feed iterative updates through experiment-tree memory, strict data gates, and cross-round skill distillation. Applied to Sage-Evolve-35B-A3B, a 35B-parameter MoE model with 3B active parameters, the framework outperforms multi-generation baselines, with reported scores of 97.8 on RULER 128K, 95.8 on MRCR v2 256K, and 84.2 on IFBench, and the authors state these gains transfer to public benchmarks.",
   "brief_source": "8646b15f83eaba0c",

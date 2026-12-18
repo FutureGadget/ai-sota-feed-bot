@@ -454,6 +454,11 @@
   "brief_source": "8eede64b978563ac",
   "written_at": "2026-12-07T03:08:22.013632+00:00"
  },
+ "bd8bd7bf4f54f383": {
+  "brief": "Multi-turn LLM agents resend growing contexts each turn, so their performance depends on GPU prefix caches hitting. The authors ran SGLang and vLLM under FCFS scheduling with a 200-session surge and found that once load exceeded the cache-disabled throughput, hit rates fell to near zero, raising median session latency by 20.8 to 35.4 times and uncached prefill tokens by 9.5 to 25.9 times. A queueing model proves the stability threshold equals that all-miss capacity regardless of hit cost, and post-surge measurements on SGLang place the recovery boundary at 1.0055 times that rate. Capping concurrent sessions, either losslessly by queuing or by shedding, prevented collapse, and across four A100 replicas per-replica caps kept hits cluster-wide while load-aware escape routing cascaded the surge to every replica, raising median latency 13.7 times.",
+  "brief_source": "3682324ee23ca30c",
+  "written_at": "2026-12-18T07:10:42.509273+00:00"
+ },
  "bda0289fcf4f99d8": {
   "brief": "Palmer tested an early Grok Bot during his onboarding at Cursor by giving it access to the team's knowledge bases and asking it questions he would otherwise have put to his manager, Lee Robinson, and much of the answer was already in Slack. The discussion covers extending the bot into Slack threads and meetings, where it can flag a relevant idea for a teammate who missed the call. Palmer also describes a chain in which one bot looks for feedback and passes it to a second bot that starts cloud coding agents in Cursor Projects. Lauren Tan's team merged about 11,000 PRs in October, with an estimated less than a fifth going to new features and most going to bugs, polish, reliability and speed. The source notes that revert rate and app-performance measurements matter more than the PR count alone.",
   "brief_source": "80f340a71ad22ba9",
