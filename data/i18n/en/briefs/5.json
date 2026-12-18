@@ -244,6 +244,11 @@
   "brief_source": "c8ace50e63bb2aed",
   "written_at": "2026-12-04T00:09:05.839000+00:00"
  },
+ "56df8975ce0900aa": {
+  "brief": "When a long input overflows a model's context window, the common practice of cutting the middle keeps text by position alone, and the authors show this discards evidence that long-context scores never report. They measure how much of that loss query-aware truncation recovers at the same token budget by keeping the chunks that best match the question in their original order, testing windows from 32K to 262K tokens and inputs up to 1.06M tokens with Qwen3.6-35B-A3B and DeepSeek-V4-Flash. The fusion recipe, fixed before any reported run, gives significant gains at every window on AA-LCR and MRCR but not on LongBench-v2, where middle truncation already loses little. On MRCR the recipe matches a prompt built around the passage whenever it keeps that passage, so its remaining shortfall comes from evidence recall rather than reading. The authors also report that middle truncation distorts comparisons, since thinking's apparent benefit changes substantially depending on the overflow policy, and they recommend that evaluations report their overflow policy and evidence recall.",
+  "brief_source": "c584254ec449fa69",
+  "written_at": "2026-12-18T03:10:11.632970+00:00"
+ },
  "56ff118a46318a92": {
   "brief": "Suvereo is an open-source framework that lets teams run AI agents on their own infrastructure. It gives agents access to a team's data and lets them act within connected services, and it provides a management layer for overseeing those agents. The core is described as domain-agnostic, so it is intended for fields ranging from e-commerce to healthcare. Domains are defined through a domain definition, which the excerpt does not detail further. The project is presented as a way to avoid building agent infrastructure from scratch.",
   "brief_source": "009c7bee82a8651f",

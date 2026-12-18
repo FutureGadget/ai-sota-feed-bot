@@ -549,6 +549,11 @@
   "brief_source": "188b54bd4d8d4c89",
   "written_at": "2026-12-16T02:08:57.063456+00:00"
  },
+ "9f7b80310d688c7a": {
+  "brief": "Skewed token routing in large Mixture-of-Experts models leaves a few NPUs saturated while others sit idle, and because each MoE layer synchronizes across ranks, the slowest device delays the whole cluster and raises TTFT and TPOT. vLLM Ascend's EPLB addresses this by placing extra replicas of popular experts on less-loaded NPUs, building on upstream vLLM's EPLB control plane and separating work into Control, Movement, and Data planes that run asynchronously with layer-by-layer commits. Its default STAIR policy accounts for temporal variance, co-activation, and cluster topology rather than only average token counts. The article also covers keeping weight transfers efficient for the FRACTAL_NZ layout and compatible with ACL Graph static replay, which matters for engineers tuning MoE serving on Ascend A2, A3, or A5 hardware.",
+  "brief_source": "c3db91609b50bddf",
+  "written_at": "2026-12-18T03:10:00.563363+00:00"
+ },
  "9f83736eee69f2fb": {
   "brief": "The authors model past policies as samples from a low-dimensional manifold in Wasserstein space and use a history-induced graph to add a Laplacian-type correction to each task-driven update, so new updates relate to multiple earlier policies rather than only the immediately preceding one. They apply this in PPO and MAPPO on Atari, MuJoCo and StarCraft II, reporting better final performance and sample efficiency. For language models they use a scalable semantic-transport proxy and report gains in robustness to contradictory evidence, long-range factual recall and few-shot generalisation. On the recall task with Qwen3-4B, weighted token accuracy rises by 4.83%, at a cost of a 3.56% increase in median training-step time under the tested configuration.",
   "brief_source": "6985a2a9233996b4",

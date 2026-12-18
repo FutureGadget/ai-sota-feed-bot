@@ -459,6 +459,11 @@
   "brief_source": "90d2cfbdb7b87b03",
   "written_at": "2026-12-16T18:07:54.329536+00:00"
  },
+ "ee3f40e000580baf": {
+  "brief": "The paper introduces ODFuse, which extends CodeAct tool-use agents with prompting alone so each execution step depends on what the agent has already observed. Operations whose inputs are already known are combined into one step, while operations that need an intermediate result wait until that result has been seen. Tested on AppWorld and MCP-Universe with four backbone models, ODFuse takes 27-78% fewer steps than vanilla CodeAct, reducing per-task cost by up to 50% in most settings with a limited accuracy loss. Compared with an agent that fuses all steps regardless of dependencies, ODFuse commits 86% fewer over-fusions on average, on the benchmark where that agent errs most.",
+  "brief_source": "41ad6c305400ce3b",
+  "written_at": "2026-12-18T03:10:02.176591+00:00"
+ },
  "ee606b6b721f05fc": {
   "brief": "The paper proposes CF-MoE, a method for training Mixture-of-Experts policies in long-horizon language agents, where each action involves both choosing an expert and generating the action. Instead of giving both decisions the same credit signal as existing agentic-RL methods do, CF-MoE factorizes that credit into a context-conditioned contrast that trains the expert router and a complementary residual that trains action generation. These two signals jointly optimize a contextual router alongside shared and private behavioral experts. Under the original matched budgets, CF-MoE beats PA-MoE in all nine Qwen3 backbone and benchmark combinations across ALFWorld, WebShop and BFCL v4, with mean gains of 3.667 to 13.800 percentage points. On ALFWorld, the authors report that factorization with shrinkage improves success when both methods are given the same local progress information.",
   "brief_source": "ab918b21ca48b603",
@@ -543,6 +548,11 @@
   "brief": "The paper introduces ThinkMorph-MiHa, a single model that learns to reason visually either by generating images itself or by calling external programs that return images, as well as by answering directly or reasoning in text. Every route is demonstrated on the same questions so that route choice is not tied to any one dataset, and a small share of trajectories switch to the other visual route when the first fails. On a navigation benchmark, adding these switching trajectories raised accuracy from 44.7% to 65.2%. With supervised fine-tuning alone, the model reports the highest five-benchmark average among the published models compared. Reinforcement learning with only a final-answer reward then shifts route use toward the visual routes and raises that average further.",
   "brief_source": "a72db2ab0cc00726",
   "written_at": "2026-12-17T06:09:50.240636+00:00"
+ },
+ "efb790ac6bb44987": {
+  "brief": "The study tests whether on-device models can learn new tool-calling from practice, since they often cannot be retrained off-device. Six small models each practised 1,200 multi-turn tasks built on the BFCL tools but not its questions, learning through self-written notes, retrieved examples or LoRA fine-tuning. Models that could not already solve multi-turn tasks learned almost nothing from notes or examples, but fine-tuning did teach them. Fine-tuning gave the largest gains, up to 56 points on unseen practice-like tasks, but these shrank sharply on BFCL, and fine-tuning on expert answers taught every model to call tools even when none fit and cost a reasoning model other skills. Models unable to succeed had to be shown the answer, while models that could succeed gained as much from their own successes on BFCL's multi-turn questions.",
+  "brief_source": "cc47004a93704d3c",
+  "written_at": "2026-12-18T03:10:17.219339+00:00"
  },
  "efdfadea931e99bb": {
   "brief": "The author replayed recorded OpenHands sessions on SWE-bench Verified tasks so both caching-on and caching-off runs received identical requests, using MiniMax-M2.5 and Claude Sonnet 4.6 models. Across 665 agent tasks, 96% of input tokens repeated the previous turn, which is the pattern prefix caching targets. With caching enabled, median time to first token fell from 0.62 seconds to 0.041 seconds, though summed over all requests the speedup was closer to 12x. Total request time dropped only 30%, because reading the prompt was roughly a third of total time, so eliminating it could not cut more than about a third. Cache writes were under 1% of tokens yet consumed 96% of the time when caching was on, since writes are generated one token at a time. A follow-up run of 6 tasks and 206 requests on an H100 with longer prompts was planned to test the effect of prompt length.",
