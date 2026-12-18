@@ -354,6 +354,11 @@
   "brief_source": "5ee7e249bf4ce4a7",
   "written_at": "2026-12-06T09:24:30.125382+00:00"
  },
+ "aa3aca5c48bda4ff": {
+  "brief": "Depth pruning removes whole transformer blocks and then repairs the model, but the choice of which blocks to remove usually relies on damage measured before repair. The authors score each candidate removal by how much it reduces the model's in-context learning ability, which they treat as a proxy for whether the remaining layers can still learn during repair. Across 1.6K prune-and-repair runs on five language models, this probe predicted post-repair quality better than present-damage scores, with a larger gain when demonstrations were used. At 25% removal, the method had the best five-model average under both repair objectives, including ahead of a baseline that briefly fine-tunes every candidate, at a few percent of its pipeline cost. The study also extends to vision-language models, where the authors find that how the pruning budget is split between the vision and language towers determines which capabilities survive repair.",
+  "brief_source": "c7c54014feae261d",
+  "written_at": "2026-12-18T14:08:07.907066+00:00"
+ },
  "aa6dc633b3310628": {
   "brief": "Alibaba has released Qwen4-35B-A3B, a mixture-of-experts model that stores 57 billion parameters on disk, including a 20-billion-parameter n-gram lookup table. That table can sit in system RAM or on an SSD rather than in GPU VRAM, which lowers the hardware needed to run it locally. Only about 3 billion parameters are active per token, and a 2-billion-parameter multi-token prediction module uses speculative decoding to speed generation. At 4-bit quantization the download is about 32GB, with 11.5GB for the table, and the smallest build leaves 20.5GB of weights for the GPU, which fits a 24GB card. Smaller 16GB cards require lower precision or partial offloading to system RAM.",
   "brief_source": "5087293b63133eda",
