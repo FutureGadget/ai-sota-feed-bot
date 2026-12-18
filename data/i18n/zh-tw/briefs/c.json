@@ -284,6 +284,11 @@
   "brief_source": "10c9cb86c4af1efc",
   "written_at": "2026-12-09T17:09:04.591322+00:00"
  },
+ "cda99fbb3887ff1e": {
+  "brief": "schema 讓使用者以純英文描述想要的輸出，再自動產生提示詞與 GBNF 文法。產生的結果可直接在瀏覽器中測試，並能儲存為 MCP 工具或相容 OpenAI 的模型。schema-data 磁碟區會在容器更換與升級之後保留使用者的 schema 與設定，每次都需使用相同的 -v schema-data:/data 參數。若使用 Docker，則以 docker build -f Containerfile -t schema . 指令建置。",
+  "brief_source": "ac5fe52a7609c6fa",
+  "written_at": "2026-12-18T19:10:06.539465+00:00"
+ },
  "cdbc456359295edb": {
   "brief": "完整注意力機制的 KV 快取會隨上下文長度增長，而 Kimi Delta Attention（KDA）將鍵值對壓縮為固定大小的遞迴狀態，但後續更新可能在相關查詢出現前覆寫先前的關聯，影響長距離檢索。研究團隊提出 Kwen，將後訓練的 Qwen3.5 教師模型轉換為全遞迴模型：以一般 KDA 取代 Gated Delta Network（GDN）層，並以擴充狀態的 KDA（ES-KDA）取代完整注意力層，使這些層的遞迴狀態容量加倍。轉換過程會移轉相容的教師投影與 GDN 衰減參數，在教師監督下調適替換的混合層，再對整個模型進行微調。在 2B 與 4B 規模下，轉換後的模型在知識、數學與程式任務上恢復了大部分表現，推理密集型任務的改善則較為緩慢。Kwen 4B 在 RULER 的九項任務、4K 至 128K 六種輸入長度上平均達 96.5%；輸入 128K token 時，請求快取為 131 MiB，Qwen3.5-4B 則為 4,158 MiB，最佳化後的端到端執行速度快 1.65 倍。",
   "brief_source": "2ebecd1c398c3ed9",

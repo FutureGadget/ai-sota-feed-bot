@@ -1,6 +1,6 @@
 {
   "locale": "zh-tw",
-  "updated_at": "2026-12-18T06:10:26.715906+00:00",
+  "updated_at": "2026-12-18T19:10:32.477402+00:00",
   "items": {
     "community:daily:2026-11-29": {
       "source_hash": "1d07b9e449f8bc55ae2abe7a71244441ffbac9b308712ade01831dd41fe42d26",
@@ -533,10 +533,10 @@
       }
     },
     "foundations:llm-cache-integrity": {
-      "source_hash": "b5e2f1a68991b4a3cb139c80fdb620d1b5e79959bee537a707c3800fe4f362e2",
-      "translated_at": "2026-12-06T09:36:31.032623+00:00",
+      "source_hash": "c48df2d6e236523f52117199cf45da68a17f72899a560282b13ce7959715572e",
+      "translated_at": "2026-12-18T19:10:32.477402+00:00",
       "title": "為什麼 LLM 快取會無聲失效？",
-      "summary": "提示詞快取與 KV 快取無論是否真正發揮作用，都會回報成功。設定錯誤的提示詞快取會在不知不覺中增加成本；處理不當的 KV 快取則曾洩漏其他租戶的資料。驗證快取行為應依據實測的命中率與 canary，而非……",
+      "summary": "無論快取是否真正發揮作用，提示詞快取（prompt cache）與 KV 快取都會回報成功。前綴中斷、過早編輯上下文，以及過載時的快取抖動，會悄悄浪費金錢或容量；KV 快取處理不當，甚至曾洩漏其他租戶的資料。請驗證快取……",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
@@ -583,10 +583,10 @@
       }
     },
     "map:agent-cost": {
-      "source_hash": "310d9179bf558153427234b80e26868c38901689b61a7c6b492557a8c1f61216",
-      "translated_at": "2026-12-15T19:13:56.546193+00:00",
+      "source_hash": "e98c49d66457068bf1c5b19195fb30bd18a77ec08e644907388e54ad96e50ed4",
+      "translated_at": "2026-12-18T19:10:32.477402+00:00",
       "title": "AI 代理的 token 成本難以預測，且容易失控",
-      "summary": "自我改進的 harness 搜尋在品質相當的前提下，僅於 15 組方法與基準測試的組合中的 3 組減少了 token 用量",
+      "summary": "一款在各個推理層級上訓練的 LoRA harness 轉接器，使每個成功解決的程式開發任務所產生的輸出 token 減少 21%",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
@@ -603,10 +603,10 @@
       }
     },
     "map:agent-latency": {
-      "source_hash": "bc93cce2fa2fae77719cf84498963b66da7ec45bbafb6d8dda2830cea528117b",
-      "translated_at": "2026-12-16T19:10:42.495596+00:00",
+      "source_hash": "cc351f9a99b0f6444fbfbda915da5f9949668e560defe81570b5c2259b70551a",
+      "translated_at": "2026-12-18T19:10:32.477402+00:00",
       "title": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴",
-      "summary": "在 AMD Radeon 上，vLLM 的預設注意力後端在 32K 上下文長度下，可能讓 64 個運算單元中的 60 個處於閒置狀態",
+      "summary": "vLLM Ascend 可逐層即時遷移高負載的 MoE 專家，且不會使 decode 階段停滯",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
@@ -623,20 +623,40 @@
       }
     },
     "map:agent-observability": {
-      "source_hash": "4511ae998e135da63d0fe66aaa0d3a91d8677bce5d8b21949ebe67de9eba4f5c",
-      "translated_at": "2026-12-16T19:10:42.495596+00:00",
+      "source_hash": "b8f7c23dec07bf0ecb9c6be3596dff51610f25978fa3c09034bec92f02815002",
+      "translated_at": "2026-12-18T19:10:32.477402+00:00",
       "title": "你看不出代理為何做出那些行為",
-      "summary": "透過保存的程式碼代理工作階段，得以解釋一次在出現 339 個錯誤、成本達 9 倍後仍通過的執行",
+      "summary": "遙測資料漏掉了隱蔽的攻擊：19 個偵測器中表現最好的一個，分辨攻擊成功與遭到阻擋的比率僅 6.7%",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
       }
     },
     "map:agent-orchestration": {
-      "source_hash": "9b0f943adf84ed8e4c77470a5baee19174f2b14284e1d21f74f8e79655bf8501",
-      "translated_at": "2026-12-16T19:10:42.495596+00:00",
+      "source_hash": "b55bbafe119d6a63aeacae84845ae689f5fec4bf25bc44a4af857e72cb697e02",
+      "translated_at": "2026-12-18T19:10:32.477402+00:00",
       "title": "編排模式：拓撲、交接與 harness",
-      "summary": "GitHub 的 Agent Host Protocol 將 AI 代理工作階段從編輯器移出，改由主機端承載",
+      "summary": "Databricks 以 meta-harness 運行 700 多座代理式軟體工廠，單月合併 4 萬 6,000 筆 PR",
+      "origin": {
+        "title": "artifact",
+        "summary": "claude-sonnet-5-5"
+      }
+    },
+    "map:context-compaction": {
+      "source_hash": "ef13b1c3dc896ff6edaebbd9241e18e34082870b4a3277d49ff992b40734c30f",
+      "translated_at": "2026-12-18T19:10:32.477402+00:00",
+      "title": "上下文壓縮：摘要、壓縮並策劃工作集",
+      "summary": "壓縮（compaction）可能會把代理剛重新讀取的檔案逐出上下文，導致無限迴圈；六個已發布的 harness 皆可重現此問題",
+      "origin": {
+        "title": "artifact",
+        "summary": "claude-sonnet-5-5"
+      }
+    },
+    "map:prompt-injection": {
+      "source_hash": "98aa14ba633cd86101e5c3b8bb6be669db9fe826a278a694aeeab8465ad8c99f",
+      "translated_at": "2026-12-18T19:10:32.477402+00:00",
+      "title": "不受信任的輸入與工具可能劫持 AI 代理",
+      "summary": "OpenAI 的 AI 代理授權設計由各服務針對每次請求核發授權，而非採用共用的服務帳號",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
