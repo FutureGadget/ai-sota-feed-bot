@@ -6,14 +6,14 @@ status: active
 obstacles: [agent-memory]
 related_storylines: []
 evidence: []
-updated: 2026-12-12
+updated: 2026-12-18
 themes:
   - key: curating-the-working-set
     title: Curating what stays in context
     summary: Compaction is becoming one step in a curation discipline that trims tool output at the input boundary, consolidates stored memory, and loads instructions only when needed.
   - key: compaction-safety
     title: The compactor as a safety surface
-    summary: Summaries can silently drop safety constraints, carry instructions the model wrote itself, or preserve wrong values the agent recorded, so compaction output needs the same distrust as any untrusted input.
+    summary: Summaries can drop safety constraints, carry self-written instructions, preserve wrong values, or evict files in a loop, so compaction output needs the distrust of untrusted input and a no-progress guard.
   - key: skipping-compaction
     title: Skipping compaction with bigger windows, dispatch, or digests
     summary: 1M-token windows, sub-agent fan-out, and model-free digests that drop old tool output let long runs avoid LLM compaction, but none carries memory across sessions.
@@ -39,13 +39,13 @@ the persistent store (offload the full history to an archive or
 **Compaction is moving into the KV cache.** Instead of summarizing history,
 serving-layer methods drop or mask cache segments without re-prefilling the
 kept context, or store compact hidden states and decode them back into KV.
-These skip the lossy rewrite step, but reported gains are mostly from
-preprints on single benchmarks.
+Gains so far come mostly from single-benchmark preprints.
 
-**Frequent compaction costs less accuracy than feared.** NVIDIA reports 16K
-contexts with frequent compaction lose little accuracy, and learning from
-past sessions in a repo cut coding-agent cost 18-31%. Stale context is the
-bigger hazard: obsolete TODOs and docs pull agents into side-quests.
+**Frequent compaction costs less accuracy than feared, but timing sets the
+bill.** NVIDIA reports 16K contexts with frequent compaction lose little
+accuracy. Each edit breaks the prefix cache, though: eager masking paid
+1.6-2.3x more for input than a schedule priced against cache rent. Stale
+context is the bigger accuracy hazard.
 
 **The compactor is a safety surface.** Summaries can drop governance
 constraints, a false approval in a handoff summary can cause unauthorized
@@ -54,6 +54,9 @@ still holds the error. Compaction also preserves wrong values as faithfully
 as right ones, and agents keep following a record after it is silently
 edited. Pin permissions and hard limits outside the compactible window,
 treat summary output as untrusted, and check held state against its source.
+Compaction can also livelock: a summary that leaves too little room evicts the
+file the agent just reread, in six released harnesses; a no-progress monitor
+stops it.
 
 **Skipping compaction is a real option for some runs.** Native 1M-token
 windows, recursive dispatch over context chunks, and model-free digests that
@@ -61,9 +64,8 @@ drop old tool output (about 62% of tokens in one harness) avoid the lossy
 step, but none carries state between sessions or replaces durable memory.
 
 The open problem is fidelity: knowing what a summary lost before a later step
-needs it. Keeping a lossless archive behind each preview turns that loss into a
-retrieval problem (Strands reports 46% fewer input tokens and no overflow
-crashes), but measuring compaction loss per task is still mostly manual.
+needs it. A lossless archive behind each preview turns that loss into a
+retrieval problem, but measuring loss per task is still mostly manual.
 
 ## Trade-offs
 Cheap on infra (no external store) and keeps everything the model needs in

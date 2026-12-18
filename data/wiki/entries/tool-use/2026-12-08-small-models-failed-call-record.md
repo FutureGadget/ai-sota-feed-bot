@@ -1,7 +1,7 @@
 ---
 title: "How small local models react to a failed tool call follows model family, not size"
 date: 2026-12-08
-theme: calling-reliability
+theme: tool-failures
 evidence: [141348233962bed3]
 also: [agent-reliability]
 ---

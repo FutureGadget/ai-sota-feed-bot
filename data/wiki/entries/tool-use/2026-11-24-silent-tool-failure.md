@@ -1,7 +1,7 @@
 ---
 title: "Under injected tool faults, agents recovered correctly 19-68% of the time and fabricated in 6-26% of runs"
 date: 2026-11-24
-theme: calling-reliability
+theme: tool-failures
 evidence: [aab56d32e7581342]
 also: [agent-reliability]
 ---

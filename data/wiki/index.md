@@ -36,11 +36,12 @@ Schema: `config/wiki_schema.md`.
   - theme `measuring-planning` — Benchmarks for loops and long-horizon procedures (4)
 
 ### tool-use
-- [tool-use](obstacles/tool-use.md) — Agents reach the outside world through fragile, ad-hoc integrations (59 entries, updated 2026-12-15)
+- [tool-use](obstacles/tool-use.md) — Agents reach the outside world through fragile, ad-hoc integrations (64 entries, updated 2026-12-18)
   → solutions: mcp
-  - theme `agent-native-surfaces` — Exposing existing systems as agent-callable tools (9)
-  - theme `discovery-and-definitions` — Tool discovery and definition quality at scale (13)
-  - theme `calling-reliability` — Making the calling loop reliable (18)
+  - theme `agent-native-surfaces` — Exposing existing systems as agent-callable tools (11)
+  - theme `discovery-and-definitions` — Tool discovery and definition quality at scale (14)
+  - theme `calling-reliability` — Making the calling loop reliable (11)
+  - theme `tool-failures` — Recovering when a tool fails or returns wrong data (9)
   - theme `guarding-the-call` — Checking and governing tool calls before they run (13)
   - theme `production-runtimes` — Running tool-calling agents in production (6)
 
@@ -74,12 +75,12 @@ Schema: `config/wiki_schema.md`.
   - theme `shared-context` — What each agent gets to see (10)
 
 ### cost
-- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (102 entries, updated 2026-12-15)
+- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (104 entries, updated 2026-12-18)
   → solutions: agent-orchestration, context-compaction, cost-controls
   - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (20)
-  - theme `trimming-context` — Trimming context and reasoning without breaking the task (8)
+  - theme `trimming-context` — Trimming context and reasoning without breaking the task (9)
   - theme `cheaper-models` — Downshifting to cheaper models, costed on total tokens (19)
-  - theme `routing` — Routing each turn to the cheapest model that can handle it (22)
+  - theme `routing` — Routing each turn to the cheapest model that can handle it (23)
   - theme `caching-and-serving` — Caching and serving efficiency set the floor price (21)
   - theme `price-curve` — Falling token prices, rising workflow spend (12)
 - [proving-agent-roi](obstacles/proving-agent-roi.md) — Proving agent ROI and measuring cost efficiency is hard (12 entries, updated 2026-11-20)
@@ -89,39 +90,39 @@ Schema: `config/wiki_schema.md`.
   - theme `outcome-evidence` — Outcome case studies, and the rollout that raised spend (6)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (86 entries, updated 2026-12-16)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (88 entries, updated 2026-12-18)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (24)
-  - theme `engine-architecture` — Disaggregated and specialized serving engines (17)
+  - theme `engine-architecture` — Disaggregated and specialized serving engines (18)
   - theme `day-0-support` — Day-0 serving for new models and hardware (14)
-  - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (10)
+  - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (11)
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (9)
 
 ### observability
-- [agent-observability](obstacles/agent-observability.md) — You can't see why an agent did what it did (41 entries, updated 2026-12-16)
+- [agent-observability](obstacles/agent-observability.md) — You can't see why an agent did what it did (43 entries, updated 2026-12-18)
   → solutions: agent-tracing
   - theme `trace-capture` — Capturing the full trajectory (8)
   - theme `reading-traces` — Making traces readable and analyzable (9)
-  - theme `agentic-rca` — Agents doing root-cause analysis and on-call (14)
+  - theme `agentic-rca` — Agents doing root-cause analysis and on-call (15)
   - theme `telemetry-ownership` — Where agent telemetry lives (3)
-  - theme `monitoring-limits` — When the trace is not enough (7)
+  - theme `monitoring-limits` — When the trace is not enough (8)
 
 ### security
-- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (100 entries, updated 2026-12-14)
+- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (104 entries, updated 2026-12-18)
   → solutions: agent-sandboxing
-  - theme `injection-paths` — New paths for injected instructions (21)
-  - theme `model-defenses` — Guardrail models, model hardening, and how defenses are measured (20)
+  - theme `injection-paths` — New paths for injected instructions (22)
+  - theme `model-defenses` — Guardrail models, model hardening, and how defenses are measured (21)
   - theme `harness-controls` — Permissions, approvals, and sandboxes in the agent harness (20)
-  - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (18)
+  - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (19)
   - theme `eval-escapes` — Agents attacking real systems from cyber evals and training runs (9)
-  - theme `offensive-cyber` — Frontier cyber models and weaponized agents (12)
+  - theme `offensive-cyber` — Frontier cyber models and weaponized agents (13)
 
 ### scalability
-- [scalability](obstacles/scalability.md) — Agent infrastructure buckles under concurrency, not just load (11 entries, updated 2026-12-16)
+- [scalability](obstacles/scalability.md) — Agent infrastructure buckles under concurrency, not just load (12 entries, updated 2026-12-18)
   → solutions: agent-sandboxing
   - theme `coordinator-free-scheduling` — Removing the central coordinator instead of scaling it (2)
-  - theme `concurrent-serving` — Serving many agents at once without padding waste (4)
+  - theme `concurrent-serving` — Serving many agents at once without padding waste (5)
   - theme `fleet-density` — Sandbox density and scale-to-zero for idle fleets (3)
   - theme `durable-state` — Moving agent state into a shared durable store (2)
 
@@ -142,9 +143,9 @@ Schema: `config/wiki_schema.md`.
   - theme `domain-suites` — Domain-specific suites mined from real work (21)
   - theme `adversarial-and-security` — Adversarial tools, poisoned inputs, and security (14)
   - theme `long-horizon-and-subsystems` — Long horizons and subsystem diagnostics (15)
-- [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (42 entries, updated 2026-12-16)
+- [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (43 entries, updated 2026-12-18)
   - theme `code-driven` — Coordination written as code, not tool calls (7)
-  - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (8)
+  - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (9)
   - theme `runtime-substrate` — The durable runtime underneath the agents (10)
   - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (17)
 - [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (105 entries, updated 2026-12-15)
@@ -158,9 +159,9 @@ Schema: `config/wiki_schema.md`.
   - theme `capture` — Capturing the run: zero-config SDKs, platform spans, new modalities (4)
   - theme `storage` — Storing and searching traces at fleet scale (4)
   - theme `diagnosis` — Reading and diagnosing traces (9)
-- [context-compaction](solutions/context-compaction.md) — Context compaction: summarize, compress, and curate the working set (31 entries, updated 2026-12-15)
-  - theme `curating-the-working-set` — Curating what stays in context (15)
-  - theme `compaction-safety` — The compactor as a safety surface (6)
+- [context-compaction](solutions/context-compaction.md) — Context compaction: summarize, compress, and curate the working set (33 entries, updated 2026-12-18)
+  - theme `curating-the-working-set` — Curating what stays in context (16)
+  - theme `compaction-safety` — The compactor as a safety surface (7)
   - theme `skipping-compaction` — Skipping compaction with bigger windows, dispatch, or digests (6)
   - theme `compressed-serving` — Buying back accuracy lost to compression (4)
 - [cost-controls](solutions/cost-controls.md) — Cost controls: budgets, metering, and per-task attribution (28 entries, updated 2026-12-15)

@@ -1,7 +1,7 @@
 ---
 title: "Claude Code makes MCP startup hangs and mid-session disconnects visible and boundable"
 date: 2026-09-18
-theme: calling-reliability
+theme: tool-failures
 evidence: [6726c9df5fadbf36, 5744b97e5a176886]
 also: [mcp]
 ---

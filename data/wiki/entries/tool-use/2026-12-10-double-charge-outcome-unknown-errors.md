@@ -1,7 +1,7 @@
 ---
 title: "Rewording a 500 error as outcome-unknown, check status first cut duplicate payments from 12 of 12 to 0 of 12"
 date: 2026-12-10
-theme: calling-reliability
+theme: tool-failures
 evidence: [5826d902011fdcf4]
 also: [agent-reliability]
 ---

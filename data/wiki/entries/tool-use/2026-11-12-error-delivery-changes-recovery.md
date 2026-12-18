@@ -1,7 +1,7 @@
 ---
 title: "Where a tool error lands in the conversation changes whether the model retries, fixes, or quits"
 date: 2026-11-12
-theme: calling-reliability
+theme: tool-failures
 evidence: [41573f419013b0c4]
 ---
 A paper holds the error text fixed and varies its placement, guidance, retained history, and turn structure across 13 open models from 3B to 70B parameters.

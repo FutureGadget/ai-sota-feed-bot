@@ -1,7 +1,7 @@
 ---
 title: "Generic recovery advice after a tool fault cut agent success 8.3 points; a tested policy added about 10"
 date: 2026-11-17
-theme: calling-reliability
+theme: tool-failures
 evidence: [b9f35f290ebb4bb0]
 also: [agent-benchmarks]
 ---
