@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-18",
+  "title": "What happened in AI: Dec 18, 2026",
+  "generated_at": "2026-12-19T18:05:00Z",
+  "intro": [
+    "Agent tools are getting better at closing their own loops: LangSmith rebuilt its CLI around clear recovery steps and one-call workflows, reporting 30–78% fewer tokens on its debugging benchmark. Several new projects also make agent work easier to verify, from checking claimed completions against tool logs to testing memory against raw history.",
+    "On the serving side, SageMaker can now rank deployments against explicit latency, throughput, or cost targets. vLLM described ways to use mixed GPU generations for training and rebalance skewed MoE traffic, while OpenAI added full-duplex video to GPT-Live-1.2 and its API."
+  ],
+  "highlights": [
+    "LangSmith says its named debugging commands used 30–78% fewer tokens than raw API calls in its benchmark.",
+    "A Qwen4 harness adapter matched the base model's 69.3% solve rate at high reasoning effort with 21% fewer output tokens per solved attempt.",
+    "SageMaker inference recommendations now find the lowest-cost deployment that meets a numeric latency, throughput, or cost target.",
+    "GPT-Live-1.2 brings full-duplex video to the OpenAI API, so audio and video can be processed together in real time."
+  ],
+  "article_count": 47,
+  "categories": [
+    {
+      "name": "Agent tools that close the loop",
+      "slug": "agent-tools",
+      "summary": "The useful agent interface is becoming more explicit: tools explain how to recover, batch common jobs, and expose identity and operational signals.",
+      "articles": [
+        {
+          "title": "Building a CLI for coding agents",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+          "published": "2026-12-18T01:20:00+00:00",
+          "summary": "LangSmith says its redesigned CLI gives agents actionable errors, meaningful exit codes, safe retries, predictable output, and one-call debugging commands. Its named debugging commands used 30–78% fewer tokens than the raw API command in its benchmark."
+        },
+        {
+          "title": "Building Agent Tools at Scale",
+          "source": "hackernews_ai",
+          "url": "https://nango.dev/blog/building-agent-tools-at-scale/",
+          "published": "Fri, 18 Dec 2026 14:20:53 +0000",
+          "summary": "Nango says its agentic tool-generation pipeline shipped more than 17,000 API tools in three weeks. The company says it previously took about an hour to build and ship each tool by hand."
+        },
+        {
+          "title": "QCon AI NY 2026 - When Software Becomes a User: Identity and Authorization for Agents in Production",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 18 Dec 2026 16:18:00 GMT",
+          "summary": "An OpenAI security keynote argued that production identity systems must account for agents acting for multiple users, spawning subagents, and running unattended for hours. The talk focuses on authorization boundaries for software acting as a user."
+        },
+        {
+          "title": "Using Lakebase to make Lakebase more reliable",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
+          "published": "Fri, 18 Dec 2026 14:21:30 GMT",
+          "summary": "Databricks describes using agents to investigate Lakebase reliability issues that fall below paging thresholds, so engineers can find and fix smaller problems without manually searching logs."
+        },
+        {
+          "title": "Eggshell – Agent memory as an incremental work cache, zero LLM calls (Lean 4)",
+          "source": "hackernews_ai",
+          "url": "https://github.com/momonpya/eggshell",
+          "published": "Thu, 17 Dec 2026 23:17:47 +0000",
+          "summary": "Eggshell stores source excerpts, tool output, file locations, and dependency hashes in a local cache, aiming to reuse verified work across coding-agent sessions without generative LLM calls."
+        }
+      ]
+    },
+    {
+      "name": "Test agents against evidence",
+      "slug": "agent-evaluation",
+      "summary": "New eval and observability projects focus on checking outcomes and cost, not trusting an agent’s final message.",
+      "articles": [
+        {
+          "title": "How to eval your coding agents",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/how-to-eval-your-coding-agents",
+          "published": "2026-12-17T18:30:00+00:00",
+          "summary": "Warp's guide argues that coding-agent evaluations should verify task outcomes in an isolated environment and make failures reproducible, rather than scoring only the agent's narrative. It presents an evaluation workflow for teams building software factories."
+        },
+        {
+          "title": "Show HN: Aitopsy, verify coding-agent claims against tool results",
+          "source": "hackernews_ai",
+          "url": "https://github.com/jfmaes/aitopsy",
+          "published": "Fri, 18 Dec 2026 20:45:48 +0000",
+          "summary": "Aitopsy checks coding-agent completion claims against recorded tool results and mirrors 15 transcript formats into searchable local records. It exposes the records through read-only MCP and says it has no third-party runtime dependencies."
+        },
+        {
+          "title": "Show HN: MemROI – Is agent memory cheaper than pasting the raw history?",
+          "source": "hackernews_ai",
+          "url": "https://github.com/sl4m3/memroi",
+          "published": "Fri, 18 Dec 2026 13:03:27 +0000",
+          "summary": "MemROI compares 12 agent-memory systems with three baselines on recall of 110 facts. Its author reports that some systems did worse than using no memory, while 9 of 12 cost more than passing the raw history."
+        },
+        {
+          "title": "Show HN: AI Code Review – open-source PR reviewer where a verifier argues back",
+          "source": "hackernews_ai",
+          "url": "https://hemanth1999k.github.io/ai-code-review/",
+          "published": "Fri, 18 Dec 2026 02:37:38 +0000",
+          "summary": "An open-source code-review demo assigns separate agents to review jobs and asks another model to challenge serious findings. In one demo pull request with deliberate security bugs, the author reports 31 lookups and a $0.31 cost; the demonstration is not a broader benchmark."
+        },
+        {
+          "title": "0prompt – Automated red-teaming, prompt injection, for LLM endpoints",
+          "source": "hackernews_ai",
+          "url": "https://github.com/12123124/0prompt",
+          "published": "Fri, 18 Dec 2026 00:26:19 +0000",
+          "summary": "0prompt generates and adapts prompt-injection tests within a fixed budget, then records reproducible findings. It is an early project tested against a local mock endpoint, so the results do not yet establish performance against real providers."
+        }
+      ]
+    },
+    {
+      "name": "Models add new agent interfaces",
+      "slug": "models-agent-interfaces",
+      "summary": "One release targets more efficient coding-agent reasoning; another makes live perception available to developers through an API.",
+      "articles": [
+        {
+          "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "Hugging Face reports that its Qwen4-35B-A3B Pi harness adapter solved 69.3% of SWE-bench Pro Hard tasks at high reasoning effort, matching the base model at high while using 21% fewer output tokens per solved attempt than the base at low. Results are avg@3, and the token comparison uses tasks solved by every compared model."
+        },
+        {
+          "title": "Introducing GPT-Live-1.2 with full-duplex video",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+          "summary": "GPT-Live-1.2 adds native full-duplex video: the model can listen, speak, and see at once. OpenAI says developers can use it through the API, and the model can process live camera or shared-screen input while speaking; the launch also adds 10 API voices."
+        },
+        {
+          "title": "How we built Intelligent UI in ChatGPT",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+          "summary": "OpenAI describes an interface that adapts ChatGPT's response format to the user's task, shifting beyond text when a visual or interactive answer fits better. The article explains the product design but does not give a standalone developer API or benchmark result."
+        }
+      ]
+    },
+    {
+      "name": "Measure serving against the SLO",
+      "slug": "serving-slo",
+      "summary": "Serving tools are moving from “fastest” or “cheapest” toward explicit workload targets and better use of available accelerators.",
+      "articles": [
+        {
+          "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "published": "Fri, 18 Dec 2026 18:44:55 +0000",
+          "summary": "SageMaker inference recommendations now accept numeric latency, throughput, or cost targets, mark each measured configuration MET or NOT_MET, and rank qualifying options by cost. AWS says the benchmark runs on real instances and incurs normal SageMaker charges."
+        },
+        {
+          "title": "Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "vLLM describes training on GB200 GPUs while using H200s for rollout generation, with techniques intended to reduce mismatch between training and inference. The post targets clusters that have a mixed GPU pool rather than enough of one latest-generation accelerator."
+        },
+        {
+          "title": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "vLLM Ascend's asynchronous expert-parallel load balancing addresses skewed MoE traffic, where popular experts can stall a cluster while other NPUs sit idle. The approach moves balancing work off the critical path to reduce the effect of the slowest device."
+        },
+        {
+          "title": "OpenAI and Etched say AI models optimized a Kimi-K3 kernel to 97% of roofline in 28 hours",
+          "source": "search_cn_open_weight_labs",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5aWjNKMjJNX2J4VUN1b2hoZEQ5dWpRQVBkR2EtUmpCT1drWVBYSHd3WG9YREdOZFF2S1U3cjZSLWZ2eG5sMktmOTF4dVFxclVGaGZ6NWxNZk4tTW1ZZlNIYWRfVUUxUlcxZ2xZUzBXNUFDR0JMRXVv?oc=5",
+          "published": "Fri, 18 Dec 2026 22:39:36 GMT",
+          "summary": "OpenAI and Etched report that models helped optimize a Kimi-K3 kernel to 97% of the hardware roofline in 28 hours. The result is a vendor-reported kernel-development demonstration, not a general serving benchmark."
+        }
+      ]
+    }
+  ]
+}

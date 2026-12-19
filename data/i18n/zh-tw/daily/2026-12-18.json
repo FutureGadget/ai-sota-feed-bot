@@ -1,0 +1,131 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-18",
+  "source_hash": "7537f3e62ce64844b882d8460ee7a17c037942c34fb0b14cc309c5b7bc227deb",
+  "translated_at": "2026-12-19T18:25:09Z",
+  "model": "GPT-6",
+  "review_status": "machine",
+  "title": "12月18日 AI 每日回顧：代理開始驗證成果",
+  "intro": [
+    "AI 代理工具開始幫助代理自行完成工作。LangSmith 重做 CLI，讓錯誤訊息指出修復方式，並用單一指令完成常見除錯工作；該公司表示，命名除錯指令在自家基準測試中減少 30–78% token。其他新專案則利用工具紀錄核對代理的完成聲明，並比較記憶系統與原始對話的效果。",
+    "推論服務方面，SageMaker 現在能依延遲、吞吐量或成本的數值目標，排序符合條件的部署方案。vLLM 說明如何混用不同世代 GPU 訓練，以及如何分散 MoE 流量。OpenAI 則讓 GPT-Live-1.2 與 API 支援全雙工即時影像。"
+  ],
+  "highlights": [
+    "LangSmith 表示，命名除錯指令比直接呼叫 API 少用 30–78% token。",
+    "Qwen4 harness adapter 在高推理強度下維持 69.3% 解題率，每次成功嘗試的輸出 token 減少 21%。",
+    "SageMaker 推論建議現在能找出符合延遲、吞吐量或成本數值目標的最低成本部署方案。",
+    "GPT-Live-1.2 將全雙工即時影像帶進 OpenAI API，可同時處理音訊與影像。"
+  ],
+  "categories": [
+    {
+      "name": "讓代理自行完成工作的工具",
+      "summary": "代理介面逐漸明確：指出錯誤後的復原方式、整合常見工作，並揭露權限與營運狀態。",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+          "title": "打造程式代理使用的 CLI",
+          "summary": "LangSmith 重做 CLI，加入能說明原因與下一步的錯誤訊息、有意義的結束代碼、安全重試、可預測輸出，以及單次呼叫即可完成的除錯指令。該公司表示，自家基準測試中的命名除錯指令比直接呼叫 API 少用 30–78% token。"
+        },
+        {
+          "url": "https://nango.dev/blog/building-agent-tools-at-scale/",
+          "title": "大規模打造代理工具",
+          "summary": "Nango 表示，代理式工具產生流程在三週內推出超過 17,000 個 API 工具。該公司指出，以前手動打造並發布每個工具約需一小時。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "代理在正式環境中的身分與授權",
+          "summary": "OpenAI 資安主管在主題演講中指出，身分系統必須處理代理代表多位使用者行動、建立子代理，以及連續數小時無人監督執行的情況。演講探討代表使用者行動的軟體應有何種授權界線。"
+        },
+        {
+          "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
+          "title": "用代理提升 Lakebase 可靠性",
+          "summary": "Databricks 說明如何讓代理調查尚未達到告警門檻的 Lakebase 問題，協助工程師找出並修復較小規模的異常，不必手動翻查紀錄。"
+        },
+        {
+          "url": "https://github.com/momonpya/eggshell",
+          "title": "Eggshell：將代理記憶當成增量工作快取",
+          "summary": "Eggshell 將原始碼摘錄、工具輸出、檔案位置與相依性雜湊存入本機快取，目標是在不同程式代理工作階段間重用已驗證的成果，不需生成式 LLM 呼叫。"
+        }
+      ]
+    },
+    {
+      "name": "用證據驗證代理",
+      "summary": "新的評估與觀測工具著重確認實際成果和成本，不再只依賴代理的最後回覆。",
+      "articles": [
+        {
+          "url": "https://www.warp.dev/blog/how-to-eval-your-coding-agents",
+          "title": "如何評估程式代理",
+          "summary": "Warp 建議在隔離環境中驗證任務成果，並確保錯誤能重現，而不是只評分代理自己的工作說明。文章介紹打造軟體工廠的團隊可採用的評估流程。"
+        },
+        {
+          "url": "https://github.com/jfmaes/aitopsy",
+          "title": "Show HN：Aitopsy 依工具結果核對代理聲明",
+          "summary": "Aitopsy 會比對程式代理的完成聲明與工具紀錄，並將 15 種對話紀錄格式轉成可搜尋的本機資料。它透過唯讀 MCP 提供資料，並表示執行時不需第三方相依套件。"
+        },
+        {
+          "url": "https://github.com/sl4m3/memroi",
+          "title": "Show HN：MemROI 比較代理記憶與原始對話成本",
+          "summary": "MemROI 以回想 110 項事實為測試，比較 12 種代理記憶系統和 3 種基準方案。作者表示，部分系統的表現不如完全不使用記憶，12 種系統中有 9 種的成本高於傳入原始對話。"
+        },
+        {
+          "url": "https://hemanth1999k.github.io/ai-code-review/",
+          "title": "Show HN：讓驗證模型反駁的開源程式碼審查",
+          "summary": "這個開源程式碼審查示範讓不同代理分工檢查，再由另一個模型挑戰重要發現。作者表示，在一個刻意植入安全漏洞的示範 PR 中，系統查詢 31 次，成本為 $0.31；這不是大型基準測試。"
+        },
+        {
+          "url": "https://github.com/12123124/0prompt",
+          "title": "0prompt：自動對 LLM 端點進行紅隊測試",
+          "summary": "0prompt 在固定預算內產生並調整提示詞注入測試，再保存可重現的結果。這仍是早期專案，只在本機模擬端點測試過，因此尚未證明能應付實際服務供應商。"
+        }
+      ]
+    },
+    {
+      "name": "模型帶來新的代理介面",
+      "summary": "一款 adapter 降低程式代理的推理成本，另一款模型則透過 API 提供即時視覺輸入。",
+      "articles": [
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "title": "Qwen4 harness adapter 支援不同推理強度",
+          "summary": "Hugging Face 表示，Qwen4-35B-A3B Pi harness adapter 在 SWE-bench Pro Hard 高推理強度下解題率為 69.3%。這與基礎模型的高推理強度相同，且每次成功嘗試的輸出 token 比基礎模型低推理強度少 21%。結果採 avg@3；token 比較只計入所有模型都解出的題目。"
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "title": "GPT-Live-1.2 支援全雙工影像",
+          "summary": "GPT-Live-1.2 原生支援全雙工即時影像，可同時聆聽、說話與觀看。OpenAI 表示，開發者可透過 API 使用，也能在對話中處理即時相機畫面或共享螢幕；API 另新增 10 種語音。"
+        },
+        {
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "title": "ChatGPT 智慧介面的打造方式",
+          "summary": "OpenAI 說明 ChatGPT 如何依任務切換回答形式，在文字、視覺和互動式呈現之間調整。文章聚焦產品設計，沒有提供獨立的開發者 API 或基準測試結果。"
+        }
+      ]
+    },
+    {
+      "name": "依 SLO 衡量推論服務",
+      "summary": "推論服務工具開始依照明確的工作負載目標和可用加速器選擇方案，不再只追求最快或最便宜。",
+      "articles": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "title": "為 SageMaker 推論建議設定數值目標",
+          "summary": "SageMaker 推論建議現在可接受延遲、吞吐量或成本的數值目標，將每項實測組態標記為 MET 或 NOT_MET，再依成本排序符合條件的方案。AWS 表示，基準測試會在實際執行個體上進行，並按一般 SageMaker 費率收費。"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+          "title": "在混合 NVIDIA GPU 上執行低落差 RL",
+          "summary": "vLLM 說明如何在 GB200 GPU 上訓練，並以 H200 產生 rollout，也介紹降低訓練與推論落差的方法。這套做法面向 GPU 世代混用、無法取得足量最新加速器的叢集。"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+          "title": "vLLM Ascend 非同步 EPLB，避免單一 NPU 拖慢 MoE",
+          "summary": "vLLM Ascend 的非同步 expert parallelism 負載平衡要處理 MoE 流量不均的問題：熱門專家可能讓部分 NPU 過載，其他裝置卻閒置。該方法將平衡工作移出關鍵路徑，降低最慢裝置造成的影響。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5aWjNKMjJNX2J4VUN1b2hoZEQ5dWpRQVBkR2EtUmpCT1drWVBYSHd3WG9YREdOZFF2S1U3cjZSLWZ2eG5sMktmOTF4dVFxclVGaGZ6NWxNZk4tTW1ZZlNIYWRfVUUxUlcxZ2xZUzBXNUFDR0JMRXVv?oc=5",
+          "title": "OpenAI 與 Etched 稱 28 小時將 Kimi-K3 kernel 推至 97%",
+          "summary": "OpenAI 與 Etched 表示，模型協助在 28 小時內將 Kimi-K3 kernel 最佳化至硬體 roofline 的 97%。這是廠商展示的 kernel 開發成果，不是通用推論基準測試。"
+        }
+      ]
+    }
+  ],
+  "description": "LangSmith 表示 CLI 除錯 token 減少 30–78%；Qwen4 adapter 則以更少 token 維持 69.3% 解題率。"
+}
