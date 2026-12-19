@@ -2,128 +2,110 @@
 
 Focus: AI Platform Engineering
 
-## 1. DeftHand: An all-purpose phone agent: describe what you want and it operates your phone, or automate repeat work with rules and macros
+## 1. bob: A 3D modeling, lighting and path-tracing engine for AI agents, in one 1.03 MB file
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/Joker-x-dev/DeftHand
-- Score: 3.584 | Reliability: 1.0
+- URL: https://github.com/Bndrwe/bob
+- Score: 4.726 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. creator-distill: Distill a YouTube creator's channel into a reusable, updatable Markdown knowledge base for AI agents
+## 2. ai-motion-studio: All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio tools wired for coding agents
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/n4wmachine/creator-distill
-- Score: 3.574 | Reliability: 1.0
+- URL: https://github.com/gmidave/ai-motion-studio
+- Score: 4.207 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 3. Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb
-- Score: 3.029 | Reliability: 1.0
+## 3. OpenAI at QCon AI NY 2026: How AI Reshapes Organizations
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/openai-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 3.582 | Reliability: 1.0
 - Why it matters: 
 
-## 4. From Relevance to Decision Value: Low-Overhead Trajectory-Grounded Memory Valuation and Selection for LLM Agents
+## 4. Modelling Templates: an open, object-oriented modelling language for engineers and agents
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.29081v1
-- Score: 2.806 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
+- URL: http://arxiv.org/abs/2612.29043v1
+- Score: 2.848 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
 
-## 5. GitLab Demonstrates Governed Agentic Engineering Across the Software Development Lifecycle
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/gitlab-agentic-engineering-sdlc/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.529 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
+## 5. Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
+- Score: 2.423 | Reliability: 1.0
+- Why it matters: 
 
-## 6. Curse of Corpus: Do Models Reason Beyond Counting and Composition?
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.29403v1
-- Score: 2.317 | Reliability: 1.0
+## 6. How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day
+- Type: news | Source: github_blog_ai_ml
+- URL: https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/
+- Score: 2.349 | Reliability: 1.0
+- Why it matters: 
+
+## 7. On Post-Hoc Dimensionality Reduction of Text Embeddings
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.29450v1
+- Score: 2.299 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 7. Joint Discrete Diffusion
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.29437
-- Score: 2.31 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
+## 8. WAMology: What Matters in World Action Modeling
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.29375v1
+- Score: 2.293 | Reliability: 1.0
+- Why it matters: 
 
-## 8. raven-1: a model for evaluating agent trajectories
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories
-- Score: 2.212 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 9. Testing for coding agents
-- Type: opinion | Source: x_addyosmani
-- URL: https://x.com/addyosmani/status/2133821323004760171
-- Score: 2.091 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, claude code.
-
-## 10. Gemini Decision 2: A frontier decision model
+## 9. Gemini Decision 2: A frontier decision model
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/
-- Score: 2.059 | Reliability: 1.0
+- Score: 2.074 | Reliability: 1.0
 - Why it matters: 
 
-## 11. To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.29341v1
-- Score: 2.304 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 10. Testing for coding agents
+- Type: opinion | Source: x_addyosmani
+- URL: https://x.com/addyosmani/status/2133821323004760171
+- Score: 2.066 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, claude code.
 
-## 12. Kwen: From Post-Trained Qwen to Fixed-State Recurrence
+## 11. Kwen: From Post-Trained Qwen to Fixed-State Recurrence
 - Type: paper | Source: arxiv_cn_open_weight_reports
 - URL: http://arxiv.org/abs/2612.28848v1
-- Score: 2.272 | Reliability: 1.0
+- Score: 2.277 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 13. Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition
-- Type: video | Source: ai_engineer
-- URL: https://youtu.be/G5HSZdJKzCQ
-- Score: 1.803 | Reliability: 0.833
-- Why it matters: Matches feed focus: agent, evaluation.
-
-## 14. Your Software Factory Is Continuous Delivery | Bryan Finster, ACI Worldwide
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/QZ0YH0QQjV8
-- Score: 1.803 | Reliability: 0.833
-- Why it matters: Matches feed focus: agent.
-
-## 15. Accurate, robust transcription for real-world audio
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/
-- Score: 1.745 | Reliability: 1.0
+## 12. Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts
+- Score: 2.229 | Reliability: 1.0
 - Why it matters: 
 
-## 16. codex rust-v0.180.0-alpha.6
+## 13. codex 0.180.0-alpha.3
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.6
-- Score: 1.695 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.3
+- Score: 1.555 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 17. langgraph==1.3.4
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.4
-- Score: 1.467 | Reliability: 1.0
-- Why it matters: 
-
-## 18. tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face
+## 14. tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8
-- Score: 1.421 | Reliability: 1.0
+- Score: 1.411 | Reliability: 1.0
 - Why it matters: 
 
-## 19. claude-agent-sdk-python v0.2.196
+## 15. langgraph-cli==0.5.2
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.2
+- Score: 1.358 | Reliability: 1.0
+- Why it matters: 
+
+## 16. claude-agent-sdk-python v0.2.198
 - Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.196
-- Score: 1.236 | Reliability: 1.0
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.198
+- Score: 1.204 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 20. claude-code v2.1.351
+## 17. claude-code v2.1.351
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.351
-- Score: 1.15 | Reliability: 1.0
+- Score: 1.129 | Reliability: 1.0
 - Why it matters: 
 
-## 21. proto-v0.7.0: vllm-proto 0.7.0
+## 18. proto-v0.7.0: vllm-proto 0.7.0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/proto-v0.7.0
-- Score: 0.577 | Reliability: 1.0
+- Score: 0.572 | Reliability: 1.0
 - Why it matters:
