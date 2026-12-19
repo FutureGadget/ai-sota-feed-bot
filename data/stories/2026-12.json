@@ -22633,6 +22633,30 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.2",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "9419e0cf50109038": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_cl",
+    "title": "Joint Discrete Diffusion",
+    "url": "http://arxiv.org/abs/2612.29437v1"
+   }
+  ],
+  "first_seen": "2026-12-19T14:08:29.006678+00:00",
+  "id": "01263a6caa86546f",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.29437.png",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-17T13:59:35+00:00",
+  "sid": "9419e0cf50109038",
+  "source": "huggingface_daily_papers",
+  "summary": "Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the joint token distribution. We introduce joint discrete diffusion (JoDD), which adds a small linear-chain conditional random field (CRF) head to a frozen diffusion backbone to model the joint distribution over missing tokens with exact full-vocabulary normalization, marginalization, and sampling. Two ideas make this work in practice: a low-rank contextual parameterization of the pairwise transitions that adds little overhead, and a reveal-all objective that scores all missing tokens at once. Standard small-reveal ELBO training rarely reveals neighboring tokens together and therefore weakly supervises token dependence; reveal-all training removes this bottleneck and lets a single head work on any denoising budget. Across four frozen backbones (iLLaDA, Dream, MDLM, and Duo), a single sim100k-parameter head outperforms native decoding in half the steps (1.9times throughput) and matched token entropy. From human text-arena evaluations on iLLaDA, reviewers strongly prefer JoDD over both a 1.7times slower finetuned model and other joint approaches. Finally, a single cross-domain shared head extends these gains to math and code, matching finetuned accuracy roughly 1.2times faster --- tasks where sampling multiple tokens per step is inherently difficult.",
+  "summary_1line": "Researchers propose joint discrete diffusion (JoDD), which adds a small linear-chain CRF head to frozen diffusion language models to model dependencies between tokens generated in parallel.",
+  "title": "Joint Discrete Diffusion",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.29437",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "9441fe7b8b540047": {
   "first_seen": "2026-12-03T09:07:14.451267+00:00",
   "id": "52c62ca11ecb2c58",
@@ -38480,13 +38504,19 @@
   "first_seen": "2026-12-16T15:10:31.019291+00:00",
   "id": "5663c6b8a6de02a8",
   "image_url": "https://i.ytimg.com/vi/G5HSZdJKzCQ/hq720.jpg",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
   "published": "2026-12-14T14:00:26+00:00",
   "sid": "ff73201ed8b160b8",
   "source": "ai_engineer",
+  "summary": "Too much of an engineer’s day can disappear into relaying messages and chasing reviews. Charlie Meyer shows how he uses Devin in Slack to maintain context, triage work and coordinate with teammates. Giovanni D’Antonio then examines the research underneath that experience: faster models, training on proprietary data, defensive security and the difficulty of reliable evaluation. The session connects daily agent workflows with the infrastructure and judgment that make them useful. Speaker info: Charlie Meyer: - https://charliemeyer.xyz/ Giovanni D’Antonio: - https://www.giovannidantonio.com/ Devin in Slack: - https://docs.devin.ai/integrations/slack Timestamps: 0:00 - Introduction: working with agents in Slack 2:49 - Building a persistent Devin teammate 6:40 - Separating planning from execution 8:44 - Shared context, memory and PR review 13:25 - Demo: bug triage and vulnerability updates 17:47 - Live previews and team collaboration 20:18 - Q&A: memory and delegated access 21:53 - Giovanni: the intelligence behind agents 25:35 - Model training and proprietary data 30:47 - Creative demos with Devin 34:55 - Using Devin and training data Q&A 37:54 - Defensive security Q&A 39:45 - Training data lineage 42:23 - Evaluations, human review and reward hacking",
   "summary_1line": "A session where Cognition's Charlie Meyer shows using the Devin agent in Slack for context and triage, and Giovanni D'Antonio covers the research behind agents, including training, security and evaluation.",
   "title": "Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition",
   "type": "video",
-  "url": "https://youtu.be/G5HSZdJKzCQ"
+  "url": "https://youtu.be/G5HSZdJKzCQ",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "ff99b5a74103e413": {
   "content_excerpt": "Alex Allain (Anthropic), Alessandro Chiesa (EPFL, StarkWare), Miranda Christ (MIT, RESI), Rahul Dalal (Anthropic), Giacomo Fenzi (EPFL), Ben Mayer (Anthropic Fellows Program, MIT), Roy Rinberg (Anthropic), Guy Weissenberg (EPFL) When you get a response from an AI model, you want to be confident that it was generated by the model you were promised. FlashProve , the open-source research prototype we released in November, lets a provider attach a cryptographic proof that its replies are consistent with the model it committed to in advance, without revealing information about the weights. Today, we’re releasing an update to FlashProve that brings these proofs closer to real-world use. Cryptographic proofs could help detect a compromised server that tampers with tokens or swaps the model , and limit how much data can be exfiltrated in replies . They could also help a service provider show that it is serving a particular model, which could help verify AI development pacing. These proofs are typically expensive to compute. To be broadly useful, they must be cheap enough to run on real workloads without giving up the properties that make them valuable: soundness (a false claim cannot pass, except with negligible probability), zero knowledge (the proof does not reveal secrets, such as a model's weights), and succinctness (the proof is short and quick to check). This release of FlashProve includes updates that make such proofs more practical and private, namely: We’ve also made FlashPr",
