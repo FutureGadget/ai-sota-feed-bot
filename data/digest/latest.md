@@ -2,134 +2,128 @@
 
 Focus: AI Platform Engineering
 
-## 1. Lies, Damned Lies, and AI Benchmarks
-- Type: news | Source: hamel_husain
-- URL: https://hamel.dev/blog/posts/benchmarks/
-- Score: 3.478 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, evaluation.
-
-## 2. Qodo reviews code 1.5x as fast with 50% fewer tokens
-- Type: news | Source: openai_blog
-- URL: https://openai.com/business/customer-stories/qodo
-- Score: 3.394 | Reliability: 1.0
-- Why it matters: 
-
-## 3. charbaby: Local, headless image-to-3D realistic character creation engine for Three.js/WebGPU, Blender, and Unreal
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/directed-games/charbaby
-- Score: 3.107 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 4. claude-code v2.1.353
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.353
-- Score: 2.671 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 5. How we built raven-1 to evaluate million-token agent trajectories
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories
-- Score: 2.645 | Reliability: 1.0
+## 1. Show HN: Contextlift, a zero-LLM SQL trap X-ray and eval tool for agents
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/moutasemalakkad/context-lift
+- Score: 3.821 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 6. Set numeric targets in Amazon SageMaker AI inference recommendations
-- Type: news | Source: aws_ml_blog
-- URL: https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/
-- Score: 2.592 | Reliability: 1.0
+## 2. TinkerBench-AA: how well AI agents fine-tune off-the-shelf models
+- Type: news | Source: hackernews_ai
+- URL: https://artificialanalysis.ai/articles/tinkerbench-aa
+- Score: 3.774 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 3. Measuring AI Abilities to Conceal and Detect Off Task Actions
+- Type: news | Source: hackernews_ai
+- URL: https://metr.org/blog/2026-12-15-monitorability/
+- Score: 3.343 | Reliability: 1.0
 - Why it matters: 
 
-## 7. Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
+## 4. Staying in the loop: Measuring human oversight of agent-mediated AI research
+- Type: news | Source: openai_blog
+- URL: https://openai.com/index/human-oversight-of-ai-research
+- Score: 3.155 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, codex.
+
+## 5. dsh-cua-turbo: DSH plugin for faster computer use in DeepSeek Harness
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/howtomakeaname/dsh-cua-turbo
+- Score: 3.108 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 6. How Much Can Small Language Models Learn on the Job? Measuring the Learning Potential of Notes, Retrieval and LoRA for Tool Use
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.28037v1
+- Score: 2.818 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 7. claude-code v2.1.353
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.353
+- Score: 2.566 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
+
+## 8. Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
-- Score: 2.59 | Reliability: 1.0
-- Why it matters: 
-
-## 8. Adding segmentation and text-free pointing to vLLM for Molmo 3
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/allenai/molmo3-vllm
-- Score: 2.575 | Reliability: 1.0
+- Score: 2.56 | Reliability: 1.0
 - Why it matters: 
 
 ## 9. OpenAI and Etched say AI models optimized a Kimi-K3 kernel to 97% of roofline in 28 hours
 - Type: news | Source: search_cn_open_weight_labs
 - URL: https://news.google.com/rss/articles/CBMid0FVX3lxTE5aWjNKMjJNX2J4VUN1b2hoZEQ5dWpRQVBkR2EtUmpCT1drWVBYSHd3WG9YREdOZFF2S1U3cjZSLWZ2eG5sMktmOTF4dVFxclVGaGZ6NWxNZk4tTW1ZZlNIYWRfVUUxUlcxZ2xZUzBXNUFDR0JMRXVv?oc=5
-- Score: 2.521 | Reliability: 1.0
+- Score: 2.499 | Reliability: 1.0
 - Why it matters: 
 
-## 10. Github Introduces Agent Host Protocol for Cross-Device AI Agent Sessions
+## 10. vLLM-GR in Production: Serving OneTrans at TikTok
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving
+- Score: 2.398 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 11. raven-1: a model for evaluating agent trajectories
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories
+- Score: 2.354 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 12. Presentation: Reliable Retrieval for Production AI Systems
 - Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.518 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: https://www.infoq.com/presentations/production-rag-retrieval-architecture-evals/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 2.341 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
 
-## 11. FAIR-ALLOC: A Trajectory-Level Audit of Fairness in Feedback-Driven LLM Multi-Agent Allocation Systems
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.28372v1
-- Score: 2.478 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 12. Generative Verification of Evolving Code States for Early Feedback and RL Rewards
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.29253v1
-- Score: 2.407 | Reliability: 1.0
+## 13. Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2
+- Score: 2.259 | Reliability: 1.0
 - Why it matters: 
 
-## 13. MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.29267v1
-- Score: 2.377 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 14. Rethinking Claude Code best practices
-- Type: news | Source: claude_dev_blog
-- URL: https://claude.dev/blog/rethinking-claude-code-best-practices/
-- Score: 2.337 | Reliability: 1.0
-- Why it matters: Matches feed focus: claude code.
+## 14. Training Recipes Leak Through Behavioral Fingerprints in Text-to-Image Diffusion Models
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.29242v1
+- Score: 2.23 | Reliability: 1.0
+- Why it matters: 
 
 ## 15. Don't let infrastructure slow down your agent build
 - Type: news | Source: claude_field_notes
 - URL: https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build
-- Score: 2.22 | Reliability: 1.0
+- Score: 2.194 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness, evaluation.
 
-## 16. codex rust-v0.180.0-alpha.9
+## 16. Package management for factory components
+- Type: news | Source: warp_blog
+- URL: https://www.warp.dev/blog/package-management-for-factory-components
+- Score: 2.121 | Reliability: 1.0
+- Why it matters: 
+
+## 17. codex rust-v0.180.0-alpha.9
 - Type: release | Source: openai_codex_releases
 - URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.9
-- Score: 2.204 | Reliability: 1.0
+- Score: 2.101 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 17. claude-agent-sdk-python v0.2.200
+## 18. claude-agent-sdk-python v0.2.200
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.200
-- Score: 2.099 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 18. From Hard-Coded Intents to AI Agents | Akhil Sharma (Meta) & Sudipta Mohapatra (ChartHop)
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/rq4wDs3RN2s
-- Score: 2.088 | Reliability: 0.792
+- Score: 1.998 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
 ## 19. 7 practical ways to review massive agent-generated PRs
 - Type: opinion | Source: x_googlecloudtech
 - URL: https://x.com/GoogleCloudTech/status/2133604470655180843
-- Score: 1.889 | Reliability: 1.0
+- Score: 1.865 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 20. langgraph==1.3.5
+## 20. langgraph-prebuilt==1.2.0
 - Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.5
-- Score: 1.798 | Reliability: 1.0
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0
+- Score: 1.785 | Reliability: 1.0
 - Why it matters: 
 
-## 21. tencent/LIVoice-Simul-4B released on Hugging Face
-- Type: release | Source: hf_tencent_hunyuan_releases
-- URL: https://huggingface.co/tencent/LIVoice-Simul-4B
-- Score: 1.017 | Reliability: 1.0
-- Why it matters: 
-
-## 22. proto-v0.7.0: vllm-proto 0.7.0
+## 21. vllm v0.36.0rc0
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/proto-v0.7.0
-- Score: 0.719 | Reliability: 1.0
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc0
+- Score: 0.64 | Reliability: 1.0
 - Why it matters:
