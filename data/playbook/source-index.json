@@ -911,6 +911,25 @@
     },
     "edition_date": "2026-10-09"
   },
+  "2a314de7e8671607": {
+    "id": "pb-route-after-uncertainty-gate",
+    "kind": "source-backed",
+    "title": "Hand off only after the hard model resolves the uncertainty",
+    "area": "Orchestration",
+    "problem": "A capable model can keep doing routine steps after it has found a safe path, but handing off too early leaves a weaker model with unresolved decisions.",
+    "apply": "Collect successful and failed tool trajectories, label the earliest turn when a smaller model could finish, and train a readiness gate on the task plus the history available at that turn. Sweep the gate threshold on your own task and model pair against a solve-rate target, and include the gate's repeated history reads in the cost calculation.",
+    "result": "NVIDIA reports 44.2% lower actor-model API spend on Terminal-Bench 2.1, with 70 of 89 tasks solved across two passes versus 69 for the capable model alone. This small test excludes the decision model's own repeated reads, which averaged 261,000 to 733,000 input tokens per DeepSWE run as the threshold rose.",
+    "effort": "high",
+    "source": "huggingface_blog",
+    "source_url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+    "source_sid": "2a314de7e8671607",
+    "topic_url": "/topic/agent-orchestration",
+    "evidence": {
+      "kind": "source-measured",
+      "note": "NVIDIA reports its own coding benchmarks; it says the Terminal-Bench difference is parity given the small number of runs, and the benchmark adapter uses internal base weights."
+    },
+    "edition_date": "2026-12-18"
+  },
   "2a7072ece5f3372b": {
     "id": "pb-route-doc-drafts-to-the-pr-author-not-autopublish",
     "kind": "source-backed",
@@ -2089,6 +2108,44 @@
     },
     "edition_date": "2026-08-11"
   },
+  "67ca65acbc3b1194": {
+    "id": "pb-scope-agent-grants-to-investigations",
+    "kind": "source-backed",
+    "title": "Scope each agent grant to one investigation",
+    "area": "Safety",
+    "problem": "A shared service account can authorize unrelated work, while an engineer's own access can silently hide resources the agent was expected to check.",
+    "apply": "Bind every long-running investigation to a grant naming the requester, resource, permitted action and expiry. Let each service keep its own credentials and issue only the smallest grant for its part of the task; require delegated workers to pass on less authority, check the parent grant on every read for revocation, and keep credentials outside the model context.",
+    "result": "Reads and audit records stay tied to the request that authorized them, and a revoked parent grant can stop later delegated reads. InfoQ reports this as an architecture pattern, not a measured deployment result.",
+    "effort": "high",
+    "source": "infoq_ai_ml",
+    "source_url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+    "source_sid": "67ca65acbc3b1194",
+    "topic_url": "/topic/agent-sandboxing",
+    "evidence": {
+      "kind": "editorial-inference",
+      "note": "The grant and service-worker design is reported from Nancy Wang's QCon AI keynote; the expected authorization and audit benefits are the editor's inference."
+    },
+    "edition_date": "2026-12-18"
+  },
+  "69748ed582278ac1": {
+    "id": "pb-train-adapters-across-reasoning-levels",
+    "kind": "source-backed",
+    "title": "Train one adapter across every reasoning level",
+    "area": "Cost & latency",
+    "problem": "An adapter trained at one reasoning effort may not transfer when the harness changes the effort instruction, and a token penalty can shorten answers at the cost of solving tasks.",
+    "apply": "For a custom coding adapter, train on the same tasks at low, high and xhigh effort, compute a separate policy loss for each level, and average those losses in each update. Tune length and tool-use rewards per effort, then choose a checkpoint on paired task results that report both solve rate and tokens per solved attempt.",
+    "result": "Hugging Face's selected checkpoint used 9-11% fewer output tokens per solved attempt on Terminal-Bench 2.1 and 19-33% fewer on SWE-bench Pro than the base model on tasks both solved at the same effort. The 95% accuracy intervals included zero for all six comparisons.",
+    "effort": "high",
+    "source": "huggingface_blog",
+    "source_url": "https://huggingface.co/blog/qwen4-harness-adapters",
+    "source_sid": "69748ed582278ac1",
+    "topic_url": "/topic/agent-evaluation",
+    "evidence": {
+      "kind": "source-measured",
+      "note": "Hugging Face reports its own Pi harness evaluations on 89 Terminal-Bench tasks and 51 SWE-bench Pro tasks, with three attempts per task."
+    },
+    "edition_date": "2026-12-18"
+  },
   "69854448ea9a16b5": {
     "id": "pb-gpu-aware-inference-routing",
     "kind": "source-backed",
@@ -2354,6 +2411,25 @@
       "note": "Modal published its own load-test benchmark numbers for the new scheduler."
     },
     "edition_date": "2026-07-21"
+  },
+  "765a567cb7dc7311": {
+    "id": "pb-sandbox-personal-data-tools",
+    "kind": "source-backed",
+    "title": "Put personal-data tools behind user-authorized sandboxes",
+    "area": "Safety",
+    "problem": "A personal assistant can expose sensitive device data if the model process receives unrestricted access instead of permission for a specific operation.",
+    "apply": "Keep personal-data tools behind a sandbox that checks user authorization for each operation. Expose bounded retrieval operations to the model instead of a general filesystem or search interface, and return only the matching results needed for the current step.",
+    "result": "ESPA combines sandboxed, user-authorized data access with bounded search and incremental context reuse. Its paper reports 6.3 times less retrieved text returned to the model, but does not separately measure privacy outcomes.",
+    "effort": "high",
+    "source": "huggingface_daily_papers",
+    "source_url": "https://arxiv.org/abs/2612.29160",
+    "source_sid": "765a567cb7dc7311",
+    "topic_url": "/topic/agent-sandboxing",
+    "evidence": {
+      "kind": "source-measured",
+      "note": "The ESPA paper reports its own retrieval-volume measurement; its abstract does not provide a separate privacy evaluation."
+    },
+    "edition_date": "2026-12-18"
   },
   "7846186c47bfadc6": {
     "id": "pb-treat-rule-files-as-untrusted",
@@ -2639,6 +2715,25 @@
       "note": "Qualitative operational benefit inferred from the spec's stateless design; the spec change itself is a fact, not a measured result."
     },
     "edition_date": "2026-08-18"
+  },
+  "81f4ff52f2e5b7ef": {
+    "id": "pb-bound-test-time-memory-writes",
+    "kind": "source-backed",
+    "title": "Bound test-time memory writes and monitor state rank",
+    "area": "Memory",
+    "problem": "A test-time training memory can diverge or lose most of its representational diversity while ordinary prediction loss barely changes.",
+    "apply": "For a memory that updates its own weights during inference, bound the size of each write and keep a positive forgetting rate. Track the rank of the memory state as a collapse signal, since prediction loss alone may stay flat while the memory stops retaining distinct information.",
+    "result": "The study found that bounded writes plus a positive forgetting rate prevent its observed divergence mode, while memory-state rank reveals silent collapse that prediction loss misses. The rank check requires a singular value decomposition.",
+    "effort": "medium",
+    "source": "arxiv_cs_lg",
+    "source_url": "http://arxiv.org/abs/2612.29065v1",
+    "source_sid": "81f4ff52f2e5b7ef",
+    "topic_url": "/topic/agent-memory",
+    "evidence": {
+      "kind": "source-measured",
+      "note": "The paper studies two independent test-time-training memory implementations and reports design rules and a rank-based collapse signal."
+    },
+    "edition_date": "2026-12-18"
   },
   "839c437bacc17af4": {
     "id": "pb-swe-pruner-self-pruning",
@@ -3456,6 +3551,25 @@
       "note": "Editorial inference from Docker's announcement donating the Sandbox Kit Specification to the CNCF."
     },
     "edition_date": "2026-10-02"
+  },
+  "a87fb56b92d8e01a": {
+    "id": "pb-evaluate-cache-eviction-on-generated-replies",
+    "kind": "source-backed",
+    "title": "Judge cache eviction by the reply the agent generates",
+    "area": "Memory",
+    "problem": "Next-token loss can miss a cache eviction failure where a full-duplex voice agent takes its turn but loses the content needed for a useful reply.",
+    "apply": "When tuning a fixed KV-cache budget for a full-duplex speech model, evaluate the generated reply after eviction, including whether it responds to interruptions. Train the eviction gate with the model under that budget and tune it on judged replies, rather than using next-token loss as the only quality signal.",
+    "result": "On two speech-model backbones, DuplexKV with Judged Eviction Tuning achieved the highest judge score among the prior policies on the user-interruption task, including at small cache budgets; its advantage grew as conversations got longer.",
+    "effort": "high",
+    "source": "arxiv_cs_cl",
+    "source_url": "http://arxiv.org/abs/2612.29415v1",
+    "source_sid": "a87fb56b92d8e01a",
+    "topic_url": "/topic/agent-memory",
+    "evidence": {
+      "kind": "source-measured",
+      "note": "The authors report judge-scored results on Full-Duplex-Bench for MiniCPM-o 4.5 and Raon-SpeechChat."
+    },
+    "edition_date": "2026-12-18"
   },
   "a92a400264dfa863": {
     "id": "pb-strip-mcp-tool-descriptions",
@@ -4349,6 +4463,25 @@
       "note": "SWE-Gate's own benchmark run measured the 221/644 non-compliance rate across 75 repositories."
     },
     "edition_date": "2026-09-08"
+  },
+  "cd48d5936e1429b7": {
+    "id": "pb-make-cli-errors-return-next-action",
+    "kind": "source-backed",
+    "title": "Make tool errors return the next safe command",
+    "area": "Tool use",
+    "problem": "A vague tool error makes an agent guess, and each guess can trigger another model call with the full task history attached.",
+    "apply": "Give each failure type a stable exit code and return the exact correction or next command with the error. Make writes idempotent on request, require explicit approval for destructive actions, and add one-call commands for common multi-step jobs. Compare task transcripts against the raw API path so you can see which failures still make the agent guess.",
+    "result": "In LangChain's 15-task benchmark, named commands used 30-78% fewer tokens on debugging and analysis tasks. Results varied by task: some setup tasks cost up to 9 times more with the full CLI.",
+    "effort": "medium",
+    "source": "langchain_blog",
+    "source_url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+    "source_sid": "cd48d5936e1429b7",
+    "topic_url": "/topic/tool-use",
+    "evidence": {
+      "kind": "source-measured",
+      "note": "LangChain compares its CLI with its raw API command on its own task benchmark; only 13 tasks passed with both setups."
+    },
+    "edition_date": "2026-12-18"
   },
   "cdd1118267ee925c": {
     "id": "pb-recall-beats-summarize-handoff",
