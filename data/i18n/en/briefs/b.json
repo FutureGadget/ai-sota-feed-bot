@@ -269,6 +269,11 @@
   "brief_source": "8883716e5724d781",
   "written_at": "2026-12-08T20:10:02.324785+00:00"
  },
+ "b75461f7a537a8be": {
+  "brief": "The project provides deterministic Dockerized sandboxes that simulate hard enterprise UI conditions for browser agents, including async network delays, randomized DOM IDs, blocking z-index modals, custom JavaScript calendars, and nested iframes. Each environment exposes a /reset endpoint for millisecond state resets and a /grade endpoint backed by a deterministic SQLite store, which supports fast parallel reinforcement learning and evaluation loops. Engineers can use it to benchmark, debug, and train agents before production, since the environments run offline. All names, emails, SKUs, and workflows are synthetic fixtures, and the repository states that no real personal data is stored or processed.",
+  "brief_source": "57a13300b5d1460d",
+  "written_at": "2026-12-19T13:09:37.445118+00:00"
+ },
  "b790650d688e45a2": {
   "brief": "Six contractors, including CeSIA, Transluce, FAR.AI, Prolific, Equistamp and Apart Research, produced a report on harmful manipulation risks from AI models. It builds on 10 scenarios, pairing existing benchmarks with new evaluations to fill gaps, and combines them into a toolkit for assessing a given model's manipulation risk. The results for three widely used models, GPT-6 Luna, Claude Sonnet 5.5 and Gemini 3.8 Flash, are included. The report names limitations to address, including longer conversations, broader language coverage, testing in consumer-app settings, and validating automated scoring against user studies. The evaluation traces are published on Hugging Face and the results submitted to Evaluation Cards for standardised reporting.",
   "brief_source": "c27113c5fd0337e7",
@@ -353,6 +358,11 @@
   "brief": "The authors sweep the logit scale in gain-free normalized attention and find the loss-optimal value is s=16 across head dimensions 64 and 128, model sizes from 25M to 393M block parameters, contexts of 512 to 8K tokens, and vocabularies of 6 to 32K tokens, on text and RNA data. Under the canonical sqrt(D) scale, the loss penalty is about 0.2% at D=128 and 1% at D=64, still present at 864M block parameters and four to five times larger at 32K tokens. Because of this artifact, the study reports that a wide network with large heads beats a deep one with small heads by 2.2 times the gap measured at the optimal scale, so cross-head-size comparisons confound scale with capacity. Learned scales do not beat the fixed value, while learnable per-channel gains remove the penalty, so the authors recommend gain-free normalization. They also define a resolution metric, the top-key logit margin divided by ln N, which reads 1.00 to 1.08 at 24 text optima.",
   "brief_source": "45359fb75cd7c764",
   "written_at": "2026-12-19T00:08:42.469629+00:00"
+ },
+ "b90d5c943ecd4015": {
+  "brief": "The researchers built CommunityKV, which needs no retraining, to cut the cost of reading a long key-value cache during LLM generation. During prefill it links each query to its eight best-matching keys and links keys that share a query, then runs the Leiden algorithm to find communities and computes a centroid for each. At each generation step the model attends only to tokens from the most relevant communities. The authors report end-to-end generation throughput up to 71% higher than dense attention, and on LongBench v2 accuracy matching dense attention while reading only a small fraction of the cache.",
+  "brief_source": "1e54492a118676e0",
+  "written_at": "2026-12-19T13:09:39.088337+00:00"
  },
  "b911487498c2fafa": {
   "brief": "Snap trains a compact Qwen3-0.6B model that generates three-token Semantic IDs for video candidates from viewing history, using GRPO on the open-source veRL framework. Profiling on GKE H100 nodes showed the GPUs were not compute-bound but were repeating identical work during training and waiting on throttled CPUs during generation. Two targeted fixes on the same 8-GPU node cut each RL training step from 53.4s to 19.9s. The article says this equals 500 steps falling from 7.4 hours to 2.8 hours, with 63% fewer GPU-hours under the benchmarked configuration. Engineers working on long-input, short-output RL workloads can apply the same approach to gain similar efficiency.",

@@ -264,6 +264,11 @@
   "brief_source": "4047a77eaedc2a2d",
   "written_at": "2026-12-10T13:10:45.985050+00:00"
  },
+ "96f002d38cb27b5a": {
+  "brief": "The project provides four mechanical checks that return exit code 1 when a video pipeline silently breaks, replacing visual spot-checks of thumbnails. The checks target overlapping labels, missing-glyph boxes, one-frame audio/video drift, frozen scenes, and wrong BT.601 or BT.709 color matrices. Its author describes a rendering of a 1080p@30fps procedural math film with 24,870 frames, where a code path that both rendered and verified on-screen numbers shipped values off by 2x to 5x without warning. The gates include a 4px ink-collision probe, a ±1 frame adversarial audio/video clock check against expected hard-cut frame indices, and a self-proving BT.709 color matrix check. For engineers, this means render verification can run independently of the code that produced the output, with failures surfaced through the build's exit status.",
+  "brief_source": "2cbc755455816774",
+  "written_at": "2026-12-19T13:09:41.136648+00:00"
+ },
  "97174fffe966ea45": {
   "brief": "The release makes local /code-review read the root REVIEW.md on a repository's default branch, and lets Claude stop one running agent of a workflow while the others continue. The gateway now returns error.details.error_code spend_limit_reached on a 429 when a user's spend limit is reached, and CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 prevents a slow PowerShell parser from overlapping its retry. Self-hosted runners get a one-time notice when a resumed subagent may have lost earlier unpushed file changes, and claude plugin validate gains a Runs list plus a names-registered output under --json. For plugin authors, the release adds many $.-namespace APIs, including session.end with an unload reason, lasts: \"transcript\" state, $.http.stream, and mod records sent as claude_code.plugin_event to OpenTelemetry collectors.",
   "brief_source": "6bfa02541c9c4a15",

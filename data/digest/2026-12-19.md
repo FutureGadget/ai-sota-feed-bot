@@ -2,128 +2,140 @@
 
 Focus: AI Platform Engineering
 
-## 1. open-skydive: Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux
+## 1. Agent-Crash-Test: Dockerized UI Sandboxes for Browser AI Agents
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/halimasayed-ops/agent-crash-test
+- Score: 3.778 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 2. creator-distill: Distill a YouTube creator's channel into a reusable, updatable Markdown knowledge base for AI agents
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/n4wmachine/creator-distill
+- Score: 3.7 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 3. open-skydive: Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/Valen-Team/open-skydive
-- Score: 3.821 | Reliability: 1.0
+- Score: 3.692 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. DeftHand: An all-purpose phone agent: describe what you want and it operates your phone, or automate repeat work with rules and macros
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/Joker-x-dev/DeftHand
-- Score: 3.765 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 4. Finding communities in a token graph speeds up long-context LLM inference
+- Type: news | Source: hackernews_ai
+- URL: https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference
+- Score: 3.575 | Reliability: 1.0
+- Why it matters: 
 
-## 3. ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.29160v1
-- Score: 2.918 | Reliability: 1.0
+## 5. Show HN: Video-CI-gates – Deterministic QA gates for AI and procedural video
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/anbulang/video-ci-gates
+- Score: 3.484 | Reliability: 1.0
+- Why it matters: 
+
+## 6. Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
+- Score: 2.443 | Reliability: 1.0
+- Why it matters: 
+
+## 7. How we built raven-1 to evaluate million-token agent trajectories
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories
+- Score: 2.436 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 4. Building a CLI for coding agents
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/building-a-cli-for-coding-agents
-- Score: 2.901 | Reliability: 1.0
+## 8. Executable contracts and version selection govern capability retention in artificial intelligence agents
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.29296v1
+- Score: 2.405 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 5. PluribusBench: Can AI Agents Competently Represent Your Interests in Multi-Party Negotiations?
+## 9. Self-Sparsifying Representations in Joint-Embedding Predictive Architectures
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.29447v1
+- Score: 2.374 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 10. How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day
+- Type: news | Source: github_blog_ai_ml
+- URL: https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/
+- Score: 2.362 | Reliability: 1.0
+- Why it matters: 
+
+## 11. Kwen: From Post-Trained Qwen to Fixed-State Recurrence
+- Type: paper | Source: arxiv_cn_open_weight_reports
+- URL: http://arxiv.org/abs/2612.28848v1
+- Score: 2.293 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 12. Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.29306v1
-- Score: 2.824 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
+- URL: http://arxiv.org/abs/2612.29398v1
+- Score: 2.285 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 6. ReelBranch: Reinforcement Learning for Long-Horizon Agentic Video Generation
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.29305v1
-- Score: 2.815 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, evaluation.
+## 13. Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters
+- Type: research | Source: huggingface_blog
+- URL: https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts
+- Score: 2.246 | Reliability: 1.0
+- Why it matters: 
 
-## 7. llm-openai-via-codex 0.1a1
-- Type: release | Source: simon_willison
-- URL: https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/
-- Score: 2.217 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
-
-## 8. Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM
+## 14. Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x
-- Score: 2.161 | Reliability: 1.0
+- Score: 2.155 | Reliability: 1.0
 - Why it matters: 
 
-## 9. Testing for coding agents
-- Type: opinion | Source: x_addyosmani
-- URL: https://x.com/addyosmani/status/2133821323004760171
-- Score: 2.146 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, claude code.
-
-## 10. Gemini Decision 2: A frontier decision model
+## 15. Gemini Decision 2: A frontier decision model
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/
-- Score: 2.123 | Reliability: 1.0
+- Score: 2.137 | Reliability: 1.0
 - Why it matters: 
 
-## 11. ReAdam: Reformulating Adam for Low-bit Quantization
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.29311v1
-- Score: 2.722 | Reliability: 1.0
-- Why it matters: 
+## 16. Testing for coding agents
+- Type: opinion | Source: x_addyosmani
+- URL: https://x.com/addyosmani/status/2133821323004760171
+- Score: 2.119 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, claude code.
 
-## 12. SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.29342v1
-- Score: 2.703 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 17. Code Review That Teaches Your Coding Agents
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/ULZY5IooSOg
+- Score: 1.866 | Reliability: 0.792
+- Why it matters: Matches feed focus: agentic.
 
-## 13. Package management for factory components
-- Type: news | Source: warp_blog
-- URL: https://www.warp.dev/blog/package-management-for-factory-components
-- Score: 2.052 | Reliability: 1.0
-- Why it matters: 
-
-## 14. Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems
-- Type: news | Source: search_agent_engineering_news
-- URL: https://news.google.com/rss/articles/CBMiUEFVX3lxTFBqMzN3dzhtcnk2TUJocnlWVTZiSWUyZjZIdnVYZTdrSXhaSW82X0FsQXhBTlQtTGp5Z0FRelJuMkZMVWZxVTgteE5YdTNrcW83?oc=5
-- Score: 1.816 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 15. codex 0.180.0-alpha.5
+## 18. codex 0.180.0-alpha.4
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5
-- Score: 1.688 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.4
+- Score: 1.666 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 16. langgraph-checkpoint==4.4.1
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.1
-- Score: 1.468 | Reliability: 1.0
-- Why it matters: 
+## 19. claude-code v2.1.349
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.349
+- Score: 1.622 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
 
-## 17. tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face
+## 20. tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8
-- Score: 1.445 | Reliability: 1.0
+- Score: 1.433 | Reliability: 1.0
 - Why it matters: 
 
-## 18. Easing power grid congestion
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
-- Score: 1.35 | Reliability: 1.0
-- Why it matters: 
-
-## 19. claude-agent-sdk-python v0.2.198
+## 21. claude-agent-sdk-python v0.2.197
 - Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.198
-- Score: 1.236 | Reliability: 1.0
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.197
+- Score: 1.244 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 20. claude-code v2.1.350
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.350
-- Score: 1.136 | Reliability: 1.0
+## 22. langgraph-checkpoint==4.4.0
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0
+- Score: 1.224 | Reliability: 1.0
 - Why it matters: 
 
-## 21. proto-v0.7.0: vllm-proto 0.7.0
+## 23. proto-v0.7.0: vllm-proto 0.7.0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/proto-v0.7.0
-- Score: 0.586 | Reliability: 1.0
+- Score: 0.581 | Reliability: 1.0
 - Why it matters:
