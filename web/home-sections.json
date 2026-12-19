@@ -5,58 +5,57 @@
     {
       "id": "storylines",
       "href": "/storylines",
-      "updated_at": "2026-12-17T00:13:24Z",
+      "updated_at": "2026-12-19T17:47:08Z",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
-        "storylines:grok-bot",
-        "storylines:gemini-decision",
-        "storylines:google-antigravity"
+        "storylines:gpt-6-3-astra",
+        "storylines:gemini-neon",
+        "storylines:grok-bot"
       ],
       "items": [
+        {
+          "id": "storylines:gpt-6-3-astra",
+          "href": "/storyline/gpt-6-3-astra",
+          "label": "GPT-6.3 Astra",
+          "day_count": 3,
+          "item_count": 3,
+          "days": [
+            "2026-12-11",
+            "2026-12-13",
+            "2026-12-16"
+          ],
+          "whats_new": "A developer's Pixel Swarm demo used GPT-6.3 Astra to edit a 10,000-parameter agent across attempts, reporting 67 kills at high reasoning versus 18 at medium.",
+          "updated_at": "2026-12-19T17:47:08Z"
+        },
+        {
+          "id": "storylines:gemini-neon",
+          "href": "/storyline/gemini-neon",
+          "label": "Gemini Neon",
+          "day_count": 3,
+          "item_count": 4,
+          "days": [
+            "2026-12-03",
+            "2026-12-07",
+            "2026-12-10"
+          ],
+          "whats_new": "A practitioner post maps three Gemini 4 Neon routes under Google AI Ultra: Antigravity for everyday use, a separate pilot-phase pool for third-party agents, and an API key for high-volume work.",
+          "updated_at": "2026-12-19T17:46:59Z"
+        },
         {
           "id": "storylines:grok-bot",
           "href": "/storyline/grok-bot",
           "label": "Grok Bot",
-          "day_count": 3,
-          "item_count": 3,
+          "day_count": 4,
+          "item_count": 4,
           "days": [
             "2026-12-04",
             "2026-12-07",
-            "2026-12-15"
+            "2026-12-15",
+            "2026-12-17"
           ],
-          "whats_new": "Grok @bot 1.11.3 is rolling out: it builds and publishes web apps from chat and adds Outlook mail routines, OneNote integration, shared meeting tiles and movie cards.",
-          "updated_at": "2026-12-17T00:13:24Z"
-        },
-        {
-          "id": "storylines:gemini-decision",
-          "href": "/storyline/gemini-decision",
-          "label": "Gemini Decision",
-          "day_count": 3,
-          "item_count": 4,
-          "days": [
-            "2026-12-07",
-            "2026-12-10",
-            "2026-12-15"
-          ],
-          "whats_new": "Gemini Decision 2 shipped on Dec 15 at $0.10 per 1M input tokens: Philipp Schmid cites a 13-point gain to 79 on the Artificial Analysis Decision Index, a tied top score, with native video, audio and PDF input.",
-          "updated_at": "2026-12-17T00:13:00Z"
-        },
-        {
-          "id": "storylines:google-antigravity",
-          "href": "/storyline/google-antigravity",
-          "label": "Google Antigravity",
-          "day_count": 5,
-          "item_count": 5,
-          "days": [
-            "2026-11-29",
-            "2026-12-01",
-            "2026-12-08",
-            "2026-12-12",
-            "2026-12-16"
-          ],
-          "whats_new": "Google Cloud made /swarm and Orchestrator available to its customers in Antigravity on Dec 16, alongside the Gemini 4 Neon model, so a team can run multi-agent work inside the client.",
-          "updated_at": "2026-12-17T00:13:00Z"
+          "whats_new": "Grok @bot 1.12.1 is rolling out with live cards for pull request links, a code-block line-wrap toggle, pinned comments in 3D views and a configurable fullscreen-computer exit shortcut.",
+          "updated_at": "2026-12-19T17:34:33Z"
         }
       ]
     },
@@ -176,42 +175,42 @@
     {
       "id": "playbook",
       "href": "/playbook",
-      "updated_at": "2026-12-15T10:05:13Z",
+      "updated_at": "2026-12-19T17:39:50Z",
       "period_days": 7,
       "stale_collapses": true,
       "tracked": [
-        "playbook:2026-12-15"
+        "playbook:2026-12-18"
       ],
       "edition": {
-        "id": "playbook:2026-12-15",
-        "href": "/playbook/2026-12-15",
-        "title": "Agent Builder's Playbook — Dec 15, 2026",
-        "date": "2026-12-15",
-        "card_count": 8,
+        "id": "playbook:2026-12-18",
+        "href": "/playbook/2026-12-18",
+        "title": "Agent Builder's Playbook - Dec 18, 2026",
+        "date": "2026-12-18",
+        "card_count": 7,
         "cards": [
           {
-            "title": "Grade agent builds against an answer key the builder never saw",
-            "area": "Evals",
-            "problem": "A coding agent's own green test suite says little about the build. In Google's first trial, 27 of 37 runs that passed their self-written tests failed a hidden answer key.",
-            "apply": "Add two CI gates the builder cannot edit. First, grade each finished build against a hidden test set written by a different model family. Second, run mutation testing on the diff (flip a `<` to `<=`) and send surviving mutants back to the agent as a repair list, for at most two cycles. Do not rely on a prompt checklist: in a 72-run trial agents claimed 304 corner cases checked and tested 37.",
-            "result": "Google measured surviving mutants in about 86% of 170 graded runs. Mutation-driven repair cut weak-test gaps on held-out mutants by 14% across 720 runs, a gain the authors say still needs replication beyond 6 tasks.",
+            "title": "Hand off only after the hard model resolves the uncertainty",
+            "area": "Orchestration",
+            "problem": "A capable model can keep doing routine steps after it has found a safe path, but handing off too early leaves a weaker model with unresolved decisions.",
+            "apply": "Collect successful and failed tool trajectories, label the earliest turn when a smaller model could finish, and train a readiness gate on the task plus the history available at that turn. Sweep the gate threshold on your own task and model pair against a solve-rate target, and include the gate's repeated history reads in the cost calculation.",
+            "result": "NVIDIA reports 44.2% lower actor-model API spend on Terminal-Bench 2.1, with 70 of 89 tasks solved across two passes versus 69 for the capable model alone. This small test excludes the decision model's own repeated reads, which averaged 261,000 to 733,000 input tokens per DeepSWE run as the threshold rose.",
+            "effort": "high"
+          },
+          {
+            "title": "Make tool errors return the next safe command",
+            "area": "Tool use",
+            "problem": "A vague tool error makes an agent guess, and each guess can trigger another model call with the full task history attached.",
+            "apply": "Give each failure type a stable exit code and return the exact correction or next command with the error. Make writes idempotent on request, require explicit approval for destructive actions, and add one-call commands for common multi-step jobs. Compare task transcripts against the raw API path so you can see which failures still make the agent guess.",
+            "result": "In LangChain's 15-task benchmark, named commands used 30-78% fewer tokens on debugging and analysis tasks. Results varied by task: some setup tasks cost up to 9 times more with the full CLI.",
             "effort": "medium"
           },
           {
-            "title": "Audit your harness for scaffolding newer models no longer need",
+            "title": "Train one adapter across every reasoning level",
             "area": "Cost & latency",
-            "problem": "Guardrails written for older models keep billing you after the model outgrows them. Anthropic says a reviewer on every tool call raised cost per ticket about 89% with no accuracy gain.",
-            "apply": "Remove one piece of scaffolding at a time and compare eval score and cost before keeping the change. Start with the patterns Anthropic names: a reviewer on every tool call, a forced re-lookup after each action, mandatory delegation to a specialist (offer it as an option), and IMPORTANT or CRITICAL boosters. On Claude, `/claude-api prompt-audit` and `/claude-api harness-audit` propose the diffs.",
-            "result": "Anthropic reports the audits cut cost about 23% on a harness seeded with eight anti-patterns, and that Claude Code dropped over 80% of its system prompt with no measurable loss on coding evals. Most figures come from its own toy support-desk benchmark.",
-            "effort": "low"
-          },
-          {
-            "title": "Truncate tool output in the window and keep a retrievable archive",
-            "area": "Memory",
-            "problem": "Compacting only after a context overflow error wastes a full turn, and agents then loop re-reading what was just dropped.",
-            "apply": "Compress before the window fills, and never delete. Collapse any tool result over 1,500 tokens to a head-and-tail preview of about 750 tokens that carries a reference id. Summarize history at 85% utilization, keeping the 4 most recent items. Store a lossless copy of every block outside the window, and give the agent a retrieval tool that returns only the lines matching a pattern or line range.",
-            "result": "On SWE-bench Pro v2 (642 tasks, GPT-5.6), Strands measured input tokens falling from 553M to 301M (46% fewer), overflow crashes from 17 to 0, and the score rising from 86.9% to 90.3%.",
-            "effort": "medium"
+            "problem": "An adapter trained at one reasoning effort may not transfer when the harness changes the effort instruction, and a token penalty can shorten answers at the cost of solving tasks.",
+            "apply": "For a custom coding adapter, train on the same tasks at low, high and xhigh effort, compute a separate policy loss for each level, and average those losses in each update. Tune length and tool-use rewards per effort, then choose a checkpoint on paired task results that report both solve rate and tokens per solved attempt.",
+            "result": "Hugging Face's selected checkpoint used 9-11% fewer output tokens per solved attempt on Terminal-Bench 2.1 and 19-33% fewer on SWE-bench Pro than the base model on tasks both solved at the same effort. The 95% accuracy intervals included zero for all six comparisons.",
+            "effort": "high"
           }
         ]
       }
