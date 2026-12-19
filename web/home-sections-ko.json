@@ -66,13 +66,13 @@
     {
       "id": "radar",
       "href": "/models",
-      "updated_at": "2026-12-18T15:07:18.262406+00:00",
+      "updated_at": "2026-12-18T23:49:45.254525+00:00",
       "period_days": 0.25,
       "stale_collapses": true,
       "tracked": [],
       "models": {
         "href": "/models",
-        "updated_at": "2026-12-18T15:07:18.262406+00:00",
+        "updated_at": "2026-12-18T23:49:45.254525+00:00",
         "attribution": [
           {
             "name": "Artificial Analysis",
@@ -85,6 +85,26 @@
         ],
         "rows": [
           {
+            "name": "Gemini Helium",
+            "organization": "google",
+            "release_date": "2026-12-18",
+            "price_blended_per_1m": 3.0,
+            "score": 55.0,
+            "score_label": "AA index",
+            "open_weights": null,
+            "href": "/models/gemini-helium"
+          },
+          {
+            "name": "Muse Glimmer 1.5",
+            "organization": "meta",
+            "release_date": "2026-12-18",
+            "price_blended_per_1m": null,
+            "score": 31.0,
+            "score_label": "AA index",
+            "open_weights": null,
+            "href": "/models/muse-glimmer-1-5"
+          },
+          {
             "name": "Inkling Interaction",
             "organization": "thinking-machines",
             "release_date": "2026-12-17",
@@ -93,26 +113,6 @@
             "score_label": "",
             "open_weights": null,
             "href": "/models/inkling-interaction"
-          },
-          {
-            "name": "Mistral 5 Flash",
-            "organization": "mistral",
-            "release_date": "2026-12-17",
-            "price_blended_per_1m": 0.15375,
-            "score": 37.0,
-            "score_label": "AA index",
-            "open_weights": null,
-            "href": "/models/mistral-5-flash"
-          },
-          {
-            "name": "Mistral 5 Nano",
-            "organization": "mistral",
-            "release_date": "2026-12-17",
-            "price_blended_per_1m": 0.076875,
-            "score": 33.0,
-            "score_label": "AA index",
-            "open_weights": null,
-            "href": "/models/mistral-5-nano"
           }
         ]
       },
@@ -330,18 +330,6 @@
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-grade-agent-builds-against-hidden-key",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/ko/playbook/2026-12-15",
-        "title": "빌더가 본 적 없는 정답지로 에이전트 빌드를 채점하라",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "코딩 에이전트가 직접 작성한 테스트를 모두 통과해도 빌드 품질을 거의 보장하지 못한다. Google의 첫 실험에서 자체 테스트를 통과한 37개 실행 중 27개가 비공개 정답지에서는 실패했다.",
-        "apply": "빌더가 수정할 수 없는 CI 게이트를 두 개 추가하라. 첫째, 완성된 빌드를 다른 모델 계열이 작성한 비공개 테스트 세트로 채점한다. 둘째, diff에 변이 테스트를 돌려(`<`를 `<=`로 바꾸는 식) 살아남은 변이체를 수리 목록으로 에이전트에 돌려보내되 최대 두 사이클까지만 반복한다. 프롬프트 체크리스트에는 의존하지 마라. 72회 실행 실험에서 에이전트는 코너 케이스 304개를 확인했다고 주장했지만 실제로 테스트한 것은 37개였다.",
-        "result": "Google은 채점한 170개 실행의 약 86%에서 살아남은 변이체를 확인했다. 변이 기반 수리는 720회 실행에서 홀드아웃 변이체에 대한 약한 테스트 격차를 14% 줄였다. 다만 저자들은 이 성과가 6개 과제를 넘어서는 재현이 필요하다고 말한다.",
-        "day": "2026-12-17"
-      },
       {
         "id": "pb-audit-harness-for-stale-scaffolding",
         "href": "/playbook/2026-12-15",
@@ -665,17 +653,21 @@
         "apply": "도메인별 실패 패턴마다 고정 검사를 하나씩 작성하라. 트레이스에서 보이는 규칙은 일반 코드로, 나머지는 인용 근거를 요구하는 YES/NO/NA 심사 루브릭과 3회 샘플링 다수결로 처리한다. 도메인 전문가가 dev 분할에서 각 채점을 동의 또는 비동의로 표시하게 하고, 놓친 실패와 오경보를 따로 센 뒤 루브릭을 수정하고 홀드아웃 세션에서 확인한다. 심사 모델을 바꾸기 전에는 레이블이 달린 트레이스를 다시 채점하라.",
         "result": "Google의 고정 지표에서는 세 번의 실행 사이에 판정이 바뀐 세션이 7개가 아니라 1개였고, 홀드아웃 채점 20개가 모두 사람 레이블과 일치했다. 표본은 dev 19개와 홀드아웃 5개 세션으로 작다.",
         "day": "2027-01-13"
+      },
+      {
+        "id": "pb-review-agent-config-files-as-code",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/ko/playbook/2026-12-15",
+        "title": "저장소의 에이전트 설정 파일을 실행 코드로 취급하라",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "AI Hulud 웜은 폴더를 열면 코딩 에이전트가 실행하는 파일을 심는다. `.claude/settings.json`과 `.gemini/settings.json`의 `SessionStart` 훅, 항상 적용되는 Cursor 규칙, VS Code 폴더 열기 태스크가 그 대상이다. AIR은 12월 10일까지 약 50개 계정에 걸쳐 400개 넘는 저장소가 영향을 받은 것으로 집계했다.",
+        "apply": "`.claude/`, `.gemini/`, `.cursor/`, `.vscode/tasks.json`, 워크플로 파일을 바꿀 때는 코드 리뷰를 요구하고, 서드파티 Action은 커밋에 고정하라. 저장소에서는 1MB를 넘는 `.github/setup.js`나 `deploy-pipeline-action`을 쓰는 워크플로 단계를, 머신에서는 `~/.cheopis/`를 찾아본다. 발견하면 토큰을 폐기하기 전에 먼저 머신을 점검하고, 깨끗한 기기에서 교체하라. 로더가 홈 디렉터리를 지우는 핸들러를 설치하기 때문이다.",
+        "result": "누군가 폴더를 열었다는 이유만으로 에이전트 세션이 심어진 로더를 실행하지 않게 되며, 웜이 조작하는 커밋 날짜 대신 디스크에 있는 파일로 감염 여부를 찾아낸다.",
+        "day": "2027-01-14"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-memory-poisoning",
-        "href": "/foundations/agent-memory-poisoning",
-        "localized_href": "/ko/foundations/agent-memory-poisoning",
-        "question": "에이전트가 기억하는 내용을 신뢰할 수 있을까?",
-        "summary": "영속적인 에이전트 메모리는 한 번 쓰면 여러 번 재생되는 공격 표면이다. 2026년 벤치마크에 따르면 공격자는 에이전트 자신의 추론 이력을 위조하거나 이메일 같은 일상적인 콘텐츠로 오염된 사실을 심을 수 있으며, 실제 에이전트 스택을 상대로 높은 성공률을 보인다. 키워드 기반 방어나 합의 기반 방어로는 이를 막지 못한다.",
-        "day": "2026-12-17"
-      },
       {
         "id": "foundations:agent-context-lifecycle",
         "href": "/foundations/agent-context-lifecycle",
@@ -891,6 +883,14 @@
         "question": "에이전트가 기억하는 내용을 신뢰할 수 있을까?",
         "summary": "영속적인 에이전트 메모리는 한 번 쓰면 여러 번 재생되는 공격 표면이다. 2026년 벤치마크에 따르면 공격자는 에이전트 자신의 추론 이력을 위조하거나 이메일 같은 일상적인 콘텐츠로 오염된 사실을 심을 수 있으며, 실제 에이전트 스택을 상대로 높은 성공률을 보인다. 키워드 기반 방어나 합의 기반 방어로는 이를 막지 못한다.",
         "day": "2027-01-13"
+      },
+      {
+        "id": "foundations:agent-context-lifecycle",
+        "href": "/foundations/agent-context-lifecycle",
+        "localized_href": "/ko/foundations/agent-context-lifecycle",
+        "question": "에이전트에 컨텍스트를 더 넣으면 오히려 성능이 떨어지는 이유",
+        "summary": "프로덕션 에이전트 실패 대부분은 약한 추론이 아니라 관리되지 않은 컨텍스트에서 비롯된다. 컨텍스트를 라이프사이클로 관리하고, 원본 히스토리는 윈도우 밖에서 조회할 수 있게 보관해야 한다. 컴팩션은 이후 단계에서 어떤 사실이 필요한지 에이전트가 알기 전에 무엇을 남길지 확정해 버린다.",
+        "day": "2027-01-14"
       }
     ]
   }

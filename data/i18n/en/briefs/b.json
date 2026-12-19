@@ -349,6 +349,11 @@
   "brief_source": "df21f5697cd5d724",
   "written_at": "2026-12-06T19:09:59.000756+00:00"
  },
+ "b8efbb93624b4f1f": {
+  "brief": "The authors sweep the logit scale in gain-free normalized attention and find the loss-optimal value is s=16 across head dimensions 64 and 128, model sizes from 25M to 393M block parameters, contexts of 512 to 8K tokens, and vocabularies of 6 to 32K tokens, on text and RNA data. Under the canonical sqrt(D) scale, the loss penalty is about 0.2% at D=128 and 1% at D=64, still present at 864M block parameters and four to five times larger at 32K tokens. Because of this artifact, the study reports that a wide network with large heads beats a deep one with small heads by 2.2 times the gap measured at the optimal scale, so cross-head-size comparisons confound scale with capacity. Learned scales do not beat the fixed value, while learnable per-channel gains remove the penalty, so the authors recommend gain-free normalization. They also define a resolution metric, the top-key logit margin divided by ln N, which reads 1.00 to 1.08 at 24 text optima.",
+  "brief_source": "45359fb75cd7c764",
+  "written_at": "2026-12-19T00:08:42.469629+00:00"
+ },
  "b911487498c2fafa": {
   "brief": "Snap trains a compact Qwen3-0.6B model that generates three-token Semantic IDs for video candidates from viewing history, using GRPO on the open-source veRL framework. Profiling on GKE H100 nodes showed the GPUs were not compute-bound but were repeating identical work during training and waiting on throttled CPUs during generation. Two targeted fixes on the same 8-GPU node cut each RL training step from 53.4s to 19.9s. The article says this equals 500 steps falling from 7.4 hours to 2.8 hours, with 63% fewer GPU-hours under the benchmarked configuration. Engineers working on long-input, short-output RL workloads can apply the same approach to gain similar efficiency.",
   "brief_source": "6913a2c490c04ef7",
@@ -393,6 +398,11 @@
   "brief": "The machina-exm project publishes a local AI studio for producing user-generated-content videos, released as open source under the MIT license. It ships four agent skills: teardown, ref-to-prompt, scriptwriter and montage, which are stored in a skills directory alongside apps, a studio app, source code and a Dockerfile. The repository is public with 189 stars and 48 forks, and its single commit is the only history shown so far. Its README points to an external guide at guides.weeklyaiops.com for further documentation. The evidence does not describe the models or runtime requirements in detail.",
   "brief_source": "5ca58de18f79463b",
   "written_at": "2026-12-08T21:10:50.711594+00:00"
+ },
+ "b9e6e9a0117f89d9": {
+  "brief": "The authors address the poorly understood set of training datasets that produce a given model behavior, which can encode different spurious correlations and make behavior fragile. They propose behavior gradient fields that trace behavior objectives back through training into weight and data spaces, plus data steering maps that follow these fields to discover varied inducing datasets. In image classification, dormant spurious correlations appear as disjoint behavior fields, and the steering maps can find paths that avoid them. In large language models, steering of refusal and sycophancy shows highly concentrated paths, with refusal sensitive to changes even in non-safety data, while metagradient data steering works for sycophancy where activation-based methods fail. Interactions between behavior fields are said to predict unexpected side effects and support multi-objective steering.",
+  "brief_source": "db9b4d67f6c4eac0",
+  "written_at": "2026-12-19T00:08:44.618866+00:00"
  },
  "b9e7032fac385aa5": {
   "brief": "In this InfoQ podcast, Edera engineers Ariadne Conill and Kavitha Daula describe OCAP, an approach that attaches authority directly to transferable capability objects instead of granting broad ambient permissions. For AI agentic workloads, the design routes API requests through a local broker that holds the required authority on the agent's behalf, so the agent does not hold the credentials itself. The speakers say this blocks credential leaks, such as OAuth 2 tokens, caused by prompt injection. Conill explains that the goal is a simple primitive that ordinary software engineers can learn in five to ten minutes, rather than one requiring extensive capability-systems literature. The episode frames isolation as more useful when paired with controlled authority for arbitrary computation.",

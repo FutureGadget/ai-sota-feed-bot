@@ -14,6 +14,11 @@
   "brief_source": "eb9a20c6b3d21e30",
   "written_at": "2026-12-09T14:10:38.546689+00:00"
  },
+ "00d768b32dd9b23a": {
+  "brief": "Researchers show that a black-box user can infer the hidden fine-tuning recipe of a deployed text-to-image diffusion model using only its generated images. They probe the target with a fixed prompt set, summarize the outputs into a behavioral fingerprint of semantic, perceptual, and low-level statistics, and train predictors on shadow models with known recipes. Across 297 LoRA models, five of six hyperparameters are recovered above chance, with LoRA rank recovered at 85.4% exact accuracy and 100% within one grid step. The full recipe is recovered exactly in 9.8% of cases, against a 0.21% uniform-chance baseline. Rank remains recoverable across changes in architecture, base weights and fine-tuning data, and from only 96 images, while LoRA dropout gives weak and classifier-dependent results.",
+  "brief_source": "296b9bad54257ffe",
+  "written_at": "2026-12-19T00:09:00.398127+00:00"
+ },
  "00dc66385d8ad86a": {
   "brief": "The talk contends that the dark software factory, a model in which agents write and read all code and nobody looks again, fails both in theory and in practice. Myers draws on manufacturing lessons from the Toyota Production System and the book The Goal, including its approach to finding the constraint. He argues that layered defense still requires inspection, and he describes what teams that are adjacent to the dark factory model actually do in practice. The video also covers how the idea spread, what the evidence shows, and why the factory conversation remains worth having, with a closing segment on rebooting how coding agents are applied.",
   "brief_source": "8555a9b2cf9aae22",
@@ -94,6 +99,11 @@
   "brief_source": "3562db4a35cfdd2e",
   "written_at": "2026-12-14T09:09:23.165462+00:00"
  },
+ "02b827552bed9cea": {
+  "brief": "The paper introduces CodeVerifier, a generative verifier that evaluates code states such as complete programs, ongoing edits, and repository patches before full test execution. It returns a rationale, the line regions most relevant to repair, and a verdict, and it is trained in two stages that turn execution outcomes and successful repairs into structured targets. The authors report that it beats size-matched prompting judges by 3.2 points, exceeds near-scale scalar reward models by over 12 points, and outperforms its 397B teacher at 9B. On the hardest TACO slice, matched-recall execution is 6.5x slower even with idealized 64-way parallelism, which is the cost the verifier is meant to avoid. Used as a reward, it improves candidate selection and raises final task success while reducing repeated executions.",
+  "brief_source": "c716a1823a15aeb3",
+  "written_at": "2026-12-19T00:08:51.927750+00:00"
+ },
  "02da5cc450704381": {
   "brief": "The authors describe a system that protects one brand by screening newly issued certificate domains in Certificate Transparency logs with a CatBoost classifier. Suspicious domains go on a watchlist and are re-crawled on a falloff schedule, so pages hidden behind benign content are rechecked when they change. Each new page version is judged by a local logo detector and two multimodal LLMs that read both the screenshot and the HTML. On 3,324 test pages, the system reports 97.6% combined accuracy under adversarial conditions, detecting 99.5% of synthetic clones, 97.6% of prompt-injected clones and all real phishing pages. The paper also shows the LLMs are easy to mislead: a banner claiming an authorized security exercise dropped the best model's detection from 97% to 4%, so engineers relying on LLM judgment need defenses against injected text. The inference cost is about 1.4 USD per thousand pages, and the dataset is released on GitHub.",
   "brief_source": "5817be2df158c4a3",
@@ -163,6 +173,11 @@
   "brief": "The unrender project is an agent skill that takes a photo and generates Blender Python code describing the scene. It does not use 3D reconstruction or imported models, so every mesh, material and light is produced as code. The generated scene is then rendered photorealistically with Blender's Cycles engine. The repository, which is MIT-licensed, includes SKILL.md, a README, scripts, assets and references, and it has 169 stars and 9 forks at the time of the page snapshot.",
   "brief_source": "a967416d6eb63ebf",
   "written_at": "2026-12-10T03:10:59.791210+00:00"
+ },
+ "052d20c0ed6abf90": {
+  "brief": "The authors address local graph clustering on graphs with node side information such as attributes or labels, where prior methods reweight edges and then run an iterative flow-diffusion solver. Instead, a lightweight classifier estimates node-level cluster-membership scores, which together with graph topology define a prior over edges likely to lie in the target cluster. Optimizing the edge diffusion strengths jointly with the flow under this prior eliminates them and yields a weighted l1 diffusion whose edge costs form a shortest-path metric. In the single-seed, uniform-capacity case the cluster is a metric ball around the seed, so the method converts the scores into edge lengths and runs a dynamically stopped Dijkstra search, with a uniform prior giving a topology-only variant. Across 10 real-world attributed graphs, the approach reports an average F1 gain of 6.4 points and an average 8.9x speedup over cut-based and flow-diffusion baselines, with exact recovery whenever the induced metric separates the target cluster.",
+  "brief_source": "1053ff49e225b3b6",
+  "written_at": "2026-12-19T00:08:48.571285+00:00"
  },
  "05542a6f11b203ab": {
   "brief": "The paper addresses numerical hallucinations in Large Vision-Language Models, where generated quantities conflict with the image. The authors argue that visual counting requires aggregating quantities from count-relevant evidence in middle-to-late layers and cannot be reduced to object recognition, which is why prior object-hallucination work falls short. They define a Counting-Relevant Sensitive score, computed with SAM instance masks, to find the attention heads most responsive to counting cues and so localize key evidence. Counting-Sensitive Visual Enhancement then strengthens attention to those regions at inference time. The authors report that this improves counting accuracy across counting benchmarks and several LVLM architectures without any additional training.",

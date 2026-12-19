@@ -74,6 +74,11 @@
   "brief_source": "9175b5964984d781",
   "written_at": "2026-12-14T22:09:45.841014+00:00"
  },
+ "228d5c36838a8f1b": {
+  "brief": "Agentic sessions persist across many turns and spend much of their time waiting on tool calls and human input, so their KV Cache can exceed the combined HBM and DRAM of the serving GPU fleet. Adding GPU servers to hold this state couples a memory need to accelerator purchases. The authors propose a distributed external storage tier that adds capacity and bandwidth without changing the compute footprint. They say this lets existing GPU servers serve their current load better by eliminating redundant KV Cache prefills. The work develops a first-order capacity model and analyzes upper and lower bounds on the storage performance such a deployment can use, and concludes that such a tier should be treated as a first-class resource in inference platform design.",
+  "brief_source": "8ce09a8dace3e6e4",
+  "written_at": "2026-12-19T00:08:36.436272+00:00"
+ },
  "22a8a23a1477a196": {
   "brief": "The approach targets a gap in current evaluations, which usually grade one reply and miss how a coaching decision plays out over the following weeks. A simulated user, such as one whose sleep drops to five hours during a busy stretch, is run against the same Google Health Coach code used for live traffic, including its prompts, memory system and tools. A strict information barrier means the coach sees only what chat messages or watch syncs report, such as a short night and shifts in resting heart rate and heart rate variability. A virtual clock jumps between events like syncs, coach messages and user replies, so a full week of interactions runs in minutes, and a snapshot is saved after every step to trace bad replies.",
   "brief_source": "2afe7bff45702193",
@@ -293,6 +298,11 @@
   "brief": "The author fine-tuned Nemotron 3.5 Decision to act as a readiness detector inside the Switchyard system, which lets a capable model start a coding task and then hand off all remaining requests to a more efficient model. After each tool turn, Nemotron scores a READY probability from the task, the full tool history, and earlier NOT_READY decisions, and handoff occurs once that score passes a threshold the user tunes. On Terminal-Bench 2.1 the approach cut actor API spend by 44.2% with a similar solve rate, and on DeepSWE 1.1 it cut spend by 39.0% with a solve rate 2.95 percentage points lower. The training data came from 1,727 coding trajectories over 1,338 SWE-rebench tasks, where a teacher labeled the earliest turn a smaller model could take over and each tool turn became one example using only the history available at that point. The work builds on AgentBaton from NVIDIA Research, which reported that a single well-timed handoff preserves most accuracy.",
   "brief_source": "a803a8472c30b5b4",
   "written_at": "2026-12-17T23:07:26.825517+00:00"
+ },
+ "2a376c07c7383d32": {
+  "brief": "The researchers train one diffusion network to serve both as a feature-space world model for planning and as a video generator. In its first denoising step, the model predicts DINOv2 features from past frames and candidate actions, so a planner can compare those features with a goal image without generating video. On held-out DROID episodes, the model cuts the planned-motion error from 4.3 cm for the best of three feature-space baselines to 2.6 cm, and it reaches goals more often in closed loop, in simulation and on a real robot. Feeding the predicted features back during generation also yields better video than the same model trained only for video, most clearly on the wrist camera.",
+  "brief_source": "b0c95eb4be100fe7",
+  "written_at": "2026-12-19T00:09:02.079603+00:00"
  },
  "2a3dc20019c6a4be": {
   "brief": "The fast-anything project on GitHub proposes optimizing an application by profiling it, then porting only its hot functions to a faster implementation instead of rewriting the whole codebase in Rust. The stated workflow is to profile the app, port the hot functions with a coding agent, and verify that the ported code behaves the same as the original. The README lists support for Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, and R. The repository is Apache-2.0 and MIT licensed, has about 6.4k stars and 497 forks, and is published as the npm package @el4cteo/fast-anything.",
