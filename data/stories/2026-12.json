@@ -1559,6 +1559,7 @@
   "url": "http://arxiv.org/abs/2612.21640v1"
  },
  "0b4e90362a377f76": {
+  "content_excerpt": "Video world models require many expensive neural evaluations along their sampling trajectories. Caching skips some of them, but each approximate output alters the subsequent trajectory, and its error is unobservable precisely when the evaluation is skipped. We introduce the Defect-Adaptive Reanchoring Controller (DARC), a training-free method that uses every fresh evaluation twice: as an anchor for predicting complete model outputs, and as feedback on the forecast it replaces. DARC predicts outputs from recent anchors using latent-state and timestep geometry, calibrates this predictor from pre-call forecast errors, and reanchors once accumulated exposure indicates that further prediction is unreliable. It adds no neural evaluation on skipped steps and leaves the native schedule and solver unchanged. Its routing signal tracks the reuse error more closely than those of prior caches (Spearman $ρ{=}0.95$ against each method's own error, versus at most $0.50$, and $0.61$ against a common error, versus at most $0.36$). Across four world-model families and seven benchmarks, DARC is faster and more energy-efficient than prior caches on every family, reaching 2.4-3.0$\\times$ end-to-end speedup with 59-70\\% lower energy on the edge-class Jetson AGX Thor and up to 3.8$\\times$ across five GPU platforms, with near-reference quality. When all caches are tuned to the same speed, DARC stays closest to the unaccelerated model on all seven benchmarks.",
   "first_seen": "2026-12-18T08:06:59.340971+00:00",
   "id": "22e24bf0bc08104e",
   "matched_topics": [
@@ -5284,6 +5285,18 @@
   "url": "https://x.com/badlogicgames/status/2128557504137146501",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "26f4b5cfc12ef9e1": {
+  "content_excerpt": "Learning to bargain within a larger sequential decision problem requires agents to identify which exchanges to make and which proposals others will accept. When the value of an exchange is endogenous to the surrounding task, agents face sparse and high variance reward signals during bargaining. We introduce a hierarchical reinforcement-learning framework that addresses this by learning an allocation-sensitive value bridge that provides immediate post-bargaining feedback without prescribing agent behavior or relying on negotiation demonstrations. We test this framework in a four-player variant of the board game Settlers of Catan with two independently seeded self-play league runs. Our experiments demonstrate that agents trained with the value bridge win more often against common opponents, reach agreement more often, and rely more on negotiated player exchange. This performance improvement is attributable to gains in bargainer ability. Ablations show that without the value bridge the bargainer loses selectivity, performs no better than a random bargainer, and the complete agent wins well below par. These results show that economically recognizable bargaining behavior can emerge from task-oriented self-play using a learned interface between negotiation and long-horizon control.",
+  "first_seen": "2026-12-19T06:09:40.261549+00:00",
+  "id": "0c96d4f7ea0a1f3f",
+  "published": "2026-12-17T17:34:12+00:00",
+  "sid": "26f4b5cfc12ef9e1",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "The paper presents a hierarchical reinforcement-learning framework that learns an allocation-sensitive value bridge to give agents immediate feedback on bargaining, tested in a four-player Settlers of Catan variant.",
+  "title": "Learning to Bargain Through an Allocation-Sensitive Value Bridge",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29219v1"
+ },
  "27253249b1789ca7": {
   "content_excerpt": "Release 0.176.0-alpha.39",
   "first_seen": "2026-12-08T03:05:32.465514+00:00",
@@ -8115,6 +8128,19 @@
   "url": "https://microsoft.github.io/FreeHand",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "3ab6bcc0d400dede": {
+  "content_excerpt": "Joint-embedding predictive architecture (JEPA) world models have proven effective for goal-conditioned planning in latent space. However, they are often trained on expert demonstrations, limiting their ability to generalize to goals beyond expert trajectories. Most existing methods improve the planner or the model, but leave this data limitation unaddressed. We argue that expert-trained models learn continuation rather than consequences, because the expert's action is almost entirely determined by the state. We propose A^2-JEPA, a framework that combines action excitation with action inference. Action excitation perturbs the expert's commands during data collection to expose the consequences of different actions, while action inference uses inverse dynamics to predict the executed actions during training, keeping the representation sensitive to them. Across seven Meta-World tasks, A^2-JEPA raises success on goals beyond expert trajectories from 23.9% to 71.9%, and its excitation strategy generalizes to other planners and world models.",
+  "first_seen": "2026-12-19T06:09:40.261549+00:00",
+  "id": "8c1e819e7ef83d85",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28528.png",
+  "published": "2026-12-17T07:24:06+00:00",
+  "sid": "3ab6bcc0d400dede",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "A^2-JEPA is a JEPA world-model framework that adds action excitation and inverse-dynamics action inference to learn action consequences, raising goal success beyond expert trajectories from 23.9% to 71.9% on Meta-World.",
+  "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.28528"
+ },
  "3ada3d2e1878f1c4": {
   "content_excerpt": "Last week, we released Solar Mini 4.5 , a mixture-of-experts model designed to process long inputs efficiently. Here, we explain how Solar Delta Attention and Solar Sparse Attention reduce the compute required for long inputs, and share benchmark results across coding, tool use, scientific reasoning, and professional tasks in Korean. We benchmarked the model on inputs of up to 1 million tokens. The hosted API accepts up to 524,288 input tokens. API usage is 90% off on Upstage Console and OpenRouter through December 15 (UTC). Solar Mini 4.5 is also free to use in Hermes Agent through Nous Portal until January 6 (UTC). See below for setup instructions for Hermes Agent, Claude Code, and Codex. Solar Mini 4.5 combines linear attention and softmax attention. Solar Delta Attention (SDA) reduces the cost of computing decay gates in linear attention. Solar Sparse Attention (SSA) reduces the number of past tokens that softmax attention reads directly. Together, these changes reduce compute at long context lengths with a small measured impact on quality. Solar Mini 4.5 scored highest on 18 of the 26 benchmarks in our comparison. It led on Terminal-Bench 2.1 for coding, AutomationBench for tool use, and OfficeQA Pro for document question answering. On a single B200 GPU, Solar Mini 4.5 had the highest token generation throughput of the models we compared at all four tested input lengths (64K, 256K, 512K, and 1M tokens). It generated tokens about 1.5 times as fast as similarly sized model",
   "first_seen": "2026-12-09T12:07:39.364080+00:00",
@@ -9688,6 +9714,7 @@
   "url": "https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks"
  },
  "4474f5363bd03039": {
+  "content_excerpt": "Repeatedly querying a randomized predictor and taking a majority vote is a standard way to improve test-time accuracy. When the predictor is known only to beat random guessing on average across questions, however, separate majority votes can amplify its errors and underperform a single query per question. We study binary prediction across multiple questions without outcome feedback, and ask when repeated querying is guaranteed to perform at least as well as this baseline. We show that a procedure dominates the baseline if and only if its expected predictions scale the unknown response means by a common factor of at least one. Under fixed odd query caps, we combine this characterization with a Bernstein polynomial representation to derive a closed-form randomized aggregation rule that uniformly maximizes expected average accuracy among all dominating procedures. Under a total query budget, we further propose a near-optimal two-stage procedure that first evaluates response consistency across questions, then allocates more queries to the most consistent questions and applies the aggregation rule for fixed odd caps.",
   "first_seen": "2026-12-19T03:08:35.680054+00:00",
   "id": "49cbce890b531974",
   "matched_topics": [
@@ -11703,6 +11730,26 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04936v1"
  },
+ "4ffe792e7bd732ba": {
+  "content_excerpt": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
+  "first_seen": "2026-12-19T06:07:33.705929+00:00",
+  "id": "5f2410f702e03f51",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28817.png",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-17T09:40:56+00:00",
+  "sid": "4ffe792e7bd732ba",
+  "source": "huggingface_daily_papers",
+  "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control. Each task pairs a standard and an abstract prompt under matched starts and predicates (96 variants), probing rule discovery, planning, memory, and emergencies. Along the control axis, the High-Level track pairs dual views, discrete navigation, and pose-conditioned interact under an energy budget to isolate cognitive decision-making, whereas the Native track provides a standardized open interface exposing base, joint, gripper, and sensor control across five simulated robots under contact-rich physics. In High-Level evaluations across ten configurations and 20 humans, the top agent solves 45.8% of independent variants (44/96) versus 88.1% for humans (846/960); visual exploration narrows the initial abstraction gap yet leaves execution loss for stronger agents, transfer varies across harnesses, and emergencies remain largely unsolved (4/240). For the Native track, privileged-state replay on Quanta X1 Pro/G confirms 48/48 fixed-start task solvability, stability, and deformable-mesh soundness, leaving autonomous visuomotor benchmarking as an open track.",
+  "summary_1line": "ARC-AGI-3D is a physics-based benchmark of 48 tasks across 12 simulated 3D scenes, testing agents on abstract goals; the top agent solves 45.8% of variants versus 88.1% for humans.",
+  "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.28817",
+  "why_it_matters": "Matches feed focus: agent, harness, evaluation."
+ },
  "500f6ac2ce6a105d": {
   "content_excerpt": "GitHub - lymvista/DeskDive: Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Com",
   "first_seen": "2026-12-16T09:08:24.104034+00:00",
@@ -13188,6 +13235,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "590b0d71ea2936d5": {
+  "content_excerpt": "Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of dimensions, creating substantial storage and efficiency challenges at scale. In this work, we present a systematic study of post-hoc dimensionality reduction methods across multiple modern embedding backbones, compression ratios, and downstream tasks. As an additional contribution, we introduce GeoPres, a simple and flexible dimensionality reduction method that explicitly preserves spatial geometry in the form of a linear map directly trained to preserve pairwise distances. Our experiments yield both coarse and fine-grained empirical profiles of different post-hoc dimensionality reductions, highlighting their tradeoffs, and shedding light on which tasks are overall more favorable to compressed embeddings. Specifically, we find that our simple method statistically significantly outperforms the others, on average, including in comparisons against more costly and complex non-post-hoc methods. Overall, our study allows to derive practical recommendations for selecting efficient post-hoc dimensionality reduction techniques in text embedding models.",
   "first_seen": "2026-12-18T09:08:14.491798+00:00",
   "id": "41a4c438cb1cff44",
   "matched_topics": [
@@ -13611,6 +13659,7 @@
   "url": "https://fieldmappings.com/blog/2026/give-the-agent-a-link-and-let-the-server-decide"
  },
  "5bb7e1516f9b1dee": {
+  "content_excerpt": "Real-world video production requires an agent to close the entire loop: comprehend raw multimodal footage, plan cuts, invoke code or editing tools, and render a finished video. Existing benchmarks, however, isolate visual subtasks, short-clip diffusion edits, or text-only proxies. We introduce FrontierCutBench, an end-to-end benchmark of 225 real-world tasks across 9 categories spanning everyday post-production on short-to-long audiovisual footage alongside frontier Code2Video and programmatic creation, with editable project delivery and an analyzable evaluation protocol. Tasks are organized into three tiers of ground-truth determinacy: Deterministic tasks graded programmatically against exact targets (L1), Reference-Guided tasks combining reference checks with independent defect deduction (L2), and Open-Ended tasks evaluated through evidence-grounded rubrics calibrated to human judgment (L3). Across 13 evaluated agents, no system reaches 60/100 overall. Manus 2.0 ranks first overall, followed closely by GPT-6.3-astra and Gemini 4 Neon in the leading tier, with clear specialization across creative narrative editing (Manus 2.0), exact restoration and Code2Video synthesis (GPT-6.3-astra), and balanced cross-tier execution (Gemini 4 Neon). Across the vast majority of evaluated agents, programmatic video creation consistently outpaces real-footage post-production and long-horizon cutting, revealing fine-grained spatiotemporal precision and sustained narrative control as the decis",
   "first_seen": "2026-12-18T08:06:59.340971+00:00",
   "id": "cebb5b57eaa50c7a",
   "matched_topics": [
@@ -16188,6 +16237,24 @@
   "title": "DoZero: Tiny Portuguese Embedding Models Trained from Scratch",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.13444v1"
+ },
+ "69d86f15c81d2c6f": {
+  "content_excerpt": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present FaithProfile-Bench, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public recommendation datasets, along with claim-level evidence annotations, binary profile-level labels, and a five-category taxonomy covering static errors and temporal distortions. Moreover, the benchmark distinguishes static descriptive faithfulness from dynamic temporal faithfulness, enabling fine-grained evaluation and diagnosis. Experiments show that representative faithfulness evaluators transfer poorly to this setting, particularly in detecting temporal errors. We therefore introduce Counterfactual Temporal Faithfulness (CTF), a new diagnostic evaluator for temporal faithfulness. CTF compares profiles generated from an original user history and its temporally reversed counterpart, grounding dynamic claims and measuring whether their behavioral ordering changes consistently under the intervention. Overall, FaithProfile-Bench provides a testbed for advancing the faithfulness of natural-language user profiles for recommendation. Our data and code are available at https://github.com/ShawnCh",
+  "first_seen": "2026-12-19T06:07:33.705929+00:00",
+  "id": "17afc80e1782c82a",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28814.png",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-17T09:40:18+00:00",
+  "sid": "69d86f15c81d2c6f",
+  "source": "huggingface_daily_papers",
+  "summary": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present FaithProfile-Bench, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public recommendation datasets, along with claim-level evidence annotations, binary profile-level labels, and a five-category taxonomy covering static errors and temporal distortions. Moreover, the benchmark distinguishes static descriptive faithfulness from dynamic temporal faithfulness, enabling fine-grained evaluation and diagnosis. Experiments show that representative faithfulness evaluators transfer poorly to this setting, particularly in detecting temporal errors. We therefore introduce Counterfactual Temporal Faithfulness (CTF), a new diagnostic evaluator for temporal faithfulness. CTF compares profiles generated from an original user history and its temporally reversed counterpart, grounding dynamic claims and measuring whether their behavioral ordering changes consistently under the intervention. Overall, FaithProfile-Bench provides a testbed for advancing the faithfulness of natural-language user profiles for recommendation. Our data and code are available at https://github.com/ShawnCh",
+  "summary_1line": "FaithProfile-Bench is a benchmark that checks whether LLM-generated natural-language user profiles for recommendation are supported by users' interaction histories, using 1,021 profiles from 10 LLMs.",
+  "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.28814",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "69e42817e862fb2b": {
   "content_excerpt": "Users often update the details of a request while a model is in the middle of producing a reasoning trace to solve it. An update can invalidate parts of the reasoning the model has already done, requiring it to reflect what has changed while preserving what remains correct. Recent work shows that such interruptions and request updates substantially degrade model performance, even though the model can solve the updated request if it is given upfront. We extend the prior work's evaluation with new protocols for in-depth analysis and present a method to improve this ability through training. Our training uses an automated pipeline to synthesize training data, where a model needs to revise the parts of its reasoning invalidated by information updates while preserving the useful content of the reasoning. We then design reinforcement learning rewards to separately credit such revision and preservation. Our training brings significant and generalizable improvement to the model's robustness to updates, with accuracy gains of 4.1-8.6 percentage points on new datasets outside of the training domain.",
@@ -20509,6 +20576,18 @@
   "url": "https://github.com/Ryze-AI-Adgent/google-ads-skills",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "8828ac37736f034f": {
+  "content_excerpt": "GPU-batched differentiable simulators usually obtain gradients through source-to-source auto-differentiation of the forward dynamics, implemented as operations in a tensor framework. Obtaining stable gradients this way can require ad hoc smoothing and modifications of the dynamics, solver, or integrator, thereby altering the forward simulation. In principle, MuJoCo's soft-contact and soft-constraint formulation reduces the constrained primal problem to unconstrained convex optimization over accelerations, for which the resulting dynamics are analytically differentiable. In practice, however, MuJoCo XLA, which implements MuJoCo in the tensor framework JAX, differentiates its constraint solve in reverse mode by unrolling a fixed number of solver iterations. This differentiates the path the solver took rather than the solution it reached, with memory cost that grows with the iteration count, and empirically requires further modification to obtain stable and useful gradients. We introduce \\emph{hybrid analytic differentiability}, which composes implicit differentiation, auto-differentiation, and custom analytic derivatives to compute gradients of the full MuJoCo simulation step. Implicit differentiation of the converged solution takes one linear solve with the forward solver's own Hessian, at constant memory. Autodiff covers the loop-free kernels and the replayed contact geometry, while custom analytic derivatives handle kinematic and inertial tree recursions, where autodiff miss",
+  "first_seen": "2026-12-19T06:09:40.261549+00:00",
+  "id": "97a4ac16790a78f2",
+  "published": "2026-12-17T18:58:36+00:00",
+  "sid": "8828ac37736f034f",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "The paper introduces hybrid analytic differentiability, combining implicit differentiation, autodiff, and custom analytic derivatives to compute gradients of the full MuJoCo simulation step without modifying forward dynamics.",
+  "title": "Hybrid Analytic Differentiability for Physics Simulation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.29429v1"
+ },
  "883816320ba23df3": {
   "content_excerpt": "GitHub - hokindeng/omni-reason: Omni-Reason: one video model, 300+ computer vision tasks · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by d",
   "first_seen": "2026-12-05T01:06:20.402821+00:00",
@@ -20942,6 +21021,7 @@
   "url": "http://arxiv.org/abs/2612.17344v1"
  },
  "8b6ae744b966b638": {
+  "content_excerpt": "Rectified LpJEPA enables direct control over representation sparsity in joint-embedding predictive architectures (JEPA), yet its performance degrades as representations approach extreme sparsity. We show that much of this degradation is an optimization cost rather than a limit of the sparse code, as aggressive sparsity shrinks gradients and limits early formation of informative features. We therefore introduce S$^2$-JEPA, a self-sparsifying JEPA that paces sparsification from loss curvature and corrects optimization strength from code density, adapting both throughout learning without labels or reference runs. At $\\sim 96\\%$ sparsity, reference-free S$^2$-JEPA improves frozen encoder and sparse projector accuracy over fixed-sparse training by up to $14.4$ and $14.5$ points, and exceeds its dense counterpart on CIFAR-100 and STL-10, while retaining $97.2\\%$ of its accuracy on ImageNet-100. On ImageNet-1K, it improves encoder accuracy by $10.0$ points over fixed-sparse training at the same $95\\%$ sparsity, with gains consistent across ResNet and ViT backbones and four optimizers. Pretrained on CIFAR-100, S$^2$-JEPA improves mean transfer accuracy across five datasets by $8.7$ points over fixed-sparse training, matches dense transfer accuracy, and outperforms dense JEPA codes in nearest-neighbor retrieval while using $12\\times$ less storage. On the full ImageNet-1K gallery, its codes enable $11.4\\times$ faster exact search on CPU and $3.1\\times$ faster on GPU, with a $10\\times$ ",
   "first_seen": "2026-12-18T10:07:03.696729+00:00",
   "id": "ae0576c861d200af",
   "matched_topics": [
@@ -31666,6 +31746,25 @@
   "url": "https://github.com/gameautoresearch/gameautoresearch.github.io",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "d0d7344315a278d6": {
+  "content_excerpt": "Long-term personal data offers rich opportunities for personalized assistance, yet trustworthy local analysis remains difficult: relevant evidence is scattered across heterogeneous sources and timelines, while on-device agents operate with bounded context and memory. Existing retrieval, memory, and context-management methods offer complementary mechanisms, yet jointly supporting record-level provenance, prior-evidence recovery, and cross-source coverage under on-device constraints remains underexplored. We propose WeLA, an evidence-grounded on-device agent for personal world understanding, formulated as a Verifiable Evidence Bottleneck: under a bounded active context, the agent must expose sufficient evidence for current reasoning while preserving complete task evidence for later verification and recovery. WeLA combines WeLA-H, an evidence runtime that registers observations in an addressable evidence ledger and uses a built-in evidence-role classifier on the shared backbone to inform evidence admission, activation, recycling, and recovery, with WeLA-R, an outcome-gated trajectory reward where answer quality sets the ceiling and citation and retrieval quality determine retained credit, trained alongside a separate classification loss for the evidence-role classifier. We further construct WeTrace, a synthetic personal-world dataset of 238 personal worlds, 657K life events, 785K records across five sources, and 38K closed-evidence tasks, 66% requiring multiple sources. Under li",
+  "first_seen": "2026-12-19T06:07:33.705929+00:00",
+  "id": "4e8e20adacf8ee7f",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-17T08:30:27+00:00",
+  "sid": "d0d7344315a278d6",
+  "source": "arxiv_llm_reliability",
+  "summary": "Long-term personal data offers rich opportunities for personalized assistance, yet trustworthy local analysis remains difficult: relevant evidence is scattered across heterogeneous sources and timelines, while on-device agents operate with bounded context and memory. Existing retrieval, memory, and context-management methods offer complementary mechanisms, yet jointly supporting record-level provenance, prior-evidence recovery, and cross-source coverage under on-device constraints remains underexplored. We propose WeLA, an evidence-grounded on-device agent for personal world understanding, formulated as a Verifiable Evidence Bottleneck: under a bounded active context, the agent must expose sufficient evidence for current reasoning while preserving complete task evidence for later verification and recovery. WeLA combines WeLA-H, an evidence runtime that registers observations in an addressable evidence ledger and uses a built-in evidence-role classifier on the shared backbone to inform evidence admission, activation, recycling, and recovery, with WeLA-R, an outcome-gated trajectory reward where answer quality sets the ceiling and citation and retrieval quality determine retained credit, trained alongside a separate classification loss for the evidence-role classifier. We further construct WeTrace, a synthetic personal-world dataset of 238 personal worlds, 657K life events, 785K records across five sources, and 38K closed-evidence tasks, 66% requiring multiple sources. Under li",
+  "summary_1line": "WeLA, an on-device agent framework, keeps task evidence in an addressable ledger under bounded context and reports a 26.8% average relative gain across six metrics versus competing methods.",
+  "title": "WeLA: Everything as Evidence for Local Personal Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.28175v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
+ },
  "d0ff69f27533fa67": {
   "content_excerpt": "Completing complex tasks with large language model (LLM) agents requires turning reusable capabilities into reliable results with efficient resource use. Skills encapsulate specialized knowledge and workflows. Their delivery quality and resource consumption depend not only on functional relevance, but also on suitability for current requirements and how they are used during execution. Existing retrieval and autonomous execution methods enable agents to discover and use relevant Skills. However, pre-selection assessments of applicability and cost need to remain linked to subsequent actions to avoid incorrect deliverables and repeated work caused by overlooked usage guidance. We propose QoSkill, a quality-of-service (QoS)-aware agent architecture that connects Skill selection and execution through updatable use bindings. When selecting Skills, QoSkill jointly considers task requirements, usage conditions, and reading costs. During execution, it checks actions against previously read guidance and uses updated evidence to guide adjustments in Skill use and reuse of completed work. We compare QoSkill with retrieval methods, methods that optimize Skill selection and use, and full agent systems across 99 scenarios with a shared library of 111 Skills. All methods execute tasks autonomously, and we assess applicability across four execution models. In the main comparison using GPT-6-Luna, QoSkill ties for the highest number of qualified deliveries at 80, eight more than OpenHands. Inc",
   "first_seen": "2026-12-15T03:06:03.694536+00:00",
@@ -31964,6 +32063,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "d359ede31ef409ce": {
+  "content_excerpt": "Next-token prediction gives language models a simple interface for both understanding and generation. Extending this idea to continuous signals such as images and robot actions is challenging because these signals are continuous vectors rather than discrete tokens. We introduce AutoFlow, a framework for next-vector prediction in autoregressive foundation models. Our key idea is to equip a language model with a conditional normalizing flow head that predicts the next continuous vector while leaving the autoregressive backbone unchanged. We find that this simple formulation better connects generation and understanding than diffusion-based alternatives: models trained for image generation transfer more effectively to visual understanding, while also supporting interleaved image-text reasoning and robot action prediction. AutoFlow further generates continuous outputs in a single forward evaluation and provides their likelihood directly. Our results suggest that next-vector prediction via AutoFlow is a simple and effective formulation for joint autoregressive modeling of discrete and continuous data, which provides a new path towards omnimodal generative models.",
   "first_seen": "2026-12-19T04:07:08.556507+00:00",
   "id": "4abf061d62822adc",
   "matched_topics": [
@@ -35482,6 +35582,7 @@
   "why_it_matters": "Matches feed focus: agent, eval."
  },
  "ecf5921f9f342bd6": {
+  "content_excerpt": "Multiplying exact bit marginals can still underestimate the probability of common visual tokens. WalshDeg2 models the bits jointly by reweighting a learned product distribution with squared degree-two Walsh amplitudes and a positive tail. One network pass per context branch supports exact likelihoods and $O(Mk^2)$ sampling for $M$ channels and $k$ bits. On two frozen Imagenette contexts, four channels recover about 74% of the validation NLL gain from independent bits to bit autoregression, versus 28% for a parameter-matched Bernoulli mixture. On frozen BitDance-B and H, the gated eight-channel head generates single images about four times as fast as official 20-step diffusion on an RTX 4090 at a cost of about one ImageNet-1k FID point.",
   "first_seen": "2026-12-18T21:08:31.327439+00:00",
   "id": "a73723b453fb81ae",
   "published": "2026-12-17T18:59:19+00:00",
