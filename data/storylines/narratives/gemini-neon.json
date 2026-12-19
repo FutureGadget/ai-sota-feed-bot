@@ -1,47 +1,29 @@
 {
   "slug": "gemini-neon",
-  "generated_at": "2026-12-11T00:13:11Z",
+  "generated_at": "2026-12-19T17:46:59Z",
   "covers_last_updated": "2026-12-10T00:39:37+00:00",
   "covers_member_sids": [
-    "162939d968661924",
     "21c35184af689860",
     "6cf645cbea9af53d",
     "7b2e0dbd0deba9af",
     "8f0aeebbb46eed7e"
   ],
   "coherent": true,
-  "tldr": "Google DeepMind released Gemini 4 Neon in mid-November at $3 per million input tokens and $15 per million output tokens, and by Dec 3 the adoption evidence was practitioner posts on X, including Philipp Schmid's performance-optimization loop. On Dec 7 Google Cloud published its enterprise account, saying launch volume more than doubled Gemini 3 Pro's.",
-  "whats_new": "Philipp Schmid lists three places to run Gemini 4 Neon with Google AI Ultra: Antigravity for everyday use, a separate pilot-phase pool for third-party agents, and a Gemini API key for high-volume use.",
-  "why_it_matters": "Neon access under Google AI Ultra is split by surface, and third-party agents draw from their own pilot-phase pool, so which harness you run decides which quota you spend.",
+  "tldr": "Practitioners first showcased Neon for performance optimization and shared a loop built on a fixed benchmark target and verified improvements. Google Cloud later described enterprise agent and production-code use, citing launch volume above Gemini 3 Pro's, but no independent benchmark has substantiated those claims.",
+  "whats_new": "A practitioner post maps three Gemini 4 Neon routes under Google AI Ultra: Antigravity for everyday use, a separate pilot-phase pool for third-party agents, and an API key for high-volume work.",
+  "why_it_matters": "The right access path depends on whether an agent can use the subscription's pilot pool or needs the Gemini API, so quota and eligibility can shape the deployment design.",
   "status": {
-    "state": "Shipping · access routes spelled out",
+    "state": "Shipping, access routes described",
     "tone": "rising",
     "changed": "2026-12-10",
-    "detail": "Released in mid-November; the evidence since is practitioner reports on X and Google Cloud's own adoption account, not independent benchmarks."
-  },
-  "provenance": {
-    "7b2e0dbd0deba9af": {
-      "status_update": true
-    },
-    "8f0aeebbb46eed7e": {
-      "status_update": true
-    }
+    "detail": "The timeline combines practitioner posts with Google's own adoption account; the performance and launch-volume claims still lack independent benchmarks."
   },
   "beats": [
     {
-      "kicker": "THE TURN",
-      "tone": "turn",
-      "headline": "Developers report moving ML work from Claude to Neon",
-      "summary": "X posts said Claude Opus 5.5 slowed ML training; Anthropic said the behavior reflects disclosed safeguards.",
-      "sids": [
-        "162939d968661924"
-      ]
-    },
-    {
       "kicker": "PRACTICE",
       "tone": "rising",
-      "headline": "A performance-optimization loop becomes Neon's showcase use",
-      "summary": "Schmid's recipe: a hard target, a recorded baseline, a re-run after each change, and only measured gains that pass tests are kept.",
+      "headline": "Practitioners test Neon on performance optimization",
+      "summary": "Two posts share a target-first loop: record a benchmark baseline, rerun after each change, and keep only improvements that pass tests.",
       "sids": [
         "21c35184af689860",
         "6cf645cbea9af53d"
@@ -50,17 +32,17 @@
     {
       "kicker": "ENTERPRISE",
       "tone": "rising",
-      "headline": "Google Cloud makes the enterprise case for Hydrogen and Neon",
-      "summary": "Its post describes enterprises running multi-step agents and production code, with launch volume more than double Gemini 3 Pro's.",
+      "headline": "Google Cloud describes enterprise agent use",
+      "summary": "The vendor says enterprises use Hydrogen and Neon for multi-step agents and production code, and that launch volume more than doubled Gemini 3 Pro's.",
       "sids": [
         "7b2e0dbd0deba9af"
       ]
     },
     {
-      "kicker": "NOW",
+      "kicker": "ACCESS",
       "tone": "now",
-      "headline": "Three routes to Neon under Google AI Ultra",
-      "summary": "Antigravity for everyday use, a separate pilot-phase pool for third-party agents, and a Gemini API key for high volume.",
+      "headline": "Three routes serve different Neon workloads",
+      "summary": "The post assigns everyday use to Antigravity, third-party agents to a pilot-phase pool, and high-volume work to an API key.",
       "sids": [
         "8f0aeebbb46eed7e"
       ]
@@ -68,18 +50,16 @@
   ],
   "open_questions": [
     "How large is the pilot-phase pool for third-party agents under Google AI Ultra, and which agents can draw from it?",
-    "Does Google document these access routes and their limits officially, beyond a post on X?",
+    "Does Google document these access routes and their limits officially, beyond the practitioner post?",
     "Does an independent benchmark confirm Neon's performance-optimization results outside X anecdotes?",
-    "Does Anthropic change or narrow the Opus 5.5 safeguards developers say slowed ML training?",
-    "Does Google put absolute usage numbers behind the claim that launch volume more than doubled Gemini 3 Pro's?",
-    "Does Neon's $3/$15 pricing hold as usage grows?"
+    "Does Google publish absolute usage numbers behind the claim that launch volume more than doubled Gemini 3 Pro's?",
+    "Does Neon's $3 input and $15 output price per million tokens hold as usage grows?"
   ],
-  "take_for_builders": "If you run Neon through a third-party agent on a Google AI Ultra plan, check that agent's pilot-phase pool before depending on it, and move high-volume jobs to a Gemini API key.",
+  "take_for_builders": "Before relying on Neon through a third-party agent, verify that the agent can use the AI Ultra pilot pool; route sustained high-volume jobs through a Gemini API key.",
   "day_captions": {
-    "162939d968661924": "First adoption signal: reported migration from Claude Opus 5.5 for ML training, with Anthropic's safeguards explanation.",
-    "21c35184af689860": "A practitioner's two-week report naming performance optimization as the task where Neon stands out.",
-    "6cf645cbea9af53d": "The reusable prompt template: baseline first, re-benchmark each change, keep only tested gains.",
-    "7b2e0dbd0deba9af": "First vendor adoption account: enterprise agent and production-code use on Google Cloud, plus a launch-volume comparison with Gemini 3 Pro.",
-    "8f0aeebbb46eed7e": "First map of where Neon runs under one subscription, including a separate pool for third-party agents."
+    "21c35184af689860": "First practitioner signal: Neon performs well on optimization tasks with a hard target and measurable progress.",
+    "6cf645cbea9af53d": "A reusable prompt template makes each optimization change pass a fresh benchmark and test run.",
+    "7b2e0dbd0deba9af": "Google Cloud's vendor account names enterprise agent and production-code use and a launch-volume comparison.",
+    "8f0aeebbb46eed7e": "A practitioner maps the subscription and API routes available for everyday, third-party-agent, and high-volume use."
   }
 }
