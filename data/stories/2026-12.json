@@ -424,6 +424,7 @@
   "published": "2026-12-17T17:52:14+00:00",
   "sid": "02b827552bed9cea",
   "source": "arxiv_cs_ai",
+  "summary": "Code generation in competitive programming and repository-level engineering is a sequence of decisions over code states: complete programs, ongoing edits, and repository patches. Reinforcement learning with verifiable rewards improves these decisions beyond demonstrations when the policy gets reliable feedback before acting. At scale, short test prefixes leave candidates tied, deeper suites incur long latency tails, intermediate edits lack runnable entry points, and querying frontier models at every step is too costly. We turn this missing feedback into a reusable signal with CodeVerifier, a generative verifier that judges code states before final testing, outputting a rationale, repair-relevant line regions, and a verdict. Execution outcomes show whether a state succeeds, and successful repairs show where a failed state must change; a two-stage procedure projects this evidence into structured targets and optimizes verdicts and regions with separate field-wise signals. CodeVerifier beats size-matched prompting judges by 3.2 points, exceeds near-scale scalar reward models by over 12 points, and surpasses its 397B teacher at 9B. On LiveCodeBench residual errors, one 9B judgment matches eight extra tests; on the hardest TACO slice, matched-recall execution is 6.5x slower even with idealized 64-way parallelism. Used as a reward, it improves candidate selection, distinguishes successful edits, and raises final task success, filling the feedback vacuum and replacing repeated execut",
   "summary_1line": "CodeVerifier is a generative verifier that judges code states before final testing, outputting a rationale, repair-relevant line regions, and a verdict to supply feedback for RL rewards.",
   "title": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards",
   "type": "paper",
@@ -6345,6 +6346,17 @@
   "title": "QwenPaw-Data 2.0: An Agentic Data System for Reliable and Adaptive Enterprise Analytics",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.20375v1"
+ },
+ "2ff6abdbd9293be2": {
+  "first_seen": "2026-12-19T01:12:18.754640+00:00",
+  "id": "4cc954087f5c76df",
+  "published": "2026-12-17T15:52:11+00:00",
+  "sid": "2ff6abdbd9293be2",
+  "source": "search_agent_engineering_news",
+  "summary_1line": "An alphaXiv paper presents a source-code study of eleven coding agent systems, examining their harness architecture and how it has evolved.",
+  "title": "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBqMzN3dzhtcnk2TUJocnlWVTZiSWUyZjZIdnVYZTdrSXhaSW82X0FsQXhBTlQtTGp5Z0FRelJuMkZMVWZxVTgteE5YdTNrcW83?oc=5"
  },
  "2ffa3850e5dfaf7a": {
   "content_excerpt": "I spent a few years at a mobile app company where paid ads were the main growth channel, and a lot of the engineering effort went into optimizing the conversion funnel. From the moment a user clicked an ad, every interaction was instrumented and every step of the user journey was designed to drive paid subscriptions. If that funnel is leaking, you don’t double your ad budget. You look at where users are dropping off, form hypotheses, run A/B tests, and iterate until your unit economics improve. This is growth engineering 101. It’s also common sense. Unfortunately, common sense disappeared from the tech industry as soon as AI agents became a thing. I keep seeing companies double their ad token budgets to crank out more PRs so their CTOs can brag about PR volume on podcasts. Meanwhile, half those PRs are garbage, and the other half are stuck in CI pipelines that have been engineered to death to compensate for everything that’s broken elsewhere in the process. Before spending another dollar on a turnkey software factory, a context graph, a fleet of cloud agents, or yet another AI code review bot, I’d want to know how much of the code my agents already write makes it to production, what it costs to get it there, and where the rest gets stuck. Counting PRs is like counting app installs. Real users churn when onboarding breaks, so your funnel shows the problem. Agents don’t churn. They keep pushing commits until someone rescues the branch or merges it broken, and your PR count goes",
@@ -13369,11 +13381,13 @@
  "5b7bf61dc2b7f033": {
   "content_excerpt": "Release 0.178.0",
   "first_seen": "2026-12-15T20:08:12.769668+00:00",
-  "id": "4b5339ce2518fa16",
+  "id": "956d513b6672ffc8",
   "matched_topics": [
+   "agent",
+   "eval",
    "codex"
   ],
-  "published": "2026-12-15T19:59:29+00:00",
+  "published": "2026-12-15T22:15:36+00:00",
   "release_highlights": [
    "New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose Try in this thread to switch without changing...",
    "In supported chats, run /goal on its own, then send your task. Use /persistent to toggle Persistent mode and Tab to steer the current turn, even while it sle...",
@@ -13383,10 +13397,10 @@
   "source": "openai_codex_releases",
   "summary": "New Features New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose Try in this thread to switch without changing your saved default. ( #67276 , #67370 , #67380 ) In supported chats, run /goal on its own, then send your task. Use /persistent to toggle Persistent mode and Tab to steer the current turn, even while it sleeps. ( #67312 , #67313 , #67314 , #67315 ) Windows users can now open Cloud chats through the experimental /agents integration. In Cloud chats, type $ to choose uploaded skills, built-in ChatGPT skills, or skills from installed plugins. ( #66826 , #66867 , #66941 , #67294 ) Choose a custom MCP footer from /statusline in local chats without enabling an experimental setting or restarting Codex. ( #66774 ) /status shows monthly spending for supported providers and gateways. Codex warns you at 70% and 85% of your spending limit. ( #66752 , #66772 , #66783 ) codex exec --json reports previously missing tool calls, hook prompts, and subagent activity. It also labels warnings so scripts can distinguish them from errors. ( #66906 ) Bug Fixes Switching, resuming, or forking chats preserves each chat’s permissions and workspace folders. Codex holds queued prompts if it can’t confirm a permission change after reconnecting. ( #67507 , #67508 , #67511 , #67512 , #67519 ) codex exec resume and codex exec fork retain the saved model, provider, and reasoning effort unless overridden. Both now append piped input to an expl",
   "summary_1line": "Codex 0.178.0 release notes add GPT-6.3 Astra as the default model for new chats, /goal and /persistent modes, monthly spend warnings, and several bug fixes for chat state and sandboxing.",
-  "title": "codex rust-v0.178.0",
+  "title": "codex 0.178.0",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
-  "why_it_matters": "Matches feed focus: codex."
+  "why_it_matters": "Matches feed focus: agent, eval, codex."
  },
  "5b8c7237fc49b3c5": {
   "content_excerpt": "The Plato's Key finding supports the Platonic Representation Hypothesis by showing that factual representations can be transferred between language models with a single affine transformation, indicating that different language models converge on similar structures to represent concepts. A counterhypothesis is that this apparent convergence is primarily an artifact of overlapping or structurally similar pretraining data used on architecturally similar models. We test this by transferring embeddings between monolingual models primarily trained on completely different languages. We compare four LLMs models in total, three English (HPLT English, GPT-Neo and Phi-2) and HPLT Korean. On 1,200 subject-disjoint factual swaps, transfer between HPLT English to HPLT Korean reaches 37.9% and 34.6% in the reverse direction, outperforming the respective random chance baseline of 4.7% and 2.9%. This shows that LLMs can learn similar, transferable factual representations even when training sources completely differ in content and structure. However, transfer between two English-trained models still achieved higher accuracy than cross-language transfer. Relative to English-to-English transfer between HPLT English and Phi-2, transfer accuracy was 16.0 percentage points lower when HPLT Korean was paired with HPLT English and 17.8 percentage points lower when it was paired with Phi-2. A linear centered kernel alignment (CKA) analysis also showed that the English models' internal representations a",
@@ -13608,7 +13622,7 @@
   "sid": "5c97357a535312f9",
   "source": "search_cn_open_weight_labs",
   "summary": "DeepSeek’s Latest V4.1 Flash AI Model Can Already Run On A Single RTX 3090, Hits 27 Tokens Per Second On An RTX 5090 Thanks To Open-Source Tool Wccftech",
-  "summary_1line": "An open-source tool lets DeepSeek's V4.1 Flash model run on a single RTX 3090 and reaches 27 tokens per second on an RTX 5090, though no methodology or quantization details are provided.",
+  "summary_1line": "An open-source tool lets DeepSeek's V4.1 Flash model run on a single RTX 3090 and reach 27 tokens per second on an RTX 5090, according to the evidence's headline; no methodology or quantization details are given.",
   "title": "DeepSeek’s Latest V4.1 Flash AI Model Can Already Run On A Single RTX 3090, Hits 27 Tokens Per Second On An RTX 5090 Thanks To Open-Source Tool",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNS0toanNBZnJ3WkdyRGNGdEFtcy1GUGVzaUUyVFhFVDBIZ0dyTnJDbFg1SUMzc1FxS3I2dWhmdW1mMXROZktROHBxQnJrVzJWTXJDendBeXRFMXBydDNVUEtkcnpzZnZ3TUpwdTZFVDdxaVU5dGViVXpxa3VwcnRONUVNSUJsYzJTZ1cwWi0tSWJacnJ1eG1Db3JMV3pNdGdKbmVRc1Nxall0TXBKajFlY2NpYlhoMV81c1lsX2g1U1g1VjVVcVA2cnJvRy1EM2ZaZ2E0LUFlT2w0ajFZWEVEemZNSFZfTzQ1d2p3WXpBdktWUjFBTFHSAfsBQVVfeXFMT1g5cXIwT19YaUV1Z3VxZ3ZaUU1nUzZRRGZkZG1ZRG93MU5TelA3RzRlbzlOVkFsUEo5amE4Uk1YMnRPVFdxWVRwTnZTaktJempBSVNDVjZhY2ZualpTY1lIQUsxZUNabjhkdkNJMWdfTFM5cDRyOUprcWpUTVgzcUVSbldaSDBfQ01rY1BGTTJBSXFGaVBPMDY5WjdmaDN3a09kMmZ2Y0VyY0t3TVE0TE5SOXpza25vc0xyNkxxeUFyM2stS2RQUVlUeUx6VEZLdnVfdTRtX0x6bmZfNUs4Yk5GRkRHa211Z1Nta0hTX0Q5NEh5aThhcER6a1U?oc=5"
@@ -19926,13 +19940,18 @@
   "content_excerpt": "Model-free multi-agent reinforcement learning (MARL) methods, such as multi-agent proximal policy optimization (MAPPO), learn from simulator rollouts and estimate each agent's policy gradient from sampled returns. Multi-agent teams make both simulation and gradient estimation costly. Simulation slows down with more agents and with contact between them. Moreover, under team reward, each agent's gradient estimate drowns in its teammates' exploration noise. We present MA-BPTT, which learns a differentiable world model of one agent and composes copies of it into a model of the team. MA-BPTT then trains the team's policies by backpropagation through time (BPTT) through the model's autoregressive rollouts instead of through simulation. Imagination supplies data faster than simulation, and differentiation assigns credit: each agent receives the gradient of the team return with respect to its own action, free of its teammates' exploration noise at any team size. We apply MA-BPTT to three tasks for teams of humanoid robots: in Formation, 2,000 agents spell text from local views; in Counterflow, two groups of 30 agents pass each other in opposite directions through one narrow opening, in full-body contact; in Football, 13 defenders with separate policies divide the work by position without being told any roles. With the same team reward and less training time, MA-BPTT outperforms MAPPO on all three tasks: 93% vs. 1% of the text covered in Formation, 73% vs. 0% of test worlds with all 6",
   "first_seen": "2026-12-19T00:08:38.476384+00:00",
   "id": "ba1cc615d818ab0c",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-17T17:57:48+00:00",
   "sid": "854228bb707eb744",
   "source": "arxiv_cs_lg",
+  "summary": "Model-free multi-agent reinforcement learning (MARL) methods, such as multi-agent proximal policy optimization (MAPPO), learn from simulator rollouts and estimate each agent's policy gradient from sampled returns. Multi-agent teams make both simulation and gradient estimation costly. Simulation slows down with more agents and with contact between them. Moreover, under team reward, each agent's gradient estimate drowns in its teammates' exploration noise. We present MA-BPTT, which learns a differentiable world model of one agent and composes copies of it into a model of the team. MA-BPTT then trains the team's policies by backpropagation through time (BPTT) through the model's autoregressive rollouts instead of through simulation. Imagination supplies data faster than simulation, and differentiation assigns credit: each agent receives the gradient of the team return with respect to its own action, free of its teammates' exploration noise at any team size. We apply MA-BPTT to three tasks for teams of humanoid robots: in Formation, 2,000 agents spell text from local views; in Counterflow, two groups of 30 agents pass each other in opposite directions through one narrow opening, in full-body contact; in Football, 13 defenders with separate policies divide the work by position without being told any roles. With the same team reward and less training time, MA-BPTT outperforms MAPPO on all three tasks: 93% vs. 1% of the text covered in Formation, 73% vs. 0% of test worlds with all 6",
   "summary_1line": "MA-BPTT trains multi-agent humanoid teams by backpropagating the team return through a learned differentiable world model, outperforming MAPPO on Formation, Counterflow and Football with the same team reward.",
   "title": "MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.29267v1"
+  "url": "http://arxiv.org/abs/2612.29267v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "85431052e266b55a": {
   "content_excerpt": "Learning-rate selection is one of the most consequential and repeatedly tuned decisions in modern deep learning, and the ability to transfer it quickly across widths, depths, and architectures can substantially reduce the cost of scaling new models. Existing transfer laws explain width through maximal-update parameterization and depth through depth-based scaling laws, but many modern architectures are better described as neural computation graphs with heterogeneous merge rules rather than by depth alone. We develop a unified merge calculus for learning-rate scaling on such graphs. Its central object is a graph-aware complexity coefficient that combines local merge semantics with global path structure and induces a $-1/2$ power law for the target learning-rate scale. We further show that depth alone is generally insufficient once merge semantics vary across architecture families. We validate the framework on controlled graph families and lightweight representative architectures covering uniform sum, residual-aware sum, concat, weighted fusion, and hybrid designs. Across these settings, the resulting graph coefficients organize optimal learning rates more effectively than depth alone and support practical learning-rate transfer.",
@@ -23012,7 +23031,7 @@
  },
  "983d31d63e6ca470": {
   "first_seen": "2026-12-15T14:06:47.546696+00:00",
-  "id": "49b6b2a4c3d66a1e",
+  "id": "4d520affbb3059ef",
   "image_url": "https://i.ytimg.com/vi/fWtz2rP38vs/hq720.jpg",
   "matched_topics": [
    "agent"
@@ -23022,7 +23041,7 @@
   "source": "lennys_podcast",
   "summary": "Just months ago, much of tech had written Google off in the AI race. Today, Gemini’s Neon is one of the most beloved frontier models on the market—many builders are calling it the model of the year. Melvin Johnson oversees post-training for Gemini at Google DeepMind and has been on the team since Gemini 1.0. An 11-year Google veteran who started as an entry-level L3 engineer on Google Translate, he leads the team responsible for shaping Gemini’s behavior, taste, and judgment. *We discuss:* 1. How Google pulled off its Gemini turnaround after so many had counted them out 2. Why Melvin watches every minute of his harshest critics’ YouTube reviews 3. The specific behavior goals behind Neon 4. Post-training explained in plain English 5. How Google is working with internal designers to teach its AI better design 6. Recursive self-improvement, AI alignment, and where things are heading 7. What he’s teaching his kids to help them thrive in an AI world *Episode recorded on December 9th, 2026* *Brought to you by:* WorkOS—Make your app enterprise-ready, with SSO, SCIM, RBAC, and more: https://workos.com/lenny DX—Engineering intelligence for the AI era: https://getdx.com/?utm_source=lenny&utm_medium=sponsorship&utm_campaign=q42026 *Episode transcript:* https://www.lennysnewsletter.com/p/google-is-cooking *MCP of all Lenny’s Podcast transcripts:* https://lennysdata.com/ *Highlights:* https://lennyspodcast.com/mostreplayedmoments *Where to find Melvin Johnson:* • X: https://x.com/melvinjo",
   "summary_1line": "Melvin Johnson, who oversees post-training for Gemini at Google DeepMind, discusses how Google's Gemini turnaround happened, including the Neon model and post-training methods, on Lenny's Podcast.",
-  "title": "\"Cooked” to model of the year: How on earth did Google take the AI lead?",
+  "title": "How Google overcame innovators dilemma | Inside Google's successful new AI strategy",
   "type": "video",
   "url": "https://youtu.be/fWtz2rP38vs",
   "why_it_matters": "Matches feed focus: agent."
@@ -24412,7 +24431,7 @@
   "why_it_matters": "Matches feed focus: eval."
  },
  "a1bd67d3452098ef": {
-  "content_excerpt": "Your agent in Google Flow can now tackle longer, multi-step production work, helping you build your plan and create visuals, voiceovers, and music while keeping every creative decision in your hands. Early access is available for eligible Google AI Ultra subscribers on desktop web. We're introducing a redesigned Google Flow agent that helps you plan, generate, score, and edit multi-shot videos up to 60 seconds in a single chat thread. You can map out shot lists, sync audio and narration, and make targeted fixes without starting over. Early access begins today for eligible Google AI Ultra subscribers on desktop web at flow.google.com. We've updated Google Flow with an AI partner that builds complete 60-second videos inside a single chat thread. You simply describe your idea, and it helps map out scenes, create visuals, generate voiceovers, and sync music to each cut. You can easily adjust individual clips or text without starting over from scratch. Eligible Google AI Ultra subscribers can try early access on the web today. Today, we're introducing a redesigned, more powerful agent in Google Flow. You can now plan, generate, score, and edit multi-shot videos up to 60s, taking creative projects from idea to finished asset in a continuous chat thread. Moving out of the side panel with Standard and Deep Thinking modes, your agent works across your project for longer, multi-step productions. Describe what you want in plain language, and your Flow agent can help plan shots, create v",
+  "content_excerpt": "Your agent in Google Flow can now tackle longer, multi-step production work, helping you build your plan and create visuals, voiceovers, and music while keeping every creative decision in your hands. Early access is available for eligible Google AI Ultra subscribers on desktop web. We're introducing a redesigned Google Flow agent that helps you plan, generate, score, and edit multi-shot videos up to 60 seconds in a single chat thread. You can map out shot lists, sync audio and narration, and make targeted fixes without starting over. Early access begins today for eligible Google AI Ultra subscribers on desktop web at flow.google.com. We've updated Google Flow with an AI partner that builds complete 60-second videos inside a single chat thread. You simply describe your idea, and it helps map out scenes, create visuals, generate voiceovers, and sync music to each cut. You can easily adjust individual clips or text without starting over from scratch. Eligible Google AI Ultra subscribers can try early access on the web today. Today, we're introducing a redesigned, more powerful agent in Google Flow in early access for Google AI Ultra subscribers. Flow can now plan, generate, score, and edit multi-shot videos up to 60s, taking creative projects from idea to finished asset in a continuous chat thread. With Standard and Deep Thinking modes, Flow works across your project for longer, multi-step productions. Describe what you want in plain language, and your Flow agent can help plan s",
   "first_seen": "2026-12-15T19:08:46.634427+00:00",
   "id": "1d729e7a7bce0c11",
   "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/GoogleFlowAgent_BlogHero_FINAL_.max-600x600.format-webp.webp",
@@ -25226,6 +25245,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.27045v1"
  },
+ "a68a231f8c9acb1e": {
+  "content_excerpt": "Large language model (LLM)-based multi-agent systems increasingly allocate resources, receive stakeholder feedback, and revise decisions over time. However, endpoint metrics such as final allocations or approval scores cannot reveal whether adaptation changes overall transfer, recipient composition, or the distributive norm being enacted. We introduce FAIR-ALLOC, a trajectory-level audit spanning 5 LLM backbones across 4 agent architectures with different moral profiles in two resource allocation games: Stakeholder-Feedback Negotiation examines allocation revision within episodes, while Fairness Learning traces adaptation over game cycles under feedback, sanctions, reflection, and history. It separately measures allocation plans comparing traditional equality and contribution alignment, as well as acceptance, redistribution, and moral-profile fidelity. We find that feedback does not produce a uniform fairness improvement: acceptance is consistently associated with contribution alignment across backbones, but not with equality. Aggregate outcomes are also insufficient, as recipient composition can change by 4-16 points while total transfer remains nearly constant. Finally, neither agent architecture nor moral profiles provide LLM backbone-invariant fairness guarantees; prompted priorities are not always enacted or retained. These results show that fairness in adaptive LLM-based multi-agent systems is a closed-loop behavioral property that must be audited over full decision tra",
+  "first_seen": "2026-12-19T01:09:52.287027+00:00",
+  "id": "693c33281ab5c35e",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-17T10:45:54+00:00",
+  "sid": "a68a231f8c9acb1e",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Large language model (LLM)-based multi-agent systems increasingly allocate resources, receive stakeholder feedback, and revise decisions over time. However, endpoint metrics such as final allocations or approval scores cannot reveal whether adaptation changes overall transfer, recipient composition, or the distributive norm being enacted. We introduce FAIR-ALLOC, a trajectory-level audit spanning 5 LLM backbones across 4 agent architectures with different moral profiles in two resource allocation games: Stakeholder-Feedback Negotiation examines allocation revision within episodes, while Fairness Learning traces adaptation over game cycles under feedback, sanctions, reflection, and history. It separately measures allocation plans comparing traditional equality and contribution alignment, as well as acceptance, redistribution, and moral-profile fidelity. We find that feedback does not produce a uniform fairness improvement: acceptance is consistently associated with contribution alignment across backbones, but not with equality. Aggregate outcomes are also insufficient, as recipient composition can change by 4-16 points while total transfer remains nearly constant. Finally, neither agent architecture nor moral profiles provide LLM backbone-invariant fairness guarantees; prompted priorities are not always enacted or retained. These results show that fairness in adaptive LLM-based multi-agent systems is a closed-loop behavioral property that must be audited over full decision tra",
+  "summary_1line": "FAIR-ALLOC is a trajectory-level audit of fairness in LLM multi-agent resource allocation, covering 5 backbones, 4 agent architectures and two allocation games.",
+  "title": "FAIR-ALLOC: A Trajectory-Level Audit of Fairness in Feedback-Driven LLM Multi-Agent Allocation Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.28372v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "a68c2200641f1358": {
   "also_covered": [
    {
@@ -25857,7 +25893,7 @@
   "matched_topics": [
    "agent"
   ],
-  "published": "2026-12-15T19:15:36+00:00",
+  "published": "2026-12-17T03:37:37+00:00",
   "sid": "aaad0062b6c5af23",
   "source": "hackernews_ai",
   "summary_1line": "NVIDIA released Nemotron 3.5 Decision, an open, customizable 8B model that picks from a user-defined set of options and returns a probability for each, without generating text.",
@@ -28566,7 +28602,7 @@
   "sid": "bcba6ad2d4231baa",
   "source": "search_cn_open_weight_labs",
   "summary": "DeepSeek V4.1 Flash Gets Computer Use App Developer Magazine",
-  "summary_1line": "DeepSeek has added computer use capability to its V4.1 Flash model, according to a web listing that gives no details on how it works or how it performs.",
+  "summary_1line": "DeepSeek has added computer use capability to its V4.1 Flash model, according to a web listing that gives no further details on how it works or its performance.",
   "title": "DeepSeek V4.1 Flash Gets Computer Use",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4wN0J0dUJqTFlVb3J1VGRpU21WaS1lejd2ZDZWa0hXRk5yZnVtZE5CTi1ia1pVN1NoOWhPSFZvRUszSERQSFpGYm9IYlN5YjRQeW45ZXVwZFBFM3dlT0JvWnFUTEVwRXBHYWx5QUJFa25vOGdsdXVDVE05RQ?oc=5"
@@ -33867,16 +33903,16 @@
  "e3f0a91cd8bab696": {
   "content_excerpt": "Release 0.179.0-alpha.3",
   "first_seen": "2026-12-15T03:06:03.694536+00:00",
-  "id": "b8db61e2124ba7ee",
+  "id": "143fb2fca26696f2",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-15T02:35:07+00:00",
+  "published": "2026-12-15T04:11:44+00:00",
   "sid": "e3f0a91cd8bab696",
   "source": "openai_codex_releases",
   "summary": "Release 0.179.0-alpha.3",
   "summary_1line": "Release 0.179.0-alpha.3",
-  "title": "codex rust-v0.179.0-alpha.3",
+  "title": "codex 0.179.0-alpha.3",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.3",
   "why_it_matters": "Matches feed focus: codex."
@@ -34010,16 +34046,16 @@
  "e4d826c3323868c5": {
   "content_excerpt": "Release 0.179.0-alpha.4",
   "first_seen": "2026-12-15T15:07:00.077005+00:00",
-  "id": "8a1f0d2311b2ba8f",
+  "id": "05e06407164d5f5f",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-15T14:08:41+00:00",
+  "published": "2026-12-15T16:46:57+00:00",
   "sid": "e4d826c3323868c5",
   "source": "openai_codex_releases",
   "summary": "Release 0.179.0-alpha.4",
   "summary_1line": "Release 0.179.0-alpha.4",
-  "title": "codex rust-v0.179.0-alpha.4",
+  "title": "codex 0.179.0-alpha.4",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.4",
   "why_it_matters": "Matches feed focus: codex."
@@ -34368,8 +34404,13 @@
   "also_covered": [
    {
     "source": "search_agent_engineering_news",
+    "title": "Apple releases Xcode 27.3 to support GitHub Copilot and expand AI coding tools",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5RTWNOR096SXd4NXltX3hrejBmVTkySGtwZjVnMEt6OVZDNkpSUzkzb0dhZVVNZGhIQkM0eDg0WmtRSE9iTnZDVTctdl9Da3FlaGhmZ25VLUhvb3VJSVppMk1xNnI1SzF1b1E?oc=5"
+   },
+   {
+    "source": "search_agent_engineering_news",
     "title": "Xcode 27.3 adds GitHub Copilot support, expands agentic coding tools and skills, more",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUlpndDhueUI4V1MyX1h2Wm5KY05ZMmpka3R1VUlrRWxvTDhCZkJLMjQ5dnRJWUViV09yVDNId29NQjRqTEs3WGVfQzFoc2QyVDJCdEZ4MXRxNmlzSGtaUkZETHVYNWJvRG8wTXhoUENEQk91akNQVzByYmJiTDN0Sjg0NHhxRGlsM0dCR3BLQUJ2dXBjV1FMckVTdw?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNkJaUlRXSlZnZDlNVHJMa0twNGdJcy1MeTBRTGpLTEFxOUhFSkR4NWFYbXFqTW1pMGxjbm03RmRDa3RHaTJmVWdJcTAtRjEyeXdTTW9jdU1JZkUyc21FSmJnMVdWOHVqNXl6TURrVW15OW9UdHRaTmN3M1BfSGNybjd0SXBCQ08yRGpxRzFXTjdQUmRDdmRuWU9IMjB5ZGduSFN5YVpFNTAxc1BfYzBzdWhRbTJ3UQ?oc=5"
    }
   ],
   "content_excerpt": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. Here's what we found and how we measured it. GitHub Copilot Fusion delivers frontier-level coding performance at a lower cost, as demonstrated by recently published benchmarks on Artificial Analysis and Terminal-Bench 4.1 . [1] [5] New analysis suggests that the same efficiency can also reduce the energy needed to get work done while maintaining excellent coding performance. This analysis estimated the energy used to complete the tasks in the Terminal 4.1 benchmark and builds on Microsoft’s AI for Good Lab’s earlier peer-reviewed work on the energy demand of large language models. [3] We found that Copilot Fusion Max cost 58% less and used an estimated 41% less energy per attempt than the runner-up at the time of the study, Opus 5.5 Max with Claude Code. Instead of picking the same model for every task in a long coding session, Copilot Fusion decides and orchestrates which models to call and when. Sometimes one model can handle the whole task. Other times, it helps to have a second model check the work. For example, in a pattern called a cascade, an efficient model drafts a solution. A second model checks the draft and decides whether to accept it or ask a stronger model ",
