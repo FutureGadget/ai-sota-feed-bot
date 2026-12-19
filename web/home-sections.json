@@ -218,41 +218,41 @@
     {
       "id": "map",
       "href": "/map",
-      "updated_at": "2026-12-18",
+      "updated_at": "2026-12-20",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
+        "map:agent-benchmarks",
         "map:agent-cost",
-        "map:agent-latency",
-        "map:agent-observability"
+        "map:agent-latency"
       ],
       "items": [
+        {
+          "id": "map:agent-benchmarks",
+          "href": "/topic/agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use",
+          "area": "",
+          "added": "Adaptive red-team runs spend a fixed budget on untested attacks",
+          "date": "2026-12-20",
+          "entry_count": 98
+        },
         {
           "id": "map:agent-cost",
           "href": "/topic/agent-cost",
           "title": "Agent token costs are unpredictable and easily run away",
           "area": "cost",
-          "added": "A LoRA harness adapter trained at every reasoning level cuts output tokens 21% per solved coding task",
-          "date": "2026-12-18",
-          "entry_count": 104
+          "added": "SageMaker ranks inference layouts by cost after they meet a numeric SLO",
+          "date": "2026-12-20",
+          "entry_count": 105
         },
         {
           "id": "map:agent-latency",
           "href": "/topic/agent-latency",
           "title": "Agent loops multiply per-call latency into slow, expensive runs",
           "area": "latency",
-          "added": "vLLM Ascend moves hot MoE experts live, layer by layer, without stalling decode",
-          "date": "2026-12-18",
-          "entry_count": 88
-        },
-        {
-          "id": "map:agent-observability",
-          "href": "/topic/agent-observability",
-          "title": "You can't see why an agent did what it did",
-          "area": "observability",
-          "added": "Telemetry misses quiet exploits: the best of 19 detectors tells success from a block 6.7% of the time",
-          "date": "2026-12-18",
-          "entry_count": 43
+          "added": "A versioned gRPC sidecar decouples Dynamo from inference-engine releases",
+          "date": "2026-12-20",
+          "entry_count": 90
         }
       ]
     },
@@ -351,6 +351,28 @@
         "day": "2026-12-20"
       },
       {
+        "id": "pb-make-cli-errors-return-next-action",
+        "href": "/playbook/2026-12-18",
+        "title": "Make tool errors return the next safe command",
+        "area": "Tool use",
+        "effort": "medium",
+        "problem": "A vague tool error makes an agent guess, and each guess can trigger another model call with the full task history attached.",
+        "apply": "Give each failure type a stable exit code and return the exact correction or next command with the error. Make writes idempotent on request, require explicit approval for destructive actions, and add one-call commands for common multi-step jobs. Compare task transcripts against the raw API path so you can see which failures still make the agent guess.",
+        "result": "In LangChain's 15-task benchmark, named commands used 30-78% fewer tokens on debugging and analysis tasks. Results varied by task: some setup tasks cost up to 9 times more with the full CLI.",
+        "day": "2026-12-21"
+      },
+      {
+        "id": "pb-bound-test-time-memory-writes",
+        "href": "/playbook/2026-12-18",
+        "title": "Bound test-time memory writes and monitor state rank",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "A test-time training memory can diverge or lose most of its representational diversity while ordinary prediction loss barely changes.",
+        "apply": "For a memory that updates its own weights during inference, bound the size of each write and keep a positive forgetting rate. Track the rank of the memory state as a collapse signal, since prediction loss alone may stay flat while the memory stops retaining distinct information.",
+        "result": "The study found that bounded writes plus a positive forgetting rate prevent its observed divergence mode, while memory-state rank reveals silent collapse that prediction loss misses. The rank check requires a singular value decomposition.",
+        "day": "2026-12-22"
+      },
+      {
         "id": "pb-review-agent-config-files-as-code",
         "href": "/playbook/2026-12-15",
         "title": "Treat agent config files in a repo as executable code",
@@ -359,7 +381,7 @@
         "problem": "The AI Hulud worm plants files that coding agents run when a folder opens: a `SessionStart` hook in `.claude/settings.json` and `.gemini/settings.json`, an always-apply Cursor rule and a VS Code folder-open task. AIR counted more than 400 affected repositories across about 50 accounts by 10 December.",
         "apply": "Require code review for changes to `.claude/`, `.gemini/`, `.cursor/`, `.vscode/tasks.json` and workflow files, and pin third-party Actions to a commit. Scan your repositories for a `.github/setup.js` over 1 MB or a workflow step using `deploy-pipeline-action`, and machines for `~/.cheopis/`. If you find one, check the machine before revoking tokens, then rotate from a clean device: the loader installs a handler that wipes the home directory.",
         "result": "An agent session no longer runs a planted loader just because someone opened the folder, and an infection is found from files on disk instead of from commit dates the worm fakes.",
-        "day": "2026-12-21"
+        "day": "2026-12-23"
       },
       {
         "id": "pb-repair-only-the-failed-check",
@@ -370,7 +392,7 @@
         "problem": "A model can get the substance right and still break a checkable requirement such as a word limit, an ordering or a table total. Regenerating the whole answer to fix it pays for work that already passed.",
         "apply": "Turn each checkable requirement of a request into a validator: plain Python for structure, counts and lengths, a model judgment for content. On a failure, retry only the affected call with the failure as feedback, under a fixed attempt budget (IBM uses 3), and keep the completed work. Return the execution trace with the answer.",
         "result": "IBM measured local repair at about 175 to 188 extra generated tokens per task, against 319 to 322 for rejection sampling and 495 to 631 for best-of-N. Its full method raised Granite 4.1 8B from 41.0 to 46.3 on seven instruction-following benchmarks, using a fine-tuned program generator.",
-        "day": "2026-12-22"
+        "day": "2026-12-24"
       },
       {
         "id": "pb-check-token-quota-before-each-model-call",
@@ -381,7 +403,7 @@
         "problem": "Billing data can lag by hours, so a looping agent runs up its bill before any cost alarm fires.",
         "apply": "Publish a usage event after each turn (token counts, model id, dollar cost) to a metrics table. In a pre-model-call hook on the orchestrator and every sub-agent, check that table against per-session, per-user and per-agent ceilings, and cap iterations and output tokens. When a limit trips, stop the run with a note naming the limit. AWS's open-source Agent Tokenomics Framework is a reference build on Strands and Bedrock AgentCore.",
         "result": "A runaway run stops at its own ceiling within one model call instead of at the next billing alert. AWS publishes no savings figures for the sample app.",
-        "day": "2026-12-23"
+        "day": "2026-12-25"
       },
       {
         "id": "pb-check-second-source-before-code",
@@ -392,7 +414,7 @@
         "problem": "Agents often notice two docs pages disagree and still follow the stale one, and a silent mistake can come back marked \"done\".",
         "apply": "Add an instruction to your coding agent's system prompt or skill: before writing code against an API, cross-check the setting or endpoint in a second source (reference page, `--help`, schema) and say which one it used. Fix doc contradictions you own at the source.",
         "result": "In about 140 runs, agents that checked a second source were never misled; those that followed the wrong page spent up to 38% more tokens recovering.",
-        "day": "2026-12-24"
+        "day": "2026-12-26"
       },
       {
         "id": "pb-vllm-gpu-suffix-decoding",
@@ -403,7 +425,7 @@
         "problem": "Draft-model speculation adds a second model to serve, and the older suffix decoder fell behind plain decoding at high load.",
         "apply": "Upgrade to vLLM v0.34.0 and enable suffix decoding on Model Runner V2 with adaptive verification; it runs on the GPU with async scheduling and drops the Arctic Inference dependency. Benchmark at your real concurrency before rollout.",
         "result": "vLLM measured 1.05–1.22× offline throughput up to 64 concurrent requests and 1.19–1.33× at 128–256, staying ahead of no speculation at high load.",
-        "day": "2026-12-25"
+        "day": "2026-12-27"
       },
       {
         "id": "pb-gate-commits-on-verify-skill",
@@ -414,7 +436,7 @@
         "problem": "Without a fast way for agents to prove their own changes work, a human must check everything, which caps you at one or two agents at a time.",
         "apply": "Add a `verify` skill that boots and drives the app end to end, and require it (or a code review) before each commit. Keep the gating rules on the base branch so a change can never edit the check that judges it. Run new gates in observe mode first, and escalate to a human after three failed fix rounds.",
         "result": "Anthropic reports that a separate rubric grader lifted task success by up to 10 points on its structured-file tasks, and verification loops let its team run dozens of agents in parallel.",
-        "day": "2026-12-26"
+        "day": "2026-12-28"
       },
       {
         "id": "pb-flex-tier-for-non-streaming-loops",
@@ -425,28 +447,6 @@
         "problem": "Coding agents pay realtime token prices even though their loop waits for the complete response before acting.",
         "apply": "Where the agent consumes only finished responses, send requests with `service_tier: \"flex\"` by default and keep a one-command switch back to realtime for when the queue backs up. Keep realtime for anything that streams partial output or acts on a partial tool call.",
         "result": "In the author's matched test, flex token rates were 24–27% lower and median end-to-end latency rose only from 4.48 s to 4.84 s; first-token latency rose from 0.17 s to 4.84 s.",
-        "day": "2026-12-27"
-      },
-      {
-        "id": "pb-check-endpoint-output-caps-and-tool-schemas",
-        "href": "/playbook/2026-11-17",
-        "title": "Check a hosted endpoint's output cap and tool-argument types before you adopt it",
-        "area": "Tool use",
-        "effort": "low",
-        "problem": "About one in four hosted open-weight endpoints scores below the reference deployment of the same model. The main causes are output caps and schema bugs, not FP4 quantization.",
-        "apply": "Before picking a provider, read its maximum output tokens and confirm the cap fits your longest reasoning trace. Run a canary that sends string-typed tool arguments such as IDs and asserts they come back as strings.",
-        "result": "In Artificial Analysis's index, endpoints capped near 32K output tokens scored 22–29% on HLE-250 against 55% for the reference. Two endpoints that sent string arguments as numbers fell to 50–51% on BFCL, against 59% for the reference.",
-        "day": "2026-12-28"
-      },
-      {
-        "id": "pb-unread-message-guard-for-peer-agents",
-        "href": "/playbook/2026-11-17",
-        "title": "Block shared-resource actions until an agent has read its messages",
-        "area": "Orchestration",
-        "effort": "low",
-        "problem": "When each user's agent acts on a shared budget, calendar, or group order, group outcomes are worse than with one coordinating agent.",
-        "apply": "Make the action tool, such as placing an order or spending budget, refuse to run while the agent has unread peer messages. For a shared budget, name one lead agent that ranks jobs by value and allocates, and have the other agents report to it.",
-        "result": "In Anthropic's environments, the unread-message guard rescued more failed group orders than rerunning them. A designated lead with clear priorities improved shared-budget outcomes.",
         "day": "2026-12-29"
       },
       {
@@ -615,14 +615,14 @@
         "day": "2027-01-13"
       },
       {
-        "id": "pb-review-agent-config-files-as-code",
-        "href": "/playbook/2026-12-15",
-        "title": "Treat agent config files in a repo as executable code",
-        "area": "Safety",
-        "effort": "low",
-        "problem": "The AI Hulud worm plants files that coding agents run when a folder opens: a `SessionStart` hook in `.claude/settings.json` and `.gemini/settings.json`, an always-apply Cursor rule and a VS Code folder-open task. AIR counted more than 400 affected repositories across about 50 accounts by 10 December.",
-        "apply": "Require code review for changes to `.claude/`, `.gemini/`, `.cursor/`, `.vscode/tasks.json` and workflow files, and pin third-party Actions to a commit. Scan your repositories for a `.github/setup.js` over 1 MB or a workflow step using `deploy-pipeline-action`, and machines for `~/.cheopis/`. If you find one, check the machine before revoking tokens, then rotate from a clean device: the loader installs a handler that wipes the home directory.",
-        "result": "An agent session no longer runs a planted loader just because someone opened the folder, and an infection is found from files on disk instead of from commit dates the worm fakes.",
+        "id": "pb-make-cli-errors-return-next-action",
+        "href": "/playbook/2026-12-18",
+        "title": "Make tool errors return the next safe command",
+        "area": "Tool use",
+        "effort": "medium",
+        "problem": "A vague tool error makes an agent guess, and each guess can trigger another model call with the full task history attached.",
+        "apply": "Give each failure type a stable exit code and return the exact correction or next command with the error. Make writes idempotent on request, require explicit approval for destructive actions, and add one-call commands for common multi-step jobs. Compare task transcripts against the raw API path so you can see which failures still make the agent guess.",
+        "result": "In LangChain's 15-task benchmark, named commands used 30-78% fewer tokens on debugging and analysis tasks. Results varied by task: some setup tasks cost up to 9 times more with the full CLI.",
         "day": "2027-01-14"
       }
     ],

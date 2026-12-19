@@ -45,9 +45,9 @@
   "written_at": "2026-12-06T10:08:59.746582+00:00"
  },
  "01e93580bc305207": {
-  "brief": "NVIDIA 推出 Dynamo 1.8.0，新增「Dynamo 作為 sidecar」的部署選項，與既有的行程內（in-process）後端並行。推論引擎（如 vLLM、SGLang、NVIDIA TensorRT-LLM）以未修改的狀態在主容器中執行，旁邊的 Rust sidecar 負責向 Dynamo 註冊引擎，並透過引擎公開、具語意化版本的 gRPC API 轉送請求。這讓團隊可直接部署既有的引擎映像檔並進行測試，不再受特定 Dynamo 版本限制，也避免了原本 Python worker 以函式庫方式匯入引擎所造成的緊密耦合。在回應路徑上，sidecar 會將產生的 token 串流回前端，並隨請求增加將工作分散到多個 CPU 核心；在 AgentX 基準測試中，於 NVIDIA GB200 NVL72 的高並行情境下，sidecar 比行程內的 Dynamo 多輸出 20% 的 token。",
+  "brief": "NVIDIA Dynamo 1.8.0 推出 sidecar 部署方式，與既有的行程內（in-process）後端並行提供。推論引擎以未修改的狀態在主容器中執行，旁邊的 Rust sidecar 會向 Dynamo 註冊引擎，並透過引擎公開且具版本控管的 gRPC API 轉送請求。如此一來，團隊可直接部署已建置好的相容引擎映像檔，不必受限於特定的 Dynamo 版本。在回應路徑上，sidecar 會將產生的 token 串流回前端，並隨請求增加把工作分散到多個 CPU 核心。在 AgentX 基準測試中，於 NVIDIA GB200 NVL72 的高並行情境下，sidecar 比行程內的 Dynamo 多輸出 20% 的 token。",
   "brief_source": "249b0532328cf8b6",
-  "written_at": "2026-12-19T16:09:46.918963+00:00"
+  "written_at": "2026-12-19T18:10:19.969676+00:00"
  },
  "01f82bb878862b5a": {
   "brief": "Upstage 推出 Solar Pro 4，定位為能把實際工作做到完成的模型：讀取文件、執行工具、產出成果，並在證據不足時明確表示無法驗證。相較於 Solar Pro 3，其代理能力大幅提升，進步最明顯的是貼近真實工作的評估，包括長文件、終端機任務與多輪工具使用。模型支援 512K 上下文與最高 128K 輸出 token，可處理英文、韓文與日文，並能以推理強度調整回應速度。訓練上採用 Upstage 的 OfficeVerse 管線，從真實公開資料合成涵蓋 11 個產業領域、12 種任務類型的辦公任務，並以最終成果判定通過與否。為慶祝上市，Solar Pro 4 在 Upstage Console 與 OpenRouter 上至 9 月 10 日享 9 折優惠。",

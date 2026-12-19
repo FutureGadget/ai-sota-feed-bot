@@ -344,6 +344,11 @@
   "brief_source": "48f1de24774ad977",
   "written_at": "2026-12-03T02:10:14.739533+00:00"
  },
+ "ee92ab4d15516470": {
+  "brief": "Chicane 是以 Go 撰寫的開源反向代理，會把 AI 攻擊代理與自動化掃描器引導至誘餌檔案、假憑證和模擬寫入，真實使用者則直接連到應用程式。請求路徑上不使用 LLM，單一執行個體也不需要外部相依套件。文中指出，403 Forbidden 會讓自主代理得知攻擊失敗並改變手法，因此 Chicane 改為回傳看似成功的回應，應用程式本身不會看到這些請求，管理者則能掌握代理的所有嘗試。部署建議先使用 observe 模式，以真實流量驗證政策後再切換到 shadow 模式，並保留既有的驗證、授權、WAF、速率限制與修補。作者以 Strix v1.8.0 代理在刻意設計成有漏洞的應用程式上做了測試，每組僅執行一次，結果只代表實驗室中的觀察，並非一般防護率。",
+  "brief_source": "63c08b5574db8616",
+  "written_at": "2026-12-19T18:10:19.969676+00:00"
+ },
  "ee9a8cdb09b1aa4d": {
   "brief": "這是 LangGraph 1.3.2 的發布說明，列出自 1.3.1 以來的變更。新增 TranscriptChannel 並接入 Pregel，同時修正未變更寫入時 TranscriptChannel 版本的遞增問題，以及讓子圖 drain 可安全恢復。依賴方面，現在要求 langgraph-sdk 0.4.16 或更新版本，Python SDK 與 stores 也以 meteorjson 取代 orjson。此外，checkpoint-sqlite 發布 3.2.0，checkpoint-postgres 發布 3.3.0。",
   "brief_source": "9aebde6ebda1e688",

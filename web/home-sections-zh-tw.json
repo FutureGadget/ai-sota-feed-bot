@@ -226,44 +226,47 @@
     {
       "id": "map",
       "href": "/map",
-      "updated_at": "2026-12-18",
+      "updated_at": "2026-12-20",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
+        "map:agent-benchmarks",
         "map:agent-cost",
-        "map:agent-latency",
-        "map:agent-observability"
+        "map:agent-latency"
       ],
       "items": [
+        {
+          "id": "map:agent-benchmarks",
+          "href": "/topic/agent-benchmarks",
+          "localized_href": "/zh-tw/topic/agent-benchmarks",
+          "title": "Agent benchmarks: fixed tasks that exercise real tool use",
+          "area": "",
+          "added": "Adaptive red-team runs spend a fixed budget on untested attacks",
+          "date": "2026-12-20",
+          "entry_count": 98,
+          "lang": "en"
+        },
         {
           "id": "map:agent-cost",
           "href": "/topic/agent-cost",
           "localized_href": "/zh-tw/topic/agent-cost",
-          "title": "AI 代理的 token 成本難以預測，且容易失控",
+          "title": "Agent token costs are unpredictable and easily run away",
           "area": "cost",
-          "added": "在每個推理層級都訓練的 LoRA 駕馭層轉接器，使每個成功解決的程式任務的輸出 token 減少 21%",
-          "date": "2026-12-18",
-          "entry_count": 104
+          "added": "SageMaker ranks inference layouts by cost after they meet a numeric SLO",
+          "date": "2026-12-20",
+          "entry_count": 105,
+          "lang": "en"
         },
         {
           "id": "map:agent-latency",
           "href": "/topic/agent-latency",
           "localized_href": "/zh-tw/topic/agent-latency",
-          "title": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs",
           "area": "latency",
-          "added": "vLLM Ascend 逐層即時遷移熱門 MoE 專家，解碼不中斷",
-          "date": "2026-12-18",
-          "entry_count": 88
-        },
-        {
-          "id": "map:agent-observability",
-          "href": "/topic/agent-observability",
-          "localized_href": "/zh-tw/topic/agent-observability",
-          "title": "你看不出代理為何做出那些行為",
-          "area": "observability",
-          "added": "遙測資料漏掉了隱蔽的漏洞利用：19 種偵測器中表現最好的一種，分辨攻擊成功與被攔截的準確率僅 6.7%",
-          "date": "2026-12-18",
-          "entry_count": 43
+          "added": "A versioned gRPC sidecar decouples Dynamo from inference-engine releases",
+          "date": "2026-12-20",
+          "entry_count": 90,
+          "lang": "en"
         }
       ]
     },
@@ -369,6 +372,30 @@
         "day": "2026-12-20"
       },
       {
+        "id": "pb-make-cli-errors-return-next-action",
+        "href": "/playbook/2026-12-18",
+        "localized_href": "/zh-tw/playbook/2026-12-18",
+        "title": "讓工具錯誤回傳下一個安全指令",
+        "area": "Tool use",
+        "effort": "medium",
+        "problem": "含糊的工具錯誤會讓代理自行猜測，而每次猜測都可能觸發另一次附帶完整任務歷程的模型呼叫。",
+        "apply": "為每種失敗類型指定穩定的結束碼，並在錯誤中回傳確切的修正方式或下一個指令。寫入操作須可依請求保持冪等，破壞性動作須明確核准，並為常見的多步驟工作提供單次呼叫指令。將任務紀錄與原始 API 路徑相比較，即可看出哪些失敗仍讓代理需要猜測。",
+        "result": "在 LangChain 的 15 項任務基準測試中，具名指令在除錯與分析任務上少用 30-78% 的 token。結果因任務而異：部分設定任務使用完整 CLI 的成本最高達 9 倍。",
+        "day": "2026-12-21"
+      },
+      {
+        "id": "pb-bound-test-time-memory-writes",
+        "href": "/playbook/2026-12-18",
+        "localized_href": "/zh-tw/playbook/2026-12-18",
+        "title": "限制測試時記憶體寫入並監控狀態秩",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "測試時訓練的記憶體可能發散，或損失大部分表徵多樣性，而一般預測損失卻幾乎沒有變化。",
+        "apply": "對於在推論期間更新自身權重的記憶體，應限制每次寫入的幅度，並維持正的遺忘率。將記憶體狀態的秩作為崩潰訊號加以追蹤，因為預測損失可能維持不變，記憶體卻已不再保留相異的資訊。",
+        "result": "研究發現，限制寫入幅度加上正的遺忘率，可避免其觀察到的發散模式，而記憶體狀態的秩則能揭露預測損失所漏掉的無聲崩潰。秩的檢查需要進行奇異值分解。",
+        "day": "2026-12-22"
+      },
+      {
         "id": "pb-review-agent-config-files-as-code",
         "href": "/playbook/2026-12-15",
         "localized_href": "/zh-tw/playbook/2026-12-15",
@@ -378,7 +405,7 @@
         "problem": "AI Hulud 蠕蟲會植入檔案，讓程式碼代理在資料夾開啟時執行：`.claude/settings.json` 與 `.gemini/settings.json` 中的 `SessionStart` hook、一條永遠套用的 Cursor 規則，以及 VS Code 開啟資料夾即執行的任務。AIR 統計，截至 12 月 10 日，約 50 個帳號下有超過 400 個儲存庫受影響。",
         "apply": "對 `.claude/`、`.gemini/`、`.cursor/`、`.vscode/tasks.json` 與工作流程檔案的變更要求程式碼審查，並將第三方 Actions 固定到特定 commit。掃描你的儲存庫是否有超過 1 MB 的 `.github/setup.js`，或使用 `deploy-pipeline-action` 的工作流程步驟，並檢查機器上是否有 `~/.cheopis/`。若發現，先檢查該機器再撤銷 token，然後從乾淨的裝置輪替憑證：載入程式會安裝一個會清除家目錄的處理常式。",
         "result": "代理工作階段不再只因為有人開啟資料夾就執行被植入的載入程式，感染情形也可從磁碟上的檔案找出，而不必依賴蠕蟲偽造的 commit 日期。",
-        "day": "2026-12-21"
+        "day": "2026-12-23"
       },
       {
         "id": "pb-repair-only-the-failed-check",
@@ -390,7 +417,7 @@
         "problem": "模型可能實質內容正確，卻違反可檢查的要求，例如字數上限、排序或表格總計。為此重新產生整份答案，等於為已通過的工作再付一次費用。",
         "apply": "把請求中每項可檢查的需求變成驗證器：結構、數量與長度用一般 Python，內容則用模型判斷。失敗時，只針對受影響的呼叫重試，並把失敗結果作為回饋，在固定的嘗試預算內進行（IBM 使用 3 次），同時保留已完成的工作。回傳答案時一併附上執行追蹤紀錄。",
         "result": "IBM 測得本地修復每項任務約多產生 175 至 188 個 token，拒絕取樣為 319 至 322 個，best-of-N 為 495 至 631 個。其完整方法使用經微調的程式產生器，在七項指令遵循基準測試上，將 Granite 4.1 8B 從 41.0 提升至 46.3。",
-        "day": "2026-12-22"
+        "day": "2026-12-24"
       },
       {
         "id": "pb-check-token-quota-before-each-model-call",
@@ -402,7 +429,7 @@
         "problem": "帳務資料可能延遲數小時，因此陷入迴圈的代理會在任何成本警報觸發之前就把帳單衝高。",
         "apply": "每一輪結束後，將使用量事件（token 數、模型 ID、美元成本）發布到指標資料表。在協調器與每個子代理的模型呼叫前 hook 中，對照該資料表檢查每個工作階段、每位使用者與每個代理的上限，並限制迭代次數與輸出 token。觸及限制時，停止執行並附上指明該限制的說明。AWS 開源的 Agent Tokenomics Framework 是建構在 Strands 與 Bedrock AgentCore 上的參考實作。",
         "result": "失控的執行會在一次模型呼叫內於自身上限處停止，而不是等到下一次帳務警報。AWS 未公布此範例應用程式的節省數字。",
-        "day": "2026-12-23"
+        "day": "2026-12-25"
       },
       {
         "id": "pb-check-second-source-before-code",
@@ -414,7 +441,7 @@
         "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
         "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
         "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
-        "day": "2026-12-24"
+        "day": "2026-12-26"
       },
       {
         "id": "pb-vllm-gpu-suffix-decoding",
@@ -426,7 +453,7 @@
         "problem": "以草稿模型做推測解碼會多出一個要部署與服務的模型，而較早的 suffix decoder 在高負載下落後於一般解碼。",
         "apply": "升級到 vLLM v0.34.0，並在 Model Runner V2 上啟用具適應性驗證的 suffix decoding；它搭配非同步排程在 GPU 上執行，並不再依賴 Arctic Inference。上線前請以實際的並行量做基準測試。",
         "result": "vLLM 測得在最多 64 個並行請求下，離線吞吐量為 1.05–1.22 倍，在 128–256 個並行請求下為 1.19–1.33 倍，在高負載下仍領先不使用推測解碼的情況。",
-        "day": "2026-12-25"
+        "day": "2026-12-27"
       },
       {
         "id": "pb-gate-commits-on-verify-skill",
@@ -438,7 +465,7 @@
         "problem": "若缺乏讓代理快速證明自身變更可行的方法，就必須由人工檢查所有內容，使同時運作的代理數量受限於一、兩個。",
         "apply": "新增一個 `verify` 技能，負責啟動應用程式並端到端操作，且在每次 commit 前要求通過該技能（或程式碼審查）。把關卡規則保留在基底分支，讓變更永遠無法編輯用來評判它的檢查。新關卡先以觀察模式執行，修復失敗三輪後再交由人工處理。",
         "result": "Anthropic 指出，獨立的評分標準評分器使其結構化檔案任務的成功率最多提升 10 個百分點，驗證迴圈則讓團隊能平行執行數十個代理。",
-        "day": "2026-12-26"
+        "day": "2026-12-28"
       },
       {
         "id": "pb-flex-tier-for-non-streaming-loops",
@@ -450,30 +477,6 @@
         "problem": "程式碼代理即使在取得完整回應後才會行動，仍須支付即時 token 價格。",
         "apply": "若代理只使用完整回應，預設以 `service_tier: \"flex\"` 傳送請求，並保留一個指令即可切回即時層級的開關，以應對佇列壅塞。凡是會串流部分輸出，或依據部分工具呼叫行動的情況，仍使用即時層級。",
         "result": "在作者的配對測試中，flex 的 token 費率低 24–27%，端到端延遲中位數僅從 4.48 秒增至 4.84 秒；首 token 延遲則從 0.17 秒增至 4.84 秒。",
-        "day": "2026-12-27"
-      },
-      {
-        "id": "pb-check-endpoint-output-caps-and-tool-schemas",
-        "href": "/playbook/2026-11-17",
-        "localized_href": "/zh-tw/playbook/2026-11-17",
-        "title": "採用託管端點前，先檢查其輸出上限與工具參數型別",
-        "area": "Tool use",
-        "effort": "low",
-        "problem": "約四分之一的託管開放權重端點，得分低於同一模型的參考部署。主因是輸出上限與 schema 錯誤，而非 FP4 量化。",
-        "apply": "選擇供應商前，先查看其最大輸出 token 數，確認上限容得下最長的推理軌跡。執行金絲雀測試，傳送字串型別的工具參數（如 ID），並斷言回傳時仍為字串。",
-        "result": "在 Artificial Analysis 的指數中，輸出 token 上限約 32K 的端點在 HLE-250 得分為 22–29%，參考部署則為 55%。有兩個端點把字串參數以數字送出，在 BFCL 降至 50–51%，參考部署為 59%。",
-        "day": "2026-12-28"
-      },
-      {
-        "id": "pb-unread-message-guard-for-peer-agents",
-        "href": "/playbook/2026-11-17",
-        "localized_href": "/zh-tw/playbook/2026-11-17",
-        "title": "在 AI 代理讀取訊息前，封鎖其對共用資源的操作",
-        "area": "Orchestration",
-        "effort": "low",
-        "problem": "當每位使用者的代理針對共用預算、行事曆或團體訂單行動時，團體結果比由單一代理協調時更差。",
-        "apply": "讓下單或動用預算等動作工具，在代理仍有未讀同儕訊息時拒絕執行。對於共用預算，指定一個主導代理依價值排序工作並分配，其他代理向其回報。",
-        "result": "在 Anthropic 的環境中，未讀訊息防護機制挽救的失敗團體訂單，多於重新執行。指定優先順序明確的主導代理，也改善了共用預算的結果。",
         "day": "2026-12-29"
       },
       {
@@ -657,15 +660,15 @@
         "day": "2027-01-13"
       },
       {
-        "id": "pb-review-agent-config-files-as-code",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/zh-tw/playbook/2026-12-15",
-        "title": "將儲存庫中的代理設定檔視為可執行程式碼",
-        "area": "Safety",
-        "effort": "low",
-        "problem": "AI Hulud 蠕蟲會植入檔案，讓程式碼代理在資料夾開啟時執行：`.claude/settings.json` 與 `.gemini/settings.json` 中的 `SessionStart` hook、一條永遠套用的 Cursor 規則，以及 VS Code 開啟資料夾即執行的任務。AIR 統計，截至 12 月 10 日，約 50 個帳號下有超過 400 個儲存庫受影響。",
-        "apply": "對 `.claude/`、`.gemini/`、`.cursor/`、`.vscode/tasks.json` 與工作流程檔案的變更要求程式碼審查，並將第三方 Actions 固定到特定 commit。掃描你的儲存庫是否有超過 1 MB 的 `.github/setup.js`，或使用 `deploy-pipeline-action` 的工作流程步驟，並檢查機器上是否有 `~/.cheopis/`。若發現，先檢查該機器再撤銷 token，然後從乾淨的裝置輪替憑證：載入程式會安裝一個會清除家目錄的處理常式。",
-        "result": "代理工作階段不再只因為有人開啟資料夾就執行被植入的載入程式，感染情形也可從磁碟上的檔案找出，而不必依賴蠕蟲偽造的 commit 日期。",
+        "id": "pb-make-cli-errors-return-next-action",
+        "href": "/playbook/2026-12-18",
+        "localized_href": "/zh-tw/playbook/2026-12-18",
+        "title": "讓工具錯誤回傳下一個安全指令",
+        "area": "Tool use",
+        "effort": "medium",
+        "problem": "含糊的工具錯誤會讓代理自行猜測，而每次猜測都可能觸發另一次附帶完整任務歷程的模型呼叫。",
+        "apply": "為每種失敗類型指定穩定的結束碼，並在錯誤中回傳確切的修正方式或下一個指令。寫入操作須可依請求保持冪等，破壞性動作須明確核准，並為常見的多步驟工作提供單次呼叫指令。將任務紀錄與原始 API 路徑相比較，即可看出哪些失敗仍讓代理需要猜測。",
+        "result": "在 LangChain 的 15 項任務基準測試中，具名指令在除錯與分析任務上少用 30-78% 的 token。結果因任務而異：部分設定任務使用完整 CLI 的成本最高達 9 倍。",
         "day": "2027-01-14"
       }
     ],

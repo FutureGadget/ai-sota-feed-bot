@@ -1,40 +1,43 @@
 {
  "date": "2026-12-19",
  "diagnostics": {
-  "admitted": 0,
-  "candidates": 374,
+  "admitted": 1,
+  "candidates": 391,
   "duplicate_url": 11,
-  "items": 66,
-  "keeps": 196,
-  "new": 0,
-  "off_topic": 29,
-  "prior_story": 84,
+  "items": 67,
+  "keeps": 204,
+  "new": 1,
+  "off_topic": 31,
+  "prior_story": 85,
   "rejected_gate": {
-   "insufficient_evidence": 19,
+   "insufficient_evidence": 23,
    "judge_drop": 18,
-   "off_topic": 29,
-   "score_low": 77
+   "off_topic": 31,
+   "score_low": 80
   },
   "rejected_quota": {
-   "role_quota": 32,
-   "source_quota": 7
+   "role_quota": 34,
+   "source_quota": 10
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 32,
-   "source_quota:new": 6,
-   "source_quota:noise": 1
+   "role_quota:new": 34,
+   "source_quota:new": 8,
+   "source_quota:noise": 1,
+   "source_quota:release": 1
   },
-  "releases": 35,
-  "reviews": 91,
-  "role_counts": {},
+  "releases": 36,
+  "reviews": 95,
+  "role_counts": {
+   "community": 1
+  },
   "role_quota_exempted": 2,
   "run_candidates": 140,
   "source_quota_exempted": 3,
   "stale_story": 32,
   "stamped_previous_day": 0,
-  "stories": 231,
-  "unjudged": 20,
-  "updated": 11,
+  "stories": 238,
+  "unjudged": 24,
+  "updated": 7,
   "written": true
  },
  "items": {
@@ -90,7 +93,7 @@
    "time_decay_factor": null,
    "title": "cartoon-shorts-kit: Free Claude Code skill for vertical animated shorts: flat 2D characters in a painted 3D world, built with three.js + Remotion",
    "traction": {
-    "github_stars": 157
+    "github_stars": 159
    },
    "type": "news",
    "url": "https://github.com/WinkLore/cartoon-shorts-kit",
@@ -151,7 +154,7 @@
    "time_decay_factor": 0.998,
    "title": "codex rust-v0.180.0-alpha.10",
    "traction": {
-    "github_stars": 139159
+    "github_stars": 139179
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.10",
@@ -498,7 +501,7 @@
    "time_decay_factor": 0.986,
    "title": "a7s-builder: Wish-driven coding for production-grade products — Agent-native full-stack builder for Cloudflare Workers, D1, R2, payments & A7s Analytics",
    "traction": {
-    "github_stars": 645
+    "github_stars": 655
    },
    "type": "news",
    "url": "https://github.com/A7s-AI/a7s-builder",
@@ -530,7 +533,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-19T17:09:09.712352+00:00",
+   "last_seen": "2026-12-19T18:09:51.461400+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.767,
@@ -547,7 +550,7 @@
    "reader_score": 0.1219,
    "release_tier": null,
    "score_at_first_seen": 0.1219,
-   "seen_count": 18,
+   "seen_count": 19,
    "slot": "research_watch",
    "source": "arxiv_cs_cl",
    "source_count": 1,
@@ -870,7 +873,7 @@
    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 79
+    "hf_upvotes": 80
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.28817",
@@ -1261,6 +1264,71 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": "Matches feed focus: agentic."
+  },
+  "story|title:chicane a proxy that answers ai pentest agents with fake secrets": {
+   "admission_rank": 67,
+   "admitted_at": "2026-12-19T18:09:51.461400+00:00",
+   "also_covered": [],
+   "brief": "Chicane runs in front of an application and sends suspected AI pentest agents and scanners into decoy content, returning fake secrets and simulated write confirmations instead of reaching the real backend. It is written in Go, uses no LLM on the request path, and needs no external dependencies for a single instance. In the author's demo, an agent received 7 successful responses while only one request reached the application, and the operator can see everything the agent attempted. Deployment starts in observe mode, which logs what would trigger without altering responses, before switching to shadow mode. The authors state that Chicane is meant to complement existing authentication, authorization, WAF, rate limiting and patching. Their lab results, from single runs against Strix v1.8.0 on a deliberately vulnerable app, are reported as observations rather than a general protection rate.",
+   "content_excerpt": "Chicane is an open-source reverse proxy that diverts AI attack agents and automated scanners into decoy files, fake credentials and simulated writes, while real users reach your application untouched. Written in Go. No LLM on the request path. No external dependencies for a single instance. Left: an agent probing the local demo. Right: the application's real access log. The agent gets 7 successful responses. One request reaches the app. The agent believes it found secrets and changed data. Your application never saw either. You see everything it tried. A 403 Forbidden is feedback. It tells an autonomous agent its approach failed, so it rotates headers, switches tools and tries the next endpoint. Run Chicane in front of a sample app with Docker Compose. No API keys, cloud account or existing app required. 3. Write from the same session. The client gets 201 Created and a confirmation ID: Clean up with docker compose down . The rules behind all of this live in policies/local_demo.yaml . observe mode logs what would trigger without changing any response. Switch to shadow once the counters look right. Keep your authentication, authorization, WAF, rate limiting and patching. Start every deployment in observe mode and validate policies against real traffic before switching to shadow . Unscripted Strix v1.8.0 pentest agents against a deliberately vulnerable app, first with Chicane in observe (passive), then in shadow (active): One run per arm, with different budgets per model. Agent behavior is nondeterministic. These numbers show what we observed in our lab, not a general protection rate. Methodology, run IDs and reproduction steps . Each row runs the same unscripted usestrix/strix agent inside an air-gapped Docker Compose attacker container (routed to the configured LLM API through the loopback llm-budget-proxy ) against a deliberately vulnerable demo app ( policies/attacker_lab.yaml , EVALUATOR_PROVIDER=none , $0.00 defender LLM cost). First without Chicane ( EXTPROC_MODE=observe , passive logging only), then with Chicane ( EXTPROC_MODE=shadow , active deception and write shadowing): Single local run per arm ( n = 1 per run ID; different call and wall-clock budgets across models). Unscripted agent exploration order and baseline origin request volume vary across runs. See docs/attacker-lab-benchmark.md for full run IDs, per-arm telemetry, and reproduction commands ( ./deploy/local/run_strix.sh --ab-vuln-benchmark ). Reproducible locally with Docker Compose and z",
+   "first_seen": "2026-12-19T18:09:51.461400+00:00",
+   "id": "75277935c95c69a5",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.75,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-19T18:09:14.352832+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.89,
+   "judge_signals": {
+    "corporate_marketing": 0.08,
+    "keep": 0.89,
+    "platform_relevant": 0.85,
+    "release_lane": 0.11
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-19T18:09:51.461400+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.968,
+   "published": "Sat, 19 Dec 2026 17:37:37 +0000",
+   "rank_at_first_seen": 67,
+   "reader": {
+    "actionable": 0.46,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.92,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1987,
+   "release_tier": null,
+   "score_at_first_seen": 0.1987,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": -0.014,
+   "story_cluster_id": "25bab8510e7e9465",
+   "story_key": "story|title:chicane a proxy that answers ai pentest agents with fake secrets",
+   "summary_1line": "Chicane is an open-source Go reverse proxy that diverts AI attack agents and automated scanners to decoy files, fake credentials and simulated writes while real users reach the application untouched.",
+   "time_decay_factor": 0.992,
+   "title": "Show HN: Chicane, a proxy that answers AI pentest agents with fake secrets",
+   "traction": {
+    "github_stars": 39,
+    "hn_comments": 0,
+    "hn_points": 3
+   },
+   "type": "news",
+   "url": "https://github.com/manifold-security/chicane",
+   "utility": 0.1987,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:closed loop post training of flow matching policies for autonomous driving": {
    "admission_rank": 12,
@@ -1691,7 +1759,7 @@
    "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
    "traction": {
     "arxiv_accepted": 1,
-    "hf_upvotes": 3
+    "hf_upvotes": 4
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.28814",
@@ -2093,7 +2161,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-19T17:09:09.712352+00:00",
+   "last_seen": "2026-12-19T18:09:51.461400+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.73,
@@ -2110,7 +2178,7 @@
    "reader_score": 0.0179,
    "release_tier": null,
    "score_at_first_seen": 0.0179,
-   "seen_count": 18,
+   "seen_count": 19,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
    "source_count": 1,
@@ -2592,7 +2660,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-19T17:09:09.712352+00:00",
+   "last_seen": "2026-12-19T18:09:51.461400+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -2614,7 +2682,7 @@
    "reader_score": 0.2142,
    "release_tier": null,
    "score_at_first_seen": 0.2142,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "video_watch",
    "source": "ai_native_dev",
    "source_count": 1,
@@ -2655,7 +2723,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-19T17:09:09.712352+00:00",
+   "last_seen": "2026-12-19T18:09:51.461400+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.989,
@@ -2671,7 +2739,7 @@
    "reader_score": 0.436,
    "release_tier": null,
    "score_at_first_seen": 0.436,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -2712,7 +2780,7 @@
     "release_lane": 0.07
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-19T17:09:09.712352+00:00",
+   "last_seen": "2026-12-19T18:09:51.461400+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -2730,7 +2798,7 @@
    "reader_score": 0.1935,
    "release_tier": null,
    "score_at_first_seen": 0.1935,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_analysis",
    "source": "langchain_blog",
    "source_count": 1,
@@ -2862,7 +2930,7 @@
    "time_decay_factor": null,
    "title": "physika: Physics engine for AI agents",
    "traction": {
-    "github_stars": 512
+    "github_stars": 521
    },
    "type": "news",
    "url": "https://github.com/voyager-so/physika",
@@ -2996,7 +3064,13 @@
   "story|title:run any inference engine in its own container with a more modular dynamo": {
    "admission_rank": 63,
    "admitted_at": "2026-12-19T16:09:12.595796+00:00",
-   "also_covered": [],
+   "also_covered": [
+    {
+     "source": "search_llm_ops_news",
+     "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNanB6OGlGZU9JYXVaS3U0Q0pNQ3VmUFBabngtdlZ1RldhMUYxN1d3ZVJMLU5Tb21tZ1Q3ZlRsZjFydTFzeWo4RFFLVkFSOXNBLWRXcHV5NXdYaW1GOWw5cTZZZHNGR2x0bHFQVDJMTG0tcktUSzFpeklJbjQxQnlyVmQ3YS1RRVJHOGpKSmpkV2FfcVhlNU1hY0ZqU2d1d05OXzQ1anVoSnh2eEU?oc=5"
+    }
+   ],
    "brief": "NVIDIA released Dynamo 1.8.0 with a new sidecar mode alongside the existing in-process backend. In this design the inference engine runs unchanged in the main Kubernetes container, while a Rust sidecar in the same pod registers it with Dynamo and forwards requests over the engine's versioned gRPC interface. The existing in-process Python worker depends on engine-specific classes that change often and carry no compatibility guarantee, which forces engine upgrades and custom images to move in lockstep with the worker. The sidecar removes that coupling, so teams can deploy and test any compatible engine image without depending on a specific Dynamo version. NVIDIA reports that in an AgentX benchmark on GB200 NVL72, the sidecar delivered about 20% more tokens than the in-process setup at high concurrency.",
    "content_excerpt": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on how the engine integrates with the software that routes requests and delivers responses. For teams running inference, that raises two practical questions. Once you’ve tested a new engine image, or worked with AI to build a new forward pass, how quickly can you put it into production? And as your GPUs generate more tokens per second, can the rest of the serving stack stream them to clients at that rate? NVIDIA Dynamo 1.8.0, available now, introduces Dynamo as a sidecar. It’s a new deployment option alongside the existing in-process backend, where the inference engine now runs unmodified in its own container. In Kubernetes , a sidecar is a container that runs next to the main application container in the same pod and extends what it can do. With a Dynamo sidecar, the inference engine runs unmodified in the main container. A Rust sidecar beside it registers the engine with Dynamo and forwards requests over the engine’s public, versioned gRPC API. That interface lets teams deploy any compatible engine image they already built and test it without dependency on specific Dynamo versions. Figure 1 shows how the sidecar differs from the in-process backend. On the response path, the sidecar streams generated tokens back to the frontend and distributes the work across CPU cores as more requests arrive. In an AgentX benchmark, the sidecar helped deliver 20% more tokens than the in-process Dynamo at high concurrencies on NVIDIA GB200 NVL72. This post explains why NVIDIA built the Dynamo sidecar, how it works, and how it performs on mock and real-world workloads. It closes with a guide for adapting an existing deployment and a recipe for trying the Dynamo sidecar on Kubernetes. Dynamo’s current in-process Python worker imports the engine as a library and calls its generation API directly, so the interface between them is whatever classes and functions are exposed by that engine release. There is no promise of backward compatibility, and these classes change often. Engine upgrades, custom images, and dependency changes all have to move in step with the worker. The sidecar replaces that coupling with a stable interface that provides forward and backward compatibility. The Dynamo team worked with the vLLM, SGLang, and NVIDIA TensorRT-LLM groups to expose public, semantically versioned gRPC interfaces. As a result, Dy",
    "first_seen": "2026-12-19T16:09:12.595796+00:00",
@@ -3016,11 +3090,12 @@
     "release_lane": 0.22
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-19T16:09:12.595796+00:00",
+   "last_seen": "2026-12-19T18:09:51.461400+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.966,
    "published": "Sat, 19 Dec 2026 15:34:53 +0000",
+   "publisher_name": "NVIDIA Developer",
    "rank_at_first_seen": 63,
    "reader": {
     "actionable": 0.43,
@@ -3035,7 +3110,7 @@
    "seen_count": 1,
    "slot": "community_signal",
    "source": "hackernews_ai",
-   "source_count": 1,
+   "source_count": 2,
    "source_role": "community",
    "source_tune": -0.014,
    "story_cluster_id": "e6979e0e95144db0",
@@ -3169,7 +3244,7 @@
    "time_decay_factor": 0.986,
    "title": "SparkDiffusion: 5 new agent skills on GitHub",
    "traction": {
-    "github_stars": 236
+    "github_stars": 251
    },
    "type": "news",
    "url": "https://github.com/AlibabaResearch/SparkDiffusion",
@@ -3576,7 +3651,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-19T17:09:09.712352+00:00",
+   "last_seen": "2026-12-19T18:09:51.461400+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.771,
@@ -3593,7 +3668,7 @@
    "reader_score": 0.024,
    "release_tier": null,
    "score_at_first_seen": 0.024,
-   "seen_count": 18,
+   "seen_count": 19,
    "slot": "research_watch",
    "source": "arxiv_cs_ai",
    "source_count": 1,
@@ -4117,5 +4192,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-19T17:09:09.712352+00:00"
+ "updated_at": "2026-12-19T18:09:51.461400+00:00"
 }
