@@ -64,6 +64,11 @@
   "brief_source": "35bd1a0fc0496acf",
   "written_at": "2026-12-06T09:24:35.341992+00:00"
  },
+ "01e93580bc305207": {
+  "brief": "NVIDIA released Dynamo 1.8.0 with a new sidecar mode alongside the existing in-process backend. In this design the inference engine runs unchanged in the main Kubernetes container, while a Rust sidecar in the same pod registers it with Dynamo and forwards requests over the engine's versioned gRPC interface. The existing in-process Python worker depends on engine-specific classes that change often and carry no compatibility guarantee, which forces engine upgrades and custom images to move in lockstep with the worker. The sidecar removes that coupling, so teams can deploy and test any compatible engine image without depending on a specific Dynamo version. NVIDIA reports that in an AgentX benchmark on GB200 NVL72, the sidecar delivered about 20% more tokens than the in-process setup at high concurrency.",
+  "brief_source": "249b0532328cf8b6",
+  "written_at": "2026-12-19T16:09:04.962573+00:00"
+ },
  "01edbe59491259b7": {
   "brief": "The paper presents WebLinker, a method for generating training trajectories for LLM-based web agents, which the authors describe as a bottleneck given costly and inconsistent human annotation and noisy synthetic data. The framework first explores a website to build a skeletal State-Transition Graph, then uses an experience-augmented loop of iterative trial and error to densify that graph. A Semantic Walker traverses the graph to sample long-horizon, complex trajectories, and instructions are generated from observed interactions. The authors report strong results on the WebArena and Mind2Web benchmarks and state that the approach reduces task hallucination and trajectory noise. Code is released at the linked GitHub repository.",
   "brief_source": "7707dbbe2d161a5c",
@@ -113,6 +118,11 @@
   "brief": "The authors introduce WatchYourSTEP, a benchmark of 20 open-ended mechanical design tasks, from a hydraulic pump to a planetary drive with some exceeding 280 bodies. A deterministic validator scores submissions through 44 checks drawn from machine-design literature and standards, requiring no reference solution or AI judge. Across four frontier agents, function categories pass in 63-86% of runs while design-rule categories pass in only 23-41%, showing agents model working mechanisms but omit rules needed for real-world feasibility. Adding a design-rule checklist raised pass rates from 42% to 73% for Claude Opus and from 32% to 44% for GPT-6 Astra, while higher reasoning effort and geometric tools made little difference.",
   "brief_source": "9f32c9106abfbe5c",
   "written_at": "2026-12-17T04:11:41.382481+00:00"
+ },
+ "03131ff76bb776e8": {
+  "brief": "The analysis draws on 649 files from the operator's own session, including agent briefs, reports, raw evidence, scripts, run logs and sample packs. The operation began on 2 October 2026 with forty AI agents, each assigned one slice of the company's internet-facing estate with a 25-minute window and a proxy. Within minutes the agents logged findings, and one minted a token with an application secret for the company's production Microsoft Entra tenant from a debug page. By 7 October the session held 628 findings, 45 rated critical, and on 5 December a 17.2 GB encrypted archive was written. The author states that the company confirmed unauthorised access to employee, consumer and partner data on 10 December, and that the extortion listing carried an 80 million dollar demand. The piece says it will walk through each exploit step, including the failed ones, and how a test framing ended in theft.",
+  "brief_source": "83b6e63d58423aee",
+  "written_at": "2026-12-19T16:09:10.369076+00:00"
  },
  "038b2d7411dc1d48": {
   "brief": "The researchers split agent workflows into Multi-Agent Decision Units, where agents exchange continuous latent states internally and only text messages cross unit boundaries. Immediately before each decision node generates its output, a trainable readout pools the latent trajectory with learned-query attention and maps it through an MLP aligner into the hidden space of a frozen Llama Guard, without decoding to text. If the risk score passes a validation-selected threshold, a safety instruction is added before generation. Across five backbones the method reports the lowest mean failure rate among evaluated latent-monitoring methods with competitive benign utility, and on Qwen3-4B it cuts mean failure rate 36.2% relative to unguarded LatentMAS. A monitor trained on one MDU structure transfers without retraining to unseen MDU sizes and communication graphs, and the authors also report results on adaptive prompt-injection attacks and agentic workflows.",
