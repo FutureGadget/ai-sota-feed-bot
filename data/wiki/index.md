@@ -75,13 +75,13 @@ Schema: `config/wiki_schema.md`.
   - theme `shared-context` — What each agent gets to see (10)
 
 ### cost
-- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (104 entries, updated 2026-12-18)
+- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (105 entries, updated 2026-12-20)
   → solutions: agent-orchestration, context-compaction, cost-controls
   - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (20)
   - theme `trimming-context` — Trimming context and reasoning without breaking the task (9)
   - theme `cheaper-models` — Downshifting to cheaper models, costed on total tokens (19)
   - theme `routing` — Routing each turn to the cheapest model that can handle it (23)
-  - theme `caching-and-serving` — Caching and serving efficiency set the floor price (21)
+  - theme `caching-and-serving` — Caching and serving efficiency set the floor price (22)
   - theme `price-curve` — Falling token prices, rising workflow spend (12)
 - [proving-agent-roi](obstacles/proving-agent-roi.md) — Proving agent ROI and measuring cost efficiency is hard (12 entries, updated 2026-11-20)
   → solutions: cost-controls, llm-as-judge
@@ -90,11 +90,11 @@ Schema: `config/wiki_schema.md`.
   - theme `outcome-evidence` — Outcome case studies, and the rollout that raised spend (6)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (88 entries, updated 2026-12-18)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (90 entries, updated 2026-12-20)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
-  - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (24)
-  - theme `engine-architecture` — Disaggregated and specialized serving engines (18)
+  - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (25)
+  - theme `engine-architecture` — Disaggregated and specialized serving engines (19)
   - theme `day-0-support` — Day-0 serving for new models and hardware (14)
   - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (11)
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (9)
@@ -136,22 +136,22 @@ Schema: `config/wiki_schema.md`.
   - theme `drift-tooling` — Tools to pin, test, and replay against drift (10)
 
 ## Solutions
-- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (97 entries, updated 2026-12-16)
+- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (98 entries, updated 2026-12-20)
   - theme `trusting-the-score` — What a score measures: graders, leaks, and noise (19)
   - theme `harness-effects` — The harness and execution contract move the score (12)
   - theme `own-workload` — Benchmarking on your own tools and real work (16)
   - theme `domain-suites` — Domain-specific suites mined from real work (21)
-  - theme `adversarial-and-security` — Adversarial tools, poisoned inputs, and security (14)
+  - theme `adversarial-and-security` — Adversarial tools, poisoned inputs, and security (15)
   - theme `long-horizon-and-subsystems` — Long horizons and subsystem diagnostics (15)
 - [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (43 entries, updated 2026-12-18)
   - theme `code-driven` — Coordination written as code, not tool calls (7)
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (9)
   - theme `runtime-substrate` — The durable runtime underneath the agents (10)
   - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (17)
-- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (105 entries, updated 2026-12-15)
+- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (106 entries, updated 2026-12-20)
   - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (17)
   - theme `permission-policy` — Scoping what the agent may do (18)
-  - theme `local-sandboxes` — Local sandboxes and tool-call supervisors (18)
+  - theme `local-sandboxes` — Local sandboxes and tool-call supervisors (19)
   - theme `managed-platforms` — Managed and self-hosted sandbox platforms (20)
   - theme `egress-and-escapes` — Real escapes: egress, allowlists, and harness bugs (19)
   - theme `guardrails-and-verification` — Guardrails, red-teaming, and checks on agent output (13)

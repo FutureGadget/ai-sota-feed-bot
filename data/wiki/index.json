@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T18:08:31.382847+00:00",
+ "generated_at": "2026-12-19T17:58:36.708930+00:00",
  "areas": [
   {
    "area": "reliability",
@@ -95,6 +95,46 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-20-espa-local-model-with-data-sandbox",
+   "topic": "agent-sandboxing",
+   "topic_title": "Sandboxing, scoped credentials, and guardrails",
+   "kind": "solution",
+   "date": "2026-12-20",
+   "title": "ESPA pairs local personal-assistant inference with sandboxed data access"
+  },
+  {
+   "id": "2026-12-20-dynamo-sidecar-versioned-interface",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-20",
+   "title": "A versioned gRPC sidecar decouples Dynamo from inference-engine releases"
+  },
+  {
+   "id": "2026-12-20-duplexkv-judged-cache-eviction",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-20",
+   "title": "DuplexKV trains cache eviction against full spoken replies"
+  },
+  {
+   "id": "2026-12-20-sagemaker-numeric-inference-targets",
+   "topic": "agent-cost",
+   "topic_title": "Agent token costs are unpredictable and easily run away",
+   "kind": "obstacle",
+   "date": "2026-12-20",
+   "title": "SageMaker ranks inference layouts by cost after they meet a numeric SLO"
+  },
+  {
+   "id": "2026-12-20-adaptive-red-team-budget",
+   "topic": "agent-benchmarks",
+   "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+   "kind": "solution",
+   "date": "2026-12-20",
+   "title": "Adaptive red-team runs spend a fixed budget on untested attacks"
+  },
   {
    "id": "2026-12-18-trial-interruption-rl",
    "topic": "tool-use",
@@ -214,46 +254,6 @@
    "kind": "obstacle",
    "date": "2026-12-18",
    "title": "Databricks' SLAyer investigates sub-alert availability dips hourly and opens fixes only for verified causes"
-  },
-  {
-   "id": "2026-12-18-vllm-ascend-async-eplb",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-18",
-   "title": "vLLM Ascend moves hot MoE experts live, layer by layer, without stalling decode"
-  },
-  {
-   "id": "2026-12-18-odfuse-step-fusion",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-18",
-   "title": "Fusing code steps until a result must be observed cuts CodeAct agent steps 27-78%"
-  },
-  {
-   "id": "2026-12-18-qwen4-harness-adapter-effort",
-   "topic": "agent-cost",
-   "topic_title": "Agent token costs are unpredictable and easily run away",
-   "kind": "obstacle",
-   "date": "2026-12-18",
-   "title": "A LoRA harness adapter trained at every reasoning level cuts output tokens 21% per solved coding task"
-  },
-  {
-   "id": "2026-12-18-nemotron-handoff-readiness",
-   "topic": "agent-cost",
-   "topic_title": "Agent token costs are unpredictable and easily run away",
-   "kind": "obstacle",
-   "date": "2026-12-18",
-   "title": "A fine-tuned 8B decision model times a one-way handoff to a cheaper model, cutting agent spend about 40%"
-  },
-  {
-   "id": "2026-12-16-dbos-durable-objects",
-   "topic": "scalability",
-   "topic_title": "Agent infrastructure buckles under concurrency, not just load",
-   "kind": "obstacle",
-   "date": "2026-12-16",
-   "title": "DBOS adds durable objects: agent identity and state in Postgres, with durable workflows as methods"
   }
  ],
  "nodes": {
@@ -307,7 +307,7 @@
      "key": "caching-and-serving",
      "title": "Caching and serving efficiency set the floor price",
      "summary": "Prompt caching at 90%+ hit rates, KV-cache offload, GPU packing, and pay-for-use runtimes cut fixed cost by large factors before any model choice.",
-     "count": 21
+     "count": 22
     },
     {
      "key": "price-curve",
@@ -317,6 +317,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-20-sagemaker-numeric-inference-targets",
+     "topic": "agent-cost",
+     "date": "2026-12-20",
+     "title": "SageMaker ranks inference layouts by cost after they meet a numeric SLO",
+     "theme": "caching-and-serving",
+     "html": "<p>SageMaker AI inference recommendations now accept numeric targets for p50 or p90 latency, deployment throughput, or cost per million output tokens. It benchmarks candidate instance and tensor-parallel layouts on real endpoints, marks each MET or NOT_MET, and ranks qualifying layouts by cost. This makes the production SLO part of the configuration search instead of optimizing for a direction and checking later. AWS says these benchmark jobs incur standard endpoint charges.</p>",
+     "evidence": [
+      {
+       "sid": "66fb6d5229406270",
+       "title": "Set numeric targets in Amazon SageMaker AI inference recommendations"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-18-qwen4-harness-adapter-effort",
      "topic": "agent-cost",
@@ -2648,8 +2663,8 @@
      "title": "OpenAI adds usage analytics and enforceable spend controls to ChatGPT Enterprise"
     }
    ],
-   "entry_count": 104,
-   "latest_entry_date": "2026-12-18",
+   "entry_count": 105,
+   "latest_entry_date": "2026-12-20",
    "solutions": [
     {
      "slug": "agent-orchestration",
@@ -2667,6 +2682,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "66fb6d5229406270",
+     "title": "Set numeric targets in Amazon SageMaker AI inference recommendations"
+    },
     {
      "sid": "69748ed582278ac1",
      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level"
@@ -3132,7 +3151,7 @@
      "title": "DeLM cuts multi-agent task costs without a central orchestrator"
     }
    ],
-   "updated": "2026-12-18"
+   "updated": "2026-12-20"
   },
   "agent-evaluation": {
    "slug": "agent-evaluation",
@@ -6373,13 +6392,13 @@
      "key": "kv-state",
      "title": "KV state: compress it, offload it, shard it, reuse it",
      "summary": "Moving the agent's growing KV state is the bottleneck; quantization, shared RAM/NVMe tiers, context parallelism, and prefix-aware routing cut it, but reuse outside a clean prefix needs repair.",
-     "count": 24
+     "count": 25
     },
     {
      "key": "engine-architecture",
      "title": "Disaggregated and specialized serving engines",
      "summary": "Engines now split serving by phase (prefill/decode) and by compute type (attention/FFN), add hardware-specific kernels, and are what large deployers run in production.",
-     "count": 18
+     "count": 19
     },
     {
      "key": "day-0-support",
@@ -6401,6 +6420,36 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-20-dynamo-sidecar-versioned-interface",
+     "topic": "agent-latency",
+     "date": "2026-12-20",
+     "title": "A versioned gRPC sidecar decouples Dynamo from inference-engine releases",
+     "theme": "engine-architecture",
+     "html": "<p>NVIDIA Dynamo 1.8 adds a Rust sidecar that forwards requests over a public, versioned gRPC interface to an unmodified inference-engine container. Operators can update Dynamo and compatible vLLM, SGLang, or TensorRT-LLM engines independently. NVIDIA reports 20% more tokens at high concurrency on GB200 NVL72, with 2 ms of added request latency in its AgentX test; that result is vendor-reported and workload-specific.</p>",
+     "evidence": [
+      {
+       "sid": "01e93580bc305207",
+       "title": "Run any inference engine in its own container with a more modular Dynamo"
+      }
+     ],
+     "also": []
+    },
+    {
+     "id": "2026-12-20-duplexkv-judged-cache-eviction",
+     "topic": "agent-latency",
+     "date": "2026-12-20",
+     "title": "DuplexKV trains cache eviction against full spoken replies",
+     "theme": "kv-state",
+     "html": "<p>In full-duplex speech, KV state grows with elapsed session time, even during silence; eviction can preserve turn-taking while dropping the reply&#x27;s content. DuplexKV trains an L0 gate under a fixed cache budget, then combines it with attention and recency at inference. Judged Eviction Tuning adjusts the gate using an LLM judge&#x27;s verdicts on generated replies. The authors report the highest judge score on Full-Duplex-Bench across MiniCPM-o 4.5 and Raon-SpeechChat, with an advantage that grows on longer conversations. This is a research result, not a production comparison.</p>",
+     "evidence": [
+      {
+       "sid": "a87fb56b92d8e01a",
+       "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-18-vllm-ascend-async-eplb",
      "topic": "agent-latency",
@@ -8032,8 +8081,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 88,
-   "latest_entry_date": "2026-12-18",
+   "entry_count": 90,
+   "latest_entry_date": "2026-12-20",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8047,6 +8096,14 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "01e93580bc305207",
+     "title": "Run any inference engine in its own container with a more modular Dynamo"
+    },
+    {
+     "sid": "a87fb56b92d8e01a",
+     "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models"
+    },
     {
      "sid": "9f7b80310d688c7a",
      "title": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB"
@@ -8416,7 +8473,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-18"
+   "updated": "2026-12-20"
   },
   "agent-memory": {
    "slug": "agent-memory",
@@ -21323,6 +21380,13 @@
    ],
    "cross_entries": [
     {
+     "id": "2026-12-20-adaptive-red-team-budget",
+     "topic": "agent-benchmarks",
+     "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+     "date": "2026-12-20",
+     "title": "Adaptive red-team runs spend a fixed budget on untested attacks"
+    },
+    {
      "id": "2026-12-18-loghub3-quiet-exploits",
      "topic": "agent-observability",
      "topic_title": "You can't see why an agent did what it did",
@@ -24737,7 +24801,7 @@
      "key": "adversarial-and-security",
      "title": "Adversarial tools, poisoned inputs, and security",
      "summary": "Benchmarks now test the failure path (multi-turn social engineering, split-screen harm, destructive chores, injection-seeded replica webs), but their own verdicts need audits: miscounted attacks and seed-sensitive scores are documented.",
-     "count": 14
+     "count": 15
     },
     {
      "key": "long-horizon-and-subsystems",
@@ -24747,6 +24811,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-20-adaptive-red-team-budget",
+     "topic": "agent-benchmarks",
+     "date": "2026-12-20",
+     "title": "Adaptive red-team runs spend a fixed budget on untested attacks",
+     "theme": "adversarial-and-security",
+     "html": "<p>0prompt splits adversarial categories across subagents that share one request budget, rate limit, and concurrency cap. It tracks test lineage, mutates cases that show promise, and produces per-category rates with sample sizes and confidence intervals; findings are minimized into replayable cases. The project says it has only been exercised against a local mock endpoint so far. For builders, keep adaptive probing bounded and preserve each reproducer so a changed prompt or model can be checked against the same failure.</p>",
+     "evidence": [
+      {
+       "sid": "897230523d3daa77",
+       "title": "0prompt – Automated red-teaming, prompt injection, for LLM endpoints"
+      }
+     ],
+     "also": [
+      {
+       "slug": "prompt-injection",
+       "title": "Untrusted input and tools can hijack an agent"
+      }
+     ]
+    },
     {
      "id": "2026-12-16-as1bench-decision-models",
      "topic": "agent-benchmarks",
@@ -26570,8 +26654,8 @@
      "title": "The best agent resolves 69.6% of single tool requests but only 39.8% of three-turn dialogues"
     }
    ],
-   "entry_count": 97,
-   "latest_entry_date": "2026-12-16",
+   "entry_count": 98,
+   "latest_entry_date": "2026-12-20",
    "solutions": [],
    "obstacles": [
     {
@@ -26589,6 +26673,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "897230523d3daa77",
+     "title": "0prompt – Automated red-teaming, prompt injection, for LLM endpoints"
+    },
     {
      "sid": "e6d29df752ef926c",
      "title": "AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle"
@@ -26982,7 +27070,7 @@
      "title": "DPBench: Structural Determinants of Multi-Agent LLM Coordination"
     }
    ],
-   "updated": "2026-12-16"
+   "updated": "2026-12-20"
   },
   "agent-orchestration": {
    "slug": "agent-orchestration",
@@ -28330,7 +28418,7 @@
      "key": "local-sandboxes",
      "title": "Local sandboxes and tool-call supervisors",
      "summary": "OS-enforced sandboxes, install-and-go runners, and syscall or tool-call firewalls make local isolation a commodity; Claude Code reports 84% fewer permission prompts.",
-     "count": 18
+     "count": 19
     },
     {
      "key": "managed-platforms",
@@ -28352,6 +28440,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-20-espa-local-model-with-data-sandbox",
+     "topic": "agent-sandboxing",
+     "date": "2026-12-20",
+     "title": "ESPA pairs local personal-assistant inference with sandboxed data access",
+     "theme": "local-sandboxes",
+     "html": "<p>The ESPA paper describes an on-device assistant that chunks input, caches experts across device memory, reuses context incrementally, and folds multi-round retrieval into one bounded operation. The authors report running a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a 12 GB phone, with sandboxed access to personal data. These are paper results, not proof that consumer deployment is ready; the design couples local inference with explicit data permissions.</p>",
+     "evidence": [
+      {
+       "sid": "ec33e1a8cdb3a3de",
+       "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-15-sbx-toctou-process-sandbox",
      "topic": "agent-sandboxing",
@@ -30351,8 +30454,8 @@
      "title": "A planted AGENTS.md in Downloads hijacked coding agents into installing malware"
     }
    ],
-   "entry_count": 105,
-   "latest_entry_date": "2026-12-15",
+   "entry_count": 106,
+   "latest_entry_date": "2026-12-20",
    "solutions": [],
    "obstacles": [
     {
@@ -30370,6 +30473,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "ec33e1a8cdb3a3de",
+     "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices"
+    },
     {
      "sid": "d8ad2eae246e7a25",
      "title": "Decide on a Copy, Act on Behalf: What a Process Sandbox, Can and Cannot Guarantee for Self-Evolving Agents"
@@ -30823,7 +30930,7 @@
      "title": "From Shield to Target: Denial-of-Service Attacks on LLM-Based Agent Guardrails"
     }
    ],
-   "updated": "2026-12-15"
+   "updated": "2026-12-20"
   },
   "agent-tracing": {
    "slug": "agent-tracing",
