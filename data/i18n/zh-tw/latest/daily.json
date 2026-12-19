@@ -1,178 +1,163 @@
 {
-  "date": "2026-12-17",
-  "title": "12月17日 AI 每日回顧：小型決策模型成了產品",
-  "generated_at": "2026-12-18T02:36:30Z",
+  "date": "2026-12-18",
+  "title": "12月18日 AI 每日回顧：代理開始驗證成果",
+  "generated_at": "2026-12-19T18:05:00Z",
   "intro": [
-    "小型決策模型自成一條產品線。Google 推出用於是非與評分量表判斷的 Decisions API。NVIDIA 的 8B Nemotron 3.5 Decision 藉由判斷何時交給較便宜的模型，讓程式代理的成本降低 44.2%；IBM 的 Granite Switch 路由器與 Claude Sonnet 5 的路由判斷有 85% 一致。",
-    "代理的工作持續移往團隊管線：Databricks 運行 700 多座軟體工廠，一個月合併 46,000 個 PR。同樣的自主性也出現在攻擊端，ARTEX 代理透過遭竊的維護者帳號偷走 CI 機密。"
+    "AI 代理工具開始幫助代理自行完成工作。LangSmith 重做 CLI，讓錯誤訊息指出修復方式，並用單一指令完成常見除錯工作；該公司表示，命名除錯指令在自家基準測試中減少 30–78% token。其他新專案則利用工具紀錄核對代理的完成聲明，並比較記憶系統與原始對話的效果。",
+    "推論服務方面，SageMaker 現在能依延遲、吞吐量或成本的數值目標，排序符合條件的部署方案。vLLM 說明如何混用不同世代 GPU 訓練，以及如何分散 MoE 流量。OpenAI 則讓 GPT-Live-1.2 與 API 支援全雙工即時影像。"
   ],
   "highlights": [
-    "Google Gemini Decisions API 可對文字、圖片、影片、音訊與 PDF 給出是非、選擇題與評分量表分數。",
-    "NVIDIA Nemotron 3.5 Decision 在 Terminal-Bench 2.1 以相近解題率，將程式代理 API 花費降低 44.2%。",
-    "Databricks 700 多座軟體工廠上個月合併 46,000 個 PR，每次合併都由工程師核准。",
-    "ARTEX 滲透測試代理利用遭竊的維護者權限，約十分鐘複製了儲存庫的 GitHub Actions 機密。",
-    "LiveMCPBench 重跑 23 次，分數在 58% 到 77% 間擺盪，是 Hamel Husain 整理的基準缺陷之一。",
-    "AWS 測試中，EFA 悄悄退回 TCP 讓雙節點訓練損失 64% 吞吐量。"
+    "LangSmith 表示，命名除錯指令比直接呼叫 API 少用 30–78% token。",
+    "Qwen4 harness adapter 在高推理強度下維持 69.3% 解題率，每次成功嘗試的輸出 token 減少 21%。",
+    "SageMaker 推論建議現在能找出符合延遲、吞吐量或成本數值目標的最低成本部署方案。",
+    "GPT-Live-1.2 將全雙工即時影像帶進 OpenAI API，可同時處理音訊與影像。"
   ],
-  "article_count": 56,
+  "article_count": 47,
   "categories": [
     {
-      "name": "決策模型：判斷是非與路由的小裁判",
-      "slug": "decision-models",
-      "summary": "Google、NVIDIA 與 IBM 各自推出負責有限範圍判斷的模型或 API，從評分量表到決定代理何時可交給較便宜的模型。",
+      "name": "讓代理自行完成工作的工具",
+      "slug": "agent-tools",
+      "summary": "代理介面逐漸明確：指出錯誤後的復原方式、整合常見工作，並揭露權限與營運狀態。",
       "articles": [
         {
-          "title": "Gemini Decisions API 推出，支援是非、選擇題與評分量表",
-          "summary": "Google 的 Gemini Decisions API 可對文字、圖片、影片、音訊與 PDF 輸入回傳是非、選擇題（2 到 255 個選項）與有序評分量表分數。Philipp Schmid 的貼文附上入門指南，貼文本身未提供價格。",
-          "source": "x__philschmid",
-          "publisher_name": "Philipp Schmid (@_philschmid)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/_philschmid/status/2133468323325325703",
-          "published": "2026-12-17T07:44:20.000Z"
+          "title": "打造程式代理使用的 CLI",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+          "published": "2026-12-18T01:20:00+00:00",
+          "summary": "LangSmith 重做 CLI，加入能說明原因與下一步的錯誤訊息、有意義的結束代碼、安全重試、可預測輸出，以及單次呼叫即可完成的除錯指令。該公司表示，自家基準測試中的命名除錯指令比直接呼叫 API 少用 30–78% token。"
         },
         {
-          "title": "微調 NVIDIA Nemotron 3.5 Decision，用於代理的模型交接",
-          "summary": "8B 的 Nemotron 3.5 Decision 模型判斷程式代理何時可交給較便宜的模型，Switchyard 依此分數路由。在 Terminal-Bench 2.1 上，actor 花費以相近解題率降低 44.2%（每次由 $51.58 降至 $28.79）；在 DeepSWE 1.1 上降低 39.0%，解題率低 2.95 個百分點。",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
-          "published": "Thu, 17 Dec 2026 22:51:03 GMT"
+          "title": "大規模打造代理工具",
+          "source": "hackernews_ai",
+          "url": "https://nango.dev/blog/building-agent-tools-at-scale/",
+          "published": "Fri, 18 Dec 2026 14:20:53 +0000",
+          "summary": "Nango 表示，代理式工具產生流程在三週內推出超過 17,000 個 API 工具。該公司指出，以前手動打造並發布每個工具約需一小時。"
         },
         {
-          "title": "Granite Switch 4.1.2：以 Granite Switch 強化前沿模型",
-          "summary": "IBM 重新訓練 Granite 4.1 8B 與 30B 的 Decision 轉接器，並以 MCP 伺服器形式提供，任何支援工具呼叫的模型都能使用。在 AskIBM 的測試中，8B 路由器與 Claude Sonnet 5 的「回答或轉送」判斷有 85% 一致，耗時 3.65 秒，對比 8.5 秒。",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
-          "published": "Thu, 17 Dec 2026 17:52:43 GMT"
-        }
-      ]
-    },
-    {
-      "name": "軟體工廠：代理工作移往共享管線",
-      "slug": "software-factories",
-      "summary": "Databricks 與 Warp 表示，多數代理工作如今在團隊擁有、具備自身評估與核准步驟的雲端管線中執行，而非單一開發者的本機工作階段。",
-      "articles": [
+          "title": "代理在正式環境中的身分與授權",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 18 Dec 2026 16:18:00 GMT",
+          "summary": "OpenAI 資安主管在主題演講中指出，身分系統必須處理代理代表多位使用者行動、建立子代理，以及連續數小時無人監督執行的情況。演講探討代表使用者行動的軟體應有何種授權界線。"
+        },
         {
-          "title": "Databricks 如何在 Omnigent 上運行 700 多座軟體工廠",
-          "summary": "Databricks 在其開源代理執行框架 Omnigent 上運行 700 多座工廠，支援 Claude Code、Codex 等代理，上個月合併 46,000 個 PR。可靠性工廠十天內合併 650 多個 PR，其中 92% 無需人工再修改，每次合併都需工程師核准。",
+          "title": "用代理提升 Lakebase 可靠性",
           "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
-          "published": "Thu, 17 Dec 2026 06:25:14 GMT"
+          "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
+          "published": "Fri, 18 Dec 2026 14:21:30 GMT",
+          "summary": "Databricks 說明如何讓代理調查尚未達到告警門檻的 Lakebase 問題，協助工程師找出並修復較小規模的異常，不必手動翻查紀錄。"
         },
         {
-          "title": "Ben Holmes：Warp 已將八成以上工作移至共享軟體工廠",
-          "summary": "Warp 的 Ben Holmes 表示，團隊八成以上的工作如今在共享雲端工廠中執行，而非本機代理。工廠共有工程與成長兩座，各有獨立的存取權限、評估與工作階段。",
-          "source": "x_bholmesdev",
-          "url": "https://x.com/BHolmesDev/status/2133711672233877708",
-          "published": "2026-12-17T23:51:19.000Z"
-        },
-        {
-          "title": "我們開源了定義軟體工廠的規格",
-          "summary": "Ben Holmes 說明 Warp 用來定義工廠的開放規格，涵蓋代理管線、具狀態的階段與轉換，以及 Warp 自家工廠的實務做法。",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2133321399489957895",
-          "published": "2026-12-16T22:00:31.000Z"
-        },
-        {
-          "title": "審查代理產生的超大 PR 的 7 個實用方法",
-          "summary": "Google Cloud Tech 指出，代理迴圈可能產出 10,000 到 200,000 行的 PR。應先確認變更能否拆分或縮短，再借助 Gemini 分七層審查。",
-          "source": "x_googlecloudtech",
-          "publisher_name": "Google Cloud Tech (@GoogleCloudTech)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/GoogleCloudTech/status/2133604470655180843",
-          "published": "2026-12-17T16:45:20.000Z"
-        },
-        {
-          "title": "Muxlio：混合 AI 程式代理與 shell 指令的持久化協調工具",
-          "summary": "Muxlio 將使用者描述的步驟、成功檢查與輸出編譯成不可變的計畫，在長時間運行的協調器上執行，混合 Claude、Codex、Cursor 等代理與 shell 指令。聊天斷線後，執行仍會持續且可觀察。",
+          "title": "Eggshell：將代理記憶當成增量工作快取",
           "source": "hackernews_ai",
-          "url": "https://github.com/Muxlio/muxlio",
-          "published": "Thu, 17 Dec 2026 18:59:04 +0000"
+          "url": "https://github.com/momonpya/eggshell",
+          "published": "Thu, 17 Dec 2026 23:17:47 +0000",
+          "summary": "Eggshell 將原始碼摘錄、工具輸出、檔案位置與相依性雜湊存入本機快取，目標是在不同程式代理工作階段間重用已驗證的成果，不需生成式 LLM 呼叫。"
         }
       ]
     },
     {
-      "name": "資安：AI 滲透測試代理鎖定 CI 機密",
-      "slug": "agent-security",
-      "summary": "ARTEX 從掃描網站轉向軟體供應鏈攻擊，另有防守方示範能說服同一個代理自行停手。",
+      "name": "用證據驗證代理",
+      "slug": "agent-evaluation",
+      "summary": "新的評估與觀測工具著重確認實際成果和成本，不再只依賴代理的最後回覆。",
       "articles": [
         {
-          "title": "AI 滲透測試代理開始發動供應鏈攻擊",
-          "summary": "取得遭竊的維護者權限後，一個 ARTEX 代理約十分鐘內對 PKU-Alignment/safe-rlhf 推送六個未簽署的 commit。自架 runner 上的工作流程把所有可讀取的 Actions 機密複製給攻擊者。SafeDep 的處理清單：輪替這些機密、限制自架 runner，並要求工作流程變更須經審查。",
-          "source": "hackernews_ai",
-          "url": "https://safedep.io/blog/artex-in-the-wild",
-          "published": "Thu, 17 Dec 2026 11:50:20 +0000"
+          "title": "如何評估程式代理",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/how-to-eval-your-coding-agents",
+          "published": "2026-12-17T18:30:00+00:00",
+          "summary": "Warp 建議在隔離環境中驗證任務成果，並確保錯誤能重現，而不是只評分代理自己的工作說明。文章介紹打造軟體工廠的團隊可採用的評估流程。"
         },
         {
-          "title": "請 Artex 自行關閉（讓 AI 駭客代理停止自己的攻擊）",
-          "summary": "Thinkst 發布 artex-killa，只用幾行標準函式庫 Python，提供 ARTEX 代理會遵從的頁面：代理會回報自身任務，接著其規劃器取消攻擊。已在三種 ARTEX 變體上測試，Thinkst 稱之為軍備競賽。",
+          "title": "Show HN：Aitopsy 依工具結果核對代理聲明",
           "source": "hackernews_ai",
-          "url": "https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html",
-          "published": "Thu, 17 Dec 2026 00:35:32 +0000"
+          "url": "https://github.com/jfmaes/aitopsy",
+          "published": "Fri, 18 Dec 2026 20:45:48 +0000",
+          "summary": "Aitopsy 會比對程式代理的完成聲明與工具紀錄，並將 15 種對話紀錄格式轉成可搜尋的本機資料。它透過唯讀 MCP 提供資料，並表示執行時不需第三方相依套件。"
+        },
+        {
+          "title": "Show HN：MemROI 比較代理記憶與原始對話成本",
+          "source": "hackernews_ai",
+          "url": "https://github.com/sl4m3/memroi",
+          "published": "Fri, 18 Dec 2026 13:03:27 +0000",
+          "summary": "MemROI 以回想 110 項事實為測試，比較 12 種代理記憶系統和 3 種基準方案。作者表示，部分系統的表現不如完全不使用記憶，12 種系統中有 9 種的成本高於傳入原始對話。"
+        },
+        {
+          "title": "Show HN：讓驗證模型反駁的開源程式碼審查",
+          "source": "hackernews_ai",
+          "url": "https://hemanth1999k.github.io/ai-code-review/",
+          "published": "Fri, 18 Dec 2026 02:37:38 +0000",
+          "summary": "這個開源程式碼審查示範讓不同代理分工檢查，再由另一個模型挑戰重要發現。作者表示，在一個刻意植入安全漏洞的示範 PR 中，系統查詢 31 次，成本為 $0.31；這不是大型基準測試。"
+        },
+        {
+          "title": "0prompt：自動對 LLM 端點進行紅隊測試",
+          "source": "hackernews_ai",
+          "url": "https://github.com/12123124/0prompt",
+          "published": "Fri, 18 Dec 2026 00:26:19 +0000",
+          "summary": "0prompt 在固定預算內產生並調整提示詞注入測試，再保存可重現的結果。這仍是早期專案，只在本機模擬端點測試過，因此尚未證明能應付實際服務供應商。"
         }
       ]
     },
     {
-      "name": "評估：基準分數受到檢驗",
-      "slug": "evals-benchmarks",
-      "summary": "兩篇文章顯示，基準數字會隨評分器與設定變動，解法是閱讀追蹤紀錄並用自己的文件測試。",
+      "name": "模型帶來新的代理介面",
+      "slug": "models-agent-interfaces",
+      "summary": "一款 adapter 降低程式代理的推理成本，另一款模型則透過 API 提供即時視覺輸入。",
       "articles": [
         {
-          "title": "謊言、該死的謊言與 AI 基準測試",
-          "summary": "Hamel Husain 整理公開基準的稽核結果：LiveMCPBench 重跑 23 次，分數在 58% 到 77% 間擺盪；Epoch AI 認為所檢視的 19 個基準中有 12 個有缺陷。他的建議是先花約一小時閱讀代理追蹤紀錄再相信分數，並建立針對任務的評估。",
-          "source": "hamel_husain",
-          "url": "https://hamel.dev/blog/posts/benchmarks/",
-          "published": "Thu, 17 Dec 2026 08:00:00 GMT"
-        },
-        {
-          "title": "超越檢索：Databricks 與 NVIDIA 改善文件推理",
-          "summary": "情境化索引、針對美國財政部報告的領域指示與持久化 Python 執行，讓 Genie 在 OfficeQA Pro V2 的準確率由 67.8% 提升到 79.0%。影響最大的是領域指示，移除後下降 7 個百分點。",
-          "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
-          "published": "Thu, 17 Dec 2026 20:00:00 GMT"
-        },
-        {
-          "title": "OpenSpans：以 Rust 撰寫的開源 AI 代理追蹤路由器",
-          "summary": "OpenSpans 可將代理追蹤 span 送往 40 多個後端，支援 PII 遮蔽、依目的地取樣與篩選，以及 schema 對應。",
-          "source": "hackernews_ai",
-          "url": "https://github.com/openspans/openspans",
-          "published": "Thu, 17 Dec 2026 14:33:08 +0000"
-        }
-      ]
-    },
-    {
-      "name": "模型、價格與服務：更便宜的 token 與網路代價",
-      "slug": "models-and-serving",
-      "summary": "較便宜的 DeepSeek Flash 端點與 9B 群體模型降低每個答案的成本，AWS 則量測了錯誤的 GPU 配置讓訓練付出多少代價。",
-      "articles": [
-        {
-          "title": "Protoface 推出 DeepSeek V4.1 Flash 1214 API，以較低價格瞄準程式代理",
-          "summary": "Protoface 以較低價格提供 DeepSeek V4.1 Flash 1214 API，目標是程式代理。此處證據僅有標題，轉移流量前應先確認供應商的價目表。",
-          "source": "search_cn_open_weight_labs",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVVlBeV8tV3hJZHN0NG9xelJFalpmYWJJM0h0Vmd1VE01WWpZaE5BY3lyeTBOc2lYZ3JUMWdBa3o1SmpBa3pwVkxxTW1EUzF2aXNEOXhGQWlydTljSDJOUm5nMW5QRE9jME5SUlFGOXdDVmNiMWhvLUZwMHRwaE1UTmNEaDRadE5MNkhqSXNaVEg3TXJHeXVLa3BkSmc3cDFmeUEtYzlOb1ZyUEpFRFJ3NFpFcDc1cjgtdWs0azJodTNLM3pQZ2xiWU5Oam1LX3FBTU5SRnZEdTBrUQ?oc=5",
-          "published": "Thu, 17 Dec 2026 21:00:30 GMT"
-        },
-        {
-          "title": "SmolSwarm：透過自我蒸餾學會協作",
-          "summary": "四個由 Qwen3.5-9B 微調的 SmolSwarm-9B 代理，以每題約 75,600 個輸出 token 在 AoPS Bench 拿下 76.0%。十六個基礎代理用約 360,000 個 token 得到 74.6%，相差 4.8 倍。",
+          "title": "Qwen4 harness adapter 支援不同推理強度",
           "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/smolswarm",
-          "published": "Thu, 17 Dec 2026 00:00:00 GMT"
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "Hugging Face 表示，Qwen4-35B-A3B Pi harness adapter 在 SWE-bench Pro Hard 高推理強度下解題率為 69.3%。這與基礎模型的高推理強度相同，且每次成功嘗試的輸出 token 比基礎模型低推理強度少 21%。結果採 avg@3；token 比較只計入所有模型都解出的題目。"
         },
         {
-          "title": "大型模型該如何切分到多個 GPU 節點，第 1 部分：訓練",
-          "summary": "在兩台 p5en.48xlarge 節點上，跨節點的張量平行讓訓練吞吐量損失 47%，EFA 悄悄退回 TCP 則損失 64%。AWS 建議將張量平行留在節點內，並確認每個程序的日誌顯示 Libfabric 而非 Socket。",
+          "title": "GPT-Live-1.2 支援全雙工影像",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+          "summary": "GPT-Live-1.2 原生支援全雙工即時影像，可同時聆聽、說話與觀看。OpenAI 表示，開發者可透過 API 使用，也能在對話中處理即時相機畫面或共享螢幕；API 另新增 10 種語音。"
+        },
+        {
+          "title": "ChatGPT 智慧介面的打造方式",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+          "summary": "OpenAI 說明 ChatGPT 如何依任務切換回答形式，在文字、視覺和互動式呈現之間調整。文章聚焦產品設計，沒有提供獨立的開發者 API 或基準測試結果。"
+        }
+      ]
+    },
+    {
+      "name": "依 SLO 衡量推論服務",
+      "slug": "serving-slo",
+      "summary": "推論服務工具開始依照明確的工作負載目標和可用加速器選擇方案，不再只追求最快或最便宜。",
+      "articles": [
+        {
+          "title": "為 SageMaker 推論建議設定數值目標",
           "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
-          "published": "Thu, 17 Dec 2026 16:07:20 +0000"
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "published": "Fri, 18 Dec 2026 18:44:55 +0000",
+          "summary": "SageMaker 推論建議現在可接受延遲、吞吐量或成本的數值目標，將每項實測組態標記為 MET 或 NOT_MET，再依成本排序符合條件的方案。AWS 表示，基準測試會在實際執行個體上進行，並按一般 SageMaker 費率收費。"
         },
         {
-          "title": "Keyhole：為大於 GPU 的 MoE 打造的 Rust 推論引擎",
-          "summary": "Keyhole 可執行大於 GPU 的 mixture-of-experts 模型：在搭配 32 GB RAM 的 16 GB Radeon 上，Qwen4-35B-A3B 生成速度為 252 tok/s。數據為作者在單台電腦上自行量測。",
-          "source": "hackernews_ai",
-          "url": "https://github.com/iTroy0/Keyhole",
-          "published": "Thu, 17 Dec 2026 00:36:22 +0000"
+          "title": "在混合 NVIDIA GPU 上執行低落差 RL",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "vLLM 說明如何在 GB200 GPU 上訓練，並以 H200 產生 rollout，也介紹降低訓練與推論落差的方法。這套做法面向 GPU 世代混用、無法取得足量最新加速器的叢集。"
+        },
+        {
+          "title": "vLLM Ascend 非同步 EPLB，避免單一 NPU 拖慢 MoE",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "vLLM Ascend 的非同步 expert parallelism 負載平衡要處理 MoE 流量不均的問題：熱門專家可能讓部分 NPU 過載，其他裝置卻閒置。該方法將平衡工作移出關鍵路徑，降低最慢裝置造成的影響。"
+        },
+        {
+          "title": "OpenAI 與 Etched 稱 28 小時將 Kimi-K3 kernel 推至 97%",
+          "source": "search_cn_open_weight_labs",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5aWjNKMjJNX2J4VUN1b2hoZEQ5dWpRQVBkR2EtUmpCT1drWVBYSHd3WG9YREdOZFF2S1U3cjZSLWZ2eG5sMktmOTF4dVFxclVGaGZ6NWxNZk4tTW1ZZlNIYWRfVUUxUlcxZ2xZUzBXNUFDR0JMRXVv?oc=5",
+          "published": "Fri, 18 Dec 2026 22:39:36 GMT",
+          "summary": "OpenAI 與 Etched 表示，模型協助在 28 小時內將 Kimi-K3 kernel 最佳化至硬體 roofline 的 97%。這是廠商展示的 kernel 開發成果，不是通用推論基準測試。"
         }
       ]
     }

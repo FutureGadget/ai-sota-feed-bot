@@ -434,6 +434,11 @@
   "brief_source": "785fb9c0b22e0d09",
   "written_at": "2026-12-11T04:10:13.270330+00:00"
  },
+ "ec2fad50b114df38": {
+  "brief": "In common agent harnesses, the agent stops whenever the model returns a turn with no tool calls, so the model itself decides when work is finished. The author compares this to EOF in a file read and notes the model may quit before the result is satisfactory. For tasks with verifiable outcomes, such as a passing test suite, a stop hook in Claude Code runs when the model emits end_turn and can force the agent to keep working while tests fail. For fuzzy goals like summarizing a page, where tests cannot capture quality, the model can decide or a separate LLM-as-a-judge can act as the stop condition. The author plans a future post on giving models an exit when success is impossible, since they may begin to cheat otherwise.",
+  "brief_source": "5268818f3e8aa12a",
+  "written_at": "2026-12-19T19:09:27.998826+00:00"
+ },
  "ec33e1a8cdb3a3de": {
   "brief": "The paper presents ESPA, a local personal assistant that lets very large models run on consumer laptops and phones instead of the cloud. Its approach chunks input tokens and spreads model weights across the full memory hierarchy, with computation overlapped with data movement. The system combines three parts: LUMI, a hierarchical expert caching engine for bit-exact inference on models larger than device memory; Log-Structured Context, which reuses context incrementally; and FusedSearch, which merges multi-round retrieval into one bounded operation. The authors report a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a 12 GB phone, 2.1x and 16x larger than prior local systems, along with up to 15x faster decoding than oMLX and a 6.3x reduction in retrieved text returned to the model.",
   "brief_source": "20b775e68aa38d35",

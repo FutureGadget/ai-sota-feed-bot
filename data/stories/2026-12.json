@@ -36040,6 +36040,22 @@
   "url": "http://arxiv.org/abs/2612.05127v1",
   "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
  },
+ "ec2fad50b114df38": {
+  "content_excerpt": "You hit Enter in Claude Code. The agent reads files, edits code, then stops and hands control back to you. Who decided it was time to stop? This sounds like a simple question, but I never really thought about it until I decided to dive into loop engineering (aka designing systems that allow agents to get tasks done with limited babysitting). One convention built into modern harnesses is essentially: “iterate on the task until there are no tool calls.” In this scenario, the model controls and signals when it’s “done” by not requesting additional tool calls. Think of it like hitting EOF in a file read API. The EOF signals that we’ve hit the end of the file’s content and to stop reading. The no-tool-calls protocol follows a similar shape. The catch: the model has full control over when it’s done. In many cases, it may stop before we feel satisfied with the result. This is most apparent in tasks where success is verifiable (like a passing test suite). In pass/fail scenarios, we (the engineer) should take back control of when the work ends. In Claude Code, for example, we can define a stop hook. Stop hooks are scripts that run when the model emits an end_turn signal. As an example, you could have the stop hook on Claude Code force the agent to continue working if there are failing tests. The LLM not requesting a tool call won’t be enough to stop the agent’s turn because we have a deterministic guard in the way. But this surfaces an interesting question: what if your definition of ",
+  "first_seen": "2026-12-19T19:07:13.621082+00:00",
+  "id": "da3d405aef3b69dd",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-19T16:23:04+00:00",
+  "sid": "ec2fad50b114df38",
+  "source": "hackernews_ai",
+  "summary_1line": "The article argues that coding agents default to stopping when the model issues no further tool calls, and that engineers can override this with stop hooks that check outcomes like passing tests.",
+  "title": "Who decides your coding agent is done?",
+  "type": "news",
+  "url": "https://oldmanrahul.com/2026/12/18/who-decides-your-agent-is-done",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "ec33e1a8cdb3a3de": {
   "first_seen": "2026-12-19T12:05:31.536677+00:00",
   "id": "a81aaa200ee1ff39",

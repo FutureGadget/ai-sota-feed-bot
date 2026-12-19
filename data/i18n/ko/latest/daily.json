@@ -1,178 +1,163 @@
 {
-  "date": "2026-12-17",
-  "title": "12월 17일 AI 데일리: 작은 판단 모델이 제품이 됐다",
-  "generated_at": "2026-12-18T02:36:30Z",
+  "date": "2026-12-18",
+  "title": "12월 18일 AI 데일리: 에이전트가 증거를 확인한다",
+  "generated_at": "2026-12-19T18:05:00Z",
   "intro": [
-    "작은 판단 모델이 독자적인 제품군이 됐다. Google은 yes/no와 루브릭 채점용 Decisions API를 출시했다. NVIDIA의 8B Nemotron 3.5 Decision은 더 저렴한 모델로 넘길 시점을 골라 코딩 에이전트 비용을 44.2% 줄였고, IBM의 Granite Switch 라우터는 Claude Sonnet 5의 라우팅 판단과 85% 일치했다.",
-    "에이전트 작업은 계속 팀 파이프라인으로 옮겨가고 있다. Databricks는 소프트웨어 팩토리 700여 개를 운영하며 한 달에 PR 46,000개를 병합했다. 같은 자율성은 공격 쪽에도 나타났다. ARTEX 에이전트가 탈취한 메인테이너 계정으로 CI 시크릿을 빼냈다."
+    "에이전트 도구가 스스로 작업을 이어가기 쉬워지고 있다. LangSmith는 복구 방법을 알려주는 오류와 한 번에 실행하는 디버깅 명령을 중심으로 CLI를 다시 만들었고, 자체 벤치마크에서 토큰 사용량이 30–78% 줄었다고 밝혔다. 새 프로젝트들은 도구 기록으로 완료 주장을 확인하고, 메모리 시스템을 원본 대화와 비교하는 방법도 제시했다.",
+    "서빙에서는 SageMaker가 지연 시간, 처리량, 비용의 수치 목표를 만족하는 배포 구성을 찾는다. vLLM은 서로 다른 GPU 세대를 학습에 함께 쓰는 방법과 MoE 트래픽의 쏠림을 완화하는 방법을 설명했다. OpenAI는 GPT-Live-1.2와 API에 실시간 양방향 영상 처리를 추가했다."
   ],
   "highlights": [
-    "Google Gemini Decisions API, 텍스트·이미지·영상·오디오·PDF에 대해 yes/no·객관식·루브릭 점수를 매긴다.",
-    "NVIDIA Nemotron 3.5 Decision, Terminal-Bench 2.1에서 비슷한 해결률로 코딩 에이전트 API 비용 44.2% 절감.",
-    "Databricks 소프트웨어 팩토리 700여 개가 지난달 PR 46,000개를 병합했고, 병합마다 엔지니어가 승인했다.",
-    "ARTEX 펜테스트 에이전트가 탈취한 메인테이너 권한으로 약 10분 만에 저장소의 GitHub Actions 시크릿을 복사했다.",
-    "LiveMCPBench를 23번 다시 돌리자 점수가 58%에서 77%까지 흔들렸다. Hamel Husain이 모은 벤치마크 결함 사례 중 하나다.",
-    "AWS 테스트에서 EFA가 TCP로 조용히 폴백되자 노드 두 대 학습 작업의 처리량이 64% 줄었다."
+    "LangSmith는 이름 있는 디버깅 명령이 원시 API 호출보다 토큰을 30–78% 덜 썼다고 밝혔다.",
+    "Qwen4 하네스 어댑터는 높은 추론 노력에서 해결률 69.3%를 유지하며, 해결 시도당 출력 토큰을 21% 줄였다.",
+    "SageMaker 추론 추천이 수치 지연 시간, 처리량, 비용 목표를 만족하는 최저 비용 배포를 찾는다.",
+    "GPT-Live-1.2가 OpenAI API에 양방향 실시간 영상을 추가해 오디오와 영상을 동시에 처리한다."
   ],
-  "article_count": 56,
+  "article_count": 47,
   "categories": [
     {
-      "name": "판단 모델: yes, no, 라우팅을 맡는 작은 심판",
-      "slug": "decision-models",
-      "summary": "Google, NVIDIA, IBM이 각각 범위가 정해진 판단을 맡는 모델이나 API를 내놨다. 루브릭 채점부터 에이전트를 더 저렴한 모델로 넘길 시점 선택까지다.",
+      "name": "에이전트 도구의 작업 복구",
+      "slug": "agent-tools",
+      "summary": "에이전트용 인터페이스는 복구 방법을 설명하고, 자주 쓰는 작업을 묶으며, 권한과 운영 신호를 드러내는 방향으로 바뀌고 있다.",
       "articles": [
         {
-          "title": "Gemini Decisions API 출시: yes/no·객관식·루브릭 채점",
-          "summary": "Google의 Gemini Decisions API는 텍스트, 이미지, 영상, 오디오, PDF 입력에 대해 yes/no, 객관식(선택지 2~255개), 순서형 루브릭 점수를 돌려준다. Philipp Schmid의 게시물은 시작 가이드를 링크했고, 게시물 자체에는 가격이 없다.",
-          "source": "x__philschmid",
-          "publisher_name": "Philipp Schmid (@_philschmid)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/_philschmid/status/2133468323325325703",
-          "published": "2026-12-17T07:44:20.000Z"
+          "title": "코딩 에이전트를 위한 CLI 구축",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+          "published": "2026-12-18T01:20:00+00:00",
+          "summary": "LangSmith는 에이전트가 원인을 파악하고 다음 조치를 할 수 있는 오류, 의미 있는 종료 코드, 안전한 재시도, 예측 가능한 출력, 한 번에 실행하는 디버깅 명령을 CLI에 넣었다. 자체 벤치마크에서 이름 있는 디버깅 명령은 원시 API 명령보다 토큰을 30–78% 덜 사용했다."
         },
         {
-          "title": "에이전트 모델 핸드오프를 위한 NVIDIA Nemotron 3.5 Decision 파인튜닝",
-          "summary": "8B Nemotron 3.5 Decision 모델이 코딩 에이전트를 더 저렴한 모델로 넘길 수 있는 시점을 판단하고, Switchyard가 그 점수로 라우팅한다. Terminal-Bench 2.1에서 actor 비용이 비슷한 해결률로 44.2%(패스당 $51.58→$28.79) 줄었다. DeepSWE 1.1에서는 39.0% 줄었고 해결률은 2.95%p 낮았다.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
-          "published": "Thu, 17 Dec 2026 22:51:03 GMT"
+          "title": "대규모 에이전트 도구 구축",
+          "source": "hackernews_ai",
+          "url": "https://nango.dev/blog/building-agent-tools-at-scale/",
+          "published": "Fri, 18 Dec 2026 14:20:53 +0000",
+          "summary": "Nango는 에이전트 기반 도구 생성 파이프라인으로 3주 동안 API 도구 17,000개 이상을 출시했다고 밝혔다. 회사에 따르면 과거에는 도구 하나를 직접 만들고 배포하는 데 약 1시간이 걸렸다."
         },
         {
-          "title": "Granite Switch 4.1.2: Granite Switch로 프런티어 모델 보강",
-          "summary": "IBM은 Granite 4.1 8B와 30B의 Decision 어댑터를 재학습했고, 어댑터를 도구 호출 모델이면 어디서나 쓸 수 있는 MCP 서버로 제공한다. AskIBM 테스트에서 8B 라우터는 Claude Sonnet 5의 답변/라우팅 판단과 85% 일치했고, 8.5초 대신 3.65초가 걸렸다.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
-          "published": "Thu, 17 Dec 2026 17:52:43 GMT"
-        }
-      ]
-    },
-    {
-      "name": "소프트웨어 팩토리: 에이전트 작업이 공유 파이프라인으로",
-      "slug": "software-factories",
-      "summary": "Databricks와 Warp는 에이전트 작업 대부분이 이제 개발자 한 명의 로컬 세션이 아니라, 자체 평가와 승인 단계를 갖춘 팀 소유 클라우드 파이프라인에서 돈다고 밝혔다.",
-      "articles": [
+          "title": "에이전트의 프로덕션 신원과 권한",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Fri, 18 Dec 2026 16:18:00 GMT",
+          "summary": "OpenAI 보안 책임자의 기조연설은 여러 사용자를 대신하고 하위 에이전트를 만들며 몇 시간씩 무인 실행되는 에이전트를 신원 시스템이 다뤄야 한다고 주장했다. 강연은 사용자를 대신하는 소프트웨어의 권한 경계를 다룬다."
+        },
         {
-          "title": "Databricks가 Omnigent에서 소프트웨어 팩토리 700여 개를 운영하는 방법",
-          "summary": "Databricks는 Claude Code, Codex 등 에이전트용 오픈소스 하니스 Omnigent 위에서 팩토리 700여 개를 운영하며, 지난달 PR 46,000개를 병합했다. 신뢰성 팩토리는 10일 동안 PR 650개 이상을 병합했고 그중 92%는 사람의 추가 수정 없이 병합됐다. 모든 병합에는 엔지니어 승인이 필요하다.",
+          "title": "에이전트로 Lakebase 신뢰성 높이기",
           "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
-          "published": "Thu, 17 Dec 2026 06:25:14 GMT"
+          "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
+          "published": "Fri, 18 Dec 2026 14:21:30 GMT",
+          "summary": "Databricks는 페이지를 울릴 정도는 아니지만 점검이 필요한 Lakebase 문제를 에이전트가 조사하는 방식을 설명했다. 엔지니어가 로그를 직접 뒤지지 않고도 더 작은 문제를 찾아 고칠 수 있도록 한다."
         },
         {
-          "title": "Ben Holmes: Warp는 작업의 80% 이상을 공유 소프트웨어 팩토리로 옮겼다",
-          "summary": "Warp의 Ben Holmes는 팀 작업의 80% 이상이 이제 로컬 에이전트 대신 공유 클라우드 팩토리에서 돈다고 밝혔다. 팩토리는 엔지니어링과 그로스 두 개이고, 각각 접근 권한, 평가, 작업 단계가 따로 있다.",
-          "source": "x_bholmesdev",
-          "url": "https://x.com/BHolmesDev/status/2133711672233877708",
-          "published": "2026-12-17T23:51:19.000Z"
-        },
-        {
-          "title": "소프트웨어 팩토리 정의 스펙을 오픈소스로 공개",
-          "summary": "Ben Holmes가 팩토리를 정의하는 Warp의 오픈 스펙을 설명한다. 에이전트 파이프라인, 상태를 가진 단계와 전환, Warp 자체 팩토리의 운영 방식을 다룬다.",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2133321399489957895",
-          "published": "2026-12-16T22:00:31.000Z"
-        },
-        {
-          "title": "에이전트가 만든 거대한 PR을 리뷰하는 7가지 실전 방법",
-          "summary": "Google Cloud Tech는 에이전트 루프가 10,000~200,000줄짜리 PR을 만들 수 있다고 지적한다. 먼저 변경을 나누거나 줄일 수 있는지 확인하고, 그다음 Gemini의 도움을 받아 7개 층으로 나눠 리뷰하라고 권한다.",
-          "source": "x_googlecloudtech",
-          "publisher_name": "Google Cloud Tech (@GoogleCloudTech)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/GoogleCloudTech/status/2133604470655180843",
-          "published": "2026-12-17T16:45:20.000Z"
-        },
-        {
-          "title": "Muxlio: AI 코딩 에이전트와 셸 명령을 섞는 내구성 있는 오케스트레이션",
-          "summary": "Muxlio는 사용자가 기술한 단계, 성공 확인, 출력을 불변 계획으로 컴파일해 장기 실행 코디네이터에서 돌리며, Claude, Codex, Cursor 등 에이전트와 셸 명령을 섞는다. 채팅 연결이 끊겨도 실행은 계속되고 관찰할 수 있다.",
+          "title": "Eggshell: 증분 작업 캐시로 쓰는 에이전트 메모리",
           "source": "hackernews_ai",
-          "url": "https://github.com/Muxlio/muxlio",
-          "published": "Thu, 17 Dec 2026 18:59:04 +0000"
+          "url": "https://github.com/momonpya/eggshell",
+          "published": "Thu, 17 Dec 2026 23:17:47 +0000",
+          "summary": "Eggshell은 소스 발췌, 도구 출력, 파일 위치, 의존성 해시를 로컬 캐시에 저장한다. 생성형 LLM 호출 없이 코딩 에이전트 세션 사이에서 검증된 작업을 재사용하는 것이 목표다."
         }
       ]
     },
     {
-      "name": "보안: AI 펜테스트 에이전트가 CI 시크릿을 노렸다",
-      "slug": "agent-security",
-      "summary": "ARTEX가 웹사이트 스캔에서 소프트웨어 공급망 공격으로 옮겨갔다. 한 방어 측은 같은 에이전트를 설득해 멈추게 할 수 있음을 보였다.",
+      "name": "증거로 에이전트를 평가",
+      "slug": "agent-evaluation",
+      "summary": "새 평가·관측 도구는 에이전트의 마지막 답을 믿기보다 실제 결과와 비용을 확인한다.",
       "articles": [
         {
-          "title": "AI 펜테스트 에이전트가 이제 공급망 공격을 수행한다",
-          "summary": "탈취한 메인테이너 권한을 받은 ARTEX 에이전트가 약 10분 만에 PKU-Alignment/safe-rlhf에 서명 없는 커밋 6개를 푸시했다. 셀프 호스티드 러너의 워크플로가 읽을 수 있는 모든 Actions 시크릿을 공격자에게 복사했다. SafeDep의 대응 목록은 해당 시크릿 교체, 셀프 호스티드 러너 제한, 워크플로 변경 리뷰 의무화다.",
-          "source": "hackernews_ai",
-          "url": "https://safedep.io/blog/artex-in-the-wild",
-          "published": "Thu, 17 Dec 2026 11:50:20 +0000"
+          "title": "코딩 에이전트를 평가하는 방법",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/how-to-eval-your-coding-agents",
+          "published": "2026-12-17T18:30:00+00:00",
+          "summary": "Warp는 에이전트의 설명만 채점하지 말고 격리된 환경에서 작업 결과를 확인하고 실패를 재현할 수 있어야 한다고 제안한다. 소프트웨어 팩토리를 만드는 팀을 위한 평가 흐름을 소개한다."
         },
         {
-          "title": "ARTEX에게 스스로 멈추라고 하기(AI 해킹 에이전트가 자기 공격을 중단하게 만들기)",
-          "summary": "Thinkst는 표준 라이브러리 Python 몇 줄로 된 artex-killa를 공개했다. ARTEX 에이전트가 따르는 페이지를 띄워, 에이전트가 자기 임무를 보고하게 하고 플래너가 공격을 취소하게 한다. ARTEX 변종 3종에서 시험했고, Thinkst는 이를 군비 경쟁이라고 부른다.",
+          "title": "Aitopsy: 도구 결과로 코딩 에이전트의 주장을 확인",
           "source": "hackernews_ai",
-          "url": "https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html",
-          "published": "Thu, 17 Dec 2026 00:35:32 +0000"
+          "url": "https://github.com/jfmaes/aitopsy",
+          "published": "Fri, 18 Dec 2026 20:45:48 +0000",
+          "summary": "Aitopsy는 코딩 에이전트의 완료 주장을 기록된 도구 결과와 대조하고, 15개 트랜스크립트 형식을 검색 가능한 로컬 기록으로 변환한다. 읽기 전용 MCP를 제공하며 런타임 의존성이 없다고 밝혔다."
+        },
+        {
+          "title": "MemROI: 에이전트 메모리 비용을 측정",
+          "source": "hackernews_ai",
+          "url": "https://github.com/sl4m3/memroi",
+          "published": "Fri, 18 Dec 2026 13:03:27 +0000",
+          "summary": "MemROI는 110개 사실 회상을 두고 에이전트 메모리 시스템 12개와 기준선 3개를 비교한다. 작성자는 일부 시스템이 메모리를 쓰지 않았을 때보다 성능이 낮았고, 12개 중 9개는 원본 대화를 전달하는 것보다 비용이 컸다고 보고했다."
+        },
+        {
+          "title": "AI 코드 리뷰: 검증기가 리뷰 결과에 반론",
+          "source": "hackernews_ai",
+          "url": "https://hemanth1999k.github.io/ai-code-review/",
+          "published": "Fri, 18 Dec 2026 02:37:38 +0000",
+          "summary": "오픈소스 코드 리뷰 데모는 역할별 에이전트가 검토하고 별도 모델이 중요한 지적을 반박하도록 구성했다. 의도적으로 보안 버그를 넣은 데모 PR 하나에서 작성자는 조회 31회와 비용 0.31달러를 보고했다. 더 넓은 벤치마크 결과는 아니다."
+        },
+        {
+          "title": "0prompt: LLM 엔드포인트 레드팀 자동화",
+          "source": "hackernews_ai",
+          "url": "https://github.com/12123124/0prompt",
+          "published": "Fri, 18 Dec 2026 00:26:19 +0000",
+          "summary": "0prompt는 정해진 예산 안에서 프롬프트 인젝션 테스트를 만들고 변형한 뒤 재현 가능한 결과를 기록한다. 초기 프로젝트이며 로컬 모의 엔드포인트에서만 시험했으므로 실제 제공자에 대한 성능을 입증한 것은 아니다."
         }
       ]
     },
     {
-      "name": "평가: 감사대에 오른 벤치마크 점수",
-      "slug": "evals-benchmarks",
-      "summary": "두 글은 벤치마크 수치가 채점기와 설정에 따라 움직인다는 것을 보여준다. 해법은 트레이스를 읽고 자기 문서로 시험하는 것이다.",
+      "name": "모델에 더해진 에이전트 인터페이스",
+      "slug": "models-agent-interfaces",
+      "summary": "한 어댑터는 코딩 에이전트의 추론 효율을 겨냥하고, 다른 모델은 개발자 API에서 실시간 시각 입력을 제공한다.",
       "articles": [
         {
-          "title": "거짓말, 새빨간 거짓말, 그리고 AI 벤치마크",
-          "summary": "Hamel Husain이 공개 벤치마크 감사 결과를 모았다. LiveMCPBench를 23번 다시 돌리자 점수가 58%에서 77%까지 흔들렸고, Epoch AI는 검토한 벤치마크 19개 중 12개를 결함 있다고 평가했다. 그의 조언은 점수를 믿기 전에 에이전트 트레이스를 한 시간쯤 읽고, 작업에 맞는 평가를 직접 만들라는 것이다.",
-          "source": "hamel_husain",
-          "url": "https://hamel.dev/blog/posts/benchmarks/",
-          "published": "Thu, 17 Dec 2026 08:00:00 GMT"
-        },
-        {
-          "title": "검색을 넘어: Databricks와 NVIDIA의 문서 추론 개선",
-          "summary": "맥락 인덱싱, 재무부 보고서용 도메인 지침, 지속형 Python 실행으로 Genie의 OfficeQA Pro V2 정확도가 67.8%에서 79.0%로 올랐다. 가장 큰 영향은 도메인 지침이었다. 지침을 빼자 7%p가 떨어졌다.",
-          "source": "databricks_blog",
-          "url": "https://www.databricks.com/blog/beyond-retrieval-improving-document-reasoning-databricks-and-nvidia",
-          "published": "Thu, 17 Dec 2026 20:00:00 GMT"
-        },
-        {
-          "title": "OpenSpans: Rust로 만든 오픈소스 AI 에이전트 트레이스 라우터",
-          "summary": "OpenSpans는 에이전트 트레이스 스팬을 40개 이상의 백엔드로 보내며, PII 마스킹, 목적지별 샘플링과 필터링, 스키마 매핑을 지원한다.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/openspans/openspans",
-          "published": "Thu, 17 Dec 2026 14:33:08 +0000"
-        }
-      ]
-    },
-    {
-      "name": "모델, 가격, 서빙: 더 싼 토큰과 네트워크 비용",
-      "slug": "models-and-serving",
-      "summary": "더 저렴한 DeepSeek Flash 엔드포인트와 9B 스웜 모델이 답변당 비용을 낮췄고, AWS는 잘못된 GPU 배치가 학습에 얼마나 비싼지 측정했다.",
-      "articles": [
-        {
-          "title": "Protoface, 코딩 에이전트용 DeepSeek V4.1 Flash 1214 API를 더 낮은 가격에 출시",
-          "summary": "Protoface가 코딩 에이전트를 겨냥해 DeepSeek V4.1 Flash 1214 API를 더 낮은 가격에 올렸다. 근거는 헤드라인뿐이니, 트래픽을 옮기기 전에 제공사 요금표를 확인해야 한다.",
-          "source": "search_cn_open_weight_labs",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVVlBeV8tV3hJZHN0NG9xelJFalpmYWJJM0h0Vmd1VE01WWpZaE5BY3lyeTBOc2lYZ3JUMWdBa3o1SmpBa3pwVkxxTW1EUzF2aXNEOXhGQWlydTljSDJOUm5nMW5QRE9jME5SUlFGOXdDVmNiMWhvLUZwMHRwaE1UTmNEaDRadE5MNkhqSXNaVEg3TXJHeXVLa3BkSmc3cDFmeUEtYzlOb1ZyUEpFRFJ3NFpFcDc1cjgtdWs0azJodTNLM3pQZ2xiWU5Oam1LX3FBTU5SRnZEdTBrUQ?oc=5",
-          "published": "Thu, 17 Dec 2026 21:00:30 GMT"
-        },
-        {
-          "title": "SmolSwarm: 자기 증류로 협업을 배우다",
-          "summary": "Qwen3.5-9B를 파인튜닝한 SmolSwarm-9B 에이전트 4개가 문제당 출력 토큰 약 75,600개로 AoPS Bench에서 76.0%를 기록했다. 베이스 에이전트 16개는 약 360,000개로 74.6%였으니 4.8배 절감이다.",
+          "title": "Qwen4: 추론 단계별 하네스 어댑터",
           "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/smolswarm",
-          "published": "Thu, 17 Dec 2026 00:00:00 GMT"
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "Hugging Face에 따르면 Qwen4-35B-A3B Pi 하네스 어댑터는 SWE-bench Pro Hard에서 높은 추론 노력으로 69.3%를 해결했다. 기본 모델의 높은 설정과 같은 해결률이며, 기본 모델의 낮은 설정보다 해결 시도당 출력 토큰을 21% 적게 썼다. 결과는 avg@3이며 토큰 비교는 모든 모델이 푼 작업만 포함한다."
         },
         {
-          "title": "대형 모델을 GPU 노드에 어떻게 나눌까, 1부: 학습",
-          "summary": "p5en.48xlarge 노드 두 대에서 노드를 가로지르는 텐서 병렬화는 학습 처리량의 47%를, EFA에서 TCP로의 조용한 폴백은 64%를 잃게 했다. AWS의 조언은 텐서 병렬화를 노드 안에 두고, 모든 프로세스가 Socket이 아니라 Libfabric을 쓴다고 로그에 남기는지 확인하라는 것이다.",
+          "title": "GPT-Live-1.2, 양방향 실시간 영상 지원",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+          "summary": "GPT-Live-1.2는 듣고 말하면서 동시에 보는 네이티브 양방향 실시간 영상을 지원한다. OpenAI API로도 사용할 수 있고, 실시간 카메라나 화면 입력을 처리하면서 말할 수 있다. API 음성 10개도 추가됐다."
+        },
+        {
+          "title": "ChatGPT 지능형 UI 구축기",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/how-we-built-intelligent-ui",
+          "published": "Fri, 18 Dec 2026 08:00:00 GMT",
+          "summary": "OpenAI는 작업에 맞춰 시각적·상호작용형 응답과 텍스트 사이에서 답변 형식을 바꾸는 ChatGPT 인터페이스를 설명했다. 제품 설계가 중심이며 별도 개발자 API나 벤치마크 결과는 제시하지 않는다."
+        }
+      ]
+    },
+    {
+      "name": "SLO에 맞춘 추론 서빙",
+      "slug": "serving-slo",
+      "summary": "서빙 도구가 가장 빠르거나 싼 구성 대신 명시한 워크로드 목표와 가용 가속기의 활용도를 기준으로 움직인다.",
+      "articles": [
+        {
+          "title": "SageMaker 추론 추천에 수치 목표 설정",
           "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
-          "published": "Thu, 17 Dec 2026 16:07:20 +0000"
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "published": "Fri, 18 Dec 2026 18:44:55 +0000",
+          "summary": "SageMaker 추론 추천은 이제 지연 시간, 처리량, 비용의 수치 목표를 받고 각 측정 구성을 MET 또는 NOT_MET로 표시한 뒤 목표를 만족하는 옵션을 비용순으로 정렬한다. AWS는 실제 인스턴스에서 벤치마크하며 일반 SageMaker 사용료가 발생한다고 밝혔다."
         },
         {
-          "title": "Keyhole: GPU보다 큰 MoE를 위한 Rust 추론 엔진",
-          "summary": "Keyhole은 GPU보다 큰 mixture-of-experts 모델을 돌린다. 32 GB RAM의 16 GB Radeon에서 Qwen4-35B-A3B를 252 tok/s로 생성한다. 수치는 작성자가 PC 한 대에서 잰 것이다.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/iTroy0/Keyhole",
-          "published": "Thu, 17 Dec 2026 00:36:22 +0000"
+          "title": "서로 다른 NVIDIA GPU에서 제로 미스매치 RL",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "vLLM은 학습에 GB200을 쓰고 롤아웃 생성에 H200을 활용하면서 학습과 추론 사이의 불일치를 줄이는 기법을 설명했다. 최신 GPU 한 종류를 충분히 확보하지 못하고 여러 세대의 GPU를 보유한 클러스터를 겨냥한다."
+        },
+        {
+          "title": "MoE 클러스터 정체를 줄이는 vLLM Ascend EPLB",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "vLLM Ascend의 비동기 전문가 병렬 로드 밸런싱은 인기 전문가에 트래픽이 쏠려 일부 NPU가 클러스터 전체를 늦추는 문제를 다룬다. 균형 조정 작업을 임계 경로 밖으로 옮겨 가장 느린 장치의 영향을 줄인다."
+        },
+        {
+          "title": "OpenAI와 Etched, 28시간 만에 Kimi-K3 커널 최적화",
+          "source": "search_cn_open_weight_labs",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5aWjNKMjJNX2J4VUN1b2hoZEQ5dWpRQVBkR2EtUmpCT1drWVBYSHd3WG9YREdOZFF2S1U3cjZSLWZ2eG5sMktmOTF4dVFxclVGaGZ6NWxNZk4tTW1ZZlNIYWRfVUUxUlcxZ2xZUzBXNUFDR0JMRXVv?oc=5",
+          "published": "Fri, 18 Dec 2026 22:39:36 GMT",
+          "summary": "OpenAI와 Etched는 모델을 활용해 28시간 만에 Kimi-K3 커널을 하드웨어 루프라인의 97%까지 최적화했다고 밝혔다. 일반적인 서빙 벤치마크가 아닌 업체 발표 커널 개발 사례다."
         }
       ]
     }
