@@ -287,6 +287,7 @@ window.UI = {
     "/storyline/fast-inference": "/ko/storyline/fast-inference",
     "/storyline/faster-inference": "/ko/storyline/faster-inference",
     "/storyline/federated-learning": "/ko/storyline/federated-learning",
+    "/storyline/fewer-tokens": "/ko/storyline/fewer-tokens",
     "/storyline/framework-inference": "/ko/storyline/framework-inference",
     "/storyline/free-compute": "/ko/storyline/free-compute",
     "/storyline/gateway-mcp": "/ko/storyline/gateway-mcp",
