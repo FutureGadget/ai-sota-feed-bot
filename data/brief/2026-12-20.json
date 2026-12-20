@@ -1,39 +1,39 @@
 {
  "date": "2026-12-20",
  "diagnostics": {
-  "admitted": 1,
-  "candidates": 214,
-  "duplicate_url": 2,
-  "items": 24,
-  "keeps": 107,
-  "new": 1,
-  "off_topic": 18,
+  "admitted": 2,
+  "candidates": 226,
+  "duplicate_url": 3,
+  "items": 26,
+  "keeps": 114,
+  "new": 2,
+  "off_topic": 19,
   "prior_story": 50,
   "rejected_gate": {
-   "insufficient_evidence": 9,
-   "judge_drop": 12,
-   "off_topic": 18,
-   "score_low": 59
+   "insufficient_evidence": 10,
+   "judge_drop": 13,
+   "off_topic": 19,
+   "score_low": 60
   },
   "rejected_quota": {
-   "source_quota": 4
+   "source_quota": 7
   },
   "rejected_quota_jobs": {
-   "source_quota:new": 4
+   "source_quota:new": 7
   },
-  "releases": 10,
-  "reviews": 65,
+  "releases": 11,
+  "reviews": 66,
   "role_counts": {
-   "practitioner": 1
+   "community": 2
   },
   "role_quota_exempted": 0,
   "run_candidates": 140,
-  "source_quota_exempted": 0,
-  "stale_story": 36,
+  "source_quota_exempted": 1,
+  "stale_story": 38,
   "stamped_previous_day": 0,
-  "stories": 116,
-  "unjudged": 10,
-  "updated": 9,
+  "stories": 124,
+  "unjudged": 11,
+  "updated": 11,
   "written": true
  },
  "items": {
@@ -60,7 +60,7 @@
     "release_lane": 0.22
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T03:07:38.256136+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.677,
@@ -76,7 +76,7 @@
    "reader_score": 0.1993,
    "release_tier": null,
    "score_at_first_seen": 0.1993,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -89,7 +89,7 @@
    "time_decay_factor": null,
    "title": "immersive-section-skill: Free skill for Claude and ChatGPT: turn one reference image and a messy idea into a 3D, scroll-driven website section",
    "traction": {
-    "github_stars": 196
+    "github_stars": 204
    },
    "type": "news",
    "url": "https://github.com/DanteboIz420/immersive-section-skill",
@@ -121,7 +121,7 @@
     "release_lane": 0.12
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T01:10:02.482093+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -141,7 +141,7 @@
    "reader_score": 0.1092,
    "release_tier": null,
    "score_at_first_seen": 0.1092,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -153,7 +153,7 @@
    "time_decay_factor": 0.985,
    "title": "Show HN: Agent Harness for Mobile App Back Ends, Open Source",
    "traction": {
-    "github_stars": 1,
+    "github_stars": 2,
     "hn_comments": 0,
     "hn_points": 1
    },
@@ -163,6 +163,69 @@
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent, harness."
+  },
+  "story|title:ai observability vs evals why you need both with real examples": {
+   "admission_rank": 25,
+   "admitted_at": "2026-12-20T04:12:49.391160+00:00",
+   "also_covered": [],
+   "brief": "The piece argues that a healthy-looking AI system can still produce confidently wrong output, so operational metrics alone are not enough. It describes a support chatbot that reported a package was in Ohio when it was on the doorstep, and an installation Wizard run that took about 15 minutes where only about three were real work. Its workflow is to sort traces by latency or cost, then read the outliers span by span; one case traced nine seconds of a slow reply to an order lookup rather than the model. The authors note that privacy mode keeps cost, latency and token counts but drops prompts and outputs, and that some runs produce no trace at all.",
+   "content_excerpt": "Your AI support chatbot has great uptime, fast responses, and zero errors. It also just told someone their package is in Ohio when it's actually on their doorstep. Yikes. That's the awkward thing about AI features. Knowing your AI-powered feature or agent is working doesn't mean that it’s working well. Your dashboards can look healthy while its responses are confidently wrong. And you won't find out until a user tells you. This happens to us, too. Vincent Ge has receipts . On one particularly memorable (and expensive) run, the installation Wizard , called in five helper agents and lost touch with two of them. The whole run took just over 15 minutes. The actual work, installing the package and making the edits, took about three. If your only check was \"did the code get updated?\", you'd have passed that run. That's why you need both AI observability and evals. They look at the same data, but they answer different questions. In this post, we cover what each one tells you, and how to use them together in PostHog. Say users start complaining that your support chatbot feels slow. Your service metrics look fine, so you open AI Observability and sort the chatbot's traces by latency. The slowest ones all look the same: someone asks \"Where's my order?\" and waits ten seconds for \"It shipped yesterday.\" That's a slow answer to an easy question. Open one of those traces and the waterfall shows the order lookup span took nine seconds. The model spent the remaining second writing the reply. Even a model that answered instantly would leave your customer staring at a typing indicator for nine seconds. Now you have somewhere specific to start digging. No matter what tipped you off (slow replies, a surprising bill, a spike in support tickets), the move is the same: find the outliers, then read them. That's how we tracked down the Wizard's most expensive habits. AI Observability showed we were spending about $6.67 on inference for every Wizard user, so Vincent plotted every run's cost against how many turns it took. The runs formed two clusters, one tight and one all over the place. Reading the outliers turn by turn explained the rest: Traces do have blind spots, though. You can only see what you record. Plenty of teams turn on privacy mode , which keeps cost, latency, and token counts but drops prompts and outputs. You'll know a run was slow and expensive without being able to read what the model said. And sometimes there's no trace at all. For a long time, we didn't capture",
+   "first_seen": "2026-12-20T04:12:49.391160+00:00",
+   "id": "32118cbe1a7b61fe",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.82,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-20T04:12:20.305399+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.63,
+   "judge_signals": {
+    "corporate_marketing": 0.44,
+    "keep": 0.63,
+    "platform_relevant": 0.98,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "eval"
+   ],
+   "prefilter_score": 1.841,
+   "published": "Sun, 20 Dec 2026 01:26:10 +0000",
+   "rank_at_first_seen": 25,
+   "reader": {
+    "actionable": 0.41,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.93,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.499,
+   "release_tier": null,
+   "score_at_first_seen": 0.499,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": -0.014,
+   "story_cluster_id": "27491861631c45cd",
+   "story_key": "story|title:ai observability vs evals why you need both with real examples",
+   "summary_1line": "PostHog argues that AI observability and evals answer different questions and should be used together, illustrated with a support chatbot that has healthy dashboards but gives wrong answers.",
+   "time_decay_factor": 0.961,
+   "title": "AI observability vs. evals: Why you need both (with real examples)",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 3
+   },
+   "type": "news",
+   "url": "https://posthog.com/blog/ai-observability-vs-ai-evals",
+   "utility": 0.499,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: eval."
   },
   "story|title:capproof proof carrying authorization for stateful tool using agents": {
    "admission_rank": 7,
@@ -314,7 +377,7 @@
     "release_lane": 0.24
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T03:07:38.256136+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.931,
@@ -330,7 +393,7 @@
    "reader_score": 0.2297,
    "release_tier": null,
    "score_at_first_seen": 0.2297,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -343,7 +406,7 @@
    "time_decay_factor": null,
    "title": "divemakeup: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation...",
    "traction": {
-    "github_stars": 1035
+    "github_stars": 1072
    },
    "type": "news",
    "url": "https://github.com/web-casa/divemakeup",
@@ -499,7 +562,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T03:07:38.256136+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 0.916,
@@ -517,7 +580,7 @@
    "reader_score": 0.0977,
    "release_tier": null,
    "score_at_first_seen": 0.0977,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "video_watch",
    "source": "ai_engineer",
    "source_count": 1,
@@ -559,7 +622,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T03:07:38.256136+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.621,
@@ -576,7 +639,7 @@
    "reader_score": 0.0646,
    "release_tier": null,
    "score_at_first_seen": 0.0646,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "research_watch",
    "source": "arxiv_cs_ai",
    "source_count": 1,
@@ -596,7 +659,7 @@
    "utility": 0.0646,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
-   "why_it_matters": ""
+   "why_it_matters": "Matches feed focus: agentic, harness."
   },
   "story|title:merlonwaf self hosted ai assisted waf": {
    "admission_rank": 19,
@@ -621,7 +684,7 @@
     "release_lane": 0.09
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T01:10:02.482093+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.915,
@@ -638,7 +701,7 @@
    "reader_score": 0.084,
    "release_tier": null,
    "score_at_first_seen": 0.084,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -683,7 +746,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T01:10:02.482093+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "business_policy",
    "matched_topics": [],
    "prefilter_score": 1.953,
@@ -700,7 +763,7 @@
    "reader_score": 0.0063,
    "release_tier": null,
    "score_at_first_seen": 0.0063,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -745,7 +808,7 @@
     "release_lane": 0.41
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T03:07:38.256136+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "evaluation_reliability",
    "matched_topics": [],
    "prefilter_score": 1.851,
@@ -761,7 +824,7 @@
    "reader_score": 0.2502,
    "release_tier": null,
    "score_at_first_seen": 0.2502,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -774,7 +837,7 @@
    "time_decay_factor": null,
    "title": "miniperf: AI deterministic performance and functional tests for developers and agents",
    "traction": {
-    "github_stars": 216
+    "github_stars": 240
    },
    "type": "news",
    "url": "https://github.com/MaxoPerf/miniperf",
@@ -845,6 +908,71 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:par run many shell commands in one agent tool call 98 fewer tokens": {
+   "admission_rank": 26,
+   "admitted_at": "2026-12-20T04:12:49.391160+00:00",
+   "also_covered": [],
+   "brief": "Par lets AI coding agents such as Claude Code, Codex CLI, Gemini CLI, Cursor and Aider run several shell commands at once in a single tool call, instead of one call per command. It prints a compact report of status, time and the last lines of each job, while full output is written to disk for the agent to open only when needed. The tool ships as one static binary with no dependencies for Windows, Linux and macOS, and its installers verify a SHA-256 checksum. Engineers can add a skill file or an AGENTS.md rule so their agents use par for independent commands, and the project reports its token and time figures from a bench script run with the default of 8 parallel jobs. Logs are kept for 7 days and a failed job skips any jobs that depend on it.",
+   "content_excerpt": "Run many shell commands in one tool call. A parallel command runner built for AI coding agents: short, token-cheap reports, full logs on disk. AI coding agents (Claude Code, Codex CLI, Gemini CLI, Cursor, Aider...) run shell commands one tool call at a time and read every line each command prints. Checking 8 logs, pinging 5 hosts or running 6 test shards costs 8 round trips and thousands of tokens of noise, or a whole subagent. par runs them all at once, in one call , and prints a short report : status, time and the last lines of each job. Every job's full output stays on disk, so the agent opens a log only when it needs to. One static binary, zero dependencies, Windows, Linux and macOS. Think xargs -P or GNU parallel, but with output written for an LLM context window. The installers pick the right binary for your OS and CPU and verify its SHA-256 before installing. Check with par version . Per-job shell: prefix a command with bash: , sh: , pwsh: , cmd: or powershell: (the last two on Windows). Default is bash; on Windows that means Git Bash, never the WSL launcher. Exit code: 0 all ok · 1 something failed · 2 usage error · 3 watch/wait timeout. Logs: %LOCALAPPDATA%\\par (Windows), ~/.cache/par (Linux), ~/Library/Caches/par (macOS), or $PAR_HOME . Runs older than 7 days are removed automatically. lint and test run together; build runs only if both succeed. A failed job skips everything that depends on it. Give your agent the skill and it reaches for par instead of a chain of tool calls. Codex CLI, Gemini CLI, Cursor, others: copy skills/par/SKILL.md to ~/.agents/skills/par/SKILL.md , or paste this into your AGENTS.md / GEMINI.md / rules file: When you need to run 2+ independent shell commands, the same command over many inputs, fallbacks, or polling, use one par call ( par run , map , race , seq , dag , watch , bg ) instead of several tool calls or a subagent. Add -q for health checks, --grep and --dedupe to cut output, --timeout always, --rate for anything on the network. Read a job's log only if the summary is not enough. Working on this repo? Read AGENTS.md : layout, build, tests and the rules for changes. Every number comes from bench/bench.sh (writes bench/results.json ; charts are drawn from it by bench/charts.py ). Times are medians of 3 runs with the default -j 8 ; tokens are counted with ttok . Your numbers will differ with the task, the shape will not. With a single job, par adds about 0.1 s of overhead. Each job runs in its own shell with stdin c",
+   "first_seen": "2026-12-20T04:12:49.391160+00:00",
+   "id": "8bac5ae724540995",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.95,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-20T04:12:20.305057+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.94,
+   "judge_signals": {
+    "corporate_marketing": 0.08,
+    "keep": 0.94,
+    "platform_relevant": 0.97,
+    "release_lane": 0.17
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.91,
+   "published": "Sun, 20 Dec 2026 02:41:25 +0000",
+   "rank_at_first_seen": 26,
+   "reader": {
+    "actionable": 0.86,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.84,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.249,
+   "release_tier": null,
+   "score_at_first_seen": 0.249,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": -0.014,
+   "story_cluster_id": "cd8665470456161e",
+   "story_key": "story|title:par run many shell commands in one agent tool call 98 fewer tokens",
+   "summary_1line": "Par is a parallel shell command runner for AI coding agents that runs many commands in one tool call and prints a short report, with full logs saved to disk.",
+   "time_decay_factor": 0.978,
+   "title": "Show HN: Par – run many shell commands in one agent tool call, ~98% fewer tokens",
+   "traction": {
+    "github_stars": 0,
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://github.com/ravegoth/agentic-par",
+   "utility": 0.249,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
+  },
   "story|title:pdd kit pdd kit makes formal verification practical for software engineers by gi": {
    "admission_rank": 4,
    "admitted_at": "2026-12-20T00:07:46.273693+00:00",
@@ -868,7 +996,7 @@
     "release_lane": 0.28
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T03:07:38.256136+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "frontier_product",
    "matched_topics": [],
    "prefilter_score": 1.931,
@@ -884,7 +1012,7 @@
    "reader_score": 0.2138,
    "release_tier": null,
    "score_at_first_seen": 0.2138,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -897,7 +1025,7 @@
    "time_decay_factor": null,
    "title": "pdd-kit: PDD Kit makes formal verification practical for software engineers by giving coding agents the skills and tools to specify, prove, and ship...",
    "traction": {
-    "github_stars": 248
+    "github_stars": 259
    },
    "type": "news",
    "url": "https://github.com/githubnext/pdd-kit",
@@ -929,7 +1057,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T03:07:38.256136+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.575,
@@ -946,7 +1074,7 @@
    "reader_score": 0.0227,
    "release_tier": null,
    "score_at_first_seen": 0.0227,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "research_watch",
    "source": "huggingface_daily_papers",
    "source_count": 1,
@@ -1176,7 +1304,7 @@
     "release_lane": 0.12
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-20T01:10:02.482093+00:00",
+   "last_seen": "2026-12-20T04:12:49.391160+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.765,
@@ -1192,7 +1320,7 @@
    "reader_score": 0.1733,
    "release_tier": null,
    "score_at_first_seen": 0.1733,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -1267,7 +1395,7 @@
    "time_decay_factor": 0.945,
    "title": "svgdiagram: 1,073 publication-grade SVG diagram templates your AI agent can render locally from JSON",
    "traction": {
-    "github_stars": 165
+    "github_stars": 183
    },
    "type": "news",
    "url": "https://github.com/tonyzedginidze/svgdiagram",
@@ -1529,5 +1657,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-20T03:07:38.256136+00:00"
+ "updated_at": "2026-12-20T04:12:49.391160+00:00"
 }
