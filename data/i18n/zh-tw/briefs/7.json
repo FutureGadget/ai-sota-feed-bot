@@ -170,9 +170,9 @@
   "written_at": "2026-12-06T09:32:46.316058+00:00"
  },
  "77d1b68a6a74ab8e": {
-  "brief": "GitHub 推出 Copilot Fusion，結合多模型協作、依回合調整的推理強度、智慧路由與提示詞快取最佳化，以較低成本提供更高的程式開發代理表現。它不是為每個提示詞挑選單一模型，而是選擇一套計畫，包含工作流程模式（single、cascade、critique），以及各角色所用的模型與推理強度，並分為 Standard、High、Max 三個等級。根據 Artificial Analysis，Fusion Max 每項任務的成本比使用 Claude Opus 5.5 Max 的 Claude Code 低 67%，使用的 token 約少一半，完成時間也不到一半。GitHub 以指派根模型掌控對話、優先沿用既有模型、僅在必要時切換模型，來解決多模型系統中提示詞快取命中率偏低的問題。不過部分使用者回報結果好壞參半，例如有人指出 Fusion High 消耗的 AI 額度比直接使用 Sonnet 5.5 更多。",
+  "brief": "GitHub 推出 Copilot Fusion，結合多模型協作、依輪次調整的推理強度、智慧路由與提示詞快取最佳化，以較低成本提供更高的程式開發代理表現。它不是為每個提示詞挑選單一模型，而是選定一個計畫：包含工作流程模式，以及各角色所用的模型與推理強度。支援 single、cascade 與 critique 三種模式，並分為 Fusion Standard、High 與 Max 三個等級。根據 Artificial Analysis，Fusion Max 每項任務的成本比使用 Claude Opus 5.5 Max 的 Claude Code 低 67%，使用的 token 約少一半，完成時間不到一半。GitHub 指出多模型系統的隱藏成本在於提示詞快取，並以根模型掌管對話、優先沿用現有模型、僅在必要時切換模型來因應；不過也有使用者回報結果好壞不一。",
   "brief_source": "5c3ad6af4a8315ad",
-  "written_at": "2026-12-20T18:11:20.610724+00:00"
+  "written_at": "2026-12-20T19:07:52.702318+00:00"
  },
  "77f67deeb27e4b39": {
   "brief": "近似乘法器（AxM）可降低 AI 加速器的功耗與延遲，但用於 LLM 與 ViT 等 Transformer 模型時，誤差會逐層累積並拉低準確度。現有方法靠重新訓練來恢復 ViT 的準確度，但重新訓練 LLM 的成本過高。研究提出 TAME，為每個近似 GEMM 加入縮放與偏置參數，使其輸出貼近精確 GEMM，並以正則化閉式迴歸從小型校準資料集擬合參數，無需計算梯度或更新權重。TAME 在 ViT 上的平均執行時間比最先進的重新訓練方法 TransAxx 快 11.1 倍，平均準確度略高；在 RTX 4090 GPU 上校準 Llama-2-7B 僅需 1.4 小時，準確度幾乎沒有損失。對應的 AxM 脈動陣列核心最多可減少 24.0% 面積、19.8% 延遲與 34.9% 功耗。",
