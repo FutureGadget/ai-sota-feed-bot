@@ -7119,6 +7119,7 @@
   "url": "http://arxiv.org/abs/2612.15449v1"
  },
  "32f6c815a1b1505e": {
+  "content_excerpt": "World action models (WAMs) jointly predict future video and actions, typically building on pretrained language-conditioned video models to yield generalist robot policies. Because WAMs are expensive to train, their numerous design choices remain largely under-studied, and new models often inherit them from prior work. We perform a large-scale study of WAMs, training over 200 policies and running over 3 million closed-loop trials on four benchmarks: LIBERO-based suites, RoboDojo, RoboLab, and MolmoSpaces. We first disentangle the three components that define WAMs: video pretraining, the joint video loss, and the conditioning of actions on the predicted future. Our findings show that, first, removing the video loss barely affects LIBERO but reduces RoboLab success from 38% to 3% when training on DROID. Second, video pretraining matters most under strong visual perturbations in low-data regimes, but its importance relative to the other components diminishes as data scales. Third, conditioning on future observations matters most for generalization. We also find that the choice of architecture for coupling video and action barely affects success but affects computational cost, whereas observation history and frozen vision-language model features strongly improve success. Visual representations also matter: heavy spatial compression in the video encoder hides the benefit of larger backbones, and semantic targets yield strong WAMs even without video pretraining. Combining these find",
   "first_seen": "2026-12-18T11:06:33.886110+00:00",
   "id": "07393d1c7c3a9283",
   "published": "2026-12-17T18:47:30+00:00",
@@ -18869,6 +18870,7 @@
   "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report"
  },
  "79deadcd16b36af8": {
+  "content_excerpt": "A sliding-window watermark hashes a secret key with the preceding $L$ tokens to score candidate next tokens: the generator favors high scores, and the detector flags passages whose score alignment yields a $p$-value below $α$. Entropy-calibrated schemes such as OpenAI's textGrain scale their watermark target with next-token uncertainty (entropy) while preserving the key-averaged distribution. Black-box robustness auditing asks whether replacing a bounded budget of words, without the generator, its tokenizer, the key, or detector queries, leaves a passage undetected ($p \\ge α$) while seeking to preserve meaning. Existing selectors include methods ranking words by token surprisal (the negative log-probability of the sampled token, which can be large even when entropy is small) and methods counting affected windows equally. We introduce Cascaded Window-Entropy Cover (CWEC). Because replacing one token can alter keyed lookups across up to $L+1$ positions, CWEC uses a small cross-family proxy model to estimate entropy and surprisal, greedily selects words maximizing newly covered proxy entropy minus a first-token surprisal penalty (discouraging edits to rare content words), and replaces them via an infilling model. Across 450 textGrain passages from three model families, a 20% word-selection budget leaves 75.1% undetected at $α=0.01$ with CWEC, versus 39.3% for random selection, 52.4% for surprisal-based selection, and 63.3% for unweighted window coverage at similar context-pair s",
   "first_seen": "2026-12-18T13:09:59.536262+00:00",
   "id": "a0b290631592abbe",
   "published": "2026-12-17T18:47:03+00:00",
@@ -25997,13 +25999,19 @@
   "first_seen": "2026-12-20T00:07:46.273693+00:00",
   "id": "c39efe2fe549560d",
   "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.28290.png",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
   "published": "2026-12-17T04:52:55+00:00",
   "sid": "a5ef109d91171341",
   "source": "huggingface_daily_papers",
+  "summary": "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput loop screens drafts in batches, while a verification-guided loop checks each clue against its source. We use easier questions from the first loop for a cold start with SFT, then use asynchronous RL on harder questions. During RL, our outcome-gated reward credits only correct answers, based on how fully the final report covers graph-derived claims and how well context compression preserves those supported by evidence gathered so far. On our internal evaluation set, the first RL round raises accuracy from 46.8% after SFT to 69.6%. After the updated policy guides further synthesis, a second RL roun",
   "summary_1line": "Cirrus-Search-35B is a search agent trained from Qwen3.5-35B-A3B that uses its own searches to refine training questions, scoring 85.6% on BrowseComp with live search.",
   "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
   "type": "paper",
-  "url": "https://arxiv.org/abs/2612.28290"
+  "url": "https://arxiv.org/abs/2612.28290",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "a61a239af2ec209e": {
   "first_seen": "2026-12-18T10:07:03.696729+00:00",
@@ -29755,6 +29763,19 @@
   "type": "news",
   "url": "https://github.com/gesposito/agent-librarian",
   "why_it_matters": "Matches feed focus: agent, claude code."
+ },
+ "be40439c76fcc0e0": {
+  "content_excerpt": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development. Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development. Earlier this year, we shared an update on our election safeguards. Here, we outline how we’ve continued to strengthen these safeguards ahead of this year’s US midterms. Earlier this year, we shared an update on our election safeguards. Here, we outline how we’ve continued to strengthen these safeguards ahead of this year’s US midterms. Illicit distillation allows model developers to copy frontier AI capabilities without creating proportionally robust safeguards. Here, we describe how we’ve reduced the rate of distillation by more than 90%. Illicit distillation allows model developers to copy frontier AI capabilities without creating proportionally robust safeguards. Here, we describe how we’ve reduced the rate of distillation by more than 90%. We’re announcing Enterprise Frontier Safeguards (EFS), a solution that combines the privacy of zero data retention with state-of-the-art safeguards for detecting misuse. EFS works by storing data in cloud infrastructure controlled by the customer, not Anthropic. We’re announcing Enterprise Frontier Safeguards (EFS), a solution that combines the priva",
+  "first_seen": "2026-12-20T02:06:01.149932+00:00",
+  "id": "f32684993238d039",
+  "published": "2026-12-18T12:00:00+00:00",
+  "sid": "be40439c76fcc0e0",
+  "source": "anthropic_newsroom",
+  "summary": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
+  "summary_1line": "Anthropic's newsroom page covers its safeguards, including plans to block pretraining research on its next Opus model, election safeguards for the US midterms, and a new Enterprise Frontier Safeguards offering.",
+  "title": "Safeguards",
+  "type": "news",
+  "url": "https://www.anthropic.com/news/safeguards"
  },
  "be4946e8cc76efa7": {
   "first_seen": "2026-12-17T16:08:18.519887+00:00",

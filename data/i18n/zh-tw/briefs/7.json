@@ -209,6 +209,11 @@
   "brief_source": "8053f9082a349096",
   "written_at": "2026-12-08T05:10:54.569820+00:00"
  },
+ "79deadcd16b36af8": {
+  "brief": "滑動視窗浮水印會以祕密金鑰與前 $L$ 個 token 的雜湊值，為候選的下一個 token 評分。OpenAI 的 textGrain 等熵校準方案，則會依下一個 token 的不確定性調整浮水印強度。論文提出 Cascaded Window-Entropy Cover（CWEC），在無法取得生成器、其 tokenizer、金鑰與偵測器查詢的黑箱情境下，審查浮水印的穩健性。由於替換一個 token 可能影響多達 $L+1$ 個位置的金鑰查詢，CWEC 以小型跨模型家族代理模型估計熵與 surprisal，貪婪地挑選能最大化新增覆蓋代理熵、並扣除首 token surprisal 懲罰的詞，再用填空模型進行替換。在來自三個模型家族的 450 篇 textGrain 文本上，20% 的選詞預算搭配 CWEC，在 $α=0.01$ 下使 75.1% 的文本未被偵測到，隨機選取為 39.3%，以 surprisal 選取為 52.4%，未加權視窗覆蓋為 63.3%。貪婪版 CWEC 的結果接近代理模型的精確最佳解，嵌入相似度高於逐詞熵、surprisal 基線與未加權覆蓋（但困惑度會上升），在 Mistral-7B 上的 green-list KGW 與 Gumbel-max 浮水印中也優於逐詞基線。",
+  "brief_source": "87fe587d4d5dae14",
+  "written_at": "2026-12-20T02:09:12.479582+00:00"
+ },
  "7a09cdcd69230b26": {
   "brief": "文字嵌入流程通常會加入 API 任務旗標、行內指令、截斷與前置文件標題，使模型品質與包裝層的選擇混在一起。研究在 Gemini-001、Gemini-2、BGE-small、E5-small 與 TF-IDF 上，以 SciFact、STS-B、Banking77 和 20 Newsgroups 區分這些因素。API 探測顯示，Gemini-001 會對 taskType 與 title 產生反應，Gemini-2 雖接受兩個參數，回傳的向量卻沒有變化。當行內指令與旗標衝突時，文字會覆蓋旗標，使每個編碼器在 SciFact 的 nDCG@10 下降 3.5 至 9.8 點。在 Matryoshka 切片下，768 維向量能維持品質；128 維搭配一致旗標時，粗粒度任務接近未加旗標的 3072 維水準，但以內文為基礎的檢索則明顯下滑。",
   "brief_source": "562f1e9e9d371988",
