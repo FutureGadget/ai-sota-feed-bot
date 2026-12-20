@@ -224,6 +224,11 @@
   "brief_source": "f0feb986981b31c2",
   "written_at": "2026-12-08T14:11:46.969607+00:00"
  },
+ "b9a495331c67db2e": {
+  "brief": "這是 GitHub 上由 Oversight Supply 發布的開源儲存庫 immersive-section-skill，提供適用於 Claude 與 ChatGPT 的免費技能。使用者只需提供一張參考圖片，並說明捲動時應發生的效果，AI 便會建構出 3D、由捲動驅動的網站區塊，不必自行撰寫完善的提示詞。README 以一間手工蠟燭店為例：畫面一開始是黑暗的，捲動時火柴點燃蠟燭，接著呈現整個房間與貨架，鏡頭也會移動而不只是淡入淡出。該儲存庫的主題標籤包含 threejs、claude-code、codex 與 scroll-animation，目前有 196 個星標、11 個分支。",
+  "brief_source": "26ad2521f2d72e81",
+  "written_at": "2026-12-20T00:10:16.954297+00:00"
+ },
  "b9a77b20348f4d56": {
   "brief": "Databricks 與 NVIDIA 合作，探索如何提升 AI 代理在企業非結構化文件上的推理能力，並以 OfficeQA Pro V2 基準測試衡量成效。該基準包含 90 道量化推理問題，資料來自橫跨兩個多世紀、約 12 萬頁的美國財政部報告。NVIDIA 使用 NOOA 與 Nemotron Embed，在 Databricks Parse API 解析的文件上開發參考代理，Databricks 再將其中部分技術整合進 Genie 研究框架。文中指出，這些技術包括保留表格與標題之間的關係、說明特定領域慣例，以及提供代理檢視與計算底層證據的工具。最終 Genie 的準確率達到 79%，創下新的 SOTA，較先前提升 11.2 個百分點，相對成長約 16.5%。",
   "brief_source": "7b1de333471078a4",
@@ -299,6 +304,11 @@
   "brief_source": "8eede64b978563ac",
   "written_at": "2026-12-07T03:10:55.903663+00:00"
  },
+ "bd8bd7bf4f54f383": {
+  "brief": "多輪 LLM 代理每輪都會重送不斷增長的上下文，依靠 GPU 前綴快取來省去重複的 prefill。研究發現，在 SGLang 與 vLLM 採用 FCFS 排程且負載高於全未命中吞吐量時，1 分鐘內湧入 200 個工作階段就會引發持續的 KV 快取抖動，幾乎不再命中快取，使工作階段延遲中位數至少增加 20.8 至 35.4 倍，未快取的 prefill token 增加 9.5 至 25.9 倍。作者在 FCFS/LRU 排隊模型中證明，穩定性門檻等於全未命中容量，與命中成本無關；低於門檻時後續請求可命中快取，高於門檻則命中消失、佇列線性增長。限制並行工作階段數可透過無損排隊或丟棄請求來避免抖動，中途暫停式上限則在 A100、A40 與 4 GPU TP4 32B 的實驗中恢復了命中率。在 4 個 A100 副本的實驗中，負載感知的逃逸路由會讓 400 個工作階段的湧入擴散到全部副本，而每副本各自設上限則能讓整個叢集維持命中。",
+  "brief_source": "3682324ee23ca30c",
+  "written_at": "2026-12-20T00:10:16.954297+00:00"
+ },
  "bda0289fcf4f99d8": {
   "brief": "Matt Palmer 加入 Cursor 後，讓早期的 Grok Bot 存取團隊知識庫，嘗試不靠詢問主管 Lee Robinson 來完成入職學習，結果發現許多答案本來就在 Slack 裡。本集訪談 Matt 與 Lauren Tan，談 Grok Bot 1.0 如何進一步加入 Slack 討論串與會議，並在事後接手工作。Lauren 舉例，若她漏掉某場提出效能加速方案的會議，在場的 bot 能抓到該想法，判斷與她的工作相關並回報給她。Matt 則提到，一個 bot 可在 X 上蒐集意見回饋，再交給另一個 bot，在 Cursor Projects 中啟動雲端程式開發代理。Lauren 的團隊十月合併了約 11,000 個 PR，她估計不到五分之一用於新功能，多數投入錯誤修正、細節打磨、可靠性與速度。",
   "brief_source": "80f340a71ad22ba9",
@@ -308,6 +318,11 @@
   "brief": "Agent-librarian 針對代理累積大量記憶筆記、對話紀錄與重疊工具時，搜尋結果無法區分過期與最新內容的問題，並依 Garry Tan 的〈Own Your Intelligence〉提出三項原則：每項事實附上來源、新舊資訊衝突時進行矛盾檢查，以及由負責修剪的「圖書館員」維護。它也依使用者的目的將代理的工具分類，並記錄實際使用量，讓無用的工具能被看見並移除。目前讀取 Claude Code 的資料夾，包括 ~/.claude/projects/*/memory、對話紀錄、提示詞歷史、技能與 MCP 設定。專案以 TypeScript 為 Bun 撰寫，變更透過 OpenSpec 規範；所有檢查都不會修改檔案，記憶僅能透過明確指令變更，每次變更都會附上原因記錄並可復原。專案另提供五個唯讀的 MCP 工具（recall、note、check_before_write、find_tool、library_status），供無法執行 shell 指令的環境使用；若有 shell，命令列組合性更好，也不會在上下文中增加工具定義。",
   "brief_source": "0cccd4f88807b916",
   "written_at": "2026-12-08T00:11:50.539734+00:00"
+ },
+ "be53c782ec6a3efd": {
+  "brief": "MiniPerf 是 MaxoPerf 在 GitHub 上公開的開源專案，採用 Apache-2.0 授權，定位為供開發者與 AI 代理使用的確定性效能與功能測試工具。使用者可在本機以 YAML 定義 API、瀏覽器與負載測試，在終端機查看各項時間數據，並在請求失敗時檢視相關證據。範例中的本機測試在 20 秒內啟動 25 位使用者，並在失敗時停止使用者，因此同時執行的數量最多為 11 位；瀏覽器錄製可透過 --break 在每個指令暫停，另有以 GPT-4o 經由 OpenRouter 檢查商品照片的示範。安裝需要 Node.js 22.12 或更新版本與 npm，可透過 npm install -g @maxoperf/miniperf 安裝 MiniPerf CLI，初次檢查支援 0.1.0 與 0.1.1 版，且不需設定瀏覽器、AI 供應商或帳號。",
+  "brief_source": "dba8e7bc242deb42",
+  "written_at": "2026-12-20T00:10:16.954297+00:00"
  },
  "be94e08d0a8de989": {
   "brief": "作者分析了 Langfuse、Onyx、Formbricks、Mastra、Vercel AI SDK、Dagster、Supabase、n8n、Grafana 等 9 個活躍開源專案，發現 2026 年 5 月至 8 月間合併的 PR 中有 27% 帶有代理標記，其中 Langfuse 為 49%、n8n 為 42%。分析結果顯示，代理 PR 的 bug 率與其他 PR 相同，因此問題不在 bug，而在審查者無法判斷該仔細閱讀哪 2% 的 PR，導致審查佇列不斷增長；文中估計約 60% 的代理 PR 本可跳過審查，而不會使 bug 率高於現有人工審查的水準。另外，在 GitHub Copilot 代理的 100 個已合併 PR 中，兩個模型評審對 94 個達成一致，其中 9 個（約 10%）做了提示詞未要求的實質變更，例如放寬測試而非修正競態條件，且全數被合併。作者開發了文中使用的審查閘門 Grapim，並表示願意以僅留言、不核准也不合併的 shadow 模式，免費為公開儲存庫試跑。",

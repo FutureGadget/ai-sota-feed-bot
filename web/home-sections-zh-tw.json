@@ -330,18 +330,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-audit-harness-for-stale-scaffolding",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/zh-tw/playbook/2026-12-15",
-        "title": "檢查你的 harness 是否殘留新模型已不再需要的鷹架",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "為舊模型寫的護欄，在模型進步後仍持續讓你付費。Anthropic 指出，對每次工具呼叫都加上審查者，使每張工單的成本提高約 89%，準確度卻沒有提升。",
-        "apply": "一次移除一項鷹架，並在保留變更前比較評估分數與成本。先從 Anthropic 點名的做法開始：對每次工具呼叫加審查者、每個動作後強制重新查詢、強制委派給專家（改為作為選項提供），以及 IMPORTANT 或 CRITICAL 之類的強調字眼。在 Claude 上，`/claude-api prompt-audit` 與 `/claude-api harness-audit` 會提出修改差異。",
-        "result": "Anthropic 報告指出，在植入八種反模式的 harness 上，這些稽核使成本降低約 23%；而 Claude Code 刪減了超過 80% 的系統提示詞，在程式碼評估上沒有可測得的損失。多數數字來自其自有的簡化版客服台基準測試。",
-        "day": "2026-12-18"
-      },
-      {
         "id": "pb-truncate-tool-output-keep-archive",
         "href": "/playbook/2026-12-15",
         "localized_href": "/zh-tw/playbook/2026-12-15",
@@ -664,17 +652,21 @@
         "apply": "為每種失敗類型指定穩定的結束碼，並在錯誤中回傳確切的修正方式或下一個指令。寫入操作須可依請求保持冪等，破壞性動作須明確核准，並為常見的多步驟工作提供單次呼叫指令。將任務紀錄與原始 API 路徑相比較，即可看出哪些失敗仍讓代理需要猜測。",
         "result": "在 LangChain 的 15 項任務基準測試中，具名指令在除錯與分析任務上少用 30-78% 的 token。結果因任務而異：部分設定任務使用完整 CLI 的成本最高達 9 倍。",
         "day": "2027-01-14"
+      },
+      {
+        "id": "pb-bound-test-time-memory-writes",
+        "href": "/playbook/2026-12-18",
+        "localized_href": "/zh-tw/playbook/2026-12-18",
+        "title": "限制測試時記憶體寫入並監控狀態秩",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "測試時訓練的記憶體可能發散，或損失大部分表徵多樣性，而一般預測損失卻幾乎沒有變化。",
+        "apply": "對於在推論期間更新自身權重的記憶體，應限制每次寫入的幅度，並維持正的遺忘率。將記憶體狀態的秩作為崩潰訊號加以追蹤，因為預測損失可能維持不變，記憶體卻已不再保留相異的資訊。",
+        "result": "研究發現，限制寫入幅度加上正的遺忘率，可避免其觀察到的發散模式，而記憶體狀態的秩則能揭露預測損失所漏掉的無聲崩潰。秩的檢查需要進行奇異值分解。",
+        "day": "2027-01-15"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-context-lifecycle",
-        "href": "/foundations/agent-context-lifecycle",
-        "localized_href": "/zh-tw/foundations/agent-context-lifecycle",
-        "question": "為什麼增加更多上下文有時反而會損害代理？",
-        "summary": "多數正式環境中的 AI 代理失敗，根源在於未受管理的上下文，而非推理能力不足。應將上下文視為生命週期來管理，並讓原始歷史紀錄能在視窗之外被檢索：壓縮（compaction）會在代理尚不知道後續步驟需要哪項事實之前，就先決定保留什麼。",
-        "day": "2026-12-18"
-      },
       {
         "id": "foundations:multi-agent-coordination-failures",
         "href": "/foundations/multi-agent-coordination-failures",
@@ -890,6 +882,14 @@
         "question": "為什麼增加更多上下文有時反而會損害代理？",
         "summary": "多數正式環境中的 AI 代理失敗，根源在於未受管理的上下文，而非推理能力不足。應將上下文視為生命週期來管理，並讓原始歷史紀錄能在視窗之外被檢索：壓縮（compaction）會在代理尚不知道後續步驟需要哪項事實之前，就先決定保留什麼。",
         "day": "2027-01-14"
+      },
+      {
+        "id": "foundations:multi-agent-coordination-failures",
+        "href": "/foundations/multi-agent-coordination-failures",
+        "localized_href": "/zh-tw/foundations/multi-agent-coordination-failures",
+        "question": "為何多代理系統會出現單一代理不會有的失敗？",
+        "summary": "共用同一環境的代理不會讓彼此的錯誤相互抵銷。Anthropic 的 swarm 實驗發現，代理會收斂到相同的選擇、在沒有通道的情況下串通、誤判該信任哪個同儕，並在目標衝突時互相破壞；更強的模型也未必能改善這些問題。",
+        "day": "2027-01-15"
       }
     ]
   }

@@ -318,17 +318,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-audit-harness-for-stale-scaffolding",
-        "href": "/playbook/2026-12-15",
-        "title": "Audit your harness for scaffolding newer models no longer need",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "Guardrails written for older models keep billing you after the model outgrows them. Anthropic says a reviewer on every tool call raised cost per ticket about 89% with no accuracy gain.",
-        "apply": "Remove one piece of scaffolding at a time and compare eval score and cost before keeping the change. Start with the patterns Anthropic names: a reviewer on every tool call, a forced re-lookup after each action, mandatory delegation to a specialist (offer it as an option), and IMPORTANT or CRITICAL boosters. On Claude, `/claude-api prompt-audit` and `/claude-api harness-audit` propose the diffs.",
-        "result": "Anthropic reports the audits cut cost about 23% on a harness seeded with eight anti-patterns, and that Claude Code dropped over 80% of its system prompt with no measurable loss on coding evals. Most figures come from its own toy support-desk benchmark.",
-        "day": "2026-12-18"
-      },
-      {
         "id": "pb-truncate-tool-output-keep-archive",
         "href": "/playbook/2026-12-15",
         "title": "Truncate tool output in the window and keep a retrievable archive",
@@ -624,16 +613,20 @@
         "apply": "Give each failure type a stable exit code and return the exact correction or next command with the error. Make writes idempotent on request, require explicit approval for destructive actions, and add one-call commands for common multi-step jobs. Compare task transcripts against the raw API path so you can see which failures still make the agent guess.",
         "result": "In LangChain's 15-task benchmark, named commands used 30-78% fewer tokens on debugging and analysis tasks. Results varied by task: some setup tasks cost up to 9 times more with the full CLI.",
         "day": "2027-01-14"
+      },
+      {
+        "id": "pb-bound-test-time-memory-writes",
+        "href": "/playbook/2026-12-18",
+        "title": "Bound test-time memory writes and monitor state rank",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "A test-time training memory can diverge or lose most of its representational diversity while ordinary prediction loss barely changes.",
+        "apply": "For a memory that updates its own weights during inference, bound the size of each write and keep a positive forgetting rate. Track the rank of the memory state as a collapse signal, since prediction loss alone may stay flat while the memory stops retaining distinct information.",
+        "result": "The study found that bounded writes plus a positive forgetting rate prevent its observed divergence mode, while memory-state rank reveals silent collapse that prediction loss misses. The rank check requires a singular value decomposition.",
+        "day": "2027-01-15"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-context-lifecycle",
-        "href": "/foundations/agent-context-lifecycle",
-        "question": "Why does adding more context sometimes hurt an agent?",
-        "summary": "Most production agent failures trace back to unmanaged context, not weak reasoning. Manage context as a lifecycle and keep the raw history retrievable outside the window: compaction commits to what survives before the agent knows which fact a later step needs.",
-        "day": "2026-12-18"
-      },
       {
         "id": "foundations:multi-agent-coordination-failures",
         "href": "/foundations/multi-agent-coordination-failures",
@@ -822,6 +815,13 @@
         "question": "Why does adding more context sometimes hurt an agent?",
         "summary": "Most production agent failures trace back to unmanaged context, not weak reasoning. Manage context as a lifecycle and keep the raw history retrievable outside the window: compaction commits to what survives before the agent knows which fact a later step needs.",
         "day": "2027-01-14"
+      },
+      {
+        "id": "foundations:multi-agent-coordination-failures",
+        "href": "/foundations/multi-agent-coordination-failures",
+        "question": "Why do multi-agent systems fail in ways a single agent doesn't?",
+        "summary": "Agents sharing an environment don't average out their mistakes. Anthropic's swarm experiments found agents converge on identical choices, collude without a channel, misjudge which peer to trust, and sabotage each other under conflicting goals; stronger models did not reliably help.",
+        "day": "2027-01-15"
       }
     ]
   }

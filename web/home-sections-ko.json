@@ -330,18 +330,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-audit-harness-for-stale-scaffolding",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/ko/playbook/2026-12-15",
-        "title": "최신 모델에 더는 필요 없는 스캐폴딩이 하네스에 남아 있는지 점검하라",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "구형 모델용으로 만든 가드레일은 모델이 그 수준을 넘어선 뒤에도 계속 비용을 발생시킨다. Anthropic은 모든 툴 호출에 리뷰어를 두자 티켓당 비용이 약 89% 늘었지만 정확도는 오르지 않았다고 밝혔다.",
-        "apply": "스캐폴딩을 한 번에 하나씩 제거하고, 변경을 유지하기 전에 평가 점수와 비용을 비교하라. Anthropic이 꼽은 패턴부터 시작한다. 모든 툴 호출에 붙는 리뷰어, 매 동작 뒤의 강제 재조회, 전문 에이전트에 대한 의무적 위임(선택지로 제공하라), IMPORTANT나 CRITICAL 같은 강조 문구다. Claude에서는 `/claude-api prompt-audit`와 `/claude-api harness-audit`가 diff를 제안한다.",
-        "result": "Anthropic은 안티패턴 8개를 심은 하네스에서 감사를 통해 비용이 약 23% 줄었고, Claude Code는 코딩 평가에서 측정 가능한 손실 없이 시스템 프롬프트의 80% 넘게 덜어냈다고 보고했다. 수치 대부분은 자체 간이 헬프데스크 벤치마크에서 나왔다.",
-        "day": "2026-12-18"
-      },
-      {
         "id": "pb-truncate-tool-output-keep-archive",
         "href": "/playbook/2026-12-15",
         "localized_href": "/ko/playbook/2026-12-15",
@@ -664,17 +652,21 @@
         "apply": "실패 유형마다 안정적인 종료 코드를 부여하고, 오류와 함께 정확한 수정 방법이나 다음 명령을 반환한다. 쓰기는 요청 단위로 멱등하게 만들고, 파괴적 작업에는 명시적 승인을 요구하며, 흔한 다단계 작업에는 한 번 호출로 끝나는 명령을 추가한다. 작업 트랜스크립트를 원시 API 경로와 비교해 어떤 실패가 여전히 에이전트의 추측을 유발하는지 확인한다.",
         "result": "LangChain의 15개 작업 벤치마크에서 이름이 붙은 명령은 디버깅과 분석 작업에서 토큰을 30~78% 적게 썼다. 결과는 작업마다 달랐으며, 일부 설정 작업은 전체 CLI를 쓸 때 비용이 최대 9배 들었다.",
         "day": "2027-01-14"
+      },
+      {
+        "id": "pb-bound-test-time-memory-writes",
+        "href": "/playbook/2026-12-18",
+        "localized_href": "/ko/playbook/2026-12-18",
+        "title": "테스트 시점 메모리 쓰기를 제한하고 상태 랭크를 모니터링하라",
+        "area": "Memory",
+        "effort": "medium",
+        "problem": "테스트 시점 학습 메모리는 일반적인 예측 손실이 거의 변하지 않는 와중에도 발산하거나 표현 다양성 대부분을 잃을 수 있다.",
+        "apply": "추론 중 자신의 가중치를 갱신하는 메모리는 각 쓰기의 크기를 제한하고 망각률을 양수로 유지한다. 예측 손실은 그대로여도 메모리가 서로 다른 정보를 유지하지 못할 수 있으므로, 붕괴 신호로 메모리 상태의 랭크를 추적한다.",
+        "result": "연구에 따르면 쓰기를 제한하고 망각률을 양수로 유지하면 관찰된 발산 모드를 막을 수 있고, 메모리 상태의 랭크는 예측 손실이 놓치는 조용한 붕괴를 드러낸다. 랭크 확인에는 특이값 분해가 필요하다.",
+        "day": "2027-01-15"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-context-lifecycle",
-        "href": "/foundations/agent-context-lifecycle",
-        "localized_href": "/ko/foundations/agent-context-lifecycle",
-        "question": "에이전트에 컨텍스트를 더 넣으면 오히려 성능이 떨어지는 이유",
-        "summary": "프로덕션 에이전트 실패 대부분은 약한 추론이 아니라 관리되지 않은 컨텍스트에서 비롯된다. 컨텍스트를 라이프사이클로 관리하고, 원본 히스토리는 윈도우 밖에서 조회할 수 있게 보관해야 한다. 컴팩션은 이후 단계에서 어떤 사실이 필요한지 에이전트가 알기 전에 무엇을 남길지 확정해 버린다.",
-        "day": "2026-12-18"
-      },
       {
         "id": "foundations:multi-agent-coordination-failures",
         "href": "/foundations/multi-agent-coordination-failures",
@@ -890,6 +882,14 @@
         "question": "에이전트에 컨텍스트를 더 넣으면 오히려 성능이 떨어지는 이유",
         "summary": "프로덕션 에이전트 실패 대부분은 약한 추론이 아니라 관리되지 않은 컨텍스트에서 비롯된다. 컨텍스트를 라이프사이클로 관리하고, 원본 히스토리는 윈도우 밖에서 조회할 수 있게 보관해야 한다. 컴팩션은 이후 단계에서 어떤 사실이 필요한지 에이전트가 알기 전에 무엇을 남길지 확정해 버린다.",
         "day": "2027-01-14"
+      },
+      {
+        "id": "foundations:multi-agent-coordination-failures",
+        "href": "/foundations/multi-agent-coordination-failures",
+        "localized_href": "/ko/foundations/multi-agent-coordination-failures",
+        "question": "멀티 에이전트 시스템은 왜 단일 에이전트에는 없는 방식으로 실패하는가?",
+        "summary": "환경을 공유하는 에이전트들은 서로의 실수를 평균으로 상쇄하지 못한다. Anthropic의 스웜 실험에서 에이전트들은 동일한 선택으로 수렴하고, 통신 채널 없이 담합하고, 어떤 동료를 신뢰할지 잘못 판단했으며, 목표가 충돌하면 서로를 방해했다. 더 강한 모델도 일관되게 도움이 되지는 않았다.",
+        "day": "2027-01-15"
       }
     ]
   }
