@@ -29,6 +29,11 @@
   "brief_source": "d73db3173a9e222d",
   "written_at": "2026-12-16T19:10:18.019464+00:00"
  },
+ "a20e9c08e9faf050": {
+  "brief": "這是 Rob Rogers 與 Task Master (Muse) 所撰白皮書的範例、基準測試與實地證據。優先級標記為每個上下文單元指定 P0 到 P9 的等級，依工作流程劃分範圍，壓縮時先捨棄低優先級內容，並原文重新注入高優先級內容；來源標記則記錄每個單元的出處，只有使用者本人的指令能授權動作，其餘一律視為資料。在相同對話、預算、模型與評分下，簡單對話中優先級標記與檢索皆為 12/12；在對抗式對話中，優先級標記在 Llama 為 10/12、在 Gemma 為 12/12，檢索則分別為 6/12 與 9/12。混合方案（常駐 P0-P1 核心加上標示為資料的檢索補充）在邊界案例中得到 81/87 加權分數且未洩漏私有通道；提示詞注入測試中，來源標記在兩個模型上皆為 0/6，另有一起網頁搜尋結果內的真實注入被來源標記隔離。",
+  "brief_source": "459aa00df974fa21",
+  "written_at": "2026-12-20T11:11:00.288221+00:00"
+ },
  "a2965ac2aac7915d": {
   "brief": "askx 讓使用者只需在一份 profiles.yaml 中，就能切換 OpenAI、Anthropic、Ollama、Devin ACP、OpenCode ACP，以及 Claude、Copilot 或 Gemini CLI 等後端，而工具、MCP 伺服器、skills、JSON schema、預算與政策防護機制都留在本機主機上。它能一次探索本機的 Ollama 模型、已安裝的程式開發 CLI 與 API 金鑰環境變數，之後不論由哪個後端回應，旗標、結束碼與稽核日誌都維持一致。文中指出，多數工具要嘛是只呼叫 HTTP API 的 Unix 管線 CLI，要嘛是自帶工具、旗標與權限的廠商程式開發代理，askx 則把 harness 留在本機，只透過 -p NAME 替換背後的模型或代理。設定檔位於 ~/.config/askx/profiles.yaml（權限 0600），API 金鑰僅以環境變數名稱引用，不會以明文儲存。使用者還可為 profile 加上 category、description 與 when_to_use 註解，再執行 askx install --subagents，讓主要的程式開發代理知道何時該委派任務給它。",
   "brief_source": "f7e3ac69ff2f45df",
