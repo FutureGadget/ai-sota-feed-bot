@@ -5,131 +5,95 @@ Focus: AI Platform Engineering
 ## 1. Oria: Oria · 光屿 | A local-first desktop workbench for coding agents
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/Audrey-cn/Oria
-- Score: 3.72 | Reliability: 1.0
+- Score: 3.596 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. Show HN: Priority and source tagging for long-running LLM agents
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/Rob-Rogers/priority-source-tagging
-- Score: 3.127 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 2. ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.29160v1
+- Score: 2.562 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 3. [AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod
-- Type: news | Source: latent_space
-- URL: https://latent.space/p/ainews-gpt-live-1-2/
-- Score: 2.923 | Reliability: 1.0
-- Why it matters: 
-
-## 4. UpDive – Open-source Skydive-like AI desktop MCP plugin for Antigravity IDE
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/DrCarmine/UpDive
-- Score: 2.706 | Reliability: 1.0
-- Why it matters: 
-
-## 5. Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb
-- Score: 2.669 | Reliability: 1.0
-- Why it matters: 
-
-## 6. Building a CLI for coding agents
+## 3. Building a CLI for coding agents
 - Type: news | Source: langchain_blog
 - URL: https://www.langchain.com/blog/building-a-cli-for-coding-agents
-- Score: 2.583 | Reliability: 1.0
+- Score: 2.534 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 7. ATHENA: A Task-agnostic Harness for Embodied Navigation Agents
+## 4. ReelBranch: Reinforcement Learning for Long-Horizon Agentic Video Generation
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.27944v1
-- Score: 2.552 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, harness, evaluation.
+- URL: http://arxiv.org/abs/2612.29305v1
+- Score: 2.524 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, evaluation.
 
-## 8. Executable annotations of SAE features
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.29416v1
-- Score: 2.342 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 9. Benchmarking Embodied Fluid Intelligence
+## 5. Ageval: Composable and Durable Framework for Evaluating Long-Running Agents
 - Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.29393
-- Score: 2.311 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: https://arxiv.org/abs/2612.28044
+- Score: 2.498 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, evaluation.
 
-## 10. Gemini Decision 2: A frontier decision model
+## 6. Gemini Decision 2: A frontier decision model
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/
-- Score: 1.835 | Reliability: 1.0
+- Score: 1.83 | Reliability: 1.0
 - Why it matters: 
 
-## 11. What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.29446
-- Score: 2.225 | Reliability: 1.0
-- Why it matters: 
+## 7. How we rebuilt LangSmith Chat into a persistent agent
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent
+- Score: 1.782 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 12. How Often Should ASR Systems Refresh Their Vocabulary? Evidence from Emerging Names and Repeated Rare Words
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.29323v1
-- Score: 2.17 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 8. Testing for coding agents
+- Type: opinion | Source: x_addyosmani
+- URL: https://x.com/addyosmani/status/2133821323004760171
+- Score: 1.627 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, claude code.
 
-## 13. Multiplayer Software Factories — Patrick Debois, Tessl
-- Type: video | Source: ai_engineer
-- URL: https://youtu.be/jff02Et8VvA
-- Score: 1.644 | Reliability: 0.792
-- Why it matters: Matches feed focus: agent.
-
-## 14. codex rust-v0.180.0-alpha.10
+## 9. codex 0.180.0-alpha.5
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.10
-- Score: 1.473 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5
+- Score: 1.324 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 15. How Google overcame innovators dilemma | Inside Google's successful new AI strategy
-- Type: video | Source: lennys_podcast
-- URL: https://youtu.be/fWtz2rP38vs
-- Score: 1.442 | Reliability: 0.792
+## 10. langgraph-checkpoint==4.4.1
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.1
+- Score: 1.219 | Reliability: 1.0
+- Why it matters: 
+
+## 11. DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.29415v1
+- Score: 2.406 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 16. claude-code v2.1.349
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.349
-- Score: 1.435 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
+## 12. FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.29424v1
+- Score: 2.391 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation.
 
-## 17. langgraph==1.3.4
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.4
-- Score: 1.301 | Reliability: 1.0
-- Why it matters: 
-
-## 18. Easing power grid congestion
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/
-- Score: 1.256 | Reliability: 1.0
-- Why it matters: 
-
-## 19. tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face
+## 13. tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8
-- Score: 1.22 | Reliability: 1.0
+- Score: 1.214 | Reliability: 1.0
 - Why it matters: 
 
-## 20. thinky is the most exciting american neolab rn.
-- Type: opinion | Source: x_swyx
-- URL: https://x.com/swyx/status/2133743419722019090
-- Score: 1.164 | Reliability: 1.0
-- Why it matters: 
-
-## 21. claude-agent-sdk-python v0.2.198
+## 14. claude-agent-sdk-python v0.2.198
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.198
-- Score: 1.081 | Reliability: 1.0
+- Score: 1.049 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 22. vllm v0.36.0rc0
+## 15. claude-code v2.1.350
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.350
+- Score: 0.97 | Reliability: 1.0
+- Why it matters: 
+
+## 16. proto-v0.7.0: vllm-proto 0.7.0
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc0
-- Score: 0.475 | Reliability: 1.0
+- URL: https://github.com/vllm-project/vllm/releases/tag/proto-v0.7.0
+- Score: 0.545 | Reliability: 1.0
 - Why it matters:
