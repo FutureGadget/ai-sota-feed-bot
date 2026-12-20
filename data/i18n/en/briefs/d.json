@@ -529,6 +529,11 @@
   "brief_source": "dc4ee1e43b9197a5",
   "written_at": "2026-12-16T15:10:39.719847+00:00"
  },
+ "df8088984a44789e": {
+  "brief": "The authors profiled the BIO-4 query from Quail's benchmark, run at scale factor 0.1, to determine what makes specialized inference faster. Quail finished in 107 seconds, against 587 seconds for stock vLLM, and its GPU was idle for under one second. Stock vLLM's GPU sat idle for 377 of its 587 seconds, and Kalypso, which had a higher prefix-cache hit rate and computed fewer tokens, took 1,093 seconds with its GPU idle for 851 of them. The gap is therefore attributed mainly to GPU utilization rather than GPU compute speed. For engineers, the result suggests that cache reuse alone does not explain the advantage of an application-integrated engine.",
+  "brief_source": "82d194133cd73a84",
+  "written_at": "2026-12-20T23:09:49.216574+00:00"
+ },
  "dfabd114bfcc79fa": {
   "brief": "Gojent is a small strongly typed agent runtime for Go, built around a single streaming-first execution loop, typed tools validated against JSON Schema before their handlers run, and provider-neutral messages. The root module declares only go 1.25.5, and its core, tools, and providers/mockllm packages depend solely on the Go standard library. providers/mockllm ships inside the root module so the runtime loop can be run and tested locally without network calls or credentials. Agents are immutable Go values, composition is plain Go code without a workflow DSL, and subagents can be exposed as typed tools via AsTool(). Under the policy gate, DecisionUnknown resolves to Deny and agent.Ask without an Approver is denied, while session.Store uses two operations and persists each tool-call message with its results in one atomic Append call. Provider SDKs, database drivers, the MCP client, and the codjent sample coding agent live in separate Go modules, so binaries import only the dependencies they ship.",
   "brief_source": "4579ea514b3f233f",

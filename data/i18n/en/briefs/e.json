@@ -79,6 +79,11 @@
   "brief_source": "a46087677b18e011",
   "written_at": "2026-12-12T10:07:21.970746+00:00"
  },
+ "e35275e26783328f": {
+  "brief": "The project packages a 27B model trained to 2 bits, Ternary Bonsai 2.5 27B, as a coding agent that runs entirely on an Apple Silicon Mac with 16 GB of memory. The bonsai setup command installs llama-swap and PrismML's build of llama.cpp, downloads the model from a pinned commit, and checks its SHA-256 hash before use. Long tasks are split into small subtasks: a first session writes a plan under .bonsai/, and each later session completes one task and exits, resuming from the latest checkpoint when context fills. The author notes that AI agents wrote almost all the code and docs and that the agent can edit files without asking, so the security model should be read before long runs. The reported eval runs were done on a single 16 GB M1 Pro, and the author asks for results from other Macs.",
+  "brief_source": "78d72519f6824039",
+  "written_at": "2026-12-20T23:09:45.356662+00:00"
+ },
  "e35d00e25fa1c761": {
   "brief": "The article tests two ways to improve the Qwen3.5-9B agent: rewriting its harness (prompts, tools and code) with Beaker, or training LoRA adapter weights with GRPO reinforcement learning. Both were run alone and together on AutomationBench and AppWorld, using test tasks that played no part in choosing the harness or training. The authors report that Beaker harness optimization recovered most of the gains of RL at as little as a seventh of the cost. One example cited is a failure where the base model deleted a playlist and then submitted an unneeded answer; Beaker changed the rule so action requests finish with complete_task() and no answer argument, and the run passed. Combining both levers beat RL alone by only 3.3 points.",
   "brief_source": "dba3f5f418236fde",
