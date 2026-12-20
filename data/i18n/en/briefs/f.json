@@ -344,6 +344,11 @@
   "brief_source": "4a00c6e1b4121a02",
   "written_at": "2026-12-16T17:09:42.097862+00:00"
  },
+ "f7beb1bd7b4738a9": {
+  "brief": "Agent-guard audits AI coding agent configuration files such as .claude/, .cursor/, .codex/, .windsurf/, mcp.json and Claude Desktop settings, along with .env files, git history and shell history, for plaintext credentials. Its remediation rewrites JSON while preserving indentation and line endings, saves backups outside the repository before editing, and warns with COMMENTS_STRIPPED when JSONC comments are removed. The harden command idempotently adds .env deny rules, ignore entries for .cursorignore and .codeiumignore, and .gitignore protections, while keeping .env.example, .env.sample and .env.template readable, and reports noop on a second run. The tool requires Node 20 or later, has no runtime dependencies and no telemetry, and runs on Windows, macOS and Linux. Its documentation states that deny rules are speed bumps rather than a security boundary, so untrusted repositories and autonomous workflows still need OS-level or container sandboxing, and it is meant to complement tools such as Gitleaks or TruffleHog rather than replace them.",
+  "brief_source": "f818d82cf6972e21",
+  "written_at": "2026-12-20T15:09:47.159800+00:00"
+ },
  "f7d237ef28e85e89": {
   "brief": "The authors extend Delta N-gram, which writes facts into a sparse N-gram table using forward passes while backbone weights stay frozen, by closing the loop with autoregressive generation as the memory address. At question time, a recite-then-answer readout restates supporting facts, and each generated token forms the next 1-3-gram address before decoder layer 2, pulling stored continuations into the residual stream. On frozen Qwen3-8B across 3,095 unseen questions, Mean-Slot answered 499 of 1,307 memory questions versus 21 closed-book and 916 with full context, and beat full context on two-hop bAbI QA2 (66.7% vs. 40.0%). Engineers should note the trade-off: Bucket-Delta handled a single write better (95.8% vs. 25.0% for Mean-Slot after 16 overwrite rounds), and the method failed on natural text such as HotpotQA and LoCoMo. On the Qwen3.8-Flash-Next native table, gains were smaller, with above-line drift and HotpotQA answers falling from 38 to 29 of 97.",
   "brief_source": "20a3cd06c1b95987",
