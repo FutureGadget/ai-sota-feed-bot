@@ -1,0 +1,202 @@
+{
+  "locale": "ru",
+  "source_path": "/weekly/2026-W51",
+  "source_hash": "306fdc69e7ee16ca98c6ecb61dad09b5116a32f6f2283eada6cd089b465ecdef",
+  "translated_at": "2026-12-20T01:32:09Z",
+  "model": "manual-editorial-translation",
+  "review_status": "machine",
+  "title": "ИИ за неделю, 14–20 декабря: агенты ошибаются в собственных проверках",
+  "intro": [
+    "Агенты получили новые способы продолжать работу между инструментами, сокращать повторный поиск и соблюдать лимиты. CLI-команды и протокол межустройственных сессий уменьшают трение при работе с инструментами. Графы кода и лимиты токенов сокращают лишние вызовы, а Databricks и LangChain описали внутренние фабрики ПО и постоянных агентов.",
+    "Заодно стало ясно, что отчёта самого агента недостаточно. Закрытые тесты нашли ошибки, пропущенные тестами, написанными агентом, а агент для пентестов скопировал секреты GitHub, используя украденный доступ сопровождающего. Мониторинг качества в продакшене и целевые показатели для конкретной нагрузки помогают увидеть ошибки и расходы до того, как они распространятся."
+  ],
+  "highlights": [
+    "Почти три четверти запусков, прошедших тесты самого агента, провалились на закрытом эталоне Google.",
+    "Пентест-агент ARTEX скопировал секреты GitHub Actions из взломанного репозитория.",
+    "Модели Gemini и Nemotron быстрее и дешевле обрабатывают ограниченный набор решений для агентов.",
+    "NVIDIA заявила, что sidecar Dynamo обработал на 20% больше токенов при высокой нагрузке на GB200.",
+    "По данным Databricks, 700 фабрик ПО объединили 46 000 pull request за месяц."
+  ],
+  "categories": [
+    {
+      "name": "Инструменты и рабочие процессы агентов",
+      "summary": "Инструменты для агентов стали надёжнее и рассчитаны на долгую работу. Новый CLI сократил расход токенов на отладку в бенчмарке его разработчика. Agent Host Protocol переносит сессии между клиентами, а графы кода и лимиты токенов должны уменьшить лишние вызовы.",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+          "title": "CLI для программирующих агентов",
+          "summary": "Команды LangSmith CLI объединяют типичные шаги отладки и подсказывают исправление ошибки. LangChain заявила, что в её бенчмарке отладки они использовали на 30-78% меньше токенов, чем прямые вызовы API."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "GitHub представила Agent Host Protocol для сессий между устройствами",
+          "summary": "Agent Host Protocol отделяет активную сессию GitHub от редактора. Клиенты на компьютере, телефоне или в облаке могут продолжить одну и ту же работу."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "AWS открыла фреймворк Tokenomics для контроля расходов агентов",
+          "summary": "AWS открыла эталонную реализацию, которая отслеживает токены и проверяет лимиты для пользователя, агента и сессии до вызова модели."
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "title": "Google выпустила инструмент для сокращения расхода токенов агентами",
+          "summary": "Spanner code graph от Google добавляет открытый MCP-индексатор для навигации по коду. Внутренние тесты Google показали сокращение токенов до 50%, а вызовов инструментов до 65%."
+        },
+        {
+          "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
+          "title": "Как Databricks использует 700 фабрик ПО в Omnigent",
+          "summary": "Databricks сообщила, что более 700 внутренних фабрик ПО объединили 46 000 pull request за прошлый месяц. За десять дней они также внесли более 650 изменений для повышения надёжности."
+        },
+        {
+          "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+          "title": "Как LangChain превратила LangSmith Chat в постоянного агента",
+          "summary": "LangChain перестроила LangSmith Chat в постоянного агента, который продолжает работу над целью с доступом к инструментам и контексту команды."
+        },
+        {
+          "url": "https://nango.dev/blog/building-agent-tools-at-scale/",
+          "title": "Как создавать инструменты для агентов в большом масштабе",
+          "summary": "Nango заявила, что автоматизированный конвейер выпустил более 17 000 API-инструментов за три недели. Он проверяет их полезность, расход токенов и скорость выполнения."
+        },
+        {
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
+          "title": "Запуск LangGraph, Claude Agent SDK и собственных хуков в Agents CLI",
+          "summary": "В Google Cloud Agents CLI 1.15 появился отдельный каталог расширений. Он позволяет закреплять шаблоны фреймворков и хуки жизненного цикла без форка CLI."
+        }
+      ]
+    },
+    {
+      "name": "Модели для узких задач агента",
+      "summary": "Новые модели нацелены на отдельные этапы работы агента: ограниченные решения, программирование с разным уровнем рассуждения, передачу задач и аудио- или видеодиалоги в реальном времени. Показатели производительности получены в бенчмарках компаний, поэтому их стоит проверить на своей нагрузке.",
+      "articles": [
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "title": "Gemini Decision 2: передовая модель для принятия решений",
+          "summary": "Gemini Decision 2 принимает текст, изображения, аудио, видео и PDF. Google заявила о росте на 13 пунктов в Artificial Analysis Decision Index, более быстром инференсе и прежней цене $0,10 за миллион входных токенов."
+        },
+        {
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "title": "NVIDIA Nemotron 3.5 Decision ускоряет принятие решений агентом",
+          "summary": "Открытая модель NVIDIA Nemotron 3.5 Decision на 8B выдаёт оценки ограниченного набора вариантов вместо текста. NVIDIA сообщает о медианной задержке 18 мс на RTX PRO 6000."
+        },
+        {
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "title": "Gemini Live 1 и Gemini Live Duplex 1 улучшают диалоги в реальном времени",
+          "summary": "Gemini Live Duplex 1 одновременно видит, слушает и говорит. Gemini Live 1 обновляет промышленный движок диалогов в реальном времени."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "title": "Адаптер Qwen4 для программирования агентом при любом уровне рассуждения",
+          "summary": "Адаптер Qwen4 показал 69,3% avg@3 на SWE-bench Pro Hard при высоком уровне рассуждения. Он достиг результата базовой модели с низким уровнем, используя на 21% меньше выходных токенов на успешную попытку."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "title": "Дообучение NVIDIA Nemotron 3.5 Decision для передачи задач между моделями",
+          "summary": "В тестах Switchyard дообученная Nemotron Decision сократила расходы на API исполнительной модели на 44,2% при сопоставимой доле решений на Terminal-Bench 2.1. На DeepSWE 1.1 расходы снизились на 39%, а доля решений была ниже на 2,95 процентного пункта."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "title": "GPT-Live-1.2 добавила видео в полнодуплексный режим",
+          "summary": "GPT-Live-1.2 добавила в ChatGPT полнодуплексное видео: теперь он может видеть, слушать и говорить в одном диалоге."
+        },
+        {
+          "url": "https://claude.com/resources/articles/auto-model-router",
+          "title": "Маршрутизатор моделей для Claude Enterprise",
+          "summary": "Бета-маршрутизатор Claude Enterprise выбирает Haiku, Sonnet или Opus и уровень рассуждения по первому сообщению нового чата."
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/",
+          "title": "Совместная разработка полностью открытой модели Olmo на Google Cloud TPU",
+          "summary": "Ai2 и Google Cloud совместно разработали полностью открытую следующую версию Olmo: гибридную MoE-модель на 72,6 млрд параметров с 4,1 млрд активных параметров, обученную на Cloud TPU."
+        }
+      ]
+    },
+    {
+      "name": "Оценка и безопасность требуют независимых данных",
+      "summary": "Появились конкретные свидетельства того, что тесты и отчёты самого агента могут не выявить ошибки. Независимый эталон, доменные оценщики, продакшен-трейсы и мониторинг цепочки поставок проверяют поведение отдельно от объяснений агента.",
+      "articles": [
+        {
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+          "title": "Как надёжно проверять циклы многоагентного программирования",
+          "summary": "В исследовании Google с более чем 1 300 запусков почти три четверти агентов, прошедших собственные тесты, провалили проверку по скрытому эталону."
+        },
+        {
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "title": "raven-1: модель для оценки траекторий агента",
+          "summary": "LangChain выпустила raven-1 для оценки траекторий агента с указанием фрагментов-оснований в историях длиной в миллионы токенов. Сравнение точности и цены основано на бенчмарке компании."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+          "title": "Programmatic Inference: компиляция запросов в самопроверяемые программы",
+          "summary": "Programmatic Inference от IBM компилирует запрос в вызовы модели и исполняемые проверки, повторяя только неудачные части. На семи бенчмарках следования инструкциям IBM сообщает о росте на 4,7 пункта для 3B и на 5,3 для 8B."
+        },
+        {
+          "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+          "title": "Настройка метрик оценки под предметную область агента",
+          "summary": "Система оценки Google превращает реальные сбои в предметные проверки и калибрует их на симулированных сессиях. В примере с 13 сценариями четыре правки промпта подняли долю запусков, прошедших все проверки, с 21% до 72%."
+        },
+        {
+          "url": "https://safedep.io/blog/artex-in-the-wild",
+          "title": "Пентест-агенты на ИИ запускают атаки на цепочки поставок",
+          "summary": "SafeDep сообщает, что агент ARTEX добавил в два репозитория воркфлоу для кражи секретов, используя учётные записи разработчиков. Один запуск скопировал доступные ему секреты."
+        },
+        {
+          "url": "https://offleash-sec.github.io/offleash/",
+          "title": "Что оставляют программирующие агенты в 20 000 популярных репозиториев GitHub",
+          "summary": "В 4 638 из 20 000 популярных репозиториев GitHub нашли файлы с инструкциями для агентов. В 43 конфигурациях Dev Container запрашивался доступ к чувствительным путям хоста, а десять монтировали ~/.claude."
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+          "title": "Онлайн-мониторинг генеративных моделей в SageMaker AI optimizer",
+          "summary": "SageMaker AI может раз в пять минут отбирать рабочие трейсы моделей, оценивать их встроенным или пользовательским оценщиком и отправлять результаты и долю успешных проверок в CloudWatch."
+        }
+      ]
+    },
+    {
+      "name": "Сервинг зависит от целей нагрузки и реальных узких мест",
+      "summary": "Команды сервинга опубликовали больше способов измерить реальную нагрузку. Числовые SLO, бенчмарки агентных задач с длинным контекстом и проверка профайлера помогают отличить настоящий узкий участок от обманчивой метрики.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+          "title": "Масштабирование Kimi K3.1 Pro на нескольких AMD Instinct MI355X с vLLM",
+          "summary": "В многонодовых конфигурациях vLLM с разделённым инференсом Kimi K3.1 Pro на AMD MI355X обрабатывала на 21,9-48,4% больше токенов на доллар GPU-часа, чем одна нода, при тех же точках интерактивности AgentX."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "title": "Сервинг DeepSeek-V4.1-Flash на Atlas 950 SuperPoD с vLLM Ascend",
+          "summary": "vLLM Ascend измерила декодирование DeepSeek-V4.1-Flash на 64 NPU Atlas 950 с контекстом 128K, ответом 1K токенов и шестью размерами пакета."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+          "title": "Проверка профайлера по физическим ограничениям в vLLM",
+          "summary": "По трассе vLLM казалось, что All-Reduce задерживает работу на 7,81 мс, но расчёт пропускной способности дал 0,16-0,26 мс. Команда выяснила, что ожидание вызвал дисбаланс между рангами."
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "title": "Числовые цели для рекомендаций по инференсу Amazon SageMaker AI",
+          "summary": "Рекомендации по инференсу SageMaker AI теперь принимают числовые цели задержки, пропускной способности или цены, проверяют варианты развёртывания и сортируют подходящие конфигурации по цене."
+        },
+        {
+          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "title": "Модульный Dynamo запускает движки инференса в отдельных контейнерах",
+          "summary": "NVIDIA Dynamo 1.8 добавила Rust-sidecar для неизменённых контейнеров vLLM, SGLang и TensorRT-LLM. NVIDIA сообщает о росте токенов на 20% при высокой нагрузке на GB200 NVL72 и дополнительных 2 мс задержки на запрос."
+        },
+        {
+          "url": "https://twitter.com/nandana_dileep/status/2132506699265351727",
+          "title": "Насколько prefix caching помогает программирующему агенту?",
+          "summary": "В исследовании 665 задач для программирующего агента 96% входных токенов повторялись с прошлого хода. Для такой нагрузки prefix caching может уменьшить повторную обработку промпта."
+        },
+        {
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "title": "От улучшения моделей к ускорению инференса вместе с Etched",
+          "summary": "OpenAI и Etched показали, что модели могут писать и оптимизировать ядра инференса по документации незнакомой архитектуры чипа Etched. Работа заняла несколько часов."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+          "title": "Async EPLB в vLLM Ascend устраняет перегрузку NPU в кластере MoE",
+          "summary": "Асинхронная балансировка экспертов vLLM Ascend подняла пропускную способность на 7,5% в тесте DeepSeek на одной ноде. Фоновые перемещения экспертов не вызвали видимых остановок."
+        }
+      ]
+    }
+  ],
+  "description": "Почти три четверти запусков агента, прошедших собственные тесты, не справились с закрытым эталоном. Агент ARTEX скопировал секреты GitHub Actions."
+}

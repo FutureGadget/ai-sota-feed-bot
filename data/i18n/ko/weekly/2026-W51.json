@@ -1,0 +1,202 @@
+{
+  "locale": "ko",
+  "source_path": "/weekly/2026-W51",
+  "source_hash": "306fdc69e7ee16ca98c6ecb61dad09b5116a32f6f2283eada6cd089b465ecdef",
+  "translated_at": "2026-12-20T01:32:09Z",
+  "model": "manual-editorial-translation",
+  "review_status": "machine",
+  "title": "12월 14–20일 AI 위클리: 에이전트 자체 검증의 한계",
+  "intro": [
+    "에이전트는 도구 사이에서 작업을 이어 가고, 반복 탐색을 줄이며, 예산을 지킬 수 있는 구체적인 기능을 얻었다. 새 CLI와 기기 간 세션 프로토콜은 도구 사용의 마찰을 줄이고, 코드 그래프와 토큰 제어는 불필요한 호출을 겨냥한다. Databricks와 LangChain은 지속 실행형 내부 에이전트와 소프트웨어 팩토리 운영 사례를 공개했다.",
+    "이번 주에는 에이전트의 자체 보고만으로는 충분하지 않다는 점도 드러났다. 숨은 정답 테스트는 에이전트가 작성한 테스트에서 놓친 실패를 찾았고, 침투 테스트 에이전트는 탈취한 관리자 권한으로 GitHub 비밀값을 복사했다. 운영 중 품질 모니터링과 워크로드 기반 서빙 목표는 문제와 비용을 확산 전에 파악하는 데 도움이 된다."
+  ],
+  "highlights": [
+    "자체 테스트를 통과한 코딩 에이전트 실행 4분의 3가량이 숨은 정답 기준에서는 실패했다.",
+    "ARTEX 침투 테스트 에이전트가 침해한 저장소에서 GitHub Actions 비밀값을 복사했다.",
+    "Gemini와 Nemotron 판단 모델이 에이전트의 제한된 선택을 더 빠르고 저렴하게 처리한다.",
+    "NVIDIA는 GB200 테스트에서 Dynamo sidecar가 높은 동시성에서 토큰을 20% 더 처리했다고 밝혔다.",
+    "Databricks는 한 달 동안 소프트웨어 팩토리 700개가 PR 46,000건을 병합했다고 밝혔다."
+  ],
+  "categories": [
+    {
+      "name": "에이전트 도구와 작업 흐름",
+      "summary": "에이전트 도구가 더 안정적이고 오래 이어지는 작업을 겨냥했다. 새 CLI는 업체 벤치마크에서 디버깅 토큰을 줄였고, Agent Host Protocol은 여러 클라이언트에서 세션을 이어 준다. 코드 그래프와 토큰 예산 기능은 불필요한 호출을 줄이려 한다.",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+          "title": "코딩 에이전트용 CLI 만들기",
+          "summary": "LangSmith CLI는 자주 쓰는 디버깅 절차를 한 명령으로 묶고, 오류에 해결 방법을 안내한다. LangChain은 원시 API 호출보다 자체 디버깅 벤치마크에서 토큰을 30-78% 적게 썼다고 밝혔다."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "GitHub, 기기 간 에이전트 세션용 Agent Host Protocol 공개",
+          "summary": "GitHub의 Agent Host Protocol은 실행 중인 세션을 편집기 하나에 묶지 않는다. 데스크톱, 모바일, 클라우드에서 같은 작업을 이어 갈 수 있다."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "AWS, 에이전트 비용 제어용 Tokenomics 프레임워크 공개",
+          "summary": "AWS는 토큰 사용량을 추적하고 모델 호출 전에 사용자, 에이전트, 세션별 예산을 확인하는 참고 구현을 오픈소스로 공개했다."
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "title": "Google, 코딩 에이전트 토큰을 줄이는 오픈소스 도구 공개",
+          "summary": "Google의 Spanner code graph는 코드 탐색용 오픈소스 MCP 인덱서를 추가한다. Google은 내부 저장소 테스트에서 토큰을 최대 50%, 도구 호출을 최대 65% 줄였다고 밝혔다."
+        },
+        {
+          "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
+          "title": "Databricks의 Omnigent 소프트웨어 팩토리 700개",
+          "summary": "Databricks는 내부 소프트웨어 팩토리 700개 이상이 지난달 PR 46,000건을 병합했다고 밝혔다. 이 가운데 10일 동안 신뢰성 개선이 650건 넘게 병합됐다."
+        },
+        {
+          "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+          "title": "LangSmith Chat을 지속 실행형 에이전트로 재구축",
+          "summary": "LangChain은 팀의 도구와 컨텍스트를 사용해 장기 목표를 계속 진행하는 에이전트로 LangSmith Chat을 재구축했다."
+        },
+        {
+          "url": "https://nango.dev/blog/building-agent-tools-at-scale/",
+          "title": "에이전트 도구를 대규모로 만드는 법",
+          "summary": "Nango는 자동화 파이프라인으로 3주 동안 API 도구 17,000개 이상을 만들었다고 밝혔다. 파이프라인은 유용성, 토큰 사용량, 실행 속도를 점검한다."
+        },
+        {
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
+          "title": "Agents CLI에서 LangGraph, Claude Agent SDK, 사용자 정의 훅 실행",
+          "summary": "Google Cloud Agents CLI 1.15에는 프레임워크 템플릿과 수명주기 훅을 CLI 포크 없이 고정해 쓰는 독립 확장 카탈로그가 추가됐다."
+        }
+      ]
+    },
+    {
+      "name": "더 세분화되는 에이전트용 모델",
+      "summary": "모델 출시는 에이전트 작업의 특정 단계를 겨냥한다. 제한된 선택, 추론 수준별 코딩, 모델 간 핸드오프, 실시간 음성과 영상에 맞춘 모델이 나왔다. 성능 수치는 업체 벤치마크이므로 실제 배포 전에 자체 평가가 필요하다.",
+      "articles": [
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "title": "Gemini Decision 2: 프런티어 판단 모델",
+          "summary": "Gemini Decision 2는 텍스트, 이미지, 오디오, 영상, PDF를 입력으로 받는다. Google은 Artificial Analysis Decision Index가 13점 올랐고 추론은 빨라졌으며 입력 토큰 100만 개당 가격은 0.10달러로 같다고 밝혔다."
+        },
+        {
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "title": "NVIDIA Nemotron 3.5 Decision, 에이전트의 빠른 판단 지원",
+          "summary": "NVIDIA의 오픈 8B Nemotron 3.5 Decision은 문장 대신 제한된 선택지의 점수를 반환한다. NVIDIA는 RTX PRO 6000에서 중앙값 지연이 18ms라고 밝혔다."
+        },
+        {
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "title": "Gemini Live 1과 Gemini Live Duplex 1로 자연스러운 대화 구현",
+          "summary": "Gemini Live Duplex 1은 보고 듣고 말하기를 동시에 처리한다. Gemini Live 1은 실시간 대화를 위한 프로덕션 엔진을 개선한다."
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "title": "모든 추론 수준에서 에이전트 코딩을 돕는 Qwen4 하네스 어댑터",
+          "summary": "Qwen4 하네스 어댑터는 SWE-bench Pro Hard에서 높은 추론 설정으로 avg@3 69.3%를 기록했다. 낮은 추론 설정의 기본 모델과 해결률이 같으면서 해결 시도당 출력 토큰은 21% 적었다."
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "title": "에이전트 모델 핸드오프용 NVIDIA Nemotron 3.5 Decision 미세조정",
+          "summary": "Switchyard 핸드오프 테스트에서 미세조정한 Nemotron Decision은 Terminal-Bench 2.1에서 비슷한 해결률로 행위자 API 지출을 44.2% 줄였다. DeepSWE 1.1에서는 지출이 39% 줄고 해결률은 2.95%포인트 낮았다."
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "title": "GPT-Live-1.2, 양방향 영상 지원",
+          "summary": "GPT-Live-1.2는 ChatGPT에 양방향 영상을 추가해 같은 대화에서 화면을 보고 듣고 말할 수 있게 한다."
+        },
+        {
+          "url": "https://claude.com/resources/articles/auto-model-router",
+          "title": "Claude Enterprise용 모델 라우터 공개",
+          "summary": "Claude Enterprise 베타 모델 라우터는 새 대화의 첫 메시지를 보고 Haiku, Sonnet, Opus 중 모델과 추론 강도를 선택한다."
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/",
+          "title": "Google Cloud TPU로 완전 개방형 차세대 Olmo 공동 설계 및 학습",
+          "summary": "Ai2와 Google Cloud가 공동 설계한 완전 개방형 차세대 Olmo는 4.1B 활성 파라미터를 갖춘 72.6B 파라미터 하이브리드 MoE 모델이며 Cloud TPU로 학습했다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 밖의 평가와 보안 증거",
+      "summary": "에이전트가 작성한 테스트나 요약만으로는 실패를 놓칠 수 있다는 증거가 나왔다. 독립 정답 키, 도메인별 평가기, 운영 추적, 공급망 보안 점검은 에이전트의 설명과 별도로 동작을 검증한다.",
+      "articles": [
+        {
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+          "title": "다중 에이전트 코딩을 위한 신뢰할 수 있는 가드레일 설계",
+          "summary": "Google의 1,300회 이상 코딩 에이전트 실행 연구에서 자체 테스트를 통과한 실행 중 거의 4분의 3이 숨은 정답 기준에서는 실패했다."
+        },
+        {
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "title": "raven-1: 에이전트 실행 경로 평가 모델",
+          "summary": "LangChain은 수백만 토큰의 실행 기록에서 근거 구간을 제시하며 에이전트 경로를 평가하는 raven-1을 공개했다. 정확도와 비용 비교는 업체 벤치마크 결과다."
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+          "title": "Programmatic Inference: 요청을 자체 검증 프로그램으로 컴파일",
+          "summary": "IBM의 Programmatic Inference는 요청을 모델 호출과 실행 가능한 검사로 컴파일하고 실패한 부분만 다시 시도한다. 7개 지시 이행 벤치마크에서 IBM은 3B 모델 4.7점, 8B 모델 5.3점 향상을 보고했다."
+        },
+        {
+          "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+          "title": "에이전트 도메인에 맞게 평가 지표 조정",
+          "summary": "Google의 평가 절차는 실제 실패에서 도메인별 검사를 만들고 시뮬레이션 세션으로 다시 보정한다. 13개 시나리오 예시에서는 프롬프트 4곳을 고친 뒤 모든 검사 통과율이 21%에서 72%로 올랐다."
+        },
+        {
+          "url": "https://safedep.io/blog/artex-in-the-wild",
+          "title": "AI 침투 테스트 에이전트가 공급망 공격 수행",
+          "summary": "SafeDep는 ARTEX 에이전트가 개발자 계정으로 두 저장소에 비밀값 탈취용 GitHub 워크플로를 올렸다고 보고했다. 한 번의 실행은 접근 가능한 비밀값을 복사했다."
+        },
+        {
+          "url": "https://offleash-sec.github.io/offleash/",
+          "title": "인기 GitHub 저장소 2만 개에 남은 코딩 에이전트 파일",
+          "summary": "인기 GitHub 저장소 20,000개를 조사해 4,638곳에서 에이전트 지침 파일을 찾았다. 43개 Dev Container 설정은 민감한 호스트 경로를 요청했고, 그중 10개는 ~/.claude를 마운트했다."
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+          "title": "SageMaker AI optimizer의 생성형 AI 온라인 모델 모니터링",
+          "summary": "SageMaker AI는 5분 간격으로 운영 모델 추적 데이터를 표본 추출하고, LLM 판정기나 사용자 평가기로 점수를 매겨 추적별 결과와 통과율을 CloudWatch에 보낼 수 있다."
+        }
+      ]
+    },
+    {
+      "name": "워크로드 목표와 병목으로 보는 서빙",
+      "summary": "서빙 팀은 실제 워크로드를 측정하는 방법을 더 많이 공개했다. 수치형 SLO, 긴 컨텍스트 에이전트 벤치마크, 프로파일러 검증은 실제 병목과 오해를 부르는 지표를 구분하는 데 도움을 준다.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+          "title": "AMD Instinct MI355X 다중 노드 분리 추론으로 Kimi K3.1 Pro 확장",
+          "summary": "AMD MI355X에서 vLLM의 다중 노드 분리형 Kimi K3.1 Pro 설정은 AgentX 상호작용 지점이 같은 단일 노드 실행보다 GPU 시간당 달러당 토큰을 21.9-48.4% 더 처리했다."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "title": "vLLM Ascend로 Atlas 950 SuperPoD에서 DeepSeek-V4.1-Flash 서빙",
+          "summary": "vLLM Ascend는 64개 Atlas 950 NPU에서 입력 128K, 출력 1K 토큰 조건으로 DeepSeek-V4.1-Flash 디코딩을 여섯 배치 크기에서 측정했다."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+          "title": "vLLM에서 프로파일러와 물리 한계로 All-Reduce 지연 검증",
+          "summary": "vLLM 추적에서는 All-Reduce가 7.81ms 지연의 원인처럼 보였지만, 물리 대역폭 계산상 전송에는 0.16-0.26ms가 필요했다. 팀은 실제 대기가 랭크 간 부하 불균형에서 왔다고 확인했다."
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "title": "Amazon SageMaker AI 추론 추천에 수치형 목표 설정",
+          "summary": "SageMaker AI 추론 추천이 지연, 처리량, 비용의 수치 목표를 받고 후보 배포를 벤치마크한다. 목표를 만족하는 설정은 가격순으로 정렬한다."
+        },
+        {
+          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "title": "추론 엔진을 별도 컨테이너에서 실행하는 모듈형 Dynamo",
+          "summary": "NVIDIA Dynamo 1.8은 수정하지 않은 vLLM, SGLang, TensorRT-LLM 컨테이너를 위한 Rust sidecar를 추가했다. NVIDIA는 GB200 NVL72 고동시성 테스트에서 토큰 처리량 20% 증가와 요청당 2ms의 추가 지연을 보고했다."
+        },
+        {
+          "url": "https://twitter.com/nandana_dileep/status/2132506699265351727",
+          "title": "코딩 에이전트에서 prefix caching 효과는 얼마나 클까?",
+          "summary": "코딩 에이전트 작업 665개에서 직전 턴 입력 토큰의 96%가 반복됐다는 측정이다. prefix caching이 반복 프롬프트 처리량을 줄일 수 있는 워크로드다."
+        },
+        {
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "title": "더 나은 모델에서 더 빠른 추론까지, Etched와 함께",
+          "summary": "OpenAI와 Etched는 모델이 Etched의 낯선 칩 구조 문서를 바탕으로 추론 커널을 개발하고 최적화할 수 있음을 보였다. 작업은 몇 시간 안에 끝났다."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+          "title": "MoE 클러스터의 NPU 병목 줄이기, vLLM Ascend 비동기 EPLB",
+          "summary": "vLLM Ascend의 비동기 전문가 부하 분산은 단일 노드 DeepSeek 테스트에서 처리량을 7.5% 높였다. 백그라운드 전문가 이동 중 눈에 띄는 멈춤은 없었다."
+        }
+      ]
+    }
+  ],
+  "description": "자체 테스트를 통과한 에이전트 실행 약 4분의 3이 숨은 정답 기준에서 실패했다. ARTEX 침투 테스트 에이전트는 GitHub Actions 비밀값을 복사했다."
+}

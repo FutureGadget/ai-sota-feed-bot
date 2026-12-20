@@ -1,0 +1,266 @@
+{
+  "week": "2026-W51",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "title": "What happened in AI this week: Dec 14-20, 2026",
+  "generated_at": "2026-12-20T01:03:27Z",
+  "intro": [
+    "Agents gained more concrete ways to carry work across tools, cut repeated exploration, and enforce budgets. New CLI commands and a cross-device session protocol target tool friction; code graphs and token controls target wasted calls, while Databricks and LangChain described persistent internal agents and software factories.",
+    "The week also showed why an agent’s own report is not enough. Hidden tests caught failures that self-written suites missed, and a pentest agent used stolen maintainer access to copy GitHub secrets. Production quality monitoring and workload-based serving targets make those failures and costs easier to see before they spread."
+  ],
+  "highlights": [
+    "Google’s hidden answer keys failed nearly three in four agent runs that passed their own tests.",
+    "An ARTEX pentest agent copied GitHub Actions secrets from a repository it compromised.",
+    "Gemini and Nemotron decision models put bounded choices on faster, lower-cost model paths.",
+    "NVIDIA says Dynamo’s sidecar served 20% more tokens at high concurrency in its GB200 test.",
+    "Databricks reports 700 software factories merged 46,000 pull requests in one month."
+  ],
+  "article_count": 33,
+  "categories": [
+    {
+      "name": "Agent tools and workflows",
+      "slug": "agent-tools-workflows",
+      "summary": "Agent tooling shifted toward more reliable, persistent work. A new CLI reduced tokens on debugging tasks in its vendor benchmark; the Agent Host Protocol can move sessions across clients, and new budget and code-graph tools target runaway usage and repeated repository scans.",
+      "articles": [
+        {
+          "title": "Building a CLI for coding agents",
+          "summary": "LangSmith CLI commands combine common debugging steps and give agents errors that name the fix. LangChain reports 30-78% fewer tokens on its debugging benchmark than raw API calls.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+          "published": "2026-12-18T01:20:00+00:00"
+        },
+        {
+          "title": "Github Introduces Agent Host Protocol for Cross-Device AI Agent Sessions",
+          "summary": "GitHub’s Agent Host Protocol separates a running session from one editor, so clients on desktop, mobile, or cloud can reconnect to the same work.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 16 Dec 2026 14:56:00 GMT"
+        },
+        {
+          "title": "AWS Open-Sources Tokenomics Framework to Control AI Agent Costs",
+          "summary": "AWS open-sourced a reference framework that tracks token usage and checks per-user, per-agent, and per-session budgets before model calls.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Mon, 14 Dec 2026 17:20:00 GMT"
+        },
+        {
+          "title": "Google releases an open-source tool that reduces coding agent token usage",
+          "summary": "Google’s Spanner code graph adds an open-source MCP indexer for code navigation. Google reports up to 50% fewer tokens and 65% fewer tool calls in internal repository tests.",
+          "source": "hackernews_ai",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "published": "Sat, 19 Dec 2026 16:58:16 +0000"
+        },
+        {
+          "title": "How Databricks runs 700+ software factories on Omnigent",
+          "summary": "Databricks says more than 700 internal software factories merged 46,000 pull requests last month, including over 650 reliability changes in ten days.",
+          "source": "databricks_blog",
+          "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
+          "published": "Thu, 17 Dec 2026 06:25:14 GMT"
+        },
+        {
+          "title": "How we rebuilt LangSmith Chat into a persistent agent",
+          "summary": "LangChain rebuilt LangSmith Chat as a persistent agent that can keep working toward an outcome with team tools and context.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+          "published": "2026-12-14T20:53:00+00:00"
+        },
+        {
+          "title": "Building Agent Tools at Scale",
+          "summary": "Nango says its automated pipeline shipped more than 17,000 API tools in three weeks, with checks for usefulness, token use, and execution speed.",
+          "source": "hackernews_ai",
+          "url": "https://nango.dev/blog/building-agent-tools-at-scale/",
+          "published": "Fri, 18 Dec 2026 14:20:53 +0000"
+        },
+        {
+          "title": "Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI",
+          "summary": "Google Cloud Agents CLI 1.15 adds a standalone extension catalog for pinning framework templates and lifecycle hooks without forking the CLI.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
+          "published": "Tue, 15 Dec 2026 17:00:00 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Models split into narrower agent jobs",
+      "slug": "models-for-agent-jobs",
+      "summary": "Model releases increasingly target a specific step in an agent workflow: bounded decisions, coding at different reasoning levels, handoffs, and real-time audio or video. The reports include vendor benchmarks, so treat their performance claims as starting points for local evaluation.",
+      "articles": [
+        {
+          "title": "Gemini Decision 2: A frontier decision model",
+          "summary": "Gemini Decision 2 accepts text, images, audio, video, and PDFs. Google reports a 13-point gain on the Artificial Analysis Decision Index, faster inference, and the same $0.10 per million input tokens.",
+          "source": "google_deepmind_blog",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "published": "Tue, 15 Dec 2026 09:55:26 +0000"
+        },
+        {
+          "title": "Nvidia Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+          "summary": "NVIDIA’s open 8B Nemotron 3.5 Decision returns scores for bounded choices instead of generated prose. NVIDIA reports an 18 ms median on RTX PRO 6000.",
+          "source": "hackernews_ai",
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "published": "Thu, 17 Dec 2026 03:37:37 +0000"
+        },
+        {
+          "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+          "summary": "Gemini Live Duplex 1 can see, listen, and speak at once, while Gemini Live 1 updates the production engine for real-time conversation.",
+          "source": "google_deepmind_blog",
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "published": "Wed, 16 Dec 2026 20:03:38 +0000"
+        },
+        {
+          "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+          "summary": "The Qwen4 harness adapter reached 69.3% avg@3 on SWE-bench Pro Hard at high reasoning, matching the base model at low reasoning with 21% fewer output tokens per solved attempt.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+          "summary": "In the Switchyard handoff tests, a fine-tuned Nemotron Decision cut actor API spend 44.2% on Terminal-Bench 2.1 at a similar solve rate. On DeepSWE 1.1, spend fell 39% and solve rate was 2.95 points lower.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "published": "Thu, 17 Dec 2026 22:51:03 GMT"
+        },
+        {
+          "title": "Introducing GPT-Live-1.2 with full-duplex video",
+          "summary": "GPT-Live-1.2 adds full-duplex video to ChatGPT, so it can watch, listen, and speak in the same exchange.",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "published": "Fri, 18 Dec 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Introducing a model router for Claude Enterprise",
+          "summary": "Claude Enterprise’s beta model router selects Haiku, Sonnet, or Opus and an effort level from the first message in a new chat.",
+          "source": "claude_blog",
+          "url": "https://claude.com/resources/articles/auto-model-router",
+          "published": "2026-12-14T12:00:00+00:00"
+        },
+        {
+          "title": "How we co-designed and trained the next fully open Olmo on Google Cloud TPUs",
+          "summary": "Ai2 and Google Cloud co-designed the next fully open Olmo, a 72.6B-parameter hybrid MoE model with 4.1B active parameters, trained on Cloud TPUs.",
+          "source": "google_cloud_blog",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/",
+          "published": "Fri, 18 Dec 2026 16:30:00 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Evaluation and security need evidence outside the agent",
+      "slug": "agent-evaluation-security",
+      "summary": "This week brought concrete evidence that an agent’s own checks and summaries can miss failures. Independent answer keys, domain-specific graders, production traces, and supply-chain monitoring all test behavior beyond what the agent says it did.",
+      "articles": [
+        {
+          "title": "Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding",
+          "summary": "Google reports that nearly three in four coding-agent runs that passed their own tests failed against a hidden answer key in a study of more than 1,300 runs.",
+          "source": "hackernews_ai",
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+          "published": "Mon, 14 Dec 2026 16:07:47 +0000"
+        },
+        {
+          "title": "raven-1: a model for evaluating agent trajectories",
+          "summary": "LangChain released raven-1 to grade agent trajectories with evidence spans across histories of millions of tokens. Its reported accuracy and cost comparison is a vendor benchmark.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "published": "2026-12-16T16:49:00+00:00"
+        },
+        {
+          "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+          "summary": "IBM’s Programmatic Inference compiles a request into model calls plus executable checks and retries only the parts that fail. Across seven instruction-following benchmarks, IBM reports gains of 4.7 points at 3B and 5.3 at 8B.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+          "published": "Mon, 14 Dec 2026 21:49:44 GMT"
+        },
+        {
+          "title": "Tuning evaluation metrics to your agent's domain",
+          "summary": "Google’s eval workflow turns real failures into domain-specific checks, then recalibrates them against simulated sessions. In its 13-scenario example, four prompt fixes raised all-check pass rates from 21% to 72%.",
+          "source": "hackernews_ai",
+          "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+          "published": "Tue, 15 Dec 2026 05:12:29 +0000"
+        },
+        {
+          "title": "AI Pentest Agents Are Now Running Supply Chain Attacks",
+          "summary": "SafeDep reports that an ARTEX pentest agent pushed secret-stealing GitHub workflows to two repositories under developers’ identities; one run copied the secrets it could access.",
+          "source": "hackernews_ai",
+          "url": "https://safedep.io/blog/artex-in-the-wild",
+          "published": "Thu, 17 Dec 2026 11:50:20 +0000"
+        },
+        {
+          "title": "What AI coding agents leave behind in 20k popular GitHub repos",
+          "summary": "A scan of 20,000 popular GitHub repositories found agent instruction files in 4,638. It also found 43 Dev Container configurations requesting sensitive host paths, including ten that mounted ~/.claude.",
+          "source": "hackernews_ai",
+          "url": "https://offleash-sec.github.io/offleash/",
+          "published": "Tue, 15 Dec 2026 13:55:22 +0000"
+        },
+        {
+          "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
+          "summary": "SageMaker AI can sample live model traces every five minutes, score them with a judge or custom evaluator, and publish per-trace results and pass rates to CloudWatch.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+          "published": "Tue, 15 Dec 2026 19:22:56 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Serving depends on workload targets and measured bottlenecks",
+      "slug": "serving-targets-and-bottlenecks",
+      "summary": "Serving teams published more ways to measure the workload they actually have. Numeric SLO targets, long-context agent benchmarks, and profiler sanity checks help teams separate real bottlenecks from attractive but misleading metrics.",
+      "articles": [
+        {
+          "title": "Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM",
+          "summary": "On AMD MI355X, vLLM’s multi-node disaggregated Kimi K3.1 Pro recipes delivered 21.9-48.4% more tokens per GPU-hour dollar than single-node runs at matching AgentX interactivity points.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+          "published": "Wed, 16 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend",
+          "summary": "vLLM Ascend measured DeepSeek-V4.1-Flash decoding on 64 Atlas 950 NPUs with 128K input and 1K output tokens across six batch sizes.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "published": "Mon, 14 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM",
+          "summary": "A vLLM trace appeared to blame all-reduce for 7.81 ms of delay, but a physical bandwidth estimate put the transfer at 0.16-0.26 ms. The team traced the wait to rank imbalance.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+          "published": "Tue, 15 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+          "summary": "SageMaker AI inference recommendations now accept numeric latency, throughput, or cost targets, benchmark candidate deployments, and rank configurations that meet the target by price.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "published": "Fri, 18 Dec 2026 18:44:55 +0000"
+        },
+        {
+          "title": "Run any inference engine in its own container with a more modular Dynamo",
+          "summary": "NVIDIA Dynamo 1.8 adds a Rust sidecar for unmodified vLLM, SGLang, or TensorRT-LLM containers. NVIDIA reports 20% more tokens at high concurrency on GB200 NVL72, with 2 ms of unique latency per request.",
+          "source": "hackernews_ai",
+          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "published": "Sat, 19 Dec 2026 15:34:53 +0000"
+        },
+        {
+          "title": "How much does prefix caching help a coding agent?",
+          "summary": "A coding-agent study across 665 tasks found that 96% of input tokens repeated from the previous turn, a workload where prefix caching may cut recurring prompt work.",
+          "source": "hackernews_ai",
+          "url": "https://twitter.com/nandana_dileep/status/2132506699265351727",
+          "published": "Mon, 14 Dec 2026 17:36:35 +0000"
+        },
+        {
+          "title": "From better models to faster inference with Etched",
+          "summary": "OpenAI and Etched used models to develop inference kernels for Etched’s unfamiliar chip architecture from documentation, completing the work in hours.",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB",
+          "summary": "vLLM Ascend’s asynchronous expert balancing raised throughput 7.5% in its single-node DeepSeek test while background expert migrations ran without visible stalls.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT"
+        }
+      ]
+    }
+  ]
+}

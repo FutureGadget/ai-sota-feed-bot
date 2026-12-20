@@ -1,0 +1,202 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/weekly/2026-W51",
+  "source_hash": "306fdc69e7ee16ca98c6ecb61dad09b5116a32f6f2283eada6cd089b465ecdef",
+  "translated_at": "2026-12-20T01:32:09Z",
+  "model": "manual-editorial-translation",
+  "review_status": "machine",
+  "title": "12月14–20日 AI 每週回顧：代理自我測試仍會失靈",
+  "intro": [
+    "AI 代理本週多了跨工具延續工作、減少重複搜尋及限制預算的具體功能。新 CLI 和跨裝置工作階段通訊協定減少工具操作的阻力，程式碼圖譜與 token 控制則鎖定無效呼叫。Databricks 和 LangChain 也分享了內部軟體工廠及常駐代理的運作方式。",
+    "本週也證明代理自己的報告並不足夠。隱藏測試找出代理自寫測試漏掉的錯誤，滲透測試代理則利用遭竊的維護者權限複製 GitHub 機密。正式環境品質監控和依工作負載設定的服務目標，能在問題與成本擴大前協助發現。"
+  ],
+  "highlights": [
+    "近四分之三通過自身測試的代理執行，仍未通過 Google 的隱藏答案檢查。",
+    "ARTEX 滲透測試代理從遭入侵的儲存庫複製 GitHub Actions 機密。",
+    "Gemini 和 Nemotron 判斷模型以更快、更低成本處理代理的有限選項。",
+    "NVIDIA 表示，Dynamo sidecar 在 GB200 高併發測試中多處理 20% token。",
+    "Databricks 表示，700 個軟體工廠一個月合併 46,000 個 pull request。"
+  ],
+  "categories": [
+    {
+      "name": "代理工具與工作流程",
+      "summary": "代理工具開始支援更可靠、可持續的工作。新 CLI 在開發商的除錯基準測試中減少 token，Agent Host Protocol 可在多種用戶端延續工作階段，程式碼圖譜和 token 預算功能則瞄準多餘呼叫。",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+          "title": "打造程式撰寫代理專用 CLI",
+          "summary": "LangSmith CLI 把常見除錯步驟整合成指令，錯誤訊息也會指出修正方式。LangChain 表示，在自家除錯基準測試中，這些指令比直接呼叫 API 少用 30-78% token。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "GitHub 推出跨裝置代理工作階段協定",
+          "summary": "GitHub 的 Agent Host Protocol 將執行中的工作階段從單一編輯器分離。桌面、手機或雲端用戶端都能接續同一項工作。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "AWS 開源 Tokenomics 框架控管 AI 代理成本",
+          "summary": "AWS 開源參考實作，會追蹤 token 用量，並在呼叫模型前檢查使用者、代理和工作階段預算。"
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "title": "Google 開源工具減少程式撰寫代理 token 用量",
+          "summary": "Google 的 Spanner code graph 開源 MCP 索引工具，可協助瀏覽程式碼。Google 表示，內部儲存庫測試最多減少 50% token 和 65% 工具呼叫。"
+        },
+        {
+          "url": "https://www.databricks.com/blog/how-databricks-runs-700-software-factories-omnigent",
+          "title": "Databricks 如何用 Omnigent 執行 700 多個軟體工廠",
+          "summary": "Databricks 表示，700 多個內部軟體工廠上個月合併 46,000 個 pull request，其中十天內合併超過 650 個可靠性改進。"
+        },
+        {
+          "url": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
+          "title": "LangChain 將 LangSmith Chat 重建為常駐代理",
+          "summary": "LangChain 把 LangSmith Chat 重建為常駐代理，可運用團隊工具和上下文持續完成目標。"
+        },
+        {
+          "url": "https://nango.dev/blog/building-agent-tools-at-scale/",
+          "title": "大規模打造代理工具",
+          "summary": "Nango 表示，其自動化流程三週內推出超過 17,000 個 API 工具。流程會檢查工具實用性、token 用量和執行速度。"
+        },
+        {
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
+          "title": "在 Agents CLI 執行 LangGraph、Claude Agent SDK 和自訂 hook",
+          "summary": "Google Cloud Agents CLI 1.15 新增獨立擴充目錄，團隊可固定使用框架範本和生命週期 hook，不必 fork CLI。"
+        }
+      ]
+    },
+    {
+      "name": "模型鎖定代理的特定任務",
+      "summary": "新模型各自鎖定代理工作中的特定步驟，包括有限選項判斷、不同推理強度的程式撰寫、模型交接，以及即時音訊或影片。這些效能數字來自供應商基準測試，部署前仍應以自身工作負載評估。",
+      "articles": [
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "title": "Gemini Decision 2：前沿判斷模型",
+          "summary": "Gemini Decision 2 可接收文字、圖片、音訊、影片和 PDF。Google 表示，Artificial Analysis Decision Index 提升 13 點、推論速度更快，輸入 token 每百萬個仍為 0.10 美元。"
+        },
+        {
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "title": "NVIDIA Nemotron 3.5 Decision 為 AI 代理快速判斷",
+          "summary": "NVIDIA 開源的 8B Nemotron 3.5 Decision 會替有限選項評分，不產生一般文字。NVIDIA 表示，在 RTX PRO 6000 上的延遲中位數為 18 ms。"
+        },
+        {
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "title": "Gemini Live 1 與 Gemini Live Duplex 1 推進自然對話",
+          "summary": "Gemini Live Duplex 1 可同時看、聽、說，Gemini Live 1 則更新即時對話的正式服務引擎。"
+        },
+        {
+          "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+          "title": "各種推理強度都能用的 Qwen4 代理程式撰寫 adapter",
+          "summary": "Qwen4 harness adapter 在 SWE-bench Pro Hard 高推理強度設定下 avg@3 達 69.3%。解題率與低推理強度的基礎模型相同，每次成功嘗試少用 21% 輸出 token。"
+        },
+        {
+          "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+          "title": "微調 NVIDIA Nemotron 3.5 Decision 以交接代理工作",
+          "summary": "Switchyard 交接測試中，微調後的 Nemotron Decision 在 Terminal-Bench 2.1 維持相近解題率，行動模型 API 支出減少 44.2%。在 DeepSWE 1.1，支出減少 39%，解題率低 2.95 個百分點。"
+        },
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "title": "GPT-Live-1.2 加入全雙工影片",
+          "summary": "GPT-Live-1.2 為 ChatGPT 加入全雙工影片，讓它能在同一段對話中觀看、聆聽和說話。"
+        },
+        {
+          "url": "https://claude.com/resources/articles/auto-model-router",
+          "title": "Claude Enterprise 推出模型路由器",
+          "summary": "Claude Enterprise 的模型路由器目前為 beta 版，會根據新對話的第一則訊息，選擇 Haiku、Sonnet 或 Opus 及推理強度。"
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/",
+          "title": "在 Google Cloud TPU 共同設計並訓練全開放 Olmo",
+          "summary": "Ai2 和 Google Cloud 共同設計下一代全開放 Olmo。這款混合式 MoE 模型有 72.6B 個參數和 4.1B 個啟用參數，並以 Cloud TPU 訓練。"
+        }
+      ]
+    },
+    {
+      "name": "評估與資安需要獨立證據",
+      "summary": "本週出現具體證據，顯示代理自行撰寫的測試和摘要可能漏掉錯誤。獨立答案、領域專用評估器、正式環境追蹤紀錄和供應鏈監控，都能在代理自述之外檢查實際行為。",
+      "articles": [
+        {
+          "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+          "title": "為多代理程式撰寫建立可靠防護機制",
+          "summary": "Google 研究超過 1,300 次程式撰寫代理執行，發現近四分之三通過自身測試的執行，仍未通過隱藏答案檢查。"
+        },
+        {
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "title": "raven-1：評估代理工作軌跡的模型",
+          "summary": "LangChain 推出 raven-1，可在數百萬 token 的代理工作軌跡中指出評估依據。準確度和成本比較來自供應商基準測試。"
+        },
+        {
+          "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+          "title": "Programmatic Inference：將需求編譯成可自我驗證程式",
+          "summary": "IBM 的 Programmatic Inference 把需求編譯成模型呼叫和可執行檢查，只重試未通過的部分。在七項指令遵循基準測試中，IBM 表示 3B 模型提升 4.7 點，8B 提升 5.3 點。"
+        },
+        {
+          "url": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+          "title": "依代理領域調整評估指標",
+          "summary": "Google 的評估流程把實際失敗轉為領域專用檢查，再以模擬工作階段校準。在 13 個情境的範例中，四項提示詞修改使全部檢查通過率從 21% 升到 72%。"
+        },
+        {
+          "url": "https://safedep.io/blog/artex-in-the-wild",
+          "title": "AI 滲透測試代理發動供應鏈攻擊",
+          "summary": "SafeDep 表示，ARTEX 代理以開發者身分將竊取機密的 GitHub workflow 推送到兩個儲存庫。一次執行成功複製了它可存取的機密。"
+        },
+        {
+          "url": "https://offleash-sec.github.io/offleash/",
+          "title": "2 萬個熱門 GitHub 儲存庫中的程式撰寫代理檔案",
+          "summary": "調查 20,000 個熱門 GitHub 儲存庫後，在 4,638 個找到代理指令檔。另有 43 個 Dev Container 設定要求存取敏感主機路徑，其中十個掛載了 ~/.claude。"
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+          "title": "SageMaker AI optimizer 線上監控生成式 AI 模型",
+          "summary": "SageMaker AI 可每五分鐘抽樣正式環境模型追蹤紀錄，以內建評審或自訂評估器評分，並把每筆結果和通過率送到 CloudWatch。"
+        }
+      ]
+    },
+    {
+      "name": "服務效能取決於負載目標與瓶頸",
+      "summary": "服務團隊公布更多符合實際工作負載的測量方式。數值 SLO、長上下文代理基準測試和效能分析器檢查，有助區分真正瓶頸與容易誤判的指標。",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x",
+          "title": "在 AMD Instinct MI355X 多節點部署 vLLM 擴展 Kimi K3.1 Pro",
+          "summary": "在 AMD MI355X 上，vLLM 的多節點分離式 Kimi K3.1 Pro 設定，在相同 AgentX 互動負載下，每 GPU 小時每美元處理的 token 比單節點多 21.9-48.4%。"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "title": "使用 vLLM Ascend 在 Atlas 950 SuperPoD 服務 DeepSeek-V4.1-Flash",
+          "summary": "vLLM Ascend 在 64 個 Atlas 950 NPU 上測量 DeepSeek-V4.1-Flash 解碼，輸入 128K、輸出 1K token，並測試六種批次大小。"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+          "title": "以實體限制檢查 vLLM profiler 的 All-Reduce 歸因",
+          "summary": "vLLM 追蹤紀錄看似顯示 All-Reduce 延遲 7.81 ms，但實體頻寬估算的傳輸時間只有 0.16-0.26 ms。團隊追查後發現，等待來自 rank 負載不均。"
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "title": "Amazon SageMaker AI 推論建議新增數值目標",
+          "summary": "SageMaker AI 推論建議現在接受延遲、吞吐量或成本的數值目標，會測試候選部署，並依價格排序符合目標的設定。"
+        },
+        {
+          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "title": "模組化 Dynamo 可在獨立容器執行各種推論引擎",
+          "summary": "NVIDIA Dynamo 1.8 新增 Rust sidecar，可搭配未修改的 vLLM、SGLang 或 TensorRT-LLM 容器。NVIDIA 表示，GB200 NVL72 高併發測試的 token 處理量增加 20%，每次請求多 2 ms 延遲。"
+        },
+        {
+          "url": "https://twitter.com/nandana_dileep/status/2132506699265351727",
+          "title": "prefix caching 對程式撰寫代理有多少幫助？",
+          "summary": "一項涵蓋 665 個程式撰寫代理任務的研究發現，96% 輸入 token 會在下一輪重複。這類工作負載可能從 prefix caching 減少重複提示詞處理中受益。"
+        },
+        {
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "title": "與 Etched 合作，以更好的模型加速推論",
+          "summary": "OpenAI 和 Etched 展示模型如何根據 Etched 陌生晶片架構的文件，開發並最佳化推論 kernel。整個工作只花了數小時。"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+          "title": "vLLM Ascend 非同步 EPLB 避免 MoE 叢集 NPU 壅塞",
+          "summary": "vLLM Ascend 的非同步專家負載平衡，在單節點 DeepSeek 測試中提升 7.5% 吞吐量。背景專家遷移期間沒有明顯停頓。"
+        }
+      ]
+    }
+  ],
+  "description": "近四分之三通過自身測試的代理執行，仍未通過隱藏答案檢查。ARTEX 滲透測試代理從遭入侵的儲存庫複製了 GitHub Actions 機密。"
+}
