@@ -8,11 +8,11 @@ solutions: [cost-controls, context-compaction, agent-orchestration]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-11-27
+updated: 2026-12-20
 themes:
   - key: harness-and-context
     title: Harness, environment, and topology drive the per-step bill
-    summary: What the harness re-sends, fetches, and repeats each turn sets most of the bill; tool-instruction tuning, environment cleanup, batching, and replaying stable jobs as code beat model swaps.
+    summary: What the harness re-sends, fetches, and repeats each turn sets most of the bill; tool-instruction tuning, environment cleanup, graph-indexed code retrieval, batching, and replaying stable jobs as code beat model swaps.
   - key: trimming-context
     title: Trimming context and reasoning without breaking the task
     summary: Validated compaction and judged token-waste pruning cut 40-50% of tokens, but naive truncation, dropped protocol messages, and shorter outputs can raise total task cost.
@@ -55,7 +55,8 @@ Teams pull four levers, roughly in order of payoff:
   across 66 LLMs, generic routers rarely beat the single best model.
 - **Shrink what the agent re-reads.** Validated compaction, tighter tool
   instructions, leaner fetched content, and batching independent tasks into
-  one verified request attack the per-step bill. Naive
+  one verified request attack the per-step bill. Code graphs can replace
+  repeated repository scans with targeted symbol and call-path queries. Naive
   truncation backfires: agents re-fetch what was cut.
 - **Downshift with guardrails.** Boundary contracts and harness tuning let
   cheap models match frontier runs at several times lower cost.

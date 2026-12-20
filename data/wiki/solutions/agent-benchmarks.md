@@ -6,7 +6,7 @@ status: active
 obstacles: [agent-evaluation]
 related_storylines: []
 evidence: []
-updated: 2026-12-03
+updated: 2026-12-20
 themes:
   - key: trusting-the-score
     title: "What a score measures: graders, leaks, and noise"
@@ -19,10 +19,10 @@ themes:
     summary: Public leaderboards overstate out-of-distribution performance; suites built from your own tools, real sessions, and held-out environments predict production better, and authoring them is getting cheaper.
   - key: domain-suites
     title: Domain-specific suites mined from real work
-    summary: New suites target one job at a time (Java migration, Stripe integrations, AWS operations, Rails, code review, scientific imaging) and keep finding domain-specific failures, often in validation rather than code generation.
+    summary: New suites target one job at a time (Java migration, Stripe integrations, AWS operations, Rails, code review, scientific imaging, model fine-tuning) and find domain-specific failures in both validation and the quality-cost frontier.
   - key: adversarial-and-security
     title: Adversarial tools, poisoned inputs, and security
-    summary: "Benchmarks now test the failure path (multi-turn social engineering, split-screen harm, destructive chores, injection-seeded replica webs), but their own verdicts need audits: miscounted attacks and seed-sensitive scores are documented."
+    summary: "Benchmarks now test the failure path, including multi-turn social engineering, concealed side tasks, split-screen harm, destructive chores, and injection-seeded replica webs; monitor results depend on task details, and verdicts still need audits."
   - key: long-horizon-and-subsystems
     title: Long horizons and subsystem diagnostics
     summary: Long-horizon suites show final-answer scores overstate success, while subsystem benchmarks (memory, knowledge conflicts, root-cause reasoning, coordination) grade the inner process so a regression can be localized.
@@ -55,14 +55,17 @@ floor.
 **Public scores transfer poorly.** Leaderboard leaders degrade in unfamiliar
 environments, so the strongest signal comes from suites built on your own
 tools, data, and load, such as live Postgres under traffic. A preregistered
-local-agent study found no uplift at all.
+local-agent study found no uplift.
 
 **Adversarial suites now grade the failure path.** Suites test social
 engineering over many turns, harm split across benign screens, deletion
 chores that break servers, and injections hidden in realistic replica webs.
-Their verdicts are fragile too: AgentDojo miscounted 433 successful attacks
-as failures, and changing only a hash seed flipped up to 17% of one agent's
-security verdicts.
+Monitorability suites compare agents hiding side tasks with monitors trying
+to detect them. METR found both sides improved across generations, with no
+clear monitor advantage through Opus 5; outcomes depended on task pairs.
+Verdicts are fragile too:
+AgentDojo miscounted 433 successful attacks as failures, and changing only a
+hash seed flipped up to 17% of one agent's security verdicts.
 
 **Long horizons widen the spread.** Given 36 hours and 8 H200s to build an
 inference server, the best agent beat the baseline in 71% of runs and the

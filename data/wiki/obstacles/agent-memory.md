@@ -8,20 +8,20 @@ solutions: [vector-kb, context-compaction]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-12-07
+updated: 2026-12-20
 themes:
   - key: architectures
     title: Tiered and lifecycle memory architectures
     summary: Working, episodic, and long-term tiers are settled practice, now shipped as products on existing infrastructure, with newer work treating memory as a lifecycle of writing, scoping, consolidating, and forgetting.
   - key: local-first-stores
     title: "Build vs. buy: managed services and developer-owned stores"
-    summary: Managed memory services compete with a crowded wave of local-first, single-file stores that often retrieve with BM25 plus vectors and no LLM in the loop.
+    summary: Managed memory services compete with local-first stores, from BM25-plus-vector retrieval to hash-checked work caches that preserve source evidence without an online LLM.
   - key: shared-memory
     title: Sharing memory across agents, isolating it between users
     summary: One memory now serves many agents and tools, which raises write-conflict and organization questions and forces per-user scoping so context doesn't leak between callers.
   - key: recall-and-curation
     title: What to write, when to revoke, how to recall
-    summary: Similarity recall misses logically relevant and stale-but-superseded facts, so the work is shifting to revocation, write-time curation, and recall that reasons over the store.
+    summary: Similarity recall misses logically relevant and stale-but-superseded facts, so work is shifting to revocation, write-time curation, task-value estimates from trajectories, and recall that reasons over the store.
   - key: memory-integrity
     title: Poisoned, hidden, and sycophantic memory
     summary: Persistent memory is a persistent attack surface; poisoned facts, concealed injections, forged reasoning, and sycophancy all pass through the write path.
@@ -50,7 +50,10 @@ append-only stores keep stale facts alive; one study found a memory without
 revocation scores below no memory at all. Instruction files like `CLAUDE.md`
 show the write-side version: they grow because deleting a rule is riskier than
 adding one. A stricter write gate is emerging: admit a lesson only after a
-passing check verifies it.
+passing check verifies it. For recurring workflows, trajectory-grounded value
+estimators now score a memory by its measured contribution to downstream task
+utility. A local-first work-cache prototype pins source excerpts and tool
+evidence to dependency hashes, reporting lower token use in paired trials.
 
 **Build vs. buy is splitting the market.** Managed services sit beside a
 crowded wave of local-first, single-file stores. Several of the latter

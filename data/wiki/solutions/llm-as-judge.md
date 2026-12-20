@@ -6,7 +6,7 @@ status: active
 obstacles: [agent-evaluation]
 related_storylines: []
 evidence: []
-updated: 2026-11-24
+updated: 2026-12-20
 themes:
   - key: structured-verdicts
     title: From a 1-5 score to structured, trace-level verdicts
@@ -16,7 +16,7 @@ themes:
     summary: Small fine-tuned judges, encoder classifiers, and shared-backbone heads cut judge cost and latency by one to two orders of magnitude.
   - key: trusting-the-judge
     title: Auditing the judge, the rubric, and whether you need one
-    summary: Judges carry position, verbosity, and language bias and flip verdicts between runs; calibrate against human labels or replace the judge with a deterministic check.
+    summary: Judges carry position, verbosity, language, and tone bias and flip verdicts between runs; weak prompt controls can help, but strong constraints may harm reasoning, so calibrate against human labels or use deterministic checks.
   - key: scoring-design
     title: "The rubric and scale are part of the judge"
     summary: Flipping score anchors, narrowing or shifting the scale, or small prompt edits move verdicts on unchanged criteria, and LLM-written rubrics can be wrong; fix the scheme and average both anchor directions.
@@ -44,12 +44,14 @@ too expensive, so teams fine-tune small open judges on their own failure
 clusters (about 1/100th the cost) or swap the generative judge for encoder
 classifiers that score many signals in one pass.
 
-**Trust is the open problem.** Judges show position, verbosity, language, and
-self-preference bias that raw accuracy hides, even when grading against an
-answer key, and zero-temperature judges still flip verdicts. The working
-practice: validate the judge against held-out human labels, ensemble cheap
-judges to cut false positives, and use a deterministic check instead of a
-judge whenever the task allows one.
+**Trust is the open problem.** Judges show position, verbosity, language,
+self-preference, and tone bias that raw accuracy hides, even when grading
+against an answer key, and zero-temperature judges still flip verdicts. One
+controlled ranking study found weak prompt controls improved consistency
+across tested models, while stronger constraints often hurt performance. The
+working practice: validate the judge against held-out human labels, ensemble
+cheap judges to cut false positives, and use a deterministic check instead of
+a judge whenever the task allows one.
 
 **One error rate does not transfer.** A judge threshold validated in one
 language or on one agent can exceed its error target on another, and a single

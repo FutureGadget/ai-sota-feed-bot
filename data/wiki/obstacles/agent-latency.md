@@ -8,20 +8,20 @@ solutions: [speculative-decoding, context-compaction]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-11-25
+updated: 2026-12-20
 themes:
   - key: agent-traffic
     title: Scheduling, batching, and routing for agent-shaped traffic
     summary: Agent traffic is bursty, long-context, and cache-heavy; session-aware scheduling, learned batching, and routing inside the serving layer beat chat-tuned defaults, and the levers compound when tuned together.
   - key: kv-state
     title: "KV state: compress it, offload it, shard it, reuse it"
-    summary: Moving the agent's growing KV state is the bottleneck; quantization, shared RAM/NVMe tiers, context parallelism, and prefix-aware routing cut it, but reuse outside a clean prefix needs repair.
+    summary: Moving the agent's growing KV state is the bottleneck; quantization, shared RAM/NVMe tiers, context parallelism, prefix-aware routing, and graph-based sparse retrieval cut it, but reuse and locality need workload checks.
   - key: engine-architecture
     title: Disaggregated and specialized serving engines
-    summary: Engines now split serving by phase (prefill/decode) and by compute type (attention/FFN), add hardware-specific kernels, and are what large deployers run in production.
+    summary: Engines split serving by phase and compute type, add hardware-specific kernels, and can pool GPU generations only after verifying numerical parity and throughput.
   - key: day-0-support
     title: Day-0 serving for new models and hardware
-    summary: New open-weight models and accelerators get quantized, speculative, disaggregated serving at launch, followed by steady per-release kernel gains of a few percent per token.
+    summary: New open-weight models and accelerators get quantized, speculative, disaggregated serving at launch, but novel multimodal heads can require per-request state plumbing and disable established engine features.
   - key: less-work-per-step
     title: "Less work per step: small models, shorter prompts, faster drafting"
     summary: Latency-first small models, learned prompt compression, protocol-aware trimming, and better speculative drafting cut decode work; trimming below half the context budget sharply raises failure.
@@ -48,19 +48,20 @@ rebuilt for that shape: session-aware scheduling, routing inside the serving
 layer, co-scheduling inference with tool environments (10-65% faster batch
 completion), and systems that retune themselves online to live traffic.
 
-**The bottleneck is moving KV state, not FLOPs.** The context grows every
-step, and streaming it back is bandwidth-bound. Four answers compete:
-compress the cache (now losslessly, at 0.71x size), offload it to shared RAM
-and NVMe tiers (AMD reports NVMe within 1% of DRAM throughput), shard it
-across GPUs, or reuse it through prefix-aware routing. Reuse has a sharp
-edge: once reused text sits mid-prompt, an unrepaired cache can score worse
-than none.
+**KV state is bandwidth bound.** As contexts grow, teams compress, offload to
+RAM or NVMe, shard across GPUs, or route requests to reuse prefixes.
+Graph-based sparse attention is another option: CommunityKV reports near-full
+LongBench quality at 1.55-1.71x faster long-context decoding, but adds
+prefill cost and needs periodic repartitioning. Reuse outside an exact prefix
+still needs repair.
 
-**Engines are specializing, and tuning is measured.** Disaggregation splits
-serving by phase and by compute type. New models get tuned serving on day 0,
-then per-release kernel gains of a few percent per token. Measured config
-search beat expert vLLM settings by 1.5-2.3x, with a different winner per
-model, so defaults are a starting point, not an answer.
+**Engines specialize, and tuning is measured.** Disaggregation splits serving
+by phase and compute type. New models get tuned serving at launch, then
+per-release kernel gains. Novel multimodal heads can require state across
+prefill, decode, and preemption while limiting compilation, prefix caching,
+or parallelism. A vendor-reported RL test aligned GB200 and H200 outputs
+bit-for-bit but cut throughput 68-70% on tested Hopper SKUs. Measured config
+search beat expert vLLM settings by 1.5-2.3x, so defaults are only a start.
 
 **Doing less work per step** is the other lever: small latency-first models,
 learned prompt compression, sparse attention, and better speculative

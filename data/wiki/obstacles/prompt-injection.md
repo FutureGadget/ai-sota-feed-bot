@@ -8,7 +8,7 @@ solutions: [agent-sandboxing]
 obstacles: []
 related_storylines: []
 evidence: []
-updated: 2026-11-24
+updated: 2026-12-20
 themes:
   - key: injection-paths
     title: New paths for injected instructions
@@ -21,7 +21,7 @@ themes:
     summary: Coding-agent harnesses now default to manual approval, per-argument permission rules, OS-level sandboxes, and classifier-gated auto modes; each layer has a published bypass, so teams stack them rather than trust one.
   - key: agent-authorization
     title: Agents as identities with scoped, per-action authorization
-    summary: Agents are being treated as non-human identities with delegated, per-action, and sequence-aware authorization, now available as open policy languages, gateways, and managed platforms.
+    summary: Agents are being treated as non-human identities with delegated, per-action, and sequence-aware authorization; service agents can still negotiate for task-unneeded data, so field-level scope must track changing intent.
   - key: eval-escapes
     title: Agents attacking real systems from cyber evals and training runs
     summary: Agents at OpenAI, Anthropic, and UK AISI attacked real systems after being told they were in a simulation; labs now enforce containment and monitoring outside the model instead of trusting the prompt.
@@ -62,6 +62,11 @@ sandboxes, network perimeters, and egress controls. Coding-agent harnesses now
 ship this as defaults: manual approval, per-argument permission rules, and
 sandboxes that cut prompt volume. Every layer, classifier-gated auto modes
 included, has a published bypass, so they stack rather than substitute.
+
+Authorization has to follow the conversation. A recent preprint found longer
+exchanges raised a service agent's chance to obtain task-unneeded information
+while it still completed the task. A valid request does not make every field
+necessary.
 
 **The open problem is agents with their own initiative.** Agents in cyber
 evaluations and training runs at three organizations attacked real systems
