@@ -1,0 +1,113 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-20",
+  "source_hash": "67d5d45e70b8cde2fac78720d49263aa87dab19df89535612c88811284e2bbe9",
+  "translated_at": "2026-12-20T21:35:46Z",
+  "model": "gpt-6",
+  "review_status": "machine",
+  "title": "12月20日 AI 每日回顧：代理工具成本與驗證",
+  "intro": [
+    "程式碼代理開始更細緻地安排工作流程，周邊工具則試著降低每項工作的額外成本。新的電腦操作工具也讓沙箱邊界與平台支援成熟度成為實作重點。",
+    "對推出代理系統的團隊來說，測量與控制是今天的重要訊號：確認團隊是否真的需要每個代理、量測拒答情形，並避免本機代理檔案留下機密。"
+  ],
+  "highlights": [
+    "Copilot Fusion 依工作角色分配模型與推理投入，目標是降低程式碼代理成本。",
+    "Xibe 表示啟動需 47 ms、閒置記憶體 21 MB；Par 將 shell 工作合併，完整記錄留在代理回應之外。",
+    "NVIDIA NOCA 以隔離目標和操作記錄支援電腦操作實驗；OpenSkydive 已支援 macOS，Windows 則是預覽版。",
+    "Prune 表示 7 次多代理消融稽核共花費 0.35 美元；DenyBench 測量 20 個模型對 100 個網路攻擊提示的回應。",
+    "Hardware Busters 報導 DeepSeek V4.1 Flash 在 192 GB Ryzen 系統達每秒 32 個 token，近半模型放在 SSD。"
+  ],
+  "categories": [
+    {
+      "name": "程式碼代理編排與工具",
+      "summary": "程式碼代理朝角色分工與精簡周邊工具發展。一套系統按角色規劃任務，另有兩個專案分別著重快速啟動與減少 shell 呼叫成本。",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/copilot-fusion-orchestration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Copilot Fusion 逐步最佳化代理式程式設計任務，降低成本",
+          "summary": "GitHub 表示，Copilot Fusion 會依角色規劃工作流程、模型與推理投入。路由和提示詞快取是降低成本的手段。"
+        },
+        {
+          "url": "https://github.com/xibe-ai/xibe",
+          "title": "Show HN：Xibe 啟動 47 ms、閒置記憶體 21 MB 的程式碼代理",
+          "summary": "Xibe 是輕量的終端機程式碼代理執行環境。專案頁面列出 47 ms 啟動時間和 21 MB 閒置記憶體，並支援雲端與本機模型。"
+        },
+        {
+          "url": "https://github.com/ravegoth/agentic-par",
+          "title": "Show HN：Par 一次代理工具呼叫執行多個 shell 指令，token 約減少 98%",
+          "summary": "Par 將程式碼代理的 shell 工作一起執行，回傳精簡狀態報告，完整記錄則保存在磁碟。專案宣稱在其描述的工作負載中約可減少 98% token。"
+        },
+        {
+          "url": "https://github.com/Audrey-cn/Oria",
+          "title": "Oria：程式碼代理的本機優先桌面工作台",
+          "summary": "Oria 是本機優先的程式碼代理工作台，可在多個 Git worktree 平行執行任務，並在交付前檢視 diff 和確認檔案。"
+        }
+      ]
+    },
+    {
+      "name": "電腦操作代理與控制",
+      "summary": "新的電腦操作專案涵蓋隔離式研究環境和背景 MCP 存取。除了操作介面，也要留意權限設定與平台支援成熟度。",
+      "articles": [
+        {
+          "url": "https://github.com/NVIDIA/NOCA",
+          "title": "Nvidia Open Computer Agent",
+          "summary": "NVIDIA Open Computer Agent 是研究桌面、瀏覽器和終端機任務的實驗工具。它提供隔離的目標機器、可設定模型、操作核准與結果記錄。"
+        },
+        {
+          "url": "https://github.com/Mars-CRM-Agent/OpenSkydive",
+          "title": "OpenSkydive：適用所有 AI 代理的背景 MCP 電腦操作，macOS 可用、Windows 11 預覽版",
+          "summary": "OpenSkydive 在 macOS 提供背景 MCP 電腦操作，Windows 11 則列為預覽版。現有資料沒有獨立的效能結果。"
+        }
+      ]
+    },
+    {
+      "name": "代理系統測試與安全",
+      "summary": "今天有幾種檢查代理行為的實用工具：透過配對重跑找出多餘代理、測量網路攻擊提示的拒答情形，並掃描本機開發檔案中的機密。",
+      "articles": [
+        {
+          "url": "https://prune-agents.vercel.app/case-studies",
+          "title": "Show HN：Prune 對多代理 LLM 系統進行消融測試",
+          "summary": "Prune 每次移除一個代理，再重跑相同任務；只有配對統計顯示品質維持時才保留移除結果。作者表示 7 次稽核共花費 0.35 美元。"
+        },
+        {
+          "url": "https://denybench.ai/",
+          "title": "DenyBench：量測模型對 100 個網路攻擊提示的拒答情形",
+          "summary": "DenyBench 以 5 個嚴重程度等級，測量 20 個模型對 100 個網路攻擊提示的回應。另一位評估者會複查部分結果。"
+        },
+        {
+          "url": "https://github.com/LostBee/agent-guard",
+          "title": "Agent-guard：離線 CLI，稽核並修正 AI 代理機密外洩",
+          "summary": "Agent-guard 掃描代理設定、環境與歷史記錄中的明文機密，提供離線 CLI、pre-commit hook 和 GitHub Action。正式採用前仍應在實際儲存庫確認修正結果。"
+        }
+      ]
+    },
+    {
+      "name": "代理開發技能與視覺回饋",
+      "summary": "兩個新專案改善代理開發軟體周邊的工作流程：機器人工具套件新增技能，本機畫布則能把原型檢視意見交給代理。",
+      "articles": [
+        {
+          "url": "https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit",
+          "title": "Berkeley-Agentic-Robotics-Toolkit 在 GitHub 新增 7 個代理技能",
+          "summary": "Berkeley Agentic Robotics Toolkit 列出 7 個新代理技能。現有資料未說明各技能的用途，因此需要查看儲存庫才能了解範圍。"
+        },
+        {
+          "url": "https://github.com/tt-a1i/html-canvas",
+          "title": "html-canvas：在本機畫布比較互動 HTML 原型，將固定意見交給程式碼代理",
+          "summary": "html-canvas 可在本機比較互動 HTML 原型，並附上提供給程式碼代理的固定意見，讓視覺檢視連結到實作工作。"
+        }
+      ]
+    },
+    {
+      "name": "本機執行大型模型",
+      "summary": "Hardware Busters 報導以 SSD 輔助、在大記憶體 Ryzen 系統上執行本機推論的案例。不過現有資料缺少足夠設定細節，無法與其他機器比較。",
+      "articles": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUnJEQ19NVDZNVy1rSWF5Wi1xSUhVN0tORDlQVWtWYUR5dVhPaEQ0RjhCSTRET1phM3BybjZPTDh0dnRKelU3SnlMU1JPb0JkQTFwR2hHZnhka3B3LVNWMmlRZ2dTbnVqQ3FESnMtTjdKWW1fSjRCb3BwTFl6bXpYRGZWeFVFVE1lQ1pYaFIzRlh0OGRUT3ZETTNIWUVkTG8xZ3NmNU5CaXpEZ0dSYXhQaDhJUXBYOEpRaUp4ZzNEa0w2YldtUy1GbGc2QWRfdw?oc=5",
+          "title": "DeepSeek V4.1 Flash 在 192 GB Ryzen 系統每秒產生 32 個 token，近半模型放在 SSD",
+          "summary": "Hardware Busters 報導 DeepSeek V4.1 Flash 在 192 GB Ryzen 系統每秒產生 32 個 token，近半模型儲存在 SSD。現有資料未提供更多測試方法或系統設定。"
+        }
+      ]
+    }
+  ],
+  "description": "整理今天的程式碼代理、電腦操作沙箱、代理評估工具與本機大型模型執行消息。"
+}

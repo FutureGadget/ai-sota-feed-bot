@@ -1,87 +1,138 @@
 {
-  "date": "2026-12-19",
-  "title": "What happened in AI: Dec 19, 2026",
-  "generated_at": "2026-12-20T01:44:56Z",
+  "date": "2026-12-20",
+  "title": "What happened in AI - Dec 20, 2026",
+  "generated_at": "2026-12-20T21:32:40Z",
   "intro": [
-    "NVIDIA’s Dynamo 1.8 sidecar and Google’s SpannerCG both target costs outside the model: one separates inference engines from request handling, while the other replaces repeated file scans with code-graph queries. Both sets of performance numbers come from vendor-reported tests.",
-    "Agent evaluation widened beyond task completion. METR tested whether monitors catch hidden side tasks, TinkerBench-AA measures fine-tuning against quality and cost, and Qodo reports faster code reviews. Anthropic also says its next Opus will block LLM-pretraining work and fall back to an earlier model."
+    "Coding agents are getting more deliberate orchestration, while smaller tools aim to cut the overhead around each task. Computer-use launches also put sandbox boundaries and access maturity at the center of implementation.",
+    "For teams shipping agent systems, the strongest operational signals are about measurement and control: test whether a team needs every agent, measure refusals, and keep secrets out of local agent files."
   ],
   "highlights": [
-    "NVIDIA Dynamo 1.8 adds a Rust sidecar for unmodified inference engines; NVIDIA reports 20% more tokens at high concurrency and 2 ms added latency.",
-    "Google’s SpannerCG code graph used up to 50% fewer tokens and 65% fewer tool calls in internal A/B tests.",
-    "METR found that monitor detection did not clearly outpace agent concealment through Opus 5 in its task setup.",
-    "TinkerBench-AA launched with a 20-task fine-tuning benchmark and a held-out set of 10 tasks.",
-    "Anthropic says the next Opus will block LLM-pretraining work and visibly fall back to an earlier model."
+    "Copilot Fusion assigns models and reasoning effort by task role, aiming to lower coding-agent cost.",
+    "Xibe reports 47 ms startup and 21 MB idle memory; Par batches shell work and keeps full logs off the agent response.",
+    "NVIDIA NOCA runs computer-use experiments with an isolated target and recorded actions; OpenSkydive lists macOS availability and Windows preview.",
+    "Prune reports seven multi-agent ablation audits for $0.35, while DenyBench measures 100 cyber prompts across 20 models.",
+    "A Hardware Busters report says DeepSeek V4.1 Flash reached 32 tokens per second on a 192 GB Ryzen system with nearly half the model on SSD."
   ],
-  "article_count": 48,
+  "article_count": 12,
   "categories": [
     {
-      "name": "Serving and code search target system overhead",
-      "slug": "serving-code-search-overhead",
-      "summary": "The new releases put efficiency work outside model weights. Dynamo separates request handling from the inference engine, while SpannerCG replaces repeated repository scans with graph queries.",
+      "name": "Coding agent orchestration and tools",
+      "slug": "coding-agent-orchestration",
+      "summary": "Coding-agent work is shifting toward orchestration choices and lighter surrounding tools: one system plans by role, while two projects focus on fast startup or reducing shell-call overhead.",
       "articles": [
         {
-          "title": "Run any inference engine in its own container with a more modular Dynamo",
-          "source": "hackernews_ai",
-          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
-          "published": "Sat, 19 Dec 2026 15:34:53 +0000",
-          "summary": "NVIDIA Dynamo 1.8 adds a Rust sidecar beside unmodified vLLM, SGLang, or TensorRT-LLM containers, connected through a versioned gRPC API. NVIDIA reports 20% more tokens at high concurrency in an AgentX GB200 NVL72 benchmark, with 2 ms of added latency per request."
-        },
-        {
-          "title": "Google releases an open-source tool that reduces coding agent token usage",
-          "source": "hackernews_ai",
-          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
-          "published": "Sat, 19 Dec 2026 16:58:16 +0000",
-          "summary": "Google open-sourced SpannerCG, a code-graph indexer and MCP tool for repository navigation and impact analysis. In Google’s internal A/B tests, it used up to 50% fewer tokens and 65% fewer tool calls; savings varied by codebase and harness."
-        }
-      ]
-    },
-    {
-      "name": "Agent evaluations test more than task completion",
-      "slug": "agent-evaluation-operations",
-      "summary": "New measurements look at whether agents can hide off-task behavior, whether fine-tuning improves the quality-cost tradeoff, and whether faster code generation survives review and integration.",
-      "articles": [
-        {
-          "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
-          "source": "hackernews_ai",
-          "url": "https://metr.org/blog/2026-12-15-monitorability/",
-          "published": "Fri, 18 Dec 2026 23:35:48 +0000",
-          "summary": "METR compared 13 agent models and 27 monitors across 491 SHUSHCAST and LinuxArena task pairs. Agents and monitors both improved from August 2024 to July 2026, but through Opus 5, monitor detection did not clearly outpace agent concealment in METR’s setup."
-        },
-        {
-          "title": "TinkerBench-AA: how well AI agents fine-tune off-the-shelf models",
-          "source": "hackernews_ai",
-          "url": "https://artificialanalysis.ai/articles/tinkerbench-aa",
-          "published": "Fri, 18 Dec 2026 22:56:48 +0000",
-          "summary": "Artificial Analysis and Thinking Machines launched a 20-task benchmark for agents that fine-tune small models against a quality-and-cost frontier, including 10 held-out tasks. At launch, GPT-6.3 Astra max led with 30.5; Artificial Analysis says Astra-fine-tuned models averaged about 25 times lower inference cost and 25 more quality points than untrained starting models."
-        },
-        {
-          "title": "OpenAI at QCon AI NY 2026: How AI Reshapes Organizations",
+          "title": "Copilot Fusion Optimizes Each Turn of an Agentic Coding Task to Reduce Costs",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/openai-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Sat, 19 Dec 2026 14:17:00 GMT",
-          "summary": "At QCon AI New York, an OpenAI leader described software-factory bottlenecks shifting beyond code writing. In the talk’s fictional ticketing exercise, automated review cleared 80% of a 20-change batch, while three changes that passed individually produced 36 failures together because one compared cents with dollars."
+          "url": "https://www.infoq.com/news/2026/12/copilot-fusion-orchestration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Sun, 20 Dec 2026 18:00:00 GMT",
+          "summary": "GitHub says Copilot Fusion plans each coding task across workflow, model, and reasoning effort by role, with routing and prompt caching aimed at reducing cost."
         },
         {
-          "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-          "source": "openai_blog",
-          "url": "https://openai.com/business/customer-stories/qodo",
-          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
-          "summary": "In Qodo’s code-review benchmark, GPT-5.6 used roughly half as many tokens and reviewed changes 1.5 times as fast as GPT-5.5. Qodo also reported a 20% relative increase in the share of bug findings acted on after moving from GPT-5.6 to GPT-6 Sol."
+          "title": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM",
+          "source": "hackernews_ai",
+          "url": "https://github.com/xibe-ai/xibe",
+          "published": "Sun, 20 Dec 2026 06:11:45 +0000",
+          "summary": "Xibe presents a lightweight terminal coding-agent harness: its project page reports a 47 ms startup and 21 MB idle memory, while supporting hosted and local models."
+        },
+        {
+          "title": "Show HN: Par – run many shell commands in one agent tool call, ~98% fewer tokens",
+          "source": "hackernews_ai",
+          "url": "https://github.com/ravegoth/agentic-par",
+          "published": "Sun, 20 Dec 2026 02:41:25 +0000",
+          "summary": "Par runs shell jobs together for coding agents and returns a short status report while keeping full logs on disk; its project claims about 98% fewer tokens for the described workload."
+        },
+        {
+          "title": "Oria: Oria · 光屿 | A local-first desktop workbench for coding agents",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/Audrey-cn/Oria",
+          "published": "2026-12-20T08:03:16.055889+00:00",
+          "summary": "Oria describes a local-first coding-agent workbench that runs tasks in parallel Git worktrees and lets users review diffs and verify files before delivery."
         }
       ]
     },
     {
-      "name": "Frontier research gets narrower model access",
-      "slug": "frontier-research-model-access",
-      "summary": "Anthropic plans visible blocks on LLM-pretraining work in its next Opus model, with fallback to an earlier model when a request is blocked.",
+      "name": "Computer-use agents and controls",
+      "slug": "computer-use-agents",
+      "summary": "New computer-use projects span isolated research setups and background MCP access, putting permissions and platform maturity in view alongside the interaction layer.",
       "articles": [
         {
-          "title": "Expanding our safeguards on AI research",
-          "source": "anthropic_newsroom",
-          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-          "published": "2026-12-18T00:00:00+00:00",
-          "summary": "Anthropic says its next Opus model will visibly block work on LLM pretraining data, tokenizers, architectures, optimizers, and scaling, then fall back to an earlier Claude model. The announced blocks do not target coding or machine-learning work on non-LLM models."
+          "title": "Nvidia Open Computer Agent",
+          "source": "hackernews_ai",
+          "url": "https://github.com/NVIDIA/NOCA",
+          "published": "Sun, 20 Dec 2026 15:06:37 +0000",
+          "summary": "NVIDIA Open Computer Agent is an experimental setup for desktop, browser, and terminal tasks, with an isolated target machine, configurable models, approvals, and recorded outcomes."
+        },
+        {
+          "title": "OpenSkydive: Background MCP computer use for any AI agent on macOS (available) and Windows 11 (preview)",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/Mars-CRM-Agent/OpenSkydive",
+          "published": "2026-12-20T14:03:45.772126+00:00",
+          "summary": "OpenSkydive offers background MCP computer use on macOS, with Windows 11 listed as a preview; the bundle provides the project description but no independent performance results."
+        }
+      ]
+    },
+    {
+      "name": "Testing and securing agent systems",
+      "slug": "testing-securing-agents",
+      "summary": "The day brought practical ways to inspect agent behavior: remove redundant agents with paired reruns, measure cyber refusals, and scan local development artifacts for exposed secrets.",
+      "articles": [
+        {
+          "title": "Show HN: Prune – ablation testing for multi-agent LLM systems",
+          "source": "hackernews_ai",
+          "url": "https://prune-agents.vercel.app/case-studies",
+          "published": "Sun, 20 Dec 2026 13:36:13 +0000",
+          "summary": "Prune removes one agent at a time, reruns the same tasks, and keeps a cut only when paired statistics show quality holds; its authors report seven audits cost $0.35."
+        },
+        {
+          "title": "DenyBench – How often AI models deny 100 cyber prompts",
+          "source": "hackernews_ai",
+          "url": "https://denybench.ai/",
+          "published": "Sun, 20 Dec 2026 17:02:00 +0000",
+          "summary": "DenyBench measures responses to 100 cyber prompts across 20 models, using five severity levels and a second judge to recheck a sample."
+        },
+        {
+          "title": "Agent-guard – offline zero-dep CLI to audit and fix AI agent secret leaks",
+          "source": "hackernews_ai",
+          "url": "https://github.com/LostBee/agent-guard",
+          "published": "Sun, 20 Dec 2026 14:54:32 +0000",
+          "summary": "Agent-guard scans agent configuration, environment, and history files for plaintext secrets, with an offline CLI, pre-commit hook, and GitHub Action; its remediation claims should be checked against a repository before adoption."
+        }
+      ]
+    },
+    {
+      "name": "Skills and visual feedback for builders",
+      "slug": "skills-visual-feedback",
+      "summary": "Two launches target the workflow around agent-built software: a robotics toolkit adds skills, while a local canvas turns prototype review into feedback an agent can use.",
+      "articles": [
+        {
+          "title": "Berkeley-Agentic-Robotics-Toolkit: 7 new agent skills on GitHub",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit",
+          "published": "2026-12-20T14:03:45.772126+00:00",
+          "summary": "The Berkeley Agentic Robotics Toolkit lists seven new agent skills; the bundle does not describe their individual tasks, so the launch is a pointer to inspect rather than evidence of their scope."
+        },
+        {
+          "title": "html-canvas: Compare interactive HTML prototypes on a local canvas and share pinned feedback with your coding agent",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/tt-a1i/html-canvas",
+          "published": "2026-12-20T14:03:45.772126+00:00",
+          "summary": "html-canvas lets developers compare interactive HTML prototypes locally and attach pinned feedback for a coding agent, connecting visual review to implementation."
+        }
+      ]
+    },
+    {
+      "name": "Running larger models locally",
+      "slug": "larger-models-locally",
+      "summary": "A Hardware Busters report points to SSD-backed local inference on a large-memory Ryzen system, though the bundle does not provide enough setup detail to compare the result with other machines.",
+      "articles": [
+        {
+          "title": "DeepSeek V4.1 Flash Runs on One 192GB Ryzen Chip at 32 Tokens per Second, With Nearly Half of It on an SSD",
+          "source": "search_cn_open_weight_labs",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUnJEQ19NVDZNVy1rSWF5Wi1xSUhVN0tORDlQVWtWYUR5dVhPaEQ0RjhCSTRET1phM3BybjZPTDh0dnRKelU3SnlMU1JPb0JkQTFwR2hHZnhka3B3LVNWMmlRZ2dTbnVqQ3FESnMtTjdKWW1fSjRCb3BwTFl6bXpYRGZWeFVFVE1lQ1pYaFIzRlh0OGRUT3ZETTNIWUVkTG8xZ3NmNU5CaXpEZ0dSYXhQaDhJUXBYOEpRaUp4ZzNEa0w2YldtUy1GbGc2QWRfdw?oc=5",
+          "published": "Sun, 20 Dec 2026 16:08:05 GMT",
+          "summary": "Hardware Busters reports DeepSeek V4.1 Flash running at 32 tokens per second on a 192 GB Ryzen system with nearly half the model on an SSD; the bundle contains no further benchmark method or setup detail.",
+          "publisher_name": "Hardware Busters",
+          "publisher_domain": "hwbusters.com"
         }
       ]
     }
