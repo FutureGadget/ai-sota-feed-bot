@@ -15,7 +15,19 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /requirements.txt
+            /config/
+            /pipeline/
+            /publish/email_health.py
+            /skills/ops-daily-summary/
+            /data/brief/
+            /data/feedback/source_adjustments.json
+            /data/health/ingest_runs.jsonl
+            /data/metrics/
+            /data/processed/runs_index.json
+            /data/quality/classified/
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5

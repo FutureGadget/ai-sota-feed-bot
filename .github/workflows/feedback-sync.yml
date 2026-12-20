@@ -16,6 +16,17 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitignore
+            /requirements.txt
+            /config/
+            /pipeline/
+            /scripts/git_commit_runtime.sh
+            /data/feedback/
+            /data/metrics/
+            /data/processed/runs/
+            /web/models-data.json
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
