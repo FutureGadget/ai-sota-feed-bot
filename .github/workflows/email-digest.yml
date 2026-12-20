@@ -60,7 +60,31 @@ jobs:
           # named: a run queued behind another email run must read the cursor
           # that run just pushed.
           ref: ${{ github.ref_name }}
+          # The recap guard checks deploy ancestry, and the cursor commit rebases on main.
           fetch-depth: 0
+          # actions/checkout uses a blobless fetch when sparse checkout is enabled.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /requirements.txt
+            /.agents/skills/daily-summary/scripts/
+            /config/
+            /pipeline/
+            /publish/
+            /data/community/
+            /data/daily/*.json
+            /data/email/
+            /data/feedback/ctr_clicks.json
+            /data/i18n/*/briefs/
+            /data/i18n/*/daily/
+            /data/i18n/*/storyline/
+            /data/i18n/*/topic/
+            /data/i18n/*/weekly/
+            /data/stories/index.json
+            /data/storylines/*.json
+            /data/storylines/narratives/
+            /data/watch/index.json
+            /data/weekly/*.json
+            /data/wiki/index.json
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
