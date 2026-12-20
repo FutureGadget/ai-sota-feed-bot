@@ -364,6 +364,11 @@
   "brief_source": "f535fd598ca58762",
   "written_at": "2026-12-08T03:07:42.731847+00:00"
  },
+ "4702760f21a3f270": {
+  "brief": "The open-source App Harness is a self-hostable service that sits behind mobile apps with AI features, keeping provider keys on the server and running multi-step jobs that survive app closure or backend failure. Each user's memory and actions are isolated and audited, and the harness emits conversion signals for ad accounts. It ships as one container under Apache-2.0 and is described as a harness rather than an agent framework, BaaS, or MMP. The project is at status M0, a local sandbox with a real Rust service, Postgres, an S3 API, a worker, an SDK, and iOS and Android apps, but model providers are deterministic mocks until keys are added. Setup needs Rust, Node 22+, Postgres 16, and MinIO or floci, and `make doctor` reports which components are wired versus mocked. The embedded SDK and CLI live in a separate App SDK repository.",
+  "brief_source": "d5a3d822b34c3ffe",
+  "written_at": "2026-12-20T01:10:00.365406+00:00"
+ },
  "470c3da240f30e89": {
   "brief": "NVIDIA's Kumo-Labs team has released Tabular Language Prediction (TLP), a multimodal large language model that treats a table as a new input modality, in the style of vision-language models such as LLaVA. A tabular foundation model encoder, NVIDIA Kumo Tabular, reads the labeled rows alongside the query row, while text describing the columns, contents, and prediction task is combined with knowledge from LLM pretraining. In NVIDIA's evaluations, relevant descriptions reduced the number of example rows needed for accurate predictions. The model was pre-trained on synthetic data only, is openly available on Hugging Face with code on GitHub, and is licensed under OpenMDW-1.1 for commercial use. The article presents this as a way to avoid textifying large tables, which consumes context windows, and to let domain experts express knowledge directly in prompts.",
   "brief_source": "8240c9e5e1245b2e",
@@ -403,6 +408,11 @@
   "brief": "The authors argue that π-Flow lags behind distribution matching distillation at low step counts because the diffusion teacher is only reliable near its own trajectories, and long jumps push student queries outside that region. Their π²-Flow framework first trains a 4-NFE student with on-policy π-Flow under a curriculum that expands from short to long jumps. It then distills this model into a 1-2 NFE student by imitating the frozen 4-NFE policy along a small fixed set of trajectories. Reported results on Qwen-Image and Wan2.1 (1.3B and 14B) show it beats prior π-Flow methods and approaches DMD quality at 4 and 2 NFE, with 1 NFE on Qwen-Image, while keeping higher sample diversity.",
   "brief_source": "151474794c7eda2f",
   "written_at": "2026-12-11T00:08:00.419113+00:00"
+ },
+ "47acaa0a62f0c402": {
+  "brief": "MerlonWAF is a self-hosted web application firewall written in Rust that runs OWASP Core Rule Set signatures, rate limits and IP reputation checks on every request, adding about 1.4 ms at p99. Requests the rules cannot decide are passed to a fine-tuned ModernBERT classifier that runs in-process, with no network hop, and returns calibrated probabilities; on CPU a single answer takes about 177 ms at p50, and a GPU is recommended. A versioned, first-hit decision table then maps these signals to allow, log, challenge, rate limit or block, and can be changed while the service runs. Each decision records the rule that fired, the model's scores, and the model and policy versions, and reviewed labels can be exported to retrain the classifier. The project excludes card testing, refund abuse and other fraud, which the authors suggest handling with a separate fraud or bot-management tool.",
+  "brief_source": "a0d895432939d5cc",
+  "written_at": "2026-12-20T01:10:02.367388+00:00"
  },
  "47bf1263bb6cbca9": {
   "brief": "The author's earlier AWS scanner, called malware-zoo, used a chain of fetchers, queues, Lambdas, ECS static-analysis workers and an LLM, scanning about 20,000 packages a day and narrowing them to roughly 20 candidates. Because each stage filtered, packages dropped early were never stored, so new hypotheses could not be checked against past data. The new project, Malware Aquarium, keeps the collected data in a lakehouse so that any question can be asked of the full corpus in SQL. The post argues that supply-chain evidence such as publish events, pushes, commit authorship, download counts and YARA matches is relational and needs joins across tables rather than a linear queue. The change lets engineers apply current rules to everything previously collected instead of deciding once at ingest time.",
