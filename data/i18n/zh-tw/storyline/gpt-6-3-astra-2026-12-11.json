@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/storyline/gpt-6-3-astra-2026-12-11",
-  "source_hash": "47c8505709e936a9254978a061e87be5307a928c345b90d30fa12afb5bad98d9",
-  "translated_at": "2026-12-20T16:37:25.573380+00:00",
+  "source_hash": "36bf8d2d634095901ecaeba06f8efb37193f8e958dc06cb54a523b9c358588a1",
+  "translated_at": "2026-12-20T21:55:58.828968+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "gpt-6-3-astra-2026-12-11",
@@ -12,7 +12,7 @@
   "source_count": 5,
   "first_seen": "2026-12-07T20:16:01.448758+00:00",
   "last_updated": "2026-12-19T14:10:01.821586+00:00",
-  "generated_at": "2026-12-20T16:14:04.938477+00:00",
+  "generated_at": "2026-12-20T21:37:08.221241+00:00",
   "sources": [
     "latent_space",
     "simon_willison",
@@ -63,7 +63,7 @@
             "simon_willison",
             "x_thorstenball"
           ],
-          "editor_note": "發布時推出 Astra 的持續模式與原生音訊／影片輸入。"
+          "editor_note": "此次發布為持續執行的任務設下 24 小時的時間上限。"
         }
       ]
     },
@@ -99,61 +99,63 @@
     }
   ],
   "editorial": {
-    "tldr": "在評價不佳的 GPT-6.2 Astra 之後，OpenAI 推出 GPT-6.3 Astra，具備 24 小時持續模式與原生音訊／影片輸入。隨後的實測展示中，它為一段短片生成了圖像與自訂的 C++ 動畫程式碼。",
+    "tldr": "OpenAI 於 12 月 11 日發布 GPT-6.3 Astra，支援原生音訊與影片輸入，並提供 24 小時持續執行模式。兩天後，Simon Willison 展示了 Astra 如何透過生成圖像並撰寫 C++ 程式碼來驅動動畫，製作出 2D 動畫。",
     "stale": true,
-    "whats_new": "一名開發者表示，使用 GPT-6.3 Astra 編輯一個 10k 參數的 Pixel Swarm 代理的權重，在高推理設定下取得 67 次擊殺，中等推理設定下則為 18 次。",
-    "why_it_matters": "這項實驗顯示出一種超越程式碼生成的工作流程：Astra 能透過反覆嘗試，搜尋小型代理的參數。",
-    "take_for_builders": "進行 Astra 權重編輯試驗時，應固定任務與評估預算、記錄每次變更，並重複執行，才能將所回報的分數視為可重現。",
+    "whats_new": "一名開發者讓 GPT-6.3 Astra 在每次嘗試之間編輯 Pixel Swarm 代理的權重，並回報在高推理強度下擊殺 67 次，中等強度下為 18 次。",
+    "why_it_matters": "這些遊戲分數並未計入每次嘗試的成本，因此無法判斷在固定預算下，哪一種推理設定能帶來較好的結果。",
+    "take_for_builders": "從相同的初始權重出發，在多個遊戲種子下分別執行兩種推理設定，並在相同成本下比較中位數分數。",
+    "status": {
+      "state": "正式發布",
+      "tone": "launch",
+      "changed": "2026-12-11"
+    },
     "beats": [
       {
         "kicker": "發表",
         "tone": "launch",
-        "headline": "GPT-6.3 Astra 推出，支援持續工作階段與原生音訊／影片",
-        "summary": "OpenAI 於 12 月 11 日發布此版本，前一版 GPT-6.2 Astra 評價不佳。",
+        "headline": "GPT-6.3 Astra 新增 24 小時持續執行模式，並支援原生音訊與影片輸入",
         "sids": [
           "7ffe01c610ece69a"
         ]
       },
       {
-        "kicker": "實測",
+        "kicker": "動畫",
         "tone": "rising",
-        "headline": "Astra 以自訂 C++ 動畫程式碼生成影片",
-        "summary": "一項從提示詞生成影片的試驗，使用了生成的圖像與程式碼來製作動畫。",
+        "headline": "Astra 撰寫 C++ 程式碼，讓自己生成的圖像動起來",
         "sids": []
       },
       {
-        "kicker": "代理實驗",
+        "kicker": "遊戲代理",
         "tone": "now",
-        "headline": "權重編輯提升小型遊戲代理的回報分數",
-        "summary": "一名開發者表示，高推理設定取得 67 次擊殺，中等推理設定則為 18 次。",
+        "headline": "開發者讓 Astra 負責編輯一個 10,000 參數遊戲代理的權重",
+        "summary": "Astra 使用高推理強度時，Pixel Swarm 代理擊殺 67 次；使用中等強度時則為 18 次。",
         "sids": []
       }
     ],
     "open_questions": [
-      "所回報的權重編輯結果，能否在不同隨機種子與其他小型代理任務上重現？",
-      "高推理與中等推理在每次成功執行的成本上相比如何？"
+      "在使用不同初始權重的重複遊戲中，高推理強度與中等推理強度之間的差距是否依然成立？",
+      "每種設定需要多少次嘗試與多少 token，才能達到所回報的分數？"
     ],
-    "generated_at": "2026-12-20T11:21:15+00:00"
+    "generated_at": "2026-12-20T21:30:18.457078+00:00"
   },
   "translated_from": {
     "version": 1,
     "fields": {
-      "editorial.whats_new": "5154020108c65c15",
-      "editorial.take_for_builders": "f6cc30ef774b1064",
-      "editorial.why_it_matters": "fc33d5d374b729d8",
-      "editorial.tldr": "48e58002381b2cd8",
+      "editorial.status.state": "4a41dc6fd8346521",
+      "editorial.whats_new": "26f7313827064822",
+      "editorial.take_for_builders": "533c94a220c0dbbd",
+      "editorial.why_it_matters": "4c8c5648e997929c",
+      "editorial.tldr": "da46a201ab6175d6",
       "editorial.beats[0].kicker": "9612769f08f06e72",
-      "editorial.beats[1].kicker": "1bbcf71844703b6b",
-      "editorial.beats[2].kicker": "308ea24c56bbf5ae",
-      "editorial.beats[0].headline": "1cdce128631a2c38",
-      "editorial.beats[1].headline": "8b2f7275ff05db92",
-      "editorial.beats[2].headline": "bb525431a4f4db6f",
-      "editorial.beats[0].summary": "285a784a328b5ff6",
-      "editorial.beats[1].summary": "e101121ffb05eb3d",
-      "editorial.beats[2].summary": "550aca48929b158c",
-      "editorial.open_questions[0]": "e15ac47970c019dc",
-      "editorial.open_questions[1]": "8ea429755aeb1b5d",
-      "days[1].items[1].editor_note": "b1a7b17ad030734d"
+      "editorial.beats[1].kicker": "51c95d4c9ad871d5",
+      "editorial.beats[2].kicker": "1d9707d82c9a9f4a",
+      "editorial.beats[0].headline": "8dde9cd91e004725",
+      "editorial.beats[1].headline": "604524209e1d11c9",
+      "editorial.beats[2].headline": "63d955666c8bdf6c",
+      "editorial.beats[2].summary": "f68ab6221a7558a9",
+      "editorial.open_questions[0]": "a7d600b8f965c90a",
+      "editorial.open_questions[1]": "648f1887223651e6",
+      "days[1].items[1].editor_note": "7a7779d12a45fc74"
     }
   }
 }
