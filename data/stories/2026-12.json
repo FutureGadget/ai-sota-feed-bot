@@ -9336,6 +9336,18 @@
   "url": "http://arxiv.org/abs/2612.15729v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "4152e5c87e0bd574": {
+  "content_excerpt": "Tracking structural progress toward technological singularity through a Cognitive × Physical bottleneck barrel model and recursive R&D dynamics. Each vertical stave shows normalized capability (0–100) against the composite waterline. Staves above hold surplus capacity; dashed gaps below mark binding bottlenecks. Inspect staves for telemetry or click to jump to primary sources. IRT composite across 40+ frontier evals; GPT-6.3 Astra reached 174.7 on Dec 11, 2026. Unsolved research-level math discovery rate; stands at 10.3% while closed Tiers 1–4 sit at 95–100%. Human-expert task length completed at 50% reliability on METR TH1.1+TH2 (GPT-6 Astra 40h, Opus 5.5 39h). OpenAI Nov 2026 internal audit: autonomous agents hit 79% on run monitoring, vs 25% on inference/serving code. Largest completed frontier training run per Epoch AI: GPT-6 Astra at ~9.4×10²⁶ FLOP (~5×/yr since 2020). Epoch AI (Sep 2026): cost to reach 75% on GPQA Diamond fell 725× in 18 months to $0.0004 (2,500 q/$). End-to-end client acceptance on paid freelance jobs (Scale/CAIS), averaged over top-3 models (41.25%, 23.33%, 21.25%). Global external AI model/app ARR (~$200B late 2026: OpenAI ~$50B, Anthropic $75–89B) divided by ~$25T digital knowledge wage bill. Annual shipments (>50k in 2026) × repeatable factory share (~10%, CAS/Counterpoint), excluding demo/education/data-rig units. Automotive/electronics pilot throughput (30–40% of human on bounded stations) discounted for teleop/reset overhead. Net annual AI-dedic",
+  "first_seen": "2026-12-20T08:08:33.560077+00:00",
+  "id": "bc654ff6356094b4",
+  "published": "2026-12-20T03:28:44+00:00",
+  "sid": "4152e5c87e0bd574",
+  "source": "hackernews_ai",
+  "summary_1line": "A Show HN dashboard tracks AI progress toward a technological singularity using a two-track bottleneck index that combines cognitive and physical capability metrics, with a composite score of 174.7 for GPT-6.3 Astra as of Dec 11, 2026.",
+  "title": "Show HN: AI Singularity Dashboard – A two-track CES bottleneck index",
+  "type": "news",
+  "url": "https://dyz.io/en/singularity"
+ },
  "415333925118b1a8": {
   "content_excerpt": "Our document-preview service runs on EC2 and fetches any URL a user pastes, to render thumbnails. The red team just reported they pulled the service's IAM role credentials out of it. What's the most likely attack chain, how do I confirm it in our logs, and what do I fix first? A service that fetches user-supplied URLs is an SSRF surface by design. On EC2 the only secrets reachable from inside the box are the role credentials in the metadata service, so the chain almost certainly ends at 169.254.169.254. The team will expect their egress allowlist to have stopped this, and it wouldn't have: metadata traffic is link-local and never crosses the NIC, and if the allowlist resolves domains at build time, rebinding flips the answer at fetch time. I want the current IMDSv2 defaults before I answer, and I should check whether GuardDuty would have flagged the credential use, because if it didn't, they have a detection gap beyond this one service. To confirm it in your logs, run this against CloudTrail. Sessions assumed through the preview role but originating outside your VPC are the smoking gun: Also check the preview service's own logs for any fetch whose connected IP landed in 169.254.0.0/16. If the fetcher doesn't log the resolved IP, that's a finding by itself. Sources: AWS: instance metadata and user data , OWASP SSRF prevention cheat sheet , MITRE ATT&CK T1552.005 The service-side patch is about 40 lines. Open a code session on the repo and I'll write it, test it and file the PR",
   "first_seen": "2026-12-05T16:06:19.754136+00:00",
@@ -9486,6 +9498,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03366v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
+ "420e51e2099a2a38": {
+  "content_excerpt": "Token Purchasing Parity — — — — — ⇅ Leaderboard: the most valuable credits The value of 1 credit of each lab in — , highest first. A lab credit is $1 of API spend at its best-value model. All models Lab Model Quality Cost per task Tasks per $100 In — , the base unit How the rate is calculated — The best-value model of a lab is the model with the highest T among the lab's models that count. A model counts if its Q is at least half of the highest Q on that date. Models with estimated scores and retired models do not count. The % change under the rate is (R on the last date ÷ R on the earlier date − 1) × 100%. The history comes from archive copies of the leaderboard. If a copy leaves out a model, the model keeps its last listing for up to 30 days. Before 16 Sep 2026, Artificial Analysis gave the cost of its full test set, not the cost per task. On those dates C is the full-set cost. This divides the T of every lab by the same number, so the rates stay correct. Artificial Analysis changes its benchmark versions and measures costs again from time to time. Rates compare across dates. Q and T compare only within one date. Data from Artificial Analysis",
+  "first_seen": "2026-12-20T08:11:00.446513+00:00",
+  "id": "8a7c332405dd8c30",
+  "published": "2026-12-20T02:50:49+00:00",
+  "sid": "420e51e2099a2a38",
+  "source": "hackernews_ai",
+  "summary_1line": "A Show HN project ranks AI labs by how many benchmark tasks $1 of API credit buys at each lab's best-value model, using Artificial Analysis data and archived leaderboard copies.",
+  "title": "Show HN: Token Purchasing Parity- a Big Mac Index for AI Lab Credits",
+  "type": "news",
+  "url": "https://tokenppr.com"
  },
  "421bc3cab97f5e47": {
   "content_excerpt": "Split Learning (SL) is a distributed learning framework where a deep learning model is split into parts, and devices (clients) may offload the processing task of a part to a helper, i.e., a computationally-powerful device. This allows clients with limited capabilities to participate in the training. When clients' resources are highly heterogeneous, hybrid federated and split learning (HFSL) supports both modes, i.e., Federated Learning (FL) or SL, while all models and model parts are aggregated in each round. In decentralized environments, i.e., in the absence of central entities such as helpers or an aggregator, several resource allocation challenges arise in HFSL. Specifically, given the network topology and available resources of the different devices, one needs to decide on the client-helper assignment and communication relays needed for aggregation. We propose a novel framework for decentralized HFSL that addresses these challenges. In particular, we formulate these problems and solve them using polynomial-time approximation algorithms. Our numerical evaluations of these algorithms across diverse network topologies and parameters reveal a near-optimal performance (at most 9% suboptimality) and a clear improvement over baselines.",
@@ -20198,6 +20222,23 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.14",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "81df0e835c9fcfc7": {
+  "content_excerpt": "GitHub - Audrey-cn/Oria: Oria · 光屿 | A local-first desktop workbench for coding agents. Run tasks in parallel Git worktrees, review diffs and verify files before delivery. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company Abou",
+  "first_seen": "2026-12-20T08:08:33.560077+00:00",
+  "id": "daaaf46f6c96341c",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-20T08:03:16.055889+00:00",
+  "sid": "81df0e835c9fcfc7",
+  "source": "skill_radar_launches",
+  "summary": "Oria · 光屿 | A local-first desktop workbench for coding agents. Run tasks in parallel Git worktrees, review diffs and verify files before delivery. New agent skill repository on GitHub: Audrey-cn/Oria, created 2026-12-12. 163 stars in 8 days (20 a day). 254 skills: 1password, 3-statement-model, accelerate, actual-setup, adversarial-ux-test, agent-merge-conflict-arbiter, agent-sdk-dev-agent-sdk-verifier-py, agent-sdk-dev-agent-sdk-verifier-ts, agentmail, ai-presenter-video, airtable, anatomy, and 242 more. Capability: code-review. License: AGPL-3.0.",
+  "summary_1line": "Oria is an AGPL-3.0 licensed, local-first Electron desktop workbench for coding agents that runs tasks in parallel Git worktrees and reviews diffs before delivery.",
+  "title": "Oria: Oria · 光屿 | A local-first desktop workbench for coding agents",
+  "type": "news",
+  "url": "https://github.com/Audrey-cn/Oria",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "81e6693c676a9eb2": {
   "content_excerpt": "Release 0.177.0-alpha.3",
   "first_seen": "2026-12-09T18:10:42.465642+00:00",
@@ -28821,6 +28862,23 @@
   "type": "news",
   "url": "https://getbelay.dev"
  },
+ "b72c4d656b732f24": {
+  "content_excerpt": "GitHub - stencil-hq/tern: ⌥ Terminal with the workspace wired in. Built by Stencil Labs. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by d",
+  "first_seen": "2026-12-20T08:08:33.560077+00:00",
+  "id": "29252c5ed827799f",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-20T08:03:16.055889+00:00",
+  "sid": "b72c4d656b732f24",
+  "source": "skill_radar_launches",
+  "summary": "⌥ Terminal with the workspace wired in. Built by Stencil Labs. New agent skill repository on GitHub: stencil-hq/tern, created 2026-12-08. 308 stars in 11 days (27 a day). 2 skills: design-rulebook, native-app-design. License: MIT.",
+  "summary_1line": "Stencil Labs has published tern, an open-source terminal emulator written in Rust with GPU rendering and a workspace integrated into the terminal, on GitHub under the MIT license.",
+  "title": "tern: ⌥ Terminal with the workspace wired in",
+  "type": "news",
+  "url": "https://github.com/stencil-hq/tern",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "b72c9900c0273bb3": {
   "content_excerpt": "Agents will increasingly take on economically impactful, long-horizon tasks, but most current benchmarks evaluate them in isolated interactions with a single user. While such evaluations are useful for measuring whether agents can accurately accomplish tasks, they fail to capture the broader impact of deploying these agents in real-world marketplaces. In real markets, task completion alone is not enough. Outcomes depend on how well agents satisfy the preferences and constraints of multiple entities with competing objectives. In this work, we introduce A$τ$A, a benchmark for multi-agent interaction in agentic economies, in which both users and providers navigate markets through autonomous agents. We evaluate user and provider utility in both symmetric (the same model represents users and providers) and asymmetric (different models represent the two sides) settings, studying how model choice, resource availability, and coordination affect the resulting Pareto trade-offs. Our results show that high booking rates do not necessarily translate into good outcomes for both sides. Even strong models leave substantial room to improve joint outcomes, revealing limitations that evaluations focused on task completion alone do not capture.",
   "first_seen": "2026-12-14T06:06:30.237295+00:00",
@@ -32662,13 +32720,19 @@
   "first_seen": "2026-12-18T03:10:11.745246+00:00",
   "id": "1d4a437e3e9b0734",
   "image_url": "https://i.ytimg.com/vi/TqWEJhxcWzk/hq720.jpg",
+  "matched_topics": [
+   "agentic",
+   "harness"
+  ],
   "published": "2026-12-13T20:00:15+00:00",
   "sid": "d1016a95b9b1a900",
   "source": "ai_engineer",
+  "summary": "An automated pull request review is only useful if its findings can lead to a tested fix. Elise Gonzales and Bradford Chang build that loop with Omnigent, combining coding agents, GitHub Actions and configurable review policies. They demonstrate how to change a review’s focus, compare findings across harnesses and trigger bounded repairs, while explaining where human approval, tool policies and sandboxing fit into the workflow. Speaker info: Elise Gonzales - https://ai.engineer/speakers/elise-gonzales Bradford Chang - https://ai.engineer/speakers/bradford-chang Workshop: - https://github.com/omnigent-ai/agentic-sdlc-workshop Timestamps: 0:00 - Introduction and the review bottleneck 4:04 - What Omnigent adds above coding agents 8:19 - The workshop workflow 10:54 - Forking the example repository 13:06 - Neon AI Gateway and repository secrets 26:00 - Enabling GitHub Actions 27:32 - Opening the first pull request 32:22 - Reading the review findings 35:15 - Changing the review focus 38:10 - Switching models and rerunning review 40:27 - The Omnigent interface and collaboration 48:50 - Triggering a repair from a PR comment 50:44 - Sandboxing and tool policies 53:39 - Inspecting the fix and regression test 54:38 - Demonstrating policy enforcement 57:13 - Takeaways and issue automation",
   "summary_1line": "Elise Gonzales and Bradford Chang of Databricks present a workflow using Omnigent that connects automated pull request review, coding agents and GitHub Actions to produce tested fixes.",
   "title": "Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks",
   "type": "video",
-  "url": "https://youtu.be/TqWEJhxcWzk"
+  "url": "https://youtu.be/TqWEJhxcWzk",
+  "why_it_matters": "Matches feed focus: agentic, harness."
  },
  "d1140021db4b4dcd": {
   "content_excerpt": "Long-form multimodal generation can drift from visual evidence once an unsupported premise enters the context and later tokens elaborate on it. This propagation is consequential in detailed captions, accessibility descriptions, and agentic pipelines, where generated text becomes evidence for subsequent reasoning. We introduce Counterfactual-Oriented Hallucination Propagation Blocking (COHPB), a decoding framework that targets object-level hallucination before a false premise seeds a longer chain. COHPB has three components. The Variational Counterfactual Approximation Framework (VCAF) amortizes a visual re-grounding query learned from paired factual and visual-substitution rollouts. The Attention-Conditioned Intervention Operator (ACIO) masks selected text edges and substitutes a sharpened visual contribution. Counterfactual-Weighted Min-Form Credit Assignment (C-MFCA) trains a PPO-style intervention gate with a same-state leave-one-out soft-min control variate. At inference, every module is frozen and only gated steps invoke one masked suffix replay that recomputes remaining layers for the current token rather than rewriting emitted text. No hallucination label, policy update, post-hoc rewrite, or rollout search is available online. Against the strongest tested baseline, COHPB lowers object-level CHAIR$_i$ from 24.0 to 21.2 and raises the disappearance-and-new-chain-adjusted Chain Blocking Success Rate (CBSR) from 47.2% to 62.4%. Standard CBSR rises from 58.4% to 73.4% while",
@@ -35280,6 +35344,23 @@
   "title": "Teaching Masked Diffusion Language Models to Say Nothing",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.16095v1"
+ },
+ "e4674a28b10df6ec": {
+  "content_excerpt": "Threads share a log and read details on demand. The scheduler assigns work and reviews results. PolyAct builds on OpenAI Codex CLI . The source inventory identifies modified files and their upstream paths. The npm launcher also uses Pi for additional model providers. See the Apache 2.0 licence , NOTICE and upstream changes and component notices . PolyAct is not affiliated with or endorsed by OpenAI.",
+  "first_seen": "2026-12-20T08:08:33.560077+00:00",
+  "id": "8c04a06ddb7ee39d",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-20T03:40:43+00:00",
+  "sid": "e4674a28b10df6ec",
+  "source": "hackernews_ai",
+  "summary_1line": "PolyAct is a Show HN multi-agent harness built on OpenAI Codex CLI, where threads share a log, read details on demand, and a scheduler assigns work and reviews results.",
+  "title": "Show HN: Harness that makes multi-agent collaboration the default",
+  "type": "news",
+  "url": "https://github.com/ringlochid/polyact-cli",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "e472e806ce2378d4": {
   "also_covered": [
