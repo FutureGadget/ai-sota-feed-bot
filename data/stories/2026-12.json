@@ -25497,6 +25497,22 @@
   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
   "why_it_matters": "Matches feed focus: agent, claude code."
  },
+ "a20e9c08e9faf050": {
+  "content_excerpt": "Examples, benchmarks, and field evidence for the whitepaper by Rob Rogers with Task Master (Muse). Priority tagging assigns every unit of context a level, P0 highest through P9 lowest (EIGRP weight logic), scoped per workflow, so compaction sheds low-priority material first and re-injects high priority verbatim. Source tagging records provenance for every unit, so only the user's own instructions authorize action and everything else is data. RAG answers \"what is relevant to this query?\" Priority tagging answers \"what must never be forgotten, and what sheds first?\" They complement: RAG is the archive, priority is the guaranteed resident working set, source tags decide who may write to it. Tag the corpus too and retrieval becomes the archive tier underneath a tagged think loop. No GPU needed for the first look. This shows which planted items survive in each method's compacted context: Methods compared on the same conversation, budget, model, and scoring: truncation, naive summarization, summary-buffer, model-selected paging (MemGPT-inspired), salience compression (extractive proxy for prompt compression), block-granularity priority, lexical retrieval (RAG proxy), priority tagging, and a hybrid core+retrieval. Easy conversation, 6,000-char budget, 12 planted items: priority 12/12, retrieval 12/12 (per-question budget), salience 12/12, naive summary 11/12, model-selected paging 6/12, summary-buffer 5/12, block priority 3/12, truncation 3/12. Adversarial conversation (decoy chatte",
+  "first_seen": "2026-12-20T09:07:06.922549+00:00",
+  "id": "b86315af90f3e662",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-20T08:23:49+00:00",
+  "sid": "a20e9c08e9faf050",
+  "source": "hackernews_ai",
+  "summary_1line": "Task Master (Muse) presents a Show HN whitepaper proposing priority and source tagging for long-running LLM agent context, with benchmark comparisons against truncation, summarization, and RAG methods.",
+  "title": "Show HN: Priority and source tagging for long-running LLM agents",
+  "type": "news",
+  "url": "https://github.com/Rob-Rogers/priority-source-tagging",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "a257e43fbfb74737": {
   "first_seen": "2026-12-04T16:07:36.385828+00:00",
   "id": "627ab1638daf295d",
@@ -29248,6 +29264,7 @@
   "published": "2026-12-17T17:28:40+00:00",
   "sid": "b8efbb93624b4f1f",
   "source": "arxiv_cs_cl",
+  "summary": "Scaled dot-product attention divides its logits by $\\sqrt{D}$, chosen to preserve variance at initialization. With gain-free normalized queries and keys, the logits factor exactly into a cosine similarity and an explicit scale $s$, and the canonical choice becomes $s=\\sqrt{D}$. Sweeping $s$ with all else fixed, we find that the loss-optimal scale does not follow the head dimension. It sits at $s=16$ for 64- and 128-dimensional heads, from 25M to 393M block parameters, across model shapes, contexts of 512 to 8K tokens and vocabularies of 6 to 32K tokens, on text and RNA, with one slight exception, and moves one step sharper by 32K tokens. The canonical scale therefore pays a penalty set by the head dimension: a fifth of a percent of the loss at $D=128$ and one percent at $D=64$, still paid at 864M block parameters, and four to five times larger at 32K tokens. Under $\\sqrt{D}$, a wide network with large heads beats a deep one with small heads by 2.2 times the gap between them at the optimal scale, so comparisons across head sizes mix a scale artifact into architectural capacity. Learned global, per-layer or per-head scales do not beat the fixed value; learnable per-channel gains absorb the scale and remove the penalty, so we recommend gain-free normalization. To read where a model sits, we divide the top-key logit margin by $\\ln N$, the threshold at which one key takes half the attention against $N$ equal competitors, known from normalized-softmax classification; we call it the",
   "summary_1line": "An arXiv preprint reports that the loss-optimal softmax scale in attention sits near s=16 for 64- and 128-dimensional heads, rather than following the canonical sqrt(D) choice.",
   "title": "Attention Regulates Resolution, Not Sharpness: A Diffraction Limit for the Softmax Scale",
   "type": "paper",
