@@ -24,6 +24,11 @@
   "brief_source": "da9f7bbb09494cfa",
   "written_at": "2026-12-04T05:09:48.755636+00:00"
  },
+ "a13538b5d58f1420": {
+  "brief": "Woods used Claude Code, adapting Andrej Karpathy's autoresearch pattern, to run 90 experiments and produce MLX Objective-C and Metal code that runs the model on a 48GB laptop despite its 209GB on-disk size. The Mixture-of-Experts design lets only the needed expert weights be loaded from SSD per token, while embeddings and routing matrices, about 5.5GB, stay resident in memory. The first version quantized experts to 2-bit and reduced active experts from 10 to 4, but the evaluations behind the claim of no quality loss are described thinly. A later version moves experts to 4-bit, which the author says fixed broken tool calling, at 4.36 tokens/second and 209GB on disk. The code is published in the danveloper/flash-moe repository with a PDF paper largely written by Claude Opus 4.6.",
+  "brief_source": "bed6d9987a740030",
+  "written_at": "2026-12-20T21:11:39.419538+00:00"
+ },
  "a1bc5b940a1f0040": {
   "brief": "The paper presents CotCache, which targets the cost of computing many vector-Jacobian products from a single forward execution, a workload where standard reverse-mode autodiff scales poorly. It compiles each recurrent core into a structured operator applied through batched GEMMs and runs a graph-free, layer-major sweep that propagates 512 cotangents at once while keeping only one block boundary live. On an H200 GPU, a 5,120-cotangent extraction on a 27B recurrent language model takes 83.6 seconds per prompt, a 4.0x speedup over the reference implementation and 1.25x faster than the strongest estimator-preserving replay, versus 336 seconds per prompt for the baseline Jacobian lens fit. The authors report that a multi-tiered validation protocol, from bitwise equality to downstream readout integrity, shows the published estimator is preserved, unlike heavily fused training kernels that distort layer-wise rankings. A cost model indicates the gains grow with recurrent state size and memory pressure and identifies a regime where caching does not help.",
   "brief_source": "d5d3aad20477c620",

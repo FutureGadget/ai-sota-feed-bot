@@ -25613,6 +25613,18 @@
   "url": "http://arxiv.org/abs/2612.02303v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "a13538b5d58f1420": {
+  "content_excerpt": "Autoresearching Apple's \"LLM in a Flash\" to run Qwen 397B locally . Here's a fascinating piece of research by Dan Woods, who managed to get a custom version of Qwen3.5-397B-A17B running at 5.5+ tokens/second on a 48GB MacBook Pro M3 Max despite that model taking up 209GB (120GB quantized) on disk. Qwen3.5-397B-A17B is a Mixture-of-Experts (MoE) model, which means that each token only needs to run against a subset of the overall model weights. These expert weights can be streamed into memory from SSD, saving them from all needing to be held in RAM at the same time. Dan used techniques described in Apple's 2023 paper LLM in a flash: Efficient Large Language Model Inference with Limited Memory : This paper tackles the challenge of efficiently running LLMs that exceed the available DRAM capacity by storing the model parameters in flash memory, but bringing them on demand to DRAM. Our method involves constructing an inference cost model that takes into account the characteristics of flash memory, guiding us to optimize in two critical areas: reducing the volume of data transferred from flash and reading data in larger, more contiguous chunks. He fed the paper to Claude Code and used a variant of Andrej Karpathy's autoresearch pattern to have Claude run 90 experiments and produce MLX Objective-C and Metal code that ran the model as efficiently as possible. danveloper/flash-moe has the resulting code plus a PDF paper mostly written by Claude Opus 4.6 describing the experiment in ful",
+  "first_seen": "2026-12-20T21:11:36.876209+00:00",
+  "id": "59107b10b6ac0f38",
+  "published": "2026-12-20T19:02:05+00:00",
+  "sid": "a13538b5d58f1420",
+  "source": "hackernews_ai",
+  "summary_1line": "Dan Woods ran a custom Qwen3.5-397B-A17B model at 5.5+ tokens/second on a 48GB MacBook Pro M3 Max by streaming expert weights from SSD, using techniques from Apple's 2023 'LLM in a Flash' paper.",
+  "title": "Autoresearching Apple's \"LLM in a Flash\" to run Qwen 397B locally",
+  "type": "news",
+  "url": "https://simonwillison.net/2026/Mar/18/llm-in-a-flash"
+ },
  "a1bc5b940a1f0040": {
   "first_seen": "2026-12-10T10:07:00.026009+00:00",
   "id": "ac9435116609a3a1",
@@ -37009,6 +37021,18 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.3",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "ecac067c7f00d8d5": {
+  "content_excerpt": "Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter. Dive into our proprietary testing data and compare hardware with detailed benchmarks. Dive into our proprietary testing data and compare hardware with detailed benchmarks. Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter. Get full access to premium articles, exclusive features and a growing list of member rewards. Even though AI inference is less computationally demanding than training, it still needs a lot of power at scale, which is why developers are looking at building tiny data centers across the U.S. to deliver AI services with reduced latency. Even Nvidia is considering repurposing over a hundred old telco buildings for this purpose, while some struggling marijuana farms are offering up their spaces for conversion to data centers . However, engineers at the University of California, Santa Cruz , are working on a new technique that reduces the energy consumption of inference, potentially making it easier to run large language models locally on more portable devices such as smartphones and wearables. Instead of using matrix multiplication when running AI inference, the researchers replaced it with a simpler approach called matrix-multiplication-free language modeling, or MatMul-free LM. Conventional language modeling often relies on matrix multiplication, which is energy intensive due to the number of op",
+  "first_seen": "2026-12-20T21:09:04.303135+00:00",
+  "id": "f3837931e85a0daf",
+  "published": "2026-12-20T19:16:22+00:00",
+  "sid": "ecac067c7f00d8d5",
+  "source": "hackernews_ai",
+  "summary_1line": "Researchers at UC Santa Cruz replaced matrix multiplication in LLM inference with a MatMul-free approach that restricts weights to -1, 0 and +1, aiming to cut energy use by 96%.",
+  "title": "Researchers develop energy-efficient LLM that cuts energy use 96%",
+  "type": "news",
+  "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus"
+ },
  "ecbcd2a9e8fcd8fa": {
   "first_seen": "2026-12-15T10:08:15.152769+00:00",
   "id": "be1b6fc01cdbf7b9",
@@ -37644,6 +37668,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06134v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
+ },
+ "f02976ab4631e4f1": {
+  "content_excerpt": "Website & Live Community Observatory: nerfaudit.com · One-line CLI install: curl -fsSL https://nerfaudit.com/install.sh | bash Audit your own Claude Code, OpenAI Codex, Google Gemini / Antigravity, OpenCode, Grok Build, DeepSeek, and local open-weights (Pi & Hermes) transcripts and Git repositories for silent model downgrades, weakened tests, stubbed or unwired code, zeroed tensors, fake completion claims, and wasted compute. NERFAudit is a runner-first, strictly symmetric forensic auditing toolkit paired with our 12-month, 6-harness / 7-engine empirical reference benchmark : Version 1.3.0 adds assignment and progress review to nerf-audit audit . It follows public messages across turns, including modern Codex completed items. Check whether the assistant reported success on another task before disclosing a known limitation, attributed authority to the user, or departed from a required method. The optional workflow-audit command checks separately recorded work and outgoing instructions. Review candidates remain separate from historical scores. Outputs summary.json (including by_thread_role main-thread vs. subagent stratification, redirect_and_refusal_billing cost-delta & cache-write telemetry, and telemetry_coverage missing-signal disclosure), monthly_usage_normalized.csv , turns.jsonl.gz , an account-separated Codex credits.balance drawdown ledger, and shareable 300-DPI PNG/SVG charts. (Pass any subset of flags; --hermes accepts either a Hermes root directory or a direct .db f",
+  "first_seen": "2026-12-20T21:09:04.303135+00:00",
+  "id": "ed291e28defa0997",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-20T21:04:50+00:00",
+  "sid": "f02976ab4631e4f1",
+  "source": "hackernews_ai",
+  "summary_1line": "NERFAudit is an open-source toolkit that audits AI coding-assistant transcripts and Git repositories for silent model downgrades, weakened tests, stubbed code, and false completion claims.",
+  "title": "NERFAudit: Forensic evaluator of AI nerfing, refusals, session-sticky downgrades",
+  "type": "news",
+  "url": "https://github.com/nanogenomic/NERFAudit",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "f040c7b89bdd6bb8": {
   "content_excerpt": "Physics problems often leave standard idealisations unstated, such as a frictionless ramp or a uniform rod, and a solver can match the reference key simply by filling in the usual convention. Final-answer grading cannot see that choice. We study this silent completion across four frontier language models by pairing each physics problem with two single-edit versions: one that deletes a physical premise and one that injects a physical contradiction. Across all four models, solvers catch nearly every contradiction yet leave deleted premises largely unflagged, even on open gaps that textbook conventions do not settle. Asking solvers to compare two explicit readings restores gap flagging without raising false alarms, and flagging drops away when the alternative reading does not change the physical answer. Asking models to state their assumptions before solving has a different effect: it makes the adopted premise visible in worked solutions far more often, yet raises false alarms on intact problems and does not improve gap detection. Recording assumption disclosure and gap flags alongside accuracy lets physics benchmarks see which physical choices a model makes, instead of grading only whether it shares an unstated convention.",
