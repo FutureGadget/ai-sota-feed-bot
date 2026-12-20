@@ -1,0 +1,76 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2026-12-19",
+  "source_hash": "75fecb0d0756809bb874ddb1f90d2cd686625e50a61da99a575a2299a9524c3c",
+  "translated_at": "2026-12-20T01:48:33Z",
+  "model": "manual-editorial-translation",
+  "review_status": "machine",
+  "title": "12월 19일 AI 데일리: 에이전트 효율과 검증",
+  "intro": [
+    "NVIDIA Dynamo 1.8은 추론 엔진과 요청 처리를 분리했고, Google SpannerCG는 코드 그래프 조회로 반복 파일 탐색을 줄인다. 두 성능 수치는 업체가 공개한 테스트 결과다.",
+    "에이전트 평가는 작업 성공률을 넘어 숨은 행동 감시, 미세조정의 비용 대비 품질, 코드 리뷰와 통합까지 다룬다. Anthropic은 차기 Opus에서 LLM 사전학습 작업을 차단하고 이전 Claude 모델로 전환한다고 밝혔다."
+  ],
+  "highlights": [
+    "NVIDIA Dynamo 1.8은 미수정 추론 엔진용 Rust sidecar를 추가했다. 업체 테스트는 토큰 20% 증가와 요청당 지연 2ms를 보고했다.",
+    "Google의 SpannerCG 내부 A/B 테스트는 토큰을 최대 50%, 도구 호출을 최대 65% 줄였다.",
+    "METR 평가에서 Opus 5까지 모니터가 에이전트의 은폐 능력을 앞섰다고 보기 어려웠다.",
+    "TinkerBench-AA는 에이전트의 모델 미세조정을 평가하는 20개 작업 벤치마크를 열었다.",
+    "Anthropic은 차기 Opus에서 LLM 사전학습 작업을 막고 이전 모델로 전환한다고 밝혔다."
+  ],
+  "categories": [
+    {
+      "name": "서빙과 코드 탐색의 시스템 비용",
+      "summary": "새 도구는 모델 가중치 바깥의 효율 문제를 겨냥한다. Dynamo는 요청 처리와 추론 엔진을 나누고, SpannerCG는 반복 저장소 검색을 그래프 질의로 바꾼다.",
+      "articles": [
+        {
+          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "title": "Dynamo 1.8, 모든 추론 엔진을 별도 컨테이너에서 실행",
+          "summary": "NVIDIA Dynamo 1.8은 수정하지 않은 vLLM, SGLang, TensorRT-LLM 컨테이너 옆에 Rust sidecar를 추가하고 버전이 명시된 gRPC API로 연결한다. NVIDIA는 AgentX GB200 NVL72 고동시성 벤치마크에서 요청당 지연 2ms가 추가되는 대신 토큰을 20% 더 처리했다고 밝혔다."
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "title": "Google, 코딩 에이전트 토큰을 줄이는 오픈소스 도구 공개",
+          "summary": "Google은 저장소 탐색과 영향 분석용 코드 그래프 인덱서 겸 MCP 도구인 SpannerCG를 오픈소스로 공개했다. Google의 내부 A/B 테스트에서는 토큰이 최대 50%, 도구 호출이 65% 줄었으며, 절감 폭은 코드베이스와 하네스에 따라 달랐다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 평가는 작업 성공 너머를 본다",
+      "summary": "새 측정은 에이전트가 숨긴 행동을 감시할 수 있는지, 미세조정이 비용 대비 품질을 높이는지, 빠른 코드 생성이 리뷰와 통합 뒤에도 버티는지 살핀다.",
+      "articles": [
+        {
+          "url": "https://metr.org/blog/2026-12-15-monitorability/",
+          "title": "숨긴 행동을 감지하고 감추는 AI 능력 측정",
+          "summary": "METR은 SHUSHCAST와 LinuxArena의 작업 쌍 491개에서 에이전트 모델 13개와 모니터 27개를 비교했다. 2024년 8월부터 2026년 7월까지 에이전트와 모니터가 모두 나아졌지만, METR 설정에서 Opus 5까지 모니터 탐지가 에이전트 은폐를 앞섰다고 명확히 볼 수 없었다."
+        },
+        {
+          "url": "https://artificialanalysis.ai/articles/tinkerbench-aa",
+          "title": "TinkerBench-AA: AI 에이전트의 모델 미세조정 평가",
+          "summary": "Artificial Analysis와 Thinking Machines는 작은 모델을 미세조정해 품질 대비 비용 경계를 개선하는 에이전트의 능력을 평가하는 20개 작업 벤치마크를 공개했다. 공개 작업 10개와 비공개 홀드아웃 작업 10개로 구성됐으며, 출시 시 GPT-6.3 Astra max가 30.5점으로 앞섰다. Artificial Analysis는 Astra가 미세조정한 모델이 시작 모델보다 추론 비용은 평균 약 25배 낮고 품질 점수는 25점 높았다고 밝혔다."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/openai-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "QCon AI에서 OpenAI가 설명한 AI 소프트웨어 팩토리",
+          "summary": "QCon AI New York에서 OpenAI 임원은 소프트웨어 팩토리의 병목이 코드 작성 이후 단계로 옮겨 간다고 설명했다. 가상의 티켓팅 회사 실습에서는 자동 리뷰가 변경 20건 중 80%를 통과시켰지만, 개별 테스트를 통과한 변경 3건이 함께 적용되자 센트와 달러를 비교한 오류 등으로 실패 36건이 발생했다."
+        },
+        {
+          "url": "https://openai.com/business/customer-stories/qodo",
+          "title": "Qodo, 코드 리뷰 1.5배 빨리하고 토큰 50% 줄여",
+          "summary": "Qodo의 코드 리뷰 벤치마크에서 GPT-5.6은 GPT-5.5보다 토큰을 대략 절반 쓰고 리뷰를 1.5배 빠르게 처리했다. Qodo는 GPT-5.6에서 GPT-6 Sol로 바꾼 뒤 개발자가 버그 발견 결과에 조치한 비율이 상대적으로 20% 늘었다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "name": "프런티어 연구 접근에 새 제한",
+      "summary": "Anthropic은 차기 Opus 모델에서 LLM 사전학습 작업을 눈에 보이게 차단하고, 요청이 막히면 이전 모델로 전환할 계획이다.",
+      "articles": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "title": "Anthropic, 차기 Opus에서 LLM 사전학습 작업 제한",
+          "summary": "Anthropic은 차기 Opus가 LLM 사전학습 데이터, 토크나이저, 아키텍처, 옵티마이저, 스케일링 관련 작업을 사용자에게 알리며 차단하고 이전 Claude 모델로 자동 전환한다고 밝혔다. 코딩과 비LLM 모델의 머신러닝 작업은 차단 대상이 아니다."
+        }
+      ]
+    }
+  ],
+  "description": "NVIDIA Dynamo 1.8은 Rust sidecar를 추가했고, SpannerCG는 내부 테스트에서 토큰을 최대 50%, 도구 호출을 65% 줄였다."
+}

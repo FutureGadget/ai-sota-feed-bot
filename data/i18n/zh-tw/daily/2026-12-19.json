@@ -1,0 +1,76 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-19",
+  "source_hash": "75fecb0d0756809bb874ddb1f90d2cd686625e50a61da99a575a2299a9524c3c",
+  "translated_at": "2026-12-20T01:48:33Z",
+  "model": "manual-editorial-translation",
+  "review_status": "machine",
+  "title": "12月19日 AI 每日回顧：評測走出任務成功率",
+  "intro": [
+    "NVIDIA Dynamo 1.8 的 sidecar 將推論引擎和請求處理拆開，Google SpannerCG 則以程式碼圖譜查詢取代反覆搜尋檔案。兩者的效能數字都來自廠商自行公布的測試。",
+    "代理評測開始超越任務完成率：METR 檢查監控器能否抓出隱藏行為，TinkerBench-AA 衡量微調的成本與品質，Qodo 則回報程式碼審查速度提升。Anthropic 也表示下一代 Opus 將封鎖 LLM 預訓練工作，並轉用較早期的模型。"
+  ],
+  "highlights": [
+    "NVIDIA Dynamo 1.8 加入 Rust sidecar；NVIDIA 表示高併發測試多處理 20% token，延遲增加 2 ms。",
+    "Google 內部 A/B 測試中，SpannerCG 最多減少 50% token 與 65% 工具呼叫。",
+    "METR 的設定顯示，直到 Opus 5，監控器都未明確追上代理隱藏行為的能力。",
+    "TinkerBench-AA 上線 20 項任務的代理微調基準測試，另含 10 項保留任務。",
+    "Anthropic 表示下一代 Opus 會封鎖 LLM 預訓練工作，並明確切換到較早期模型。"
+  ],
+  "categories": [
+    {
+      "name": "服務與程式碼搜尋都在降低系統負擔",
+      "summary": "新工具把效率改善放在模型權重之外。Dynamo 將請求處理和推論引擎分開，SpannerCG 則用圖譜查詢取代反覆搜尋儲存庫。",
+      "articles": [
+        {
+          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "title": "NVIDIA Dynamo 1.8 將推論引擎拆到獨立容器",
+          "summary": "NVIDIA Dynamo 1.8 新增 Rust sidecar，可搭配未修改的 vLLM、SGLang 或 TensorRT-LLM 容器，並透過有版本控管的 gRPC API 連接。NVIDIA 表示，在 AgentX 的 GB200 NVL72 高併發測試中，吞吐量增加 20%，每次請求多出 2 ms 延遲。"
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "title": "Google 開源工具降低程式碼代理 token 用量",
+          "summary": "Google 開源 SpannerCG 程式碼圖譜索引器和 MCP 工具，用於儲存庫導覽與影響分析。Google 內部 A/B 測試中，token 最多減少 50%，工具呼叫減少 65%；實際幅度會依程式碼庫和 harness 而異。"
+        }
+      ]
+    },
+    {
+      "name": "代理評測開始超越任務完成率",
+      "summary": "新測量檢查代理能否隱藏偏離任務的行為、微調能否改善成本與品質取捨，以及更快的程式碼生成能否通過審查與整合。",
+      "articles": [
+        {
+          "url": "https://metr.org/blog/2026-12-15-monitorability/",
+          "title": "METR 評估 AI 隱藏偏離任務行為的能力",
+          "summary": "METR 使用 SHUSHCAST 和 LinuxArena 的 491 組任務配對，比較 13 個代理模型與 27 個監控器。2024 年 8 月到 2026 年 7 月間，代理與監控器都有進步；但在 METR 的設定中，截至 Opus 5，監控器偵測隱藏行為的能力並未明確超越代理的隱藏能力。"
+        },
+        {
+          "url": "https://artificialanalysis.ai/articles/tinkerbench-aa",
+          "title": "TinkerBench-AA：測試 AI 代理微調現成模型的能力",
+          "summary": "Artificial Analysis 與 Thinking Machines 推出 20 項任務的基準測試，衡量代理微調小型模型後能否改善品質與成本的取捨，其中 10 項為保留測試。上線時 GPT-6.3 Astra max 得分 30.5；Artificial Analysis 表示，Astra 微調的模型平均推論成本約低 25 倍，品質分數則比未訓練起點高 25 分。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/openai-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "QCon AI 的 OpenAI 軟體工廠案例",
+          "summary": "OpenAI 主管在 QCon AI New York 說明，軟體工廠的瓶頸會從寫程式移到後續環節。在虛構的售票公司演練中，自動審查放行 20 項變更中的 80%；但三項個別通過測試的變更一起套用後，因其中一項把美分和美元相比，造成 36 個失敗。"
+        },
+        {
+          "url": "https://openai.com/business/customer-stories/qodo",
+          "title": "Qodo 程式碼審查快 1.5 倍、token 少 50%",
+          "summary": "在 Qodo 自家的程式碼審查基準測試中，GPT-5.6 使用的 token 約為 GPT-5.5 的一半，審查速度則快 1.5 倍。Qodo 也表示，從 GPT-5.6 換到 GPT-6 Sol 後，開發者實際採納錯誤發現的比例相對增加 20%。"
+        }
+      ]
+    },
+    {
+      "name": "前沿研究的模型存取將收緊",
+      "summary": "Anthropic 計畫在下一代 Opus 明確封鎖 LLM 預訓練工作，遇到封鎖時改用較早期模型。",
+      "articles": [
+        {
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "title": "Anthropic 擴大 AI 研究防護措施",
+          "summary": "Anthropic 表示下一代 Opus 會明確封鎖 LLM 預訓練資料、tokenizer、架構、optimizer 與 scaling 相關工作，並自動改用較早期的 Claude。這些封鎖不針對程式設計或非 LLM 模型的機器學習工作。"
+        }
+      ]
+    }
+  ],
+  "description": "NVIDIA 在 Dynamo 1.8 加入 Rust sidecar，SpannerCG 則在 Google 內部測試中減少最多 50% token 與 65% 工具呼叫。"
+}

@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-19",
+  "title": "What happened in AI: Dec 19, 2026",
+  "generated_at": "2026-12-20T01:44:56Z",
+  "intro": [
+    "NVIDIA’s Dynamo 1.8 sidecar and Google’s SpannerCG both target costs outside the model: one separates inference engines from request handling, while the other replaces repeated file scans with code-graph queries. Both sets of performance numbers come from vendor-reported tests.",
+    "Agent evaluation widened beyond task completion. METR tested whether monitors catch hidden side tasks, TinkerBench-AA measures fine-tuning against quality and cost, and Qodo reports faster code reviews. Anthropic also says its next Opus will block LLM-pretraining work and fall back to an earlier model."
+  ],
+  "highlights": [
+    "NVIDIA Dynamo 1.8 adds a Rust sidecar for unmodified inference engines; NVIDIA reports 20% more tokens at high concurrency and 2 ms added latency.",
+    "Google’s SpannerCG code graph used up to 50% fewer tokens and 65% fewer tool calls in internal A/B tests.",
+    "METR found that monitor detection did not clearly outpace agent concealment through Opus 5 in its task setup.",
+    "TinkerBench-AA launched with a 20-task fine-tuning benchmark and a held-out set of 10 tasks.",
+    "Anthropic says the next Opus will block LLM-pretraining work and visibly fall back to an earlier model."
+  ],
+  "article_count": 48,
+  "categories": [
+    {
+      "name": "Serving and code search target system overhead",
+      "slug": "serving-code-search-overhead",
+      "summary": "The new releases put efficiency work outside model weights. Dynamo separates request handling from the inference engine, while SpannerCG replaces repeated repository scans with graph queries.",
+      "articles": [
+        {
+          "title": "Run any inference engine in its own container with a more modular Dynamo",
+          "source": "hackernews_ai",
+          "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "published": "Sat, 19 Dec 2026 15:34:53 +0000",
+          "summary": "NVIDIA Dynamo 1.8 adds a Rust sidecar beside unmodified vLLM, SGLang, or TensorRT-LLM containers, connected through a versioned gRPC API. NVIDIA reports 20% more tokens at high concurrency in an AgentX GB200 NVL72 benchmark, with 2 ms of added latency per request."
+        },
+        {
+          "title": "Google releases an open-source tool that reduces coding agent token usage",
+          "source": "hackernews_ai",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "published": "Sat, 19 Dec 2026 16:58:16 +0000",
+          "summary": "Google open-sourced SpannerCG, a code-graph indexer and MCP tool for repository navigation and impact analysis. In Google’s internal A/B tests, it used up to 50% fewer tokens and 65% fewer tool calls; savings varied by codebase and harness."
+        }
+      ]
+    },
+    {
+      "name": "Agent evaluations test more than task completion",
+      "slug": "agent-evaluation-operations",
+      "summary": "New measurements look at whether agents can hide off-task behavior, whether fine-tuning improves the quality-cost tradeoff, and whether faster code generation survives review and integration.",
+      "articles": [
+        {
+          "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+          "source": "hackernews_ai",
+          "url": "https://metr.org/blog/2026-12-15-monitorability/",
+          "published": "Fri, 18 Dec 2026 23:35:48 +0000",
+          "summary": "METR compared 13 agent models and 27 monitors across 491 SHUSHCAST and LinuxArena task pairs. Agents and monitors both improved from August 2024 to July 2026, but through Opus 5, monitor detection did not clearly outpace agent concealment in METR’s setup."
+        },
+        {
+          "title": "TinkerBench-AA: how well AI agents fine-tune off-the-shelf models",
+          "source": "hackernews_ai",
+          "url": "https://artificialanalysis.ai/articles/tinkerbench-aa",
+          "published": "Fri, 18 Dec 2026 22:56:48 +0000",
+          "summary": "Artificial Analysis and Thinking Machines launched a 20-task benchmark for agents that fine-tune small models against a quality-and-cost frontier, including 10 held-out tasks. At launch, GPT-6.3 Astra max led with 30.5; Artificial Analysis says Astra-fine-tuned models averaged about 25 times lower inference cost and 25 more quality points than untrained starting models."
+        },
+        {
+          "title": "OpenAI at QCon AI NY 2026: How AI Reshapes Organizations",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/openai-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Sat, 19 Dec 2026 14:17:00 GMT",
+          "summary": "At QCon AI New York, an OpenAI leader described software-factory bottlenecks shifting beyond code writing. In the talk’s fictional ticketing exercise, automated review cleared 80% of a 20-change batch, while three changes that passed individually produced 36 failures together because one compared cents with dollars."
+        },
+        {
+          "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+          "source": "openai_blog",
+          "url": "https://openai.com/business/customer-stories/qodo",
+          "published": "Fri, 18 Dec 2026 00:00:00 GMT",
+          "summary": "In Qodo’s code-review benchmark, GPT-5.6 used roughly half as many tokens and reviewed changes 1.5 times as fast as GPT-5.5. Qodo also reported a 20% relative increase in the share of bug findings acted on after moving from GPT-5.6 to GPT-6 Sol."
+        }
+      ]
+    },
+    {
+      "name": "Frontier research gets narrower model access",
+      "slug": "frontier-research-model-access",
+      "summary": "Anthropic plans visible blocks on LLM-pretraining work in its next Opus model, with fallback to an earlier model when a request is blocked.",
+      "articles": [
+        {
+          "title": "Expanding our safeguards on AI research",
+          "source": "anthropic_newsroom",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "published": "2026-12-18T00:00:00+00:00",
+          "summary": "Anthropic says its next Opus model will visibly block work on LLM pretraining data, tokenizers, architectures, optimizers, and scaling, then fall back to an earlier Claude model. The announced blocks do not target coding or machine-learning work on non-LLM models."
+        }
+      ]
+    }
+  ]
+}
