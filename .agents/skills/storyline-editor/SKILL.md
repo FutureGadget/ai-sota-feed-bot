@@ -88,7 +88,7 @@ If the items are not one story, write a veto and skip every narrative field:
   "slug": "general-availability",
   "generated_at": "<ISO-8601 now>",
   "covers_last_updated": "<copy last_updated from the bundle entry, verbatim>",
-  "covers_member_sids": ["<every sid in this storyline's timeline>"],
+  "covers_member_sids": ["<copy all SIDs from this row's member_sids array>"],
   "coherent": false,
   "reason": "One line naming the unrelated stories, e.g. three separate GA launches that share the phrase."
 }
@@ -106,7 +106,7 @@ Write `data/storylines/narratives/<slug>.json`:
   "slug": "claude-fable",
   "generated_at": "<ISO-8601 now>",
   "covers_last_updated": "<copy last_updated from the bundle entry, verbatim>",
-  "covers_member_sids": ["<every sid in this storyline's timeline>"],
+  "covers_member_sids": ["<copy all SIDs from this row's member_sids array>"],
   "coherent": true,
   "tldr": "2 concise sentences of background: establish the starting point, the major turn, and where the prior context ended. Do not repeat the latest change or builder takeaway.",
   "whats_new": "1 compact sentence led by the newest consequential fact. This is the primary index-card and detail-page update.",
