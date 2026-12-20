@@ -27641,6 +27641,18 @@
   "url": "http://arxiv.org/abs/2612.29033v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "b01b4c07c8b10582": {
+  "first_seen": "2026-12-20T03:07:38.256136+00:00",
+  "id": "50114e1650c909e8",
+  "image_url": "https://i.ytimg.com/vi/-ZQHi-OiED0/hq720.jpg",
+  "published": "2026-12-11T20:00:09+00:00",
+  "sid": "b01b4c07c8b10582",
+  "source": "ai_engineer",
+  "summary_1line": "Lucas Meijer's AI Engineer talk covers practical ways to cut the review burden of coding agents, including cleanup prompts, evidence-backed code review and decisions-first planning.",
+  "title": "Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer",
+  "type": "video",
+  "url": "https://youtu.be/-ZQHi-OiED0"
+ },
  "b0322f4778df8572": {
   "content_excerpt": "In our first post we said Ash is built for the edge. Here it is, driving a real arm from a Jetson Orin Nano Super (8 GB), on tasks it learned in simulation. We fine-tuned Ash-Droid for the SO-101, a low-cost open-source robot arm. It picks up a pen and puts it in a mug. It hands a snack bar to a person. We did no teleoperation ourselves: the two tasks come from a custom MuJoCo simulation, a scripted expert and a video model, with no demonstration of either task ever recorded on the real arm. Two real runs, each controlled end to end by the model. Each clip shows the front camera on the left (a Logitech C920 webcam looking down at the desk) and the wrist camera on the right. Those two images and a text instruction are all the model gets. The model was served on board, on a Jetson Orin Nano Super next to the arm, which also handled the cameras and the motors. No cloud, no GPU server, no one steering. \"Hand the bar to the user.\" The arm picks up the bar, finds an open hand, places the bar in the palm, and folds back to rest. The target is a moving human hand, so the arm has to stop, open the gripper at the right moment, and get out of the way. The original π0.5 has 3.62B parameters and does not fit in the memory of the Jetson Orin Nano Super (8 GB), with stock PyTorch or with TensorRT. Ash-Droid has 1.51B parameters, 58% fewer, and runs there. As we reported in our first post, Ash-Droid on that board takes 230 ms per decision with TensorRT. A decision is one run of the model, wh",
   "first_seen": "2026-12-15T16:06:32.887451+00:00",
@@ -36095,6 +36107,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04874v1"
  },
+ "eab33e7ff683cc49": {
+  "content_excerpt": "GitHub - bubu-brain-com/skills: Agent skills for BUBU Brain memory, BUBU DATA over MCP, and PIA-mRNA skill development. Each package includes a SKILL.md, task-specific references and a versioned integrity file. Browse the public catalog and request the next skill. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community For",
+  "first_seen": "2026-12-20T03:05:33.410744+00:00",
+  "id": "5c26bab954ed99b2",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-20T02:09:37.327239+00:00",
+  "sid": "eab33e7ff683cc49",
+  "source": "skill_radar_launches",
+  "summary": "Agent skills for BUBU Brain memory, BUBU DATA over MCP, and PIA-mRNA skill development. Each package includes a SKILL.md, task-specific references and a versioned integrity file. Browse the public catalog and request the next skill. New agent skill repository on GitHub: bubu-brain-com/skills, created 2026-12-11. 169 stars in 8 days (20 a day). 4 skills: bubu-brain-recall-workflow, bubu-data-mcp, pia-mrna-skill-system, umem-rust-core-rest-api. Capability: tooling-mcp. License: MIT.",
+  "summary_1line": "The bubu-brain-com/skills GitHub repository publishes agent skill packages for BUBU Brain memory, BUBU DATA over MCP, and PIA-mRNA skill development, with 173 stars and 15 forks.",
+  "title": "skills: Agent skills for BUBU Brain memory, BUBU DATA over MCP, and PIA-mRNA skill development",
+  "type": "news",
+  "url": "https://github.com/bubu-brain-com/skills",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "eab7563557f2bb5d": {
   "content_excerpt": "In Zero Mismatch, Simple Async RL , the REINFORCE Zero authors showed that the rollout-to-learner gap in reinforcement learning (RL) splits into two distinct phenomena: weight lag (smooth and well-behaved under plain importance sampling) and kernel mismatch (spiky numerical drift even at identical weights). Eliminating kernel mismatch—reaching exact bitwise identity between rollout and the learner's training forward—unlocked simple, stable RL on single-vendor NVIDIA GPU and AMD MI355X stacks. What happens when RL rollout and RL training run on different silicon vendors inside the same RL loop ? In this post, we extend bitwise-identical train-inference alignment across hardware vendors on DeepSeek-V4.1-Flash-1017 , running autoregressive rollout in vLLM 0.31.0 on 4× NVIDIA GPUs and full-40-layer GRPO LoRA training in a standalone pure PyTorch ( torch 2.10.0+cpu + torch_npu 2.10.0.post7 ) trainer on 8× Atlas 950 NPUs . Important: What we measure (scope of the zero-mismatch guarantee). We establish strict bitwise FP32 identity of sampled-token raw model log-probabilities directly between the NVIDIA GPU vLLM 0.31.0 rollout engine and the Atlas 950 standalone pure-PyTorch GRPO trainer's 40-layer forward pass . On every RL step before optimizer.step() , every sampled token satisfies train_new_lp == rollout_lp in exact IEEE-754 FP32 bits ( train_vs_rollout_bit_diffs = 0 , exact pre-update raw-policy ratio ratio == 1.0 , clip_frac = 0.0 ). Backward gradients are computed across all 4",
   "first_seen": "2026-12-16T08:06:54.466400+00:00",
@@ -38394,6 +38423,7 @@
   "published": "2026-12-17T16:10:28+00:00",
   "sid": "f843555a2bf0ac81",
   "source": "arxiv_cs_cl",
+  "summary": "Post-trained language models are designed to play an assistant, but pre-trained models can play both assistant and user. After post-training, the assistant still infers who the user is, a character we call the usersona, and shapes its messages to them, so how the model takes in and uses information about the user determines how a user is treated. We trace this information from the user's words and the system prompt into the assistant's reply in open-weight models. We find that the model can describe a user one way and treat them another. For emotions, what the model is told about the user and what it infers from the user's writing lie along partly separate directions. When what the model is told conflicts with what it infers, its statements can follow one while its replies follow the other: told that a user is a child while the user writes like an adult, the model says the user is an adult when asked directly, yet often replies as if to a child. The model reads user information mostly from the user's words and the template tokens between turns. Replacing the activations at the user's words with those of a neutral conversation removes 45% to 73% of its reading of the user's warmth across models, replacing those at the template tokens removes 27% to 46%, and replacing those of the scripted assistant replies removes at most 14%. For sixteen emotions, the user's and the assistant's directions are separate but overlap when read at the same token (mean cosine 0.18 to 0.38 across mo",
   "summary_1line": "Researchers study how open-weight language models represent and use information about the user, finding that stated user traits and inferred user traits can diverge in model behavior.",
   "title": "Usersonas: How Language Models Hold and Use Information About the User",
   "type": "paper",

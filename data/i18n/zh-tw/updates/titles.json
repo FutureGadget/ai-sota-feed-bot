@@ -1,6 +1,6 @@
 {
   "locale": "zh-tw",
-  "updated_at": "2026-12-20T02:09:38.756999+00:00",
+  "updated_at": "2026-12-20T03:08:00.753620+00:00",
   "items": {
     "community:daily:2026-11-29": {
       "source_hash": "1d07b9e449f8bc55ae2abe7a71244441ffbac9b308712ade01831dd41fe42d26",
@@ -623,20 +623,20 @@
       }
     },
     "map:agent-benchmarks": {
-      "source_hash": "b1bda3ad8d7390897c3a55957362bef16608032b7cfafb31e4d0c9ff3e10c2ab",
-      "translated_at": "2026-12-19T18:10:55.993137+00:00",
+      "source_hash": "b05e200590942e27ec8723f1a2b02f7dd88f47d3d498c9741edbabf4fc7bb396",
+      "translated_at": "2026-12-20T03:08:00.753620+00:00",
       "title": "代理基準測試：以固定任務檢驗真實工具使用",
-      "summary": "適應式紅隊演練將固定預算用於尚未測試的攻擊",
+      "summary": "TinkerBench 以微調後的品質與成本邊界為 AI 代理評分",
       "origin": {
-        "title": "claude-sonnet-5-5",
+        "title": "artifact",
         "summary": "claude-sonnet-5-5"
       }
     },
     "map:agent-cost": {
-      "source_hash": "8a7fb5afd65984c4d8a857b0253410963da1ff32da782cbfe00c711cd989f69b",
-      "translated_at": "2026-12-19T19:09:32.008541+00:00",
+      "source_hash": "c107f5a9a357b7f3602a9ca9b927b618188475a357f7048e1c098f5ab029dbb0",
+      "translated_at": "2026-12-20T03:08:00.753620+00:00",
       "title": "AI 代理的 token 成本難以預測，且容易失控",
-      "summary": "SageMaker 先篩選出符合數值化 SLO 的推論配置，再依成本排序",
+      "summary": "SpannerCG 以圖查詢取代重複的程式碼掃描",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
@@ -653,20 +653,20 @@
       }
     },
     "map:agent-latency": {
-      "source_hash": "594c510b3a21ba7d924ef900bc1e25ddf3e1b41f98924e17cb6ac0242f1ef949",
-      "translated_at": "2026-12-19T19:09:32.008541+00:00",
+      "source_hash": "2f865a3bcaff6ec1b6f6c50aef8ef1942e36f18a1788ed736e3e59955c68dedf",
+      "translated_at": "2026-12-20T03:08:00.753620+00:00",
       "title": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴",
-      "summary": "帶版本控制的 gRPC sidecar 讓 Dynamo 與推論引擎的發行版本脫鉤",
+      "summary": "vLLM 測試在混合 NVIDIA GPU 上實現位元層級完全一致的 RL rollout",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
       }
     },
     "map:agent-memory": {
-      "source_hash": "91b5954d8ca1127e56069b4a9f1fc84e7e8a4d7d774a91faa4abf282451fa33a",
-      "translated_at": "2026-12-16T19:10:42.495596+00:00",
+      "source_hash": "1c729d8bc9458d88a2c437126fd831544054047c2d402eb7d49c02cd70b98ef8",
+      "translated_at": "2026-12-20T03:08:00.753620+00:00",
       "title": "代理在跨步驟與跨工作階段時會遺忘",
-      "summary": "T2-Cache 會針對檢索到的程序評估下行風險，最多只插入一個，也可能一個都不插入",
+      "summary": "VAM 依據已儲存記憶對任務效用的貢獻程度進行排序",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
@@ -692,6 +692,16 @@
         "summary": "claude-sonnet-5-5"
       }
     },
+    "map:agent-reliability": {
+      "source_hash": "c24ad6f2f249496be9663e1cbde17a34e7b6e966d92d68524674136a6eb47a87",
+      "translated_at": "2026-12-20T03:08:00.753620+00:00",
+      "title": "代理即使答錯，輸出仍流暢且看似有把握",
+      "summary": "CodeVerifier 在完整執行測試之前，先對中間程式碼狀態進行評分",
+      "origin": {
+        "title": "artifact",
+        "summary": "claude-sonnet-5-5"
+      }
+    },
     "map:agent-sandboxing": {
       "source_hash": "8e5bbd190101e2740d4981e56931cd78695f863267ebf892cac46ff1ddcd657b",
       "translated_at": "2026-12-19T19:09:32.008541+00:00",
@@ -707,16 +717,6 @@
       "translated_at": "2026-12-18T19:10:32.477402+00:00",
       "title": "上下文壓縮：摘要、壓縮並策劃工作集",
       "summary": "壓縮（compaction）可能會把代理剛重新讀取的檔案逐出上下文，導致無限迴圈；六個已發布的 harness 皆可重現此問題",
-      "origin": {
-        "title": "artifact",
-        "summary": "claude-sonnet-5-5"
-      }
-    },
-    "map:prompt-injection": {
-      "source_hash": "98aa14ba633cd86101e5c3b8bb6be669db9fe826a278a694aeeab8465ad8c99f",
-      "translated_at": "2026-12-18T19:10:32.477402+00:00",
-      "title": "不受信任的輸入與工具可能劫持 AI 代理",
-      "summary": "OpenAI 的 AI 代理授權設計由各服務針對每次請求核發授權，而非採用共用的服務帳號",
       "origin": {
         "title": "artifact",
         "summary": "claude-sonnet-5-5"
@@ -863,13 +863,13 @@
       }
     },
     "storylines:gpt-6-3-astra": {
-      "source_hash": "b3c3a06f5fe584ae2eb5bf2ab3880b6d3e86fc101e37e5130df855e29b9fcbd1",
-      "translated_at": "2026-12-19T19:09:32.008541+00:00",
+      "source_hash": "11f3bb2c4fb42648dcabd93dd936eef024f2bcaf71f0da5f3f4e20536cb7803a",
+      "translated_at": "2026-12-20T03:08:00.753620+00:00",
       "title": "GPT-6.3 Astra",
-      "summary": "一名開發者的 Pixel Swarm 示範使用 GPT-6.3 Astra，在多次嘗試中編輯一個 1 萬參數的代理，並回報高推理等級下擊殺 67 次，中推理等級下為 18 次。",
+      "summary": "一份開發者回報指出，Astra 在編輯一個 10,000 個參數的 Pixel Swarm 代理時，多次嘗試下於高推理設定取得 67 次擊殺，中等推理設定則為 18 次。",
       "origin": {
-        "title": "claude-sonnet-5-5",
-        "summary": "artifact"
+        "summary": "artifact",
+        "title": "claude-sonnet-5-5"
       }
     },
     "storylines:grok-bot": {
