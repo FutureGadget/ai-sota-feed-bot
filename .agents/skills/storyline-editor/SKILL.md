@@ -60,6 +60,7 @@ This writes three things under `data/storylines/input/`:
 - `latest.json` — the full bundle, **your reading material** for the inline
   path. Each entry in `storylines[]` has: `slug`, `label`, the counts
   (`item_count`/`source_count`/`day_count`), `first_seen`/`last_updated`,
+  `member_sids` (the full thread membership, including merged source items),
   `needs_narrative` + `reason`, `prior_narrative` (on a refresh), and a
   `timeline[]` of `{date, items[]}` where each item carries `sid`, `title`,
   `url`, `source`, `summary_1line`, `published`.
@@ -189,9 +190,10 @@ Write `data/storylines/narratives/<slug>.json`:
   items answered (the answer belongs in `whats_new` or a beat, not the list),
   and add questions the latest turn raises.
 - `covers_last_updated` and `covers_member_sids` are the **staleness snapshot** —
-  copy `last_updated` verbatim and include the `sid` of every item in the
-  timeline. Getting these right is what keeps the overlay from re-flagging your
-  work stale on the next run.
+  copy `last_updated` and `member_sids` verbatim from the bundle entry. The
+  timeline can collapse duplicate source items to one visible item, so its
+  `sid`s alone may omit members that the freshness check includes. Getting the
+  full snapshot right keeps the overlay from re-flagging your work stale.
 - `whats_new` is the first editorial text readers see on both the index and
   detail page. Write one compact sentence, ideally under 240 characters. Lead
   with the newest consequential fact and answer "what happened next?" Do not
