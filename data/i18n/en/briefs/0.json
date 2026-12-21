@@ -94,6 +94,11 @@
   "brief_source": "7e75cffdf40df7fc",
   "written_at": "2026-12-04T14:08:11.638252+00:00"
  },
+ "0237698dcbb650e6": {
+  "brief": "The authors introduce CaRP, a benchmark for checking whether confidence scores from document parsers actually indicate which predictions are wrong, not just whether they are calibrated. It evaluates three specialized parsing providers and two prompted vision-language models on 300 PDFs spanning 644 pages. Words are judged by agreement with aligned ground-truth text, while blocks use normalized character similarity with a threshold to mark errors. The results show that a 0.95 confidence cutoff behaves very differently by parser: for one it flags 36.17% of scored words and misses 16.82% of errors, while for another it flags only 0.19% and misses 96.05%. Engineers relying on a single confidence threshold to route parser output for review should therefore not assume it transfers across parsers.",
+  "brief_source": "6663e9de451796b2",
+  "written_at": "2026-12-21T07:10:07.745305+00:00"
+ },
  "027a947042040b4f": {
   "brief": "Modal's kernel team finds that Rubin GPUs add no new data types or hardware units over Blackwell, so their roofline model shows the same ridge point of about 1k FLOPs per byte for FP4 Tensor Core work. Rubin systems draw about 2.1x more power at TDP, which yields only about a 10% gain in operations per joule. The post frames Rubin as essentially Blackwell at higher scale, which means existing Blackwell kernels should port with less rewriting than the Hopper-to-Blackwell transition required. Engineers still need to pay closer attention to die-local organization of memory operations, and Rubin adds extra synchronization tools for megakernels. Modal applied this work to optimize end-to-end serving of the trillion-parameter open-weights model Kimi K3.1 Pro.",
   "brief_source": "3614ae72d78a595d",
