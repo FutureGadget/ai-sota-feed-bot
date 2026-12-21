@@ -29,6 +29,11 @@
   "brief_source": "bed6d9987a740030",
   "written_at": "2026-12-20T21:11:39.419538+00:00"
  },
+ "a14909e7e25e05ff": {
+  "brief": "The framework addresses a gap in existing multimodal LLM agents, which depend on visual checks, ungrounded self-assessments, or coarse execution signals that make it hard to validate modeling assumptions or locate errors. ExecWorld instead runs both demonstrated and probing manipulation tasks in simulation and collects structured, quantified feedback on visual consistency, physical validity, and task constraints. This multi-level evidence is used to identify failure causes and guide targeted revisions to both the world representation and its associated policies. On the Video2World benchmark, the authors report a V2WScore of 68.14, ahead of existing automated agentic baselines, with the largest gains in physical validity and complex manipulation success.",
+  "brief_source": "8cf2d30e07d998dd",
+  "written_at": "2026-12-21T06:11:21.608484+00:00"
+ },
  "a1bc5b940a1f0040": {
   "brief": "The paper presents CotCache, which targets the cost of computing many vector-Jacobian products from a single forward execution, a workload where standard reverse-mode autodiff scales poorly. It compiles each recurrent core into a structured operator applied through batched GEMMs and runs a graph-free, layer-major sweep that propagates 512 cotangents at once while keeping only one block boundary live. On an H200 GPU, a 5,120-cotangent extraction on a 27B recurrent language model takes 83.6 seconds per prompt, a 4.0x speedup over the reference implementation and 1.25x faster than the strongest estimator-preserving replay, versus 336 seconds per prompt for the baseline Jacobian lens fit. The authors report that a multi-tiered validation protocol, from bitwise equality to downstream readout integrity, shows the published estimator is preserved, unlike heavily fused training kernels that distort layer-wise rankings. A cost model indicates the gains grow with recurrent state size and memory pressure and identifies a regime where caching does not help.",
   "brief_source": "d5d3aad20477c620",

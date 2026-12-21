@@ -349,6 +349,11 @@
   "brief_source": "f0b0b77200cdc8c1",
   "written_at": "2026-12-08T07:11:52.055658+00:00"
  },
+ "1abed09ed38fabd3": {
+  "brief": "The authors introduce Drift-WAM, which trains a robot world-action model to generate actions in a single step instead of iterative sampling, which previously made latency high. Naively sampling actions in one step drops RoboTwin 2.0 success from 93.1% to 68.9%, so the method tailors the objective for each branch. The video branch uses Future Video Alignment, which aligns single-pass features with those computed from the ground-truth future, since action prediction depends on how much of the future those features capture rather than on video quality. The action branch applies a drifting loss to each action component separately so one step can sample from a multimodal action distribution. The model outperforms prior one-step models on RoboTwin 2.0, LIBERO and LIBERO-Plus, and has the highest average success across four real-robot tasks.",
+  "brief_source": "706b33453731d537",
+  "written_at": "2026-12-21T06:11:25.998990+00:00"
+ },
  "1aed172a6a8a071c": {
   "brief": "The piece argues that a healthy-looking AI system can still produce confidently wrong output, so operational metrics alone are not enough. It describes a support chatbot that reported a package was in Ohio when it was on the doorstep, and an installation Wizard run that took about 15 minutes where only about three were real work. Its workflow is to sort traces by latency or cost, then read the outliers span by span; one case traced nine seconds of a slow reply to an order lookup rather than the model. The authors note that privacy mode keeps cost, latency and token counts but drops prompts and outputs, and that some runs produce no trace at all.",
   "brief_source": "f6236fd917239bbc",
