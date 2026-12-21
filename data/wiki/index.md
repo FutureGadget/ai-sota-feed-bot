@@ -90,14 +90,14 @@ Schema: `config/wiki_schema.md`.
   - theme `outcome-evidence` — Outcome case studies, and the rollout that raised spend (6)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (94 entries, updated 2026-12-20)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (96 entries, updated 2026-12-21)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (26)
-  - theme `engine-architecture` — Disaggregated and specialized serving engines (20)
+  - theme `engine-architecture` — Disaggregated and specialized serving engines (21)
   - theme `day-0-support` — Day-0 serving for new models and hardware (15)
   - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (11)
-  - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (10)
+  - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (11)
 
 ### observability
 - [agent-observability](obstacles/agent-observability.md) — You can't see why an agent did what it did (43 entries, updated 2026-12-18)
@@ -136,18 +136,18 @@ Schema: `config/wiki_schema.md`.
   - theme `drift-tooling` — Tools to pin, test, and replay against drift (10)
 
 ## Solutions
-- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (100 entries, updated 2026-12-20)
+- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (101 entries, updated 2026-12-21)
   - theme `trusting-the-score` — What a score measures: graders, leaks, and noise (19)
   - theme `harness-effects` — The harness and execution contract move the score (12)
   - theme `own-workload` — Benchmarking on your own tools and real work (16)
-  - theme `domain-suites` — Domain-specific suites mined from real work (22)
+  - theme `domain-suites` — Domain-specific suites mined from real work (23)
   - theme `adversarial-and-security` — Adversarial tools, poisoned inputs, and security (16)
   - theme `long-horizon-and-subsystems` — Long horizons and subsystem diagnostics (15)
-- [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (43 entries, updated 2026-12-18)
+- [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (44 entries, updated 2026-12-21)
   - theme `code-driven` — Coordination written as code, not tool calls (7)
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (9)
   - theme `runtime-substrate` — The durable runtime underneath the agents (10)
-  - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (17)
+  - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (18)
 - [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (107 entries, updated 2026-12-20)
   - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (17)
   - theme `permission-policy` — Scoping what the agent may do (18)

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T02:21:06.559297+00:00",
+ "generated_at": "2026-12-21T02:47:52.874161+00:00",
  "areas": [
   {
    "area": "reliability",
@@ -95,6 +95,38 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-21-xibe-terminal-harness",
+   "topic": "agent-orchestration",
+   "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+   "kind": "solution",
+   "date": "2026-12-21",
+   "title": "Xibe reports a 47 ms terminal start and 21 MB idle footprint"
+  },
+  {
+   "id": "2026-12-21-ssd-streaming-qwen-moe",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-21",
+   "title": "A custom Qwen 397B build reports 5.5+ tokens per second on 48 GB"
+  },
+  {
+   "id": "2026-12-21-gpt-live-12-video-delegation",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-21",
+   "title": "GPT-Live-1.2 adds video and delegated work to a continuous voice frontend"
+  },
+  {
+   "id": "2026-12-21-noca-isolated-computer-use-research",
+   "topic": "agent-benchmarks",
+   "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+   "kind": "solution",
+   "date": "2026-12-21",
+   "title": "NVIDIA's NOCA makes computer-use security studies repeatable across isolated targets"
+  },
   {
    "id": "2026-12-20-negotiation-based-agent-data-exfiltration",
    "topic": "prompt-injection",
@@ -222,38 +254,6 @@
    "kind": "obstacle",
    "date": "2026-12-20",
    "title": "SageMaker ranks inference layouts by cost after they meet a numeric SLO"
-  },
-  {
-   "id": "2026-12-20-tinkerbench-agent-finetuning",
-   "topic": "agent-benchmarks",
-   "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
-   "kind": "solution",
-   "date": "2026-12-20",
-   "title": "TinkerBench scores agents on the quality-cost frontier after fine-tuning"
-  },
-  {
-   "id": "2026-12-20-metr-off-task-monitorability",
-   "topic": "agent-benchmarks",
-   "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
-   "kind": "solution",
-   "date": "2026-12-20",
-   "title": "METR finds no clear monitoring advantage over concealment through Opus 5"
-  },
-  {
-   "id": "2026-12-20-adaptive-red-team-budget",
-   "topic": "agent-benchmarks",
-   "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
-   "kind": "solution",
-   "date": "2026-12-20",
-   "title": "Adaptive red-team runs spend a fixed budget on untested attacks"
-  },
-  {
-   "id": "2026-12-18-trial-interruption-rl",
-   "topic": "tool-use",
-   "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
-   "kind": "obstacle",
-   "date": "2026-12-18",
-   "title": "RL on injected timeouts and malformed or inconsistent tool responses teaches recovery, keeping general skill"
   }
  ],
  "nodes": {
@@ -6422,7 +6422,7 @@
      "key": "engine-architecture",
      "title": "Disaggregated and specialized serving engines",
      "summary": "Engines split serving by phase and compute type, add hardware-specific kernels, and can pool GPU generations only after verifying numerical parity and throughput.",
-     "count": 20
+     "count": 21
     },
     {
      "key": "day-0-support",
@@ -6440,10 +6440,45 @@
      "key": "beyond-the-engine",
      "title": "Latency outside the model: tools, cold starts, and voice",
      "summary": "Tool round-trips, verification runs, and cold starts often dominate wall clock (66% in one overnight coding run); overlapping them with model work is the emerging fix.",
-     "count": 10
+     "count": 11
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-21-ssd-streaming-qwen-moe",
+     "topic": "agent-latency",
+     "date": "2026-12-21",
+     "title": "A custom Qwen 397B build reports 5.5+ tokens per second on 48 GB",
+     "theme": "engine-architecture",
+     "html": "<p>Dan Woods reports a custom Qwen3.5-397B-A17B build running at 5.5+ tokens per second on a 48 GB M3 Max, despite 209 GB of model weights on disk, or 120 GB quantized. The build streams selected Mixture-of-Experts weights from SSD into memory on demand.</p>\n<p>Woods used Apple&#x27;s 2023 &quot;LLM in a Flash&quot; method and ran 90 autoresearch experiments to produce MLX, Objective-C, and Metal code. This is one custom result for memory-bound local inference, not a general serving benchmark.</p>",
+     "evidence": [
+      {
+       "sid": "a13538b5d58f1420",
+       "title": "Autoresearching Apple's \"LLM in a Flash\" to run Qwen 397B locally"
+      }
+     ],
+     "also": []
+    },
+    {
+     "id": "2026-12-21-gpt-live-12-video-delegation",
+     "topic": "agent-latency",
+     "date": "2026-12-21",
+     "title": "GPT-Live-1.2 adds video and delegated work to a continuous voice frontend",
+     "theme": "beyond-the-engine",
+     "html": "<p>GPT-Live-1.2 extends GPT-Live&#x27;s audio architecture to video. Its frontend can see, listen, speak, and hand requests to a backend reasoning model. The frontend has no direct tool access.</p>\n<p>A <code>speech_eagerness</code> setting controls how readily the live model intervenes. For an agent platform, the model can handle interaction while the application delegates requests to a backend.</p>",
+     "evidence": [
+      {
+       "sid": "cf7ad457584481b0",
+       "title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod"
+      }
+     ],
+     "also": [
+      {
+       "slug": "agent-orchestration",
+       "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+      }
+     ]
+    },
     {
      "id": "2026-12-20-zero-mismatch-heterogeneous-rl-gpus",
      "topic": "agent-latency",
@@ -8170,8 +8205,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 94,
-   "latest_entry_date": "2026-12-20",
+   "entry_count": 96,
+   "latest_entry_date": "2026-12-21",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8185,6 +8220,14 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "a13538b5d58f1420",
+     "title": "Autoresearching Apple's \"LLM in a Flash\" to run Qwen 397B locally"
+    },
+    {
+     "sid": "cf7ad457584481b0",
+     "title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod"
+    },
     {
      "sid": "c8b0e8da07442fab",
      "title": "Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs"
@@ -8578,7 +8621,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-20"
+   "updated": "2026-12-21"
   },
   "agent-memory": {
    "slug": "agent-memory",
@@ -25016,7 +25059,7 @@
      "key": "domain-suites",
      "title": "Domain-specific suites mined from real work",
      "summary": "New suites target one job at a time (Java migration, Stripe integrations, AWS operations, Rails, code review, scientific imaging, model fine-tuning) and find domain-specific failures in both validation and the quality-cost frontier.",
-     "count": 22
+     "count": 23
     },
     {
      "key": "adversarial-and-security",
@@ -25032,6 +25075,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-21-noca-isolated-computer-use-research",
+     "topic": "agent-benchmarks",
+     "date": "2026-12-21",
+     "title": "NVIDIA's NOCA makes computer-use security studies repeatable across isolated targets",
+     "theme": "domain-suites",
+     "html": "<p>NOCA is an experimental toolkit for researchers who study secure computer use across desktop apps, browsers, and terminals. It runs tasks on isolated target machines, varies models for planning and execution, and records approvals, actions, and outcomes.</p>\n<p>One example runs eight tasks across eight VMs and eight sandboxes from one terminal. Repeatable tasks give researchers a controlled setup for comparing model configurations and inspecting failures. The source describes research use, not production readiness.</p>",
+     "evidence": [
+      {
+       "sid": "a8aa454524811729",
+       "title": "Nvidia Open Computer Agent"
+      }
+     ],
+     "also": [
+      {
+       "slug": "agent-sandboxing",
+       "title": "Sandboxing, scoped credentials, and guardrails"
+      }
+     ]
+    },
     {
      "id": "2026-12-20-tinkerbench-agent-finetuning",
      "topic": "agent-benchmarks",
@@ -26905,8 +26968,8 @@
      "title": "The best agent resolves 69.6% of single tool requests but only 39.8% of three-turn dialogues"
     }
    ],
-   "entry_count": 100,
-   "latest_entry_date": "2026-12-20",
+   "entry_count": 101,
+   "latest_entry_date": "2026-12-21",
    "solutions": [],
    "obstacles": [
     {
@@ -26924,6 +26987,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "a8aa454524811729",
+     "title": "Nvidia Open Computer Agent"
+    },
     {
      "sid": "ba9c2437b640f353",
      "title": "TinkerBench-AA: how well AI agents fine-tune off-the-shelf models"
@@ -27329,7 +27396,7 @@
      "title": "DPBench: Structural Determinants of Multi-Agent LLM Coordination"
     }
    ],
-   "updated": "2026-12-20"
+   "updated": "2026-12-21"
   },
   "agent-orchestration": {
    "slug": "agent-orchestration",
@@ -27379,10 +27446,25 @@
      "key": "harness-choice",
      "title": "Choosing a harness: frameworks, managed runtimes, portability",
      "summary": "Microsoft, LangChain, and OpenAI sell harnesses as managed runtimes, while evidence shows the best harness depends on model tier, with minimal harnesses winning on frontier models.",
-     "count": 17
+     "count": 18
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-21-xibe-terminal-harness",
+     "topic": "agent-orchestration",
+     "date": "2026-12-21",
+     "title": "Xibe reports a 47 ms terminal start and 21 MB idle footprint",
+     "theme": "harness-choice",
+     "html": "<p>The project describes Xibe as a terminal agent harness shipped as one C++26 static binary. Its README reports 47 ms to the first rendered prompt and 21 MB idle memory in an interleaved fresh-install test on an Intel i5-6200U with four threads and 16 GB RAM.</p>\n<p>These figures cover startup and idle footprint. They do not compare task quality or end-to-end cost.</p>",
+     "evidence": [
+      {
+       "sid": "947c7019f85a8f0f",
+       "title": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-18-omnigent-700-factories",
      "topic": "agent-orchestration",
@@ -28241,6 +28323,13 @@
    ],
    "cross_entries": [
     {
+     "id": "2026-12-21-gpt-live-12-video-delegation",
+     "topic": "agent-latency",
+     "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+     "date": "2026-12-21",
+     "title": "GPT-Live-1.2 adds video and delegated work to a continuous voice frontend"
+    },
+    {
      "id": "2026-12-18-lakebase-slayer-factory",
      "topic": "agent-observability",
      "topic_title": "You can't see why an agent did what it did",
@@ -28437,8 +28526,8 @@
      "title": "Stanford's DeLM cuts multi-agent task cost ~50% by removing the central orchestrator"
     }
    ],
-   "entry_count": 43,
-   "latest_entry_date": "2026-12-18",
+   "entry_count": 44,
+   "latest_entry_date": "2026-12-21",
    "solutions": [],
    "obstacles": [
     {
@@ -28456,6 +28545,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "947c7019f85a8f0f",
+     "title": "Show HN: Xibe – a coding agent that starts in 47ms and uses just 21MB RAM"
+    },
     {
      "sid": "954c30b6c375af9e",
      "title": "How Databricks runs 700+ software factories on Omnigent"
@@ -28633,7 +28726,7 @@
      "title": "Ask HN: Multi-LLM orchestration frameworks that collaborate?"
     }
    ],
-   "updated": "2026-12-18"
+   "updated": "2026-12-21"
   },
   "agent-sandboxing": {
    "slug": "agent-sandboxing",
@@ -30501,6 +30594,13 @@
     }
    ],
    "cross_entries": [
+    {
+     "id": "2026-12-21-noca-isolated-computer-use-research",
+     "topic": "agent-benchmarks",
+     "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+     "date": "2026-12-21",
+     "title": "NVIDIA's NOCA makes computer-use security studies repeatable across isolated targets"
+    },
     {
      "id": "2026-12-18-per-investigation-grants",
      "topic": "prompt-injection",
