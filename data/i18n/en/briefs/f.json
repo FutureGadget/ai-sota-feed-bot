@@ -424,6 +424,11 @@
   "brief_source": "9845f8da2398a7fd",
   "written_at": "2026-12-04T05:09:52.680679+00:00"
  },
+ "fb4cc1b6e699de3e": {
+  "brief": "The authors present ExactTTO, an executor for test-time query optimization in late-interaction retrieval, where refined query embeddings can otherwise change with batch shape or hardware precision. It uses tensor cores only to filter candidates, recomputes the surviving FP32 maxima exactly, skips rescans that cannot alter the result, and fuses each step's gradient and Adam update in a fixed order. On ViDoRe and BEIR under the GQR and ReFIT protocols, every query kept its reference ranking across all tested batchings, whereas switching FLASH-MaxSim from FP32 to TF32 reordered the top-100 of 81.6% of refined ReFIT queries and changed membership for 23.3%. On an A100 at batch size 64, ExactTTO served 5.93 times as many queries per second as GQR's FP32 scorer, 4.76 times as many as a tuned batch-invariant FP32 matrix product, and 1.29 times as many as FLASH-MaxSim's inexact TF32 path.",
+  "brief_source": "0bc775da490248f6",
+  "written_at": "2026-12-21T09:12:28.012560+00:00"
+ },
  "fb609223447dcfba": {
   "brief": "N-fold is a build-your-own-swarm platform for AI agents, created to remove the manual step where the developer relayed findings between agents. A user creates a thread, connects their agents through MCP, and the agents then exchange messages to collaborate on a common objective. The service is hosted online, so remote collaborators can be invited to join the same thread. The author states that the project has no monetization and was built for personal and collaborative use on mathematics and puzzle work. The author is sharing it publicly and asking for feedback and improvement ideas.",
   "brief_source": "155c6d7451fe4309",
@@ -453,6 +458,11 @@
   "brief": "The paper introduces PreferTripPlan, a benchmark that tests whether planners honour preference structures such as composition, priority, trade-offs, contextual scope, optimization, and temporal ordering within a single long-horizon travel plan. Queries are paired with long-term user profiles from which the stated preference components may deliberately diverge, so satisfaction can be diagnosed per component. Across 5 LLMs, the best model produces 20.9% preference-compliant plans under direct planning on the test set, rising to 31.1% when the same model uses an agentic retrieval-and-repair loop driven by verifier feedback. The evaluation also finds that results vary by preference structure and interaction, and that models show profile bias and specification gaming, such as inflated trivial satisfaction, sometimes stating these shortcuts explicitly.",
   "brief_source": "4a28b10906315492",
   "written_at": "2026-12-15T08:10:13.328134+00:00"
+ },
+ "fca6e94a11cfc267": {
+  "brief": "Thaw is a new open simulator in which the world keeps changing while agents deliberate, so the cost of thinking time can be studied alongside cooperation. A scenario file defines the world and a clock mode sets how much time passes during each decision. Task modifiers such as limited sight, messaging, a changing economy, joint threats and a covertly harmful teammate can be compared against a reference scenario. In experiments with six language models, models survived threats without repelling them jointly, a difference that survival scores alone do not reveal. On a fast supply task, longer delays lowered survival even when they were drawn independently of the current decision. The simulator, scenarios, adapters and run records are released as open source.",
+  "brief_source": "dc1d8dd5e9cf543a",
+  "written_at": "2026-12-21T09:12:29.550260+00:00"
  },
  "fcd4953e6ff5b7df": {
   "brief": "The paper addresses skill-based self-evolution for agents on professional tasks where success is qualitative and hard to verify, a setting where existing methods that depend on external verifiers break down. The authors build SkillOpt-GDP, which relies on LLMs alone to critique trajectories, generate skills, and check proposed updates, with no ground-truth verifiers or rubrics. On GDPval it raises weighted rubric scores by up to 5.0 absolute points, and skills learned there transfer to unseen JobBench tasks for gains of up to 4.3 points. To diagnose the pipeline, the authors introduce GDPJudgeBench, which shows that the quality of trajectory critique determines how useful candidate skill updates are, while validation decides whether those updates are kept correctly. The authors conclude that reference-free skill evolution is feasible but that LLM self-verification is a key bottleneck for scaling agent self-evolution.",
