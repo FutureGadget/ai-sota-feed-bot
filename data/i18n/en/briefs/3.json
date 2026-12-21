@@ -469,6 +469,11 @@
   "brief_source": "cbebd630507493af",
   "written_at": "2026-12-07T09:06:57.958571+00:00"
  },
+ "3b8199a54b2aec7e": {
+  "brief": "The paper argues that mobile agents managing many ongoing tasks need operating-system support, since the OS must deliver changes in time, give efficient cross-application access, and enforce user authorization. The authors build such agents on Android, letting them receive changes as they occur, route each one to the relevant task, and act through native interfaces under the OS's permission checks until the task ends. To test this, they present DynamicWorld, a benchmark where applications, system state, and user requests change over time on a shared Android phone. With GPT-5.4, their agent completed 78.4% of tasks averaged over three runs, compared with 47.0% for the GUI agent MobileClaw, while making 51.1% fewer model calls.",
+  "brief_source": "9729c534896e998a",
+  "written_at": "2026-12-21T03:11:39.880974+00:00"
+ },
  "3b891474f1ec041d": {
   "brief": "The series moves from Part 1, where four small agents each held one number and learned to share them, to a harder question: does communication improve results or just consume more compute. The author plans to run experiments on a laptop, comparing tasks where clues are split across agents against tasks where every clue is visible to all. Three setups are compared at the same token budget: a serial solo agent, an independent vote of four agents, and a communicating team that adds a message board before voting. The evaluation follows the ladder from the Recursive Collective Intelligence paper, with 4,096 generated tokens per question as the example budget. The key test is whether the time saved by parallel work outweighs the time spent coordinating.",
   "brief_source": "a29dda339d2e4e80",
@@ -603,6 +608,11 @@
   "brief": "Diffusion large language models generate answers through iterative denoising, so a wrong answer on one trajectory can be avoided on another. On SimpleQA with the Dream model, the reference answer was still latently reachable for 15.04% of default errors at a candidate depth of 20. The authors observe that factual errors are easier to detect late in denoising, when corrective interventions have become less effective. ReTrace uses late-stage evidence from earlier runs to guide early interventions in later runs, selecting search policies with Learn Then Test under constraints on missed recoverable errors and harm to correct answers. On SimpleQA with Dream, accuracy rose from 2.66% to 9.35%, and the authors report gains across other dLLM backbones and factual QA benchmarks without updating parameters or using external knowledge at inference time.",
   "brief_source": "eead090d57fb013b",
   "written_at": "2026-12-09T08:09:45.740690+00:00"
+ },
+ "3f1f6fbfd191c9e6": {
+  "brief": "The researchers evaluated Omega-1B, a model that retains 2 KiB of history per stream, on whole-book prediction and exact recall. Pooled loss on 100 PG-19 test books fell from 2.71052 to 2.33277 bits per byte, and every book improved. On 1,283 reserved LAMBADA examples, exact completions rose from zero to one, and that single correct answer needed only the last 32 tokens. In synthetic tests, changing a digit 4,096 tokens before a query altered the output in all 144 pairs, but the later model answered both versions correctly in zero pairs without explicit records and in 112 pairs with them. In a comparison of six models of about 2.55 million parameters each, trained on the same 524,288 targets, Omega and RWKV-7 had the two lowest pooled BPB values on 192 new documents, at 2.6121 and 2.6532.",
+  "brief_source": "083296dedef377d5",
+  "written_at": "2026-12-21T03:11:53.706040+00:00"
  },
  "3f24b12ccd4131a7": {
   "brief": "The authors test whether instruction-tuned models hold the correct answer to causal questions in their hidden states even when their outputs are wrong. They extract final-layer states after the premise, the hypothesis, and the last prompt token, then train a linear probe on 4,000 balanced examples from the Corr2Cause benchmark. Hypothesis-end probes reach 91.2% balanced accuracy for Llama-3.1-8B-Instruct and 88.3% for Qwen2.5-7B-Instruct. Llama answers No to every test item, scoring 50.0%, while Qwen's answers sit at about 53%, so the probes outperform the behavioral answers in both models. The findings indicate that a linear decoder can recover the answer even when it is absent from the models' outputs.",
