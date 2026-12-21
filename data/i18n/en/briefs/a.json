@@ -244,6 +244,11 @@
   "brief_source": "0d2a3400430bcff4",
   "written_at": "2026-12-11T08:07:28.825623+00:00"
  },
+ "a5a670893cf46d03": {
+  "brief": "The paper finds that even when trunk matrices use rotation-equivariant Muon, a late-layer residual coordinate in a 9B Mixture-of-Experts Transformer still absorbs nearly half of the final normalization input energy, because embeddings and the output head stay on AdamW. The authors attribute this to a loop in which cross-entropy calibration pushes a token-shared gradient along the hidden-state mean, head-side AdamW breaks rotational symmetry, and the shared coordinates feed that axis back into the trunk. HadaSmooth inserts a fixed Kronecker Hadamard rotation between final normalization and the output head, adds zero parameters, and folds into the head as Wdeploy <- WH for zero-overhead inference. In 9B pretraining it reduces late-layer top-1 channel energy by 54x and peak amplitude by 8.5x, matches bf16 loss and zero-shot accuracy (59.61% versus 58.92%), and cuts integer post-training quantization degradation by up to 25.4x (29.6x with Frozen-γ). Code is available at github.com/BellXP/HadaSmooth.",
+  "brief_source": "24a074b59ffab018",
+  "written_at": "2026-12-21T13:08:36.564877+00:00"
+ },
  "a5d50d19e9540f4c": {
   "brief": "Prompt caching is described as a property of the inference engine rather than only of managed model APIs, so self-hosted deployments can use it. The engine stores the key/value state computed for a shared prompt prefix, such as system instructions, tool schemas, or few-shot examples, and reuses it on later requests, which skips prefill for those tokens and lowers time-to-first-token. The post tests this with SGLang's RadixAttention in the AWS SGLang Deep Learning Container on DeepSeek-R1-Distill-Qwen-1.5B and DeepSeek-R1-Distill-Qwen-7B, each on a single-GPU ml.g5.xlarge instance priced at $1.408 per hour. The article notes that prefix caching does not change decode cost, and that vLLM reuses KV state differently, so hit rates on the same workload can vary and should be measured directly.",
   "brief_source": "61850081a20d799d",
