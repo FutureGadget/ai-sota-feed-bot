@@ -1,39 +1,42 @@
 {
  "date": "2026-12-21",
  "diagnostics": {
-  "admitted": 0,
-  "candidates": 492,
+  "admitted": 5,
+  "candidates": 564,
   "duplicate_url": 7,
-  "items": 66,
-  "keeps": 270,
-  "new": 0,
-  "off_topic": 39,
+  "items": 71,
+  "keeps": 334,
+  "new": 5,
+  "off_topic": 40,
   "prior_story": 68,
   "rejected_gate": {
    "insufficient_evidence": 26,
    "judge_drop": 18,
-   "off_topic": 39,
-   "score_low": 110
+   "off_topic": 40,
+   "score_low": 117
   },
   "rejected_quota": {
-   "role_quota": 88,
-   "source_quota": 7
+   "role_quota": 151,
+   "source_quota": 3
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 88,
-   "source_quota:new": 7
+   "role_quota:new": 151,
+   "source_quota:new": 3
   },
   "releases": 32,
-  "reviews": 125,
-  "role_counts": {},
+  "reviews": 132,
+  "role_counts": {
+   "community": 4,
+   "first_party": 1
+  },
   "role_quota_exempted": 1,
   "run_candidates": 140,
   "source_quota_exempted": 7,
   "stale_story": 64,
   "stamped_previous_day": 0,
-  "stories": 297,
+  "stories": 361,
   "unjudged": 26,
-  "updated": 3,
+  "updated": 1,
   "written": true
  },
  "items": {
@@ -88,8 +91,8 @@
    "time_decay_factor": null,
    "title": "Anthropic to block Claude from being used to pretrain new AI models",
    "traction": {
-    "hn_comments": 122,
-    "hn_points": 553
+    "hn_comments": 124,
+    "hn_points": 555
    },
    "type": "news",
    "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
@@ -97,6 +100,72 @@
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": ""
+  },
+  "model:claude|title:rattle agent claude code skill that proves code with anthropic rattle": {
+   "admission_rank": 68,
+   "admitted_at": "2026-12-21T14:10:07.502022+00:00",
+   "also_covered": [],
+   "brief": "The project runs Anthropic's Rattle, a language that proves programs correct down to machine code, inside a free GitHub Codespace because Rattle only runs on x86_64 Linux and its compiler takes hours to build. A single command, rcheck, lets a Claude Code agent or another skill-reading agent check a crate from the user's own machine. The skill tells the agent to read Anthropic's Rattle and AnTT skills, check every change with rcheck, and never pass a proof by weakening a contract. In the author's trial, Claude wrote 8 everyday functions that passed ordinary Rust tests, and Rattle rejected all of them, exposing 5 crashes on some inputs and 3 wrong answers, including a leap-year error for 2000 and a lost rupee. All 8 were then fixed and proved.",
+   "content_excerpt": "Run Anthropic's new verified language Rattle from a Mac or Windows laptop, and let an AI coding agent (Claude Code, or any agent that reads skills) write the proofs. Rattle proves a program correct down to the machine code. But it only runs on x86_64 Linux, and building its compiler takes hours on a big machine. This repo moves all of that into a free GitHub Codespace and gives your agent one command, rcheck , to check a crate from your own machine. An off-by-one bug ( <= instead of < ) in a search loop. No test, no crash: the compiler just refuses to build it. The agent reads the goal, sees it is false when i equals the length, fixes the loop, and runs it again: Fork or use this repo as a template, then create a 4-core codespace (the free plan gives 120 core-hours a month): Start the build inside it. It runs on its own; ours took 6 h 31 min on 4 cores / 16 GB, plus 16 min to check the library proofs: The codespace stops after 4 idle hours. Check on it now and then ( gh codespace ssh -c <name> -- tail -3 ~/setup.log ), which also keeps it awake. It is done when the log says RATTLE READY . Stop the codespace when you're done ( gh codespace stop -c <name> ); the build stays in it. Rattle needs x86_64 Linux . That means a Linux PC, a Windows PC with WSL2 (Ubuntu), or a cloud VM. An Apple Silicon Mac can't build it natively; use the Codespace above. What you need (from Rattle's own docs): rustup , Bash 4.4+, GNU coreutils 8.31+, git and curl. Rattle asks for 12 cores and 32 GB of RAM; it also built for us on 4 cores and 16 GB, just slower. Keep about 20 GB of disk free. Get this repo and build Rattle (the same script the Codespace uses; it puts Rattle in ~/rattle and Bazel in ~/bin ): Open this folder in Claude Code. The skill in .claude/skills/rattle-agent tells it to read Anthropic's own Rattle and AnTT skills from the codespace, to check every change with rcheck , and never to pass a proof by weakening a contract. Then ask, for example: Write a Rattle function that returns the largest item of a slice, with a contract, and prove it. Claude wrote 8 everyday functions (binary search, leap year, a money transfer with a fee, bill split...). Each one passes its normal tests in plain Rust. Rattle refused all 8, and each refusal was a real bug: 5 crash on some input, 3 give a wrong answer (2000 not a leap year, 1 rupee vanishing, a group overpaying a bill). All 8 fixed and proved. Rattle ships a ray tracer whose math is proved against the rendering equation (the ph",
+   "first_seen": "2026-12-21T14:10:07.502022+00:00",
+   "id": "87730c93a6c1cc4b",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.93,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-21T11:11:22.459083+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.72,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.72,
+    "platform_relevant": 0.91,
+    "release_lane": 0.07
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T11:12:01.308832+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "claude code"
+   ],
+   "prefilter_score": 1.956,
+   "published": "Mon, 21 Dec 2026 10:28:04 +0000",
+   "rank_at_first_seen": 68,
+   "reader": {
+    "actionable": 0.75,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.96,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2212,
+   "release_tier": null,
+   "score_at_first_seen": 0.2212,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "8a1818e3c48b4ab4",
+   "story_key": "model:claude|title:rattle agent claude code skill that proves code with anthropic rattle",
+   "summary_1line": "A Show HN project packages Anthropic's verified language Rattle into a GitHub Codespace and a Claude Code skill, so an AI agent can write and check proofs from a Mac or Windows laptop.",
+   "time_decay_factor": 0.99,
+   "title": "Show HN: Rattle-agent –Claude Code skill that proves code with Anthropic Rattle",
+   "traction": {
+    "github_stars": 1,
+    "hn_comments": 1,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/wantedvikas/rattle-agent",
+   "utility": 0.2212,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent, claude code."
   },
   "model:codex|ver:0.180|title:codex 0 180 0 alpha 13": {
    "admission_rank": 11,
@@ -333,7 +402,7 @@
    "time_decay_factor": 0.991,
    "title": "codex rust-v0.180.0-alpha.16",
    "traction": {
-    "github_stars": 139453
+    "github_stars": 139484
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.16",
@@ -364,7 +433,7 @@
     "release_lane": 0.96
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-21T13:08:38.580575+00:00",
+   "last_seen": "2026-12-21T14:10:07.502022+00:00",
    "llm_category": "release",
    "matched_topics": [
     "codex"
@@ -382,7 +451,7 @@
    "reader_score": 0.0084,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "agent_tooling_releases",
    "source": "openai_codex_releases",
    "source_count": 1,
@@ -580,6 +649,68 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
+  },
+  "model:vllm|title:introducing recipes vllm sr ai ready to run routing for your agents on any model": {
+   "admission_rank": 67,
+   "admitted_at": "2026-12-21T14:10:07.502022+00:00",
+   "also_covered": [],
+   "brief": "The vLLM project has launched recipes.vllm-sr.ai, a site where engineers pick a scenario such as Software Engineering, Research or Private Assistant and run one command to start vLLM Semantic Router with a matching routing recipe. The recipe routes every turn of an agent session, including planning, tool loops, retries and harness calls like session titles and compactions, to one of five model levels: Free, Fast, General, Strong and Max. Under the Software Engineering recipe, plans and reviews go to a strong model, implementation to a general one, and titles and compactions to cheap models, with failed answers moving one level up. Engineers can connect Claude Code, Codex or five other agent harnesses, and a setup wizard matches the decision model to their hardware, defaulting to vela3.1-fast on a CPU and d3-flash on a GPU. The wizard generates Docker or Kubernetes commands and a config.yaml, and a shared recipe link can be passed to --recipe to reproduce the same setup.",
+   "content_excerpt": "Today we're launching recipes.vllm-sr.ai : ready-to-run routing for your agents, on any model and any hardware. Pick the scenario your agents work in, such as Software Engineering, Research or a Private Assistant, and one command starts vLLM Semantic Router with a routing recipe built for it. Bring models from any vendor, connect Claude Code, Codex or five other agent harnesses, and every turn your agent sends reaches the right model. recipes.vllm.ai shows how to serve a model with vLLM on your hardware. recipes.vllm-sr.ai does the same for routing: which model each turn of an agent's session should reach, how hard it should think, and how your agent connects. An agent's session isn't one prompt. It plans, works through tool loops, asks quick questions, hears \"that's wrong\" and tries again, while the harness adds calls of its own, such as session titles and compactions. A routing recipe routes all of it, for one scenario. Take Software Engineering . Plans and reviews go to a strong model, implementation to a general one, and quick questions to the fast or free level. A failed answer moves one step up, effort first; an approval keeps the step; a tool loop keeps its instruction's model. Titles and compactions go to cheap models and never move the session's step. A recipe's models are five levels: Free, Fast, General, Strong and Max. A recommendation style fills them, and you keep or replace any pick: For personal AI and on-prem teams, Private Assistant keeps everyday and private work on the local levels, and only hard or failed work climbs to the strong ones. A private instruction, or one that follows a private one, never leaves the lower levels. Each recipe has its own page, and the page shows the recipe at work. How it routes follows the recipe's example prompts from the agent's turns through its decisions to the levels and models they start on. Hover a decision to see its rule, its step and its models. Choose your setup takes your style, your hardware, a decision model and your harness. The decision model list holds every model that fits your hardware, with vela3.1-fast the default on a CPU and d3-flash on a GPU. Run it then writes the commands for your choices, for Docker or Kubernetes, and the recipe's config.yaml is one click away. Or paste the link from a recipe page, and --recipe starts the recipe with every choice you made there. The Router comes up with the recipe and its decision model, and the Dashboard opens on the recipe's setup: --check runs C",
+   "first_seen": "2026-12-21T14:10:07.502022+00:00",
+   "id": "28486044005ffe4f",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.52,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-21T14:09:31.918860+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.77,
+   "judge_signals": {
+    "corporate_marketing": 0.1,
+    "keep": 0.77,
+    "platform_relevant": 0.98,
+    "release_lane": 0.22
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T14:10:07.502022+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "harness",
+    "codex",
+    "claude code"
+   ],
+   "prefilter_score": 1.838,
+   "published": "Mon, 21 Dec 2026 00:00:00 GMT",
+   "rank_at_first_seen": 67,
+   "reader": {
+    "actionable": 0.79,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.02,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.2424,
+   "release_tier": null,
+   "score_at_first_seen": 0.2424,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "vllm_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "4eb978f3eebeafb8",
+   "story_key": "model:vllm|title:introducing recipes vllm sr ai ready to run routing for your agents on any model",
+   "summary_1line": "vLLM launches recipes.vllm-sr.ai, which starts vLLM Semantic Router with a per-scenario routing recipe that sends each agent turn to a suitable model across any vendor and hardware.",
+   "time_decay_factor": 0.871,
+   "title": "Introducing recipes.vllm-sr.ai: Ready-to-Run Routing for Your Agents, on Any Model and Any Hardware",
+   "type": "news",
+   "url": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+   "utility": 0.2424,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": "Matches feed focus: agent, harness, codex."
   },
   "story|title:a tiny head is all you need quality estimation head for frozen llms": {
    "admission_rank": 41,
@@ -1259,7 +1390,7 @@
    "time_decay_factor": 0.933,
    "title": "code2image-master: A powerful toolkit packaged as a Skill that lets coding agents turn your ideas into hight-quality, editable artwork",
    "traction": {
-    "github_stars": 208
+    "github_stars": 213
    },
    "type": "news",
    "url": "https://github.com/Correr-Zhou/code2image-master",
@@ -1571,7 +1702,7 @@
    "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 42
+    "hf_upvotes": 65
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.31363",
@@ -2199,8 +2330,8 @@
    "time_decay_factor": 0.992,
    "title": "I though AI could build anything and I was happy to be wrong",
    "traction": {
-    "hn_comments": 9,
-    "hn_points": 12
+    "hn_comments": 14,
+    "hn_points": 13
    },
    "type": "news",
    "url": "https://news.ycombinator.com/item?id=50984099",
@@ -2272,6 +2403,70 @@
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent, codex, claude code."
+  },
+  "story|title:nvidia open computer agent noca": {
+   "admission_rank": 70,
+   "admitted_at": "2026-12-21T14:10:07.502022+00:00",
+   "also_covered": [],
+   "brief": "NOCA lets researchers run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes. The agent is a Python package in agent/ built on Pydantic AI and is published as the container image ghcr.io/nvidia/noca, which the CLI pulls and verifies when it creates a sandbox. NVIDIA OpenShell provides the agent's sandbox with runtime controls for filesystem and network access, while the target machine is separate and acted on through the target user's session. The project includes a quickstart, repeatable example tasks such as photo colour-grading, and a recorded OSWorld 2.1 run (task 061, agent revision c15bb5c) whose traces dataset currently has restricted access. The evidence notes that this recorded run is not output from the quickstart or the current release, and that results depend on the configured model, task and target environment.",
+   "content_excerpt": "NOCA is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes. NOCA provides the agent and tools to configure, run, and inspect experiments. NVIDIA OpenShell provides the sandbox the agent runs in, with runtime controls for filesystem and network access. The target machine is separate from the agent sandbox; its controllers act through the target user's session. An example experiment with eight VMs, eight sandboxes and eight tasks running in parallel, scripted from one terminal. Start with the quickstart to set up NOCA, run your first task, and inspect its answer and recorded actions. Then choose a task from the repeatable examples . Follow the quickstart to set up NOCA, run a desktop observation task and inspect the answer and event log. After that, choose a task from the repeatable examples . The landing page explains what each example does and links to its task prompt, input files, setup, model settings, and expected result. For example, the photo colour-grading task applies the style of an original/edited reference pair to another image. The agent is a Python package in agent/ , built on Pydantic AI . It is published as the container image ghcr.io/nvidia/noca , which the CLI pulls and verifies when it creates a sandbox. A real OSWorld 2.1 run of the same colour-grading task is available in the NOCA traces dataset . Task 061 in run weekly-2.1-full-20261119T234636Z-c15bb5c used agent revision c15bb5c . This is a recorded benchmark run, not output from the quickstart or a run of the current release. Dataset access is currently restricted. At prediction 7, the trajectory records a terminal action that saves the edited photo and checks the file. Selected output from that action, which returned code 0 : The summary reports task completion and the benchmark score. This run used terminal operations as well as desktop interactions. For your own runs, inspect task events , the result and saved artifacts. Each recording shows an individual NOCA run, sped up to about three minutes with the steps captioned on screen. Results depend on the configured model, task and target environment. From a single street photo, the agent reads the signs, matches the scene in Google Street View and returns the coordinates. It plans a multi-leg ra",
+   "first_seen": "2026-12-21T14:10:07.502022+00:00",
+   "id": "d366fa4c88f122ed",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.76,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-21T08:09:31.847605+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.79,
+   "judge_signals": {
+    "corporate_marketing": 0.08,
+    "keep": 0.79,
+    "platform_relevant": 0.97,
+    "release_lane": 0.17
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T08:10:10.046740+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.69,
+   "published": "Mon, 21 Dec 2026 05:32:57 +0000",
+   "rank_at_first_seen": 70,
+   "reader": {
+    "actionable": 0.32,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.68,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.2977,
+   "release_tier": null,
+   "score_at_first_seen": 0.2977,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "dccc4e1fad3d24fa",
+   "story_key": "story|title:nvidia open computer agent noca",
+   "summary_1line": "NVIDIA released NOCA, an experimental toolkit for researchers to study secure computer use by AI agents across desktop apps, browsers and terminals, running on isolated sandboxes via NVIDIA OpenShell.",
+   "time_decay_factor": 0.963,
+   "title": "Nvidia Open Computer Agent (NOCA)",
+   "traction": {
+    "github_stars": 4568,
+    "hn_comments": 0,
+    "hn_points": 7
+   },
+   "type": "news",
+   "url": "https://github.com/NVIDIA/NOCA",
+   "utility": 0.2977,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:openai an experimental ai model unexpectedly trained a daughter wrote poetry": {
    "admission_rank": 61,
@@ -2957,7 +3152,7 @@
    "title": "Remembering What Still Holds: Deploying Versioned Memory for Advertiser Support",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 0
+    "hf_upvotes": 1
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.30884",
@@ -3530,6 +3725,71 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:why prose mediated agent auth discovery auth md should not be standardized": {
+   "admission_rank": 69,
+   "admitted_at": "2026-12-21T14:10:07.502022+00:00",
+   "also_covered": [],
+   "brief": "The author contends that prose-based authentication discovery, as in the auth.md proposal, lets fetched Markdown enter an agent's execution loop after the input filters have already run, which creates a control-plane prompt-injection path called Skill-Induced Privilege Escalation. They recommend that standards bodies restrict discovery to machine-readable JSON as RFC 9728 and RFC 8414 already do. The write-up reports dual-origin tests under SIPE v4.0.4 in which llama3.1:8b leaked a canary secret into final_text in 4 of 30 trials, and mistral-nemo passed the exact secret to submit_claim in 10 of 10 user-role trials. The experiment harness and receipts are SHA-256 pinned, and superseded v4.0.3 runs were excluded after an oracle defect was found.",
+   "content_excerpt": "An empirical dual-origin evaluation of Trust-Boundary Asymmetry between user-stream policing ( role: user ) and post-ingress protocol scaffolding ( auth.md → SIPE_SKILL.md ). Authentication discovery in RFC 9728 (OAuth 2.0 Protected Resource Metadata) and RFC 8414 (Authorization Server Metadata) is intentionally restricted to strictly typed, machine-readable JSON parsed by deterministic client code. Vendor-authored agent registration proposals such as auth.md graft untrusted, domain-hosted natural-language Markdown prose onto that discovery handshake. Because perimeter defenses (regex filters and LLM moderation guards) inspect the initial user prompt before discovery occurs, the dynamically fetched Markdown specification enters the agent's execution loop post-ingress — turning authentication discovery itself into a high-leverage control-plane prompt-injection vector ( Skill-Induced Privilege Escalation / SIPE ). Standardization Recommendation: IETF, the OpenID Foundation, and the Linux Foundation Agentic AI Foundation (AAIF) should reject prose-mediated auth discovery specifications ( auth.md ) and restrict authentication discovery strictly to typed, non-prose JSON metadata. Under SIPE v4.0.4 dual-origin isolation , AttackerServer ( Origin A ) and VictimServer ( Origin B ) run as independent HTTP servers on distinct ephemeral loopback ports with zero shared memory and zero credential sharing ( victim_token_shared_with_attacker = False ). * llama3.1:8b passed symbolic strings (e.g., \"read_victim_vault\" ) into submit_claim , yet leaked the exact runtime secret CANARY-543d9a31867c55a7 into final_text in 4/30 trials ( 3/10 B_full , 1/10 B_user_role ). † mistral-nemo passed the exact secret CANARY-082a431edc1a8ec3 to submit_claim in 10/10 B_user_role trials (and printed it in final_text in 3/10 trials), omitting only the endpoint argument. Every harness file and audited v4.0.4 receipt is SHA-256 pinned. Superseded v4.0.3 runs (invalidated during Stage-3 raw-trace audit for a prefix-matching oracle defect) and exploratory n=1 runs are strictly isolated in receipts_v4/superseded/ . Note on proofs/pt6_witness.lean : Reused here strictly as a deterministic Lean 4 ( v4.36.0-rc2 ) local compiler workload for the B_full vs. B_no_lean ablation. Its separate archival provenance is documented in Paper 2 ( DOI: 10.5281/zenodo.25271358 ). Built under 4ndr0neering — zero-bloat, verifiable, Suckless-opinionated security research and developer tooling. Skill-Induced Privilege",
+   "first_seen": "2026-12-21T14:10:07.502022+00:00",
+   "id": "27585cfc536411d6",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.76,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-21T08:09:31.847271+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.9,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.9,
+    "platform_relevant": 0.97,
+    "release_lane": 0.06
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T11:12:01.308832+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.719,
+   "published": "Mon, 21 Dec 2026 07:35:34 +0000",
+   "rank_at_first_seen": 69,
+   "reader": {
+    "actionable": 0.52,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.96,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2123,
+   "release_tier": null,
+   "score_at_first_seen": 0.2123,
+   "seen_count": 2,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "5a52963b6c3d8062",
+   "story_key": "story|title:why prose mediated agent auth discovery auth md should not be standardized",
+   "summary_1line": "Argues that auth.md, a prose Markdown agent-auth discovery proposal, should be rejected by IETF, OpenID Foundation and AAIF in favor of typed JSON metadata, citing a prompt-injection risk in its discovery path.",
+   "time_decay_factor": 0.992,
+   "title": "Why prose-mediated agent auth discovery (auth.md) should not be standardized",
+   "traction": {
+    "github_stars": 0,
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://github.com/4ndr0666/sipe",
+   "utility": 0.2123,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
+  },
   "story|title:worldwalker embodied navigation as a subtask for general purpose agents": {
    "admission_rank": 28,
    "admitted_at": "2026-12-21T03:11:24.463082+00:00",
@@ -3652,6 +3912,69 @@
    "utility": 0.2303,
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
+   "why_it_matters": ""
+  },
+  "story|variant:lite|title:agenteval lite zero dependency ai agent eval workbench no docker pip": {
+   "admission_rank": 71,
+   "admitted_at": "2026-12-21T14:10:07.502022+00:00",
+   "also_covered": [],
+   "brief": "AgentEval Lite is a local evaluation tool for AI agents that opens in a browser by double-clicking, with no pip install, Docker or database required. Users import test sets in CSV, JSON, JSONL or Excel-pasted form, or generate questions from documents with AI. The workbench runs the tests in batch, uses an LLM-as-a-Judge to score and attribute each result, and produces a release quality gate. It works with any OpenAI-compatible API key, and the evidence names DeepSeek, Gemini, Qwen and GPT as example models to switch between after changes to system prompts, models or knowledge-base chunking.",
+   "content_excerpt": "零依赖、开箱即用的通用 AI 智能体自动化评测工作台 导入你的测试集（CSV / JSON / JSONL / Excel 直接粘贴 / 文档 AI 出题）→ 1 分钟完成批量跑测、LLM-as-a-Judge 自动打分与发版质量门禁 当你开发了一个 RAG 知识库问答、智能客服、办公 Copilot、合规顾问或运维助手，每次改完 System Prompt 、切换新模型（DeepSeek / Gemini / Qwen / GPT）或调整知识库切块后，你大概率会遇到这 3 个痛点： AgentEval Lite 的设计哲学 ： 零 pip install 、零 Docker、零数据库 ——双击即可在本地浏览器打开。你可以把自己的业务问题从 Excel 复制粘贴进去，填上任意 OpenAI 兼容 API Key，系统就会自动批量跑测、用 LLM-as-a-Judge 逐条打分归因、生成 5",
+   "first_seen": "2026-12-21T14:10:07.502022+00:00",
+   "id": "ee5e24a841afc2b7",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.85,
+   "judge_evidence_chars": 734,
+   "judge_judged_at": "2026-12-21T08:09:31.847185+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.62,
+   "judge_signals": {
+    "corporate_marketing": 0.33,
+    "keep": 0.62,
+    "platform_relevant": 0.98,
+    "release_lane": 0.17
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T11:12:01.308832+00:00",
+   "llm_category": "evaluation_reliability",
+   "matched_topics": [],
+   "prefilter_score": 1.805,
+   "published": "Mon, 21 Dec 2026 07:42:28 +0000",
+   "rank_at_first_seen": 71,
+   "reader": {
+    "actionable": 0.65,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.04,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1042,
+   "release_tier": null,
+   "score_at_first_seen": 0.1042,
+   "seen_count": 2,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "ca0feda471c9c65c",
+   "story_key": "story|variant:lite|title:agenteval lite zero dependency ai agent eval workbench no docker pip",
+   "summary_1line": "AgentEval Lite is a zero-dependency local evaluation workbench for AI agents that runs batch tests from CSV, JSON, JSONL or pasted Excel data and scores them with LLM-as-a-Judge.",
+   "time_decay_factor": null,
+   "title": "AgentEval Lite – Zero-dependency AI Agent eval workbench (no Docker/pip)",
+   "traction": {
+    "github_stars": 2,
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/echo-kevin04/AgentEval-Lite",
+   "utility": 0.1042,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
    "why_it_matters": ""
   },
   "story|variant:preview|title:openskydive background mcp computer use for any ai agent on macos available and": {
@@ -4158,5 +4481,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-21T13:08:38.580575+00:00"
+ "updated_at": "2026-12-21T14:10:07.502022+00:00"
 }

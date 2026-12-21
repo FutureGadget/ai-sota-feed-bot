@@ -604,6 +604,11 @@
   "brief_source": "0d0ce2e615f506f5",
   "written_at": "2026-12-12T01:09:18.143990+00:00"
  },
+ "af324fe5f77843ea": {
+  "brief": "The authors show that spread across checkpoints from a single run cannot reliably certify how well tasks correlate when only a few seeds are available, so direct multi-seed runs are needed. They find that single-source seed runs cannot identify the total variance from all sources, and that variance differs across recipes so it cannot be pooled, which calls for bundled or crossed seeds with recipe-specific variances. Using those variances, a dependence-aware Welch test separates pairwise transfer, certified winners, and top-1 picks. A target-free signal-to-noise measure tracks observed pairwise transfer with Spearman correlations of +0.839 on single-run 8.7B Datablations targets and +0.813 on DataDecide. For engineers, this offers a way to decide when a cheap proxy ranking is trustworthy enough to guide billion-parameter recipe choices.",
+  "brief_source": "0b2d255af5bba8b2",
+  "written_at": "2026-12-21T14:10:03.456385+00:00"
+ },
  "af3a116107ec2c95": {
   "brief": "The post explains the serving design TikTok uses to run the OneTrans Foundation Model, which retrieves products, short videos, and livestreams for e-commerce. Each request prefills about 4,000 input tokens once, then runs a wide beam search over three SID positions to return roughly 1,000 scored, catalog-valid candidates. A consistent-hashing proxy keyed on user ID routes repeat requests to the same replica to reuse cached results and prefixes, spilling to another replica within a budget when the preferred one is busy. Each replica's Batcher serves cache hits directly and groups misses into batches for GPU workers, falling back to nearline precomputed candidates on overload or RPC failure. The post also covers avoiding per-batch round trips between the API frontend and EngineCore, and updating model weights and the product catalog while traffic continues.",
   "brief_source": "ecc60a9ed457309e",
