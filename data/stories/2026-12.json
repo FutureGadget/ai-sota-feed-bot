@@ -16385,6 +16385,23 @@
   "type": "news",
   "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
  },
+ "6309ae9f93eaeb28": {
+  "first_seen": "2026-12-21T22:09:26.827204+00:00",
+  "id": "50f198cc3b42bd4a",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-21T21:33:10+00:00",
+  "sid": "6309ae9f93eaeb28",
+  "source": "hackernews_ai",
+  "summary": "I have been working on a custom inference engine for the past month called White Whale. It targets the same Diffbot EXL3 3bpw checkpoint of DeepSeek V4.1 Flash as my tuned vLLM stack ( https://github.com/theogravity/deepseek-flash-v4.1-dual-rtx-... ), with the goal of outperforming it, and it is now ready for production use. https://github.com/theogravity/white-whale It is built from scratch in Rust and the latest CUDA, and it has a custom dashboard that reports an absurd amount of metrics so you can see exactly how it performs. I wanted to answer one question: can someone with very limited knowledge of inference engines build one from scratch with frontier LLMs and outperform vLLM? With the help of Fable, Opus and Astra, I was able to. Who knows if this will be possible again as there's news that Anthropic is restricting use of their models for LLM-related work. I also built some demos with it; see the showcase: https://github.com/theogravity/white-whale/tree/main#showcas... What it targets: - 2x RTX PRO 6000 Blackwell - 256 GB RAM; 192 GB and 128 GB configurations are supported (slower cold prompts) - Anthropic, OpenAI and DeepSeek-compatible endpoints (I use it through LiteLLM with the Anthropic endpoint) Results against the vLLM stack (same GPUs, same checkpoint, same prompts): - Up to 2.2x faster decode (603 vs 276 tok/s, one session at 32k context) - 902 tok/s with six sessions at once, and faster in all 30 decode tests (+25% to +118%) - 400k-token context, six sessions",
+  "summary_1line": "A developer released White Whale, a custom Rust and CUDA inference engine for a DeepSeek V4.1 Flash EXL3 3bpw checkpoint, benchmarked against a vLLM stack on two RTX PRO 6000 Blackwell GPUs.",
+  "title": "Show HN: I built a custom inference engine for DeepSeek Flash 4.1 to beat vLLM",
+  "type": "news",
+  "url": "https://github.com/theogravity/white-whale",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "6340d83f61942424": {
   "first_seen": "2026-12-09T09:06:37.142188+00:00",
   "id": "a5b1925c5cfd97e4",
@@ -20784,6 +20801,18 @@
   "type": "news",
   "url": "https://github.com/rodispantelis/AFAIA",
   "why_it_matters": "Matches feed focus: agentic."
+ },
+ "7cb6ee3ffff7fb47": {
+  "content_excerpt": "For each public benchmark below, the #1 model was compared question by question with every other model, using osel's exact paired test (McNemar plus Newcombe's paired interval). A model is tied with #1 when the published per-question results cannot separate the two at the 5% level. Tied does not mean equally good. It means this data cannot tell which is better. Each model is tested separately against #1 without a multiple-comparison correction, so the tied groups are, if anything, slightly too small. Data: per-question pass/fail results from the eval-arena project (Wang et al., arXiv 2512.21326), release data-12-25-25 , filtered as in the leaderboard audit : pass/fail models only, questions every model answered. Reproduce with research/leaderboard-audit/tied_groups.py .",
+  "first_seen": "2026-12-21T22:09:26.827204+00:00",
+  "id": "921125e20754ed7a",
+  "published": "2026-12-21T21:46:36+00:00",
+  "sid": "7cb6ee3ffff7fb47",
+  "source": "hackernews_ai",
+  "summary_1line": "A paired statistical audit finds the top-ranked model is tied with at least one other model on 14 of 27 public AI benchmarks, using per-question pass/fail results from the eval-arena project.",
+  "title": "The #1 model is statistically tied with another on 14 of 27 AI benchmarks",
+  "type": "news",
+  "url": "https://orridian.github.io/osel/docs/leaderboard-ties"
  },
  "7ceb2c220a1fd0c5": {
   "content_excerpt": "Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). It matches samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. In embodied control, it compares actions sampled at the same visited state. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, outperforming DiffusionART and DiffusionNFT on total reward and two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.",
@@ -34576,6 +34605,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.31117v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "ce0a0fac8bd86f5a": {
+  "content_excerpt": "Agent Substrate allows agents to run in isolated sandboxes in Kubernetes; however, we are still missing a workflow engine that can orchestrate them. This proposal tries to make Argo Workflows fill that gap, by adding support for running Substrate actors as steps in a workflow. This proposal suggests to add a new template type actor . An actor step runs in a Substrate actor instead of a pod. An actor keeps its memory, files and running processes from one step to the next. agent ask in the examples below stands for whatever agent CLI or script your image runs, and my-org/… for your own images. I added one complete example under \"Human approval\". Agentic step in a workflow: an agent checks a nightly data load for anomalies, sandboxed. Human approval: an agent investigates an issue, its actor is suspended while a person reviews the output, then the same agent applies the fix. The API key never enters the actor. The admin puts it in a Secret, which Substrate's credential provider must be allowed to read, and the controller ConfigMap says where to use it: Parallel attempts from a shared start: an agent studies a codebase once, then forks into copies, each trying a different fix, and the original agent reviews the results. Warm environments: a CI pipeline downloads dependencies and builds once, then forks the environment for each test suite. Untrusted or generated code: LLM-written or third-party code runs sandboxed, with network access limited to allowed hosts. Failure investigatio",
+  "first_seen": "2026-12-21T22:09:26.827204+00:00",
+  "id": "ec713d2dac09f395",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-21T21:45:33+00:00",
+  "sid": "ce0a0fac8bd86f5a",
+  "source": "hackernews_ai",
+  "summary_1line": "A proposal adds an actor template type to Argo Workflows so steps can run as Agent Substrate actors in isolated Kubernetes sandboxes instead of pods, keeping memory, files and processes between steps.",
+  "title": "Argo Workflows Agent Substrate Proposal",
+  "type": "news",
+  "url": "https://github.com/argoproj/argo-workflows/issues/17931",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "ce0fd43dd5965db9": {
   "first_seen": "2026-12-15T07:07:58.271186+00:00",

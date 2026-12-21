@@ -594,6 +594,11 @@
   "brief_source": "9219c6d55d850a80",
   "written_at": "2026-12-21T04:13:14.678510+00:00"
  },
+ "ce0a0fac8bd86f5a": {
+  "brief": "The proposal fills a gap left by Agent Substrate, which runs agents in isolated Kubernetes sandboxes but has no workflow engine to orchestrate them. It has Argo Workflows gain a new actor template type, where each step runs in a Substrate actor that retains its memory, files and running processes from one step to the next. A WorkflowTaskSet gains a map keyed by node ID to hand actor steps to the argo-agent pod, which runs in the workflow's namespace with its ServiceAccount. The actor itself holds no Kubernetes credentials, so argo-agent handles task dispatch, result writing and signing of S3 artifact URLs on its behalf. Example patterns include human approval with suspension, forking parallel attempts from a shared start, and keeping failed actors for in-place retry; some of these are marked as follow-ups after the first Beta, and the design may change based on feedback.",
+  "brief_source": "f1baae5c550c96e9",
+  "written_at": "2026-12-21T22:12:00.631127+00:00"
+ },
  "ce0fd43dd5965db9": {
   "brief": "The paper proposes a chatbot design for federated organizations in which each organizational unit stores its knowledge in its own Solid Pod rather than a central repository. The chatbot acts as an authorized client that fetches only the resources a given user is allowed to access, with Solid's access control and revocation enforced at query time. The authors describe the trade-offs this design introduces among decentralization, performance and operational complexity. They report a working prototype that simulates distinct organizational units as separate Solid Pods, which they present as evidence that Solid is feasible as infrastructure for conversational access to distributed knowledge.",
   "brief_source": "2dac85a524d50fcb",
