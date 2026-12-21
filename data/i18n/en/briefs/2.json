@@ -249,6 +249,11 @@
   "brief_source": "10fed96eec52017e",
   "written_at": "2026-12-19T06:09:45.211876+00:00"
  },
+ "27a7ee32ada6d0dc": {
+  "brief": "A report describes how OpenCode's grep and glob tools assert only their search pattern as the permission resource, while the resolved path is passed only as metadata that the permission check ignores. A grep call with pattern \"API_KEY\" and path \".env\" returns matching lines without triggering the read: *.env ask rule, and glob with path \"config\" lists .env filenames the same way. The maintainers' documentation confirms this pattern-only behaviour, so the issue is filed as a feature request rather than a bug. The report proposes covering search tools with path-based rules, for example by asserting a separate search action on the target resource, and notes that directory searches would require checking each matched file. A pull request, #64625, addresses the grep case by checking each matched file's read rule.",
+  "brief_source": "4a4f0808cc45c504",
+  "written_at": "2026-12-21T11:11:56.614806+00:00"
+ },
  "27f57409d37e1e76": {
   "brief": "LangChain has released raven-1, a model it calls a Trajectory Model, built to analyze agent trajectories, the chronological records of agent sessions. The company says it delivers 90% of Opus 5.5's accuracy on its internal benchmark at 450 times lower cost, and outperforms the latest decision models on accuracy at roughly equal price. Its advantage grows on larger trajectories. The design rests on the observation that only a small part of any trajectory is relevant to a given question, so the model separates identifying relevant information from reasoning over it. For engineers, this aims to make monitoring every production trace economically practical. The post covers the architecture, training methodology, inference optimizations and benchmark results.",
   "brief_source": "f378e29e4b550231",
