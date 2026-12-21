@@ -399,6 +399,11 @@
   "brief_source": "91b4e4bffcdcd19b",
   "written_at": "2026-12-18T18:08:45.447274+00:00"
  },
+ "99fab6411a41433a": {
+  "brief": "The system addresses a waste problem in fixed-shape LLM serving: when a batch is smaller than the fixed execution capacity, the unused positions are filled with padding, which the authors reuse for speculative verification without changing the target model's execution shape. It predicts draft acceptance and decoding-round cost to choose a batch-wide drafting depth and per-request verification lengths. Fixed-shape verification, position-consistent token selection, and committed-prefix state management are used to keep execution reproducible across decoding rounds. On an NVIDIA H200 GPU running Qwen3-32B, the authors report 37.9-59.6% lower mean end-to-end latency and 25.0-47.2% lower mean time per output token relative to CoRun across 1-5 QPS, along with a 1.53x gain in forward-execution decode efficiency in one workload. Tests across varying batching and speculation conditions reportedly produced identical output token sequences and selected-token log probabilities.",
+  "brief_source": "5765b67537938523",
+  "written_at": "2026-12-21T04:13:09.551573+00:00"
+ },
  "99fb80e061ec3f7f": {
   "brief": "The authors argue that persistent failures reveal capability deficits but do not themselves supply the practice needed to fix them, and that existing methods adapt only responses or task selection. Their CASE framework, each round, keeps tasks near the student's competence boundary and uses a teacher agent to diagnose recurring failures and generate verified intermediate problems aimed at those weaknesses. The student is then trained with group relative policy optimization using executable rewards on freshly sampled responses. Evaluated on Qwen-3.5-9B across code, math, and finance, the selection and generation components yield complementary gains. The reported average pass@1 improvement over the base model on out-of-domain benchmarks is 7.69 percentage points.",
   "brief_source": "532c0edfbc7a59e0",
