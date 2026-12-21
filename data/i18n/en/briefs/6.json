@@ -359,6 +359,11 @@
   "brief_source": "a299172fe98cbc58",
   "written_at": "2026-12-17T06:09:44.704975+00:00"
  },
+ "67626c11204e8ab4": {
+  "brief": "The release adds two speculative-decoding drafters, LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2, each with 338.8M parameters that draft 15 tokens per pass using a block size of 16. Instead of a linear draft, the method builds a candidate tree scored by whole-path probability, so it becomes a single path when the drafter is confident and branches when it is unsure. The target model verifies the full tree in one forward pass, and with sampling a modified rejection scheme keeps the output distribution identical to the target alone. Checkpoints are selected by acceptance rate measured against 4-bit targets rather than validation loss, and the drafters are trained on rollouts from BF16 models. Speed was measured on Apple silicon with the lfm3-metal engine at batch size 1, with a single drafter working across the M5 Max Q4_0 checkpoint and a Snapdragon NPU 4-bit format on the Galaxy S26 Ultra.",
+  "brief_source": "d156fd9e2e6f3ad0",
+  "written_at": "2026-12-21T19:13:46.173057+00:00"
+ },
  "67735fc32ae92619": {
   "brief": "Finster contends that agents generate code faster than people can review it, so large batches and oversized pull requests become delivery problems. He draws on ACI Worldwide's move from quarterly to two-week delivery to show how small batches reduce rework. His proposed automated code review cycle runs deterministic checks first, leaving humans to own the definition of done, quality controls and outcomes. The talk, recorded at AI DevCon New York 2026, describes applying this approach at ACI Worldwide, a 50-year-old payments company.",
   "brief_source": "1a96485de381b9be",

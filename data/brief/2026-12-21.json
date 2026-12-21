@@ -1,42 +1,41 @@
 {
  "date": "2026-12-21",
  "diagnostics": {
-  "admitted": 8,
-  "candidates": 603,
+  "admitted": 4,
+  "candidates": 609,
   "duplicate_url": 8,
-  "items": 83,
-  "keeps": 357,
-  "new": 8,
+  "items": 87,
+  "keeps": 364,
+  "new": 4,
   "off_topic": 43,
   "prior_story": 70,
   "rejected_gate": {
    "insufficient_evidence": 28,
    "judge_drop": 18,
    "off_topic": 43,
-   "score_low": 124
+   "score_low": 122
   },
   "rejected_quota": {
-   "role_quota": 160,
+   "role_quota": 163,
    "source_quota": 5
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 160,
+   "role_quota:new": 163,
    "source_quota:new": 5
   },
-  "releases": 36,
-  "reviews": 140,
+  "releases": 37,
+  "reviews": 138,
   "role_counts": {
-   "community": 1,
-   "first_party": 7
+   "first_party": 4
   },
   "role_quota_exempted": 2,
   "run_candidates": 140,
   "source_quota_exempted": 8,
-  "stale_story": 66,
+  "stale_story": 67,
   "stamped_previous_day": 0,
-  "stories": 388,
+  "stories": 396,
   "unjudged": 28,
-  "updated": 4,
+  "updated": 7,
   "written": true
  },
  "items": {
@@ -91,7 +90,7 @@
    "time_decay_factor": null,
    "title": "Anthropic to block Claude from being used to pretrain new AI models",
    "traction": {
-    "hn_comments": 126,
+    "hn_comments": 127,
     "hn_points": 557
    },
    "type": "news",
@@ -190,7 +189,7 @@
     "release_lane": 0.09
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-21T18:10:19.598800+00:00",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
    "llm_category": "research",
    "matched_topics": [
     "evaluation"
@@ -208,7 +207,7 @@
    "reader_score": 0.1639,
    "release_tier": null,
    "score_at_first_seen": 0.1639,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "anthropic_research",
    "source_count": 1,
@@ -278,7 +277,7 @@
    "time_decay_factor": 0.998,
    "title": "codex 0.180.0-alpha.13",
    "traction": {
-    "github_stars": 139488
+    "github_stars": 139510
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.13",
@@ -339,7 +338,7 @@
    "time_decay_factor": 0.996,
    "title": "codex rust-v0.180.0-alpha.14",
    "traction": {
-    "github_stars": 139494
+    "github_stars": 139510
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.14",
@@ -400,7 +399,7 @@
    "time_decay_factor": 0.991,
    "title": "codex rust-v0.180.0-alpha.15",
    "traction": {
-    "github_stars": 139494
+    "github_stars": 139510
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.15",
@@ -522,7 +521,7 @@
    "time_decay_factor": 0.993,
    "title": "codex rust-v0.180.0-alpha.17",
    "traction": {
-    "github_stars": 139488
+    "github_stars": 139510
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.17",
@@ -764,6 +763,65 @@
    "v2_slot": "community_signal",
    "why_it_matters": ""
   },
+  "model:modal|title:modal bench measuring coding agent performance on production cloud workloads": {
+   "admission_rank": 84,
+   "admitted_at": "2026-12-21T19:13:46.355843+00:00",
+   "also_covered": [],
+   "brief": "Modal introduced Modal-Bench to measure how well coding agents build on its platform and which agents perform best on Modal tasks. The benchmark spans 16 tasks across inference, Sandboxes, training, and batch jobs, each modeled on a real customer use case. Agents build and deploy a system without human help, and the verifier then tests the live service against latency, throughput, reliability, and cost targets. One example asks an agent to serve multiple fine-tuned voice models for a call center, where it must balance fast response against the cost of keeping GPUs warm. Numeric metrics are scored continuously and categorical checks as pass or fail, with the final verifier score a weighted average of all tests.",
+   "content_excerpt": "Building with coding agents has become the predominant way developers work, with agents increasingly writing and shipping code to production. Modal has always prioritized developer experience, and increasingly, good DevEx means good AgentEx. We built Modal-Bench to measure how well frontier models can build on Modal. We primarily wanted to test two things: how well can agents use our full platform, and which agents perform best on Modal tasks? Modal-Bench pushes the frontier of coding agent evaluation for production cloud workloads on platforms like Modal (e.g., serving models on GPUs, training on multi-node clusters, and scaling Sandboxes), measured against real latency, throughput, reliability, and cost targets. Across 16 tasks reflecting common customer workloads, we evaluated 30 coding agents end to end and graded them on the live services they shipped. These tasks are challenging even for frontier agents because they involve long horizons, live infrastructure, and cost-aware trade-offs. The full benchmark covers 16 tasks across Modal’s main product areas: inference, sandboxes, training, and batch jobs. Within each area, tasks capture the constraints customers commonly face, such as staying within a Sandbox concurrency limit and training on pre-emptible capacity (full taxonomy below). Each task in Modal-Bench is based on a real Modal use case: the agent builds, deploys, and operates a system, which is then graded against production-style requirements. One representative task (illustrated below) asks the agent to serve multiple fine-tuned voice models for a customer-support call center. The prompt sets targets for single-call and burst latency, streaming speed, recovery after a container crash, and always-on GPU cost. To perform well on this task, the agent needs to navigate the trade-off between speed and cost, since staying fast means keeping GPUs warm. The agent, without human intervention, builds and deploys the system on Modal, after which the service is evaluated. For the voice task, the verifier calls the live service once, then sends 32 calls at once. It kills a serving container mid-traffic and checks how quickly the service recovers. It also prices the GPUs the agent kept warm while the service was idle. Numeric variables (e.g., time to first token) are scored continuously, while categorical outcomes are either pass or fail (e.g., whether a model generates an expected output). The verifier score is a weighted average of all the tests, with wei",
+   "first_seen": "2026-12-21T19:13:46.355843+00:00",
+   "id": "ef2ddc7096b7ab68",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.94,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-21T19:13:06.110408+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.86,
+   "judge_signals": {
+    "corporate_marketing": 0.4,
+    "keep": 0.86,
+    "platform_relevant": 0.98,
+    "release_lane": 0.06
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.786,
+   "published": "2026-12-21T00:00:00.000Z",
+   "rank_at_first_seen": 84,
+   "reader": {
+    "actionable": 0.21,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.36,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.2296,
+   "release_tier": null,
+   "score_at_first_seen": 0.2296,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "modal_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "5424b4928cda682e",
+   "story_key": "model:modal|title:modal bench measuring coding agent performance on production cloud workloads",
+   "summary_1line": "Modal has released Modal-Bench, a benchmark that evaluates 30 coding agents on 16 production-style cloud workloads and grades them on the live services they deploy on Modal.",
+   "time_decay_factor": 0.83,
+   "title": "Modal-Bench: measuring coding agent performance on production cloud workloads",
+   "type": "news",
+   "url": "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
+   "utility": 0.2296,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": "Matches feed focus: agent."
+  },
   "model:step|variant:video|title:drift wam tailoring video and action objectives for one step world action models": {
    "admission_rank": 43,
    "admitted_at": "2026-12-21T06:11:23.667305+00:00",
@@ -850,7 +908,7 @@
     "release_lane": 0.22
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-21T18:10:19.598800+00:00",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -871,7 +929,7 @@
    "reader_score": 0.2424,
    "release_tier": null,
    "score_at_first_seen": 0.2424,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "practitioner_analysis",
    "source": "vllm_blog",
    "source_count": 1,
@@ -942,8 +1000,8 @@
    "time_decay_factor": 0.995,
    "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
    "traction": {
-    "hn_comments": 39,
-    "hn_points": 127
+    "hn_comments": 58,
+    "hn_points": 170
    },
    "type": "news",
    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
@@ -1069,7 +1127,7 @@
    "time_decay_factor": 0.994,
    "title": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS",
    "traction": {
-    "github_stars": 5,
+    "github_stars": 6,
     "hn_comments": 1,
     "hn_points": 1
    },
@@ -1226,7 +1284,7 @@
     "release_lane": 0.08
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-21T18:10:19.598800+00:00",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
    "llm_category": "frontier_product",
    "matched_topics": [],
    "prefilter_score": 1.995,
@@ -1242,7 +1300,7 @@
    "reader_score": 0.4781,
    "release_tier": null,
    "score_at_first_seen": 0.4781,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "cloud_platform_updates",
    "source": "databricks_blog",
    "source_count": 1,
@@ -1875,7 +1933,7 @@
    "time_decay_factor": null,
    "title": "dawnui: 1 new agent skill on GitHub",
    "traction": {
-    "github_stars": 474
+    "github_stars": 481
    },
    "type": "news",
    "url": "https://github.com/csuyincs-creator/dawnui",
@@ -2563,7 +2621,7 @@
    "time_decay_factor": 0.964,
    "title": "I built llx to be the fastest, most efficient coding agent on the market",
    "traction": {
-    "github_stars": 423,
+    "github_stars": 427,
     "hn_comments": 1,
     "hn_points": 1
    },
@@ -2693,7 +2751,7 @@
    "title": "I though AI could build anything and I was happy to be wrong",
    "traction": {
     "hn_comments": 16,
-    "hn_points": 15
+    "hn_points": 16
    },
    "type": "news",
    "url": "https://news.ycombinator.com/item?id=50984099",
@@ -2701,6 +2759,64 @@
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: eval."
+  },
+  "story|title:introducing efav5 nearly a decade of engineering on aws nitro": {
+   "admission_rank": 87,
+   "admitted_at": "2026-12-21T19:13:46.355843+00:00",
+   "also_covered": [],
+   "brief": "AWS has released EFAv5, the fifth generation of its Elastic Fabric Adapter, which runs on the AWS Nitro System and is available on EC2 P7n UltraServers accelerated by NVIDIA Vera Rubin NVL72, plus Trn3SR, Trn4, and C9gn instances. Compared with EFAv4, AWS reports up to a 10x improvement in message rate, a 4x improvement in throughput, and a step change in latency. The post traces EFA's history from its 2016 origins, its preview at re:Invent 2018, and its 2019 launch on C5n and P3dn instances for HPC workloads. It explains that EFA's programmable Nitro hardware lets AWS improve the software and firmware first and then move those lessons into silicon with each new Nitro generation. Engineers running distributed training or inference on these instances get the higher network performance without changing how they operate the cluster.",
+   "content_excerpt": "We are pleased to introduce the fifth generation of the AWS Elastic Fabric Adapter (EFA), built on the AWS Nitro System. EFAv5 is available on Amazon Elastic Compute Cloud (Amazon EC2) P7n UltraServers, accelerated by NVIDIA Vera Rubin NVL72, along with the Trn3SR, Trn4, and C9gn instances. EFAv5 provides up to a 10x message rate improvement, a 4x throughput improvement, and a step change in latency compared to EFAv4. Getting here has been a journey. EFAv5 is the latest chapter in a story that began in 2016, when we started engineering a way to bring high-performance networking to the cloud without asking customers to give up what makes the cloud valuable. From the start, EFA has run on AWS Nitro hardware. Because Nitro is programmable, we can keep improving EFA for customers through software and firmware, and then build what we learn into silicon with each new Nitro generation. We previewed EFA at re:Invent 2018 and launched it in 2019 on Amazon EC2 C5n and P3dn instances for high performance computing (HPC) workloads. Since then, the workloads running on EFA have grown from weather simulations to frontier model training and, increasingly, large-scale distributed inference and storage. The principles we designed EFA around, and the Nitro hardware that lets us keep iterating on them, have held through all that change. They are a large part of why EFAv5 can meet the demands of today’s AI workloads. In this post, we look back at the problem we built EFA to solve, the requirements and design principles that came from it, and how the programmability and performance of Nitro let us iterate on EFA generation after generation. We also cover what has changed along the way and how EFAv5 carries those principles forward for the next generation of workloads. EFAv5 is available on the p7n-verarubin, Trn3SR, Trn4, and C9gn EC2 instances. For more information, see the Vera Rubin launch post . A decade ago, HPC customers running tightly coupled applications like weather modeling and computational fluid dynamics had some of the most demanding networking needs in the industry. They had two options, on premises or the cloud, and neither met all their needs. On premises, they could build bespoke clusters on dedicated fabrics like InfiniBand or custom supercomputer interconnects. These delivered the low latency and high message rates HPC depended on, but they were built for single-tenant data centers, provisioned in advance, tuned manually, and difficult to share or update. I",
+   "first_seen": "2026-12-21T19:13:46.355843+00:00",
+   "id": "a5cbbf1ee9822d0b",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.94,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-21T19:13:06.108093+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.65,
+   "judge_signals": {
+    "corporate_marketing": 0.11,
+    "keep": 0.65,
+    "platform_relevant": 0.86,
+    "release_lane": 0.19
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
+   "llm_category": "frontier_product",
+   "matched_topics": [],
+   "prefilter_score": 1.994,
+   "published": "Mon, 21 Dec 2026 19:01:49 +0000",
+   "rank_at_first_seen": 87,
+   "reader": {
+    "actionable": 0.15,
+    "distance": "adjacent",
+    "job": "noise",
+    "measured": 0.5,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.0098,
+   "release_tier": null,
+   "score_at_first_seen": 0.0098,
+   "seen_count": 1,
+   "slot": "vendor_general_updates",
+   "source": "aws_ml_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_summary_1line": "EFAv5 is the fifth generation of the AWS Elastic Fabric Adapter, built on the AWS Nitro System and available on Amazon EC2 P7n UltraServers along with Trn3SR, Trn4, and C9gn instances. It delivers up to a 10x message rate improvement, 4x more throughput, and a step change in late",
+   "source_tune": null,
+   "story_cluster_id": "3d68c1adf0c56476",
+   "story_key": "story|title:introducing efav5 nearly a decade of engineering on aws nitro",
+   "summary_1line": "AWS introduces EFAv5, the fifth generation of its Elastic Fabric Adapter built on the Nitro System, available on EC2 P7n UltraServers, Trn3SR, Trn4, and C9gn instances.",
+   "time_decay_factor": null,
+   "title": "Introducing EFAv5: Nearly a decade of engineering on AWS Nitro",
+   "type": "news",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/",
+   "utility": 0.0098,
+   "utility_basis": "reader",
+   "v2_slot": "vendor_general_updates",
+   "why_it_matters": ""
   },
   "story|title:iris iris the art of scientific visualization": {
    "admission_rank": 5,
@@ -2757,7 +2873,7 @@
    "time_decay_factor": 0.933,
    "title": "iris: Iris · The art of scientific visualization",
    "traction": {
-    "github_stars": 220
+    "github_stars": 229
    },
    "type": "news",
    "url": "https://github.com/JLSteenwyk/iris",
@@ -2876,9 +2992,9 @@
    "time_decay_factor": 0.963,
    "title": "Nvidia Open Computer Agent (NOCA)",
    "traction": {
-    "github_stars": 5221,
+    "github_stars": 5773,
     "hn_comments": 1,
-    "hn_points": 21
+    "hn_points": 22
    },
    "type": "news",
    "url": "https://github.com/NVIDIA/NOCA",
@@ -3954,6 +4070,63 @@
    "v2_slot": "research_watch",
    "why_it_matters": "Matches feed focus: agentic, eval."
   },
+  "story|title:up to 4 5x faster lfm3 on laptops and phones with dflash2 drafters": {
+   "admission_rank": 86,
+   "admitted_at": "2026-12-21T19:13:46.355843+00:00",
+   "also_covered": [],
+   "brief": "The release adds two speculative-decoding drafters, LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2, each with 338.8M parameters that draft 15 tokens per pass using a block size of 16. Instead of a linear draft, the method builds a candidate tree scored by whole-path probability, so it becomes a single path when the drafter is confident and branches when it is unsure. The target model verifies the full tree in one forward pass, and with sampling a modified rejection scheme keeps the output distribution identical to the target alone. Checkpoints are selected by acceptance rate measured against 4-bit targets rather than validation loss, and the drafters are trained on rollouts from BF16 models. Speed was measured on Apple silicon with the lfm3-metal engine at batch size 1, with a single drafter working across the M5 Max Q4_0 checkpoint and a Snapdragon NPU 4-bit format on the Galaxy S26 Ultra.",
+   "content_excerpt": "Today, we release the LFM3-DFlash2 drafter family : LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2 , speculative-decoding draft models for LFM3-1.7B and LFM3-VL-2B . We tuned them for the 4-bit versions of LFM3, because that is how you most likely run LFM3 on an edge device. We also validated them with the recommended LFM3 sampling settings. As a result, you get much faster decoding on laptops and phones, with the same output as the target model alone. In speculative decoding, a small draft model guesses several upcoming tokens. The large target model then checks all of them in one pass and keeps the guesses up to the first one it disagrees with. DFlash drafts a whole block of tokens in a single pass instead of one at a time. DFlash2 extends this idea, but keeps several candidates for each position and uses a small selector to pick the most likely path. In our approach, we go one step further and build a tree from the most likely candidates. Each candidate is scored by the probability of its whole path from the current token, and the tree holds the top-scoring ones. So the tree's shape adapts to the drafter. When the drafter is confident, the tree is one long path. When it's unsure, the tree branches into several alternatives. The target model then verifies the whole tree in a single forward pass. For this, each node attends only to the prompt and its own ancestors. With greedy decoding, a drafted token is kept only if the target would have picked it. With sampling, a modified rejection sampling scheme ( Leviathan et al. , Chen et al. ) keeps the output distribution identical to the target model alone. The drafter only changes how fast the tokens arrive. Each drafter has 338.8M parameters and drafts the next 15 tokens in one pass (block size 16). We train the two drafters on rollouts from the BF16 versions of LFM3-1.7B and LFM3-VL-2B. At inference time, the drafters run against their 4-bit targets. That means, after each epoch, we measure the acceptance rate with the 4-bit model and pick the checkpoint based on this instead of the validation loss. The 4-bit target depends on the chip. On the M5 Max, it’s the public LFM3 Q4_0 QAD checkpoint. On the Galaxy S26 Ultra, it is a 4-bit weight format built for the Snapdragon NPU. Both stay close enough to the BF16 model that one drafter works for both without retraining. We measure speed with our own inference engine, released for Apple silicon as lfm3-metal , at batch size 1 with 4-bit targets and the recommended LFM3",
+   "first_seen": "2026-12-21T19:13:46.355843+00:00",
+   "id": "294617b633cbab60",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.58,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2026-12-21T19:13:06.108377+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.94,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.94,
+    "platform_relevant": 0.97,
+    "release_lane": 0.23
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.991,
+   "published": "Mon, 21 Dec 2026 18:12:39 GMT",
+   "rank_at_first_seen": 86,
+   "reader": {
+    "actionable": 0.59,
+    "distance": "adjacent",
+    "job": "new",
+    "measured": 0.69,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.215,
+   "release_tier": null,
+   "score_at_first_seen": 0.215,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "huggingface_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "f7b2144d7d2cbd61",
+   "story_key": "story|title:up to 4 5x faster lfm3 on laptops and phones with dflash2 drafters",
+   "summary_1line": "Liquid AI releases LFM3-DFlash2 draft models for LFM3-1.7B and LFM3-VL-2B, tuned for 4-bit targets, to speed up decoding on laptops and phones with output matching the target model.",
+   "time_decay_factor": 0.994,
+   "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+   "type": "research",
+   "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+   "utility": 0.215,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": ""
+  },
   "story|title:using ai agents to test a bank s security": {
    "admission_rank": 10,
    "admitted_at": "2026-12-21T00:55:02.080836+00:00",
@@ -4444,7 +4617,7 @@
    "time_decay_factor": null,
    "title": "ai-motion-studio: All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio tools wired for coding agents",
    "traction": {
-    "github_stars": 340
+    "github_stars": 373
    },
    "type": "news",
    "url": "https://github.com/gmidave/ai-motion-studio",
@@ -4476,7 +4649,7 @@
     "release_lane": 0.12
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-21T18:10:19.598800+00:00",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.797,
@@ -4492,7 +4665,7 @@
    "reader_score": 0.5052,
    "release_tier": null,
    "score_at_first_seen": 0.5052,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "practitioner_analysis",
    "source": "strands_blog",
    "source_count": 1,
@@ -4596,7 +4769,7 @@
     "release_lane": 0.11
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-21T18:10:19.598800+00:00",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
    "llm_category": "research",
    "matched_topics": [
     "agentic"
@@ -4614,7 +4787,7 @@
    "reader_score": 0.5182,
    "release_tier": null,
    "score_at_first_seen": 0.5182,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "huggingface_blog",
    "source_count": 1,
@@ -4684,7 +4857,7 @@
    "time_decay_factor": null,
    "title": "OpenSkydive: Background MCP computer use for any AI agent on macOS (available) and Windows 11 (preview)",
    "traction": {
-    "github_stars": 220
+    "github_stars": 236
    },
    "type": "news",
    "url": "https://github.com/Mars-CRM-Agent/OpenSkydive",
@@ -4692,6 +4865,64 @@
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent."
+  },
+  "story|variant:speech|title:open source local ai for text speech and llms with memory on macos": {
+   "admission_rank": 85,
+   "admitted_at": "2026-12-21T19:13:46.355843+00:00",
+   "also_covered": [],
+   "brief": "The project, cross-app-local-ai, runs as a menu bar application: pressing a hotkey opens a floating overlay that captures selected text, refines it with an LLM, and lets the user accept the result back into the original app in one step. A per-app memory system learns writing preferences and applies them to later interactions. All three AI capabilities can run entirely on the device, with data staying local by default, while cloud inference through Amazon Bedrock is opt-in. The LLM pipeline detects the active application and adjusts output, for example giving a professional tone in email clients and concise, conversational output in chat apps. The source is available on GitHub under an open source license.",
+   "content_excerpt": "Knowledge workers context-switch constantly, and reaching for local AI assistance adds another switch to the pile. You’re drafting an email, editing a Slack message, or writing code comments. Each time you need it, you copy text out of your app, switch to a chat window, paste, prompt, wait, copy the result, and paste it back. Five context switches per interaction, dozens of times per day. For anyone working with sensitive content, sending that text to a cloud-hosted chat interface can violate organizational policy entirely. In this post, we introduce cross-app-local-ai, an open source native macOS application that brings text generation, speech-to-text (STT), and text-to-speech (TTS) to macOS applications that support Accessibility APIs or clipboard access, all through a single hotkey. A per-app memory system learns your writing preferences over time and applies them automatically on future interactions, so the tool adapts to how you actually write in each app. All three AI capabilities can run entirely on-device. Data stays on your machine by default. Cloud inference through Amazon Bedrock is opt-in. The project is available on GitHub under an open source license. cross-app-local-ai runs as a macOS menu bar application. Press a hotkey, and a floating overlay appears above your current application. The app captures your selected text automatically, refines it with a large language model (LLM), and you can accept the result back into the original app in a single step. The following screenshot shows the menu bar icon with provider status and quick access to settings: Figure 1: The cross-app-local-ai menu bar showing the active provider and keyboard shortcuts The architecture centers on three independent AI services, each backed by a protocol-based provider pattern that supports both local and cloud execution: Figure 2: High-level architecture showing the three AI services and their local/cloud execution paths The following table summarizes the download size and hardware requirements for every model cross-app-local-ai uses: cross-app-local-ai’s three AI capabilities each solve a distinct problem: rewriting text you’ve already written, turning speech into text, and turning text into speech. The following sections cover each in turn. The LLM pipeline does more than blind text rewriting. It detects which application you’re working in and adjusts its behavior accordingly. Email clients get a professional tone, chat apps get concise and conversational output, and",
+   "first_seen": "2026-12-21T19:13:46.355843+00:00",
+   "id": "ea8b3c110dee5155",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.44,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2026-12-21T19:13:06.108470+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.75,
+   "judge_signals": {
+    "corporate_marketing": 0.14,
+    "keep": 0.75,
+    "platform_relevant": 0.94,
+    "release_lane": 0.11
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
+   "llm_category": "frontier_product",
+   "matched_topics": [],
+   "prefilter_score": 1.991,
+   "published": "Mon, 21 Dec 2026 18:55:13 +0000",
+   "rank_at_first_seen": 85,
+   "reader": {
+    "actionable": 0.55,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.06,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.2156,
+   "release_tier": null,
+   "score_at_first_seen": 0.2156,
+   "seen_count": 1,
+   "slot": "vendor_general_updates",
+   "source": "aws_ml_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_summary_1line": "cross-app-local-ai is an open source native macOS app that brings text generation, speech-to-text, and text-to-speech to any application through a single hotkey. All three AI capabilities can run entirely on-device, with optional Amazon Bedrock cloud inference. A per-app memory s",
+   "source_tune": null,
+   "story_cluster_id": "3d641c309d298247",
+   "story_key": "story|variant:speech|title:open source local ai for text speech and llms with memory on macos",
+   "summary_1line": "cross-app-local-ai is an open source native macOS menu bar app that adds on-device text generation, speech-to-text, and text-to-speech to other apps through one hotkey.",
+   "time_decay_factor": null,
+   "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
+   "type": "news",
+   "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+   "utility": 0.2156,
+   "utility_basis": "reader",
+   "v2_slot": "vendor_general_updates",
+   "why_it_matters": ""
   },
   "story|variant:video|title:videotba building time budget awareness into long video reasoning agents": {
    "admission_rank": 25,
@@ -4934,7 +5165,7 @@
    "time_decay_factor": null,
    "title": "bob: A 3D modeling, lighting and path-tracing engine for AI agents, in one 1.03 MB file",
    "traction": {
-    "github_stars": 2695,
+    "github_stars": 2771,
     "hn_comments": 0,
     "hn_points": 1
    },
@@ -5030,15 +5261,23 @@
     "release_lane": 0.5
    },
    "judge_verdict": "review",
-   "last_seen": "2026-12-21T18:10:19.598800+00:00",
+   "last_seen": "2026-12-21T19:13:46.355843+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.992,
    "published": "Mon, 21 Dec 2026 17:30:16 +0000",
    "rank_at_first_seen": 82,
+   "reader": {
+    "actionable": 0.22,
+    "distance": "adjacent",
+    "job": "noise",
+    "measured": 0.18,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.0054,
    "release_tier": null,
    "score_at_first_seen": 0.03,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "practitioner_analysis",
    "source": "github_blog_ai_ml",
    "source_count": 1,
@@ -5185,5 +5424,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-21T18:10:19.598800+00:00"
+ "updated_at": "2026-12-21T19:13:46.355843+00:00"
 }

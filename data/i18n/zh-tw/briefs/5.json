@@ -389,6 +389,11 @@
   "brief_source": "669d94420b2feb12",
   "written_at": "2026-12-18T05:11:43.439910+00:00"
  },
+ "5d9ac9548a57a0de": {
+  "brief": "這篇文章介紹開源的原生 macOS 選單列應用程式 cross-app-local-ai。使用者按下快捷鍵後，畫面上會出現浮動視窗，應用程式自動擷取選取的文字，交由 LLM 潤飾，並可一步將結果貼回原本的應用程式，省去在聊天視窗與其他應用程式之間反覆切換的步驟。它支援文字生成、語音轉文字（STT）與文字轉語音（TTS），三項功能皆可完全在裝置端執行，資料預設不離開本機，透過 Amazon Bedrock 的雲端推論則需自行選擇啟用。系統為每個應用程式建立記憶，逐步學習使用者的寫作偏好，並會依所處的應用程式調整輸出語氣，例如電子郵件採專業語氣，聊天應用程式則偏簡潔口語。專案以開源授權發布於 GitHub。",
+  "brief_source": "9227037aa2f7c3c2",
+  "written_at": "2026-12-21T19:14:47.370920+00:00"
+ },
  "5db8e32bd8020191": {
   "brief": "這是一個以純 C 與 Cell SPU intrinsics 從零寫成的裸機風格 LLM 推論引擎，目標硬體為 2006 年的 Sony PlayStation 3（Cell Broadband Engine，1 個 PowerPC PPE 加 6 個 SPE，可用 XDR DRAM 為 215 MiB）。使用的模型是 HuggingFaceTB/SmolLM2-135M-Instruct，採用 4 位元 block-32 量化與 MAX_SEQ=512 的 Q8 KV 快取，並相容 .cbin v1 格式。作為對照，作者在 PS3 上原生編譯上游 llama.cpp 並使用 AltiVec 量化；預設 n_threads=4 時僅 0.23 tok/s，n_threads=2 時最佳為 1.10 tok/s。作者在執行中的 PS3 桌面環境以 --bench 7 量測，表示乾淨執行時 B=1 可達 154.5–155.2 tok/s，prefill 為 288–289.5 tok/s。",
   "brief_source": "55a258e8966ac32d",
