@@ -2,39 +2,38 @@
  "date": "2026-12-21",
  "diagnostics": {
   "admitted": 2,
-  "candidates": 336,
-  "duplicate_url": 4,
-  "items": 39,
-  "keeps": 191,
+  "candidates": 365,
+  "duplicate_url": 5,
+  "items": 41,
+  "keeps": 211,
   "new": 2,
-  "off_topic": 21,
-  "prior_story": 57,
+  "off_topic": 26,
+  "prior_story": 59,
   "rejected_gate": {
-   "insufficient_evidence": 15,
+   "insufficient_evidence": 16,
    "judge_drop": 12,
-   "off_topic": 21,
-   "score_low": 83
+   "off_topic": 26,
+   "score_low": 86
   },
   "rejected_quota": {
-   "source_quota": 61
+   "source_quota": 76
   },
   "rejected_quota_jobs": {
-   "source_quota:new": 61
+   "source_quota:new": 76
   },
   "releases": 15,
-  "reviews": 92,
+  "reviews": 97,
   "role_counts": {
-   "community": 1,
-   "search": 1
+   "research": 2
   },
   "role_quota_exempted": 0,
   "run_candidates": 140,
-  "source_quota_exempted": 3,
-  "stale_story": 44,
+  "source_quota_exempted": 4,
+  "stale_story": 45,
   "stamped_previous_day": 0,
-  "stories": 205,
-  "unjudged": 15,
-  "updated": 7,
+  "stories": 225,
+  "unjudged": 16,
+  "updated": 3,
   "written": true
  },
  "items": {
@@ -61,7 +60,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-21T04:13:14.857868+00:00",
+   "last_seen": "2026-12-21T05:12:18.607632+00:00",
    "llm_category": "business_policy",
    "matched_topics": [],
    "prefilter_score": 1.959,
@@ -77,7 +76,7 @@
    "reader_score": 0.4356,
    "release_tier": null,
    "score_at_first_seen": 0.4356,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -121,7 +120,7 @@
     "release_lane": 0.97
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-21T04:13:14.857868+00:00",
+   "last_seen": "2026-12-21T05:12:18.607632+00:00",
    "llm_category": "release",
    "matched_topics": [
     "codex"
@@ -139,7 +138,7 @@
    "reader_score": 0.0084,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "agent_tooling_releases",
    "source": "openai_codex_releases",
    "source_count": 1,
@@ -212,7 +211,7 @@
    "time_decay_factor": 0.996,
    "title": "codex rust-v0.180.0-alpha.14",
    "traction": {
-    "github_stars": 139365
+    "github_stars": 139395
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.14",
@@ -243,7 +242,7 @@
     "release_lane": 0.09
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-21T04:13:14.857868+00:00",
+   "last_seen": "2026-12-21T05:12:18.607632+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.962,
@@ -260,7 +259,7 @@
    "reader_score": 0.509,
    "release_tier": null,
    "score_at_first_seen": 0.509,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "search_cn_open_weight_labs",
    "source_count": 1,
@@ -276,6 +275,67 @@
    "utility": 0.509,
    "utility_basis": "reader",
    "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
+  "story|title:a tiny head is all you need quality estimation head for frozen llms": {
+   "admission_rank": 41,
+   "admitted_at": "2026-12-21T05:12:18.607632+00:00",
+   "also_covered": [],
+   "brief": "The authors introduce TokenGauge, a lightweight quality estimation head that sits on top of a frozen language model and gives each candidate output token a quality score. It takes the model's last hidden state and the unembedding vector of a candidate token, and predicts whether that token is the correct next token. Because the head is trained on the same next-token prediction data as the base model, its scores are meant to reflect the model's own knowledge. In the reported experiments, TokenGauge correlates well with translation quality in-domain, is more robust than supervised QE out-of-domain, and generally beats the model's softmax probability. It also detects translation hallucinations better than the supervised CometKiwi and XCOMET-XXL-QE models.",
+   "content_excerpt": "Quality Estimation (QE) aims to provide an estimated quality score alongside a model's output. Prior work has shown that self-evaluating, model-intrinsic QE methods can be more robust in out-of-domain settings than a general external evaluator. In this work, we propose TokenGauge, a model-intrinsic QE head trained on top of a frozen language model. TokenGauge operates at the token level: it takes the model's last hidden state together with the unembedding vector of a candidate token, and predicts whether that token is the correct next output token, yielding a per-token quality score. The head is trained on the same next-token prediction data that the base model was trained on, which makes its scores reflect the actual knowledge of the underlying language model. We find that TokenGauge correlates well with translation quality in-domain, and is more robust than supervised QE out-of-domain, while generally outperforming the model's own softmax probability. It also flags hallucinations in translations better than both the supervised CometKiwi and XCOMET-XXL-QE.",
+   "first_seen": "2026-12-21T05:12:18.607632+00:00",
+   "id": "ff825771508b986f",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.65,
+   "judge_evidence_chars": 1073,
+   "judge_judged_at": "2026-12-21T05:11:41.390385+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.86,
+   "judge_signals": {
+    "corporate_marketing": 0.03,
+    "keep": 0.86,
+    "platform_relevant": 0.97,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T05:12:18.607632+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.566,
+   "published": "2026-12-18T13:29:44Z",
+   "rank_at_first_seen": 41,
+   "reader": {
+    "actionable": 0.23,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.67,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1433,
+   "release_tier": null,
+   "score_at_first_seen": 0.1433,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_llm_reliability",
+   "source_count": 1,
+   "source_role": "research",
+   "source_tune": null,
+   "story_cluster_id": "f75f35163c1d11ae",
+   "story_key": "story|title:a tiny head is all you need quality estimation head for frozen llms",
+   "summary_1line": "Quality Estimation (QE) aims to provide an estimated quality score alongside a model's output. Prior work has shown that self-evaluating, model-intrinsic QE methods can be more robust in out-of-domain settings than a general external evaluator. In this work, we propose TokenGauge",
+   "time_decay_factor": null,
+   "title": "A Tiny Head Is All You Need: Quality Estimation Head for Frozen LLMs",
+   "traction": {
+    "arxiv_accepted": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.30741v1",
+   "utility": 0.1433,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
    "why_it_matters": ""
   },
   "story|title:agentic neurosymbolic ai in industry a nesyops methodology for safe ai deploymen": {
@@ -312,12 +372,11 @@
     "distance": "core",
     "job": "new",
     "measured": 0.07,
-    "rubric": "reader-v1",
-    "vouch": 0.5
+    "rubric": "reader-v1"
    },
-   "reader_score": 0.0712,
+   "reader_score": 0.1424,
    "release_tier": null,
-   "score_at_first_seen": 0.0712,
+   "score_at_first_seen": 0.1424,
    "seen_count": 1,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
@@ -330,9 +389,12 @@
    "summary_1line": "The paper argues that neurosymbolic AI suits agentic LLM systems in safety-critical industry settings and proposes a staged NeSyOps workflow for formal verification of such deployments.",
    "time_decay_factor": null,
    "title": "Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for Safe AI Deployment",
+   "traction": {
+    "arxiv_accepted": 1
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29823v1",
-   "utility": 0.0712,
+   "utility": 0.1424,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
@@ -434,12 +496,11 @@
     "distance": "core",
     "job": "new",
     "measured": 0.96,
-    "rubric": "reader-v1",
-    "vouch": 0.5
+    "rubric": "reader-v1"
    },
-   "reader_score": 0.1792,
+   "reader_score": 0.3583,
    "release_tier": null,
-   "score_at_first_seen": 0.1792,
+   "score_at_first_seen": 0.3583,
    "seen_count": 1,
    "slot": "research_watch",
    "source": "arxiv_cs_ai",
@@ -452,9 +513,12 @@
    "summary_1line": "AuthDiff is a method that measures and constrains authorization drift, where LLM agents' policy updates permit previously denied requests without a trusted grant, and reports reduced drift events on GPT-5.6-Luna.",
    "time_decay_factor": null,
    "title": "AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents",
+   "traction": {
+    "arxiv_accepted": 1
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29904v1",
-   "utility": 0.1792,
+   "utility": 0.3583,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
@@ -638,6 +702,9 @@
    "summary_1line": "Researchers propose communication games to test whether multi-agent language model systems can synthesize distributed knowledge, finding they do not consistently match single agents holding complete knowledge.",
    "time_decay_factor": null,
    "title": "Can Multi-Agent Systems Synthesize Knowledge through Discussions? Analyzing Argumentative Reasoning in Distributed Knowledge Settings",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.30367v1",
    "utility": 0.1314,
@@ -679,12 +746,11 @@
     "distance": "far",
     "job": "new",
     "measured": 0.54,
-    "rubric": "reader-v1",
-    "vouch": 0.5
+    "rubric": "reader-v1"
    },
-   "reader_score": 0.0201,
+   "reader_score": 0.0403,
    "release_tier": null,
-   "score_at_first_seen": 0.0201,
+   "score_at_first_seen": 0.0403,
    "seen_count": 1,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
@@ -697,9 +763,12 @@
    "summary_1line": "LOGIC is a framework that uses an LLM to synthesize robot-control programs from language by searching over geometric hypotheses, optimizing parameters with environment rollouts, and refining the search space from failures.",
    "time_decay_factor": null,
    "title": "Code as Policies via Geometry-Conditioned Branching and Evolution",
+   "traction": {
+    "arxiv_accepted": 1
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.30258v1",
-   "utility": 0.0201,
+   "utility": 0.0403,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
@@ -756,6 +825,9 @@
    "summary_1line": "Researchers present a framework that compiles natural-language governance policies for AI agents into executable Cedar authorization policies, grounded in the agent's runtime environment.",
    "time_decay_factor": null,
    "title": "Compiling Natural Language Governance into Executable Enforcement Systems for AI Agents",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29911v1",
    "utility": 0.1679,
@@ -824,6 +896,70 @@
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|title:decentralized agent swarms how do agents communicate and coordinate": {
+   "admission_rank": 40,
+   "admitted_at": "2026-12-21T05:12:18.607632+00:00",
+   "also_covered": [],
+   "brief": "The researchers tested swarms of up to eight coding agents on five benchmarks, using two frontier and two open-weight models under two harnesses. Agents rarely checked each other's work, verifying peers in fewer than 9% of tasks, and they built on the winning version of competing files in at most 21% of cases despite producing competing versions in up to 77%. Gains depended on headroom: eight workers raised Qwen3.8-27B by 32% on NL2RepoBench versus 19% for GLM-5.3-Flash, and transferring guidance from stronger models lifted a weaker swarm's reward by about 27 percentage points. Restricting frontier swarms to pull-request communication cut average scores by under 3%, while a shared workspace improved scores by up to 2x. For engineers, explicit ownership and stopping rules cut token use by more than 33% without hurting performance.",
+   "content_excerpt": "Agent swarms promise to scale inference-time compute through parallel exploration, mutual verification, and cumulative collaboration. Yet it remains unclear when swarms outperform individual agents, and which design choices enable effective collaboration. We systematically disentangle communication, workspace, and integration mechanisms across swarms of up to eight coding agents, two frontier and two open-weight models, five benchmarks, and two harnesses. We find that increased parallel activity does not necessarily translate into cumulative progress. Agents concurrently verify peers' work in fewer than 9% of tasks and produce competing file versions in up to 77%, yet build on the winning version in at most 21% of cases. Swarm gains depend on task headroom beyond a single worker: eight workers improve Qwen3.8-27B by 32% on NL2RepoBench, compared with 19% for GLM-5.3-Flash, suggesting stronger workers leave less for peers. Transferring communication guidance from stronger models improves a weaker swarm's reward by about 27 pp, but offers limited and inconsistent benefits for stronger swarms. Surprisingly, swarm organization often matters more than communication richness: restricting frontier swarms to pull-request communication reduces average scores by less than 3%, whereas sharing a workspace can improve scores by up to 2x. Moreover, explicit ownership and stopping rules reduce token consumption by >33% while preserving performance. Together, these findings suggest that effective swarm scaling requires not merely more agents or richer communication, but organizational mechanisms that turn parallel effort into lasting, cumulative contributions.",
+   "first_seen": "2026-12-21T05:12:18.607632+00:00",
+   "id": "b211f1dad72ccdd2",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.59,
+   "judge_evidence_chars": 1672,
+   "judge_judged_at": "2026-12-21T05:11:41.388692+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.93,
+   "judge_signals": {
+    "corporate_marketing": 0.03,
+    "keep": 0.93,
+    "platform_relevant": 0.98,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-21T05:12:18.607632+00:00",
+   "llm_category": "research",
+   "matched_topics": [
+    "agent",
+    "harness"
+   ],
+   "prefilter_score": 1.591,
+   "published": "2026-12-18T18:16:31Z",
+   "rank_at_first_seen": 40,
+   "reader": {
+    "actionable": 0.58,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.97,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.3379,
+   "release_tier": null,
+   "score_at_first_seen": 0.3379,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_cs_ai",
+   "source_count": 1,
+   "source_role": "research",
+   "source_tune": 0.0,
+   "story_cluster_id": "a5efb55b466fe4df",
+   "story_key": "story|title:decentralized agent swarms how do agents communicate and coordinate",
+   "summary_1line": "A study of up to eight coding agents across two frontier and two open-weight models finds parallel agent swarms often fail to turn extra activity into cumulative progress, with organization mattering more than communication richness.",
+   "time_decay_factor": 0.719,
+   "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
+   "traction": {
+    "arxiv_accepted": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.31265v1",
+   "utility": 0.3379,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": "Matches feed focus: agent, harness."
+  },
   "story|title:duetharness bidirectional policy harness co optimization for llm agents": {
    "admission_rank": 23,
    "admitted_at": "2026-12-21T03:11:24.463082+00:00",
@@ -876,6 +1012,9 @@
    "summary_1line": "DuetHarness alternates updates to an LLM agent's policy and its runtime harness, casting their co-optimization as a common-payoff game, and reports gains over vanilla agents on three benchmarks using Qwen3.5-9B.",
    "time_decay_factor": null,
    "title": "DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.30014v1",
    "utility": 0.1748,
@@ -937,6 +1076,9 @@
    "summary_1line": "DuoGate is an arXiv framework pairing an action-checking branch with a context-adaptation branch so language agents can detect unexecuted actions and retain only admitted lessons from execution feedback.",
    "time_decay_factor": 0.666,
    "title": "DuoGate: Action and Context Control for Reliable Language Agents",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29806v1",
    "utility": 0.1702,
@@ -996,6 +1138,9 @@
    "summary_1line": "Researchers find that knowledge introduced early in pretraining is consistently harder to unlearn than the same knowledge introduced later, across models, unlearning methods, and metrics.",
    "time_decay_factor": null,
    "title": "Early Memories Don't Fade Easily: On the Difficulty of Unlearning Pretraining Knowledge",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29954v1",
    "utility": 0.0649,
@@ -1055,6 +1200,9 @@
    "summary_1line": "The paper proposes REAP, a replay sampling method that mixes a base distribution with one weighted by positive centered return-to-go, and reports gains across 48 control tasks.",
    "time_decay_factor": null,
    "title": "From Discovery to Mastery: Reallocating the Replay Budget in Massively Parallel Reinforcement Learning",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29924v1",
    "utility": 0.0238,
@@ -1116,6 +1264,9 @@
    "summary_1line": "Introduces EffectPreconception, a framework for ML research agents that checks whether each code edit produced its predicted observable effect, separate from the validation score change.",
    "time_decay_factor": 0.693,
    "title": "Guiding ML Research Agents through Effect Prediction and Observation",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.30312v1",
    "utility": 0.1718,
@@ -1432,6 +1583,9 @@
    "summary_1line": "Orchelio is a router that assigns each LLM request to a local or commercial model, or combination, under a user-set priority over quality, cost, and speed, sending only feature records to the cloud.",
    "time_decay_factor": null,
    "title": "Orchelio: Priority-Aware, Prompt-Blind Routing across Local and Commercial LLMs",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29874v1",
    "utility": 0.1921,
@@ -1491,6 +1645,9 @@
    "summary_1line": "Researchers propose OS-native agents, integrated into Android's state, capability and trust mechanisms, and introduce DynamicWorld, a benchmark for managing multiple ongoing tasks on a shared phone.",
    "time_decay_factor": null,
    "title": "OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29976v1",
    "utility": 0.1764,
@@ -1550,6 +1707,9 @@
    "summary_1line": "A study audits LLM extraction of 15,139 perovskite solar cell device records from 1,785 articles, finding forced physics-rule repair mostly fabricates values and that flags work best as abstention triggers.",
    "time_decay_factor": null,
    "title": "Physics Checks Expose, but Forced Repair Fabricates: Auditing LLM Extraction of Perovskite Solar Cell Data with a Deterministic Provenance Gate",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29853v1",
    "utility": 0.2863,
@@ -1591,12 +1751,11 @@
     "distance": "far",
     "job": "new",
     "measured": 0.96,
-    "rubric": "reader-v1",
-    "vouch": 0.5
+    "rubric": "reader-v1"
    },
-   "reader_score": 0.0283,
+   "reader_score": 0.0565,
    "release_tier": null,
-   "score_at_first_seen": 0.0283,
+   "score_at_first_seen": 0.0565,
    "seen_count": 1,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
@@ -1609,9 +1768,12 @@
    "summary_1line": "PromptDub is a multimodal pipeline that turns video, audio and script into editable natural language director prompts for an LLM-based TTS model, improving emotional dubbing on MELD-ST.",
    "time_decay_factor": null,
    "title": "PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis",
+   "traction": {
+    "arxiv_accepted": 1
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29967v1",
-   "utility": 0.0283,
+   "utility": 0.0565,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
@@ -1671,6 +1833,9 @@
    "summary_1line": "SOCR applies CPU and cluster scheduling heuristics to recursive self-improvement agent workflows, reducing simulated makespan by 9.7% on a four-tenant eight-GPU node.",
    "time_decay_factor": 0.685,
    "title": "SOCR: Applying CPU and Cluster Scheduling Strategies to Recursive Self-Improvement Workflow",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.30126v1",
    "utility": 0.0886,
@@ -1774,12 +1939,11 @@
     "distance": "core",
     "job": "proven",
     "measured": 0.97,
-    "rubric": "reader-v1",
-    "vouch": 0.5
+    "rubric": "reader-v1"
    },
-   "reader_score": 0.3035,
+   "reader_score": 0.607,
    "release_tier": null,
-   "score_at_first_seen": 0.3035,
+   "score_at_first_seen": 0.607,
    "seen_count": 1,
    "slot": "research_watch",
    "source": "arxiv_cs_ai",
@@ -1792,9 +1956,12 @@
    "summary_1line": "Researchers audit two failure modes of LLM financial agents on 16 synthetic household-allocation tasks: sensitivity to the evaluator's benchmark and deference to tool-like output.",
    "time_decay_factor": null,
    "title": "Verify Before You Sign: Benchmark Sensitivity and Tool-Output Deference in LLM Portfolio Advice",
+   "traction": {
+    "arxiv_accepted": 1
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29821v1",
-   "utility": 0.3035,
+   "utility": 0.607,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
@@ -1853,6 +2020,9 @@
    "summary_1line": "Researchers introduce DriveInject, a 5,988-case benchmark showing that adversarial road-sign text can hijack tool calls in LLM-based autonomous driving agents across eight models.",
    "time_decay_factor": 0.66,
    "title": "When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Autonomous Driving",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29683v1",
    "utility": 0.1722,
@@ -1912,6 +2082,9 @@
    "summary_1line": "Researchers introduce SpG-CBM, a concept bottleneck model that predicts concept heatmaps as well as concept scores, reporting gains in accuracy and grounding on CUB, ImageNet and Places365.",
    "time_decay_factor": null,
    "title": "Where Concepts Fire: Spatially Grounded Concept Bottleneck Models",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29859v1",
    "utility": 0.0292,
@@ -1972,6 +2145,7 @@
    "time_decay_factor": null,
    "title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
    "traction": {
+    "arxiv_accepted": 0,
     "hf_upvotes": 2
    },
    "type": "paper",
@@ -2158,6 +2332,9 @@
    "summary_1line": "Researchers introduce VideoTBA, an 8B multimodal LLM agent trained to answer long-video questions within a user-specified wall-clock time budget of 15 to 120 seconds.",
    "time_decay_factor": 0.678,
    "title": "VideoTBA: Building Time Budget Awareness into Long-Video Reasoning Agents",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.30006v1",
    "utility": 0.1709,
@@ -2217,6 +2394,9 @@
    "summary_1line": "Researchers report that vision-language models often give counts that conflict with their per-object counts, and newer models appear more consistent mainly by aligning totals with their own earlier text answers.",
    "time_decay_factor": null,
    "title": "Coherent but Wrong: Internal Incoherence and Transcript Reliance in Vision-Language Models",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29826v1",
    "utility": 0.1777,
@@ -2276,6 +2456,9 @@
    "summary_1line": "SafeDarwin is a training-free framework that evolves a compact population of context-conditioned safety strategies for vision-language models, selected by a label-free pairwise content judge.",
    "time_decay_factor": null,
    "title": "SafeDarwin: Anchored Evolution of Context-Conditioned Safety Memory for Vision-Language Models",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29966v1",
    "utility": 0.2241,
@@ -2398,6 +2581,9 @@
    "summary_1line": "Omega-1B, which keeps 2 KiB of history per stream, lowered pooled bits-per-byte on 100 PG-19 test books from 2.71052 to 2.33277 after 2 to 10 billion training targets.",
    "time_decay_factor": null,
    "title": "Evaluating Tranquillitatis in Omega-1B: Whole-Book Prediction and Exact Recall with 2 KiB of State per Stream",
+   "traction": {
+    "arxiv_accepted": 0
+   },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.29956v1",
    "utility": 0.1462,
@@ -2408,5 +2594,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-21T04:13:14.857868+00:00"
+ "updated_at": "2026-12-21T05:12:18.607632+00:00"
 }

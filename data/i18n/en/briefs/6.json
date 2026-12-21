@@ -279,6 +279,11 @@
   "brief_source": "0b855a98350458d2",
   "written_at": "2026-12-17T08:08:40.145886+00:00"
  },
+ "65c30127115177d7": {
+  "brief": "The paper introduces QuotaAccept, a verification method for multi-candidate speculative decoding, where a draft model samples several candidate tokens and the target model checks them one at a time. Instead of solving a multidimensional convex optimization at each prefix, QuotaAccept treats each token's target probability as a shared quota and uses one-dimensional root finding to decide how much of each quota to hold back for later checks. The authors prove that it reaches the highest acceptance probability of any sequential verifier that exactly preserves the target distribution. On the SpecBench evaluation across three model pairs, it accepts 6.2% to 13.8% more draft tokens per round than SpecInfer. Code is released at the GitHub repository linked in the paper.",
+  "brief_source": "3b3edead9c51a533",
+  "written_at": "2026-12-21T05:12:12.506453+00:00"
+ },
  "6601895a8ad03f3a": {
   "brief": "The authors argue that autonomous coding agents fail at Weight-Space Programming because modifying a model requires edits to activations the agent cannot observe without a forward pass. They release wsp_toolkit, which offers primitives in five families: contrast profiling, static weight forensics, surgical steering, hardware compilation, and preflight patch verification, accessible via MCP, CLI, and a Python SDK. On 20 unmodified WeightBench tasks, Claude Sonnet 5.5's score on Reasoning-Loop Repair (Variant 3) rose from 0.110 to 0.542, while Claude Haiku 5.5 solved Dead-Neuron Pruning in 3 of 3 runs instead of timing out. The toolkit also reached zero-variance Outlier Migration at 13 to 15 times lower cost than raw Sonnet and transferred to gpt-6-astra. The authors report that no run using the primitives triggered a forward-chain quarantine.",
   "brief_source": "cea84872dadbb285",
