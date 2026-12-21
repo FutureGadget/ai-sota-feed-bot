@@ -65,13 +65,13 @@
     {
       "id": "radar",
       "href": "/models",
-      "updated_at": "2026-12-20T20:01:57.771779+00:00",
+      "updated_at": "2026-12-20T23:34:37.518710+00:00",
       "period_days": 0.25,
       "stale_collapses": true,
       "tracked": [],
       "models": {
         "href": "/models",
-        "updated_at": "2026-12-20T14:33:06.431092+00:00",
+        "updated_at": "2026-12-20T23:34:37.518710+00:00",
         "attribution": [
           {
             "name": "Artificial Analysis",
@@ -325,18 +325,6 @@
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-truncate-tool-output-keep-archive",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/zh-tw/playbook/2026-12-15",
-        "title": "在視窗中截斷工具輸出，並保留可檢索的封存",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "等到上下文溢位錯誤出現才壓縮，會浪費整整一輪，之後代理還會陷入迴圈，重複讀取剛被丟棄的內容。",
-        "apply": "在視窗填滿前先壓縮，而且絕不刪除。將超過 1,500 個 token 的工具結果收合為約 750 個 token 的頭尾預覽，並附上參照 ID。在使用率達 85% 時摘要歷史紀錄，保留最近 4 項。把每個區塊的無損副本存放在視窗之外，並提供代理一個檢索工具，只回傳符合特定模式或行範圍的行。",
-        "result": "在 SWE-bench Pro v2（642 項任務，GPT-5.6）上，Strands 測得輸入 token 從 5.53 億降至 3.01 億（減少 46%），溢位當機從 17 次降至 0 次，分數從 86.9% 升至 90.3%。",
-        "day": "2026-12-19"
-      },
       {
         "id": "pb-pin-eval-metrics-calibrate-on-labels",
         "href": "/playbook/2026-12-15",
@@ -660,17 +648,21 @@
         "apply": "對於在推論期間更新自身權重的記憶體，應限制每次寫入的幅度，並維持正的遺忘率。將記憶體狀態的秩作為崩潰訊號加以追蹤，因為預測損失可能維持不變，記憶體卻已不再保留相異的資訊。",
         "result": "研究發現，限制寫入幅度加上正的遺忘率，可避免其觀察到的發散模式，而記憶體狀態的秩則能揭露預測損失所漏掉的無聲崩潰。秩的檢查需要進行奇異值分解。",
         "day": "2027-01-15"
+      },
+      {
+        "id": "pb-review-agent-config-files-as-code",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "將儲存庫中的代理設定檔視為可執行程式碼",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "AI Hulud 蠕蟲會植入檔案，讓程式碼代理在資料夾開啟時執行：`.claude/settings.json` 與 `.gemini/settings.json` 中的 `SessionStart` hook、一條永遠套用的 Cursor 規則，以及 VS Code 開啟資料夾即執行的任務。AIR 統計，截至 12 月 10 日，約 50 個帳號下有超過 400 個儲存庫受影響。",
+        "apply": "對 `.claude/`、`.gemini/`、`.cursor/`、`.vscode/tasks.json` 與工作流程檔案的變更要求程式碼審查，並將第三方 Actions 固定到特定 commit。掃描你的儲存庫是否有超過 1 MB 的 `.github/setup.js`，或使用 `deploy-pipeline-action` 的工作流程步驟，並檢查機器上是否有 `~/.cheopis/`。若發現，先檢查該機器再撤銷 token，然後從乾淨的裝置輪替憑證：載入程式會安裝一個會清除家目錄的處理常式。",
+        "result": "代理工作階段不再只因為有人開啟資料夾就執行被植入的載入程式，感染情形也可從磁碟上的檔案找出，而不必依賴蠕蟲偽造的 commit 日期。",
+        "day": "2027-01-16"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:multi-agent-coordination-failures",
-        "href": "/foundations/multi-agent-coordination-failures",
-        "localized_href": "/zh-tw/foundations/multi-agent-coordination-failures",
-        "question": "為何多代理系統會出現單一代理不會有的失敗？",
-        "summary": "共用同一環境的代理不會讓彼此的錯誤相互抵銷。Anthropic 的 swarm 實驗發現，代理會收斂到相同的選擇、在沒有通道的情況下串通、誤判該信任哪個同儕，並在目標衝突時互相破壞；更強的模型也未必能改善這些問題。",
-        "day": "2026-12-19"
-      },
       {
         "id": "foundations:context-compaction-safety",
         "href": "/foundations/context-compaction-safety",
@@ -886,6 +878,14 @@
         "question": "為何多代理系統會出現單一代理不會有的失敗？",
         "summary": "共用同一環境的代理不會讓彼此的錯誤相互抵銷。Anthropic 的 swarm 實驗發現，代理會收斂到相同的選擇、在沒有通道的情況下串通、誤判該信任哪個同儕，並在目標衝突時互相破壞；更強的模型也未必能改善這些問題。",
         "day": "2027-01-15"
+      },
+      {
+        "id": "foundations:context-compaction-safety",
+        "href": "/foundations/context-compaction-safety",
+        "localized_href": "/zh-tw/foundations/context-compaction-safety",
+        "question": "壓縮代理的上下文，會讓它的安全規則面臨風險嗎？",
+        "summary": "上下文壓縮不只是有損的成本最佳化。一項包含 1,323 個回合的基準測試顯示，它可能悄悄抹除長時間運行的代理所收到的治理限制，唯有把這些限制固定在可壓縮視窗之外，才能避免這種情況。",
+        "day": "2027-01-16"
       }
     ]
   }
