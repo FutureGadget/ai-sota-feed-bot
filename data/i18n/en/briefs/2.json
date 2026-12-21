@@ -9,6 +9,11 @@
   "brief_source": "9ff094d9e4954abe",
   "written_at": "2026-12-17T06:09:41.479080+00:00"
  },
+ "209fd3a88b9da163": {
+  "brief": "SPS is a plug-and-play method that needs no changes to the underlying language model and no task-specific training. It lets inference and retrieval run concurrently during staged retrieval, which removes the frequent pauses that slow standard RAG. At each stage the model generates several candidate answer chunks in parallel and selects the one with the highest self-consistency among them. According to the paper, SPS improves performance by 54% over Standard RAG at comparable latency, and reaches 96% of finetuning-based methods' performance. Compared with other training-free RAG baselines, it achieves higher accuracy with up to 57% lower mean latency.",
+  "brief_source": "c6bd1bc051b5e913",
+  "written_at": "2026-12-21T08:10:06.121164+00:00"
+ },
  "20c95443cc2afa58": {
   "brief": "Jina AI describes two omni-modal embedding models, jina-embeddings-v5.1-omni-nano at 0.95B parameters and jina-embeddings-v5.1-omni-small at 1.56B, which embed text, images, documents, video and audio. They extend the earlier v5-omni through staged continued training, now training the modality projectors as well as adding LoRA adapters to the vision and audio encoders and adapting the text task LoRAs. Document-selective self-distillation is used to keep visual document retrieval intact, while supervised and label-anchored contrastive losses are used to improve classification. Across five benchmarks (MTEB Multilingual v2, MIEB, MAEB, MVEB and MMEB-V3), the five-benchmark mean rises 5.3 points for nano and 3.3 points for small over v5-omni, led by video gains of +12.0 and +8.4, while multilingual text and visual document retrieval are reported as maintained. For engineers, merging the task adapters keeps the v5-omni architecture unchanged, and the embeddings support Matryoshka truncation and low-bit quantization.",
   "brief_source": "453ae46fcf96c992",

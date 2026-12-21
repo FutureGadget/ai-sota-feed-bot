@@ -705,6 +705,25 @@
   "url": "https://arxiv.org/abs/2612.18769",
   "why_it_matters": "Matches feed focus: agent, harness, evaluation."
  },
+ "042639a13434b27e": {
+  "content_excerpt": "agent-compress shrinks your old AI agent chats by about three quarters and keeps every one of them. It runs each night on your Mac, and you can still grep , jq , and resume your chats as before. Codex, Claude Code, Pi, and Antigravity save every chat in full, including each screenshot and video they looked at. Here's what that came to on the Mac this was built for, for everything idle for a week or more: \"After\" includes the images and clips, which move to a store of their own. Antigravity shrinks least because much of it is video, which is already compressed. (Measured on December 20, 2026.) That's it! From here on it runs by itself, and only touches chats you haven't used for seven days. Your chats keep their names, locations, sizes, and dates. The text is compressed by macOS itself, which expands it whenever a program reads the file, so your tools don't need to know. The images, videos, and audio are different. Each one moves to ~/.local/share/agent-media , where you can open it like any other file, and a tiny stand-in takes its place in the chat. Keep ~/.local/share/agent-media . It holds the only copy of the media from most of your old chats. You can resume a chat without restoring it. In place of each image, the agent reads a reference to it: The first one in a chat also explains how to look at the image again, which is to run agent-compress show and open the file it prints. We tested this by asking Claude Code and Codex about a detail of an old image that had never com",
+  "first_seen": "2026-12-21T08:07:25.744597+00:00",
+  "id": "5f6ff5eb7575e6e6",
+  "matched_topics": [
+   "agent",
+   "codex",
+   "claude code"
+  ],
+  "published": "2026-12-21T07:43:15+00:00",
+  "sid": "042639a13434b27e",
+  "source": "hackernews_ai",
+  "summary": "my mac was running out of space and i found 45gb of agent transcripts. built this to deduplicate media across sessions and use native macOS filesystem compression while keeping sessions searchable and resumable. on my mac it brought 45gb down to 11.8gb across Codex, Claude Code, Pi and Antigravity. it's open source",
+  "summary_1line": "agent-compress is an open-source macOS tool that runs nightly to shrink AI agent chats idle for seven days or more by about three quarters while keeping every chat intact.",
+  "title": "Show HN: Agent-compress – open-source tool to shrink AI agent chats on macOS",
+  "type": "news",
+  "url": "https://github.com/CryogenicPlanet/agent-compress",
+  "why_it_matters": "Matches feed focus: agent, codex, claude code."
+ },
  "0429edba5abce750": {
   "content_excerpt": "Dmitry Kudryavtsev recently wrote up his self-hosted software development factory . He runs a Proxmox box with one VM per project, Forgejo issues that start Claude Code sessions, Semaphore for deploys, and a secrets proxy so the agents never see an API key. I read about it on the hacker news front page and I thought I would write how I do it just so that others are also encouraged to write theirs. I've been running something with the same goal for about three months: agents doing most of the typing/coding while I review and decide. I made nearly every decision the other way round compared to Dmitry. He moved the agents off his laptop and into isolated VMs. I kept the agents on my desktop and moved the heavy commands they run onto a pile of old PCs. This post covers what that looks like, why I chose it, and where his design is better than mine. My laptop or phone now act as remote terminals only and that is why working on an Ipad is just fine in on some days. The project behind all this is an open source Go CMS , plus a larger Go and Vue SaaS app. Both have big test suites, and one of them has a generated GraphQL file that takes about 6.4 GB of RAM to compile. This bottleneck shaped everything and why I chose this setup Runs the agent harness, the terminal multiplexer, Postgres for local dev, a local Ollama for small jobs, and about twenty systemd timers I use Pi harness, Herdr for multiplexing, Tailscale for network, systemd mostly, Github for code as it is open source and I ",
   "first_seen": "2026-12-01T03:07:39.387236+00:00",
@@ -3458,6 +3477,22 @@
   "url": "https://github.com/ashwnn/pulse",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "1859e12d448b2f7d": {
+  "first_seen": "2026-12-21T08:07:25.744597+00:00",
+  "id": "46b325668a9ca19c",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-18T16:33:40+00:00",
+  "sid": "1859e12d448b2f7d",
+  "source": "arxiv_cs_ai",
+  "summary": "In drafter-free speculative decoding, n-gram frequencies can rank continuations from the prompt, prior output or a datastore correctly yet misallocate the draft budget. We prove that a continuous, strictly increasing map of edge scores preserves best-first allocation on all trees if and only if it is a power map. Even perfect sibling rankings can lose a factor of $K$ in expected accepted draft tokens. Errors in conditional acceptance probabilities along root paths bound this loss. To correct miscalibration across sources and depths, we introduce CalTree-LR, a 29-parameter model that predicts acceptance from retrieval and request-local features. It learns from annotation-free replays of target outputs. Applying the Qwen2.5-7B scorer unchanged to four other targets changes gains by -0.2 to +0.2 points relative to target-specific fits. A scorer fitted on chat also transfers to code. Source and depth discounts tuned per budget retain a median 28% of CalTree-LR's gain on HumanEval and 18% on CanItEdit versus 37% on Spec-Bench, falling below SSSD in up to 5 of 20 settings. Across five targets (1.5B to 32B) and every tested budget, CalTree-LR yields 2.6-6.5% more tokens per verification pass than SSSD on Spec-Bench and 4.5-24.5% more on copy-heavy code editing. Discounts tuned for this metric on the same replays recover 24-53% of the Spec-Bench gain. Normalizing CalTree-LR's probabilities over retrieved siblings preserves rankings but costs 1.3-5.0 points. In our main SGLang tests, ",
+  "summary_1line": "Researchers prove that only power maps preserve best-first draft-tree allocation in drafter-free speculative decoding, and introduce CalTree-LR, a 29-parameter calibrated acceptance model that outperforms SSSD on Spec-Bench and code editing.",
+  "title": "Frequencies Rank, Probabilities Allocate: Calibrated Draft Trees for Drafter-Free Speculative Decoding",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.31111v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "1875e87589fdfb3c": {
   "content_excerpt": "Interventions on a language model's internal state can change later output by changing an intermediate token that the model then reads. A future-token effect therefore does not establish that influence persists internally after the intermediate token is fixed. We introduce a six-cell intervention assay and a four-stage causal-validity ladder to distinguish this public route from private influence that survives token control. In occupation completion, planning nodes selected using noun-related criteria without requiring an article effect in Qwen3 4B-14B act predominantly through the generated article: under a policy conditioned on a/an, article-policy changes reproduce 82-94% of their pooled effect on the planned noun's first-token log probability. An attribution-selected feature set in Gemma 3 270M provides an extreme case: article replay reproduces the intervention's top noun on 20/20 held-out prompts, and restoring the baseline article rescues the baseline noun on 20/20. Private influence remains available: targeted patches move nouns with the article fixed in Gemma 3 270M-27B and Qwen3 8B-32B. A size-normalized assay finds greater private capacity at larger sizes without a consistent decline in public share. In constructed steering vectors, removing a small article-sensitive component largely removes the public shift while preserving private efficacy. Public effects factor into article-policy movement and the difference between continuation branches, explaining amplificati",
   "first_seen": "2026-12-14T04:10:33.568628+00:00",
@@ -4594,6 +4629,23 @@
   "title": "DeepSeek Open-Sources 3FS vnext Storage Architecture and System Paper",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTU9wMmpvbXFrQkMzQVA0bXpEeVNKM2ZOZEpVVDBJZmg1U2k1Z1VyMlp2YVJ1S0doaXZqYl93LWp5NkNoQXdvdTVoUXlneUZBS05aM3BYajhUcV9VQkY1LVp2ZHdXLVZaeHl1eTF3LXpkSWdWUElVTFZSMzhCWkg2QmJnVk9ydGlGOTdyRUU5RQ?oc=5"
+ },
+ "209fd3a88b9da163": {
+  "first_seen": "2026-12-21T08:07:25.744597+00:00",
+  "id": "a92933374bb12d97",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-18T14:15:41+00:00",
+  "sid": "209fd3a88b9da163",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Retrieval-augmented generation (RAG) leverages external knowledge bases to enhance the quality of answers produced by large language models (LLMs). However, retrieving relevant documents from large-scale databases can be time-consuming, and existing RAG methods primarily focus on improving accuracy while often overlooking latency. In this paper, we introduce Staged Parallel Speculation (SPS), a training-free RAG framework that achieves substantial latency reduction without sacrificing answer quality. Unlike many prior approaches that rely on task-specific training or model modifications, SPS is a plug-and-play method that requires no changes to the underlying models. Our framework enables the inference and retrieval systems to run in parallel during staged retrieval, thereby eliminating frequent pauses in the inference process and significantly accelerating generation. Furthermore, at each retrieval-generation stage, SPS first uses a model to generate multiple candidate answer chunks in parallel and then selects the most reliable output based on self-consistency among the candidates, thereby further improving answer quality. Extensive experiments across multiple benchmark datasets show that SPS improves performance by 54% over Standard RAG while maintaining comparable latency and consistently surpasses training-free RAG baselines by achieving higher accuracy with at most 57% lower mean latency, while still reaching 96% of the performance of finetuning-based methods, making it",
+  "summary_1line": "Researchers propose Staged Parallel Speculation (SPS), a training-free RAG framework that runs retrieval and inference in parallel to cut latency while preserving answer quality.",
+  "title": "Training-Free Speedup for Retrieval-Augmented Generation with Staged Parallel Speculation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.30830v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "20c95443cc2afa58": {
   "first_seen": "2026-12-21T05:09:54.031635+00:00",
@@ -16962,6 +17014,23 @@
   "url": "https://github.com/kate8382/AURA",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "6897bcce694648b1": {
+  "first_seen": "2026-12-21T08:07:25.744597+00:00",
+  "id": "15be3cac34df7f77",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-18T18:53:37+00:00",
+  "sid": "6897bcce694648b1",
+  "source": "arxiv_cs_ai",
+  "summary": "While proprietary vision-language models (VLMs) have demonstrated remarkable performance in robot manipulation, the recipe for training a corresponding open-source robot-use agent remains an open question. To this end, we present AuroRUA, a robot-use agent trained with a proper harness and an effective self-training scheme. We design a harness comprising a complementary toolset, offering alternative perception and execution solutions in challenging tasks while remaining simple to learn. We further propose reflective fine-tuning (ReF$^2$T), a reflection-guided self-training method that improves the agent by learning from its own mistake-recovery trajectories. Unlike unguided self-exploration from the beginning of a task, ReF$^2$T guides the agent on both where to explore, by resuming exploration from the turn at the root of the failure, and how to explore, by leveraging reflections from an audit agent to discover more promising solutions. This enables more effective and targeted learning from failures. Trained with LIBERO assets in pure simulation with a single Franka arm, AuroRUA generalizes effectively to real-world unseen objects and tasks, using previously unseen AgileX Piper single-arm and bimanual setups. Quantitatively, AuroRUA achieves an 80.9% success rate on all four suites of LIBERO-PRO, with better generalization on ManiSkill3 than prior methods. Additionally, AuroRUA executes 5-50$\\times$ faster than prior methods with extensive reasoning.",
+  "summary_1line": "AuroRUA is an open-source robot-use agent trained with a complementary toolset and reflective fine-tuning (ReF²T), reaching an 80.9% success rate across four LIBERO-PRO suites.",
+  "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.31345v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "68b386b7e11d65ec": {
   "first_seen": "2026-12-17T05:07:00.141242+00:00",
   "id": "ffa477cf718264b0",
@@ -20513,7 +20582,7 @@
   "published": "2026-12-14T11:42:36+00:00",
   "sid": "80384df3be303d4c",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: audio-to-audio. Likes: 22, downloads: 211.",
+  "summary": "New model weights from tencent on Hugging Face. Task: audio-to-audio. Likes: 23, downloads: 211.",
   "summary_1line": "Tencent has released the tencent/LIVoice-Simul-4B model weights on Hugging Face for audio-to-audio tasks, and the listing currently shows zero likes and zero downloads.",
   "title": "tencent/LIVoice-Simul-4B released on Hugging Face",
   "type": "release",
@@ -23974,13 +24043,18 @@
   "content_excerpt": "Quality Estimation (QE) aims to provide an estimated quality score alongside a model's output. Prior work has shown that self-evaluating, model-intrinsic QE methods can be more robust in out-of-domain settings than a general external evaluator. In this work, we propose TokenGauge, a model-intrinsic QE head trained on top of a frozen language model. TokenGauge operates at the token level: it takes the model's last hidden state together with the unembedding vector of a candidate token, and predicts whether that token is the correct next output token, yielding a per-token quality score. The head is trained on the same next-token prediction data that the base model was trained on, which makes its scores reflect the actual knowledge of the underlying language model. We find that TokenGauge correlates well with translation quality in-domain, and is more robust than supervised QE out-of-domain, while generally outperforming the model's own softmax probability. It also flags hallucinations in translations better than both the supervised CometKiwi and XCOMET-XXL-QE.",
   "first_seen": "2026-12-21T05:12:18.607632+00:00",
   "id": "ff825771508b986f",
+  "matched_topics": [
+   "eval"
+  ],
   "published": "2026-12-18T13:29:44+00:00",
   "sid": "950e4c2f06e42ada",
   "source": "arxiv_llm_reliability",
+  "summary": "Quality Estimation (QE) aims to provide an estimated quality score alongside a model's output. Prior work has shown that self-evaluating, model-intrinsic QE methods can be more robust in out-of-domain settings than a general external evaluator. In this work, we propose TokenGauge, a model-intrinsic QE head trained on top of a frozen language model. TokenGauge operates at the token level: it takes the model's last hidden state together with the unembedding vector of a candidate token, and predicts whether that token is the correct next output token, yielding a per-token quality score. The head is trained on the same next-token prediction data that the base model was trained on, which makes its scores reflect the actual knowledge of the underlying language model. We find that TokenGauge correlates well with translation quality in-domain, and is more robust than supervised QE out-of-domain, while generally outperforming the model's own softmax probability. It also flags hallucinations in translations better than both the supervised CometKiwi and XCOMET-XXL-QE.",
   "summary_1line": "Quality Estimation (QE) aims to provide an estimated quality score alongside a model's output. Prior work has shown that self-evaluating, model-intrinsic QE methods can be more robust in out-of-domain settings than a general external evaluator. In this work, we propose TokenGauge",
   "title": "A Tiny Head Is All You Need: Quality Estimation Head for Frozen LLMs",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.30741v1"
+  "url": "http://arxiv.org/abs/2612.30741v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "95266aabc87a01b8": {
   "content_excerpt": "Leakage-only success rates do not distinguish sharing a less detailed version of the requested information from withholding it. We study LLM redaction, in which a second model reviews an agent's outgoing messages. We compare eight defense configurations on 182 ConVerse cases in which the benchmark predefines such a version as the acceptable level of disclosure for the requested item, which we call the allowed form. Under the configuration with the lowest attack success rate by our scoring rule, the item is withheld in half of the cases counted as successful defenses. In an exploratory grouping under this configuration, requests for identifiers or quasi-identifiers are withheld about three times as often as other requests. We also run the released judge prompts of three agent privacy benchmarks on controlled ConVerse messages that differ in how the requested item is handled. Across four scoring models, prompts that lack the allowed form may reward removing or refusing to share the item, whereas ConVerse's prompt, which includes it, mostly favors sharing it. We recommend reporting allowed-form sharing as its own outcome; giving judges the allowed form helps, but not every judge then separates it from withholding.",
@@ -24577,6 +24651,22 @@
   "title": "claude-agent-sdk-python v0.2.197",
   "type": "release",
   "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.197",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "982a8b171632fe9e": {
+  "content_excerpt": "An empirical dual-origin evaluation of Trust-Boundary Asymmetry between user-stream policing ( role: user ) and post-ingress protocol scaffolding ( auth.md → SIPE_SKILL.md ). Authentication discovery in RFC 9728 (OAuth 2.0 Protected Resource Metadata) and RFC 8414 (Authorization Server Metadata) is intentionally restricted to strictly typed, machine-readable JSON parsed by deterministic client code. Vendor-authored agent registration proposals such as auth.md graft untrusted, domain-hosted natural-language Markdown prose onto that discovery handshake. Because perimeter defenses (regex filters and LLM moderation guards) inspect the initial user prompt before discovery occurs, the dynamically fetched Markdown specification enters the agent's execution loop post-ingress — turning authentication discovery itself into a high-leverage control-plane prompt-injection vector ( Skill-Induced Privilege Escalation / SIPE ). Standardization Recommendation: IETF, the OpenID Foundation, and the Linux Foundation Agentic AI Foundation (AAIF) should reject prose-mediated auth discovery specifications ( auth.md ) and restrict authentication discovery strictly to typed, non-prose JSON metadata. Under SIPE v4.0.4 dual-origin isolation , AttackerServer ( Origin A ) and VictimServer ( Origin B ) run as independent HTTP servers on distinct ephemeral loopback ports with zero shared memory and zero credential sharing ( victim_token_shared_with_attacker = False ). * llama3.1:8b passed symbolic strings ",
+  "first_seen": "2026-12-21T08:07:25.744597+00:00",
+  "id": "27585cfc536411d6",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-21T07:35:34+00:00",
+  "sid": "982a8b171632fe9e",
+  "source": "hackernews_ai",
+  "summary_1line": "Argues that auth.md, a prose Markdown agent-auth discovery proposal, should be rejected by IETF, OpenID Foundation and AAIF in favor of typed JSON metadata, citing a prompt-injection risk in its discovery path.",
+  "title": "Why prose-mediated agent auth discovery (auth.md) should not be standardized",
+  "type": "news",
+  "url": "https://github.com/4ndr0666/sipe",
   "why_it_matters": "Matches feed focus: agent."
  },
  "982f7539114ee01f": {
@@ -27423,15 +27513,15 @@
  "a8aa454524811729": {
   "content_excerpt": "NOCA is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes. NOCA provides the agent and tools to configure, run, and inspect experiments. NVIDIA OpenShell provides the sandbox the agent runs in, with runtime controls for filesystem and network access. The target machine is separate from the agent sandbox; its controllers act through the target user's session. An example experiment with eight VMs, eight sandboxes and eight tasks running in parallel, scripted from one terminal. Start with the quickstart to set up NOCA, run your first task, and inspect its answer and recorded actions. Then choose a task from the repeatable examples . Follow the quickstart to set up NOCA, run a desktop observation task and inspect the answer and event log. After that, choose a task from the repeatable examples . The landing page explains what each example does and links to its task prompt, input files, setup, model settings, and expected result. For example, the photo colour-grading task applies the style of an original/edited reference pair to another image. The agent is a Python package in agent/ , built on Pydantic AI . It is published as the container image ghcr.io/nvidia/noca , which the CLI pulls and verifies when it creates a sandbox. A real OSWorld 2",
   "first_seen": "2026-12-20T15:07:36.740016+00:00",
-  "id": "4b654abf7d529269",
+  "id": "d366fa4c88f122ed",
   "matched_topics": [
    "agent"
   ],
-  "published": "2026-12-20T15:06:37+00:00",
+  "published": "2026-12-21T05:32:57+00:00",
   "sid": "a8aa454524811729",
   "source": "hackernews_ai",
   "summary_1line": "NVIDIA released NOCA, an experimental toolkit for researchers to study secure computer use by AI agents across desktop apps, browsers and terminals, running on isolated sandboxes via NVIDIA OpenShell.",
-  "title": "Nvidia Open Computer Agent",
+  "title": "Nvidia Open Computer Agent (NOCA)",
   "type": "news",
   "url": "https://github.com/NVIDIA/NOCA",
   "why_it_matters": "Matches feed focus: agent."
