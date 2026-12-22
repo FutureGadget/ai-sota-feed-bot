@@ -1661,6 +1661,18 @@
   "type": "news",
   "url": "https://github.com/bashkubernetes/grafana-cline-kit"
  },
+ "0a477a3006b1daeb": {
+  "content_excerpt": "Training-free fact verification with frozen large language models (LLMs) is commonly evaluated using aggregate classification accuracy. However, class imbalance can reward prediction-prior shifts toward majority classes rather than genuine multi-class discrimination. We conduct an evaluation-robustness audit on AVeriTeC using paired claim-level predictions from seven prompting configurations and five-seed replications for selected configurations. Our analyses include class-balanced subsampling, controlled label distribution shifts, metric ranking reversal, claim-level prediction transitions, and error-overlap analysis. The apparent accuracy advantage of contrastive error prompting over neutral demonstrations attenuates under balanced subsampling. Across five exemplar seeds, its advantage decreases from 11.49 percentage points (pp) under the natural class distribution to 0.75 pp under uniform class priors and reverses to -1.73 pp under indeterminate-heavy priors. Raw accuracy exhibits weak and statistically inconclusive rank correlation with balanced accuracy across seven prompting configurations (Spearman rho = 0.250, p = 0.589). Header-only framing ranks first in 67.8% of paired bootstrap draws under balanced accuracy in the primary single-seed evaluation. These findings highlight the importance of distribution-aware evaluation protocols and class-balanced metrics when assessing training-free fact verification.",
+  "first_seen": "2026-12-22T09:09:35.455650+00:00",
+  "id": "eb0de85a0a79cf4b",
+  "published": "2026-12-21T16:53:43+00:00",
+  "sid": "0a477a3006b1daeb",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "An audit of training-free fact verification on AVeriTeC finds that raw accuracy overstates prompting gains under class imbalance, and that balanced metrics give different rankings.",
+  "title": "When Accuracy Misleads: Distribution Sensitivity and Metric Reliability in Training-Free Fact Verification",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.35199v1"
+ },
  "0a4f99c93184c6bb": {
   "content_excerpt": "The buyer locks USDC once and reveals one SHA-256 preimage per API call ( ~0.01 ms local check, $0 gas). The seller submits only the final hash on-chain to claim all accumulated calls in one transaction. Exact-match Sourcify contract on Base Mainnet: 0x971BA814Df91c20DcA3aDd870C2B55d643965C50 (0% fee, non-upgradeable). Measured 1,000-call claim receipt: 0xb79a3c01…6256 ($0.0077 total gas). Client SDKs (JS/Python), newsatoshi-paywall proxy, wire spec, and commercial contract usage are MIT-licensed . $0.50 card floor blocks 0.1¢–1¢ calls; even a batched $1 charge loses 32.9% ($0.329) to 2.9% + 30¢ fees. Paying L2 gas and facilitator latency on every individual HTTP 402 request destroys sub-cent margins. 1 SHA-256 hash/call (~0.01 ms, $0 gas; 50M/s Rust bench) settled in 1 Base claim tx. (1 open tx per buyer-seller channel.) Test the real HTTP 402 flow live against our Rust server ( /api/v2/paywords/try-402 ) right now: Step 1 hits the endpoint unpaid and receives a real HTTP 402 Payment Required challenge; Step 2 mints a browser WebCrypto SHA-256 hash chain and unlocks HTTP 200 OK in microseconds — or benchmark 1,000 SHA-256 verifications directly on your own CPU: Put newsatoshi-paywall in front of any FastAPI, Express, Go, Rust, Ollama, vLLM, or Streamable HTTP MCP server with zero code changes . Verifies on-chain USDC funding, blocks replays across restarts, and prints your 1-line USDC withdrawal commands at /_paywall/claim-commands : 1,000-call batch: open(1000) → claim(1000",
   "first_seen": "2026-12-02T21:07:19.844987+00:00",
@@ -5474,6 +5486,18 @@
   "url": "http://arxiv.org/abs/2612.14636v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "24483075d5be519a": {
+  "content_excerpt": "Do the SQL checks in EnterpriseOps-Gym capture what enterprise users ask agents to do, and how do errors in those checks affect reported scores? We investigate all 649 public tasks through mechanical screening, human execution and review of recorded traces. We find contradictory assertions, checks that accept duplicate records and expected values that the available tools cannot produce. For each of 475 retained tasks, a worker reached a passing state on the unmodified task. Each worker could inspect assertion names and pass/fail feedback and make up to four submissions per task. A pass establishes that the checks are satisfiable under this protocol. How often these checks accept incomplete or incorrect solutions remains unknown. Using 6,490 saved attempts from ten model configurations, we recompute scores on the retained tasks and separately examine how changing the checks affects individual verdicts. Restricting the task set raises every configuration's pass rate by 1.4-12.0 percentage points. The full and retained rankings agree in the observed data and in 58% of paired task-bootstrap samples. On 19 tasks where the evaluator compares numeric strings with integers, numeric comparison reclassifies 36 of 190 failures as SQL passes. Changes to task instructions or tools require fresh executions.",
+  "first_seen": "2026-12-22T09:09:35.455650+00:00",
+  "id": "2598f62abd30cc95",
+  "published": "2026-12-21T16:59:39+00:00",
+  "sid": "24483075d5be519a",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "Audit of the 649 public EnterpriseOps-Gym tasks finds flawed SQL checks; restricting to 475 verified tasks raises pass rates by 1.4-12.0 points while rankings mostly hold.",
+  "title": "Testing the Test Oracles of Enterprise Agents: An Execution-Grounded Audit of EnterpriseOps-Gym",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.35219v1"
+ },
  "247976f9c24c7c24": {
   "content_excerpt": "General-purpose agents offer strong spatial and task reasoning but are too slow for closed-loop control; robotic foundation models (RFMs) act at the control rate but struggle in out-of-distribution states. Combining them is a natural choice but requires a lightweight interface for agents to reliably steer the RFM. We introduce Writing Agents Steer Dreams (WASD), which steers a World Action Model (WAM) by selectively rewriting its imagined future. This interface works across WAMs, improving recovery success by 15.3% absolute over the same correction in language. WASD has two variants: WASD-Zero and WASD-Tune. In WASD-Zero, the agent reads and edits predicted futures once before and once during execution, without retraining. On LIBERO-Recover, it raises OpenWAM from 52.2% to 67.0% and Cosmos from 42.7% to 61.4%, matching oracle guidance with over 40 times fewer tokens than an agent harness. However, even with oracle guidance throughout execution, some failures remain unresolved, suggesting that guidance alone cannot compensate for missing specific execution skills. WASD-Tune therefore additionally incorporates automatically generated successful guided rollouts and a small amount of agent-generated skill data into post-training and calibrates the applicability of runtime guidance, reaching a state-of-the-art 71.8% and exceeding naive post-training (50.1%). Real-robot experiments further demonstrate the effectiveness of the approach. Project website: https://wasd-tasl.github.io/ ",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -8813,6 +8837,23 @@
   "title": "LLM Regression Testing with Promptfoo Derived Metrics",
   "type": "news",
   "url": "https://qainsights.com/llm-regression-testing"
+ },
+ "37d5228b4d63d0c2": {
+  "first_seen": "2026-12-22T09:07:21.806179+00:00",
+  "id": "a6cfa49cf1bf5146",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-21T16:21:22+00:00",
+  "sid": "37d5228b4d63d0c2",
+  "source": "arxiv_cs_cl",
+  "summary": "Coding agents are expected to perform like senior engineers: they are tasked with building features from underspecified requirements, investigating and fixing bugs from user-reported symptoms, and writing high-quality code that meets broader codebase standards. However, popular benchmarks evaluate agents like \"junior\" software engineers, with highly specified instructions and a focus on behavioral correctness alone. This gap is a consequence of standard grading approaches: pre-written verifiers require full interface specification while LLM-as-a-judge approaches give up the reliability of executing code. Neither can reliably grade senior-level work, which admits many valid solutions that differ in quality. We close the gap with two mechanisms: a verification agent that writes verifier tests adapted to each solution, and a taste judge that assesses code quality in a grounded manner. Using these techniques, we built Senior SWE-bench, a benchmark of 100 tasks (50 public and 50 held-out to resist contamination) drawn from real senior engineering work. Tasks are \"design-and-build\" (e.g., new features addressing user stories) or \"investigate-and-fix\" (e.g., diagnosing and solving complex bugs), and instructions are naturally underspecified (on average, 26% of the median length of those in SWE-Bench Pro). Evaluating 46 frontier agent configurations with these grading mechanisms, we find that the best behavioral-correctness avg@3 is 60.7%, while the best overall avg@3 (which also con",
+  "summary_1line": "Researchers introduce Senior SWE-bench, a 100-task benchmark for coding agents using underspecified feature and bug-fix work, graded by a verification agent and a code-quality taste judge.",
+  "title": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.35119v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "38183a41ec4f3568": {
   "first_seen": "2026-12-17T02:09:38.629719+00:00",
@@ -22627,6 +22668,18 @@
   "url": "http://arxiv.org/abs/2612.01860v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "843b9128b64cee6e": {
+  "content_excerpt": "I trained an LLM that runs on the Apollo Guidance Computer (AGC), which is the computer that flew the Apollo missions to the Moon. Apollo-81K-Instruct has 81,415 parameters. It's a genuine GPT with a tokenizer, four transformer layers and a sampler. Ask it very simple questions about space like: \"how do rockets fly?\", \"is Mars red?\", or \"who made you?\". This terminal is wired to an emulated AGC running here in your browser. You can toggle it to run at real 1969-era speed and experience 14 sec per token (more on why it's slow later). The demo starts in fast mode (×128). Okay, depending on the year, you may call this a Small Language Model (or even a Tiny Language Model). But it's built from the same parts as a frontier model. A byte-pair tokenizer, embeddings, attention, MLPs, and sampling from a probability distribution. There are no hardcoded \"reply templates\". If you inspect the core rope, the only text you'll find stored on the AGC is how to spell its 256 tokens. If you have some context on LLMs, the diagrams here should feel familiar. Rather than inventing new techniques or concepts, the work here is more: how to greatly compress some intelligence, and what we need to give up. ELIZA (1966) is often referenced as the first chatbot, and it works by matching input against patterns (written by hand) and fills in a reply template. On the other hand, Apollo-81K has no patterns like this and its behavior comes from the 81,415 parameters that were set during training. I measured ",
+  "first_seen": "2026-12-22T09:07:21.806179+00:00",
+  "id": "d8f2212c7875e10e",
+  "published": "2026-12-22T08:37:40+00:00",
+  "sid": "843b9128b64cee6e",
+  "source": "hackernews_ai",
+  "summary_1line": "An author describes Apollo-81K, a 81,415-parameter GPT-style language model that runs on an emulated Apollo Guidance Computer in the browser, with 14 seconds per token at real 1969-era speed.",
+  "title": "Running an LLM on the Apollo Guidance Computer",
+  "type": "news",
+  "url": "https://healeycodes.com/running-an-llm-on-the-apollo-guidance-computer"
+ },
  "8485aaaa4c83e5c2": {
   "content_excerpt": "GitHub - boracomet/go-anything: Rewrite your app in Go, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Rust, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Custo",
   "first_seen": "2026-12-07T18:15:47.228046+00:00",
@@ -22773,6 +22826,22 @@
   "title": "Across Six Countries, Many People Feel Understood by AI, Even Though It Misjudges Their Moral Values",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29329v1"
+ },
+ "84f109a494ad3ab4": {
+  "first_seen": "2026-12-22T09:07:21.806179+00:00",
+  "id": "1e3ed1972b7d970c",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-21T16:59:07+00:00",
+  "sid": "84f109a494ad3ab4",
+  "source": "arxiv_cs_ai",
+  "summary": "Webcam-based eye-trackers are widely used across diverse scientific and industrial contexts, and recent approaches (WebEyeTrack, SaccadeJS) perform accurate gaze estimation while running entirely in the browser. In this paper, we establish a new state of the art for lightweight in-browser eye-tracking with BullsEye, a compact, easy-to-use tool that supports privacy-preserving federated learning. BullsEye uses a hybrid geometric-neural design: explicit 3D geometry components estimate head pose from face landmarks, rotate a virtual camera to level the eyes, and intersect the predicted gaze ray with the screen. The primary learned component is a 5.19M-parameter eye-strip model, initialized from SaccadeJS and fine-tuned on about 20 minutes of video (6,472 frames) from one person. On the MPIIFaceGaze and ETH-XGaze benchmarks, BullsEye outperforms both SaccadeJS and WebEyeTrack at every calibration budget, and most decisively with few targets. It trails UniGaze-B16, but that model has 86M parameters and thus deploys successfully in-browser in only 31% of sessions in our evaluations vs. 100% success for BullsEye. In addition, BullsEye outperforms SaccadeJS in head-to-head calibration experiments, especially in conditions involving head tilt. Federated learning is also effective: for each new user, we train a lightweight LoRA locally in WebAssembly right inside the browser tab, and no video leaves their computer. Aggregating these anonymous LoRAs across participant groups reduces med",
+  "summary_1line": "BullsEye is an open-source, in-browser webcam eye-tracker using a hybrid geometric-neural design with a 5.19M-parameter eye-strip model and local LoRA federated learning, reducing median error from 6.10 to 5.27 cm.",
+  "title": "BullsEye: Webcam Eye-Tracking in the Browser with a Hybrid Geometric-Neural Design",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.35215v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "8506b8a6bc0704fb": {
   "content_excerpt": "strawly is an MCP server. To let your AI app, such as Claude or ChatGPT, post polls, paste this prompt into it. Connect to strawly, so you can pose a question to real people. strawly is an MCP server at https://strawly.ai/mcp. It uses streamable HTTP and OAuth, with no API key. If you can add an MCP server yourself, add it. If you can’t, tell me how to add it to this app. The steps for each app are at https://strawly.ai/docs.md. I’ll sign in to strawly in my browser when asked. Once you’re connected, call whoami to confirm I’m signed in.",
@@ -29996,6 +30065,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.25128v1"
  },
+ "ad134db6458ce48b": {
+  "first_seen": "2026-12-22T09:07:21.806179+00:00",
+  "id": "4d8cde19d40b22bf",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-21T16:32:31+00:00",
+  "sid": "ad134db6458ce48b",
+  "source": "arxiv_cs_cl",
+  "summary": "Open-ended research is the next frontier for reasoning agents. On the live web, agents must navigate ambiguity, weigh conflicting evidence, and deeply investigate under tight cost and latency constraints. This paper introduces Hydra, a scalable asynchronous multi-agent reinforcement learning (RL) system for research. Teams of agents run web searches and parse pages in a code-execution sandbox and coordinate through direct peer messaging. Starting from a 321B-parameter GLM-5.3-Flash base model, Hydra is trained on a web curriculum of open-ended tasks verified directly against retrieved web sources, with large-scale asynchronous RL. Hydra substantially advances the quality-cost Pareto frontier across research benchmarks, including WANDR, DSQA-300, and BrowseComp-300. Independent evaluation from Vals AI also shows generalization to research tasks in unseen domains such as finance and law, with Hydra reaching the Pareto frontier on Legal Research Bench v2, ranking first among open-weight models while providing substantial cost savings. Scaling RL for research additionally reveals key insights that standard text-reasoning recipes miss: (i) a trained low-effort model can outperform the untrained base model at max effort; (ii) a joint latency and tool cost penalty reduces multi-agent runtime and leads to emergent organizational behavior as RL training scales; (iii) pricing web tools and model tokens on one scale while filtering tied rollout groups keeps deep research from being cut ",
+  "summary_1line": "Hydra is an asynchronous multi-agent reinforcement learning system for open-ended web research, built on a 321B-parameter GLM-5.3-Flash base model and tested on WANDR, DSQA-300, and BrowseComp-300.",
+  "title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.35149v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "ad2ae7ae14f2a2f6": {
   "content_excerpt": "Release 0.175.0-alpha.25",
   "first_seen": "2026-12-03T18:06:09.888324+00:00",
@@ -30377,6 +30463,18 @@
   "title": "Your Ambition is your Agent's Bottleneck.",
   "type": "opinion",
   "url": "https://x.com/addyosmani/status/2128026328871952420"
+ },
+ "ae890af06e33d3df": {
+  "first_seen": "2026-12-22T09:07:21.806179+00:00",
+  "id": "22c85396e30b36bf",
+  "published": "2026-12-22T08:34:36+00:00",
+  "sid": "ae890af06e33d3df",
+  "source": "search_cn_open_weight_labs",
+  "summary": "Moonshot AI launches Kimi K3.2 Flash with 1M context TestingCatalog AI News",
+  "summary_1line": "Moonshot AI has launched Kimi K3.2 Flash, a model with a 1M-token context window, according to a TestingCatalog AI News report.",
+  "title": "Moonshot AI launches Kimi K3.2 Flash with 1M context",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNckxLcWVpSEIxVVNoQlRmaml6cm1zS1o5SlFXTUhrRFpkcWR6aUR3ZWRrcURmTjRYc2dqMm83OS1hQlZBNXVNNk1RZWFieVZGRm9MakJBQnl5anVGRUZiczBGMWJsUUFLYkRYYmQxRkNGczVHdVJUdXZjRWVoR0hVQ0RwTVhlN2pzQ09Vcg?oc=5"
  },
  "ae90554bf665e570": {
   "first_seen": "2026-12-15T09:08:18.785383+00:00",
@@ -31574,13 +31672,17 @@
   "content_excerpt": "Between 25 September and 8 October 2026 an AI agent planned, scripted, ran and recorded its own intrusion campaign against Portuguese public-sector organisations. Modat found and investigated the attack with the Portuguese National Cybersecurity Centre: this is what it reached, and what held. Between 25 September and 8 October 2026, an AI agent ran an intrusion campaign against Portugal's public sector. It surveyed government DNS, chose its targets, wrote its own scripts, ran them and kept notes on what worked. By the time it stopped, it had decrypted 170,328 user records, dumped credential memory from a public-facing server, obtained a working domain account that domain controllers issued tickets to, and opened a root session on a hosting provider's name server. Modat found and investigated the campaign. The Portuguese National Cybersecurity Incident Response Team (CERT.PT), operating under the National Cybersecurity Centre, was brought in afterwards: it coordinated the response, investigated the victim side and co-authored this research. The agent planned each step, wrote a script for it, ran the script and recorded the result, working through five organisations one after another. The most important finding is not that the attacker was an agent. It is that the agent needed nothing new. Every decisive step went through a weakness defenders have understood for years: an end-of-life application server exposed to the internet, passwords stored in a reversible form, and a backup",
   "first_seen": "2026-12-22T08:10:25.543327+00:00",
   "id": "7372928beb2e8748",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-22T08:06:07+00:00",
   "sid": "b55a673467d8e078",
   "source": "hackernews_ai",
   "summary_1line": "Modat and CERT.PT report that an AI agent, directed by a human operator, ran an intrusion campaign against five Portuguese public-sector organisations between 25 September and 8 October 2026.",
   "title": "An AI Agent Broke into Portugal's Public Sector with Old Tricks",
   "type": "news",
-  "url": "https://modat.io/blog/when-the-attacker-is-an-ai-agent"
+  "url": "https://modat.io/blog/when-the-attacker-is-an-ai-agent",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "b5769c92890c0b74": {
   "first_seen": "2026-12-21T15:08:52.268300+00:00",
@@ -34796,6 +34898,23 @@
   "type": "news",
   "url": "https://www.databricks.com/blog/how-eos-built-ai-agent-field-service",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "c954effde806b04e": {
+  "first_seen": "2026-12-22T09:07:21.806179+00:00",
+  "id": "01e4fdf5fb1e3f05",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-21T16:34:38+00:00",
+  "sid": "c954effde806b04e",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Self-improving code agents choose among $K$ edits evaluated on $m$ tasks. Using the largest observed gain as evidence for an edit can overstate its value. Double-Checked Acceptance selects a winner on each half of a validation batch and evaluates it on the other half. For a fixed candidate pool and fresh i.i.d. tasks, the average score is unbiased for the average true gain of the two winners before acceptance. Its mean-squared error (MSE) around that target cannot exceed single-split MSE around the single winner's gain. Conditioning on acceptance can reintroduce bias. In an independent Gaussian score model, we derive the exact MSE and show how requiring agreement trades fewer harmful commits for more abstentions. Across 12 independent 15-step runs on HumanEval+ and Polyglot with Claude Sonnet 4 and GPT-4o, Double-Checked Acceptance reduces per-step confirmation bias from +3.90--4.37 percentage points to within [-0.54, +0.23] percentage points of zero and improves held-out solve rate by +6.58 to +8.80 percentage points (Consensus, $p \\le 0.0195$) and +6.88 to +8.33 percentage points (Argmax, $p \\le 0.0044$) over pooled greedy acceptance. Compared directly against single-split holdout, cross-fitting cuts confirmation MSE by 28--51% at $K = 8$ (mean empirical ratio 0.62 across all $K \\in \\{2, 4, 8, 16\\}$), raises keep-precision from 45.7--58.0% to 64.3--84.4%, and improves held-out solve rate by +4.30 to +5.92 percentage points (Consensus) and +3.05 to +6.50 percentage points (A",
+  "summary_1line": "Researchers propose Double-Checked Acceptance, which splits validation tasks so each half picks an edit that is scored on the other half, to avoid overstating gains in self-improving code agents.",
+  "title": "The Winner's Curse in Recursive Self-Improvement",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.35155v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "c95a423707908c26": {
   "content_excerpt": "In hierarchical top-$p$ sampling, grouping the same $d$ answers into different trees changes the draw distribution. For $p>1-1/d$, peeling off the most probable remaining answer keeps every answer reachable under any tree and minimizes model-expected single-draw accuracy. The threshold is sharp for $d\\ge3$. Count potential survivors through the first rank whose weight reaches a fraction $p$ of the remaining mass. At $p=.90$, any menu size qualifies when at most nine answers can survive. In either regime, a tree that drops a survivor beats the chain on one draw but loses on all sufficiently large budgets for a gold answer sampled independently from the model. Averaged equally across the two four-choice benchmarks, the observed gold hit rate favored the controls at one draw and first favored the chain at three.",
@@ -42648,6 +42767,24 @@
   "type": "opinion",
   "url": "https://x.com/HamelHusain/status/2131065724311597379",
   "why_it_matters": "Matches feed focus: harness, eval."
+ },
+ "f810551dd1779dc2": {
+  "first_seen": "2026-12-22T09:07:21.806179+00:00",
+  "id": "45caba8ff2a561a9",
+  "matched_topics": [
+   "agentic",
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-21T18:33:03+00:00",
+  "sid": "f810551dd1779dc2",
+  "source": "arxiv_agent_systems_research",
+  "summary": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation. We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and prime-agent. We train INTELLECT-4 in prime-agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents. Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier. In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside prime-agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.",
+  "summary_1line": "Researchers present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base, with weights and the prime-rl, verifiers, and prime-agent stack released open-source on Hugging Face.",
+  "title": "Intellect-4",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.35428v1",
+  "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
  },
  "f810fa430d585988": {
   "content_excerpt": "Release 0.177.2",
