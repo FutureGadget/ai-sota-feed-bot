@@ -73,6 +73,10 @@
           {
             "name": "Artificial Analysis",
             "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "name": "OpenRouter",
+            "url": "https://openrouter.ai/models"
           }
         ],
         "rows": [
@@ -80,7 +84,7 @@
             "name": "Claude Opus 5.6",
             "organization": "anthropic",
             "release_date": "2026-12-21",
-            "price_blended_per_1m": null,
+            "price_blended_per_1m": 8.0,
             "score": 65.0,
             "score_label": "AA index",
             "open_weights": null,
@@ -90,7 +94,7 @@
             "name": "Claude Sonnet 5.6",
             "organization": "anthropic",
             "release_date": "2026-12-21",
-            "price_blended_per_1m": null,
+            "price_blended_per_1m": 4.0,
             "score": 59.0,
             "score_label": "AA index",
             "open_weights": null,
@@ -100,7 +104,7 @@
             "name": "SubQ Savant 1.5",
             "organization": "subquadratic",
             "release_date": "2026-12-21",
-            "price_blended_per_1m": null,
+            "price_blended_per_1m": 0.1,
             "score": 37.0,
             "score_label": "AA index",
             "open_weights": null,
@@ -286,40 +290,29 @@
     {
       "id": "community",
       "href": "/community",
-      "updated_at": "2026-12-20T21:58:51Z",
+      "updated_at": "2026-12-22T00:02:23+00:00",
       "period_days": 1,
       "stale_collapses": true,
       "tracked": [
-        "community:daily:2026-12-20"
+        "community:daily:2026-12-21"
       ],
       "thread": {
-        "id": "community:daily:2026-12-20",
-        "href": "/community/daily/2026-12-20",
-        "title": "Today the agent stack got cheaper, more observable, and harder to trust by headline",
+        "id": "community:daily:2026-12-21",
+        "href": "/community/daily/2026-12-21",
+        "title": "I read the AI feed; today the permission edges won",
         "board": "r/llmdigest",
-        "score": 186,
+        "score": 834,
         "comment_count": 7,
         "top_comment": {
-          "author": "u/paired-rerun",
-          "score": 92,
-          "body": "Prune has the right basic discipline: keep the task set fixed, remove one agent, rerun, then compare quality. If the workload moves too, the result is mostly a story about two different workloads."
+          "author": "u/packetweather",
+          "score": 412,
+          "body": "Practical check: in a throwaway repo, try grep and glob against config/.env while the policy only allows read on other paths. Confirm those calls actually prompt. The OpenCode issue describes that exact gap."
         }
       }
     }
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-pin-eval-metrics-calibrate-on-labels",
-        "href": "/playbook/2026-12-15",
-        "title": "Pin your eval metrics and calibrate them on human labels",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "A judge that rewrites its rubric each run moves your score when the agent has not changed. Google's built-in AutoRater flipped the verdict on 7 of 24 sessions across three identical runs.",
-        "apply": "Write one fixed check per domain failure pattern. Use plain code for any rule visible in the trace, and a YES/NO/NA judge rubric with quoted evidence and a 3-sample majority vote for the rest. Have a domain expert mark each grade agree or disagree on a dev split, count missed failures and false alarms separately, revise the rubric, then confirm on held-out sessions. Re-grade the labeled traces before you switch judge models.",
-        "result": "Google's pinned metrics changed 1 session's verdict across three runs instead of 7, and all 20 held-out grades matched the human labels. The sample is small: 19 dev and 5 held-out sessions.",
-        "day": "2026-12-20"
-      },
       {
         "id": "pb-make-cli-errors-return-next-action",
         "href": "/playbook/2026-12-18",
@@ -616,16 +609,20 @@
         "apply": "Require code review for changes to `.claude/`, `.gemini/`, `.cursor/`, `.vscode/tasks.json` and workflow files, and pin third-party Actions to a commit. Scan your repositories for a `.github/setup.js` over 1 MB or a workflow step using `deploy-pipeline-action`, and machines for `~/.cheopis/`. If you find one, check the machine before revoking tokens, then rotate from a clean device: the loader installs a handler that wipes the home directory.",
         "result": "An agent session no longer runs a planted loader just because someone opened the folder, and an infection is found from files on disk instead of from commit dates the worm fakes.",
         "day": "2027-01-16"
+      },
+      {
+        "id": "pb-repair-only-the-failed-check",
+        "href": "/playbook/2026-12-15",
+        "title": "Check hard requirements in code and repair only the call that failed",
+        "area": "Reliability",
+        "effort": "medium",
+        "problem": "A model can get the substance right and still break a checkable requirement such as a word limit, an ordering or a table total. Regenerating the whole answer to fix it pays for work that already passed.",
+        "apply": "Turn each checkable requirement of a request into a validator: plain Python for structure, counts and lengths, a model judgment for content. On a failure, retry only the affected call with the failure as feedback, under a fixed attempt budget (IBM uses 3), and keep the completed work. Return the execution trace with the answer.",
+        "result": "IBM measured local repair at about 175 to 188 extra generated tokens per task, against 319 to 322 for rejection sampling and 495 to 631 for best-of-N. Its full method raised Granite 4.1 8B from 41.0 to 46.3 on seven instruction-following benchmarks, using a fine-tuned program generator.",
+        "day": "2027-01-17"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:context-compaction-safety",
-        "href": "/foundations/context-compaction-safety",
-        "question": "Does compacting an agent's context put its safety rules at risk?",
-        "summary": "Context compaction is not just a lossy cost optimization — a 1,323-episode benchmark shows it can silently erase the governance constraints a long-running agent was given, and only pinning those constraints outside the compactible window prevents it.",
-        "day": "2026-12-20"
-      },
       {
         "id": "foundations:mcp-security-control-layers",
         "href": "/foundations/mcp-security-control-layers",
@@ -814,6 +811,13 @@
         "question": "Does compacting an agent's context put its safety rules at risk?",
         "summary": "Context compaction is not just a lossy cost optimization — a 1,323-episode benchmark shows it can silently erase the governance constraints a long-running agent was given, and only pinning those constraints outside the compactible window prevents it.",
         "day": "2027-01-16"
+      },
+      {
+        "id": "foundations:mcp-security-control-layers",
+        "href": "/foundations/mcp-security-control-layers",
+        "question": "What actually breaks when you run MCP in production, and how do you defend it?",
+        "summary": "Documented MCP CVEs cluster in four layers: unsafe tool execution, unauthenticated management endpoints, unrestricted outbound calls, and undetected tool-definition drift. A gateway defends none of them directly; each needs its own control, enforced closer to the failure.",
+        "day": "2027-01-17"
       }
     ]
   }

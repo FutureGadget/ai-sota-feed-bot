@@ -1,138 +1,132 @@
 {
-  "date": "2026-12-20",
-  "title": "ИИ за день, 20 декабря: инструменты и контроль агентов",
-  "generated_at": "2026-12-20T21:32:40Z",
+  "date": "2026-12-21",
+  "title": "ИИ за день, 21 декабря: модели и безопасность агентов",
+  "generated_at": "2026-12-21T23:56:42+00:00",
   "intro": [
-    "Кодинговые агенты получают более продуманную оркестрацию, а небольшие инструменты сокращают накладные расходы. Новые средства для работы с компьютером также поднимают вопросы изоляции и зрелости поддержки платформ.",
-    "Для команд, выпускающих агентные системы, важны измерения и контроль: проверять, нужен ли каждый агент, измерять отказы и не оставлять секреты в локальных файлах."
+    "Claude Opus 5.6 и Sonnet 5.6 стали доступны в AWS, а Liquid AI выпустила DFlash2 для ускорения локальной генерации LFM3 до 4,5 раза. Но срочнее выглядит вопрос доверия. JFrog описала кампанию с Windows-инфостилером через навыки для агентов, а в issue OpenCode указали на пробел в проверке путей для grep и glob.",
+    "Новые инструменты делают действия агентов проверяемее. Strands ограничивает извлечение заданными вариантами, Modal-Bench оценивает агентов на облачных задачах, а vLLM предлагает готовые рецепты маршрутизации моделей. Демонстрационный голосовой агент также сверяет обещание записи с сохранённым бронированием."
   ],
   "highlights": [
-    "Copilot Fusion распределяет модели и усилия на рассуждение по ролям, чтобы снизить стоимость кодинговых агентов.",
-    "Xibe сообщает о запуске за 47 мс и 21 МБ памяти в простое; Par объединяет команды оболочки и не передаёт агенту полные журналы.",
-    "NVIDIA NOCA изолирует целевую машину и записывает действия; OpenSkydive доступен на macOS, а Windows пока указан как preview.",
-    "Авторы Prune сообщают о семи аудитах мультиагентных систем за $0,35; DenyBench проверяет 100 киберпромптов на 20 моделях.",
-    "По данным Hardware Busters, DeepSeek V4.1 Flash выдаёт 32 токена в секунду на системе Ryzen с 192 ГБ, почти половина модели находится на SSD."
+    "Claude Opus 5.6 и Sonnet 5.6 доступны в Amazon Bedrock и Claude Platform on AWS; для обеих моделей в Bedrock есть средства контроля.",
+    "JFrog сообщает о более чем 4 000 навыков, распространявших Windows-инфостилер; кампания также накручивала рейтинг Hot в skills.sh.",
+    "По данным Liquid AI, DFlash2 ускоряет декодирование 4-битной LFM3 на ноутбуках и телефонах до 4,5 раза без изменения результата целевой модели.",
+    "Strands Decider v2 выбирает из заданных вариантов и возвращает вероятности для точных текстовых фрагментов и областей изображения.",
+    "В issue OpenCode указано, что grep и glob могут обходить проверку пути: разрешённый ресурс не включает фактический путь.",
+    "vLLM выпустила рецепты маршрутизации в одну команду, чтобы направлять ходы агента к моделям под задачу и оборудование."
   ],
   "article_count": 12,
   "categories": [
     {
-      "name": "Оркестрация и инструменты кодинговых агентов",
-      "slug": "coding-agent-orchestration",
-      "summary": "Работа с кодинговыми агентами движется к оркестрации по ролям и более лёгким вспомогательным инструментам. Один проект планирует ход задачи по ролям, два других ускоряют запуск и сокращают накладные расходы команд оболочки.",
+      "name": "Доступ к моделям и локальный инференс",
+      "slug": "model-access-local-inference",
+      "summary": "Claude 5.6 стала доступна в AWS, а Liquid AI представила драфт-модели для ускорения 4-битной LFM3. Цену DeepSeek из стороннего материала нужно сверить с официальными тарифами и единицами биллинга.",
       "articles": [
         {
-          "title": "Copilot Fusion оптимизирует каждый ход агентной задачи по программированию ради снижения затрат",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/copilot-fusion-orchestration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Sun, 20 Dec 2026 18:00:00 GMT",
-          "summary": "По данным GitHub, Copilot Fusion планирует задачу с учётом рабочего процесса, модели и усилий на рассуждение для каждой роли. Маршрутизация и кэширование промптов должны снизить стоимость."
+          "title": "Claude Opus 5.6 и Sonnet 5.6 появились в AWS",
+          "summary": "AWS сообщает, что обе модели доступны в Amazon Bedrock и Claude Platform on AWS. Для моделей в Bedrock также доступны инструменты контроля.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+          "published": "Mon, 21 Dec 2026 19:58:28 +0000"
         },
         {
-          "title": "Show HN: Xibe - кодинговый агент запускается за 47 мс и занимает 21 МБ памяти",
-          "source": "hackernews_ai",
-          "url": "https://github.com/xibe-ai/xibe",
-          "published": "Sun, 20 Dec 2026 06:11:45 +0000",
-          "summary": "Xibe - лёгкая оболочка кодингового агента для терминала. На странице проекта указаны запуск за 47 мс и 21 МБ памяти в простое; поддерживаются облачные и локальные модели."
+          "title": "Как эффективнее использовать Opus 5.6",
+          "summary": "В руководстве Anthropic рассматриваются более крупные задачи, чтение чертежей и снимков экрана, а также управление длительными запусками. Сравнение визуальных возможностей приводит сам поставщик.",
+          "source": "claude_dev_blog",
+          "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+          "published": "Mon, 21 Dec 2026 12:00:00 GMT"
         },
         {
-          "title": "Show HN: Par запускает много команд оболочки одним вызовом инструмента агента и сокращает токены примерно на 98%",
-          "source": "hackernews_ai",
-          "url": "https://github.com/ravegoth/agentic-par",
-          "published": "Sun, 20 Dec 2026 02:41:25 +0000",
-          "summary": "Par объединяет команды оболочки для кодинговых агентов и возвращает короткий отчёт о состоянии, сохраняя полный журнал на диске. Проект заявляет сокращение токенов примерно на 98% для описанного сценария."
-        },
-        {
-          "title": "Oria: локальная настольная среда для кодинговых агентов",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/Audrey-cn/Oria",
-          "published": "2026-12-20T08:03:16.055889+00:00",
-          "summary": "Oria описывает локальную среду для кодинговых агентов: задачи запускаются параллельно в Git worktree, а перед передачей можно проверить diff и файлы."
-        }
-      ]
-    },
-    {
-      "name": "Компьютерные агенты и контроль",
-      "slug": "computer-use-agents",
-      "summary": "Новые проекты для управления компьютером охватывают изолированные исследовательские эксперименты и фоновый доступ через MCP. Наряду с интерфейсом важны разрешения и зрелость поддержки платформ.",
-      "articles": [
-        {
-          "title": "Nvidia Open Computer Agent",
-          "source": "hackernews_ai",
-          "url": "https://github.com/NVIDIA/NOCA",
-          "published": "Sun, 20 Dec 2026 15:06:37 +0000",
-          "summary": "NVIDIA Open Computer Agent - экспериментальная система для задач на рабочем столе, в браузере и терминале. Она использует изолированную целевую машину, настраиваемые модели, подтверждения действий и запись результатов."
-        },
-        {
-          "title": "OpenSkydive: фоновое управление компьютером через MCP для ИИ-агентов, доступно на macOS и в preview на Windows 11",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/Mars-CRM-Agent/OpenSkydive",
-          "published": "2026-12-20T14:03:45.772126+00:00",
-          "summary": "OpenSkydive предоставляет фоновое управление компьютером через MCP на macOS; поддержка Windows 11 указана как preview. В исходных данных нет независимых результатов производительности."
-        }
-      ]
-    },
-    {
-      "name": "Проверка и защита агентных систем",
-      "slug": "testing-securing-agents",
-      "summary": "Появились практические способы проверять поведение агентов: убирать лишних участников с повторными парными запусками, измерять отказы на киберзапросы и искать секреты в локальных файлах разработки.",
-      "articles": [
-        {
-          "title": "Show HN: Prune проверяет мультиагентные системы LLM методом исключения",
-          "source": "hackernews_ai",
-          "url": "https://prune-agents.vercel.app/case-studies",
-          "published": "Sun, 20 Dec 2026 13:36:13 +0000",
-          "summary": "Prune по одному удаляет агента и повторяет те же задачи. Удаление принимается, только если парная статистика показывает сохранение качества; авторы сообщают, что семь аудитов стоили $0,35."
-        },
-        {
-          "title": "DenyBench измеряет отказы моделей на 100 киберпромптах",
-          "source": "hackernews_ai",
-          "url": "https://denybench.ai/",
-          "published": "Sun, 20 Dec 2026 17:02:00 +0000",
-          "summary": "DenyBench измеряет ответы 20 моделей на 100 киберпромптов пяти уровней серьёзности. Второй оценщик повторно проверяет часть результатов."
-        },
-        {
-          "title": "Agent-guard: офлайн CLI для поиска и устранения утечек секретов у ИИ-агентов",
-          "source": "hackernews_ai",
-          "url": "https://github.com/LostBee/agent-guard",
-          "published": "Sun, 20 Dec 2026 14:54:32 +0000",
-          "summary": "Agent-guard ищет открытые секреты в настройках агентов, файлах окружения и истории. В проект входят офлайн CLI, pre-commit hook и GitHub Action; исправления стоит проверить на конкретном репозитории перед внедрением."
-        }
-      ]
-    },
-    {
-      "name": "Навыки и визуальная обратная связь",
-      "slug": "skills-visual-feedback",
-      "summary": "Два проекта улучшают работу вокруг программ, создаваемых агентами: набор для робототехники добавляет навыки, а локальный canvas превращает замечания к прототипу в обратную связь для агента.",
-      "articles": [
-        {
-          "title": "Berkeley-Agentic-Robotics-Toolkit добавил на GitHub семь навыков агента",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit",
-          "published": "2026-12-20T14:03:45.772126+00:00",
-          "summary": "В Berkeley Agentic Robotics Toolkit перечислены семь новых навыков агента. В исходных данных не описаны их отдельные задачи, поэтому объём возможностей нужно уточнить в репозитории."
-        },
-        {
-          "title": "html-canvas сравнивает интерактивные HTML-прототипы и передаёт закреплённые замечания кодинговому агенту",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/tt-a1i/html-canvas",
-          "published": "2026-12-20T14:03:45.772126+00:00",
-          "summary": "html-canvas позволяет локально сравнивать интерактивные HTML-прототипы и прикреплять замечания для кодингового агента, связывая визуальную проверку с реализацией."
-        }
-      ]
-    },
-    {
-      "name": "Крупные модели на локальной машине",
-      "slug": "larger-models-locally",
-      "summary": "В публикации Hardware Busters описан локальный инференс с SSD на системе Ryzen с большим объёмом памяти. В исходных данных не хватает подробностей, чтобы сравнить результат с другими машинами.",
-      "articles": [
-        {
-          "title": "DeepSeek V4.1 Flash работает на Ryzen с 192 ГБ со скоростью 32 токена/с, почти половина модели - на SSD",
+          "title": "Недорогая модель DeepSeek нацелена на пакетные задачи",
+          "summary": "BigGo Finance сообщает о цене модели DeepSeek для пакетных задач в 0,02 юаня за миллион токенов. Перед расчётом бюджета нужно проверить официальный тариф и единицу списания.",
           "source": "search_cn_open_weight_labs",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUnJEQ19NVDZNVy1rSWF5Wi1xSUhVN0tORDlQVWtWYUR5dVhPaEQ0RjhCSTRET1phM3BybjZPTDh0dnRKelU3SnlMU1JPb0JkQTFwR2hHZnhka3B3LVNWMmlRZ2dTbnVqQ3FESnMtTjdKWW1fSjRCb3BwTFl6bXpYRGZWeFVFVE1lQ1pYaFIzRlh0OGRUT3ZETTNIWUVkTG8xZ3NmNU5CaXpEZ0dSYXhQaDhJUXBYOEpRaUp4ZzNEa0w2YldtUy1GbGc2QWRfdw?oc=5",
-          "published": "Sun, 20 Dec 2026 16:08:05 GMT",
-          "summary": "Hardware Busters сообщает, что DeepSeek V4.1 Flash выдаёт 32 токена в секунду на системе Ryzen с 192 ГБ, почти половина модели хранится на SSD. В исходных данных нет подробностей о методике теста и конфигурации.",
-          "publisher_name": "Hardware Busters",
-          "publisher_domain": "hwbusters.com"
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1MY2hZa0hJMnhPdFBVY0ozeDVJUVpqVkhDeHRQcVY0MUVKQ0M4ektFeHAyTi1TS290YjZpOVY3S2E4SUFDNVhTRUVmck9nMkJ1NGtBNmxRNEVHUC1FaUM2V1d0dlRYOF9ZbkotNjdQSHJSd1RYb1E?oc=5",
+          "published": "Mon, 21 Dec 2026 03:35:00 GMT",
+          "publisher_name": "BigGo Finance",
+          "publisher_domain": "finance.biggo.com"
+        },
+        {
+          "title": "DFlash2 ускоряет локальную LFM3 до 4,5 раза",
+          "summary": "По словам Liquid AI, при рекомендуемых настройках драфт-модели DFlash2 ускоряют декодирование 4-битной LFM3 на ноутбуках и телефонах до 4,5 раза, сохраняя результат целевой модели.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+          "published": "Mon, 21 Dec 2026 18:12:39 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Границы безопасности агентов",
+      "slug": "agent-security-boundaries",
+      "summary": "JFrog описала кампанию с вредоносными навыками и накруткой Hot-рейтинга skills.sh. В issue OpenCode отдельно говорится, что grep и glob не связывают фактический путь с решением о разрешении.",
+      "articles": [
+        {
+          "title": "Более 4 000 вредоносных навыков skills.sh распространяли Windows-инфостилер",
+          "summary": "JFrog сообщает, что более 4 000 навыков распространяли инфостилер для Windows. Операторы использовали бесплатные сайты surge.sh, чтобы накрутить популярность и поднять навыки в Hot-списке skills.sh.",
+          "source": "hackernews_ai",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "published": "Mon, 21 Dec 2026 15:50:02 +0000"
+        },
+        {
+          "title": "Issue OpenCode указывает на обход файловых разрешений агентом",
+          "summary": "В issue OpenCode говорится, что проверки grep и glob учитывают шаблон, но не фактический путь. Поэтому правило read для пути может не сработать.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/anomalyco/opencode/issues/64059",
+          "published": "Mon, 21 Dec 2026 08:55:35 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Оценка агентов и проверка действий",
+      "slug": "agent-evaluation-action-checks",
+      "summary": "Новые инструменты проверяют работу агента, а не только его текст. Strands ограничивает извлечение, Modal-Bench тестирует облачные задачи, а голосовая демонстрация сверяет сказанное с сохранённой записью.",
+      "articles": [
+        {
+          "title": "Не писать, а указывать: точные фрагменты и области изображения в Strands Decider v2",
+          "summary": "Strands Decider v2 выбирает один из заданных вариантов и возвращает вероятность. Вместо свободного текста он может указывать точные фрагменты текста и области изображения.",
+          "source": "strands_blog",
+          "url": "https://strandsagents.com/blog/strands-decider-point-dont-write/",
+          "published": "2026-12-21T00:00:00+00:00"
+        },
+        {
+          "title": "Modal-Bench измеряет работу кодовых агентов на облачных задачах",
+          "summary": "Modal выпустила Modal-Bench для оценки кодовых агентов на производственных облачных задачах, например обслуживании моделей на GPU и обучении. Проверяется работа с платформой Modal.",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
+          "published": "2026-12-21T00:00:00.000Z"
+        },
+        {
+          "title": "Голосовой агент должен подтвердить, что он записал клиента",
+          "summary": "В демонстрации голосовой агент сообщает о бронировании только после чтения сохранённой записи. Отдельная проверка сверяет слова с состоянием системы и исправляет расхождения.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/rishi-sangare/frontdesk-ledger",
+          "published": "Mon, 21 Dec 2026 18:34:54 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Маршрутизация, изоляция и данные агентов",
+      "slug": "agent-routing-isolation-data",
+      "summary": "vLLM представила готовые рецепты семантической маршрутизации, BoxLite предлагает постоянные микро-ВМ для кода агентов, а CommonTraces собирает реальные сессии на условиях CC0.",
+      "articles": [
+        {
+          "title": "vLLM представила готовые рецепты маршрутизации для агентов",
+          "summary": "vLLM выпустила однокомандные рецепты маршрутизации для сценариев работы агентов. Они связывают выбор модели с Claude Code, Codex и другими оболочками на разном оборудовании.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+          "published": "Mon, 21 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "BoxLite предлагает микро-ВМ для кода, который пишет агент",
+          "summary": "По описанию проекта, BoxLite запускает OCI-образы в постоянной микро-ВМ, где агент может продолжить работу между ходами. Среда включает встроенный runtime и не требует отдельного демона.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/boxlite-ai/boxlite",
+          "published": "Mon, 21 Dec 2026 15:49:15 +0000"
+        },
+        {
+          "title": "Загрузите журналы агентов для исследований открытых моделей",
+          "summary": "CommonTraces приглашает публиковать сессии кодовых агентов по лицензии CC0. CLI для загрузки, по заявлению проекта, удаляет ключи и личные данные; перед отправкой частных журналов стоит проверить правила очистки.",
+          "source": "hackernews_ai",
+          "url": "https://commontraces.org/",
+          "published": "Mon, 21 Dec 2026 19:52:37 +0000"
         }
       ]
     }

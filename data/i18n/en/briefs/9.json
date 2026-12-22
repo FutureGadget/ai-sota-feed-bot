@@ -664,6 +664,11 @@
   "brief_source": "cec31712be99348a",
   "written_at": "2026-12-08T02:07:08.957732+00:00"
  },
+ "9ee188bab3f37e58": {
+  "brief": "Meta released Muse Glimmer 1.5 under Apache 2.0 in BF16 and two 4-bit checkpoints, each paired with a DFlash2 drafter for speculative decoding. The model reads images and video, supports reasoning effort from low to xhigh, and reports 74.1 on DeepSWE v1.1, 65.0 on AutomationBench-AA and 32.1 on OSWorld v2.1 at xhigh. Its architecture uses three sliding-window layers and one global layer repeated 13 times, so only the 13 global layers keep full-context keys and values, with 2 KV heads each. Meta reports that NVFP4 weights plus a 4-bit KV cache for a full 1M-token context take about 22 GiB. vLLM provides Docker images for NVIDIA (vllm/vllm-openai:muse-glimmer-15) and AMD (vllm/vllm-openai-rocm:muse-glimmer-15), with the same OpenAI-compatible API, tool calling and reasoning across hardware, and adjusts the number of speculative drafts per request by batch size.",
+  "brief_source": "4d1de84ae58ddd2a",
+  "written_at": "2026-12-22T00:11:27.146797+00:00"
+ },
  "9f314f75056f502b": {
   "brief": "The paper introduces Q-Filtered Decoding, a way to raise the rate of successful LLM responses on criteria such as safety, contextual faithfulness, or reasoning without retraining the model. At each decoding step, it drops candidate tokens whose estimated probability of leading to success is below a threshold, and it estimates these probabilities for all candidates with one matrix applied to the final hidden state. The added matrix contributes at most 0.25% of the model's parameters, the base weights stay frozen, and throughput reaches a median of 99.7% of the base model's. Across nine task-model pairs covering mathematical reasoning, contextual faithfulness, and harmful compliance, the largest intervention strength raises success by 0.02 to 0.21 while leaving 17 to 41% of the base model's successful generations unchanged. On seven of the nine pairs, the baselines that match this success rate leave under 4% unchanged, and on seven QFD overcorrects least, for example by refusing the fewest safe requests.",
   "brief_source": "8d9f6a40398ac351",

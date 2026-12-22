@@ -76,6 +76,10 @@
           {
             "name": "Artificial Analysis",
             "url": "https://artificialanalysis.ai/"
+          },
+          {
+            "name": "OpenRouter",
+            "url": "https://openrouter.ai/models"
           }
         ],
         "rows": [
@@ -83,7 +87,7 @@
             "name": "Claude Opus 5.6",
             "organization": "anthropic",
             "release_date": "2026-12-21",
-            "price_blended_per_1m": null,
+            "price_blended_per_1m": 8.0,
             "score": 65.0,
             "score_label": "AA index",
             "open_weights": null,
@@ -93,7 +97,7 @@
             "name": "Claude Sonnet 5.6",
             "organization": "anthropic",
             "release_date": "2026-12-21",
-            "price_blended_per_1m": null,
+            "price_blended_per_1m": 4.0,
             "score": 59.0,
             "score_label": "AA index",
             "open_weights": null,
@@ -103,7 +107,7 @@
             "name": "SubQ Savant 1.5",
             "organization": "subquadratic",
             "release_date": "2026-12-21",
-            "price_blended_per_1m": null,
+            "price_blended_per_1m": 0.1,
             "score": 37.0,
             "score_label": "AA index",
             "open_weights": null,
@@ -297,42 +301,30 @@
     {
       "id": "community",
       "href": "/community",
-      "updated_at": "2026-12-20T21:58:51Z",
+      "updated_at": "2026-12-22T00:02:23+00:00",
       "period_days": 1,
       "stale_collapses": true,
       "tracked": [
-        "community:daily:2026-12-20"
+        "community:daily:2026-12-21"
       ],
       "thread": {
-        "id": "community:daily:2026-12-20",
-        "href": "/community/daily/2026-12-20",
-        "localized_href": "/ko/community/daily/2026-12-20",
-        "title": "오늘 에이전트 툴은 비용 줄이고 검사 붙였음",
+        "id": "community:daily:2026-12-21",
+        "href": "/community/daily/2026-12-21",
+        "localized_href": "/ko/community/daily/2026-12-21",
+        "title": "오늘 AI 뉴스: 스킬 설치랑 grep 권한 점검",
         "board": "LLM 다이제스트 마이너 갤러리",
         "score": null,
         "comment_count": 7,
         "top_comment": {
           "author": "ㅇㅇ",
           "score": null,
-          "body": "Prune 방식은 참고할 만함. 작업 묶음 고정하고 에이전트 하나씩 빼서 다시 돌려야 비교가 됨."
+          "body": "OpenCode 쓰면 임시 repo 하나 파서 grep/glob으로 config/.env 찔러봐야 됨. read 규칙만으로 막히는지 실제로 확인하는 게 낫다."
         }
       }
     }
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-pin-eval-metrics-calibrate-on-labels",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/ko/playbook/2026-12-15",
-        "title": "평가 지표를 고정하고 사람 레이블로 보정하라",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "실행할 때마다 루브릭을 새로 쓰는 심사 모델은 에이전트가 바뀌지 않았는데도 점수를 흔든다. Google의 내장 AutoRater는 동일한 실행 3회에서 24개 세션 중 7개의 판정이 뒤집혔다.",
-        "apply": "도메인별 실패 패턴마다 고정 검사를 하나씩 작성하라. 트레이스에서 보이는 규칙은 일반 코드로, 나머지는 인용 근거를 요구하는 YES/NO/NA 심사 루브릭과 3회 샘플링 다수결로 처리한다. 도메인 전문가가 dev 분할에서 각 채점을 동의 또는 비동의로 표시하게 하고, 놓친 실패와 오경보를 따로 센 뒤 루브릭을 수정하고 홀드아웃 세션에서 확인한다. 심사 모델을 바꾸기 전에는 레이블이 달린 트레이스를 다시 채점하라.",
-        "result": "Google의 고정 지표에서는 세 번의 실행 사이에 판정이 바뀐 세션이 7개가 아니라 1개였고, 홀드아웃 채점 20개가 모두 사람 레이블과 일치했다. 표본은 dev 19개와 홀드아웃 5개 세션으로 작다.",
-        "day": "2026-12-20"
-      },
       {
         "id": "pb-make-cli-errors-return-next-action",
         "href": "/playbook/2026-12-18",
@@ -656,17 +648,21 @@
         "apply": "`.claude/`, `.gemini/`, `.cursor/`, `.vscode/tasks.json`, 워크플로 파일을 바꿀 때는 코드 리뷰를 요구하고, 서드파티 Action은 커밋에 고정하라. 저장소에서는 1MB를 넘는 `.github/setup.js`나 `deploy-pipeline-action`을 쓰는 워크플로 단계를, 머신에서는 `~/.cheopis/`를 찾아본다. 발견하면 토큰을 폐기하기 전에 먼저 머신을 점검하고, 깨끗한 기기에서 교체하라. 로더가 홈 디렉터리를 지우는 핸들러를 설치하기 때문이다.",
         "result": "누군가 폴더를 열었다는 이유만으로 에이전트 세션이 심어진 로더를 실행하지 않게 되며, 웜이 조작하는 커밋 날짜 대신 디스크에 있는 파일로 감염 여부를 찾아낸다.",
         "day": "2027-01-16"
+      },
+      {
+        "id": "pb-repair-only-the-failed-check",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/ko/playbook/2026-12-15",
+        "title": "필수 요건은 코드로 검사하고, 실패한 호출만 복구하라",
+        "area": "Reliability",
+        "effort": "medium",
+        "problem": "모델이 내용은 제대로 맞히고도 단어 수 제한, 순서, 표 합계처럼 검증 가능한 요건을 어길 수 있다. 이를 고치려고 답변 전체를 다시 생성하면 이미 통과한 작업까지 비용을 치르게 된다.",
+        "apply": "요청에서 검증 가능한 요건을 각각 검증기로 만들어라. 구조, 개수, 길이는 일반 Python으로, 내용은 모델 판단으로 검증한다. 실패하면 그 실패를 피드백으로 삼아 영향받은 호출만 정해진 시도 횟수 안에서(IBM은 3회) 재시도하고, 완료된 작업은 유지한다. 답변과 함께 실행 트레이스를 반환한다.",
+        "result": "IBM은 로컬 수리의 추가 생성 토큰이 과제당 약 175~188개로, 리젝션 샘플링의 319~322개와 best-of-N의 495~631개보다 적다고 측정했다. 전체 방법은 파인튜닝한 프로그램 생성기를 사용해 Granite 4.1 8B의 점수를 7개 지시 따르기 벤치마크에서 41.0에서 46.3으로 끌어올렸다.",
+        "day": "2027-01-17"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:context-compaction-safety",
-        "href": "/foundations/context-compaction-safety",
-        "localized_href": "/ko/foundations/context-compaction-safety",
-        "question": "에이전트의 컨텍스트를 압축하면 안전 규칙이 위험해질까?",
-        "summary": "컨텍스트 압축은 단순한 손실형 비용 최적화가 아니다. 1,323개 에피소드 벤치마크에 따르면 압축은 장시간 실행되는 에이전트에 부여된 거버넌스 제약을 조용히 지워 버릴 수 있으며, 이를 막으려면 해당 제약을 압축 대상 윈도우 밖에 고정(pin)하는 방법뿐이다.",
-        "day": "2026-12-20"
-      },
       {
         "id": "foundations:mcp-security-control-layers",
         "href": "/foundations/mcp-security-control-layers",
@@ -882,6 +878,14 @@
         "question": "에이전트의 컨텍스트를 압축하면 안전 규칙이 위험해질까?",
         "summary": "컨텍스트 압축은 단순한 손실형 비용 최적화가 아니다. 1,323개 에피소드 벤치마크에 따르면 압축은 장시간 실행되는 에이전트에 부여된 거버넌스 제약을 조용히 지워 버릴 수 있으며, 이를 막으려면 해당 제약을 압축 대상 윈도우 밖에 고정(pin)하는 방법뿐이다.",
         "day": "2027-01-16"
+      },
+      {
+        "id": "foundations:mcp-security-control-layers",
+        "href": "/foundations/mcp-security-control-layers",
+        "localized_href": "/ko/foundations/mcp-security-control-layers",
+        "question": "MCP를 프로덕션에서 운영하면 실제로 무엇이 깨지고, 어떻게 방어할 것인가?",
+        "summary": "문서화된 MCP CVE는 안전하지 않은 도구 실행, 인증 없는 관리 엔드포인트, 제한 없는 아웃바운드 호출, 감지되지 않는 도구 정의 변경(drift)의 네 계층에 몰려 있다. 게이트웨이는 이 중 어느 것도 직접 막지 못하며, 각각 실패 지점에 더 가까운 곳에서 별도의 통제를 적용해야 한다.",
+        "day": "2027-01-17"
       }
     ]
   }
