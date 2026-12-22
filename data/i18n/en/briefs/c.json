@@ -254,6 +254,11 @@
   "brief_source": "1f60a55ed3012230",
   "written_at": "2026-12-10T12:08:48.169108+00:00"
  },
+ "c64e616720ef7334": {
+  "brief": "The authors estimate how hard a benchmark subset kept by failure filtering is for models other than the ones that filtered it, using seven open-weight models from four families on 1,073 integer-key math problems. At an 8,192-token budget, the set kept after four failed attempts by one model scores 3.9-6.8% for that filter model and 7.8-42.7% for the other six, with the set staying near the filter model's level mainly for models more than ten points weaker. A Rasch model fitted on other models predicts kept-set accuracy within about three points on average, but it is no better than a constant for weaker models at 8,192 tokens and overstates stronger ones when fitted only on weaker models. Sets kept at 8,192 tokens by long-reasoning models become much easier at 32,768 tokens, so filters should be validated at the evaluation token budget. Engineers choosing between a two-model filter and a mix of one-model filters at equal kept shares see about a 1.5-point held-out accuracy drop for 15-20% kept sets at 32,768 tokens, while the 8,192-token difference falls within noise.",
+  "brief_source": "cc355df8c36e62f7",
+  "written_at": "2026-12-22T03:11:41.408778+00:00"
+ },
  "c6cbfd8c40e7e8d6": {
   "brief": "The authors examine whether lowering value estimates on a forget set in offline RL unlearning is valid evidence that deletion succeeded. They compare unlearning against retraining on the retained data, using an exact linear refit and standard deep offline RL benchmarks. Retraining itself raised forget-set value in 127 of 352 linear deletion requests and in 3 of 6 deep settings, so suppression is not required to match the target. The same suppression can also be reproduced while the policy stays unchanged, so it does not demonstrate a behavior change. In a deletion removing 44% of trajectories, an existing method suppressed value about 25% more than retraining but closed only 8-19% of the action gap, while training only on retained data closed about 38%. Engineers should therefore verify unlearning by comparing value estimates, actions and rollouts directly against retrained agents.",
   "brief_source": "5c89625b9cf4cbf5",
