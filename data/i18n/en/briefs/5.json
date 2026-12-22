@@ -704,6 +704,11 @@
   "brief_source": "82c5044c4cba4ca0",
   "written_at": "2026-12-18T14:08:05.456296+00:00"
  },
+ "5e9372daeba801e8": {
+  "brief": "Interactive video world models often forget a scene or jump between incompatible views when the camera turns away and returns. The authors trace this to return turns overshooting by 1.39x to 4.9x across 5B to 14B models, and to stale recent keys and high-frequency temporal phase crowding out older frames in attention. LoopSync addresses this without extra models by calibrating return motion online from clean VAE latents, rotating high-frequency temporal phase, and transferring stale weight without disturbing self-attention. It runs on 3-block FlashAttention (Turbo-LSE), which saves 9.42 GiB of VRAM at 14B. On the 5B LOCI WBench-Long testbed, revisit success rises from 49.4% to 58.5%, and on 14B WorldKV it cuts closure drift 5.4x.",
+  "brief_source": "7aa5d2677033c495",
+  "written_at": "2026-12-22T14:14:33.789077+00:00"
+ },
  "5ea2f08b3211bf7c": {
   "brief": "The authors ask whether the repeated passes of looped language models can serve as the reasoning step of an embedding model for retrieval. They introduce Loop2Vec, which turns four looped LLMs into retrievers using contrastive training alone or with added trace distillation that follows the LaSER method. With contrastive conversion all four reach the range of conventional LLM-based retrievers, and on the three pretrained to recur the loop keeps working after conversion and supplies a large share of the score. Trace distillation improves Ouro and HRM, and within Ouro, loop passes and thinking tokens perform on par, with no gain from combining them. On BRIGHT, Ouro-1.4B under Loop2Vec matches LaSER at 4B and 8B while using 3.70 to 5.34 times less GPU memory, at 8 to 33 percent lower throughput. Unlike thinking tokens, loop passes do not benefit from reasoning-expanded queries.",
   "brief_source": "dd3730ef6620d6a5",
