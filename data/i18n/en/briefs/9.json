@@ -479,6 +479,11 @@
   "brief_source": "11178f15c644a8eb",
   "written_at": "2026-12-14T00:09:24.617771+00:00"
  },
+ "9aa95da20be50770": {
+  "brief": "The paper finds that per-request adaptive KV cache reuse breaks down in large batches, because corrections become unaligned and push the batch-level correction rate to 83.50% at B=32 with 15K context in a ShadowKV-based port, and speculative recall overlap in FreeKV falls from 71.50% at B=1 to 3.60% at B=32. Adjacent decoding queries select largely overlapping tokens, and retrieving every other step matches per-step top-1 predictions on 99.4% of steps. StrideKV exploits this by retrieving once every s steps on a batch-wide schedule, selecting entries with the current query on retrieval steps and reusing the GPU working set for all requests on other steps. With s=2 it stays within 0.60 points of ShadowKV on average on RULER and 0.34 points on LongBench v2 across four models, while improving A100 decoding throughput by 34.4-66.0% over ShadowKV at 60K-244K contexts. At 60K with B=48 it outperforms the same-backend LServe, TokenSelect, RefreshKV and FreeKV adaptations by 4.5-26.2x.",
+  "brief_source": "3bedb3065c12abfa",
+  "written_at": "2026-12-22T10:09:05.832027+00:00"
+ },
  "9acc53d3281b8c2e": {
   "brief": "The FALSELEAD benchmark is designed for recursive self-improvement systems that rely on past experiment records to choose future work, since incorrect conclusions in those records can misdirect research. Each of its 33 tasks presents records as they stood at one point in a language model training project run by domain experts with AI agents, and the agent must identify misleading claims and cite supporting evidence. In the main comparison of six systems, Claude Opus 5.5 in Claude Code performed best, finding on average 38.9% of reference problems per run and missing nearly two thirds of errors the team later corrected. Combining Opus's three runs per task raises recall to 53.7%, and combining all 18 runs from the six systems raises it to 84.6%. The authors suggest the complementary findings across models could serve as supervision for training more thorough auditors.",
   "brief_source": "c8613c37a15f7b7e",
