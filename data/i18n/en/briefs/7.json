@@ -129,6 +129,11 @@
   "brief_source": "d0bcac47b5245842",
   "written_at": "2026-12-21T05:12:10.425211+00:00"
  },
+ "72a1b057c4eaae1a": {
+  "brief": "The author kept the model, quantization, draft model, GPUs and power limits fixed and changed only the serving setup on an appliance with eight RTX PRO 5000 GPUs linked by PCIe without NVLink. Three changes produced the gains: extending CUDA Graph coverage to the batch sizes actually run, adding expert parallelism alongside tensor parallelism, and enabling a PCIe direct communication path that is off by default. The baseline had a 96-token graph capture limit, so with a draft length of five only 16 requests were graph-captured and larger batches fell back to eager mode, where CPU kernel launch overhead of about 2,000 kernels per step became the bottleneck. Inter-GPU communication took about 5.2 ms of each roughly 20 ms single-stream step. First-use compilation costs of about 1.9 seconds for a DeepGEMM metadata function and 0.6 seconds for Triton top-p sampling affect only initial latency and can be reduced by preloading.",
+  "brief_source": "b1182727ac739f99",
+  "written_at": "2026-12-22T07:09:49.350808+00:00"
+ },
  "7344506720cac225": {
   "brief": "Liva AI has launched EQ Arena, which it describes as the first leaderboard for measuring the emotional intelligence of voice AI. The launch post argues that current voice AI evaluation focuses on word error rate, latency, and task completion, which do not show whether a real-time voice interaction handles emotion well. EQ Arena instead scores systems using real-world conversational data. The evidence is a fragmentary social media post, so details on scoring methodology and participating models are not available from it.",
   "brief_source": "ad7ff906712c388d",
@@ -183,6 +188,11 @@
   "brief": "The authors rebuilt the recursive collective intelligence training chain of He et al. (2026) using a 4B model with low-rank adapters on a single consumer GPU, running four generations in two independent lineages. Across 7,326 runs, the share of runs in which every private fact was stated rose from 0 to about 0.86, and group accuracy reached 0.80 after one generation and gained only 0.03 over the next three. Per-agent reasoning stayed flat: an agent given every fact scored 0.84 to 0.89 in every generation, and that ceiling caps group accuracy at 0.86 to 0.87, below the 0.92 of a single agent given every fact. The authors find one generation of training is worth about two extra copies of every fact, and that recursion depends on using the group's latest trained output, since continuing from the untrained model lost sharing and cost 0.10 to 0.14 in accuracy by the third generation. For engineers, the takeaway is that this method mainly fixes communication among hidden-profile agents, while accuracy remains limited by the base model's reasoning.",
   "brief_source": "889a6f51e79b889c",
   "written_at": "2026-12-10T07:10:24.799929+00:00"
+ },
+ "75099ab6440d970d": {
+  "brief": "Synthetic tasks used to post-train multimodal deep search agents can be valid yet fail to test the intended skills, because evidence may be bypassed through text alone, premises skipped, or intermediate answers leaked into prompts. The authors call this mismatch the sufficiency-necessity gap. EvidenceWeave composes qualified atomic relations into multi-step dependencies while keeping intermediate answers implicit, so evidence acquisition and reasoning are required by the query. Their queries show lower direct-answer recovery rates than the public queries evaluated and depend strongly on online visual access. Fine-tuning Qwen3.5-27B on the resulting trajectories improves performance across five core benchmarks and beats public-query alternatives under the same backbone, with more varied and connected evidence use. Code and data are promised to be released publicly.",
+  "brief_source": "84895cfa00168075",
+  "written_at": "2026-12-22T07:09:55.258937+00:00"
  },
  "752545146336f133": {
   "brief": "The paper introduces InVEST, a way to cut visual hallucinations in large vision-language models without retraining. It locates query-relevant image regions using the LM-head's semantics, which the authors find identify those regions more reliably than raw attention does. It then builds a per-sample evidence subspace and monitors how well the prompt-calibrated evidence supports each prediction during decoding. The model is adjusted only when that support deficit worsens, using a closed-form minimum-norm update that needs no iterative optimization or extra multimodal forward passes. The authors report consistent gains in visual faithfulness across several LVLMs, with broad multimodal capabilities preserved, and release code and data on GitHub.",

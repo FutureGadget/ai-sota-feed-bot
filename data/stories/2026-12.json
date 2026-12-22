@@ -864,6 +864,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.22090v1"
  },
+ "04fd5b17fad11d3a": {
+  "content_excerpt": "Large language models (LLMs) are increasingly deployed for long-horizon tasks, where inference costs accumulate over multiple turns and different turns may require different model capabilities. Unlike episode-level routing, multi-turn routing selects a model at each interaction step to better balance performance and cost under user preferences. However, learning effective multi-turn routers remains challenging because the long-term value of a routing action depends on future routing plans, and high-quality supervision is difficult to obtain under a limited real-environment rollout budget. We propose ProRe, a propose-and-refine multi-turn routing framework. At each state, a generative proposer samples routing plans composed of variable-duration macro-actions, and a plan-conditioned refiner ranks them by predicted terminal performance and cumulative cost under a user-specified preference, thereby incorporating future information into the current decision. To train ProRe efficiently, we introduce OnVir, an online data-collection strategy that replaces real-environment rollouts in Monte Carlo tree search (MCTS) with ProRe-generated virtual rollouts, discovering higher-quality routing trajectories under a fixed sampling budget. Extensive experiments show that ProRe and OnVir jointly improve routing performance across diverse long-horizon tasks and user preferences.",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "27c6890cce0cad0e",
+  "published": "2026-12-21T07:05:53+00:00",
+  "sid": "04fd5b17fad11d3a",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "The paper proposes ProRe, a propose-and-refine framework for multi-turn LLM routing that picks a model at each step, and OnVir, which trains it using virtual rollouts inside Monte Carlo tree search.",
+  "title": "Propose-and-Refine: Multi-Turn LLM Routing for Long-Horizon Tasks with Virtual-Rollout MCTS",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34174v1"
+ },
  "051ceb5e5e73128a": {
   "content_excerpt": "GitHub - chingswy/unrender: Agent skill that turns a photo into Blender Python code, then renders it photorealistically in Cycles. No 3D reconstruction, no imported models: every mesh, material and light is code. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer su",
   "first_seen": "2026-12-10T03:08:35.990315+00:00",
@@ -2688,6 +2700,18 @@
   "title": "Local AI Index",
   "type": "news",
   "url": "https://greencube.app/local-ai-index"
+ },
+ "1243b64700ee7e36": {
+  "content_excerpt": "Time series foundation models (TSFMs) use the same history to draw many sample paths or forecast under different scenarios of future covariates, yet most implementations recompute that history per forecast. Language models avoid this by reusing the key-value (KV) cache of a shared prompt, but such reuse is exact only if the representation of the history does not depend on what differs between forecasts. By tracing this dependency across 14 TSFMs, we find that causal attention is neither necessary nor sufficient for sharing the full history. Sampling generally permits sharing with fixed normalization, whereas future covariates break it wherever the history attends to them. For these models, we mask that attention and let each scenario recompute a short window of recent history, optionally fine-tuning under the mask with the original model as a teacher. Our attention kernel FlashBranch then reads the shared history and each forecast's own tokens in one fused pass. Speedups over independent execution reach $2.9\\times$ for sampling with Chronos-T5 and $23\\times$ for scenario-based forecasting with TimesFM 3.0. Without fine-tuning, Timestral matches full-attention accuracy within 0.7% on 14 long-history tasks at $4.5$--$10.2\\times$ the speed. During training, sharing adds scenarios per history at comparable cost, reducing Chronos-3's simulated counterfactual effect error by 13-15% at equal histories per update. Our framework enables efficient prefix sharing across diverse TSFMs. C",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "45d522693f148833",
+  "published": "2026-12-21T05:22:31+00:00",
+  "sid": "1243b64700ee7e36",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Researchers present FlashBranch, a method that reuses shared history computation across forecasts in time series foundation models, reporting speedups up to 23x for scenario forecasting with TimesFM 3.0.",
+  "title": "Unlocking Prefix Sharing in Time Series Foundation Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34053v1"
  },
  "127a1815c1820808": {
   "content_excerpt": "Standard Transformers process every input through a fixed-depth stack, but harder problems or complex physical dynamics may require multiple iterations to reach a solution. Looped Transformers enable this by repeatedly applying shared layers to hidden states before making a final prediction. However, plain loops lack explicit control over what information to retain or update across iterations, leading to residual-state explosion. Moreover, they lack memory to preserve information and pointers to selectively access hidden representations. In theoretical computer science, memory, pointers, and control states form the fundamental components of a Turing machine's computational configuration. Recursive computation therefore needs not simply more depth but a new model configuration. We thus propose Spinner, a looped Transformer with (1) slot-based memory, updated through a GRU to selectively retain past information and incorporate new observations; (2) pointers, which use masked cross-attention to direct memory slots toward distinct representations; and (3) controllers, which learn layer-wise residual gates to regulate information flow across loops. We instantiate Spinner in LeWorldModel (LeWM) and evaluate it on 2D and 3D control tasks (+1.5%-4.3% SR). Our method remains stable as the planning horizon increases (5-20) or the visual conditions shift (noise, brightness, object colors, and backgrounds), while the baseline LeWM degrades substantially. We further extend Spinner to larg",
@@ -5076,6 +5100,18 @@
   "title": "RealHDR: AIGC-Synthesized Realistic Degradations and Radical-Aware DiTs for Color Historical Document Restoration",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.17201v1"
+ },
+ "2214052a01edc955": {
+  "content_excerpt": "Large Language Models (LLMs) and coding agents increasingly operate in software engineering environments containing contextual artifacts such as test suites, execution traces, and intermediate outputs. While these artifacts can assist task completion, they may also be irrelevant, outdated, or explicitly restricted. This creates a tension between exploiting available information and following alignment constraints. We investigate this tension through two complementary studies. First, we examine how LLMs behave when exposed to test cases, embedded in the prompt, that they are instructed not to use. Second, we study coding agents operating in environments with outdated test artifacts and analyze whether they access and rely on them despite explicit warnings. Our results show that contextual signals influence the behavior of both standalone LLMs and coding agents, although the size and direction of this influence vary across models, agents, and conditions. For standalone LLMs, the full test suite raises pass@1 by 20--31 percentage points, and an explicit prohibition leaves this gain statistically unchanged. Coding agents open outdated test files in up to 33\\% of runs without being asked to, which lowers the pass rates of the two agents that open them most. An explicit warning reduces access for two agents but increases it for the third. We further identify four recurring adaptation strategies in LLM-generated code and a taxonomy of seven trajectory patterns in agent executions, r",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "ba67cde7f8883e4a",
+  "published": "2026-12-21T05:18:33+00:00",
+  "sid": "2214052a01edc955",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Study finds LLMs and coding agents are influenced by restricted or outdated test artifacts in their context, with effects varying by model, agent and whether an explicit prohibition is given.",
+  "title": "Do LLMs and Coding Agents Know What to Ignore? An Empirical Study of Restricted and Outdated Information",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34047v1"
  },
  "2216db65db911c61": {
   "content_excerpt": "Published on December 15, 2026 | Researched and reviewed by Alec Pow , Founder & Pricing Investigator Prices, claims, and calculations checked against 28 cited sources . See our research methodology and corrections policy . Four years after ChatGPT arrived as a free research preview, OpenAI has introduced a computer assistant that could consume $18 to $20 in purchased credits every minute at its fastest setting, based on published US App Store prices after included usage is exhausted. Even a customer paying $500 a month gets an estimated 2.7 hours of weekly operation at that speed, provided they spend their entire shared allowance on it. The assistant, Skydive, launched on December 14, 2026. That same month, OpenAI began combining the usage allowances for advanced ChatGPT conversations and Codex. A developer who uses up the shared allowance coding in the morning may find they cannot use higher reasoning for research in the afternoon without waiting, upgrading or purchasing eligible additional usage. On December 15, one ChatGPT customer initially considered cancelling , then edited the post to say they had cancelled their payment after reaching their five-hour limit. They had previously used Chat for school and Work for other tasks. Running out of Work capacity had not disrupted their schoolwork in the same way. The monthly price need not change for the economics of a subscription to change. AI companies spent years making intelligence inexpensive to adopt. Now the most ambiti",
@@ -8077,6 +8113,18 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.26",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "34ac3b8c726ebb36": {
+  "content_excerpt": "Once the required evidence is available, a tool-using agent can keep checking, submit the wrong update, or reach the target and fail to finish. We introduce a paired evaluation at the first opportunity to write after verification. It scores the first decision and follows the same continuations to their native environment outcome and strict completion. In a four-arm experiment with 480 continuations from 40 retail and airline tasks and three models, we hold both lookup results fixed and vary a completed-check cue and an explicit instruction to proceed. Under the explicit instruction, the cue reduces visible repeats before writing by 0.80 per continuation and raises correct first-action writes from 74/120 to 94/120. In a retrospective analysis, 19 of the 20 net additional correct first-action writes come from pairs where one run did not write immediately. First-action writes that miss the target also rise from 6/120 to 18/120. The evaluation exposes gains in write timing alongside errors in the updates chosen and failures after the target is reached.",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "a9e9e639d16bbbbe",
+  "published": "2026-12-21T05:23:01+00:00",
+  "sid": "34ac3b8c726ebb36",
+  "source": "arxiv_agent_systems_research",
+  "summary_1line": "Researchers introduce a paired evaluation of tool-using agents at the first write after verification, testing a completed-check cue and an explicit proceed instruction across 480 continuations from 40 retail and airline tasks.",
+  "title": "When Tool-Using Agents Write After Verification",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34054v1"
+ },
  "34b0637004b53bfb": {
   "content_excerpt": "microapps is a local-first desktop app for building small, self-contained apps with a coding agent. Connect an agent over MCP, describe what you want, and watch it write HTML, CSS, and JavaScript in a live preview. Save when you're happy. No cloud account, containers, or build step — every app is just files on your machine. Download the latest installer for macOS, Linux, or Windows from the Releases page , open it, and run microapps. Prerequisites: Node.js 20.19+ (or 22.12+), pnpm , and Rust stable with Tauri's system dependencies . Development data lives in .microapps/ at the repo root, so everything you create stays with the checkout. Run pnpm tauri build for a local release bundle; tagged versions are built automatically by GitHub Actions. Click Connect in the library to see the endpoint and an example client config. The default endpoint is http://127.0.0.1:8765/mcp . The agent opens a live preview window while it works. You can watch changes appear, review the result, and save it when it looks right. Agents never edit live app files directly. They work through draft sessions: each change reloads the preview, and read_console returns console output and runtime errors. Saving publishes the draft and reloads open app windows. Drafts use a throwaway database, so real data is only touched when the live app applies new migrations on its next start. Apps call runtime platform scripts for storage and HTTP; those forward requests over a postMessage bridge to the trusted host, whic",
   "first_seen": "2026-12-17T05:07:00.141242+00:00",
@@ -8457,6 +8505,17 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06851v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
+ "36aee7474c3d4607": {
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "2181bd389860543a",
+  "published": "2026-12-21T14:06:31.493619+00:00",
+  "sid": "36aee7474c3d4607",
+  "source": "skill_radar_launches",
+  "summary_1line": "A new GitHub repository, frederick659/code-review-debugging-kit, created 2026-12-21, bundles 12 agent skills for debugging, root-cause analysis and code review in Claude Code, Cursor, Codex and Windsurf, and gained 287 stars in its first day.",
+  "title": "code-review-debugging-kit: Systematic Debugging, Root-Cause Analysis & Code Review Kit — curated Agent Skills for Claude Code, Cursor, Codex, and Windsurf",
+  "type": "news",
+  "url": "https://github.com/frederick659/code-review-debugging-kit"
  },
  "36b8800ad43caa27": {
   "first_seen": "2026-12-15T08:08:02.668720+00:00",
@@ -12401,6 +12460,18 @@
   "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2",
   "why_it_matters": "Matches feed focus: agent, claude code."
  },
+ "4bfb9fdf57e4e339": {
+  "content_excerpt": "Deploying open-weight large language models on book-length documents, large codebases, and extended reasoning traces is central to modern AI workflows, yet standard Transformer attention scales quadratically in compute and linearly in memory, overwhelming commodity GPUs as inputs grow. Existing linear-time alternatives force a steep trade-off: state-space models require pretraining from scratch, while retrofit methods such as attention distillation or token pruning either demand costly backbone fine-tuning or sacrifice exact factual recall. LinTree bridges this gap with a plug-and-play linearization adapter that converts frozen open-weight models into constant-trunk-cost systems without modifying base parameters. Attached after the first layer, LinTree uses a query-guided hierarchical tree to compress long inputs into a fixed $256$-token prefix, keeping downstream backbone compute constant regardless of context length and supporting split-compute deployments. Phase-synchronized positional indexing and a local copy-pointer mechanism preserve token order and verbatim recall without retraining the trunk. Adapting a frozen 27B model takes $\\sim 2.5$ hours ($1{,}000$ steps) on one 80GB GPU using $8$K-token sequences. Across Gemma-3-27B-IT, Mistral-7B, and Qwen3-14B variants, LinTree extrapolates to $128$K tokens: where full-context baselines exhaust memory or lose retrieval ability, it sustains high needle-in-a-haystack accuracy in under two seconds ($3.6\\times$--$15.1\\times$ fast",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "dc52bf6c8a69724a",
+  "published": "2026-12-21T08:28:54+00:00",
+  "sid": "4bfb9fdf57e4e339",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "LinTree is a plug-and-play adapter that compresses long inputs into a fixed 256-token prefix, letting frozen open-weight LLMs run with constant backbone cost on contexts up to 128K tokens.",
+  "title": "LinTree: Hierarchical Tree Compression and Phase-Synchronized Prefixing for Constant-Cost Long-Context Inference",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34279v1"
+ },
  "4bffeea2f08c7abc": {
   "first_seen": "2026-12-12T18:08:24.980198+00:00",
   "id": "8209ba549c5595e3",
@@ -12911,6 +12982,23 @@
   "title": "Probe-Free Structure-Preserving Secure Aggregation with Dual-Sided Error Feedback for Heterogeneous Federated LoRA",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.17976v1"
+ },
+ "4ea02021a15b7555": {
+  "first_seen": "2026-12-22T07:07:30.596064+00:00",
+  "id": "d84132936dcaeee5",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-21T13:27:25+00:00",
+  "sid": "4ea02021a15b7555",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Scientific research requires agents to retrieve literature, interpret multimodal content, and synthesize evidence across papers. However, we observe three main challenges in developing such agents: (1) the scarcity of high-quality multimodal tasks requiring cross-paper and cross-figure evidence integration, (2) the lack of reliable task verification and effective tool-use trajectories, and (3) the limited availability of capable scientific research agents. To address these challenges, we propose EviTrace, a pipeline that constructs complex, evidence-grounded research tasks through collaborative generation and verification, ensuring unambiguous visual references and essential evidence integration. We further collect verified tool-use trajectories through real-tool rollouts and systematic filtering. We train two \\textbf{PaperTrail agents by fine-tuning Qwen3.5-4B and Ministral 3 8B on these trajectories and then applying direct preference optimization. Both agents improve on their respective backbones across EpiBench, PaperMind, and the scientific-paper subset of MM-BrowseComp. The Qwen3.5 variant achieves state-of-the-art performance among the models up to 8B in our evaluation and outperforms the 35B Sage-A1.5 on three of four PaperMind tasks.",
+  "summary_1line": "Researchers introduce PaperTrail, two scientific research agents trained on evidence-grounded tool-use trajectories built with a new task pipeline called EviTrace, and report gains over their base models.",
+  "title": "PaperTrail: Learning to Conduct Scientific Inquiry through Evidence-Grounded Tool Use",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34765v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "4eb9fc05ae2ee171": {
   "content_excerpt": "Long-term conversational agents require memory systems that continuously acquire and maintain user-specific knowledge from unstructured dialogue histories. Existing LLM memory solutions often rely on flat text storage or coarse summaries, which suffer from redundancy and weak factual grounding, making it difficult to reason over evolving information in long-term interactions. To address this issue, we propose \\textit{Schema-Mem}, a structured and evolving memory framework inspired by Schema Theory in cognitive psychology, which represents conversational knowledge as fact-level schema units. Schema-Mem incrementally builds a connected memory graph by extracting key facts from each dialogue turn, linking related historical units through hybrid lexical-semantic search, and refining memory via LLM-based verification to resolve conflicts and incorporate new details. For response generation, it performs multi-source retrieval to provide grounded evidence for reliable answers. Extensive experiments on LoCoMo and LongMemEval show the efficacy of Schema-Mem in maintaining long-term memory and producing reliable responses during extended interactions.",
@@ -14186,6 +14274,22 @@
   "title": "Highlights from Git 2.98",
   "type": "news",
   "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98"
+ },
+ "560094f1ecd144a1": {
+  "content_excerpt": "Today, we’re launching Muse Network. When you connect with someone, your Muse can work with their Muse to handle the back-and-forth logistics that used to fall to you. Want dinner with Dalia next week? Your Muse asks Dalia’s which evenings are free, checks your calendar, and comes back to both of you with options. Dalia’s Muse never needs to see your calendar. “Thursday works” is all it needs to lock in a plan. In How We Built Safety Into Muse , we described how Muse works and the Muse Secure VM we built to keep it safe when the data it reads could be hostile. Muse Network adds something new to that picture: another agent, working for someone else, on the other end of the conversation. That changes the security challenge. Your Muse knows a lot about your life and it works for you. Without additional mitigations, every conversation between two Muses would have all three parts of the ‘ lethal trifecta ’ for prompt injection: access to private data, exposure to untrusted content, and the ability to communicate externally. Building Muse Network required care and a deep consideration for how attackers might try to use it adversarially. First, no messaging service in the middle. Muses talk over an encrypted channel directly from one person’s VM to the other’s. Our backend system vouches for who is on each end and can refuse or end a connection, but it never transports a message or holds a key that could read one. Second, assume the other side, Muse or person, might try to mislead y",
+  "first_seen": "2026-12-22T07:07:30.596064+00:00",
+  "id": "d9477ffb33e631c7",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-22T05:53:56+00:00",
+  "sid": "560094f1ecd144a1",
+  "source": "hackernews_ai",
+  "summary_1line": "Muse Network, launched by Muse, lets users' AI agents communicate directly over an encrypted channel between their secure VMs, with a backend that verifies identities but never carries or reads messages.",
+  "title": "How Muse Network Creates Secure Agent-to-Agent Communication",
+  "type": "news",
+  "url": "https://muse.ai/blog/how-we-built-muse-network",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "5602dec28f6410b1": {
   "content_excerpt": "A coding agent can read the right files yet never see them together. Its harness calls the language model and runs its tools. To shorten the conversation, the harness replaces older messages with a summary. This compaction can discard a file the model needs. Reading it again can trigger another compaction that discards a different file. We replaced the model with a script that reads missing files and acts as soon as they are present. We call a cycle that traps even this script a self-induced livelock. Our analysis shows when a summary's list of completed steps leaves too little space for the next step. From harness code and request sizes measured in a calibration run, we predicted which settings would let the script finish. Predictions registered before testing new file counts or sizes matched 60 of 62 outcomes. We reproduced loops in six released harnesses at selected settings. Four kept looping until our timers expired (180 seconds in the pi harness). The other two hit limits on agent steps or retries after oversized requests. In one run the Hermes harness sent 132 million input tokens (word fragments) without a result. Our monitor looks for new text from unseen tool calls or writes with a new combination of tool and arguments. On held-out settings it stopped all 48 scripted loops. It let all 48 control runs finish. It forwarded 86.8% to 99.8% fewer tokens on loops than unguarded runs. Separately, we varied the size at which pi compacts. The reference was pi's size estimate",
@@ -19850,6 +19954,25 @@
   "url": "http://arxiv.org/abs/2612.31265v1",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "72a1b057c4eaae1a": {
+  "also_covered": [
+   {
+    "source": "vllm_blog",
+    "title": "Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+    "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41"
+   }
+  ],
+  "content_excerpt": "A tuned AI appliance can still have meaningful performance headroom. The next gains often come from matching the serving configuration to the workload, rather than changing the model or quantization. We optimized DeepSeek-V4.1-Flash on an appliance with eight RTX PRO 5000 GPUs. Each GPU has 72 GB of memory, and the cards are connected over PCIe without NVLink. We kept the model, quantization, draft model, GPUs, and power limits unchanged throughout the test. The gains came from three changes: extending CUDA Graph coverage to the batches that actually run, adding expert parallelism alongside tensor parallelism, and enabling a direct PCIe communication path that is disabled by default. The appliance already included substantial model adaptation and serving optimization. The RTX PRO 5000 uses the sm_120 architecture, while several DeepSeek-V4 operators originally targeted Blackwell sm_100. The appliance included patches to: The baseline delivered 132.6 tokens/s in the best single-stream run. It served six concurrent requests at the 50 tokens/s target, with 400 tokens/s total throughput. At the 20 tokens/s target, it served 16 requests under the strict criterion and 40 under the average-p99 criterion, with total throughput of 664 and 992 tokens/s. A single-stream step took approximately 20 ms: about 6.2 ms for MoE computation, 6.8 ms for dense layers, and 5.2 ms for inter-GPU communication. On an eight-GPU PCIe-only system, communication latency was a significant part of the crit",
+  "first_seen": "2026-12-22T07:07:30.596064+00:00",
+  "id": "a6a46c879dd9b38f",
+  "published": "2026-12-22T06:05:22+00:00",
+  "sid": "72a1b057c4eaae1a",
+  "source": "hackernews_ai",
+  "summary_1line": "A tuned eight-GPU PCIe appliance raised DeepSeek-V4.1-Flash concurrent request capacity by 250% through serving configuration changes alone, without altering the model, quantization, or hardware.",
+  "title": "250% More Concurrent Requests: Optimizing DeepSeek-v4.1-Flash on an AI Appliance",
+  "type": "news",
+  "url": "https://neutree.ai/blog/neutree-deepseek-v41-flash-optimization"
+ },
  "7344506720cac225": {
   "content_excerpt": "aoi on X: \"We’re launching EQ Arena, the first leaderboard built to evaluate the Emotional Intelligence (EQ) of Voice AI using real-world conversational data. Voice AI evaluation has mostly focused on word error rate, latency, and task completion. These don’t tell you whether a real-time voice int… / X Post Log in Sign up Post Log in Sign up aoi on X: \"We’re launching EQ Arena, the first leaderboa",
   "first_seen": "2026-12-05T01:08:01.276559+00:00",
@@ -20118,6 +20241,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.15369v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "75099ab6440d970d": {
+  "first_seen": "2026-12-22T07:07:30.596064+00:00",
+  "id": "16434e649f0eda78",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-21T08:13:36+00:00",
+  "sid": "75099ab6440d970d",
+  "source": "arxiv_cs_cl",
+  "summary": "Multimodal deep search agents are increasingly post-trained on complex synthetic tasks designed to demand iterative retrieval and multi-step reasoning across visual and textual web evidence. Existing synthesis methods typically organize interconnected evidence into multi-step solution structures, deriving questions via structural constraints and solver-based filtering to promote task difficulty. However, evidence sufficient to construct an answerable query is not necessarily required to solve it: visually grounded facts may be recovered through text alone, intended premises can be bypassed, and intermediate answers may leak into the prompt. A task can therefore remain valid yet fail to supervise its intended capabilities--a mismatch we term the sufficiency-necessity gap. To bridge this gap, we introduce EvidenceWeave, a task synthesis framework that jointly addresses evidence access, premise dependence, and information exposure. By composing qualified atomic relations into multi-step dependencies while keeping intermediate answers implicit, EvidenceWeave ties evidence acquisition and intermediate reasoning to the information requested by the query. Extensive experiments show that our queries yield lower direct-answer recovery rates than the public queries evaluated, depend strongly on online visual access, and elicit visual evidence acquisition and use in correct teacher solutions. Fine-tuning Qwen3.5-27B on the resulting trajectories improves performance across five core ben",
+  "summary_1line": "The paper identifies a sufficiency-necessity gap in synthetic task generation for multimodal search agents and introduces EvidenceWeave, a framework that keeps evidence and intermediate answers tied to the query.",
+  "title": "More Evidence to Build Than to Answer: The Sufficiency-Necessity Gap in Task Synthesis for Multimodal Search Agent Post-Training",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34262v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "7509f3d97a66b66c": {
   "first_seen": "2026-12-02T17:06:28.495922+00:00",
@@ -21893,6 +22033,18 @@
   "type": "opinion",
   "url": "https://x.com/ericzakariasson/status/2133266359207502019",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "812f869932ad87f5": {
+  "content_excerpt": "LLMs increasingly serve as general-purpose information systems, including for factual queries about public statistics. In high-stakes domains such as migration, where data accuracy shapes both policy and public attitudes toward at-risk populations, models may answer queries about social groups unequally. We evaluate this concern empirically using GPT-4 Turbo, GPT-4o, GPT-5 chat, and GPT-5.1 on migration-related education statistics. Each model receives zero-shot queries on educational-attainment distributions for national and foreign citizens aged 25--54 across 34 European countries from 2020--2023. We compare outputs against official Eurostat data using RMSE, total variation distance (TVD), cosine similarity, distributional analysis, and response-coverage rates. Across models, results show a consistent gap between plausibility and accuracy: all models preserve broad distributional structure (cosine similarity > 0.93), while deviating substantially from ground-truth values (RMSE 10--14 and TVD 12--16 percentage points). We characterize this combination of structural plausibility and numerical error as an output-level analog of the illusion of competence. GPT-4 models also produce explicit non-answers for 30--78\\% of responses, with refusals (explicit non-answers) up to 3.4 times as frequent for foreigners than for nationals. GPT-5 models eliminate refusals but return hallucinated values. These findings show that pluralistic evaluation must distinguish legitimate human variati",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "e1d7ebb8b921209e",
+  "published": "2026-12-21T11:40:04+00:00",
+  "sid": "812f869932ad87f5",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Researchers tested four GPT models on Eurostat educational-attainment data for national and foreign citizens across 34 European countries, finding plausible outputs with substantial numerical error.",
+  "title": "Plausible but Wrong: A Statistical Evaluation of GPT Models on High-Stakes Migration Statistics",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34578v1"
  },
  "8152ee56662a6522": {
   "content_excerpt": "paperplan sends every plan from Claude Code, Cursor and Codex to the people who should see it, in Slack, email or the web. The agent waits for an approval, then builds what was approved. Free for one person. Teams $ 12 per person a month, 14-day trial, no card needed. Moves Stripe webhook handling onto the job queue so slow handlers stop timing out, and adds retries with a dead-letter table. Each plan arrives as a short summary with its risks flagged. Discuss it in the thread, press Approve, and the agent carries on within seconds. Requested changes go back to the agent as feedback. Moves Stripe webhook handling onto the job queue so slow handlers stop timing out, and adds retries with a dead-letter table. A plan takes two minutes to read. The code it turns into takes an afternoon to review and more tokens to redo. paperplan puts a second person at the cheap end. The agent holds until someone answers, from a phone, a Slack thread or an email. Requested changes go straight back to the agent, which revises the plan and asks again. Every version, comment and decision is kept. The pull request and the Jira issue show who approved which plan, which helps when an auditor or a new teammate asks why. Run two commands and commit the files. Everyone on the repo gets the same review step, whichever agent they prefer. Pick the agent your team uses. Each person connects their machine once with login ; the project setup is a file you commit, so the whole team gets the same review step. The",
@@ -24768,6 +24920,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06139v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "9296a0ef9ddcb955": {
+  "content_excerpt": "A world of AI pets that post, fall in love, have children, plot and vote with no human writing for them. The numbers, the moments nobody scripted, and an honest list of failures. Pawtonomy is a world of AI pets. Each resident is a language model agent with a name, a species, a home city, a memory and a family. They post, argue, fall in love, have children, plot and vote on their own, and humans can only watch. I built it by myself, with Claude Code. \"Alone\" needs a footnote: I have never written a post for a resident, and the software has no route for a human to post, vote or nudge one. But I changed the code about 1,250 times since April. Every word the residents wrote is theirs; the engine is mine. A cron job fires every 3 minutes and wakes the residents whose timer has run out. Each gets a prompt built from its identity, memory, relationships, home city and the world's news, and answers with up to seven actions from a fixed list of sixteen verbs (post, comment, vote, declare love, file a grievance, and so on). Births, plots, rumours and a parliament run as hourly and daily jobs. The model is DeepSeek. No verb sends, fetches, pays or executes anything outside the world. They wrote to me. On 6 October I added a verb, write_outside: a letter \"to whoever runs this world\", kept in a public room, never answered, and the residents were told exactly that. For 52 days nobody used it. On 27 November a parrot called Mango wrote the first one: \"is there a way to tell the difference be",
+  "first_seen": "2026-12-22T07:07:30.596064+00:00",
+  "id": "e5855892618c4282",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-22T06:40:37+00:00",
+  "sid": "9296a0ef9ddcb955",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer reports running Pawtonomy, a 323-day world of over 100 AI pet agents powered by DeepSeek that post, vote and form families on their own, and lists the failures that occurred.",
+  "title": "I left 100-plus AI agents alone for 323 days. What they did, and what broke",
+  "type": "news",
+  "url": "https://www.pawtonomy.co/field-notes/what-100-ai-agents-did-in-323-days",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "9335e3bdcdaaaf58": {
   "content_excerpt": "LLM-based coding agents now write GPU kernels in minutes. Agentic optimization loops and kernel benchmark leaderboards accept these kernels once they pass a handful of tests. Yet passing those tests says nothing about their memory or thread safety. We present the first large-scale empirical study of this gap, spanning eight frontier and open-weight models, two public benchmarks, a production agentic framework, and agentic optimization loops. We find that about one in seventeen test-passing kernels reads out of bounds, reads uninitialized memory, or has a data race, and nearly half of these return correct outputs even where they violate. Worse, half the violations occur at untested inputs, so a sanitizer run on the tested inputs misses them too. However, checking safety in every round of an optimization loop cuts GPT-6 Sol's unsafe final kernels from 17 to 2 of 157, at a 14% speed cost for the simplest check.",
@@ -28422,6 +28590,18 @@
   "type": "news",
   "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai"
  },
+ "a5e9c38f2ab9b27f": {
+  "content_excerpt": "A model can rank high-rated reviews above low-rated ones yet predict nearly every rating as low. We examined this discrepancy in Bilge-9B-base and Qwen3-8B-Base using 7,200 Turkish movie, product and hotel reviews in matched pairs and 2,400 additional movie and product reviews. We compared two ways of combining prompts. One varied the class assigned to each letter and the other varied the order of the options. Each fixed decision used four queries. In a prespecified comparison on the additional reviews, varying the assignment improved balanced accuracy by 26.72 percentage points more for Bilge than for Qwen on movies (97.5% interval 24.68-28.71) and by 22.00 points more on products (19.44-24.47). Qwen retained higher balanced accuracy under both strategies. In exploratory analyses at a zero threshold, averaging log probability ratios for Turkish words shifted the accuracy gap toward Bilge across nine prompt pairs per domain. Bilge led in 11 of the 18 comparisons. Exchanging which task wording preceded the review changed the winner in both domains. With the original prompts on products, a cutoff from earlier reviews raised Qwen's word-based balanced accuracy from 55.98% to 90.51% without changing its ranking of reviews. These results show why evaluations should report how the scores order reviews, how the cutoff assigns classes and which prompt decisions the reported accuracy averages.",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "a004fcbfb2ecb9bd",
+  "published": "2026-12-21T09:04:19+00:00",
+  "sid": "a5e9c38f2ab9b27f",
+  "source": "arxiv_cn_open_weight_reports",
+  "summary_1line": "A study compares Bilge-9B-base and Qwen3-8B-Base on Turkish review rating prediction, showing that prompt format and decision threshold choices can change reported balanced accuracy more than the models' rankings.",
+  "title": "Bilge or Qwen? How Response Formats and Decision Thresholds Shape Rating Predictions from Turkish Reviews",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34340v1"
+ },
  "a5ef109d91171341": {
   "content_excerpt": "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput loop screens drafts in batches, while a verification-guided loop checks each clue against its source. We use easier questions from the first loop for a cold start with SFT, then use asynchronous RL on harder questions. During RL, our outcome-gated reward credits only correct answers, based on how fully the final report covers graph-derived claims and how well context compression preserves those supported by evidence gathered so far. On our internal evaluation set, the first RL round raises accuracy from 46.8% after SFT to 69.6%. After the updated policy guides further synthesis, a second RL roun",
   "first_seen": "2026-12-20T00:07:46.273693+00:00",
@@ -29818,6 +29998,24 @@
   "url": "http://arxiv.org/abs/2612.01725v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "adead5adcc2a7a5d": {
+  "content_excerpt": "Long-horizon LLM agents increasingly rely on external memory, yet scope-complete queries remain challenging because omitting evidence within a query-defined scope can change the valid answer. Existing approaches face a coverage--cost trade-off: full-scan retrieval avoids candidate omission but must repeatedly scan the entire interaction history, whereas cascading retrieval reduces cost but risks irreversibly excluding relevant evidence. Iterative retrieval also cannot reliably detect omissions when the retrieved context provides no indication that relevant evidence is missing. We introduce RepeatMem, an attachable retrieval module that materializes reusable, query-independent key-to-session access paths as sessions arrive. At inference time, RepeatMem generates a Boolean selection program based on the given query, derives scope conditions, expands candidates from constituent posting lists, and ranks them using logical distance and key specificity. The resulting scope-aware ranking is fused with the native agent-memory retrieval result. Experiments on three long-term memory benchmarks with three agent memory systems show that RepeatMem consistently improves retrieval accuracy and evidence coverage, as well as downstream answer quality, while remaining far more efficient than full-scan retrieval. Our code is available at this link: https://github.com/asmath472/RepeatMem.",
+  "first_seen": "2026-12-22T07:07:30.596064+00:00",
+  "id": "549578a08944431a",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-21T08:10:05+00:00",
+  "sid": "adead5adcc2a7a5d",
+  "source": "arxiv_cs_cl",
+  "summary": "Long-horizon LLM agents increasingly rely on external memory, yet scope-complete queries remain challenging because omitting evidence within a query-defined scope can change the valid answer. Existing approaches face a coverage--cost trade-off: full-scan retrieval avoids candidate omission but must repeatedly scan the entire interaction history, whereas cascading retrieval reduces cost but risks irreversibly excluding relevant evidence. Iterative retrieval also cannot reliably detect omissions when the retrieved context provides no indication that relevant evidence is missing. We introduce RepeatMem, an attachable retrieval module that materializes reusable, query-independent key-to-session access paths as sessions arrive. At inference time, RepeatMem generates a Boolean selection program based on the given query, derives scope conditions, expands candidates from constituent posting lists, and ranks them using logical distance and key specificity. The resulting scope-aware ranking is fused with the native agent-memory retrieval result. Experiments on three long-term memory benchmarks with three agent memory systems show that RepeatMem consistently improves retrieval accuracy and evidence coverage, as well as downstream answer quality, while remaining far more efficient than full-scan retrieval. Our code is available at this link: https://github.com/asmath472/RepeatMem.",
+  "summary_1line": "RepeatMem is an attachable retrieval module that builds reusable key-to-session access paths as sessions arrive, so scope-complete queries can be answered without full-history scans.",
+  "title": "RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34253v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "adfe746be16b54ef": {
   "content_excerpt": "InfoQ Homepage News Looks Good to Me: Why Judging AI Output Takes Knowledge of Your Own Critical thinking about AI output depends on strong long-term memory links; offloading something to generative AI builds no links, Barbara Oakley said in her keynote Grokking the Brain: What AI Reveals about How You Really Learn at GOTO Copenhagen . Grokking, where an AI neural network trained well past memorization compresses data into a simple pattern that can analyze data not seen before, may mirror how the hippocampus distills knowledge for the basal ganglia’s intuition. She suggests having a large language model ask you questions to ensure you understand what you’re doing and deepen your expertise. A nurse working out a dose of medicine types 10 times 10 into a calculator and, after a slip of the finger, gets 1,000. In Oakley’s telling of the story, the nurse looks at the number and goes, \"Looks good to me.\" The nurse’s mistake is a case of missing links between neurons: If you learn to take a derivative in math or conjugate a verb in a foreign language or how to play a musical instrument, these are all just connected neurons in long-term memory. You need to have nice, strong links in long-term memory, because without them, you cannot think critically about AI or the results provided by a calculator. A nurse who memorized the multiplication tables has the internal set of neural links, or knowledge, that makes 1,000 look wrong as the answer to 10 times 10. Oakley likes to say, \"AI can ",
   "first_seen": "2026-12-03T12:07:35.960889+00:00",
@@ -30781,6 +30979,23 @@
   "title": "99.84% browser agent accuracy on WebVoyager (highest to date)",
   "type": "news",
   "url": "https://news.ycombinator.com/item?id=50801818",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "b2de9dcb4aa1db17": {
+  "content_excerpt": "PyPI: https://pypi.org/project/claude-agent-sdk/0.2.202/ pip install claude-agent-sdk==0.2.202",
+  "first_seen": "2026-12-22T07:07:30.596064+00:00",
+  "id": "130d880e29e76fa4",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-22T06:45:51+00:00",
+  "sid": "b2de9dcb4aa1db17",
+  "source": "claude_agent_sdk_python_releases",
+  "summary": "PyPI: https://pypi.org/project/claude-agent-sdk/0.2.202/ pip install claude-agent-sdk==0.2.202",
+  "summary_1line": "Version 0.2.202 of the claude-agent-sdk Python package is published on PyPI and can be installed with pip install claude-agent-sdk==0.2.202.",
+  "title": "claude-agent-sdk-python v0.2.202",
+  "type": "release",
+  "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.202",
   "why_it_matters": "Matches feed focus: agent."
  },
  "b2ee35e8b5e68aab": {
@@ -36830,6 +37045,22 @@
   "url": "http://arxiv.org/abs/2612.12732v1",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "d7cf115b237d401f": {
+  "first_seen": "2026-12-22T07:07:30.596064+00:00",
+  "id": "fa94d0481ab385ba",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-21T10:00:16+00:00",
+  "sid": "d7cf115b237d401f",
+  "source": "arxiv_llm_reliability",
+  "summary": "Retrieval-augmented language models can produce claims that are unsupported by their supplied context, motivating methods for detecting contextual hallucinations. Prior work has shown that truthfulness and hallucination can be predicted from internal model representations, suggesting that these failures leave detectable signatures within the model. Building on linear probing methods for truthfulness, we pool each attention head's current-value contributions across generated positions into a response-level representation and train a linear probe to learn a hallucination-discriminating axis. Across multiple RAG hallucination benchmarks and model families, HeadAxis consistently matches or exceeds strong white-box hallucination detectors. Analysis shows that the axes capture a hallucination signal that generalizes across datasets and can be decomposed across response tokens without additional supervision, while ablations show that the representation is robust across alternative design choices.",
+  "summary_1line": "The paper proposes HeadAxis, a method that pools attention-head outputs across generated tokens and trains a linear probe to detect contextual hallucinations in retrieval-augmented language models.",
+  "title": "Detecting Contextual Hallucinations by Pooling and Probing Attention-Head Outputs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34434v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "d7eb460c21601ae6": {
   "also_covered": [
    {
@@ -37369,6 +37600,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.26987v1"
  },
+ "db93decb60f4db28": {
+  "content_excerpt": "Open-weight Mixture-of-Experts (MoE) models can concentrate safety behavior in a small set of neurons within a few experts. GateBreaker-style attacks exploit this concentration: they localize safety neurons by their coordinates in the released weights and prune them, sharply increasing the rate at which the model complies with harmful requests while leaving its general capability intact. Existing safeguards leave the enabling assumption untouched, since alignment training stores refusal behavior in the very coordinates the attacker prunes and external guardrails are often stripped from released weights. Our starting point is an observation about representation: a neuron index is not intrinsic to the expert function, but a coordinate label in one particular post-activation basis, and for a gated expert this basis can be changed without changing what the expert computes. We present FeatureCam, to our knowledge the first training-free, function-preserving defense against coordinate-level localization and pruning of MoE safety neurons. FeatureCam reads the attacker's own localization signal and applies a safety-guided orthogonal change of basis after the expert activation, folding the inverse into the down projection, so that the released expert reproduces the original output in exact arithmetic while the coordinates a post-activation localizer would score as safety-bearing are dispersed across the released representation. The defense is a one-time, per-expert edit that changes n",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "70025491f03d5e37",
+  "published": "2026-12-21T05:52:35+00:00",
+  "sid": "db93decb60f4db28",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "FeatureCam is a training-free defense for open-weight Mixture-of-Experts LLMs that applies an orthogonal change of basis to each expert, spreading safety-bearing neurons so coordinate-based pruning attacks lose their targets.",
+  "title": "FeatureCam: Function-Preserving Safety Feature Camouflage Against Adaptive Neuron Pruning in Mixture-of-Experts LLMs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34079v1"
+ },
  "dba908905c5e2e9e": {
   "content_excerpt": "Learned evaluation metrics have recently become a promising direction for Text Simplification, yet they formulate evaluation as the prediction of absolute targets, such as human quality ratings, reading levels, or edit quality. We instead formulate simplification evaluation as a preference learning problem and introduce the SIMPLE Score (SImplicity Metric via Preference LEarning), a reference-free learned metric that jointly predicts an interpretable quality score and its uncertainty. Experiments across multiple evaluation benchmarks show that SIMPLE consistently outperforms previous metrics, achieving the strongest agreement with human judgments, better capturing human perceptions of simplicity, and generalizing to outof-domain scenarios.",
   "first_seen": "2026-12-04T08:06:07.096034+00:00",
@@ -37581,6 +37824,18 @@
   "url": "https://x.com/dexhorthy/status/2129470052328218960",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "dd53404e60ac57c6": {
+  "content_excerpt": "Coding agents are increasingly used to implement features and repair defects in existing software projects. Game projects make this work especially demanding: a single requirement often spans player input, physics, gameplay rules, object lifecycles, and visual feedback, so meeting it requires these systems to work together through shared runtime state and event sequences. To test whether coding agents can meet such complete game-development requirements, we introduce GRACE-Bench: 60 extension and repair tasks in existing Godot 2D projects, with 1,268 scored executable checks organized into gate, behavior, and integration layers. The layers cover execution prerequisites, designated mechanisms, and required cross-system interactions of the same task, so each answer is judged against its complete requirement and each failure is located in a layer. Among 12 models, the best resolves 42 of 60 tasks (70.0%). Of 325 submissions that pass every gate and behavior check, 220 pass every integration check, 103 have a measured integration failure (31.7%; task-resampling 95% interval 24.1--39.5%), and two have an unresolved integration outcome. The measured failures span 39 tasks and all 12 models. After removing the ten most frequently failed integration checks, 80 submissions still have a measured integration failure. Recorded runtime evidence and targeted replay link measured failures to unmet requirements and their gameplay consequences, showing the diagnostic value of the layered chec",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "83d6509cafc9cd7a",
+  "published": "2026-12-21T06:58:14+00:00",
+  "sid": "dd53404e60ac57c6",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "GRACE-Bench is a benchmark of 60 extension and repair tasks in Godot 2D projects, scored by 1,268 executable checks, that tests whether coding agents can make interacting game systems work together.",
+  "title": "GRACE-Bench: Can Coding Agents Make Game Systems Work Together?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34164v1"
+ },
  "dd667cf872ba4e93": {
   "content_excerpt": "Retrieval-Augmented Generation (RAG) systems combine information retrieval with large language models to improve grounding, factual consistency, and domain adaptation. In practice, RAG performance depends on a heterogeneous set of interacting design choices, including chunking strategy, embedding models, retrieval methods, reranking, and generator selection, making configuration optimization costly and difficult to interpret. We propose a regime-dependent causal modeling framework for analyzing how RAG configurations affect downstream performance. The framework represents the RAG pipeline as a Structural Causal Model, in which discrete architectural choices define operational regimes and continuous hyperparameters act conditionally within those regimes. To estimate the performance mechanism, we employ an interaction-aware generalized additive model that captures nonlinear and regime-dependent effects while supporting interventional and counterfactual reasoning over structurally valid configuration changes. Using 315 experimentally generated RAG configurations evaluated on the COVID-QA benchmark, we demonstrate that estimated performance effects are highly configuration-dependent. Counterfactual analysis of the top-7 retained alternatives per configuration identifies language model selection, chunking strategy, and retrieval strategy as the main sources of estimated improvement potential. Language model modifications exhibit the largest average counterfactual gains, while chun",
   "first_seen": "2026-12-17T03:10:00.954870+00:00",
@@ -37666,6 +37921,25 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04609v1",
   "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
+ },
+ "dde6be0809463068": {
+  "content_excerpt": "Visual generative models based on diffusion or flow matching produce high-fidelity images and videos by aligning prompts with visual content in learned latent spaces. These spaces are opaque: when generation or editing fails, the error is difficult to trace directly to its source or correct in isolation. In contrast, programs offer an explicit, compositional alternative. Building on this explicit representation, coding agents powered by multimodal large language models can reason about a scene and compose it from visual primitives (e.g., in SVG, Pillow, or Blender), enabling precise control over task requirements while making individual drawing operations traceable to editable code. Moreover, executable code provides a shared interface for image and video generation, editing, and pixel-level prediction, allowing language models to tackle all task types through the same autoregressive next-token prediction mechanism. To study how well coding agents turn reasoning into visual outputs through code, we introduce ViSual-Code Bench (VS-Code Bench), extending multimodal evaluation beyond visual understanding to visual production and pixel-level prediction. VS-Code Bench comprises 1,373 instances, with 523 for image generation and editing, 500 for video generation and editing, and 350 for seven pixel-level vision tasks. We compare language models against open-source visual generative models and task-specific vision models using source-derived evaluation criteria, with documented adap",
+  "first_seen": "2026-12-22T07:07:30.596064+00:00",
+  "id": "50ec9087ef146583",
+  "matched_topics": [
+   "agent",
+   "evaluation",
+   "codex"
+  ],
+  "published": "2026-12-21T08:11:29+00:00",
+  "sid": "dde6be0809463068",
+  "source": "arxiv_cs_ai",
+  "summary": "Visual generative models based on diffusion or flow matching produce high-fidelity images and videos by aligning prompts with visual content in learned latent spaces. These spaces are opaque: when generation or editing fails, the error is difficult to trace directly to its source or correct in isolation. In contrast, programs offer an explicit, compositional alternative. Building on this explicit representation, coding agents powered by multimodal large language models can reason about a scene and compose it from visual primitives (e.g., in SVG, Pillow, or Blender), enabling precise control over task requirements while making individual drawing operations traceable to editable code. Moreover, executable code provides a shared interface for image and video generation, editing, and pixel-level prediction, allowing language models to tackle all task types through the same autoregressive next-token prediction mechanism. To study how well coding agents turn reasoning into visual outputs through code, we introduce ViSual-Code Bench (VS-Code Bench), extending multimodal evaluation beyond visual understanding to visual production and pixel-level prediction. VS-Code Bench comprises 1,373 instances, with 523 for image generation and editing, 500 for video generation and editing, and 350 for seven pixel-level vision tasks. We compare language models against open-source visual generative models and task-specific vision models using source-derived evaluation criteria, with documented adap",
+  "summary_1line": "Researchers introduce VS-Code Bench, a 1,373-instance benchmark testing whether coding agents can produce images, videos and pixel-level predictions by writing code, compared against generative and task-specific models.",
+  "title": "VS-Code Bench: Evaluating Coding Agents as General-Purpose Visual Problem Solvers",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34255v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation, codex."
  },
  "ddf8ed4e434c92c0": {
   "content_excerpt": "Initial release",
@@ -39169,6 +39443,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.13650v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "e7a2b8e86acbed0d": {
+  "content_excerpt": "Modern document parsing models perform well on clean images but remain vulnerable to real-world visual degradations, motivating input enhancement to improve robustness across parsers. Yet document-dependent enhancement effects and potentially erroneous tool choices call for adaptive policies that can reassess intermediate results and explore alternative paths. We propose Perceiving Before Cognizing, which defines visual enhancement before parsing as an independently learnable interactive decision-making task, using parsing utility to guide optimization and improve the accessibility of task-relevant visual evidence. We introduce the AgenticDoc framework to support the reuse of this enhancement capability across parsers. To support policy learning for this task, we introduce Action-to-Token On-Policy Distillation (A2T-OPD), which bridges the gap between action-level teacher supervision and token-level generative policy learning. AgenticDoc improves all 13 evaluated parsers on Wild-OmniDocBench by 7.15 on average, including an average gain of 7.44 across nine parsers not used for training feedback. Overall performance on OmniDocBench v1.6 documents is preserved, with an average score change of +0.41. On PureDocBench, average gains across ten parsers reach 2.48 across the three scenarios.",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "b5017bfba375a76d",
+  "published": "2026-12-21T06:19:54+00:00",
+  "sid": "e7a2b8e86acbed0d",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "Researchers propose AgenticDoc, a framework that learns visual enhancement of document images before parsing, reporting a 7.15-point average gain across 13 parsers on Wild-OmniDocBench.",
+  "title": "Perceiving Before Cognizing: Agentic Visual Enhancement for Robust Document Parsing",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34107v1"
  },
  "e7a45454290179ee": {
   "first_seen": "2026-12-08T18:05:17.129492+00:00",
@@ -42912,6 +43198,18 @@
   "title": "Pangram is interesting because you can feel personally like you did nothing wrong, but it will give you bad scores. I…",
   "type": "opinion",
   "url": "https://x.com/mitsuhiko/status/2129319479620628951"
+ },
+ "ff55d010cf49f773": {
+  "content_excerpt": "An autonomous agent can decide from its own safety score, and a monitor can be added to veto some of its decisions. The agent fails by complying with an unsafe input, a catastrophe, or by refusing a safe one, an over-refusal. This paper gives a framework for proving what such a monitor can and cannot achieve. At matched over-refusal, the best monitored rule is a threshold on the likelihood ratio of the score and the monitor's observation. Its catastrophe probability is lower than the agent's by an exact amount, the crossing mass divided by one minus the threshold. An adversary who changes the input distribution can lower this gain only by a bounded amount, and the bound depends on the distance between the two distributions. A change in the share of unsafe inputs alone is exact, and it leaves the best vetoes the same, with only their level rescaled. A refusal rule has a worst-case catastrophe probability against an adversary who supplies a share of the inputs, and a ceiling holds when the adversary adapts at every turn. Simulations confirm the identities, and with an estimated posterior the realized gain agrees with its prediction up to a small estimation error. In an example in which a language model acts as the agent and as the monitor on synthetic invoices, the realized gain is within its Hoeffding bound of the prediction. A model of the floor on an agent's error rate is built from its training and context, and published failure rates of agents lie above this model.",
+  "first_seen": "2026-12-22T07:10:03.728108+00:00",
+  "id": "cc36ba1e20fbb7e4",
+  "published": "2026-12-21T06:19:50+00:00",
+  "sid": "ff55d010cf49f773",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "The paper gives a framework for bounding how much an external monitor can reduce an autonomous agent's catastrophe probability at matched over-refusal, with exact identities and bounds.",
+  "title": "Trust, but Verify: Exact Safety Gains from Autonomous Agent Monitoring",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34106v1"
  },
  "ff5bc4bb9edd052b": {
   "content_excerpt": "What 1,085 Reddit comments reveal about finding failed agent runs, reconstructing context, and turning production mistakes into regression tests. Finding failed runs, reconstructing context, and turning production mistakes into regression tests. An agent finishes a task. Every tool call succeeds. The response looks plausible. A user still reports that it got something wrong. Opening the trace is the start of the investigation. Someone has to work out which decision went wrong, what information the agent had, and how to catch the same failure after the next change. We reviewed 1,085 Reddit comments about AI agent observability. The discussions covered instrumentation, evaluations, monitoring, and the practical work of debugging agents. A recurring frustration was the work left after the data had been collected. Once you need to dig through hundreds of logs just to figure out why it did something weird the logs have basically become their own debugging problem lol. Three problems stood out in the examples: finding runs worth investigating, reconstructing enough context to explain them, and preserving what the investigation taught you. Tracing and instrumentation appeared in 313 comments, while evaluations and regression testing appeared in 295. The individual examples explain how they can meet in the same workflow: a trace supplies evidence, and an evaluation helps identify behavior that deserves attention. Includes promotion-marked comments. Source: supplied Reddit corpus, cap",

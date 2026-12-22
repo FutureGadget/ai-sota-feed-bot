@@ -74,6 +74,11 @@
   "brief_source": "4f90fccbeec62f58",
   "written_at": "2026-12-14T21:11:15.656833+00:00"
  },
+ "1243b64700ee7e36": {
+  "brief": "Time series foundation models often recompute the same history for every sample path or future-covariate scenario, whereas language models reuse a shared key-value cache. The authors trace this dependency across 14 models and find that future covariates prevent exact sharing wherever history attends to them. They mask that attention so each scenario recomputes only a short recent window, optionally fine-tuning under the mask with the original model as teacher. Their fused attention kernel, FlashBranch, reads the shared history and each forecast's own tokens in one pass, yielding up to 2.9x speedups for sampling with Chronos-T5 and 23x for scenario forecasting with TimesFM 3.0. Timestral matches full-attention accuracy within 0.7% on 14 long-history tasks at 4.5 to 10.2 times the speed without fine-tuning, and code is released on GitHub.",
+  "brief_source": "afa7d2425bf9d81a",
+  "written_at": "2026-12-22T07:10:25.056957+00:00"
+ },
  "127a1815c1820808": {
   "brief": "The paper argues that plain looped Transformers lack explicit control over what to keep or update between iterations, which causes residual states to blow up. It proposes Spinner, which adds three components: slot memories updated with a GRU, pointers implemented as masked cross-attention that steer memory slots toward distinct representations, and controllers that learn layer-wise residual gates. In the LeWorldModel setting, Spinner improves 2D and 3D control success rate by 1.5% to 4.3%, and it stays stable as the planning horizon grows from 5 to 20 and as visual conditions such as noise, brightness, object colors and backgrounds shift, while the baseline degrades substantially. When applied to frozen pretrained LLMs, where only the memory updates and control states are trained, it improves results on three QA benchmarks, whereas plain looping reduces performance.",
   "brief_source": "1ad0ba6eeceeadc0",

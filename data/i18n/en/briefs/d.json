@@ -294,6 +294,11 @@
   "brief_source": "ae3fe20b4104dba6",
   "written_at": "2026-12-09T04:08:42.633257+00:00"
  },
+ "d7cf115b237d401f": {
+  "brief": "The authors address claims that retrieval-augmented language models produce without support from their supplied context. They build on linear probing work for truthfulness and pool each attention head's current-value contributions across response positions into one response-level representation. A linear probe trained on this representation learns an axis that separates hallucinated from grounded responses. Across several RAG hallucination benchmarks and model families, HeadAxis reportedly matches or exceeds strong white-box hallucination detectors. The axes are said to generalize across datasets and to decompose across response tokens without extra supervision, and ablations indicate the approach is robust to alternative design choices.",
+  "brief_source": "0326e0244410e35f",
+  "written_at": "2026-12-22T07:09:56.988380+00:00"
+ },
  "d811b4c4b42e2bb0": {
   "brief": "Uber's weekly AI agent usage grew 7x and weekly requests grew 9.4x between February and August 2026, including non-engineering staff. Uber's figures for the share of code written by agents range from 8% to over 70% because they measure different things, such as code written autonomously versus any pull request an agent touched. A 25% figure for Claude Code commits came from an example the COO gave in a May podcast, not from Uber, and the writer excludes it. The writer also states they build a competing product and flags that bias. The piece closes with a list of what Uber has not published.",
   "brief_source": "8e11bd8d07d1ee0b",
@@ -424,6 +429,11 @@
   "brief_source": "68f8b05fe5a2e13e",
   "written_at": "2026-12-18T02:10:00.377084+00:00"
  },
+ "db93decb60f4db28": {
+  "brief": "The paper addresses GateBreaker-style attacks, which find safety neurons in open-weight MoE models by their coordinates and prune them, raising harmful-request compliance while general capability stays intact. The authors argue that a neuron index is only a label in one post-activation basis, so the basis can be rotated orthogonally without changing the expert's output. FeatureCam uses the attacker's own localization score to choose a rotation that disperses the coordinates that score would flag as safety-bearing, folding the inverse into the down projection. Engineers get a one-time, per-expert weight edit that requires no training, leaves routing unchanged, and preserves the original outputs in exact arithmetic. The paper presents this as, to its knowledge, the first training-free, function-preserving defense against coordinate-level localization of MoE safety neurons.",
+  "brief_source": "e50ebc75581f1454",
+  "written_at": "2026-12-22T07:10:13.664616+00:00"
+ },
  "dba908905c5e2e9e": {
   "brief": "The authors argue that existing learned metrics for text simplification predict absolute targets such as human ratings or reading levels, and they replace this with a preference learning formulation. Their metric, SIMPLE Score (SImplicity Metric via Preference LEarning), needs no reference text and outputs both an interpretable quality score and an uncertainty estimate. According to the reported experiments across several evaluation benchmarks, it agrees more closely with human judgments than earlier metrics and performs well on out-of-domain data. For engineers who evaluate simplification systems, this offers a reference-free option that also reports how confident its scores are.",
   "brief_source": "ffbd77e26c556ac5",
@@ -469,6 +479,11 @@
   "brief_source": "fb929c3ed0bd8cc2",
   "written_at": "2026-12-14T03:12:11.819291+00:00"
  },
+ "dd53404e60ac57c6": {
+  "brief": "The paper introduces GRACE-Bench, which asks coding agents to extend or repair existing Godot 2D game projects, with each task requiring player input, physics, gameplay rules, object lifecycles and visual feedback to work together. Each task is judged by 1,268 executable checks split into gate, behavior and integration layers, so a failure can be traced to the layer where it occurs. Among 12 models, the best resolves 42 of 60 tasks (70.0%). Of 325 submissions that pass all gate and behavior checks, 103 (31.7%) have a measured integration failure, with a task-resampling 95% interval of 24.1 to 39.5%. Those failures span 39 tasks and all 12 models, and removing the ten most frequently failed integration checks still leaves 80 submissions with integration failures.",
+  "brief_source": "48d61706dadb23ed",
+  "written_at": "2026-12-22T07:10:15.414004+00:00"
+ },
  "dd667cf872ba4e93": {
   "brief": "The framework models a RAG pipeline as a Structural Causal Model, where discrete architectural choices such as chunking, retrieval and generator selection define regimes and continuous hyperparameters operate within them. An interaction-aware generalized additive model is used to estimate performance and support counterfactual reasoning over structurally valid configuration changes. Across 315 experimentally generated configurations evaluated on COVID-QA, the estimated effects vary strongly by configuration. Counterfactual analysis of the top-7 alternatives per configuration identifies language model selection, chunking strategy and retrieval strategy as the main sources of estimated improvement, with language model changes giving the largest average gains. Reranker selection shows comparatively limited benefit, so engineers tuning RAG pipelines would focus first on generator, chunking and retrieval choices.",
   "brief_source": "d49f44b4021528ba",
@@ -488,6 +503,11 @@
   "brief": "The paper argues that existing benchmark audits look at single components, while flaws in agent benchmarks can span several parts of the task pipeline. The authors identify examples such as context-erasing errors during compaction that make agents forget their progress, and internet access allowed in tasks that prohibit it. Applying the proposed repairs to the Agents' Last Exam benchmark raises model scores, with a notably larger gain for smaller models. Qwen3.8-27B rises by 8.4 percentage points to 67.4% on Linux tasks in the ALE-Claw harness, matching the GPT-6.1 Terra frontier model's 67.8%. The authors conclude that these findings change how model capabilities should be judged from benchmark results.",
   "brief_source": "db930593329f8d02",
   "written_at": "2026-12-04T03:09:41.734160+00:00"
+ },
+ "dde6be0809463068": {
+  "brief": "The paper proposes VS-Code Bench to measure how well multimodal language-model coding agents turn reasoning into visual output through code such as SVG, Pillow or Blender. The benchmark has 1,373 instances: 523 for image generation and editing, 500 for video generation and editing, and 350 spanning seven pixel-level vision tasks. Coding agents perform well on structured tasks and on style transfer across subjects, and GPT-6.3 Astra with Codex beats specialist models on five of seven pixel-level tasks, though its denoising lead depends on one exact reconstruction. Visual generators still score higher on some appearance and motion metrics, which the authors describe as a gap between precision and realism. For engineers, the work suggests code-based outputs offer traceable, editable control, while generative models remain stronger on realism.",
+  "brief_source": "15528e891a42a07c",
+  "written_at": "2026-12-22T07:10:03.579573+00:00"
  },
  "de47b5950a5edf9d": {
   "brief": "The author replaced their Bash-over-SSH server setup with Pipal Root, a single Go binary that reads one TOML file and compares it with the target machine. The pipal-root plan command lists pending changes without writing anything, while pipal-root apply prints a fresh plan, asks for confirmation, and rechecks each item before changing it. Built-in components can create a non-sudo developer account, install packages such as Git, ripgrep and Neovim, and add version- and checksum-pinned tools, with SSH hardening, a firewall, Tailscale and rootless Docker each toggled by a switch that defaults to off. For SSH changes, the plan output includes the undo steps, since a mistake can lock the operator out. The project changed its intended user on Monday so that a coding agent is now the first operator: it is pointed at the repository and proposes server changes for the user to approve.",
