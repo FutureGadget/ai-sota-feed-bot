@@ -524,6 +524,11 @@
   "brief_source": "b45303994033f1df",
   "written_at": "2026-12-19T23:11:08.389361+00:00"
  },
+ "abef95ae0add9e56": {
+  "brief": "The author found that the TRMNL MCP server's IntegrationsShowTool, called with no arguments, returned an api_key field of type password and an encrypted polling_url in full. The redaction logic only covered the plugin's built-in form schema, so user-defined custom fields were never masked, while the built-in oauth_client_secret was already hidden. Because MCP tool output is written to agent transcripts and sent to model providers, users following TRMNL's AI Agent setup guide could have copied their credentials into logs and third-party services automatically. TRMNL acknowledged the report and deployed a fix, which the author says redacts the fields correctly on retest. Anyone who connected an agent before 5 September 2026 should rotate secrets stored in their plugins, since deleting transcripts does not remove the exposure.",
+  "brief_source": "34e48b3eed950d16",
+  "written_at": "2026-12-22T01:13:26.267273+00:00"
+ },
  "ac02cec1a441a987": {
   "brief": "The work targets a gap where existing systems produce static slide appearance or non-interactive videos, while the proposed approach yields live HTML decks that speakers and audiences can control. The authors found frontier models often leave out requested runtime behaviors in their first outputs, so they built LiveDeck, an agentic framework that records full authoring trajectories with browser feedback to create the LiveDeck-SFT-8k dataset. A compact 9B open-weight model was fine-tuned on these trajectories, and on-policy self-distillation (OPSD) was added to carry stage-end revision knowledge into earlier authoring decisions. On the new LiveDeckBench, which tests animations and interactions through live browser execution and multiplicatively combines static and dynamic quality, the 9B model with OPSD uses 16.1% fewer authoring turns than SFT and raises its Total score from 50.3 to 54.5. The benchmark results also show a substantial gap between static appearance and runtime behavior across leading LLMs.",
   "brief_source": "96175d1d375d5258",
