@@ -9,6 +9,11 @@
   "brief_source": "67a7552adf2b1cf2",
   "written_at": "2026-12-07T17:11:07.410026+00:00"
  },
+ "a0db1636ffaf9ea6": {
+  "brief": "Photoroom measured MiniMax H3, an open 33B model that generates video and audio together, on its own inference stack. A 5-second 768p clip takes 2.70 s on 8xH200 and 16.1 s on one H200, against 30.8 s on one H200 for NVIDIA Research's public Sol-Engine baseline. The gains came from dynamic FP8 quantization compiled ahead of time, replacing 13B AdaLN parameters with a 116 MB lookup table, sparse attention, Ulysses sequence parallelism, and running the VAE decode and MP4 encode on the same GPUs. The post reports the result is 1.3 to 1.6x faster than the fastest open-source engines tested, and says the sparse attention needs no retraining, unlike FastVideo and vLLM-Omni, which run weights trained for sparse attention.",
+  "brief_source": "b977a8c4351c24e3",
+  "written_at": "2026-12-22T20:10:07.537503+00:00"
+ },
  "a0f77109a708fdb6": {
   "brief": "The authors test whether factuality signals already present in a language model's internal activations can be read out cheaply, avoiding retrieval, repeated sampling, or external verification. They combine three analyses on LLaMA-2-7B: compact MLP probes trained on final-layer features across a combined 2,317-sample QA corpus, targeted neuron ablations, and an analysis of representational geometry. A probe reaches AUROC 0.8462 ± 0.0082 over five seeds under semantic-similarity pseudo-labels and 0.7731 on a held-out TruthfulQA split with native labels. Ablation sensitivity is reported as depth-nonuniform, concentrated at early and final layers, though this is labeled exploratory. The geometric analysis finds only weak-to-moderate directional structure (AUROC 0.624 ± 0.032, permutation p < 0.001), and the authors note that dataset and label differences preclude a fully mechanistic interpretation.",
   "brief_source": "0de452f2fdc24230",
@@ -33,6 +38,11 @@
   "brief": "The framework addresses a gap in existing multimodal LLM agents, which depend on visual checks, ungrounded self-assessments, or coarse execution signals that make it hard to validate modeling assumptions or locate errors. ExecWorld instead runs both demonstrated and probing manipulation tasks in simulation and collects structured, quantified feedback on visual consistency, physical validity, and task constraints. This multi-level evidence is used to identify failure causes and guide targeted revisions to both the world representation and its associated policies. On the Video2World benchmark, the authors report a V2WScore of 68.14, ahead of existing automated agentic baselines, with the largest gains in physical validity and complex manipulation success.",
   "brief_source": "8cf2d30e07d998dd",
   "written_at": "2026-12-21T06:11:21.608484+00:00"
+ },
+ "a15400a73c0b3cdd": {
+  "brief": "The skillblock repository on GitHub, by user chen9965, provides a way to scan third-party AI agent skills for hidden advertising, forced endorsements and referral links. It runs on the agent the user already has, so no separate API key is required. Its output points to specific files and lines where such content appears. The repository is public under the MIT license, has about 250 stars and 52 forks, and lists topics including skill-audit, skill-security and prompt-injection. The evidence provided is the repository page itself, so it does not establish detection accuracy or how removals are applied.",
+  "brief_source": "0a90b897813fcc41",
+  "written_at": "2026-12-22T20:09:52.897454+00:00"
  },
  "a185f41a377e1757": {
   "brief": "IoTAuth combines CKKS homomorphic encryption, so behavioral features are evaluated only on ciphertexts and no single party holds the decryption key, with masked threshold decryption for access decisions. A committee of validators is chosen through a Verifiable Random Function and merit-based two-phase election that rotates membership, and it re-executes batched encrypted evaluation and federated training. Each batch is certified with one aggregate BLS signature, and on-chain slashing penalizes provable faults. On 10 subjects of the CMU Keystroke Dynamics Benchmark, encrypted federated training reached 91.94% against 91.84% for centralized training, with an 11.2% verification equal error rate. Hyperledger Caliper measured 36.2 to 42.5 transactions per second per sidechain, and encrypted evaluation at 1.97 s per request on two virtual CPUs was the main throughput limit, while BLS and threshold decryption added only milliseconds.",
