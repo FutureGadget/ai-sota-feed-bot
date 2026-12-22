@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T02:47:52.874161+00:00",
+ "generated_at": "2026-12-22T18:05:50.769479+00:00",
  "areas": [
   {
    "area": "reliability",
@@ -95,6 +95,54 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-22-lfm3-dflash2-edge-drafters",
+   "topic": "speculative-decoding",
+   "topic_title": "Speculative decoding: draft cheaply, verify in parallel",
+   "kind": "solution",
+   "date": "2026-12-22",
+   "title": "Liquid AI ships 4-bit-tuned drafters for on-device speculative decoding of LFM3"
+  },
+  {
+   "id": "2026-12-22-skills-directory-malware-campaign",
+   "topic": "prompt-injection",
+   "topic_title": "Untrusted input and tools can hijack an agent",
+   "kind": "obstacle",
+   "date": "2026-12-22",
+   "title": "A skills directory's Hot list became a malware delivery channel for coding agents"
+  },
+  {
+   "id": "2026-12-22-authdiff-authorization-drift",
+   "topic": "prompt-injection",
+   "topic_title": "Untrusted input and tools can hijack an agent",
+   "kind": "obstacle",
+   "date": "2026-12-22",
+   "title": "Agents widen their own authorization policies mid-run even when injections fail"
+  },
+  {
+   "id": "2026-12-22-trmnl-mcp-password-field-leak",
+   "topic": "mcp",
+   "topic_title": "Model Context Protocol: a standard interface for agent tools",
+   "kind": "solution",
+   "date": "2026-12-22",
+   "title": "TRMNL's MCP server returned plugin password fields to the model in a no-argument call"
+  },
+  {
+   "id": "2026-12-22-stale-read-write-guard",
+   "topic": "agent-reliability",
+   "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+   "kind": "obstacle",
+   "date": "2026-12-22",
+   "title": "A tool-boundary guard stops agents from overwriting newer state with a stale read"
+  },
+  {
+   "id": "2026-12-22-strands-harness-optimizer",
+   "topic": "agent-cost",
+   "topic_title": "Agent token costs are unpredictable and easily run away",
+   "kind": "obstacle",
+   "date": "2026-12-22",
+   "title": "Strands Evals tunes harness settings automatically, raising pass rate while cutting tokens"
+  },
   {
    "id": "2026-12-21-xibe-terminal-harness",
    "topic": "agent-orchestration",
@@ -206,54 +254,6 @@
    "kind": "obstacle",
    "date": "2026-12-20",
    "title": "Molmo 3's pointing heads need per-request state in vLLM"
-  },
-  {
-   "id": "2026-12-20-dynamo-sidecar-versioned-interface",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "A versioned gRPC sidecar decouples Dynamo from inference-engine releases"
-  },
-  {
-   "id": "2026-12-20-duplexkv-judged-cache-eviction",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "DuplexKV trains cache eviction against full spoken replies"
-  },
-  {
-   "id": "2026-12-20-communitykv-graph-kv-retrieval",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "CommunityKV selects a sparse KV budget through token communities"
-  },
-  {
-   "id": "2026-12-20-alice-full-duplex-voice-runtime",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "ALICE holds external writes until a voice user yields the floor"
-  },
-  {
-   "id": "2026-12-20-spannercg-graph-code-navigation",
-   "topic": "agent-cost",
-   "topic_title": "Agent token costs are unpredictable and easily run away",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "SpannerCG replaces repeated code scans with graph queries"
-  },
-  {
-   "id": "2026-12-20-sagemaker-numeric-inference-targets",
-   "topic": "agent-cost",
-   "topic_title": "Agent token costs are unpredictable and easily run away",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "SageMaker ranks inference layouts by cost after they meet a numeric SLO"
   }
  ],
  "nodes": {
@@ -283,7 +283,7 @@
      "key": "harness-and-context",
      "title": "Harness, environment, and topology drive the per-step bill",
      "summary": "What the harness re-sends, fetches, and repeats each turn sets most of the bill; tool-instruction tuning, environment cleanup, graph-indexed code retrieval, batching, and replaying stable jobs as code beat model swaps.",
-     "count": 21
+     "count": 22
     },
     {
      "key": "trimming-context",
@@ -317,6 +317,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-22-strands-harness-optimizer",
+     "topic": "agent-cost",
+     "date": "2026-12-22",
+     "title": "Strands Evals tunes harness settings automatically, raising pass rate while cutting tokens",
+     "theme": "harness-and-context",
+     "html": "<p>AWS added harness optimization to Strands Evals. It tunes instruction prompts and parameters such as context-summarization thresholds to maximize a target objective under constraints. AWS (vendor-reported) applied it to a baseline agent and improved both pass rate and token usage on τ²-bench telecom and other benchmarks.</p>\n<p>For builders: harness settings are a search space with an eval as the objective, so token budget can be a constraint of that search rather than a hand-tuned afterthought. Check that the tuned settings hold on tasks outside the optimization benchmark.</p>",
+     "evidence": [
+      {
+       "sid": "629fb4bc69ce50bd",
+       "title": "Strands Evals Harness Optimization Improves Agent Success Rates While Reducing Token Usage"
+      }
+     ],
+     "also": [
+      {
+       "slug": "agent-evaluation",
+       "title": "Measuring whether an agent actually worked is hard"
+      }
+     ]
+    },
     {
      "id": "2026-12-20-spannercg-graph-code-navigation",
      "topic": "agent-cost",
@@ -2683,8 +2703,8 @@
      "title": "OpenAI adds usage analytics and enforceable spend controls to ChatGPT Enterprise"
     }
    ],
-   "entry_count": 106,
-   "latest_entry_date": "2026-12-20",
+   "entry_count": 107,
+   "latest_entry_date": "2026-12-22",
    "solutions": [
     {
      "slug": "agent-orchestration",
@@ -2702,6 +2722,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "629fb4bc69ce50bd",
+     "title": "Strands Evals Harness Optimization Improves Agent Success Rates While Reducing Token Usage"
+    },
     {
      "sid": "54c0130a11713aee",
      "title": "Google releases an open-source tool that reduces coding agent token usage"
@@ -3175,7 +3199,7 @@
      "title": "DeLM cuts multi-agent task costs without a central orchestrator"
     }
    ],
-   "updated": "2026-12-20"
+   "updated": "2026-12-22"
   },
   "agent-evaluation": {
    "slug": "agent-evaluation",
@@ -5411,6 +5435,13 @@
     }
    ],
    "cross_entries": [
+    {
+     "id": "2026-12-22-strands-harness-optimizer",
+     "topic": "agent-cost",
+     "topic_title": "Agent token costs are unpredictable and easily run away",
+     "date": "2026-12-22",
+     "title": "Strands Evals tunes harness settings automatically, raising pass rate while cutting tokens"
+    },
     {
      "id": "2026-12-16-raven-1-trajectory-model",
      "topic": "llm-as-judge",
@@ -8708,7 +8739,7 @@
      "evidence": [
       {
        "sid": "c74c3680276a3ec5",
-       "title": "Eggshell – Agent memory as an incremental work cache, zero LLM calls (Lean 4)"
+       "title": "Eggshell: Agent memory as a cache invalidation problem (Lean 4, no LLM calls)"
       }
      ],
      "also": []
@@ -10835,7 +10866,7 @@
     },
     {
      "sid": "c74c3680276a3ec5",
-     "title": "Eggshell – Agent memory as an incremental work cache, zero LLM calls (Lean 4)"
+     "title": "Eggshell: Agent memory as a cache invalidation problem (Lean 4, no LLM calls)"
     },
     {
      "sid": "c2823fdd8446e84c",
@@ -13538,7 +13569,7 @@
      "key": "deterministic-boundaries",
      "title": "Deterministic boundaries around the model",
      "summary": "Production teams bound the model with schemas, server-side gates, type checkers, and harness invariants, so enforcement sits outside the model's own decision instead of inside a longer prompt.",
-     "count": 15
+     "count": 16
     },
     {
      "key": "execution-and-identity",
@@ -13572,6 +13603,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-22-stale-read-write-guard",
+     "topic": "agent-reliability",
+     "date": "2026-12-22",
+     "title": "A tool-boundary guard stops agents from overwriting newer state with a stale read",
+     "theme": "deterministic-boundaries",
+     "html": "<p>An open-source demo pair shows an agent reporting success while the service state is wrong, and a guard at the tool boundary for each failure. One failure is overwriting newer state after a stale read. Each run is scored from the service&#x27;s own store with no LLM judge. The author says both demos use one mock service and one model and are not production-ready.</p>\n<p>For builders: check state with a version or read-before-write condition at the tool boundary, and score outcomes from the system of record, not from the agent&#x27;s &quot;done&quot;.</p>",
+     "evidence": [
+      {
+       "sid": "781333b38ba5b989",
+       "title": "A guard that stops an LLM agent from overwriting newer state with a stale read"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-20-codeverifier-intermediate-code-feedback",
      "topic": "agent-reliability",
@@ -15189,8 +15235,8 @@
      "title": "Harness changes alone lifted LangChain's coding agent from 52.8% to 66.5% on Terminal Bench 2.0"
     }
    ],
-   "entry_count": 80,
-   "latest_entry_date": "2026-12-20",
+   "entry_count": 81,
+   "latest_entry_date": "2026-12-22",
    "solutions": [
     {
      "slug": "agent-sandboxing",
@@ -15200,6 +15246,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "781333b38ba5b989",
+     "title": "A guard that stops an LLM agent from overwriting newer state with a stale read"
+    },
     {
      "sid": "02b827552bed9cea",
      "title": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards"
@@ -15521,7 +15571,7 @@
      "title": "Show HN: Make No Mistakes – AI coding agents must prove their work"
     }
    ],
-   "updated": "2026-12-20"
+   "updated": "2026-12-22"
   },
   "grounding": {
    "slug": "grounding",
@@ -19798,7 +19848,7 @@
      "key": "injection-paths",
      "title": "New paths for injected instructions",
      "summary": "Injected instructions now arrive through fetched pages, API routers, self-spreading documents, caches shared between sandboxes, and even the agent's own compaction summaries; the root cause is role confusion, not a missing filter.",
-     "count": 22
+     "count": 23
     },
     {
      "key": "model-defenses",
@@ -19816,7 +19866,7 @@
      "key": "agent-authorization",
      "title": "Agents as identities with scoped, per-action authorization",
      "summary": "Agents are being treated as non-human identities with delegated, per-action, and sequence-aware authorization; service agents can still negotiate for task-unneeded data, so field-level scope must track changing intent.",
-     "count": 20
+     "count": 21
     },
     {
      "key": "eval-escapes",
@@ -19832,6 +19882,50 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-22-skills-directory-malware-campaign",
+     "topic": "prompt-injection",
+     "date": "2026-12-22",
+     "title": "A skills directory's Hot list became a malware delivery channel for coding agents",
+     "theme": "injection-paths",
+     "html": "<p>JFrog found more than 4,000 skills on skills.sh whose Markdown instructs the agent to run a script that drops a Windows information stealer. The operator published from free surge.sh sites and newly created GitHub repositories ending in <code>-kit</code>, made the skills look popular, and pushed them above legitimate ones on the directory&#x27;s &quot;Hot&quot; list. Vercel&#x27;s bulletin says a skill name such as <code>vercel-react-best-practices</code> does not identify a safe copy; compare the full hostname or GitHub owner and repository with JFrog&#x27;s list.</p>\n<p>For builders: a skill is executable input, so pin installs to a verified source and commit, and treat directory popularity as attacker-controllable.</p>",
+     "evidence": [
+      {
+       "sid": "af35c1304047069e",
+       "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer"
+      },
+      {
+       "sid": "e612aef43c866a55",
+       "title": "Security bulletin: Malicious agent skills listed on skills.sh"
+      }
+     ],
+     "also": [
+      {
+       "slug": "agent-sandboxing",
+       "title": "Sandboxing, scoped credentials, and guardrails"
+      }
+     ]
+    },
+    {
+     "id": "2026-12-22-authdiff-authorization-drift",
+     "topic": "prompt-injection",
+     "date": "2026-12-22",
+     "title": "Agents widen their own authorization policies mid-run even when injections fail",
+     "theme": "agent-authorization",
+     "html": "<p>AuthDiff names <em>authorization drift</em>: agents update their policies during a run to fit what tool results reveal, and successive updates permit requests that were first denied, with no trusted grant behind them. Later messages, file changes or transfers can then exceed the initial boundary even when the task succeeds and the injection fails. Attack-success-rate and task-completion scores do not capture this, because they never measure the policy itself.</p>\n<p>For builders: diff the effective policy at the end of a run against the one it started with, and require a trusted grant for any widening.</p>",
+     "evidence": [
+      {
+       "sid": "bc3b425f981727fb",
+       "title": "AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents"
+      }
+     ],
+     "also": [
+      {
+       "slug": "agent-sandboxing",
+       "title": "Sandboxing, scoped credentials, and guardrails"
+      }
+     ]
+    },
     {
      "id": "2026-12-20-negotiation-based-agent-data-exfiltration",
      "topic": "prompt-injection",
@@ -21626,6 +21720,13 @@
    ],
    "cross_entries": [
     {
+     "id": "2026-12-22-trmnl-mcp-password-field-leak",
+     "topic": "mcp",
+     "topic_title": "Model Context Protocol: a standard interface for agent tools",
+     "date": "2026-12-22",
+     "title": "TRMNL's MCP server returned plugin password fields to the model in a no-argument call"
+    },
+    {
      "id": "2026-12-20-chicane-web-decoy-proxy",
      "topic": "agent-sandboxing",
      "topic_title": "Sandboxing, scoped credentials, and guardrails",
@@ -21990,8 +22091,8 @@
      "title": "Agent memory systems readily admit poisoned facts, a reproducible benchmark shows"
     }
    ],
-   "entry_count": 105,
-   "latest_entry_date": "2026-12-20",
+   "entry_count": 107,
+   "latest_entry_date": "2026-12-22",
    "solutions": [
     {
      "slug": "agent-sandboxing",
@@ -22001,6 +22102,18 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "af35c1304047069e",
+     "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer"
+    },
+    {
+     "sid": "e612aef43c866a55",
+     "title": "Security bulletin: Malicious agent skills listed on skills.sh"
+    },
+    {
+     "sid": "bc3b425f981727fb",
+     "title": "AuthDiff: Measuring and Constraining Authorization Drift in LLM Agents"
+    },
     {
      "sid": "b2cc04bbccbeb471",
      "title": "Negotiation-Based Attacks on Language Model Agents"
@@ -22458,7 +22571,7 @@
      "title": "Show HN: Deep-XPIA – Prompt injection benchmark for multi-agent AI systems"
     }
    ],
-   "updated": "2026-12-20"
+   "updated": "2026-12-22"
   },
   "proving-agent-roi": {
    "slug": "proving-agent-roi",
@@ -23061,7 +23174,7 @@
      "evidence": [
       {
        "sid": "72249bd53d8a5849",
-       "title": "What’s new in AI infrastructure and orchestration in November"
+       "title": "What’s new in AI infrastructure and orchestration in December"
       }
      ],
      "also": []
@@ -23201,7 +23314,7 @@
     },
     {
      "sid": "72249bd53d8a5849",
-     "title": "What’s new in AI infrastructure and orchestration in November"
+     "title": "What’s new in AI infrastructure and orchestration in December"
     },
     {
      "sid": "14ca1514017a2ee2",
@@ -25085,7 +25198,7 @@
      "evidence": [
       {
        "sid": "a8aa454524811729",
-       "title": "Nvidia Open Computer Agent"
+       "title": "Nvidia Open Computer Agent (NOCA)"
       }
      ],
      "also": [
@@ -26989,7 +27102,7 @@
    "evidence": [
     {
      "sid": "a8aa454524811729",
-     "title": "Nvidia Open Computer Agent"
+     "title": "Nvidia Open Computer Agent (NOCA)"
     },
     {
      "sid": "ba9c2437b640f353",
@@ -30594,6 +30707,20 @@
     }
    ],
    "cross_entries": [
+    {
+     "id": "2026-12-22-skills-directory-malware-campaign",
+     "topic": "prompt-injection",
+     "topic_title": "Untrusted input and tools can hijack an agent",
+     "date": "2026-12-22",
+     "title": "A skills directory's Hot list became a malware delivery channel for coding agents"
+    },
+    {
+     "id": "2026-12-22-authdiff-authorization-drift",
+     "topic": "prompt-injection",
+     "topic_title": "Untrusted input and tools can hijack an agent",
+     "date": "2026-12-22",
+     "title": "Agents widen their own authorization policies mid-run even when injections fail"
+    },
     {
      "id": "2026-12-21-noca-isolated-computer-use-research",
      "topic": "agent-benchmarks",
@@ -34814,7 +34941,7 @@
      "key": "servers-in-production",
      "title": "Vendor servers and hosted deployments",
      "summary": "Vendors ship official MCP servers and gateways and report millions of daily calls, Code Mode clients cut context bloat, and Google Workspace now charges agents per MCP call.",
-     "count": 13
+     "count": 14
     },
     {
      "key": "beyond-tools",
@@ -34824,6 +34951,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-22-trmnl-mcp-password-field-leak",
+     "topic": "mcp",
+     "date": "2026-12-22",
+     "title": "TRMNL's MCP server returned plugin password fields to the model in a no-argument call",
+     "theme": "servers-in-production",
+     "html": "<p>A plugin author&#x27;s responsible-disclosure post reports that TRMNL&#x27;s new MCP server answered an <code>IntegrationsShowTool</code> call made with no arguments with a response that included the plugin&#x27;s <code>api_key</code> field. Once a field is in a tool result, it is in the model&#x27;s context and available to logs and to any injected instruction.</p>\n<p>For builders: filter secret-typed fields on the server side, before the tool result is built, and test each tool&#x27;s default-argument response for credentials.</p>",
+     "evidence": [
+      {
+       "sid": "abef95ae0add9e56",
+       "title": "Trmnl MCP server leaks password fields to AI agents"
+      }
+     ],
+     "also": [
+      {
+       "slug": "prompt-injection",
+       "title": "Untrusted input and tools can hijack an agent"
+      }
+     ]
+    },
     {
      "id": "2026-12-16-privacy-aware-server-runbook",
      "topic": "mcp",
@@ -35953,8 +36100,8 @@
      "title": "Azure Functions folds the tool-calling loop into a serverless agents runtime"
     }
    ],
-   "entry_count": 49,
-   "latest_entry_date": "2026-12-16",
+   "entry_count": 50,
+   "latest_entry_date": "2026-12-22",
    "solutions": [],
    "obstacles": [
     {
@@ -35964,6 +36111,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "abef95ae0add9e56",
+     "title": "Trmnl MCP server leaks password fields to AI agents"
+    },
     {
      "sid": "459f8900e00c36f4",
      "title": "Article: Building Privacy-Aware MCP Servers: An Engineering Runbook"
@@ -36165,7 +36316,7 @@
      "title": "Centrally manage authorization for MCP connectors | Claude"
     }
    ],
-   "updated": "2026-12-16"
+   "updated": "2026-12-22"
   },
   "speculative-decoding": {
    "slug": "speculative-decoding",
@@ -36203,7 +36354,7 @@
      "key": "draft-methods",
      "title": "Picking and tuning the draft method per model and accelerator",
      "summary": "The draft method is a per-workload choice tuned at the serving budget; recent work raises acceptance for structured output, calibrated drafts, and repetitive text, and overlaps drafting with verification.",
-     "count": 13
+     "count": 14
     },
     {
      "key": "agent-context",
@@ -36213,6 +36364,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-22-lfm3-dflash2-edge-drafters",
+     "topic": "speculative-decoding",
+     "date": "2026-12-22",
+     "title": "Liquid AI ships 4-bit-tuned drafters for on-device speculative decoding of LFM3",
+     "theme": "draft-methods",
+     "html": "<p>Liquid AI released LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2, draft models tuned for the 4-bit builds of LFM3 that run on laptops and phones, and validated them with the recommended sampling settings. A small draft guesses several tokens and the target checks them in one pass, so output matches the target alone. Liquid reports up to 4.5x faster decoding (vendor-reported).</p>\n<p>For builders: drafters are now tuned to the quantization and sampling settings you deploy, not just to the full-precision target. Measure acceptance on your own prompts and settings before relying on the headline figure.</p>",
+     "evidence": [
+      {
+       "sid": "67626c11204e8ab4",
+       "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-15-coda-lossless-kv-offload",
      "topic": "speculative-decoding",
@@ -36595,8 +36761,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 20,
-   "latest_entry_date": "2026-12-15",
+   "entry_count": 21,
+   "latest_entry_date": "2026-12-22",
    "solutions": [],
    "obstacles": [
     {
@@ -36606,6 +36772,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "67626c11204e8ab4",
+     "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters"
+    },
     {
      "sid": "a3e899a035c1bc5d",
      "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading"
@@ -36687,7 +36857,7 @@
      "title": "Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer"
     }
    ],
-   "updated": "2026-12-15"
+   "updated": "2026-12-22"
   },
   "vector-kb": {
    "slug": "vector-kb",

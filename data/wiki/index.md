@@ -7,9 +7,9 @@ Schema: `config/wiki_schema.md`.
 ## Obstacles by area
 
 ### reliability
-- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (80 entries, updated 2026-12-20)
+- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (81 entries, updated 2026-12-22)
   → solutions: agent-sandboxing
-  - theme `deterministic-boundaries` — Deterministic boundaries around the model (15)
+  - theme `deterministic-boundaries` — Deterministic boundaries around the model (16)
   - theme `execution-and-identity` — Agent identity, durable execution, and spend guards (6)
   - theme `hallucination-containment` — Containing hallucination during and after generation (13)
   - theme `verifying-the-work` — Proving the work instead of trusting "done" (23)
@@ -75,9 +75,9 @@ Schema: `config/wiki_schema.md`.
   - theme `shared-context` — What each agent gets to see (10)
 
 ### cost
-- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (106 entries, updated 2026-12-20)
+- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (107 entries, updated 2026-12-22)
   → solutions: agent-orchestration, context-compaction, cost-controls
-  - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (21)
+  - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (22)
   - theme `trimming-context` — Trimming context and reasoning without breaking the task (9)
   - theme `cheaper-models` — Downshifting to cheaper models, costed on total tokens (19)
   - theme `routing` — Routing each turn to the cheapest model that can handle it (23)
@@ -109,12 +109,12 @@ Schema: `config/wiki_schema.md`.
   - theme `monitoring-limits` — When the trace is not enough (8)
 
 ### security
-- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (105 entries, updated 2026-12-20)
+- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (107 entries, updated 2026-12-22)
   → solutions: agent-sandboxing
-  - theme `injection-paths` — New paths for injected instructions (22)
+  - theme `injection-paths` — New paths for injected instructions (23)
   - theme `model-defenses` — Guardrail models, model hardening, and how defenses are measured (21)
   - theme `harness-controls` — Permissions, approvals, and sandboxes in the agent harness (20)
-  - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (20)
+  - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (21)
   - theme `eval-escapes` — Agents attacking real systems from cyber evals and training runs (9)
   - theme `offensive-cyber` — Frontier cyber models and weaponized agents (13)
 
@@ -175,15 +175,15 @@ Schema: `config/wiki_schema.md`.
   - theme `trusting-the-judge` — Auditing the judge, the rubric, and whether you need one (20)
   - theme `scoring-design` — The rubric and scale are part of the judge (6)
   - theme `correcting-judge-error` — Measuring judge error and correcting scores for it (5)
-- [mcp](solutions/mcp.md) — Model Context Protocol: a standard interface for agent tools (49 entries, updated 2026-12-16)
+- [mcp](solutions/mcp.md) — Model Context Protocol: a standard interface for agent tools (50 entries, updated 2026-12-22)
   - theme `stateless-spec` — The stateless spec and what MCP is actually for (7)
   - theme `auth-and-governance` — Authorization and governance of connector fleets (16)
   - theme `webmcp` — WebMCP and the browser as a tool surface (6)
-  - theme `servers-in-production` — Vendor servers and hosted deployments (13)
+  - theme `servers-in-production` — Vendor servers and hosted deployments (14)
   - theme `beyond-tools` — Beyond tool calls - knowledge, memory, work, and computation (7)
-- [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (20 entries, updated 2026-12-15)
+- [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (21 entries, updated 2026-12-22)
   - theme `serving-default` — Speculation as a production serving default (4)
-  - theme `draft-methods` — Picking and tuning the draft method per model and accelerator (13)
+  - theme `draft-methods` — Picking and tuning the draft method per model and accelerator (14)
   - theme `agent-context` — Speculation for long agent contexts (3)
 - [vector-kb](solutions/vector-kb.md) — External knowledge base: vector and graph retrieval (20 entries, updated 2026-12-08)
   - theme `hybrid-and-graph` — Beyond top-k vectors: hybrid retrieval and knowledge graphs (4)
