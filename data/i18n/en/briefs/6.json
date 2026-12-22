@@ -224,6 +224,11 @@
   "brief_source": "e1c4e617587ef40b",
   "written_at": "2026-12-22T01:13:29.880382+00:00"
  },
+ "6494c844ba15ea2d": {
+  "brief": "The Field Map's support chat sends customer messages to a small model running llama-server on a Mac mini, with keyword rules as a fallback when the model is unreachable or slow. The fallback worked so well that customers received sensible replies while the model was down, and nothing alerted the owner. The owner found the problem only by timing replies, which came back in about 140 milliseconds instead of the 0.5 to 1.3 seconds a model reply takes. The server had been started by hand, so it stopped when the Mac slept and nothing restarted it. The fix was to disable automatic sleep, enable restart after power failure, and run llama-server as a launchd LaunchAgent with KeepAlive. A second problem was a Kubernetes EndpointSlice pointing at the Mac's Wi-Fi address instead of its Ethernet address, which produced a \"No route to host\" error.",
+  "brief_source": "fbc486f11df63050",
+  "written_at": "2026-12-22T04:11:11.663297+00:00"
+ },
  "64df0e6fd880cfab": {
   "brief": "The MTTV-FLP Core repository provides open-source building blocks aimed at stopping retry storms, infinite loops and error cascades in multi-agent AI systems. Its B-Gate is a hysteresis membrane written in 79 effective lines of C, using no allocations and between 56 and 424 bytes of state depending on the variant. The project also includes a Belnap-Dunn four-valued logic component and a porous quorum routing scheme, MPVR, which the authors report uses 64.9% less energy than Raft on 5 nodes over 100 rounds with a fault injected at round 50. The authors describe the work as a conceptual reference implementation that is falsifiable and has not been validated by an industrial benchmark. A 30-second test script is provided, and the archive is citable as version 1.2.1 under a DOI.",
   "brief_source": "543f4b1d08ba68bb",
