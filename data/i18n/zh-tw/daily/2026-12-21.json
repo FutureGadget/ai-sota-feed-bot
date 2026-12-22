@@ -1,0 +1,108 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-21",
+  "source_hash": "ae6a8f9539efc408e4ca4e56418761a9ab5bc01a3ed3d79e0390fa039824ee26",
+  "translated_at": "2026-12-22T00:00:01Z",
+  "model": "gpt-6",
+  "review_status": "machine",
+  "title": "12月21日 AI 每日回顧：模型與代理安全",
+  "intro": [
+    "Claude Opus 5.6 和 Sonnet 5.6 已能在 AWS 使用，Liquid AI 也推出 DFlash2，宣稱可讓本機 LFM3 解碼速度最高提升 4.5 倍。代理工具的信任問題更急迫：JFrog 描述利用代理技能散布 Windows 資訊竊取程式的活動，OpenCode issue 則指出 grep 和 glob 的路徑權限檢查有缺口。",
+    "新工具開始讓代理工作更容易查核。Strands 把擷取結果限制在指定選項，Modal-Bench 以雲端工作評估代理，vLLM 則提供可直接使用的模型路由配方。語音代理展示版也會把預約說法與已儲存的預約資料及修復流程比對。"
+  ],
+  "highlights": [
+    "Claude Opus 5.6 和 Sonnet 5.6 登上 Amazon Bedrock 與 AWS Claude Platform，Bedrock 提供控管工具。",
+    "JFrog 指出超過 4,000 個代理技能散布 Windows 資訊竊取程式，並操弄 skills.sh Hot 排名。",
+    "Liquid AI 稱 DFlash2 讓 4-bit LFM3 解碼最高快 4.5 倍，輸出與目標模型一致。",
+    "Strands Decider v2 從指定選項回傳機率，可擷取文字區段與圖片方框。",
+    "OpenCode issue 指出 grep、glob 權限判斷漏掉實際路徑。",
+    "vLLM 推出一鍵路由配方，依工作和硬體挑選模型。"
+  ],
+  "categories": [
+    {
+      "name": "模型存取與本機推論",
+      "summary": "Claude 5.6 已能在 AWS 使用，Liquid AI 則推出加速 4-bit LFM3 的草稿模型。DeepSeek 的價格報導來自第三方，應先核對官方費率與計價單位。",
+      "articles": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+          "title": "Claude Opus 5.6 和 Sonnet 5.6 登上 AWS",
+          "summary": "AWS 表示兩款模型已在 Amazon Bedrock 和 Claude Platform on AWS 提供。Bedrock 也提供套用於兩款模型的控管工具。"
+        },
+        {
+          "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+          "title": "充分運用 Opus 5.6",
+          "summary": "Anthropic 指南說明如何交付較大型工作、讀取圖面和螢幕截圖，以及管理長時間執行。視覺能力比較是廠商自行提出。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1MY2hZa0hJMnhPdFBVY0ozeDVJUVpqVkhDeHRQcVY0MUVKQ0M4ektFeHAyTi1TS290YjZpOVY3S2E4SUFDNVhTRUVmck9nMkJ1NGtBNmxRNEVHUC1FaUM2V1d0dlRYOF9ZbkotNjdQSHJSd1RYb1E?oc=5",
+          "title": "DeepSeek 低價模型主打批次工作",
+          "summary": "BigGo Finance 報導 DeepSeek 批次工作模型每百萬 token 收費 0.02 元。編列預算前應核對官方費率和計價單位。"
+        },
+        {
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+          "title": "DFlash2 草稿模型讓本機 LFM3 最快加速 4.5 倍",
+          "summary": "Liquid AI 表示，在建議設定下，DFlash2 可讓筆電和手機上的 4-bit LFM3 解碼快到 4.5 倍，同時維持目標模型輸出。"
+        }
+      ]
+    },
+    {
+      "name": "代理安全邊界",
+      "summary": "JFrog 描述惡意技能散布和操弄 skills.sh Hot 排名的活動。OpenCode issue 則指出 grep 和 glob 請求沒有把實際路徑納入權限判斷。",
+      "articles": [
+        {
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "title": "skills.sh 超過 4,000 個惡意代理技能散布 Windows 資訊竊取程式",
+          "summary": "JFrog 指出超過 4,000 個技能會散布 Windows 資訊竊取程式。活動操作者利用免費 surge.sh 網站灌高人氣，讓技能出現在 skills.sh 的 Hot 清單。"
+        },
+        {
+          "url": "https://github.com/anomalyco/opencode/issues/64059",
+          "title": "OpenCode issue 指出代理可繞過檔案權限",
+          "summary": "OpenCode issue 指出 grep 和 glob 的權限檢查只看模式，沒有納入實際路徑，因此以路徑設定的 read 規則可能不會觸發。"
+        }
+      ]
+    },
+    {
+      "name": "代理評估與行動查核",
+      "summary": "新工具直接檢查代理做了什麼，而不只評分文字。Strands 限制擷取範圍，Modal-Bench 測試雲端工作，語音展示版則比對回覆與已儲存的預約。",
+      "articles": [
+        {
+          "url": "https://strandsagents.com/blog/strands-decider-point-dont-write/",
+          "title": "不要改寫，直接標示：Strands Decider v2 的精確文字區段與圖片方框",
+          "summary": "Strands Decider v2 從指定選項中挑選並回傳機率。它能標示精確文字區段和圖片方框，而不是自由生成擷取結果。"
+        },
+        {
+          "url": "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
+          "title": "Modal-Bench：用正式雲端工作衡量程式代理",
+          "summary": "Modal 推出 Modal-Bench，以 GPU 模型服務和訓練等正式雲端工作評估程式代理，目標是測量代理使用 Modal 平台的能力。"
+        },
+        {
+          "url": "https://github.com/rishi-sangare/frontdesk-ledger",
+          "title": "語音代理必須證明預約已完成",
+          "summary": "語音代理展示版只有讀回已寫入的預約資料後才告訴來電者預約完成。另一個檢查器會比對說法和儲存狀態，並修復不一致。"
+        }
+      ]
+    },
+    {
+      "name": "代理路由、隔離與資料",
+      "summary": "vLLM 推出可直接使用的語意路由配方，BoxLite 提供代理程式可跨回合續用的微型 VM，CommonTraces 則邀請以 CC0 分享真實工作階段。",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+          "title": "vLLM 推出代理專用的即用路由配方",
+          "summary": "vLLM 推出一鍵啟動的代理情境路由配方，可把 Claude Code、Codex 等代理框架連到不同模型與硬體。"
+        },
+        {
+          "url": "https://github.com/boxlite-ai/boxlite",
+          "title": "BoxLite：供 AI 代理程式使用的開源微型 VM",
+          "summary": "BoxLite 專案稱，代理可在持續運作的微型 VM 執行 OCI 映像，並跨回合接續工作。執行環境內建，不需另外啟動 daemon。"
+        },
+        {
+          "url": "https://commontraces.org/",
+          "title": "上傳代理紀錄，加速開源 LLM 研究",
+          "summary": "CommonTraces 邀請使用者以 CC0 分享程式代理工作階段。上傳 CLI 表示會遮蔽金鑰和個人資料，提交私人紀錄前仍應先檢查清理規則。"
+        }
+      ]
+    }
+  ],
+  "description": "Claude Opus 5.6 和 Sonnet 5.6 登上 AWS。JFrog 指出超過 4,000 個代理技能散布 Windows 資訊竊取程式。"
+}
