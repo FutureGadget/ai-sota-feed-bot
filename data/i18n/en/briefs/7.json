@@ -279,6 +279,11 @@
   "brief_source": "a46ce608ec8068f4",
   "written_at": "2026-12-14T08:11:09.564461+00:00"
  },
+ "781333b38ba5b989": {
+  "brief": "The demo uses a mock calendar service where renaming attendees to invitees causes the agent's old-schema calls to store events with nobody invited, yet the agent still reports success. A guard between the agent and its tools declares postconditions from call arguments, reads the resource back after each mutation, and returns a structured diff on mismatch, blocking a done status while a check fails. Across four silent API changes, the guard fired in every run on three of them and in none on the one where stored state matched the call, with zero false alarms over 50 unchanged-API runs. The guard detects but does not repair the call. Duplicate events created by the model were not caught, since a single-call postcondition cannot see them.",
+  "brief_source": "4da1b30d63afb07f",
+  "written_at": "2026-12-22T05:13:48.003957+00:00"
+ },
  "7873e7949cbd3c00": {
   "brief": "The langgraph 1.3.0 release, which follows 1.2.25, optimizes the StreamMessagesHandler output, subgraph, and v2 streaming paths, and makes stream_mode=messages scan only new input messages. A fix forwards cancel messages through the v3 run stream, and a sync stream waiter no longer takes a max_concurrency worker. Input messages without IDs now receive IDs derived from the run ID. Python 3.10 support is dropped from langgraph, prebuilt, the CLI, and the SDK, so engineers on 3.10 will need to upgrade their interpreter. Dependency bumps include syrupy to 7.0.3, tornado to 6.6.1, and soupsieve to 4.0.",
   "brief_source": "ea91d0b056b695ae",

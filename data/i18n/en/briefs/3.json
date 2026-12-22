@@ -644,6 +644,11 @@
   "brief_source": "ca725037ff117534",
   "written_at": "2026-12-11T06:10:27.430970+00:00"
  },
+ "3f08be0620dd8b85": {
+  "brief": "The work addresses the limitation that latent video diffusion models cannot produce output sharper than their separately trained autoencoder can reconstruct. Rather than training a pixel-space model from scratch, which is slow to learn semantics and very costly, the authors fine-tune the pretrained MiniMax-H3 latent model. Their Pixel Perceiver swaps out the autoencoder and patch embedding and compresses video patches across time into one order-invariant content token for appearance plus a few time-anchored motion tokens per spatial position. The token count does not depend on video length, and the backbone's native token layout is kept. The fine-tuned model scores 84.78 on VBench, ahead of the encoder-free PixelUMM and on par with its latent counterpart in visual quality, with better prompt alignment.",
+  "brief_source": "89ee40144058e77f",
+  "written_at": "2026-12-22T05:13:55.081372+00:00"
+ },
  "3f08ccc74aafeeb3": {
   "brief": "Diffusion large language models generate answers through iterative denoising, so a wrong answer on one trajectory can be avoided on another. On SimpleQA with the Dream model, the reference answer was still latently reachable for 15.04% of default errors at a candidate depth of 20. The authors observe that factual errors are easier to detect late in denoising, when corrective interventions have become less effective. ReTrace uses late-stage evidence from earlier runs to guide early interventions in later runs, selecting search policies with Learn Then Test under constraints on missed recoverable errors and harm to correct answers. On SimpleQA with Dream, accuracy rose from 2.66% to 9.35%, and the authors report gains across other dLLM backbones and factual QA benchmarks without updating parameters or using external knowledge at inference time.",
   "brief_source": "eead090d57fb013b",
