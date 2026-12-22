@@ -529,6 +529,11 @@
   "brief_source": "866bf2c8f5310bda",
   "written_at": "2026-12-08T07:11:46.561453+00:00"
  },
+ "7e653d5a52617ad8": {
+  "brief": "Amazon Ergo, a 1.1 trillion-parameter mixture-of-experts model that routes each token to 8 of 256 routed experts plus one shared expert, uses squared ReLU, which sets negative values to zero. Measurements on GSM8K prompts with vLLM (TP8/EP8) found that at batch size 16, 84–97% of the GEMM2 inputs to the routed experts are exactly zero, with earlier layers the sparsest. Because Ergo was trained with ReLU², these exact zeros can be skipped without retraining or thresholding. The team built specialized kernels for Blackwell and Hopper that skip loading down-projection weight rows, and a row can be skipped only when its channel is zero for every token routed to that expert. At batch size 16, routed experts can skip 76–97% of their rows depending on the layer, reducing weight fetches during decode, which is the dominant GPU cost in that phase.",
+  "brief_source": "4904e5ff88fe0ae7",
+  "written_at": "2026-12-22T21:37:29.217664+00:00"
+ },
  "7e8a3829a10d7ba7": {
   "brief": "The researchers present Recurva, an infrastructure built around a nested-loops protocol in which an outer layer optimizes the improvement mechanism of an inner self-improvement loop and scores each candidate by running that inner loop. Recurva separates method-visible feedback from sealed held-out evaluation and adds nesting policies, hierarchical resource accounting, immutable snapshots and persistent event logs. As a case study, the team ran Harness², a two-layer harness-improvement algorithm, which raised the CyberGym reproduction rate from 28.47% to 42.87%. On Harvey LAB, the same algorithm produced no significant gain, which the authors attribute to missing objective online feedback and little baseline headroom. An A/B test of a held-out retention rule found the filtering threshold within measurement noise and showed that inner-loop updates overfit visible feedback without generalizing to held-out tasks. The authors state that Recurva will be open-sourced.",
   "brief_source": "02ed02ea38c2147f",

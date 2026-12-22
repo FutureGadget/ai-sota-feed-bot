@@ -369,6 +369,11 @@
   "brief_source": "4c3332c7b227af34",
   "written_at": "2026-12-19T11:10:39.189408+00:00"
  },
+ "7e653d5a52617ad8": {
+  "brief": "Amazon Ergo 是擁有 1.1 兆參數的 MoE 模型，每個 token 會送往 256 個路由專家中的 8 個與 1 個共享專家，每次前向傳遞約有 550 億參數處於啟用狀態。其專家採用 ReLU² 作為激活函數，使 GEMM2（下投影）的大部分輸入恰好為零，但一般的稠密 kernel 仍會載入這些對應的權重列。由於解碼階段 GPU 大量時間耗在讀取權重，團隊為 Blackwell 與 Hopper 打造了專用 kernel，讓 vLLM 能跳過這些載入。在批次大小為 16 時，路由專家的 GEMM2 輸入有 84–97% 為零，可跳過的權重列比例為 76–97%，且結果受工作負載影響很小。",
+  "brief_source": "4904e5ff88fe0ae7",
+  "written_at": "2026-12-22T21:38:21.273050+00:00"
+ },
  "7eeaea4050374e8a": {
   "brief": "AgentKit 是獨立的 CLI 與 JavaScript SDK，讓開發者在終端機中建構、測試、保護與管理 AI 應用，專案內含 agentkit.yaml 設定檔與 agent.mjs 進入點，受管理的檔案會另行追蹤，變更可先審查再套用。它支援相容 OpenAI 的聊天端點（包括自行架設的推論伺服器），並可透過 YAML 或 JSON 定義允許使用的工具、環境、租戶與核准要求；模型只提出動作，AgentKit 會依主機政策檢查。工具可連接應用程式程式碼、HTTP 服務、指定的 OpenAPI 操作或受支援的 MCP 伺服器，SDK 也提供加密的密鑰封套、金鑰輪替與 OIDC ID token 交換。在受支援的 Linux 主機上，zai dev --sandbox 會在隔離的檔案系統與網路環境中執行離線代理，且不會悄悄退回無限制執行。",
   "brief_source": "e538214b9df94989",

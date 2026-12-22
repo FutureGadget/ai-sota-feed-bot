@@ -544,6 +544,11 @@
   "brief_source": "41dec63735620f30",
   "written_at": "2026-12-21T02:11:36.416564+00:00"
  },
+ "cc931dd6e735c474": {
+  "brief": "The paper argues that existing training-free LLM rerankers rely on query-key attention, which tends to favor passages that repeat query terms rather than those the model actually uses. OVHead instead prompts a frozen LLM for a brief answer, derives an answer direction by comparing hidden states with and without the passages, and scores each passage with positive output-value projections from selected attention heads. Tested on three open-weight LLMs across BEIR and BRIGHT-Pro, it consistently beats training-free baselines in single-turn reranking and multi-round agentic search. On dense retrieval candidates it also surpasses strong supervised rerankers. For engineers, the result suggests that measuring which passages influence the answer can serve as a reranking signal without any training.",
+  "brief_source": "71d24c158c30862e",
+  "written_at": "2026-12-22T21:37:31.003267+00:00"
+ },
  "cca5333e2e742ab0": {
   "brief": "The paper introduces PITA, a flow-matching Transformer that handles images and text directly in pixel space, removing the frozen visual codecs that prior unified models rely on. During training, geometric and semantic priors from two teacher models are internalized into a middle Transformer layer through bidirectional alignment, which the authors report breaks the single-encoder trade-off with less than half the deployed parameters. Trained from scratch without pretrained language models, PITA matches or surpasses generation-only, LLM-initialized and latent-flow baselines on text-to-image generation at half the sampling evaluations. On a single GPU it runs 1.6 times faster than JUICE-2B on generation and 6.5 times faster on visual question answering. Because it works in pixel space, it also supports local editing with bit-exact preservation outside edited patches and zero-shot resolution and aspect-ratio extrapolation.",
   "brief_source": "bd5568cedd90a064",
@@ -563,6 +568,11 @@
   "brief": "MiniMax-M4 is an open-weight, natively multimodal Mixture-of-Experts model with 2.74T total parameters, 66B active per token, and a 1M-token context window. To ease HBM capacity limits across different hardware, it introduces MiniMax Sparse Attention 2 (MSA2) together with MFlashKV, which offloads runtime KV caches to SSDs without hurting latency. For reinforcement learning, the team trained specialized models in parallel across several clusters with domain experts, then merged them into one model through multi-teacher on-policy distillation (MOPD). The authors report competitive results on long-horizon coding and agentic tasks, and state that on the Ascend 950DT accelerator, M4 delivers higher throughput and lower latency than many smaller open-weight models running on GB300.",
   "brief_source": "7fd9171f1c362db5",
   "written_at": "2026-12-08T08:08:20.396290+00:00"
+ },
+ "cd2c13ab59ef470b": {
+  "brief": "Taintwall is a Show HN project that acts as a guard between an AI agent and the actions it can take. The evidence describes the threat: an agent with real access can be hijacked by a single line of hidden text. The example given is a fake KYC update email containing an instruction to forward bank statements, which a model may treat as a genuine command. Because models cannot reliably distinguish such embedded text from legitimate instructions, the guard is meant to stop the agent from acting on it. The evidence is cut off before it explains the exact enforcement mechanism.",
+  "brief_source": "9d30e2c3e0aa50f5",
+  "written_at": "2026-12-22T21:37:37.910517+00:00"
  },
  "cd3366dab83883a1": {
   "brief": "The post argues that organizations using coding agents should measure agent performance directly rather than relying only on DORA metrics such as PR merge rate, cycle time and defect rate. It proposes having a judge model grade past agent sessions, so that observer agents can later suggest changes based on the scores. The first prerequisite is a cloud-stored, API-accessible record of each trace, covering both inputs such as prompts, tool calls and MCP results, and outputs such as PRs, specs and screenshots. The second is a system of scoring agents, each defined by a prompt, classification instructions and a judge model, typically focused on one dimension such as cost or quality, with aggregate scores stored for viewing. Warp says its Warp Factories product provides this infrastructure, while teams building their own would need a cron-based cloud agent to run the scoring.",
