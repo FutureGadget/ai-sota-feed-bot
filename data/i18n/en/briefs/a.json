@@ -359,6 +359,11 @@
   "brief_source": "b60d0b72ca4b9955",
   "written_at": "2026-12-18T18:08:43.440471+00:00"
  },
+ "a7f5669f70c13cf8": {
+  "brief": "The paper presents UniRL, which records RL trajectories as stage layers holding decoded outputs, conditioning inputs, rewards and replay states, and tracks parent-child lineage so rewards can propagate across stages. Explicit stage contracts separate model adapters from RL algorithms and training stacks, so the same components can be reused across compatible architectures. Across language reasoning, image generation and editing, audio-video diffusion, and autoregressive-to-diffusion pipelines, the authors report that a single FlowGRPO stack covers high-resolution image and joint audio-video models, and that lineage-based root and rewrite credit groupings improve original-prompt preference over the base model when a rewriter is frozen. In distributed execution, reference transport removes coordinator payload serialization and colocated memory duplication with millisecond-scale overhead, and microbatched scoring speeds up image-editing rollouts that use remote vision-language judges. Engineers would use these mechanisms to run RL over composed generative pipelines without manual table joins for group advantages.",
+  "brief_source": "ebf67ab1397a1c93",
+  "written_at": "2026-12-22T11:08:03.082146+00:00"
+ },
  "a819291344d935bd": {
   "brief": "The paper presents AnyContrast, a Mixture-of-Experts embedder meant to replace task-specific models that perform well only on certain instructions and benchmarks. It handles both bi-encoder retrieval and decision making among options listed in the prompt, selected by the instruction for each task. Because tasks differ in label structure and in-batch false-negative rates, it uses task-dependent contrastive learning that adapts the loss and negative sampling to each task rather than one uniform loss. Trained on only 38M samples, the authors report state-of-the-art or competitive results across multimodal and text retrieval benchmarks, robot and fine-grained visual tasks, and decision-making benchmarks such as MMLU-Pro and MMMU-Pro. For engineers, this suggests one embedder could cover retrieval and multiple-choice-style decisions without maintaining separate specialist models.",
   "brief_source": "7e1d2d66d4f781da",
