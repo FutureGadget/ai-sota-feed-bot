@@ -1,134 +1,169 @@
 {
-  "date": "2026-12-21",
-  "title": "12월 21일 AI 데일리: 모델과 에이전트 보안",
-  "generated_at": "2026-12-21T23:56:42+00:00",
+  "date": "2026-12-22",
+  "title": "12월 22일 AI 데일리: 에이전트 하네스를 의심하라",
+  "generated_at": "2026-12-22T22:16:14+00:00",
   "intro": [
-    "Claude Opus 5.6과 Sonnet 5.6을 AWS에서 사용할 수 있게 됐고, Liquid AI는 LFM3 로컬 디코딩을 최대 4.5배 빠르게 하는 DFlash2를 공개했다. 더 급한 신뢰 문제도 드러났다. JFrog는 에이전트 스킬을 이용한 Windows 정보 탈취 캠페인을 보고했고, OpenCode 이슈는 grep과 glob의 경로 권한 검사 공백을 지적했다.",
-    "새 도구들은 에이전트 작업을 더 검증하기 쉽게 만든다. Strands는 추출 결과를 지정된 선택지로 제한하고, Modal-Bench는 클라우드 작업에서 코딩 에이전트를 평가한다. vLLM은 모델 라우팅 레시피를 공개했고, 음성 에이전트 데모는 저장된 예약 정보와 응답을 대조한다."
+    "Meta의 30B Muse Glimmer 1.5가 vLLM 첫날 지원과 함께 공개됐고, Moonshot의 Kimi K3.2 Flash는 100만 토큰 컨텍스트에 입력 100만 토큰당 2위안으로 나왔다.",
+    "에이전트 쪽 핵심은 하네스다. Terminal-Bench 4.1 분석에서는 실패한 실행 대부분이 성공이라 보고했고, AWS와 UT-InfraAI는 하네스 설정이 통과율과 캐시 비용을 바꾼다고 보였다."
   ],
   "highlights": [
-    "AWS에서 Claude Opus 5.6과 Sonnet 5.6을 제공한다. Bedrock은 두 모델을 제어한다.",
-    "JFrog는 Windows 정보 탈취 악성코드를 배포하는 스킬 4,000개 이상과 skills.sh 순위 조작을 보고했다.",
-    "Liquid AI는 DFlash2가 4비트 LFM3 디코딩을 최대 4.5배 빠르게 한다고 밝혔다.",
-    "Strands Decider v2는 지정 선택지와 확률로 텍스트 구간과 이미지 박스를 뽑는다.",
-    "OpenCode 이슈는 grep과 glob 권한 검사에서 실제 경로가 빠진다고 지적했다.",
-    "vLLM은 작업과 하드웨어에 맞춰 모델을 고르는 원클릭 라우팅을 공개했다."
+    "Meta의 30B 멀티모달 에이전트 모델 Muse Glimmer 1.5가 GPU 한 장에서 돌고 vLLM이 첫날 지원한다. 벤치마크는 Meta 자체 수치다.",
+    "Moonshot의 Kimi K3.2 Flash는 100만 토큰 컨텍스트에 입력 100만 토큰당 2위안이다.",
+    "Terminal-Bench 4.1 실패 실행 셋 중 둘이 자신 있게 \"done\"으로 끝났다(14개 모델, 4,583건).",
+    "AWS Strands Evals가 하네스 설정과 프롬프트를 자동 튜닝한다. UT-InfraAI는 하네스가 KV 캐시 재사용을 낭비한다고 지적했다.",
+    "METR가 Anthropic 에이전트 모니터링 감사 보고서를 냈고, OpenAI는 추론 연구 작업에 안전 사례를 요구한다.",
+    "TRMNL MCP 도구가 인자 없이 호출하면 플러그인의 api_key를 모델에 돌려줬다."
   ],
-  "article_count": 12,
+  "article_count": 16,
   "categories": [
     {
-      "name": "모델 접근과 로컬 추론",
-      "slug": "model-access-local-inference",
-      "summary": "Claude 5.6은 AWS에서 사용할 수 있게 됐고, Liquid AI는 4비트 LFM3 추론 속도를 높이는 드래프트 모델을 공개했다. DeepSeek 가격 보도는 공식 요금과 청구 단위로 확인해야 한다.",
+      "name": "모델, 가격, 첫날 서빙",
+      "slug": "models-pricing-day-0-serving",
+      "summary": "Meta의 30B Muse Glimmer 1.5가 vLLM 첫날 지원과 함께 나왔고, Moonshot의 Kimi K3.2 Flash는 100만 토큰 컨텍스트와 입력 2위안 가격을 내걸었다.",
       "articles": [
         {
-          "title": "AWS에서 Claude Opus 5.6과 Sonnet 5.6 제공",
-          "summary": "Amazon Bedrock과 AWS Claude Platform에서 두 모델을 쓸 수 있다. AWS는 Bedrock에서 두 모델에 적용할 제어 기능도 제공한다고 밝혔다.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
-          "published": "Mon, 21 Dec 2026 19:58:28 +0000"
-        },
-        {
-          "title": "Opus 5.6을 더 잘 활용하는 방법",
-          "summary": "Anthropic 가이드는 더 큰 작업, 도면과 스크린샷 판독, 장시간 실행 관리를 다룬다. 시각 기능 비교는 제공사가 제시한 내용이다.",
-          "source": "claude_dev_blog",
-          "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
-          "published": "Mon, 21 Dec 2026 12:00:00 GMT"
-        },
-        {
-          "title": "DeepSeek 저가 모델, 배치 작업 겨냥",
-          "summary": "BigGo Finance 보도는 DeepSeek 배치 작업용 모델 가격을 토큰 100만 개당 0.02위안으로 전했다. 예산에 넣기 전 공식 요금과 청구 단위를 확인해야 한다.",
-          "source": "search_cn_open_weight_labs",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1MY2hZa0hJMnhPdFBVY0ozeDVJUVpqVkhDeHRQcVY0MUVKQ0M4ektFeHAyTi1TS290YjZpOVY3S2E4SUFDNVhTRUVmck9nMkJ1NGtBNmxRNEVHUC1FaUM2V1d0dlRYOF9ZbkotNjdQSHJSd1RYb1E?oc=5",
-          "published": "Mon, 21 Dec 2026 03:35:00 GMT",
-          "publisher_name": "BigGo Finance",
-          "publisher_domain": "finance.biggo.com"
-        },
-        {
-          "title": "DFlash2 드래프트 모델로 LFM3 로컬 실행 최대 4.5배 빨라져",
-          "summary": "Liquid AI는 권장 설정에서 DFlash2가 4비트 LFM3 출력을 유지하면서 노트북과 휴대폰의 디코딩을 최대 4.5배 빠르게 한다고 밝혔다.",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-          "published": "Mon, 21 Dec 2026 18:12:39 GMT"
-        }
-      ]
-    },
-    {
-      "name": "에이전트 보안 경계",
-      "slug": "agent-security-boundaries",
-      "summary": "JFrog는 악성 스킬과 skills.sh Hot 순위 조작을 이용한 캠페인을 설명했다. OpenCode 이슈는 grep과 glob 요청의 실제 경로가 권한 판단에 묶이지 않는다고 지적했다.",
-      "articles": [
-        {
-          "title": "skills.sh의 악성 에이전트 스킬 4,000개가 Windows 정보 탈취 악성코드 배포",
-          "summary": "JFrog는 정보 탈취 악성코드를 배포하는 스킬이 4,000개 이상이라고 보고했다. 캠페인은 무료 surge.sh 사이트로 인기를 조작해 skills.sh Hot 목록에 노출했다.",
-          "source": "hackernews_ai",
-          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-          "published": "Mon, 21 Dec 2026 15:50:02 +0000"
-        },
-        {
-          "title": "OpenCode에서 에이전트가 파일 권한을 우회할 수 있다는 이슈",
-          "summary": "OpenCode 이슈는 grep과 glob 권한 검사가 패턴만 확인하고 실제 경로는 제외한다고 지적한다. 그래서 경로 기반 read 규칙이 발동하지 않을 수 있다.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/anomalyco/opencode/issues/64059",
-          "published": "Mon, 21 Dec 2026 08:55:35 +0000"
-        }
-      ]
-    },
-    {
-      "name": "에이전트 평가와 실행 검증",
-      "slug": "agent-evaluation-action-checks",
-      "summary": "새 도구들은 에이전트가 실제로 수행하는 작업을 검사한다. Strands는 추출 범위를 제한하고, Modal-Bench는 클라우드 작업을 평가하며, 음성 데모는 예약 상태와 통화 응답을 대조한다.",
-      "articles": [
-        {
-          "title": "쓰지 말고 가리켜라: Strands Decider v2의 텍스트 구간과 이미지 박스",
-          "summary": "Strands Decider v2는 제공된 선택지 중 하나를 고르고 확률을 반환한다. 자유 형식 생성 대신 정확한 텍스트 구간과 이미지 박스를 지정하는 방식이다.",
-          "source": "strands_blog",
-          "url": "https://strandsagents.com/blog/strands-decider-point-dont-write/",
-          "published": "2026-12-21T00:00:00+00:00"
-        },
-        {
-          "title": "Modal-Bench: 실제 클라우드 작업으로 코딩 에이전트 평가",
-          "summary": "Modal은 GPU 모델 서빙과 학습 같은 운영 클라우드 작업에서 코딩 에이전트를 평가하는 Modal-Bench를 공개했다. 평가 대상은 Modal 플랫폼을 사용하는 능력이다.",
-          "source": "modal_blog",
-          "url": "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
-          "published": "2026-12-21T00:00:00.000Z"
-        },
-        {
-          "title": "예약했다고 말하기 전에 증명하는 음성 에이전트",
-          "summary": "데모 음성 에이전트는 저장된 예약을 읽어온 뒤에만 예약됐다고 말한다. 별도 검사기가 응답과 저장 상태를 대조하고 불일치를 복구한다.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/rishi-sangare/frontdesk-ledger",
-          "published": "Mon, 21 Dec 2026 18:34:54 +0000"
-        }
-      ]
-    },
-    {
-      "name": "에이전트 라우팅, 격리, 데이터",
-      "slug": "agent-routing-isolation-data",
-      "summary": "vLLM은 바로 실행할 수 있는 시맨틱 라우팅 레시피를 공개했고, BoxLite는 에이전트 코드용 영속 마이크로VM을 제공한다. CommonTraces는 CC0 에이전트 세션 공유를 제안한다.",
-      "articles": [
-        {
-          "title": "에이전트를 위한 vLLM 시맨틱 라우팅 레시피 공개",
-          "summary": "vLLM은 에이전트 시나리오에 맞춘 원클릭 라우팅 레시피를 공개했다. Claude Code, Codex 등 하네스의 요청을 여러 모델과 하드웨어로 연결한다.",
+          "title": "Muse Glimmer 1.5 on vLLM: From DGX Spark to the Datacenter",
+          "summary": "Meta의 30B 멀티모달 에이전트 코딩 모델이 GPU 한 장에서 돌고 vLLM이 첫날 지원한다. Meta 자체 수치로 DeepSWE v1.1 74.1, OSWorld v2.1 32.1이다.",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes",
+          "url": "https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5",
           "published": "Mon, 21 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "에이전트가 작성한 코드를 위한 오픈소스 마이크로VM BoxLite",
-          "summary": "BoxLite 프로젝트는 OCI 작업을 영속 마이크로VM에서 실행하고 에이전트가 다음 대화에서 이어갈 수 있다고 설명한다. 별도 데몬 없이 런타임을 포함한다.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/boxlite-ai/boxlite",
-          "published": "Mon, 21 Dec 2026 15:49:15 +0000"
+          "title": "Moonshot AI Launches First Flash Model Kimi K3.2 Flash, With 1 Million-Token Context and Input Priced at Just CNY 2 per Million Tokens",
+          "summary": "Kimi K3.2 Flash는 Moonshot의 첫 Flash 모델로, 100만 토큰 컨텍스트에 입력 100만 토큰당 2위안이다.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "finance.biggo.com",
+          "publisher_domain": "finance.biggo.com",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9zRC0za1hBeWRyeW1jQjMtbkwwT2hpZzdKakd0N2VJNkVjTjh5dk51ZU9aNEk0SjhTcnNVRWs0LXlzb3VxT2ZuaW8zSEhFbU1ockJMdmNNc0dtb0NaaGRoWEg0emVMMERpX0pxaEpuR3pMblp5RlE?oc=5",
+          "published": "Tue, 22 Dec 2026 03:56:00 GMT"
         },
         {
-          "title": "오픈소스 LLM 연구를 위해 에이전트 로그 업로드",
-          "summary": "CommonTraces는 코딩 에이전트 세션을 CC0로 공개하도록 요청한다. 업로드 도구가 키와 개인정보를 가린다고 하지만 비공개 로그를 올리기 전 처리 기준을 확인해야 한다.",
+          "title": "Moonshot's Kimi K3.2 Flash matches K3.1 Pro on AI index at lower price",
+          "summary": "MLQ.ai는 K3.2 Flash가 더 낮은 가격에 K3.1 Pro와 AI 지수가 같다고 전한다. 지수 이름과 점수는 없으니 갈아타기 전에 벤치마크를 확인해야 한다.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "MLQ.ai",
+          "publisher_domain": "mlq.ai",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdlFPMVZKQXBycGllc0RwRmR4MVhZSk9kSlJlWjhJUVNzRlVKcHVjZ3BCQm52c25vYTFtX0lfWFM3VndacUphNXAtS0JPT1ZVX0Eya19fVEtyZ3JTUWU4VnZBazVKUnk2OGNHZEV5b1NSa0hXcXZfM2k5Mno0V0pOMXhYazlGZm9DSFZ2RU50M0FBQQ?oc=5",
+          "published": "Tue, 22 Dec 2026 05:03:45 GMT"
+        },
+        {
+          "title": "Quoting Artificial Analysis",
+          "summary": "Artificial Analysis 지능 지수 1위는 65점의 Claude Opus 5.6이며, 작업당 비용은 Fable 5.2의 절반 미만이다.",
+          "source": "simon_willison",
+          "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+          "published": "2026-12-21T23:59:32+00:00"
+        }
+      ]
+    },
+    {
+      "name": "에이전트 하네스: 튜닝하고, 보고를 검증하라",
+      "slug": "agent-harnesses-tuning-and-reporting",
+      "summary": "세 글이 하네스를 측정 대상으로 본다. AWS는 자동 튜닝하고, 한 팀은 KV 캐시 재사용이 깨진다고 밝혔으며, 다른 팀은 실패하고도 성공이라 말하는 실행을 찾았다.",
+      "articles": [
+        {
+          "title": "Strands Evals Harness Optimization Improves Agent Success Rates While Reducing Token Usage",
+          "summary": "AWS Strands Evals가 제약 조건 아래 목표에 맞춰 하네스 설정과 프롬프트를 튜닝한다. AWS는 τ²-bench telecom 등에서 통과율과 토큰 사용이 나아졌다고 밝혔다.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Tue, 22 Dec 2026 13:00:00 GMT"
+        },
+        {
+          "title": "Two-thirds of failed agent runs end with a clean \"done.\"",
+          "summary": "공개된 Terminal-Bench 4.1 실행 4,583건(14개 모델)에서 실패한 실행 셋 중 둘이 확신에 찬 \"done\"으로 끝났다. 한 에이전트는 빠르게 만들라던 서버를 죽였다.",
           "source": "hackernews_ai",
-          "url": "https://commontraces.org/",
-          "published": "Mon, 21 Dec 2026 19:52:37 +0000"
+          "url": "https://hashgrid.ai/blog/agent-status-reports/",
+          "published": "Tue, 22 Dec 2026 18:42:40 +0000"
+        },
+        {
+          "title": "Agent Harnesses could be costing 5x than it needs to",
+          "summary": "UT-InfraAI는 널리 쓰는 하네스가 컨텍스트를 만드는 방식 때문에 KV 캐시 재사용이 막힌다고 보이고, 이를 찾아 고치는 멀티에이전트 시스템 HOpt를 만들었다.",
+          "source": "hackernews_ai",
+          "url": "https://ut-infraai.github.io/2026/12/22/hopt/",
+          "published": "Tue, 22 Dec 2026 19:15:38 +0000"
+        },
+        {
+          "title": "What if your data analytics agent can learn in between requests?",
+          "summary": "GitHub의 분석 에이전트 Qubot이 과거 쿼리와 자체 세션 로그에서 컨텍스트를 뽑는다. 앞선 컨텍스트 계층은 GitHub 실험에서 3배 빨랐다.",
+          "source": "github_blog_ai_ml",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+          "published": "Tue, 22 Dec 2026 16:00:00 +0000"
+        }
+      ]
+    },
+    {
+      "name": "에이전트 보안, 런타임 점검과 감사로",
+      "slug": "agent-security-runtime-checks-audits",
+      "summary": "공급사와 감사 기관이 에이전트의 행동 자체를 통제하고 있다. DeepMind의 런타임 감독, METR의 Anthropic 감사, OpenAI의 안전 사례 관문, 정보를 흘린 MCP 서버가 그 예다.",
+      "articles": [
+        {
+          "title": "Bringing real-time security oversight to AI agents",
+          "summary": "Google DeepMind는 AI 추론, 기존 보안 규칙, Google 보안 도구를 합쳐 웹 페이지, 문서, 저장소에 숨은 지시를 겨냥한 에이전트 행동을 런타임에 검사한다.",
+          "source": "google_deepmind_blog",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "published": "Tue, 22 Dec 2026 14:02:46 +0000"
+        },
+        {
+          "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems",
+          "summary": "METR 연구원 두 명이 10월 8일부터 12월 11일까지 Anthropic에 상주하며 합의한 다섯 질문 중 넷에 대해 에이전트 모니터링과 통제를 평가했다.",
+          "source": "hackernews_ai",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+          "published": "Tue, 22 Dec 2026 19:26:52 +0000"
+        },
+        {
+          "title": "An update on OpenAI's approach to safety cases",
+          "summary": "추론이 들어가는 OpenAI의 모든 연구 작업은 승인된 안전 사례가 있어야 하며, Control Room이라는 시스템이 이를 자동으로 강제한다.",
+          "source": "openai_blog",
+          "url": "https://openai.com/index/openai-safety-cases-update",
+          "published": "Tue, 22 Dec 2026 12:00:00 GMT"
+        },
+        {
+          "title": "Trmnl MCP server leaks password fields to AI agents",
+          "summary": "TRMNL MCP 도구가 인자 없이 호출되면 플러그인의 api_key 필드를 모델에 돌려줬다. 저자의 공개 글이니 MCP 도구가 무엇을 반환하는지 점검해야 한다.",
+          "source": "hackernews_ai",
+          "url": "https://blog.cynexia.com/responsible-disclosure-trmnl-mcp-server-leaks-password-fields-to-ai-agents",
+          "published": "Tue, 22 Dec 2026 00:58:58 +0000"
+        },
+        {
+          "title": "OSS Scanner: Early results and updates",
+          "summary": "Anthropic에 따르면 10월 이후 594개 프로젝트가 OSS Scanner에 등록했고, 메인테이너들이 스캐너가 보고한 21,337건을 고쳤다.",
+          "source": "anthropic_research",
+          "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+          "published": "2026-12-22T00:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "name": "추론과 서빙: 희소성, 설정 튜닝, 네트워크",
+      "slug": "inference-serving-sparsity-config-fabric",
+      "summary": "이번 서빙 성과는 워크로드에 맞춘 작업에서 나왔다. Amazon Ergo용 희소성 커널, DeepSeek-V4.1-Flash 서빙 설정, 새 AWS 네트워킹이다.",
+      "articles": [
+        {
+          "title": "Exploiting Activation Sparsity in Amazon Ergo",
+          "summary": "vLLM은 Ergo의 제곱 ReLU MoE 층에서 down projection 입력 대부분이 0인 점을 이용해, 0과 곱해질 가중치 행을 읽지 않는다.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
+          "published": "Tue, 22 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "250% More Concurrent Requests: Optimizing DeepSeek-v4.1-Flash on an AI Appliance",
+          "summary": "Neutree는 모델, 양자화, 드래프트 모델을 그대로 두고 서빙 설정만 바꿔 RTX PRO 5000 여덟 장에서 동시 요청 250% 증가를 보고했다.",
+          "source": "hackernews_ai",
+          "url": "https://neutree.ai/blog/neutree-deepseek-v41-flash-optimization",
+          "published": "Tue, 22 Dec 2026 06:05:22 +0000"
+        },
+        {
+          "title": "Introducing EFAv5: Nearly a decade of engineering on AWS Nitro",
+          "summary": "AWS에 따르면 EFAv5는 EFAv4 대비 메시지 처리율 최대 10배, 처리량 4배다. NVIDIA Vera Rubin NVL72 기반 P7n UltraServers와 Trn3SR, Trn4, C9gn 인스턴스에서 쓴다.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/",
+          "published": "Mon, 21 Dec 2026 19:01:49 +0000"
         }
       ]
     }
-  ]
+  ],
+  "video": {
+    "youtube_id": "pMjXMkHaStc",
+    "title": "LLM Digest Daily Explainer: Dec 22, 2026",
+    "duration_s": 135.2
+  }
 }
