@@ -5962,6 +5962,18 @@
   "type": "release",
   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc1"
  },
+ "2648f2b98441a7e7": {
+  "content_excerpt": "Open small language models can turn shop-floor text into a knowledge graph inside the plant, usually grounded by the domain's ontology in their prompt; how much the ontology itself adds, beyond the names of its terms, is rarely isolated. We measure it on the CiP-DMD production logs, where five open models of at most 10B parameters map each entry to its actions and components; each model, prompted in three styles, receives the ontology's names or the full ontology and is scored on real rows, on paraphrases without the vocabulary's trigger words, and on quality data. None of the three pre-registered claims holds: on this dataset the full ontology shows no detectable gain over its names. A repair turn with the validator's feedback, added after these results, raised interpretation F1 by at least 0.05 with a confidence interval above zero in one of the five models per style, short of the three its claim required. With decoding constrained to one JSON schema, so that every output parsed, the full ontology cleared the same bar in at most three of the five models per style, short of the four required. Of the steps from the names to the full ontology, only the definitions as plain lines count, with zero-shot prompting on the real rows, and an adapter that stores the ontology shows no detectable effect on interpretation; both are report-only. The measured gains rest on the output form, the definitions, and the trigger words they quote more than on the ontology's structure.",
+  "first_seen": "2026-12-22T15:09:55.250177+00:00",
+  "id": "d82594ea5c0c8a4c",
+  "published": "2026-12-21T14:41:35+00:00",
+  "sid": "2648f2b98441a7e7",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Tests of five open language models under 10B parameters on the CiP-DMD production logs find no detectable gain from a full ontology over its term names; measured gains come from output form and definitions.",
+  "title": "Form, Definitions, Structure: What an Ontology Adds for Small Language Models on Manufacturing Logs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34915v1"
+ },
  "2663b99194a7f066": {
   "first_seen": "2026-12-15T15:07:00.077005+00:00",
   "id": "36a3514c1d020c91",
@@ -22747,6 +22759,22 @@
   "url": "http://arxiv.org/abs/2612.15236v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "81a36fd10d563e9f": {
+  "first_seen": "2026-12-22T15:07:31.884350+00:00",
+  "id": "4578e54c427b79ce",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-21T13:12:30+00:00",
+  "sid": "81a36fd10d563e9f",
+  "source": "arxiv_llm_reliability",
+  "summary": "While continual pre-training (CPT) is a cost-effective alternative to retraining large language models, how models acquire and retain factual knowledge from naturally occurring data remains poorly understood. We introduce a realistic testbed that sequentially trains models on unseen 2025 Common Crawl News data and evaluates them on 206k generated questions. Our analysis shows that fact acquisition depends mainly on how often a fact is stated and on the diversity of the documents stating it. Frequent statements alone do not guarantee long-term retention; instead, retention depends on the subsequent data distribution. Later mentions of the answer strongly predict retention, especially in related contexts. Interventions on later training data confirm that exposure to the answer entity and its context both drive retention. We confirm that these learning and forgetting dynamics generalize across model families and sizes. We open-source our testbed (pipeline code and QA are available at https://huggingface.co/datasets/kyutai/CLKairosNewsQA) to help the community design better CPT strategies.",
+  "summary_1line": "Researchers introduce a continual pre-training testbed that trains LLMs sequentially on 2025 Common Crawl News and tests them on 206k generated questions to study fact retention.",
+  "title": "Continual Learning from a Year of News: How Data Exposure Shapes Fact Acquisition and Forgetting in LLMs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34737v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "81c25f6ab51a4a33": {
   "content_excerpt": "Release 0.176.0-alpha.14",
   "first_seen": "2026-12-05T01:06:20.402821+00:00",
@@ -23191,6 +23219,22 @@
   "title": "Gemini agent for business expands globally",
   "type": "news",
   "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion"
+ },
+ "84b15a4b4821662d": {
+  "first_seen": "2026-12-22T15:07:31.884350+00:00",
+  "id": "e41036fced3e8256",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-21T14:23:57+00:00",
+  "sid": "84b15a4b4821662d",
+  "source": "arxiv_cs_cl",
+  "summary": "Deployed LLMs must serve evolving skills and policies that can be addressed, replaced, and removed independently without harming base behavior. Prepending retrieved manuals inflates prompts and latency. Fine-tuning or merging harms base tasks and needs retraining to remove skills, while existing routers either need retraining on edits or struggle to revert to the base model on unrelated or removed queries cheaply. Doing this without external retrievers or retraining requires keeping the layers that pick a skill untouched by skill updates, and checking whether the best-matching skill actually applies before turning it on. We therefore introduce NullSlot, a prefix-frozen dense and sparse MoE architecture that routes from one adapter-free early layer and isolates each skill in a default-off posterior adapter (cartridge). Its closed-form gate (Pure-1C) filters unrelated prompts, checks that the top match leads its runner-up via constant-time Fisher-LDA projection, and falls back otherwise, calibrated offline by masking one skill at a time. On Qwen3.5-27B and Qwen3-30B-A3B, NullSlot runs installed skills without manuals, leaves general tasks untouched, refuses wrong substitutions for missing skills, and supports reversible updates without editing base weights. It doubles verified skill-check pass rate over the base model with zero general-task activations, rejects 93.8% of uninstalled related-skill queries (4.25x fewer wrong triggers than a calibrated 4B retriever), and cuts time-",
+  "summary_1line": "NullSlot is a modular LLM architecture that routes skills through an adapter-free early layer and isolates each skill in a default-off adapter, letting skills be added or removed without retraining base weights.",
+  "title": "NullSlot: Open-World Modular LLMs with Hot-Swappable Parametric Extensions",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34879v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "84bb501e999fabfb": {
   "content_excerpt": "Recent multimodal large language models (MLLMs) can solve Olympiad-level reasoning problems from clean images yet struggle to read basic symbols and spatial relations in human-legible photographs. We term this mismatch between advanced reasoning and fragile visual perception the Perception-Reasoning Imbalance. To investigate this imbalance, we introduce Homework in the Wild (HIW-100), a benchmark comprising 100 homework problem groups that pair naturally captured student photographs with corresponding digital versions. Across 15 frontier MLLMs, accuracy drops by 21.0-60.0 percentage points on photographs, with a mean drop of 33.9 points. Extended reasoning, using token budgets up to 96K or provider-specific maximum reasoning settings, does not close this gap: the best observed wild-image accuracy is 69.0%, and some models regress by up to 13.0 points. Error analysis identifies perceptual errors in 87.8% of 288 audited clean-correct/wild-incorrect responses, involving glyph recognition, spatial relation binding, and separation of printed content from student annotations. Attention analysis, together with image rotation correction and handwriting removal, provides further evidence for these perceptual failures. Motivated by these findings, we develop a self-alignment method that trains a model on its own verified clean-image solutions paired with synthetically degraded views. This approach improves wild accuracy by 7.0-9.0 points and reduces the clean-wild gap by 23.7%-31.6%, a",
@@ -27450,6 +27494,18 @@
   "url": "http://arxiv.org/abs/2612.29341v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "9be4e8ddd879dc91": {
+  "first_seen": "2026-12-22T15:07:31.884350+00:00",
+  "id": "6b3802b2a8caa289",
+  "published": "2026-12-22T14:57:23+00:00",
+  "sid": "9be4e8ddd879dc91",
+  "source": "search_cn_open_weight_labs",
+  "summary": "China's Moonshot AI Unleashes Cheaper Kimi Model in Fresh Challenge to OpenAI and Anthropic International Business Times UK",
+  "summary_1line": "Chinese AI lab Moonshot AI has released a new Kimi model that is cheaper to use and positioned as competition to OpenAI and Anthropic; no pricing, version or benchmark figures are given.",
+  "title": "China's Moonshot AI Unleashes Cheaper Kimi Model in Fresh Challenge to OpenAI and Anthropic",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUGZpM0VCb25DRFBBMFo4M0NKTkVJVzFmbmdZUk9GLW5fWVBXcmtkbFI3X0duU213MjBQRzg3c08wT0FSX0pKOFVmeUFFUlBkNXRVVldGRDc4djRvU0NqZEI0Zm5maGhoVEdDUFV6TXdPeGl0eEt6X0tMckZnWU4yVFJjT1loZw?oc=5"
+ },
  "9bf23add3efe698f": {
   "content_excerpt": "Long-context reasoning in large language models (LLMs) is sequential evidence accumulation: each added sample, token, or step contributes information, and when computation is costly, deciding when to stop is a statistical problem. Existing heuristics (fixed budgets, confidence thresholds, entropy-based early exit) lack formal guarantees. We develop a framework grounded in classical sequential analysis, testing whether accumulated evidence has positive drift, with Type I error controlled at any data-dependent stopping time via Ville's inequality. We study two test supermartingales: a Beta-mixture e-process, with an $O(\\sqrt{n \\log n})$ boundary, and a Robbins-stitched betting e-process, attaining the law-of-the-iterated-logarithm rate $O(\\sqrt{n \\log \\log n})$. Both give exact finite-sample control; the latter is rate-optimal (not constant-optimal), the lower bound imported from Wald (1945), Farrell (1964), and Lai (1976). We instantiate two settings: self-consistency certification (an i.i.d. $\\pm 1$ vote process) and a cross-context content-sensitivity certificate for PaTH attention (a per-input certificate is precluded by within-context dependence and left open). Simulations of the actual constructions confirm validity; the cross-context PaTH certificate controls Type I with power 0.994; and on 60 GSM8K problems the method certifies 59/60, including one incorrect plurality, since self-consistency certifies the mode, not correctness. The finite-sample efficiency gap is small ",
   "first_seen": "2026-12-04T02:07:52.614573+00:00",
@@ -30838,13 +30894,19 @@
   "content_excerpt": "Tool-using agents recover from execution failures by retrying a call or switching tools, which is what lets one finish in a complex environment. Every comparison of such methods is scored by a rule that either counts the calls or ignores them, and each case can decide the result. Where they are counted, a repair that should have rescued a failure turns a correct episode into a wrong one: a tool returns empty, the agent retries, and the extra call breaks the match against the gold answer. The effect is not incidental: a reference agent, the middleware it ships with, and a benchmark's checker compose into it, emptying half the tool returns takes it from $0.900$ to $0.2625$ while emitting $93\\%$ more calls; a fixed repair policy falls the same way, and its identical runs scored with recovery calls excluded show no drop. Where they are not counted, the recommended method depends instead on how accuracy is traded against tokens: across $50{,}050$ episodes over nine recovery methods and five benchmarks, four standard ways of making that trade recommend different methods. Both are decidable before an experiment runs: which case applies is stated in the scoring rule, and the weight at which a ranking changes is a function of accuracy and tokens. A recovery comparison has to state what counts as success, and what success is worth against cost.",
   "first_seen": "2026-12-22T08:10:25.543327+00:00",
   "id": "ece0b9c517c75f60",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
   "published": "2026-12-21T14:04:24+00:00",
   "sid": "ae460d66a64c312d",
   "source": "arxiv_agent_systems_research",
+  "summary": "Tool-using agents recover from execution failures by retrying a call or switching tools, which is what lets one finish in a complex environment. Every comparison of such methods is scored by a rule that either counts the calls or ignores them, and each case can decide the result. Where they are counted, a repair that should have rescued a failure turns a correct episode into a wrong one: a tool returns empty, the agent retries, and the extra call breaks the match against the gold answer. The effect is not incidental: a reference agent, the middleware it ships with, and a benchmark's checker compose into it, emptying half the tool returns takes it from $0.900$ to $0.2625$ while emitting $93\\%$ more calls; a fixed repair policy falls the same way, and its identical runs scored with recovery calls excluded show no drop. Where they are not counted, the recommended method depends instead on how accuracy is traded against tokens: across $50{,}050$ episodes over nine recovery methods and five benchmarks, four standard ways of making that trade recommend different methods. Both are decidable before an experiment runs: which case applies is stated in the scoring rule, and the weight at which a ranking changes is a function of accuracy and tokens. A recovery comparison has to state what counts as success, and what success is worth against cost.",
   "summary_1line": "An arXiv paper argues that comparisons of recovery methods for tool-using agents are underspecified, since scoring rules that count or ignore recovery calls can flip which method ranks best.",
   "title": "Same Agent, Different Conclusion: Why Recovery-Method Evaluation Is Underspecified",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.34839v1"
+  "url": "http://arxiv.org/abs/2612.34839v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "ae54f381f016e364": {
   "content_excerpt": "Release 0.175.0-alpha.3",
@@ -33230,6 +33292,23 @@
   "type": "news",
   "url": "https://artificialanalysis.ai/articles/tinkerbench-aa",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "badb9558ed1aaf42": {
+  "first_seen": "2026-12-22T15:07:31.884350+00:00",
+  "id": "e06410311e906323",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-21T14:49:02+00:00",
+  "sid": "badb9558ed1aaf42",
+  "source": "arxiv_cs_cl",
+  "summary": "Questions about research papers, such as how many conference papers a laboratory published in a period, need complete paper lists and exact numbers rather than a few relevant examples. We introduce HALBench, a benchmark of 263 French questions that agents answer by querying the live public API of HAL, France's national open archive. The questions ask for paper lists, count comparisons, and ratios; nine have no matching papers. For each question, a reference program queries HAL to collect the expected papers and compute the answer. Because HAL records keep changing, these programs can be rerun to update the answers, and their templates generate new questions. On the 254 questions with matching papers, five agents answer 50.4\\% to 60.6\\% correctly. They do well on paper lists but answer at most 33\\% of comparisons and 15\\% of ratios, and none solves any of the ten questions requiring more than 150 papers. Most wrong paper lists contain extra papers, which mainly enter through follow-up searches and loosely matched venues. A human reviewer judged 11 of 12 sampled questions feasible, including questions every agent missed. HALBench thus tests whether agents give complete and correct answers, not just relevant ones.",
+  "summary_1line": "HALBench is a benchmark of 263 French questions on research papers, answered by agents via the live HAL open archive API; five agents score 50.4% to 60.6% on the 254 questions with matching papers.",
+  "title": "HALBench: Evaluating Agents on a French Live Scholarly API",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.34938v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "bb361f4cae70bfb6": {
   "content_excerpt": "An LLM agent can report success even when a database update, shell command, or online purchase falls short of the user's request. We introduce TURF (Trajectory Uncertainty via Risk Fusion), a training-free method for ranking the failure risk of aggregated task results. TURF combines two complementary signals from repeated tool-use rollouts of the same task: dispersion across observable execution outcomes and semantic disagreement among final responses or execution summaries. To accommodate different compute budgets, TURF supports two sampling policies: TURF-Fixed scores a prescribed number of executions, whereas TURF-Adaptive uses a Bayesian stopping rule to halt early when subsequent executions consistently agree with the first. We evaluate TURF on 6,854 matched task-setting records across four tool-use environments, three LLM backbones, and three seeds. Averaged over the six rollout budgets shared by all 15 baselines (2, 3, 4, 6, 8, and 12 rollouts), TURF-Fixed exceeds SGD by 5.14 percentage points in AUROC and 2.94 percentage points in AUPR. SGD has the highest mean AUROC and AUPR among the baselines over these budgets. In replay at a cap of 16 trajectories, TURF-Adaptive inspects 24.00 percent fewer rollouts than TURF-Fixed at the same cap; its AUROC and AUPR point estimates are lower by 0.56 and 0.28 percentage points, respectively. Together, these results highlight the complementary value of observable execution outcomes and semantic disagreement for uncertainty quantif",
