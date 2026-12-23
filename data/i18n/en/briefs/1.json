@@ -174,6 +174,11 @@
   "brief_source": "070f2304b60b9614",
   "written_at": "2026-12-14T03:12:06.073182+00:00"
  },
+ "1406ccdcd670fef7": {
+  "brief": "The authors test whether retrieval, reranking and search planning can share one set of weights in agentic RAG, using the first four layers for retrieval, twelve for filtering, and all 32 for rescoring and planning of a 4B model. On MuSiQue later-hop candidates, a 12-layer reranker given the question and the agent's current query beats a 32-layer reranker given only the question (54.0% vs. 50.0% recall@10), and masking the connecting entity drops the 12-layer score to 43.5%. A shallow filter lets only 20 of 100 passages reach full-depth rescoring, cutting reranking time by 26% at similar final recall. Separate task adapters add 0.7 points of test recall but raise peak GPU memory from 13.7 to 20.9 GB when merged for inference, so engineers face a trade-off between accuracy and memory.",
+  "brief_source": "e2bb4047c424919c",
+  "written_at": "2026-12-23T06:10:23.887628+00:00"
+ },
  "141348233962bed3": {
   "brief": "The researchers tested how small local language models respond when a tool call fails, using a 96-task benchmark with injected failures and six harness conditions that differ only in how the failure is shown. Across 8,593 graded episodes, models often resent calls that should not be retried, with invalid-argument calls making up 87% of those repeats, while only 22.4% of temporary outages were retried. Keeping the failed call in context raised its probability for models up to 1.5B and lowered it from 3B, though this did not predict observed repetition. Removing the failed call cut pooled repetition by 5.0 points but raised repetition sharply for Llama 3.1 8B, from 21% to 61%. Replacing the error text with a generic message reduced success by 9.6 points, while a no-repeat instruction and a loop guard did not significantly change success; the harness and all 12,048 episode logs are released.",
   "brief_source": "da98a9b5a428267a",
@@ -338,6 +343,11 @@
   "brief": "The authors address the uplink bottleneck when several devices send dense visual tokens to an edge server running a vision-language model. Their training-free estimator, Q-VDE, predicts each request's visual-token demand before transmission, and that estimate is calibrated into target-dependent token requirements. Target-QoS-aware Resource Allocation (TQRA) then divides uplink bandwidth across requests, while DPRG-TS selects diverse, relevance-guided tokens within each allocated budget. According to the reported experiments, TQRA improves target-accuracy satisfaction by 13 percentage points at 60 MHz over the best evaluated baseline and cuts the bandwidth needed for 85% satisfaction by about 46%.",
   "brief_source": "ab731ec45e7b707c",
   "written_at": "2026-12-09T03:08:43.844668+00:00"
+ },
+ "17efebff3010ca41": {
+  "brief": "The study tests whether language models can reproduce a human reference when scoring regulatory impact assessments, using 21 Brazilian reports and 50 criteria. Five models were compared against that reference, and three additional judges scored seven of the reports. The models agreed with one another more than with the reference, and where the reference gave a zero they gave a positive score in about two-thirds of evaluations. The human judges also disagreed, and the model that matched the reference most closely was the one that matched another human judge least. The authors conclude that the choice and disclosure of the human reference are central to governing automated evaluation, and that institutions must define how the criteria are interpreted and use that definition to guide model selection, adjustment and monitoring.",
+  "brief_source": "82035a399d49b7f8",
+  "written_at": "2026-12-23T06:10:27.632292+00:00"
  },
  "17f4683632fd7d10": {
   "brief": "The paper proposes OSCP, which improves reinforcement learning for language-model agents by reusing rollouts from the current policy and pulling out task-relevant state changes from successful trajectories. These changes are ordered in time and used as multi-step prediction targets, so the shared policy model must predict how the environment evolves until the task succeeds, alongside its usual action learning. Using Qwen2.5-7B-Instruct, the authors report 84.6% average success on ALFWorld and 73.9% on WebShop, which are 9.5 and 5.8 points above GRPO and 6.5 and 3.4 points above PaW. On ScienceWorld, OSCP reaches a 40% training success rate with 40.6% fewer collected rollouts than GRPO. Engineers gain this supervision without extra environment interaction or a separate world model, and inference cost is unchanged.",

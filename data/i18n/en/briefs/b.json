@@ -294,6 +294,11 @@
   "brief_source": "1157e11e44610196",
   "written_at": "2026-12-10T03:11:24.412518+00:00"
  },
+ "b6894a98594acef3": {
+  "brief": "The paper presents AttuneKV, a method for passing a sender agent's key-value cache to a receiver agent that shares the same model, addressing the fact that imported cache may not match the receiver's context. It forwards only the first receiver-side token after the message, then uses layerwise attention to choose which message positions to recompute and attention-output change to choose which entries to keep in memory. At 12,288 incoming tokens it reports a 2.92x time-to-first-token speedup over dense prefill, 1.45x over RelayCaching and 1.12x over CacheBlend. Message KV memory falls to 0.75 GiB from 1.50 GiB for dense prefill, CacheBlend and RelayCaching, and it avoids the roughly 24 GiB persistent anchor pool used by KVCOMM. On a long-message workload of about 10K tokens it scores 76.95% against 77.10% for dense prefill, and its largest accuracy drop across math, knowledge and code tasks is 3.56 percentage points.",
+  "brief_source": "5e72c0fe51573e3a",
+  "written_at": "2026-12-23T06:10:22.155895+00:00"
+ },
  "b69ad08876bec4d0": {
   "brief": "The authors propose BG-100, which requires coding agents to convert the written rules of 100 board games into non-visual Python engines, and BG-DIVER, an LLM-guided test generator that steers gameplay toward specific rule preconditions. Submitted engines are checked by replaying identical action sequences against verified reference engines, producing a Rule Fidelity score. Across five random seeds, BG-DIVER covers 88.2% of rule requirements on average, versus 49.6% for untargeted exploration. Among five evaluated models on 9,624 hidden tests, GPT-6.1 Sol achieves the highest mean Rule Fidelity at 31.45/100 and a 16.0% full-suite pass rate. Interface violations are the most common first failure for every model, which indicates that engineers building agents should check interface conformance before relying on rule-level correctness.",
   "brief_source": "e966b53efe6a7b69",
