@@ -1,70 +1,18 @@
 {
  "slug": "amazon-ergo",
  "label": "Amazon Ergo",
- "item_count": 6,
- "day_count": 4,
- "source_count": 5,
- "first_seen": "2026-12-01T00:00:00+00:00",
- "last_updated": "2026-12-08T15:00:00+00:00",
- "generated_at": "2026-12-21T11:22:21.708529+00:00",
+ "item_count": 3,
+ "day_count": 3,
+ "source_count": 3,
+ "first_seen": "2026-12-04T04:16:28+00:00",
+ "last_updated": "2026-12-22T00:00:00+00:00",
+ "generated_at": "2026-12-23T00:12:09.936199+00:00",
  "sources": [
   "hackernews_ai",
   "infoq_ai_ml",
-  "latent_space",
-  "search_cn_open_weight_labs",
   "vllm_blog"
  ],
  "days": [
-  {
-   "date": "2026-12-01",
-   "items": [
-    {
-     "title": "Day 0 support for Amazon Ergo on vLLM",
-     "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo",
-     "source": "vllm_blog",
-     "type": "news",
-     "summary_1line": "vLLM announces day-0 support for Amazon Ergo, a 1,105.6B-parameter sparse MoE model with about 55B active parameters, with recipes for 8× B300, 8× H200, and multi-tray GB200/GB300 nodes.",
-     "sid": "2fb1ea62e4cbb39e",
-     "published": "2026-12-01T00:00:00+00:00",
-     "editor_note": "First hard specs: 1,105.6B-parameter sparse MoE, ~55B active, with B300/H200/GB200/GB300 serving recipes."
-    },
-    {
-     "title": "Introducing Amazon Ergo: A fast, cost-effective open-weights model",
-     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5pN2ptQnZQdDNNQklieUxyTE1CV3c3NG5mQXdhTUhwSUtzeU1PamRXTkk0M2RlSDR0MzQwa3R0dnA5ZGUzNXJuUUJrSE5sdGdf?oc=5",
-     "source": "search_cn_open_weight_labs",
-     "type": "news",
-     "summary_1line": "Amazon has announced Ergo, an open-weights model, but the source text provides no details on its size, capabilities, pricing, or availability.",
-     "sid": "19883915e0566b76",
-     "published": "2026-12-01T17:45:05+00:00",
-     "editor_note": "Amazon's own launch post: confirms Ergo ships as open weights."
-    },
-    {
-     "title": "Amazon unveils open-weight Ergo AI model, faster inference chip",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWnNvTXFURFdaOE40THlPLWhzXzRId0dLVVRkM2c5RWpVQ2hSTFk3VzM2eXBpR2gyeERKT3IyLTlobEZyWUFwM2lPLVdHM1VsWmNhR3FEcWNoMEhkTmZZdlFuYWRoeTJlMzFuNjJYUFhDemhfblY0b3B4dlNJbHlZRlZuX3MteWhUdFdzS2ZOS1F1M0FtYUs4TFJaUkFfdkFKMV9jMy1Xcw?oc=5",
-     "source": "search_cn_open_weight_labs",
-     "type": "news",
-     "summary_1line": "Amazon unveils open-weight Ergo AI model, faster inference chip Anadolu Ajansı",
-     "sid": "498d14542e174353",
-     "published": "2026-12-01T18:49:59+00:00",
-     "editor_note": "Wire coverage adds that Amazon paired Ergo with a faster inference chip."
-    }
-   ]
-  },
-  {
-   "date": "2026-12-02",
-   "items": [
-    {
-     "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
-     "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky",
-     "source": "latent_space",
-     "type": "news",
-     "summary_1line": "December 1, 2026 — Amazon, the open frontier lab?",
-     "sid": "686d9e84c7a18864",
-     "published": "2026-12-02T00:02:51+00:00",
-     "editor_note": "First analyst framing: Ergo as the US open-weights leader, with a Thinky comparison posed as a question."
-    }
-   ]
-  },
   {
    "date": "2026-12-04",
    "items": [
@@ -92,52 +40,39 @@
      "why_it_matters": "Matches feed focus: agentic.",
      "sid": "11a44669a962ea2a",
      "published": "2026-12-08T15:00:00+00:00",
-     "editor_note": "Adds the re:Invent setting, the agentic positioning, and that Bedrock runs Ergo on Trainium3 hardware."
+     "editor_note": "Adds the re:Invent setting, the agentic positioning, 55B active parameters, and Bedrock on Trainium3."
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "items": [
+    {
+     "title": "Exploiting Activation Sparsity in Amazon Ergo",
+     "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
+     "source": "vllm_blog",
+     "type": "news",
+     "summary_1line": "Amazon Ergo's ReLU² activations make most GEMM2 inputs in its MoE experts exactly zero, and vLLM kernels for Blackwell and Hopper now skip loading the corresponding weight rows during decode.",
+     "sid": "7e653d5a52617ad8",
+     "published": "2026-12-22T00:00:00+00:00",
+     "editor_note": "Explains where Ergo's decode savings come from: zero GEMM2 inputs let vLLM skip weight-row loads."
     }
    ]
   }
  ],
  "editorial": {
-  "tldr": "On Dec 1 Amazon released Ergo, an open-weights sparse MoE model with about 1.1T total and 55B active parameters, alongside a faster inference chip, and vLLM shipped day-0 serving recipes for 8x B300, 8x H200, and GB200/GB300 nodes. On Dec 4 a developer repriced 30 days of Claude Code usage at Bedrock's Ergo-1.0 rates and got about $2,400, against a $250 Claude Ultra subscription.",
+  "tldr": "Amazon released Ergo in December, an open-weight 1.1T-parameter mixture-of-experts model with 55B active parameters, served on Bedrock with Trainium3 hardware. On Dec 4 one developer repriced 30 days of Claude Code usage at Bedrock's Ergo-1.0 rates and got about $2,400, against a $250 Claude Ultra subscription.",
   "stale": false,
-  "whats_new": "InfoQ's Dec 8 write-up says Ergo was announced at re:Invent and that Bedrock serves it on Trainium3 hardware, and it describes the 1.1T-parameter model as agentic.",
-  "why_it_matters": "The hosted route now has a named hardware path: Bedrock runs Ergo on Amazon's own Trainium3, while self-hosting still needs a full 8-GPU B300/H200 node or GB200/GB300 trays. The only cost data point so far puts per-token Bedrock billing for a heavy coding-agent workload at about 10x a flat subscription.",
-  "take_for_builders": "Before moving a coding-agent workload to Ergo on Bedrock, reprice your own last 30 days of token usage at Bedrock's Ergo-1.0 rates and compare it with your current subscription. For self-hosting, check the license and budget a full 8x B300/H200 node per vLLM's recipes.",
+  "whats_new": "vLLM's Dec 22 post says Ergo's ReLU² activations leave most inputs to the second expert GEMM exactly zero, and its Blackwell and Hopper kernels now skip loading the matching weight rows during decode.",
+  "why_it_matters": "Self-hosting cost is now a kernel question as well as a hardware one: skipping zero-input weight loads targets decode, where memory bandwidth limits throughput. Per-token Bedrock billing for a heavy coding-agent workload still sat near 10x a flat subscription in the one cost check so far.",
+  "take_for_builders": "If you self-host Ergo, upgrade to a vLLM build with the sparsity kernels and rerun your decode throughput benchmark on Blackwell or Hopper before sizing a node. Before choosing Bedrock, reprice your own last 30 days of tokens at Ergo-1.0 rates.",
   "status": {
-   "state": "Released · on Bedrock",
-   "tone": "turn",
-   "changed": "2026-12-04",
-   "detail": "Weights, vLLM recipes, and Bedrock availability on Trainium3 are out; one developer's usage repriced at Bedrock rates came to about $2,400 versus a $250 subscription. Independent quality comparisons are still thin."
+   "state": "Released · serving optimized",
+   "tone": "rising",
+   "changed": "2026-12-22",
+   "detail": "Weights are out and Bedrock serves Ergo on Trainium3. vLLM added sparsity-aware decode kernels on Dec 22. Independent quality and cost comparisons are still thin."
   },
   "beats": [
-   {
-    "kicker": "LAUNCH",
-    "tone": "launch",
-    "headline": "Amazon releases Ergo open weights, plus a faster inference chip",
-    "summary": "Amazon's announcement and wire coverage confirm the release on Dec 1.",
-    "sids": [
-     "19883915e0566b76",
-     "498d14542e174353"
-    ]
-   },
-   {
-    "kicker": "DAY-0 SERVING",
-    "tone": "rising",
-    "headline": "vLLM ships day-0 support: 1,105.6B total, ~55B active",
-    "summary": "First concrete specs and hardware recipes for self-hosting.",
-    "sids": [
-     "2fb1ea62e4cbb39e"
-    ]
-   },
-   {
-    "kicker": "FRAMING",
-    "tone": "rising",
-    "headline": "Latent Space calls Ergo the new US open-weights leader",
-    "summary": "The Thinky comparison is posed as a question, without head-to-head numbers in the evidence.",
-    "sids": [
-     "686d9e84c7a18864"
-    ]
-   },
    {
     "kicker": "COST CHECK",
     "tone": "turn",
@@ -148,28 +83,36 @@
     ]
    },
    {
-    "kicker": "NOW",
-    "tone": "now",
-    "headline": "InfoQ: Bedrock serves Ergo on Trainium3",
-    "summary": "A week-later write-up ties the launch to re:Invent and names the hardware behind the hosted endpoint.",
+    "kicker": "HOSTED",
+    "tone": "launch",
+    "headline": "InfoQ: Ergo is a 1.1T open-weight agentic MoE, on Bedrock with Trainium3",
+    "summary": "A re:Invent write-up gives the 55B active parameters per token and the hardware behind the hosted endpoint.",
     "sids": [
      "11a44669a962ea2a"
+    ]
+   },
+   {
+    "kicker": "NOW",
+    "tone": "now",
+    "headline": "vLLM exploits Ergo's activation sparsity in decode kernels",
+    "summary": "ReLU² zeroes most GEMM2 inputs in the experts, so Blackwell and Hopper kernels skip the matching weight-row loads.",
+    "sids": [
+     "7e653d5a52617ad8"
     ]
    }
   ],
   "open_questions": [
-   "Do independent benchmarks confirm Ergo beats Thinky and other open-weights models?",
-   "What license terms govern Ergo's weights for commercial self-hosting?",
+   "How much decode throughput do vLLM's sparsity kernels add on Blackwell and Hopper versus the day-0 recipes?",
    "Does the ~$2,400 versus $250 gap hold for lighter workloads, or only for heavy coding-agent usage?",
    "Does self-hosting on an 8-GPU node undercut Bedrock's per-token rates at that volume?",
-   "Do quantized builds bring Ergo below a full 8-GPU node?",
-   "Does Bedrock serve Ergo only on Trainium3, or on GPU capacity as well?"
+   "Do independent benchmarks confirm Ergo beats other open-weight models?",
+   "What license terms govern Ergo's weights for commercial self-hosting?"
   ],
   "provenance": {
-   "19883915e0566b76": {
-    "verified": 3
+   "7e653d5a52617ad8": {
+    "status_update": true
    }
   },
-  "generated_at": "2026-12-09T00:12:04Z"
+  "generated_at": "2026-12-23T01:00:00Z"
  }
 }

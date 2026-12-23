@@ -1,0 +1,161 @@
+{
+  "generated_at": "2026-12-23T00:11:02.092559+00:00",
+  "window_days": 21,
+  "storyline": {
+    "slug": "amazon-ergo",
+    "label": "Amazon Ergo",
+    "item_count": 3,
+    "source_count": 3,
+    "day_count": 3,
+    "first_seen": "2026-12-04T04:16:28+00:00",
+    "last_updated": "2026-12-22T00:00:00+00:00",
+    "latest_title": "Exploiting Activation Sparsity in Amazon Ergo",
+    "member_sids": [
+      "6b92e90329ffb109",
+      "11a44669a962ea2a",
+      "7e653d5a52617ad8"
+    ],
+    "via_scout": false,
+    "has_narrative": true,
+    "needs_narrative": true,
+    "reason": "stale",
+    "narrative_path": "data/storylines/narratives/amazon-ergo.json",
+    "prior_narrative": {
+      "slug": "amazon-ergo",
+      "generated_at": "2026-12-09T00:12:04Z",
+      "covers_last_updated": "2026-12-08T15:00:00+00:00",
+      "covers_member_sids": [
+        "2fb1ea62e4cbb39e",
+        "19883915e0566b76",
+        "498d14542e174353",
+        "686d9e84c7a18864",
+        "6b92e90329ffb109",
+        "11a44669a962ea2a"
+      ],
+      "coherent": true,
+      "tldr": "On Dec 1 Amazon released Ergo, an open-weights sparse MoE model with about 1.1T total and 55B active parameters, alongside a faster inference chip, and vLLM shipped day-0 serving recipes for 8x B300, 8x H200, and GB200/GB300 nodes. On Dec 4 a developer repriced 30 days of Claude Code usage at Bedrock's Ergo-1.0 rates and got about $2,400, against a $250 Claude Ultra subscription.",
+      "whats_new": "InfoQ's Dec 8 write-up says Ergo was announced at re:Invent and that Bedrock serves it on Trainium3 hardware, and it describes the 1.1T-parameter model as agentic.",
+      "why_it_matters": "The hosted route now has a named hardware path: Bedrock runs Ergo on Amazon's own Trainium3, while self-hosting still needs a full 8-GPU B300/H200 node or GB200/GB300 trays. The only cost data point so far puts per-token Bedrock billing for a heavy coding-agent workload at about 10x a flat subscription.",
+      "status": {
+        "state": "Released · on Bedrock",
+        "tone": "turn",
+        "changed": "2026-12-04",
+        "detail": "Weights, vLLM recipes, and Bedrock availability on Trainium3 are out; one developer's usage repriced at Bedrock rates came to about $2,400 versus a $250 subscription. Independent quality comparisons are still thin."
+      },
+      "provenance": {
+        "19883915e0566b76": {
+          "verified": 3
+        }
+      },
+      "beats": [
+        {
+          "kicker": "LAUNCH",
+          "tone": "launch",
+          "headline": "Amazon releases Ergo open weights, plus a faster inference chip",
+          "summary": "Amazon's announcement and wire coverage confirm the release on Dec 1.",
+          "sids": [
+            "19883915e0566b76",
+            "498d14542e174353"
+          ]
+        },
+        {
+          "kicker": "DAY-0 SERVING",
+          "tone": "rising",
+          "headline": "vLLM ships day-0 support: 1,105.6B total, ~55B active",
+          "summary": "First concrete specs and hardware recipes for self-hosting.",
+          "sids": [
+            "2fb1ea62e4cbb39e"
+          ]
+        },
+        {
+          "kicker": "FRAMING",
+          "tone": "rising",
+          "headline": "Latent Space calls Ergo the new US open-weights leader",
+          "summary": "The Thinky comparison is posed as a question, without head-to-head numbers in the evidence.",
+          "sids": [
+            "686d9e84c7a18864"
+          ]
+        },
+        {
+          "kicker": "COST CHECK",
+          "tone": "turn",
+          "headline": "Repriced at Bedrock rates, a month of coding-agent usage costs ~$2,400",
+          "summary": "One developer's 30 days of Claude Code usage, billed per token for Ergo-1.0, against a $250 Claude Ultra subscription.",
+          "sids": [
+            "6b92e90329ffb109"
+          ]
+        },
+        {
+          "kicker": "NOW",
+          "tone": "now",
+          "headline": "InfoQ: Bedrock serves Ergo on Trainium3",
+          "summary": "A week-later write-up ties the launch to re:Invent and names the hardware behind the hosted endpoint.",
+          "sids": [
+            "11a44669a962ea2a"
+          ]
+        }
+      ],
+      "open_questions": [
+        "Do independent benchmarks confirm Ergo beats Thinky and other open-weights models?",
+        "What license terms govern Ergo's weights for commercial self-hosting?",
+        "Does the ~$2,400 versus $250 gap hold for lighter workloads, or only for heavy coding-agent usage?",
+        "Does self-hosting on an 8-GPU node undercut Bedrock's per-token rates at that volume?",
+        "Do quantized builds bring Ergo below a full 8-GPU node?",
+        "Does Bedrock serve Ergo only on Trainium3, or on GPU capacity as well?"
+      ],
+      "take_for_builders": "Before moving a coding-agent workload to Ergo on Bedrock, reprice your own last 30 days of token usage at Bedrock's Ergo-1.0 rates and compare it with your current subscription. For self-hosting, check the license and budget a full 8x B300/H200 node per vLLM's recipes.",
+      "day_captions": {
+        "19883915e0566b76": "Amazon's own launch post: confirms Ergo ships as open weights.",
+        "498d14542e174353": "Wire coverage adds that Amazon paired Ergo with a faster inference chip.",
+        "2fb1ea62e4cbb39e": "First hard specs: 1,105.6B-parameter sparse MoE, ~55B active, with B300/H200/GB200/GB300 serving recipes.",
+        "686d9e84c7a18864": "First analyst framing: Ergo as the US open-weights leader, with a Thinky comparison posed as a question.",
+        "6b92e90329ffb109": "First cost comparison: 30 days of Claude Code usage repriced at Bedrock's Ergo-1.0 rates, about $2,400 versus a $250 subscription.",
+        "11a44669a962ea2a": "Adds the re:Invent setting, the agentic positioning, and that Bedrock runs Ergo on Trainium3 hardware."
+      }
+    },
+    "timeline": [
+      {
+        "date": "2026-12-04",
+        "items": [
+          {
+            "sid": "6b92e90329ffb109",
+            "title": "Claude Max vs. Amazon Ergo pricing: when cheaper AI costs more",
+            "url": "https://properpath.ai/resources/claude-max-vs-amazon-ergo-pricing",
+            "source": "hackernews_ai",
+            "type": "news",
+            "summary_1line": "A developer's 30 days of Claude Code usage, repriced at Amazon Bedrock rates for Ergo-1.0, would cost about $2,400 against a $250 Claude Ultra subscription.",
+            "published": "2026-12-04T04:16:28+00:00"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "items": [
+          {
+            "sid": "11a44669a962ea2a",
+            "title": "Amazon Releases Ergo, a 1.1T-Parameter Open-Weight Agentic Model",
+            "url": "https://www.infoq.com/news/2026/12/amazon-ergo/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+            "source": "infoq_ai_ml",
+            "type": "release",
+            "summary_1line": "Amazon released Ergo, a 1.1T-parameter open-weight mixture-of-experts model with 55B active parameters per token, announced at re:Invent and available in Bedrock on Trainium3 hardware.",
+            "published": "2026-12-08T15:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-22",
+        "items": [
+          {
+            "sid": "7e653d5a52617ad8",
+            "title": "Exploiting Activation Sparsity in Amazon Ergo",
+            "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
+            "source": "vllm_blog",
+            "type": "news",
+            "summary_1line": "Amazon Ergo's ReLU² activations make most GEMM2 inputs in its MoE experts exactly zero, and vLLM kernels for Blackwell and Hopper now skip loading the corresponding weight rows during decode.",
+            "published": "2026-12-22T00:00:00+00:00"
+          }
+        ]
+      }
+    ]
+  }
+}

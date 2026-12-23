@@ -4,30 +4,14 @@
  "item_count": 9,
  "day_count": 6,
  "source_count": 2,
- "first_seen": "2026-12-01T00:00:00+00:00",
- "last_updated": "2026-12-16T14:23:01+00:00",
- "generated_at": "2026-12-21T11:22:21.708529+00:00",
+ "first_seen": "2026-12-04T02:41:28+00:00",
+ "last_updated": "2026-12-22T05:03:45+00:00",
+ "generated_at": "2026-12-23T00:12:09.936199+00:00",
  "sources": [
   "search_cn_open_weight_labs",
   "vllm_blog"
  ],
  "days": [
-  {
-   "date": "2026-12-01",
-   "items": [
-    {
-     "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
-     "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
-     "source": "vllm_blog",
-     "type": "news",
-     "summary_1line": "Inferact and Red Hat AI released two speculative decoding draft models, DSpark for Kimi K3.1 Pro and DFlash2 for Muse Spark Open, reporting a 5.566 acceptance length on GSM8K for the Kimi checkpoint.",
-     "why_it_matters": "Matches feed focus: evaluation.",
-     "sid": "7614136c26e5a116",
-     "published": "2026-12-01T00:00:00+00:00",
-     "editor_note": "First speculative decoding draft model for K3.1 Pro, with a measured acceptance length."
-    }
-   ]
-  },
   {
    "date": "2026-12-04",
    "items": [
@@ -132,19 +116,34 @@
      "editor_note": "First price increase in the thread, at a single host."
     }
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "items": [
+    {
+     "title": "Moonshot's Kimi K3.2 Flash matches K3.1 Pro on AI index at lower price",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdlFPMVZKQXBycGllc0RwRmR4MVhZSk9kSlJlWjhJUVNzRlVKcHVjZ3BCQm52c25vYTFtX0lfWFM3VndacUphNXAtS0JPT1ZVX0Eya19fVEtyZ3JTUWU4VnZBazVKUnk2OGNHZEV5b1NSa0hXcXZfM2k5Mno0V0pOMXhYazlGZm9DSFZ2RU50M0FBQQ?oc=5",
+     "source": "search_cn_open_weight_labs",
+     "type": "news",
+     "summary_1line": "Moonshot's Kimi K3.2 Flash matches K3.1 Pro on AI index at lower price MLQ.ai",
+     "sid": "f35b2756bc8420c8",
+     "published": "2026-12-22T05:03:45+00:00",
+     "editor_note": "First report of a K3.1 Pro successor, K3.2 Flash, claiming parity at a lower price."
+    }
+   ]
   }
  ],
  "editorial": {
-  "tldr": "Moonshot's open-weight Kimi K3.1 Pro spent early December gaining vLLM serving work, a reported rival in MiniMax M4 at under half the cost, and Goodfire safety monitors on Baseten. On Dec 10 UK researchers reported it level with Claude Mythos 5 on cyber tests, and on Dec 15 it became a model option in GitHub Copilot.",
+  "tldr": "Moonshot's open-weight Kimi K3.1 Pro drew a reported rival in MiniMax M4 at under half the cost and Goodfire safety monitors on Baseten in early December. On Dec 10 UK researchers reported it level with Claude Mythos 5 on cyber tests, and on Dec 15 it became a GitHub Copilot option.",
   "stale": false,
-  "whats_new": "OrcaCyber raised its Kimi K3.1 Pro input price 25% to $2.50, per an OrcaRouter listing, the same day vLLM reported multi-node serving on AMD Instinct MI355X that lifts per-GPU throughput and tokens per dollar.",
-  "why_it_matters": "A hosted price for open weights is set by each provider and can rise while the cost of serving the same weights yourself falls, so the K3.1 Pro bill depends on which provider or hardware your requests land on.",
-  "take_for_builders": "If you reach K3.1 Pro through a router, check which provider serves your requests and set a price ceiling or pin the provider; if you self-host on AMD MI355X, benchmark vLLM's multi-node disaggregated setup against your single-node tokens per dollar.",
+  "whats_new": "Moonshot's Kimi K3.2 Flash reportedly matches K3.1 Pro on an AI index at a lower price, per an MLQ.ai item on Dec 22, a week after OrcaCyber raised its K3.1 Pro input price 25%.",
+  "why_it_matters": "A successor reportedly matching K3.1 Pro at lower cost, while one host's K3.1 Pro price rose, means the cheapest route to this capability level may soon be a different model, not a different provider.",
+  "take_for_builders": "Before committing to K3.1 Pro, rerun your own eval on K3.2 Flash once a host lists it, and pin your provider or set a price ceiling if you route through a marketplace.",
   "status": {
-   "state": "Available in GitHub Copilot",
-   "tone": "now",
-   "changed": "2026-12-15",
-   "detail": "K3.1 Pro stays available through GitHub Copilot, self-hosting in vLLM and inference hosts; on Dec 16 one host, OrcaCyber, raised its input price 25%.",
+   "state": "Successor reported",
+   "tone": "turn",
+   "changed": "2026-12-22",
+   "detail": "K3.1 Pro stays in GitHub Copilot, vLLM and hosted APIs, but a Dec 22 report says K3.2 Flash matches it on an AI index at a lower price.",
    "track": [
     {
      "label": "Serving work in vLLM",
@@ -172,9 +171,15 @@
     },
     {
      "label": "In GitHub Copilot",
-     "detail": "Dec 15 → now",
+     "detail": "Dec 15–21",
      "tone": "now",
-     "weight": 25
+     "weight": 20
+    },
+    {
+     "label": "K3.2 Flash matches it",
+     "detail": "Dec 22 → now",
+     "tone": "turn",
+     "weight": 10
     }
    ]
   },
@@ -182,10 +187,9 @@
    {
     "kicker": "SERVING STACK",
     "tone": "rising",
-    "headline": "vLLM adds a draft model, Vera Rubin numbers, then multi-node serving on AMD",
-    "summary": "DSpark reports a 5.566 acceptance length on GSM8K; the Dec 10 post reports up to 8.08× GB300 NVL72's per-GPU throughput; the Dec 16 post reports gains over single-node serving on AMD Instinct MI355X.",
+    "headline": "vLLM posts Vera Rubin numbers, then multi-node serving on AMD",
+    "summary": "The Dec 10 post reports up to 8.08× GB300 NVL72's per-GPU throughput; the Dec 16 post reports gains over single-node serving on AMD Instinct MI355X.",
     "sids": [
-     "7614136c26e5a116",
      "32a12b50a36d6891",
      "53b38697f225b580"
     ]
@@ -228,22 +232,31 @@
     ]
    },
    {
-    "kicker": "NOW",
-    "tone": "now",
+    "kicker": "PRICE MOVE",
+    "tone": "neutral",
     "headline": "OrcaCyber raises its K3.1 Pro input price 25% to $2.50",
     "summary": "The figure comes from an OrcaRouter listing, which gives no reason and no output price in the evidence here.",
     "sids": [
      "9742a8911fcfc4a9"
     ]
+   },
+   {
+    "kicker": "NOW",
+    "tone": "now",
+    "headline": "Kimi K3.2 Flash reportedly matches K3.1 Pro on an AI index at a lower price",
+    "summary": "The only evidence is a headline-level MLQ.ai item; it gives no index name, scores or price.",
+    "sids": [
+     "f35b2756bc8420c8"
+    ]
    }
   ],
   "open_questions": [
+   "Which AI index and what prices back the K3.2 Flash claim, and does an independent run confirm it?",
    "Do other K3.1 Pro hosts raise prices after OrcaCyber, or does the change stay with one provider?",
    "Which Copilot plans and surfaces offer K3.1 Pro, and at what premium-request rate?",
    "Who hosts K3.1 Pro for GitHub Copilot, and what safety filtering applies to it there?",
    "Which UK body ran the cyber tests, and on which tasks does K3.1 Pro match Claude Mythos 5?",
-   "Do Moonshot or hosts such as Baseten restrict cyber use of K3.1 Pro in response to the UK finding?",
-   "What do the Goodfire monitors on Baseten detect or block, and do they add latency or cost per request?"
+   "Do Moonshot or hosts such as Baseten restrict cyber use of K3.1 Pro in response to the UK finding?"
   ],
   "provenance": {
    "bfef905a384f4a6c": {
@@ -257,8 +270,11 @@
    },
    "50954f9ab9fed6a5": {
     "status_update": true
+   },
+   "f35b2756bc8420c8": {
+    "status_update": true
    }
   },
-  "generated_at": "2026-12-17T00:12:28Z"
+  "generated_at": "2026-12-23T00:20:00Z"
  }
 }
