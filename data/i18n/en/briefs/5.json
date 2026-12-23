@@ -389,6 +389,11 @@
   "brief_source": "80e3cd1894747a4f",
   "written_at": "2026-12-07T10:08:28.310441+00:00"
  },
+ "582dec000ddd5c9f": {
+  "brief": "DemandKV targets multi-turn LLM workloads such as coding agents and tool-use flows, whose KV caches overflow GPU HBM and make dense attention stall on PCIe transfers. It stores the complete KV history in host DRAM and keeps only a 68-byte per-KV-head routing index per token in GPU HBM, which is 6.6% to 13.3% of BF16 KV size. The router separates token meaning from relative position, gives larger budgets to sensitive layers, and restores unselected tokens with a running value mean, all without fine-tuning the model. A small HBM hot cache serves most reads, while GPU kernels fetch missed pages from host DRAM in parallel with compute. On 4x H200 GPUs across 27B to 109B hybrid, MoE and dense models, the authors report Full-KV macro-average accuracy, up to 1.81x SLO-compliant capacity over HBM-only engines, and 1.23x to 3.39x higher goodput than SGLang-HiCache.",
+  "brief_source": "388bd9381dec37b7",
+  "written_at": "2026-12-23T02:11:58.135774+00:00"
+ },
  "5844d018787b77a1": {
   "brief": "The paper introduces SHARK, which addresses the problem that planners trained separately from the executor can produce plans the target model struggles to carry out. SHARK keeps teacher-proposed routes that succeed when run by the target executor and fits them with a small sequential head on the shared frozen backbone, so no separate planner language model is needed. At inference the head produces a non-binding roadmap, while the native language model still generates arguments and revises actions from tool observations. Recursive sufficient-statistic updates let the planner absorb new tools without storing earlier tasks. Across three executor families and two tool-use benchmarks, SHARK leads in five of six settings, beating the strongest baseline by up to 6.64 percentage points. On a continual BFCL stream it improves AULC by 7.74 points without replay, and crossed planner-executor tests show that a plan helps only when the executor can realize it.",
   "brief_source": "06dcf81132c82a7d",
@@ -483,6 +488,11 @@
   "brief": "The authors argue that how a set of AI agents is managed often determines whether they succeed at a task, even when the agents are identical. They name this emerging study Agent Management Science and draw on decades of human management research to guide it. Using these ideas, they built a mathematical prover that more than doubles the success rate of GPT-6.1 Sol on the hardest ArXivMath problems. The work also finds that groupthink, contingency theory, and superstitious learning appear in AI agent systems too. For engineers, the result suggests that team structure, such as one group versus separate teams, should be matched to the task, since the better choice depends on the work.",
   "brief_source": "dfe39136bc4b9f6f",
   "written_at": "2026-12-14T22:09:50.843964+00:00"
+ },
+ "5a16bde2f4c2c6b0": {
+  "brief": "Medad released truediff as a Show HN project after noting that a one-line Spring Boot bump from 3.0.8 to 3.0.9 in a pom.xml actually changes 29 packages and 6,672 lines. Truediff takes a pull request and collects the complete diff for each package that changed. A coding agent can then read those diffs to report whether the update introduces a breaking change that needs handling or anything malicious. The author presents this as a supplement to other testing, aimed at lowering the risk of routine dependency upgrades, which are needed because security issues in open source libraries are found frequently.",
+  "brief_source": "f350b36cf4085355",
+  "written_at": "2026-12-23T02:12:18.733679+00:00"
  },
  "5a2f6b251d194e16": {
   "brief": "Databricks has released Instructed-Retriever-2, a dedicated search model meant to be called by an enterprise agent as a search tool or sub-agent. The same model handles tables, dashboards, documents, Slack threads and scanned receipts, so agents do not need a separate retriever per data type. It returns only top-ranked evidence, which keeps raw search results out of the main agent's context. According to the post, it is more accurate than GLM-5.3, GPT-6 Luna, Claude Sonnet 5, Qwen3.8-27B and Claude Haiku 5.5 while running at about half their latency. The post also introduces Wide & Deep search, which combines parallel search for broad coverage with iterative search for depth.",
@@ -668,6 +678,11 @@
   "brief": "The project is a toolkit for running several AI agents together on a Mac while keeping usage within Claude limits. In the author's setup, Claude Opus handles planning, Claude Sonnet handles building, and Antigravity (agy) acts as the orchestrator. All agents communicate through one shared chat log, called the war room. Because the toolkit is made only of shell scripts and text files, a reader can review the full implementation in about ten minutes.",
   "brief_source": "bb982df2b19fa206",
   "written_at": "2026-12-09T14:10:42.076339+00:00"
+ },
+ "5d6664426fe827c1": {
+  "brief": "The paper presents a Lean 4 framework that formalizes the entire Babylonian Talmud, covering all 37 tractates. A structural layer uses decidable canonical coordinate trees to check pagination completeness, cross-reference integrity, and dialectical markers within the kernel. A semantic layer encodes legal doctrines in closed, string-free decidable kernels where competing rabbinic opinions are explicit parameters, so consistency, separation, and bilateral refutation are proved without custom axioms. To scale while limiting hallucinated mappings, the authors use domain routing and three-pass provenance-checked consensus, which yields over 3,000 consensus theorems across 14 closed kernels. The work also reports structural anomalies in the open link graph and extends the kernels into a two-tier live verifier for natural-language legal queries spanning all four divisions of classical Jewish law.",
+  "brief_source": "a8dc15b1075162e7",
+  "written_at": "2026-12-23T02:12:22.702023+00:00"
  },
  "5d66d83efce80ec1": {
   "brief": "The Ablagent repository from Blackfrost-AI, published under the Apache-2.0 license, offers a synthetic reference runtime and a real CPU executor for small dense Hugging Face checkpoints. It also includes a worked example called Inkling-2-Mini-Derisked. The project is tagged with abliteration, interpretability, and refusal-direction, and it extends research in those areas. The repository has 33 commits, one open pull request, and a documentation site at blackfrost-ai.github.io/Ablagent/. The page excerpt is mostly GitHub navigation, so it gives no further details on the protocol's internals or benchmark results.",

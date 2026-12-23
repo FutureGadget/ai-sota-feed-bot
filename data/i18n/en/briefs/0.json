@@ -429,6 +429,11 @@
   "brief_source": "d0bb6c4cbe3ce9b8",
   "written_at": "2026-12-18T08:08:49.055265+00:00"
  },
+ "0b5ce6914fddfb52": {
+  "brief": "A team building Local Code, a coding agent that runs model inference, the agent harness and code execution on iPhone, iPad and Mac, shares its quantization research. The team judges a quantized model by how well it keeps the original's capabilities on both in-distribution tasks, such as GSM8K-style math, and out-of-distribution tasks. They explored affine and ternary formats and were drawn to the IQ formats pioneered by llama.cpp. Their main contribution is an INT8-compatible IQ family that dequantizes directly to INT8, enabling efficient INT8 matrix multiplication during prefill on Apple's GPU Neural Accelerators. They began INT8 inference in ccv in March and introduced these formats in May, and other projects including Uzu, Splash and FITQ have since explored similar ideas.",
+  "brief_source": "1809a65bcf66f045",
+  "written_at": "2026-12-23T02:11:59.977382+00:00"
+ },
  "0bcb55082c56199e": {
   "brief": "oMLX is an inference server for Macs with Apple Silicon, requiring macOS 15.0 or later and Python 3.11 to 3.13. It pins frequently used models in memory, swaps heavier models in on demand, and sets context limits, all managed from the menu bar. Its KV cache is split into a hot in-memory tier and a cold SSD tier, so past context stays reusable across requests even when the conversation context changes. For GLM-5.2, MiniMax M3, and Qwen3.5, native custom Metal kernels are needed to avoid much slower generic fallback paths; the article reports roughly 845 versus about 29 tokens per second for GLM-5.2 fused DSA prefill on an M3 Ultra. Building those kernels requires full Xcode with the Metal toolchain, while the official DMG ships them precompiled, and the server exposes an OpenAI-compatible endpoint at localhost:8000/v1.",
   "brief_source": "c8be7099eb490442",
@@ -463,6 +468,11 @@
   "brief": "The authors propose LARVAE, which attaches lightweight LoRA adapters to a frozen Qwen2.5 model so it can act as both encoder and prefix-conditioned decoder in a variational autoencoder. Instead of aligning the full adapted hidden state, the method aligns the residual between the adapted and base hidden states to external reference distributions. Trained only on English documents, the model separates topical information from language information in its latent space. The same latent lets the English-only decoder produce on-topic text in four languages it never saw in training, guided by a short cue in the target language, and it transfers topics to those four unseen languages without additional training.",
   "brief_source": "70938dc0477dd65a",
   "written_at": "2026-12-22T00:11:37.745129+00:00"
+ },
+ "0c93a716ae3d4d71": {
+  "brief": "The paper argues that current tests of whether reasoning models can control their chain-of-thought are underelicited, so they understate how well models can evade CoT monitors. Prompt optimization with GEPA or few-shot prompting raised controllability on seven of eight reasoning models, for example Kimi K3 rising from 5% to 46% on the constraints it was optimized on. The authors introduce Parameter-Constrained Finetuning, which trains only 1,000 LoRA parameters and raised held-out controllability from 1% to 39% on gpt-oss-20b and from 4% to 31% on gpt-oss-120b. In a hint-hiding test on GPQA, PCFT cut gpt-oss-120b's monitor detection rate from 82% to 50%, showing elicited controllability can weaken monitorability. The authors recommend that developers apply and report elicitation procedures when measuring CoT controllability and other safety-relevant capabilities.",
+  "brief_source": "2af85a358682b87f",
+  "written_at": "2026-12-23T02:12:11.775725+00:00"
  },
  "0c990036e4da0f26": {
   "brief": "Amazon SageMaker AI optimizer is a new agent-guided tool that helps engineers choose a fine-tuning approach, define evaluation metrics, and build a golden dataset for customizing foundation models. The agent proposes a plan, benchmarks off-the-shelf models from Amazon Bedrock and Amazon SageMaker JumpStart to set a baseline, and then tries prompt optimization or fine-tuning. Users approve each step that creates resources or incurs cost. The tool is available in Amazon SageMaker Studio, through the SageMaker Python SDK, and through SageMaker Agent Skills in coding agents such as Claude or Codex. The post demonstrates the workflow on a customer intent classification task for routing complaints and questions in a contact center, including leaderboard tracking and deployment of the best model to a managed endpoint.",

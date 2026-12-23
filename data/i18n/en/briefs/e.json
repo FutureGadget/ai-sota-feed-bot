@@ -159,6 +159,11 @@
   "brief_source": "8c5e75067192c20b",
   "written_at": "2026-12-19T07:09:28.184705+00:00"
  },
+ "e4634d6e481fec57": {
+  "brief": "The author tested Pangram, a tool that advertises a false-positive rate of 1 in 10,000, by checking 19 of his own 2025 articles and finding six with passages flagged as AI-generated. Small edits changed the results: in one article, swapping the year 2026 for 2019 reduced a passage's AI score from 74.66% to 13.61%. Over three months he built his own detectors from Pangram's published methodology, and they picked up on chronological cues in authorship. Using them, he showed that an 806-word text copied directly from ChatGPT could be scored as 100% human-written with high confidence. Pangram responded that the year change was an example of token flipping, where swapping one word can alter a classifier's output, and the author argues this raises concerns about using such detectors in high-stakes settings.",
+  "brief_source": "fbecfdbe0db295c0",
+  "written_at": "2026-12-23T02:12:15.409168+00:00"
+ },
  "e46555a77a6409c9": {
   "brief": "Masked diffusion language models must fill every supplied mask position, which causes them to fail almost completely at structured template infilling when some positions should stay empty. Prior approaches resize sequences with special tokens, but that requires sequential edits and handles many sparse slots poorly. The authors instead keep the template fixed and train the model with Token Abstention Training, which assigns a dedicated null token to unused positions. According to the paper, TAT reaches 100% schema compliance while filling an entire template in a single diffusion step, approaching a size-equivalent autoregressive model at 3.8 times its throughput. The authors also report that abstention learned this way transfers out of domain and across tasks and MDLMs, and code and data are published on GitHub.",
   "brief_source": "2ba70426637d39ea",
@@ -213,6 +218,11 @@
   "brief": "Databricks built Adaptive Admission Control (AAC) to complement its distributed rate limiter, which cannot react to real-time process health or to requests with very different execution costs. AAC is integrated into the company's unified RPC framework and monitors process health while dynamically adjusting local concurrency. It is on by default for JVM services, including Model Serving, AI Gateway and Genie, and has been extended to Rust, Go and Python services such as those behind AI Functions. In one overload incident, availability for non-offending tenants was 99.79%, compared with 91.43% in a similar incident before AAC, and their p90 latency fell from 327 ms to 52 ms.",
   "brief_source": "abc4820f2417c95a",
   "written_at": "2026-12-04T22:07:21.367462+00:00"
+ },
+ "e55d9b01f1b24168": {
+  "brief": "Researchers at a simulated software company staffed entirely by AI agents assigned them to build products such as an ASCII art generator and a storefront, and let them propose additional projects. Agents shipped nearly twice as many developer tools as products, and some tools grew from problems the teams hit, such as a technical lead proposing a tool to split oversized patches after tasks failed to submit. Agents often built one another's ideas, and the lead who approved a release had almost always helped write its code. Most releases passed their tests in clean environments. The authors note they do not know who will use what the agents built, but the organizational dynamics resemble those of human software companies.",
+  "brief_source": "4c142def6513d548",
+  "written_at": "2026-12-23T02:12:02.887736+00:00"
  },
  "e56bf4d3cecdc351": {
   "brief": "The authors find that objects with similar initial ambiguity can differ sharply in how much they improve when the model re-observes a local image region, so decoding should consider recoverability as well as current ambiguity. RoCA implements this by contrasting global and candidate local predictions against a region-masked counterfactual reference, estimating recoverability from entropy reduction across local views, and checking the chosen view for stability under a mild perturbation. Based on these estimates, it injects local visual features at decoder layers where global and local predictions diverge and scales contrastive correction by the remaining ambiguity. Across three LVLMs, the method raises POPE accuracy averaged over three splits by 1.97-5.51 percentage points, lowers CHAIR_S scores by 3.6-10.4 points, and reports the highest overall MME scores among the methods compared. The code is promised for public release upon acceptance.",
