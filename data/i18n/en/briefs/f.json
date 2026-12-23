@@ -584,6 +584,11 @@
   "brief_source": "520f13398286e95b",
   "written_at": "2026-12-10T00:09:52.416965+00:00"
  },
+ "fefdc0a32d0418c7": {
+  "brief": "The authors propose REGLAR, which extracts entities from a query, retrieves documents whose labels match them, then re-extracts entities from that evidence to guide further retrieval rounds. It is evaluated at fixed recursion depths and in a convergent variant that stops when no new labels appear. On 2WikiMultiHopQA, HotpotQA, and MuSiQue with GPT-4.1-mini, recursive expansion beats non-recursive label retrieval, with most of the gain coming from the first recursive step. The convergent variant reaches 72.60% EM and 78.50% F1 on 2WikiMultiHopQA, while deeper fixed-depth expansion gives smaller, non-monotonic changes. Using Qwen3-8B as the reader, the authors find the gain is not specific to one reader model. Code, prompts, and implementation details are publicly released on GitHub.",
+  "brief_source": "89da67617fc1226f",
+  "written_at": "2026-12-23T10:11:31.221401+00:00"
+ },
  "ff19b498ceb56b10": {
   "brief": "Existing Kimi Delta Attention inference kernels were written only for GPUs, and naively porting them to Intel AMX CPUs incurs large latency penalties in both prefill and decode. The authors attribute the gap to three architectural mismatches: explicit matrix inversion during prefill, off-chip staging between chunks, and intra-head slicing that forces barriers during decode. Their redesign keeps each attention head within a core's private L2 cache, using a head-owned chunk-serial recurrence with sync-free value-dimension parallelism for prefill and fused sequential whole-head execution for decode. On Kimi Linear 48B-A3B running on 64 Xeon AMX cores, the kernels deliver 2.66 to 3.21 times faster prefill and 1.17 to 1.59 times faster decode than the GPU-flow CPU baselines.",
   "brief_source": "1dfc89bced5dda1e",

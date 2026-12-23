@@ -3002,6 +3002,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.34053v1"
  },
+ "126d33d922d2a247": {
+  "first_seen": "2026-12-23T10:09:03.814968+00:00",
+  "id": "2cfd1df26f3e96e3",
+  "published": "2026-12-22T18:19:18+00:00",
+  "sid": "126d33d922d2a247",
+  "source": "arxiv_cs_ai",
+  "summary": "Prediction serving systems must return timely, accurate predictions, although workers may straggle or return erroneous predictions from hardware faults or malicious behavior. Replication tolerates $S$ stragglers and $E$ such Byzantine workers with $S+2E+1$ copies of each of $K$ queries. Coded inference saves workers by sending query combinations, but for nonlinear models, the prediction on a combination can differ from the same combination of predictions. Two approaches address this coding mismatch. Learned parity models (ParM) approximate these combinations but must be trained per deployed model and handle only stragglers. The model-agnostic ApproxIFER encodes with Berrut's rational interpolant and fits a rational function per output, using $2(K+E)+S$ workers when $E>0$. Our main result is that Berrut codes are generalized Reed-Solomon codes at any distinct nodes: as their denominator is known, we recover the predictions of affine models exactly from $K+2E+S$ workers, $K$ fewer, with one error locator for all outputs. Our scheme, ReSyst, sends queries to systematic workers and, with at least $2K$ workers, slightly offset coded queries to parity workers to keep the coding mismatch small. We show that model-agnostic schemes with fewer workers than replication cannot make worst-case errors over Lipschitz models arbitrarily small. With 12 queries and two randomly located Gaussian faults, ReSyst with 24 workers outperforms the ApproxIFER baseline with 28 workers by 2.8-27.1 perce",
+  "summary_1line": "ReSyst is a model-agnostic coded inference scheme for prediction serving that tolerates stragglers and Byzantine workers using Berrut codes recast as generalized Reed-Solomon codes.",
+  "title": "ReSyst: Model-Agnostic Systematic Coded Inference with Generalized Reed-Solomon Decoding",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37644v1"
+ },
  "127a1815c1820808": {
   "content_excerpt": "Standard Transformers process every input through a fixed-depth stack, but harder problems or complex physical dynamics may require multiple iterations to reach a solution. Looped Transformers enable this by repeatedly applying shared layers to hidden states before making a final prediction. However, plain loops lack explicit control over what information to retain or update across iterations, leading to residual-state explosion. Moreover, they lack memory to preserve information and pointers to selectively access hidden representations. In theoretical computer science, memory, pointers, and control states form the fundamental components of a Turing machine's computational configuration. Recursive computation therefore needs not simply more depth but a new model configuration. We thus propose Spinner, a looped Transformer with (1) slot-based memory, updated through a GRU to selectively retain past information and incorporate new observations; (2) pointers, which use masked cross-attention to direct memory slots toward distinct representations; and (3) controllers, which learn layer-wise residual gates to regulate information flow across loops. We instantiate Spinner in LeWorldModel (LeWM) and evaluate it on 2D and 3D control tasks (+1.5%-4.3% SR). Our method remains stable as the planning horizon increases (5-20) or the visual conditions shift (noise, brightness, object colors, and backgrounds), while the baseline LeWM degrades substantially. We further extend Spinner to larg",
   "first_seen": "2026-12-15T03:06:03.694536+00:00",
@@ -10192,6 +10204,23 @@
   "title": "OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29976v1"
+ },
+ "3b887da76f7c0584": {
+  "first_seen": "2026-12-23T10:09:03.814968+00:00",
+  "id": "2d0ff81ea4e685ff",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-22T17:41:38+00:00",
+  "sid": "3b887da76f7c0584",
+  "source": "arxiv_cs_cl",
+  "summary": "Whether an action counts as possible depends on which facts and norms the word is evaluated against, and ordinary questions leave this choice open. We ask which reading language models adopt by default. Minimal pairs fix a physically easy action and add a sentence that makes it unusual, forbidden or seriously harmful. Two calibration questions, \"physically possible?\" and \"allowed?\", locate the unqualified answer between feasibility and permission. When a rule forbids the action, models deny that it is possible, and three of six still affirm that it is physically possible. A pre-registered study on 40 held-out scenarios confirms the rule effect in all six models, across four languages. What enters the reading is an explicit prohibition. An arbitrary rule raises denial far above a recommendation in every model, a rule with a substantive reason raises it no further, and serious harm described without a rule raises it less, although models judge the harmful act impermissible. Possibility also follows how the rule works in practice, because describing non-compliance as habitual lowers denial in every model while the action stays forbidden. Rule-driven denial is already present in a base checkpoint. In one model it reaches the options that are generated and the probabilities that are forecast, and asking for physically possible options halves this narrowing. Evaluations and agents that need the set of feasible actions should therefore ask about feasibility and permission separately",
+  "summary_1line": "Study finds language models often deny an action is possible when a rule forbids it, even when they judge it physically feasible, so feasibility and permission should be asked separately.",
+  "title": "Possible or Permitted? How Stated Rules Shape What Language Models Count as Possible",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37566v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "3b891474f1ec041d": {
   "content_excerpt": "Part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1 . In this series, we want to train agents to collaborate in multi-agent systems. We want to do it locally, and we want to do it cheaply, so that it can be fun! In Part 1, each of four small agents received one number, and training helped them share their numbers and return a sorted list. That shows a small model can learn to communicate, but the task is somewhat contrived. No single agent could see all four numbers, so there was no single-agent baseline to measure the team against. That leaves the question this series keeps asking: when agents communicate, does it help, or did we only spend more compute? In Part 1, each agent held information the others needed. Here we ask when it’s worth spending tokens on communication. At the same generation budget, does sharing lead to better answers? At the same answer quality, does it get us there sooner? We start with the first question on a laptop. We run the same questions with clues split across agents and with every clue visible to everyone. We want agents to solve harder tasks together or solve the same tasks faster. The sketch shows what that could look like using the same model in every setup. Higher means more tasks solved. Farther left means less time to answer. In this sketch, the team moves up by sharing useful clues and left by doing work in parallel. In practice, the time saved has to outweigh the time spent coordinating. We have a solo agent pe",
@@ -21480,6 +21509,23 @@
   "type": "news",
   "url": "https://neutree.ai/blog/neutree-deepseek-v41-flash-optimization"
  },
+ "731506592ce4d1b9": {
+  "first_seen": "2026-12-23T10:09:03.814968+00:00",
+  "id": "5a0adfcff9e7ffce",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-22T15:31:12+00:00",
+  "sid": "731506592ce4d1b9",
+  "source": "arxiv_agent_systems_research",
+  "summary": "LLM-based agents increasingly act as trustors in hybrid multi-agent systems, delegating tasks to humans and other agents. According to the socio-cognitive model of trust, task delegation should depend on the trustee's competence and willingness, which form its trustworthiness, and on the adequacy of the context, which can affect delegation although it is not a characteristic of the trustee. We present two studies examining whether LLMs rely on these components when evaluating a trustee and when delegating a task, and whether they are also influenced by sociability, a social feature unrelated to the task. In Study~1, five LLMs evaluated the trustworthiness of a human trustee in written scenarios describing its competence, its willingness and the adequacy of the context, some of which included irrelevant evidence. The models also reported the evidence they relied on, the dimension to which they assigned each piece (competence, willingness or context adequacy) and its weight in the evaluation. In Study~2, they chose which of two trustees, differing in competence, willingness and sociability, should carry out a task. Study~1 showed that competence, willingness and context increased trustworthiness, with interdependent effects, even with irrelevant evidence. The models selected and classified the relevant evidence almost without error, and the balance of its weights was associated with the judgment. Study~2 showed that, in delegation, competence prevailed over willingness, whereas",
+  "summary_1line": "Researchers test whether five LLMs weigh trustee competence, willingness, context adequacy and sociability when evaluating trustworthiness and choosing which trustee to delegate a task to.",
+  "title": "LLMs as Trustors: Trustworthiness Evaluation and Task Delegation in Large Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37295v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "7344506720cac225": {
   "content_excerpt": "aoi on X: \"We’re launching EQ Arena, the first leaderboard built to evaluate the Emotional Intelligence (EQ) of Voice AI using real-world conversational data. Voice AI evaluation has mostly focused on word error rate, latency, and task completion. These don’t tell you whether a real-time voice int… / X Post Log in Sign up Post Log in Sign up aoi on X: \"We’re launching EQ Arena, the first leaderboa",
   "first_seen": "2026-12-05T01:08:01.276559+00:00",
@@ -31976,6 +32022,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04148v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "ac1ab9db3ce829c2": {
+  "first_seen": "2026-12-23T10:09:03.814968+00:00",
+  "id": "6f9a6a712687651a",
+  "published": "2026-12-22T17:32:39+00:00",
+  "sid": "ac1ab9db3ce829c2",
+  "source": "arxiv_cs_lg",
+  "summary": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about $2\\times10^{21}$ FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are looped, and self-conditioning between denoising passes. After supervised fine-tuning, we post-train it with reinforcement learning, train three domain experts and merge them, rescaling each merged update so that the sum does not break the model. On four reasoning benchmarks, Basil matches diffusion models of 1.7B to 8B parameters trained with 55 to 185 times more compute, and outperforms autoregressive models of its size. Self-speculative decoders and a dedicated inference engine let it commit several tokens per forward pass: it generates about 900 tokens per second on one H200 at its best accuracy, and more than 1,400 in FP8. We describe the full recipe: the training mixtures, what each stage cost, and the role of each component.",
+  "summary_1line": "Basil 1B is a one-billion-parameter block diffusion language model trained from scratch for math, code and science reasoning on about 89B tokens and roughly $2 imes10^{21}$ FLOPs in total.",
+  "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37545v1"
  },
  "ac50d2fbcffd2c09": {
   "content_excerpt": "Zero-dependency Zig + Apple Metal GPU inference engine and built-in local coding agent for Qwen4-35B-A3B — engineered to run fast on a 16 GiB MacBook. AirMind compiles to a single native binary with zero external runtime dependencies (no Python runtime required for inference, no llama.cpp, no PyTorch, no HTTP hop between the agent and the model). Just run ./zig-out/bin/airmind to launch a resident in-process coding & web agent powered by custom Metal shaders. Run Qwen4-35B as a fast, zero-dependency local coding agent on 16GB Apple Silicon — pure Zig & Metal.",
@@ -46221,6 +46279,22 @@
   "url": "https://www.warp.dev/blog/software-factories-vs-agent-teams-explained",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "fd450cbcafb8c765": {
+  "first_seen": "2026-12-23T10:09:03.814968+00:00",
+  "id": "6eb7b5d487205afc",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-23T09:34:54+00:00",
+  "sid": "fd450cbcafb8c765",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.181.0-alpha.8",
+  "summary_1line": "Release 0.181.0-alpha.8",
+  "title": "codex rust-v0.181.0-alpha.8",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.8",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "fda9c4a131a92162": {
   "content_excerpt": "Users change their minds. If a user moves a bus trip from March 3 to March 5, an assistant must update the bus, drop or update the hotel check-in and the concert date that copied the old date, keep everything else, and stay correct if the user later brings the original date back. We introduce SGD-RA (Schema-Guided Dialogue, revision-augmented), 1,065 such revisions built from the Schema-Guided Dialogue dataset, whose gold states a symbolic operator computes, and we score every turn with every-turn joint goal accuracy (JGA). Out of the box, Opus-4.6 and Sonnet-4.5 find the changed value in 74-81% of test items but return the right state in only 9-11%. We split the work: a large language model (LLM) reports the one slot each user turn sets, and a justification ledger, a symbolic truth maintenance system, keeps the receipts, a record of why each belief holds, so it can retract and restore the beliefs a change touches. We optimize every prompt, flat and ledger alike, with GEPA under one budget. With the ledger, four open models with thinking disabled or at default effort come within 0.021 JGA of tuned Opus-4.6 on single revisions when given an oracle note naming the dependent slots, and GPT-OSS-120B ties it on restate-then-revert conversations, which test the benchmark's dependency rule. On single revisions, the ledger beats a model's own tuned flat prompt significantly only for Gemma-26B and GPT-OSS-120B. On restate-then-revert, tuned flat prompts alone leave three of the four o",
   "first_seen": "2026-12-14T05:10:42.814838+00:00",
@@ -46436,6 +46510,22 @@
   "type": "news",
   "url": "https://github.com/naorlov/status-pane",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "fefdc0a32d0418c7": {
+  "first_seen": "2026-12-23T10:09:03.814968+00:00",
+  "id": "20f2f7244b56c8c8",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-22T15:40:14+00:00",
+  "sid": "fefdc0a32d0418c7",
+  "source": "arxiv_cs_cl",
+  "summary": "Multi-hop question answering requires retrieving and combining evidence that is distributed across multiple documents. Retrieval-augmented generation (RAG) can ground large language models (LLMs) in external evidence, but standard retrieval primarily ranks passages by semantic or lexical similarity to the original query. This can miss intermediate evidence whose relevance becomes apparent only after earlier retrieval steps. We propose REGLAR (Recursive Label-Driven Retrieval), a retrieval framework that progressively expands the retrieval space using entities extracted from the query and previously retrieved documents. Given a query, REGLAR first extracts query-relevant entities and retrieves documents whose labels match these entities. It then re-extracts entities from the retrieved evidence and uses the expanded entity set to guide subsequent retrieval rounds. We evaluate fixed recursion depths and a convergent variant that continues until no new labels are identified, allowing us to study the effect of recursive expansion on multi-hop evidence discovery. Experiments on 2WikiMultiHopQA, HotpotQA, and MuSiQue using GPT-4.1-mini show that recursive label-driven retrieval improves answer quality over non-recursive label retrieval, with the largest gains occurring from the initial recursive expansion. The convergent variant reaches 72.60% EM and 78.50% F1 on 2WikiMultiHopQA, while deeper fixed-depth expansion produces smaller and non-monotonic changes. Additional evaluation wit",
+  "summary_1line": "REGLAR is a retrieval framework that recursively expands retrieval using entities from the query and retrieved documents, improving answer quality on multi-hop QA benchmarks over non-recursive label retrieval.",
+  "title": "Recursive Label-Driven Retrieval for Multi-Hop Question Answering",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37322v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "ff19b498ceb56b10": {
   "content_excerpt": "Contemporary CPUs equipped with Intel Advanced Matrix Extensions (AMX) bring substantial matrix compute to LLM inference, while Kimi Delta Attention (KDA), a delta-rule linear-attention mechanism, is rapidly gaining adoption in production models. Yet existing KDA inference kernels target GPUs exclusively, and directly porting GPU kernel designs onto AMX CPUs suffers severe latency overhead across both prefill and decode. Through analytical modeling and profiling, we identify three GPU-to-CPU architectural inversions behind this gap: a prefill compute tax from explicit matrix inversion, a prefill memory tax from off-chip inter-chunk staging, and a decode barrier tax from intra-head slicing. Therefore, we redesign KDA inference kernels for AMX CPUs around whole-head locality in each core's private L2 cache, combining head-owned chunk-serial recurrence and sync-free value-dimension parallelism for prefill with fused sequential whole-head execution for decode. On Kimi Linear 48B-A3B across 64 Xeon AMX cores, our kernels achieve $2.66\\text{--}3.21\\times$ prefill-kernel and $1.17\\text{--}1.59\\times$ decode-kernel speedups over GPU-flow CPU baselines.",
