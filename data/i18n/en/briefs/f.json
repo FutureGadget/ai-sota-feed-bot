@@ -59,6 +59,11 @@
   "brief_source": "eba22978da9ca0b4",
   "written_at": "2026-12-04T09:08:42.450325+00:00"
  },
+ "f09e4c260e7dc71b": {
+  "brief": "Omnara describes moving its code mode, where agents run tool calls through a code-based API, out of a separate JavaScript runtime and into a CLI running inside the agent's sandbox. The post argues that the common approach, adopted from Cloudflare and used by harnesses such as Codex with a V8 isolate and Pi with QuickJS, breaks down because agents can call shell commands from within the sandbox, which undercuts its security benefits. It also says those isolates make results hard to pipe back to the host machine, forcing either bespoke transfer functions or passing results through the agent's context. For engineers, the change means tool results can be composed like normal local CLI output, with raw data kept out of the model's context, and the post attributes a 27% cut in agent costs to this design.",
+  "brief_source": "92fcfa30eace4cb2",
+  "written_at": "2026-12-23T21:11:30.830957+00:00"
+ },
  "f0fcd700d38e9f98": {
   "brief": "Standard rerankers often demote gold passages in multi-hop QA because a later-hop passage relates to an intermediate bridge entity rather than to the query wording, and an oracle bridge-injection probe confirms this causally. The authors propose Grounded-Bridge Reranking (GBR), which uses one LLM call to recover the bridge entity through a citation-backed reasoning chain. It then grounds that entity against the corpus with a named-entity index and a global-frequency gate, promoting the hidden gold passage into the top 5 without an extra LLM call or a graph. In experiments across four retrievers and six benchmarks covering 7,255 queries, GBR ranks first on recall@5 in every evaluated cell, with gains of up to 15 points over no reranking. It also decodes 3.5x fewer tokens than listwise reranking and is never significantly worse on F1 than any baseline.",
   "brief_source": "c22dcd34bf6a8697",

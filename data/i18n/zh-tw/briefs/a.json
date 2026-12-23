@@ -509,6 +509,11 @@
   "brief_source": "4a681a5289f9c5eb",
   "written_at": "2026-12-22T03:13:22.720878+00:00"
  },
+ "af2e248fe0dadfbf": {
+  "brief": "會啟動資料庫、執行測試套件並建置 Docker 映像檔的 AI 代理，需要自己的 Linux 核心。Firecracker 為每個沙箱提供獨立核心，並以 KVM 硬體虛擬化加上 seccomp、cgroups、namespaces 與 jailer 兩層機制限制來自客體的惡意程式碼；E2B 即為每個沙箱執行一個 Firecracker microVM，可暫停並在保留記憶體的情況下恢復。gVisor 則為每個容器提供以 Go 撰寫的使用者空間核心，代替主機核心回應系統呼叫，較適合工具鏈固定且經過測試的代理，也能在沒有 KVM 的雲端 VM 上執行，並讓沙箱使用 NVIDIA GPU。Firecracker 刻意維持精簡的裝置模型，1.19.0 版以開發者預覽形式新增 VFIO 直通實體 PCI 裝置（包括 GPU），但需啟用 PCI 傳輸與 KVM 主機，且裝置接上時無法建立 VM 快照。",
+  "brief_source": "b49289d51bc4a3c1",
+  "written_at": "2026-12-23T21:12:37.182126+00:00"
+ },
  "af35c1304047069e": {
   "brief": "JFrog 研究團隊發現超過 4,000 個程式開發代理技能會投放 Windows 資訊竊取程式，並揭露一場鎖定 skills.sh 技能目錄的攻擊行動。攻擊者從免費的 surge.sh 網站發布技能，製造高人氣假象，使其排在合法技能之前登上 Hot 榜單；起點是被 JFrog 技能掃描器標記為惡意的 security-audit。第一階段是此行動的特點，目前透過 surge.sh 網站與自 12 月 21 日起使用的 GitHub -kit 儲存庫兩種管道散布，後續階段在所查技能中使用相同的載入程式。截至 2026 年 12 月 21 日發稿時，攻擊仍在持續，新一波從剛建立的 GitHub 儲存庫發布，數小時內即登上 Hot 榜單。JFrog 已向 skills.sh 與 surge.sh 通報此事。",
   "brief_source": "ae82a93f7af13607",

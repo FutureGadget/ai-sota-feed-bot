@@ -79,6 +79,11 @@
   "brief_source": "74700903325e6851",
   "written_at": "2026-12-08T22:07:52.278121+00:00"
  },
+ "c1b4eb7a4ccfe582": {
+  "brief": "The chart draws on Artificial Analysis's Intelligence Index v5.1, with data captured as a static snapshot on 23 December 2026 that will not update. Cost and time are averages per Intelligence Index task, and time is calculated as output tokens divided by output speed, which excludes time spent running tools. Each flat step on the chart represents one setting that is the best available across a range of budgets, and both cost and time use log scales, with the cost axis starting at $0.035. The author notes that settings lacking all three measures are omitted and that small score differences may reflect noise rather than real gaps.",
+  "brief_source": "fbcebce04b360ff7",
+  "written_at": "2026-12-23T21:11:39.239332+00:00"
+ },
  "c1c258bd0268cc07": {
   "brief": "MolmoWeb2 is a set of open visual web agents at 2B, 4B, 9B and 27B parameters, released along with final models, intermediate checkpoints, data, code and a Chrome extension. The 27B model reaches 75.3% on Online-Mind2Web and solves 46.0% of tasks perfectly on the Odysseys benchmark, while the 2B model needs 8GB of GPU memory and runs on consumer hardware. Reinforcement learning on live websites gives the largest gains, with an asynchronous loop using a single-call LLM judge as reward making each RL step about 3x faster than the synchronous OpenWebRL loop it builds on. RL cuts repetition loops by up to 3.7x and raises answer completion on DeepShop from 64.7% to 84.2%, and it lifts the 27B model from 32.7% to 41.6% on WebTailBench2 through more backtracking and reasoning. A small amount of refusal data in SFT lets the 2B model refuse 96.7% of harmful tasks on WebTailBench-Refusals, and RL lowers this rate only slightly.",
   "brief_source": "b9cff520573435bb",
@@ -568,6 +573,11 @@
   "brief": "Anthropic co-founder Sam McCandlish said in a blog post that the company's next Opus model will block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling at all model sizes. The company said the aim is to prevent unsafe or uncontrollable advances, since it does not want Claude to help build dangerous models without safeguards. Anthropic will still permit other AI research, such as work on financial models, recommendation systems, or fraud prevention, but will try to stop attempts to use Claude to improve AI models. The company also said it will limit future releases on pretraining methods, AI architectures, and kernels, because Claude can find algorithmic \"compute multipliers\" that reduce the chips needed for a given output. Anthropic argued these gains are harder to control than chip distribution and could help Chinese companies catch up to leading American models.",
   "brief_source": "41dec63735620f30",
   "written_at": "2026-12-21T02:11:36.416564+00:00"
+ },
+ "cc7e7e3933abac72": {
+  "brief": "Cloudflare Workers AI previously separated prefill and decode stages, but tokenization and multimodal preprocessing still competed for resources and raised time to first token. The company now runs tokenization on CPUs and vision encoding on GPUs as independently scalable services, a design it calls tokenize-encode-prefill-decode (TEPD) disaggregation. The architecture was first implemented and benchmarked on its DeepSeek-V4.1-Flash-1214 deployment, with four single-GPU encoder replicas serving the full production load. The post reports that in production p95 TTFT fell by 51.9% while prompt token throughput rose 24.2%. The design also allows KV cache-aware routing without session affinity hints and skips redundant image preprocessing and encoding for cached requests.",
+  "brief_source": "1302035f4dea219c",
+  "written_at": "2026-12-23T21:11:32.591883+00:00"
  },
  "cc931dd6e735c474": {
   "brief": "The paper argues that existing training-free LLM rerankers rely on query-key attention, which tends to favor passages that repeat query terms rather than those the model actually uses. OVHead instead prompts a frozen LLM for a brief answer, derives an answer direction by comparing hidden states with and without the passages, and scores each passage with positive output-value projections from selected attention heads. Tested on three open-weight LLMs across BEIR and BRIGHT-Pro, it consistently beats training-free baselines in single-turn reranking and multi-round agentic search. On dense retrieval candidates it also surpasses strong supervised rerankers. For engineers, the result suggests that measuring which passages influence the answer can serve as a reranking signal without any training.",

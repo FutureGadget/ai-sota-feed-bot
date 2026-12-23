@@ -779,6 +779,11 @@
   "brief_source": "4a681a5289f9c5eb",
   "written_at": "2026-12-22T03:11:35.009904+00:00"
  },
+ "af2e248fe0dadfbf": {
+  "brief": "Firecracker gives each sandbox its own guest Linux kernel under KVM hardware virtualization, while gVisor provides a user-space kernel written in Go that handles system calls in place of the host. The article notes that Firecracker is a Rust virtual machine monitor, runs behind seccomp filters, cgroups, namespaces and the jailer, and keeps a deliberately small device model. It states that Firecracker 1.19.0 adds VFIO passthrough of physical PCI devices, including GPUs, as a developer preview that requires the PCI transport and a KVM host and blocks snapshotting while a device is attached. It also says gVisor runs on cloud VMs without KVM and can give a sandbox access to an NVIDIA GPU, making it the better fit for an agent with a fixed, tested toolchain. Engineers choosing between them should weigh whether the agent needs its own kernel for tasks like starting Docker Compose stacks against the need for KVM-free hosts and GPU access.",
+  "brief_source": "b49289d51bc4a3c1",
+  "written_at": "2026-12-23T21:11:34.665434+00:00"
+ },
  "af324fe5f77843ea": {
   "brief": "The authors show that spread across checkpoints from a single run cannot reliably certify how well tasks correlate when only a few seeds are available, so direct multi-seed runs are needed. They find that single-source seed runs cannot identify the total variance from all sources, and that variance differs across recipes so it cannot be pooled, which calls for bundled or crossed seeds with recipe-specific variances. Using those variances, a dependence-aware Welch test separates pairwise transfer, certified winners, and top-1 picks. A target-free signal-to-noise measure tracks observed pairwise transfer with Spearman correlations of +0.839 on single-run 8.7B Datablations targets and +0.813 on DataDecide. For engineers, this offers a way to decide when a cheap proxy ranking is trustworthy enough to guide billion-parameter recipe choices.",
   "brief_source": "0b2d255af5bba8b2",
