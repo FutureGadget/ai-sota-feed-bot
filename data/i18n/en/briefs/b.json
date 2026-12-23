@@ -259,6 +259,11 @@
   "brief_source": "6d186f28ec8c97c4",
   "written_at": "2026-12-07T05:12:09.064735+00:00"
  },
+ "b5856918340fadf3": {
+  "brief": "The paper describes Lightspeed, a system that uses a language model to steer tree search over CUDA kernels, targeting each round at the slowest workload of the parent kernel. Its central concern is the reliability of the evaluator, so it pins GPU clocks, accepts a change only after an interleaved paired comparison with a 3-sigma test, checks outputs against a float64 reference, restores device state before each reference run, and sandboxes every agent call. Across 15 self-comparisons on a VAE ResNet block from SOL-ExecBench (20 workloads, RTX 5090), none were accepted. Searches steered by MCTS, combined with manual edits, produced a kernel 2.14x faster than the fastest PyTorch implementation the authors could build. In a later batch seeded mostly with published kernels, six-hour searches beat the PyTorch reference on all 14 problems, by 4.24x in geometric mean. The authors also catalogue ten ways feedback was distorted during development, each paired with the safeguard it prompted.",
+  "brief_source": "c3612e993e44d726",
+  "written_at": "2026-12-23T08:11:37.242761+00:00"
+ },
  "b58623b96c2d7ce0": {
   "brief": "The study tested five scientific discovery agents in synthetic and semi-synthetic environments where the true answers were known. Although the agents found many true candidates, between 18% and 66% of the claims they reported were false. The authors introduce Audited Discovery, an agent-agnostic protocol in which the agent explores one part of the data and registers candidate claims, which are then tested on withheld data and selected for reporting under false discovery rate control. Across all five agents, auditing reduced observed false discovery rate to at most 1.3%, and for one agent it yielded 63% more true discoveries than the agent's own reports, while for the other four it yielded 5.5-35% fewer. On real neuroscience data, blinded experts rated claims selected by the audit as more credible than claims passing only an individual holdout test.",
   "brief_source": "a8b407b08926483d",

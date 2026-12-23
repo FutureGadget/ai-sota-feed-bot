@@ -619,6 +619,11 @@
   "brief_source": "c837b128590c0da2",
   "written_at": "2026-12-10T06:07:40.711803+00:00"
  },
+ "5c48e474d25b08ca": {
+  "brief": "The paper identifies a Smoothness-Recall Paradox: a static NTK prefix operator of fixed rank approximates diffuse queries well but incurs irreducible error on sharp verbatim lookup, which drives passkey recall to 0%. It also notes that token pooling does not commute with RoPE rotations, causing query-position covariate shift and cancellation across pooled keys. Duo-NTK addresses this by assigning roughly 65% of KV heads, the diffuse streaming heads, to zero-KV-slot Cholesky NTK operators with Wiener shrinkage, and the remaining roughly 35% sparse retrieval heads to un-averaged span anchors with Top-k chunk LSE routing. The authors report a chunk-count-independent error bound and evaluate on Qwen2.5 (1.5B, 7B) and Llama-3.1-8B against 12 baselines on LongBench and RULER. Reported results include first place on LongBench for the 7B and 8B models (32.45 and 34.99) and 75% to 90% 16K RULER recall on Llama-3.1-8B using 3.6x to 9.0x fewer active decode slots.",
+  "brief_source": "1b04c06df25a6bad",
+  "written_at": "2026-12-23T08:11:41.232609+00:00"
+ },
  "5c70742f02ae2981": {
   "brief": "The project adds a gate to Claude Code so that an AI agent can use everyday API keys freely but must be blocked from production secrets until the human types an approval line. The hook reads the session transcript and counts only messages originating from the human, including messages queued while the agent is busy, ignoring text from other agent sessions, background notifications, summaries, and scheduled prompts. It also refuses approvals the agent types itself, such as via tmux send-keys or a new session with the phrase as its prompt. Approval covers the current session and its subagents for 30 minutes, and every production access, allowed or denied, is logged. The author states it stops honest mistakes but does not stop a determined agent, since hooks run as the user and could be bypassed, so a real boundary requires running the agent where production credentials are absent. Production secrets are provided only through the apikey run command, not apikey get, to avoid printing values into the conversation.",
   "brief_source": "b68ee53e6afc4226",

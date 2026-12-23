@@ -339,6 +339,11 @@
   "brief_source": "0220f7069098b9a9",
   "written_at": "2026-12-14T05:10:40.981915+00:00"
  },
+ "2826156666f757b3": {
+  "brief": "The authors address the cost of DeepSeek Sparse Attention's indexer, which scans the entire prefix for every query and can dominate long-context prefill. Existing group-sharing approaches average queries within each group and lose accuracy as groups grow, which the authors attribute to representation rather than capacity. GroupIndex instead trains a Surrogate Indexer, offline on cached activations and selection labels, to recover the union of the native indexer's per-query selections. At inference the surrogate scans the prefix once per group to propose a shared candidate set, and the native indexer makes each query's final selection from it. On DeepSeek-V4-Flash the method matches full-scan accuracy on LongBench-v2, LongMemEval and RULER from 64K to 1M tokens, and at 1M tokens it speeds up the indexer by up to 15.7x and end-to-end prefill by up to 1.92x.",
+  "brief_source": "7b3c790f34223206",
+  "written_at": "2026-12-23T08:11:39.090874+00:00"
+ },
  "2849bca67e7d2779": {
   "brief": "Pharon pairs two features for software teams: decoy credentials and paths planted in CI secrets, .env files and team wikis, where nobody legitimate should use them, so the first use reveals a leak. When an agent hits a decoy, it is engaged with fake data rather than told to run anything, and the alert names the planted location, the caller's actions and the secrets stored nearby, such as STRIPE_SECRET_KEY and DATABASE_URL. The second feature is an inventory scan that runs locally and uploads only component names, versions and stack file paths, checked against OSV.dev, CISA KEV, endoflife.date and security news. Critical and high alerts are sent immediately and others in a daily digest, with notices signed by Ed25519. The /pharon:check-incident command inspects lockfiles, packages, caches, Docker images and indicator files without changing them, and decoys are configured with /pharon:decoys in Claude Code, at 5, 25 or 100 per plan.",
   "brief_source": "5c074d7237f51e28",
