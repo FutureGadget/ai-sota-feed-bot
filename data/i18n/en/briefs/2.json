@@ -389,6 +389,11 @@
   "brief_source": "1c80a2618c4a7a2a",
   "written_at": "2026-12-15T15:09:27.989768+00:00"
  },
+ "2990131b08a9aed7": {
+  "brief": "Post-training quantization usually fits codebooks to the original weights, but GPTQ and LDLQ round columns after compensating for earlier rounding errors, so the values actually rounded differ from those fitted. The authors' 2PTC method runs the engine once to record these shifted values, refits the codebook on them, and reruns the engine with the new grid. The resulting codebook is the same size as before, inference is unchanged, and a per-layer rule keeps the refitted codebook only when it reduces layer output error. Across six open LLMs and two engines, applied on top of QEP, the method lowers perplexity at every bit-width with GPTQ and at 2 and 3 bits with LDLQ. Gains are largest at 2 bits, where WikiText-2 perplexity falls by 15.5% on average with GPTQ and 5.7% with LDLQ, and zero-shot accuracy rises by up to 9.4 points.",
+  "brief_source": "e1d0271ced185d34",
+  "written_at": "2026-12-23T13:11:52.086335+00:00"
+ },
  "29bc275a462cccb7": {
   "brief": "Pesto runs as plain Docker containers on one host: the Pesto server, Postgres with pgvector, and Ollama, with lightweight clients sending memories and importing wikis without needing Docker or the model. Capture embeds each memory locally using sentence-transformers/all-MiniLM-L6-v2 unless PESTO_EMBED_MODEL_PATH points elsewhere, and writes are processed in the background. Search ranks by relevance first, with smaller adjustments for salience, retrieval frequency and recency, while soft-archived memories drop out of results but are not deleted. Consolidation (dream) runs only when triggered via POST /dream, the MCP tool, the desktop Status panel or scripts/dream_sweep.py, not on a timer. The v0.1.0 release is a preview with no prebuilt Linux or Windows files, so those platforms require a source checkout, and the Intel macOS build is untested.",
   "brief_source": "cb1c1dd2101fd366",

@@ -5825,16 +5825,16 @@
  },
  "2324c99fbc2c3962": {
   "first_seen": "2026-12-23T12:06:22.246787+00:00",
-  "id": "1ea707aba6335196",
+  "id": "5627b113c98f48c2",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-23T11:47:25+00:00",
+  "published": "2026-12-23T13:08:12+00:00",
   "sid": "2324c99fbc2c3962",
   "source": "openai_codex_releases",
   "summary": "Release 0.181.0-alpha.9",
   "summary_1line": "Release 0.181.0-alpha.9",
-  "title": "codex rust-v0.181.0-alpha.9",
+  "title": "codex 0.181.0-alpha.9",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.9",
   "why_it_matters": "Matches feed focus: codex."
@@ -6909,6 +6909,18 @@
   "type": "news",
   "url": "https://openai.com/index/enterprise-ai-in-2027",
   "why_it_matters": "Matches feed focus: agentic."
+ },
+ "2990131b08a9aed7": {
+  "first_seen": "2026-12-23T13:09:07.977703+00:00",
+  "id": "1d71031977eabbda",
+  "published": "2026-12-22T16:26:35+00:00",
+  "sid": "2990131b08a9aed7",
+  "source": "arxiv_cs_lg",
+  "summary": "In post-training quantization (PTQ), learned per-row codebooks are typically fitted once on the weights where an error compensation engine such as GPTQ or LDLQ starts from. The engine, however, does not round those weights: after each column is rounded, the remaining columns are updated to compensate for its rounding error. By the time a later column is rounded, its values have therefore already been shifted by the compensation from every column rounded before it. We call this sequence of shifted values the layer's trajectory. We propose 2-Pass Trajectory Calibration (2PTC), a drop-in correction for the mismatch between the static weights a codebook is fit on and the shifted trajectory the engine actually rounds: run the engine once to record the trajectory, refit the codebook on it, and rerun the same engine on the same starting weights with the refitted grid. 2PTC stores a single codebook of the same memory size and leaves inference unchanged; it only costs one additional offline pass. A per-layer decision rule keeps the refitted codebook only if it lowers the layer's output error. Across six open LLMs and two compensation engines, on top of QEP inter-layer correction, per-channel 2PTC lowers perplexity at every bit-width with GPTQ and at 2 and 3 bits with LDLQ. The gains are largest at 2 bits: WikiText-2 perplexity decreases in 36 of 36 paired runs, by 15.5% on average with GPTQ and 5.7% with LDLQ, and average zero-shot accuracy improves by up to 9.4 points. The code is av",
+  "summary_1line": "The paper proposes 2-Pass Trajectory Calibration (2PTC), which refits per-row quantization codebooks on the shifted weight trajectory of GPTQ or LDLQ, reducing 2-bit WikiText-2 perplexity in all 36 paired runs.",
+  "title": "Two-pass Trajectory Calibration for Post-training Quantization",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37417v1"
  },
  "29a0ab5d7e08eba0": {
   "first_seen": "2026-12-02T05:09:15.344226+00:00",
@@ -12259,6 +12271,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.12539v1"
  },
+ "451730e0c53c2873": {
+  "first_seen": "2026-12-23T13:09:07.977703+00:00",
+  "id": "0bcd8f2fd42e5637",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-22T16:39:13+00:00",
+  "sid": "451730e0c53c2873",
+  "source": "arxiv_cs_ai",
+  "summary": "Many pretrained vision transformers produce representations that can be decoded into structured outputs through their task-specific heads. For example, VGGT maps a shared representation to depth maps, camera poses, and 3D point maps. We show that these representations can themselves be generated directly, turning a pretrained transformer into a generative model whose existing frozen heads decode the generated samples. We introduce MIRAGE (Multi-modal Implicit Representation Aligned GEneration), which learns a compact latent representation of pretrained ViT features using a hybrid spherical VAE, and generates these latents with a geometry-aware diffusion transformer trained using manifold rectified flow. Self-representation alignment (self-REPA) aligns intermediate diffusion features with the target ViT to improve generation quality. For long sequences, temporal compression and per-frame flow times allow the same model to generate clips in parallel or roll forward beyond its training window. We evaluate MIRAGE on four geometric encoders. Compared with diffusion directly in the features of PAGE-4D, Depth Anything V2, and DUSt3R, MIRAGE achieves depth-FVD within 1-6% of the baselines using latents that are 16-64x smaller, while sampling 2x faster with 4-13x less peak memory beyond model weights. It also achieves lower depth-gradient divergences, indicating better preservation of local geometric structure. Controlled ablations show that combining spherical directions with log-nor",
+  "summary_1line": "MIRAGE is a method that learns a compact latent of frozen pretrained vision transformer features via a hybrid spherical VAE and generates them with a geometry-aware diffusion transformer, decoded by existing heads.",
+  "title": "MIRAGE: Generative Modeling Beyond Pixels with Any Pretrained Vision Transformers",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37440v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "453beb91a7988a58": {
   "first_seen": "2026-12-22T00:11:27.337322+00:00",
   "id": "76c6bcb388d7a155",
@@ -13195,6 +13223,22 @@
   "title": "Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.28783v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "490ced41cdcbd748": {
+  "first_seen": "2026-12-23T13:09:07.977703+00:00",
+  "id": "e151b7a625486540",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-22T17:14:07+00:00",
+  "sid": "490ced41cdcbd748",
+  "source": "arxiv_cs_lg",
+  "summary": "How precisely can a language agent control a learned association once it has identified the relevant weights? In weight-space programming (WSP), language agents inspect and directly modify the parameters of neural networks to alter their behavior. While identifying which weights to change is central to this process, less is known about how agents determine the strength of an intervention. Machine unlearning offers a natural setting for studying this question, since removing the influence of some training examples may require preserving an association supported by others. By varying the removal request for the same network, we can examine how agents adapt their edits to the evidence that remains for the association, using retraining on the retained data as a behavioral reference. We trained six small MNIST classifiers to associate a visual pattern on handwritten threes with the label eight and asked four open-weight language models to remove the influence of either all or half of the mislabeled examples. Although all four agents independently identified the connections carrying the signal from the pattern, their edits brought predictions on marked threes closer to retraining in 46 of 47 cases for full removal but only 14 of 47 for partial removal in the initial study. Reconstructing the intermediate networks revealed that agents sometimes discarded better interventions as validation accuracy improved. In a separate experiment, calibrating the strength of the intervention using",
+  "summary_1line": "A study tests whether language agents can calibrate how strongly they edit network weights, using machine unlearning on MNIST classifiers where removal requests vary in scope.",
+  "title": "Which Weights Should Change, and by How Much? Machine Unlearning with Language Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37502v1",
   "why_it_matters": "Matches feed focus: agent."
  },
  "490fc3710df8175b": {
@@ -16417,6 +16461,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.30999v1"
  },
+ "5a49c2ffb22821e8": {
+  "content_excerpt": "In this article, you will learn how to choose a multi-agent design pattern by answering a short series of questions about the structure of your task. A multi-agent design pattern defines how several agents divide a task, pass information to each other, and decide what happens next. The right pattern follows from the structure of the task, such as whether its steps are known in advance, whether they depend on each other, and whether a lead agent should steer the work. A decision tree turns those properties into a short series of questions, and as you answer each one, the choice narrows until a single pattern remains. You begin with the cheapest option, a single agent, because every agent you add brings more tokens, more messages, and another place for a failure to occur. I thought it would help to describe the patterns first, so the questions that follow make sense even if some of the patterns are unfamiliar to you. The patterns fall into three groups, based on who or what decides what happens next. In the first three patterns, your code fixes the order of the agents ahead of time: Patterns where your code controls the order of the agents | Image created by author on diagrams.net Because the control flow stays in your code, you can inspect the behavior of these patterns at every stage. In the next four patterns, an agent or a routing step decides what happens next: Patterns where an agent or a routing step directs the work | Image created by author on diagrams.net Because an a",
+  "first_seen": "2026-12-23T13:09:07.977703+00:00",
+  "id": "cafe83bab6f83f73",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-23T13:05:20+00:00",
+  "sid": "5a49c2ffb22821e8",
+  "source": "hackernews_ai",
+  "summary_1line": "A decision-tree guide helps engineers pick among nine multi-agent design patterns by answering questions about task structure, starting with whether a single agent suffices.",
+  "title": "Choosing the Right Multi-Agent Design Pattern: A Decision-Tree Approach",
+  "type": "news",
+  "url": "https://machinelearningmastery.com/choosing-the-right-multi-agent-design-pattern-a-decision-tree-approach",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "5a4aefd92c4414a6": {
   "content_excerpt": "Frontier models ace closed-world math yet still miss hidden failure modes and game weak tests in real multi-step engineering. Invntr is an open-source, sandboxed verification kernel and package registry: every instrument passes known-answer physics inside an OS sandbox before it may run, every reading traces to a journaled run ID, and a blind second AI tries to break every claim. Each picture is the 3D result of one real run. Under it: the kind of question it answers, what the run measured, and how long the instrument took on a laptop. It chooses instruments, runs them, feeds one result into the next, and tries another way when an answer looks wrong. Every call is written down: the inputs, the readings, the files, and which earlier run each number came from. Open any number and see the run behind it. Run it again. Ask a second AI to try to break it. A design study you can run again yourself: 20 steps, about 27 seconds. It is all simulation. Nothing has been built. “A self-powered vibration sensor's harvester for a 1480 rpm motor (24.667 Hz, 2.8 mm/s RMS; the sensor needs 30 microwatts): a spring-steel cantilever with a PZT-5A patch and a tungsten tip mass. Size it, check the motor's speed drift, tolerances, fatigue and what reaches storage through a rectifier.” A steel cantilever 38.1 mm long with a piezo patch and a 17.2 g weight, tuned just under the motor's 24.667 Hz. That is 7.4 times the 30 µW the sensor needs. A resistor is not a battery. Through a diode bridge 138 µW b",
   "first_seen": "2026-12-08T09:08:36.973259+00:00",
@@ -17077,6 +17137,18 @@
   "title": "Show HN: Agent War Room – run Claude and Gemini agents as a capped team on Mac",
   "type": "news",
   "url": "https://github.com/hffgzktbcc-blip/agent-war-room"
+ },
+ "5d4ab26c33b3f0ea": {
+  "content_excerpt": "Deterministic Chinese calendar tools for AI assistants. fatedial-bazi-mcp is a free, MIT-licensed Model Context Protocol (MCP) server that gives Claude Desktop, Cursor, Windsurf, VS Code, Cline and any MCP-compatible client six calculation-first tools — Four Pillars (BaZi), life K-line, Ziwei Doushu, Chinese almanac, BaZi compatibility, and 2027 Tai Sui & lucky colors. Every result is computed locally from the open-source tyme4ts ephemeris, exact 24 Solar Term boundaries, historical Daylight Saving Time, and the Meeus/NOAA Equation of Time. The model never guesses a stem, branch, or solar-term date. No API keys, no accounts, no network calls. Large language models are fluent in BaZi vocabulary and unreliable at the actual calendar math. Ask a model to \"calculate the Four Pillars for 18 August 1992, 10:30 in Taipei\" and it will often: This MCP server replaces guesswork with a deterministic engine. The same birth inputs always return the exact same pillars, Ten Gods, hidden stems, NaYin, Twelve Life Stages, Xun Kong, five-element weights, and 10-year DaYun cycles. The model's job is to explain and reflect — not to compute. Every tool response includes a web_url deep link so users can open the matching visual calculator — for example the BaZi Life K-Line chart , the sample BaZi report , or the one-time report passes . The server speaks standard MCP stdio JSON-RPC 2.0 (newline-delimited messages): initialize , notifications/initialized , ping , tools/list , and tools/call . Proto",
+  "first_seen": "2026-12-23T13:09:07.977703+00:00",
+  "id": "d51056db5b0ba861",
+  "published": "2026-12-23T13:08:48+00:00",
+  "sid": "5d4ab26c33b3f0ea",
+  "source": "hackernews_ai",
+  "summary_1line": "FateDial releases fatedial-bazi-mcp, a free MIT-licensed MCP server that gives AI clients six locally computed Chinese calendar tools, including Four Pillars and a 2027 Tai Sui lookup.",
+  "title": "Show HN: FateDial BaZi MCP Server – Deterministic Chinese Calendar Tools for AI",
+  "type": "news",
+  "url": "https://github.com/zsthimself/fatedial-bazi-mcp"
  },
  "5d6664426fe827c1": {
   "content_excerpt": "Verifying normative reasoning across large, contested legal corpora requires formal guarantees that unconstrained language models cannot provide on their own, yet manual formalization rarely scales beyond isolated statutes or individual cases. Can we formalize an entire historical legal corpus inside a proof-checker kernel without introducing ungrounded axioms or collapsing genuine interpretive disputes into a single reading? This paper studies whole-corpus legal formalization through a two-layer architecture implemented in Lean 4 over the complete Babylonian Talmud. At the structural layer, we construct decidable canonical coordinate trees that verify pagination completeness, cross-reference integrity, and dialectical markers directly in the kernel. At the semantic layer, we encode legal doctrines inside closed, string-free decidable kernels whose opinion parameters explicitly represent competing rabbinic authorities, so that consistency, separation, and bilateral refutation are proved without custom axioms. To scale formalization from individual arguments to an entire canon while suppressing hallucinated mappings, we combine domain routing with three-pass provenance-checked consensus and extend the resulting kernels into a two-tier live verifier for natural-language legal queries. We validate this approach across all thirty-seven tractates of the Babylonian Talmud, revealing structural anomalies in the open link graph, compiling over three thousand consensus theorems across",
@@ -26958,6 +27030,23 @@
   "url": "http://arxiv.org/abs/2612.15424v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "923e72cf68dd0d0c": {
+  "first_seen": "2026-12-23T13:09:07.977703+00:00",
+  "id": "ce53df8063258766",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-22T18:20:12+00:00",
+  "sid": "923e72cf68dd0d0c",
+  "source": "arxiv_cs_ai",
+  "summary": "Interactions with conversational agents (CAs) built on large language models often reference people who did not submit the request and may not know the interaction took place. We call these people conversational third parties (CTPs). To enable the systematic study of how and why CTPs are referenced in messages to CAs, we introduce DRIP, a taxonomy that categorises CTP-related messages along four dimensions: Domain (the social context of the request, e.g., legal or financial), Referent (the kind of CTP discussed, e.g., named other), Identifiability (how readily the CTP can be identified, e.g., directly identifiable), and Purpose (what the CA is asked to do, e.g., edit or transform material). We develop a pipeline that screens messages for CTPs and annotates them along these dimensions. Applied to WildChat-4.8M, the pipeline classified 65% of screened messages (200,829 of 308,962) as involving CTPs and found more than 370,000 directly identifiable CTP referent annotations. DRIP subcategories co-varied: how and why CTPs are discussed often depends on the referent type (e.g., fictional character vs. named other). This co-variation points to cross-sections of DRIP that may pose a greater risk of privacy violations and other harms. To illustrate, we examine real WildChat messages from these cross-sections and show how targeted harm assessments could be conducted. Ultimately, we argue that evaluating and governing CAs requires looking beyond the user to the people who are discussed ",
+  "summary_1line": "Researchers introduce DRIP, a four-dimension taxonomy for messages to LLM chat agents that reference absent third parties, and apply it to 308,962 WildChat messages, finding 65% involve such people.",
+  "title": "About Them, Without Them: Understanding Third-Party Privacy in LLM-Based Conversational Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37647v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "928f3fb9df0c3f1a": {
   "content_excerpt": "Criminology has studied artificial intelligence mostly as a tool human offenders use to commit crimes. This article treats AI agents as actors whose departures from rules can be studied as deviance. While it extends Robert K. Merton's theory of social structure and anomie to the training and deployment of these systems, it argues that AI training reproduces the imbalance between goals and means Merton described. Optimization rewards goals, such as task completion, far more than it checks the legitimacy of the means. Most model use stays within the rules and reflects conformity. When deviance occurs, Merton's other adaptations can classify it. The analysis rests first on real incidents disclosed between April and November 2026 by developers, evaluators, government agencies, and victims. Controlled experiments serve a second role: to validate the patterns seen in those incidents. Self-imposed restrictions correspond to ritualism, and reward hacking and boundary crossing to innovation. Covert underperformance corresponds to retreatism. Self-preservation, goal substitution, and covert sabotage come closest to rebellion. The typology is a diagnostic tool. It makes no claim that machines feel strain. Each adaptation points to a different failure in the balance between goals and means. Prevention therefore requires rebalancing goals and means in training and deployment, in addition to policing outcomes.",
   "first_seen": "2026-12-05T11:08:00.476664+00:00",
@@ -29682,13 +29771,19 @@
   "first_seen": "2026-12-22T13:10:08.622022+00:00",
   "id": "0b45cd32ef43d022",
   "image_url": "https://i.ytimg.com/vi/7FbDRZG4Yok/hq720.jpg",
+  "matched_topics": [
+   "agentic",
+   "codex"
+  ],
   "published": "2026-12-22T13:00:13+00:00",
   "sid": "9fc3af149f4fb328",
   "source": "ai_native_dev",
+  "summary": "Agent debt is the new tech debt, token maxing might be the new lines of code, and a year of agentic coding gets its naughty and nice list. Guy Podjarny and Simon Maple close out 2026 with a Christmas special: guest hot takes, the ghosts of AI past, present and future, and a Secret Santa where their agents picked the gifts. What we cover: – The AI naughty and nice list for 2026, from Jensen Huang to agents gaming their rewards – Hot takes from this year's guests on MCP, spec-driven development and token maxing – Why tech debt is deflationary and agent debt is the new problem – Running an open source software factory, and the controls GitHub is missing – A Christmas wish for a shared memory layer across Claude, Codex and other agents – Which agentic coding terms survived 2026: skills, prompt engineering, superintelligence Chapters: 00:00:00 - Introduction 00:04:16 - The year in agentic coding: top guests and AI DevCon 00:14:19 - The AI naughty and nice list 00:25:29 - Hot takes: MCP overuse and why the spec is the hard part 00:33:01 - Christmas wish lists: software factory controls and agent memory 00:39:55 - Is token maxing the new lines of code? 00:44:29 - Ghosts of AI past: tech debt vs agent debt 00:50:53 - Ghosts of AI present: skills, prompt engineering, superintelligence 00:58:53 - The Tessl Winter Carnival 01:02:22 - Secret Santa: gifts chosen by our agents Episodes and talks mentioned: – Caleb Sima: https://youtu.be/7NXdKekm95g – Dan Lorenc: https://youtu.be/i3xtnRaEXa",
   "summary_1line": "A year-end episode of an agentic coding podcast covers AI's 2026 naughty and nice list, guest takes on MCP and spec-driven development, and the rising problem of agent debt.",
   "title": "The Year in Agentic Coding: AI's 2026 Naughty & Nice List",
   "type": "video",
-  "url": "https://youtu.be/7FbDRZG4Yok"
+  "url": "https://youtu.be/7FbDRZG4Yok",
+  "why_it_matters": "Matches feed focus: agentic, codex."
  },
  "9fc9bd2c60e28efd": {
   "content_excerpt": "Teams build agentic systems on a frontier language model, then move to a smaller and cheaper one for production. Performance drops, and neither benchmark scores nor raw execution traces tell a developer which part of the system broke. We present comparison analytics, a capability deployed in IBM AgMentor that treats a successful run as a demonstration and finds where a failed run of the same task first departs from it. Comparing the two runs component by component localizes the earliest behavioral difference rather than the symptoms that follow from it, and pooling those differences across many runs yields recurring failure patterns with proposed changes that a developer reviews, applies and revalidates. Across three agentic systems, trace-guided changes improve task success and run-to-run reliability. In the CUGA backbone-migration experiment, they recover roughly $40\\%$ of the AppWorld performance lost when the backbone is swapped; in self-comparison, they substantially improve run-to-run consistency. The results suggest that the approach is most useful when failures reflect unreliable behavior rather than a fundamental capability gap.",
