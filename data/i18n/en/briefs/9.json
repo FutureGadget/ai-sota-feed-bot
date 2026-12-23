@@ -209,6 +209,11 @@
   "brief_source": "6987794f334bc7c5",
   "written_at": "2026-12-09T04:08:44.523711+00:00"
  },
+ "952f137460f1528a": {
+  "brief": "The authors address a problem in interactive video world models, where returning to an explored area produces a different world than the one seen before. They propose Atlas, which learns an implicit, map-grounded memory by generating its own abstract top-down map alongside the first-person view. Because memory cells are tied to map locations, the memory is read and updated by location rather than by time, so its cost depends on world size rather than generation length. On Minecraft villages, Atlas restored the identity of a previously seen mob in 77% of returns within the map, compared with at most 21% for frame retrieval, 3D world state and latent register baselines. The method also extends to dynamic scenes, updating memory as the world changes, and the location-anchored memory can be shared between multiple characters.",
+  "brief_source": "b710755b6af137e8",
+  "written_at": "2026-12-23T01:08:01.437591+00:00"
+ },
  "9545ce6d46d9d10c": {
   "brief": "The team deployed a long-term memory system for its advertiser support assistant that records whether each new item adds to or replaces earlier data. Superseded records stay searchable and link to their successors, so a query using a retired account ID can return the current account along with dated conversation excerpts. In a two-week A/B test covering 200 returning accounts per arm, the share of reviewed replies that treated outdated information as current dropped from 11.4% to 2.3%, and satisfactory ratings rose from 64.2% to 72.8%. Updates are processed in the background, and memory reads took 38 ms at the median and 92 ms at the 95th percentile.",
   "brief_source": "a680012644592f8d",
@@ -288,6 +293,11 @@
   "brief": "The talk argues that teams can keep a coding harness without giving up control of inference. vLLM Agentic API moves conversation state, tool execution, retrieval and context compaction onto the server while the client still drives the agent loop. Arceo traces requests through both sides of that loop and includes a live coding fix using Codex against vLLM. He also covers how disaggregated serving and shared infrastructure might support larger fleets of agents on Kubernetes. Engineers building agent systems get a concrete picture of where state and tool calls live and how to trace them.",
   "brief_source": "eba7cb8ec8076a85",
   "written_at": "2026-12-16T15:10:35.427706+00:00"
+ },
+ "9696136a2ef88de3": {
+  "brief": "The authors propose R^3, where a single model plays three nested roles: it solves tasks, rewrites its own weights to improve the solver, and rewrites its weights to improve that editing ability. They instantiate it with Qwen3.8-27B, reporting mean repair score gains of 56.8% on the selection panel and 8.3% with fresh sampling seeds over three generations on MATH-Hard and BBH, while the editor's thinking-mode accuracy changed by at most 0.5 percentage points. An editor evolved only on small control networks transferred to unseen control tasks and to mathematics, raising a 9B solver's accuracy on 490 held-out math problems by 2.24 points versus 0.82 for a math specialist. For engineers, the result suggests that any reliably scored task can serve as an environment for recursive self-improvement, with the task defining progress and the model evolving the ability to pursue it.",
+  "brief_source": "d715e8cc518a774e",
+  "written_at": "2026-12-23T01:08:22.549278+00:00"
  },
  "96bdddbe3b58578b": {
   "brief": "The paper addresses whether product images, titles, bullet points, and descriptions agree with one another, a check needed before downstream decisions rely on that evidence. The authors release MIRROR, a benchmark of 14,000 training and 2,000 test samples in dual-format representations with controlled inconsistencies, built to score both grounding and evidence localization. Their SPOT method adds an InfoNCE contrastive loss to one specialized token alongside standard cross-entropy generation, so a single representation supports both classifying and localizing inconsistencies. The model works over both structured metadata and rendered screenshots, and the paper reports a 9.1 percentage point gain in global detection precision over strong baselines fine-tuned on MIRROR. The 4B-parameter model is reported to match or exceed single-modality specialists while generating fewer tokens.",

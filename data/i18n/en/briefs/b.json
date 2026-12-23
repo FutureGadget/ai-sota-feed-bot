@@ -149,6 +149,11 @@
   "brief_source": "318d09663d25538d",
   "written_at": "2026-12-07T01:09:43.794213+00:00"
  },
+ "b30903fa2db15ddc": {
+  "brief": "The authors study classical training of instantaneous quantum polynomial-time circuits using maximum mean discrepancy, where each step relies on two Monte Carlo averages. They argue that the number of reference samples should match the number of training points, while the number of observables should follow the effective dimensionality of the data under the kernel, and note that most published IQP models use fewer reference samples and more observables than this prescribes. For arithmetic, they report that combining 16-bit forward passes with 4-bit backward inputs (NVFP4) raises final MMD squared by a median of at most 2.6% relative to fp32 across their benchmarks. On NVIDIA Blackwell GPUs this yields 3.3 to 4.5 times faster training steps for 1024-qubit circuits. The authors state that the observable count applies to any sampled-observable MMD objective and that the mixed-precision approach transfers to other classically trainable models such as spectral Born machines.",
+  "brief_source": "f9656a49e5e23cf0",
+  "written_at": "2026-12-23T01:08:30.373028+00:00"
+ },
  "b324e2c6100a62e0": {
   "brief": "vLLM-Omni has added MixFusion, which lets diffusion image requests of different resolutions run together in the same denoising step instead of being split into separate groups by image size. Ordinary batching keys on height, width and resolution, so identical model weights still fall into small groups when requests differ in size. MixFusion splits image-token sequences into equal-length chunks so the token-wise computation can be shared, then restores each sample's full text-and-image sequence at attention boundaries. The change is in PR #6711, measured at commit f56cd71 and merged as 24e8572, and the batching code is shared across models with Qwen-Image as the current integration. Engineers see the largest benefit on mixed-resolution traffic, and the authors report no speedup for uniform-resolution traffic, so they should replay their own resolution mix before enabling it, since the feature is off by default.",
   "brief_source": "fd952791f7f70254",

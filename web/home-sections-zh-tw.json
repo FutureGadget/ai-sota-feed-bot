@@ -327,18 +327,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-make-cli-errors-return-next-action",
-        "href": "/playbook/2026-12-18",
-        "localized_href": "/zh-tw/playbook/2026-12-18",
-        "title": "讓工具錯誤回傳下一個安全指令",
-        "area": "Tool use",
-        "effort": "medium",
-        "problem": "含糊的工具錯誤會讓代理自行猜測，而每次猜測都可能觸發另一次附帶完整任務歷程的模型呼叫。",
-        "apply": "為每種失敗類型指定穩定的結束碼，並在錯誤中回傳確切的修正方式或下一個指令。寫入操作須可依請求保持冪等，破壞性動作須明確核准，並為常見的多步驟工作提供單次呼叫指令。將任務紀錄與原始 API 路徑相比較，即可看出哪些失敗仍讓代理需要猜測。",
-        "result": "在 LangChain 的 15 項任務基準測試中，具名指令在除錯與分析任務上少用 30-78% 的 token。結果因任務而異：部分設定任務使用完整 CLI 的成本最高達 9 倍。",
-        "day": "2026-12-21"
-      },
-      {
         "id": "pb-bound-test-time-memory-writes",
         "href": "/playbook/2026-12-18",
         "localized_href": "/zh-tw/playbook/2026-12-18",
@@ -661,17 +649,21 @@
         "apply": "把請求中每項可檢查的需求變成驗證器：結構、數量與長度用一般 Python，內容則用模型判斷。失敗時，只針對受影響的呼叫重試，並把失敗結果作為回饋，在固定的嘗試預算內進行（IBM 使用 3 次），同時保留已完成的工作。回傳答案時一併附上執行追蹤紀錄。",
         "result": "IBM 測得本地修復每項任務約多產生 175 至 188 個 token，拒絕取樣為 319 至 322 個，best-of-N 為 495 至 631 個。其完整方法使用經微調的程式產生器，在七項指令遵循基準測試上，將 Granite 4.1 8B 從 41.0 提升至 46.3。",
         "day": "2027-01-17"
+      },
+      {
+        "id": "pb-check-token-quota-before-each-model-call",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/zh-tw/playbook/2026-12-15",
+        "title": "在迴圈內、每次呼叫模型之前檢查 token 預算",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "帳務資料可能延遲數小時，因此陷入迴圈的代理會在任何成本警報觸發之前就把帳單衝高。",
+        "apply": "每一輪結束後，將使用量事件（token 數、模型 ID、美元成本）發布到指標資料表。在協調器與每個子代理的模型呼叫前 hook 中，對照該資料表檢查每個工作階段、每位使用者與每個代理的上限，並限制迭代次數與輸出 token。觸及限制時，停止執行並附上指明該限制的說明。AWS 開源的 Agent Tokenomics Framework 是建構在 Strands 與 Bedrock AgentCore 上的參考實作。",
+        "result": "失控的執行會在一次模型呼叫內於自身上限處停止，而不是等到下一次帳務警報。AWS 未公布此範例應用程式的節省數字。",
+        "day": "2027-01-18"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:mcp-security-control-layers",
-        "href": "/foundations/mcp-security-control-layers",
-        "localized_href": "/zh-tw/foundations/mcp-security-control-layers",
-        "question": "在正式環境執行 MCP 時，究竟哪裡會出問題？又該如何防禦？",
-        "summary": "已記錄的 MCP CVE 集中在四個層面：不安全的工具執行、未經驗證的管理端點、不受限制的對外呼叫，以及未被察覺的工具定義漂移。閘道器無法直接防禦其中任何一項；每一項都需要各自的控制措施，並在更靠近故障發生處落實。",
-        "day": "2026-12-21"
-      },
       {
         "id": "foundations:model-switching-replay-gap",
         "href": "/foundations/model-switching-replay-gap",
@@ -887,6 +879,14 @@
         "question": "在正式環境執行 MCP 時，究竟哪裡會出問題？又該如何防禦？",
         "summary": "已記錄的 MCP CVE 集中在四個層面：不安全的工具執行、未經驗證的管理端點、不受限制的對外呼叫，以及未被察覺的工具定義漂移。閘道器無法直接防禦其中任何一項；每一項都需要各自的控制措施，並在更靠近故障發生處落實。",
         "day": "2027-01-17"
+      },
+      {
+        "id": "foundations:model-switching-replay-gap",
+        "href": "/foundations/model-switching-replay-gap",
+        "localized_href": "/zh-tw/foundations/model-switching-replay-gap",
+        "question": "能否透過重播已記錄的軌跡來評估 AI 代理的模型路由器？",
+        "summary": "不能。在模型切換點對即時執行的 SWE-bench 代理執行分岔後發現，之後有 61-94% 的動作與記錄不一致，僅 3% 的已記錄狀態仍然有效，因此重播評估對每個取決於模型切換的結果都預測錯誤。",
+        "day": "2027-01-18"
       }
     ]
   }

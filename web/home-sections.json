@@ -315,17 +315,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-make-cli-errors-return-next-action",
-        "href": "/playbook/2026-12-18",
-        "title": "Make tool errors return the next safe command",
-        "area": "Tool use",
-        "effort": "medium",
-        "problem": "A vague tool error makes an agent guess, and each guess can trigger another model call with the full task history attached.",
-        "apply": "Give each failure type a stable exit code and return the exact correction or next command with the error. Make writes idempotent on request, require explicit approval for destructive actions, and add one-call commands for common multi-step jobs. Compare task transcripts against the raw API path so you can see which failures still make the agent guess.",
-        "result": "In LangChain's 15-task benchmark, named commands used 30-78% fewer tokens on debugging and analysis tasks. Results varied by task: some setup tasks cost up to 9 times more with the full CLI.",
-        "day": "2026-12-21"
-      },
-      {
         "id": "pb-bound-test-time-memory-writes",
         "href": "/playbook/2026-12-18",
         "title": "Bound test-time memory writes and monitor state rank",
@@ -621,16 +610,20 @@
         "apply": "Turn each checkable requirement of a request into a validator: plain Python for structure, counts and lengths, a model judgment for content. On a failure, retry only the affected call with the failure as feedback, under a fixed attempt budget (IBM uses 3), and keep the completed work. Return the execution trace with the answer.",
         "result": "IBM measured local repair at about 175 to 188 extra generated tokens per task, against 319 to 322 for rejection sampling and 495 to 631 for best-of-N. Its full method raised Granite 4.1 8B from 41.0 to 46.3 on seven instruction-following benchmarks, using a fine-tuned program generator.",
         "day": "2027-01-17"
+      },
+      {
+        "id": "pb-check-token-quota-before-each-model-call",
+        "href": "/playbook/2026-12-15",
+        "title": "Check the token budget inside the loop, before every model call",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Billing data can lag by hours, so a looping agent runs up its bill before any cost alarm fires.",
+        "apply": "Publish a usage event after each turn (token counts, model id, dollar cost) to a metrics table. In a pre-model-call hook on the orchestrator and every sub-agent, check that table against per-session, per-user and per-agent ceilings, and cap iterations and output tokens. When a limit trips, stop the run with a note naming the limit. AWS's open-source Agent Tokenomics Framework is a reference build on Strands and Bedrock AgentCore.",
+        "result": "A runaway run stops at its own ceiling within one model call instead of at the next billing alert. AWS publishes no savings figures for the sample app.",
+        "day": "2027-01-18"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:mcp-security-control-layers",
-        "href": "/foundations/mcp-security-control-layers",
-        "question": "What actually breaks when you run MCP in production, and how do you defend it?",
-        "summary": "Documented MCP CVEs cluster in four layers: unsafe tool execution, unauthenticated management endpoints, unrestricted outbound calls, and undetected tool-definition drift. A gateway defends none of them directly; each needs its own control, enforced closer to the failure.",
-        "day": "2026-12-21"
-      },
       {
         "id": "foundations:model-switching-replay-gap",
         "href": "/foundations/model-switching-replay-gap",
@@ -819,6 +812,13 @@
         "question": "What actually breaks when you run MCP in production, and how do you defend it?",
         "summary": "Documented MCP CVEs cluster in four layers: unsafe tool execution, unauthenticated management endpoints, unrestricted outbound calls, and undetected tool-definition drift. A gateway defends none of them directly; each needs its own control, enforced closer to the failure.",
         "day": "2027-01-17"
+      },
+      {
+        "id": "foundations:model-switching-replay-gap",
+        "href": "/foundations/model-switching-replay-gap",
+        "question": "Can you evaluate an agent's model router by replaying logged trajectories?",
+        "summary": "No. Forking live SWE-bench agent runs at a model swap shows 61-94% of later actions diverge from the log, leaving 3% of logged states valid, so replay evaluation mispredicted every outcome that depended on the swap.",
+        "day": "2027-01-18"
       }
     ]
   }

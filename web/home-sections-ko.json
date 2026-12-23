@@ -327,18 +327,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-make-cli-errors-return-next-action",
-        "href": "/playbook/2026-12-18",
-        "localized_href": "/ko/playbook/2026-12-18",
-        "title": "도구 오류가 다음에 실행할 안전한 명령을 반환하게 하라",
-        "area": "Tool use",
-        "effort": "medium",
-        "problem": "모호한 도구 오류는 에이전트가 추측하게 만들고, 추측할 때마다 전체 작업 이력이 붙은 모델 호출이 또 발생할 수 있다.",
-        "apply": "실패 유형마다 안정적인 종료 코드를 부여하고, 오류와 함께 정확한 수정 방법이나 다음 명령을 반환한다. 쓰기는 요청 단위로 멱등하게 만들고, 파괴적 작업에는 명시적 승인을 요구하며, 흔한 다단계 작업에는 한 번 호출로 끝나는 명령을 추가한다. 작업 트랜스크립트를 원시 API 경로와 비교해 어떤 실패가 여전히 에이전트의 추측을 유발하는지 확인한다.",
-        "result": "LangChain의 15개 작업 벤치마크에서 이름이 붙은 명령은 디버깅과 분석 작업에서 토큰을 30~78% 적게 썼다. 결과는 작업마다 달랐으며, 일부 설정 작업은 전체 CLI를 쓸 때 비용이 최대 9배 들었다.",
-        "day": "2026-12-21"
-      },
-      {
         "id": "pb-bound-test-time-memory-writes",
         "href": "/playbook/2026-12-18",
         "localized_href": "/ko/playbook/2026-12-18",
@@ -661,17 +649,21 @@
         "apply": "요청에서 검증 가능한 요건을 각각 검증기로 만들어라. 구조, 개수, 길이는 일반 Python으로, 내용은 모델 판단으로 검증한다. 실패하면 그 실패를 피드백으로 삼아 영향받은 호출만 정해진 시도 횟수 안에서(IBM은 3회) 재시도하고, 완료된 작업은 유지한다. 답변과 함께 실행 트레이스를 반환한다.",
         "result": "IBM은 로컬 수리의 추가 생성 토큰이 과제당 약 175~188개로, 리젝션 샘플링의 319~322개와 best-of-N의 495~631개보다 적다고 측정했다. 전체 방법은 파인튜닝한 프로그램 생성기를 사용해 Granite 4.1 8B의 점수를 7개 지시 따르기 벤치마크에서 41.0에서 46.3으로 끌어올렸다.",
         "day": "2027-01-17"
+      },
+      {
+        "id": "pb-check-token-quota-before-each-model-call",
+        "href": "/playbook/2026-12-15",
+        "localized_href": "/ko/playbook/2026-12-15",
+        "title": "모델을 호출하기 전마다 루프 안에서 토큰 예산을 확인하라",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "과금 데이터는 몇 시간씩 지연될 수 있어, 루프에 빠진 에이전트는 비용 경보가 울리기 전에 이미 요금을 불려 놓는다.",
+        "apply": "매 턴이 끝나면 사용량 이벤트(토큰 수, 모델 ID, 달러 비용)를 메트릭 테이블에 게시하라. 오케스트레이터와 모든 서브 에이전트의 모델 호출 전 훅에서 이 테이블을 세션별, 사용자별, 에이전트별 상한과 대조하고, 반복 횟수와 출력 토큰도 제한한다. 한도에 걸리면 어떤 한도인지 밝히는 메모를 남기고 실행을 중단한다. AWS의 오픈소스 Agent Tokenomics Framework는 Strands와 Bedrock AgentCore 위에 만든 참고 구현이다.",
+        "result": "폭주하는 실행이 다음 과금 경보가 아니라 모델 호출 한 번 안에 자체 상한에서 멈춘다. AWS는 샘플 앱의 절감 수치를 공개하지 않았다.",
+        "day": "2027-01-18"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:mcp-security-control-layers",
-        "href": "/foundations/mcp-security-control-layers",
-        "localized_href": "/ko/foundations/mcp-security-control-layers",
-        "question": "MCP를 프로덕션에서 운영하면 실제로 무엇이 깨지고, 어떻게 방어할 것인가?",
-        "summary": "문서화된 MCP CVE는 안전하지 않은 도구 실행, 인증 없는 관리 엔드포인트, 제한 없는 아웃바운드 호출, 감지되지 않는 도구 정의 변경(drift)의 네 계층에 몰려 있다. 게이트웨이는 이 중 어느 것도 직접 막지 못하며, 각각 실패 지점에 더 가까운 곳에서 별도의 통제를 적용해야 한다.",
-        "day": "2026-12-21"
-      },
       {
         "id": "foundations:model-switching-replay-gap",
         "href": "/foundations/model-switching-replay-gap",
@@ -887,6 +879,14 @@
         "question": "MCP를 프로덕션에서 운영하면 실제로 무엇이 깨지고, 어떻게 방어할 것인가?",
         "summary": "문서화된 MCP CVE는 안전하지 않은 도구 실행, 인증 없는 관리 엔드포인트, 제한 없는 아웃바운드 호출, 감지되지 않는 도구 정의 변경(drift)의 네 계층에 몰려 있다. 게이트웨이는 이 중 어느 것도 직접 막지 못하며, 각각 실패 지점에 더 가까운 곳에서 별도의 통제를 적용해야 한다.",
         "day": "2027-01-17"
+      },
+      {
+        "id": "foundations:model-switching-replay-gap",
+        "href": "/foundations/model-switching-replay-gap",
+        "localized_href": "/ko/foundations/model-switching-replay-gap",
+        "question": "로그에 기록된 궤적을 재생해 에이전트의 모델 라우터를 평가할 수 있을까?",
+        "summary": "불가능하다. 모델을 교체하는 시점에서 실행 중인 SWE-bench 에이전트를 분기(fork)해 보면, 이후 행동의 61~94%가 로그와 달라지고 유효하게 남는 로그 상태는 3%뿐이다. 그래서 재생 평가는 교체에 좌우되는 모든 결과를 잘못 예측했다.",
+        "day": "2027-01-18"
       }
     ]
   }

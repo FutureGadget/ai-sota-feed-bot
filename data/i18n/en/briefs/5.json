@@ -34,6 +34,11 @@
   "brief_source": "8d7620859d7e3311",
   "written_at": "2026-12-11T04:10:09.976815+00:00"
  },
+ "50cf734ff5980a81": {
+  "brief": "The llm-anthropic 0.32 release, published by Simon Willison on 22 December 2026, extends his LLM command-line tool's Anthropic plugin. It adds two models, claude-opus-5.6 and claude-sonnet-5.6, tracked as pull request #110. Engineers using the plugin can call these Claude models through the LLM interface without writing provider-specific code. The evidence does not describe other changes in this version.",
+  "brief_source": "ce0bedc1198d60b4",
+  "written_at": "2026-12-23T01:08:37.132879+00:00"
+ },
  "50e564b98771be8d": {
   "brief": "The project, ytlms, is presented as a working answer to community requests for a first-party YouTube scrobble source for Last.fm. It uses a thin client that reports playback events such as play, playing, timeupdate and ended, while a small Python service decides when a track counts as scrobbled. The write-up describes the build as an iterative loop between a human, who supplies the real accounts, browser profile and playback, and an AI agent, who implements code and runs tests. Early design moved from polling the player to live now-playing updates and threshold-based scrobbling. Title parsing is handled by rule-based parsing with confidence scoring, official-tag stripping, and a hybrid fallback using a small local model, Qwen3-0.6B at Q4_K_M, with grammar-constrained JSON output.",
   "brief_source": "3b14d5fa34332f1f",
@@ -108,6 +113,11 @@
   "brief": "The engine-tuning-kit repository provides a transferable knowledge base for LLM inference engine tuning, covering general methodology, executable tools, and specialized technical approaches. It is organized into modules including a tuning playbook skill for baselining, bottleneck analysis, prioritization, A/B testing, and acceptance checks, and a kernel-iteration skill with tooling for screening many kernel versions at low cost. The repository also includes a complete worked case, case-ninfer-4080s, and a stated aim of capturing principles, criteria, and anti-patterns that apply across GPUs and engines rather than engine-specific parameters. The README is written mainly in Chinese, and the evidence does not describe further details beyond the module overview.",
   "brief_source": "dcecc7b06de7cf72",
   "written_at": "2026-12-17T15:11:06.288477+00:00"
+ },
+ "521b7c3410a36b94": {
+  "brief": "Making HTTP requests on behalf of users from a web application raises several risks, including server-side request forgery against internal endpoints such as the AWS EC2 metadata address, oversized responses, slow-trickle tarpit URLs that tie up clients, and DNS rebinding that swaps a safe address for a malicious one after the initial check. The author went looking for a Python library to handle these concerns and found safehttpx, which Gradio recently reworked on top of httpx2. The article links to a research report in which the author had Codex and GPT-6.3 Astra evaluate the library. Engineers building features that fetch URLs from users would find the report relevant to choosing a defensive HTTP client.",
+  "brief_source": "649ab19e0b3dfebc",
+  "written_at": "2026-12-23T01:08:03.016479+00:00"
  },
  "5232e4b68b587092": {
   "brief": "Hugging Face introduced hf-s3ream, an open-source tool that copies large datasets from S3 into a Hugging Face Storage Bucket, run as parallel jobs on HF Jobs so the data never passes through the user's machine or network. It can be started from the hf CLI as an extension or from the hf-s3ream Space, and the copy keeps running if the terminal or browser is closed, with progress and cost shown live and a plan with estimated time and cost given before starting. Writes use Xet, which uploads only chunks the storage does not already hold, so retries and reruns avoid re-uploading stored data. In the largest test, the tool copied more than 1,000 TiB across 11.7 million files in under 6 hours for less than $1 of Jobs per TiB.",
