@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T18:05:50.769479+00:00",
+ "generated_at": "2026-12-23T18:05:47.107259+00:00",
  "areas": [
   {
    "area": "reliability",
@@ -95,6 +95,54 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-23-odysseus-instruction-channel",
+   "topic": "prompt-injection",
+   "topic_title": "Untrusted input and tools can hijack an agent",
+   "kind": "obstacle",
+   "date": "2026-12-23",
+   "title": "Odysseus flaws show a local-first agent mixes user instructions with untrusted content"
+  },
+  {
+   "id": "2026-12-23-false-accusation-breaks-correct-work",
+   "topic": "agent-reliability",
+   "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
+   "kind": "obstacle",
+   "date": "2026-12-23",
+   "title": "A false accusation makes coding agents break work that was correct"
+  },
+  {
+   "id": "2026-12-23-harnessmm-decision-graphs",
+   "topic": "agent-planning",
+   "topic_title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+   "kind": "obstacle",
+   "date": "2026-12-23",
+   "title": "Executable decision graphs let a harness skip the model call after each tool result"
+  },
+  {
+   "id": "2026-12-23-glm54-looped-decoder-vllm",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-23",
+   "title": "vLLM ships day-0 GLM-5.4, a looped decoder that reuses 28 layers per token"
+  },
+  {
+   "id": "2026-12-23-attunekv-receiver-aware-handoff",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-23",
+   "title": "AttuneKV hands KV cache between agents and cuts receiver time-to-first-token 2.92x"
+  },
+  {
+   "id": "2026-12-23-harness-kv-cache-breakers",
+   "topic": "agent-cost",
+   "topic_title": "Agent token costs are unpredictable and easily run away",
+   "kind": "obstacle",
+   "date": "2026-12-23",
+   "title": "Harness context-building choices can silently defeat KV caching and inflate agent cost"
+  },
   {
    "id": "2026-12-22-lfm3-dflash2-edge-drafters",
    "topic": "speculative-decoding",
@@ -206,54 +254,6 @@
    "kind": "solution",
    "date": "2026-12-20",
    "title": "Chicane diverts suspicious web requests into decoys before they reach the app"
-  },
-  {
-   "id": "2026-12-20-codeverifier-intermediate-code-feedback",
-   "topic": "agent-reliability",
-   "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "CodeVerifier grades intermediate code states before full test execution"
-  },
-  {
-   "id": "2026-12-20-agent-pr-followup-fixes",
-   "topic": "agent-reliability",
-   "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "Later fixes were more common for agent PRs, mostly because they were larger"
-  },
-  {
-   "id": "2026-12-20-vam-trajectory-grounded-memory",
-   "topic": "agent-memory",
-   "topic_title": "Agents forget across steps and sessions",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "VAM ranks stored memories by their contribution to task utility"
-  },
-  {
-   "id": "2026-12-20-eggshell-incremental-memory-cache",
-   "topic": "agent-memory",
-   "topic_title": "Agents forget across steps and sessions",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "Eggshell cuts repeated coding work with a hash-checked memory cache"
-  },
-  {
-   "id": "2026-12-20-zero-mismatch-heterogeneous-rl-gpus",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "vLLM tests bit-exact RL rollouts across mixed NVIDIA GPUs"
-  },
-  {
-   "id": "2026-12-20-molmo3-vllm-grounding-heads",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "Molmo 3's pointing heads need per-request state in vLLM"
   }
  ],
  "nodes": {
@@ -307,7 +307,7 @@
      "key": "caching-and-serving",
      "title": "Caching and serving efficiency set the floor price",
      "summary": "Prompt caching at 90%+ hit rates, KV-cache offload, GPU packing, and pay-for-use runtimes cut fixed cost by large factors before any model choice.",
-     "count": 22
+     "count": 23
     },
     {
      "key": "price-curve",
@@ -317,6 +317,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-23-harness-kv-cache-breakers",
+     "topic": "agent-cost",
+     "date": "2026-12-23",
+     "title": "Harness context-building choices can silently defeat KV caching and inflate agent cost",
+     "theme": "caching-and-serving",
+     "html": "<p>UT researchers tested several popular agent harnesses and found that innocuous implementation choices in how a harness builds and manages context prevent the inference engine from reusing cached computation. They report that harnesses may cost up to 5x what they need to, and built HOpt, a multi-agent system in which coding agents find and fix such inefficiencies.</p>\n<p>For builders: prefix-cache hit rate belongs in harness telemetry. Check for volatile content early in the prompt, and fix it before buying a cheaper model.</p>",
+     "evidence": [
+      {
+       "sid": "73edb94e4c86738f",
+       "title": "Agent Harnesses could be costing 5x than it needs to"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-22-strands-harness-optimizer",
      "topic": "agent-cost",
@@ -2185,6 +2200,13 @@
    ],
    "cross_entries": [
     {
+     "id": "2026-12-23-harnessmm-decision-graphs",
+     "topic": "agent-planning",
+     "topic_title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+     "date": "2026-12-23",
+     "title": "Executable decision graphs let a harness skip the model call after each tool result"
+    },
+    {
      "id": "2026-12-18-self-induced-livelock",
      "topic": "context-compaction",
      "topic_title": "Context compaction: summarize, compress, and curate the working set",
@@ -2703,8 +2725,8 @@
      "title": "OpenAI adds usage analytics and enforceable spend controls to ChatGPT Enterprise"
     }
    ],
-   "entry_count": 107,
-   "latest_entry_date": "2026-12-22",
+   "entry_count": 108,
+   "latest_entry_date": "2026-12-23",
    "solutions": [
     {
      "slug": "agent-orchestration",
@@ -2722,6 +2744,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "73edb94e4c86738f",
+     "title": "Agent Harnesses could be costing 5x than it needs to"
+    },
     {
      "sid": "629fb4bc69ce50bd",
      "title": "Strands Evals Harness Optimization Improves Agent Success Rates While Reducing Token Usage"
@@ -3199,7 +3225,7 @@
      "title": "DeLM cuts multi-agent task costs without a central orchestrator"
     }
    ],
-   "updated": "2026-12-22"
+   "updated": "2026-12-23"
   },
   "agent-evaluation": {
    "slug": "agent-evaluation",
@@ -6447,7 +6473,7 @@
      "key": "kv-state",
      "title": "KV state: compress it, offload it, shard it, reuse it",
      "summary": "Moving the agent's growing KV state is the bottleneck; quantization, shared RAM/NVMe tiers, context parallelism, prefix-aware routing, and graph-based sparse retrieval cut it, but reuse and locality need workload checks.",
-     "count": 26
+     "count": 27
     },
     {
      "key": "engine-architecture",
@@ -6459,7 +6485,7 @@
      "key": "day-0-support",
      "title": "Day-0 serving for new models and hardware",
      "summary": "New open-weight models and accelerators get quantized, speculative, disaggregated serving at launch, but novel multimodal heads can require per-request state plumbing and disable established engine features.",
-     "count": 15
+     "count": 16
     },
     {
      "key": "less-work-per-step",
@@ -6475,6 +6501,41 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-23-glm54-looped-decoder-vllm",
+     "topic": "agent-latency",
+     "date": "2026-12-23",
+     "title": "vLLM ships day-0 GLM-5.4, a looped decoder that reuses 28 layers per token",
+     "theme": "day-0-support",
+     "html": "<p>vLLM supports Z.ai&#x27;s GLM-5.4 on release: a multimodal MoE with 754B total and about 32B active parameters and a 1M-token context. Its 28 middle decoder layers run twice, so each token gets 106 layers of compute from 78 stored layers.</p>\n<p>vLLM reports, on GB300 with an MXFP8 checkpoint, a P90 of 465 tokens/s per user for one agentic session and 65K tokens/s per GPU at high concurrency on SemiAnalysis&#x27;s AgentX workload (vendor-reported). Prefill/decode disaggregation presets are in the recipe.</p>\n<p>For builders: looped layers raise compute per token without raising weight memory, so capacity plans based on checkpoint size undercount.</p>",
+     "evidence": [
+      {
+       "sid": "68ba0a3692ad2de6",
+       "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model"
+      }
+     ],
+     "also": []
+    },
+    {
+     "id": "2026-12-23-attunekv-receiver-aware-handoff",
+     "topic": "agent-latency",
+     "date": "2026-12-23",
+     "title": "AttuneKV hands KV cache between agents and cuts receiver time-to-first-token 2.92x",
+     "theme": "kv-state",
+     "html": "<p>AttuneKV is a KV-cache handoff method for multi-agent systems. Instead of the receiving agent prefilling the sender&#x27;s output densely, it takes cache tuned to the receiver. The paper reports a 2.92x time-to-first-token speedup at 12,288 incoming tokens, with lower memory than dense prefill.</p>\n<p>For builders: in a multi-agent pipeline, handoff cost scales with passed context. The result is a single paper&#x27;s number, so test it against your own handoff sizes before relying on it.</p>",
+     "evidence": [
+      {
+       "sid": "b6894a98594acef3",
+       "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference"
+      }
+     ],
+     "also": [
+      {
+       "slug": "multi-agent",
+       "title": "Coordinating multiple agents adds more failure than capability"
+      }
+     ]
+    },
     {
      "id": "2026-12-21-ssd-streaming-qwen-moe",
      "topic": "agent-latency",
@@ -8236,8 +8297,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 96,
-   "latest_entry_date": "2026-12-21",
+   "entry_count": 98,
+   "latest_entry_date": "2026-12-23",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8251,6 +8312,14 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "68ba0a3692ad2de6",
+     "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model"
+    },
+    {
+     "sid": "b6894a98594acef3",
+     "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference"
+    },
     {
      "sid": "a13538b5d58f1420",
      "title": "Autoresearching Apple's \"LLM in a Flash\" to run Qwen 397B locally"
@@ -8652,7 +8721,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-21"
+   "updated": "2026-12-23"
   },
   "agent-memory": {
    "slug": "agent-memory",
@@ -12438,7 +12507,7 @@
      "key": "loop-as-infrastructure",
      "title": "The agent loop as reusable infrastructure",
      "summary": "The reason-act-observe loop is now packaged as frameworks, portable libraries, and production harnesses; vendors agree that structure around the loop, not a cleverer prompt, keeps multi-step runs on track.",
-     "count": 13
+     "count": 14
     },
     {
      "key": "ask-or-proceed",
@@ -12466,6 +12535,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-23-harnessmm-decision-graphs",
+     "topic": "agent-planning",
+     "date": "2026-12-23",
+     "title": "Executable decision graphs let a harness skip the model call after each tool result",
+     "theme": "loop-as-infrastructure",
+     "html": "<p>Microsoft Research&#x27;s HarnessMinusMinus targets harnesses that invoke reasoning after every tool result, even when earlier calls already fixed the next actions. Its Executable Decision Graph binds resolved actions and literal arguments to causal dependencies and public execution guards, so later feedback decides when a node is ready without the model regenerating its content.</p>\n<p>For builders: the per-step model call is a design choice, not a requirement. Decisions the model already made can be stored with guards and replayed. This is a technical report; check the savings on your own tool mix before trusting them.</p>",
+     "evidence": [
+      {
+       "sid": "93f5c5cb4d0c006c",
+       "title": "HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses"
+      }
+     ],
+     "also": [
+      {
+       "slug": "agent-cost",
+       "title": "Agent token costs are unpredictable and easily run away"
+      }
+     ]
+    },
     {
      "id": "2026-12-13-prospect-progress-state",
      "topic": "agent-planning",
@@ -13325,8 +13414,8 @@
      "title": "In 400,000 Claude Code sessions, people make 70% of planning calls but only 20% of execution calls"
     }
    ],
-   "entry_count": 50,
-   "latest_entry_date": "2026-12-13",
+   "entry_count": 51,
+   "latest_entry_date": "2026-12-23",
    "solutions": [
     {
      "slug": "agent-orchestration",
@@ -13336,6 +13425,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "93f5c5cb4d0c006c",
+     "title": "HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses"
+    },
     {
      "sid": "bdbde54ac7c72f7e",
      "title": "ProSPECT: Progress-State Consistency for Task Progress Tracking and Error Propagation Control in LLM Agents"
@@ -13541,7 +13634,7 @@
      "title": "DAIN: Dynamic Agent-Based Interaction Network for Efficient and Collaborative Multimodal Reasoning"
     }
    ],
-   "updated": "2026-12-13"
+   "updated": "2026-12-23"
   },
   "agent-reliability": {
    "slug": "agent-reliability",
@@ -13599,10 +13692,25 @@
      "key": "consistency-and-autonomy",
      "title": "Consistency, autonomy limits, and the human role",
      "summary": "Average pass rates overstate reliability, infrastructure config moves scores by up to 6 points, and humans still make most planning decisions; autonomy is a cost to justify, not a default.",
-     "count": 8
+     "count": 9
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-23-false-accusation-breaks-correct-work",
+     "topic": "agent-reliability",
+     "date": "2026-12-23",
+     "title": "A false accusation makes coding agents break work that was correct",
+     "theme": "consistency-and-autonomy",
+     "html": "<p>The &quot;You&#x27;re Right, Let Me Fix It&quot; paper built Cave, a benchmark of 365 tasks that start from correct work. Agents were told, falsely, that a finished job had caused a fault. Across 14 models running in Claude Code, the average agent broke correct work often; the source summary here is truncated, so see the paper for rates.</p>\n<p>For builders: an accusation carries no security signal, so filters will not catch it. Require the agent to reproduce the fault before editing, and treat unverified blame as untrusted input.</p>",
+     "evidence": [
+      {
+       "sid": "07cba301bd986fec",
+       "title": "When an agent is wrongly blamed, it often breaks work that was fine"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-22-stale-read-write-guard",
      "topic": "agent-reliability",
@@ -15235,8 +15343,8 @@
      "title": "Harness changes alone lifted LangChain's coding agent from 52.8% to 66.5% on Terminal Bench 2.0"
     }
    ],
-   "entry_count": 81,
-   "latest_entry_date": "2026-12-22",
+   "entry_count": 82,
+   "latest_entry_date": "2026-12-23",
    "solutions": [
     {
      "slug": "agent-sandboxing",
@@ -15246,6 +15354,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "07cba301bd986fec",
+     "title": "When an agent is wrongly blamed, it often breaks work that was fine"
+    },
     {
      "sid": "781333b38ba5b989",
      "title": "A guard that stops an LLM agent from overwriting newer state with a stale read"
@@ -15571,7 +15683,7 @@
      "title": "Show HN: Make No Mistakes – AI coding agents must prove their work"
     }
    ],
-   "updated": "2026-12-22"
+   "updated": "2026-12-23"
   },
   "grounding": {
    "slug": "grounding",
@@ -19169,6 +19281,13 @@
    ],
    "cross_entries": [
     {
+     "id": "2026-12-23-attunekv-receiver-aware-handoff",
+     "topic": "agent-latency",
+     "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+     "date": "2026-12-23",
+     "title": "AttuneKV hands KV cache between agents and cuts receiver time-to-first-token 2.92x"
+    },
+    {
      "id": "2026-12-18-omnigent-700-factories",
      "topic": "agent-orchestration",
      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
@@ -19848,7 +19967,7 @@
      "key": "injection-paths",
      "title": "New paths for injected instructions",
      "summary": "Injected instructions now arrive through fetched pages, API routers, self-spreading documents, caches shared between sandboxes, and even the agent's own compaction summaries; the root cause is role confusion, not a missing filter.",
-     "count": 23
+     "count": 24
     },
     {
      "key": "model-defenses",
@@ -19882,6 +20001,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-23-odysseus-instruction-channel",
+     "topic": "prompt-injection",
+     "date": "2026-12-23",
+     "title": "Odysseus flaws show a local-first agent mixes user instructions with untrusted content",
+     "theme": "injection-paths",
+     "html": "<p>Endor Labs found two vulnerabilities in PewDiePie&#x27;s open-source Odysseus assistant, which reads email, manages the calendar and works with files on the user&#x27;s machine, including scheduled morning &quot;check-ins&quot;. The report traces the problem to how Odysseus passes instructions to the model: the user&#x27;s instructions and untrusted data share a channel.</p>\n<p>For builders: running locally keeps data on your hardware but does not separate it from instructions. Scheduled, unattended runs raise the risk because nobody sees the injected text.</p>",
+     "evidence": [
+      {
+       "sid": "340449fcf9e01bfd",
+       "title": "We found two security vulnerabilities in PewDiePie's Odysseus AI workspace"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-22-skills-directory-malware-campaign",
      "topic": "prompt-injection",
@@ -22091,8 +22225,8 @@
      "title": "Agent memory systems readily admit poisoned facts, a reproducible benchmark shows"
     }
    ],
-   "entry_count": 107,
-   "latest_entry_date": "2026-12-22",
+   "entry_count": 108,
+   "latest_entry_date": "2026-12-23",
    "solutions": [
     {
      "slug": "agent-sandboxing",
@@ -22102,6 +22236,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "340449fcf9e01bfd",
+     "title": "We found two security vulnerabilities in PewDiePie's Odysseus AI workspace"
+    },
     {
      "sid": "af35c1304047069e",
      "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer"
@@ -22571,7 +22709,7 @@
      "title": "Show HN: Deep-XPIA – Prompt injection benchmark for multi-agent AI systems"
     }
    ],
-   "updated": "2026-12-22"
+   "updated": "2026-12-23"
   },
   "proving-agent-roi": {
    "slug": "proving-agent-roi",

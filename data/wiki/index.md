@@ -7,14 +7,14 @@ Schema: `config/wiki_schema.md`.
 ## Obstacles by area
 
 ### reliability
-- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (81 entries, updated 2026-12-22)
+- [agent-reliability](obstacles/agent-reliability.md) — Agents give fluent, confident-looking output even when it's wrong (82 entries, updated 2026-12-23)
   → solutions: agent-sandboxing
   - theme `deterministic-boundaries` — Deterministic boundaries around the model (16)
   - theme `execution-and-identity` — Agent identity, durable execution, and spend guards (6)
   - theme `hallucination-containment` — Containing hallucination during and after generation (13)
   - theme `verifying-the-work` — Proving the work instead of trusting "done" (23)
   - theme `merge-gates` — Merge gates, receipts, and review routing for agent PRs (15)
-  - theme `consistency-and-autonomy` — Consistency, autonomy limits, and the human role (8)
+  - theme `consistency-and-autonomy` — Consistency, autonomy limits, and the human role (9)
 
 ### memory
 - [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (120 entries, updated 2026-12-20)
@@ -27,9 +27,9 @@ Schema: `config/wiki_schema.md`.
   - theme `measuring-memory` — Benchmarks and leaderboards for memory (14)
 
 ### planning
-- [agent-planning](obstacles/agent-planning.md) — Agents plan multi-step work badly — they loop, stall, or skip steps (50 entries, updated 2026-12-13)
+- [agent-planning](obstacles/agent-planning.md) — Agents plan multi-step work badly — they loop, stall, or skip steps (51 entries, updated 2026-12-23)
   → solutions: agent-orchestration
-  - theme `loop-as-infrastructure` — The agent loop as reusable infrastructure (13)
+  - theme `loop-as-infrastructure` — The agent loop as reusable infrastructure (14)
   - theme `ask-or-proceed` — Deciding when to ask, explore, or how much to do (6)
   - theme `verify-and-replan` — Verification loops and re-planning on failure (16)
   - theme `learned-planning` — Learning to plan from experience, RL, and code (11)
@@ -75,13 +75,13 @@ Schema: `config/wiki_schema.md`.
   - theme `shared-context` — What each agent gets to see (10)
 
 ### cost
-- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (107 entries, updated 2026-12-22)
+- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (108 entries, updated 2026-12-23)
   → solutions: agent-orchestration, context-compaction, cost-controls
   - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (22)
   - theme `trimming-context` — Trimming context and reasoning without breaking the task (9)
   - theme `cheaper-models` — Downshifting to cheaper models, costed on total tokens (19)
   - theme `routing` — Routing each turn to the cheapest model that can handle it (23)
-  - theme `caching-and-serving` — Caching and serving efficiency set the floor price (22)
+  - theme `caching-and-serving` — Caching and serving efficiency set the floor price (23)
   - theme `price-curve` — Falling token prices, rising workflow spend (12)
 - [proving-agent-roi](obstacles/proving-agent-roi.md) — Proving agent ROI and measuring cost efficiency is hard (12 entries, updated 2026-11-20)
   → solutions: cost-controls, llm-as-judge
@@ -90,12 +90,12 @@ Schema: `config/wiki_schema.md`.
   - theme `outcome-evidence` — Outcome case studies, and the rollout that raised spend (6)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (96 entries, updated 2026-12-21)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (98 entries, updated 2026-12-23)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
-  - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (26)
+  - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (27)
   - theme `engine-architecture` — Disaggregated and specialized serving engines (21)
-  - theme `day-0-support` — Day-0 serving for new models and hardware (15)
+  - theme `day-0-support` — Day-0 serving for new models and hardware (16)
   - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (11)
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (11)
 
@@ -109,9 +109,9 @@ Schema: `config/wiki_schema.md`.
   - theme `monitoring-limits` — When the trace is not enough (8)
 
 ### security
-- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (107 entries, updated 2026-12-22)
+- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (108 entries, updated 2026-12-23)
   → solutions: agent-sandboxing
-  - theme `injection-paths` — New paths for injected instructions (23)
+  - theme `injection-paths` — New paths for injected instructions (24)
   - theme `model-defenses` — Guardrail models, model hardening, and how defenses are measured (21)
   - theme `harness-controls` — Permissions, approvals, and sandboxes in the agent harness (20)
   - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (21)
