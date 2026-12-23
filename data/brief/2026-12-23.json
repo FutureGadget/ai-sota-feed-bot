@@ -1,12 +1,12 @@
 {
  "date": "2026-12-23",
  "diagnostics": {
-  "admitted": 0,
-  "candidates": 442,
+  "admitted": 2,
+  "candidates": 446,
   "duplicate_url": 4,
-  "items": 75,
-  "keeps": 260,
-  "new": 0,
+  "items": 77,
+  "keeps": 262,
+  "new": 2,
   "off_topic": 39,
   "prior_story": 27,
   "rejected_gate": {
@@ -17,23 +17,25 @@
   },
   "rejected_quota": {
    "role_quota": 145,
-   "source_quota": 2
+   "source_quota": 1
   },
   "rejected_quota_jobs": {
    "role_quota:new": 142,
    "role_quota:release": 3,
-   "source_quota:new": 1,
    "source_quota:noise": 1
   },
-  "releases": 24,
+  "releases": 26,
   "reviews": 117,
-  "role_counts": {},
+  "role_counts": {
+   "community": 1,
+   "practitioner": 1
+  },
   "role_quota_exempted": 0,
   "run_candidates": 140,
   "source_quota_exempted": 8,
-  "stale_story": 31,
+  "stale_story": 34,
   "stamped_previous_day": 0,
-  "stories": 282,
+  "stories": 286,
   "unjudged": 14,
   "updated": 9,
   "written": true
@@ -585,7 +587,7 @@
     "release_lane": 0.97
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-23T09:09:44.188554+00:00",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
    "llm_category": "release",
    "matched_topics": [
     "codex"
@@ -603,7 +605,7 @@
    "reader_score": 0.0084,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "agent_tooling_releases",
    "source": "openai_codex_releases",
    "source_count": 1,
@@ -646,7 +648,7 @@
     "release_lane": 0.97
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-23T09:09:44.188554+00:00",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
    "llm_category": "release",
    "matched_topics": [
     "codex"
@@ -664,7 +666,7 @@
    "reader_score": 0.0082,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "agent_tooling_releases",
    "source": "openai_codex_releases",
    "source_count": 1,
@@ -1196,7 +1198,7 @@
     "release_lane": 0.02
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T10:11:38.938529+00:00",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "evaluation"
@@ -1214,7 +1216,7 @@
    "reader_score": 0.2731,
    "release_tier": null,
    "score_at_first_seen": 0.2731,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -1572,7 +1574,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T10:11:38.938529+00:00",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.849,
@@ -1589,7 +1591,7 @@
    "reader_score": 0.0223,
    "release_tier": null,
    "score_at_first_seen": 0.0223,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "research_watch",
    "source": "arxiv_llm_reliability",
    "source_count": 1,
@@ -1696,7 +1698,7 @@
     "release_lane": 0.21
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T10:11:38.938529+00:00",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1714,7 +1716,7 @@
    "reader_score": 0.3145,
    "release_tier": null,
    "score_at_first_seen": 0.3145,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -2546,6 +2548,68 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:llm quantization": {
+   "admission_rank": 77,
+   "admitted_at": "2026-12-23T11:11:13.539616+00:00",
+   "also_covered": [],
+   "brief": "A team building Local Code, a coding agent that runs model inference, the agent harness and code execution on iPhone, iPad and Mac, shares its quantization research. The team judges a quantized model by how well it keeps the original's capabilities on both in-distribution tasks, such as GSM8K-style math, and out-of-distribution tasks. They explored affine and ternary formats and were drawn to the IQ formats pioneered by llama.cpp. Their main contribution is an INT8-compatible IQ family that dequantizes directly to INT8, enabling efficient INT8 matrix multiplication during prefill on Apple's GPU Neural Accelerators. They began INT8 inference in ccv in March and introduced these formats in May, and other projects including Uzu, Splash and FITQ have since explored similar ideas.",
+   "content_excerpt": "Since early April this year, we’ve shifted our focus toward running large language models locally. This effort led to the recent release of Local Code , a coding agent that runs everything from model inference to the agent harness and code execution environment on your iPhone, iPad, or Mac. We’ve devoted substantial effort to understanding quantization, a technique that represents model weights with fewer bits to reduce memory usage and improve inference efficiency. A good quantized model should retain as much of the original model’s capabilities as possible, both in-distribution and out-of-distribution. In-distribution . Tasks drawn from a similar distribution to those we used for quantization calibration and distillation. For example, we used 400 math problems from the GSM8K training set to calibrate Qwen 4. We would consider problems from its test set in-distribution, even though we never used those particular problems for calibration. Out-of-distribution . Tasks or data that differ substantially from those we used for quantization calibration and distillation. Sometimes we evaluate these through informal vibe checks, and sometimes through carefully designed quantitative evaluations on deliberately different distributions of data. Over time, our research has led us to a set of quantization formats, techniques, and practical recipes that we’d like to share with the broader community. Much of this work builds on academic publications and open-source research. We owe a great deal of gratitude to the many researchers and developers who have generously shared their work. Early in our research, we spent considerable time exploring different quantization formats, including affine and ternary quantization. We were particularly drawn to the IQ series of formats pioneered by llama.cpp, and soon started developing our own variants. Our main contribution during this period was an INT8-compatible family of IQ quantization formats that improved quantization accuracy while allowing direct dequantization to INT8, enabling efficient INT8 matrix multiplication during prefill on Apple’s GPU Neural Accelerators. We started implementing INT8 inference in ccv in March and introduced our INT8-compatible IQ formats in May. Since then, other projects, including Uzu, Splash, and FITQ, have explored similar ideas through different approaches. Conventional affine quantization at two bits per weight allows each weight to take one of four possible values, given a scale and an offset",
+   "first_seen": "2026-12-23T11:11:13.539616+00:00",
+   "id": "91afad53b2a0167f",
+   "image_url": null,
+   "judge_category": "inference_serving",
+   "judge_category_confidence": 0.97,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-23T02:11:26.619582+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.86,
+   "judge_signals": {
+    "corporate_marketing": 0.09,
+    "keep": 0.86,
+    "platform_relevant": 0.97,
+    "release_lane": 0.13
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-23T02:12:05.698369+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.808,
+   "published": "Tue, 22 Dec 2026 22:47:08 +0000",
+   "rank_at_first_seen": 77,
+   "reader": {
+    "actionable": 0.27,
+    "distance": "adjacent",
+    "job": "new",
+    "measured": 0.14,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.0555,
+   "release_tier": null,
+   "score_at_first_seen": 0.0555,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "887da5de10926814",
+   "story_key": "story|title:llm quantization",
+   "summary_1line": "The post describes a team's work on quantizing large language models for local on-device use, including their Local Code iPhone, iPad and Mac coding agent and an INT8-compatible IQ quantization format.",
+   "time_decay_factor": 0.952,
+   "title": "LLM & Quantization",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://engineering.drawthings.ai/p/llm-and-quantization",
+   "utility": 0.0555,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|title:many model thinkers evaluating llm decision making using multiple points of view": {
    "admission_rank": 6,
    "admitted_at": "2026-12-23T01:08:03.136427+00:00",
@@ -2885,7 +2949,7 @@
     "release_lane": 0.32
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T10:11:38.938529+00:00",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
    "llm_category": "frontier_product",
    "matched_topics": [],
    "prefilter_score": 1.606,
@@ -2901,7 +2965,7 @@
    "reader_score": 0.0291,
    "release_tier": null,
    "score_at_first_seen": 0.0291,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -3119,6 +3183,66 @@
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent."
+  },
+  "story|title:quoting boris cherny": {
+   "admission_rank": 76,
+   "admitted_at": "2026-12-23T11:11:13.539616+00:00",
+   "also_covered": [],
+   "brief": "According to Boris Cherny, Claude wrote a low single-digit percentage of code merged at Anthropic when Claude Code launched in February 2025, rising to over 80% about fifteen months later and to nearly 100% today. He says he has not written a line by hand in over a year. He also describes the Claude Code team's planning shift: its first six-month roadmap took 4 to 6 months to complete, the next took 2 to 3 months, and then one month, after which the team stopped long-term roadmapping and focused on improving its iteration process instead.",
+   "content_excerpt": "",
+   "first_seen": "2026-12-23T11:11:13.539616+00:00",
+   "id": "4dfeee697c1cf599",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.95,
+   "judge_evidence_chars": 1504,
+   "judge_judged_at": "2026-12-23T11:10:43.213765+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.43,
+   "judge_signals": {
+    "corporate_marketing": 0.35,
+    "keep": 0.43,
+    "platform_relevant": 0.86,
+    "release_lane": 0.04
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "claude code"
+   ],
+   "prefilter_score": 1.992,
+   "published": "2026-12-23T10:29:47+00:00",
+   "rank_at_first_seen": 76,
+   "reader": {
+    "actionable": 0.11,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.87,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.3339,
+   "release_tier": null,
+   "score_at_first_seen": 0.3339,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "simon_willison",
+   "source_count": 1,
+   "source_role": "practitioner",
+   "source_tune": 0.0,
+   "story_cluster_id": "9eb9ae3436bad709",
+   "story_key": "story|title:quoting boris cherny",
+   "summary_1line": "Boris Cherny, leading the Claude Code team at Anthropic, says Claude now writes nearly 100% of merged code there, up from a low single-digit share at Claude Code's February 2025 launch.",
+   "time_decay_factor": 0.993,
+   "title": "Quoting Boris Cherny",
+   "type": "news",
+   "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+   "utility": 0.3339,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": "Matches feed focus: agent, claude code."
   },
   "story|title:r 3 rsi freedom one model three roles and the ability to improve the improver": {
    "admission_rank": 11,
@@ -4078,7 +4202,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T10:11:38.938529+00:00",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.862,
@@ -4095,7 +4219,7 @@
    "reader_score": 0.2088,
    "release_tier": null,
    "score_at_first_seen": 0.2088,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "research_watch",
    "source": "arxiv_cs_cl",
    "source_count": 1,
@@ -4328,7 +4452,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T07:08:36.627476+00:00",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
    "llm_category": "research",
    "matched_topics": [
     "agentic",
@@ -4347,7 +4471,7 @@
    "reader_score": 0.4375,
    "release_tier": null,
    "score_at_first_seen": 0.4375,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
    "source_count": 1,
@@ -4521,7 +4645,7 @@
     "release_lane": 0.9
    },
    "judge_verdict": "review",
-   "last_seen": "2026-12-23T10:11:38.938529+00:00",
+   "last_seen": "2026-12-23T11:11:13.539616+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.985,
@@ -4537,7 +4661,7 @@
    "reader_score": 0.4592,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 10,
+   "seen_count": 11,
    "slot": "practitioner_analysis",
    "source": "simon_willison",
    "source_count": 1,
@@ -4683,5 +4807,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-23T10:11:38.938529+00:00"
+ "updated_at": "2026-12-23T11:11:13.539616+00:00"
 }
