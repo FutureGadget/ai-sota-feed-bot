@@ -104,6 +104,11 @@
   "brief_source": "ca4adfe67d51a7bd",
   "written_at": "2026-12-07T02:09:47.589687+00:00"
  },
+ "a2dde7e36b180cf6": {
+  "brief": "The authors test whether a single model can both answer requests and classify them for safety, avoiding the memory and serving cost of a separate guard network. They fine-tune Qwen3-1.7B to begin each response with a safe|unsafe tag and use self-distillation on base-model responses to keep its original answer behavior. On the Aegis 2.0 test set the tagged model scores an F1 of 0.853 and an AUROC of 0.920, against 0.865 to 0.871 and 0.932 to 0.938 for dedicated classifiers, with its F1 non-inferior to both at a three-point margin. The main shortfall is recall, which is 1.7 to 2.7 points lower, while on XSTest it flags 29% of safe but sensitive-sounding prompts versus 42 to 44% for the dedicated classifiers. General capability holds up, with IFEval at 0.665 against 0.664 and GSM8K down 1.3 points.",
+  "brief_source": "8d9529dd7c884cc5",
+  "written_at": "2026-12-23T04:13:06.340184+00:00"
+ },
  "a30925d8c9b6ca89": {
   "brief": "The paper introduces CLS-RSI, a method for agents that improve their own prompts, skills and code while the underlying model stays frozen. It addresses a problem with existing approaches, which keep any edit that raises the benchmark mean even when that edit breaks answers the agent already got right or fails on unseen tasks. CLS-RSI borrows from complementary learning systems theory: a fast wake stage admits scoped edits only if they fix more failures than they break on paired probes, and a slow sleep stage promotes a skill into the always-on core only if held-out tasks lose no more than re-evaluation noise. Across nine QA, coding and deep-search benchmarks, the method reports the best score on six and an average of 77.11 against 68.35 for the strongest of twelve baselines. It also passes 83.33% of Terminal-Bench 2.0 tasks against 76.67%, and it is the only method above its initial harness on every transfer benchmark.",
   "brief_source": "91175c96d442f602",
@@ -593,6 +598,11 @@
   "brief": "The post contends that memory systems which extract a few facts from a session discard information that later questions may need, such as failed approaches and the reasoning behind a fix. It proposes keeping the complete event history, including file reads, commands, edits and corrections, while structuring it so that memories point back to the underlying evidence. Retrieval is meant to surface only the relevant portion instead of replaying everything to the model. On LongMemEval-S, where each question carries roughly 115,000 tokens of chat history, Memgraph Context Graph 0.12.0 averaged 5,863 tokens per question of recall and scored 87.4%. The authors note that this benchmark tests long conversations rather than coding-agent sessions with tool calls.",
   "brief_source": "b45303994033f1df",
   "written_at": "2026-12-19T23:11:08.389361+00:00"
+ },
+ "abe82ce768a63afb": {
+  "brief": "KT's Mi:dm K 3.0 Pro is an update to Mi:dm K 2.5 Pro, released in March 2026, with revisions to its architecture, training data, training methods, and inference stack. The model targets Korean domain knowledge, reasoning on hard problems, long-context understanding, and agentic tool use, with a context window of up to 256K tokens. KT reports substantial gains over its predecessor on document analysis, document generation, and software development. A hybrid mixture-of-experts architecture, adjustable reasoning effort, and serving optimizations are presented as ways to control operating costs, and the company says it also emphasizes safety and reliability for enterprise use. Engineers can access the model through KT Token Factory or OpenRouter.",
+  "brief_source": "827b11046b7f9be6",
+  "written_at": "2026-12-23T04:13:10.893698+00:00"
  },
  "abef95ae0add9e56": {
   "brief": "The author found that the TRMNL MCP server's IntegrationsShowTool, called with no arguments, returned an api_key field of type password and an encrypted polling_url in full. The redaction logic only covered the plugin's built-in form schema, so user-defined custom fields were never masked, while the built-in oauth_client_secret was already hidden. Because MCP tool output is written to agent transcripts and sent to model providers, users following TRMNL's AI Agent setup guide could have copied their credentials into logs and third-party services automatically. TRMNL acknowledged the report and deployed a fix, which the author says redacts the fields correctly on retest. Anyone who connected an agent before 5 September 2026 should rotate secrets stored in their plugins, since deleting transcripts does not remove the exposure.",
