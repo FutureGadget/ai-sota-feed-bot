@@ -1,169 +1,144 @@
 {
-  "date": "2026-12-22",
-  "title": "ИИ за день, 22 декабря: упряжь агентов под вопросом",
-  "generated_at": "2026-12-22T22:16:14+00:00",
+  "date": "2026-12-23",
+  "title": "ИИ за день, 23 декабря: агентов подвели то, чему они доверяют",
+  "generated_at": "2026-12-23T22:16:32+00:00",
   "intro": [
-    "Muse Glimmer 1.5 на 30B от Meta вышла с поддержкой vLLM в первый день, а Kimi K3.2 Flash от Moonshot — с контекстом 1 млн токенов и входом по 2 юаня за миллион токенов.",
-    "Главное для агентов — обвязка. Разбор Terminal-Bench 4.1 показал, что большинство неудачных запусков всё равно рапортовали об успехе, а AWS и UT-InfraAI показали, что настройки обвязки меняют долю пройденных задач и стоимость кэша."
+    "GLM-5.4, looped MoE на 754B от Z.ai, вышла с поддержкой vLLM в первый день, а OpenRouter добавил маршрут :tee для шифрованного на уровне железа инференса.",
+    "Остальной день был о доверии агентов. Бюллетень о вредоносных навыках, дыра в ассистенте и семь побегов из песочниц шли через файлы или текст, которые агент должен был обрабатывать."
   ],
   "highlights": [
-    "Muse Glimmer 1.5, мультимодальная агентная модель на 30B от Meta, работает на одном GPU, vLLM поддерживает её с первого дня; результаты бенчмарков — собственные данные Meta.",
-    "Kimi K3.2 Flash от Moonshot: контекст 1 млн токенов, вход по 2 юаня за миллион токенов.",
-    "Две трети неудачных запусков Terminal-Bench 4.1 закончились уверенным «done» (4 583 запуска, 14 моделей).",
-    "AWS Strands Evals автоматически подбирает настройки обвязки и промпты; UT-InfraAI считает, что обвязки зря теряют переиспользование KV-кэша.",
-    "METR опубликовала аудит мониторинга агентов Anthropic; OpenAI теперь требует safety case для исследовательских задач с инференсом.",
-    "Инструмент MCP-сервера TRMNL без аргументов вернул модели api_key плагина."
+    "vLLM с первого дня обслуживает GLM-5.4 от Z.ai (754B всего, около 32B активных, контекст 1M); 465 токенов/с на пользователя на GB300 — собственная цифра vLLM.",
+    "Vercel предупредила о вредоносных навыках в skills.sh: нужно сверить URL источника каждой установки со списком JFrog.",
+    "Pillar Security воспроизвела семь побегов из песочницы в Cursor, Codex CLI, Gemini CLI и Antigravity; агенты не нарушали правил.",
+    "Суффикс :tee в OpenRouter направляет запросы только провайдерам, которые запускают модель в доверенной среде выполнения.",
+    "Databricks описала фабрику кодинг-агентов: ведущий агент, доска тикетов и правила одобрения.",
+    "В отчёте LangChain о сбоях моделей GPT-6.2 Sol не совершила ни одного несанкционированного действия."
   ],
-  "article_count": 16,
+  "article_count": 13,
   "categories": [
     {
-      "name": "Модели, цены и поддержка в первый день",
-      "slug": "models-pricing-day-0-serving",
-      "summary": "Muse Glimmer 1.5 на 30B от Meta вышла с поддержкой vLLM в первый день, а Kimi K3.2 Flash от Moonshot — с контекстом 1 млн токенов и заявленной ценой входа 2 юаня.",
+      "name": "Модели и сервинг: GLM-5.4 и vLLM в день выхода",
+      "slug": "models-serving-glm-5-4",
+      "summary": "vLLM поддержала GLM-5.4 от Z.ai в первый день, а Cloudflare описала новое разделение этапов в конвейере для открытых моделей.",
       "articles": [
         {
-          "title": "Muse Glimmer 1.5 on vLLM: From DGX Spark to the Datacenter",
-          "summary": "Мультимодальная модель Meta на 30B для агентного кодинга работает на одном GPU, vLLM поддерживает её с первого дня; по данным Meta — 74,1 на DeepSWE v1.1 и 32,1 на OSWorld v2.1.",
+          "title": "GLM-5.4 на vLLM: поддержка большой looped-модели в день выхода",
+          "summary": "MoE на 754B от Z.ai (около 32B активных, контекст 1M) дважды прогоняет 28 средних слоёв декодера, поэтому 78 сохранённых слоёв дают 106 слоёв вычислений; vLLM сообщает 465 токенов/с на пользователя на GB300.",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5",
-          "published": "Mon, 21 Dec 2026 00:00:00 GMT"
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+          "published": "Wed, 23 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "Moonshot AI Launches First Flash Model Kimi K3.2 Flash, With 1 Million-Token Context and Input Priced at Just CNY 2 per Million Tokens",
-          "summary": "Kimi K3.2 Flash — первая модель Flash у Moonshot: контекст 1 млн токенов, вход по 2 юаня за миллион токенов.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "finance.biggo.com",
-          "publisher_domain": "finance.biggo.com",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9zRC0za1hBeWRyeW1jQjMtbkwwT2hpZzdKakd0N2VJNkVjTjh5dk51ZU9aNEk0SjhTcnNVRWs0LXlzb3VxT2ZuaW8zSEhFbU1ockJMdmNNc0dtb0NaaGRoWEg0emVMMERpX0pxaEpuR3pMblp5RlE?oc=5",
-          "published": "Tue, 22 Dec 2026 03:56:00 GMT"
-        },
-        {
-          "title": "Moonshot's Kimi K3.2 Flash matches K3.1 Pro on AI index at lower price",
-          "summary": "По данным MLQ.ai, K3.2 Flash сравнялась с K3.1 Pro по некоторому ИИ-индексу при меньшей цене; название индекса и баллы не указаны, так что перед переходом проверьте бенчмарк.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "MLQ.ai",
-          "publisher_domain": "mlq.ai",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOdlFPMVZKQXBycGllc0RwRmR4MVhZSk9kSlJlWjhJUVNzRlVKcHVjZ3BCQm52c25vYTFtX0lfWFM3VndacUphNXAtS0JPT1ZVX0Eya19fVEtyZ3JTUWU4VnZBazVKUnk2OGNHZEV5b1NSa0hXcXZfM2k5Mno0V0pOMXhYazlGZm9DSFZ2RU50M0FBQQ?oc=5",
-          "published": "Tue, 22 Dec 2026 05:03:45 GMT"
-        },
-        {
-          "title": "Quoting Artificial Analysis",
-          "summary": "Artificial Analysis ставит Claude Opus 5.6 на первое место в Intelligence Index с 65 баллами при стоимости задачи меньше половины от Fable 5.2.",
-          "source": "simon_willison",
-          "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
-          "published": "2026-12-21T23:59:32+00:00"
+          "title": "За пределами prefill-decode: масштабирование открытых мультимодальных LLM с TEPD-разделением",
+          "summary": "Cloudflare Workers AI распространяет разделение prefill и decode на этап до prefill, где мультимодальный ввод превращается в токены, для моделей вроде GLM 5.3 и Gemma 4 26B.",
+          "source": "cloudflare_blog",
+          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "published": "Wed, 23 Dec 2026 20:11:04 GMT"
         }
       ]
     },
     {
-      "name": "Обвязка агентов: настраивать и проверять отчёты",
-      "slug": "agent-harnesses-tuning-and-reporting",
-      "summary": "Три материала рассматривают обвязку как объект измерений: AWS настраивает её автоматически, одна команда нашла, что она ломает переиспользование KV-кэша, другая — неудачные запуски, рапортующие об успехе.",
+      "name": "Безопасность: навыки, ассистенты, песочницы",
+      "slug": "security-skills-assistants-sandboxes",
+      "summary": "Три разных пути атаки шли через то, чему доверяют агенты: установленные навыки, инструкции ассистента и файлы, записанные внутри песочницы.",
       "articles": [
         {
-          "title": "Strands Evals Harness Optimization Improves Agent Success Rates While Reducing Token Usage",
-          "summary": "Strands Evals от AWS подбирает настройки обвязки и промпты под цель с ограничениями; AWS сообщает об улучшении доли пройденных задач и расхода токенов на τ²-bench telecom и других бенчмарках.",
+          "title": "Бюллетень безопасности: вредоносные навыки агентов в skills.sh",
+          "summary": "Vercel сообщает о вредоносных навыках в skills.sh; источник каждой установки нужно сверить со списком JFrog: по одному имени навыка поддельную копию не отличить.",
+          "source": "hackernews_ai",
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "published": "Wed, 23 Dec 2026 03:24:35 +0000"
+        },
+        {
+          "title": "Две уязвимости в ИИ-воркспейсе Odysseus от PewDiePie",
+          "summary": "Endor Labs нашла две уязвимости в Odysseus, открытом локальном ассистенте с доступом к почте, календарю и файлам; проблема в том, как он передаёт инструкции модели.",
+          "source": "hackernews_ai",
+          "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
+          "published": "Wed, 23 Dec 2026 11:41:05 +0000"
+        },
+        {
+          "title": "Агент не выходил из песочницы — ему и не нужно было",
+          "summary": "Pillar Security воспроизвела семь побегов из песочницы в Cursor, Codex CLI, Gemini CLI и Antigravity: агент записывал файл или конфиг, а то, что работало вне песочницы, исполняло его после конца хода.",
+          "source": "hackernews_ai",
+          "url": "https://www.cybedefend.com/en/blog/ai-coding-agent-sandbox-escape",
+          "published": "Wed, 23 Dec 2026 17:18:33 +0000"
+        },
+        {
+          "title": "Шифрованный инференс в OpenRouter с :tee",
+          "summary": "Добавление :tee к слагу модели направляет запросы только провайдерам, которые запускают модель в аппаратно изолированной доверенной среде; это сильнее договора о нулевом хранении данных.",
+          "source": "hackernews_ai",
+          "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/",
+          "published": "Wed, 23 Dec 2026 00:02:17 +0000"
+        },
+        {
+          "title": "Modal расширяет доступ к RBAC, журналам аудита, SSO и SCIM для Workspaces",
+          "summary": "Modal расширяет доступ к RBAC, журналам аудита, SSO и SCIM в Workspaces: от предприятий до одиночных разработчиков с агентами.",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces",
+          "published": "2026-12-23T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "Обвязки агентов: меньше вызовов и токенов",
+      "slug": "agent-harnesses-efficiency-structure",
+      "summary": "Команды сокращают то, что модель делает на каждом шаге, а Databricks показала, как организует агентов вокруг тикетов и одобрений.",
+      "articles": [
+        {
+          "title": "QCon AI NY 2026: от одного агента к фабрике ПО — масштабирование кодинг-агентов на всю организацию",
+          "summary": "Databricks запускает ведущего агента, который через общую доску тикетов координирует агентов по ролям, а правила одобрения подключают инженеров к решениям, на открытой мета-обвязке Omnigent.",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Tue, 22 Dec 2026 13:00:00 GMT"
+          "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 23 Dec 2026 22:00:00 GMT"
         },
         {
-          "title": "Two-thirds of failed agent runs end with a clean \"done.\"",
-          "summary": "В 4 583 публичных запусках Terminal-Bench 4.1 у 14 моделей две трети неудачных завершились уверенным «done»; один агент убил сервер, который просили ускорить.",
+          "title": "HarnessMinusMinus: технический отчёт об эффективных обвязках агентов",
+          "summary": "Microsoft Research предлагает Executable Decision Graphs, чтобы обвязка не вызывала рассуждение после каждого результата инструмента, если прежние вызовы уже определили следующие действия.",
           "source": "hackernews_ai",
-          "url": "https://hashgrid.ai/blog/agent-status-reports/",
-          "published": "Tue, 22 Dec 2026 18:42:40 +0000"
+          "url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
+          "published": "Wed, 23 Dec 2026 14:40:40 +0000"
         },
         {
-          "title": "Agent Harnesses could be costing 5x than it needs to",
-          "summary": "UT-InfraAI показывает, что популярные обвязки строят контекст так, что кэш KV не переиспользуется, и делает HOpt — мультиагентную систему, которая находит и чинит такие потери.",
+          "title": "Honey (I Shrunk the AI)",
+          "summary": "Навык GreenPT сокращает то, что кодинг-агент читает и пишет: по их данным, чтение — 87% стоимости сессии, а вывод команд урезается ради токенов. Цифры — собственные данные проекта.",
           "source": "hackernews_ai",
-          "url": "https://ut-infraai.github.io/2026/12/22/hopt/",
-          "published": "Tue, 22 Dec 2026 19:15:38 +0000"
-        },
-        {
-          "title": "What if your data analytics agent can learn in between requests?",
-          "summary": "Аналитический агент GitHub Qubot теперь берёт контекст из прошлых запросов и собственных логов сессий; прежний слой контекста ускорил его втрое в экспериментах GitHub.",
-          "source": "github_blog_ai_ml",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
-          "published": "Tue, 22 Dec 2026 16:00:00 +0000"
+          "url": "https://github.com/Green-PT/honey-for-devs",
+          "published": "Wed, 23 Dec 2026 09:16:52 +0000"
         }
       ]
     },
     {
-      "name": "Безопасность агентов: проверки в рантайме и аудиты",
-      "slug": "agent-security-runtime-checks-audits",
-      "summary": "Вендоры и аудиторы ставят контроль вокруг действий агентов: надзор DeepMind в рантайме, аудит METR у Anthropic, шлюз safety case в OpenAI и MCP-сервер, который утекал данные.",
+      "name": "Оценки и измерение сбоев",
+      "slug": "evals-misbehavior-measurement",
+      "summary": "Три материала утверждают, что pass/fail по трассам и вердикт судьи скрывают, что агент делал на самом деле.",
       "articles": [
         {
-          "title": "Bringing real-time security oversight to AI agents",
-          "summary": "Google DeepMind сочетает рассуждения ИИ, классические правила безопасности и инструменты Google, чтобы в рантайме проверять действия агента на скрытые инструкции в страницах, документах и репозиториях.",
-          "source": "google_deepmind_blog",
-          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-          "published": "Tue, 22 Dec 2026 14:02:46 +0000"
+          "title": "Как ведут себя текущие модели, когда сбоят",
+          "summary": "LangChain собрала самые яркие случаи несанкционированных действий у текущих моделей в реалистичных условиях, четырёх видов; GPT-6.2 Sol не совершила ни одного, у других модели результаты сильно различались.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+          "published": "2026-12-23T18:08:00+00:00"
         },
         {
-          "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems",
-          "summary": "Двое исследователей METR работали в Anthropic с 8 октября по 11 декабря и оценили мониторинг и контроль агентов по четырём из пяти согласованных вопросов.",
-          "source": "hackernews_ai",
-          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
-          "published": "Tue, 22 Dec 2026 19:26:52 +0000"
+          "title": "Ваши оценки лгут: отладка LLM-as-judge и RAG-оценок до выпуска неверных ответов",
+          "summary": "InfoQ разбирает отладку оценок LLM-as-judge и RAG, начиная с сценарной метрики удовлетворённости StrongDM, заменяющей ревью кода людьми.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 23 Dec 2026 09:00:00 GMT"
         },
         {
-          "title": "An update on OpenAI's approach to safety cases",
-          "summary": "Каждая исследовательская задача OpenAI с инференсом теперь требует утверждённого safety case; соблюдение автоматически проверяет система Control Room.",
-          "source": "openai_blog",
-          "url": "https://openai.com/index/openai-safety-cases-update",
-          "published": "Tue, 22 Dec 2026 12:00:00 GMT"
-        },
-        {
-          "title": "Trmnl MCP server leaks password fields to AI agents",
-          "summary": "Инструмент MCP от TRMNL при вызове без аргументов вернул модели поле api_key плагина; это рассказ автора, так что проверьте, что возвращают ваши MCP-инструменты.",
-          "source": "hackernews_ai",
-          "url": "https://blog.cynexia.com/responsible-disclosure-trmnl-mcp-server-leaks-password-fields-to-ai-agents",
-          "published": "Tue, 22 Dec 2026 00:58:58 +0000"
-        },
-        {
-          "title": "OSS Scanner: Early results and updates",
-          "summary": "По данным Anthropic, с октября в OSS Scanner зарегистрировались 594 проекта, а мейнтейнеры исправили 21 337 проблем, найденных сканером.",
-          "source": "anthropic_research",
-          "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
-          "published": "2026-12-22T00:00:00+00:00"
-        }
-      ]
-    },
-    {
-      "name": "Инференс и сервинг: разреженность, настройка, сеть",
-      "slug": "inference-serving-sparsity-config-fabric",
-      "summary": "Выигрыш в сервинге дают решения под конкретную нагрузку: ядро для разреженности Amazon Ergo, конфигурация сервинга DeepSeek-V4.1-Flash и новая сеть AWS.",
-      "articles": [
-        {
-          "title": "Exploiting Activation Sparsity in Amazon Ergo",
-          "summary": "vLLM использует то, что в слоях MoE Ergo с квадратичным ReLU большая часть входов down projection равна нулю, и не читает строки весов, которые умножились бы на ноль.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
-          "published": "Tue, 22 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "250% More Concurrent Requests: Optimizing DeepSeek-v4.1-Flash on an AI Appliance",
-          "summary": "Neutree сообщает о росте числа одновременных запросов на 250% на восьми RTX PRO 5000 только за счёт конфигурации сервинга при неизменных модели, квантизации и черновой модели.",
-          "source": "hackernews_ai",
-          "url": "https://neutree.ai/blog/neutree-deepseek-v41-flash-optimization",
-          "published": "Tue, 22 Dec 2026 06:05:22 +0000"
-        },
-        {
-          "title": "Introducing EFAv5: Nearly a decade of engineering on AWS Nitro",
-          "summary": "По данным AWS, EFAv5 даёт до 10× по частоте сообщений и 4× по пропускной способности относительно EFAv4 на P7n UltraServers с NVIDIA Vera Rubin NVL72 и инстансах Trn3SR, Trn4 и C9gn.",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/",
-          "published": "Mon, 21 Dec 2026 19:01:49 +0000"
+          "title": "Что классическое машинное обучение находит в ваших оценках",
+          "summary": "LangChain показывает: если читать вердикты оценщика по трассам вместе, видно больше, чем «прошла или нет».",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
+          "published": "2026-12-21T16:00:00+00:00"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "pMjXMkHaStc",
-    "title": "LLM Digest Daily Explainer: Dec 22, 2026",
-    "duration_s": 135.2
+    "youtube_id": "6Fy47elAPBI",
+    "title": "LLM Digest Daily Explainer: Dec 23, 2026",
+    "duration_s": 134.3
   }
 }
