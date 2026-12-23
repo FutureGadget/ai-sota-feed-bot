@@ -159,6 +159,11 @@
   "brief_source": "fcf2ca11875a685e",
   "written_at": "2026-12-03T19:09:29.089505+00:00"
  },
+ "a56637d799072153": {
+  "brief": "Inferrax 是以 Rust 與 Metal 4.1 從零打造、僅供推論的 LLM 引擎，並內建相容 OpenAI 與 Anthropic 的伺服器。它透過唯讀 mmap 直接讀取 MLX SafeTensors 檢查點，不依賴 Python、MLX 執行環境或 llama.cpp，僅支援 Apple Silicon 的 macOS。針對 95B-A7B MoE 模型（磁碟大小 46.55 GiB，每層 512 個路由專家），每個 token 只啟用 10 個專家，因此引擎不必將整個模型載入統一記憶體。使用 --quant mxfp4 --expert-cache-mib 19456 時，Mach 實體記憶體尖峰為 23.19 GiB，速度為完整載入 RAM 的 Apple MLX 的 1.55 倍；快取上限調低時，效能會平緩下降，而不會發生 OOM 或系統交換。測試環境為 Apple M5 Max（40 核心 GPU、64 GiB），完整方法與重現指令碼見 BENCHMARKS.md。",
+  "brief_source": "9acc2b105d355864",
+  "written_at": "2026-12-23T16:11:25.475739+00:00"
+ },
  "a5663adf5a60980a": {
   "brief": "評估 LLM 時常需對同一任務取樣多筆回應，但同一任務的生成結果往往彼此相近，不應視為獨立的實驗單位。增加生成數可降低任務內的不確定性，增加任務數則能提供跨任務的資訊。研究以有界的任務層級 aGRAPA e-process 探討序貫成對模型比較中的廣度與深度取捨，生成深度則由已完成的任務預先決定。作者將傳統的成本最佳配置規則與局部 e 值成長相連結，並在二次 aGRAPA 近似下推導出考量效應大小的深度。在各種成本情境下，六組由探索階段選出的 HumanEval 比較結果平均顯示，資料驅動策略與驗證階段最佳的固定深度相比，拒絕機率最多相差 1.1 個百分點，受限決策成本最多相差 1.5 個預算百分點。",
   "brief_source": "ac2de606cd4c6970",
