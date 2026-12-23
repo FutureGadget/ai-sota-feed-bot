@@ -494,6 +494,11 @@
   "brief_source": "5c1a4081d8bfde80",
   "written_at": "2026-12-09T08:09:41.829064+00:00"
  },
+ "68ba0a3692ad2de6": {
+  "brief": "vLLM now serves Z.ai's GLM-5.4, a multimodal mixture-of-experts model with 754B total and about 32B active parameters and a 1M-token context. Its decoder reruns layers 26 to 53, so 106 layers of compute run from 78 stored layers, with a per-cycle gate controlling each region's output. The second pass reuses the first pass's sparse attention selection, so only the second-cycle layers keep a 128-token KV of their own, adding compute and KV cache but no parameters. vLLM unrolls the stored layers into 106 execution slots that share weights, so loading, quantization and load balancing happen once. On GB300, the MXFP8 checkpoint reaches a P90 of 465 tokens/s per user for a single agentic session and 65K tokens/s per GPU at high concurrency on SemiAnalysis's AgentX workload.",
+  "brief_source": "5029c119927dfe9e",
+  "written_at": "2026-12-23T14:12:31.161739+00:00"
+ },
  "68ce17d521b20cfe": {
   "brief": "The paper introduces PaRe, a method for training long-horizon, multi-turn tool-using agents with reinforcement learning. Instead of spreading rollout compute evenly across whole trajectories, PaRe uses entropy-weighted criterion residuals to find frontier states near the model's capability boundary and resumes exploration from saved workspace snapshots at those points. On ClawGym with the Qwen3-4B agent, after 100 training steps, PaRe reports higher Average@3 and Best-of-3 scores than GRPO. Compared with GRPO, it reduces wall-clock time by 8.3% and training tokens by 12.5%. For engineers, the practical change is that rollout budget is concentrated on consequential intermediate steps rather than uniformly allocated.",
   "brief_source": "361e28fbc661500d",

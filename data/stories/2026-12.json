@@ -4440,6 +4440,25 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.11533v1"
  },
+ "1b6cb41c83b0b834": {
+  "content_excerpt": "Your agent's eval scores can tell you more than whether each trace passed or failed. Each evaluator, whether it checks an answer for completeness or judges whether the agent finished the task, records its verdict one trace at a time, but taken together across thousands of traces or more, those verdicts can show which agent behaviors go with a fail and where an evaluator may need aligning . A pass rate alone shows neither. Every score also has a cost, whether it's an LLM judge call, a call to a decision model such as Jev , or a person's time, so most teams score only a sample of their traffic. Rolling that sample up into a pass rate leaves most of what it shows unused. On Chat LangChain , our documentation assistant, we used the scored sample to train a classic machine learning model for each of its evaluators, such as answer completeness and user satisfaction. The model predicts the evaluator's verdict from what the agent did in the trace, including tool calls and errors that many evaluators never see, and it runs without any LLM calls. Reading the model shows what each evaluator responds to and which changes to the agent are worth testing. This post walks through how we did it and ends with code to try it on your own LangSmith project. A trace is a log of mostly unstructured events, which a classic model can't read directly. So the first step in training one is to turn each trace into a row of numbers that describe it, called features . Some features count what the agent did",
+  "first_seen": "2026-12-23T14:08:59.181476+00:00",
+  "id": "e757edabcdd94496",
+  "image_url": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2b54650551b1bf1ccdba18_Classic%20ML%20Evals.png",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-21T16:00:00+00:00",
+  "sid": "1b6cb41c83b0b834",
+  "source": "langchain_blog",
+  "summary": "Train a classic ML surrogate on your LangSmith eval scores to see what drives each evaluator, where evaluators need aligning, and which agent changes to test.",
+  "summary_1line": "The LangChain blog describes training classic machine learning models, called surrogates, to predict each evaluator's verdict from agent trace features without any LLM calls, using Chat LangChain as the example.",
+  "title": "What classic machine learning finds in your eval scores",
+  "type": "news",
+  "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "1b72362067aafc8b": {
   "first_seen": "2026-12-11T02:06:59.452148+00:00",
   "id": "fe4806c5c8f0c299",
@@ -11776,6 +11795,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03867v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "43ac0f28c6be19c9": {
+  "first_seen": "2026-12-23T14:08:59.181476+00:00",
+  "id": "999470dcebfcf29e",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-22T14:32:12+00:00",
+  "sid": "43ac0f28c6be19c9",
+  "source": "arxiv_cs_cl",
+  "summary": "Neural Thickets (NT) reveals dense populations of task experts (candidates that outperform the baseline on a given task) around model weights, but whether weight space is unique in this respect remains unknown. We therefore introduce KV Thickets, which searches the neighborhood of given key-value (KV) states by independently sampling perturbations, selecting candidates on labeled examples, and reusing them across inputs. Under a matched search protocol, KV achieves a higher mean expert density than NT (33.40% versus 21.00%), with an overall scaling trend toward denser expert populations in larger, more performant models, similar to that observed in NT. The resulting selected KV votes improve task scores over the unperturbed baseline by +3.45 points (versus +5.15 for NT). By supporting the evaluation of distinct experts in batches under shared model weights, KV avoids NT's candidate-specific weight loading and reduces total search time by 28.5% across seven models evaluated on the same seven tasks. These findings establish fixed-prefix KV states as another expert-rich space, with reusable experts and shared-weight batching providing a practical foundation for industrial language-model-as-a-service (LMaaS) systems.",
+  "summary_1line": "The paper introduces KV Thickets, which samples random perturbations of fixed-prefix key-value states to find task experts, reporting 33.40% mean expert density versus 21.00% for Neural Thickets.",
+  "title": "KV Thickets: Task Experts from Random Prefix-Cache Perturbations",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37173v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "43b5b9689f33d358": {
   "first_seen": "2026-12-16T08:06:54.466400+00:00",
@@ -19685,6 +19720,23 @@
   "url": "http://arxiv.org/abs/2612.13673v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
+ "68ba0a3692ad2de6": {
+  "content_excerpt": "vLLM supports GLM-5.4, Z.ai's new multimodal MoE: 754B total parameters, about 32B active, and a 1M-token context. GLM-5.4 runs the 28 layers in the middle of its decoder twice, so each token goes through 106 layers of compute while the checkpoint stores 78. On GB300, vLLM serves the MXFP8 checkpoint at a P90 of 465 tokens/s per user for a single agentic session. At high concurrency it reaches 65K tokens/s per GPU on SemiAnalysis's AgentX workload. For more deployment options, including prefill/decode disaggregation presets, see the GLM-5.4 vLLM recipe . Looped decoder. The decoder has three regions: a prelude (layers 0–25), a loop block (layers 26–53) and a coda (layers 54–77). The loop block runs twice. Each time the residual stream enters a region, a per-cycle gate computes β = σ(gate(RMSNorm(x))). When the region exits, the output is committed as below, where x_k is the cycle's input and z_k its raw output. Because the second cycle reuses the first cycle's weights, the extra depth costs compute and KV cache but no extra parameters. Sparse attention across cycles. GLM-5.4 keeps GLM-5's MLA with DSA. A lightning indexer selects the 2,048 most relevant earlier tokens per query. Here one layer in four runs a full indexer and the next three reuse its top-k ( indexer_types ). The second cycle doesn't run an indexer at all. Each later-cycle layer attends over two banks of KV in a single softmax: So the second pass sees the whole context through the first pass's selection, and on",
+  "first_seen": "2026-12-23T14:08:59.181476+00:00",
+  "id": "96cc573d0ccc097f",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-23T00:00:00+00:00",
+  "sid": "68ba0a3692ad2de6",
+  "source": "vllm_blog",
+  "summary": "vLLM supports GLM-5.4 on day 0: a 754B looped MoE that runs its middle 28 layers twice. 465 tok/s per user for one agentic session and 65.6K tok/s per GPU at high concurrency on GB300, plus AMD, Ascend and zero-mismatch RL.",
+  "summary_1line": "vLLM adds day-0 support for GLM-5.4, a 754B-parameter multimodal MoE with about 32B active parameters and a 1M-token context that runs its middle decoder layers twice.",
+  "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
  "68ce17d521b20cfe": {
   "first_seen": "2026-12-07T07:07:18.785798+00:00",
   "id": "1c21583807a7e2f7",
@@ -24492,6 +24544,22 @@
   "type": "news",
   "url": "https://healeycodes.com/running-an-llm-on-the-apollo-guidance-computer"
  },
+ "844315dabcd8f40b": {
+  "first_seen": "2026-12-23T14:08:59.181476+00:00",
+  "id": "7963d4544467423e",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-22T15:30:21+00:00",
+  "sid": "844315dabcd8f40b",
+  "source": "arxiv_cs_cl",
+  "summary": "A masked diffusion model can confidently restore its own bug after remasking. When does blocking that copy repair code, and when do local edits repay a shorter retry? Choosing positions before penalizing copies gives an exact switch threshold at commitment and tight bounds of $k+1$ parallel or $2^k$ sequential trajectories for $k$ sites ($2T$ when penalty coupling shifts one target's priority over $T$ rounds). The parallel bound yields a tuning-free, one-pass two-site fallback evaluated through extraction, public (Base), and augmented (Strict) tests on MBPP and HumanEval across LLaDA, Dream, and Dream-Coder (seven to eight billion parameters). At known sites, 203 of 204 Strict gains come from Strict-passing patches (15 problems), and margins separate problems rather than masks within a problem. At original widths, our 32-call fallback beats full retries by +3.24 pp on instruction models and +4.87 pp on Dream-Coder, with no clear shift when doubling steps. Under compact retries, non-diagnostic gains span 4 problems with zero reranking headroom, and confidence remasking helps Dream-Coder mainly on empty edit lists. Auditing learned remasking (RemeDi) shows copy inertia persists after training (0.10%-0.14% flip rates), pointing DLM repair toward breaking copy lock-in and expanding candidate coverage.",
+  "summary_1line": "The paper studies when penalizing copy-restoration in masked diffusion language models helps code repair, giving switch thresholds and bounds on trajectories needed for k sites, tested on MBPP and HumanEval.",
+  "title": "When Does Blocking a Copy Repair Code in Masked Diffusion Language Models?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37294v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "8485aaaa4c83e5c2": {
   "content_excerpt": "GitHub - boracomet/go-anything: Rewrite your app in Go, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Rust, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Custo",
   "first_seen": "2026-12-07T18:15:47.228046+00:00",
@@ -28982,6 +29050,23 @@
   "type": "news",
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13663820"
  },
+ "9bb4b8aef50682c4": {
+  "content_excerpt": "GitHub - 0xCodez/astra-101 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pric",
+  "first_seen": "2026-12-23T14:08:59.181476+00:00",
+  "id": "203eda7251b62bd0",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-23T14:05:08.307998+00:00",
+  "sid": "9bb4b8aef50682c4",
+  "source": "skill_radar_launches",
+  "summary": "New agent skill repository on GitHub: 0xCodez/astra-101, created 2026-12-20. 150 stars in 3 days (56 a day). 15 skills: astra-blind-judge, astra-build-world, astra-design-brief, astra-media-input, astra-overnight, astra-persistent-run, astra-pick-seat, astra-plan-then-goal, astra-prune-instructions, astra-self-audit, astra-steer-run, astra-team, and 3 more. License: MIT.",
+  "summary_1line": "The astra-101 GitHub repository, published by 0xCodez under the MIT license, bundles agent skills, prompts, agents and install scripts, with 150 stars and 10 forks.",
+  "title": "astra-101: 15 new agent skills on GitHub",
+  "type": "news",
+  "url": "https://github.com/0xCodez/astra-101",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "9bbb62e6d7ccc5dc": {
   "content_excerpt": "Language models are commonly trained with reinforcement learning (RL) using reward signals that can unintentionally incentivize undesirable behaviors. We investigate whether chain-of-thought (CoT) monitoring and white-box interpretability methods can detect hidden biases learned through RL. We study two setups: (1) rewarding the model for biased answers (e.g., for always favoring the user), and (2) adding an unbiased LLM quality judge to the reward that evaluates the model's explanation of its answer (without reading its CoT). We apply this to three tasks: reviewing ML papers for errors, judging interpersonal conflicts, and evaluating loan applications. Models trained with an LLM judge learn to perform motivated reasoning, pursuing the favored answer whenever they can construct a plausible justification for it. By contrast, models trained without a judge pursue the bias on every input and produce sloppy arguments that are flagged by reasoning quality monitors. Most models trained with or without a judge do not explicitly verbalize bias in their CoT. We evaluate white-box auditing tools (Oracle Lens, Activation Oracles, and Natural Language Autoencoders) on models that do not verbalize their bias. The tools flag most runs trained without a judge, but miss all but one of the runs trained with a judge. This suggests that a judge that only reads the outputs can suppress white-box signals. Prior work found that interpretability methods could detect biases in model organisms traine",
   "first_seen": "2026-12-18T12:08:17.232648+00:00",
@@ -30848,6 +30933,18 @@
   "url": "https://x.com/_philschmid/status/2133367314980782579",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "a56637d799072153": {
+  "content_excerpt": "Inferrax is an inference-only LLM engine and OpenAI/Anthropic server built from scratch in Rust and Metal 4.1. It reads MLX SafeTensors checkpoints directly via read-only mmap — without Python, the MLX runtime, or llama.cpp — and hosts 95B-A7B MoE models in ~23 GiB of unified memory. Apple M5 Max (40-core GPU, 64 GiB, macOS 27.3, Metal 4.1). Greedy decoding, 128 output tokens, Mach phys_footprint peak memory. Full methodology and reproduction script in BENCHMARKS.md . Apple Silicon macOS only. Metal 4.1 NAX tensor_ops::matmul2d kernels activate automatically on M5 and fall back cleanly on Metal 3+. Inference-only; text-only runtime (multimodal attachments are normalized to deterministic placeholders so prefix caching stays intact). Conventional local runtimes load or mmap -fault the entire model into unified memory. On a 95B-A7B MoE checkpoint ( 46.55 GiB on disk, 512 routed experts per layer), full-model loading takes 42.6 GiB in Apple MLX — overflowing 32–36 GiB Pro Macs and adding +5.2 GiB of macOS swap even on a 64 GiB M5 Max. Yet each token only activates 10 / 512 experts ( 1.95% ) , and real sessions follow a heavily skewed working set where >50% of the checkpoint never needs to leave SSD. With --quant mxfp4 --expert-cache-mib 19456 , total Mach peak physical footprint stays at 23.19 GiB ( 2.27 GiB shared + 19.00 GiB SLRU slab pool + 1.92 GiB FP16 KV/GDP/arenas) — comfortably below the ~27 GiB default GPU wired ceiling of a 36 GiB M5 Pro while still running 1.55× faster",
+  "first_seen": "2026-12-23T14:08:59.181476+00:00",
+  "id": "0980402b7d42ddb3",
+  "published": "2026-12-23T13:43:24+00:00",
+  "sid": "a56637d799072153",
+  "source": "hackernews_ai",
+  "summary_1line": "Inferrax is an inference-only Rust and Metal 4.1 LLM engine for Apple Silicon that runs a 95B-A7B MoE model in 23.19 GiB peak memory on an M5 Max.",
+  "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+  "type": "news",
+  "url": "https://github.com/erfanzar/inferrex"
+ },
  "a5663adf5a60980a": {
   "content_excerpt": "Evaluating an LLM often involves sampling multiple responses to the same task. Because generations from the same task tend to be clustered, they should not be treated as independent experimental units. More generations reduce uncertainty within tasks, while more tasks provide information across tasks. We study this breadth--depth trade-off in sequential paired model comparison using a bounded task-level aGRAPA e-process with generation depth selected predictably from completed tasks. We relate the classical cost-optimal allocation rule to local e-value growth and derive an effect-aware depth under the quadratic aGRAPA approximation. Across the cost scenarios, the data-driven policies averaged over the six discovery-selected HumanEval comparisons differed from the validation-best fixed depths by at most 1.1 percentage points in rejection probability and 1.5 percentage points of budget in restricted decision cost.",
   "first_seen": "2026-12-11T09:07:52.480660+00:00",
@@ -31463,6 +31560,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29415v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "a8a05d12198ba7c6": {
+  "content_excerpt": "The overall value of Artificial Intelligence coding agents is a matter of considerable debate. Some people claim that they make human programmers obsolete, while others claim they are overhyped. It seems both sides are correct. There is no question that they are devastatingly effective at writing code for students. In my experience virtually every university assignment and test (in computer science) could be completed in minutes with AI. On the other hand, at my workplace AI has proved to be of questionable utility. Despite many concerted efforts, it stubbornly creates as many problems as it solves. What's going on here? This weekend I used AI to make a couple of upgrades to Beaver Games [?] . The results were enlightening. One task was to add a computer player to the Snake game . Using Google Antigravity, I gave Gemini a very simple prompt to write one. It thought for six minutes, then spat out a perfect computer player. Very high quality, zero bugs, neatly integrated. It even contained features that I didn't ask for, such as avoiding the head of another player. The other task was to write a new game which is a clone of Cross Math . This is an excellent crossword puzzle that uses mathematical equations instead of words. I've been playing this game on mobile for years, and I want a web-based version for my daughter to play. To create it, I carefully broke down the development process into simple steps, wrote prompts for each, and handed them off to AI coding agents. The resul",
+  "first_seen": "2026-12-23T14:12:39.024747+00:00",
+  "id": "c7ce9fa0140b687f",
+  "published": "2026-12-23T13:58:42+00:00",
+  "sid": "a8a05d12198ba7c6",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer reports that AI coding agents performed very differently on two tasks: a Snake computer player was produced quickly and cleanly, while a web clone of Cross Math took about as long as manual coding.",
+  "title": "AI Coding",
+  "type": "news",
+  "url": "https://neil.fraser.name/news/2026/12/22"
  },
  "a8aa454524811729": {
   "content_excerpt": "NOCA is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approvals, recorded actions and outcomes. NOCA provides the agent and tools to configure, run, and inspect experiments. NVIDIA OpenShell provides the sandbox the agent runs in, with runtime controls for filesystem and network access. The target machine is separate from the agent sandbox; its controllers act through the target user's session. An example experiment with eight VMs, eight sandboxes and eight tasks running in parallel, scripted from one terminal. Start with the quickstart to set up NOCA, run your first task, and inspect its answer and recorded actions. Then choose a task from the repeatable examples . Follow the quickstart to set up NOCA, run a desktop observation task and inspect the answer and event log. After that, choose a task from the repeatable examples . The landing page explains what each example does and links to its task prompt, input files, setup, model settings, and expected result. For example, the photo colour-grading task applies the style of an original/edited reference pair to another image. The agent is a Python package in agent/ , built on Pydantic AI . It is published as the container image ghcr.io/nvidia/noca , which the CLI pulls and verifies when it creates a sandbox. A real OSWorld 2",
@@ -42745,7 +42854,7 @@
   "published": "2026-12-17T11:44:28+00:00",
   "sid": "e78a97558934b2b2",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: text-generation. Likes: 29, downloads: 4957.",
+  "summary": "New model weights from tencent on Hugging Face. Task: text-generation. Likes: 31, downloads: 6435.",
   "summary_1line": "Tencent has released model weights named tencent/Qwen4-35B-A3B-DSpine2-b8 on Hugging Face for text generation, which had 4 likes and no recorded downloads at the time.",
   "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face",
   "type": "release",
@@ -45127,6 +45236,24 @@
   "title": "Show HN: Rent Raspberry Pi 5 and Intel N150 systems with AI accelerators hourly",
   "type": "news",
   "url": "https://inferencejungle.com"
+ },
+ "f2b3d0f8592475e4": {
+  "content_excerpt": "GitHub - XHToken/spark-ace-harness: Edge models need edge-native agent harnesses — SparkACEHarness for 1.7B local models: decode guardrails, declarative skills, on-device redaction & OfficeBench. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training Gi",
+  "first_seen": "2026-12-23T14:08:59.181476+00:00",
+  "id": "36bf228cf5e7212c",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-23T14:05:08.307998+00:00",
+  "sid": "f2b3d0f8592475e4",
+  "source": "skill_radar_launches",
+  "summary": "Edge models need edge-native agent harnesses — SparkACEHarness for 1.7B local models: decode guardrails, declarative skills, on-device redaction & OfficeBench. New agent skill repository on GitHub: XHToken/spark-ace-harness, created 2026-12-17. 151 stars in 6 days (24 a day). 6 skills: edge-evidence, edge-files, edge-tables, edge-word, edge-workbook, skill-from-success. License: Apache-2.0.",
+  "summary_1line": "A public GitHub repository, spark-ace-harness by XHToken, releases SparkACEHarness, an agent harness for 1.7B local models with decode guardrails, declarative skills, and on-device redaction.",
+  "title": "spark-ace-harness: Edge models need edge-native agent harnesses — SparkACEHarness for 1.7B local models: decode guardrails, declarative skills, on-device...",
+  "type": "news",
+  "url": "https://github.com/XHToken/spark-ace-harness",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "f2dabf227b4dd906": {
   "content_excerpt": "The zero-dependency runtime seatbelt, loop killer, and human-approval gate for AI Agents. AgentGuard protects production AI agents from the quiet failures that dollar caps alone miss—stopping consecutive tool loops, duplicate retries on timeouts, unverified side effects, and unapproved irreversible actions. Aggregate Dollar-Velocity Caps ( max_spend_per_minute ): Stops rapid spend bleed (e.g., ten $2 calls in 60 seconds) even when every single action is under max_spend . Strict Tool Allowlisting ( allowed_tools ): Eliminates keyword whack-a-mole by blocking any tool not explicitly allowlisted. Dry-Run / Shadow Preview Mode ( dry_run=True ): Simulates full agent workflows through every policy check and outputs a projected spend receipt ( get_dry_run_summary() ) before committing real side effects. Consecutive Tool-Loop Detection ( max_consecutive_repeats ): Halts runs when an agent calls the same tool repeatedly—even if arguments change slightly or calls are spaced out. Human-in-the-Loop Approval Gate ( require_approval_for ): Pauses execution on irreversible actions ( send , pay , delete ) until a human approves via callback or webhook. Duplicate-Action Prevention (Idempotency): Automatically hashes (action, args, kwargs) to block double-charges and duplicate emails after API timeouts. Verify-After-Act ( verify_fn ): Runs a lightweight post-execution check to catch silent failures when an agent reports success without the real-world effect occurring. Two-Phase Variable Cost A",

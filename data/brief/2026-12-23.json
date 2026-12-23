@@ -1,41 +1,44 @@
 {
  "date": "2026-12-23",
  "diagnostics": {
-  "admitted": 0,
-  "candidates": 488,
+  "admitted": 3,
+  "candidates": 508,
   "duplicate_url": 4,
-  "items": 80,
-  "keeps": 275,
-  "new": 0,
-  "off_topic": 51,
-  "prior_story": 29,
+  "items": 83,
+  "keeps": 283,
+  "new": 3,
+  "off_topic": 56,
+  "prior_story": 30,
   "rejected_gate": {
-   "insufficient_evidence": 19,
+   "insufficient_evidence": 23,
    "judge_drop": 13,
-   "off_topic": 51,
-   "score_low": 100
+   "off_topic": 56,
+   "score_low": 102
   },
   "rejected_quota": {
-   "role_quota": 148,
-   "source_quota": 6
+   "role_quota": 151,
+   "source_quota": 7
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 144,
+   "role_quota:new": 147,
    "role_quota:release": 4,
-   "source_quota:new": 5,
+   "source_quota:new": 6,
    "source_quota:noise": 1
   },
-  "releases": 31,
-  "reviews": 127,
-  "role_counts": {},
-  "role_quota_exempted": 2,
+  "releases": 32,
+  "reviews": 130,
+  "role_counts": {
+   "community": 1,
+   "first_party": 2
+  },
+  "role_quota_exempted": 3,
   "run_candidates": 140,
-  "source_quota_exempted": 10,
-  "stale_story": 38,
+  "source_quota_exempted": 11,
+  "stale_story": 39,
   "stamped_previous_day": 0,
-  "stories": 303,
-  "unjudged": 20,
-  "updated": 7,
+  "stories": 312,
+  "unjudged": 24,
+  "updated": 5,
   "written": true
  },
  "items": {
@@ -685,6 +688,65 @@
    "v2_slot": "agent_tooling_releases",
    "why_it_matters": "Matches feed focus: codex."
   },
+  "model:glm|ver:5.4|variant:large|title:glm 5 4 on vllm day 0 support for large looped model": {
+   "admission_rank": 81,
+   "admitted_at": "2026-12-23T14:12:39.024747+00:00",
+   "also_covered": [],
+   "brief": "vLLM now serves Z.ai's GLM-5.4, a multimodal mixture-of-experts model with 754B total and about 32B active parameters and a 1M-token context. Its decoder reruns layers 26 to 53, so 106 layers of compute run from 78 stored layers, with a per-cycle gate controlling each region's output. The second pass reuses the first pass's sparse attention selection, so only the second-cycle layers keep a 128-token KV of their own, adding compute and KV cache but no parameters. vLLM unrolls the stored layers into 106 execution slots that share weights, so loading, quantization and load balancing happen once. On GB300, the MXFP8 checkpoint reaches a P90 of 465 tokens/s per user for a single agentic session and 65K tokens/s per GPU at high concurrency on SemiAnalysis's AgentX workload.",
+   "content_excerpt": "vLLM supports GLM-5.4, Z.ai's new multimodal MoE: 754B total parameters, about 32B active, and a 1M-token context. GLM-5.4 runs the 28 layers in the middle of its decoder twice, so each token goes through 106 layers of compute while the checkpoint stores 78. On GB300, vLLM serves the MXFP8 checkpoint at a P90 of 465 tokens/s per user for a single agentic session. At high concurrency it reaches 65K tokens/s per GPU on SemiAnalysis's AgentX workload. For more deployment options, including prefill/decode disaggregation presets, see the GLM-5.4 vLLM recipe . Looped decoder. The decoder has three regions: a prelude (layers 0–25), a loop block (layers 26–53) and a coda (layers 54–77). The loop block runs twice. Each time the residual stream enters a region, a per-cycle gate computes β = σ(gate(RMSNorm(x))). When the region exits, the output is committed as below, where x_k is the cycle's input and z_k its raw output. Because the second cycle reuses the first cycle's weights, the extra depth costs compute and KV cache but no extra parameters. Sparse attention across cycles. GLM-5.4 keeps GLM-5's MLA with DSA. A lightning indexer selects the 2,048 most relevant earlier tokens per query. Here one layer in four runs a full indexer and the next three reuse its top-k ( indexer_types ). The second cycle doesn't run an indexer at all. Each later-cycle layer attends over two banks of KV in a single softmax: So the second pass sees the whole context through the first pass's selection, and only needs to keep 128 tokens of its own KV. Multimodal. The 24-layer vision encoder (patch 14, spatial merge 2, temporal patch 2) projects into the 6,144-wide text stream. Positions use interleaved MRoPE (T/H/W sections 8/12/12). All MLPs, including the experts, MTP, ViT blocks and the patch merger, use plain SwiGLU. Loops as a slot schedule. When vLLM builds the model, it unrolls the 78 stored layers into 106 execution slots . A second-cycle slot points to the same weights as its first-cycle twin, so weights are loaded, quantized and load-balanced (EPLB) only once. Each slot owns just its attention layer and KV cache. At run time the forward pass is still a simple loop over slots; the only addition is a small hook at the start of each region that applies the damp-gate update. Top-k reuse is also set up at build time, so the existing DSA attention code runs unchanged. Two-bank sparse attention, in latent space. A later-cycle layer attends to its two banks with two sparse MLA calls, then",
+   "first_seen": "2026-12-23T14:12:39.024747+00:00",
+   "id": "96cc573d0ccc097f",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.53,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-23T14:11:55.538112+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.97,
+   "judge_signals": {
+    "corporate_marketing": 0.02,
+    "keep": 0.97,
+    "platform_relevant": 0.98,
+    "release_lane": 0.15
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-23T14:12:39.024747+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agentic"
+   ],
+   "prefilter_score": 1.837,
+   "published": "Wed, 23 Dec 2026 00:00:00 GMT",
+   "rank_at_first_seen": 81,
+   "reader": {
+    "actionable": 0.58,
+    "distance": "adjacent",
+    "job": "changed",
+    "measured": 0.94,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.428,
+   "release_tier": null,
+   "score_at_first_seen": 0.428,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "vllm_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "70b13fa52491c807",
+   "story_key": "model:glm|ver:5.4|variant:large|title:glm 5 4 on vllm day 0 support for large looped model",
+   "summary_1line": "vLLM adds day-0 support for GLM-5.4, a 754B-parameter multimodal MoE with about 32B active parameters and a 1M-token context that runs its middle decoder layers twice.",
+   "time_decay_factor": 0.87,
+   "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
+   "type": "news",
+   "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+   "utility": 0.428,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": "Matches feed focus: agentic."
+  },
   "model:hunyuan|title:tencent hunyuan releases hy world 3 to generate navigable editable 3d worlds": {
    "admission_rank": 45,
    "admitted_at": "2026-12-23T02:12:05.698369+00:00",
@@ -886,7 +948,7 @@
     "release_lane": 0.35
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T13:11:52.286275+00:00",
+   "last_seen": "2026-12-23T14:12:39.024747+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.859,
@@ -902,7 +964,7 @@
    "reader_score": 0.6438,
    "release_tier": null,
    "score_at_first_seen": 0.6438,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_analysis",
    "source": "modal_blog",
    "source_count": 1,
@@ -1104,6 +1166,68 @@
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|title:ai coding": {
+   "admission_rank": 83,
+   "admitted_at": "2026-12-23T14:12:39.024747+00:00",
+   "also_covered": [],
+   "brief": "The author found AI coding agents highly effective on a Snake computer player for the Beaver Games project, where Gemini in Google Antigravity produced a bug-free implementation after six minutes of thinking, including unrequested features like avoiding other players' heads. Building a web-based Cross Math clone was far rougher, requiring repeated prompt rewrites, many bug fixes, and agents that ignored several directives. The final result took roughly as long as manual programming would have. The author attributes the gap to training data: open-source Snake games are abundant, whereas Cross Math had no existing code for the agent to draw on. The author also notes that not fully understanding the generated code now makes debugging depend on AI assistance.",
+   "content_excerpt": "The overall value of Artificial Intelligence coding agents is a matter of considerable debate. Some people claim that they make human programmers obsolete, while others claim they are overhyped. It seems both sides are correct. There is no question that they are devastatingly effective at writing code for students. In my experience virtually every university assignment and test (in computer science) could be completed in minutes with AI. On the other hand, at my workplace AI has proved to be of questionable utility. Despite many concerted efforts, it stubbornly creates as many problems as it solves. What's going on here? This weekend I used AI to make a couple of upgrades to Beaver Games [?] . The results were enlightening. One task was to add a computer player to the Snake game . Using Google Antigravity, I gave Gemini a very simple prompt to write one. It thought for six minutes, then spat out a perfect computer player. Very high quality, zero bugs, neatly integrated. It even contained features that I didn't ask for, such as avoiding the head of another player. The other task was to write a new game which is a clone of Cross Math . This is an excellent crossword puzzle that uses mathematical equations instead of words. I've been playing this game on mobile for years, and I want a web-based version for my daughter to play. To create it, I carefully broke down the development process into simple steps, wrote prompts for each, and handed them off to AI coding agents. The result was not smooth. I had to repeatedly rewrite the prompts, there were tons of bugs to fix, and the agents ignored several of the directives. The final Math Cross game is great, but in the end programming the game using AI to the level of quality that I wanted took roughly the same amount of time as it would have taken to program it manually. Additionally, because I don't fully understand how it works, most debugging now requires AI to assist. Why did these two tasks have such wildly different outcomes? It's often difficult to answer 'why' when it comes to AI, but in this case the answer is simple. There are literally thousands of open-source snake games out there [?] . Computer players for snake is something the AI has trained on. Thus it did a great job of observing the common approaches and adapting them to Beaver Games. Whereas Cross Math is something completely new (I specifically did not point the AI at Cross Math itself). It has nothing to copy from and no training data to use. T",
+   "first_seen": "2026-12-23T14:12:39.024747+00:00",
+   "id": "c7ce9fa0140b687f",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.79,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-23T14:11:55.537420+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.45,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.45,
+    "platform_relevant": 0.61,
+    "release_lane": 0.05
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-23T14:12:39.024747+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.986,
+   "published": "Wed, 23 Dec 2026 13:58:42 +0000",
+   "rank_at_first_seen": 83,
+   "reader": {
+    "actionable": 0.17,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.68,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1603,
+   "release_tier": null,
+   "score_at_first_seen": 0.1603,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "978aaa811547cf5f",
+   "story_key": "story|title:ai coding",
+   "summary_1line": "A developer reports that AI coding agents performed very differently on two tasks: a Snake computer player was produced quickly and cleanly, while a web clone of Cross Math took about as long as manual coding.",
+   "time_decay_factor": null,
+   "title": "AI Coding",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://neil.fraser.name/news/2026/12/22/",
+   "utility": 0.1603,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|title:ai didn t replace the craft it gave us room to think": {
    "admission_rank": 46,
    "admitted_at": "2026-12-23T03:11:11.707711+00:00",
@@ -1253,7 +1377,7 @@
     "release_lane": 0.02
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T13:11:52.286275+00:00",
+   "last_seen": "2026-12-23T14:12:39.024747+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "evaluation"
@@ -1271,7 +1395,7 @@
    "reader_score": 0.2731,
    "release_tier": null,
    "score_at_first_seen": 0.2731,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -1846,7 +1970,7 @@
    "time_decay_factor": 0.996,
    "title": "CharAI: 2D character animation engine and AI agent skill",
    "traction": {
-    "github_stars": 20,
+    "github_stars": 21,
     "hn_comments": 0,
     "hn_points": 6
    },
@@ -2846,7 +2970,7 @@
    "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 65
+    "hf_upvotes": 80
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.35593",
@@ -3093,7 +3217,7 @@
    "time_decay_factor": null,
    "title": "notype: Notype: free, private voice dictation for your Mac",
    "traction": {
-    "github_stars": 299
+    "github_stars": 313
    },
    "type": "news",
    "url": "https://github.com/nishant-Tiwari24/notype",
@@ -3290,7 +3414,7 @@
    "time_decay_factor": 0.687,
    "title": "prisma-render: 2 new agent skills on GitHub",
    "traction": {
-    "github_stars": 338
+    "github_stars": 363
    },
    "type": "news",
    "url": "https://github.com/Mdx2025/prisma-render",
@@ -3322,7 +3446,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T13:11:52.286275+00:00",
+   "last_seen": "2026-12-23T14:12:39.024747+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -3341,7 +3465,7 @@
    "reader_score": 0.3339,
    "release_tier": null,
    "score_at_first_seen": 0.3339,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_analysis",
    "source": "simon_willison",
    "source_count": 1,
@@ -4378,7 +4502,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-23T11:11:13.539616+00:00",
+   "last_seen": "2026-12-23T14:12:39.024747+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.862,
@@ -4395,7 +4519,7 @@
    "reader_score": 0.2088,
    "release_tier": null,
    "score_at_first_seen": 0.2088,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "research_watch",
    "source": "arxiv_cs_cl",
    "source_count": 1,
@@ -4416,6 +4540,66 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
+  },
+  "story|title:what classic machine learning finds in your eval scores": {
+   "admission_rank": 82,
+   "admitted_at": "2026-12-23T14:12:39.024747+00:00",
+   "also_covered": [],
+   "brief": "Pass rates alone show little about what drives failures, so the post proposes using scored traces to learn more. Each trace is converted into numeric features that count agent actions such as tool calls, retrieved documents, conversation turns and errors, along with measures like token usage, run time and text lengths. Embeddings are added for evaluators that judge meaning, such as relevance. A separate model is trained for each evaluator on its recorded pass or fail scores, drawn from online evaluators, decision models or human annotation queues. The authors say randomly sampled production traces make better training labels than curated offline datasets, and that reading each trained model shows which agent behaviors an evaluator responds to. The post also provides code for trying the method on a LangSmith project.",
+   "content_excerpt": "Your agent's eval scores can tell you more than whether each trace passed or failed. Each evaluator, whether it checks an answer for completeness or judges whether the agent finished the task, records its verdict one trace at a time, but taken together across thousands of traces or more, those verdicts can show which agent behaviors go with a fail and where an evaluator may need aligning . A pass rate alone shows neither. Every score also has a cost, whether it's an LLM judge call, a call to a decision model such as Jev , or a person's time, so most teams score only a sample of their traffic. Rolling that sample up into a pass rate leaves most of what it shows unused. On Chat LangChain , our documentation assistant, we used the scored sample to train a classic machine learning model for each of its evaluators, such as answer completeness and user satisfaction. The model predicts the evaluator's verdict from what the agent did in the trace, including tool calls and errors that many evaluators never see, and it runs without any LLM calls. Reading the model shows what each evaluator responds to and which changes to the agent are worth testing. This post walks through how we did it and ends with code to try it on your own LangSmith project. A trace is a log of mostly unstructured events, which a classic model can't read directly. So the first step in training one is to turn each trace into a row of numbers that describe it, called features . Some features count what the agent did (e.g. tool calls, documents retrieved, conversation turns, errors) while others measure what it produced (e.g. token usage, run time, the length of the question and answer). None of these require LLM calls. For evaluators that judge meaning (such as relevance), add an embedding of the question and answer, a numeric representation of the text. Next, the model needs examples to learn from. Every time an evaluator grades a trace, it records a score, such as pass or fail. This score is what the model learns to predict. In machine learning, this is called the label . These labels can come from an online evaluator , a decision model, or human review in an annotation queue . Scores on a curated offline dataset work too, but scores on randomly chosen production traces work better, because they match the traffic the model will score and show how often each failure actually happens. Now you can train one model for each evaluator. We call this a surrogate because it stands in for the evaluator.",
+   "first_seen": "2026-12-23T14:12:39.024747+00:00",
+   "id": "e757edabcdd94496",
+   "image_url": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2b54650551b1bf1ccdba18_Classic%20ML%20Evals.png",
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.93,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2026-12-23T14:11:55.538714+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.89,
+   "judge_signals": {
+    "corporate_marketing": 0.16,
+    "keep": 0.89,
+    "platform_relevant": 0.98,
+    "release_lane": 0.04
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-23T14:12:39.024747+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "eval"
+   ],
+   "prefilter_score": 1.561,
+   "published": "2026-12-21T16:00:00+00:00",
+   "rank_at_first_seen": 82,
+   "reader": {
+    "actionable": 0.63,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.11,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.3847,
+   "release_tier": null,
+   "score_at_first_seen": 0.3847,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "langchain_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "f3e6dc568d736df5",
+   "story_key": "story|title:what classic machine learning finds in your eval scores",
+   "summary_1line": "The LangChain blog describes training classic machine learning models, called surrogates, to predict each evaluator's verdict from agent trace features without any LLM calls, using Chat LangChain as the example.",
+   "time_decay_factor": 0.659,
+   "title": "What classic machine learning finds in your eval scores",
+   "type": "news",
+   "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
+   "utility": 0.3847,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": "Matches feed focus: agent, eval."
   },
   "story|title:when an agent is wrongly blamed it often breaks work that was fine": {
    "admission_rank": 72,
@@ -4821,7 +5005,7 @@
     "release_lane": 0.9
    },
    "judge_verdict": "review",
-   "last_seen": "2026-12-23T13:11:52.286275+00:00",
+   "last_seen": "2026-12-23T14:12:39.024747+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.985,
@@ -4837,7 +5021,7 @@
    "reader_score": 0.4592,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 13,
+   "seen_count": 14,
    "slot": "practitioner_analysis",
    "source": "simon_willison",
    "source_count": 1,
@@ -4983,5 +5167,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-23T13:11:52.286275+00:00"
+ "updated_at": "2026-12-23T14:12:39.024747+00:00"
 }

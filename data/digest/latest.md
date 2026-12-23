@@ -2,110 +2,128 @@
 
 Focus: AI Platform Engineering
 
-## 1. Article: Your Evals Are Lying to You: Debugging LLM-as-Judge and RAG Evaluations Before Wrong Answers Ship
+## 1. spark-ace-harness: Edge models need edge-native agent harnesses — SparkACEHarness for 1.7B local models: decode guardrails, declarative skills, on-device...
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/XHToken/spark-ace-harness
+- Score: 4.763 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 2. astra-101: 15 new agent skills on GitHub
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/0xCodez/astra-101
+- Score: 4.188 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 3. Article: Your Evals Are Lying to You: Debugging LLM-as-Judge and RAG Evaluations Before Wrong Answers Ship
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.956 | Reliability: 1.0
+- Score: 3.857 | Reliability: 1.0
 - Why it matters: Matches feed focus: evaluation.
 
-## 2. character-rig-craft: 给 AI 编程助手用的角色绑定、修形与动画技能：728 条经验、自查流程和 Blender 检查脚本
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/YILING0013/character-rig-craft
-- Score: 3.237 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 4. GLM-5.4 on vLLM: Day-0 Support for Large Looped Model
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-23-glm54-day0
+- Score: 3.427 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 3. We found two security vulnerabilities in PewDiePie's Odysseus AI workspace
+## 5. Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB
 - Type: news | Source: hackernews_ai
-- URL: https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace
-- Score: 3.109 | Reliability: 1.0
+- URL: https://github.com/erfanzar/inferrex
+- Score: 3.323 | Reliability: 1.0
 - Why it matters: 
 
-## 4. Choosing the Right Multi-Agent Design Pattern: A Decision-Tree Approach
+## 6. Choosing the Right Multi-Agent Design Pattern: A Decision-Tree Approach
 - Type: news | Source: hackernews_ai
 - URL: https://machinelearningmastery.com/choosing-the-right-multi-agent-design-pattern-a-decision-tree-approach/
-- Score: 3.057 | Reliability: 1.0
+- Score: 2.921 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 5. Quoting Boris Cherny
-- Type: news | Source: simon_willison
-- URL: https://simonwillison.net/2026/Dec/23/boris-cherny/
-- Score: 2.967 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
+## 7. How AI is changing AI research
+- Type: research | Source: anthropic_research
+- URL: https://www.anthropic.com/research/ai-changing-ai-research
+- Score: 2.911 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 6. Expanding Availability of RBAC, Audit Logs, SSO, and SCIM for Modal Workspaces
-- Type: news | Source: modal_blog
-- URL: https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces
-- Score: 2.955 | Reliability: 1.0
-- Why it matters: 
-
-## 7. Show HN: FateDial BaZi MCP Server – Deterministic Chinese Calendar Tools for AI
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/zsthimself/fatedial-bazi-mcp
-- Score: 2.948 | Reliability: 1.0
-- Why it matters: 
-
-## 8. About Them, Without Them: Understanding Third-Party Privacy in LLM-Based Conversational Agents
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.37647v1
-- Score: 2.796 | Reliability: 1.0
+## 8. What classic machine learning finds in your eval scores
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/machine-learning-eval-scores
+- Score: 2.884 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 9. Which Weights Should Change, and by How Much? Machine Unlearning with Language Agents
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.37502v1
-- Score: 2.758 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 9. Quoting Boris Cherny
+- Type: news | Source: simon_willison
+- URL: https://simonwillison.net/2026/Dec/23/boris-cherny/
+- Score: 2.876 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
 
-## 10. The Year in Agentic Coding: AI's 2026 Naughty & Nice List
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/7FbDRZG4Yok
-- Score: 2.737 | Reliability: 0.75
-- Why it matters: Matches feed focus: agentic, codex.
+## 10. Expanding Availability of RBAC, Audit Logs, SSO, and SCIM for Modal Workspaces
+- Type: news | Source: modal_blog
+- URL: https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces
+- Score: 2.873 | Reliability: 1.0
+- Why it matters: 
 
-## 11. MIRAGE: Generative Modeling Beyond Pixels with Any Pretrained Vision Transformers
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.37440v1
-- Score: 2.689 | Reliability: 1.0
+## 11. Show HN: FateDial BaZi MCP Server – Deterministic Chinese Calendar Tools for AI
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/zsthimself/fatedial-bazi-mcp
+- Score: 2.814 | Reliability: 1.0
+- Why it matters: 
+
+## 12. When Does Blocking a Copy Repair Code in Masked Diffusion Language Models?
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.37294v1
+- Score: 2.674 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 12. Two-pass Trajectory Calibration for Post-training Quantization
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.37417v1
-- Score: 2.679 | Reliability: 1.0
-- Why it matters: 
+## 13. KV Thickets: Task Experts from Random Prefix-Cache Perturbations
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.37173v1
+- Score: 2.671 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
 
-## 13. codex 0.181.0-alpha.9
+## 14. codex 0.181.0-alpha.9
 - Type: release | Source: openai_codex_releases
 - URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.9
-- Score: 2.247 | Reliability: 1.0
+- Score: 2.141 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 14. Don't let infrastructure slow down your agent build
+## 15. Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
+- Score: 1.883 | Reliability: 1.0
+- Why it matters: 
+
+## 16. Don't let infrastructure slow down your agent build
 - Type: news | Source: claude_field_notes
 - URL: https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build
-- Score: 1.793 | Reliability: 1.0
+- Score: 1.782 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness, evaluation.
 
-## 15. claude-agent-sdk-python v0.2.202
+## 17. claude-agent-sdk-python v0.2.202
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.202
-- Score: 1.58 | Reliability: 1.0
+- Score: 1.566 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 16. claude-code v2.1.355
+## 18. claude-code v2.1.355
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.355
-- Score: 1.412 | Reliability: 1.0
+- Score: 1.399 | Reliability: 1.0
 - Why it matters: 
 
-## 17. langgraph-prebuilt==1.2.0
+## 19. langgraph-prebuilt==1.2.0
 - Type: release | Source: langgraph_releases
 - URL: https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0
-- Score: 1.055 | Reliability: 1.0
+- Score: 1.016 | Reliability: 1.0
 - Why it matters: 
 
-## 18. proto-v0.7.0: vllm-proto 0.7.0
+## 20. tencent/Qwen4-35B-A3B-DSpine2-b8 released on Hugging Face
+- Type: release | Source: hf_tencent_hunyuan_releases
+- URL: https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8
+- Score: 0.895 | Reliability: 1.0
+- Why it matters: 
+
+## 21. vllm v0.36.0rc0
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/proto-v0.7.0
-- Score: 0.427 | Reliability: 1.0
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc0
+- Score: 0.403 | Reliability: 1.0
 - Why it matters:
