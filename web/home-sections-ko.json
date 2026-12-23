@@ -220,44 +220,47 @@
     {
       "id": "map",
       "href": "/map",
-      "updated_at": "2026-12-22",
+      "updated_at": "2026-12-23",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
         "map:agent-cost",
-        "map:agent-reliability",
-        "map:mcp"
+        "map:agent-latency",
+        "map:agent-planning"
       ],
       "items": [
         {
           "id": "map:agent-cost",
           "href": "/topic/agent-cost",
           "localized_href": "/ko/topic/agent-cost",
-          "title": "에이전트 토큰 비용은 예측하기 어렵고 쉽게 폭주한다",
+          "title": "Agent token costs are unpredictable and easily run away",
           "area": "cost",
-          "added": "Strands Evals, 하네스 설정을 자동으로 조정해 통과율은 높이고 토큰은 줄인다",
-          "date": "2026-12-22",
-          "entry_count": 107
+          "added": "Harness context-building choices can silently defeat KV caching and inflate agent cost",
+          "date": "2026-12-23",
+          "entry_count": 108,
+          "lang": "en"
         },
         {
-          "id": "map:agent-reliability",
-          "href": "/topic/agent-reliability",
-          "localized_href": "/ko/topic/agent-reliability",
-          "title": "에이전트는 틀렸을 때도 유창하고 자신 있어 보이는 출력을 내놓는다",
-          "area": "reliability",
-          "added": "툴 경계의 가드가 오래된 읽기 결과로 최신 상태를 덮어쓰는 에이전트를 막는다",
-          "date": "2026-12-22",
-          "entry_count": 81
+          "id": "map:agent-latency",
+          "href": "/topic/agent-latency",
+          "localized_href": "/ko/topic/agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs",
+          "area": "latency",
+          "added": "vLLM ships day-0 GLM-5.4, a looped decoder that reuses 28 layers per token",
+          "date": "2026-12-23",
+          "entry_count": 98,
+          "lang": "en"
         },
         {
-          "id": "map:mcp",
-          "href": "/topic/mcp",
-          "localized_href": "/ko/topic/mcp",
-          "title": "Model Context Protocol: 에이전트 도구를 위한 표준 인터페이스",
-          "area": "",
-          "added": "TRMNL의 MCP 서버, 인자 없는 호출에 플러그인 비밀번호 필드를 모델에 반환",
-          "date": "2026-12-22",
-          "entry_count": 50
+          "id": "map:agent-planning",
+          "href": "/topic/agent-planning",
+          "localized_href": "/ko/topic/agent-planning",
+          "title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+          "area": "planning",
+          "added": "Executable decision graphs let a harness skip the model call after each tool result",
+          "date": "2026-12-23",
+          "entry_count": 51,
+          "lang": "en"
         }
       ]
     },

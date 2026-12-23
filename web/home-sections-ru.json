@@ -220,44 +220,47 @@
     {
       "id": "map",
       "href": "/map",
-      "updated_at": "2026-12-22",
+      "updated_at": "2026-12-23",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
         "map:agent-cost",
-        "map:agent-reliability",
-        "map:mcp"
+        "map:agent-latency",
+        "map:agent-planning"
       ],
       "items": [
         {
           "id": "map:agent-cost",
           "href": "/topic/agent-cost",
           "localized_href": "/ru/topic/agent-cost",
-          "title": "Стоимость токенов агентов непредсказуема и легко выходит из-под контроля",
+          "title": "Agent token costs are unpredictable and easily run away",
           "area": "cost",
-          "added": "Strands Evals автоматически подбирает настройки обвязки: доля успешных прогонов растёт, а расход токенов снижается",
-          "date": "2026-12-22",
-          "entry_count": 107
+          "added": "Harness context-building choices can silently defeat KV caching and inflate agent cost",
+          "date": "2026-12-23",
+          "entry_count": 108,
+          "lang": "en"
         },
         {
-          "id": "map:agent-reliability",
-          "href": "/topic/agent-reliability",
-          "localized_href": "/ru/topic/agent-reliability",
-          "title": "Агенты выдают гладкий, уверенно выглядящий результат, даже когда он неверен",
-          "area": "reliability",
-          "added": "Защита на границе инструментов не даёт агентам перезаписать более новое состояние устаревшими данными",
-          "date": "2026-12-22",
-          "entry_count": 81
+          "id": "map:agent-latency",
+          "href": "/topic/agent-latency",
+          "localized_href": "/ru/topic/agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs",
+          "area": "latency",
+          "added": "vLLM ships day-0 GLM-5.4, a looped decoder that reuses 28 layers per token",
+          "date": "2026-12-23",
+          "entry_count": 98,
+          "lang": "en"
         },
         {
-          "id": "map:mcp",
-          "href": "/topic/mcp",
-          "localized_href": "/ru/topic/mcp",
-          "title": "Model Context Protocol: стандартный интерфейс для инструментов агентов",
-          "area": "",
-          "added": "MCP-сервер TRMNL вернул модели поля с паролями плагинов в ответ на вызов без аргументов",
-          "date": "2026-12-22",
-          "entry_count": 50
+          "id": "map:agent-planning",
+          "href": "/topic/agent-planning",
+          "localized_href": "/ru/topic/agent-planning",
+          "title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+          "area": "planning",
+          "added": "Executable decision graphs let a harness skip the model call after each tool result",
+          "date": "2026-12-23",
+          "entry_count": 51,
+          "lang": "en"
         }
       ]
     },

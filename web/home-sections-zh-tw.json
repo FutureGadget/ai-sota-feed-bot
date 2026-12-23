@@ -220,44 +220,47 @@
     {
       "id": "map",
       "href": "/map",
-      "updated_at": "2026-12-22",
+      "updated_at": "2026-12-23",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
         "map:agent-cost",
-        "map:agent-reliability",
-        "map:mcp"
+        "map:agent-latency",
+        "map:agent-planning"
       ],
       "items": [
         {
           "id": "map:agent-cost",
           "href": "/topic/agent-cost",
           "localized_href": "/zh-tw/topic/agent-cost",
-          "title": "AI 代理的 token 成本難以預測，且容易失控",
+          "title": "Agent token costs are unpredictable and easily run away",
           "area": "cost",
-          "added": "Strands Evals 自動調整 harness 設定，在降低 token 用量的同時提升通過率",
-          "date": "2026-12-22",
-          "entry_count": 107
+          "added": "Harness context-building choices can silently defeat KV caching and inflate agent cost",
+          "date": "2026-12-23",
+          "entry_count": 108,
+          "lang": "en"
         },
         {
-          "id": "map:agent-reliability",
-          "href": "/topic/agent-reliability",
-          "localized_href": "/zh-tw/topic/agent-reliability",
-          "title": "代理即使答錯，輸出仍流暢且看似有把握",
-          "area": "reliability",
-          "added": "工具邊界防護機制：避免代理以過時讀取結果覆寫較新的狀態",
-          "date": "2026-12-22",
-          "entry_count": 81
+          "id": "map:agent-latency",
+          "href": "/topic/agent-latency",
+          "localized_href": "/zh-tw/topic/agent-latency",
+          "title": "Agent loops multiply per-call latency into slow, expensive runs",
+          "area": "latency",
+          "added": "vLLM ships day-0 GLM-5.4, a looped decoder that reuses 28 layers per token",
+          "date": "2026-12-23",
+          "entry_count": 98,
+          "lang": "en"
         },
         {
-          "id": "map:mcp",
-          "href": "/topic/mcp",
-          "localized_href": "/zh-tw/topic/mcp",
-          "title": "Model Context Protocol：代理工具的標準介面",
-          "area": "",
-          "added": "TRMNL 的 MCP 伺服器在無參數呼叫下，將外掛的密碼欄位回傳給模型",
-          "date": "2026-12-22",
-          "entry_count": 50
+          "id": "map:agent-planning",
+          "href": "/topic/agent-planning",
+          "localized_href": "/zh-tw/topic/agent-planning",
+          "title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+          "area": "planning",
+          "added": "Executable decision graphs let a harness skip the model call after each tool result",
+          "date": "2026-12-23",
+          "entry_count": 51,
+          "lang": "en"
         }
       ]
     },
