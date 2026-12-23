@@ -975,6 +975,22 @@
   "url": "https://github.com/chingswy/unrender",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "0521a3cd86ca0635": {
+  "first_seen": "2026-12-23T12:06:22.246787+00:00",
+  "id": "65abddc7a71dbf02",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-22T17:32:50+00:00",
+  "sid": "0521a3cd86ca0635",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Mean-field RL and its variants have served as a foundation for scalable learning in many-agent systems. We note this approach has built-in assumptions of homogeneity (in the agents' knowledge of the joint action space) and that agents are able to observe the mean-field distribution. We propose a radically different approach--Value Anchored Master Equation-based modeling of joint actions (VAME)--that relaxes these assumptions. Instead of observing/estimating other agents' actions or the mean-fields directly, VAME agents estimate and track a latent representation of joint actions via particle filtering. To correct this estimation, VAME leverages the correlation between actions and rewards; agents observe the aggregate moments (mean and variance) of the MAS' rewards instead of joint actions, which does not require an assumption of homogeneity. We define a VAME-relevant solution concept--the moment matched Nash equilibrium (MMNE)--and prove its existence. We further prove that when restricted to mean-field games or decentralized mean-field games, MMNE coincides with the existing corresponding target concepts, viz., the classical mean-field Nash equilibrium (MFNE) and decentralized mean-field equilibrium (DMFE) respectively, under appropriate calibration assumptions. Experimental studies show VAME converging to similar-valued policies in self-play as the best-performing MFRL baseline methods. When the best learned policies are tested against other MFRL agents, we find statisticall",
+  "summary_1line": "Researchers propose VAME, a many-agent reinforcement learning method that tracks a latent joint-action estimate via particle filtering and uses aggregate reward moments instead of mean-field observations.",
+  "title": "Value Anchored Reinforcement Learning in Many-Agent Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37546v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "052d20c0ed6abf90": {
   "content_excerpt": "Local graph clustering aims to find the cluster around one or more seed nodes without processing the entire graph. When nodes carry side information, such as attributes, labels, or metadata, existing methods commonly incorporate it by reweighting the graph before running a flow-based diffusion. Such an approach of incorporating side information improves clustering quality, but the diffusion estimation still requires an iterative solver. We propose a faster alternative that uses a lightweight classifier to estimate node-level cluster-membership scores. Combined with the graph topology, these scores define a prior over which edges are likely to lie within the target cluster. Rather than fixing the edge diffusion strengths, we optimize them jointly with the flow under this prior. Eliminating these strengths yields a weighted $\\ell_1$ diffusion whose edge costs define a shortest-path metric. In the single-seed, uniform-capacity setting, the resulting cluster is a metric ball around the seed. This new characterization yields a simple algorithm: convert the scores into edge lengths and run a dynamically stopped single- or multi-source Dijkstra search until the optimal metric-ball boundary is found. A uniform prior gives a topology-only special case, and exact recovery holds whenever the induced metric separates the target cluster. Across $10$ real-world attributed graphs, our method achieves an average $F_1$ gain of $6.4$ points and an average speedup of $8.9\\times$ over cut-based ",
   "first_seen": "2026-12-19T00:08:38.476384+00:00",
@@ -3300,6 +3316,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.08648v1",
   "why_it_matters": "Matches feed focus: agent, harness."
+ },
+ "141e75851669e0b4": {
+  "content_excerpt": "InfiniteGPU runs inference and training on Windows computers that opt in to share resources. Requesters submit work from the desktop app or API. Providers choose whether to share a device and whether to allow direct connections. A .NET service schedules work, tracks progress and settles completed tasks in USD. In API access → API keys , create a key with Templates and direct inference permissions. Save the secret when it appears. Install the Python openai package and set INFINITEGPU_API_KEY in a server-side environment. This example submits real work to the marketplace and requires a funded account. The local test options below use disposable accounts. Omit worker_count to let the scheduler choose. Each accepted generation creates one task, including a batch. To retry the same operation, use the same Idempotency-Key and request body. Streams and ordinary JSON responses report the same task and token usage. A model terminator ends the sequence and counts toward usage without appearing in the returned text. Stop strings, token limits and context limits can end a sequence earlier. The compatible endpoints are GET /v1/models , POST /v1/completions and POST /v1/chat/completions , with status and cancellation routes for long jobs. Choose a supported model in Requests to run it once, or publish a template in API access and assign it to a key. For example, a captioning template can take a different batch of product photos on every call. Use Assigned templates permissions to limit a k",
+  "first_seen": "2026-12-23T12:06:22.246787+00:00",
+  "id": "daa48dd3dfba74ba",
+  "published": "2026-12-23T11:31:35+00:00",
+  "sid": "141e75851669e0b4",
+  "source": "hackernews_ai",
+  "summary_1line": "InfiniteGPU is an open-source Windows-based compute network that runs inference and training for HuggingFace models on devices whose owners opt in to share resources, with work settled in USD.",
+  "title": "Show HN: InfiniteGPU – Open-source AI compute network running HuggingFace models",
+  "type": "news",
+  "url": "https://github.com/Scalerize/InfiniteGpu"
  },
  "142045e5af38ba3b": {
   "content_excerpt": "Generate SVGs on your Mac, then edit individual layers in the browser. Click a shape to recolor, move, rotate, stretch or skew it. You can also type the same edit as a command. Generation runs on Metal with BF16, Q8 or mixed Q4 weights through the workbench , CLI or local HTTP service . On a 16 GB Apple M5, all three weights decoded fastest on the toy rocket in the benchmarks below. BF16 110.53 tok/s · Q8 141.87 tok/s · mixed Q4 155.45 tok/s . Generate. Watch the BF16 model draw the strawberry hamster, with the input, vector preview and SVG source side by side. Edit. The Q8 drawing appears layer by layer. Then the editor turns the sun into a crescent, lights the harbor windows and adds a fourth sail. The text field shows each edit. Full edit recording (MP4) · Original PNG · Daylight SVG · Moonlit SVG Choose Riviera regatta to edit the daytime drawing or Moonlit regatta · edited to start with the night scene. Click a sail to select its outline. Drag to move it, use Scale / stretch , Rotate or Skew to change its shape, or type Recolor main-sail to ivory . Each gesture updates the text command below the canvas. Undo steps back one edit. I ran these conversions on a 16 GB Apple M5 with the weights loaded and greedy decoding. Each thumbnail opens the original PNG or generated SVG. tok/s measures decoding after the first token, TTFT includes image encoding and prompt processing, and TPOT is the average time per subsequent token. The Q8 rocket and the quantized frog and chart result",
@@ -5794,6 +5822,22 @@
   "title": "Fireworks AI Takes DeepSeek V4.1 Flash 1017 Ultra-Fast Out of Preview",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONktwMmJ2TzcySjJOQ0daaE9DS0NsdzVGYU5IOXRydGZzNkVmZ2o5ZkxwREM2ckZKZWNHZHV5YVpVU3pyekFGanpWd3VwRDdjdFROOHc4Uy1WT05EVUVvV050RHpSNHY1eVlxNVN2RVZlOTJ5ZmxmWWpiRldwaHNhWUNRLUdHR0hxN184MVd0OXNIbW5RaXc?oc=5"
+ },
+ "2324c99fbc2c3962": {
+  "first_seen": "2026-12-23T12:06:22.246787+00:00",
+  "id": "1ea707aba6335196",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-23T11:47:25+00:00",
+  "sid": "2324c99fbc2c3962",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.181.0-alpha.9",
+  "summary_1line": "Release 0.181.0-alpha.9",
+  "title": "codex rust-v0.181.0-alpha.9",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.9",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "2331a1e504cc3fc7": {
   "content_excerpt": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build specialized AI systems and applications on NVIDIA platforms. Each post highlights practical ways to use an open stack to deliver real value in production — from transparent research copilots to scalable AI agents. Models improve every few months, giving product teams a better foundation to build with. Putting a stronger model to work, however, depends on how well it’s adapted to a company’s own data, tasks and workflows. That’s why, as models grow more complex and keep evolving, a company’s knowledge, evaluations and workflows become its most valuable assets for post-training an open model to improve accuracy and lower costs. Those assets grow richer as models change, and open models let companies put them to work with more control over capability, costs, model risks and deployment. Enterprise agents already work as systems of models : One plans a task, another reads a document or image, and another carries out a familiar action across company tools. The best model for each job is the one tuned to do that job well. Frontier models are strongest on difficult reasoning tasks. Open models excel at frequent, well-defined tasks by providing the ability to be adapted to any workflow. Many agents pair the two. The choice comes down to quality, cost and speed for each task. Open models give businesses flexibility on where",
@@ -8839,6 +8883,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.31168v1",
   "why_it_matters": "Matches feed focus: agentic."
+ },
+ "340449fcf9e01bfd": {
+  "content_excerpt": "In May, PewDiePie released Odysseus , an open-source AI assistant you can run on your own computer. The appeal is pretty simple. You get an AI assistant that can read your email, manage your calendar, and work with your files, all while keeping your data on your own hardware. One of its coolest features is something called a “check-in.” You can set Odysseus to wake up every morning, catch you up on the news, check your calendar, and take care of anything that needs doing before you’ve even had your coffee. The problem comes down to how Odysseus tells the AI what to do. Your instructions and the content it reads from the outside world end up in the same prompt. And the AI can have a surprisingly hard time telling the difference between something it’s supposed to read and something it’s supposed to do. That’s especially dangerous when the AI has permission to run commands, execute Python code, read and write files, and send emails on your behalf. I discovered the issue while scanning the Odysseus codebase with Endor Labs . The scan initially flagged a way users could accidentally give their own assistant malicious instructions through their notes and tasks. When I dug deeper, I realized someone else could give it those instructions, too. The same scan uncovered a second vulnerability that could let an attacker run malicious JavaScript in another user’s browser simply by getting them to open a shared document. The Odysseus maintainers have fixed both vulnerabilities in 1.0.4-dev",
+  "first_seen": "2026-12-23T12:06:22.246787+00:00",
+  "id": "ef33e7b914faec77",
+  "published": "2026-12-23T11:41:05+00:00",
+  "sid": "340449fcf9e01bfd",
+  "source": "hackernews_ai",
+  "summary_1line": "Two security vulnerabilities in Odysseus, PewDiePie's open-source self-hosted AI workspace, were found and fixed in the interim release 1.0.4-dev.s1; stable branch and 1.0.3 remain affected as of December 16.",
+  "title": "We found two security vulnerabilities in PewDiePie's Odysseus AI workspace",
+  "type": "news",
+  "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace"
  },
  "340d17fad4c3b508": {
   "first_seen": "2026-12-02T16:07:32.365181+00:00",
@@ -12446,6 +12502,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06293v1"
  },
+ "45cdc552181d9f31": {
+  "content_excerpt": "Since January 2024, the most capable open-weight models small enough to fit on a 48GB MacBook Pro took 11.2 months on average to match frontier models’ capabilities, as measured by the Epoch Capabilities Index (ECI). Motivated users can now run agents that complete coding tasks and other advanced reasoning workflows at a capability level available only on cloud-hosted large language models (LLMs) this time last year — without connecting to an API provider. We ran a coding-agent task with the three top-scoring models on a 48GB MacBook Pro to confirm they are practical to use. We see wide variation in the gap between frontier models and small open models (defined as under 40 billion parameters) across specific benchmarks. Small open models are closer to the frontier in agentic coding and STEM reasoning, but are farther behind in offline world knowledge. Meanwhile, open-weight providers have made local workflows more practical through multi-token prediction , weight compression , and memory-efficient architectures . If this trend holds, we could see capabilities matching Claude Fable 5 in a laptop-sized open model around the middle of 2027 (90% confidence interval (CI): May to November 2027). Epoch's work is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons BY license. Open-weight models small enough to run on a 48GB Mac, such as a $3,299 MacBook Pro, are on track to reach Claude Fable 5–level performance around mid-20",
+  "first_seen": "2026-12-23T12:09:00.982980+00:00",
+  "id": "c761d6d0d437b800",
+  "published": "2026-12-23T09:54:26+00:00",
+  "sid": "45cdc552181d9f31",
+  "source": "hackernews_ai",
+  "summary_1line": "Epoch AI finds open-weight models under 40 billion parameters trail frontier capability by about 11.2 months on average, with the gap varying sharply by benchmark.",
+  "title": "Frontier AI perf arrives in laptop-sized open models approx 11 months later",
+  "type": "news",
+  "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+ },
  "45df05ac1d4bb943": {
   "content_excerpt": "Post-training quantization (PTQ) compresses large language model weights to 4 bits, sharing one low-precision scale across a small block in MXFP4 and NVFP4: E8M0 for MXFP4, E4M3 plus an FP32 multiplier for NVFP4. That scale cannot be optimized continuously and rounded afterwards, because a new scale moves the boundary that decides the codes and new codes move the best scale. We present \\textbf{CHALICE}, which optimizes the deployable configuration---codes, stored scales, and global multiplier---under one frozen quadratic objective on the layer output, for symmetric and asymmetric calibration alike. Existing PTQ algorithms generate candidates; one criterion accepts them. The global multiplier is solved in closed form per candidate, an incremental verifier scores candidates exactly at a cost quadratic in the move support rather than in the layer, and a coupled sweep over codes and scales returns an $\\varepsilon$-locally optimal configuration on a declared neighborhood. Across ten model--format blocks (three Qwen, two Llama-3.1), perplexity stays within 0.09 of the strongest baseline in eight, and CHALICE leads the average in four blocks and AIME25 in three, by up to 2.6 points on Qwen3.5-9B at NVFP4; an ablation there lowers calibration layer loss from 3.82 to 3.13 and WikiText-2 perplexity from 9.28 to 8.81.",
   "first_seen": "2026-12-04T03:09:22.691761+00:00",
@@ -12844,6 +12912,18 @@
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.27713",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "4789838578d78625": {
+  "content_excerpt": "Coding agents that write less and read less. Honey by GreenPT cuts the tokens AI coding agents spend, without losing correctness. Three parts, each measured: The skill works with Claude (claude.ai and the API), Claude Code, Cursor, GitHub Copilot, Codex, Gemini CLI, Windsurf, Cline, OpenClaw, oh-my-pi, Kiro, Kilo Code, Hermes Agent, Kimi Code, Devin CLI, Grok Build, Qoder, Antigravity, and CodeBuddy . Honey combines what Ponytail (minimal code) and Caveman (terse prose) do separately, then goes further: Reading is 87% of what a session costs. While Honey is on, command output is shortened before the model reads it: The first change loses nothing and is 98% of what Honey saves on real work. The other two save the original first, and their note says what was counted and where the rest is, so the model can grep one row back instead of reading everything again. Excerpts; the percentages are for the whole output in the benchmark. It runs in Claude Code through the plugin, and in Codex and OpenCode after honey-install --hooks . /honey off switches it off. Most of a prompt is not tool output. honey doctor reads your own Claude Code sessions and lists what every request carried before you typed anything, largest cost first: the system prompt, tool definitions, skills list, instruction files, and each MCP server with how often the model called it. It also counts how often an idle hour made a session pay for its whole context again, and names the servers that were never called. honey-u",
+  "first_seen": "2026-12-23T12:06:22.246787+00:00",
+  "id": "6f44442f3e107dd4",
+  "published": "2026-12-23T09:16:52+00:00",
+  "sid": "4789838578d78625",
+  "source": "hackernews_ai",
+  "summary_1line": "GreenPT released Honey, a tool that reduces the tokens AI coding agents spend, with benchmarks claiming lower output and cost at unchanged test pass rates across many agents.",
+  "title": "Honey (I Shrunk the AI)",
+  "type": "news",
+  "url": "https://github.com/Green-PT/honey-for-devs"
  },
  "479aad624a0c9377": {
   "also_covered": [
@@ -15008,6 +15088,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04967v1",
   "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
+ },
+ "53204b6b82469cdd": {
+  "first_seen": "2026-12-23T12:06:22.246787+00:00",
+  "id": "25b394ff5af5405f",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-22T18:00:21+00:00",
+  "sid": "53204b6b82469cdd",
+  "source": "arxiv_cs_ai",
+  "summary": "Large language models rely heavily on high-quality data, making annotation and curation central to their development. As models become more capable, curation is increasingly shifting from labeling from scratch toward reviewing, correcting, or rejecting existing outputs. These workflows naturally produce before/after correction records, a structure largely overlooked in conventional learning from noisy labels. We formalize this setting as \\emph{Learning from Partially Corrected Labels} (PCL), where every instance has a potentially noisy label and a subset additionally reveals its correction. We show that this additional observation fundamentally changes identifiability under instance-dependent label noise: while the noise process is generally non-identifiable from noisy labels alone, partial correction pairs make the underlying correction process identifiable under mild audit conditions. Building on this result, we develop a learning framework with finite-sample guarantees, yielding an $O(1/\\sqrt{n_e})$-type correction estimation rate under an additional estimation-rate condition. We evaluate PCL across image and text settings, including human-noise benchmarks and historical curation data, and further translate the approach into a real annotation pipeline through a prospective user study. Our results show that correction histories provide reusable supervision for improving downstream learning and data curation, suggesting a promising direction for future human-AI annotation sy",
+  "summary_1line": "The paper formalizes Learning from Partially Corrected Labels (PCL), where a subset of noisy labels also reveals human corrections, and claims this makes the correction process identifiable under instance-dependent noise.",
+  "title": "Learning from Partially Corrected Labels: A Framework for Human-in-the-Loop Data Curation with Statistical Guarantees",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37605v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "5323603dbe56ef12": {
   "first_seen": "2026-12-03T01:08:03.908432+00:00",
@@ -23769,6 +23865,22 @@
   "title": "JEPO: Preference Optimization for the Latent Ranking of Joint-Embedding Predictive Architectures",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.21055v1"
+ },
+ "8108c3f25ac8636a": {
+  "first_seen": "2026-12-23T12:06:22.246787+00:00",
+  "id": "2e26b6a9d5688d4d",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-22T18:09:15+00:00",
+  "sid": "8108c3f25ac8636a",
+  "source": "arxiv_cs_lg",
+  "summary": "World-model planners choose a robot's actions by refining candidate action sequences over a fixed number of search rounds, and each round evaluates every candidate with the world model. However, additional rounds can keep lowering the predicted goal cost while the executed plan gets worse. Choosing the number of rounds for a new task is difficult, because tuning it requires success labels or scene resets, and stopping rules that monitor the predicted cost keep searching as long as that cost falls. Through theoretical analysis and controlled error injections, we show that prediction errors that persist across rounds repeatedly favor plans whose cost is underestimated, turning small predicted improvements into execution losses. Building on this analysis, we introduce Resolution-Aware Planning (RAP), which stops search once a round's predicted gain falls below an estimated cost resolution, the predicted-gain level at which the expected improvement in actual goal cost becomes zero. RAP estimates this resolution by scaling the typical cost prediction error of executed plans with a coefficient calibrated on other image-encoder families, and therefore requires no target-task success labels or scene resets. A complementary progress check limits the search when execution realizes little of the predicted progress. Experiments span four world models and two planners on manipulation tasks and recorded real-world navigation queries. Across 12 closed-loop budget tests, RAP uses 29% fewer w",
+  "summary_1line": "RAP is a planning method for world-model robot control that stops the search once predicted gains fall below an estimated cost resolution, cutting world-model evaluations by 29% on average across 12 budget tests.",
+  "title": "RAP: Resolution-Aware World-Model Planning via Error-Guided Early Stopping",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37619v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "8114149b9112c6c5": {
   "content_excerpt": "Unsigned Binary Notice As a solo developer, my installers are currently unsigned. Windows Defender, SmartScreen, or your browser may show a \"Windows protected your PC\" warning or falsely flag the file as harmful. To proceed, click \"More info\" → \"Run anyway\" . Use at your own risk. A desktop browser built on Chromium that AI agents and scripts can drive over plain HTTP. An agent asks for a short map of the page, acts on elements by id and gets data back as JSON. NTXM Browser is not another Chrome and not a cloud browser farm. It is the local agent browser : one warm profile, HTTP on port 9090, three tools. An agent — script, NTXM Agent later, anything that can POST JSON — calls /v1 . Sessions are s_19 , not window=1&tab=4 . One session is one tab. Delete closes that tab only. Normal desktop window. Your Google / airline / site logins live in that profile. fill / click / select / … in one request, optional wait — always returns a fresh observe. You send a JSON schema; the browser fills it from the page. No LLM inside NTXM Browser. NTXM Browser Mini is a Chromium browser that stays open on your computer and takes orders over plain HTTP. When it runs, it listens on 127.0.0.1:9090 . Your agent or script sends JSON to three endpoints. Returns a short ranked list of the controls on the page, each with a stable id like a3f, plus a few page facts. Capped at about 800 tokens. No raw HTML or screenshots unless you ask. Click, fill or select by id. It can wait for the page to settle, the",
@@ -33021,6 +33133,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.11704v1"
  },
+ "b1384cdfa4fa2602": {
+  "first_seen": "2026-12-23T12:06:22.246787+00:00",
+  "id": "a7d171e7060bdf3e",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-22T16:59:53+00:00",
+  "sid": "b1384cdfa4fa2602",
+  "source": "arxiv_cs_ai",
+  "summary": "Optimizing an imperfect proxy reward can lead to a decline in the true reward (i.e., reward hacking), or even lead to richer nonmonotonicities. We study this phenomenon in best-of-N selection, asking more generally how often expected true reward can change direction as the number of candidates N increases. We characterize the number of such turning points using the tail alignment between proxy quantile and true reward. Specifically, the number of sign changes in the tail alignment upper bounds the number of turning points, while sustained sign changes provide a lower bound on the number of significant turning points. We then show that a suitable coarsening of the proxy reward, obtained by pooling scores within selected intervals, eliminates these nonmonotonicities without sacrificing performance at any budget. In fact, a single choice of such intervals maximizes expected true reward for all N among a broad class of score-monotone selection rules. Finally, we empirically evaluate best-of-N on two open-ended tasks with LLM judges. We find instances where the best-of-N curve exhibits two turning points, demonstrating that richer nonmonotonicities than reward hacking emerge empirically. Together, this work takes a step toward understanding and controlling how reward misalignment interacts with inference-time scaling.",
+  "summary_1line": "The paper analyzes how expected true reward in best-of-N selection can reverse direction as N grows under imperfect proxy rewards, and proposes pooling proxy scores within intervals to remove these nonmonotonicities.",
+  "title": "Nonmonotone Scaling of Best-of-N under Reward Misalignment",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37479v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "b13e5a3632a1f45f": {
   "first_seen": "2026-12-03T23:07:16.554929+00:00",
   "id": "25f83926ed3afa90",
@@ -40174,6 +40302,19 @@
   "title": "langgraph-prebuilt==1.2.0",
   "type": "release",
   "url": "https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0"
+ },
+ "d9a6baf216768b93": {
+  "content_excerpt": "And not only for security teams. Solo founders hardening their first applications and students vibe coding with agents they don't fully trust have felt it too. We want everyone developing on Modal, from the largest enterprises to those solo founders, to feel like they can do so securely. We're excited to announce that, as of today, we're expanding the availability of security controls across Modal Workspaces: Role-Based Access Control (all plans), Audit Logs (all plans), Single Sign-On (SSO) (Team and Enterprise plans), and System for Cross-Domain Identity Management (SCIM) (Team and Enterprise plans). We strongly believe in the importance of giving our customers the controls they need to protect their Modal Workspaces, and we’re committed to making security best practices and controls available to Modal users. In the following sections, we'll walk through each one. Role-Based Access Control (RBAC) allows you to configure workspace-level and environment-level roles. Workspace roles let you configure who has permission to manage your workspace, while environment-level roles let you dictate who can do what in each environment. The immediate benefit you'll get, whether you're operating by yourself with a team of agents or on a small team, is that RBAC allows you to configure Restricted Environments . Restricted Environments give you an isolated environment for resources (e.g., Functions in this environment can only attach to Secrets that are in this environment). You can also co",
+  "first_seen": "2026-12-23T12:06:22.246787+00:00",
+  "id": "483a3c476129b7b8",
+  "published": "2026-12-23T00:00:00+00:00",
+  "sid": "d9a6baf216768b93",
+  "source": "modal_blog",
+  "summary": "We're making Role-Based Access Control (RBAC), Audit Logs, Single Sign-On (SSO), and System for Cross-Domain Identity Management (SCIM) available to Modal users.",
+  "summary_1line": "Modal is expanding access to RBAC and Audit Logs to all plans, and SSO and SCIM to Team and Enterprise plans, with RBAC enabling Restricted Environments for isolating workloads.",
+  "title": "Expanding Availability of RBAC, Audit Logs, SSO, and SCIM for Modal Workspaces",
+  "type": "news",
+  "url": "https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces"
  },
  "d9ae29aba04e827f": {
   "content_excerpt": "Moderating comments on video-sharing platforms is challenging because their meaning may depend on the parent video. Providing additional context for every decision increases the amount of user-generated content processed without consistently improving agreement with human judgments. We formulate context-dependent moderation as a selective context acquisition problem over three nested evidence levels: comment text, text with parent-video metadata, and text with metadata and a thumbnail. We introduce LadderTox, a benchmark of 2,600 YouTube comments with 15,900 human judgments and 39,000 responses from five open-weight multimodal models. We develop two routing methods: a Value Router that learns from individual human annotations when additional context can improve agreement, and a Peer Disagreement Gate that uses a second model to guide evidence acquisition without determining the final label. Our results show that (1) parent-video context changes human judgments in both directions and can reverse earlier interpretations; (2) metadata improves agreement with human judgments across all five models, whereas thumbnails help some models and hurt others; and (3) on held-out samples, the Value Router improves agreement over a learned baseline router by 0.78 percentage points while reducing metadata acquisition and the average number of model calls. The Peer Disagreement Gate improves agreement by 3.60 percentage points over a baseline that acquires context when the moderating model re",
