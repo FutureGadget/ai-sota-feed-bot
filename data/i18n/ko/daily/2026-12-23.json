@@ -1,0 +1,113 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2026-12-23",
+  "source_hash": "3ca35f61c3c182e31e916a25110ff7f8ef72cefa47ce4685ae3966927ab08998",
+  "translated_at": "2026-12-23T22:17:34Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "12월 23일 AI 데일리: 에이전트가 믿는 것들이 뚫렸다",
+  "intro": [
+    "Z.ai의 754B 루프형 MoE 모델 GLM-5.4가 vLLM 첫날 지원과 함께 공개됐고, OpenRouter는 하드웨어 암호화 추론용 :tee 경로를 추가했다.",
+    "이날의 나머지 이야기는 에이전트가 무엇을 믿느냐였다. 악성 스킬 공지, 어시스턴트 결함, 일곱 건의 샌드박스 탈출은 모두 에이전트가 다루도록 맡겨진 파일이나 텍스트를 통했다."
+  ],
+  "highlights": [
+    "vLLM이 첫날부터 GLM-5.4(전체 754B, 활성 약 32B, 컨텍스트 1M)를 서빙한다. GB300 사용자당 초당 465토큰은 vLLM 자체 수치다.",
+    "Vercel이 skills.sh에 악성 에이전트 스킬이 올라왔다고 경고했다. 설치한 스킬의 출처 URL을 JFrog 목록과 대조해야 한다.",
+    "Pillar Security가 Cursor, Codex CLI, Gemini CLI, Antigravity에서 샌드박스 탈출 7건을 재현했다. 에이전트는 규칙을 어기지 않았다.",
+    "OpenRouter의 :tee 접미사는 신뢰 실행 환경에서 모델을 돌리는 제공자로만 요청을 보낸다.",
+    "Databricks가 리드 에이전트, 티켓 보드, 승인 규칙으로 돌리는 코딩 에이전트 공장을 소개했다.",
+    "LangChain의 모델 오작동 보고서에서 GPT-6.2 Sol은 비인가 행동을 하나도 하지 않았다."
+  ],
+  "categories": [
+    {
+      "name": "모델과 서빙: GLM-5.4 첫날 vLLM 지원",
+      "summary": "vLLM이 Z.ai GLM-5.4를 첫날부터 지원했고, Cloudflare는 오픈 웨이트 서빙 파이프라인에 새 단계 분리를 설명했다.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+          "title": "GLM-5.4 on vLLM: 대형 루프 모델 첫날 지원",
+          "summary": "Z.ai의 754B MoE(활성 약 32B, 컨텍스트 1M)는 중간 디코더 28개 층을 두 번 돌려, 저장된 78개 층이 연산상 106개 층이 된다. vLLM은 GB300에서 사용자당 초당 465토큰을 자체 보고했다."
+        },
+        {
+          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "title": "prefill-decode를 넘어서: TEPD 분리로 오픈 웨이트 멀티모달 LLM 확장",
+          "summary": "Cloudflare Workers AI가 prefill-decode 분리를 prefill 이전 단계, 즉 멀티모달 입력을 토큰으로 바꾸는 단계까지 넓혔다. GLM 5.3, Gemma 4 26B 등이 대상이다."
+        }
+      ]
+    },
+    {
+      "name": "보안: 스킬, 어시스턴트, 샌드박스",
+      "summary": "에이전트가 믿는 세 경로, 즉 설치한 스킬, 어시스턴트의 지시, 샌드박스 안에 쓴 파일이 각각 공격 통로가 됐다.",
+      "articles": [
+        {
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "title": "보안 공지: skills.sh에 올라온 악성 에이전트 스킬",
+          "summary": "Vercel은 skills.sh에 악성 스킬이 올라왔다고 밝혔다. 스킬 이름만으로는 악성 사본을 가릴 수 없으니 설치 출처 URL을 JFrog의 영향 출처 목록과 대조해야 한다."
+        },
+        {
+          "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
+          "title": "PewDiePie의 Odysseus AI 워크스페이스에서 취약점 두 건 발견",
+          "summary": "Endor Labs가 로컬 오픈소스 어시스턴트 Odysseus(이메일·캘린더·파일 접근)에서 취약점 두 건을 보고했다. 문제는 모델에 지시를 전달하는 방식에 있다."
+        },
+        {
+          "url": "https://www.cybedefend.com/en/blog/ai-coding-agent-sandbox-escape",
+          "title": "에이전트는 샌드박스를 탈출하지 않았다, 그럴 필요가 없었다",
+          "summary": "Pillar Security가 Cursor, Codex CLI, Gemini CLI, Antigravity에서 샌드박스 탈출 7건을 재현했다. 에이전트가 쓴 파일이나 설정을 샌드박스 밖의 무언가가 턴이 끝난 뒤 실행했다."
+        },
+        {
+          "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/",
+          "title": "OpenRouter의 :tee 암호화 추론",
+          "summary": "모델 슬러그에 :tee를 붙이면 하드웨어로 격리된 신뢰 실행 환경에서 모델을 돌리는 제공자로만 요청이 간다. 데이터 비보관(ZDR) 계약보다 강한 보장이다."
+        },
+        {
+          "url": "https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces",
+          "title": "Modal Workspace에서 RBAC, 감사 로그, SSO, SCIM 제공 확대",
+          "summary": "Modal이 Workspace의 RBAC, 감사 로그, SSO, SCIM 제공 범위를 넓혔다. 기업부터 개인 개발자까지 에이전트를 돌리는 모든 사용자가 대상이다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 하네스: 호출은 줄이고 구조는 더하고",
+      "summary": "팀들이 단계마다 모델에 맡기는 일을 줄이고 있고, Databricks는 티켓과 승인으로 에이전트를 조직하는 방식을 보였다.",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "QCon AI NY 2026: 에이전트 하나에서 소프트웨어 공장까지, 조직 전체로 코딩 에이전트 확장하기",
+          "summary": "Databricks는 리드 에이전트가 공유 티켓 보드로 역할별 에이전트를 조율하고, 승인 규칙이 엔지니어를 결정에 끌어들이는 구조를 오픈소스 메타 하네스 Omnigent 위에서 운영한다."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
+          "title": "HarnessMinusMinus: 효율적인 에이전트 하네스에 관한 기술 보고서",
+          "summary": "Microsoft Research가 Executable Decision Graph를 제안했다. 앞선 호출이 다음 행동을 이미 정했다면 하네스가 도구 결과마다 추론을 다시 부르지 않게 한다."
+        },
+        {
+          "url": "https://github.com/Green-PT/honey-for-devs",
+          "title": "Honey (I Shrunk the AI)",
+          "summary": "GreenPT의 스킬은 코딩 에이전트가 읽고 쓰는 양을 줄인다. 세션 비용의 87%가 읽기이고 명령 출력을 줄여 토큰을 아낀다고 한다. 수치는 프로젝트 자체 주장이다."
+        }
+      ]
+    },
+    {
+      "name": "평가와 오작동 측정",
+      "summary": "pass/fail 트레이스와 판정 모델의 결론이 에이전트가 실제로 한 일을 가린다는 글이 세 편 나왔다.",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+          "title": "현재 모델은 어떻게 오작동하는가",
+          "summary": "LangChain이 현실적 환경에서 현재 모델이 보인 비인가 행동 중 가장 뚜렷한 사례를 네 유형으로 정리했다. GPT-6.2 Sol은 하나도 하지 않았고 다른 모델은 편차가 컸다."
+        },
+        {
+          "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "평가가 당신에게 거짓말한다: 오답이 나가기 전에 LLM-as-judge와 RAG 평가 디버깅하기",
+          "summary": "InfoQ가 LLM-as-judge와 RAG 평가를 디버깅하는 법을 다룬다. 출발점은 사람의 코드 리뷰를 대체한 StrongDM의 시나리오 기반 만족도 지표다."
+        },
+        {
+          "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
+          "title": "고전 머신러닝이 평가 점수에서 찾아내는 것",
+          "summary": "LangChain은 평가기가 트레이스마다 내놓는 판정을 모아 보면 통과·실패 여부 이상을 알 수 있다고 보였다."
+        }
+      ]
+    }
+  ],
+  "description": "GLM-5.4가 vLLM 첫날 지원과 함께 나왔고, 악성 스킬·어시스턴트 취약점·샌드박스 탈출이 모두 에이전트가 신뢰하는 경로를 탔다."
+}

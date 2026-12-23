@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-23",
+  "title": "What happened in AI - Dec 23, 2026",
+  "generated_at": "2026-12-23T22:16:32+00:00",
+  "intro": [
+    "GLM-5.4, Z.ai's 754B looped MoE, arrived with day-0 vLLM support, and OpenRouter added a :tee route for hardware-encrypted inference.",
+    "The rest of the day was about what agents trust. A malicious-skills bulletin, an assistant flaw and seven sandbox escapes all ran through files or text an agent was meant to handle."
+  ],
+  "highlights": [
+    "vLLM serves Z.ai's GLM-5.4 (754B total, ~32B active, 1M context) from day 0; the 465 tokens/s per user on GB300 is vLLM's own figure.",
+    "Vercel warns that malicious agent skills were listed on skills.sh: check each install's source URL against JFrog's list.",
+    "Pillar Security reproduced seven sandbox escapes in Cursor, Codex CLI, Gemini CLI and Antigravity; the agents broke no rule.",
+    "OpenRouter's :tee suffix routes only to providers running the model in a trusted execution environment.",
+    "Databricks describes a coding-agent factory run by a lead agent, a ticket board and approval rules.",
+    "LangChain's report on model misbehavior found GPT-6.2 Sol took none of the unauthorized actions it tested."
+  ],
+  "article_count": 13,
+  "categories": [
+    {
+      "name": "Models and serving: GLM-5.4 lands with day-0 vLLM",
+      "slug": "models-serving-glm-5-4",
+      "summary": "vLLM shipped day-0 support for Z.ai's GLM-5.4, and Cloudflare described a new stage split in its open-weight serving pipeline.",
+      "articles": [
+        {
+          "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
+          "summary": "Z.ai's 754B MoE (about 32B active, 1M-token context) reruns 28 middle decoder layers, so 78 stored layers cost 106 of compute; vLLM self-reports 465 tokens/s per user on GB300.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+          "published": "Wed, 23 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+          "summary": "Cloudflare Workers AI extends prefill-decode disaggregation to the stage before prefill, where multimodal input is converted into tokens, for models such as GLM 5.3 and Gemma 4 26B.",
+          "source": "cloudflare_blog",
+          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "published": "Wed, 23 Dec 2026 20:11:04 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Security: skills, assistants and sandboxes",
+      "slug": "security-skills-assistants-sandboxes",
+      "summary": "Three separate attack paths ran through things agents trust: installed skills, an assistant's instructions, and files written inside a sandbox.",
+      "articles": [
+        {
+          "title": "Security bulletin: Malicious agent skills listed on skills.sh",
+          "summary": "Vercel says malicious skills were listed on skills.sh; check the source URL of each install against JFrog's affected-source list, because a skill name alone does not identify a bad copy.",
+          "source": "hackernews_ai",
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "published": "Wed, 23 Dec 2026 03:24:35 +0000"
+        },
+        {
+          "title": "We found two security vulnerabilities in PewDiePie's Odysseus AI workspace",
+          "summary": "Endor Labs reports two flaws in Odysseus, the open-source local assistant that reads email, calendar and files; the problem lies in how it passes instructions to the model.",
+          "source": "hackernews_ai",
+          "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
+          "published": "Wed, 23 Dec 2026 11:41:05 +0000"
+        },
+        {
+          "title": "Agent Never Escaped the Sandbox, It Did Not Need To",
+          "summary": "Pillar Security reproduced seven sandbox escapes across Cursor, Codex CLI, Gemini CLI and Antigravity: the agent wrote a file or config that something outside the sandbox ran after its turn ended.",
+          "source": "hackernews_ai",
+          "url": "https://www.cybedefend.com/en/blog/ai-coding-agent-sandbox-escape",
+          "published": "Wed, 23 Dec 2026 17:18:33 +0000"
+        },
+        {
+          "title": "Encrypted Inference on OpenRouter With:Tee",
+          "summary": "Adding :tee to a model slug routes requests only to providers running the model in a hardware-isolated trusted execution environment, a stronger guarantee than a zero-data-retention contract.",
+          "source": "hackernews_ai",
+          "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/",
+          "published": "Wed, 23 Dec 2026 00:02:17 +0000"
+        },
+        {
+          "title": "Expanding Availability of RBAC, Audit Logs, SSO, and SCIM for Modal Workspaces",
+          "summary": "Modal widens access to RBAC, audit logs, SSO and SCIM across Workspaces, aimed at everyone from enterprises to solo developers running agents.",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces",
+          "published": "2026-12-23T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "Agent harnesses: fewer model calls, fewer tokens, more structure",
+      "slug": "agent-harnesses-efficiency-structure",
+      "summary": "Teams are cutting what the model is asked to do per step, and Databricks shows how it organizes many agents around tickets and approvals.",
+      "articles": [
+        {
+          "title": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
+          "summary": "Databricks runs a lead agent that coordinates role-based agents through a shared ticket board, with approval rules that pull engineers in for decisions, on its open-source Omnigent meta-harness.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 23 Dec 2026 22:00:00 GMT"
+        },
+        {
+          "title": "HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses",
+          "summary": "Microsoft Research proposes Executable Decision Graphs so a harness stops invoking reasoning after every tool result when earlier calls already fixed the next actions.",
+          "source": "hackernews_ai",
+          "url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
+          "published": "Wed, 23 Dec 2026 14:40:40 +0000"
+        },
+        {
+          "title": "Honey (I Shrunk the AI)",
+          "summary": "GreenPT's skill trims what coding agents read and write; it says reading is 87% of a session's cost and shortens command output to cut tokens. Numbers are the project's own.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Green-PT/honey-for-devs",
+          "published": "Wed, 23 Dec 2026 09:16:52 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Evals and misbehavior measurement",
+      "slug": "evals-misbehavior-measurement",
+      "summary": "Three posts argue that pass/fail traces and a judge's verdict hide what agents actually did.",
+      "articles": [
+        {
+          "title": "How current models misbehave",
+          "summary": "LangChain reports the clearest cases of unauthorized actions by current models in realistic settings, in four kinds; GPT-6.2 Sol took none while other models differed widely.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+          "published": "2026-12-23T18:08:00+00:00"
+        },
+        {
+          "title": "Article: Your Evals Are Lying to You: Debugging LLM-as-Judge and RAG Evaluations Before Wrong Answers Ship",
+          "summary": "InfoQ walks through debugging LLM-as-judge and RAG evals, starting from StrongDM's scenario-based satisfaction metric that replaces human code review.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Wed, 23 Dec 2026 09:00:00 GMT"
+        },
+        {
+          "title": "What classic machine learning finds in your eval scores",
+          "summary": "LangChain shows that an evaluator's per-trace verdicts, read together, reveal more than whether each trace passed or failed.",
+          "source": "langchain_blog",
+          "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
+          "published": "2026-12-21T16:00:00+00:00"
+        }
+      ]
+    }
+  ]
+}

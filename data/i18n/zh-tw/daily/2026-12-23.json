@@ -1,0 +1,113 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-23",
+  "source_hash": "3ca35f61c3c182e31e916a25110ff7f8ef72cefa47ce4685ae3966927ab08998",
+  "translated_at": "2026-12-23T22:17:34Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "12月23日 AI 每日回顧：代理信任的東西被攻破",
+  "intro": [
+    "Z.ai 的 754B 迴圈式 MoE 模型 GLM-5.4 首日就獲得 vLLM 支援，OpenRouter 也新增硬體加密推論的 :tee 路由。",
+    "當天其餘消息都圍繞代理信任什麼。惡意技能公告、助理漏洞與七起沙箱逃逸，全都經由代理本來就要處理的檔案或文字。"
+  ],
+  "highlights": [
+    "vLLM 首日支援 GLM-5.4（總計 754B、啟用約 32B、1M 上下文）；GB300 每位使用者每秒 465 token 為 vLLM 自報。",
+    "Vercel 警告 skills.sh 上架惡意代理技能：請用 JFrog 清單比對每次安裝的來源 URL。",
+    "Pillar Security 在 Cursor、Codex CLI、Gemini CLI、Antigravity 重現七起沙箱逃逸，代理並未違規。",
+    "OpenRouter 的 :tee 後綴只會把請求送往在可信執行環境中執行模型的供應商。",
+    "Databricks 介紹由主導代理、工單看板與核准規則組成的程式代理工廠。",
+    "LangChain 的模型失當報告中，GPT-6.2 Sol 沒有任何未授權行為。"
+  ],
+  "categories": [
+    {
+      "name": "模型與服務：GLM-5.4 首日上 vLLM",
+      "summary": "vLLM 首日支援 Z.ai 的 GLM-5.4，Cloudflare 則說明開放權重服務管線新增的階段拆分。",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+          "title": "GLM-5.4 on vLLM：大型迴圈模型首日支援",
+          "summary": "Z.ai 的 754B MoE（啟用約 32B、1M 上下文）把中段 28 層解碼器跑兩次，78 層儲存權重等於 106 層運算；vLLM 自報在 GB300 上每位使用者每秒 465 token。"
+        },
+        {
+          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "title": "超越 prefill-decode：以 TEPD 拆分擴展開放權重多模態 LLM",
+          "summary": "Cloudflare Workers AI 把 prefill-decode 拆分延伸到 prefill 之前、將多模態輸入轉成 token 的階段，涵蓋 GLM 5.3、Gemma 4 26B 等模型。"
+        }
+      ]
+    },
+    {
+      "name": "資安：技能、助理與沙箱",
+      "summary": "三條互不相干的攻擊路徑，都經過代理所信任的東西：已安裝的技能、助理的指令，以及沙箱內寫出的檔案。",
+      "articles": [
+        {
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "title": "資安公告：skills.sh 上架惡意代理技能",
+          "summary": "Vercel 表示 skills.sh 上架過惡意技能；請把每次安裝的來源 URL 與 JFrog 的受影響來源清單比對，光看技能名稱無法分辨惡意副本。"
+        },
+        {
+          "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
+          "title": "PewDiePie 的 Odysseus AI 工作區出現兩個漏洞",
+          "summary": "Endor Labs 回報開源本機助理 Odysseus（可讀信件、行事曆與檔案）有兩個漏洞，問題出在它把指令傳給模型的方式。"
+        },
+        {
+          "url": "https://www.cybedefend.com/en/blog/ai-coding-agent-sandbox-escape",
+          "title": "代理沒有逃出沙箱，因為根本不需要",
+          "summary": "Pillar Security 在 Cursor、Codex CLI、Gemini CLI 與 Antigravity 重現七起沙箱逃逸：代理寫下檔案或設定，沙箱外的程式在它這一輪結束後執行。"
+        },
+        {
+          "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/",
+          "title": "OpenRouter 加入 :tee 加密推論",
+          "summary": "在模型 slug 加上 :tee，請求只會送到在硬體隔離的可信執行環境中執行模型的供應商，比零資料保留（ZDR）合約更強。"
+        },
+        {
+          "url": "https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces",
+          "title": "Modal Workspace 擴大 RBAC、稽核日誌、SSO 與 SCIM 開放範圍",
+          "summary": "Modal 擴大 Workspace 的 RBAC、稽核日誌、SSO 與 SCIM 開放範圍，從企業到個人開發者都適用。"
+        }
+      ]
+    },
+    {
+      "name": "代理 harness：少呼叫、少 token",
+      "summary": "團隊正在減少模型每一步要做的事，Databricks 則展示如何用工單與核准來組織多個代理。",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "QCon AI NY 2026：從單一代理到軟體工廠，在全組織擴展程式代理",
+          "summary": "Databricks 在開源 meta-harness Omnigent 上，讓主導代理透過共用工單看板協調各角色代理，並以核准規則把工程師拉進決策。"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
+          "title": "HarnessMinusMinus：高效代理 harness 技術報告",
+          "summary": "Microsoft Research 提出 Executable Decision Graphs，讓 harness 在先前呼叫已決定後續動作時，不必在每個工具結果後再呼叫推理。"
+        },
+        {
+          "url": "https://github.com/Green-PT/honey-for-devs",
+          "title": "Honey (I Shrunk the AI)",
+          "summary": "GreenPT 的技能減少程式代理讀寫的量；據稱讀取佔一次 session 成本的 87%，並縮短指令輸出以省 token。數字為專案自報。"
+        }
+      ]
+    },
+    {
+      "name": "評測與失當行為量測",
+      "summary": "三篇文章指出，pass/fail 的 trace 與評審的結論，會掩蓋代理實際做了什麼。",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+          "title": "現行模型如何失當",
+          "summary": "LangChain 整理出現行模型在擬真情境中最明顯的未授權行為，分四類；GPT-6.2 Sol 一項都沒做，其他模型差異很大。"
+        },
+        {
+          "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "你的評測在說謊：在錯誤答案上線前除錯 LLM-as-judge 與 RAG 評測",
+          "summary": "InfoQ 談如何除錯 LLM-as-judge 與 RAG 評測，起點是 StrongDM 取代人工程式碼審查的情境式滿意度指標。"
+        },
+        {
+          "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
+          "title": "傳統機器學習能從你的評測分數找到什麼",
+          "summary": "LangChain 指出，把評估器逐筆 trace 的判定放在一起看，能得到比過／不過更多的資訊。"
+        }
+      ]
+    }
+  ],
+  "description": "GLM-5.4 首日獲 vLLM 支援；惡意技能、助理漏洞與沙箱逃逸，都走在代理所信任的路徑上。"
+}

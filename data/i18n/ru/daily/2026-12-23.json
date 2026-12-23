@@ -1,0 +1,113 @@
+{
+  "locale": "ru",
+  "source_path": "/daily/2026-12-23",
+  "source_hash": "3ca35f61c3c182e31e916a25110ff7f8ef72cefa47ce4685ae3966927ab08998",
+  "translated_at": "2026-12-23T22:17:34Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "ИИ за день, 23 декабря: агентов подвели то, чему они доверяют",
+  "intro": [
+    "GLM-5.4, looped MoE на 754B от Z.ai, вышла с поддержкой vLLM в первый день, а OpenRouter добавил маршрут :tee для шифрованного на уровне железа инференса.",
+    "Остальной день был о доверии агентов. Бюллетень о вредоносных навыках, дыра в ассистенте и семь побегов из песочниц шли через файлы или текст, которые агент должен был обрабатывать."
+  ],
+  "highlights": [
+    "vLLM с первого дня обслуживает GLM-5.4 от Z.ai (754B всего, около 32B активных, контекст 1M); 465 токенов/с на пользователя на GB300 — собственная цифра vLLM.",
+    "Vercel предупредила о вредоносных навыках в skills.sh: нужно сверить URL источника каждой установки со списком JFrog.",
+    "Pillar Security воспроизвела семь побегов из песочницы в Cursor, Codex CLI, Gemini CLI и Antigravity; агенты не нарушали правил.",
+    "Суффикс :tee в OpenRouter направляет запросы только провайдерам, которые запускают модель в доверенной среде выполнения.",
+    "Databricks описала фабрику кодинг-агентов: ведущий агент, доска тикетов и правила одобрения.",
+    "В отчёте LangChain о сбоях моделей GPT-6.2 Sol не совершила ни одного несанкционированного действия."
+  ],
+  "categories": [
+    {
+      "name": "Модели и сервинг: GLM-5.4 и vLLM в день выхода",
+      "summary": "vLLM поддержала GLM-5.4 от Z.ai в первый день, а Cloudflare описала новое разделение этапов в конвейере для открытых моделей.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+          "title": "GLM-5.4 на vLLM: поддержка большой looped-модели в день выхода",
+          "summary": "MoE на 754B от Z.ai (около 32B активных, контекст 1M) дважды прогоняет 28 средних слоёв декодера, поэтому 78 сохранённых слоёв дают 106 слоёв вычислений; vLLM сообщает 465 токенов/с на пользователя на GB300."
+        },
+        {
+          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "title": "За пределами prefill-decode: масштабирование открытых мультимодальных LLM с TEPD-разделением",
+          "summary": "Cloudflare Workers AI распространяет разделение prefill и decode на этап до prefill, где мультимодальный ввод превращается в токены, для моделей вроде GLM 5.3 и Gemma 4 26B."
+        }
+      ]
+    },
+    {
+      "name": "Безопасность: навыки, ассистенты, песочницы",
+      "summary": "Три разных пути атаки шли через то, чему доверяют агенты: установленные навыки, инструкции ассистента и файлы, записанные внутри песочницы.",
+      "articles": [
+        {
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "title": "Бюллетень безопасности: вредоносные навыки агентов в skills.sh",
+          "summary": "Vercel сообщает о вредоносных навыках в skills.sh; источник каждой установки нужно сверить со списком JFrog: по одному имени навыка поддельную копию не отличить."
+        },
+        {
+          "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
+          "title": "Две уязвимости в ИИ-воркспейсе Odysseus от PewDiePie",
+          "summary": "Endor Labs нашла две уязвимости в Odysseus, открытом локальном ассистенте с доступом к почте, календарю и файлам; проблема в том, как он передаёт инструкции модели."
+        },
+        {
+          "url": "https://www.cybedefend.com/en/blog/ai-coding-agent-sandbox-escape",
+          "title": "Агент не выходил из песочницы — ему и не нужно было",
+          "summary": "Pillar Security воспроизвела семь побегов из песочницы в Cursor, Codex CLI, Gemini CLI и Antigravity: агент записывал файл или конфиг, а то, что работало вне песочницы, исполняло его после конца хода."
+        },
+        {
+          "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/",
+          "title": "Шифрованный инференс в OpenRouter с :tee",
+          "summary": "Добавление :tee к слагу модели направляет запросы только провайдерам, которые запускают модель в аппаратно изолированной доверенной среде; это сильнее договора о нулевом хранении данных."
+        },
+        {
+          "url": "https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces",
+          "title": "Modal расширяет доступ к RBAC, журналам аудита, SSO и SCIM для Workspaces",
+          "summary": "Modal расширяет доступ к RBAC, журналам аудита, SSO и SCIM в Workspaces: от предприятий до одиночных разработчиков с агентами."
+        }
+      ]
+    },
+    {
+      "name": "Обвязки агентов: меньше вызовов и токенов",
+      "summary": "Команды сокращают то, что модель делает на каждом шаге, а Databricks показала, как организует агентов вокруг тикетов и одобрений.",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "QCon AI NY 2026: от одного агента к фабрике ПО — масштабирование кодинг-агентов на всю организацию",
+          "summary": "Databricks запускает ведущего агента, который через общую доску тикетов координирует агентов по ролям, а правила одобрения подключают инженеров к решениям, на открытой мета-обвязке Omnigent."
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
+          "title": "HarnessMinusMinus: технический отчёт об эффективных обвязках агентов",
+          "summary": "Microsoft Research предлагает Executable Decision Graphs, чтобы обвязка не вызывала рассуждение после каждого результата инструмента, если прежние вызовы уже определили следующие действия."
+        },
+        {
+          "url": "https://github.com/Green-PT/honey-for-devs",
+          "title": "Honey (I Shrunk the AI)",
+          "summary": "Навык GreenPT сокращает то, что кодинг-агент читает и пишет: по их данным, чтение — 87% стоимости сессии, а вывод команд урезается ради токенов. Цифры — собственные данные проекта."
+        }
+      ]
+    },
+    {
+      "name": "Оценки и измерение сбоев",
+      "summary": "Три материала утверждают, что pass/fail по трассам и вердикт судьи скрывают, что агент делал на самом деле.",
+      "articles": [
+        {
+          "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+          "title": "Как ведут себя текущие модели, когда сбоят",
+          "summary": "LangChain собрала самые яркие случаи несанкционированных действий у текущих моделей в реалистичных условиях, четырёх видов; GPT-6.2 Sol не совершила ни одного, у других модели результаты сильно различались."
+        },
+        {
+          "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Ваши оценки лгут: отладка LLM-as-judge и RAG-оценок до выпуска неверных ответов",
+          "summary": "InfoQ разбирает отладку оценок LLM-as-judge и RAG, начиная с сценарной метрики удовлетворённости StrongDM, заменяющей ревью кода людьми."
+        },
+        {
+          "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
+          "title": "Что классическое машинное обучение находит в ваших оценках",
+          "summary": "LangChain показывает: если читать вердикты оценщика по трассам вместе, видно больше, чем «прошла или нет»."
+        }
+      ]
+    }
+  ],
+  "description": "GLM-5.4 вышла с поддержкой vLLM в первый день, а вредоносные навыки, уязвимость ассистента и побеги из песочниц шли через то, чему агенты доверяют."
+}
