@@ -299,6 +299,11 @@
   "brief_source": "3b0fcf428b336d1a",
   "written_at": "2026-12-14T20:10:22.030992+00:00"
  },
+ "3649d883d4551a31": {
+  "brief": "After GPTBot began sending roughly 120 requests per minute to the author's hosted websites, the author chose to block crawlers by User-Agent rather than by published IP lists, since user agents seemed more stable. The author uses the Traefik reverse proxy and the community plugin \"Block User-Agent\" at v0.1.8, which is enabled by adding two experimental plugin-install CLI parameters to the Traefik instance. The middleware is configured through Docker labels with a regex, and the author extended it to match openai.com and anthropic.com. The author notes this method relies on crawlers honestly reporting their user agents, which the logs suggest the problematic requests did, and that the plugin has not had a commit in two years, so the author is monitoring it and may fork it if needed.",
+  "brief_source": "de195375d834860c",
+  "written_at": "2026-12-23T17:11:31.392884+00:00"
+ },
  "36643a2956efec0f": {
   "brief": "Causal language modeling overfits when training data is repeated, which modern recipes do often because compute now outpaces unique data. The authors add denoising objectives, such as span masking that resamples corruptions on every pass, alongside the standard CLM loss. In a scaling study across model sizes, unique data budgets, and repetition counts, they report overfitting reduced by nearly half at negligible cost for single-epoch training. Models can train for more epochs on the same data and reach lower loss than with CLM alone. The gains also reach downstream math reasoning when a small domain corpus is repeated during pretraining or midtraining, and the authors describe the change as a drop-in modification.",
   "brief_source": "99631b33b11965db",
