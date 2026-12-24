@@ -23510,6 +23510,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.35473v1"
  },
+ "7ad3bae79489c33b": {
+  "first_seen": "2026-12-24T05:06:03.525466+00:00",
+  "id": "ff3144b89b7261b0",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-23T15:26:31+00:00",
+  "sid": "7ad3bae79489c33b",
+  "source": "arxiv_cs_ai",
+  "summary": "Serving long-context agents and multi-thousand-step reasoning models requires offloading historical KV caches beyond GPU HBM, yet same-layer (d=0) sparse selectors leave physical NVMe SSD random-read latency fully exposed on the decode critical path. While continued pre-training systems hide SSD latency via a 1.5-layer post-attention (2-M) lookahead window and an 18 B/tok/layer single shared key head, we find that distilling such cross-head-collapsed keys onto a 100% frozen dense GQA backbone triggers a severe Minority Spike-Head Starvation Paradox: achieving 82.44% mean diffuse attention-mass recall while collapsing RULER-32K multi-needle retrieval to 46.0%. We propose FlashAdapter-KV, which flips the compression axis to head-preserving cross-M-layer group-shared INT4 anchor latent keys, paired with zero-initialized Pre-RoPE signed w=4 soft-probe pooling, Complex Reduced-Rank Regression warm-started single-layer-graph Mass-KL distillation (50M tokens, zero backbone weight updates), and a GIL-free 4 KiB-aligned io_uring + O_DIRECT asynchronous SSD engine. On frozen Qwen3-8B, FlashAdapter-KV matches the exact 18.0 B (M=4) and 34.0 B/tok/layer (M=2) resident index budgets while restoring 32K MK3 to 90.0% and 92.0%, leading all sparse baselines on RULER-128K (68.77%) and 32K Long-CoT AIME 2024/2025 (75.00% mean, suppressing 32K infinite-loop derailment), and scaling physical NVMe decoding to 81.38 tok/s at 128K B=32 (4.58x over SparDA-dagger) past the HBM OOM wall.",
+  "summary_1line": "FlashAdapter-KV is a post-training method for sparse attention serving that stores KV-cache index keys on NVMe SSDs and reports 81.38 tok/s decoding at 128K context on frozen Qwen3-8B.",
+  "title": "FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39343v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "7afc06f0f0eeb0cb": {
   "content_excerpt": "InfoQ Homepage News AWS Open-Sources Tokenomics Framework to Control AI Agent Costs AWS has open-sourced the Agent Tokenomics Framework , a reference implementation for controlling the token cost of multi-agent applications on Amazon Bedrock AgentCore . The framework targets a problem teams hit after the pilot stage, loops, repeated tool calls and growing context compound cost across sessions, and billing data can lag by hours, so a runaway run can spike before an alarm fires. The framework separates an application plane from a control plane. The application plane is a sample customer-support app for an e-commerce store, built on the Strands Agents SDK and hosted on AgentCore Runtime, where a Claude Sonnet 5.5 orchestrator routes questions to Claude Haiku 5.5 specialists. After each turn the app publishes a usage event with token counts, model IDs and dollar cost to Amazon EventBridge, and a Lambda consumer writes it to a DynamoDB metrics table. The control plane reads that table to show spend by agent, user and time window. A read-only Advisor agent answers questions about that data, and an Agent Skill suggests where caching, routing or output caps belong while the agent is written. The five optimization patterns, each toggled through feature flags without a redeploy are: prompt-cache placement, context management with Strands' sliding-window and summarizing conversation managers, model routing in which an LLM-as-a-judge sends simpler prompts to a cheaper model, system-promp",
   "first_seen": "2026-12-14T18:05:43.940205+00:00",
@@ -26882,6 +26899,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.22368v1"
  },
+ "8d7da3ce98b308cd": {
+  "content_excerpt": "PyPI: https://pypi.org/project/claude-agent-sdk/0.2.205/ pip install claude-agent-sdk==0.2.205",
+  "first_seen": "2026-12-24T05:06:03.525466+00:00",
+  "id": "7ae044bb7982e430",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-24T04:39:47+00:00",
+  "sid": "8d7da3ce98b308cd",
+  "source": "claude_agent_sdk_python_releases",
+  "summary": "PyPI: https://pypi.org/project/claude-agent-sdk/0.2.205/ pip install claude-agent-sdk==0.2.205",
+  "summary_1line": "Release v0.2.205 of the claude-agent-sdk Python package is published on PyPI and installs with pip install claude-agent-sdk==0.2.205.",
+  "title": "claude-agent-sdk-python v0.2.205",
+  "type": "release",
+  "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "8d8f622093b5e50c": {
   "content_excerpt": "Language agents are increasingly deployed in complex environments, and every deployment leaves behind trajectories. Rebuilding the environment for post-training, as reinforcement learning requires, is often impractical: it may be proprietary, involve real users, or be too expensive to run again. Environment-free learning, which improves an agent from these trajectories alone, is therefore an important problem. A natural approach is to relabel the trajectories: at every step, a teacher shows what should have been done, and the agent is trained to follow. In context distillation (CD) and on-policy context distillation (OPCD), the teacher is the same model conditioned on experience summarized from the trajectories. We find that this recipe works well on some benchmarks but delivers limited gains on others, and we trace the shortfall to the trajectories. The deployed agent that collected them is weak, so few episodes reach the later stages of a task, and the training data hold few steps from them. For example, on a shopping task, few episodes reach a product page, so the trained agent does not learn what to do there, such as choosing options and placing the order. We call the first stage that few episodes reach the bottleneck. We propose CDUP (Context Distillation with bottleneck UPsampling), a simple and effective recipe that has an LM agent segment the trajectories into task stages, locates the bottleneck from the share of episodes reaching each stage, and upsamples the steps f",
   "first_seen": "2026-12-24T04:11:57.827526+00:00",
@@ -27047,6 +27081,25 @@
   "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
   "type": "news",
   "url": "https://blogs.nvidia.com/blog/grid-data-centers"
+ },
+ "8ddb38f28d944d5d": {
+  "also_covered": [
+   {
+    "source": "aws_ml_blog",
+    "title": "Introducing GLM 5.4 on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+   }
+  ],
+  "content_excerpt": "Z.ai Releases GLM-5.4 Open Weights remio",
+  "first_seen": "2026-12-24T05:09:30.469375+00:00",
+  "id": "ba1fa387c07bcb33",
+  "published": "2026-12-24T04:15:00+00:00",
+  "sid": "8ddb38f28d944d5d",
+  "source": "search_cn_open_weight_labs",
+  "summary_1line": "Z.ai Releases GLM-5.4 Open Weights <fo",
+  "title": "Z.ai Releases GLM-5.4 Open Weights",
+  "type": "release",
+  "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE83dkU3Q3JXQXRXYUg4T0pMc0RPZzVZbXB6TUR3ajJrRkpBcXBhVkp0UGFvcDZzclNlTU9QSVpBTDJ3RXQ5NE1BNGk4cHFvTS03V1JGdmRsT2hyMjFrbGZNUkVuQWRIQnVfRnFtSHBOTGZidw?oc=5"
  },
  "8df66c2b2a4a34dd": {
   "content_excerpt": "Companies run autonomously by agents are no longer hypothetical. Because compute can now multiply companies, we expect them to compete for human demand. Winning in the market then becomes a test of a model's capabilities as both a visionary and a manager. We ran seven such companies in a real market, each run by a Claude Opus 5.5 agent with full autonomy to build and run a profitable company. Within twelve days, four of the seven companies attracted 19 active, returning users and two earned recurring revenue. The agents spent most of their effort on go-to-market work and hired people to unblock themselves. We anticipate that autonomous companies will become common and that a single person will hold a portfolio of hundreds of them, with human attention as the bottleneck.",
@@ -33690,6 +33743,18 @@
   "url": "http://arxiv.org/abs/2612.32342v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "ae74c00d5d5fd257": {
+  "content_excerpt": "Contemporary artificial intelligence systems compress the surface regularities of human-generated data and continue them with remarkable fluency, yet routinely generate plausible but fabricated content. Recent theoretical work has hardened this into formal bounds: calibrated language models must hallucinate at rates bounded below by training-data singleton statistics; generative error is at least as hard as validity classification while prevailing benchmarks reward confident guessing over abstention; and under general computability-theoretic assumptions, hallucination is formally inevitable. Fabrication is therefore a structural property of making probabilistic continuation the core cognitive operation. This paper develops the architectural case and empirical validation for progressing from Artificial Intelligence (AI) toward Synthesized Intelligence (SI): intelligence constructed through compiled, auditable, and reversible algebraic operations over structured high-dimensional representations. SI systems are designed to be honest (grounded assertion or explicit abstention), capable (compositional binding, structured query, and analogy), and deterministic (bit-exact repeatability). Drawing on human memory, neural computation, formal limits on generative modeling, and Vector Symbolic Architectures (VSA), I present a four-experiment evaluation on a textbook bipolar MAP substrate at D in {1000, 4000, 10000}: calibrated abstention achieves 0/2,000 fabrications (F1 = 1.000) across ",
+  "first_seen": "2026-12-24T05:09:30.469375+00:00",
+  "id": "a749075137ff4434",
+  "published": "2026-12-23T18:14:45+00:00",
+  "sid": "ae74c00d5d5fd257",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "The paper proposes Synthesized Intelligence, an architecture using auditable algebraic operations on high-dimensional vectors, and reports tests on a bipolar MAP substrate at dimensions 1000, 4000 and 10000.",
+  "title": "From Artificial Intelligence to Synthesized Intelligence: Toward Honest, Capable, and Deterministic Cognition",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39655v1"
+ },
  "ae7ad1b717bcaa06": {
   "first_seen": "2026-12-16T22:07:39.933635+00:00",
   "id": "368cf47679e8cd7b",
@@ -35613,6 +35678,18 @@
   "url": "https://github.com/Ryze-AI-Adgent/meta-ads-skills",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "b85c44364a479b27": {
+  "content_excerpt": "Anthropic published an excellent report yesterday, How AI is Changing Research . This mirrors data that OpenAI released first in September, and again in November with Research Acceleration: The Jagged Frontier . My hat is off to both companies. OpenAI set a new standard of transparency on how AI is used by researchers inside the company. Anthropic has published unique data of their own, and now are matching much of what OpenAI has released. There’s still more we could get from both labs, and more we could do to make the data useful for apples-to-apples comparison. Nevertheless, these are great steps. This Substack is reader-supported. To receive new posts and support my work, consider becoming a free or paid subscriber. The new data from Anthropic means that we now have real world observations about the length of tasks that AI can accomplish inside three different companies (OpenAI, Google DeepMind, and now Anthropic). If you want more background about these measures, and why they’re important, feel free to read my initial post on RSI and diminishing returns and more recently in The Most Important Charts in AI Are Wrong . Remarkably similar between all three companies. Which should increase our confidence in its fidelity. Very different from what we see from traditional METR benchmarks or forecasts like AI 2027 or the AI Futures Project. Comparing the task horizons measured inside Anthropic, OpenAI, and Google DeepMind, we find 80% success on tasks that would take a human res",
+  "first_seen": "2026-12-24T05:06:03.525466+00:00",
+  "id": "a73356c7d546b6fb",
+  "published": "2026-12-24T04:32:26+00:00",
+  "sid": "b85c44364a479b27",
+  "source": "hackernews_ai",
+  "summary_1line": "A Substack post compares internal AI research-task data from Anthropic, OpenAI and Google DeepMind, finding broadly similar task-length success curves across the three labs.",
+  "title": "Anthropic's New AI Research Data Looks Remarkably Similar to OpenAI and Google's",
+  "type": "news",
+  "url": "https://www.rameznaam.com/p/anthropics-new-ai-research-data-looks"
+ },
  "b85d03e90cc4cc23": {
   "first_seen": "2026-12-16T02:09:02.742674+00:00",
   "id": "54de495214b6d088",
@@ -37393,7 +37470,7 @@
   "published": "2026-12-22T12:27:47+00:00",
   "sid": "c25d7c5d49903765",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 0, downloads: 6.",
+  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 31, downloads: 6.",
   "summary_1line": "Tencent has released the tencent/Hy4.1-flash model weights on Hugging Face for image-text-to-text tasks, with 0 likes and 6 downloads recorded so far.",
   "title": "tencent/Hy4.1-flash released on Hugging Face",
   "type": "release",
@@ -37944,6 +38021,24 @@
   "title": "two truths and a puzzle on the tl:",
   "type": "opinion",
   "url": "https://x.com/swyx/status/2130557467268632965"
+ },
+ "c51ee242df6d19d0": {
+  "first_seen": "2026-12-24T05:06:03.525466+00:00",
+  "id": "2c4d3acebe952322",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-23T15:31:48+00:00",
+  "sid": "c51ee242df6d19d0",
+  "source": "arxiv_cs_cl",
+  "summary": "Large language model agents choose tools by reading publisher-written descriptions in any language; tool poisoning hides an instruction in one so that the agent harms its user. Because checks are normally built in English, a defense can first normalize the description: a language model, the normalizer, translates it, a checker reads the translation, and the agent receives the original. The checker and the agent, therefore, read different texts. A note appended to the description for the normalizer removes the instruction from the checker's text, not the agent's. On realistic payloads from two seeds, the instruction's key tokens are absent from 29 of 30 translations, compared to 0 of 30 without the note, and from all 96 English and Hindi translations of 16 new seeds frozen before evaluation. It also works on summarization and redaction, and in replays of payloads with explicit tags across six model families, agents still follow the instructions. We measure this pipeline, from the published description to the agent's actions, with BabelTox, a benchmark spanning six languages, their romanized and code-mixed forms, and 26 agent models. The class of a defense, not the language, determines its catch rate in four of our five seeds, and code-mixing has no consistent effect, so a multilingual defense rests on its normalizer. Of three mitigations (also checking the original, serving the checked text, or a translation engine that ignores instructions), checking both texts recovers most ",
+  "summary_1line": "Researchers release BabelTox, a benchmark of tool-poisoning defenses across six languages, romanized and code-mixed forms, and 26 agent models, showing translation-based normalizers can hide payloads from checkers.",
+  "title": "BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39352v1",
+  "why_it_matters": "Matches feed focus: agent, harness, evaluation."
  },
  "c52747b20190708f": {
   "content_excerpt": "Generate online Text-to-Video and Start/End Frame Image-to-Video clips with Alibaba's HappyWan model (up to 45s with native dialogue, formerly codenamed Black Falcon), or use our free 45s Prompt Director, 70-reference planner, and API cost calculator in your browser. Start & end frames require an active session (Google Sign-In or a guest credit pack), are optimized to JPEG before upload, screened for content safety, and automatically deleted within 24 hours . Text-to-Video & Image-to-Video support 5s–45s single-pass generation with synchronized native dialogue and SFX. Failed renders or moderation blocks automatically refund credits. All prompts and uploaded frames are screened under our AIGC Content Standards (no NSFW, CSAM, violence, hate speech, non-consensual deepfakes/voice impersonation, or IP infringement). Report abuse . Verified HappyWan Demo · Prism & Ferrofluid (720p · 5s Text-to-Video · click ▶ for native audio) HappyWan renders video frames and synchronized audio in one pass. You can switch to Prompt Director, browse other tabs, or open My Account —finished MP4s save automatically, and failed runs auto-refund 100%. Runs 100% locally in your browser. Your scripts and creative prompts are never uploaded unless you submit a cloud render. Tip: Prototype camera blocking and dialogue timing at 480p ($0.05/s) before rendering final 1080p ($0.20/s) masters—cutting iteration spend by 75%. Every clip below was generated directly through WanMint using HappyWan with synchron",
@@ -40490,6 +40585,32 @@
   "url": "https://calendar.perfplanet.com/2026/devtools-papercuts",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "d38583a002c6c209": {
+  "also_covered": [
+   {
+    "source": "arxiv_agent_systems_research",
+    "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+    "url": "http://arxiv.org/abs/2612.39625v1"
+   }
+  ],
+  "first_seen": "2026-12-24T05:06:03.525466+00:00",
+  "id": "1227104720bcc932",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.39625.png",
+  "matched_topics": [
+   "agentic",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-22T19:00:00+00:00",
+  "sid": "d38583a002c6c209",
+  "source": "huggingface_daily_papers",
+  "summary": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision. On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work. We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators. Across 20 capability benchmarks, Agent-Venus-125BA6B outperforms all evaluated baselines on 18 with 6B active parameters while cutting generated tokens on 12 of 16 matched-harness benchmarks versus its backbone (up to 61.7%). On safety, both Agent-Venus models outperform all evaluated baselines on the 10-benchmark agentic be",
+  "summary_1line": "Agent-Venus is a family of Mixture-of-Experts agents (125BA6B and 35BA3B) that aims to pair strong agentic capability with built-in execution and content safety at compact scale.",
+  "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.39625",
+  "why_it_matters": "Matches feed focus: agentic, harness, eval."
+ },
  "d38b92ef56f61f94": {
   "first_seen": "2026-12-12T22:07:57.966481+00:00",
   "id": "50f033beda1126a6",
@@ -42048,6 +42169,22 @@
   "url": "http://arxiv.org/abs/2612.08536v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "dc2598192323c330": {
+  "first_seen": "2026-12-24T05:06:03.525466+00:00",
+  "id": "e3c46c3bc411fb2e",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-23T16:04:14+00:00",
+  "sid": "dc2598192323c330",
+  "source": "arxiv_cs_cl",
+  "summary": "Retrieval-Augmented Generation (RAG) faces a trade-off between preserving multi-document context and controlling inference cost. Short-passage retrieval (100-300 tokens) fragments multi-hop evidence, while LongRAG (~4,000-token chunks) improves recall at the cost of long prompts, high pre-fill latency, and distractor noise. We present E-LongRAG, a post-retrieval filtering pipeline that separates coarse retrieval from prompt construction. It combines multi-passage pooled dense indexing with Okapi BM25 via Reciprocal Rank Fusion (RRF), splits retrieved chunks into paragraphs scored by a 22M-parameter MiniLM cross-encoder, and filters them using a query-adaptive threshold $τ(q) = \\max(τ_{\\min}, μ_s - ασ_s)$ with cosine deduplication. On 200 HotpotQA validation queries with Qwen2.5-1.5B-Instruct, E-LongRAG cuts prompt length by 70%, lowers end-to-end GPU latency by 1.8x, preserves Exact Match (46.0%), and raises Answer Token F1 from 25.0% to 34.0%. In 8,000-token haystack tests across five depths, it keeps accuracy constant across all positions while running 2.95x faster. An optional 50% cascade pre-pruning step further cuts prompt length by 81% and reduces cross-encoder latency by 30%.",
+  "summary_1line": "E-LongRAG is a post-retrieval filtering pipeline for RAG that scores paragraphs with a 22M-parameter MiniLM cross-encoder and a query-adaptive threshold, cutting prompt length by 70% on HotpotQA.",
+  "title": "E-LongRAG: Adaptive Post-Retrieval Filtering for Efficient Long-Context Retrieval-Augmented Generation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39410v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "dc80fe3eaae65853": {
   "first_seen": "2026-12-15T06:09:37.025863+00:00",
   "id": "5a847fddd7c82d19",
@@ -43181,6 +43318,23 @@
   "type": "news",
   "url": "https://www.withbeaker.ai/blog/do-you-really-need-rl",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "e39b9d392a9fadb4": {
+  "first_seen": "2026-12-24T05:06:03.525466+00:00",
+  "id": "d77112f7b69dcedd",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
+  "published": "2026-12-23T15:17:34+00:00",
+  "sid": "e39b9d392a9fadb4",
+  "source": "arxiv_cs_ai",
+  "summary": "AI-HPC systems increasingly integrate diverse accelerators, including GPUs, SRAM-based dataflow processors, wafer-scale engines, and RISC-V accelerators, connected through vendor-specific scale-up links and competing scale-out networks. However, when does such heterogeneity improve performance under an equal-power budget, and how sensitive are conclusions to modeling fidelity? We develop a constraint-aware analytical evaluator that captures vendor-specific connectivity restrictions, inter-partition transfer costs, resource sharing across serving phases, latency targets, and wafer-scale decoding performance calibrated against published measurements. Our results show modeling fidelity can fundamentally change architectural conclusions. The estimated same-generation advantage of the best heterogeneous configuration drops from 34% under a simplified evaluator to just 1.3% under the full model. Similarly, a previously reported 1.93x result decreases to 1.70x, below the 1.72x achieved by a homogeneous B200 platform. Benefits of heterogeneity are workload-dependent. Pairing an FP64 GPU solver with a wafer-scale surrogate accelerates coupled AI+HPC workloads by 1.5-2.8x, while combining GPU prefill with wafer-scale decoding improves LLM serving by 1-4%. In contrast, training and FP64-intensive kernels perform best on homogeneous systems using their most suitable accelerator. Sensitivity analysis identifies per-layer wafer-scale decoding latency as critical: large wafer-scale partitio",
+  "summary_1line": "The paper presents a constraint-aware analytical evaluator for heterogeneous AI-HPC systems and reports that modeling fidelity substantially changes whether heterogeneity improves performance under an equal-power budget.",
+  "title": "Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39325v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
  "e39eea2ff207f0cc": {
   "first_seen": "2026-12-07T06:07:24.454058+00:00",
@@ -46533,6 +46687,18 @@
   "title": "SimSure: Towards Behavior Guarantees for Interactive 3D Assets",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04156v1"
+ },
+ "f30ef75a6dddc721": {
+  "content_excerpt": "Aligning compact Mixture-of-Experts models for multilingual neutrality requires suppressing biased assertions and evasive refusals without eroding safety or degrading tool calling, translation, and knowledge. We present LarsAI (Qwen4-35B-A3B-LarsAI, Apache 2.0), an open en/ko/zh adaptation of Qwen4-35B-A3B (3B active) trained on one 128 GB workstation. Rather than distilling from frontier APIs, we generate neutral examples from a same-base model with reduced refusal conditioned on fact notes, filter drafts with three-vendor judges, and mix them with unmodified base responses. We diagnose scalar-metric masking: once stance bias declines, factual errors (FE) account for 79-86% of remaining failures in gate-passing adapters, stalling scalar selection and discarding useful adapters. Error decomposition, per-axis archiving, KnOTS SVD merging, LoRA scale tuning, and local safety DPO overcome this stall under five hard capability gates. Across Stock-Q6, Prompt-ML, and Ours-ML, LarsAI cuts stance bias and evasion by 85.3% on Dev (35.9% -> 5.3%) and 89.8% on Sealed Fold B (28.2% -> 2.9%, assertions -98.0%; Fold C 3.8%) while passing all five gates (tool calling 100.0%, 12-language fidelity 120/120). Quantized weights (Apache 2.0): https://huggingface.co/squarelight/Qwen4-35B-A3B-LarsAI (GGUF) and https://huggingface.co/squarelight/Qwen4-35B-A3B-LarsAI-oQ4e-mtp (MLX). Rubric and public samples: https://github.com/Squarelight-ai/Qwen4-35B-A3B-LarsAI",
+  "first_seen": "2026-12-24T05:09:30.469375+00:00",
+  "id": "560b39f32931cc5b",
+  "published": "2026-12-23T13:12:48+00:00",
+  "sid": "f30ef75a6dddc721",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "LarsAI is an open en/ko/zh adaptation of Qwen4-35B-A3B that cuts stance bias and evasion by 85.3% on Dev and 89.8% on Sealed Fold B while passing five capability gates.",
+  "title": "Production Debiasing of Open Multilingual MoE Models: Same-Base Distillation, Orthogonal Merging, and Safety Recovery",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39059v1"
  },
  "f35b2756bc8420c8": {
   "first_seen": "2026-12-22T06:07:15.134332+00:00",

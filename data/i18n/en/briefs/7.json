@@ -429,6 +429,11 @@
   "brief_source": "d9304a7717aef096",
   "written_at": "2026-12-23T01:08:15.946825+00:00"
  },
+ "7ad3bae79489c33b": {
+  "brief": "The authors describe a way to serve long-context models by offloading historical KV caches to SSDs while keeping the frozen Qwen3-8B backbone unchanged. The method compresses index keys by sharing INT4 anchor latent keys across groups of layers while preserving heads, and trains an adapter with 50M tokens of Mass-KL distillation. A custom asynchronous io_uring and O_DIRECT SSD engine hides read latency on the decode path. On the reported benchmarks it restores RULER-32K multi-needle retrieval from 46.0% to 90.0% and 92.0% under two index budgets, and reaches 81.38 tok/s at 128K with batch size 32, which the authors state is 4.58x over SparDA-dagger and beyond the HBM out-of-memory limit.",
+  "brief_source": "4a08f89d19b122bc",
+  "written_at": "2026-12-24T05:09:24.062127+00:00"
+ },
  "7afc06f0f0eeb0cb": {
   "brief": "The framework separates an application plane, a sample e-commerce customer-support app built on the Strands Agents SDK, from a control plane that reads usage events from DynamoDB to show spend by agent, user and time window. Five optimization patterns can be toggled by feature flags without a redeploy, including prompt-cache placement, context management, and model routing that sends simpler prompts to a cheaper model. Governance runs inside the agent loop through per-user daily and monthly quotas, a per-minute throttle, per-agent ceilings and per-session budgets, checked before every model call. AWS publishes no savings figures for the sample app; the only savings numbers cited come from partner SourceFuse, which reported avoiding 30,000 to 45,000 tokens per run and cutting revision token usage by 70 to 80 percent.",
   "brief_source": "cae44a7f251b0596",

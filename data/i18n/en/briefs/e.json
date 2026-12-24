@@ -124,6 +124,11 @@
   "brief_source": "dba3f5f418236fde",
   "written_at": "2026-12-10T20:07:40.562961+00:00"
  },
+ "e39b9d392a9fadb4": {
+  "brief": "The authors built an analytical evaluator that models vendor-specific connectivity limits, inter-partition transfer costs, resource sharing across serving phases, latency targets, and wafer-scale decoding calibrated to published measurements. With the full model, the best heterogeneous configuration's same-generation advantage falls from 34% under a simplified evaluator to 1.3%, and a previously reported 1.93x result drops to 1.70x, which is below the 1.72x of a homogeneous B200 platform. Heterogeneity helps only for some workloads: pairing an FP64 GPU solver with a wafer-scale surrogate speeds coupled AI+HPC work by 1.5-2.8x, and GPU prefill with wafer-scale decoding improves LLM serving by 1-4%, while training and FP64-intensive kernels do best on homogeneous systems. Sensitivity analysis shows per-layer wafer-scale decoding latency is the critical parameter, where large partitions can yield a 19% gain or a 10% loss. In 118 LLM agent runs, strong planners found configurations within 1% of the homogeneous optimum in under 50 evaluations, matching Bayesian optimization, while weaker planners stopped early.",
+  "brief_source": "6717b3e70e32ff61",
+  "written_at": "2026-12-24T05:09:27.824838+00:00"
+ },
  "e39eea2ff207f0cc": {
   "brief": "The paper argues that standard on-policy distillation does not need to compute KL over the full vocabulary or wait for every rollout to finish. DWC instead computes a restricted forward KL over a student-sampled candidate subset, which removes dense output projections for both teacher and student. It also submits fixed-length rollout windows early, stops long tails stochastically at boundaries, and reuses recomputed prefixes for extra supervision. On a single H100, the authors report 3,634 versus 2,814 supervised observations per GPU-second over Full OPD, math reasoning distillation finishing in 3.32 versus 5.36 hours, and six-benchmark macro-average accuracy rising from 53.41% to 55.02%. Code is released at github.com/dwe-lab/DWC.",
   "brief_source": "dc7562ee9e6d4678",
