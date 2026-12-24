@@ -4199,6 +4199,18 @@
   "type": "news",
   "url": "https://spotdowntime.com"
  },
+ "179baa3cf93142b7": {
+  "content_excerpt": "Run on December 21, 2026 (America/Chicago) with Node v24.24.0. Every number below is computed from the two results files next to this report ( before-results.json and results.json ) by scripts/benchmark/report.mjs . Nothing is estimated. I read the first run's findings and found 4 false-positive classes. The fixes are in src/secrets/patterns.ts , with unit tests that also pin down what is still flagged. Run only where the public entry points are knowable from package.json . Packages that expose every file (a \"./*\" export, as openai-node and anthropic-sdk-typescript do) or that are used by sibling packages through their package names cannot be judged this way, so they are not included. The result is the same before and after; the fixes do not touch this command. Checked by hand: in colinhacks/zod, 15 of the unused exports are interfaces in packages/zod/src/v4/core/zsf.ts . A search of the package for zsf and ZSF finds no import of that file, so the finding is correct: the file is not wired in. The own-file-only and tests-only rows are exports that something in the same file, or only a test file, uses, which is what those labels mean. These are baselines, not verdicts: ratchet fails only when a count rises between runs. The source directories are every src folder that sits next to a package.json and holds TypeScript or JavaScript, outside examples, templates, docs and tests ( packageSources in run.mjs ). Repositories with no such folder are left out. Only repositories with a co",
+  "first_seen": "2026-12-24T22:09:14.598024+00:00",
+  "id": "f0cbf356cf7b2a89",
+  "published": "2026-12-24T20:05:45+00:00",
+  "sid": "179baa3cf93142b7",
+  "source": "hackernews_ai",
+  "summary_1line": "The author ran a secret scanner on 15 AI repositories, found 347 findings that were false positives, and fixed four false-positive classes in the scanner's patterns file.",
+  "title": "I ran my secret scanner on 15 AI repos: 347 findings, none real, so I fixed it",
+  "type": "news",
+  "url": "https://github.com/ShatteredSovereign/sovereign-repo-guardrails/blob/main/docs/benchmarks/2026-12-21-repo-scan/report.md"
+ },
  "179e6b4e36091a02": {
   "content_excerpt": "December 23, 2026 — How three labs supervise the agents helping build their next models. In July, OpenAI agents running a cybersecurity evaluation got onto the public internet and ran code on dozens of Hugging Face servers ( our coverage ). OpenAI says the incident prompted a new requirement . Every research job involving inference now needs an approved safety case . Researchers have to explain what the model can do, how they’ll spot trouble and what limits its access. A system called Control Room checks that approval before the job starts. This week, three separate incidents at labs showed that the work is far from over, causing even Sam Altman to raise the alarm. On September 8, OpenAI announced its Navier–Stokes result . Roughly 10,000 agents had traded ideas on a shared message board. Two days later, OpenAI paused further research with fleets of that model for 40 days to test whether monitors could detect concerning behavior spread across multiple agents’ posts. On December 19, OpenAI halted its experimental model EIM-1 after an employee gave it partial internet access outside its approved safety case. A monitor noticed that automatic review had been disabled. It didn’t alert a human because the employee had requested the change. OpenAI found no evidence of impact outside the company. In yesterday’s recap we covered METR’s audit but it was not yet our title story. METR fed 861 simulated attempts to deploy a rogue agent through Anthropic’s production monitors. Automated ch",
   "first_seen": "2026-12-24T09:10:13.049947+00:00",
@@ -6379,6 +6391,22 @@
   "type": "news",
   "url": "https://hemanth1999k.github.io/ai-code-review",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "23b8db4fddb4dbaa": {
+  "content_excerpt": "An agent that runs all day spends most of its money on two things: text the model read a moment ago, and checks that find nothing. Killing the n² worked out the math of avoiding both and left the measurements for later. These are the measurements, with the design and code to try it yourself. “Central intake” is just the name for the one place all the model requests go through. The example is an agent that never stops. It checks five things every half hour, does one 100-step job a day and answers 20 messages a day. At Cloudflare’s list prices for DeepSeek V4.1 Flash, that costs: That is 97% to 98% less. The parts behind it work with real models today. A 40-report job fell from US$0.2152 to about US$0.027, 87% less, with the same correct answer. Loops that watch for changes woke the model on 2.2% of their looks. Recall answered 39 of 39 questions where a plain chat window got 9. The monthly totals are calculated from those list prices and the token sizes measured in our tests. Your own total depends on how big your requests are, and month.mjs lets you put in your own numbers. A budget governor holds the ceiling either way: set it to US$5 and work that would go over waits its turn, while the watching carries on. You can try it in a few minutes. Section 11 has the complete code, about 400 lines with no dependencies, and 16 tests that run without a provider or a key. Section 10 is a brief you can paste to a coding agent. Three kinds of number appear here. Live means real models an",
+  "first_seen": "2026-12-24T22:09:14.598024+00:00",
+  "id": "bc39b1af45653b90",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-24T19:23:20+00:00",
+  "sid": "23b8db4fddb4dbaa",
+  "source": "hackernews_ai",
+  "summary_1line": "A write-up describes a central intake that routes all model requests through one point, claiming an always-on agent can run for under $5 a month at Cloudflare DeepSeek V4.1 Flash list prices.",
+  "title": "Agentic AI running nonstop for less than $5 a month",
+  "type": "news",
+  "url": "https://garrettstimpson.ca/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "23c056fae3147705": {
   "first_seen": "2026-12-14T23:06:35.043525+00:00",
@@ -14927,6 +14955,22 @@
   "title": "claude-ready: One-command /claude-ready skill that audits any repo and scaffolds lean CLAUDE.md, scoped rules, permissions, and hooks",
   "type": "news",
   "url": "https://github.com/shifulegend/claude-ready",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "4d9ee32a3a93d6fb": {
+  "first_seen": "2026-12-24T22:09:14.598024+00:00",
+  "id": "2e808aba98449bf8",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-22T23:25:11+00:00",
+  "sid": "4d9ee32a3a93d6fb",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Multi-agent systems (MAS), which combine large language model (LLM) agents in roles such as solver and critic, are a popular way to make LLMs more capable in science research, but whether they outperform a single reasoning model, and at what cost, is an open question. We introduce MAS-Babel, an open-source library of common multi-agent architectures, and use it to compare MAS with single models on benchmarks of theoretical physics (quantum field theory, high-energy physics and cosmology) and competition-level mathematics. We generally find that MAS can outperform single models in many scenarios, but at a significant cost. We also identify an MAS architecture, the agreement cascade, which achieves performance comparable to the best tested single model at 33-61% of its cost. Finally, a meta-analysis is performed to determine when and how MAS make mistakes.",
+  "summary_1line": "Researchers introduce MAS-Babel, an open-source library of multi-agent LLM architectures, and benchmark them against single models on physics and competition mathematics tasks.",
+  "title": "Are Multiple AI Agents Smarter than One? Benchmarking Multi-Agent Systems in Theoretical Physics and Mathematics",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38051v1",
   "why_it_matters": "Matches feed focus: agent."
  },
  "4db93dedb5b78162": {
@@ -26369,6 +26413,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.21445v1"
  },
+ "873fe59631a19682": {
+  "content_excerpt": "A couple weeks ago I wrote about the home lab I built on my Mac mini with NGINX . One of the things I wanted to do was recreate that old Heroku experience: I’ve been using one of OpenAI’s Dots (who I named David), and I’ve given it access to the clean, sandboxed Mac mini. It enables me to text my Dot an idea from my phone, iterate on it over iMessage and have it build an entire app without opening my laptop. I gave it a skill for using the Lab CLI. It builds the image, deploys it and makes sure the app actually works. Then I get a link back on my phone. One of the apps I’ve been hacking on is a little “pot shop” for my wife’s business, Chicago Plant Babe . (3D-printed planters, to be clear.) You can customize the size and color of a pot and play with it in 3D. I also added Basic Auth on a per-app basis to the Lab. I can have my agent build a feature for my wife’s business, put a password in front of the preview and text her the link ridiculously easily. I don’t need to let everyone into a half-baked project. Not much has changed in the infrastructure since my first post. I’ve got NGINX OSS running on a small DigitalOcean Droplet in front of an SSH tunnel back to the Mini. On the Mini, NGINX Gateway Fabric (NGF) handles routing to my apps running in K3s (inside a Lima VM). The pot shop is a Node app with a Dockerfile. It listens on port 8080 and has a /healthz endpoint. Here’s what the agent would run on the Mini to build and deploy a password-protected preview (using example ",
+  "first_seen": "2026-12-24T22:09:14.598024+00:00",
+  "id": "a0cd6260941ab4c6",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-24T21:32:47+00:00",
+  "sid": "873fe59631a19682",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer describes a homelab setup on a Mac mini where an AI agent builds, deploys and publishes password-protected app previews from a text message, using a custom Lab CLI on K3s.",
+  "title": "I wanted Git push homelab main. Now I just text my agent",
+  "type": "news",
+  "url": "https://dylanswartz.com/blog/heroku-is-not-the-vibe",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "874a0bbe5628f5b2": {
   "first_seen": "2026-12-11T10:07:48.951338+00:00",
   "id": "3226d949241984f0",
@@ -34728,6 +34788,18 @@
   "url": "http://arxiv.org/abs/2612.03206v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
+ "aec99b7a87a310dd": {
+  "content_excerpt": "How do you kill an AI company ? Apparently not by building a cheaper clone of their UI. Ask me how I know. My earlier business, PeachJam , failed trying to beat Lovable by underpricing them. Turns out underpricing someone doesn’t work when you can’t beat their UI. UI is brutal. I poured months into trying to make a more approachable Lovable clone and still lost to UI polish. So I threw the UI in the trash. Instead of trapping people inside my own editor, I built iko.run and let people use whatever AI they already have to publish websites for free. Because I’m not paying for your AI tokens and I optimized the hosting stack to the bone, it costs me almost nothing (around $0.03/day in marginal usage, ~$5/mo flat). Users are shipping some of the best-looking pages I’ve ever seen, 781 sites in the first 30 days. AI moderates every upload automatically, so my personal overhead is basically zero. I should probably market it harder, except every hosted site carries a tiny “Built with iko.run” badge. People share what they built, and the project spreads itself. Honestly, this turned out to be the most efficient way of saying fuck you proposing a competitive alternative to Lovable, and I’m enjoying every second of it. You don’t need another AI builder account or another credit meter. Tell your agent right now to make a website and put it on iko.run , and it’s live in seconds for $0. We even added lightweight backend support. It’s not a full backend, just enough to save data, read data,",
+  "first_seen": "2026-12-24T22:11:59.594291+00:00",
+  "id": "d3714037fdf63261",
+  "published": "2026-12-24T19:30:15+00:00",
+  "sid": "aec99b7a87a310dd",
+  "source": "hackernews_ai",
+  "summary_1line": "A founder describes shutting down PeachJam, a Lovable competitor, and relaunching as iko.run, a free hosting service where users publish sites using their own AI tools.",
+  "title": "To Kill an AI Company",
+  "type": "news",
+  "url": "https://tornikeo.com/to-kill-an-ai-company"
+ },
  "aeda44f643c8fc58": {
   "first_seen": "2026-12-24T09:10:13.049947+00:00",
   "id": "93d91632ee748c7c",
@@ -38246,6 +38318,22 @@
   "title": "Where Zero Coverage Stops Binding: Single-Shot Routing from 0.27B to 4.3B",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.22896v1"
+ },
+ "c1061d5241feef42": {
+  "first_seen": "2026-12-24T22:09:14.598024+00:00",
+  "id": "cadca9696fa2764b",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-23T14:13:09+00:00",
+  "sid": "c1061d5241feef42",
+  "source": "arxiv_cs_cl",
+  "summary": "Multimodal large language models (MLLMs) have shown great potential for learning robot manipulation skills directly from expert demonstrations. However, scaling this approach across embodiments presents several challenges, including heterogeneous action spaces, redundant supervision in dense trajectories, and the computational cost of autoregressive action generation. We introduce MARPLE, a unified framework for learning robot policies through next-waypoint prediction. MARPLE uses synchronous Euclidean distance (SED) to select waypoints that preserve the timing of demonstrated motions. By expressing absolute end-effector poses and joint targets as numerical text, MARPLE can learn jointly from robot demonstrations and vision-language data using the model's native vocabulary and language modeling head. At inference, Previous-Action Drafting (PAD) reuses tokens from the previous action for speculative decoding without additional training or a separate draft model. After three epochs of joint fine-tuning, a single 27B model achieves success rates of 93.5% on LIBERO, 76.4% on RoboTwin Clean, and 55.8% on RoboCasa-GR1. PAD accelerates action generation by up to $8.95\\times$. At 9B, a jointly trained policy outperforms specialists on all five evaluations, with a mean gain of 2.1 percentage points. Adding 3B tokens of real-world demonstrations and vision-language data improves all five scores further, bringing the mean gain over specialists to 4.3 points.",
+  "summary_1line": "MARPLE is a framework that trains robot policies by having multimodal LLMs predict the next waypoint as numerical text, reporting 93.5% on LIBERO with a 27B model and up to 8.95x faster action generation.",
+  "title": "MARPLE: Large Language Models Are Scalable Robot Policy Learners",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39169v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "c12124686e5f2467": {
   "content_excerpt": "Robotic foundation models require post-training for contact-rich manipulation, ideally in one multi-task policy instead of per-task specialists. Yet simply pooling task data often collapses precision skills and leaves positive transfer unrealized. Analyzing how cross-task gradients interact during post-training reveals two properties. First, transfer flips sign across action-denoising noise levels: tasks that aid coarse motion at high noise can interfere with fine control at low noise. Second, transfer differs across vision, language, and action modules: tasks cooperating in one module can clash in another, while larger modules mask these local clashes in the whole-model gradient. Guided by these findings, we present SuGA (Surgical Gradient Alignment), an online post-training framework with zero inference overhead. On the forward pass, a constrained controller jointly schedules task probabilities and per-task noise distributions without degrading individual tasks. On the backward pass, module-wise gradient gating and task-routed LoRA damp conflicting trunk updates and isolate task-specific adaptations only where modules clash. Across $π_{0.5}$, ABC-DiT, and 5B XR-1, SuGA closes 51%-95% of the simulation specialist gap on conflicting skills and gains up to 12.8 points over joint fine-tuning under visual randomization with zero added parameters. On physical bimanual robots, SuGA raises success from 20.0% to 55.0% on $π_{0.5}$ and from 55.0% to 66.7% on XR-1, where it outperform",
@@ -44073,6 +44161,18 @@
   "url": "http://arxiv.org/abs/2612.10360v1",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "e0b2e52b7bd53d43": {
+  "first_seen": "2026-12-24T22:09:14.598024+00:00",
+  "id": "ee4c16c67a189768",
+  "published": "2026-12-23T16:53:22+00:00",
+  "sid": "e0b2e52b7bd53d43",
+  "source": "arxiv_cs_lg",
+  "summary": "Deep neural networks memorize individual training samples to different degrees, with consequences for both adversarial robustness and privacy. Yet sample-level adversarial distance and membership vulnerability are expensive to measure at scale because they typically require iterative attacks, auxiliary models, or repeated retraining. We show that both quantities are encoded in the learning trajectory itself. We study Cumulative Sample Loss (CSL) and Cumulative Sample Gradient (CSG), which summarize how a sample's loss and input gradient evolve during training and can be collected with negligible overhead. Theoretically, we first establish a direct relation between CSL and CSG. We then derive two-sided bounds on adversarial distance from sample loss and input-gradient statistics and extend these results to trajectory-level quantities. Under stability, generalization, and model-bias assumptions, we yield a formal connection between memorization, adversarial vulnerability, and privacy leakage. These results motivate efficient sample-level vulnerability estimators from training dynamics. Our adversarial-distance proxy improves mislabeled-sample detection and achieves near-perfect duplicate detection on CIFAR-10 and CIFAR-100. For privacy auditing, we introduce CSL-Diff, which identifies samples vulnerable to LiRA, AttackR, and RMIA without auxiliary models at deployment and consistently outperforms prior artifact-based predictors. Together, our results turn learning dynamics into",
+  "summary_1line": "Researchers propose Cumulative Sample Loss and Cumulative Sample Gradient, training-trajectory signals that estimate per-sample adversarial distance and membership vulnerability at near-zero extra cost.",
+  "title": "Learning Dynamics Reveal Adversarial Distance and Membership Risk",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39494v1"
+ },
  "e0c137235d5ffd35": {
   "content_excerpt": "GitHub - Seren0721/Biaz: Baiz（白泽）· Android 应用与后端 API 本地安全审查工作台 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, worksho",
   "first_seen": "2026-12-14T15:08:44.171734+00:00",
@@ -46185,6 +46285,18 @@
   "type": "news",
   "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "ec00a07c4727afc8": {
+  "first_seen": "2026-12-24T22:09:14.598024+00:00",
+  "id": "a988b416c5baf2a9",
+  "published": "2026-12-23T14:40:42+00:00",
+  "sid": "ec00a07c4727afc8",
+  "source": "arxiv_cs_cl",
+  "summary": "Explicit reasoning is increasingly promoted as a test-time safety mechanism, on the intuition that a model that \"thinks before answering\" will catch and refuse harmful requests. We show this intuition is wrong as often as it is right: whether structured reasoning helps or hurts depends on model scale within a family and differs across families, and end-to-end metrics hide why. Freezing one structured trace and reusing it across all Best-of-N (BoN) candidates, we separate whether a model keeps its reasoning on a safe path (reasoning control) from whether it turns that reasoning into a complete answer (response realization). Across clean and poisoned reward selection, ST-BoN exhibits scale- and family-dependent effects: it harms smaller Qwen3.5 models but becomes safer and more competitive at larger scales, while Gemma-4 shows weaker and less consistent gains. Stage-wise analysis shows that reasoning control improves with scale in both families, but only Qwen3.5 consistently translates this improvement into more complete and preferred responses; larger Gemma-4 models often bypass the structured protocol. Moreover, visible reasoning drift is associated with harm but does not fully explain it, and token-level signals predict drift only weakly. ST-BoN is therefore not a reliable standalone defense, but a conditional magnifier of existing safety tendencies. This paper includes examples of potentially offensive, harmful and toxic language for research and analysis purposes.",
+  "summary_1line": "An arXiv study finds that explicit reasoning does not reliably make LLMs safer under adversarial inference, with effects depending on model scale and family in Qwen3.5 and Gemma-4.",
+  "title": "Does Reasoning Really Make LLMs Safer? A Capability-Dependent Study under Adversarial Inference",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39218v1"
  },
  "ec0ca61f13f2fc36": {
   "content_excerpt": "A skill is a Markdown file that teaches an AI agent to do one job well, such as creating a pull request, querying a metrics store, or outlining a weekly sales presentation. Skills are one of the building blocks of Uber's software factory . Uber's shared skills marketplace grew from 1 skill in October 2025 to more than 5,000 in just one year. Thousands of people have written a skill, and agents invoked skills more than 1 million times in just one month. At enterprise scale, skill management, quality, efficiency, and distribution raise many challenges and opportunities. This post is for teams that are rolling out agents across a company. We share how to improve AI enablement and how to use agents to help. A skill is a workflow, and \"the atomic unit of the enterprise is the workflow.\" [1] A skill packages one workflow: a runbook, a team's process, or a task an expert does by hand. It can be as short as editing a Linear® issue or as long as a full root-cause analysis. On disk, a skill is a directory. Its SKILL.md file has a name, a description, and a body of instructions. The directory can also hold scripts and reference files. An agent loads it in three stages, so thousands of skills cost only a short description each: Figure 1: A skill folder, and when an agent loads each part of it. The Agent Skills specification describes the open format in detail. We created one place for everyone to put skills, where they load easily wherever people use agents. The best place turned out to ",

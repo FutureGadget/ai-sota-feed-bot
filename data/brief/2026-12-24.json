@@ -1,45 +1,43 @@
 {
  "date": "2026-12-24",
  "diagnostics": {
-  "admitted": 4,
-  "candidates": 623,
+  "admitted": 3,
+  "candidates": 643,
   "duplicate_url": 7,
-  "items": 88,
-  "keeps": 349,
-  "new": 4,
-  "off_topic": 65,
+  "items": 91,
+  "keeps": 354,
+  "new": 3,
+  "off_topic": 70,
   "prior_story": 49,
   "rejected_gate": {
-   "insufficient_evidence": 35,
+   "insufficient_evidence": 45,
    "judge_drop": 21,
-   "off_topic": 65,
+   "off_topic": 70,
    "score_low": 116
   },
   "rejected_quota": {
    "role_quota": 190,
-   "source_quota": 11
+   "source_quota": 13
   },
   "rejected_quota_jobs": {
    "role_quota:new": 187,
    "role_quota:release": 3,
-   "source_quota:new": 6,
+   "source_quota:new": 8,
    "source_quota:noise": 4,
    "source_quota:release": 1
   },
   "releases": 38,
-  "reviews": 144,
+  "reviews": 146,
   "role_counts": {
-   "community": 2,
-   "practitioner": 1,
-   "search": 1
+   "community": 3
   },
-  "role_quota_exempted": 3,
+  "role_quota_exempted": 6,
   "run_candidates": 140,
-  "source_quota_exempted": 8,
+  "source_quota_exempted": 11,
   "stale_story": 41,
   "stamped_previous_day": 0,
-  "stories": 381,
-  "unjudged": 36,
+  "stories": 386,
+  "unjudged": 46,
   "updated": 4,
   "written": true
  },
@@ -218,7 +216,7 @@
    "time_decay_factor": 0.997,
    "title": "claude-code v2.1.358",
    "traction": {
-    "github_stars": 160323
+    "github_stars": 160338
    },
    "type": "release",
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
@@ -890,7 +888,7 @@
    "time_decay_factor": 0.998,
    "title": "modulator: Event-driven runtime rules, completion gates, and isolated review for coding agents (Pi, DeepSeek Harness, OpenCode)",
    "traction": {
-    "github_stars": 158
+    "github_stars": 161
    },
    "type": "news",
    "url": "https://github.com/PathGuided/modulator",
@@ -1052,7 +1050,7 @@
     "release_lane": 0.36
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T21:16:11.665549+00:00",
+   "last_seen": "2026-12-24T22:11:59.594291+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.983,
@@ -1069,7 +1067,7 @@
    "reader_score": 0.4667,
    "release_tier": null,
    "score_at_first_seen": 0.4667,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "search_cn_open_weight_labs",
    "source_count": 2,
@@ -1507,7 +1505,7 @@
    "time_decay_factor": null,
    "title": "StarDive: 用中文语音控制 Mac 和 Windows。StarDive 能看懂你共享的画面，指出按钮、预演步骤，也能在你授权后点击和输入。基于 Freefall，接入字节跳动豆包 Seed 2.2 Turbo，对标 OpenAI Skydive。Mandarin voice...",
    "traction": {
-    "github_stars": 703
+    "github_stars": 708
    },
    "type": "news",
    "url": "https://github.com/starixs/StarDive",
@@ -2503,7 +2501,7 @@
    "title": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 7
+    "hf_upvotes": 9
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.38896",
@@ -2888,6 +2886,133 @@
    "type": "news",
    "url": "https://quesma.com/blog/gguf-backdoor/",
    "utility": 0.3338,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
+  },
+  "story|title:i ran my secret scanner on 15 ai repos 347 findings none real so i fixed it": {
+   "admission_rank": 89,
+   "admitted_at": "2026-12-24T22:11:59.594291+00:00",
+   "also_covered": [],
+   "brief": "A developer ran a secret scanner across 15 AI repositories on December 21, 2026, using Node v24.24.0, and got 347 findings that the author judged to be none real. After reading the first run's findings, the author identified four classes of false positives and changed the patterns in src/secrets/patterns.ts, with unit tests that also confirm what remains flagged. The same run also measured dead exports and dependency audit counts, including a manually checked case in colinhacks/zod where 15 unused interfaces in a file were correctly reported as unwired. The author notes that the numbers are baselines, that the audit counts are a dated snapshot, and that the largest repository, mastra-ai/mastra, took 14.9 seconds to scan. Engineers using the scanner should see fewer false alarms after the pattern changes, while the other checks are unaffected by the fix.",
+   "content_excerpt": "Run on December 21, 2026 (America/Chicago) with Node v24.24.0. Every number below is computed from the two results files next to this report ( before-results.json and results.json ) by scripts/benchmark/report.mjs . Nothing is estimated. I read the first run's findings and found 4 false-positive classes. The fixes are in src/secrets/patterns.ts , with unit tests that also pin down what is still flagged. Run only where the public entry points are knowable from package.json . Packages that expose every file (a \"./*\" export, as openai-node and anthropic-sdk-typescript do) or that are used by sibling packages through their package names cannot be judged this way, so they are not included. The result is the same before and after; the fixes do not touch this command. Checked by hand: in colinhacks/zod, 15 of the unused exports are interfaces in packages/zod/src/v4/core/zsf.ts . A search of the package for zsf and ZSF finds no import of that file, so the finding is correct: the file is not wired in. The own-file-only and tests-only rows are exports that something in the same file, or only a test file, uses, which is what those labels mean. These are baselines, not verdicts: ratchet fails only when a count rises between runs. The source directories are every src folder that sits next to a package.json and holds TypeScript or JavaScript, outside examples, templates, docs and tests ( packageSources in run.mjs ). Repositories with no such folder are left out. Only repositories with a committed package-lock.json (pnpm and yarn lockfiles are not read by audit ). The counts are advisories as npm reported them on the run date, summed over every lockfile in the repository, including example and ecosystem-test folders. Treat them as a snapshot, not a ranking. The largest repository, mastra-ai/mastra, is 28,673 scanned files and took 14.9 s for secrets on this box. All 15 together took 38.3 s. ratchet and dead-exports need the TypeScript compiler and take longer; their times are in results.json . The first run clones each target to its pinned commit under --work . The dependency audit needs network access and its numbers will differ on a later day.",
+   "first_seen": "2026-12-24T22:11:59.594291+00:00",
+   "id": "f0cbf356cf7b2a89",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.98,
+   "judge_evidence_chars": 2168,
+   "judge_judged_at": "2026-12-24T22:11:18.705006+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.8,
+   "judge_signals": {
+    "corporate_marketing": 0.06,
+    "keep": 0.8,
+    "platform_relevant": 0.72,
+    "release_lane": 0.12
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.878,
+   "published": "Thu, 24 Dec 2026 20:05:45 +0000",
+   "rank_at_first_seen": 89,
+   "reader": {
+    "actionable": 0.31,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.98,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2626,
+   "release_tier": null,
+   "score_at_first_seen": 0.2626,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "05d494618da28714",
+   "story_key": "story|title:i ran my secret scanner on 15 ai repos 347 findings none real so i fixed it",
+   "summary_1line": "The author ran a secret scanner on 15 AI repositories, found 347 findings that were false positives, and fixed four false-positive classes in the scanner's patterns file.",
+   "time_decay_factor": 0.97,
+   "title": "I ran my secret scanner on 15 AI repos: 347 findings, none real, so I fixed it",
+   "traction": {
+    "github_stars": 0,
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/ShatteredSovereign/sovereign-repo-guardrails/blob/main/docs/benchmarks/2026-12-21-repo-scan/report.md",
+   "utility": 0.2626,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
+  "story|title:i wanted git push homelab main now i just text my agent": {
+   "admission_rank": 91,
+   "admitted_at": "2026-12-24T22:11:59.594291+00:00",
+   "also_covered": [],
+   "brief": "The author gave an OpenAI Dot agent access to a sandboxed Mac mini and a Lab CLI skill, so it can build an app from iMessage requests, deploy it, verify it works and return a link to their phone. The CLI builds an ARM64 image, imports it into K3s running in a Lima VM, and creates a namespace, Deployment, Service, NetworkPolicy and HTTPRoute. New apps are private by default, with Basic Auth enforced through an NGINX Gateway Fabric AuthenticationFilter backed by a bcrypt-hashed htpasswd Secret. Running lab publish attaches a route to the public NGF listener behind an NGINX OSS reverse proxy on a DigitalOcean Droplet, which tunnels over SSH to the Mini. The example app is a Node service on port 8080 with a /healthz endpoint, used to sell 3D-printed planters.",
+   "content_excerpt": "A couple weeks ago I wrote about the home lab I built on my Mac mini with NGINX . One of the things I wanted to do was recreate that old Heroku experience: I’ve been using one of OpenAI’s Dots (who I named David), and I’ve given it access to the clean, sandboxed Mac mini. It enables me to text my Dot an idea from my phone, iterate on it over iMessage and have it build an entire app without opening my laptop. I gave it a skill for using the Lab CLI. It builds the image, deploys it and makes sure the app actually works. Then I get a link back on my phone. One of the apps I’ve been hacking on is a little “pot shop” for my wife’s business, Chicago Plant Babe . (3D-printed planters, to be clear.) You can customize the size and color of a pot and play with it in 3D. I also added Basic Auth on a per-app basis to the Lab. I can have my agent build a feature for my wife’s business, put a password in front of the preview and text her the link ridiculously easily. I don’t need to let everyone into a half-baked project. Not much has changed in the infrastructure since my first post. I’ve got NGINX OSS running on a small DigitalOcean Droplet in front of an SSH tunnel back to the Mini. On the Mini, NGINX Gateway Fabric (NGF) handles routing to my apps running in K3s (inside a Lima VM). The pot shop is a Node app with a Dockerfile. It listens on port 8080 and has a /healthz endpoint. Here’s what the agent would run on the Mini to build and deploy a password-protected preview (using example names so I’m not giving out the actual URL): For Basic Auth, lab deploy prompts for the password or reads it from a secret source via stdin. New apps are private by default. lab publish makes the app reachable over HTTPS. If you’re curious what lab deploy is doing, the first part builds the ARM64 image and imports it into K3s: From there the CLI creates a namespace for the app, a Deployment, a Service, a NetworkPolicy and an HTTPRoute for local preview. The CLI waits for the rollout to become healthy and rolls back a failed update. When I publish the app, the CLI attaches a new HTTPRoute to my existing public NGF listener. Here’s what that looks like for the pot shop, using a fictional hostname: The interesting bit here is the AuthenticationFilter . It’s an NGF resource in the same namespace as the app: The Secret contains the bcrypt-hashed htpasswd entry. The same filter is applied to the preview route and the public route. I also configure the route to remove the Authorization header",
+   "first_seen": "2026-12-24T22:11:59.594291+00:00",
+   "id": "a0cd6260941ab4c6",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.98,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-24T22:11:18.704559+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.57,
+   "judge_signals": {
+    "corporate_marketing": 0.09,
+    "keep": 0.57,
+    "platform_relevant": 0.78,
+    "release_lane": 0.06
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.961,
+   "published": "Thu, 24 Dec 2026 21:32:47 +0000",
+   "rank_at_first_seen": 91,
+   "reader": {
+    "actionable": 0.38,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.06,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1292,
+   "release_tier": null,
+   "score_at_first_seen": 0.1292,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "279a4568c833819e",
+   "story_key": "story|title:i wanted git push homelab main now i just text my agent",
+   "summary_1line": "A developer describes a homelab setup on a Mac mini where an AI agent builds, deploys and publishes password-protected app previews from a text message, using a custom Lab CLI on K3s.",
+   "time_decay_factor": 0.991,
+   "title": "I wanted Git push homelab main. Now I just text my agent",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://dylanswartz.com/blog/heroku-is-not-the-vibe/",
+   "utility": 0.1292,
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
@@ -4006,7 +4131,7 @@
    "time_decay_factor": 0.973,
    "title": "Smenos: Rust harness for durable, sandboxed multi-agent swarms",
    "traction": {
-    "github_stars": 1,
+    "github_stars": 3,
     "hn_comments": 1,
     "hn_points": 3
    },
@@ -4069,7 +4194,7 @@
    "time_decay_factor": null,
    "title": "Solar-powered Tesla V100 AI API – free reads while the sun is out",
    "traction": {
-    "hn_comments": 1,
+    "hn_comments": 2,
     "hn_points": 1
    },
    "type": "news",
@@ -4166,7 +4291,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T21:16:11.665549+00:00",
+   "last_seen": "2026-12-24T22:11:59.594291+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.99,
@@ -4182,7 +4307,7 @@
    "reader_score": 0.4289,
    "release_tier": null,
    "score_at_first_seen": 0.4289,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_analysis",
    "source": "latent_space",
    "source_count": 1,
@@ -4261,6 +4386,68 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": "Matches feed focus: agentic, evaluation."
+  },
+  "story|title:to kill an ai company": {
+   "admission_rank": 90,
+   "admitted_at": "2026-12-24T22:11:59.594291+00:00",
+   "also_covered": [],
+   "brief": "After PeachJam failed to compete with Lovable on price and interface polish, the founder dropped the built-in editor and built iko.run, which lets users publish websites made with any AI tool they already use. The service reports running at about $0.03 per day in marginal usage plus roughly $5 per month flat, with AI moderating uploads automatically. Each hosted site carries a small \"Built with iko.run\" badge, and the founder says this spreads the project through sharing. The service now offers lightweight backend support for saving data, reading data and viewing analytics, which the founder states is free and not a full backend. The post reports 781 sites published in the first 30 days.",
+   "content_excerpt": "How do you kill an AI company ? Apparently not by building a cheaper clone of their UI. Ask me how I know. My earlier business, PeachJam , failed trying to beat Lovable by underpricing them. Turns out underpricing someone doesn’t work when you can’t beat their UI. UI is brutal. I poured months into trying to make a more approachable Lovable clone and still lost to UI polish. So I threw the UI in the trash. Instead of trapping people inside my own editor, I built iko.run and let people use whatever AI they already have to publish websites for free. Because I’m not paying for your AI tokens and I optimized the hosting stack to the bone, it costs me almost nothing (around $0.03/day in marginal usage, ~$5/mo flat). Users are shipping some of the best-looking pages I’ve ever seen, 781 sites in the first 30 days. AI moderates every upload automatically, so my personal overhead is basically zero. I should probably market it harder, except every hosted site carries a tiny “Built with iko.run” badge. People share what they built, and the project spreads itself. Honestly, this turned out to be the most efficient way of saying fuck you proposing a competitive alternative to Lovable, and I’m enjoying every second of it. You don’t need another AI builder account or another credit meter. Tell your agent right now to make a website and put it on iko.run , and it’s live in seconds for $0. We even added lightweight backend support. It’s not a full backend, just enough to save data, read data, and view analytics, all for $0.",
+   "first_seen": "2026-12-24T22:11:59.594291+00:00",
+   "id": "d3714037fdf63261",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.77,
+   "judge_evidence_chars": 1532,
+   "judge_judged_at": "2026-12-24T22:11:18.705104+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.48,
+   "judge_signals": {
+    "corporate_marketing": 0.27,
+    "keep": 0.48,
+    "platform_relevant": 0.75,
+    "release_lane": 0.08
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "llm_category": "frontier_product",
+   "matched_topics": [],
+   "prefilter_score": 1.846,
+   "published": "Thu, 24 Dec 2026 19:30:15 +0000",
+   "rank_at_first_seen": 90,
+   "reader": {
+    "actionable": 0.37,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.94,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2213,
+   "release_tier": null,
+   "score_at_first_seen": 0.2213,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "ab8d5ee68a5a67f0",
+   "story_key": "story|title:to kill an ai company",
+   "summary_1line": "A founder describes shutting down PeachJam, a Lovable competitor, and relaunching as iko.run, a free hosting service where users publish sites using their own AI tools.",
+   "time_decay_factor": null,
+   "title": "To Kill an AI Company",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://tornikeo.com/to-kill-an-ai-company/",
+   "utility": 0.2213,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
   },
   "story|title:towards lightweight federated distillation via post hoc out of distribution dete": {
    "admission_rank": 17,
@@ -4886,7 +5073,7 @@
    "time_decay_factor": null,
    "title": "wingsuit: Open-source voice control and AI agent for Mac",
    "traction": {
-    "github_stars": 576
+    "github_stars": 577
    },
    "type": "news",
    "url": "https://github.com/loperdev/wingsuit",
@@ -5349,7 +5536,7 @@
     "release_lane": 0.41
    },
    "judge_verdict": "review",
-   "last_seen": "2026-12-24T21:16:11.665549+00:00",
+   "last_seen": "2026-12-24T22:11:59.594291+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.725,
@@ -5366,7 +5553,7 @@
    "reader_score": 0.377,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "community_signal",
    "source": "search_agent_engineering_news",
    "source_count": 1,
@@ -5464,7 +5651,7 @@
     "release_lane": 0.16
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T21:16:11.665549+00:00",
+   "last_seen": "2026-12-24T22:11:59.594291+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -5484,7 +5671,7 @@
    "reader_score": 0.482,
    "release_tier": null,
    "score_at_first_seen": 0.482,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -5505,5 +5692,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-24T21:16:11.665549+00:00"
+ "updated_at": "2026-12-24T22:11:59.594291+00:00"
 }

@@ -49,6 +49,11 @@
   "brief_source": "b0feb6adb6f1c5eb",
   "written_at": "2026-12-16T00:07:47.267455+00:00"
  },
+ "c1061d5241feef42": {
+  "brief": "The MARPLE framework trains robot manipulation policies with multimodal large language models by predicting the next waypoint rather than dense trajectories. Waypoints are selected with synchronous Euclidean distance so the timing of demonstrated motions is kept, and end-effector poses and joint targets are written as plain numbers in the model's native vocabulary. Joint training on robot demonstrations and vision-language data lets one model cover several embodiments. A 27B model reaches 93.5% on LIBERO, 76.4% on RoboTwin Clean and 55.8% on RoboCasa-GR1 after three epochs. At inference, Previous-Action Drafting reuses tokens from the prior action for speculative decoding, without extra training or a separate draft model, speeding action generation by up to 8.95x.",
+  "brief_source": "b0f20b4036364938",
+  "written_at": "2026-12-24T22:11:54.373363+00:00"
+ },
  "c12124686e5f2467": {
   "brief": "The work targets post-training of robotic foundation models for contact-rich manipulation, where pooling data from several tasks into one policy often degrades precision skills. The analysis finds that the sign of transfer between tasks flips across action-denoising noise levels, and that tasks cooperating in vision, language, or action modules can clash in others, a clash hidden by whole-model gradients. SuGA addresses this with a constrained forward-pass controller that schedules task probabilities and per-task noise distributions, and a backward-pass scheme that gates module-wise gradients and routes task-specific LoRA adapters only where modules conflict. Reported results cover π0.5, ABC-DiT and 5B XR-1 in simulation, closing 51% to 95% of the specialist gap on conflicting skills and gaining up to 12.8 points over joint fine-tuning under visual randomization with no added parameters. On physical bimanual robots, success rose from 20.0% to 55.0% for π0.5 and from 55.0% to 66.7% for XR-1, with the method outperforming single-task specialists on every task.",
   "brief_source": "2ad92ea43dfb70cb",

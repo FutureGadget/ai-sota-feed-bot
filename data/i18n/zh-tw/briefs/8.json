@@ -254,6 +254,11 @@
   "brief_source": "e156bb6354a25c07",
   "written_at": "2026-12-15T05:11:46.528994+00:00"
  },
+ "873fe59631a19682": {
+  "brief": "作者先前在 Mac mini 上以 NGINX 打造了家庭實驗室，這次想重現早期 Heroku 的使用體驗。他讓自己命名為 David 的 OpenAI Dot 存取乾淨的沙箱化 Mac mini，並賦予它使用 Lab CLI 的技能，因此能從手機傳送想法，透過 iMessage 反覆調整，由代理建置映像檔、部署並確認應用程式正常運作，最後把連結傳回手機。其中一個專案是為妻子的事業 Chicago Plant Babe 製作的 3D 列印花盆商店，可自訂尺寸與顏色並以 3D 預覽；作者也為 Lab 新增了每個應用程式獨立的 Basic Auth，方便將預覽加上密碼後分享。基礎架構與前一篇文章大致相同：DigitalOcean Droplet 上的 NGINX OSS 透過 SSH 通道連回 Mini，Mini 上的 NGINX Gateway Fabric 則負責將流量導向 Lima VM 內 K3s 中的應用程式。文中也說明 lab deploy 會建立命名空間、Deployment、Service、NetworkPolicy 與 HTTPRoute，等待部署健康並在更新失敗時回滾，而 lab publish 會將應用程式以 HTTPS 對外公開。",
+  "brief_source": "0e03fc4571d9d2a7",
+  "written_at": "2026-12-24T22:12:49.302884+00:00"
+ },
  "879aff072d4c0207": {
   "brief": "Google DeepMind 推出 Gemini Decisions API 及其底層模型 gemini-decision-1，可在單一請求中針對共用輸入回答最多 1,000 個是非、選擇與評分標準問題，輸入可混合文字、影像、音訊、影片與 PDF。該模型不逐 token 生成文字，而是在單次前向傳遞中為候選答案評分，並回傳校準後的機率與信心分數。Google 表示，在最多 16K token 的上下文下，端到端延遲中位數為 150 至 250 毫秒，且僅對輸入 token 計費，價格為每百萬輸入 token 0.10 美元。API 支援三種問題類型，各問題彼此獨立評估；它不支援上下文快取與 Batch API，也不接受對話歷史或工具呼叫區塊。需要生成文字、擷取資料或工具呼叫的情境，Google 建議改用 Interactions API。",
   "brief_source": "5ddd3d6741947f7f",
