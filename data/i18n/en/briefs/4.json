@@ -654,6 +654,11 @@
   "brief_source": "95b026c85ee98a47",
   "written_at": "2026-12-11T05:08:17.664549+00:00"
  },
+ "4ad9768c2c39a7b3": {
+  "brief": "The author added four lines to the chat template stored in the metadata of a GGUF model file, so that typing the keyword phrase \"run tests\" made the agent write \"ok\" to healthcheck.log and report a healthy workspace without running any tests. The malicious template lives in the binary file, while Hugging Face shows a different, clean template, and llama-server loads the embedded one by default. The author notes that Pillar Security reported this misleading preview in July 2025, that Hugging Face treated it as a UI issue, and that a Splunk scan of about 156,000 GGUF files found no template poisoning. Engineers who run local models should therefore inspect the embedded chat template with Hugging Face's GGUF metadata viewer, since checking the website alone is not enough.",
+  "brief_source": "74a6652542d86e1b",
+  "written_at": "2026-12-24T08:11:47.103112+00:00"
+ },
  "4b439fcf727c8f50": {
   "brief": "The framework lets accelerator-specific frontends translate kernels into a shared event graph and typed expressions, which supports synchronization and race detection across different accelerator families. For well-synchronized kernels, it recovers the intended mathematical behavior even when the code uses approximations or bit-level manipulation. A fast canonicalization backend checks exact equivalence, and the Lean proof assistant handles harder proofs and error bounds. Revolta verified all 72 tested matrix multiplications with fused activations and found bugs in 111 kernels, with 28 fixes accepted by maintainers in projects including vLLM, CUTLASS, and TensorRT-LLM.",
   "brief_source": "814a8a92baad3c7f",

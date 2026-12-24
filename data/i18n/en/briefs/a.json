@@ -484,6 +484,11 @@
   "brief_source": "769f5780e8d7c285",
   "written_at": "2026-12-20T15:09:48.849428+00:00"
  },
+ "a8c5102bfb1cb15e": {
+  "brief": "The paper introduces SPAR, a method for deciding when a designated vision-language model should abstain from its answer. Instead of compressing peer-model votes into one agreement number, SPAR splits focal disagreement into focal isolation (peers agree with each other but not with the focal answer) and peer ambiguity (peers disagree among themselves), then adds relative peer confidence. Percentile-rank alignment makes these features comparable across models and datasets, so one risk scorer can be applied unchanged. Across five focal VLMs and three multimodal benchmarks, SPAR reports the best aggregate AURC, and under simultaneous model-family and dataset shift it cuts macro-AURC by 7.05% relative to Consensus Entropy. The authors also report up to a 10.1x generation-time speedup over the strongest repeated-sampling comparison, and the code is released on GitHub.",
+  "brief_source": "5884d4961bb65392",
+  "written_at": "2026-12-24T08:11:52.574586+00:00"
+ },
  "a8e23ac92d56d347": {
   "brief": "Existing long-term memory systems apply one fixed transformation to interaction histories, but the paper finds that consolidation, augmentation and relational structuring each help some queries and hurt others. MemRx addresses this with a memory-aware router that chooses among raw and transformed views for each query. Its Probe-Conditioned Routing combines query representations with signals from a lightweight retrieval probe to estimate each view's utility. Its Dual-Level Utility Supervision blends LLM judgments of evidence sufficiency and answer correctness with gold-answer F1, weighting the judge signals more when F1 fails to separate candidate views. At inference, MemRx runs only the selected view and needs a single LLM call, with experiments on LoCoMo and PerLTQA.",
   "brief_source": "a9380b229880410f",
@@ -558,6 +563,11 @@
   "brief": "Depth pruning removes whole transformer blocks and then repairs the model, but the choice of which blocks to remove usually relies on damage measured before repair. The authors score each candidate removal by how much it reduces the model's in-context learning ability, which they treat as a proxy for whether the remaining layers can still learn during repair. Across 1.6K prune-and-repair runs on five language models, this probe predicted post-repair quality better than present-damage scores, with a larger gain when demonstrations were used. At 25% removal, the method had the best five-model average under both repair objectives, including ahead of a baseline that briefly fine-tunes every candidate, at a few percent of its pipeline cost. The study also extends to vision-language models, where the authors find that how the pruning budget is split between the vision and language towers determines which capabilities survive repair.",
   "brief_source": "c7c54014feae261d",
   "written_at": "2026-12-18T14:08:07.907066+00:00"
+ },
+ "aa6cf50667bef064": {
+  "brief": "The author ran a matched shadow-replay benchmark of 9 pinned CLI routes across 6 synthetic job trajectories, producing 641 valid traces out of 648 planned, with 7 transport timeouts all on Gemini Carbon. Progress plus ETA beat exact-repeat detection by a matched risk difference of +27.46 percentage points and beat a fixed 60-second wait by +11.39 points, both statistically significant. However, both external guards scored below unguarded frontier models, with Progress plus ETA trailing by 5.15 points and degrading accuracy on 8 of 9 routes. The study also reports that prolonged polling ambiguity causes reasoning compute to grow super-linearly on all frontier routes, even though each polling turn adds only about 100 tokens.",
+  "brief_source": "196e1ebae932afbb",
+  "written_at": "2026-12-24T08:11:48.820670+00:00"
  },
  "aa6dc633b3310628": {
   "brief": "Alibaba has released Qwen4-35B-A3B, a mixture-of-experts model that stores 57 billion parameters on disk, including a 20-billion-parameter n-gram lookup table. That table can sit in system RAM or on an SSD rather than in GPU VRAM, which lowers the hardware needed to run it locally. Only about 3 billion parameters are active per token, and a 2-billion-parameter multi-token prediction module uses speculative decoding to speed generation. At 4-bit quantization the download is about 32GB, with 11.5GB for the table, and the smallest build leaves 20.5GB of weights for the GPU, which fits a 24GB card. Smaller 16GB cards require lower precision or partial offloading to system RAM.",

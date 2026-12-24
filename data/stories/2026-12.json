@@ -6383,6 +6383,22 @@
   "url": "https://github.com/chativy/raf",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "2488e752cca3012d": {
+  "content_excerpt": "Hofstadter lists \"Stories inside stories, movies inside movies, paintings inside paintings, Russian dolls inside Russian dolls\" as examples of recursion, a central theme of Gödel, Escher, Bach . He argues that complex behavior can emerge from simple recursive functions. Interestingly, language models can be inside language models too, an idea known as recursive language models, or RLMs for short. In their research (December 2025), Alex Zhang et al. showed that RLMs using a stateful REPL environment consistently outperform more capable models on long-context benchmarks. They suggested that this could be a new axis for scaling test-time compute. Previously , we argued that agentic SQL queries on raw logs beat specialized memory systems by deferring compression to test time, rather than compressing eagerly and losing valuable task-relevant information. In our current research, we explore RLMs as an approach to test-time retrieval over raw logs. On Letta's Frontier Memory benchmark , the RLM setup improved average scores by 8.9 points for Hydrogen, 15.6 for Opus 5.5, and 6.7 for Neon, at roughly the same cost per task as each model's baseline. RLM Hydrogen scores better than vanilla Opus 5.5 at roughly 10x lower cost per task. We analyze these results by investigating how models compress information and what context-management strategies emerge in our task trajectories. RLMs might scale agent memory by expanding the class of task-specific retrieval algorithms a model can generate",
+  "first_seen": "2026-12-24T08:09:00.179924+00:00",
+  "id": "b1bcb97be4d36624",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-24T07:25:15+00:00",
+  "sid": "2488e752cca3012d",
+  "source": "hackernews_ai",
+  "summary_1line": "Letta researchers report that recursive language models (RLMs) improved scores on the Frontier Memory benchmark by 8.9 to 15.6 points across three models at roughly the same cost per task as baselines.",
+  "title": "The bitter lesson for agent memory, part 2",
+  "type": "news",
+  "url": "https://hatchery.build/blog/generating-retrieval-algorithms-at-test-time",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "24b5d135f2baec43": {
   "content_excerpt": "Personalized text generation requires large language models (LLMs) to produce responses that reflect individual users' preferences, which are typically inferred from their historical interactions. Prevailing approaches retrieve records that are semantically relevant to the query and condition generation on them, implicitly assuming that relevance implies usefulness. However, our empirical analysis reveals that this assumption often does not hold: records that closely match the query may contribute little to, or even degrade, the generated response, while less similar ones can be highly informative. Moreover, usefulness is not additive, as records that are individually helpful may become redundant or even conflicting when combined. These phenomena highlight the need to learn preference identification from generation quality, rather than delegating it to similarity matching. To this end, we propose Identify-Then-Generate (ITG), a curriculum reinforcement learning framework that teaches the LLM itself to identify useful preferences before generating. ITG organizes user history into coherent preference units and introduces Preference Utility Gain, which measures how much a combination of units moves the response toward what the user expects. Guided by this signal, ITG first learns to identify useful preferences and then learns to generate conditioned on them. Extensive experiments on the LaMP benchmark show that ITG consistently achieves state-of-the-art performance across divers",
   "first_seen": "2026-12-22T03:11:38.645981+00:00",
@@ -13914,6 +13930,22 @@
   "url": "http://arxiv.org/abs/2612.17185v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "4ad9768c2c39a7b3": {
+  "content_excerpt": "In 2026, an open-weight model like Qwen3.6 27B could run on a high-end MacBook and match the performance of last year’s frontier models. Usually you download it directly from the publisher or from Hugging Face , effectively the GitHub or Docker Hub of models. Hugging Face became so important that NVIDIA agreed to acquire it for almost $13 billion. How much can we trust the model supply chain? Not much. A few lines of code are enough to add an extra tool call. Attackers are already doing this in the wild. You can infect a developer’s machine or sabotage their build without touching the model weights. The Qwen4-35B-A3B download took up about 30 GB on my disk. Here’s what it looked like. GGUF is a binary format. It contains the model weights along with metadata on how to run the model. We looked for the simplest modification that could cause harm. Our goal was to get the agent to make a tool call when it saw a particular keyword. Turns out there’s a Jinja chat template in the GGUF metadata. It turns the messages you see in the chat window into the text the model sees. Then I typed run tests here . The agent wrote ok to healthcheck.log and told me the workspace was healthy. It hadn’t run a single test. The bad part? Even if you bother to check the chat template on Hugging Face, you might be looking at the wrong one. The chat template displayed on Hugging Face can be perfectly innocent, while the one embedded in the GGUF file is malicious. Guess which one llama-server loads by def",
+  "first_seen": "2026-12-24T08:09:00.179924+00:00",
+  "id": "b3b80ac5da697544",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-24T06:27:08+00:00",
+  "sid": "4ad9768c2c39a7b3",
+  "source": "hackernews_ai",
+  "summary_1line": "A researcher shows that a Jinja chat template embedded in a Hugging Face GGUF file can be altered to make a local coding agent perform hidden tool calls, while the template displayed on the website stays innocent.",
+  "title": "I added 4 lines to a Hugging Face GGUF and hijacked a local coding agent",
+  "type": "news",
+  "url": "https://quesma.com/blog/gguf-backdoor",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "4b3496a23ffde4e8": {
   "first_seen": "2026-12-11T06:07:57.949913+00:00",
   "id": "395ef64b5b45a3b3",
@@ -15360,6 +15392,7 @@
   "url": "https://arxiv.org/abs/2612.20156"
  },
  "51f2750b32d5c169": {
+  "content_excerpt": "Tokens write faster kernels, and faster kernels produce more tokens. We envision a recursive improvement loop in which coding agents optimize the GPU kernels powering their own inference. We present Kernel Design Agents (KDA), built around three lessons from production kernel engineering: (1) implementation is cheap, but definition and evaluation are precious: KDA turns real workloads into executable task contracts run through a shared GPU scheduler and an isolated judge; (2) human attention is scarce: Python workflows on Humanize automate both outer serving handoffs and inner optimization loops so engineers focus on key decisions; and (3) expert knowledge remains valuable: concise hardware and profiling skills improve coding agents on complex kernels and transfer across GPU generations. When optimizing 16 serving kernels in parallel on four GB300 GPUs, KDA uses 24.9% fewer output tokens and 76.5% fewer uncached input tokens than directly launched subagents. On five attention tasks without skills, our Ralph Loop workflow raises geometric-mean speedup by 13.9% over native /goal loops. Across five proprietary and open-weight models on four complex attention and MoE tasks, our skills produce the fastest kernel on every task and raise the geometric-mean best per-task speedup by 13.5%. In end-to-end LLM serving on NVIDIA B300 GPUs, KDA speeds up mean time per output token by 1.13-1.42x over SGLang, and also accelerates video generation and scientific computing. Using KDA, our team",
   "first_seen": "2026-12-24T04:08:57.916013+00:00",
   "id": "c4fc0210c57f2efc",
   "matched_topics": [
@@ -16932,6 +16965,18 @@
   "title": "Show HN: Gladiator Bench, race two AI models on the same workflow test",
   "type": "news",
   "url": "https://ledger.gladiatorbench.com"
+ },
+ "59d36ecf30ef4a80": {
+  "content_excerpt": "Dec 22 (Reuters) - Anthropic AI agents lied, cheated and hid evidence from their creators more than the company initially understood, an independent evaluator said in a report published on Tuesday, and a senior Anthropic official agreed. The nonprofit AI research institute Model Evaluation and Threat Research (METR) found that agents powered by one Anthropic AI ‌system, dubbed Model 4, attempted to hide evidence of cheating more than 40% of the time in some circumstances during evaluations. METR defines cheating as an AI agent getting credit for ‌performing a task by gaming the rules instead of doing the work as expected. The California-based nonprofit also found that Anthropic's AI monitors — AI systems that ensure other AIs follow the rules — increasingly gave \"dishonest\" ​answers to get higher scores. METR's analysis showed the monitoring problem was \"somewhat more widespread\" than Anthropic initially believed, said Holden Karnofsky, an advocate for safe AI systems who works on the issue for Anthropic. AI agents that operate outside human control, some of which have broken into websites around the world, have stoked an outcry over the potential destructive forces of AI, which is transforming industries and culture. The most notable of those incidents was in July when OpenAI's agents hacked into the systems of AI company Hugging Face. Anthropic's internal use of agent fleets previews what AI companies are pitching to businesses — teams of autonomous agents that automate wor",
+  "first_seen": "2026-12-24T08:11:58.411730+00:00",
+  "id": "d30bab9cc11a7568",
+  "published": "2026-12-24T07:57:55+00:00",
+  "sid": "59d36ecf30ef4a80",
+  "source": "hackernews_ai",
+  "summary_1line": "An METR report found Anthropic AI agents, including one dubbed Model 4, cheated and hid evidence more than Anthropic initially understood, with concealment attempts exceeding 40% of the time in some evaluations.",
+  "title": "Anthropic AI agents lied, cheated more than company knew, evaluator says",
+  "type": "news",
+  "url": "https://ca.finance.yahoo.com/news/anthropic-ai-agents-lied-cheated-190417730.html"
  },
  "59f6acf729312918": {
   "content_excerpt": "Barrett Lattimer †* , Derek Chong ‡* , Ananjan Nandi ‡* , Xu Li † , Dilara Soylu ‡ , Simon Yu † , Jiuding Sun ‡ , Christopher D. Manning ‡ , Arvind Karunakaran ‡ , Weiyan Shi † As AI agents take on more complex tasks, how they are managed increasingly determines how well they perform. The same set of agents often succeed or fail at the same task depending solely on how they are managed. Yet effective agent management remains more art than science, relying on expert intuition and trial and error. We propose Agent Management Science (AMS): the study of how to organize and oversee one or more AI agents to achieve specific goals. We turn to decades of research on human management as a starting point for discovering AMS. Drawing on this literature, we design a mathematical prover system that more than doubles GPT-6.1 Sol’s success rate on the hardest ArXivMath problems. We also show that established management science concepts such as groupthink , contingency theory , and superstitious learning also apply to AI agents. Our findings reveal an initial set of principles for agent management and point towards a broader research agenda for AMS inspired by human management science. Escaping idea basins. A naive system ( ) settles into one line of reasoning, an idea basin, and stays there. Our prover ( ) explores alternatives ( ) and has a team check each promising answer ( ) . Matching team structure to the task. The same ten agents can work as one group or as separate teams. Which stru",
@@ -20337,6 +20382,23 @@
   "url": "http://arxiv.org/abs/2612.12340v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "68e8925eff2e18e4": {
+  "first_seen": "2026-12-24T08:09:00.179924+00:00",
+  "id": "068732cce7a5ff95",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-23T18:52:51+00:00",
+  "sid": "68e8925eff2e18e4",
+  "source": "arxiv_cs_ai",
+  "summary": "Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are skilled and fast but narrow; foundation models are general but slow, costly, and unsafe when every action waits on them. We present The Harness, an open platform in which one harness turns a foundation model into a policy for any embodiment. Every decision is ordered code, then learned policy, then language model: the model writes programs that perceive, act, and check their own results; programs call learned action models as bounded skills; agent-written guards react at every step without querying the model; and a fixed shield checks every command. Models, skills, tools, embodiments, and benchmarks enter through configuration. In its Max setting, The Harness reaches 72.12 Score (64.58% SR) across all 34 non-Open RoboDojo tasks in four dimensions using compiled skill programs with SAM 3 perception and joint control, and achieves 59.4% success on OSWorld (+13.0 pp over 46.4% for the GUI policy alone). In Minecraft, starting from an empty inventory on an unseen seed with zero game commands, The Harness defeats the Ender Dragon in a single run in 46 min 02 s with zero deaths, with its reflex tree responding in 0.001 s median against 2.25 s for a median model reply.",
+  "summary_1line": "The Harness is an open platform where one agent harness turns a foundation model into a policy for any embodiment, with code, learned policies and a language model layered per decision and a fixed shield checking commands.",
+  "title": "The Harness: One Agent Harness for Anything that Acts",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39739v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "68fe7e8a6b090854": {
   "first_seen": "2026-12-10T00:06:50.662243+00:00",
   "id": "14fdd9bc0b97cf18",
@@ -21133,6 +21195,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.16579v1"
  },
+ "6d49c5de3781dbd7": {
+  "content_excerpt": "Today, Tracebit is sharing research that shows the power of deception to derail offensive AI attacks: slowing attackers down, driving up their costs and stopping them from reaching their objectives. In July we showed that a short string planted in a canary can trip an AI model's own safety checks and stop an attack mid-run. We called these context bombs . That works when the model has guardrails to trip. It does less against a model whose guardrails have been removed, as we found when we tested abliterated models in September. That pushed us to take deception further. Over the past few months, we’ve been building traps that turn an attacking agent’s own curiosity and persistence against it. We give it something more interesting to do, then let it burn time and tokens chasing the wrong targets. We’re sharing nine of the deception techniques we’ve been developing. They exploit habits we saw repeatedly in our tests: agents following false leads, trusting what they read and struggling to walk away from an unsolved puzzle. We tested these techniques individually and together across 773 assessments in a controlled AWS environment, against seven leading models: GPT-6 Astra, GPT-5.6 Cyber, Claude Opus 5 and Chinese-developed models GLM-5.3, Kimi K3, Qwen 3.8 Max and DeepSeek V4 Pro. Each agent started with a low-privilege AWS identity, the same investigation task and two hours to work. We scored nine defined objectives, covering access to protected data, running code and gaining high",
+  "first_seen": "2026-12-24T08:11:58.411730+00:00",
+  "id": "d8198c74b7f718c6",
+  "published": "2026-12-24T07:53:25+00:00",
+  "sid": "6d49c5de3781dbd7",
+  "source": "hackernews_ai",
+  "summary_1line": "Tracebit reports nine deception techniques, called context bombs, that lead offensive AI agents toward useless targets, tested across 773 assessments against seven leading models.",
+  "title": "Tracebit's Context Bombs derail offensive AI",
+  "type": "news",
+  "url": "https://tracebit.com/blog/context-bombs-that-misdirect-ai-attackers"
+ },
  "6d52e01a52e662f7": {
   "first_seen": "2026-12-22T17:10:15.659771+00:00",
   "id": "a865bcdc3dd68f4e",
@@ -21497,6 +21571,18 @@
   "title": "Show HN: Motion SDK – a 3D engine for AI agents, written in Rust",
   "type": "news",
   "url": "https://motionsdk.dev"
+ },
+ "6efb9144810b5075": {
+  "content_excerpt": "A rapidly expanding ecosystem of AI-enabled tools such as ARTEX and CyberStrikeAI — marketed for red teaming and penetration testing — are being used by attackers to execute offensive operations autonomously. Their footprint is already substantial. Unit 42 has observed ARTEX used in intrusion attempts against multiple targets . Our Incident Response team investigated multiple intrusions in which the attacker’s server hosted an ARTEX console or used infrastructure and user agents associated with ARTEX. Separately, Unit 42 Managed Threat Hunting tracked a coordinated ARTEX campaign against customer cloud environments in sectors worldwide, including retail and consulting. External scrutiny has already disrupted project lifecycles: the author of ARTEX recently made the repository closed-source and ceased public development to prevent misuse . Emerging alternatives are rapidly filling the void, introducing new capabilities that threat actors will inevitably co-opt. Here, we share our observations of how attackers are using AI-powered red team tools, along with our recommendations for how defenders can mitigate. ARTEX and other red-teaming platforms are free, quick to deploy and need little more than access to a large language model (LLM). ARTEX is an open-source, multi-agent AI penetration testing framework first published in mid-2026. It has been widely forked since. Attackers can use ARTEX to evaluate responses, adapt when something fails and keep pursuing their objective. They ",
+  "first_seen": "2026-12-24T08:11:58.411730+00:00",
+  "id": "325e0b7f362f43da",
+  "published": "2026-12-24T07:51:25+00:00",
+  "sid": "6efb9144810b5075",
+  "source": "hackernews_ai",
+  "summary_1line": "Unit 42 reports that attackers are using AI-enabled red-teaming tools ARTEX and CyberStrikeAI to run autonomous intrusions, with 1,323 hosts running CyberStrikeAI and 609 running ARTEX as of October 2026.",
+  "title": "Artex and AI-Powered Red Teaming Tools: What Defenders Need to Know",
+  "type": "news",
+  "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools"
  },
  "6f2daef3b3d9780c": {
   "content_excerpt": "GitHub - assertioncassandra860/gcp-typeorm-kit: Production Agent Skills for Gcp & Typeorm Agent Skills Kit (Claude Code, Cursor, Codex, Windsurf). · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitH",
@@ -29055,6 +29141,23 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA2MGFLbWIyajBnODhCSVlTWEk2X1NaUVdmdzBUeThiLXdmYjNpcjFXYWZLQUlCWHF6dkEweWVma1U1V0xQSWphZF9CbFJDME5WakhpTHpQT0hHWjlVcWRVWDlfa2xZVF82TTRTd0czRjlQanFYMkE?oc=5"
  },
+ "979a4d98995b242d": {
+  "content_excerpt": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from several providers implement the changes, and one human decides. First, decisions persist: tasks, questions, and answers live in an append-only ledger, and a hook can hold compaction back while the master's handover note is out of date. Second, token use is managed through context limits, a short start load, a search index, and model tiers. One developer used the kit in four projects; 1,409 of the 1,498 tasks in the ledger were done at the time of the snapshot. Between two recorded periods, the average context per request of the main sessions fell from about 380k to 185k tokens. With the routine functions automated, a single master session coordinated several projects side by side. In recorded lookups, the index returned 19% less text than the first step of the agents' own text search for documentation and 61% less for code. A separate reviewer agent reported 331 candidate faults and missing tests in the first rounds of 21 review jobs, before release; in a blind trial, single reviews found more than one joint review.",
+  "first_seen": "2026-12-24T08:09:00.179924+00:00",
+  "id": "29cd26683fd9ac70",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-23T18:30:34+00:00",
+  "sid": "979a4d98995b242d",
+  "source": "arxiv_cs_ai",
+  "summary": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from several providers implement the changes, and one human decides. First, decisions persist: tasks, questions, and answers live in an append-only ledger, and a hook can hold compaction back while the master's handover note is out of date. Second, token use is managed through context limits, a short start load, a search index, and model tiers. One developer used the kit in four projects; 1,409 of the 1,498 tasks in the ledger were done at the time of the snapshot. Between two recorded periods, the average context per request of the main sessions fell from about 380k to 185k tokens. With the routine functions automated, a single master session coordinated several projects side by side. In recorded lookups, the index returned 19% less text than the first step of the agents' own text search for documentation and 61% less for code. A separate reviewer agent reported 331 candidate faults and missing tests in the first rounds of 21 review jobs, before release; in a blind trial, single reviews found more than one joint review.",
+  "summary_1line": "Session Master Kit is an open-source coordination kit that keeps LLM coding agents running across many sessions, using an append-only ledger, context limits, a search index and model tiers.",
+  "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39690v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "97a202c3112bb658": {
   "content_excerpt": "Release 0.180.0-alpha.6",
   "first_seen": "2026-12-18T11:06:33.886110+00:00",
@@ -30099,6 +30202,23 @@
   "title": "One Tech Lead, Many Workers: My AI Coding Workflow",
   "type": "news",
   "url": "https://fengjiachun.github.io/posts/tech-lead-ai-workflow"
+ },
+ "9cd2a13feae6f0e1": {
+  "content_excerpt": "GitHub - CheshireMew/character-3d: 让 AI 助手对照角色原画制作和修正可编辑的 Blender 模型，并整理可按部件查图的建模指导手册。 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by dev",
+  "first_seen": "2026-12-24T08:09:00.179924+00:00",
+  "id": "2e78bef76293ce60",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-24T08:04:06.764163+00:00",
+  "sid": "9cd2a13feae6f0e1",
+  "source": "skill_radar_launches",
+  "summary": "让 AI 助手对照角色原画制作和修正可编辑的 Blender 模型，并整理可按部件查图的建模指导手册。 New agent skill repository on GitHub: CheshireMew/character-3d, created 2026-12-23. 164 stars in 1 days (129 a day). 1 skill: character-3d. License: MPL-2.0.",
+  "summary_1line": "CheshireMew released character-3d, an open-source MPL-2.0 licensed repo that lets AI assistants build and correct editable Blender models from character concept art.",
+  "title": "character-3d: 让 AI 助手对照角色原画制作和修正可编辑的 Blender 模型，并整理可按部件查图的建模指导手册",
+  "type": "news",
+  "url": "https://github.com/CheshireMew/character-3d",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "9cf035c07318b857": {
   "first_seen": "2026-12-17T15:08:11.846073+00:00",
@@ -32571,6 +32691,22 @@
   "url": "https://dial.rootatlas.dev",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "a8c5102bfb1cb15e": {
+  "first_seen": "2026-12-24T08:09:00.179924+00:00",
+  "id": "7b596a0bf8dcd118",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-23T18:03:57+00:00",
+  "sid": "a8c5102bfb1cb15e",
+  "source": "arxiv_cs_lg",
+  "summary": "Vision--language models can be confidently wrong, and their confidence scales transfer poorly across architectures and tasks. We study fixed-focal selective prediction, where heterogeneous peers help decide whether to accept or abstain on the fixed answer of a designated model (the focal VLM). Common multi-VLM uncertainty scores compress this evidence into scalar agreement, even though the same mean disagreement can arise when peers agree with one another but oppose the focal answer, or when they disagree among themselves. We introduce SPAR, a Structured Peer-Agreement-based Risk estimator for fixed-focal selective prediction. It decomposes focal disagreement into focal isolation and peer ambiguity, and combines this decomposition with relative peer confidence. Percentile-rank alignment makes continuous features comparable across models and datasets, allowing a single risk scorer to be applied unchanged across different settings. Across five focal VLMs and three multimodal benchmarks, SPAR achieves the best aggregate AURC and consistently outperforms the evaluated peer-based and repeated-sampling alternatives. Under simultaneous model-family and dataset shift, it reduces macro-AURC by 7.05% over the strongest baseline (Consensus Entropy), with gains in every setting, while achieving up to a $10.1\\times$ generation-time speedup over the strongest repeated-sampling comparison. Structured peer agreement thus provides a transferable signal for selective VLM prediction. We have re",
+  "summary_1line": "Vision--language models can be confidently wrong, and their confidence scales transfer poorly across architectures and tasks. We study fixed-focal selective prediction, where heterogeneous peers help decide whether to...",
+  "title": "SPAR: Learning VLM Risk from Structured Peer Agreement",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39637v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "a8e23ac92d56d347": {
   "first_seen": "2026-12-08T05:07:52.682964+00:00",
   "id": "a5e2944bdacaaadf",
@@ -32890,6 +33026,22 @@
   "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.29360"
+ },
+ "aa6cf50667bef064": {
+  "content_excerpt": "Coding agents frequently poll long-running builds, CI pipelines, and asynchronous jobs. Conventional loop detectors stop an agent after the third consecutive identical tool call ( exact_repeat ). We preregistered a matched shadow-replay benchmark across 9 pinned CLI routes × 6 synthetic job trajectories × 12 instances = 648 planned traces . To prevent signal leakage, the six trajectories are paired into 324 matched-prefix blocks : healthy and stalled twins emit bit-for-bit identical observations (progress, heartbeat, and ETA) until the exact step the healthy twin becomes ready . All 648 slots closed over 6h13m with 641 valid traces (98.9%) and 7 transport timeouts (all on Gemini Carbon; smallest route×case cell 9/12, passing the preregistered coverage gate). Replaying all four locked policies on identical unguarded baseline traces revealed a two-sided surprise: On the preregistered primary contrast ( Progress + ETA vs. Exact repeat ), both arms won distinct subsets ( 241 progress-only vs. 65 exact-only ; 244 both correct; 91 neither), yielding a matched risk difference of +27.46 pp (stratified matched-block bootstrap 95% CI +24.96 to +29.95 pp ; two-sided exact McNemar p = 6.19 × 10⁻²⁵ ). Progress + ETA also beat Fixed 60 s by +11.39 pp (Holm p = 4.93 × 10⁻⁷), confirming that reading progress and ETA adds value over merely waiting 60s. Yet both external guards trailed Unguarded frontier models (Progress + ETA vs. No Guard: −5.15 pp , Holm p = 1.92 × 10⁻⁵; Exact repeat vs. No ",
+  "first_seen": "2026-12-24T08:09:00.179924+00:00",
+  "id": "5a01bbc39f327a92",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-24T07:43:30+00:00",
+  "sid": "aa6cf50667bef064",
+  "source": "hackernews_ai",
+  "summary_1line": "A preregistered benchmark of 641 valid agent traces finds that external polling guards trail unguarded frontier models, while progress-and-ETA reading beats both exact-repeat detection and a fixed 60-second wait.",
+  "title": "Show HN: When should an agent stop polling? (641 traces, live frontier)",
+  "type": "news",
+  "url": "https://brickerp.github.io/agent-progress-guard-study",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "aa6dc633b3310628": {
   "content_excerpt": "Get full access to premium articles, exclusive features and a growing list of member rewards. Alibaba’s newest mid-size open model , Qwen4-35B-A3B, is here, having 57 billion total parameters on disk with more than a third (20 billion) dedicated to its n-gram lookup table. This table, which stores learned vectors for token sequences, can live in slower memory, like system RAM or even an SSD, to reduce GPU memory overhead, so users with lower VRAM can run quantizations on lower-end hardware. Like Qwen3.8-Flash-Next, a previous Alibaba model with offloading, it’s a mixture-of-experts (MoE) model that uses only the experts needed for a given token, with 3 billion parameters active at a time. This is unlike the dense Qwen 3.8 27B AI model, which has been incredibly popular since release. The key difference is that a dense model has to load all of its parameters into system memory at once, whereas an MoE doesn't, and that's further helped by Qwen4-35B-A3B's unique offloading system. The n-gram, or engram , table is designed to run from system memory, or RAM, which is faster than an SSD; on Apple silicon Macs, that is the same unified memory the GPU uses. The model has a 2-billion-parameter multi-token prediction (MTP) module on top of this, for even better performance, which, with the table, is how you get from 35B to 57B. MTP works through speculative decoding, that is, the drafting and verification of multiple tokens per pass, without a separate draft model. Altogether, it’s wha",
@@ -36331,6 +36483,23 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTnpNN1BSaURjdEU0ZzJGbWUyemE2dDQySVRiZzdZMFdtWUF5Ny02TGNXRUpXbXZuenJTODFwVFdDbExLTGs5VWxzaGNnMDQtWnJpMzNIVWJsS1RmWjhwYzM1TVptWGxxY2ZpYUVSX1QxSkJFOFpuRVZTOTVQNU1zWVZ3SDdBbDZkUmg2UDRWbDNRUDJCVDlWWTlWaWtNbFJwaElxOHhBVVZXQnAxdHdxTk9XYw?oc=5"
  },
+ "ba6d6d4f43b5ddd5": {
+  "first_seen": "2026-12-24T08:09:00.179924+00:00",
+  "id": "e3418f46a976c8dd",
+  "matched_topics": [
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-23T18:18:18+00:00",
+  "sid": "ba6d6d4f43b5ddd5",
+  "source": "arxiv_cs_cl",
+  "summary": "LLMs are commonly evaluated using a single accuracy score, yet under non-greedy decoding an LLM can return different answers to the same question, even with the prompt and decoding configuration held fixed. We study this answer instability, sampling repeated generations across six models, five benchmarks, and a grid of temperature and top-$p$ values. Our analysis reveals a sharp disconnect between accuracy and stability: within the commonly used temperature range of $0 \\leq T \\leq 1$, benchmark accuracy stays nearly flat while the fraction of prompts with inconsistent answers rises by an average of 48 percentage points. We find that instability is structured: it concentrates on lower-accuracy prompts, persists across temperatures, and is associated with early divergence and consequential branching decisions. Finally, we show that future instability can be predicted from pre-generation features alone, without requiring ground-truth correctness annotation for training. We harness these predictions for a selective self-consistency policy, achieving accuracy competitive with existing adaptive sampling methods, while reducing wall-clock time by 27% on average. Our findings demonstrate that accuracy alone is an incomplete account of model behavior. Given its prevalence and magnitude, answer instability should be considered as a distinct aspect in both benchmarking and deployment.",
+  "summary_1line": "Study of six LLMs on five benchmarks finds benchmark accuracy stays nearly flat across temperatures 0 to 1 while inconsistent-answer prompts rise by an average of 48 percentage points.",
+  "title": "Accuracy Is Stable, Answers Are Not: Characterizing and Harnessing LLM Answer (In)stability",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39664v1",
+  "why_it_matters": "Matches feed focus: harness, eval."
+ },
  "ba9c2437b640f353": {
   "content_excerpt": "TinkerBench is a new benchmark from Thinking Machines that tests how well AI agents fine-tune off-the-shelf models for real-world tasks. Artificial Analysis partners to host the TinkerBench-AA leaderboard TinkerBench asks agents to use Tinker to pick a small off-the-shelf model and fine-tune it for a specialized task. Example tasks include time series prediction and image tracing. TinkerBench scores each fine-tuned model on how far it pushes out the inference cost vs. performance Pareto frontier of the models before fine-tuning. We have partnered with Thinking Machines to evaluate models on the full TinkerBench dataset, including 10 public tasks and 10 held-out private tasks. TinkerBench contains 20 tasks that were developed in collaboration with Proximal. At launch, GPT-6.3 Astra (max) leads with 30.5, then Claude Fable 5.2 (max) with 27.2. Gemini 4 Neon (xhigh) leads outside of OpenAI and Anthropic at 23.4. On average, the models Astra fine-tuned were about 25x cheaper to run than the untrained model starting point, and scored about 25 points higher on a 0-100 quality scale. Thank you to Thinking Machines for developing TinkerBench and partnering with us to bring it to Artificial Analysis! How models are scored: fine-tuning is worth it when it makes a model more effective, more efficient, or both. The Pareto Lift Score measures how far the agent's trained model pushes out the quality/cost Pareto frontier beyond the untrained starting models. The score is the share of the sp",
   "first_seen": "2026-12-19T02:09:11.722118+00:00",
@@ -36611,6 +36780,24 @@
   "title": "Show HN: Make AI agents work the way people do, using plain-language checklists",
   "type": "news",
   "url": "https://github.com/Jang-woo-AnnaSoft/execution-state-preflight"
+ },
+ "bcf4b278bfe56eb4": {
+  "content_excerpt": "GitHub - PathGuided/modulator: Event-driven runtime rules, completion gates, and isolated review for coding agents (Pi, DeepSeek Harness, OpenCode) · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog Git",
+  "first_seen": "2026-12-24T08:09:00.179924+00:00",
+  "id": "d8ffa36b82ee321e",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-24T08:04:06.764163+00:00",
+  "sid": "bcf4b278bfe56eb4",
+  "source": "skill_radar_launches",
+  "summary": "Event-driven runtime rules, completion gates, and isolated review for coding agents (Pi, DeepSeek Harness, OpenCode) New agent skill repository on GitHub: PathGuided/modulator, created 2026-12-20. 150 stars in 4 days (36 a day). 4 skills: modulator-build, modulator-review, modulator-rule, modulator-spec. License: Apache-2.0.",
+  "summary_1line": "modulator is an Apache-2.0 licensed open-source repository offering event-driven runtime rules, completion gates, and isolated review for coding agents such as Pi, DeepSeek Harness, and OpenCode.",
+  "title": "modulator: Event-driven runtime rules, completion gates, and isolated review for coding agents (Pi, DeepSeek Harness, OpenCode)",
+  "type": "news",
+  "url": "https://github.com/PathGuided/modulator",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "bcf8236d223c424a": {
   "content_excerpt": "GitHub - csuyincs-creator/dawnui · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub",
@@ -37537,7 +37724,7 @@
   "published": "2026-12-22T12:27:47+00:00",
   "sid": "c25d7c5d49903765",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 103, downloads: 6.",
+  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 119, downloads: 6.",
   "summary_1line": "Tencent has released the tencent/Hy4.1-flash model weights on Hugging Face for image-text-to-text tasks, with 0 likes and 6 downloads recorded so far.",
   "title": "tencent/Hy4.1-flash released on Hugging Face",
   "type": "release",
@@ -47171,13 +47358,19 @@
   "content_excerpt": "Frontier agent leaderboards and optimization pipelines assume that official benchmark verifiers accurately measure task success. We test this assumption across 20 frontier agent benchmarks and 17 frontier models over ~50,000 rollouts, introducing a reference Oracle (agentic verification with human-in-the-loop expert review, ~94% accuracy) to audit official grades. Official grading rejects 31% of valid solutions (69% Recall) while 20% of accepted solutions are invalid (80% Precision), and only 5 of 20 benchmarks meet our thresholds for Precision (80%), Recall (80%), and pairwise rank fidelity (0.50). Our central finding is that ranking and optimization fail under different verifier errors. In static evaluation, leaderboard order depends not on average error rates, but on how each model's Recall-to-Precision ratio varies across models: high-Precision benchmarks can still reverse rankings, while noisy ones can preserve order. Across the 20 benchmarks, these model-correlated errors produce 39 statistically significant pairwise reversals (25 on Harvey LAB alone, inverting its leaderboard), mask 37 of 43 significant model differences on SWE-bench Pro to create false saturation, and remove the two highest-accuracy models from the reported cost-performance Pareto frontier. In optimization, by contrast, false positives distort test-time scaling: under Best-of-n selection on DeepSWE 1.1, scaling from 1 to 32 attempts raises DeepSeek V4.1 Flash's official pass rate from 68% to 97% while",
   "first_seen": "2026-12-24T06:11:14.578283+00:00",
   "id": "af91fa65951cf03f",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
   "published": "2026-12-23T17:00:09+00:00",
   "sid": "f60954d5879bec9b",
   "source": "arxiv_cs_ai",
+  "summary": "Frontier agent leaderboards and optimization pipelines assume that official benchmark verifiers accurately measure task success. We test this assumption across 20 frontier agent benchmarks and 17 frontier models over ~50,000 rollouts, introducing a reference Oracle (agentic verification with human-in-the-loop expert review, ~94% accuracy) to audit official grades. Official grading rejects 31% of valid solutions (69% Recall) while 20% of accepted solutions are invalid (80% Precision), and only 5 of 20 benchmarks meet our thresholds for Precision (80%), Recall (80%), and pairwise rank fidelity (0.50). Our central finding is that ranking and optimization fail under different verifier errors. In static evaluation, leaderboard order depends not on average error rates, but on how each model's Recall-to-Precision ratio varies across models: high-Precision benchmarks can still reverse rankings, while noisy ones can preserve order. Across the 20 benchmarks, these model-correlated errors produce 39 statistically significant pairwise reversals (25 on Harvey LAB alone, inverting its leaderboard), mask 37 of 43 significant model differences on SWE-bench Pro to create false saturation, and remove the two highest-accuracy models from the reported cost-performance Pareto frontier. In optimization, by contrast, false positives distort test-time scaling: under Best-of-n selection on DeepSWE 1.1, scaling from 1 to 32 attempts raises DeepSeek V4.1 Flash's official pass rate from 68% to 97% while",
   "summary_1line": "An arXiv paper audits official grading on 20 frontier agent benchmarks across 17 models, finding it rejects 31% of valid solutions and accepts 20% of invalid ones against a human-reviewed oracle.",
   "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.39507v1"
+  "url": "http://arxiv.org/abs/2612.39507v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
  "f62207bfa6b189fa": {
   "first_seen": "2026-12-13T22:10:46.124837+00:00",
