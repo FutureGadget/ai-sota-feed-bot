@@ -744,6 +744,11 @@
   "brief_source": "5426a5420a238372",
   "written_at": "2026-12-15T04:10:07.419992+00:00"
  },
+ "adafafcb40761006": {
+  "brief": "The study finds that the numerical precision used to store weights, gradients and optimizer states during fine-tuning substantially affects how much a language model forgets, even when computation precision is unchanged. Across all full supervised fine-tuning configurations tested, bfloat16 storage consistently reduced forgetting compared with float32, by up to 16.3 points on average, without necessarily lowering accuracy on the new task. The authors suggest that many computed updates are too small to change the stored weights after rounding. Storage precision was also found to matter more for forgetting than the choice of fine-tuning algorithm, and in some cases it reversed which algorithm scored higher on the new task. The effect of learning rate on learning and forgetting also depends on storage precision, so the two should be tuned together. The authors argue that this means conflicting results in prior self-distillation fine-tuning studies may partly reflect differences in precision settings.",
+  "brief_source": "03a35e9b2a031efb",
+  "written_at": "2026-12-24T18:10:29.438211+00:00"
+ },
  "adb11d28a2b533cb": {
   "brief": "The authors introduce Column-wise Mixture of Experts (CMoE), which splits each feedforward weight matrix column-wise across E experts and uses a router to activate only k of them per token, reducing compute and weight data movement by k/E. They apply the same routing idea to multi-head attention by treating heads as experts. A logit biasing technique encourages routers to reuse the same experts across consecutive tokens, which adds data movement savings beyond the sparsity baseline. Tests on 1B-parameter LLaMA 2 and Falcon models at 50% and 75% sparsity show compute and data movement savings with only a modest perplexity cost. The authors report that these savings and end-to-end inference speedups hold for models from 250M to 13B parameters.",
   "brief_source": "9fc20ff7172dd68e",
