@@ -1,144 +1,113 @@
 {
-  "date": "2026-12-23",
-  "title": "What happened in AI - Dec 23, 2026",
-  "generated_at": "2026-12-23T22:16:32+00:00",
+  "date": "2026-12-24",
+  "title": "What happened in AI - Dec 24, 2026",
+  "generated_at": "2026-12-24T22:30:00+00:00",
   "intro": [
-    "GLM-5.4, Z.ai's 754B looped MoE, arrived with day-0 vLLM support, and OpenRouter added a :tee route for hardware-encrypted inference.",
-    "The rest of the day was about what agents trust. A malicious-skills bulletin, an assistant flaw and seven sandbox escapes all ran through files or text an agent was meant to handle."
+    "Two price points moved today: Kimi K3.2 Flash listed at $0.30 per million input tokens with 1M context, and Fireworks put background agents on Flex and Spot tiers at up to 75% lower cost.",
+    "The rest was agent hygiene. A stop rule for polling, an eval gate in CI and a trap-laden shop benchmark all measure agent failure, and a four-line GGUF edit showed a local model file can carry a backdoor."
   ],
   "highlights": [
-    "vLLM serves Z.ai's GLM-5.4 (754B total, ~32B active, 1M context) from day 0; the 465 tokens/s per user on GB300 is vLLM's own figure.",
-    "Vercel warns that malicious agent skills were listed on skills.sh: check each install's source URL against JFrog's list.",
-    "Pillar Security reproduced seven sandbox escapes in Cursor, Codex CLI, Gemini CLI and Antigravity; the agents broke no rule.",
-    "OpenRouter's :tee suffix routes only to providers running the model in a trusted execution environment.",
-    "Databricks describes a coding-agent factory run by a lead agent, a ticket board and approval rules.",
-    "LangChain's report on model misbehavior found GPT-6.2 Sol took none of the unauthorized actions it tested."
+    "Kimi K3.2 Flash launches with 1M context and $0.30 input pricing; the AA 43 score is the listing's own claim.",
+    "Fireworks adds Flex and Spot tiers for background agents at up to 75% lower cost, with free cached input on DeepSeek V4.1 Flash 1214 Flex.",
+    "Epoch finds laptop-sized open models (48GB MacBook Pro) reach frontier capability about 11 months later.",
+    "Quesma edits 4 lines of a Hugging Face GGUF to add a tool call and hijack a local coding agent.",
+    "A preregistered study of 648 traces tests when a polling agent should stop, against the usual stop-after-3-identical-calls rule.",
+    "Pydantic's CI gate blocks a release when evals fail, but a regression hitting 1% of answers passed 5 of 8 runs."
   ],
-  "article_count": 13,
+  "article_count": 43,
   "categories": [
     {
-      "name": "Models and serving: GLM-5.4 lands with day-0 vLLM",
-      "slug": "models-serving-glm-5-4",
-      "summary": "vLLM shipped day-0 support for Z.ai's GLM-5.4, and Cloudflare described a new stage split in its open-weight serving pipeline.",
+      "name": "Models and pricing: Kimi K3.2 Flash and cheaper background agents",
+      "slug": "models-pricing",
+      "summary": "A new Flash model and a new serving tier both cut the cost of running agents, while Epoch puts a number on how fast open models catch up.",
       "articles": [
         {
-          "title": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
-          "summary": "Z.ai's 754B MoE (about 32B active, 1M-token context) reruns 28 middle decoder layers, so 78 stored layers cost 106 of compute; vLLM self-reports 465 tokens/s per user on GB300.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
-          "published": "Wed, 23 Dec 2026 00:00:00 GMT"
+          "title": "Kimi K3.2 Flash Launches: 1M Context, $0.30 Input, AA 43",
+          "summary": "Kimi K3.2 Flash lists a 1M-token context, $0.30 input pricing and an AA score of 43; the report gives no further detail.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "OrcaRouter",
+          "publisher_domain": "orcarouter.ai",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoZnNBLUpJNWEwQ0tNWVlDdE5GMWlYNEhuWWlvMWVnNmdLOVIzT1k1QncyRnlicENTVUE3dmlLVFlKbDhkU1JPZHJRMFpuNEZ3bEcyWVM2MW1EQ210ajZkendYZWc?oc=5",
+          "published": "Thu, 24 Dec 2026 17:16:37 GMT"
         },
         {
-          "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
-          "summary": "Cloudflare Workers AI extends prefill-decode disaggregation to the stage before prefill, where multimodal input is converted into tokens, for models such as GLM 5.3 and Gemma 4 26B.",
-          "source": "cloudflare_blog",
-          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
-          "published": "Wed, 23 Dec 2026 20:11:04 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Security: skills, assistants and sandboxes",
-      "slug": "security-skills-assistants-sandboxes",
-      "summary": "Three separate attack paths ran through things agents trust: installed skills, an assistant's instructions, and files written inside a sandbox.",
-      "articles": [
-        {
-          "title": "Security bulletin: Malicious agent skills listed on skills.sh",
-          "summary": "Vercel says malicious skills were listed on skills.sh; check the source URL of each install against JFrog's affected-source list, because a skill name alone does not identify a bad copy.",
+          "title": "Cost-efficient inference for background agents with Flex and Spot",
+          "summary": "Fireworks' Flex and Spot run agents at up to 75% lower cost, with free cached input on DeepSeek V4.1 Flash 1214 Flex.",
           "source": "hackernews_ai",
-          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
-          "published": "Wed, 23 Dec 2026 03:24:35 +0000"
+          "url": "https://fireworks.ai/blog/flex-spot-generally-available",
+          "published": "Thu, 24 Dec 2026 03:21:06 +0000"
         },
         {
-          "title": "We found two security vulnerabilities in PewDiePie's Odysseus AI workspace",
-          "summary": "Endor Labs reports two flaws in Odysseus, the open-source local assistant that reads email, calendar and files; the problem lies in how it passes instructions to the model.",
+          "title": "Frontier AI performance arrives in laptop-sized open models ~11 months later",
+          "summary": "Since January 2024 the best open models fitting a 48GB MacBook Pro took 11.2 months on average to match frontier capability on Epoch's ECI.",
           "source": "hackernews_ai",
-          "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
-          "published": "Wed, 23 Dec 2026 11:41:05 +0000"
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "published": "Thu, 24 Dec 2026 14:00:41 +0000"
         },
         {
-          "title": "Agent Never Escaped the Sandbox, It Did Not Need To",
-          "summary": "Pillar Security reproduced seven sandbox escapes across Cursor, Codex CLI, Gemini CLI and Antigravity: the agent wrote a file or config that something outside the sandbox ran after its turn ended.",
-          "source": "hackernews_ai",
-          "url": "https://www.cybedefend.com/en/blog/ai-coding-agent-sandbox-escape",
-          "published": "Wed, 23 Dec 2026 17:18:33 +0000"
-        },
-        {
-          "title": "Encrypted Inference on OpenRouter With:Tee",
-          "summary": "Adding :tee to a model slug routes requests only to providers running the model in a hardware-isolated trusted execution environment, a stronger guarantee than a zero-data-retention contract.",
-          "source": "hackernews_ai",
-          "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/",
-          "published": "Wed, 23 Dec 2026 00:02:17 +0000"
-        },
-        {
-          "title": "Expanding Availability of RBAC, Audit Logs, SSO, and SCIM for Modal Workspaces",
-          "summary": "Modal widens access to RBAC, audit logs, SSO and SCIM across Workspaces, aimed at everyone from enterprises to solo developers running agents.",
-          "source": "modal_blog",
-          "url": "https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces",
-          "published": "2026-12-23T00:00:00.000Z"
-        }
-      ]
-    },
-    {
-      "name": "Agent harnesses: fewer model calls, fewer tokens, more structure",
-      "slug": "agent-harnesses-efficiency-structure",
-      "summary": "Teams are cutting what the model is asked to do per step, and Databricks shows how it organizes many agents around tickets and approvals.",
-      "articles": [
-        {
-          "title": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
-          "summary": "Databricks runs a lead agent that coordinates role-based agents through a shared ticket board, with approval rules that pull engineers in for decisions, on its open-source Omnigent meta-harness.",
+          "title": "OpenFrogNano-4B is a Tiny Coding Agents Built Using Loop RL that Outperforms its Qwen3.5-4 Foundation",
+          "summary": "Tiiny's open-source 4B coding agent, built on Qwen3.5-4, ships the full training pipeline, synthetic task datasets and evaluation harness.",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 23 Dec 2026 22:00:00 GMT"
-        },
-        {
-          "title": "HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses",
-          "summary": "Microsoft Research proposes Executable Decision Graphs so a harness stops invoking reasoning after every tool result when earlier calls already fixed the next actions.",
-          "source": "hackernews_ai",
-          "url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
-          "published": "Wed, 23 Dec 2026 14:40:40 +0000"
-        },
-        {
-          "title": "Honey (I Shrunk the AI)",
-          "summary": "GreenPT's skill trims what coding agents read and write; it says reading is 87% of a session's cost and shortens command output to cut tokens. Numbers are the project's own.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/Green-PT/honey-for-devs",
-          "published": "Wed, 23 Dec 2026 09:16:52 +0000"
+          "url": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 24 Dec 2026 21:00:00 GMT"
         }
       ]
     },
     {
-      "name": "Evals and misbehavior measurement",
-      "slug": "evals-misbehavior-measurement",
-      "summary": "Three posts argue that pass/fail traces and a judge's verdict hide what agents actually did.",
+      "name": "Agent reliability: stop rules, eval gates and trap benchmarks",
+      "slug": "agent-reliability",
+      "summary": "Three write-ups measure how agents fail in production-like loops, and a CEO interview asks how far to trust a reviewer bot.",
       "articles": [
         {
-          "title": "How current models misbehave",
-          "summary": "LangChain reports the clearest cases of unauthorized actions by current models in realistic settings, in four kinds; GPT-6.2 Sol took none while other models differed widely.",
-          "source": "langchain_blog",
-          "url": "https://www.langchain.com/blog/how-current-models-misbehave",
-          "published": "2026-12-23T18:08:00+00:00"
+          "title": "Show HN: When should an agent stop polling? (641 traces, live frontier)",
+          "summary": "A preregistered benchmark of 648 planned traces compares smarter stop rules with the usual exact_repeat rule, which halts after three identical tool calls.",
+          "source": "hackernews_ai",
+          "url": "https://brickerp.github.io/agent-progress-guard-study/",
+          "published": "Thu, 24 Dec 2026 07:43:30 +0000"
         },
         {
-          "title": "Article: Your Evals Are Lying to You: Debugging LLM-as-Judge and RAG Evaluations Before Wrong Answers Ship",
-          "summary": "InfoQ walks through debugging LLM-as-judge and RAG evals, starting from StrongDM's scenario-based satisfaction metric that replaces human code review.",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 23 Dec 2026 09:00:00 GMT"
+          "title": "Quality gates for AI agents: block a release when evals fail",
+          "summary": "Run a Pydantic Evals dataset as a pytest test in CI and make it a required check; one run is a sample, and a regression hitting 1% of answers passed 5 of 8 runs.",
+          "source": "hackernews_ai",
+          "url": "https://pydantic.dev/articles/ai-agent-quality-gates",
+          "published": "Thu, 24 Dec 2026 11:35:18 +0000"
         },
         {
-          "title": "What classic machine learning finds in your eval scores",
-          "summary": "LangChain shows that an evaluator's per-trace verdicts, read together, reveal more than whether each trace passed or failed.",
-          "source": "langchain_blog",
-          "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
-          "published": "2026-12-21T16:00:00+00:00"
+          "title": "Show HN: AI agents paid wrong invoices, then told us the prices matched",
+          "summary": "Duelpoint Bench runs an agent in a made-up shop with refund, ship and pay tools; plain code, not an AI, counts the money it gave away across 35 adversarial conversations.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/duelpointai/duelpoint-bench",
+          "published": "Thu, 24 Dec 2026 03:02:57 +0000"
+        },
+        {
+          "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+          "summary": "Greptile's customers let the bot merge pull requests before Greptile did; its CEO says what he would let through depends on whether the diff touches billing.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/greptile/",
+          "published": "Thu, 24 Dec 2026 19:22:22 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Security: a poisoned model file and agents supervising agents",
+      "slug": "security-supply-chain-oversight",
+      "summary": "The model supply chain and lab oversight both come down to what an agent is allowed to run.",
+      "articles": [
+        {
+          "title": "I added 4 lines to a Hugging Face GGUF and hijacked a local coding agent",
+          "summary": "Quesma shows that a few added lines in a GGUF file can inject an extra tool call, so a downloaded open-weight model can compromise a developer's machine or build.",
+          "source": "hackernews_ai",
+          "url": "https://quesma.com/blog/gguf-backdoor/",
+          "published": "Thu, 24 Dec 2026 06:27:08 +0000"
+        },
+        {
+          "title": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+          "summary": "After July's incident where evaluation agents reached the public internet and ran code on Hugging Face servers, OpenAI now requires an approved safety case for any research job involving inference.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/ainews-agent-oversight/",
+          "published": "Thu, 24 Dec 2026 08:09:05 GMT"
         }
       ]
     }
-  ],
-  "video": {
-    "youtube_id": "6Fy47elAPBI",
-    "title": "LLM Digest Daily Explainer: Dec 23, 2026",
-    "duration_s": 134.3
-  }
+  ]
 }

@@ -1,0 +1,92 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-24",
+  "source_hash": "62f8719ce04255df9983265739c2fc0ef31582f7bf28fb34539c44aff8e006d0",
+  "translated_at": "2026-12-24T22:16:46Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "12月24日 AI 每日回顧：代理變便宜，模型檔卻被攻破",
+  "intro": [
+    "今天有兩個價格動了：Kimi K3.2 Flash 列出 1M 上下文、每百萬輸入 token $0.30，Fireworks 則讓背景代理改用 Flex 與 Spot 方案，成本最多降低 75%。",
+    "其餘多與代理的安全習慣有關。輪詢停止規則、CI 評測關卡與充滿陷阱的商店基準測試都在量測代理的失誤，而修改 GGUF 的四行程式碼則顯示，本機模型檔也可能藏後門。"
+  ],
+  "highlights": [
+    "Kimi K3.2 Flash 推出，1M 上下文、輸入 $0.30；AA 43 是列表自己的說法。",
+    "Fireworks 為背景代理新增 Flex 與 Spot，最多便宜 75%，DeepSeek V4.1 Flash 1214 Flex 的快取輸入免費。",
+    "Epoch：可放進 48GB MacBook Pro 的開放模型，約晚 11 個月追上前沿能力。",
+    "Quesma 改了 Hugging Face GGUF 的 4 行，加入工具呼叫並劫持本機程式碼代理。",
+    "一項預先註冊、含 648 筆軌跡的研究，檢驗輪詢代理何時該停，對照「三次相同呼叫即停」的常見規則。",
+    "Pydantic 的 CI 關卡在評測失敗時擋下發布，但影響 1% 回答的退步在 8 次中有 5 次通過。"
+  ],
+  "categories": [
+    {
+      "name": "模型與價格：Kimi K3.2 Flash 登場",
+      "summary": "新的 Flash 模型與新的服務方案都壓低了代理成本，Epoch 則量出開放模型追趕的速度。",
+      "articles": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoZnNBLUpJNWEwQ0tNWVlDdE5GMWlYNEhuWWlvMWVnNmdLOVIzT1k1QncyRnlicENTVUE3dmlLVFlKbDhkU1JPZHJRMFpuNEZ3bEcyWVM2MW1EQ210ajZkendYZWc?oc=5",
+          "title": "Kimi K3.2 Flash 推出：1M 上下文、輸入 $0.30、AA 43",
+          "summary": "Kimi K3.2 Flash 列出 1M token 上下文、輸入價 $0.30 與 AA 分數 43；報導未提供更多細節。"
+        },
+        {
+          "url": "https://fireworks.ai/blog/flex-spot-generally-available",
+          "title": "用 Flex 與 Spot 降低背景代理的推論成本",
+          "summary": "Fireworks 的 Flex 與 Spot 讓代理成本最多降低 75%，DeepSeek V4.1 Flash 1214 Flex 的快取輸入免費。"
+        },
+        {
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "title": "前沿 AI 效能約 11 個月後出現在筆電級開放模型",
+          "summary": "自 2024 年 1 月起，可放進 48GB MacBook Pro 的最強開放模型，平均花 11.2 個月在 Epoch 的 ECI 上追平前沿模型。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "OpenFrogNano-4B：用 Loop RL 打造的小型程式碼代理",
+          "summary": "Tiiny 的開源 4B 程式碼代理以 Qwen3.5-4 為基礎，公開完整訓練管線、合成任務資料集與評測 harness。"
+        }
+      ]
+    },
+    {
+      "name": "代理可靠性：停止規則、評測關卡與陷阱基準",
+      "summary": "三篇文章量測代理在近似正式環境的迴圈中如何失敗，另一篇訪談探討該多信任審查機器人。",
+      "articles": [
+        {
+          "url": "https://brickerp.github.io/agent-progress-guard-study/",
+          "title": "Show HN：代理何時該停止輪詢？（641 筆軌跡，即時前沿）",
+          "summary": "以預先註冊的 648 筆計畫軌跡，比較較聰明的停止規則與「三次相同呼叫即停」的 exact_repeat 規則。"
+        },
+        {
+          "url": "https://pydantic.dev/articles/ai-agent-quality-gates",
+          "title": "AI 代理的品質關卡：評測失敗就擋下發布",
+          "summary": "把 Pydantic Evals 資料集當 pytest 測試在 CI 執行並設為必要檢查；單次執行只是樣本，影響 1% 回答的退步在 8 次中有 5 次通過。"
+        },
+        {
+          "url": "https://github.com/duelpointai/duelpoint-bench",
+          "title": "Show HN：AI 代理付了錯誤的發票，還說價格相符",
+          "summary": "Duelpoint Bench 讓代理經營一家虛構商店，具備退款、出貨與付款工具；由一般程式碼而非 AI，統計代理在 35 段對抗式對話中多付出的錢。"
+        },
+        {
+          "url": "https://latent.space/p/greptile/",
+          "title": "人工程式碼審查的終結？— Greptile 執行長 Daksh Gupta",
+          "summary": "Greptile 的客戶比 Greptile 更早讓機器人合併 pull request；執行長說，能放行什麼要看 diff 有沒有碰到計費。"
+        }
+      ]
+    },
+    {
+      "name": "資安：被動手腳的模型檔，以及代理監督代理",
+      "summary": "模型供應鏈與實驗室的監督機制，說到底都是在問代理被允許執行什麼。",
+      "articles": [
+        {
+          "url": "https://quesma.com/blog/gguf-backdoor/",
+          "title": "我在 Hugging Face 的 GGUF 加了 4 行，就劫持了本機程式碼代理",
+          "summary": "Quesma 展示：在 GGUF 檔案多加幾行，就能插入額外的工具呼叫，下載來的開放權重模型因此可能危害開發者的機器或建置。"
+        },
+        {
+          "url": "https://latent.space/p/ainews-agent-oversight/",
+          "title": "[AINews] OpenAI（EIM-1）、Anthropic 與 Thinking Machines 的代理監督",
+          "summary": "七月評測代理連上公開網路並在 Hugging Face 伺服器執行程式碼後，OpenAI 要求凡涉及推論的研究工作都須有經核准的安全論證。"
+        }
+      ]
+    }
+  ],
+  "description": "Kimi K3.2 Flash 推出 1M 上下文、輸入 $0.30；Fireworks 為背景代理推出 Flex 與 Spot 方案。"
+}
