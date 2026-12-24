@@ -94,6 +94,11 @@
   "brief_source": "d37e728723dd797c",
   "written_at": "2026-12-07T10:08:34.471932+00:00"
  },
+ "f15c0b6cd8874a8f": {
+  "brief": "Vskill is a package manager for AI skills covering authoring, evaluation, publishing and installation across 53 agent platforms, with native Mac, Windows and Linux desktop apps. Every install runs a full pipeline, and the project cites Snyk ToxicSkills research finding security flaws in 36.82% of AI skills. The CLI offers SARIF v2.1.0 output for CI via vskill audit --ci. A vskill audit-webmcp command loads URLs in headless Chromium, lists the WebMCP tools each page registers and scores them without calling any tool or submitting forms. Engineers gain an audit trail in ~/.vskill/studio-ops.jsonl and per-tool classification of whether a registering script is first-party, platform, library or third-party.",
+  "brief_source": "ea21dbd4449a7d85",
+  "written_at": "2026-12-24T15:10:21.177407+00:00"
+ },
  "f16148adbfefc1f5": {
   "brief": "The voyager-so/physika repository on GitHub packages a physics engine intended for AI agents, covering rigid bodies and fracture and destruction for the Blender 3D application. The project states it is up to 15x faster and more correct than Blender bake, though the page offers no benchmark details. The repository is public, has 223 stars, 11 forks and one open issue, and is released under a LICENSE file. Its layout includes Blender add-on code, an engine directory, examples, documentation and a skills/physika folder. Engineers building agents that drive Blender simulations can inspect that skills folder to see how the engine is exposed to agents.",
   "brief_source": "86e0eae7a0b865cc",
@@ -323,6 +328,11 @@
   "brief": "GitHub has made Copilot Fusion generally available on all Copilot plans, evolving it from the Project HydraFusion research preview. Users choose an effort level of Standard, High or Max, and for every turn the system decides which models to use, how they work together, and how hard each should reason. Fusion Standard allows a handful of efficient plans, Fusion High is a middle ground, and Fusion Max opens more than 150 plans, including the strongest models at their highest reasoning effort. On the independent Artificial Analysis Coding Agent Index, Fusion Max ranks first at about a third of the cost per task of Claude Code with Claude Opus 5.5 (max). On Terminal-Bench 4.1, Fusion Max reached a 71.2% resolution rate, 5.4 points ahead of Opus 5.5 and Fable 5.2, while costing 88% less than Fable 5.2 and 57% less than Opus 5.5.",
   "brief_source": "2a94a73d1289a2b8",
   "written_at": "2026-12-07T17:10:55.290910+00:00"
+ },
+ "f5a4e816829e217a": {
+  "brief": "The project targets long-context inference, where storing keys and values in bf16 for Qwen3-4B takes 147 KB per token and exhausts a 24 GB GPU at four concurrent 32k sequences. KVBits packs all layers' keys and values for a token into one 2 KB int4 code, and each layer reads only a 1,536-coordinate slice made of 256 global and 1,280 local ring-buffer values. Attention runs directly in code space without unpacking to bf16, which the authors report is 7.9–9.0x faster than reconstructing keys and values per layer at the same footprint. The codec is trained offline by self-distilled KL healing over 3,600 steps, taking 3.9–6.4 hours on a single 24 GB L4, while base model weights stay frozen. The kvbits.KVBitsCache class plugs into transformers model.generate() without model patching, and the authors state that Llama-3.1-8B-Instruct needs specific seq-len and repeat settings plus a reduced max-prompt on LongBench to fit in 24 GB.",
+  "brief_source": "889b4929de475409",
+  "written_at": "2026-12-24T15:10:23.282604+00:00"
  },
  "f5fd76fbe4f95d58": {
   "brief": "The authors model how the ratio of training to rollout GPU nodes shifts execution between train-bound and rollout-bound regimes, using a steady-state queueing relation to predict step time and staleness. Across 59 reasoning RL runs on Qwen3-4B and Qwen3-30B-A3B, plus multi-turn agentic RL, relaxing the W_max bound gave no throughput gain once rollout regeneration stopped limiting batch supply, and it increased staleness in the train-bound regime. Balancing the node ratio over a train-bound allocation raised steady-state update throughput by 1.80 to 2.15 times and cut 300-step wall-clock time by 1.70 to 2.11 times. All eight observed collapses occurred under train-bound allocations with staleness above 15, and a normalized train-rollout log-probability mismatch flagged each collapse before reward declined. The authors recommend balancing the node ratio first and then setting W_max as an upper bound on staleness.",

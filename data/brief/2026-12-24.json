@@ -1,46 +1,109 @@
 {
  "date": "2026-12-24",
  "diagnostics": {
-  "admitted": 1,
-  "candidates": 530,
-  "duplicate_url": 4,
-  "items": 75,
-  "keeps": 314,
-  "new": 1,
-  "off_topic": 48,
-  "prior_story": 39,
+  "admitted": 3,
+  "candidates": 561,
+  "duplicate_url": 6,
+  "items": 78,
+  "keeps": 325,
+  "new": 3,
+  "off_topic": 55,
+  "prior_story": 42,
   "rejected_gate": {
-   "insufficient_evidence": 15,
+   "insufficient_evidence": 24,
    "judge_drop": 20,
-   "off_topic": 48,
-   "score_low": 106
+   "off_topic": 55,
+   "score_low": 108
   },
   "rejected_quota": {
    "role_quota": 178,
-   "source_quota": 6
+   "source_quota": 11
   },
   "rejected_quota_jobs": {
    "role_quota:new": 178,
-   "source_quota:new": 4,
-   "source_quota:noise": 1,
+   "source_quota:new": 7,
+   "source_quota:noise": 3,
    "source_quota:release": 1
   },
-  "releases": 28,
-  "reviews": 128,
+  "releases": 30,
+  "reviews": 132,
   "role_counts": {
-   "release": 1
+   "community": 2,
+   "search": 1
   },
   "role_quota_exempted": 1,
   "run_candidates": 140,
   "source_quota_exempted": 8,
-  "stale_story": 39,
+  "stale_story": 40,
   "stamped_previous_day": 0,
-  "stories": 337,
-  "unjudged": 16,
-  "updated": 7,
+  "stories": 350,
+  "unjudged": 25,
+  "updated": 6,
   "written": true
  },
  "items": {
+  "model:claude code|title:use several ai accounts in claude code without mixing them up": {
+   "admission_rank": 78,
+   "admitted_at": "2026-12-24T15:10:29.299357+00:00",
+   "also_covered": [],
+   "brief": "The author built AyStack so that a developer with work, personal, and Codex accounts can use Claude Code across all of them through one local address, with the command chosen deciding which account answers. Naming a model alias such as opus-work assigns it to one account, but Claude Code can request unlisted models like haiku, so alias-based separation can fail. When the work account hits its limit, the gateway returns a 503 by design, because an error is preferred over a response from the wrong account. The gateway only speaks the Anthropic API and rewrites requests and streams in transit. The optional ay-logbook, off by default, saves a local copy of every request and answer. Updates restart the gateway and cut streaming answers, so the update waits for ten minutes of inactivity, a wait that never ended on the author's test Mac. The ay launcher starts Claude Code with permission prompts disabled unless the user adds -s -- --ask-permissions after bash.",
+   "content_excerpt": "Say you have a Claude account for work, a personal one, and a Codex one. Claude Code signs in to one at a time. I built AyStack to put them all behind one local address, where the command you type decides which one answers. The obvious way to separate two accounts is a model alias: call it opus-work and only the work account has it. It holds until Claude Code asks for a model you never listed, like haiku for a small background job. When the work account is at its limit, the 503 is the feature. An error is better than an answer from the wrong account. It only speaks the Anthropic API. The gateway rewrites the request on the way out and the stream on the way back. ay-logbook is optional and off by default. It keeps a copy of every request and answer on your own disk. Watch the top row while the rest breaks. An update restarts the gateway, and a restart cuts any answer that is streaming. So it waits until you have been quiet for ten minutes. On my test Mac it waited forever. ay starts Claude Code with its permission prompts off. Add -s -- --ask-permissions after bash to keep them.",
+   "first_seen": "2026-12-24T15:10:29.299357+00:00",
+   "id": "451196767fd91e06",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.75,
+   "judge_evidence_chars": 1094,
+   "judge_judged_at": "2026-12-24T15:09:52.994802+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.76,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.76,
+    "platform_relevant": 0.97,
+    "release_lane": 0.15
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-24T15:10:29.299357+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.832,
+   "published": "Thu, 24 Dec 2026 12:13:40 +0000",
+   "rank_at_first_seen": 78,
+   "reader": {
+    "actionable": 0.67,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.17,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.129,
+   "release_tier": null,
+   "score_at_first_seen": 0.129,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "6dcb3ea72cf53577",
+   "story_key": "model:claude code|title:use several ai accounts in claude code without mixing them up",
+   "summary_1line": "AyStack is a local gateway that routes Claude Code to several AI accounts behind one address, with the typed command selecting the account, and returns a 503 rather than a wrong-account answer.",
+   "time_decay_factor": null,
+   "title": "Use Several AI Accounts in Claude Code Without Mixing Them Up",
+   "traction": {
+    "hn_comments": 1,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://sergentanguc.com/blog/aystack-one-port-many-ai-accounts/",
+   "utility": 0.129,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "model:claude|ver:0.2|title:claude agent sdk python v0 2 205": {
    "admission_rank": 55,
    "admitted_at": "2026-12-24T05:09:30.469375+00:00",
@@ -63,7 +126,7 @@
     "release_lane": 0.95
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-24T11:10:10.630364+00:00",
+   "last_seen": "2026-12-24T15:10:29.299357+00:00",
    "llm_category": "release",
    "matched_topics": [
     "agent"
@@ -81,7 +144,7 @@
    "reader_score": 0.4368,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "agent_tooling_releases",
    "source": "claude_agent_sdk_python_releases",
    "source_count": 1,
@@ -94,7 +157,7 @@
    "time_decay_factor": 0.995,
    "title": "claude-agent-sdk-python v0.2.205",
    "traction": {
-    "github_stars": 8857
+    "github_stars": 8858
    },
    "type": "release",
    "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205",
@@ -153,7 +216,7 @@
    "time_decay_factor": 0.997,
    "title": "claude-code v2.1.358",
    "traction": {
-    "github_stars": 160287
+    "github_stars": 160307
    },
    "type": "release",
    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
@@ -212,7 +275,7 @@
    "time_decay_factor": null,
    "title": "codex 0.181.0-alpha.11",
    "traction": {
-    "github_stars": 139868
+    "github_stars": 139890
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.11",
@@ -271,7 +334,7 @@
    "time_decay_factor": null,
    "title": "codex 0.181.0-alpha.12",
    "traction": {
-    "github_stars": 139868
+    "github_stars": 139890
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.12",
@@ -330,7 +393,7 @@
    "time_decay_factor": null,
    "title": "codex 0.181.0-alpha.13",
    "traction": {
-    "github_stars": 139868
+    "github_stars": 139890
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.13",
@@ -513,7 +576,7 @@
    "time_decay_factor": 0.993,
    "title": "codex rust-v0.181.0-alpha.14",
    "traction": {
-    "github_stars": 139868
+    "github_stars": 139890
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.14",
@@ -613,6 +676,14 @@
    "prefilter_score": 1.99,
    "published": "2026-12-24T13:34:39Z",
    "rank_at_first_seen": 75,
+   "reader": {
+    "actionable": 0.24,
+    "distance": "core",
+    "job": "noise",
+    "measured": 0.03,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.0082,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
    "seen_count": 1,
@@ -724,7 +795,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T13:08:08.437218+00:00",
+   "last_seen": "2026-12-24T15:10:29.299357+00:00",
    "llm_category": "research",
    "matched_topics": [
     "eval"
@@ -742,7 +813,7 @@
    "reader_score": 0.2139,
    "release_tier": null,
    "score_at_first_seen": 0.2139,
-   "seen_count": 10,
+   "seen_count": 11,
    "slot": "research_watch",
    "source": "arxiv_cn_open_weight_reports",
    "source_count": 1,
@@ -817,7 +888,7 @@
    "time_decay_factor": 0.998,
    "title": "modulator: Event-driven runtime rules, completion gates, and isolated review for coding agents (Pi, DeepSeek Harness, OpenCode)",
    "traction": {
-    "github_stars": 155
+    "github_stars": 157
    },
    "type": "news",
    "url": "https://github.com/PathGuided/modulator",
@@ -1202,6 +1273,64 @@
    "v2_slot": "community_signal",
    "why_it_matters": ""
   },
+  "model:qwen|ver:3.8|variant:flash|title:qwen 3 8 flash next runs locally on an rtx 4090 and llama cpp is the faster load": {
+   "admission_rank": 77,
+   "admitted_at": "2026-12-24T15:10:29.299357+00:00",
+   "also_covered": [],
+   "content_excerpt": "",
+   "first_seen": "2026-12-24T15:10:29.299357+00:00",
+   "id": "826a74e1e851cd40",
+   "image_url": null,
+   "judge_category": "inference_serving",
+   "judge_category_confidence": 0.65,
+   "judge_evidence_chars": 373,
+   "judge_judged_at": "2026-12-24T15:09:52.994185+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.48,
+   "judge_signals": {
+    "corporate_marketing": 0.07,
+    "keep": 0.48,
+    "platform_relevant": 0.93,
+    "release_lane": 0.18
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-24T15:10:29.299357+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.925,
+   "published": "Thu, 24 Dec 2026 13:55:00 GMT",
+   "publisher_name": "BigGo Finance",
+   "rank_at_first_seen": 77,
+   "reader": {
+    "actionable": 0.34,
+    "distance": "adjacent",
+    "job": "proven",
+    "measured": 0.38,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.1693,
+   "release_tier": null,
+   "score_at_first_seen": 0.1693,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "search_cn_open_weight_labs",
+   "source_count": 1,
+   "source_role": "search",
+   "source_summary_1line": "The item reports that Qwen 3.8 Flash Next runs locally on an RTX 4090 and that llama.cpp is the faster loader for it, but the evidence provided contains only the headline and a source label.",
+   "source_tune": 0.0,
+   "story_cluster_id": "c2511f9f32651472",
+   "story_key": "model:qwen|ver:3.8|variant:flash|title:qwen 3 8 flash next runs locally on an rtx 4090 and llama cpp is the faster load",
+   "summary_1line": "The item reports that Qwen 3.8 Flash Next runs locally on an RTX 4090 and that llama.cpp is the faster loader for it, but no benchmarks or other supporting details are given.",
+   "time_decay_factor": 0.982,
+   "title": "Qwen 3.8 Flash Next Runs Locally on an RTX 4090, and llama.cpp Is the Faster Loader",
+   "type": "news",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ubm1vWkVWNzF4SS1qRHFOaUswUnVOeExkMDR3NGN3aWxNZ1lSTXNDZFZaMGstN05EY1N3b01oSDlxUFAySEZmOXd5eU95Z2kzcGhRUVhLY1ZPVzlHVnVKU2kzWEpUaTdVc1I2TmZkYlBtSFJkUWc?oc=5",
+   "utility": 0.1693,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "model:seed|ver:2.2|variant:turbo|title:stardive mac windows stardive freefall seed 2 2 turbo openai skydive mandarin vo": {
    "admission_rank": 3,
    "admitted_at": "2026-12-24T01:12:02.629402+00:00",
@@ -1254,7 +1383,7 @@
    "time_decay_factor": null,
    "title": "StarDive: 用中文语音控制 Mac 和 Windows。StarDive 能看懂你共享的画面，指出按钮、预演步骤，也能在你授权后点击和输入。基于 Freefall，接入字节跳动豆包 Seed 2.2 Turbo，对标 OpenAI Skydive。Mandarin voice...",
    "traction": {
-    "github_stars": 656
+    "github_stars": 687
    },
    "type": "news",
    "url": "https://github.com/starixs/StarDive",
@@ -1285,7 +1414,7 @@
     "release_lane": 0.95
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-24T14:10:28.748209+00:00",
+   "last_seen": "2026-12-24T15:10:29.299357+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.989,
@@ -1301,7 +1430,7 @@
    "reader_score": 0.1902,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "infra_runtime_releases",
    "source": "vllm_releases",
    "source_count": 1,
@@ -1475,7 +1604,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T14:10:28.748209+00:00",
+   "last_seen": "2026-12-24T15:10:29.299357+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1493,7 +1622,7 @@
    "reader_score": 0.0289,
    "release_tier": null,
    "score_at_first_seen": 0.0289,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "practitioner_analysis",
    "source": "latent_space",
    "source_count": 1,
@@ -2384,7 +2513,7 @@
    "title": "Gated and Higher-Rank Delta Learning",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 3
+    "hf_upvotes": 4
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.38228",
@@ -2850,7 +2979,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T14:10:28.748209+00:00",
+   "last_seen": "2026-12-24T15:10:29.299357+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -2870,7 +2999,7 @@
    "reader_score": 0.2206,
    "release_tier": null,
    "score_at_first_seen": 0.2206,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "video_watch",
    "source": "ai_native_dev",
    "source_count": 1,
@@ -4017,6 +4146,71 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "story|title:vskill an agent skill installer that asks before installing scripts": {
+   "admission_rank": 76,
+   "admitted_at": "2026-12-24T15:10:29.299357+00:00",
+   "also_covered": [],
+   "brief": "Vskill is a package manager for AI skills covering authoring, evaluation, publishing and installation across 53 agent platforms, with native Mac, Windows and Linux desktop apps. Every install runs a full pipeline, and the project cites Snyk ToxicSkills research finding security flaws in 36.82% of AI skills. The CLI offers SARIF v2.1.0 output for CI via vskill audit --ci. A vskill audit-webmcp command loads URLs in headless Chromium, lists the WebMCP tools each page registers and scores them without calling any tool or submitting forms. Engineers gain an audit trail in ~/.vskill/studio-ops.jsonl and per-tool classification of whether a registering script is first-party, platform, library or third-party.",
+   "content_excerpt": "The package manager for AI skills. Author. Eval. Publish. Install — across 53 agent platforms. Native Mac, Windows, and Linux desktop apps available at GitHub Releases — 1.5 s cold launch, no telemetry. macOS Apple Silicon is signed by Developer ID Application: EasyChamp, Inc. and notarized + stapled by Apple — no Gatekeeper warning. The desktop app wraps the same studio runtime as npx vskill studio in a Tauri 2 shell: native menu bar, global ⌘K find-skill palette, ⌘, Preferences with General / Updates / Privacy / Advanced tabs, settings persisted to ~/.vskill/settings.json (atomic, 0600 perms), and signed auto-update via tauri-plugin-updater against minisign-signed manifests. 36.82% of AI skills have security flaws ( Snyk ToxicSkills ). And the ones that aren't malicious often don't even improve the model — they just feel like they should. CORS-free by design: the browser only ever talks to localhost. The server proxies to verified-skill.com and to provider APIs. Every mutation is logged to ~/.vskill/studio-ops.jsonl for audit. Every install runs the full pipeline. SARIF v2.1.0 output is available for CI ( vskill audit --ci ). vskill audit-webmcp loads each URL once in headless Chromium with WebMCP turned on, lists the tools the page registers through document.modelContext.registerTool , and scores them. It never calls a tool, never clicks or submits a form, blocks popups and service workers, and refuses downloads. Playwright is not bundled. Install playwright-core (or playwright ) and a Chromium build with npx playwright install chromium-headless-shell , or pass --executable-path . Without one the command exits 2 with these instructions. Options: --urls-file <path> (one URL per line, # comments), --json , --out <file> (JSON for one URL, JSONL for a batch), --concurrency <n> (default 4), --timeout <ms> (default 30000), --fail-on <severity> (exit 1 when any finding is at or above it), --executable-path <path> . Tools are found three ways and merged by name: a wrapper around registerTool that records the calling script, the CDP WebMCP domain, and getTools() . Chrome 153 drops consequentialHint from getTools() and CDP, so the wrapper is the only source for it. Each tool's registeredByKind says who registered it: first-party (the page's site), platform (the hosting platform's own script, with registeredByPlatform ), library (a public npm CDN, with registeredByPackage ) or third-party ; thirdParty is true only for third-party . The platform list is short and o",
+   "first_seen": "2026-12-24T15:10:29.299357+00:00",
+   "id": "18a883ebaafa691b",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.62,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-24T15:09:52.994010+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.88,
+   "judge_signals": {
+    "corporate_marketing": 0.09,
+    "keep": 0.88,
+    "platform_relevant": 0.97,
+    "release_lane": 0.22
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-24T15:10:29.299357+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.954,
+   "published": "Thu, 24 Dec 2026 14:24:45 +0000",
+   "rank_at_first_seen": 76,
+   "reader": {
+    "actionable": 0.71,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.77,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2134,
+   "release_tier": null,
+   "score_at_first_seen": 0.2134,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "4b4a4eaa8b320a00",
+   "story_key": "story|title:vskill an agent skill installer that asks before installing scripts",
+   "summary_1line": "Vskill is a package manager for AI agent skills that runs a full security pipeline on every install and asks before installing scripts, supporting 53 agent platforms through CLI and native desktop apps.",
+   "time_decay_factor": 0.989,
+   "title": "Show HN: Vskill, an agent skill installer that asks before installing scripts",
+   "traction": {
+    "github_stars": 49,
+    "hn_comments": 1,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/anton-abyzov/vskill",
+   "utility": 0.2134,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
+  },
   "story|title:when should an agent stop polling 641 traces live frontier": {
    "admission_rank": 59,
    "admitted_at": "2026-12-24T08:11:58.411730+00:00",
@@ -4444,7 +4638,7 @@
    "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 42
+    "hf_upvotes": 43
    },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.37744v1",
@@ -4695,5 +4889,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-24T14:10:28.748209+00:00"
+ "updated_at": "2026-12-24T15:10:29.299357+00:00"
 }

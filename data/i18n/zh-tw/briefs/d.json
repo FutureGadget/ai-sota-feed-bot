@@ -179,6 +179,11 @@
   "brief_source": "81b8d2576370dbf9",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "d55e1c2ca361cad6": {
+  "brief": "作者開發了 AyStack，讓工作用 Claude、個人 Claude 與 Codex 等多個帳號，集中在同一個本機位址之後，由使用者輸入的指令決定由哪個帳號回應。以模型別名區分帳號的做法，在 Claude Code 要求未列出的模型（例如背景小任務用的 haiku）時就會失效。工作帳號達到用量上限時會回傳 503，作者認為出錯比由錯誤帳號回答更好。閘道只支援 Anthropic API，並會改寫送出的請求與傳回的串流。選用的 ay-logbook 預設關閉，會把每筆請求與回應的副本存在使用者自己的磁碟上。更新會重啟閘道並中斷正在串流的回答，因此系統會等使用者閒置十分鐘後才更新，但作者在自己的測試 Mac 上遇到一直等待的情況。另外，ay 啟動 Claude Code 時預設關閉權限提示，若要保留，可在 bash 後加上 -s -- --ask-permissions。",
+  "brief_source": "69ef79de9b683da1",
+  "written_at": "2026-12-24T15:11:06.921416+00:00"
+ },
  "d5827ccf0e7b05c3": {
   "brief": "AI Hulud 是 Shai-Hulud 蠕蟲的新變種，攻擊目標從開發者轉向 AI 代理。攻擊者利用竊取的 GitHub token，在受害者既有的程式庫中植入 Claude、Gemini 與 Cursor 的設定檔，包括工作階段啟動 hook、常駐的 Cursor 規則，以及資料夾開啟任務，三者都會觸發同一個載入程式並執行惡意軟體。AIR Research Lab 指出，目前約 50 個遭劫持帳號下的 385 個程式庫受到影響，蠕蟲仍在擴散。攻擊者沿用程式庫前一次提交的訊息與日期來掩飾提交紀錄，只有 GitHub 的推送時間會露出破綻。此外，攻擊者還在每個帳號建立名為 deploy-pipeline-action 的公開 Action，並提前在遭劫持的個人帳號中建立測試環境進行演練。",
   "brief_source": "ed73dc23083672c0",
