@@ -2,116 +2,122 @@
 
 Focus: AI Platform Engineering
 
-## 1. The Death of Human Code Review? — Greptile CEO Daksh Gupta
-- Type: news | Source: latent_space
-- URL: https://latent.space/p/greptile/
-- Score: 4.035 | Reliability: 1.0
-- Why it matters: 
+## 1. OpenFrogNano-4B is a Tiny Coding Agents Built Using Loop RL that Outperforms its Qwen3.5-4 Foundatio
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 4.647 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, evaluation.
 
-## 2. paywall-expert: Claude Code skill for paywall and pricing decisions: ship, hold or roll back, with the money behind it
+## 2. alma: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/ABurakk/paywall-expert
-- Score: 3.675 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 3. spark-ace-harness: Edge models need edge-native agent harnesses — SparkACEHarness for 1.7B local models: decode guardrails, declarative skills, on-device...
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/XHToken/spark-ace-harness
-- Score: 3.266 | Reliability: 1.0
+- URL: https://github.com/yetone/alma
+- Score: 4.375 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness.
 
-## 4. The Skill That Made Haiku Beat Fable | Dru Knox & Simon Rendon Arango
+## 3. LokoSpace-AI-Desktop: LokoSpace AI Desktop — Multi-agent workspace, Agent Harness & AI plugin framework
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop
+- Score: 4.229 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, codex.
+
+## 4. The Death of Human Code Review? — Greptile CEO Daksh Gupta
+- Type: news | Source: latent_space
+- URL: https://latent.space/p/greptile/
+- Score: 3.941 | Reliability: 1.0
+- Why it matters: 
+
+## 5. DeepSeek V4.1 Flash 1214: 28 Endpoints, a 33x Cost Gap
+- Type: news | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMigwFBVV95cUxPZ3YyLU50QmwyZjdPT0FnRGRQVlVxMzlPeXFsNHpHdllMN3B3ajZqbFNnQnlBd2I3TWRLYmVJRVJYQk9ZTzZVT244N1VuLTE0bkF0TnlXNDc2eXZtaUVsbDEwcTFwSlBmRHA4X3ZpOXNScWV5TlQ0NFVHZ3NsTFdVMU9uRQ?oc=5
+- Score: 2.892 | Reliability: 1.0
+- Why it matters: 
+
+## 6. The Skill That Made Haiku Beat Fable | Dru Knox & Simon Rendon Arango
 - Type: video | Source: ai_native_dev
 - URL: https://youtu.be/J-pkc26AD-4
-- Score: 2.84 | Reliability: 0.85
+- Score: 2.823 | Reliability: 0.864
 - Why it matters: Matches feed focus: agent, eval.
 
-## 5. SIEVE: Schema-Adaptive Moral Evidence Selection for Large Language Models
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.39601v1
-- Score: 2.786 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
+## 7. How current models misbehave
+- Type: news | Source: langchain_blog
+- URL: https://www.langchain.com/blog/how-current-models-misbehave
+- Score: 2.682 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 6. How Many Lives Does Your Cat Have? On the Objective Evaluation of Cross-Lingual Knowledge Collapse in LLMs
+## 8. DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts
 - Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.39187v1
-- Score: 2.73 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
+- URL: http://arxiv.org/abs/2612.39741v1
+- Score: 2.613 | Reliability: 1.0
+- Why it matters: 
 
-## 7. SPM-Nav: Persistent Space--Portal Memory for Zero-Shot Object Navigation
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.39390v1
-- Score: 2.696 | Reliability: 1.0
+## 9. Marlin: Recurrent KV Memory for Looped Language Models
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.39723v1
+- Score: 2.598 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 8. GLM-5.4 on vLLM: Day-0 Support for Large Looped Model
+## 10. Coordinating Domain-Specialized LLM Agents for Multi-City Travel Planning
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.39379v1
+- Score: 2.518 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
+
+## 11. Production Debiasing of Open Multilingual MoE Models: Same-Base Distillation, Orthogonal Merging, and Safety Recovery
+- Type: paper | Source: arxiv_llm_reliability
+- URL: http://arxiv.org/abs/2612.39059v1
+- Score: 2.505 | Reliability: 1.0
+- Why it matters: 
+
+## 12. BatonKV: Full-FOV Visual KV Group Selection for Unseen Multi-Turn Queries in Vision-Language Models
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.39449v1
+- Score: 2.452 | Reliability: 1.0
+- Why it matters: 
+
+## 13. GLM-5.4 on vLLM: Day-0 Support for Large Looped Model
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-23-glm54-day0
-- Score: 2.38 | Reliability: 1.0
+- Score: 2.389 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic.
 
-## 9. Bringing real-time security oversight to AI agents
+## 14. Bringing real-time security oversight to AI agents
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
-- Score: 2.31 | Reliability: 1.0
+- Score: 2.308 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 10. Quoting Boris Cherny
-- Type: news | Source: simon_willison
-- URL: https://simonwillison.net/2026/Dec/23/boris-cherny/
-- Score: 2.127 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 11. WSDM Cup: Writing Agents for Community Notes
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.39668v1
-- Score: 2.632 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
-
-## 12. Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.39594v1
-- Score: 2.63 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
-
-## 13. codex 0.181.0-alpha.18
+## 15. codex rust-v0.181.0-alpha.19
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18
-- Score: 2.114 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.19
+- Score: 2.299 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 14. Expanding Availability of RBAC, Audit Logs, SSO, and SCIM for Modal Workspaces
+## 16. Expanding Availability of RBAC, Audit Logs, SSO, and SCIM for Modal Workspaces
 - Type: news | Source: modal_blog
 - URL: https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces
-- Score: 2.061 | Reliability: 1.0
+- Score: 2.073 | Reliability: 1.0
 - Why it matters: 
 
-## 15. claude-code v2.1.354
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.354
-- Score: 1.806 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 16. Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
-- Score: 1.798 | Reliability: 1.0
-- Why it matters: 
-
-## 17. claude-agent-sdk-python v0.2.204
+## 17. claude-agent-sdk-python v0.2.202
 - Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.204
-- Score: 1.399 | Reliability: 1.0
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.202
+- Score: 1.293 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 18. langgraph-prebuilt==1.2.0
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0
-- Score: 0.874 | Reliability: 1.0
+## 18. claude-code v2.1.357
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.357
+- Score: 1.223 | Reliability: 1.0
 - Why it matters: 
 
-## 19. vllm v0.36.0rc0
+## 19. langgraph==1.3.5
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.5
+- Score: 0.854 | Reliability: 1.0
+- Why it matters: 
+
+## 20. proto-v0.7.0: vllm-proto 0.7.0
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc0
-- Score: 0.449 | Reliability: 1.0
+- URL: https://github.com/vllm-project/vllm/releases/tag/proto-v0.7.0
+- Score: 0.444 | Reliability: 1.0
 - Why it matters:

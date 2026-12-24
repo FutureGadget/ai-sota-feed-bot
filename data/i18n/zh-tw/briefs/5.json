@@ -404,6 +404,11 @@
   "brief_source": "526b4828537e8429",
   "written_at": "2026-12-04T14:09:19.270176+00:00"
  },
+ "5d172f60f1480737": {
+  "brief": "Tiiny 發表開源的 OpenFrogNano-4B，這是以 Qwen3.5-4 為基礎的 40 億參數程式開發代理，重現並延伸 Microsoft FrogNano-4B 的研究。Tiiny 公開了完整訓練流程、包含 794 項任務的資料集、各階段檢查點與評估框架（OpenFrogNano-RL、TaskPilot、Hermes），並採用 Apache-2.0 授權，而 Microsoft 當時僅釋出模型權重。據 Tiiny 報告，該模型在 SWE-bench Verified 上由基礎模型的 40.73% 提升至 61.33% avg@3，在 SWE-bench Pro V2 上為 51.61% avg@3。YouTube 頻道 Bench Tested AI 的測試中，該模型在 CPU 雲端虛擬機上取得 23/25 分，高於 Phi-4 Mini 的 19/25，影片建議將 enable_thinking 設為 false。r/LocalLLaMA 上也有討論，有使用者建議為 4B 模型搭配 Pi 等極簡的代理框架，以降低初始提示詞的負擔。",
+  "brief_source": "d6dbe44b651a5ef3",
+  "written_at": "2026-12-24T21:16:58.329383+00:00"
+ },
  "5d30dee453361fcd": {
   "brief": "改進本身已相當強的提示詞，比從零發掘提示詞更困難：增益細微、提升空間有限，且標註成本高昂，在法律等專業領域尤其如此。研究提出 epsilon-Pareto 配對選擇，僅在某個提示詞變體於 F1_PASS 與 F1_FAIL 兩項指標上同時嚴格優於另一個時，才納入訓練配對，藉此排除一類表現提升以另一類下降為代價的模糊配對。作者推導出偏好訊號的封閉形式 SNR，並指出在平衡評估池、epsilon=0.02、批次大小 B=48 的假設下，只要種子提示詞夠強（F1_FAIL >= 0.59），120 筆平衡標註資料即足以進行穩健對齊。研究以 SimPO 訓練 seq2seq 改寫器 Qwen3-4B-Instruct，並在真實的法律引用誤述任務上評估，使用領域專家設計的種子提示詞與商用 LLM 執行器。結果顯示，Macro-F1 相對種子提示詞平均提升 7.6%，最高提升 14.8%，F1_FAIL 最高提升 17.6%；由於該任務屬專有資料，僅報告相對變化。此外，將改寫器套用於 GEPA 最佳化後的提示詞可進一步提升表現，顯示此方法與現有自動提示詞最佳化流程具互補性。",
   "brief_source": "e5c063706f5c5806",
