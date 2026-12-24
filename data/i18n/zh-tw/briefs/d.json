@@ -189,6 +189,11 @@
   "brief_source": "a637ea2c58ce2422",
   "written_at": "2026-12-23T08:12:33.520272+00:00"
  },
+ "d5d0815a3aa9b544": {
+  "brief": "這是一個以純 Go 實作的 abliteration、推理訓練與推論堆疊，提供 CPU 與 Vulkan 後端，並為 Q4_K_M GGUF 量化的 Qwen 3.8 27B 模型實作完整的 GGUF／量化流程。專案目標是讓消費級硬體也能自行訓練 Qwen3.8，並以開源方式供人重現；作者表示，起因是 DeepSeek v4.1 Flash 在資安與漏洞驗證任務上受到較嚴格的審查，因此嘗試讓 Qwen3.8 具備類似 DeepSeek 的思考方式。作者在搭載 AMD Radeon Pro W7800 48GB GPU 與 96GB DDR5 SODIMM 記憶體的機器上進行測試，硬體預算約 5000 歐元。K/V 快取在 512k 上下文長度約需 10GB、1M 約需 20GB，因此建議 512k 使用 32GB VRAM 的 GPU、1M 使用 48GB；Unsloth Dynamic Q4_K_M 量化的權重約占 17GB VRAM。",
+  "brief_source": "4bb4cf9d6187b9f0",
+  "written_at": "2026-12-24T04:14:10.312153+00:00"
+ },
  "d5d835e7df6fab3f": {
   "brief": "這項研究提出 ARISE（Action Rehearsal with Iterative Stage-wise Evolution），針對現有代理式機器人操作系統中動作提案不精確、導致無法事後挽回的失敗問題。其做法是讓視覺語言模型（VLM）在執行前，利用影像與按需查詢的 3D 點，評估每條 TCP 軌跡的預期物理後果，並決定直接執行或加以修正。指引預演的是階段式技能樹，它把自然語言指令組織成跨任務共用的物理階段模組，規範要檢查什麼、如何修正動作以及各階段何時完成；技能樹透過離線遞迴自我改進（RSI），從記錄的 rollout 中自動建立並演化。經過三輪 RSI 後，凍結的 π_0.5 在 RoboTwin 2.0 Hard 上提升至 94.2%（+17.4 pp），InternW0-Δ 在 RoboDojo 上提升至 58.1%（+34.1 pp），而技能樹的字數僅為同等逐任務扁平提示詞的 42%。演化後的技能樹也能零樣本遷移到未見過的動作來源：LingBot-VLA2 在 RoboTwin 上達 96.0%，前沿 VLM（GPT-6.2）在實體 Franka FR3 上預演自身動作提案時，成功率由直接控制的 3/10 提升至 10/10。",
   "brief_source": "6d654885c0fb9005",

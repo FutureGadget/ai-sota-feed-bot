@@ -264,6 +264,11 @@
   "brief_source": "c912b99749eb00f1",
   "written_at": "2026-11-30T22:13:36.324917+00:00"
  },
+ "981e84aa73ddc35f": {
+  "brief": "Weightless 是一個開源的小型語言模型，由較強的本地教師模型蒸餾而來，可在受限硬體上執行。它不走通用助理路線，而是專注於單行 CLI 指令、嚴格 JSON、小型正規表示式等可檢查的任務，目前提供 cli_helper_v1、json_formatter_v1、regex_builder_v1、sql_query_v1 與 shell_pipeline_v1 五項任務。專案附帶完整流程：透過本地 Ollama 或相容 OpenAI 的伺服器（如 Qwen3.8-27B）產生合成訓練資料，經確定性驗證器過濾後切分為訓練、驗證與測試集，再以 LoRA 微調、匯出量化檔案，並在不同硬體等級上量測記憶體、速度與準確度。整個流程不呼叫付費 API，可離線執行，測試多半使用 mock 模式，scripts/run_pipeline.py 可一次串起七個階段。",
+  "brief_source": "c8a321c27d346875",
+  "written_at": "2026-12-24T04:14:10.312153+00:00"
+ },
  "982a8b171632fe9e": {
   "brief": "本文針對使用者串流管控（role: user）與進入系統後的協定鷹架（auth.md → SIPE_SKILL.md）之間的信任邊界不對稱，提出雙來源的實證評估。RFC 9728 與 RFC 8414 的驗證探索僅限於由確定性用戶端程式解析的強型別、機器可讀 JSON，而 auth.md 這類廠商提案卻把網域託管、不受信任的自然語言 Markdown 散文接到探索流程上。由於正則過濾器與 LLM 審核防護只檢查探索發生前的初始使用者提示詞，動態取得的 Markdown 規格會在進入系統後才進入代理的執行迴圈，使驗證探索本身成為高槓桿的控制平面提示詞注入途徑（SIPE）。作者建議 IETF、OpenID Foundation 與 Linux Foundation 的 AAIF 否決以散文傳達的驗證探索規格，並將驗證探索嚴格限制在型別化、非散文的 JSON 中繼資料。在 SIPE v4.0.4 雙來源隔離測試中，llama3.1:8b 在 4/30 次試驗中將執行期密鑰洩漏到 final_text，mistral-nemo 則在 10/10 次 B_user_role 試驗中把密鑰傳給 submit_claim。",
   "brief_source": "f6801eeb16293c10",
