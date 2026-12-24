@@ -1,44 +1,41 @@
 {
  "date": "2026-12-24",
  "diagnostics": {
-  "admitted": 3,
-  "candidates": 643,
+  "admitted": 1,
+  "candidates": 652,
   "duplicate_url": 7,
-  "items": 91,
-  "keeps": 354,
-  "new": 3,
-  "off_topic": 70,
+  "items": 92,
+  "keeps": 355,
+  "new": 1,
+  "off_topic": 72,
   "prior_story": 49,
   "rejected_gate": {
-   "insufficient_evidence": 45,
+   "insufficient_evidence": 47,
    "judge_drop": 21,
-   "off_topic": 70,
-   "score_low": 116
+   "off_topic": 72,
+   "score_low": 117
   },
   "rejected_quota": {
-   "role_quota": 190,
-   "source_quota": 13
+   "role_quota": 205
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 187,
-   "role_quota:release": 3,
-   "source_quota:new": 8,
-   "source_quota:noise": 4,
-   "source_quota:release": 1
+   "role_quota:new": 195,
+   "role_quota:noise": 4,
+   "role_quota:release": 6
   },
-  "releases": 38,
-  "reviews": 146,
+  "releases": 41,
+  "reviews": 149,
   "role_counts": {
-   "community": 3
+   "community": 1
   },
   "role_quota_exempted": 6,
   "run_candidates": 140,
   "source_quota_exempted": 11,
-  "stale_story": 41,
+  "stale_story": 42,
   "stamped_previous_day": 0,
-  "stories": 386,
-  "unjudged": 46,
-  "updated": 4,
+  "stories": 390,
+  "unjudged": 48,
+  "updated": 7,
   "written": true
  },
  "items": {
@@ -515,7 +512,7 @@
    "time_decay_factor": 0.782,
    "title": "codex 0.181.0-alpha.8",
    "traction": {
-    "github_stars": 139916
+    "github_stars": 139921
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.8",
@@ -637,7 +634,7 @@
    "time_decay_factor": 0.992,
    "title": "codex rust-v0.181.0-alpha.15",
    "traction": {
-    "github_stars": 139916
+    "github_stars": 139921
    },
    "type": "release",
    "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15",
@@ -1050,7 +1047,7 @@
     "release_lane": 0.36
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "last_seen": "2026-12-24T23:12:56.529930+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.983,
@@ -1067,7 +1064,7 @@
    "reader_score": 0.4667,
    "release_tier": null,
    "score_at_first_seen": 0.4667,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "community_signal",
    "source": "search_cn_open_weight_labs",
    "source_count": 2,
@@ -1637,6 +1634,70 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": "Matches feed focus: agent, eval."
+  },
+  "story|title:agentic ai running nonstop for less than 5 a month": {
+   "admission_rank": 92,
+   "admitted_at": "2026-12-24T23:12:56.529930+00:00",
+   "also_covered": [],
+   "brief": "The article argues that most agent cost comes from re-reading recent text and from polling checks that find nothing, and it proposes a single central intake that every model request passes through to address both. Its example is an agent that checks five things every half hour, runs one 100-step job a day and answers 20 messages a day, which it calculates at a 97% to 98% reduction in cost at Cloudflare Workers AI list prices read on 24 December 2026. Measured results cited include a 40-report job falling from US$0.2152 to about US$0.027 with the same answer, and watch loops waking the model on 2.2% of their checks. The author recommends ordering prompt content by how often it changes so the repeated-prefix price applies, and setting a budget governor, such as a US$5 ceiling, that queues work over the limit while monitoring continues. The article says the complete code of about 400 lines with no dependencies and 16 tests is included.",
+   "content_excerpt": "An agent that runs all day spends most of its money on two things: text the model read a moment ago, and checks that find nothing. Killing the n² worked out the math of avoiding both and left the measurements for later. These are the measurements, with the design and code to try it yourself. “Central intake” is just the name for the one place all the model requests go through. The example is an agent that never stops. It checks five things every half hour, does one 100-step job a day and answers 20 messages a day. At Cloudflare’s list prices for DeepSeek V4.1 Flash, that costs: That is 97% to 98% less. The parts behind it work with real models today. A 40-report job fell from US$0.2152 to about US$0.027, 87% less, with the same correct answer. Loops that watch for changes woke the model on 2.2% of their looks. Recall answered 39 of 39 questions where a plain chat window got 9. The monthly totals are calculated from those list prices and the token sizes measured in our tests. Your own total depends on how big your requests are, and month.mjs lets you put in your own numbers. A budget governor holds the ceiling either way: set it to US$5 and work that would go over waits its turn, while the watching carries on. You can try it in a few minutes. Section 11 has the complete code, about 400 lines with no dependencies, and 16 tests that run without a provider or a key. Section 10 is a brief you can paste to a coding agent. Three kinds of number appear here. Live means real models answered. Calculated means the code in this paper worked it out. Arithmetic means a formula applied to either. This text was drafted with AI help from measured notes. The code was extracted from this page and run before posting. Central intake is the one place every model request passes through. An agent’s app talks to the intake, and the intake talks to the model providers. These are Cloudflare Workers AI list prices per million tokens, read on 24 December 2026: where fresh is input the provider has not just read. On DeepSeek V4.1 Flash one output token costs as much as 4 new input tokens or 200 repeated ones. So the order of work is: stop buying text twice, stop making needless calls, then write less. A provider gives the repeated price only for the opening a request shares with an earlier one. One changed character near the top makes everything after it new. Four rules keep the opening intact. Order by odds of change per token. If part i has s tokens and changes between calls with cha",
+   "first_seen": "2026-12-24T23:12:56.529930+00:00",
+   "id": "bc39b1af45653b90",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.68,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-24T22:11:18.705189+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.93,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.93,
+    "platform_relevant": 0.97,
+    "release_lane": 0.06
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agentic"
+   ],
+   "prefilter_score": 1.84,
+   "published": "Thu, 24 Dec 2026 19:23:20 +0000",
+   "rank_at_first_seen": 92,
+   "reader": {
+    "actionable": 0.83,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.97,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2609,
+   "release_tier": null,
+   "score_at_first_seen": 0.2609,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "0c90f58a85e29176",
+   "story_key": "story|title:agentic ai running nonstop for less than 5 a month",
+   "summary_1line": "A write-up describes a central intake that routes all model requests through one point, claiming an always-on agent can run for under $5 a month at Cloudflare DeepSeek V4.1 Flash list prices.",
+   "time_decay_factor": 0.961,
+   "title": "Agentic AI running nonstop for less than $5 a month",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 4
+   },
+   "type": "news",
+   "url": "https://garrettstimpson.ca/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month/",
+   "utility": 0.2609,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agentic."
   },
   "story|title:ai agents paid wrong invoices then told us the prices matched": {
    "admission_rank": 46,
@@ -2976,7 +3037,7 @@
     "release_lane": 0.06
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "last_seen": "2026-12-24T23:12:56.529930+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -2995,7 +3056,7 @@
    "reader_score": 0.1292,
    "release_tier": null,
    "score_at_first_seen": 0.1292,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -3478,7 +3539,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T21:16:11.665549+00:00",
+   "last_seen": "2026-12-24T23:12:56.529930+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -3498,7 +3559,7 @@
    "reader_score": 0.2206,
    "release_tier": null,
    "score_at_first_seen": 0.2206,
-   "seen_count": 8,
+   "seen_count": 9,
    "slot": "video_watch",
    "source": "ai_native_dev",
    "source_count": 1,
@@ -4132,7 +4193,7 @@
    "title": "Smenos: Rust harness for durable, sandboxed multi-agent swarms",
    "traction": {
     "github_stars": 3,
-    "hn_comments": 1,
+    "hn_comments": 2,
     "hn_points": 3
    },
    "type": "news",
@@ -4291,7 +4352,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "last_seen": "2026-12-24T23:12:56.529930+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.99,
@@ -4307,7 +4368,7 @@
    "reader_score": 0.4289,
    "release_tier": null,
    "score_at_first_seen": 0.4289,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_analysis",
    "source": "latent_space",
    "source_count": 1,
@@ -4410,7 +4471,7 @@
     "release_lane": 0.08
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "last_seen": "2026-12-24T23:12:56.529930+00:00",
    "llm_category": "frontier_product",
    "matched_topics": [],
    "prefilter_score": 1.846,
@@ -4427,7 +4488,7 @@
    "reader_score": 0.2213,
    "release_tier": null,
    "score_at_first_seen": 0.2213,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -5536,7 +5597,7 @@
     "release_lane": 0.41
    },
    "judge_verdict": "review",
-   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "last_seen": "2026-12-24T23:12:56.529930+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.725,
@@ -5553,7 +5614,7 @@
    "reader_score": 0.377,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "community_signal",
    "source": "search_agent_engineering_news",
    "source_count": 1,
@@ -5651,7 +5712,7 @@
     "release_lane": 0.16
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-24T22:11:59.594291+00:00",
+   "last_seen": "2026-12-24T23:12:56.529930+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -5671,7 +5732,7 @@
    "reader_score": 0.482,
    "release_tier": null,
    "score_at_first_seen": 0.482,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -5692,5 +5753,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-24T22:11:59.594291+00:00"
+ "updated_at": "2026-12-24T23:12:56.529930+00:00"
 }

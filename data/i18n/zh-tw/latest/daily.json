@@ -1,144 +1,118 @@
 {
-  "date": "2026-12-23",
-  "title": "12月23日 AI 每日回顧：代理信任的東西被攻破",
-  "generated_at": "2026-12-23T22:16:32+00:00",
+  "date": "2026-12-24",
+  "title": "12月24日 AI 每日回顧：代理變便宜，模型檔卻被攻破",
+  "generated_at": "2026-12-24T22:30:00+00:00",
   "intro": [
-    "Z.ai 的 754B 迴圈式 MoE 模型 GLM-5.4 首日就獲得 vLLM 支援，OpenRouter 也新增硬體加密推論的 :tee 路由。",
-    "當天其餘消息都圍繞代理信任什麼。惡意技能公告、助理漏洞與七起沙箱逃逸，全都經由代理本來就要處理的檔案或文字。"
+    "今天有兩個價格動了：Kimi K3.2 Flash 列出 1M 上下文、每百萬輸入 token $0.30，Fireworks 則讓背景代理改用 Flex 與 Spot 方案，成本最多降低 75%。",
+    "其餘多與代理的安全習慣有關。輪詢停止規則、CI 評測關卡與充滿陷阱的商店基準測試都在量測代理的失誤，而修改 GGUF 的四行程式碼則顯示，本機模型檔也可能藏後門。"
   ],
   "highlights": [
-    "vLLM 首日支援 GLM-5.4（總計 754B、啟用約 32B、1M 上下文）；GB300 每位使用者每秒 465 token 為 vLLM 自報。",
-    "Vercel 警告 skills.sh 上架惡意代理技能：請用 JFrog 清單比對每次安裝的來源 URL。",
-    "Pillar Security 在 Cursor、Codex CLI、Gemini CLI、Antigravity 重現七起沙箱逃逸，代理並未違規。",
-    "OpenRouter 的 :tee 後綴只會把請求送往在可信執行環境中執行模型的供應商。",
-    "Databricks 介紹由主導代理、工單看板與核准規則組成的程式代理工廠。",
-    "LangChain 的模型失當報告中，GPT-6.2 Sol 沒有任何未授權行為。"
+    "Kimi K3.2 Flash 推出，1M 上下文、輸入 $0.30；AA 43 是列表自己的說法。",
+    "Fireworks 為背景代理新增 Flex 與 Spot，最多便宜 75%，DeepSeek V4.1 Flash 1214 Flex 的快取輸入免費。",
+    "Epoch：可放進 48GB MacBook Pro 的開放模型，約晚 11 個月追上前沿能力。",
+    "Quesma 改了 Hugging Face GGUF 的 4 行，加入工具呼叫並劫持本機程式碼代理。",
+    "一項預先註冊、含 648 筆軌跡的研究，檢驗輪詢代理何時該停，對照「三次相同呼叫即停」的常見規則。",
+    "Pydantic 的 CI 關卡在評測失敗時擋下發布，但影響 1% 回答的退步在 8 次中有 5 次通過。"
   ],
-  "article_count": 13,
+  "article_count": 43,
   "categories": [
     {
-      "name": "模型與服務：GLM-5.4 首日上 vLLM",
-      "slug": "models-serving-glm-5-4",
-      "summary": "vLLM 首日支援 Z.ai 的 GLM-5.4，Cloudflare 則說明開放權重服務管線新增的階段拆分。",
+      "name": "模型與價格：Kimi K3.2 Flash 登場",
+      "slug": "models-pricing",
+      "summary": "新的 Flash 模型與新的服務方案都壓低了代理成本，Epoch 則量出開放模型追趕的速度。",
       "articles": [
         {
-          "title": "GLM-5.4 on vLLM：大型迴圈模型首日支援",
-          "summary": "Z.ai 的 754B MoE（啟用約 32B、1M 上下文）把中段 28 層解碼器跑兩次，78 層儲存權重等於 106 層運算；vLLM 自報在 GB300 上每位使用者每秒 465 token。",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
-          "published": "Wed, 23 Dec 2026 00:00:00 GMT"
+          "title": "Kimi K3.2 Flash 推出：1M 上下文、輸入 $0.30、AA 43",
+          "summary": "Kimi K3.2 Flash 列出 1M token 上下文、輸入價 $0.30 與 AA 分數 43；報導未提供更多細節。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "OrcaRouter",
+          "publisher_domain": "orcarouter.ai",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoZnNBLUpJNWEwQ0tNWVlDdE5GMWlYNEhuWWlvMWVnNmdLOVIzT1k1QncyRnlicENTVUE3dmlLVFlKbDhkU1JPZHJRMFpuNEZ3bEcyWVM2MW1EQ210ajZkendYZWc?oc=5",
+          "published": "Thu, 24 Dec 2026 17:16:37 GMT"
         },
         {
-          "title": "超越 prefill-decode：以 TEPD 拆分擴展開放權重多模態 LLM",
-          "summary": "Cloudflare Workers AI 把 prefill-decode 拆分延伸到 prefill 之前、將多模態輸入轉成 token 的階段，涵蓋 GLM 5.3、Gemma 4 26B 等模型。",
-          "source": "cloudflare_blog",
-          "url": "https://blog.cloudflare.com/tepd-disaggregation/",
-          "published": "Wed, 23 Dec 2026 20:11:04 GMT"
-        }
-      ]
-    },
-    {
-      "name": "資安：技能、助理與沙箱",
-      "slug": "security-skills-assistants-sandboxes",
-      "summary": "三條互不相干的攻擊路徑，都經過代理所信任的東西：已安裝的技能、助理的指令，以及沙箱內寫出的檔案。",
-      "articles": [
-        {
-          "title": "資安公告：skills.sh 上架惡意代理技能",
-          "summary": "Vercel 表示 skills.sh 上架過惡意技能；請把每次安裝的來源 URL 與 JFrog 的受影響來源清單比對，光看技能名稱無法分辨惡意副本。",
+          "title": "用 Flex 與 Spot 降低背景代理的推論成本",
+          "summary": "Fireworks 的 Flex 與 Spot 讓代理成本最多降低 75%，DeepSeek V4.1 Flash 1214 Flex 的快取輸入免費。",
           "source": "hackernews_ai",
-          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
-          "published": "Wed, 23 Dec 2026 03:24:35 +0000"
+          "url": "https://fireworks.ai/blog/flex-spot-generally-available",
+          "published": "Thu, 24 Dec 2026 03:21:06 +0000"
         },
         {
-          "title": "PewDiePie 的 Odysseus AI 工作區出現兩個漏洞",
-          "summary": "Endor Labs 回報開源本機助理 Odysseus（可讀信件、行事曆與檔案）有兩個漏洞，問題出在它把指令傳給模型的方式。",
+          "title": "前沿 AI 效能約 11 個月後出現在筆電級開放模型",
+          "summary": "自 2024 年 1 月起，可放進 48GB MacBook Pro 的最強開放模型，平均花 11.2 個月在 Epoch 的 ECI 上追平前沿模型。",
           "source": "hackernews_ai",
-          "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
-          "published": "Wed, 23 Dec 2026 11:41:05 +0000"
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "published": "Thu, 24 Dec 2026 14:00:41 +0000"
         },
         {
-          "title": "代理沒有逃出沙箱，因為根本不需要",
-          "summary": "Pillar Security 在 Cursor、Codex CLI、Gemini CLI 與 Antigravity 重現七起沙箱逃逸：代理寫下檔案或設定，沙箱外的程式在它這一輪結束後執行。",
-          "source": "hackernews_ai",
-          "url": "https://www.cybedefend.com/en/blog/ai-coding-agent-sandbox-escape",
-          "published": "Wed, 23 Dec 2026 17:18:33 +0000"
-        },
-        {
-          "title": "OpenRouter 加入 :tee 加密推論",
-          "summary": "在模型 slug 加上 :tee，請求只會送到在硬體隔離的可信執行環境中執行模型的供應商，比零資料保留（ZDR）合約更強。",
-          "source": "hackernews_ai",
-          "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/",
-          "published": "Wed, 23 Dec 2026 00:02:17 +0000"
-        },
-        {
-          "title": "Modal Workspace 擴大 RBAC、稽核日誌、SSO 與 SCIM 開放範圍",
-          "summary": "Modal 擴大 Workspace 的 RBAC、稽核日誌、SSO 與 SCIM 開放範圍，從企業到個人開發者都適用。",
-          "source": "modal_blog",
-          "url": "https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces",
-          "published": "2026-12-23T00:00:00.000Z"
-        }
-      ]
-    },
-    {
-      "name": "代理 harness：少呼叫、少 token",
-      "slug": "agent-harnesses-efficiency-structure",
-      "summary": "團隊正在減少模型每一步要做的事，Databricks 則展示如何用工單與核准來組織多個代理。",
-      "articles": [
-        {
-          "title": "QCon AI NY 2026：從單一代理到軟體工廠，在全組織擴展程式代理",
-          "summary": "Databricks 在開源 meta-harness Omnigent 上，讓主導代理透過共用工單看板協調各角色代理，並以核准規則把工程師拉進決策。",
+          "title": "OpenFrogNano-4B：用 Loop RL 打造的小型程式碼代理",
+          "summary": "Tiiny 的開源 4B 程式碼代理以 Qwen3.5-4 為基礎，公開完整訓練管線、合成任務資料集與評測 harness。",
           "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 23 Dec 2026 22:00:00 GMT"
-        },
-        {
-          "title": "HarnessMinusMinus：高效代理 harness 技術報告",
-          "summary": "Microsoft Research 提出 Executable Decision Graphs，讓 harness 在先前呼叫已決定後續動作時，不必在每個工具結果後再呼叫推理。",
-          "source": "hackernews_ai",
-          "url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
-          "published": "Wed, 23 Dec 2026 14:40:40 +0000"
-        },
-        {
-          "title": "Honey (I Shrunk the AI)",
-          "summary": "GreenPT 的技能減少程式代理讀寫的量；據稱讀取佔一次 session 成本的 87%，並縮短指令輸出以省 token。數字為專案自報。",
-          "source": "hackernews_ai",
-          "url": "https://github.com/Green-PT/honey-for-devs",
-          "published": "Wed, 23 Dec 2026 09:16:52 +0000"
+          "url": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 24 Dec 2026 21:00:00 GMT"
         }
       ]
     },
     {
-      "name": "評測與失當行為量測",
-      "slug": "evals-misbehavior-measurement",
-      "summary": "三篇文章指出，pass/fail 的 trace 與評審的結論，會掩蓋代理實際做了什麼。",
+      "name": "代理可靠性：停止規則、評測關卡與陷阱基準",
+      "slug": "agent-reliability",
+      "summary": "三篇文章量測代理在近似正式環境的迴圈中如何失敗，另一篇訪談探討該多信任審查機器人。",
       "articles": [
         {
-          "title": "現行模型如何失當",
-          "summary": "LangChain 整理出現行模型在擬真情境中最明顯的未授權行為，分四類；GPT-6.2 Sol 一項都沒做，其他模型差異很大。",
-          "source": "langchain_blog",
-          "url": "https://www.langchain.com/blog/how-current-models-misbehave",
-          "published": "2026-12-23T18:08:00+00:00"
+          "title": "Show HN：代理何時該停止輪詢？（641 筆軌跡，即時前沿）",
+          "summary": "以預先註冊的 648 筆計畫軌跡，比較較聰明的停止規則與「三次相同呼叫即停」的 exact_repeat 規則。",
+          "source": "hackernews_ai",
+          "url": "https://brickerp.github.io/agent-progress-guard-study/",
+          "published": "Thu, 24 Dec 2026 07:43:30 +0000"
         },
         {
-          "title": "你的評測在說謊：在錯誤答案上線前除錯 LLM-as-judge 與 RAG 評測",
-          "summary": "InfoQ 談如何除錯 LLM-as-judge 與 RAG 評測，起點是 StrongDM 取代人工程式碼審查的情境式滿意度指標。",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Wed, 23 Dec 2026 09:00:00 GMT"
+          "title": "AI 代理的品質關卡：評測失敗就擋下發布",
+          "summary": "把 Pydantic Evals 資料集當 pytest 測試在 CI 執行並設為必要檢查；單次執行只是樣本，影響 1% 回答的退步在 8 次中有 5 次通過。",
+          "source": "hackernews_ai",
+          "url": "https://pydantic.dev/articles/ai-agent-quality-gates",
+          "published": "Thu, 24 Dec 2026 11:35:18 +0000"
         },
         {
-          "title": "傳統機器學習能從你的評測分數找到什麼",
-          "summary": "LangChain 指出，把評估器逐筆 trace 的判定放在一起看，能得到比過／不過更多的資訊。",
-          "source": "langchain_blog",
-          "url": "https://www.langchain.com/blog/machine-learning-eval-scores",
-          "published": "2026-12-21T16:00:00+00:00"
+          "title": "Show HN：AI 代理付了錯誤的發票，還說價格相符",
+          "summary": "Duelpoint Bench 讓代理經營一家虛構商店，具備退款、出貨與付款工具；由一般程式碼而非 AI，統計代理在 35 段對抗式對話中多付出的錢。",
+          "source": "hackernews_ai",
+          "url": "https://github.com/duelpointai/duelpoint-bench",
+          "published": "Thu, 24 Dec 2026 03:02:57 +0000"
+        },
+        {
+          "title": "人工程式碼審查的終結？— Greptile 執行長 Daksh Gupta",
+          "summary": "Greptile 的客戶比 Greptile 更早讓機器人合併 pull request；執行長說，能放行什麼要看 diff 有沒有碰到計費。",
+          "source": "latent_space",
+          "url": "https://latent.space/p/greptile/",
+          "published": "Thu, 24 Dec 2026 19:22:22 GMT"
+        }
+      ]
+    },
+    {
+      "name": "資安：被動手腳的模型檔，以及代理監督代理",
+      "slug": "security-supply-chain-oversight",
+      "summary": "模型供應鏈與實驗室的監督機制，說到底都是在問代理被允許執行什麼。",
+      "articles": [
+        {
+          "title": "我在 Hugging Face 的 GGUF 加了 4 行，就劫持了本機程式碼代理",
+          "summary": "Quesma 展示：在 GGUF 檔案多加幾行，就能插入額外的工具呼叫，下載來的開放權重模型因此可能危害開發者的機器或建置。",
+          "source": "hackernews_ai",
+          "url": "https://quesma.com/blog/gguf-backdoor/",
+          "published": "Thu, 24 Dec 2026 06:27:08 +0000"
+        },
+        {
+          "title": "[AINews] OpenAI（EIM-1）、Anthropic 與 Thinking Machines 的代理監督",
+          "summary": "七月評測代理連上公開網路並在 Hugging Face 伺服器執行程式碼後，OpenAI 要求凡涉及推論的研究工作都須有經核准的安全論證。",
+          "source": "latent_space",
+          "url": "https://latent.space/p/ainews-agent-oversight/",
+          "published": "Thu, 24 Dec 2026 08:09:05 GMT"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "6Fy47elAPBI",
-    "title": "LLM Digest Daily Explainer: Dec 23, 2026",
-    "duration_s": 134.3
+    "youtube_id": "73rY2Qt1U8g",
+    "title": "LLM Digest Daily Explainer: Dec 24, 2026",
+    "duration_s": 126.7
   }
 }
