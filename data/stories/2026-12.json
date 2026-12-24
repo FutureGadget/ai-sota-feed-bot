@@ -457,6 +457,22 @@
   "url": "https://github.com/n8n-io/werk",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "028cbca77cfd6be7": {
+  "first_seen": "2026-12-24T02:07:18.000106+00:00",
+  "id": "5b8526da1c0a8f19",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-23T03:19:38+00:00",
+  "sid": "028cbca77cfd6be7",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Speculative decoding speeds up generation by letting a small drafter propose several tokens that the target model verifies in one forward pass. Current block drafters condition on the target's hidden states, a design built for attention-only models. Hybrid targets that interleave gated linear-attention (GDN) layers with full attention carry much of their context in a recurrent state, which these drafters never see. We present DASH (Drafting from Activations and State of Hybrids), a block drafter for hybrid targets that reads the target's GDN recurrent state alongside its hidden states. Three further parts sit on top of that read: a weight-shared second drafting pass, a low-rank refiner on the draft logits, and a carry of the target's hidden states at rejected positions into the next round. Its candidates are verified as a tree ranked by a learned selector. We train DASH on Qwen3.8-27B, distilling the target's own greedy continuations: 2.6M rows, 5.85B tokens, thinking on and off. Across 14 benchmarks spanning math, code, tool use and chat, DASH accepts 7.07 tokens per verify round on average, against 4.37 for the released DFlash2 drafter (1.62x). On math and code it reaches 9.28 on MATH-500 (DFlash2: 5.47), 9.23 on HumanEval (5.32) and 8.97 on GSM8K (5.41). It leads on every one of the 14 benchmarks, from 1.51x on Arena-Hard v2 to 1.73x on HumanEval. With thinking on, where accepted lengths are shorter for both drafters, DASH accepts 4.58 tokens per round on eight public benc",
+  "summary_1line": "DASH is a block drafter for hybrid models with gated linear-attention layers; it reads the target's recurrent state and averages 7.07 accepted tokens per verify round versus 4.37 for DFlash2.",
+  "title": "DASH: Drafting from Activations and State of Hybrids",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38234v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "0291ffd9f85e417f": {
   "first_seen": "2026-12-22T16:07:36.553854+00:00",
   "id": "5afa2195ec72ab7a",
@@ -9412,6 +9428,24 @@
   "url": "https://github.com/meka-im/google-trends-for-agent",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "35d0d4a3d52ab0dd": {
+  "content_excerpt": "Large language model (LLM) agents decide which of a user's private attributes flow to which tool and for what purpose. When an agent over-requests because of reasoning errors, hallucinated dependencies, or adversarial tool metadata, the user cannot verify that the disclosure was necessary, and a direct check would expose the provider's proprietary workflow. We present NeedProof, which makes disclosure necessity provable without revealing the workflow. The agent registers a commitment to its workflow graph once. Before a disclosure, it proves in zero knowledge that the attributes already disclosed cannot reach the declared goal, that the requested set makes the goal reachable, and that removing any requested attribute makes it unreachable again. A request that could be shrunk therefore has no valid proof. The guarantee holds against a malicious prover relative to the registered graph. NeedProof combines typed AND/OR activation with a fixpoint certificate for negative claims, which avoids assumptions about graph depth, and its sum-check argument follows the live edges and the activation state rather than a dense adjacency matrix. On one M3 Max thread, the clear prover handles a hidden-graph clause over 262K vertices in 24 seconds with 74 ms verification and scales to 16.8M vertices. On 4,096- and 16,384-vertex graphs, NeedProof generates complete zero-knowledge proofs 51x and 67x faster, respectively, than a statement-matched Halo2 circuit. On TMDB and UltraTool, its decision r",
+  "first_seen": "2026-12-24T02:07:18.000106+00:00",
+  "id": "1d6c6c29a293deae",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-23T01:19:28+00:00",
+  "sid": "35d0d4a3d52ab0dd",
+  "source": "arxiv_llm_reliability",
+  "summary": "Large language model (LLM) agents decide which of a user's private attributes flow to which tool and for what purpose. When an agent over-requests because of reasoning errors, hallucinated dependencies, or adversarial tool metadata, the user cannot verify that the disclosure was necessary, and a direct check would expose the provider's proprietary workflow. We present NeedProof, which makes disclosure necessity provable without revealing the workflow. The agent registers a commitment to its workflow graph once. Before a disclosure, it proves in zero knowledge that the attributes already disclosed cannot reach the declared goal, that the requested set makes the goal reachable, and that removing any requested attribute makes it unreachable again. A request that could be shrunk therefore has no valid proof. The guarantee holds against a malicious prover relative to the registered graph. NeedProof combines typed AND/OR activation with a fixpoint certificate for negative claims, which avoids assumptions about graph depth, and its sum-check argument follows the live edges and the activation state rather than a dense adjacency matrix. On one M3 Max thread, the clear prover handles a hidden-graph clause over 262K vertices in 24 seconds with 74 ms verification and scales to 16.8M vertices. On 4,096- and 16,384-vertex graphs, NeedProof generates complete zero-knowledge proofs 51x and 67x faster, respectively, than a statement-matched Halo2 circuit. On TMDB and UltraTool, its decision r",
+  "summary_1line": "NeedProof is a zero-knowledge proof system that lets an LLM agent prove a requested attribute disclosure is necessary without revealing its proprietary workflow graph.",
+  "title": "Verifiable Disclosure Necessity for Tool-Using Agents via Zero-Knowledge Proofs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38128v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "35e774bd3f4c9d7a": {
   "content_excerpt": "In 2026, 40 developers on TokenMaxxer ran 1.31 trillion tokens through their coding agents, worth $725,000 at API list prices. Models wrote just 0.3% of those tokens. The other 99.7% was reading. Last week Vercel published The State of Production AI in 2026 , a year of its AI Gateway: the models behind the apps people ship. This is the other half of the picture. It is a year of the agents developers write those apps with, measured turn by turn, almost all of it on their own machines. Same question, different vantage point, and on almost every axis a different answer. Measured in tokens, Anthropic and OpenAI swapped first place all summer; Anthropic then held it every week from Sep 14 to Nov 1. Counted in developers, Anthropic led 16 of the 18 weeks. Opus 5.5 ran 54% of Claude Code's tokens in its first week and 88% in its second. Opus 5 lost 87% of its volume between the two. From July to October, local agents ran 96% more tokens for 16% more API-equivalent spend. A million tokens went from $0.76 to $0.45. For every token a model wrote, it read 313. Cache reads alone were 96.9% of every token of the year. In October, 76% of developers ran more than $200 of tokens at list prices, and 1 in 6 ran more than $5,000. The 11% of developers who passed 10 billion tokens in October ran 70% of that month's tokens. Sessions of 200 turns or more were 18% of Claude Code sessions and 9% of Codex's, and carried 93% of each tool's tokens. The median Claude Code turn read 121K tokens of contex",
   "first_seen": "2026-12-15T20:10:49.534623+00:00",
@@ -14582,6 +14616,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.37735v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "4efeba513d3d6f63": {
+  "content_excerpt": "In this paper, we study Byzantine model-poisoning attacks in federated learning for 6G edge intelligence, where participating nodes may differ in trustworthiness. A fixed aggregation rule gives the attacker a predictable target, while a fixed attack can be countered by a tailored aggregation rule. We model this interaction as a finite zero-sum game. The defender can randomize among Krum-family aggregation rules, and the attacker can randomize among poisoning mechanisms. We estimate the game's payoffs through federated learning simulations, compute equilibrium strategies by linear programming, and evaluate their round-by-round use in sequential replay. Experiments with heterogeneous client data show that the equilibrium defense achieves higher terminal validation accuracy than Krum across all tested settings and than iterative Multi-Krum in most settings, with each fixed baseline evaluated against its most damaging tested attack. The advantage over iterative Multi-Krum grows as more clients become Byzantine and is especially pronounced when each client trains on a single class.",
+  "first_seen": "2026-12-24T02:10:18.992881+00:00",
+  "id": "f1aef15fdd086068",
+  "published": "2026-12-23T02:47:33+00:00",
+  "sid": "4efeba513d3d6f63",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "A paper proposes a zero-sum game model in which a federated learning defender randomizes among Krum-family aggregation rules against attackers randomizing poisoning mechanisms, with equilibria computed by linear programming.",
+  "title": "Game-Theoretic Federated Aggregation for 6G Edge Intelligence Under Byzantine Attacks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38202v1"
  },
  "4f0b3cc745446049": {
   "content_excerpt": "Release 0.175.0-alpha.4",
@@ -21164,7 +21210,7 @@
   "sid": "6eac550ae3e570a4",
   "source": "search_cn_open_weight_labs",
   "summary": "Qwen4-35B-A3B-Pi-LoRA: A Qwen Model Fine-Tuned for Coding Agents | HackerNoon Howl.link",
-  "summary_1line": "A HackerNoon article presents Qwen4-35B-A3B-Pi-LoRA, a Qwen model fine-tuned for coding agents; the supplied evidence contains only the headline, so no further details are available.",
+  "summary_1line": "The item is a HackerNoon article presenting Qwen4-35B-A3B-Pi-LoRA, a Qwen model fine-tuned for coding agents, though the supplied evidence contains only the headline and no further details.",
   "title": "Qwen4-35B-A3B-Pi-LoRA: A Qwen Model Fine-Tuned for Coding Agents | HackerNoon",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5vVHhqNEJxbzRYUUY1QlBHXzVVRkpBSmltUGYyVUVMMmhOT2JEU3J6Zmluc19tdTAtdWhZ?oc=5",
@@ -22849,11 +22895,6 @@
  },
  "77d1b68a6a74ab8e": {
   "also_covered": [
-   {
-    "source": "github_blog_ai_ml",
-    "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
-    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
-   },
    {
     "source": "github_blog_ai_ml",
     "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
@@ -37180,16 +37221,16 @@
  "c3196fc1f88f06da": {
   "content_excerpt": "Release 0.180.0-alpha.12",
   "first_seen": "2026-12-20T22:05:35.362160+00:00",
-  "id": "ddf6f823bc461e38",
+  "id": "ed5f21441966634f",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-20T21:25:05+00:00",
+  "published": "2026-12-20T22:34:52+00:00",
   "sid": "c3196fc1f88f06da",
   "source": "openai_codex_releases",
   "summary": "Release 0.180.0-alpha.12",
   "summary_1line": "Release 0.180.0-alpha.12",
-  "title": "codex rust-v0.180.0-alpha.12",
+  "title": "codex 0.180.0-alpha.12",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12",
   "why_it_matters": "Matches feed focus: codex."
@@ -38791,7 +38832,7 @@
  "cc5653c5d85f7c41": {
   "first_seen": "2026-12-21T13:06:27.972223+00:00",
   "id": "c11e54761ab4544e",
-  "published": "2026-12-21T13:06:27.972223+00:00",
+  "published": "2026-12-24T02:07:18.000106+00:00",
   "sid": "cc5653c5d85f7c41",
   "source": "google_cloud_blog",
   "summary_1line": "Google Cloud proposes running Gemini on Google Distributed Cloud and the upcoming Google Antigravity inside an air-gapped enclave so teams can respond to vulnerabilities without data leaving the perimeter.",
@@ -44773,6 +44814,24 @@
   "type": "news",
   "url": "https://github.com/V0val0x/DroidPath",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "edd8fa086ac54f88": {
+  "content_excerpt": "In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions. So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing information-flow control (IFC) within one agent. We show that such single-agent IFC breaks down in multi-agent systems. FIDES blocks an attack within a single agent, but the same attack succeeds across two agents because the data loses its untrusted label as it passes between them. Treating all inter-agent messages as untrusted, in contrast, blocks the attack at the expense of severely limiting legitimate agent collaboration. We resolve this dilemma with MASIF, which extends IFC from single-agent to multi-agent settings through (i) a global variable store that lets agents exchange untrusted content as opaque references, (ii) global taint tracking with attribute-based access control, and (iii) trust-differentiated communication, where trusted agents forward references and untrusted agents interact only through a schema-enforcing boundary. Together, these mechanisms prevent free-form attacker-controlled text from reaching the privileged context of any trusted agent, independent of the model. To evaluate defenses against prompt infection, we introduce Massette. This new benc",
+  "first_seen": "2026-12-24T02:07:18.000106+00:00",
+  "id": "32bbbfebf6af5175",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-22T21:24:51+00:00",
+  "sid": "edd8fa086ac54f88",
+  "source": "arxiv_agent_systems_research",
+  "summary": "In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions. So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing information-flow control (IFC) within one agent. We show that such single-agent IFC breaks down in multi-agent systems. FIDES blocks an attack within a single agent, but the same attack succeeds across two agents because the data loses its untrusted label as it passes between them. Treating all inter-agent messages as untrusted, in contrast, blocks the attack at the expense of severely limiting legitimate agent collaboration. We resolve this dilemma with MASIF, which extends IFC from single-agent to multi-agent settings through (i) a global variable store that lets agents exchange untrusted content as opaque references, (ii) global taint tracking with attribute-based access control, and (iii) trust-differentiated communication, where trusted agents forward references and untrusted agents interact only through a schema-enforcing boundary. Together, these mechanisms prevent free-form attacker-controlled text from reaching the privileged context of any trusted agent, independent of the model. To evaluate defenses against prompt infection, we introduce Massette. This new benc",
+  "summary_1line": "Researchers present MASIF, an information-flow control defense for multi-agent LLM systems against prompt infection, and Massette, a multi-agent benchmark built from AgentDojo that reports attack success of at most 0.6%.",
+  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.37946v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "ee0d6e2549f735c8": {
   "content_excerpt": "GitHub - HiDream-ai/API-World · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. P",

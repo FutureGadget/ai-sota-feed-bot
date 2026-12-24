@@ -119,6 +119,11 @@
   "brief_source": "4d73f5099e58ac28",
   "written_at": "2026-12-22T08:10:12.661995+00:00"
  },
+ "028cbca77cfd6be7": {
+  "brief": "Speculative decoding normally has a small drafter propose tokens that a large target model verifies, but existing block drafters only look at the target's hidden states, which misses the context stored in the recurrent state of hybrid models. DASH adds a read of that recurrent state, plus a weight-shared second drafting pass, a low-rank refiner on the draft logits, and a carry of hidden states from rejected positions into the next round. Candidates are verified as a tree ranked by a learned selector. Trained on Qwen3.8-27B by distilling its greedy continuations over 2.6M rows and 5.85B tokens, DASH accepts 7.07 tokens per round on average across 14 benchmarks, 1.62x the released DFlash2 drafter's 4.37. It leads on all 14 benchmarks, and with thinking enabled it accepts 4.58 tokens per round against DFlash2's 3.03 on eight public benchmarks. Engineers get higher decoding throughput from the same verification step, and every output is checked token by token against the target's greedy decode, with divergences limited to bf16 near-ties.",
+  "brief_source": "cb9773f341d131c3",
+  "written_at": "2026-12-24T02:10:16.753891+00:00"
+ },
  "0291ffd9f85e417f": {
   "brief": "Tessl's team tested their own ticket-to-PR skill for coding agents, starting from a no-skill baseline and comparing fast evals against full replays of real tickets. They found that a bloated version of the skill made every model worse, while a focused version let Haiku outperform Fable at roughly 1.5% of the cost. Their improvement loop rewrites the skill rather than adding to it, and they use primary, guard and supporting metrics to prevent reward hacking. The approach cut cost per ticket by 12% while keeping PR quality the same.",
   "brief_source": "778c79520aabc614",
