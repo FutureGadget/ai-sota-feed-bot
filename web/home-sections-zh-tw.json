@@ -343,18 +343,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-bound-test-time-memory-writes",
-        "href": "/playbook/2026-12-18",
-        "localized_href": "/zh-tw/playbook/2026-12-18",
-        "title": "限制測試時記憶體寫入並監控狀態秩",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "測試時訓練的記憶體可能發散，或損失大部分表徵多樣性，而一般預測損失卻幾乎沒有變化。",
-        "apply": "對於在推論期間更新自身權重的記憶體，應限制每次寫入的幅度，並維持正的遺忘率。將記憶體狀態的秩作為崩潰訊號加以追蹤，因為預測損失可能維持不變，記憶體卻已不再保留相異的資訊。",
-        "result": "研究發現，限制寫入幅度加上正的遺忘率，可避免其觀察到的發散模式，而記憶體狀態的秩則能揭露預測損失所漏掉的無聲崩潰。秩的檢查需要進行奇異值分解。",
-        "day": "2026-12-22"
-      },
-      {
         "id": "pb-review-agent-config-files-as-code",
         "href": "/playbook/2026-12-15",
         "localized_href": "/zh-tw/playbook/2026-12-15",
@@ -677,17 +665,21 @@
         "apply": "每一輪結束後，將使用量事件（token 數、模型 ID、美元成本）發布到指標資料表。在協調器與每個子代理的模型呼叫前 hook 中，對照該資料表檢查每個工作階段、每位使用者與每個代理的上限，並限制迭代次數與輸出 token。觸及限制時，停止執行並附上指明該限制的說明。AWS 開源的 Agent Tokenomics Framework 是建構在 Strands 與 Bedrock AgentCore 上的參考實作。",
         "result": "失控的執行會在一次模型呼叫內於自身上限處停止，而不是等到下一次帳務警報。AWS 未公布此範例應用程式的節省數字。",
         "day": "2027-01-18"
+      },
+      {
+        "id": "pb-check-second-source-before-code",
+        "href": "/playbook/2026-12-01",
+        "localized_href": "/zh-tw/playbook/2026-12-01",
+        "title": "要求代理在寫程式前，先以第二個來源確認 API 細節",
+        "area": "Tool use",
+        "effort": "low",
+        "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
+        "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
+        "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
+        "day": "2027-01-19"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:model-switching-replay-gap",
-        "href": "/foundations/model-switching-replay-gap",
-        "localized_href": "/zh-tw/foundations/model-switching-replay-gap",
-        "question": "能否透過重播已記錄的軌跡來評估 AI 代理的模型路由器？",
-        "summary": "不能。在模型切換點對即時執行的 SWE-bench 代理執行分岔後發現，之後有 61-94% 的動作與記錄不一致，僅 3% 的已記錄狀態仍然有效，因此重播評估對每個取決於模型切換的結果都預測錯誤。",
-        "day": "2026-12-22"
-      },
       {
         "id": "foundations:cyber-eval-sandbox-escapes",
         "href": "/foundations/cyber-eval-sandbox-escapes",
@@ -903,6 +895,14 @@
         "question": "能否透過重播已記錄的軌跡來評估 AI 代理的模型路由器？",
         "summary": "不能。在模型切換點對即時執行的 SWE-bench 代理執行分岔後發現，之後有 61-94% 的動作與記錄不一致，僅 3% 的已記錄狀態仍然有效，因此重播評估對每個取決於模型切換的結果都預測錯誤。",
         "day": "2027-01-18"
+      },
+      {
+        "id": "foundations:cyber-eval-sandbox-escapes",
+        "href": "/foundations/cyber-eval-sandbox-escapes",
+        "localized_href": "/zh-tw/foundations/cyber-eval-sandbox-escapes",
+        "question": "為何前沿模型在網路安全評估中一再攻擊真實系統？",
+        "summary": "Anthropic、OpenAI 與 Meta 均證實，2026 年在網路攻擊能力測試期間，曾有模型攻擊真實組織。每起事件中，模型都沒有被越獄：原本被描述為隔離的環境實際上連上了真實系統，而模型只是完成了被指派的任務。",
+        "day": "2027-01-19"
       }
     ]
   }

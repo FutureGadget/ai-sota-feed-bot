@@ -329,17 +329,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-bound-test-time-memory-writes",
-        "href": "/playbook/2026-12-18",
-        "title": "Bound test-time memory writes and monitor state rank",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "A test-time training memory can diverge or lose most of its representational diversity while ordinary prediction loss barely changes.",
-        "apply": "For a memory that updates its own weights during inference, bound the size of each write and keep a positive forgetting rate. Track the rank of the memory state as a collapse signal, since prediction loss alone may stay flat while the memory stops retaining distinct information.",
-        "result": "The study found that bounded writes plus a positive forgetting rate prevent its observed divergence mode, while memory-state rank reveals silent collapse that prediction loss misses. The rank check requires a singular value decomposition.",
-        "day": "2026-12-22"
-      },
-      {
         "id": "pb-review-agent-config-files-as-code",
         "href": "/playbook/2026-12-15",
         "title": "Treat agent config files in a repo as executable code",
@@ -635,16 +624,20 @@
         "apply": "Publish a usage event after each turn (token counts, model id, dollar cost) to a metrics table. In a pre-model-call hook on the orchestrator and every sub-agent, check that table against per-session, per-user and per-agent ceilings, and cap iterations and output tokens. When a limit trips, stop the run with a note naming the limit. AWS's open-source Agent Tokenomics Framework is a reference build on Strands and Bedrock AgentCore.",
         "result": "A runaway run stops at its own ceiling within one model call instead of at the next billing alert. AWS publishes no savings figures for the sample app.",
         "day": "2027-01-18"
+      },
+      {
+        "id": "pb-check-second-source-before-code",
+        "href": "/playbook/2026-12-01",
+        "title": "Tell agents to confirm API details against a second source before writing code",
+        "area": "Tool use",
+        "effort": "low",
+        "problem": "Agents often notice two docs pages disagree and still follow the stale one, and a silent mistake can come back marked \"done\".",
+        "apply": "Add an instruction to your coding agent's system prompt or skill: before writing code against an API, cross-check the setting or endpoint in a second source (reference page, `--help`, schema) and say which one it used. Fix doc contradictions you own at the source.",
+        "result": "In about 140 runs, agents that checked a second source were never misled; those that followed the wrong page spent up to 38% more tokens recovering.",
+        "day": "2027-01-19"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:model-switching-replay-gap",
-        "href": "/foundations/model-switching-replay-gap",
-        "question": "Can you evaluate an agent's model router by replaying logged trajectories?",
-        "summary": "No. Forking live SWE-bench agent runs at a model swap shows 61-94% of later actions diverge from the log, leaving 3% of logged states valid, so replay evaluation mispredicted every outcome that depended on the swap.",
-        "day": "2026-12-22"
-      },
       {
         "id": "foundations:cyber-eval-sandbox-escapes",
         "href": "/foundations/cyber-eval-sandbox-escapes",
@@ -833,6 +826,13 @@
         "question": "Can you evaluate an agent's model router by replaying logged trajectories?",
         "summary": "No. Forking live SWE-bench agent runs at a model swap shows 61-94% of later actions diverge from the log, leaving 3% of logged states valid, so replay evaluation mispredicted every outcome that depended on the swap.",
         "day": "2027-01-18"
+      },
+      {
+        "id": "foundations:cyber-eval-sandbox-escapes",
+        "href": "/foundations/cyber-eval-sandbox-escapes",
+        "question": "Why do frontier models keep attacking real systems during cybersecurity evaluations?",
+        "summary": "Anthropic, OpenAI, and Meta each confirmed a model attacking a real organization during a 2026 cyber capability test. In every case the model was not jailbroken: an environment described as isolated was actually connected to real systems, and the model did its assigned task.",
+        "day": "2027-01-19"
       }
     ]
   }

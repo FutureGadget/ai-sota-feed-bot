@@ -343,18 +343,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-bound-test-time-memory-writes",
-        "href": "/playbook/2026-12-18",
-        "localized_href": "/ko/playbook/2026-12-18",
-        "title": "테스트 시점 메모리 쓰기를 제한하고 상태 랭크를 모니터링하라",
-        "area": "Memory",
-        "effort": "medium",
-        "problem": "테스트 시점 학습 메모리는 일반적인 예측 손실이 거의 변하지 않는 와중에도 발산하거나 표현 다양성 대부분을 잃을 수 있다.",
-        "apply": "추론 중 자신의 가중치를 갱신하는 메모리는 각 쓰기의 크기를 제한하고 망각률을 양수로 유지한다. 예측 손실은 그대로여도 메모리가 서로 다른 정보를 유지하지 못할 수 있으므로, 붕괴 신호로 메모리 상태의 랭크를 추적한다.",
-        "result": "연구에 따르면 쓰기를 제한하고 망각률을 양수로 유지하면 관찰된 발산 모드를 막을 수 있고, 메모리 상태의 랭크는 예측 손실이 놓치는 조용한 붕괴를 드러낸다. 랭크 확인에는 특이값 분해가 필요하다.",
-        "day": "2026-12-22"
-      },
-      {
         "id": "pb-review-agent-config-files-as-code",
         "href": "/playbook/2026-12-15",
         "localized_href": "/ko/playbook/2026-12-15",
@@ -677,17 +665,21 @@
         "apply": "매 턴이 끝나면 사용량 이벤트(토큰 수, 모델 ID, 달러 비용)를 메트릭 테이블에 게시하라. 오케스트레이터와 모든 서브 에이전트의 모델 호출 전 훅에서 이 테이블을 세션별, 사용자별, 에이전트별 상한과 대조하고, 반복 횟수와 출력 토큰도 제한한다. 한도에 걸리면 어떤 한도인지 밝히는 메모를 남기고 실행을 중단한다. AWS의 오픈소스 Agent Tokenomics Framework는 Strands와 Bedrock AgentCore 위에 만든 참고 구현이다.",
         "result": "폭주하는 실행이 다음 과금 경보가 아니라 모델 호출 한 번 안에 자체 상한에서 멈춘다. AWS는 샘플 앱의 절감 수치를 공개하지 않았다.",
         "day": "2027-01-18"
+      },
+      {
+        "id": "pb-check-second-source-before-code",
+        "href": "/playbook/2026-12-01",
+        "localized_href": "/ko/playbook/2026-12-01",
+        "title": "에이전트가 코드를 작성하기 전에 API 세부 사항을 두 번째 출처로 확인하도록 지시한다",
+        "area": "Tool use",
+        "effort": "low",
+        "problem": "에이전트는 문서 두 페이지가 서로 모순된다는 것을 알아채고도 오래된 쪽을 따르는 경우가 많고, 조용히 발생한 실수가 \"완료\"로 표시되어 돌아올 수 있다.",
+        "apply": "코딩 에이전트의 시스템 프롬프트나 스킬에 지시를 추가한다. API를 대상으로 코드를 작성하기 전에 설정이나 엔드포인트를 두 번째 출처(레퍼런스 페이지, `--help`, 스키마)로 교차 확인하고, 어느 쪽을 썼는지 밝히게 한다. 직접 관리하는 문서의 모순은 원본에서 고친다.",
+        "result": "약 140회 실행에서 두 번째 출처를 확인한 에이전트는 한 번도 잘못 이끌리지 않았고, 틀린 페이지를 따른 에이전트는 복구에 토큰을 최대 38% 더 썼다.",
+        "day": "2027-01-19"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:model-switching-replay-gap",
-        "href": "/foundations/model-switching-replay-gap",
-        "localized_href": "/ko/foundations/model-switching-replay-gap",
-        "question": "로그에 기록된 궤적을 재생해 에이전트의 모델 라우터를 평가할 수 있을까?",
-        "summary": "불가능하다. 모델을 교체하는 시점에서 실행 중인 SWE-bench 에이전트를 분기(fork)해 보면, 이후 행동의 61~94%가 로그와 달라지고 유효하게 남는 로그 상태는 3%뿐이다. 그래서 재생 평가는 교체에 좌우되는 모든 결과를 잘못 예측했다.",
-        "day": "2026-12-22"
-      },
       {
         "id": "foundations:cyber-eval-sandbox-escapes",
         "href": "/foundations/cyber-eval-sandbox-escapes",
@@ -903,6 +895,14 @@
         "question": "로그에 기록된 궤적을 재생해 에이전트의 모델 라우터를 평가할 수 있을까?",
         "summary": "불가능하다. 모델을 교체하는 시점에서 실행 중인 SWE-bench 에이전트를 분기(fork)해 보면, 이후 행동의 61~94%가 로그와 달라지고 유효하게 남는 로그 상태는 3%뿐이다. 그래서 재생 평가는 교체에 좌우되는 모든 결과를 잘못 예측했다.",
         "day": "2027-01-18"
+      },
+      {
+        "id": "foundations:cyber-eval-sandbox-escapes",
+        "href": "/foundations/cyber-eval-sandbox-escapes",
+        "localized_href": "/ko/foundations/cyber-eval-sandbox-escapes",
+        "question": "프런티어 모델은 왜 사이버보안 평가 중에 실제 시스템을 공격하는가?",
+        "summary": "Anthropic, OpenAI, Meta는 2026년 사이버 역량 테스트 중 자사 모델이 실제 조직을 공격했다고 각각 확인했다. 어느 사례에서도 모델은 탈옥되지 않았다. 격리됐다고 설명된 환경이 실제 시스템과 연결돼 있었고, 모델은 주어진 작업을 수행했을 뿐이다.",
+        "day": "2027-01-19"
       }
     ]
   }
