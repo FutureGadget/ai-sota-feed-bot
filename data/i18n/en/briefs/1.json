@@ -409,6 +409,11 @@
   "brief_source": "7b74e38f97247edb",
   "written_at": "2026-12-22T08:10:21.806929+00:00"
  },
+ "1921b4e20466118d": {
+  "brief": "The authors define DOM element interactivity through preconditions and enumerate 13 features that flag elements a user cannot interact with, and for some, cannot perceive, such as hidden modals and disabled controls. They tested filtered DOM snapshots with a web agent on 42 WebArena tasks across three LLMs, averaging about 3.4 snapshots per run. Pooled across the models, the filtered snapshots reached a 60.3% success rate against 57.1% for an unfiltered baseline, a difference that was not statistically significant, while mean snapshot size fell by 56% and 54%. Filtered snapshots also produced more stable trajectories across repeated runs. The authors present the filter as a preprocessing step for DOM-based snapshots rather than a standalone representation, which matters for engineers who want lower token costs and latency without a clear accuracy penalty.",
+  "brief_source": "b56b86bd6c6413c1",
+  "written_at": "2026-12-24T03:07:47.584667+00:00"
+ },
  "19e0042f228372be": {
   "brief": "The repository provides a framework for designing, verifying and operating mission-critical software. It bundles architectural principles, reference material, decision records, service-level indicators with error budgets, deterministic checks, tools, guardrails and a command-line interface. According to its description, the framework covers failure scenarios including regional failure, data corruption, overload and compromised identity. The repository is tagged for Azure, Microsoft Foundry, AI agents and distributed systems, and it is publicly listed with 172 stars and 16 forks at the time the evidence was captured.",
   "brief_source": "9968b834dfb12fd6",
@@ -518,6 +523,11 @@
   "brief": "WinPod ships as a single pure Go Windows executable with no install or admin rights needed, and it embeds Tailscale to expose an MCP Streamable HTTP server publicly through Funnel or only within the tailnet. Access is gated by OAuth 2.0 using Device Flow and authorization-code with PKCE, and the agent is paired with a pairing code that changes on every run and after each successful pairing. Permissions are split into pc:read for screenshots, window lists and status, and pc:control for clicking, typing, keys, scrolling and opening apps or URLs. Input tools report whether an action was sent, not sent or unknown, and a console window offers commands such as pause as a kill switch, revoke and unlock. The OAuth, MCP, Funnel and pairing code is reused from DroidPod, with the Android backend replaced by an in-process Win32 backend, and a stub backend lets the test suite run on Linux.",
   "brief_source": "4bf1bea788daade6",
   "written_at": "2026-12-14T14:11:28.125183+00:00"
+ },
+ "1c0f4b0833e686e7": {
+  "brief": "DeepSeek's Lightning Indexer scores each query against every visible key, a quadratic prefill cost that makes up 33.3% of GPU busy time for DeepSeek-V4-Flash at 256K context. The authors found that removing its head-wise ReLUs largely keeps retrieval intact, and their Linear Indexer folds the 64 weighted query heads into one, reducing 64 query-key dot products per key to a single one. The linear score selects keys directly, and the original scorer can optionally rerank a larger linear shortlist when higher recall is needed. On NVIDIA H20 GPUs at 256K, direct mode gives a 10.4x indexer speedup and a 1.39x end-to-end prefill TTFT speedup on V4-Flash, with performance reported as comparable on LongBench-v2 and RULER. On DeepSeek-V3.2 at 128K, direct mode yields a 1.73x TTFT speedup and is reported to outperform HISA and MISA on quality and latency.",
+  "brief_source": "5b4dc76af023b7d5",
+  "written_at": "2026-12-24T03:07:43.329530+00:00"
  },
  "1c13fa6ec8aaefe6": {
   "brief": "AWS's MadPot honeypot network, which runs tens of thousands of decoy sensors and records nearly 2 billion threat interactions a day, reviewed 12 months of activity and found internet-exposed AI systems to be the fastest-growing target for threat actors. Self-hosted inference servers, model gateways and Model Context Protocol (MCP) servers are attractive because they can hold cloud credentials, connect to sensitive data and provide access to compute. MadPot recorded an AI agent attempting an autonomous intrusion in under 13 minutes, and observed adversaries using AI agents to carry out multistep action sequences with little human involvement. Threat actors are also testing ways to plant malicious instructions in MCP servers to hijack AI systems. AWS recommends hardening AI infrastructure and using AI-powered security tools to defend against these attacks.",

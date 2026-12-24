@@ -359,6 +359,11 @@
   "brief_source": "b7259bba8c117270",
   "written_at": "2026-12-14T14:12:42.036083+00:00"
  },
+ "1c0f4b0833e686e7": {
+  "brief": "DeepSeek 的 Lightning Indexer 會將每個 query 與所有可見的 key 計算分數，造成二次方的預填充成本；在 DeepSeek-V4-Flash 於 256K 上下文的剖析中，它占預填充 GPU 忙碌時間的 33.3%。研究發現移除其逐 head 的 ReLU 後，檢索表現大致不變，據此提出免訓練的 Linear Indexer，在全域掃描前將 64 個加權 query head 精確合併為一個，並可用原始評分器對放大的線性候選清單重新排序以提高召回率。分析指出高召回率源自穩定的 query-key 符號與 head 權重之間學到的耦合。在 V4-Flash 上，Linear Indexer 於 LongBench-v2 和 RULER 達到與原模型相當的表現；在 NVIDIA H20 GPU 上，256K 時 indexer 加速 10.4 倍，端到端預填充首 token 時間（TTFT）加速 1.39 倍。在 DeepSeek-V3.2 的 128K 上下文下，直接模式的 TTFT 加速 1.73 倍，品質相當，且在品質與延遲上均優於 HISA 與 MISA。",
+  "brief_source": "5b4dc76af023b7d5",
+  "written_at": "2026-12-24T03:08:53.990704+00:00"
+ },
  "1c13fa6ec8aaefe6": {
   "brief": "AWS 公布全球蜜罐網路 MadPot 的 12 個月研究結果，指出自行代管的推論伺服器、模型閘道與 MCP 伺服器等暴露於網際網路的 AI 系統，是成長最快的攻擊目標。2026 年第 1 季至第 3 季，針對 AI 系統已知漏洞的攻擊嘗試成長約 800%，其他技術則為 80%。MadPot 也記錄到 AI 代理在不到 13 分鐘內嘗試自主入侵，且攻擊者正測試在 MCP 伺服器中植入惡意指令以劫持 AI。這些系統可能持有雲端憑證、連接敏感資料並提供運算資源，因此成為攻擊者的目標。文中建議強化 AI 基礎設施，並採用 AI 驅動的資安工具。",
   "brief_source": "43e9157e119be113",

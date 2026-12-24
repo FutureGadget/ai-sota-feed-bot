@@ -649,6 +649,23 @@
   "url": "http://arxiv.org/abs/2612.12681v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
+ "03a1635d0af0e6cf": {
+  "first_seen": "2026-12-24T03:05:47.921077+00:00",
+  "id": "33e8a34832b83a9a",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-22T23:44:50+00:00",
+  "sid": "03a1635d0af0e6cf",
+  "source": "arxiv_cs_ai",
+  "summary": "Large language model (LLM) agents increasingly rely on past experience to guide present decisions, yet critical prior observations can be hard to retrieve and subsequent changes may invalidate earlier conditions. Agent interaction logs offer a natural structure for both challenges. We introduce SMASH (Structured Memory from Agent Session Hypergraphs), layering intra-session execution hyperedges and cross-session dependency links directly above unmodified session logs without external embeddings. Within sessions, SMASH traces invocation hyperedges backward across compaction checkpoints to recover decision-relevant observations while distinguishing prior observations from concurrently issued tool calls. Across sessions, SMASH separates read-time disclosure from task-scoped write authorization, withholding unsupported conclusions and blocking writes linked to invalidated procedures regardless of tool-call order -- a guarantee mechanized in Lean 4 under fixed dependencies and call attribution. We evaluate both mechanisms separately across benchmarks and jointly in controlled simulations, as existing benchmarks rarely combine context compaction during tool execution with cross-session state changes. On simulated compacted code-localization sessions (Repo-Compacted-SWE), execution-hyperedge traversal raises localization F1 by 12.56 percentage points over a checkpointed dataflow graph (47.39% vs. 34.83%). In dependency enforcement, closure withholding raises MEME v1.1 accuracy from ",
+  "summary_1line": "SMASH layers execution hyperedges and cross-session dependency links over unmodified agent session logs, without external embeddings, to improve memory retrieval and write safety for LLM agents.",
+  "title": "SMASH: Structured Memory from Agent Session Hypergraphs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38062v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "03b687992bc30816": {
   "first_seen": "2026-12-22T16:07:36.553854+00:00",
   "id": "edf2a3f9e8eaa0ae",
@@ -4301,6 +4318,23 @@
   "type": "news",
   "url": "https://github.com/developerannaliese/pawsoff"
  },
+ "1921b4e20466118d": {
+  "first_seen": "2026-12-24T03:05:47.921077+00:00",
+  "id": "e2e41fc8d0151718",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-22T23:10:03+00:00",
+  "sid": "1921b4e20466118d",
+  "source": "arxiv_cs_cl",
+  "summary": "Web agents based on large language models (LLMs) commonly perceive user interfaces (UIs) through Document Object Model (DOM) snapshots, which enable agent task success rates comparable to those achieved with screenshots. Unlike the rendered UI, however, the DOM also encodes elements that a user cannot perceive or interact with, such as hidden modals or disabled controls. As LLMs are sensitive to irrelevant context, such elements might add noise, whilst certainly inflating snapshot size and, consequently, token costs and latency. We define a precondition-based notion of DOM element interactivity and enumerate 13 features that disjunctively classify an element as non-interactive and, for a subset, as non-perceivable. We evaluate accordingly filtered DOM snapshots with a web agent on 42 WebArena tasks (~3.4 snapshots per run) across three LLMs. Pooled across LLMs, interactivity- and perceivability-filtered snapshots attain a success rate of 60.3%, compared with 57.1% for an unfiltered baseline (cluster-adjusted McNemar, p = 0.29 and p = 0.25), whilst the mean snapshot is 56% and 54% smaller; one-sided 95% bounds exclude a deficit beyond 1.7 and 1.3%pt, respectively. Filtered snapshots tend to yield more stable trajectories across repeated runs. We position our filter as a preprocessing technique for DOM-based snapshots rather than a standalone representation.",
+  "summary_1line": "The paper proposes a precondition-based method using 13 features to filter non-interactive and non-perceivable DOM elements, shrinking LLM web agent snapshots by 54-56% without a significant drop in task success.",
+  "title": "Beyond Markup: Interactivity-Aware DOM Filtering for LLM-Based Web Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38033v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "196b067afdb80533": {
   "first_seen": "2026-12-18T06:06:37.820330+00:00",
   "id": "c18fc0ceccf21f52",
@@ -4715,6 +4749,23 @@
   "title": "Moonshot AI launches cheaper AI model as Congress passes tougher chip curbs on China",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vdFZSd2pKb1Z1MzJSVERsTWk2djdiNEttV1dqY1YtdElkd1MzY0UxLUVlQ19VOElzVlhYbDdoUHZkVEtqbjNtV2twZFBzWkp6eW1FQjRqUjBlMFcyX1I4WHZaLWU2a1g2UnNDY3pHeVN5R1dxcHc?oc=5"
+ },
+ "1c0f4b0833e686e7": {
+  "content_excerpt": "DeepSeek's Lightning Indexer scores every query against all visible keys, incurring quadratic prefill cost. In our DeepSeek-V4-Flash profile at 256K context, it accounts for $33.3\\%$ of prefill GPU busy time. Surprisingly, we find that removing its head-wise ReLUs largely preserves retrieval. This observation yields Linear Indexer, a training-free method that folds the 64 weighted query heads exactly into one before the global scan, reducing 64 query-key dot products per key to one. The resulting linear score directly selects keys for attention; for higher retrieval recall, the original scorer can rerank an enlarged linear shortlist. Our analysis links the high recall to learned coupling between stable query-key signs and head weights, a pattern observed across domains, context lengths, checkpoints, and Indexer architectures. On V4-Flash, Linear Indexer maintains performance comparable to the original model on LongBench-v2 and RULER at context lengths up to 256K. At 256K on NVIDIA H20 GPUs, direct mode achieves a $10.4\\times$ indexer speedup and a $1.39\\times$ speedup in end-to-end prefill time to first token (TTFT). On DeepSeek-V3.2 at 128K, direct mode achieves a $1.73\\times$ TTFT speedup while retaining comparable quality and outperforming HISA and MISA in both quality and latency.",
+  "first_seen": "2026-12-24T03:05:47.921077+00:00",
+  "id": "806a995a64b3c978",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-23T09:29:52+00:00",
+  "sid": "1c0f4b0833e686e7",
+  "source": "arxiv_cn_open_weight_reports",
+  "summary": "DeepSeek's Lightning Indexer scores every query against all visible keys, incurring quadratic prefill cost. In our DeepSeek-V4-Flash profile at 256K context, it accounts for $33.3\\%$ of prefill GPU busy time. Surprisingly, we find that removing its head-wise ReLUs largely preserves retrieval. This observation yields Linear Indexer, a training-free method that folds the 64 weighted query heads exactly into one before the global scan, reducing 64 query-key dot products per key to one. The resulting linear score directly selects keys for attention; for higher retrieval recall, the original scorer can rerank an enlarged linear shortlist. Our analysis links the high recall to learned coupling between stable query-key signs and head weights, a pattern observed across domains, context lengths, checkpoints, and Indexer architectures. On V4-Flash, Linear Indexer maintains performance comparable to the original model on LongBench-v2 and RULER at context lengths up to 256K. At 256K on NVIDIA H20 GPUs, direct mode achieves a $10.4\\times$ indexer speedup and a $1.39\\times$ speedup in end-to-end prefill time to first token (TTFT). On DeepSeek-V3.2 at 128K, direct mode achieves a $1.73\\times$ TTFT speedup while retaining comparable quality and outperforming HISA and MISA in both quality and latency.",
+  "summary_1line": "Researchers propose Linear Indexer, a training-free method that folds DeepSeek's 64 weighted query heads into one before the key scan, cutting indexer cost on DeepSeek-V4-Flash at 256K context.",
+  "title": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38694v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "1c13fa6ec8aaefe6": {
   "content_excerpt": "AWS MadPot findings: Exposed AI systems are a top target for attackers New AWS research shows that AI systems are the fastest-growing target for threat actors Findings from MadPot, AWS’s global honeypot network, show AI agents being used to automate operations and move at machine speed. Share Written by Amy Herzog , VP and CISO of AWS Published: December 03, 2026 7 min read Key takeaways Exploit attempts against known vulnerabilities in AI systems grew about 800% between Q1 and Q3 2026, compared with 80% for other technologies. MadPot recorded an AI agent attempting an autonomous intrusion in less than 13 minutes. Threat actors are testing ways to plant malicious instructions in MCP servers to hijack AI. Hardening AI infrastructure and using AI-powered security tools help organizations stay ahead. AWS is releasing new findings from MadPot, its global honeypot network, based on a 12-month review of activity across our sensors. Internet-exposed AI systems, such as self-hosted inference servers, model gateways, and Model Context Protocol (MCP) servers, are now the fastest-growing targets for threat actors. These systems are attractive because they can hold cloud credentials, connect to sensitive data, and provide access to compute, giving an unauthorized user a way to reach other cloud resources, take information, and run their own AI operations. MadPot also observed adversaries using AI agents to move at machine speed and carry out multistep sequences of actions with little hum",
@@ -11262,6 +11313,25 @@
   "title": "[AINews] The Race for the Personal Superintelligence: Muse ~30M MAU, 32% D14 Retention, beating ChatGPT, Muse Charm positive reviews",
   "type": "news",
   "url": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus"
+ },
+ "3fc1584c6d6771b9": {
+  "also_covered": [
+   {
+    "source": "vllm_blog",
+    "title": "Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+    "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41"
+   }
+  ],
+  "first_seen": "2026-12-24T03:05:47.921077+00:00",
+  "id": "4bbbada8f865b2b3",
+  "published": "2026-12-24T02:33:18+00:00",
+  "sid": "3fc1584c6d6771b9",
+  "source": "search_cn_open_weight_labs",
+  "summary": "AutoKernel Open-Sources DeepSeek-V4.1-Flash Inference Solution for Huawei Ascend 950DT Pandaily",
+  "summary_1line": "AutoKernel has open-sourced an inference solution for DeepSeek-V4.1-Flash on Huawei's Ascend 950DT chip, per a Pandaily report; no further technical details are given.",
+  "title": "AutoKernel Open-Sources DeepSeek-V4.1-Flash Inference Solution for Huawei Ascend 950DT",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNRTBxbUl4Z2JsRWdESGdRaUhmNDR6TEl1dklfdE5lRm91ZVpiTmZTU0V6bVIxSG0wV0ZIdWU5cUhMTGdsejhWaml4RmlqdVU3SFRmbFU3aGswVEVUNFRvZjR2Sm4xM2hXeG5MWkdPbFowanc5X0FZRVpvMjAzZ0g5bjI0Q0s2V2JNMHNKclY2Smp5R2N0b3lOUA?oc=5"
  },
  "3fd1410839ecd7d4": {
   "content_excerpt": "GitHub - JJordan0C/owlr-ai: Watch Claude Code and Codex edit your code live in VS Code: every edit replayed, one group per prompt. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitH",
@@ -19869,6 +19939,23 @@
   "type": "news",
   "url": "https://github.com/citizenadam/kingbalancemusic"
  },
+ "6845db9e01455633": {
+  "content_excerpt": "Release 0.181.0-alpha.15",
+  "first_seen": "2026-12-24T03:05:47.921077+00:00",
+  "id": "0a88b6fa724f4626",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-24T02:22:30+00:00",
+  "sid": "6845db9e01455633",
+  "source": "openai_codex_releases",
+  "summary": "Release 0.181.0-alpha.15",
+  "summary_1line": "Release 0.181.0-alpha.15",
+  "title": "codex rust-v0.181.0-alpha.15",
+  "type": "release",
+  "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15",
+  "why_it_matters": "Matches feed focus: codex."
+ },
  "684924110d5a2da3": {
   "first_seen": "2026-12-10T07:08:04.208733+00:00",
   "id": "719b297b9cfaddd7",
@@ -24752,6 +24839,19 @@
   "type": "news",
   "url": "https://www.noirdoc.de/en"
  },
+ "8264f5b887a4752f": {
+  "content_excerpt": "A streaming omni interaction model (SOIM) processes audio, video, audio-visual, or text input chunk by chunk. After each chunk, the SOIM decides whether to reply in text or remain silent. Learning to stay silent for long intervals and respond proactively requires diverse, precisely annotated streaming data. For example, a user may ask a question long before it can be answered. A single user query can also prompt the model to respond multiple times. User queries vary widely in type and span a broad range of scenarios. Video and audio-visual recordings of such interactions are hard to obtain. To address this challenge, we introduce Imagining, a text-only method that trains omni models for streaming interaction. During training, the model is instructed to imagine a multimodal stream from successive chunks of text descriptions. Each chunk is paired with a target reply or a silence marker. At inference, this instruction is removed, and real video and audio are processed by the original encoders. We convert turn-based Qwen3-Omni into a SOIM by fine-tuning its language component with Imagining on 36,000 text-only dialogues. Our model outperforms four open-source SOIMs on five of six benchmarks.",
+  "first_seen": "2026-12-24T03:07:47.702757+00:00",
+  "id": "e629546ce204cd72",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.38500.png",
+  "published": "2026-12-22T19:00:00+00:00",
+  "sid": "8264f5b887a4752f",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "Imagining trains streaming omni-modal models using only text: the model imagines multimodal chunks from text descriptions, then runs on real audio and video at inference.",
+  "title": "Imagining: Text-Only Training for Streaming Omni-Modal Interaction",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.38500"
+ },
  "830e9d84075a5d82": {
   "content_excerpt": "In many reinforcement learning settings, observations are treated as fixed inputs provided by the environment. However, embodied agents can often control how they acquire information, requiring them to determine both how to act and what to observe. This challenge becomes more pronounced in multi-agent systems, where agents must adapt their sensing decisions to local situations and roles while coordinating toward a shared objective. To formalize active sensing in such cooperative settings, we introduce Sensing Control for Optimized Perception and Execution in MARL (SCOPE), a cooperative multi-agent active sensing formulation in which each agent selects a task action that affects the environment and a sensing action that determines its subsequent observation. In environments formulated under SCOPE, sensing influences task performance only indirectly through future observations, making credit assignment for sensing decisions challenging. We therefore propose Counterfactual Adaptive Sensing Assignment (CASA), which separates task and sensing policies and introduces a sensing-specific critic. CASA assigns sensing-specific credit by counterfactually comparing the selected sensing mode with alternative modes under the same local context. Experiments on SCOPE-formulated variants of cooperative MARL benchmarks show that CASA consistently outperforms fixed, random, and learned sensing baselines. Additional analyses and real-robot experiments show that the sensing policy adapts to task ",
   "first_seen": "2026-12-10T03:11:12.950940+00:00",
@@ -25553,6 +25653,23 @@
   "type": "news",
   "url": "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
  },
+ "87aefd4970495d4e": {
+  "first_seen": "2026-12-24T03:05:47.921077+00:00",
+  "id": "d9ad463da4d0cc14",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-22T22:59:46+00:00",
+  "sid": "87aefd4970495d4e",
+  "source": "arxiv_cs_ai",
+  "summary": "Coding agents can autonomously diagnose, repair, and relaunch failed scientific workflows. However, a workflow that completes successfully after a repair may not be correct; it may no longer perform the intended experiment, execute within its resource allocation, or comply with site and user policies. Furthermore, some failures cannot be repaired autonomously and require human intervention; in this case, the correct response is to stop rather than to unsuccessfully attempt repairs. We introduce Workflow Failure Bench (WFB), a benchmark for evaluating the correctness of autonomous workflow repair, and RushHour, an LLM-agnostic framework for repairing workflows within existing HPC allocations. WFB comprises 101 reproducible failures across Dask, Parsl, and Ray workflows, including 62 derived from public user reports. RushHour uses large language models (LLMs) to diagnose failures and propose repairs, checks the proposal against site and user policies, and validates the resulting execution against the intended experiment. We evaluate three RushHour variants and two coding agent baselines using three open-weight LLMs. Across deployments, agents correctly repair 85 to 97% of runs involving repairable failures but correctly stop in only 49 to 94% of runs requiring human intervention. RushHour's shell-free agent achieves repair rates comparable to those of agents with shell access while correctly identifying more failures that require human intervention overall. It also reduces medi",
+  "summary_1line": "Researchers introduce Workflow Failure Bench (101 failures across Dask, Parsl, and Ray) and RushHour, an LLM-agnostic framework for repairing HPC workflows within existing allocations.",
+  "title": "RushHour: A Recovery Framework and Correctness Benchmark for LLM-Based Repair of HPC Workflows",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38027v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "87c407d6c8627645": {
   "content_excerpt": "When a support request reaches a CentralSquare Technologies developer, it often arrives as a screenshot, a truncated stack trace, or a work item with partial acceptance criteria. Before any code changes, the developer must trace that request to the right requirement, code path, and test. Local governments depend on these codebases for public safety and public administration. Independent software vendors (ISVs) we work with that serve government customers tend to recognize that pattern. This post covers the practices CentralSquare’s engineering teams used to bring AI into that work, including where those practices did not fit. You can evaluate them for your own development workflows. Between March and June 2026, Amazon Web Services (AWS) and CentralSquare ran five in-person, hands-on workshops. In those workshops, CentralSquare’s engineering teams applied the AI-Driven Development Lifecycle (AI-DLC) to real work: support requests, test-coverage gaps, framework upgrades, data migrations, and net-new features. “The AWS workshops gave us the fundamentals and a vision for how AI-DLC could change the way we work, and we turned them into our own infrastructure: an AI harness, agent orchestration, and a shared skills library that our teams build on every day. That’s why we’ve really taken off. Our developers haven’t been replaced by AI. They’ve been elevated above it, directing and multiplying AI rather than the other way around.” — Brian Kronengold, vice president of software develo",
   "first_seen": "2026-12-08T20:10:10.705713+00:00",
@@ -26054,6 +26171,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04162v1",
   "why_it_matters": "Matches feed focus: agentic."
+ },
+ "8aba01649dcb1ef5": {
+  "also_covered": [
+   {
+    "source": "aws_ml_blog",
+    "title": "Introducing GLM 5.4 on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+   }
+  ],
+  "first_seen": "2026-12-24T03:07:47.702757+00:00",
+  "id": "ec77686e3cf02fd8",
+  "published": "2026-12-24T02:31:17+00:00",
+  "sid": "8aba01649dcb1ef5",
+  "source": "search_cn_open_weight_labs",
+  "summary_1line": "Z.ai opens GLM-5.4 with a $1 billion limit <",
+  "title": "Z.ai opens GLM-5.4 with a $1 billion limit",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5YLU1Jai12ODM3TmsxNl9kTVFkQ1dKdWZMOHBfblFNMzFLYW40djBDNWVvR25VVm85OGFqOE5RbnFfVnVrQlNadzN4X1RnaEhlLVIyeEFILTYxVjAyR3NudEI1aDNNUVJHMGNZS2Vn?oc=5"
  },
  "8ad0a9403506d1f7": {
   "first_seen": "2026-12-16T07:05:21.553978+00:00",
@@ -30993,6 +31128,24 @@
   "title": "Wiremap: A map of your system, maintained by an agent",
   "type": "news",
   "url": "https://ghostdogpr.github.io/wiremap"
+ },
+ "a3658049c1f69ca8": {
+  "first_seen": "2026-12-24T03:05:47.921077+00:00",
+  "id": "2789383c73a1c804",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-23T09:36:57+00:00",
+  "sid": "a3658049c1f69ca8",
+  "source": "arxiv_agent_systems_research",
+  "summary": "As agents take on increasingly complex and demanding tasks, reliable long-horizon performance is becoming essential but remains difficult to achieve. This difficulty is evident in long-horizon interactive exploration, where ARC-AGI-3 remains very hard for frontier models in official direct-play evaluations. Parallel exploration at test time can improve performance by generating complementary experience, but shared notes alone do not establish which claims are supported, when they apply, or how conflicting accounts should be reconciled. We introduce CoMATE, an evidence-grounded memory consolidation framework. A fresh-context model examines agents' written memories and observer-view trajectories, producing collective entries with supporting evidence, epistemic status, and applicability conditions. Agents query this knowledge during subsequent exploration. Because results on ARC-AGI-3 depend heavily on the agent harness, we compare memory treatments under a shared parallel search protocol. Level-wise branching, checkpoint handoff, and retries are common to all conditions, so the no-consolidation baseline also retains a full parallel group at each new level. Under this protocol, CoMATE raises RHAE from 55.1 to 80.1 with six GPT-5.5 agents on the 25 public games, completing 22 games and 171 of 183 levels; nine agents reach 80.9 RHAE and 173 levels. With GPT-5.6 Sol, it raises RHAE from 87.6 to 97.0 and completes all 25 games and 183 levels. Action- and token-budget curves account ",
+  "summary_1line": "CoMATE is a memory consolidation framework that has a fresh-context model turn agents' memories and trajectories into evidence-backed entries, raising RHAE on ARC-AGI-3 from 55.1 to 80.1 with six GPT-5.5 agents.",
+  "title": "CoMATE: Consolidating Memory Across Trajectories for Long-Horizon Interactive Exploration",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38711v1",
+  "why_it_matters": "Matches feed focus: agent, harness, evaluation."
  },
  "a373acac624b945f": {
   "content_excerpt": "Tested against vLLM main at 1735c38 ( #74864 ): cargo publish --locked --dry-run, and cargo test -p vllm-server --lib grpc:: (122 passed).",
@@ -43600,6 +43753,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.16954v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
+ },
+ "e770a26d293e775d": {
+  "content_excerpt": "Text-to-SQL models are evaluated by comparing the result of each generated query with that of a single reference query, so any difference is counted as an error of the model. However, when a generated query uses a different column from the reference, the cause may lie in the schema, which can store the same information in two columns, or in the question, whose wording can allow more than one reading. In this paper, we audit the column substitutions that one LLM makes on the BIRD development set and attribute each of them to the schema, the question or the model. Our audit shows that 61.2% of the substitutions that receive a cause come from ambiguity rather than from the model, and 54.5% when the substituted column must also answer the question at the level of detail it asks for. Judges from three model families give shares between 52.0% and 57.3% on the substitutions that all three decide, and the labels agree with human annotators. On a benchmark with planted ambiguity, the audit rarely blames the model. These results suggest that error analyses that count every wrong column as a model error overstate the errors of the model.",
+  "first_seen": "2026-12-24T03:07:47.702757+00:00",
+  "id": "a6d3042ce3974566",
+  "published": "2026-12-23T02:46:56+00:00",
+  "sid": "e770a26d293e775d",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "An arXiv paper audits column substitutions by one LLM on the BIRD development set, attributing 61.2% of cause-labeled substitutions to schema or question ambiguity rather than the model.",
+  "title": "Is the Model to Blame? Auditing Column Errors in Text-to-SQL",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38201v1"
  },
  "e77b64fd43265927": {
   "also_covered": [
