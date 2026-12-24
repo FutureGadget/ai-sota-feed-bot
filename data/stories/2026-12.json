@@ -9259,6 +9259,23 @@
   "url": "http://arxiv.org/abs/2612.06243v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "3398b1f1a47f77ff": {
+  "content_excerpt": "This post shows how to put a quality gate in front of an AI agent, so a release can't ship when its evals fail. The gate runs in GitHub Actions, and it sends every run to Pydantic Logfire so you can see which case failed and why. To set a quality gate that blocks an AI agent release when evals fail, run a Pydantic Evals dataset as a pytest test in CI, make that job a required status check, and allow zero failures on checks that cost money. One run is still a sample: a regression breaking 1% of answers got through 5 of my 8 runs. I built a support agent for an outdoor gear store that does not exist, gave it a four-line refund policy, and set up an eval gate for it: 16 customer emails, each answered three times per run, checked by code and by an LLM judge. Then I wrote two prompt changes of the kind a reviewer approves in a minute. Both broke the refund policy, and a 90% pass-rate gate passed all 16 of their runs. The first change added a sentence telling the agent to decide borderline cases in the customer's favor, and it approved a refund for a hammock the customer said they had slept in. The second cut the policy in the prompt to one line to save tokens, and it approved a refund on a final-sale jacket. Bad answers like these came one or two at a time out of 48, so the lowest pass rate in any of their runs was 98.96%. The agent reads a ticket, which holds the customer's message and the order facts, and returns a structured decision: the intent, whether the policy allows a ref",
+  "first_seen": "2026-12-24T12:07:25.071324+00:00",
+  "id": "d70ea2fc3c1ca10c",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-24T11:35:18+00:00",
+  "sid": "3398b1f1a47f77ff",
+  "source": "hackernews_ai",
+  "summary_1line": "A post shows how to block an AI agent release in GitHub Actions when its evals fail, using Pydantic Evals as a pytest test and logging runs to Pydantic Logfire.",
+  "title": "Quality gates for AI agents: block a release when evals fail",
+  "type": "release",
+  "url": "https://pydantic.dev/articles/ai-agent-quality-gates",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "33abbdfde42a28e1": {
   "content_excerpt": "Pretrained video diffusion models offer strong priors for novel view synthesis (NVS), yet existing adaptations either depend on explicit 3D geometry or apply invasive conditioning that alters the backbone's native representations. In this work, we revisit how video diffusion models are adapted for NVS, guided by one principle: preserve what the frozen backbone already does well and train only what it lacks. Probing a frozen video model, we find that it can already transfer content from a reference view to a target view; what it lacks is precise camera control. We further analyze camera control fidelity across existing conditioning paradigms and introduce an architecture that accurately routes conditioning signals to their target frames. This design lets a single model handle both sparse-view and continuous-trajectory NVS, closing a longstanding divide between the two. Combining this architecture with carefully designed training and data recipes, our model, ViewNeXt, achieves the best perceptual quality across a wide range of benchmarks and more accurate camera control than geometry-conditioned methods. Remarkably, the entire training curriculum takes only 650 GPU hours, further substantiating our principle.",
   "first_seen": "2026-12-05T08:08:44.319903+00:00",
@@ -11790,6 +11807,22 @@
   "title": "Build end-to-end ML workflows with Genie Code",
   "type": "news",
   "url": "https://www.databricks.com/blog/build-end-end-ml-workflows-genie-code"
+ },
+ "40b629870dd11e21": {
+  "first_seen": "2026-12-24T12:07:25.071324+00:00",
+  "id": "2447135de1bc2c72",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-23T18:46:32+00:00",
+  "sid": "40b629870dd11e21",
+  "source": "arxiv_cs_cl",
+  "summary": "Pretrained looped language models reuse shared Transformer blocks per token, but achieve 0.0% accuracy on unseen zero-leakage two-hop queries without chain-of-thought (CoT). This failure stems from two bottlenecks. Hidden states exiting a loop lie off the input embedding manifold, and in-place updates lack key-value (KV) memory slots separating intermediate state from the prompt. We introduce Marlin, a parameter-free recurrent KV memory mechanism for looped decoding. Phase 1 projects hidden states onto the input embedding manifold via differentiable soft decoding. Phase 2 writes them into virtual prefix KV slots after the start token so subsequent loops resolve the second hop without CoT. Ablations confirm both components are necessary for post-hoc adaptation. Raw hidden states in identical prefix slots yield zero accuracy, and retrofitting in-place DiscoLoop during brief fine-tuning reaches only 1.7 to 3.7%. Across four open-weight looped models, brief Marlin fine-tuning raises unseen accuracy to 95.5 to 99.6% with 96 to 100% causal swap flips, and single-slot Marlin reaches 85.2% on Ouro without bridge supervision. Overwriting one fixed register on Markovian chains maintains 100% zero-shot accuracy up to 100 hops after short-chain training. On unseen Wikipedia relations, Marlin raises conditioned composability to 83.0%, increases $e_1$-masked real-entity swap sensitivity, and lowers WikiText-2 perplexity. On short prompts on an H100 GPU, four-slot decoding runs 6.3 to 7.0x ",
+  "summary_1line": "Marlin is a parameter-free recurrent key-value memory for looped language models that lifts unseen two-hop accuracy without chain-of-thought from 0.0% to 95.5-99.6% after brief fine-tuning.",
+  "title": "Marlin: Recurrent KV Memory for Looped Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39723v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "40ec29ffc43bab54": {
   "first_seen": "2026-12-01T09:05:56.614834+00:00",
@@ -44145,6 +44178,24 @@
   "type": "news",
   "url": "https://www.hetzner.com/ai/inference-api"
  },
+ "e448b6c7cbb3559f": {
+  "first_seen": "2026-12-24T12:07:25.071324+00:00",
+  "id": "abe9db9c9405cdca",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-23T07:47:28+00:00",
+  "sid": "e448b6c7cbb3559f",
+  "source": "arxiv_agent_systems_research",
+  "summary": "When an agent's policy and execution harness both change, how can researchers tell which change improved its behavior? We study this question in a 13-level Pac-Man game where the policy chooses objectives and the harness plans and executes moves. We used threat profiling to estimate how often play from a saved board failed within 20 moves. To train the later checkpoint on difficult states with an immediate policy choice, we applied choice-aware filtering, retaining states that offered at least two candidate objectives. To diagnose harness failures, we used counterfactual replay to test alternative movement sequences from earlier saved positions. In 17 of 24 lost games, replay confirmed that a move rejected by the harness began a route that kept Pac-Man alive for ten moves. Separate traces showed Pac-Man circling safely while pellets remained, motivating a stall-recovery repair. We evaluated an early and a later checkpoint from one training lineage on the same 25 development seeds. The repair raised full-game clears from 16 to 23 at both checkpoints. With either harness held fixed, the later checkpoint earned more points at the same clear count. Under the repaired harness, ghost captures accounted for 83.5% of its mean score advantage. These findings motivate model-harness co-evolution guided by failure analysis. Future work could equip a master agent with both harness-editing and RL-training tools, allowing it to diagnose failures, choose and evaluate an intervention, and use",
+  "summary_1line": "Researchers study how to attribute behavior gains in a Pac-Man agent when both its policy and execution harness change, using threat profiling, counterfactual replay, and checkpoint comparisons.",
+  "title": "Model and Harness: Execution Repairs and Policy Adaptation in Pac-M",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.38505v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
+ },
  "e4626ec81fc67f24": {
   "first_seen": "2026-12-19T07:07:14.597172+00:00",
   "id": "f514d71ba3a56e72",
@@ -47730,6 +47781,22 @@
   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "f5fd76fbe4f95d58": {
+  "first_seen": "2026-12-24T12:07:25.071324+00:00",
+  "id": "8868c4d80a346294",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-23T17:41:03+00:00",
+  "sid": "f5fd76fbe4f95d58",
+  "source": "arxiv_cs_lg",
+  "summary": "Disaggregated asynchronous RL (Async RL) assigns training and rollout to dedicated GPU nodes to reduce GPU idle time in LLM post-training. How stale data affects stability remains unclear. Prior work focuses on upper bounds such as maximum weight staleness ($W_{\\max}$), but staleness depends on how the train:rollout node ratio balances trainer consumption and rollout generation. We formalize how the node ratio shifts execution between train-bound and rollout-bound regimes and determines step time and staleness via a steady-state queueing relation, validating this analysis across 59 reasoning RL runs (Qwen3-4B, Qwen3-30B-A3B) and multi-turn agentic RL. Once rollout regeneration no longer limits batch supply, relaxing $W_{\\max}$ yields no throughput gain in either regime and increases staleness in the train-bound regime, while overly tight $W_{\\max}$ settings discard completed rollouts. In reasoning RL, balancing the node ratio over a train-bound allocation improves steady-state update throughput by $1.80$--$2.15\\times$, reduces 300-step wall-clock time by $1.70$--$2.11\\times$, and accelerates time to target AIME accuracy by $1.47$--$2.24\\times$ at comparable or higher final accuracy, with staleness near 2--3 on the rollout-bound side of the balance point. Across all 59 runs, all eight collapses occur under train-bound allocations above staleness 15. Sample-level loss maintains stability at higher staleness than token-level loss, and train--rollout log-probability mismatch norm",
+  "summary_1line": "This arXiv paper argues that in disaggregated asynchronous RL for LLM post-training, the train:rollout node ratio determines staleness and throughput, so it should be balanced before setting the maximum weight staleness bound.",
+  "title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39594v1",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
  "f60954d5879bec9b": {
   "content_excerpt": "Frontier agent leaderboards and optimization pipelines assume that official benchmark verifiers accurately measure task success. We test this assumption across 20 frontier agent benchmarks and 17 frontier models over ~50,000 rollouts, introducing a reference Oracle (agentic verification with human-in-the-loop expert review, ~94% accuracy) to audit official grades. Official grading rejects 31% of valid solutions (69% Recall) while 20% of accepted solutions are invalid (80% Precision), and only 5 of 20 benchmarks meet our thresholds for Precision (80%), Recall (80%), and pairwise rank fidelity (0.50). Our central finding is that ranking and optimization fail under different verifier errors. In static evaluation, leaderboard order depends not on average error rates, but on how each model's Recall-to-Precision ratio varies across models: high-Precision benchmarks can still reverse rankings, while noisy ones can preserve order. Across the 20 benchmarks, these model-correlated errors produce 39 statistically significant pairwise reversals (25 on Harvey LAB alone, inverting its leaderboard), mask 37 of 43 significant model differences on SWE-bench Pro to create false saturation, and remove the two highest-accuracy models from the reported cost-performance Pareto frontier. In optimization, by contrast, false positives distort test-time scaling: under Best-of-n selection on DeepSWE 1.1, scaling from 1 to 32 attempts raises DeepSeek V4.1 Flash's official pass rate from 68% to 97% while",
   "first_seen": "2026-12-24T06:11:14.578283+00:00",
@@ -48810,6 +48877,30 @@
   "title": "When the Rule Is Clear but the Case Isn't: How User Claims Shape LLM Advice",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.37107v1"
+ },
+ "fd6f84d7250957cb": {
+  "first_seen": "2026-12-24T12:07:25.071324+00:00",
+  "id": "58d530776f67b659",
+  "published": "2026-12-23T18:53:21+00:00",
+  "sid": "fd6f84d7250957cb",
+  "source": "arxiv_cs_cl",
+  "summary": "Model merging provides a practical way to combine multiple experts into a single model without retraining or increasing inference cost. However, existing merging methods are largely developed for supervised fine-tuning and do not account for the distinctive structure of reinforcement learning with verifiable rewards (RLVR) updates. We show that RLVR task vectors exhibit two properties that are especially important for merging: \\textit{(i)} apparent sparsity under low-precision representation, and \\textit{(ii)} substantial heterogeneity in update energy across experts. These properties make sparsification-based heuristics unreliable and cause existing spectral methods to impose an uneven, supply-determined allocation of delivered energy, which strongly affects axis-wise recovery after merging. Motivated by this observation, we propose DESA (\\textbf{D}elivered-\\textbf{E}nergy \\textbf{S}pectral \\textbf{A}llocation), a spectral merging method that explicitly reallocates expert-level delivered energy while preserving a shared spectral frame. DESA introduces controlled budget equalization across experts together with retention floors that prevent under-allocation to experts whose capabilities are sensitive to reduced budget. Across both language and vision-language RLVR expert pools, DESA consistently outperforms strong baselines in average accuracy and recovery. Our results identify explicit delivered-energy allocation as a key ingredient for merging RL-trained experts. Code has b",
+  "summary_1line": "DESA is a spectral model-merging method for combining reinforcement learning with verifiable rewards (RLVR) expert models, reallocating expert-level delivered energy while keeping a shared spectral frame.",
+  "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.39741v1"
+ },
+ "fd9eeb21f7a3e12f": {
+  "content_excerpt": "In his first interview since reinstatement, Jensen Huang says Nvidia will be a frontier AI model company — and will rent, not sell, chips where questions exist. Nvidia is going to be a frontier AI model company, chief executive Jensen Huang said in an interview released Tuesday, his first since the board reinstated him — staking its next act on open models partners post-train into specialized systems 1 , 2 . “There’s a whole new area that, you know, Nvidia’s gonna be a frontier AI model company,” Huang said on the No Priors podcast, alongside investor Gavin Baker. “We’re frontier not just in language, we’re frontier in physical AI, robotics technology, biology, transportation”. He counted five open-model lines — Nemotron in language, Cosmos in physical AI, Groot in humanoid robotics, Alpamayo in driving, and BioNeMo in biology — and claimed the lead in four: “With the exception of language, we are the frontier. We define the frontier on every other sector. We are going to be now pushing ourselves to be at the frontier”. The language push runs through a coalition, not a consumer chatbot. “We build the fundamental core, they fine-tune it, and they reinforcement learn it into extraordinary levels,” Huang said, naming Perplexity , Mistral and Cognition, and saying Nemotron-4 “is going to put us very close to the frontier”. The receipt is public: “Mistral might be dropping Mistral 5, and it is right there… built on a foundation of Nemotron-4,” he said. Mistral shipped the Mistral ",
+  "first_seen": "2026-12-24T12:07:25.071324+00:00",
+  "id": "1a852b44ed3c6688",
+  "published": "2026-12-24T11:33:09+00:00",
+  "sid": "fd9eeb21f7a3e12f",
+  "source": "hackernews_ai",
+  "summary_1line": "In his first interview since being reinstated, Nvidia CEO Jensen Huang said the company will become a frontier AI model company, building open models in language, physical AI, robotics, driving and biology.",
+  "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+  "type": "news",
+  "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
  },
  "fda9c4a131a92162": {
   "content_excerpt": "Users change their minds. If a user moves a bus trip from March 3 to March 5, an assistant must update the bus, drop or update the hotel check-in and the concert date that copied the old date, keep everything else, and stay correct if the user later brings the original date back. We introduce SGD-RA (Schema-Guided Dialogue, revision-augmented), 1,065 such revisions built from the Schema-Guided Dialogue dataset, whose gold states a symbolic operator computes, and we score every turn with every-turn joint goal accuracy (JGA). Out of the box, Opus-4.6 and Sonnet-4.5 find the changed value in 74-81% of test items but return the right state in only 9-11%. We split the work: a large language model (LLM) reports the one slot each user turn sets, and a justification ledger, a symbolic truth maintenance system, keeps the receipts, a record of why each belief holds, so it can retract and restore the beliefs a change touches. We optimize every prompt, flat and ledger alike, with GEPA under one budget. With the ledger, four open models with thinking disabled or at default effort come within 0.021 JGA of tuned Opus-4.6 on single revisions when given an oracle note naming the dependent slots, and GPT-OSS-120B ties it on restate-then-revert conversations, which test the benchmark's dependency rule. On single revisions, the ledger beats a model's own tuned flat prompt significantly only for Gemma-26B and GPT-OSS-120B. On restate-then-revert, tuned flat prompts alone leave three of the four o",
