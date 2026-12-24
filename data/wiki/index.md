@@ -90,13 +90,13 @@ Schema: `config/wiki_schema.md`.
   - theme `outcome-evidence` — Outcome case studies, and the rollout that raised spend (6)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (98 entries, updated 2026-12-23)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (99 entries, updated 2026-12-24)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (27)
   - theme `engine-architecture` — Disaggregated and specialized serving engines (21)
   - theme `day-0-support` — Day-0 serving for new models and hardware (16)
-  - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (11)
+  - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (12)
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (11)
 
 ### observability
@@ -109,11 +109,11 @@ Schema: `config/wiki_schema.md`.
   - theme `monitoring-limits` — When the trace is not enough (8)
 
 ### security
-- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (108 entries, updated 2026-12-23)
+- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (109 entries, updated 2026-12-24)
   → solutions: agent-sandboxing
   - theme `injection-paths` — New paths for injected instructions (24)
   - theme `model-defenses` — Guardrail models, model hardening, and how defenses are measured (21)
-  - theme `harness-controls` — Permissions, approvals, and sandboxes in the agent harness (20)
+  - theme `harness-controls` — Permissions, approvals, and sandboxes in the agent harness (21)
   - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (21)
   - theme `eval-escapes` — Agents attacking real systems from cyber evals and training runs (9)
   - theme `offensive-cyber` — Frontier cyber models and weaponized agents (13)
@@ -148,9 +148,9 @@ Schema: `config/wiki_schema.md`.
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (9)
   - theme `runtime-substrate` — The durable runtime underneath the agents (10)
   - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (18)
-- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (107 entries, updated 2026-12-20)
+- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (108 entries, updated 2026-12-24)
   - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (17)
-  - theme `permission-policy` — Scoping what the agent may do (18)
+  - theme `permission-policy` — Scoping what the agent may do (19)
   - theme `local-sandboxes` — Local sandboxes and tool-call supervisors (19)
   - theme `managed-platforms` — Managed and self-hosted sandbox platforms (20)
   - theme `egress-and-escapes` — Real escapes: egress, allowlists, and harness bugs (19)
