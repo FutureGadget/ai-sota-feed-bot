@@ -284,6 +284,11 @@
   "brief_source": "53c0c3316054ca5c",
   "written_at": "2026-12-11T03:12:27.284820+00:00"
  },
+ "35360a3fca718036": {
+  "brief": "The benchmark tracks how coding agents handle multi-turn requests to build 3D games, where users add, revise, and withdraw requirements over time. For each saved build, the request history determines which behaviors to test and what each test should expect, and agents are ranked on the delivered games. Replaying tests for earlier requirements changed the standings: the top two of 25 agent configurations swapped places. Of 53 builds that passed every final-turn test, 25 still failed at least one earlier test, so final-turn checks alone miss regressions. In a separate study of 19 rule changes, 72 of 76 runs met a new rule when it took effect and kept meeting it through delivery.",
+  "brief_source": "42e91c65ad634b0e",
+  "written_at": "2026-12-25T06:12:39.522632+00:00"
+ },
  "3567a4d0953ba0ee": {
   "brief": "Perks Reminder releases an open-source engine, CLI, and MCP server that tracks credit card perks for AI agents, built on a catalog of 88 cards, 376 credits and 44 guides. The local stdio MCP server and CLI, published on npm as perks-reminder, run offline with the bundled catalog and require no login. Local and remote MCP servers share the same 14-tool contract defined in @perks-reminder/core, and the core engine can be embedded in TypeScript apps. An optional hosted dashboard at www.perks-reminder.com offers a remote MCP server with OAuth 2.1, where every write is auditable, undoable and revocable. Engineers can connect agents such as Cursor, Claude Desktop or Codex by pasting a prompt or adding a generic mcpServers JSON entry.",
   "brief_source": "4985c2b93768a91c",
@@ -758,6 +763,11 @@
   "brief": "Standard unlearning benchmarks only test whether a model stops producing target facts, which cannot distinguish removed knowledge from hidden knowledge. The authors propose the Erasure Index, which divides the steps needed to relearn forgotten facts by the steps the model needed before unlearning to learn invented facts. They audit three model families of 4B to 8B parameters, six unlearning methods and three factual question-answering benchmarks. On TOFU, checkpoints that forget cleanly relearn facts in 16-31% of the steps a model trained without them needs, and training on half the forgotten facts restores some of the rest, with repeated questioning raising one checkpoint's forget recall from 0.08 to 0.78. Of 24 clean-forgetting configurations, 15 relearn faster than the invented-fact baseline at all seeds, and the remainder show no removal, with their cost tied to factors such as instability or a diverging optimizer. On RWKU, all four single-seed results that appeared to show erasure came with broken generation, so high relearning cost alone does not establish erasure.",
   "brief_source": "aacfd0e830d41e5b",
   "written_at": "2026-12-04T18:32:29.550784+00:00"
+ },
+ "3ef6bb141ecc1666": {
+  "brief": "Quarry is a native desktop database client written in Rust with GPUI, supporting PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, CockroachDB, YugabyteDB, TiDB, Redis and MongoDB. Its interface follows TablePlus for Windows and carries no accounts, license keys or paywalls. The built-in AI assistant reads the schema before writing SQL, explains and optimizes queries from their execution plans, and asks for confirmation before making changes. The same tools are exposed to other AI agents through an MCP server, which ships in every release package. From version 0.2.0 the app checks GitHub for newer releases, verifies downloads against SHA256SUMS.txt, and can install updates itself, while earlier versions must be upgraded manually. Windows packages are unsigned and macOS builds are ad hoc signed rather than notarized, so users must confirm the first launch.",
+  "brief_source": "8184862d9f00e60f",
+  "written_at": "2026-12-25T05:11:52.486947+00:00"
  },
  "3f013d780885826b": {
   "brief": "Researchers present a way to fix multi-turn AI agent failures without changing the underlying model. Rather than having the agent correct itself, a separate agent produces instruction interventions, chosen by best-of-N sampling, and inserts them at the point where the failure begins. These local insertions alter the agent's behavior and steer the trajectory toward repair. Using one localized feedback signal, the approach reduces inference cost. The authors report significant gains on existing long-horizon agent tasks, measured by success rate and turn-indexed survival metrics. For engineers, the work suggests that verbalized controls inserted at failure onset can improve multi-agent systems without capability upgrades.",

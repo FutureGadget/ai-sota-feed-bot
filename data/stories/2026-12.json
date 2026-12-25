@@ -1084,6 +1084,20 @@
   "type": "news",
   "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get"
  },
+ "04da415ebc20e494": {
+  "content_excerpt": "InfoQ Homepage News Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage Hardwood, the lightweight Apache Parquet library for the JVM founded by Gunnar Morling , has reached version 1.1, evolving from a read-only parser into a full bidirectional read and write engine with zero mandatory dependencies. When InfoQ first covered Hardwood in July 2026, the project was strictly focused on fast, multi-threaded reading, with write support noted as a future roadmap item. Across four preview releases and more than 550 resolved issues between August and December 2026, Hardwood 1.1 delivers parallel local and S3 writing, substantial read-engine speedups, and new Parquet format extensions, all while continuing to serve as a real-world testbed for the AI-native development practices. The central architectural shift in Hardwood 1.1 is introducing a multi-threaded writer that preserves the library's minimal-dependency stance. Mirroring the existing reader design, the writer exposes two APIs: a stable, record-oriented RowWriter suited for nested structs, lists, and maps, and an experimental, batch-oriented ColumnWriter optimised for high-throughput compaction and rewrite pipelines. After landing as a single-threaded local preview in 1.1.0.Beta1 , the writer gained explicit row-group boundary control via endRowGroup(), non-fatal rejection handling through tryWriteRow(), column and offset indexes, and Bloom filter emission in 1.1.0.Beta2 . Version 1.",
+  "first_seen": "2026-12-25T07:06:17.385238+00:00",
+  "id": "0355e941c324acc6",
+  "image_url": "https://www.infoq.com/styles/static/images/logo/logo_bigger.jpg",
+  "published": "2026-12-25T06:06:00+00:00",
+  "sid": "04da415ebc20e494",
+  "source": "infoq_ai_ml",
+  "summary": "Hardwood 1.1, a JVM library for Apache Parquet, adds multi-threaded writing to local storage and S3 alongside its existing reader. It includes faster reads, new format features such as ALP encoding, and automated benchmarks that caught a performance regression. Upgrading requires handling breaking changes, and ALP and ColumnWriter remain experimental. By Olimpiu Pop",
+  "summary_1line": "Hardwood 1.1, a lightweight Apache Parquet library for the JVM founded by Gunnar Morling, adds a multi-threaded writer for local and S3 storage with zero mandatory dependencies.",
+  "title": "Hardwood 1.1 Evolves the AI-Native Parquet Reader Into a Parallel Writer for Local and S3 Storage",
+  "type": "news",
+  "url": "https://www.infoq.com/news/2026/12/java-parquet-writer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+ },
  "04fd5b17fad11d3a": {
   "content_excerpt": "Large language models (LLMs) are increasingly deployed for long-horizon tasks, where inference costs accumulate over multiple turns and different turns may require different model capabilities. Unlike episode-level routing, multi-turn routing selects a model at each interaction step to better balance performance and cost under user preferences. However, learning effective multi-turn routers remains challenging because the long-term value of a routing action depends on future routing plans, and high-quality supervision is difficult to obtain under a limited real-environment rollout budget. We propose ProRe, a propose-and-refine multi-turn routing framework. At each state, a generative proposer samples routing plans composed of variable-duration macro-actions, and a plan-conditioned refiner ranks them by predicted terminal performance and cumulative cost under a user-specified preference, thereby incorporating future information into the current decision. To train ProRe efficiently, we introduce OnVir, an online data-collection strategy that replaces real-environment rollouts in Monte Carlo tree search (MCTS) with ProRe-generated virtual rollouts, discovering higher-quality routing trajectories under a fixed sampling budget. Extensive experiments show that ProRe and OnVir jointly improve routing performance across diverse long-horizon tasks and user preferences.",
   "first_seen": "2026-12-22T07:10:03.728108+00:00",
@@ -1925,6 +1939,23 @@
   "url": "http://arxiv.org/abs/2612.04174v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "09f908e03ea04635": {
+  "first_seen": "2026-12-25T06:09:51.329187+00:00",
+  "id": "0d4bf1735e1b0258",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-24T18:43:14+00:00",
+  "sid": "09f908e03ea04635",
+  "source": "arxiv_cs_cl",
+  "summary": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a last-place memory rule with a prepaid loss account is developed. The LLM first works without memory. Only when all its attempts fail the tests is one record placed in a clean context for a last attempt, kept only if it passes. Last attempts share an account, whose budget covers the cost and worst-case harm of each until a person or hidden tests assess it. The rule was evaluated offline on outputs of Qwen3.5-4B and Qwen2.5-1.5B for 274 faulty MBPP+ and 108 HumanEvalFix functions. To test the gain on MBPP+, the larger LLM was given constructed records with the repair. Over another retry, the last attempt gained a net 0.461 solved functions per failed one (95% CI 0.346 to 0.576). Records only describing the fault gave the smaller LLM no such significant gain. To test the harm, it was given incorrect patches that tests mostly rejected. Any loss against stopping was below 0.05, but against another retry it was 0.082. In 400 streams replayed from 16 HumanEvalFix functions with incorrect patches that pass tests, a budget of 5 held the maximum net loss of the larger LLM to 4.0 functions, against 30.8 without one. Three properties are proved for any record, if assessments are correct, cost and harm are bounde",
+  "summary_1line": "A last-place memory rule for LLM coding agents places one stored record in a clean context only after all attempts fail tests, with a prepaid loss budget capping net harm.",
+  "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41406v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "0a0325575a71e3f0": {
   "content_excerpt": "Can large language models truly form symbolic representations on their own during reasoning? Recent research provides a positive answer on a simple task. A model continues \"cat dog cat sun moon\" with \"sun\" and \"cat dog dog sun moon\" with \"moon\". Internally, a variable recording whether each token is A or B in an ABA or ABB pattern is considered an emergent symbol. It is unclear whether the network reads the role from the pattern or from the token itself, the latter being a known reasoning shortcut in neuro-symbolic learning. We prove when the training data cannot distinguish between these two approaches, for example, when \"cat\" and \"sun\" always appear as A, and \"dog\" and \"moon\" always appear as B. Even the common test of swapping all token roles can be fooled by a false solution. Semantic loss, fixed symbolic programs, and training with swapped internal states cannot completely eliminate these solutions, but adding training prompts with various role swaps or using an architecture that only considers which tokens are equal can eliminate them. In experiments with fixed roles and a large vocabulary, a 6-layer transformer trained from scratch initially reads the pattern, then, while maintaining training accuracy, switches to remembering the role of each token. This demonstrates the known transience of in-context learning, while standard interventions on this variable remain successful. With the same training amount, 12-layer transformers mostly keep reading the pattern. Pre-train",
   "first_seen": "2026-12-06T00:07:54.379315+00:00",
@@ -2271,7 +2302,7 @@
   "sid": "0c00dfe31246dac8",
   "source": "search_cn_open_weight_labs",
   "summary": "Alibaba’s Qwen Audio 3.1 Realtime Flash scores 84.7 on Artificial Analysis speech index Crypto Briefing",
-  "summary_1line": "Alibaba's Qwen Audio 3.1 Realtime Flash has scored 84.7 on the Artificial Analysis speech index, according to a report that the evidence attributes to Crypto Briefing.",
+  "summary_1line": "Alibaba's Qwen Audio 3.1 Realtime Flash scored 84.7 on the Artificial Analysis speech index, according to a Crypto Briefing report cited in the evidence.",
   "title": "Alibaba’s Qwen Audio 3.1 Realtime Flash scores 84.7 on Artificial Analysis speech index",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hMjNMd2pkMm0xQXJpLTRMWFh5bDE1ZmNvcHlyVkphS0Frcy0wWklhVGdNU28zUWVJSnpua3BFMFVKQl8ycHE1dzE0S1paN05hUzBZeTdqLXVnaVRaU19FaTVWSzlONTBGMWFGX2NBR18?oc=5"
@@ -5229,6 +5260,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.40216v1"
  },
+ "1d93a8e8e339e26c": {
+  "content_excerpt": "- YouTube Terms Privacy More About Press Copyright Contact us Creators Advertise Developers Policy & Safety How YouTube works Test new features NFL Sunday Ticket",
+  "first_seen": "2026-12-25T06:09:51.329187+00:00",
+  "id": "c424eafce2a78fd0",
+  "published": "2026-12-25T05:46:01+00:00",
+  "sid": "1d93a8e8e339e26c",
+  "source": "hackernews_ai",
+  "summary_1line": "The item links to a YouTube video titled 'Skyebrows – Home Stallone III', described as an AI-generated music video, but the evidence contains only YouTube's site footer and no details about the video itself.",
+  "title": "Skyebrows – Home Stallone III (AI music video)",
+  "type": "news",
+  "url": "https://www.youtube.com/watch?v=PgqcjTsyctI"
+ },
  "1da7d8d014844a5c": {
   "content_excerpt": "SynthID Detector now checks uploaded images, video and audio for C2PA Content Credentials alongside imperceptible SynthID watermarks from Google and partners, including OpenAI, NVIDIA, Kakao, Apple, and new partner HeyGen — giving you more context in one place. Today, Google Cloud is also making the Verify AI API generally available for images, bringing together C2PA Content Credentials and broader AI image detection in a single API.",
   "first_seen": "2026-12-10T17:10:57.401909+00:00",
@@ -6597,6 +6640,22 @@
   "url": "http://arxiv.org/abs/2612.35219v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "2459a7e3bdb83b1e": {
+  "content_excerpt": "Turn one-click spoken user feedback + live DOM traces into organized audio notes, Jira/GitHub tickets, and ready-to-paste Coding Agent Fix Prompts. Embed a lightweight Shadow DOM Voice Feedback button on any webpage. Visitors click, point, and narrate what's happening— no browser extensions and no intrusive screen-share pickers . How TalkTrace works (12s loop): ① Click & narrate bugs directly on your app → ② Pause, switch screens & auto-mask PII → ③ Process with Gemini (BYOK) or local Ollama into DuckDB → ④ Replay synced DOM + audio, copy a Coding Agent Fix Prompt, or export to GitHub & Jira. TalkTrace captures their microphone narration , DOM replay + mouse cursor ( rrweb ) , PII-masked cursor-annotated screenshots , clicked CSS selectors , and console/network errors , then runs Google Gemini (BYOK) or local Ollama to produce: The production Dockerfile runs as a non-root user with APP_ENV=production and ENABLE_DEMO_MODE=false . Startup fails fast unless strong, independent secrets are configured: Single-Worker Note: DuckDB holds an exclusive single-process write lock. Always keep --workers 1 and 1 replica per DuckDB database file. Sign in as Super Admin → click + New Site → enter the website name, allowed origins (e.g., https://app.customer.com , https://*.staging.customer.com ), plan tier, and monthly quota. Supported attributes: data-site-key (required), data-endpoint , data-position ( bottom-right | bottom-left ), data-label , data-max-duration . We prefer transparent tra",
+  "first_seen": "2026-12-25T05:08:08.455581+00:00",
+  "id": "d6ae25f99a3304d6",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-25T05:01:19+00:00",
+  "sid": "2459a7e3bdb83b1e",
+  "source": "hackernews_ai",
+  "summary_1line": "TalkTrace is an open-source, self-hosted SDK that embeds a Shadow DOM voice feedback button on websites, turning spoken bug reports and DOM traces into tickets and fix prompts.",
+  "title": "TalkTrace – Self-Hosted Voice and DOM Feedback SDK with Coding Agent Fix Prompts",
+  "type": "news",
+  "url": "https://github.com/vivekrajanna/talktrace",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "247976f9c24c7c24": {
   "content_excerpt": "General-purpose agents offer strong spatial and task reasoning but are too slow for closed-loop control; robotic foundation models (RFMs) act at the control rate but struggle in out-of-distribution states. Combining them is a natural choice but requires a lightweight interface for agents to reliably steer the RFM. We introduce Writing Agents Steer Dreams (WASD), which steers a World Action Model (WAM) by selectively rewriting its imagined future. This interface works across WAMs, improving recovery success by 15.3% absolute over the same correction in language. WASD has two variants: WASD-Zero and WASD-Tune. In WASD-Zero, the agent reads and edits predicted futures once before and once during execution, without retraining. On LIBERO-Recover, it raises OpenWAM from 52.2% to 67.0% and Cosmos from 42.7% to 61.4%, matching oracle guidance with over 40 times fewer tokens than an agent harness. However, even with oracle guidance throughout execution, some failures remain unresolved, suggesting that guidance alone cannot compensate for missing specific execution skills. WASD-Tune therefore additionally incorporates automatically generated successful guided rollouts and a small amount of agent-generated skill data into post-training and calibrates the applicability of runtime guidance, reaching a state-of-the-art 71.8% and exceeding naive post-training (50.1%). Real-robot experiments further demonstrate the effectiveness of the approach. Project website: https://wasd-tasl.github.io/ ",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -7179,6 +7238,22 @@
   "url": "https://x.com/badlogicgames/status/2128557504137146501",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "26eeb9917b9ee111": {
+  "first_seen": "2026-12-25T07:06:17.385238+00:00",
+  "id": "12dec91d1b3cdefa",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-24T18:55:17+00:00",
+  "sid": "26eeb9917b9ee111",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Large language models are highly sensitive to prompt design, motivating reflective optimization methods that automate prompt refinement. Recent approaches such as GEPA use natural-language reflection to diagnose failures and propose prompt mutations. However, practical optimization often involves competing objectives, such as maximizing task accuracy while minimizing inference cost. We propose Multi-Objective GEPA (MO-GEPA), which extends GEPA's Pareto-based optimization with Pareto-aware candidate selection and a diversity-aware archive to discover and retain distinct accuracy--cost trade-offs. Unlike cost-aware methods such as MO-CAPO, which rely on template-based crossover and rephrasing, MO-GEPA generates mutations through reflection on execution feedback. Evaluations across three tasks and two open-weight models show that all three MO-GEPA variants achieve better noisy R2 (nR2) and optimistic and pessimistic hypervolume than MO-CAPO and NSGA-II-PO in five of six model--dataset settings. The diversity-aware archive retains 36% fewer prompts than the full candidate-pool front while preserving 99.2% of its training-set hypervolume on average. Its selected prompts also remain non-dominated on test data in 12 of 18 runs, compared with 7 for the Pareto-based variant. Furthermore, selecting the highest-accuracy prompt from each front achieves accuracy within 0.03 of single-objective GEPA at 2.3-9.2x lower inference cost. These results highlight the potential of reflective promp",
+  "summary_1line": "MO-GEPA extends GEPA's reflective prompt optimization to balance task accuracy against inference cost, using Pareto-aware selection and a diversity-aware archive to keep distinct trade-offs.",
+  "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41428v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "26f4b5cfc12ef9e1": {
   "content_excerpt": "Learning to bargain within a larger sequential decision problem requires agents to identify which exchanges to make and which proposals others will accept. When the value of an exchange is endogenous to the surrounding task, agents face sparse and high variance reward signals during bargaining. We introduce a hierarchical reinforcement-learning framework that addresses this by learning an allocation-sensitive value bridge that provides immediate post-bargaining feedback without prescribing agent behavior or relying on negotiation demonstrations. We test this framework in a four-player variant of the board game Settlers of Catan with two independently seeded self-play league runs. Our experiments demonstrate that agents trained with the value bridge win more often against common opponents, reach agreement more often, and rely more on negotiated player exchange. This performance improvement is attributable to gains in bargainer ability. Ablations show that without the value bridge the bargainer loses selectivity, performs no better than a random bargainer, and the complete agent wins well below par. These results show that economically recognizable bargaining behavior can emerge from task-oriented self-play using a learned interface between negotiation and long-horizon control.",
   "first_seen": "2026-12-19T06:09:40.261549+00:00",
@@ -7616,6 +7691,30 @@
   "type": "news",
   "url": "https://github.com/web-casa/divemakeup",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "2a2a7739e5b8bc18": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_cl",
+    "title": "Nesterov Policy Optimization",
+    "url": "http://arxiv.org/abs/2612.41057v1"
+   }
+  ],
+  "first_seen": "2026-12-25T05:08:08.455581+00:00",
+  "id": "8ea6a4b51240a0e5",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41057.png",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-23T19:00:00+00:00",
+  "sid": "2a2a7739e5b8bc18",
+  "source": "huggingface_daily_papers",
+  "summary": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In this regime, widely used algorithms such as GRPO and Score Centering variants suffer severe instability: task accuracy collapses while general-text perplexity drifts substantially. To maximize task-specific gains while keeping general capability intact, we propose Nesterov Policy Optimization (NPO), an off-policy RL algorithm derived from Policy Mirror Descent with a Nesterov-updated anchor policy. This anchor uses slow parameter averaging to damp short-term drift and lookahead to track the current policy. By regularizing updates toward this moving anchor, our ratio-free mirror-descent objective stabilizes learning from stale, mismatched rollouts. Across reasoning and multi-environment agentic RL benchmarks under FP4 asynchronous training, NPO prevents collapse, substantially improves task accuracy over strong off-policy baselines, and keeps general-text perplexity close to the base model, offering a simple, principled path to high-reward, low-forgetting LLM RL in realistic off-policy settings. Code is available at https://github.com/callsys/NPO.",
+  "summary_1line": "Researchers propose Nesterov Policy Optimization (NPO), an off-policy RL method for LLMs that uses a Nesterov-updated anchor policy to stabilize training on stale, mismatched rollouts.",
+  "title": "Nesterov Policy Optimization",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.41057",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "2a314de7e8671607": {
   "content_excerpt": "We fine-tuned Nemotron 3.5 Decision to predict when a coding agent can hand off execution to a different model. Compared with using the capable model alone, Switchyard handoffs guided by Nemotron 3.5 Decision cut actor API spend by 44.2% on Terminal-Bench 2.1 with a similar solve rate, and by 39.0% on DeepSWE 1.1, with a solve rate 2.95 percentage points lower. For example, in Terminal-Bench 2.1’s fix-git task, a developer couldn’t find recent website edits after switching branches. The capable model located the missing commit with git reflog . Switchyard handed off to the efficient model, which resolved a merge conflict and restored the edits. The agent solved the task in both runs with each approach. Handoff cut average API cost from $0.22 to $0.08 per run, a 65% reduction . This approach follows AgentBaton by NVIDIA Research, which found that a single, well-timed handoff from a capable model to an efficient one preserves most of the accuracy. Here we build the same kind of readiness detector on Nemotron 3.5 Decision and run it inside Switchyard. The capable model starts each task. After each tool turn, Switchyard sends Nemotron the original task, all tool calls and results so far, and prior NOT_READY decisions. Nemotron uses this history to score two options. When the READY probability exceeds the threshold, Switchyard routes the next request to the efficient model. The handoff is one-way, so the efficient model handles all remaining requests with the full conversation his",
@@ -9870,6 +9969,23 @@
   "url": "https://arxiv.org/abs/2612.16310",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "35360a3fca718036": {
+  "first_seen": "2026-12-25T06:09:51.329187+00:00",
+  "id": "1064a1f698a97a62",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-24T17:24:14+00:00",
+  "sid": "35360a3fca718036",
+  "source": "arxiv_cs_ai",
+  "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
+  "summary_1line": "3DGameAgentBench is a benchmark that tests coding agents across 529 user requests spanning 65 browser-based 3D games, checking earlier requirements as well as final-turn behavior.",
+  "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41291v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "35451f8baa7bf512": {
   "content_excerpt": "Release 0.179.0-alpha.5",
   "first_seen": "2026-12-16T01:05:49.935524+00:00",
@@ -11690,6 +11806,18 @@
   "url": "http://arxiv.org/abs/2612.03395v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "3ef6bb141ecc1666": {
+  "content_excerpt": "Quarry is a native database client for PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, SQLite, CockroachDB, YugabyteDB, TiDB, Redis and MongoDB, with ready-made connections for Supabase, Neon, TimescaleDB, Amazon RDS/Aurora and PlanetScale. It is written in Rust with GPUI . Its layout, shortcuts and workflows follow TablePlus for Windows, with no accounts, no license keys and no paywalls. An AI assistant is built in: it reads your schema before it writes SQL, explains and optimizes queries from their execution plans, and asks you before it changes anything. The same tools are available to any AI agent through an MCP server. A real session on sample data: the assistant read the schema and one of its views, ran two queries, and answered with a table. Many developers keep a database client open all day. The best ones are fast and pleasant to use, but they are usually closed source, tied to an account and limited until you buy a license. AI models, meanwhile, have become good at SQL. But a chat window does not know your schema, and an agent holding a raw connection string runs whatever it writes. Quarry brings both together in one open-source app. You get the familiar TablePlus-style workflow, and an assistant that works through the same engine as the UI. Anything you can do in the app, an AI can do through a tool, under your rules. Get the package for your system from the latest release . Every package includes the desktop app and the MCP server, and SHA256SUMS.txt covers them",
+  "first_seen": "2026-12-25T05:08:08.455581+00:00",
+  "id": "cfbcba4a67487461",
+  "published": "2026-12-25T04:24:18+00:00",
+  "sid": "3ef6bb141ecc1666",
+  "source": "hackernews_ai",
+  "summary_1line": "Quarry is an open-source native database client for ten databases, including PostgreSQL, MySQL and MongoDB, with a built-in AI assistant that reads the schema and explains queries.",
+  "title": "Show HN: Quarry – an open-source native database client with an AI helper",
+  "type": "news",
+  "url": "https://github.com/Dipendra-creator/quarry"
+ },
  "3f013d780885826b": {
   "content_excerpt": "The growing presence of AI agents in real-world applications is contrasted by their very limited reliability in task execution, resulting in agent failures that are intrinsically context-dependent and laborious to fix on a case-by-case basis. Failures in multi-turn interactions often occur at long horizons that are hard to foresee at task initiation. To understand and mitigate these failures, we consider measuring agent reliability in multi-turn interactions as life testing and construct local insertion fixes through agent-agent interactions. Inspired by repair mechanisms in conversations and programs, we propose an offline replay method to produce quality instruction interventions using best-of-N sampling, which induce behavioral changes in the agent trajectory leading to repair. Our replay-based approach delegates trajectory intervention to a separate agent, thereby eliminating the cognitive capacity needed for self-initiated repair. Using a single, localized feedback around the failure onset within the agent trajectory, we reduce the inference cost and demonstrate significant performance improvement on existing long-horizon agent tasks without any model capability enhancement, as quantified by the success rate and turn-indexed survival metrics. The results offer insights to designing verbalized controls to shape multiagent interactions that underlie many existing AI agent operations.",
   "first_seen": "2026-12-11T06:07:57.949913+00:00",
@@ -13081,13 +13209,18 @@
   "content_excerpt": "GitHub - atharvamhaske/viral-hook-launch: Agent skill: one website link in, a 7 second viral-style launch video out. Reads your logo, colour, fonts and screenshots, renders with Remotion. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Sta",
   "first_seen": "2026-12-25T01:13:03.399413+00:00",
   "id": "f665f641163abee6",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-24T20:09:55.023147+00:00",
   "sid": "44afb1aba3f42e4d",
   "source": "skill_radar_launches",
+  "summary": "Agent skill: one website link in, a 7 second viral-style launch video out. Reads your logo, colour, fonts and screenshots, renders with Remotion. New agent skill repository on GitHub: atharvamhaske/viral-hook-launch, created 2026-12-23. 165 stars in 1 days (125 a day). 1 skill: viral-hook-launch. License: MIT.",
   "summary_1line": "viral-hook-launch is an MIT-licensed agent skill that turns a single website link into a 7-second viral-style launch video, rendered with Remotion; it has 166 stars and 12 forks.",
   "title": "viral-hook-launch: Agent skill: one website link in, a 7 second viral-style launch video out",
   "type": "news",
-  "url": "https://github.com/atharvamhaske/viral-hook-launch"
+  "url": "https://github.com/atharvamhaske/viral-hook-launch",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "44b05e85df0b7c54": {
   "content_excerpt": "Components that decide what an LLM application may say are ordinary software and need tests, but their correct behaviour is defined by meaning, so no specification lists their inputs. We report a case study of testing one such component: the matcher in Rapport, a spoken simulated psychiatric patient, which decides which of the patient's memories a student's question is about. If it misses a question about suicidal thoughts, plans or means, the code can let the patient deny something it should disclose. Of the 8 bugs logged during the simulator's evaluation, 4 were matching faults, including all 3 rated major; each was fixed by adding keywords and a regression test for one wording. We built the test oracle from the specification instead of the code: a blind test set of 512 doctor questions over four cases written from what each memory means by a writer that never saw the matching rules, split by checksum into tuning and test halves. On the test half, keyword tags found 35.1% of risk questions; the deployed hybrid of tags and a sentence encoder with 33 million parameters found 72.7% while wrongly matching 15.2% of non-risk questions. Five small encoders and BM25 gave overlapping threshold-free results (AUROC 0.86-0.91 for risk), so the encoder choice was not the bottleneck; the cut-off was. The 4-billion-parameter model that voices the patient, used zero-shot, found 94.8% of risk questions with 4.8% wrong matches, at a median of 416 ms per question; screening with the hybrid fi",
@@ -13476,6 +13609,36 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.37618v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "45befbe68c0dbf79": {
+  "also_covered": [
+   {
+    "source": "aws_ml_blog",
+    "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/"
+   },
+   {
+    "source": "anthropic_newsroom",
+    "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   },
+   {
+    "source": "simon_willison",
+    "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+    "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+   }
+  ],
+  "content_excerpt": "December 21, 2026 — Opus leads on intelligence and cost efficiency as developers push back on Anthropic’s pretraining safeguards. Anthropic released Claude Opus 5.6 and Sonnet 5.6 today, three days after announcing restrictions on external LLM pretraining research and amid the ensuing #DeClaude backlash. While Fable 5.2 was still the #1 LLM in the world, both Gemini Neon and the universally welcomed GPT 6.3 Astra closed a LOT of that gap, so it was time to release one of two internal models that Anthropic had been hinting at having: Model 6 and Model 7 per Anthropic’s August and December risk updates. Both models keep their predecessors' prices: Opus $4/$20 and Sonnet $2/$10 per million input/output tokens , with 1M context. On the Artificial Analysis Intelligence Index , Opus 5.6 takes first place at 65 (max). The cost at matched intelligence is more interesting - DRAMATIC efficiency gains from the previous minor generations: Opus 5.6 at low scores 59 at $1.42/task , versus Opus 5.5 at max (55 at $12.22/task)!!! Sonnet 5.6 at xhigh scores 57 for $2.80/task. Where the costs overlap, lower-effort Opus is often the better deal. One of Anthropic's demos is a particularly good follow-up to last week's GPT unshredding story : Opus 5.6 solved a jigsaw via mouse and keyboard in 13–17 minutes on all five runs. Opus 5.5 finished none. In another demo, a simulated circuit board that doubled as an electric motor passed all automated design checks on three of five attempts. All in all, a",
+  "first_seen": "2026-12-25T06:09:51.329187+00:00",
+  "id": "e830d97466de06f4",
+  "published": "2026-12-22T03:18:21+00:00",
+  "sid": "45befbe68c0dbf79",
+  "source": "latent_space",
+  "summary": "December 21, 2026 — Opus leads on intelligence and cost efficiency as developers push back on Anthropic’s pretraining safeguards.",
+  "summary_1line": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with Opus 5.6 scoring 65 on the Artificial Analysis Intelligence Index, amid a developer boycott over new pretraining restrictions.",
+  "title": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+  "type": "news",
+  "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6"
  },
  "45bf7511032402f4": {
   "content_excerpt": "Robots can learn controllers inside a learned simulator, a network run forward on its own predictions (a rollout). Compressing it for a robot is usually judged one step ahead, yet a rollout feeds every error back. We compress a recurrent quadruped dynamics model and score each variant, at horizons up to 368 steps, by the share it keeps of the model's advantage over predicting no change. Pre-registered tests show that 8-bit dynamic quantization keeps at least 90% of that advantage; whether its damage grows with the horizon is not settled. Removing recurrent units and fine-tuning keeps most of the advantage of an equally fine-tuned full-width model at width 192, on the first seed and on two more (a pre-registered replication), and is not settled at width 128. Against scratch-trained narrow models it is not settled at width 192; at width 128 the first seed found scratch better and the replication did not settle it. On a 2017 laptop CPU (exploratory), the runtime decides whether 8-bit pays: a full-width one-robot step compiled with TorchScript takes 0.75 times as long as in 32-bit; in eager PyTorch it is slower. Timing followed an idle check, with the processor cooled before each block.",
@@ -14166,6 +14329,18 @@
   "title": "Show HN: Zmb-audit – Zero-dep Python AST auditor for AI-generated dead code",
   "type": "news",
   "url": "https://github.com/ADevBelgie/zmb-audit"
+ },
+ "4859fa64e9b73a04": {
+  "content_excerpt": "%PDF-1.4 % 1 0 obj > endobj 7 0 obj /Subject (IEEE Computer Architecture Letters;2025;24;1;10.1109/LCA.2025.3540058) /IEEE#20Publication#20ID (10208) /Title (Optically Connected Multi-Stack HBM Modules for Large Language Model Training and Inference) >> endobj 2 0 obj > /ExtGState > /ProcSet [/PDF /Text /ImageB /ImageC /ImageI] /Font > /Properties > >> /Annots [30 0 R 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R] /CropBox [0 0 594 792] /Parent 6 0 R /Rotate 0 /MediaBox [0 0 594 792] >> endobj 3 0 obj > endobj 4 0 obj > stream application/pdf IEEE IEEE Computer Architecture Letters;2025;24;1;10.1109/LCA.2025.3540058 Optically Connected Multi-Stack HBM Modules for Large Language Model Training and Inference Memory architecture silicon photonics Yanghui Ou Hengrui Zhang Austin Rovinski David Wentzlaff Christopher Batten IEEE Computer Architecture Letters 49 Jan.-June 2025 1 10.1109/LCA.2025.3540058 24 52 VoR endstream endobj 5 0 obj > endobj 6 0 obj > endobj 8 0 obj > stream x+\u0002\u0000\u0000\u0000| endstream endobj 9 0 obj > stream xveq-^_G\u0018\u0004 ĝ||J'Sߊ\u0014])'_>_ \u0019\u0018pF[N.on-ye'yJ_KLC|r M>;S P,Ǔ?[Ny)\u0002?Y# )M,\u00116%#Pw'5PK y\u0015/fL\u0000 ȅڇ?x\u0006\u0018HP\u0014brK+5, R+j\u0018\u0010:2\u0019U[`\u001b8V\u0003V\u0001D",
+  "first_seen": "2026-12-25T06:09:51.329187+00:00",
+  "id": "3c9eef6f12b9efc0",
+  "published": "2026-12-25T05:10:43+00:00",
+  "sid": "4859fa64e9b73a04",
+  "source": "hackernews_ai",
+  "summary_1line": "A 2025 IEEE Computer Architecture Letters paper by Ou, Zhang, Rovinski, Wentzlaff and Batten proposes optically connecting multi-stack HBM memory modules for LLM training and inference.",
+  "title": "Optically Connected Multi-Stack HBM Modules for LLM Training and Inference (2025) [pdf]",
+  "type": "news",
+  "url": "https://www.csl.cornell.edu/~cbatten/pdfs/ou-optical-mem-llm-cal2025.pdf"
  },
  "485c7347632510ec": {
   "content_excerpt": "An engineering field guide for Claude Code, Codex, OpenCode and people who review their work . One skill routes an agent from a symptom to a past failure, the assumption that broke and a regression test for the next change. Explore the interactive guide · Compare agent runs · Search by symptom · Browse the handbook · Agent routing With Node 22+, npm and Git, run this from your project directory. It sets up Codex, Claude Code and OpenCode v2 across projects and caches screened public references for the current stack. Use --offline to skip reference downloads. When you switch projects, the next online lookup saves matching references for offline use across projects. Each lookup checks them again. No reinstall is needed. Fresh matches reuse local files for six hours. In live Django and Rust tests , repeat lookups took 63–68 ms at the median with zero network requests. See also the 12,000-reference offline benchmark . Start a fresh session and ask an engineering question. The instructions tell the agent to detect the stack and screen relevant references on each new task. OpenCode v2 also gets a prompt reminder. Clients control instruction loading and tool access. Choose clients, inspect changes or uninstall . Use Agent Notes to find a past failure that could happen in this change. Cite the section. What assumption differs here? Write one test that would catch the bug. If there’s no close match, say so. Search the skill directory or let Agent Notes detect the stack in your project",
@@ -18135,6 +18310,23 @@
   "url": "http://arxiv.org/abs/2612.11588v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "5bc8b579013c632f": {
+  "first_seen": "2026-12-25T07:06:17.385238+00:00",
+  "id": "2d9c501c329d277c",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-24T18:37:23+00:00",
+  "sid": "5bc8b579013c632f",
+  "source": "arxiv_agent_systems_research",
+  "summary": "A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier. In this paper, we reveal cross-carrier composition attacks, a new class of threats in which two modified components from different carriers each pass their own security review and cause no violation individually, yet violate a security boundary when used together in a single task. To study this attack surface systematically, we specify the threat model and build CrossCraft, an automated red-teaming framework. CrossCraft decomposes a target violation into complementary parts and embeds them in existing components from two different carriers. It further maintains a generation memory that accumulates validation feedback to guide later attempts. Across all three carrier pairings, the attacks constructed by CrossCraft succeed in 50.8% of the runs on a held-out model, both components of every pair evade the state-of-the-art detectors for their carriers, and the completion rate of the modified components on their original tasks drops by only 2.8% in absolute terms. We therefore call on the community to recognize this emerging attack surface and develop defenses against harmful interactions across carriers.",
+  "summary_1line": "Researchers describe cross-carrier composition attacks, where two modified components from different carriers pass individual security review but violate a boundary when combined, and introduce the CrossCraft red-teaming framework.",
+  "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41397v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "5beae0da5c6e3869": {
   "content_excerpt": "Release 0.177.4",
   "first_seen": "2026-12-12T20:05:18.897510+00:00",
@@ -19042,6 +19234,23 @@
   "title": "ReAdam: Reformulating Adam for Low-bit Quantization",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29311v1"
+ },
+ "60190efc7b602950": {
+  "first_seen": "2026-12-25T06:09:51.329187+00:00",
+  "id": "aa8d92148b8c2721",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
+  "published": "2026-12-24T17:13:00+00:00",
+  "sid": "60190efc7b602950",
+  "source": "arxiv_cs_lg",
+  "summary": "We investigate how budget-constrained oversight of agents built on large language models (LLMs) distributes human audits across kinds of instruction violations. Such oversight rests on imperfect monitors and a small audit budget, usually spent on the actions the monitors score as most suspicious. Ranking by the true likelihood ratio of the monitor scores maximizes overall violation recall at a fixed budget under the assumed deployment distribution, but overall recall averages over violation types. Using three agentic environments, two worker models, and 10,800 labeled decisions, we observe: two cheap monitors (semantic entropy and an LLM judge) have complementary blind spots; auditing by a fitted approximation of the likelihood-ratio ranking catches the type the judge misses less often than random auditing would, at every budget we test; and aggregate metrics do not reveal this. A judge ablation shows that one blind spot comes largely from missing information: revealed the principal's true requirement, the judge ranks those violations about as well as the others. Repairing it, however, can move the starvation to the type the remaining monitor misses, and for a worker whose violations are dominated by one type, score-ranked auditing misses whole types even with the informed monitor (an observational finding). We evaluate remedies as a multi-objective problem, trading overall recall against worst-type recall. In pooled evaluation with full calibration labels, a robust linear pr",
+  "summary_1line": "The paper shows that budget-constrained human audits of LLM agents, ranked by monitor suspicion scores, can systematically miss certain violation types even when overall recall looks good.",
+  "title": "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41276v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
  "607cde5f1b7c2a8c": {
   "first_seen": "2026-12-08T22:07:52.349843+00:00",
@@ -20821,6 +21030,18 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.21",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "67c6b0c28b9498be": {
+  "content_excerpt": "Continuous diffusion language models (CDLMs) offer a promising approach to parallel text generation through iterative denoising. At inference time, a sampler turns the model's predictions into text, typically by simulating a probability-flow ODE. However, even accurate integration can produce incompatible combinations of individually plausible tokens when the model underestimates their dependence. We introduce CDLM-Solver, a training-free sampler that produces significantly better text from the same pretrained models with far fewer function evaluations (NFEs). By extrapolating changes in the model's predictions, CDLM-Solver strengthens feedback between positions. In a simple two-token model, we show how this feedback exploits learned dependencies. When the model is still undecided, feedback can strengthen a preference for a compatible pair while weakening one for a mismatched pair. By measuring how strongly positions influence one another, we identify a narrow range of noise levels in which to concentrate network evaluations for few-step generation. On LangFlow-OpenWebText, CDLM-Solver generates 1024-token passages in just 16 NFEs, running 45 times faster than 1024-step native sampling while more than halving generative perplexity at higher within-sample entropy. Blind LLM evaluations also favor CDLM-Solver over native sampling on both OpenWebText and LM1B. CDLM-Solver further transfers to FLM and two additional in-house CDLMs.",
+  "first_seen": "2026-12-25T06:12:47.583386+00:00",
+  "id": "9427aa76e14370a5",
+  "published": "2026-12-24T17:59:09+00:00",
+  "sid": "67c6b0c28b9498be",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "CDLM-Solver is a training-free sampler for continuous diffusion language models that yields better text from the same pretrained models in 16 function evaluations for 1024-token passages.",
+  "title": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41338v1"
+ },
  "67ca65acbc3b1194": {
   "content_excerpt": "InfoQ Homepage News QCon AI NY 2026 - When Software Becomes a User: Identity and Authorization for Agents in Production At QCon AI New York 2026 , Nancy Wang , who leads Cyber Products at OpenAI, opened the conference with the keynote \" When Software Becomes a User: Identity and Authorization for Agents in Production .\" Wang's premise was that identity systems assume a human behind every credential, while agents act for many users, spawn subagents and run unsupervised for hours. The session abstract put the consequence in two sentences. Wang opened with an anecdote that OpenAI president Greg Brockman published in August. Asked to fix security issues on a personal site, ChatGPT Work also moved it from AWS to Cloudflare Pages , and Wang asked what an engineer actually authorizes by saying \"fix it.\" Wang then described what OpenAI calls the defender's window, the head start a team has to fix a weakness before someone else exploits it. Spending three weeks tracking down a service owner, Wang said, can use up that head start. The running example was a flawed vendor library used by payroll, billing and orders services. In production, payroll has the fix, billing runs two versions and orders is on the old one, a difference the main branch would not show. Wang drew on an internal OpenAI security sprint in which more than 250 people closed 53 high-priority issues on the first day and 37% of findings proved to be duplicates. Some merged patches had still not reached every machine, whic",
   "first_seen": "2026-12-18T17:07:11.193366+00:00",
@@ -21606,6 +21827,18 @@
   "type": "news",
   "url": "https://github.com/pritamux/gridlines",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "6ae6936b65ad2673": {
+  "first_seen": "2026-12-25T05:08:08.455581+00:00",
+  "id": "ea074725158d6f97",
+  "published": "2026-12-24T10:54:38+00:00",
+  "sid": "6ae6936b65ad2673",
+  "source": "arxiv_cs_lg",
+  "summary": "Reasoning models answer better when they spend more compute at inference: a larger model, a longer chain of thought, or several samples combined by voting. Advice on how to split this compute comes from cost models built for large-batch serving, where reading the model weights is shared across many requests. Kinetics, a recent scaling law of this kind, notes that its conclusions may not hold for local use, where weight reads can dominate. We test this on Apple Silicon laptops. Across 11 configurations of Qwen3 and DeepSeek-R1-Distill (0.6B-14B parameters) on hard MATH problems, eight parallel samples cost 2.7-6.1x one sample rather than 8x. Yet for Qwen3, majority voting remains the weakest use of time: on the full MATH-500 and GPQA-Diamond, at equal wall-clock time, a larger model or longer reasoning answers more questions. To plan for a specific machine, we fit a three-term per-step cost model and transfer it with a two-minute hardware probe. Under rules fixed before data collection, the probe predicts decoding speed on three unseen Macs with 7.5-18.8% mean error, two to four times better than a bandwidth roofline. In a pre-registered test on held-out problems on an unseen 8 GB laptop, the planner's choices met every time limit on average, while choices from a Kinetics-style cost model overran the two main limits by 44-49%. Predicted times matched measured totals within 1.5%, partly because an over-prediction of decoding time (13-17%) offset the time for reading the prompt ",
+  "summary_1line": "Researchers show that on Apple Silicon laptops, parallel sampling costs 2.7-6.1x one sample rather than 8x, and a two-minute hardware probe lets a cost planner meet time limits on unseen machines.",
+  "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.40754v1"
  },
  "6ae859c356762974": {
   "content_excerpt": "GitHub - daugf2527/maiyulao-cad: Draw, edit, inspect and measure DWG/DXF | 卖鱼佬看图王 · AI 绘图、改图、算量与审图。Pure Rust MCP server & CLI for Claude Code, Cursor, Codex and Gemini. No AutoCAD or ODA required. BOM, dimensions, vector PDF, diff, GIS tiles | QQ群 450053762 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Cust",
@@ -24049,6 +24282,18 @@
   "url": "http://arxiv.org/abs/2612.17324v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
+ "76e5f3d68080ab50": {
+  "content_excerpt": "Recent decision models, or System One models, are LLMs trained to judge, which return each option's probability directly. Systems act when a probability crosses a threshold, so a cue that moves it changes the outcome. Generative LLM judges favor an answer for its position, a majority, an authority, or self-authorship; decision models are trained from such LLMs, their backbones. Do they carry these biases, and how does training change them? We audit 20 decision models for seven biases, comparing 19 open-weight models with their backbones. For six, we read an option's probability before and after one detail changes; for backbone preference, models judge blind pairs from their backbone and an unrelated model. Tests, requests, and judgments are available as DECIBEL. Overall, decision models favor the first open-ended answer, follow authority statements, and prefer their backbone's answers; on financial questions, an authority backing the wrong option lowers accuracy from 79% to 53%. Training shrinks every cue's effect, with open-ended answer order and authority keeping the largest share; the more a backbone prefers its own answers, the more its models do. Models from one backbone vary widely, so each needs its own audit, especially for answer order and authority, before its probabilities drive decisions.",
+  "first_seen": "2026-12-25T06:12:47.583386+00:00",
+  "id": "a79d2b2c69c849dd",
+  "published": "2026-12-24T18:55:20+00:00",
+  "sid": "76e5f3d68080ab50",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "The paper audits 20 decision models, which are LLMs trained to output option probabilities, for seven judge biases, comparing 19 open-weight models with their backbones and finding that training shrinks but does not remove them.",
+  "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41429v1"
+ },
  "7708b63371013a2d": {
   "first_seen": "2026-12-18T12:08:17.232648+00:00",
   "id": "c8c056c9d4f21981",
@@ -24266,6 +24511,22 @@
   "title": "That being said I still use tools, I'm just not obsessed with them as the golden bullet. I'm talking about the extreme…",
   "type": "opinion",
   "url": "https://x.com/HamelHusain/status/2130824766894567639"
+ },
+ "7896a221f3e85652": {
+  "first_seen": "2026-12-25T07:06:17.385238+00:00",
+  "id": "c6952239b2849b9e",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-24T17:56:57+00:00",
+  "sid": "7896a221f3e85652",
+  "source": "arxiv_cs_lg",
+  "summary": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework for diagnosing and mitigating numerical discrepancies across inference, supervised fine-tuning, and reinforcement learning. Given a single natural-language request, an agent can autonomously adapt both environments, run experiments, identify the cause, implement and verify a fix, and draft an upstream pull request. We also establish an open community where developers extend shared cases with new measurements, tests, and fixes that agents can reuse in later investigations. By December 2026, the NumericBridge community had documented 1,109 cases, 677 issues, and 279 validated repairs. Contributors had also submitted 45 pull and merge requests to 21 upstream projects, with three already merged.",
+  "summary_1line": "NumericBridge is an open-source framework that diagnoses and mitigates numerical discrepancies when LLMs move between GPU and NPU stacks across inference, fine-tuning, and reinforcement learning.",
+  "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41334v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "789c2feb83d61cc6": {
   "first_seen": "2026-12-09T01:06:31.152373+00:00",
@@ -27586,6 +27847,19 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "8ae2ab7860864afe": {
+  "first_seen": "2026-12-25T05:08:08.455581+00:00",
+  "id": "3f041256b7540b11",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41454.png",
+  "published": "2026-12-23T19:00:00+00:00",
+  "sid": "8ae2ab7860864afe",
+  "source": "huggingface_daily_papers",
+  "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points acros",
+  "summary_1line": "A controlled comparison pairs matched-scale backbones, Qwen3-VL-8B for a VLA and Wan2.2-TI2V-5B for a WAM, and finds the WAM wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa.",
+  "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.41454"
+ },
  "8b3ab1cf59458ed8": {
   "content_excerpt": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription. Tags: openai , llm",
   "first_seen": "2026-12-18T08:06:59.340971+00:00",
@@ -30317,6 +30591,19 @@
   "type": "news",
   "url": "https://github.com/adam0307a/freemux",
   "why_it_matters": "Matches feed focus: agent, codex."
+ },
+ "980a80ca695652e3": {
+  "content_excerpt": "Zhipu AI Releases Open Weights for GLM-5.4, a 754B Loop Transformer Flagship Pandaily",
+  "first_seen": "2026-12-25T07:06:17.385238+00:00",
+  "id": "afc31780292bb170",
+  "published": "2026-12-25T06:58:02+00:00",
+  "sid": "980a80ca695652e3",
+  "source": "search_cn_open_weight_labs",
+  "summary": "Zhipu AI Releases Open Weights for GLM-5.4, a 754B Loop Transformer Flagship Pandaily",
+  "summary_1line": "Zhipu AI has released open weights for GLM-5.4, a 754B-parameter loop transformer flagship model, according to a Pandaily report.",
+  "title": "Zhipu AI Releases Open Weights for GLM-5.4, a 754B Loop Transformer Flagship",
+  "type": "release",
+  "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8zaW5kRVNJeFVuLWl2QlVGNkpjVm5icEpybnFad3V5N1I1OUpCb2llRWQwR3NqOW1hMVZKWjZRMHdlWkd1LVNyZHlRcXpnVDZtcXlxd3l6dkpXTk1KUF9FZlJVcHFhZGpzUFFGUXFtTExqb2Mwc2R2Ry1Xb3E?oc=5"
  },
  "981e84aa73ddc35f": {
   "content_excerpt": "Weightless is a compact, open-source language model distilled from a stronger local teacher and built to run on constrained hardware. It does not try to be a general-purpose assistant. It handles narrow, checkable tasks, such as one-line CLI commands, strict JSON and small regexes, where a sub-1B model can stay fast and predictable. Five tasks ship today. cli_helper_v1 turns a plain-English request into one POSIX/Linux command, json_formatter_v1 turns a log line or key-value note into one strict JSON object, regex_builder_v1 turns a pattern request into one Python regular expression, sql_query_v1 turns a question into one read-only SQL statement, and shell_pipeline_v1 turns a request into one staged POSIX pipeline. Every generated row has to survive a deterministic verifier before it can join a training split, and each task brings its own rules. The repository ships the pipeline that builds and checks Weightless. It generates synthetic training examples from a local teacher endpoint (such as Qwen3.8-27B via Ollama), filters bad or unsafe outputs with deterministic checks, fine-tunes Weightless, exports quantized artifacts, and measures memory, speed and accuracy across hardware tiers. The pipeline talks to a teacher model running locally. It asks for shell commands, JSON objects or regex patterns, throws away the answers that break the task rules, splits what is left into train, validation and test sets, and fine-tunes Weightless with LoRA. It then scores Weightless against a",
@@ -34537,6 +34824,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.05459v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "ab2f0062b8dd3d82": {
+  "first_seen": "2026-12-25T06:09:51.329187+00:00",
+  "id": "05ab79a37208edba",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "codex"
+  ],
+  "published": "2026-12-24T18:21:59+00:00",
+  "sid": "ab2f0062b8dd3d82",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate $\\to$ Analyze $\\to$ Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing traces - including hard cases unreachable by static retries - into one general agent via supervised fine-tuning. At test time on DeepSeek-V4.1-Flash-1017, plug-and-play evolution atop ReAct lifts AutomationBench (+6.33 pp), MCPMark Verified (+5.51 pp), and SkillsBench (+4.79 pp), and reproduces gains on Codex (avg. +4.48 pp), concentrated on non-Easy tasks. At collection scale, bounded evolution lifts training-pool coverage from 52.4% at $h_0$ to 79.5% (+27.1 pp across $h_1$--$h_5$, vs. 47.8% for static harness pass@4; 65.4% on 0/4 hard cases), cutting median turns 1.67$\\times$ (40 $\\to$ 24)",
+  "summary_1line": "RSI-Galaxy is a recursive self-improvement framework that evolves agent harness modules, scales them over 1,000+ MCP services, and distills passing traces into one general agent via supervised fine-tuning.",
+  "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41368v1",
+  "why_it_matters": "Matches feed focus: agent, harness, codex."
  },
  "ab32577ae8ed8a30": {
   "content_excerpt": "Article URL: https://arxiv.org/abs/2612.05657 Comments URL: https://news.ycombinator.com/item?id=50872095 Points: 1 # Comments: 0",
@@ -39250,7 +39555,7 @@
   "published": "2026-12-22T12:27:47+00:00",
   "sid": "c25d7c5d49903765",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 185, downloads: 6.",
+  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 316, downloads: 167.",
   "summary_1line": "Tencent has released the tencent/Hy4.1-flash model weights on Hugging Face for image-text-to-text tasks, with 0 likes and 6 downloads recorded so far.",
   "title": "tencent/Hy4.1-flash released on Hugging Face",
   "type": "release",
@@ -40967,6 +41272,24 @@
   "url": "http://arxiv.org/abs/2612.24974v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "cb5ba8a5da8dc979": {
+  "first_seen": "2026-12-25T05:08:08.455581+00:00",
+  "id": "bdc235eabe977951",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-24T14:06:36+00:00",
+  "sid": "cb5ba8a5da8dc979",
+  "source": "arxiv_cs_cl",
+  "summary": "Users working with deep research agents may revise their requirements as research progresses, yet most existing benchmarks evaluate single-turn tasks with fixed requirements, leaving adaptation to these changes insufficiently assessed. We introduce EvolvingResearch, a multi-turn benchmark that supports fair, turn-by-turn comparisons of deep research agents' ability to adapt to evolving user requirements across 4 scenarios motivated by real-world research needs. Building on DRACO tasks and their original rubrics, we structure task requirements and apply predefined update rules to construct 150 multi-turn research tasks spanning 543 annotated turns, covering (1) deepening, (2) requirement withdrawal, (3) direction switching, and (4) mixed scenarios. Each task pairs a predefined user-query sequence shared across agents with turn-specific criteria for evaluating each complete report along 3 dimensions: (1) continuing requirement satisfaction, (2) newly applicable requirement satisfaction, and (3) scope compliance. Experiments with 5 frontier models in a shared ReAct harness reveal incomplete and uneven adaptation. Model strengths vary across scenarios and evaluation dimensions, while scope compliance is a shared weakness, particularly in direction switching. Turn-level analyses further show that satisfaction of continuing requirements can decline as tasks change, and previously satisfied requirements may go unmet when users return to them. We make EvolvingResearch and its evaluat",
+  "summary_1line": "EvolvingResearch is a multi-turn benchmark of 150 tasks with 543 turns that tests whether deep research agents adapt when user requirements change during a research session.",
+  "title": "EvolvingResearch Benchmark: How Well Do Deep Research Agents Adapt to Evolving User Requirements?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41016v1",
+  "why_it_matters": "Matches feed focus: agent, harness, evaluation."
+ },
  "cb6bfe1b81150682": {
   "content_excerpt": "When a language model calls a symbolic tool and answers correctly, the final answer does not show how the tool was used. Calling might help on its own, the model might ignore the output, or it might copy or check it. We separate these accounts by saving each first call and replaying real, empty, wrong, and model-simulated outputs across six configurations of four open models on multiplication and retrieval. First, empty calls do not help: no configuration gains materially on facts, five lose on arithmetic, and the one exception reflects a token limit alone. Second, models follow wrong outputs: without thinking they adopt 96% to 100% of subtle wrong products, and Qwen3-8B with thinking adopts 40 of 40 at 12 total digits despite solving 91.7% alone. Third, checking aligns with cost: two thinking models recompute only on small products, models resist known wrong facts, and second arithmetic calls test agreement, not truth.",
   "first_seen": "2026-12-15T04:10:12.875793+00:00",
@@ -41155,6 +41478,18 @@
   "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
   "type": "news",
   "url": "https://blog.cloudflare.com/tepd-disaggregation"
+ },
+ "cc8d138f71e087f4": {
+  "content_excerpt": "Sign language is a dense temporal signal which carries meaning through the coordinated movement of hands, face and body. This makes the performance of sign language production (SLP) models difficult to evaluate. In the literature, it is typically measured in two ways: a distance between the generated motion and a reference sequence, and the ability of a sign language translation model to recover the intended sentence from the generated motion, known as back-translation. Both numbers are reported and compared as absolute scores, yet neither is anchored, as nothing in the protocol tells the reader which values indicate learnt signing and which indicate none. We audit what these numbers can and cannot tell us about a model's ability to sign. Using negative, graded and positive controls, signals whose linguistic content is known by construction, we measure what the current protocol awards to each, and find that the gains reported by recent approaches are difficult to interpret. We investigate two state-of-the-art SLP models and show that competitive scores can come from outputs that do not necessarily carry the intended content. We propose a protocol that reports every score next to the scores of these controls and measures content with a shared translation model, turning quantitative evaluation into more concrete evidence of what an SLP model has actually learnt.",
+  "first_seen": "2026-12-25T05:11:56.562738+00:00",
+  "id": "c55f94067c233144",
+  "published": "2026-12-24T14:44:50+00:00",
+  "sid": "cc8d138f71e087f4",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Researchers audit the evaluation of sign language production models, using negative, graded and positive controls with known content to test what distance and back-translation scores actually reveal.",
+  "title": "Auditing the Evaluation of Sign Language Production with Known-Content Controls",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41070v1"
  },
  "cc931dd6e735c474": {
   "first_seen": "2026-12-22T21:34:53.341162+00:00",
@@ -41590,6 +41925,24 @@
   "title": "China’s Kimi K3.1 Pro matches Claude Mythos 5 in cyber tests, UK researchers find — and anyone can download it",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONF90dE9VNnNJaEhlczBWQklNM19YY3l0WE9NcVAtaUs1bThUUTBjRGZabl9Td1dZUVF2SjZkMDRDUmpmTXdWRmZoM3Jxa0ZaLUNWUWM4eUFUZV9ZQzYta3NhZ1k2c0hQejZkcGNoYldZWVE5N0VINzdBa2NBa2c5b1dFUnVmRUx1SC1oVnBremlXenJQaUdwTnJhTTd3Q2w2bWdKUURaUk5GOWJKanBCb0JnV1BnaEE?oc=5"
+ },
+ "ce5796a29b3b6b60": {
+  "first_seen": "2026-12-25T06:09:51.329187+00:00",
+  "id": "830550c01217e1e7",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-24T18:59:37+00:00",
+  "sid": "ce5796a29b3b6b60",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help? To answer these questions, we introduce RSIBench, a benchmark that tests whether agents can improve their own harnesses. At each round, an agent uses task trajectories to revise its open-source Pi harness, while the model weights remain fixed. If a harness revision improves performance on training tasks, it replaces the current harness. The agent then uses the revised harness to solve tasks and propose the next revision. Unlike most prior work, we evaluate the final harness on held-out tasks. We evaluate seven models on 100 tasks across Terminal, Environment Learning, Software Engineering, and Science. We define RSI lift as the final harness's held-out score minus the initial harness's held-out score. Claude Opus 5 achieves an RSI lift of +8.33 percentage points (pp) across all held-out tasks. However, for GPT-5.5, the overall gain is small (+0.55 pp) and uneven: it improves on Science training tasks but loses 8.33 pp on held-out tasks, and cross-domain transfer varies across source-target pairs, underscoring the importance of evaluating RSI on held-out ta",
+  "summary_1line": "RSIBench is a benchmark testing whether AI agents can revise their own open-source Pi harness across rounds, scoring final harnesses on held-out tasks; Claude Opus 5 gains +8.33 pp while GPT-5.5 gains only +0.55 pp.",
+  "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41450v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
  },
  "ce5b87de1a1b4b86": {
   "first_seen": "2026-12-15T18:05:45.967491+00:00",
@@ -45876,6 +46229,22 @@
   "url": "http://arxiv.org/abs/2612.26870v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "e55396d10a7ef3fd": {
+  "first_seen": "2026-12-25T07:06:17.385238+00:00",
+  "id": "b7ba8beb0b64af00",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-24T16:44:47+00:00",
+  "sid": "e55396d10a7ef3fd",
+  "source": "arxiv_cs_cl",
+  "summary": "Models that follow instructions in English often fail when a bilingual user mixes the same request with another language. A single score hides why. We present CS-IF, a benchmark of 5,977 conversations over ten language pairs, in which every code-switched (CS) conversation has an English twin with the same task and the same code-checked constraints. All 13 models we evaluate do worse under CS, by 24 to 56 percentage points. We split this loss into drift, replying in the wrong language, and parsing failure, missing a constraint whatever the reply language. Drift dominates for French, Spanish, and Russian, and it grows with English performance. Parsing failure dominates for the four Dravidian pairs in open-weight models, and native negation phrases cause part of it. Asking for English replies recovers at most 23% of the gap, whereas fine-tuning a model on its own verified answers to the English twins recovers 90 to 93% in three of four models and transfers to unseen language pairs. Data, verifiers, and code are available at https://github.com/RamnathKumar181/CS-IF.",
+  "summary_1line": "The paper introduces CS-IF, a 5,977-conversation benchmark across ten language pairs, finding all 13 evaluated models follow instructions 24 to 56 points worse when the user code-switches.",
+  "title": "Drift Is Easy, Parsing Is Hard: Diagnosing and Fixing Instruction Following Under Code-Switching",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41238v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "e55a1a5ba1665b28": {
   "content_excerpt": "At Databricks, operating a large-scale, shared platform where hundreds of microservices serve thousands of tenants presents a fundamental engineering challenge: tenant isolation. An unexpected traffic surge or resource-intensive operation from one customer can propagate through shared services and degrade platform performance for others. In an earlier post, we described the high-performance distributed rate-limiting system we built to protect both ingress and service-to-service traffic. Distributed rate limiting provides an essential first line of defense and establishes baseline tenant isolation. However, predefined rate limits cannot respond directly to real-time process health or fully account for requests with substantially different execution costs and resource requirements. For example, a spike of traffic from one tenant or a degradation of a single replica can still cause overload. To complement distributed rate limiting, we built Adaptive Admission Control (AAC) . Integrated directly into our unified RPC framework, AAC is a zero-configuration safeguard that monitors process health, dynamically adjusts local concurrency, and preserves tenant fairness under overload. AAC is on by default for JVM services, including those powering products like Model Serving, AI Gateway, and Genie. We've also recently extended AAC to Rust, Go, and Python services, such as those powering AI Functions. In this post, we explain how AAC works and share production results. In one overload inc",
   "first_seen": "2026-12-04T22:05:20.895058+00:00",
@@ -47402,6 +47771,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.22953v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "ecc1dbaeed73df3f": {
+  "first_seen": "2026-12-25T05:08:08.455581+00:00",
+  "id": "ec476801308bd1a4",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-24T17:46:25+00:00",
+  "sid": "ecc1dbaeed73df3f",
+  "source": "arxiv_cs_cl",
+  "summary": "Autonomous coding agents are typically evaluated by whether they ultimately produce a patch that resolves a software issue. Yet an agent may reach an intermediate state that is neither a complete failure nor a correct solution: its edit can fix the requested behavior while introducing regressions in functionality that previously worked. We study recovery from such states through Patch-Conditioned Regression Recovery (PCRR), where an agent must repair the introduced regression without undoing the target fix already achieved. We introduce Repair-the-Repair, a benchmark of 67 behaviorally verified partial-success states spanning 43 SWE-bench issues, constructed from naturally occurring coding-agent outputs and execution trajectories. Across three model families and two recovery conditions, complete recovery remains difficult, with Recovery@1 ranging from only 11.9% to 23.9%. Recovery failures are also structured: models more often preserve the target fix while leaving the regression unresolved than repair the regression at the cost of losing the fix. Explicitly exposing the two recovery obligations consistently increases regression repair, but its effect on target preservation and complete recovery is model dependent. Finally, 14 issues contain multiple verified PCRR states, enabling controlled analysis of candidate-state dependence. Recovery outcomes frequently differ across states for the same issue, and behavioral divergence remains even after restricting analysis to applicab",
+  "summary_1line": "The paper introduces Repair-the-Repair, a benchmark of 67 behaviorally verified partial-success states across 43 SWE-bench issues, where coding agents must fix introduced regressions without undoing the target fix.",
+  "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41320v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "ecf5921f9f342bd6": {
   "content_excerpt": "Multiplying exact bit marginals can still underestimate the probability of common visual tokens. WalshDeg2 models the bits jointly by reweighting a learned product distribution with squared degree-two Walsh amplitudes and a positive tail. One network pass per context branch supports exact likelihoods and $O(Mk^2)$ sampling for $M$ channels and $k$ bits. On two frozen Imagenette contexts, four channels recover about 74% of the validation NLL gain from independent bits to bit autoregression, versus 28% for a parameter-matched Bernoulli mixture. On frozen BitDance-B and H, the gated eight-channel head generates single images about four times as fast as official 20-step diffusion on an RTX 4090 at a cost of about one ImageNet-1k FID point.",
@@ -49574,6 +49960,22 @@
   "type": "news",
   "url": "https://blog.cloudflare.com/crawler-waste-freshness"
  },
+ "f70c2ff7a2f5b18a": {
+  "first_seen": "2026-12-25T07:06:17.385238+00:00",
+  "id": "65ddddeb3da359dd",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-24T16:24:24+00:00",
+  "sid": "f70c2ff7a2f5b18a",
+  "source": "arxiv_cs_cl",
+  "summary": "Deployed Large Language Model (LLM) agents accumulate extensive interaction logs in which user feedback implicitly signals where and how the model should improve. Learning from such feedback is difficult because the signal is both weak and mixed. It is weak because it arrives as free-form text with no success oracle, and because each remark covers only a fragment of what a task requires, so a reusable lesson emerges only after many remarks are aggregated. It is mixed because a single remark may point to a flawed procedure, a missing fact, or a skill applied where it does not belong. Existing methods each maintain a single kind of store and therefore absorb only part of this signal. Memory systems retain facts but never distill them into procedures, while skill-evolution methods distill procedures but discard the facts and never learn when a skill should not be applied. To address this, we present SkillWeave, which learns from feedback logs alone, without a success oracle or parameter updates, by jointly evolving a skill library, an evidence-grounded knowledge base, and the applicability conditions of each skill. Logs are processed in batches. Each batch first extracts missing facts, then groups logs into task topics, and finally creates or revises one skill per topic together with the conditions that govern its use. On user-feedback benchmarks covering legal, academic, and open-domain tasks, SkillWeave outperforms up to eight memory and skill-evolution baselines across three ",
+  "summary_1line": "SkillWeave is a method that learns from deployed LLM agents' free-text user feedback logs, without a success oracle or parameter updates, by jointly evolving skills, facts, and skill applicability conditions.",
+  "title": "Evolving Agent Expertise from Conversational Feedback",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41207v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "f71683ed1b61445f": {
   "content_excerpt": "Co-authors: Jason Davenport , Engineering Manager Wei Hsia, Developer Relations Research Engineer Give an autonomous coding agent a spec and go do something else. Come back later and the job looks done. The code compiles, the unit suites pass, and the agent's summary says that it checked all of the edge cases. Now grade that build against a secret answer key that the agent didn't write. Nearly three in four of those passing runs fail. In this post, you'll learn why self-written tests, prompt checklists, and uncoordinated swarms break down in practice—and get four concrete engineering controls that you can wire into your own agent pipelines to catch silent shortcuts, stop reviewer rubber-stamping, and ship reliable builds. We did over 1,300 graded runs and 90 security simulations, 9,000 contracts and 18,000 decisions. We wanted to push AI coding agents past chat and get them to run a hands-off agentic coding “factory.” Most of what we assumed going in ended up being wrong. Agents with no one policing them took silent shortcuts. Prompting them to double-check got us eight times over-claims. Adding second reviewers made reliability worse in a lot of cases. And scaling to 20 identical workers without oversight caught zero of the 12 faults that we planted to test its ability to find problems. We had to use a different architecture to get to 100% fault containment. In this work we made an autonomous agentic coding “factory” to see what holds up when humans are out of the inner loop",
   "first_seen": "2026-12-14T17:06:45.585617+00:00",
@@ -50487,6 +50889,18 @@
   "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.39741v1"
+ },
+ "fd7928a1587d38d2": {
+  "content_excerpt": "Every AI coding CLI invents its own long, unmemorable flag to skip permission prompts. If you switch between Claude Code, Codex, Gemini CLI, or OpenCode, yolo replaces all of them with one prefix: Works in Git Bash, PowerShell, cmd.exe, zsh, and bash. It searches PATH , npm and nvm directories, and common native agent install locations, so switching terminals does not change which installed agent yolo can find. Arguments are passed through untouched, so interactive and non-interactive use both work: Supporting a new agent takes one line in lib/registry.js — PRs are very welcome! flag is inserted before your arguments; probe is how the tool confirms it is installed and runnable. See CONTRIBUTING.md for verification rules and how to run npm test . Some agents treat --auto / --yolo as allow what would otherwise be asked , while explicit deny rules in that agent's own config still apply. Where an agent supports both, yolo emits the flag that grants the widest permissions it offers. Dangerous by design. These flags let the agent run commands — including deleting files, pushing commits, installing packages — without asking. Use it where you'd be comfortable running the agent unsupervised. --dry-run prints the exact command line without executing it, so you can confirm what a yolo invocation will do: For agents that support a sandbox, combine yolo with the agent's own sandbox flag if you want unrestricted approvals without unrestricted filesystem access. package.json declares a sing",
+  "first_seen": "2026-12-25T05:08:08.455581+00:00",
+  "id": "6b2b4fb5fa7e8bbe",
+  "published": "2026-12-25T03:47:46+00:00",
+  "sid": "fd7928a1587d38d2",
+  "source": "hackernews_ai",
+  "summary_1line": "YOLO-AI is a Show HN CLI that gives one prefix for skipping permission prompts across Claude Code, Codex, Gemini CLI, and OpenCode, working in Git Bash, PowerShell, cmd.exe, zsh, and bash.",
+  "title": "Show HN: YOLO-AI – One prefix for every AI CLI's skip-permissions flag",
+  "type": "news",
+  "url": "https://github.com/2501224066/yolo-ai"
  },
  "fd9eeb21f7a3e12f": {
   "content_excerpt": "In his first interview since reinstatement, Jensen Huang says Nvidia will be a frontier AI model company — and will rent, not sell, chips where questions exist. Nvidia is going to be a frontier AI model company, chief executive Jensen Huang said in an interview released Tuesday, his first since the board reinstated him — staking its next act on open models partners post-train into specialized systems 1 , 2 . “There’s a whole new area that, you know, Nvidia’s gonna be a frontier AI model company,” Huang said on the No Priors podcast, alongside investor Gavin Baker. “We’re frontier not just in language, we’re frontier in physical AI, robotics technology, biology, transportation”. He counted five open-model lines — Nemotron in language, Cosmos in physical AI, Groot in humanoid robotics, Alpamayo in driving, and BioNeMo in biology — and claimed the lead in four: “With the exception of language, we are the frontier. We define the frontier on every other sector. We are going to be now pushing ourselves to be at the frontier”. The language push runs through a coalition, not a consumer chatbot. “We build the fundamental core, they fine-tune it, and they reinforcement learn it into extraordinary levels,” Huang said, naming Perplexity , Mistral and Cognition, and saying Nemotron-4 “is going to put us very close to the frontier”. The receipt is public: “Mistral might be dropping Mistral 5, and it is right there… built on a foundation of Nemotron-4,” he said. Mistral shipped the Mistral ",
