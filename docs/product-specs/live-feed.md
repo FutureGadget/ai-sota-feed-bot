@@ -12,14 +12,11 @@ ranked, finite brief for platform and agent engineers—not an infinite stream.
    headline, concise summary, optional genuine editorial context, and feedback
    controls.
 4. **Finish line** - the Brief's stories (those that hold a place, twelve at
-   most) end with a caught-up
-   marker; the rest of the window's stories remain available under the
-   "More from ..." fold.
+   most) end with a link to the rest of the window's stories in the All view,
+   or a caught-up marker when there are none.
 
-The first five Brief stories are set as a newspaper front page (lead, two
-secondaries, a pair) before the ledger continues. The API supplies the order
-(the reader order, `reader-order.md`), and the page lays out its first five.
-Contract: `feed-front-page.md`.
+The Brief shows as a short list of rows that open in place. The API supplies the
+order (the reader order, `reader-order.md`). Contract: `feed-front-page.md`.
 
 Ranking diagnostics such as `Matches feed focus:` are internal explanations,
 not reader-facing editorial “why it matters” copy. Genuine significance text
@@ -179,8 +176,8 @@ surface `summary` in `config/translation.json`).
   release notes, a full-text feed). A brief shorter than 150 or longer than
   1,200 characters, one that repeats the title or the summary, or one copied
   verbatim from the evidence is dropped, and the summary still applies. A card
-  with no brief, under the floor or dropped, has no `brief` key. The front page
-  shows the brief on its top five cards.
+  with no brief, under the floor or dropped, has no `brief` key. The home
+  page's short list offers the brief in a story's open row.
 - **Cache.** `data/processed/summaries.json` maps the item URL to its summary,
   its brief, and the evidence they came from. A card is summarized once. It is
   summarized again only when its evidence is at least 20% longer than before (a
@@ -407,8 +404,8 @@ The Brief is served in the reader order (`reader-order.md`): at most twelve
 composed seats by `reader_score`, then every other labelled card by score,
 then the cards without labels, newest first. The Brief has no per-source cap,
 no role cap and no `beyond_cap` card. The home page shows the cards that hold
-a place, twelve at most, and folds the rest, from the first `ranked` card,
-under "More from the past 24 hours".
+a place, twelve at most, and links the rest, from the first `ranked` card, in
+the All view.
 
 Editorial caps (`config/editorial.yaml` `caps` / `role_totals`) order the
 other views: All, News, Platform, Research, Releases and Opinions on the
@@ -513,20 +510,20 @@ place as it ages.
 One insert remains: the notice that a storyline the reader
 follows moved ("A storyline you follow moved", with a link to the thread and a
 "Mark as seen" control). It follows the last story of the brief, never inside
-it or inside the folded pool, and needs `/api/storylines`, which the page also
+it, and needs `/api/storylines`, which the page also
 loads for the storyline badges on cards.
 
 The Skill Lab promotion, the Playbook takeaway matched to a story, and the
 daily recap card were removed on 2026-12-06, with their `/api/playbook` fetches
 and dismissal keys. After the Brief comes one row of
-problems to fix ([home-sections.md](home-sections.md)); the rail links the
-daily recap.
+problems to fix ([home-sections.md](home-sections.md)).
 
 ## "New since your last visit"
 
 The **New** badge, the meta-line "N new since your last visit" count, and the
 "⚡ Catch me up" brief all share one definition: an item is new when it
-**entered the reader's feed** after their previous visit. The catch-up band is
+**entered the reader's feed** after their previous visit. The short list shows
+only the badge; the count and the band show in the other views. The catch-up band is
 collapsed by default; expanding it is the reader's choice and does not move
 the stable body below. The definition is keyed off `first_seen` (the ledger
 admission time on the default 24h path, or the `run_at` when the item first
@@ -572,7 +569,8 @@ without touching the list.
   ignored; a click after a view change fetches again.
 - The chip replaces the text in the same grid cell, which a hidden copy of the
   longest chip ("12 new stories · Refresh") sizes from the first render, so it
-  appears with no layout shift and covers no story text.
+  appears with no layout shift and covers no story text. On the short list the
+  line is the day and the age, and the chip takes the place of the age.
 - The poll and the resume probe share one fetch (`fetchFeedQuietly()`) and one
   rule for new stories (`unseenStories()`); `tests/test_home_live_cue.mjs`
   tests the rule, the freshness threshold and the chip text.

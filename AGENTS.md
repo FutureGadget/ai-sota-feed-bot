@@ -371,8 +371,7 @@ See `docs/status/home-section-metrics.md`.
     enforces section word caps and the dated evidence-list rules
   - `summaries.py` - one-sentence English `summary_1line` per feed card, plus a
     3-5 sentence `brief` in the same call when the evidence holds 400+ characters
-    (the feed shows briefs only on the five front-page cards, opened from the
-    headline), written
+    (the feed shows briefs only in the open rows of the home page's short list), written
     by Claude Haiku (surface `summary`) from the evidence the build holds; run by
     `build_digest.py` on the edition and the Brief ledger cards; cache
     `data/processed/summaries.json`; calls through `translator.request_json`, so
@@ -541,21 +540,20 @@ See `docs/status/home-section-metrics.md`.
   self-hosted in `web/fonts/`); pages and render templates
   consume those tokens and must not redefine them (`BroadsheetThemeTest`).
   `front-page.css` lays out the home page of every language on a 1240px
-  page: masthead, the view bar (Brief and All tabs, every other view in a
-  More select), then the list, with only the watchlist module (readers who
-  watch something) between them. On the default Brief the list opens with
-  "Today in 30 seconds" (the first five stories, each with its why line,
-  beside a rail that scrolls with them and holds today's lesson (one Playbook
-  technique and one Foundations concept, in full), the daily recap link and the email signup), then "The rest of the brief" to its last
-  story, then the rest of the window under a collapsed fold. After the finish
-  line comes the row "What are you trying to fix?", 11 problems that link to
+  page. The default view is the short list: the 24-hour Brief as at most twelve
+  rows that open in place, one at a time, beside a rail (one Playbook
+  technique, one Foundations concept, the email signup), then a link to every
+  other story. The view tabs, the date range and the search are hidden there
+  and show on any other view (`<html data-feed-browse>`, set by
+  `syncViewControls()`). Only the watchlist module (readers who watch
+  something) sits above the list. Under both comes the row
+  "What are you trying to fix?", 11 problems that link to
   Agent Know-How pages (written by `pipeline/home_sections.py`, styled by
   `home-sections.css`); `home-sections.js` (ES module, loaded by the home
   pages only) hides it off the default view and draws the rail's lesson
   (`docs/product-specs/home-sections.md`). The 24-hour Brief ends at its first
   `ranked` card (a labelled story with no seat), twelve at most, so a thin day
-  shows fewer than twelve; every list row puts the source in a right
-  column aligned with the rail. `reader-order.html` is the unlinked
+  shows fewer than twelve. `reader-order.html` is the unlinked
   `/reader-order` page that explains the Brief's order. `nav-updates.js` (shared,
   deferred) renders published-item discovery in the Desk and section roots,
   and exposes `window.llmDigestUpdates.status(id)` plus an `editorial:state`

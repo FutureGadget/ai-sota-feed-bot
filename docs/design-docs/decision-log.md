@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-25 (The home page is a short list that opens in place)
+
+- **Decision:** The default view is the Brief as at most twelve rows, one open at a time, beside a rail with one technique, one concept and the email form. The view tabs, the date range and the story search leave the default view and show on every other one; a link after the last row leads there. The lead/second/row layout, the collapsed pool, the masthead deck, the lesson in full, the rail's recap link and the finish-line email button are removed.
+- **Context / Problem:** In 28 days about 2,190 visitors opened the home page, about 140 reached its middle, 10 opened a brief and 9 clicked a story (many visits are probably bots). The first screen held one or two stories.
+- **Options considered:** Stories sorted into Changed, New and Measured under a recap intro; a page that opens with the problems and puts the news below. The owner compared all three as drawings and picked the list.
+- **Rationale:** The list shows the most stories before any scrolling, and what a reader needs only sometimes is one tap away.
+- **Impact:** `ui/templates/index.html`, `web/front-page.css`, `web/home-sections.{js,css}`, `config/ui/*.json`. New event `row_open`; `feed_pool_toggle` and the subscribe placement `feed_finish` stop. No data, API or routine changes. "Catch me up", the topic picker and the subscribe prompt no longer show on the default view.
+- **Rollback:** Revert the commit and run `python pipeline/render_static_pages.py`.
+
 ## 2026-12-25 (Page content in the HTML; only story pages with substance are indexed)
 
 - **Decision:** `pipeline/page_seeds.py` writes the content of `/playbook`, `/models`, `/models/compare` and `/storylines` into the HTML, and the page scripts draw the same markup over it. `pipeline/llms_txt.py` generates `llms.txt` and `llm-guide.txt`. A story page is indexed only when an editor's page cites it, or when it is on topic and shows 50 words of its own.

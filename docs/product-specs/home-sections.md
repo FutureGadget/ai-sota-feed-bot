@@ -16,14 +16,12 @@ story, and a visit through the footer's "What are you trying to fix?" link
 
 Page order on that view:
 
-1. Masthead, view bar and the top five stories.
-2. The rail beside the top five: today's lesson (a technique and a concept),
-   the daily recap link and the email signup.
-3. The rest of the Brief, the collapsed "More from the past 24 hours" row, and
-   the "You're caught up" line.
-4. The row "What are you trying to fix?".
+1. Masthead and the short list ([feed-front-page.md](feed-front-page.md)).
+2. The rail beside it: today's lesson (a technique and a concept) and the email
+   signup.
+3. The row "What are you trying to fix?".
 
-Nothing sits between the view bar and the list
+Nothing sits between the masthead and the list
 (`tests/test_home_template.py` `FirstScreenTest`).
 
 ## The row
@@ -40,7 +38,7 @@ topic and the phrase. Where an area has several topics, the topic is the one
 that answers the phrase and has techniques; the others are one click further,
 on that page and on `/map`.
 
-Four columns on a desktop, three on a tablet, one on a phone. The order is the
+Three columns on a desktop, two on a tablet, one on a phone. The order is the
 same for every reader and holds no reader state.
 
 ## Search finds topics
@@ -73,12 +71,10 @@ topic's count on the next run.
 ## Today's lesson in the rail
 
 The first thing in the rail is a lesson: "Try this today", one Playbook card
-(its title, then Problem, Apply and Result, with the area and effort in the
-corner and "More techniques →" to the Playbook), and "Concept of the day", one
-Foundations concept (its question and summary, with "Read the explanation →" to
-the concept page). Both are shown in full: no field is clamped or cut. A reader
-should leave the page with something to try and something to understand, not
-only links (decision log, 2026-12-07).
+(its title and the problem it fixes, with "See how →" to the card's edition),
+and "Understand this today", one Foundations concept (its question, with "Read
+the answer →" to the concept page). Until 2026-12-25 both were shown in full.
+No text is clamped or cut.
 
 Every reader sees the same technique and the same concept on the same calendar
 day in their own time zone. What each day showed is on record
@@ -142,7 +138,7 @@ translation written before that date holds the question in English, so there
 the translated title is shown. A concept that words the two differently
 follows its translated question.
 
-Screenshots: `docs/assets/home-lesson-2026-12-07/` (`en-desktop-light.jpg`,
+Screenshots of the lesson in full, before 2026-12-25: `docs/assets/home-lesson-2026-12-07/` (`en-desktop-light.jpg`,
 `ko-desktop-dark.jpg`, `en-phone-dark.jpg`, `ko-phone-light.jpg`;
 `before-en-desktop-light.jpg` is the same page before the change).
 

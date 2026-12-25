@@ -80,7 +80,7 @@ There is no seat limit for papers. Papers labelled `new` held at most three seat
 
 ## Where the Brief ends
 
-The Brief is the cards that hold a place: the seated cards, then the unlabelled cards that take free places. That is twelve at most, and fewer on a thin day. Everything from the first `ranked` card on follows under the fold on the home page.
+The Brief is the cards that hold a place: the seated cards, then the unlabelled cards that take free places. That is twelve at most, and fewer on a thin day. Everything from the first `ranked` card on is in the All view, which the home page links after its list.
 
 ## Three states
 
@@ -88,11 +88,11 @@ Labels reach a card some time after it is admitted, and Jev can be down for a da
 
 | state | the Brief | home page | `/reader-order` |
 | --- | --- | --- | --- |
-| No card labelled | Every card, newest first. The lead rule still applies. | The twelve newest, the rest under the fold. | A notice: "No story in this window is labelled yet, so the Brief is every story, newest first." Each row says "Not labelled yet". |
-| Some labelled | The seated cards lead by score. While fewer than twelve cards hold a seat, the newest unlabelled cards take the free places, ahead of the labelled cards that hold no seat (with a seat free, those are the ones the seat floor, the judge floor or a noise label kept out). Then the ranked cards by score, then the remaining unlabelled ones, newest first. | The seated and unlabelled cards that hold a place, the rest under the fold. | With fewer than twelve seats held, a notice says how many places labelled stories hold so far, and the rows without labels say "Not labelled yet". |
-| All labelled | The seated cards, then the ranked cards by score. | The seated cards, at most twelve, the rest under the fold. | The Brief with its tags, and "Just missed the Brief". With fewer than twelve seated, a notice says the Brief ends there. |
+| No card labelled | Every card, newest first. The lead rule still applies. | The twelve newest, the rest in the All view. | A notice: "No story in this window is labelled yet, so the Brief is every story, newest first." Each row says "Not labelled yet". |
+| Some labelled | The seated cards lead by score. While fewer than twelve cards hold a seat, the newest unlabelled cards take the free places, ahead of the labelled cards that hold no seat (with a seat free, those are the ones the seat floor, the judge floor or a noise label kept out). Then the ranked cards by score, then the remaining unlabelled ones, newest first. | The seated and unlabelled cards that hold a place, the rest in the All view. | With fewer than twelve seats held, a notice says how many places labelled stories hold so far, and the rows without labels say "Not labelled yet". |
+| All labelled | The seated cards, then the ranked cards by score. | The seated cards, at most twelve, the rest in the All view. | The Brief with its tags, and "Just missed the Brief". With fewer than twelve seated, a notice says the Brief ends there. |
 
-The home page shows no tags or reasons on its cards. It opens the cards that hold a place and folds at the first `ranked` card, after twelve at most (`briefPlaces` and `briefLayout` in `ui/templates/index.html`, `feed-front-page.md`). The rest follow under "More from the past 24 hours".
+The home page shows no tags or reasons on its cards. It lists the cards that hold a place and ends before the first `ranked` card, after twelve at most (`briefPlaces` and `briefLayout` in `ui/templates/index.html`, `feed-front-page.md`). One link leads to the rest.
 
 ![Home page, all labelled, desktop, light](../assets/reader-order/home-labelled-1440-light.png)
 ![Home page, all labelled, phone, dark](../assets/reader-order/home-labelled-390-dark.png)
@@ -127,7 +127,7 @@ A Brief card has no `beyond_cap`, `cap_reason` or `reader_adjustment`. On the Br
 - every calendar date range, on any lens. The Brief lens of a 3, 7 or 30-day range reads the run pool in the edition ranking's order;
 - RSS (`api/rss.js`).
 
-The Brief lens of a calendar range (`window=published`) still opens as a front page, so it also keeps the top-band rules (`applyTopBandRules` and `balanceTopBand` in `api/feed.js`, `brief_top_band` in `config/editorial.yaml`): at most 3 research items in the top ten, no paper or video lead, and at most 3 cards per source in the top five. A replay of 79 calendar windows without them led 40 with a paper. The 24-hour Brief does not use them. The reader tuning banner and the Reader-boosted badge appear only on run-pool views, which the edition ranking orders. The "Ranked: ..." line is not shown on a Brief ledger card (a card with `admitted_at`), because its reasons belong to the edition ranking.
+The Brief lens of a calendar range (`window=published`) still opens as the short list, so it also keeps the top-band rules (`applyTopBandRules` and `balanceTopBand` in `api/feed.js`, `brief_top_band` in `config/editorial.yaml`): at most 3 research items in the top ten, no paper or video lead, and at most 3 cards per source in the top five. A replay of 79 calendar windows without them led 40 with a paper. The 24-hour Brief does not use them. The reader tuning banner and the Reader-boosted badge appear only on run-pool views, which the edition ranking orders. The "Ranked: ..." line is not shown on a Brief ledger card (a card with `admitted_at`), because its reasons belong to the edition ranking.
 
 These views read the same ledger, so two things about them change with this order even though their own rules do not. Their cards are ranked by the reader score in place of the old utility. And a release's utility is now its tier value alone (`release` in `config/brief.yaml`), so the Releases view runs major releases first and newest first within a tier, where the old formula also mixed in freshness and source terms; on 2026-12-05, 21 of 36 pairs of releases changed order. For up to a day after the switch, a card admitted under the old formula keeps its old utility (about 1.2) and sorts above the new ones in these views.
 
@@ -162,7 +162,7 @@ The page stores nothing and sends no event.
 - `tests/test_reader_ledger.py`: utility from the reader score, unlabelled admission, late labels (in the same run and in yesterday's file), cards labelled as a shadow, releases by tier, the source and role guards by job, and a community card admitted at the unvouched score unless its traction already reaches a threshold.
 - `tests/test_reader_rank.py`: the vouch factor per role and signal threshold, known publishers (exact host, subdomain, label boundary, `www.`, empty list, the shipped list on `docs.google.com`, `buy.stripe.com` and `alignment.openai.com`, and every kind of bad entry refused), the rule switched off, rescoring a card from its own fields, and the feed API's fallback numbers equal to the config.
 - `tests/test_traction.py`: the URL parsers, venue acceptance from real arXiv comments, arXiv reads in batches of 50 spaced 3 seconds apart, the throttled and capped reads, a 404 as nothing known, a failed read left for the next run, the join, and a card rescored up or down when its pickup crosses a threshold.
-- `tests/test_feed_front_page_layout.mjs`: the home page opens the cards that hold a place and folds at the first ranked card.
+- `tests/test_feed_front_page_layout.mjs`: the home page lists the cards that hold a place and ends before the first ranked card.
 - `tests/test_push_notify.py`: the front page is the first seated stories; an unlabelled Brief has none.
 - `tests/test_reader_order_page.py`: the Worker route, `noindex`, absence from the sitemap and navigation, one column, the traction tags, the same end of the Brief as the home page, and no trace of the old comparison.
 - `tests/test_feed_opinions.mjs`: the Brief serves every opinion with no fold flag; the Opinions view keeps its lane cap.

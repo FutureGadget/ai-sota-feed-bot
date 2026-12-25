@@ -69,7 +69,7 @@ section offers email alerts, because that tap is the moment of intent.
 **Feed cards.** The same chips sit in the card's "⋯" panel under Share and
 Hide. The card face is unchanged (`feed-front-page.md`).
 
-**Feed module (`#watchHome`, between the lens row and the stories).**
+**Feed module (`#watchHome`, between the masthead and the stories).**
 
 | State | Shows |
 |---|---|
