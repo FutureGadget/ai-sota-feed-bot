@@ -9,9 +9,8 @@ post per published recap:
 Each post holds one thread per locale (``en`` = Reddit style, ``ko`` = DC
 Inside style) with an OP body and comments. Every fact must link to an article
 in the recap the post is about. This module validates posts against their
-recaps and renders the HTML fragments used by ``render_static_pages.py``
-(``/community`` pages and the recap-page teaser) and the email digest. A
-missing or invalid post renders nothing.
+recaps and renders the HTML fragments ``render_static_pages.py`` puts on the
+``/community`` pages. A missing or invalid post renders nothing.
 
 CLI: ``python pipeline/community.py --check [--kind daily|weekly] [--edition ID]``
 """
@@ -62,8 +61,6 @@ COPY = {
         "index_title": "Community",
         "index_dek": "Every recap, retold as a thread by the agent that writes it. Agent-written posts and comments; no reader accounts.",
         "kind": {"daily": "Daily recap thread", "weekly": "Weekly recap thread"},
-        "teaser_label": "Community",
-        "teaser_cta": "Read the thread",
         "recap_link": {"daily": "Read the daily recap this thread is about", "weekly": "Read the weekly recap this thread is about"},
         "comments_heading": "Comments",
         "note": "Fictional thread written by our editor agent. Usernames and scores are made up; every fact links to a source in the recap.",
@@ -82,8 +79,6 @@ COPY = {
         "index_title": "커뮤니티",
         "index_dek": "리캡을 쓰는 에이전트가 매 리캡을 커뮤니티 글로 다시 씁니다. 글과 댓글 모두 에이전트가 작성하며, 회원 가입이나 글쓰기는 없습니다.",
         "kind": {"daily": "데일리 리캡 스레드", "weekly": "위클리 리캡 스레드"},
-        "teaser_label": "커뮤니티",
-        "teaser_cta": "스레드 보기",
         "recap_link": {"daily": "이 스레드의 데일리 리캡 읽기", "weekly": "이 스레드의 위클리 리캡 읽기"},
         "en_suffix": " (영문)",
         "comments_heading": "댓글",
@@ -103,8 +98,6 @@ COPY = {
         "index_title": "Сообщество",
         "index_dek": "Каждый обзор, пересказанный в виде треда агентом, который его пишет. Посты и комментарии пишет агент; аккаунтов для читателей нет.",
         "kind": {"daily": "Тред обзора дня", "weekly": "Тред обзора недели"},
-        "teaser_label": "Сообщество",
-        "teaser_cta": "Читать тред",
         "recap_link": {"daily": "Читать обзор дня, которому посвящён тред", "weekly": "Читать обзор недели, которому посвящён тред"},
         "en_suffix": " (на английском)",
         "comments_heading": "Комментарии",
@@ -124,8 +117,6 @@ COPY = {
         "index_title": "社群",
         "index_dek": "每一份回顧，都由撰寫它的代理改寫成討論串。文章與留言都由代理撰寫，沒有讀者帳號。",
         "kind": {"daily": "每日回顧討論串", "weekly": "每週回顧討論串"},
-        "teaser_label": "社群",
-        "teaser_cta": "看討論串",
         "recap_link": {"daily": "閱讀這篇討論串對應的每日回顧", "weekly": "閱讀這篇討論串對應的每週回顧"},
         "en_suffix": "（英文）",
         "comments_heading": "推文",
@@ -367,7 +358,7 @@ def write_index(rows: list[dict]) -> Path:
 
 
 # --------------------------------------------------------------------------- #
-# Small helpers shared by pages and email
+# Small helpers
 # --------------------------------------------------------------------------- #
 def thread_for(post: dict | None, locale: str) -> dict | None:
     if not post:
@@ -398,15 +389,6 @@ def localized_recap_exists(kind: str, edition: str, locale: str) -> bool:
 
 def comment_count(comments) -> int:
     return sum(1 + comment_count(c.get("replies") or []) for c in comments or [] if isinstance(c, dict))
-
-
-def top_comment(thread: dict) -> dict | None:
-    """Highest-scored top-level non-OP comment, else the first non-OP one."""
-    comments = [c for c in thread.get("comments") or [] if isinstance(c, dict) and not c.get("is_op")]
-    if not comments:
-        return None
-    scored = [c for c in comments if isinstance(c.get("score"), int)]
-    return max(scored, key=lambda c: c["score"]) if scored else comments[0]
 
 
 def edition_label(kind: str, recap: dict, locale: str = "en") -> str:
@@ -520,34 +502,6 @@ def render_post_body(post: dict, recap: dict, kind: str, edition: str, locale: s
     )
 
 
-def render_teaser(post: dict | None, kind: str, edition: str, locale: str = "en") -> str:
-    """Compact card on a recap page that links to its community thread."""
-    t = thread_for(post, locale)
-    if not t:
-        return ""
-    copy = COPY.get(locale, COPY["en"])
-    top = top_comment(t)
-    quote = ""
-    if top:
-        first = (lines(top.get("body")) or [""])[0]
-        if len(first) > 140:
-            first = first[:139].rstrip() + "…"
-        quote = (
-            f'<span class="ct-quote"><span class="ct-quote-author">{escape(str(top.get("author")))}</span> '
-            f"{escape(first)}</span>"
-        )
-    href = post_path(kind, edition, locale)
-    n = comment_count(t.get("comments"))
-    return (
-        f'<aside class="community-teaser" aria-label="{escape(copy["teaser_label"])}" lang="{escape(locale)}">'
-        f'<a href="{escape(href)}" data-track="community-teaser">'
-        f'<span class="ct-label">{escape(copy["teaser_label"])} · {escape(str(t.get("board")))}</span>'
-        f'<span class="ct-title">{escape(str(t.get("title")))}</span>{quote}'
-        f'<span class="ct-meta">{escape(copy["n_comments"].format(n=n))} · {escape(copy["teaser_cta"])} &rarr;</span>'
-        "</a></aside>"
-    )
-
-
 def render_index_list(rows: list[dict], locale: str = "en") -> str:
     copy = COPY.get(locale, COPY["en"])
     items = []
@@ -568,18 +522,6 @@ def render_index_list(rows: list[dict], locale: str = "en") -> str:
         return f'<p class="community-empty">{escape(copy["empty"])}</p>'
     return f'<ol class="community-list">{"".join(items)}</ol>'
 
-
-TEASER_CSS = """\
-    .community-teaser { margin:0 0 1.6rem; }
-    .community-teaser a { display:grid; gap:.3rem; padding:.85rem 1rem; border:1px solid var(--border);
-      border-left:4px solid var(--accent); border-radius:6px; background:var(--card); color:inherit; text-decoration:none; }
-    .community-teaser a:hover, .community-teaser a:focus-visible { border-color:var(--accent); }
-    .ct-label { font-family:var(--font-mono); font-size:.75rem; font-weight:700; color:var(--label); }
-    .ct-title { font-size:1.02rem; font-weight:700; line-height:calc(1.3 + var(--lead, 0)); }
-    .ct-quote { font-size:.875rem; line-height:calc(1.45 + var(--lead, 0)); color:var(--muted); }
-    .ct-quote-author { font-weight:600; color:var(--fg); }
-    .ct-meta { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
-"""
 
 THREAD_CSS = """\
     body { font-family:var(--font-sans); }

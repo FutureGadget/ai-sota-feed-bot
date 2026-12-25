@@ -5,11 +5,12 @@ and every render joins them again:
 
 - a Playbook card names its topic in ``topic_url``;
 - a Foundations concept names its topics in ``related_topics``;
-- a wiki entry (or a concept) names the stories it cites in ``evidence``.
+- a wiki entry (or a concept) names the stories it cites in ``evidence``;
+- a daily or weekly recap card names its topic in ``topic``.
 
 ``build_playbook_index.py`` and ``build_foundations.py`` reject a card or a
 concept without a topic, and ``build_wiki.py`` rejects a wiki that lost a topic
-others link to (``linked_topics``). The join itself skips a link it cannot
+others link to (``linked_topics``, ``recap_topics``). The join itself skips a link it cannot
 resolve, so one bad record never stops the hourly render; ``coverage`` counts
 what it skipped for the daily ops summary.
 """
@@ -103,6 +104,44 @@ def linked_topics(data_dir: Path) -> dict[str, list[str]]:
         for topic in concept.get("related_topics") or []:
             out[topic["slug"]].append(slug)
     return dict(out)
+
+
+def recap_topics(data_dir: Path) -> dict[str, list[str]]:
+    """Each topic a daily or weekly recap card names, with the recaps that name it."""
+    out: dict[str, list[str]] = defaultdict(list)
+    for kind in ("daily", "weekly"):
+        for path in sorted((data_dir / kind).glob("20*.json")):
+            for category in (_read(path) or {}).get("categories") or []:
+                for card in category.get("articles") or []:
+                    if card.get("topic") and path.stem not in out[card["topic"]]:
+                        out[card["topic"]].append(path.stem)
+    return dict(out)
+
+
+def topic_choices(data_dir: Path) -> list[dict[str, Any]]:
+    """The topics a recap card's ``topic`` may name, for the input bundles."""
+    nodes = (_read(data_dir / "wiki" / "index.json") or {}).get("nodes") or {}
+    return [
+        {"topic": slug, "area": node.get("area"), "title": node.get("title"), "summary": node.get("summary")}
+        for slug, node in sorted(nodes.items())
+    ]
+
+
+def topic_pages(data_dir: Path, web_dir: Path, locale: str) -> dict[str, Link]:
+    """The page of every topic, titled in ``locale`` while the English title is the one that was translated."""
+    import home_sections
+    import i18n_fields
+
+    ctx = home_sections.Context(locale=locale, data_dir=data_dir, web_dir=web_dir)
+    pages = {}
+    for slug, node in ((_read(data_dir / "wiki" / "index.json") or {}).get("nodes") or {}).items():
+        artifact = (ctx.read(f"i18n/{locale}/topic/{slug}.json") if ctx.localized else None) or {}
+        record = artifact.get(i18n_fields.FIELD_RECORD_KEY) or {}
+        current = (record.get("fields") or {}).get("title") == i18n_fields.field_hash(node["title"])
+        title, lang = ctx.pick({"title": node["title"]}, {"title": artifact["title"]} if current and artifact.get("title") else None)
+        links = ctx.links(f"{TOPIC_PREFIX}{slug}")
+        pages[slug] = Link(links.get("localized_href", links["href"]), title["title"], lang.get("lang"))
+    return pages
 
 
 def technique_counts(data_dir: Path) -> dict[str, int]:

@@ -557,6 +557,23 @@ def _title_quality(item: dict[str, Any], cfg: dict[str, Any]) -> int:
     return quality
 
 
+def same_story_matcher(earlier: list[dict[str, Any]], cfg: dict[str, Any] | None = None):
+    """A function that returns the last item of ``earlier`` that tells its argument's story, or None.
+
+    ``story_key`` holds one title, so the same story from another outlet, or
+    clustered on another day, has a different key. This is the test that puts
+    two items under one key.
+    """
+    cfg = cfg or load_config()
+    known = [(item, _features(item, cfg)) for item in earlier]
+
+    def match(item: dict[str, Any]) -> dict[str, Any] | None:
+        features = _features(item, cfg)
+        return next((old for old, theirs in reversed(known) if _same_story_features(features, theirs, item, old, cfg)), None)
+
+    return match
+
+
 def _cluster_key(anchor: dict[str, Any], cfg: dict[str, Any]) -> str:
     """Readable, story-specific key.
 

@@ -108,12 +108,13 @@ adds its links in the same run.
 | Topic → Playbook technique | the card's `topic_url` | "What to try" on the topic page: three techniques, the rest folded; all folded on a page with a guide. Measured results first, then the newest |
 | Topic → Foundations concept | the concept's `related_topics` | "Understand why" on the topic page |
 | Story → topic or concept | the story ids that entries, cards and concepts cite | "Know-how that builds on this" on the story page |
+| Recap article → topic | the article's `topic` | "Topic: …" under the story on the recap page and in the email (`topic_links.topic_pages`) |
 
 A missing or broken link is caught in four places:
 
 1. The routine's own build fails: a card without `topic_url`, a concept without
    `related_topics`, a topic without `area`, or the removal of a topic that
-   published cards or concepts link to.
+   published cards, concepts or recaps link to.
 2. The routine renders and stages `web/topic/` in every language with its
    source (`tests/test_routine_staging.py`).
 3. `tests/test_topic_links.py` fails when published data has an unlinked item

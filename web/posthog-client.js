@@ -20,7 +20,7 @@
     'story-covered': 1,
     'storyline-link': 1,
     'model-official-link': 1,
-    'community-teaser': 1,
+    'recap-topic': 1,
     'daily-video': 1,
     'weekly-video': 1,
   };

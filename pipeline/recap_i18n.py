@@ -83,7 +83,10 @@ def skeleton(source: dict) -> dict:
                 "name": c.get("name") or "",
                 "summary": c.get("summary") or "",
                 "articles": [
-                    {"url": a.get("url") or "", "title": a.get("title") or "", "summary": a.get("summary") or ""}
+                    {
+                        "url": a.get("url") or "", "title": a.get("title") or "", "summary": a.get("summary") or "",
+                        **({"do_this": a["do_this"]} if a.get("do_this") else {}),
+                    }
                     for a in c.get("articles") or []
                     if isinstance(a, dict)
                 ],
@@ -159,6 +162,10 @@ def validate(translated: dict, source: dict, locale: str) -> list[str]:
             # Titles can stay in English when they are a product or paper name.
             text(art.get("title"), f"{aw}.title", needs_script=False)
             text(art.get("summary"), f"{aw}.summary")
+            if "do_this" in src_art:
+                text(art.get("do_this"), f"{aw}.do_this")
+            elif "do_this" in art:
+                errs.append(f"{aw}.do_this: the English article has none; remove it")
     return errs
 
 
@@ -178,7 +185,7 @@ def build_artifact(kind: str, ident: str, locale: str, translated: dict, source:
                 "name": c["name"].strip(),
                 "summary": c["summary"].strip(),
                 "articles": [
-                    {"url": a["url"], "title": a["title"].strip(), "summary": a["summary"].strip()}
+                    {key: a[key].strip() for key in ("url", "title", "summary", "do_this") if key in a}
                     for a in c["articles"]
                 ],
             }

@@ -39,11 +39,15 @@ engineers in that language, not as a machine translation.
 - `description`: one sentence, 160 characters or fewer.
 - Article `title`: translate it, keeping names inside. Leave it in English only
   when the title is itself a product, repository, or paper name.
+- `do_this`: translate it as an instruction in the register the language's
+  section names. Keep versions, commands, and flags as written. Only an article
+  whose English version has a `do_this` carries one.
 - The validator enforces the length caps in `config/locales.json` (`recap`).
 
 ## Korean (`ko`)
 - Register: concise news style ending in `-다` (e.g. "공개했다", "줄였다").
   `highlights` may end in a noun phrase or `-다`. No `-습니다`, no `-요`.
+  `do_this` ends in a noun phrase or `-기` (e.g. "업그레이드 전에 2.1.3으로 고정하기").
 - `title`: 40 characters or fewer, as `<M>월 <D>일 AI 데일리: <headline>` or
   `<M>월 <D>–<D>일 AI 위클리: <headline>` (e.g. "11월 18일 AI 데일리: 에이전트
   보안, 세 곳에서 동시에 뚫렸다"). No year; the page shows the full date.
@@ -53,7 +57,8 @@ engineers in that language, not as a machine translation.
 
 ## Russian (`ru`)
 - Register: neutral tech-news style, third person, no address to the reader.
-  `highlights` are full sentences.
+  `highlights` are full sentences. `do_this` starts with an infinitive
+  ("Закрепить версию 2.1.3 до обновления").
 - `title`: `ИИ за день, <D> <месяц в родительном падеже>: <headline>` or
   `ИИ за неделю, <D>–<D> <месяца>: <headline>` (e.g. "ИИ за день, 18 ноября:
   безопасность агентов пробили в трёх местах сразу"). Sentence case, no year,
@@ -67,7 +72,8 @@ engineers in that language, not as a machine translation.
   punctuation, 「」 quotes, a half-width space between Chinese and Latin or
   digits.
 - Register: concise tech-news style (iThome, 科技新報), third person, no
-  addressing the reader.
+  addressing the reader. `do_this` starts with a verb and has no subject
+  (「升級前先固定在 2.1.3」).
 - `title`: 40 characters or fewer, as `<M>月<D>日 AI 每日回顧：<headline>` or
   `<M>月<D>–<D>日 AI 每週回顧：<headline>` (e.g. 「11月29日 AI 每日回顧：代理
   有了自己的計費表」). No year.

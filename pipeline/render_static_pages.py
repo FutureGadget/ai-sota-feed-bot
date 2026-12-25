@@ -84,6 +84,7 @@ from urllib.parse import quote, urlparse, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import og_cards  # noqa: E402
+import recap_fields  # noqa: E402
 import brief_archive  # noqa: E402
 import community  # noqa: E402
 import i18n_fields  # noqa: E402
@@ -1011,6 +1012,8 @@ RECAP_COPY = {
         "item": "{n} item",
         "details": "Details",
         "brief": "Read the brief",
+        "do_this": "Do this:",
+        "topic": "Topic: {title}",
         "detailed": "Detailed",
         "scan": "Scan",
         "expand": "Expand",
@@ -1044,6 +1047,8 @@ RECAP_COPY = {
         "item": "{n}건",
         "details": "자세히",
         "brief": "요약 읽기",
+        "do_this": "해볼 일:",
+        "topic": "주제: {title}",
         "detailed": "전체 보기",
         "scan": "훑어보기",
         "expand": "펼치기",
@@ -1077,6 +1082,8 @@ RECAP_COPY = {
         "item": "материалов: {n}",
         "details": "Подробнее",
         "brief": "Читать кратко",
+        "do_this": "Что сделать:",
+        "topic": "Тема: {title}",
         "detailed": "Подробно",
         "scan": "Кратко",
         "expand": "Развернуть",
@@ -1110,6 +1117,8 @@ RECAP_COPY = {
         "item": "{n} 則",
         "details": "詳細",
         "brief": "閱讀摘要",
+        "do_this": "可以這樣做：",
+        "topic": "主題：{title}",
         "detailed": "完整",
         "scan": "瀏覽",
         "expand": "展開",
@@ -1231,6 +1240,17 @@ def story_briefs(locale: str) -> dict[str, str]:
     return _BRIEFS[locale]
 
 
+@functools.cache
+def topic_pages(locale: str) -> dict[str, topic_links.Link]:
+    return topic_links.topic_pages(ROOT / "data", WEB_DIR, locale)
+
+
+def topic_link_html(topic: topic_links.Link, label: str) -> str:
+    lang = f' lang="{topic.lang}"' if topic.lang else ""
+    link = f'<a href="{escape(topic.href)}" data-track="recap-topic"{lang}>{escape(topic.title)}</a>'
+    return f'<p class="art-topic">{label.format(title=link)}</p>'
+
+
 def render_categories(
     recap: dict,
     track: str,
@@ -1267,7 +1287,7 @@ def render_categories(
     playbook_seen: set[str] = set()
     for c in cats:
         arts = []
-        for a in c.get("articles") or []:
+        for a, topic in zip(c.get("articles") or [], recap_fields.topic_links(c, topic_pages(locale))):
             if not isinstance(a, dict):
                 continue
             href = safe_http_url(a.get("url"))
@@ -1305,9 +1325,16 @@ def render_categories(
                 if brief_text
                 else ""
             )
+            action = (
+                f'<p class="art-do"><strong>{escape(copy["do_this"])}</strong> {escape(squeeze(a["do_this"]))}</p>'
+                if a.get("do_this")
+                else ""
+            )
+            topic_line = topic_link_html(topic, copy["topic"]) if topic else ""
             takeaway = ""
             if (
                 sid
+                and not action  # one action per story
                 and playbook_index
                 and playbook_rendered < playbook_cap
                 and sid not in playbook_seen
@@ -1323,7 +1350,7 @@ def render_categories(
                 f'<h3><a href="{escape(href)}" target="_blank" rel="noopener" data-track="{track}">'
                 f'{escape(squeeze(a.get("title")) or "Untitled")}</a></h3>'
                 f'<div class="art-meta">{src_badge}{pub_badge}{detail_link}{toggle_btn}</div>'
-                f"{summary}{brief}{takeaway}</article>"
+                f"{summary}{action}{brief}{topic_line}{takeaway}</article>"
             )
         n = len(arts)
         cat_summary = (
@@ -1838,6 +1865,9 @@ RECAP_VIDEO_CSS = """\
 # Readability rules shared by the daily and weekly recap pages, appended last
 # so they win over the per-page rules above them.
 RECAP_READABLE_CSS = """\
+    .art-do { margin:.45rem 0 0; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .art-do strong { margin-right:.3rem; color:var(--accent); }
+    .art-topic { margin:.45rem 0 0; color:var(--muted); font-size:.8125rem; line-height:calc(1.5 + var(--lead, 0)); }
     .toc a { font-family:var(--font-sans); font-size:.8125rem; line-height:calc(1.35 + var(--lead, 0)); }
     .badge { font-size:.75rem; }
     .badge-source, .badge-link { font-family:var(--font-sans); font-size:.75rem; }
@@ -1887,7 +1917,7 @@ DAILY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     article h3 { grid-column:1; grid-row:1 / span 3; margin:0;
       font-family:var(--font-display); font-size:1.12rem; line-height:calc(1.25 + var(--lead, 0)); }
     article h3 a:hover { color:var(--accent); }
-    .art-meta, .art-summary, .art-brief { grid-column:2; }
+    .art-meta, .art-summary, .art-brief, .art-do, .art-topic { grid-column:2; }
     .art-meta { margin:0; }
     .badge { padding:0; border:0; border-radius: var(--radius-control); background:transparent; color:var(--muted);
       font-family:var(--font-mono); font-size:.75rem; }
@@ -1918,7 +1948,7 @@ DAILY_RECAP_CSS = RECAP_VIDEO_CSS + """\
       .intro .tldr, .intro > p { grid-column:1; grid-row:auto; }
       .toc a { min-width:50%; border-bottom:1px solid var(--border); }
       article { grid-template-columns:1fr; gap:.55rem; }
-      article h3, .art-meta, .art-summary, .art-brief, .playbook-takeaway { grid-column:1; grid-row:auto; }
+      article h3, .art-meta, .art-summary, .art-brief, .art-do, .art-topic, .playbook-takeaway { grid-column:1; grid-row:auto; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
 """ + RECAP_READABLE_CSS
@@ -2024,7 +2054,6 @@ def render_daily_pages(
         title = squeeze(recap.get("title")) or f"AI Daily Recap — {day}"
         description = recap_description(recap)
         published = iso_or_none(recap.get("generated_at"))
-        post = community.load_post("daily", day, recap)
         og_rel = og_cards.ensure(
             "daily",
             day,
@@ -2047,8 +2076,7 @@ def render_daily_pages(
             recap_range="",
             title_html=daily_hero(recap),
             intro_html=render_intro(recap),
-            body_html=community.render_teaser(post, "daily", day, "en")
-            + render_video(recap)
+            body_html=render_video(recap)
             + render_categories(
                 recap,
                 "daily-link",
@@ -2074,7 +2102,7 @@ def render_daily_pages(
                 ),
                 breadcrumb_node(base_url, trail),
             ],
-            extra_css=DAILY_RECAP_CSS + (community.TEASER_CSS if post else ""),
+            extra_css=DAILY_RECAP_CSS,
             alternate_links=alternate_links_for_path(base_url, source_path, i18n_pages),
             language_links=language_links_for_path(source_path, i18n_pages),
         )
@@ -2459,6 +2487,8 @@ WEEKLY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     .scan-mode article .art-meta { margin: 0; flex-shrink: 0; }
     .scan-mode article .art-summary,
     .scan-mode article .art-brief,
+    .scan-mode article .art-do,
+    .scan-mode article .art-topic,
     .scan-mode article .playbook-takeaway { display: none; width: 100%; margin-top: 0.75rem; }
     .scan-mode .art-toggle-btn { display: inline-flex; align-items: center;
       font-family: var(--font-mono); font-size: .75rem; padding: .12rem .35rem;
@@ -2470,7 +2500,9 @@ WEEKLY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     .scan-mode article.expanded h3 { width: 100%; margin-bottom: 0.5rem; }
     .scan-mode article.expanded .art-meta { margin-bottom: 0.75rem; }
     .scan-mode article.expanded .art-summary { display: block; }
-    .scan-mode article.expanded .art-brief { display: block; }
+    .scan-mode article.expanded .art-brief,
+    .scan-mode article.expanded .art-do,
+    .scan-mode article.expanded .art-topic { display: block; }
     .scan-mode article.expanded .playbook-takeaway { display: block; }
 
     @media (max-width:560px) {
@@ -2655,7 +2687,6 @@ def render_weekly_pages(
         title = squeeze(recap.get("title")) or f"AI Weekly Recap — {week}"
         description = recap_description(recap)
         published = iso_or_none(recap.get("generated_at"))
-        post = community.load_post("weekly", week, recap)
         og_rel = og_cards.ensure(
             "weekly",
             week,
@@ -2678,8 +2709,7 @@ def render_weekly_pages(
             recap_range="",
             title_html=weekly_hero(recap),
             intro_html=render_intro(recap, "The week in signals") + render_focus_widget(recap),
-            body_html=community.render_teaser(post, "weekly", week, "en")
-            + render_video(recap, "weekly")
+            body_html=render_video(recap, "weekly")
             + render_categories(
                 recap,
                 "weekly-link",
@@ -2706,7 +2736,7 @@ def render_weekly_pages(
                 breadcrumb_node(base_url, trail),
             ],
             extra_js=WEEKLY_RECAP_JS,
-            extra_css=WEEKLY_RECAP_CSS + (community.TEASER_CSS if post else ""),
+            extra_css=WEEKLY_RECAP_CSS,
             alternate_links=alternate_links_for_path(base_url, source_path, i18n_pages),
             language_links=language_links_for_path(source_path, i18n_pages),
         )
@@ -6758,7 +6788,7 @@ def localized_recap_overlay(source: dict, artifact: dict) -> dict:
             translated_article = translated_articles[article_idx]
             if not isinstance(translated_article, dict):
                 continue
-            for key in ("title", "summary"):
+            for key in ("title", "summary", "do_this"):
                 if translated_article.get(key):
                     article[key] = translated_article[key]
     return recap
@@ -6815,8 +6845,6 @@ def render_i18n_daily_page(
         dek=og_dek(recap),
     )
     og_image = f"{base_url}{og_rel}" if og_rel else ""
-    post = community.load_post("daily", day, source)
-    has_thread = bool(community.thread_for(post, locale))
     html = render_page(
         title=title,
         description=description,
@@ -6830,8 +6858,7 @@ def render_i18n_daily_page(
         recap_range="",
         title_html=daily_hero(recap, locale),
         intro_html=render_intro(recap, copy["tldr_daily"]),
-        body_html=community.render_teaser(post, "daily", day, locale)
-        + render_video(recap, "daily", locale)
+        body_html=render_video(recap, "daily", locale)
         + render_categories(
             recap,
             "daily-link",
@@ -6858,7 +6885,7 @@ def render_i18n_daily_page(
                 [("Home", "/"), ("Daily recaps", "/daily"), (day, source_path)],
             ),
         ],
-        extra_css=DAILY_RECAP_CSS + (community.TEASER_CSS if has_thread else ""),
+        extra_css=DAILY_RECAP_CSS,
         lang=locale,
         alternate_links=i18n_alternates(base_url, page),
         language_links=i18n_language_links(page),
@@ -6882,7 +6909,6 @@ def render_i18n_weekly_page(
     artifact = page["artifact"]
     recap = localized_recap_overlay(source, artifact)
     week = str(recap["week"])
-    post = community.load_post("weekly", week, source)
     locale = str(page["locale"])
     canonical_path = str(page["canonical_path"])
     canonical = f"{base_url}{canonical_path}"
@@ -6918,8 +6944,7 @@ def render_i18n_weekly_page(
         recap_range="",
         title_html=weekly_hero(recap, locale),
         intro_html=render_intro(recap, copy["tldr_weekly"]) + render_focus_widget(recap, locale),
-        body_html=community.render_teaser(post, "weekly", week, locale)
-        + render_video(recap, "weekly", locale)
+        body_html=render_video(recap, "weekly", locale)
         + render_categories(
             recap,
             "weekly-link",
@@ -6947,7 +6972,7 @@ def render_i18n_weekly_page(
             ),
         ],
         extra_js=WEEKLY_RECAP_JS,
-        extra_css=WEEKLY_RECAP_CSS + (community.TEASER_CSS if community.thread_for(post, locale) else ""),
+        extra_css=WEEKLY_RECAP_CSS,
         lang=locale,
         alternate_links=i18n_alternates(base_url, page),
         language_links=i18n_language_links(page),

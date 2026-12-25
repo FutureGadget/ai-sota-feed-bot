@@ -33,7 +33,7 @@ This runbook describes how to enable PostHog for `ai-sota-feed-bot`, verify inge
     recap, story and storyline pages tag with `data-track`: `daily-link`,
     `weekly-link`, `story-link`, `story-source`, `story-related`,
     `story-covered`, `storyline-link`, `model-official-link`,
-    `community-teaser`, `daily-video`, `weekly-video`; properties `track`,
+    `recap-topic`, `daily-video`, `weekly-video`; properties `track`,
     `url`, `external`, `path`, `section`, `position`). The home feed's
     `item-link` is not included: it stays `click`, which `auto_tune.py` reads
     for source CTR.

@@ -17,6 +17,8 @@ function element() {
   };
 }
 
+const TOPICS = { mcp: { slug: 'mcp', title: 'Tools <standard>' } };
+
 async function renderShell(page, recap) {
   const html = fs.readFileSync(new URL(`web/${page}`, ROOT), 'utf8');
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
@@ -39,6 +41,7 @@ async function renderShell(page, recap) {
   const json = (body) => ({ ok: true, status: 200, json: async () => body });
   const fetch = async (url) => {
     if (url === '/source-names.json') return json(SOURCE_NAMES);
+    if (url === '/api/topics') return json({ nodes: TOPICS });
     if (url.startsWith('/api/daily') || url.startsWith('/api/weekly')) {
       return url.includes('list=1') ? json({ days: [], weeks: [] }) : json(recap);
     }
@@ -71,5 +74,21 @@ for (const [page, recap] of [
     assert.match(out, /<span class="badge">Hugging Face Blog<\/span>/);
     assert.doesNotMatch(out, />huggingface_blog</);
     assert.match(out, /<span class="badge">removed_source_slug<\/span>/);
+  });
+}
+
+for (const [page, ids] of [['daily.html', { date: '2026-12-24' }], ['weekly.html', { week: '2026-W52' }]]) {
+  test(`${page} shows a card's action and links each topic once per category`, async () => {
+    const card = (n, fields) => ({ title: `T${n}`, url: `https://example.com/${n}`, source: 'openai_blog', ...fields });
+    const html = await renderShell(page, {
+      ...ids, title: 'T', intro: [], article_count: 3,
+      categories: [{
+        name: 'N', slug: 'n', summary: 'S',
+        articles: [card(1, { do_this: 'Rotate <keys>.', topic: 'mcp' }), card(2, { topic: 'mcp' }), card(3, { topic: 'gone' })],
+      }],
+    });
+    assert.match(html, /<strong>Do this:<\/strong> Rotate &lt;keys&gt;\./);
+    assert.equal(html.split('class="art-topic"').length - 1, 1);
+    assert.match(html, /href="\/topic\/mcp"[^>]*>Tools &lt;standard&gt;<\/a>/);
   });
 }

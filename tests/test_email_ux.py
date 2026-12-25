@@ -46,7 +46,7 @@ class EmailUxTest(unittest.TestCase):
         _, (ko_subject, _) = self.weekly("ko")
         self.assertTrue(ko_subject.endswith("· AI 위클리 11월 7–13일"), ko_subject)
 
-    def test_only_the_top_items_per_theme_carry_summaries(self):
+    def test_every_story_carries_a_summary_and_the_lead_the_longer_one(self):
         source, (_, body) = self.daily()
         per = self.cfg["daily"]["full_items_per_theme"]
         limit = email.locales.get("en").email["brief_chars"]
@@ -57,8 +57,7 @@ class EmailUxTest(unittest.TestCase):
                     self.assertIn(email.html.escape(email.clamp_sentences(a["summary"], limit)), body)
             for a in arts[per:]:
                 self.assertIn(email.html.escape(email.clean(a["title"], 140)), body)
-                if a.get("summary"):
-                    self.assertNotIn(email.html.escape(email.clamp_sentences(a["summary"], limit)), body)
+                self.assertIn(email.html.escape(email.clamp_sentences(a["summary"], 220)), body)
         self.assertEqual(body.count("Also in this theme"), sum(len(c["articles"]) > per for c in source["categories"]))
 
     def test_dark_mode_is_declared_and_every_colour_has_a_class(self):
@@ -120,7 +119,7 @@ class EmailUxTest(unittest.TestCase):
         en_min = int(re.search(r"~(\d+) min", en_subject).group(1))
         ko_min = int(re.search(r"약 (\d+)분", ko_subject).group(1))
         self.assertLess(en_min, 13, "the old estimate was half a minute per item")
-        self.assertLessEqual(abs(en_min - ko_min), 1)
+        self.assertLessEqual(abs(en_min - ko_min), 2)
         self.assertIn(f"~{en_min} min", en)
 
     def test_every_site_link_names_the_issue_and_section(self):
@@ -132,7 +131,8 @@ class EmailUxTest(unittest.TestCase):
                 self.assertIn("utm_medium=email", link)
                 self.assertIn(f"utm_campaign={kind}-{ident}-en", link)
             contents = {m for l in links for m in re.findall(r"utm_content=(\w+)", l)}
-            self.assertTrue({"story", "community", "footer"} <= contents, contents)
+            self.assertTrue({"story", "footer"} <= contents, contents)
+            self.assertNotIn("/community/", body)
         _, (_, daily) = self.daily()
         self.assertIn("utm_content=headline", daily)
         _, (_, ko) = self.daily("ko")

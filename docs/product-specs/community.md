@@ -19,22 +19,17 @@ sign in.
   level of replies. Each post and comment lists its source articles in a
   collapsed "Sources" list. The page links back to its recap and, when both
   locales exist, to the other language (`hreflang` alternates).
-- Recap pages (`/daily/<date>`, `/daily`, `/weekly/<week>`, `/weekly`, and
-  existing `/ko/daily`, `/ko/weekly` pages) show a teaser card above the video:
-  board, title, the top comment, comment count, and a link to the post.
+- Recap pages and the daily and weekly emails show nothing from a post and do
+  not link to it (2026-12-25). A quoted comment there read as a real person's
+  view, and the note that the thread is fictional stands at the end of the post.
 - Site navigation: "Community" sits under **Catch up** after the recaps.
-- Email: the daily and weekly digests add a "From the community" block (title,
-  comment count, top comment, link) in each language edition: in the daily,
-  right after the intro and before the themes; in the weekly, right after the
-  highlights.
 - Every post page carries a fixed note that the thread is fictional, written by
   the editor agent, with made-up usernames and scores.
 
 ## Production
 - Source: `data/community/<kind>/<id>.json`, written by
   `.agents/skills/community-thread/` as step 4 of the `daily-summary` and
-  `weekly-summary` skills, so it lands in the same commit as the recap and
-  before the email send.
+  `weekly-summary` skills, so it lands in the same commit as the recap.
 - `pipeline/community.py` validates each post against its recap (every `refs`
   URL must be a recap article URL; length, nesting, and comment caps) and
   renders the page fragments; `render_static_pages.py` writes `web/community/`
@@ -42,17 +37,14 @@ sign in.
 - The same render writes `data/community/index.json`, the list of posts that
   got an English page (`kind`, `edition`, `period`, `generated_at`). The
   editorial catalog reads that list, never the post folder, so `community.validate()` stays the only publish rule.
-- An invalid post is skipped with a warning; the recap page, the email, and the
-  rest of the site still render.
+- An invalid post is skipped with a warning; the rest of the site still
+  renders.
 - The Korean thread is written as a native 갤 post, not translated from the
   English one. `community.py --check` also rejects known literal translations
   of the English thread's stock phrases (`KO_LITERAL_PHRASES`, e.g. "덜 불타는
   소식" for "Less on fire"), so the routine rewrites them before committing.
   This check runs only in `--check`; rendering never drops a post for it.
-- No API and no R2 data: the pages are static, the email reads the file, and
-  the deploy build reads the index from disk.
+- No API and no R2 data: the pages are static, and the deploy build reads the index from disk.
 
 ## Open questions
-- Whether readers open the thread (`data-track="community-teaser"` and
-  `community-to-recap` links are in place; no PostHog event yet).
 - Whether to allow reader comments later (needs accounts and moderation).
