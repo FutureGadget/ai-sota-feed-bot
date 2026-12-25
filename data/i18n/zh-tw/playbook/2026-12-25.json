@@ -1,0 +1,199 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/playbook/2026-12-25",
+  "source_hash": "8c5291f2c64bea4f811a1c6e559b14df58646a89983572d5aa1f0d8272f469df",
+  "translated_at": "2026-12-25T13:47:05.271598+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-12-25",
+  "title": "Agent Builder's Playbook — 2026 年 12 月 25 日",
+  "generated_at": "2026-12-25T13:32:04Z",
+  "intro": [
+    "本期內容多半圍繞如何減少模型呼叫的花費：委派任務、等到目標變動才執行，或直接執行模型已經決定好的步驟。其餘部分則談如何確認節省的成本或防護機制確實有效。"
+  ],
+  "card_count": 7,
+  "cards": [
+    {
+      "id": "pb-lead-model-delegates-to-cheap-subagents",
+      "kind": "source-backed",
+      "title": "讓工程師選定的模型主導工作階段，並將範圍明確的任務委派給較便宜的子代理",
+      "area": "Cost & latency",
+      "problem": "長時間的程式開發工作階段中，每一步都使用前沿模型相當昂貴，但把整個工作階段改用較便宜的模型，又可能影響品質。",
+      "apply": "讓工程師選定的模型主導工作階段，並由它把範圍明確的任務交給較便宜的子代理。同時提供工程師退出的方式。以 A/B 實驗進行測試，追蹤每個工作階段的成本、退出率與回報的品質，並另外觀察長時間的工作階段。",
+      "result": "Databricks 在約 800 名工程師參與的 A/B 實驗中，回報平均節省約 30%，最長的工作階段達 50%。退出的工作階段不到 2%。",
+      "effort": "medium",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Databricks 在 QCon AI 的演講中發表自家的 A/B 實驗，InfoQ 對此有報導。其中的品質指的是使用者的回報，而非該實驗的基準測試分數。",
+        "quote": "an engineer's chosen model lead a session and delegate contained tasks to cheaper sub-agents … Qiu described an A/B experiment involving around 800 engineers and said Databricks saw about 30% average savings, … with users reporting no qualitative loss. … He said fewer than 2% of sessions opted out and that savings reached 50% on the longest sessions."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "112c46f54595d347",
+      "published": "Wed, 23 Dec 2026 22:00:00 GMT"
+    },
+    {
+      "id": "pb-wake-model-only-on-change",
+      "kind": "source-backed",
+      "title": "只在監控目標變動時才喚醒監控代理",
+      "area": "Cost & latency",
+      "problem": "持續運作的代理若定期輪詢網頁、檔案或連接埠，每次檢查都要支付一次模型呼叫的費用，即使目標毫無變化。",
+      "apply": "在迴圈前面加上一道不使用模型的檢查。對目標擷取快照，與模型上次回應時的快照比對，只在首次檢查、發現變動、距離上次回應滿一整天，或連續三次檢查失敗時才呼叫模型。兩次檢查之間發生又還原的變動會被漏掉，因此在這類情況重要的場合不宜使用。",
+      "result": "作者第一天的測試中，四個迴圈共檢查 546 次，只有 16 次進入模型。作者計算，若目標每天變動一次，無論迴圈檢查多頻繁，每天最多執行 1.58 次模型。",
+      "effort": "low",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "一名開發者回報了自己迴圈一天的運作情況。每日上限是計算結果，並非實測。",
+        "quote": "The print is compared with the one from the last look the model answered. … Four loops made 546 looks over their first day. 16 reached the model, and 4 of those were first looks. … At one change a day that is 1.58 runs, whether it looks every five minutes or every second. … Something that changes and changes back between two looks is missed"
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://garrettstimpson.ca/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month/",
+      "source_sid": "23b8db4fddb4dbaa",
+      "published": "Thu, 24 Dec 2026 19:23:20 +0000"
+    },
+    {
+      "id": "pb-execute-decision-graph-across-tools",
+      "kind": "source-backed",
+      "title": "將已決定的工具步驟轉成由 harness 執行、附帶防護條件的圖",
+      "area": "Orchestration",
+      "problem": "若 harness 在每次工具結果之後都呼叫模型，就等於為先前呼叫已經解決的推理重複付費。",
+      "apply": "當模型已經決定好後續數個步驟時，將它們存成一張圖：每個節點記錄確切的工具呼叫與引數、所依賴的步驟，以及執行前必須通過的防護條件。由 harness 執行所有防護條件通過的節點，用後續的工具結果判斷節點何時就緒，並記錄每一次被跳過的模型呼叫。",
+      "result": "Microsoft 回報在 HumanEval 上使用 Codex 時，每項任務的 token 減少 29.54%，成功率維持在 90.82% 不變。",
+      "effort": "high",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Microsoft Research 回報的是自家的基準測試。HumanEval 任務屬於簡短的程式問題，因此應在自己較長的任務上測試節省幅度。",
+        "quote": "An EDG binds resolved native actions and literal arguments to causal dependencies and public execution guards. … On HumanEval, HarnessMM preserves Codex success at 90.82% while reducing Tokens/task (k) from 66.72 to 47.02 (29.54% saving)."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
+      "source_sid": "93f5c5cb4d0c006c",
+      "published": "Wed, 23 Dec 2026 14:40:40 +0000"
+    },
+    {
+      "id": "pb-price-token-savers-on-whole-sessions",
+      "kind": "source-backed",
+      "title": "以整個工作階段的帳單，而非輸出 token，來評判節省 token 的技能",
+      "area": "Cost & latency",
+      "problem": "讓代理少寫內容的技能，輸出量可能大幅下降，帳單卻幾乎沒變，因為代理工作階段的成本主要來自輸入。",
+      "apply": "在推出精簡輸出技能或輸出壓縮器之前，先在實際的代理迴圈中，以有無該工具兩種條件執行相同任務。針對每項任務比較總成本、回合數與通過率。不要把單次呼叫量到的節省幅度套用到整個工作階段。",
+      "result": "GreenPT 自行測試其 Honey 技能在 Cline 迴圈中的表現，輸出減少 39%，但帳單僅變動 1%，在統計上不顯著。",
+      "effort": "low",
+      "topic_url": "/topic/cost-controls",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "該技能的作者 GreenPT 在自家 README 中回報了這項限制。",
+        "quote": "In a real agent loop (Cline, Opus 5.5) the output cut holds (−39%, no extra turns) but the bill stays flat (−1%, ns) … because input dominates a session … the cost figure above is single-call only."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/Green-PT/honey-for-devs",
+      "source_sid": "4789838578d78625",
+      "published": "Wed, 23 Dec 2026 09:16:52 +0000"
+    },
+    {
+      "id": "pb-hold-out-test-set-when-tuning-harness",
+      "kind": "source-backed",
+      "title": "自動調校代理 harness 時要保留測試集",
+      "area": "Evals",
+      "problem": "如果在要回報成績的同一批任務上調校提示詞與 harness 設定，就無法分辨進步是真實的還是過度擬合。",
+      "apply": "將評估任務分成訓練、驗證與測試集。在訓練集上搜尋提示詞與 harness 的變更，在驗證集上挑出最佳方案，再於測試集上與目前的代理比較。同時設定目標與限制，例如成本最低，且通過率與現況相差不超過幾個百分點。",
+      "result": "AWS 回報，以 Strands Evals 進行這類調校後，τ²-bench telecom 的通過率從 60% 提升至 99%，token 減少 16%。在 Terminal-Bench 2.1 上，token 減少 71%，通過率與基準相差維持在 5 個百分點以內。",
+      "effort": "medium",
+      "topic_url": "/topic/agent-evaluation",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "AWS 回報使用 Claude Haiku 5.5 代理進行的自家基準測試，InfoQ 對此有報導。",
+        "quote": "The first step in optimization is to split the experiment cases into training, validation, and test sets. … The finalists are then run against the validation set to pick a winner, … and then the winner is compared against the baseline agent performance on the test set. … the resulting changes improved the pass rate from 60% to 99% while reducing token usage by 16%. … On Terminal-Bench 2.1, they optimized cost while keeping pass rate within 5 points of baseline, … resulting in a 71% reduction in token usage."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "629fb4bc69ce50bd",
+      "published": "Tue, 22 Dec 2026 13:00:00 GMT"
+    },
+    {
+      "id": "pb-red-team-the-review-queue",
+      "kind": "source-backed",
+      "title": "讓模擬攻擊通過監控機制，並統計人工實際攔下多少",
+      "area": "Reliability",
+      "problem": "自動化監控加上人工審查佇列，看起來是兩層監督，但沒有人知道第二層是否真的攔得到問題。",
+      "apply": "讓模擬的惡意行為通過正式環境的監控機制。針對每一項，記錄它是否被自動攔截、是否進入人員會閱讀的報告，以及該人員是否將其標記。將這三個數字分開呈報，避免薄弱的人工環節被自動機制掩蓋。",
+      "result": "在 METR 對 Anthropic 正式環境監控機制的測試中，自動檢查攔下了 861 次模擬失控代理嘗試中的 15%。另有 17 次進入人員略讀的報告，審查者一次也沒有標記。",
+      "effort": "medium",
+      "topic_url": "/topic/agent-observability",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "METR 對 Anthropic 的監控機制進行了這項測試；此處數字引自 Latent Space 的報導。",
+        "quote": "METR fed 861 simulated attempts to deploy a rogue agent through Anthropic's production monitors. … Automated checks blocked 15%. … Seventeen attempts appeared in reports that humans skimmed. Reviewers flagged none."
+      },
+      "source": "latent_space",
+      "source_url": "https://latent.space/p/ainews-agent-oversight/",
+      "source_sid": "179e6b4e36091a02",
+      "published": "Thu, 24 Dec 2026 08:09:05 GMT"
+    },
+    {
+      "id": "pb-split-tokenize-encode-from-prefill",
+      "kind": "source-backed",
+      "title": "將 tokenization 與影像編碼移出 prefill 伺服器",
+      "area": "Cost & latency",
+      "problem": "自行部署多模態模型時，影像編碼與超長提示詞會和 prefill 搶用同一批機器，進而拖慢其他請求。",
+      "apply": "如果已經將 prefill 與 decode 分離，可再移出兩個階段：在 CPU 上執行 tokenization，在獨立的 GPU 上執行視覺編碼，並分別擴充。超長文字提示詞需另外量測：Cloudflare 在百萬 token 提示詞上的首 token 時間中位數，在使用兩台 tokenizer 伺服器時從 1.01 秒升至 1.43 秒。",
+      "result": "Cloudflare 回報正式環境中 p95 首 token 時間降低 51.9%，同時每秒處理的提示詞 token 多出 24.2%。",
+      "effort": "high",
+      "topic_url": "/topic/agent-latency",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Cloudflare 回報 DeepSeek-V4.1-Flash-1214 的自家正式環境流量，並與先前的 prefill-decode 架構比較。",
+        "quote": "we separated tokenization and vision encoding into independently scalable services. … In production, we reduced p95 TTFT by 51.9% while serving 24.2% more prompt tokens per second. … p50 time to first token rose from 1.01 seconds with local tokenization to 1.43 seconds with two renderers."
+      },
+      "source": "cloudflare_blog",
+      "source_url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "source_sid": "cc7e7e3933abac72",
+      "published": "Wed, 23 Dec 2026 20:11:04 GMT"
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "dac55667c4d99500",
+      "intro[0]": "effffbecdc7db7e2",
+      "cards[0].title": "a2d7d40c3648fff5",
+      "cards[1].title": "ea499dfdc4fbe69a",
+      "cards[2].title": "18bc31a524c14ba8",
+      "cards[3].title": "227090f28a56f837",
+      "cards[4].title": "9b0703f959a2a936",
+      "cards[5].title": "6be982d1ea87c01f",
+      "cards[6].title": "00b068fa4305d76c",
+      "cards[0].problem": "b8d5e8e6e7a72fc3",
+      "cards[1].problem": "a2f50113ef91a0ca",
+      "cards[2].problem": "6f6d64dbb50bebe7",
+      "cards[3].problem": "9fc7478848b3ab55",
+      "cards[4].problem": "911594670dac1c49",
+      "cards[5].problem": "c9e590503465c197",
+      "cards[6].problem": "a4d52845b6d7ef5d",
+      "cards[0].apply": "20b1a6c4bf72d077",
+      "cards[1].apply": "7c82cdf0d9c9df34",
+      "cards[2].apply": "46bd212e6b9604f6",
+      "cards[3].apply": "aafb359a9b607965",
+      "cards[4].apply": "5ed9726f8dbd9e1e",
+      "cards[5].apply": "fe6f13dc5285fe9a",
+      "cards[6].apply": "0939968cd2d4af5a",
+      "cards[0].result": "7f8ce91f00d33bdb",
+      "cards[1].result": "ad81e61eb0280cc0",
+      "cards[2].result": "85ce61e47ed984e2",
+      "cards[3].result": "a330be762df6e8b9",
+      "cards[4].result": "2666563ea5e4afdc",
+      "cards[5].result": "1466b1bc275c7a37",
+      "cards[6].result": "1a7998949068ff6d",
+      "cards[0].evidence.note": "7d77e118163b16ca",
+      "cards[1].evidence.note": "39d57cf10ae150f9",
+      "cards[2].evidence.note": "5255f7ebb4141114",
+      "cards[3].evidence.note": "384782746b3015d0",
+      "cards[4].evidence.note": "7be9732e04391b3d",
+      "cards[5].evidence.note": "3eeb513fa9c39c0c",
+      "cards[6].evidence.note": "bf9509aa3b02fdb4"
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "locale": "ko",
+  "source_path": "/playbook/2026-12-25",
+  "source_hash": "8c5291f2c64bea4f811a1c6e559b14df58646a89983572d5aa1f0d8272f469df",
+  "translated_at": "2026-12-25T13:46:23.923775+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-12-25",
+  "title": "에이전트 빌더 플레이북 — 2026년 12월 25일",
+  "generated_at": "2026-12-25T13:32:04Z",
+  "intro": [
+    "이번 호는 대부분 모델 호출 비용을 줄이는 방법을 다룬다. 작업을 위임하거나, 변화가 생길 때까지 기다리거나, 모델이 이미 정한 단계를 그대로 실행하는 방식이다. 나머지는 절감 효과나 안전장치가 실제로 작동하는지 검증하는 내용이다."
+  ],
+  "card_count": 7,
+  "cards": [
+    {
+      "id": "pb-lead-model-delegates-to-cheap-subagents",
+      "kind": "source-backed",
+      "title": "엔지니어가 고른 모델이 세션을 이끌게 하고, 범위가 정해진 작업은 더 저렴한 서브 에이전트에 위임한다",
+      "area": "Cost & latency",
+      "problem": "긴 코딩 세션의 모든 단계에 프론티어 모델 비용을 내는 것은 비싸지만, 세션 전체를 더 저렴한 모델로 옮기면 품질이 떨어질 수 있다.",
+      "apply": "엔지니어가 고른 모델이 세션을 이끌게 하고, 범위가 정해진 작업은 더 저렴한 서브 에이전트에 넘기게 한다. 엔지니어가 이 기능을 끌 수 있게 한다. 세션당 비용, 옵트아웃 비율, 보고된 품질을 추적하는 A/B 실험으로 검증하고, 긴 세션은 따로 살핀다.",
+      "result": "Databricks는 엔지니어 약 800명이 참여한 A/B 실험에서 평균 약 30% 절감했고, 가장 긴 세션에서는 50%까지 절감됐다고 밝혔다. 옵트아웃한 세션은 2% 미만이었다.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Databricks는 InfoQ가 다룬 QCon AI 강연에서 자체 A/B 실험을 공개했다. 품질은 해당 실험의 벤치마크 점수가 아니라 사용자가 보고한 값이다.",
+        "quote": "an engineer's chosen model lead a session and delegate contained tasks to cheaper sub-agents … Qiu described an A/B experiment involving around 800 engineers and said Databricks saw about 30% average savings, … with users reporting no qualitative loss. … He said fewer than 2% of sessions opted out and that savings reached 50% on the longest sessions."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "112c46f54595d347",
+      "published": "Wed, 23 Dec 2026 22:00:00 GMT"
+    },
+    {
+      "id": "pb-wake-model-only-on-change",
+      "kind": "source-backed",
+      "title": "모니터링 에이전트는 대상이 바뀔 때만 깨운다",
+      "area": "Cost & latency",
+      "problem": "페이지, 파일, 포트를 폴링하는 상시 가동 에이전트는 아무것도 바뀌지 않았어도 확인할 때마다 모델 호출 비용을 낸다.",
+      "apply": "루프 앞에 모델을 쓰지 않는 검사를 둔다. 대상의 스냅샷을 찍어 모델이 마지막으로 답한 시점의 스냅샷과 비교하고, 처음 확인할 때, 변화가 있을 때, 마지막 답변 후 만 하루가 지났을 때, 연속 세 번 확인에 실패했을 때만 모델을 호출한다. 두 번의 확인 사이에 원래대로 돌아가는 변화는 놓치므로, 그런 변화가 중요한 곳에는 쓰지 않는다.",
+      "result": "저자의 첫날 테스트에서 루프 네 개가 546번 확인했고, 그중 16번만 모델에 도달했다. 저자는 하루에 한 번 바뀌는 대상이라면 확인 빈도와 관계없이 모델 실행이 하루 최대 1.58회라고 계산한다.",
+      "effort": "low",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "한 개발자가 자신의 루프를 하루 동안 돌린 결과를 보고했다. 하루 상한은 측정값이 아니라 계산값이다.",
+        "quote": "The print is compared with the one from the last look the model answered. … Four loops made 546 looks over their first day. 16 reached the model, and 4 of those were first looks. … At one change a day that is 1.58 runs, whether it looks every five minutes or every second. … Something that changes and changes back between two looks is missed"
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://garrettstimpson.ca/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month/",
+      "source_sid": "23b8db4fddb4dbaa",
+      "published": "Thu, 24 Dec 2026 19:23:20 +0000"
+    },
+    {
+      "id": "pb-execute-decision-graph-across-tools",
+      "kind": "source-backed",
+      "title": "이미 결정된 도구 호출 단계를 하네스가 실행하는 가드 그래프로 바꾼다",
+      "area": "Orchestration",
+      "problem": "도구 결과가 나올 때마다 모델을 호출하는 하네스는 앞선 호출에서 이미 정리된 추론에도 비용을 낸다.",
+      "apply": "모델이 여러 단계를 미리 결정했다면 이를 그래프로 저장한다. 각 노드에는 정확한 도구 호출과 인자, 의존하는 단계, 실행 전에 통과해야 하는 가드를 담는다. 가드를 통과한 노드는 하네스가 모두 실행하게 하고, 이후 도구 결과로 노드의 준비 여부를 판단하며, 건너뛴 모델 호출은 모두 로그로 남긴다.",
+      "result": "Microsoft는 HumanEval에서 Codex 사용 시 태스크당 토큰이 29.54% 줄었고 성공률은 90.82%로 변하지 않았다고 밝혔다.",
+      "effort": "high",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Microsoft Research가 자체 벤치마크를 공개했다. HumanEval 태스크는 짧은 코딩 문제이므로, 절감 효과는 더 긴 자체 태스크에서 직접 검증해야 한다.",
+        "quote": "An EDG binds resolved native actions and literal arguments to causal dependencies and public execution guards. … On HumanEval, HarnessMM preserves Codex success at 90.82% while reducing Tokens/task (k) from 66.72 to 47.02 (29.54% saving)."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
+      "source_sid": "93f5c5cb4d0c006c",
+      "published": "Wed, 23 Dec 2026 14:40:40 +0000"
+    },
+    {
+      "id": "pb-price-token-savers-on-whole-sessions",
+      "kind": "source-backed",
+      "title": "토큰 절감 스킬은 출력 토큰이 아니라 세션 전체 비용으로 평가한다",
+      "area": "Cost & latency",
+      "problem": "에이전트가 더 적게 쓰게 만드는 스킬은 출력이 크게 줄어도 청구액은 그대로일 수 있다. 에이전트 세션에서는 입력이 비용의 대부분을 차지하기 때문이다.",
+      "apply": "간결한 출력 스킬이나 출력 압축기를 도입하기 전에, 실제 에이전트 루프에서 같은 태스크를 적용 전후로 실행한다. 태스크별로 총비용, 턴 수, 통과율을 비교한다. 단일 호출에서 측정한 절감 효과를 세션 전체로 확대해 해석하지 않는다.",
+      "result": "GreenPT가 Cline 루프에서 자사 Honey 스킬을 직접 테스트한 결과, 출력은 39% 줄었지만 청구액은 1%만 변했고 통계적으로 유의하지 않았다.",
+      "effort": "low",
+      "topic_url": "/topic/cost-controls",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "이 스킬의 저자인 GreenPT가 자체 README에서 이 한계를 밝혔다.",
+        "quote": "In a real agent loop (Cline, Opus 5.5) the output cut holds (−39%, no extra turns) but the bill stays flat (−1%, ns) … because input dominates a session … the cost figure above is single-call only."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/Green-PT/honey-for-devs",
+      "source_sid": "4789838578d78625",
+      "published": "Wed, 23 Dec 2026 09:16:52 +0000"
+    },
+    {
+      "id": "pb-hold-out-test-set-when-tuning-harness",
+      "kind": "source-backed",
+      "title": "에이전트 하네스를 자동 튜닝할 때는 테스트 세트를 따로 떼어 둔다",
+      "area": "Evals",
+      "problem": "보고하는 것과 같은 태스크로 프롬프트와 하네스 설정을 튜닝하면 실제 개선인지 과적합인지 구분할 수 없다.",
+      "apply": "평가 태스크를 학습, 검증, 테스트 세트로 나눈다. 학습 세트에서 프롬프트와 하네스 변경안을 탐색하고, 검증 세트에서 우승안을 고르고, 테스트 세트에서 현재 에이전트와 비교한다. 목표와 제약을 함께 정한다. 예를 들면 통과율이 현재 대비 몇 포인트 이내인 조건에서 최저 비용을 목표로 하는 식이다.",
+      "result": "AWS는 Strands Evals로 이렇게 튜닝해 τ²-bench telecom의 통과율을 60%에서 99%로 올리면서 토큰은 16% 줄였다고 밝혔다. Terminal-Bench 2.1에서는 통과율을 기준선 대비 5포인트 이내로 유지하면서 토큰을 71% 줄였다.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-evaluation",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "AWS가 Claude Haiku 5.5 기반 에이전트로 자체 벤치마크를 공개했고, InfoQ가 이를 다뤘다.",
+        "quote": "The first step in optimization is to split the experiment cases into training, validation, and test sets. … The finalists are then run against the validation set to pick a winner, … and then the winner is compared against the baseline agent performance on the test set. … the resulting changes improved the pass rate from 60% to 99% while reducing token usage by 16%. … On Terminal-Bench 2.1, they optimized cost while keeping pass rate within 5 points of baseline, … resulting in a 71% reduction in token usage."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "629fb4bc69ce50bd",
+      "published": "Tue, 22 Dec 2026 13:00:00 GMT"
+    },
+    {
+      "id": "pb-red-team-the-review-queue",
+      "kind": "source-backed",
+      "title": "모니터에 모의 공격을 흘려 보내고 사람이 실제로 잡아내는 건수를 센다",
+      "area": "Reliability",
+      "problem": "자동 모니터에 사람 검토 큐를 더하면 감독이 두 겹인 것처럼 보이지만, 두 번째 겹이 무언가를 잡아내는지는 아무도 모른다.",
+      "apply": "프로덕션 모니터에 모의 악성 행동을 흘려 보낸다. 각각에 대해 자동으로 차단됐는지, 사람이 읽는 보고서에 도달했는지, 그 사람이 표시했는지를 기록한다. 세 가지 수치를 따로 보고해, 사람 단계의 약점이 자동 단계에 가려지지 않게 한다.",
+      "result": "METR이 Anthropic의 프로덕션 모니터를 테스트한 결과, 자동 검사는 모의 악성 에이전트 시도 861건 중 15%를 차단했다. 17건은 사람이 훑어보는 보고서에 도달했지만 검토자가 표시한 것은 없었다.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-observability",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "METR이 Anthropic의 모니터를 대상으로 테스트했으며, 여기 수치는 Latent Space가 보도한 내용이다.",
+        "quote": "METR fed 861 simulated attempts to deploy a rogue agent through Anthropic's production monitors. … Automated checks blocked 15%. … Seventeen attempts appeared in reports that humans skimmed. Reviewers flagged none."
+      },
+      "source": "latent_space",
+      "source_url": "https://latent.space/p/ainews-agent-oversight/",
+      "source_sid": "179e6b4e36091a02",
+      "published": "Thu, 24 Dec 2026 08:09:05 GMT"
+    },
+    {
+      "id": "pb-split-tokenize-encode-from-prefill",
+      "kind": "source-backed",
+      "title": "토큰화와 이미지 인코딩을 prefill 서버에서 분리한다",
+      "area": "Cost & latency",
+      "problem": "멀티모달 모델을 직접 서빙하면 이미지 인코딩과 매우 큰 프롬프트가 prefill과 같은 머신을 두고 경쟁해 다른 요청을 지연시킨다.",
+      "apply": "이미 prefill과 decode를 분리했다면 두 단계를 더 분리한다. 토큰화는 CPU에서, 비전 인코딩은 전용 GPU에서 실행하고 각각 따로 확장한다. 매우 큰 텍스트 프롬프트는 별도로 측정한다. Cloudflare의 백만 토큰 프롬프트 기준 time to first token 중앙값은 토크나이저 서버 두 대에서 1.01초에서 1.43초로 늘었다.",
+      "result": "Cloudflare는 프로덕션에서 p95 time to first token이 51.9% 낮아졌고, 초당 처리하는 프롬프트 토큰은 24.2% 늘었다고 밝혔다.",
+      "effort": "high",
+      "topic_url": "/topic/agent-latency",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Cloudflare는 DeepSeek-V4.1-Flash-1214의 자사 프로덕션 트래픽 결과를 이전 prefill-decode 구성과 비교해 공개했다.",
+        "quote": "we separated tokenization and vision encoding into independently scalable services. … In production, we reduced p95 TTFT by 51.9% while serving 24.2% more prompt tokens per second. … p50 time to first token rose from 1.01 seconds with local tokenization to 1.43 seconds with two renderers."
+      },
+      "source": "cloudflare_blog",
+      "source_url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "source_sid": "cc7e7e3933abac72",
+      "published": "Wed, 23 Dec 2026 20:11:04 GMT"
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "dac55667c4d99500",
+      "intro[0]": "effffbecdc7db7e2",
+      "cards[0].title": "a2d7d40c3648fff5",
+      "cards[1].title": "ea499dfdc4fbe69a",
+      "cards[2].title": "18bc31a524c14ba8",
+      "cards[3].title": "227090f28a56f837",
+      "cards[4].title": "9b0703f959a2a936",
+      "cards[5].title": "6be982d1ea87c01f",
+      "cards[6].title": "00b068fa4305d76c",
+      "cards[0].problem": "b8d5e8e6e7a72fc3",
+      "cards[1].problem": "a2f50113ef91a0ca",
+      "cards[2].problem": "6f6d64dbb50bebe7",
+      "cards[3].problem": "9fc7478848b3ab55",
+      "cards[4].problem": "911594670dac1c49",
+      "cards[5].problem": "c9e590503465c197",
+      "cards[6].problem": "a4d52845b6d7ef5d",
+      "cards[0].apply": "20b1a6c4bf72d077",
+      "cards[1].apply": "7c82cdf0d9c9df34",
+      "cards[2].apply": "46bd212e6b9604f6",
+      "cards[3].apply": "aafb359a9b607965",
+      "cards[4].apply": "5ed9726f8dbd9e1e",
+      "cards[5].apply": "fe6f13dc5285fe9a",
+      "cards[6].apply": "0939968cd2d4af5a",
+      "cards[0].result": "7f8ce91f00d33bdb",
+      "cards[1].result": "ad81e61eb0280cc0",
+      "cards[2].result": "85ce61e47ed984e2",
+      "cards[3].result": "a330be762df6e8b9",
+      "cards[4].result": "2666563ea5e4afdc",
+      "cards[5].result": "1466b1bc275c7a37",
+      "cards[6].result": "1a7998949068ff6d",
+      "cards[0].evidence.note": "7d77e118163b16ca",
+      "cards[1].evidence.note": "39d57cf10ae150f9",
+      "cards[2].evidence.note": "5255f7ebb4141114",
+      "cards[3].evidence.note": "384782746b3015d0",
+      "cards[4].evidence.note": "7be9732e04391b3d",
+      "cards[5].evidence.note": "3eeb513fa9c39c0c",
+      "cards[6].evidence.note": "bf9509aa3b02fdb4"
+    }
+  }
+}

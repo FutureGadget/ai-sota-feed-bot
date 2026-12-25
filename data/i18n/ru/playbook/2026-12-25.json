@@ -1,0 +1,199 @@
+{
+  "locale": "ru",
+  "source_path": "/playbook/2026-12-25",
+  "source_hash": "8c5291f2c64bea4f811a1c6e559b14df58646a89983572d5aa1f0d8272f469df",
+  "translated_at": "2026-12-25T13:46:45.315094+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "date": "2026-12-25",
+  "title": "Agent Builder's Playbook — 25 декабря 2026 г.",
+  "generated_at": "2026-12-25T13:32:04Z",
+  "intro": [
+    "Большая часть выпуска посвящена тому, как платить за меньшее число вызовов модели: делегировать задачи, ждать изменения или выполнять шаги, которые модель уже решила. Остальное — о том, как проверить, что экономия или защитный механизм действительно работают."
+  ],
+  "card_count": 7,
+  "cards": [
+    {
+      "id": "pb-lead-model-delegates-to-cheap-subagents",
+      "kind": "source-backed",
+      "title": "Оставьте выбранную модель ведущей и делегируйте узкие задачи более дешёвым субагентам",
+      "area": "Cost & latency",
+      "problem": "Платить передовой модели за каждый шаг долгой сессии программирования дорого, но перенос всей сессии на более дешёвую модель грозит потерей качества.",
+      "apply": "Пусть сессией руководит модель, которую выбрал инженер, а узкие задачи она передаёт более дешёвым субагентам. Дайте инженерам возможность отказаться. Проверьте это как A/B-эксперимент, отслеживая стоимость сессии, долю отказов и заявленное качество, а долгие сессии разбирайте отдельно.",
+      "result": "Databricks сообщает о средней экономии около 30% в A/B-эксперименте с примерно 800 инженерами, а на самых долгих сессиях — до 50%. Отказались менее 2% сессий.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Databricks рассказала о собственном A/B-эксперименте в докладе на QCon AI, о котором писал InfoQ. Качество — это оценка пользователей, а не результат бенчмарка в этом эксперименте.",
+        "quote": "an engineer's chosen model lead a session and delegate contained tasks to cheaper sub-agents … Qiu described an A/B experiment involving around 800 engineers and said Databricks saw about 30% average savings, … with users reporting no qualitative loss. … He said fewer than 2% of sessions opted out and that savings reached 50% on the longest sessions."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "112c46f54595d347",
+      "published": "Wed, 23 Dec 2026 22:00:00 GMT"
+    },
+    {
+      "id": "pb-wake-model-only-on-change",
+      "kind": "source-backed",
+      "title": "Будите агента-наблюдателя только тогда, когда меняется его цель",
+      "area": "Cost & latency",
+      "problem": "Агент, который постоянно работает и опрашивает страницу, файл или порт, платит за вызов модели при каждой проверке, даже если ничего не изменилось.",
+      "apply": "Поставьте перед циклом проверку без модели. Сделайте снимок цели, сравните его со снимком с последней проверки, на которую ответила модель, и вызывайте модель только при первой проверке, при изменении, спустя сутки после её последнего ответа или после трёх неудачных проверок подряд. Изменение, которое откатывается между двумя проверками, будет пропущено, поэтому там, где это важно, подход не подходит.",
+      "result": "В первый день тестирования автора четыре цикла сделали 546 проверок, и только 16 из них дошли до модели. Автор подсчитал, что для цели, которая меняется раз в сутки, модель запускается не более 1,58 раза в день, как бы часто цикл ни проверял.",
+      "effort": "low",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Один разработчик сообщает о результатах одного дня своих циклов. Суточная граница — это расчёт, а не измерение.",
+        "quote": "The print is compared with the one from the last look the model answered. … Four loops made 546 looks over their first day. 16 reached the model, and 4 of those were first looks. … At one change a day that is 1.58 runs, whether it looks every five minutes or every second. … Something that changes and changes back between two looks is missed"
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://garrettstimpson.ca/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month/",
+      "source_sid": "23b8db4fddb4dbaa",
+      "published": "Thu, 24 Dec 2026 19:23:20 +0000"
+    },
+    {
+      "id": "pb-execute-decision-graph-across-tools",
+      "kind": "source-backed",
+      "title": "Превратите уже решённые шаги с инструментами в защищённый граф, который выполняет harness",
+      "area": "Orchestration",
+      "problem": "Harness, который вызывает модель после каждого результата инструмента, платит за рассуждения, которые предыдущие вызовы уже закрыли.",
+      "apply": "Когда модель решила несколько шагов вперёд, сохраните их как граф: каждый узел содержит точный вызов инструмента и аргументы, шаги, от которых он зависит, и условие-защиту, которое должно выполниться перед запуском. Пусть harness выполняет каждый узел, чьё условие выполнено, использует более поздние результаты инструментов, чтобы определить готовность узла, и журналирует каждый пропущенный вызов модели.",
+      "result": "Microsoft сообщает о сокращении токенов на задачу на 29,54% при использовании Codex на HumanEval, при этом доля успешных решений осталась прежней — 90,82%.",
+      "effort": "high",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Microsoft Research сообщает о результатах собственного бенчмарка. Задачи HumanEval — это короткие задачи по программированию, поэтому проверяйте экономию на своих более длинных задачах.",
+        "quote": "An EDG binds resolved native actions and literal arguments to causal dependencies and public execution guards. … On HumanEval, HarnessMM preserves Codex success at 90.82% while reducing Tokens/task (k) from 66.72 to 47.02 (29.54% saving)."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
+      "source_sid": "93f5c5cb4d0c006c",
+      "published": "Wed, 23 Dec 2026 14:40:40 +0000"
+    },
+    {
+      "id": "pb-price-token-savers-on-whole-sessions",
+      "kind": "source-backed",
+      "title": "Оценивайте навыки, экономящие токены, по счёту за всю сессию, а не по выходным токенам",
+      "area": "Cost & latency",
+      "problem": "Навык, заставляющий агента писать меньше, может заметно сократить выходные токены, но счёт при этом почти не изменится, потому что в сессии агента преобладает вход.",
+      "apply": "Прежде чем внедрять навык краткого вывода или компрессор вывода, прогоните одни и те же задачи с ним и без него в своём реальном цикле агента. Сравните общую стоимость, число ходов и долю пройденных задач. Не переносите экономию, измеренную на отдельных вызовах, на целые сессии.",
+      "result": "Собственный тест GreenPT навыка Honey в цикле Cline сократил выход на 39%, но счёт изменился лишь на 1%, что статистически незначимо.",
+      "effort": "low",
+      "topic_url": "/topic/cost-controls",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "GreenPT, автор навыка, сообщает об этом ограничении в собственном README.",
+        "quote": "In a real agent loop (Cline, Opus 5.5) the output cut holds (−39%, no extra turns) but the bill stays flat (−1%, ns) … because input dominates a session … the cost figure above is single-call only."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/Green-PT/honey-for-devs",
+      "source_sid": "4789838578d78625",
+      "published": "Wed, 23 Dec 2026 09:16:52 +0000"
+    },
+    {
+      "id": "pb-hold-out-test-set-when-tuning-harness",
+      "kind": "source-backed",
+      "title": "Откладывайте тестовую выборку, когда автоматически настраиваете harness агента",
+      "area": "Evals",
+      "problem": "Если вы настраиваете промпты и параметры harness на тех же задачах, по которым отчитываетесь, отличить реальный выигрыш от переобучения невозможно.",
+      "apply": "Разделите задачи для оценки на обучающую, валидационную и тестовую выборки. Ищите изменения промпта и harness на обучающей выборке, выбирайте победителя на валидационной и сравнивайте его с текущим агентом на тестовой. Задайте цель и ограничение вместе, например минимальную стоимость при доле пройденных задач в пределах нескольких пунктов от текущей.",
+      "result": "AWS сообщает, что такая настройка с Strands Evals подняла долю пройденных задач на τ²-bench telecom с 60% до 99% при сокращении токенов на 16%. На Terminal-Bench 2.1 она сократила токены на 71%, удержав долю пройденных задач в пределах 5 пунктов от базовой.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-evaluation",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "AWS сообщает о результатах собственных бенчмарков с агентом на Claude Haiku 5.5, о чём писал InfoQ.",
+        "quote": "The first step in optimization is to split the experiment cases into training, validation, and test sets. … The finalists are then run against the validation set to pick a winner, … and then the winner is compared against the baseline agent performance on the test set. … the resulting changes improved the pass rate from 60% to 99% while reducing token usage by 16%. … On Terminal-Bench 2.1, they optimized cost while keeping pass rate within 5 points of baseline, … resulting in a 71% reduction in token usage."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "629fb4bc69ce50bd",
+      "published": "Tue, 22 Dec 2026 13:00:00 GMT"
+    },
+    {
+      "id": "pb-red-team-the-review-queue",
+      "kind": "source-backed",
+      "title": "Пропускайте имитированные атаки через свои мониторы и считайте, что замечает человек",
+      "area": "Reliability",
+      "problem": "Автоматический монитор плюс очередь ручной проверки выглядят как два уровня надзора, но никто не знает, ловит ли второй уровень хоть что-нибудь.",
+      "apply": "Пропустите имитированные вредоносные действия через свои рабочие мониторы. По каждому зафиксируйте, был ли он заблокирован автоматически, попал ли в отчёт, который читает человек, и отметил ли его этот человек. Приводите три значения отдельно, чтобы слабое звено с человеком не пряталось за автоматическим.",
+      "result": "В тесте METR мониторов Anthropic в рабочей среде автоматические проверки заблокировали 15% из 861 имитированной попытки вышедшего из-под контроля агента. Семнадцать дошли до отчётов, которые люди лишь просматривали по диагонали, и рецензенты не отметили ни одной.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-observability",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "METR провела тест на мониторах Anthropic; приведённые здесь цифры — по данным Latent Space.",
+        "quote": "METR fed 861 simulated attempts to deploy a rogue agent through Anthropic's production monitors. … Automated checks blocked 15%. … Seventeen attempts appeared in reports that humans skimmed. Reviewers flagged none."
+      },
+      "source": "latent_space",
+      "source_url": "https://latent.space/p/ainews-agent-oversight/",
+      "source_sid": "179e6b4e36091a02",
+      "published": "Thu, 24 Dec 2026 08:09:05 GMT"
+    },
+    {
+      "id": "pb-split-tokenize-encode-from-prefill",
+      "kind": "source-backed",
+      "title": "Вынесите токенизацию и кодирование изображений с prefill-серверов",
+      "area": "Cost & latency",
+      "problem": "Когда вы сами сервите мультимодальную модель, кодирование изображений и очень большие промпты конкурируют с prefill за те же машины и задерживают другие запросы.",
+      "apply": "Если вы уже разделили prefill и decode, вынесите ещё два этапа: запускайте токенизацию на CPU, а кодирование изображений — на отдельных GPU, и масштабируйте каждый этап независимо. Очень большие текстовые промпты измеряйте отдельно: медианное время до первого токена у Cloudflare на промптах в миллион токенов выросло с 1,01 до 1,43 секунды с двумя серверами токенизации.",
+      "result": "Cloudflare сообщает о снижении p95 времени до первого токена на 51,9% в продакшене при обработке на 24,2% больше токенов промпта в секунду.",
+      "effort": "high",
+      "topic_url": "/topic/agent-latency",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Cloudflare сообщает о собственном продакшен-трафике для DeepSeek-V4.1-Flash-1214 в сравнении с прежней конфигурацией с разделением prefill и decode.",
+        "quote": "we separated tokenization and vision encoding into independently scalable services. … In production, we reduced p95 TTFT by 51.9% while serving 24.2% more prompt tokens per second. … p50 time to first token rose from 1.01 seconds with local tokenization to 1.43 seconds with two renderers."
+      },
+      "source": "cloudflare_blog",
+      "source_url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "source_sid": "cc7e7e3933abac72",
+      "published": "Wed, 23 Dec 2026 20:11:04 GMT"
+    }
+  ],
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "title": "dac55667c4d99500",
+      "intro[0]": "effffbecdc7db7e2",
+      "cards[0].title": "a2d7d40c3648fff5",
+      "cards[1].title": "ea499dfdc4fbe69a",
+      "cards[2].title": "18bc31a524c14ba8",
+      "cards[3].title": "227090f28a56f837",
+      "cards[4].title": "9b0703f959a2a936",
+      "cards[5].title": "6be982d1ea87c01f",
+      "cards[6].title": "00b068fa4305d76c",
+      "cards[0].problem": "b8d5e8e6e7a72fc3",
+      "cards[1].problem": "a2f50113ef91a0ca",
+      "cards[2].problem": "6f6d64dbb50bebe7",
+      "cards[3].problem": "9fc7478848b3ab55",
+      "cards[4].problem": "911594670dac1c49",
+      "cards[5].problem": "c9e590503465c197",
+      "cards[6].problem": "a4d52845b6d7ef5d",
+      "cards[0].apply": "20b1a6c4bf72d077",
+      "cards[1].apply": "7c82cdf0d9c9df34",
+      "cards[2].apply": "46bd212e6b9604f6",
+      "cards[3].apply": "aafb359a9b607965",
+      "cards[4].apply": "5ed9726f8dbd9e1e",
+      "cards[5].apply": "fe6f13dc5285fe9a",
+      "cards[6].apply": "0939968cd2d4af5a",
+      "cards[0].result": "7f8ce91f00d33bdb",
+      "cards[1].result": "ad81e61eb0280cc0",
+      "cards[2].result": "85ce61e47ed984e2",
+      "cards[3].result": "a330be762df6e8b9",
+      "cards[4].result": "2666563ea5e4afdc",
+      "cards[5].result": "1466b1bc275c7a37",
+      "cards[6].result": "1a7998949068ff6d",
+      "cards[0].evidence.note": "7d77e118163b16ca",
+      "cards[1].evidence.note": "39d57cf10ae150f9",
+      "cards[2].evidence.note": "5255f7ebb4141114",
+      "cards[3].evidence.note": "384782746b3015d0",
+      "cards[4].evidence.note": "7be9732e04391b3d",
+      "cards[5].evidence.note": "3eeb513fa9c39c0c",
+      "cards[6].evidence.note": "bf9509aa3b02fdb4"
+    }
+  }
+}
