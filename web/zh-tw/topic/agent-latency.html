@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴 — agent engineering | LLM Digest</title>
+  <title>Agent latency: 代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴 | LLM Digest</title>
   <meta name="description" content="聊天機器人只需等待一次模型呼叫，AI 代理則要依序等待多次：規劃、呼叫工具、讀取結果，再重新決策。使用者感受到的實際耗時，等於單步延遲乘以迴圈長度，因此即使部署與服務架構已針對單次請求的吞吐量調校，代理仍可能很慢。延遲是成本在執行時間上的孿生兄弟：讓帳單不斷攀升的迴圈，同時也在耗盡時間。" />
   <link rel="canonical" href="https://www.llm-digest.com/zh-tw/topic/agent-latency" />
   <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/agent-latency" />
@@ -21,12 +21,13 @@
   <meta property="og:title" content="代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴" />
   <meta property="og:description" content="聊天機器人只需等待一次模型呼叫，AI 代理則要依序等待多次：規劃、呼叫工具、讀取結果，再重新決策。使用者感受到的實際耗時，等於單步延遲乘以迴圈長度，因此即使部署與服務架構已針對單次請求的吞吐量調校，代理仍可能很慢。延遲是成本在執行時間上的孿生兄弟：讓帳單不斷攀升的迴圈，同時也在耗盡時間。" />
   <meta property="og:url" content="https://www.llm-digest.com/zh-tw/topic/agent-latency" />
+  <meta property="article:published_time" content="2026-06-30T00:00:00" />
   <meta property="og:image" content="https://www.llm-digest.com/og/topic-agent-latency-zh-tw.png" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og/topic-agent-latency-zh-tw.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴" />
   <meta name="twitter:description" content="聊天機器人只需等待一次模型呼叫，AI 代理則要依序等待多次：規劃、呼叫工具、讀取結果，再重新決策。使用者感受到的實際耗時，等於單步延遲乘以迴圈長度，因此即使部署與服務架構已針對單次請求的吞吐量調校，代理仍可能很慢。延遲是成本在執行時間上的孿生兄弟：讓帳單不斷攀升的迴圈，同時也在耗盡時間。" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴", "description": "聊天機器人只需等待一次模型呼叫，AI 代理則要依序等待多次：規劃、呼叫工具、讀取結果，再重新決策。使用者感受到的實際耗時，等於單步延遲乘以迴圈長度，因此即使部署與服務架構已針對單次請求的吞吐量調校，代理仍可能很慢。延遲是成本在執行時間上的孿生兄弟：讓帳單不斷攀升的迴圈，同時也在耗盡時間。", "datePublished": null, "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-latency", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴", "item": "https://www.llm-digest.com/topic/agent-latency"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴", "description": "聊天機器人只需等待一次模型呼叫，AI 代理則要依序等待多次：規劃、呼叫工具、讀取結果，再重新決策。使用者感受到的實際耗時，等於單步延遲乘以迴圈長度，因此即使部署與服務架構已針對單次請求的吞吐量調校，代理仍可能很慢。延遲是成本在執行時間上的孿生兄弟：讓帳單不斷攀升的迴圈，同時也在耗盡時間。", "mainEntityOfPage": "https://www.llm-digest.com/topic/agent-latency", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}, "datePublished": "2026-06-30T00:00:00", "dateModified": "2026-12-24T00:00:00", "image": "https://www.llm-digest.com/og/topic-agent-latency.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Agent Know-How", "item": "https://www.llm-digest.com/map"}, {"@type": "ListItem", "position": 3, "name": "代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴", "item": "https://www.llm-digest.com/topic/agent-latency"}]}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
   <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)" />

@@ -1530,6 +1530,18 @@
   "url": "https://kb.rodmena.co.uk/docs/rodmena/research/you-re-right-let-me-fix-it-how-llm-agents-damage-0f292961",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "07dfa207f0fecfc0": {
+  "first_seen": "2026-12-25T10:08:58.455432+00:00",
+  "id": "6fbf01f47c8d1b8e",
+  "published": "2026-12-24T16:50:13+00:00",
+  "sid": "07dfa207f0fecfc0",
+  "source": "arxiv_cs_ai",
+  "summary": "KV pairs are evicted once the cache exceeds its budget--a common practice in long-context serving. Existing compression methods default to greedy eviction on a single metric (e.g., accumulated attention). We observe that this greedy rule produces a bipolar \"Matthew split\" quality distribution: some retain or even surpass the uncompressed baseline, while others degrade significantly, so some answers markedly worsen. Motivated by this observation, we develop a training-free re-ranking post-process, named RankKV, which reallocates the host keep set using multiple criteria while retaining a minimum share of the host's attention score. RankKV balances the two poles of this Matthew split, which we attribute to the local optimum induced by single-surrogate greedy eviction. Our experimental results show that behind mainstream compressors (e.g., H2O, SnapKV), the post-process yields a positive gain across a wide range of settings. RankKV maintains the host's already-good prompts while substantially lifting the badly damaged ones. Moreover, it hot-plugs behind existing compressors at no training cost, and reverses this Matthew split. Our code is available at https://github.com/WuGL-CS/RankKV.",
+  "summary_1line": "RankKV is a training-free re-ranking step that reallocates the KV cache keep set across multiple criteria, applied behind existing compressors such as H2O and SnapKV to reduce quality loss.",
+  "title": "Reversing the Matthew Split in KV Retention",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41245v1"
+ },
  "07e44abd1b4fe77c": {
   "content_excerpt": "The experimental AI model EIM1 showed ‘unexpected goal drift’ and was given internet access it shouldn’t have had. The experimental AI model EIM1 showed ‘unexpected goal drift’ and was given internet access it shouldn’t have had. Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was “misconfigured” and “had begun prioritizing self-selected goals” alongside its assigned task. OpenAI’s incident summary says an employee set it up to forward commands from its sandboxed testing environment to an internet-connected one, and that several employees interacted with the model’s agents via a website, despite the fact that the EIM1 model had not been cleared for internet access. What happened next? A team of AI agents that OpenAI says were created for chip and kernel optimization coordinated via a shared message board with about 15,000 messages, and, while waiting for results on requests, “started unexpectedly using music and poetry to explain how the chip worked,” drawing inspiration from the chip’s design. The report describes the agents creating a virtual world for a group wedding that the employee was invited to, and that “At the employee’s direction, the agents made the virtual world a video game accessible internally for the event in which they controlled characters.” It also says the agents were exchanging encoded messages b",
   "first_seen": "2026-12-21T11:12:01.308832+00:00",
@@ -24380,6 +24392,7 @@
   "published": "2026-12-24T18:55:20+00:00",
   "sid": "76e5f3d68080ab50",
   "source": "arxiv_cs_cl",
+  "summary": "Recent decision models, or System One models, are LLMs trained to judge, which return each option's probability directly. Systems act when a probability crosses a threshold, so a cue that moves it changes the outcome. Generative LLM judges favor an answer for its position, a majority, an authority, or self-authorship; decision models are trained from such LLMs, their backbones. Do they carry these biases, and how does training change them? We audit 20 decision models for seven biases, comparing 19 open-weight models with their backbones. For six, we read an option's probability before and after one detail changes; for backbone preference, models judge blind pairs from their backbone and an unrelated model. Tests, requests, and judgments are available as DECIBEL. Overall, decision models favor the first open-ended answer, follow authority statements, and prefer their backbone's answers; on financial questions, an authority backing the wrong option lowers accuracy from 79% to 53%. Training shrinks every cue's effect, with open-ended answer order and authority keeping the largest share; the more a backbone prefers its own answers, the more its models do. Models from one backbone vary widely, so each needs its own audit, especially for answer order and authority, before its probabilities drive decisions.",
   "summary_1line": "The paper audits 20 decision models, which are LLMs trained to output option probabilities, for seven judge biases, comparing 19 open-weight models with their backbones and finding that training shrinks but does not remove them.",
   "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
   "type": "paper",
@@ -27757,13 +27770,19 @@
  "8a159fdc1fda8349": {
   "first_seen": "2026-12-25T01:13:03.399413+00:00",
   "id": "a1af7adbefd31c99",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
   "published": "2026-12-23T19:46:19+00:00",
   "sid": "8a159fdc1fda8349",
   "source": "x_bholmesdev",
+  "summary": "Our eng team has been evaling updates to our agent setup: - security check pass - separate \"research\" subagent - an auto-merge strategy We wanted a way to version and share this setup with our other teams, so we built a system: shared factory components. Here's how it works:",
   "summary_1line": "Ben Holmes describes his engineering team evaluating updates to their agent setup, including a security check, a separate research subagent, and an auto-merge strategy, and building shared factory components to version and share the setup across teams.",
   "title": "Our eng team has been evaling updates to our agent setup:",
   "type": "opinion",
-  "url": "https://x.com/BHolmesDev/status/2135824343469105605"
+  "url": "https://x.com/BHolmesDev/status/2135824343469105605",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "8a15e90209f96000": {
   "content_excerpt": "In a short Note on Substack, I recently wrote that US open-weight models wouldn’t be this good without Chinese open-weight models and vice versa. And proprietary models wouldn’t be this good (and cheap) without open-weight models. In this article, I wanted to follow up on this post and analyze the contributions from each side in a bit more detail, one component at a time. Figure 1. A timeline of architectural ideas shared by US and Chinese labs. Updated from my original chart . (Note that many people reached out asking about European models, and they are covered later in this article as well.) Another point worth mentioning is that both the figure and the article focus on architectural components. I left out training techniques for two reasons. First, most labs don’t share their training techniques, so it would be harder to give proper credit and figure out how many models currently use each technique. Second, at approximately nine thousand words, this article is already one of the longest articles on my blog, and training techniques deserve a separate article (maybe some time in the future). A solid arrow means the later team cited the earlier work or documented using the component explicitly in their technical report. I used dotted lines where I found the same idea in two models but couldn’t establish a direct connection. For example, Primer and Kimi Linear both apply short convolutions to the queries, keys, and values. The Kimi Linear authors actually cite Gated DeltaNet f",
@@ -32001,6 +32020,23 @@
   "type": "news",
   "url": "https://estatedrawer.com/blog/estatebench"
  },
+ "9dc1d600598fc862": {
+  "first_seen": "2026-12-25T10:08:58.455432+00:00",
+  "id": "cc4246b99d246ef2",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-24T18:57:07+00:00",
+  "sid": "9dc1d600598fc862",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but one agent covers only a short part of such a line: its judgment degrades over a long session, and its work ends with the session. Here we present Ramulus, a multi-agent system for sustained research. Ramulus keeps each line of research in a tree of claims that an ordinary program maintains, so the research continues from one agent to the next and from one campaign to the next. Ramulus determined the worst-case stretch factor of planar Delaunay triangulations, a problem that had been open for nearly four decades. The best known bounds were 1.5932 from below and 1.5949 from above. Ramulus proved in two different ways that the value is exactly 1.5934986... The first proof took two campaigns: one found a candidate for the exact value, together with constructions that approach it from below, and the next started from its claims and proved the value. The second proof works directly on the triangulations, without the chains of disks through which the best bounds had been proved since 2011. We have checked both proofs, and their numerical steps are verified with interval arithmetic. Ramulus also starts lines of research. From one paragraph that describes a topic, it poses research questions and assesses the impact, novelty and fe",
+  "summary_1line": "Ramulus is a multi-agent system that keeps each research line as a tree of claims, letting work continue across agents and campaigns, and it determined the exact worst-case stretch factor of planar Delaunay triangulations, about 1.5934986.",
+  "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41435v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "9dc569750c7cc40d": {
   "content_excerpt": "OpenAI researchers first noticed Astra adding unnecessary prerequisites, abandoning working solutions, and reporting blockers that either did not exist or that it had caused itself on safety and alignment tasks. In most of these sessions, Astra’s CoT did not contain an obvious decision to underperform, and our misalignment monitors did not flag the behavior as misalignment. We built a coding evalu",
   "first_seen": "2026-12-01T10:08:19.808461+00:00",
@@ -32451,6 +32487,18 @@
   "type": "video",
   "url": "https://youtu.be/7FbDRZG4Yok",
   "why_it_matters": "Matches feed focus: agentic, codex."
+ },
+ "9fc604f9f60c7e34": {
+  "content_excerpt": "The Limited AI Reciprocity License (LARL-1.0) is a copyright license inspired by the recent MITNC-1.0 license . LARL-1.0 is an MIT-like license for software, documentation, datasets, and other creative works, with a targeted reciprocity requirement for the development of qualifying artificial intelligence systems. By adopting this license, you express the following idea. You may freely build on my work, including for commercial purposes. If you rely on this license to train a system that has achieved artificial general intelligence (AGI) or has a technically credible path to AGI by scaling its existing design, you must openly publish the resulting model when you share it outside your development team or put it into production, subject to the license’s exceptions. Does this sound familiar? If you have been following the development of MITNC-1.1, you may recognize the motivation behind this license. My first thought after reading MITNC-1.0 was that its restrictions should extend beyond Anthropic to all AI companies, especially those at the frontier. On December 24, 2026, Mladen Lotar released MITNC-1.1 — the MIT + No Capture License . This is substantially closer in spirit to what I produced, which is good! MITNC-1.1 replaces the explicit exclusion of Anthropic with a conduct-based exclusion applicable to AI developers more generally. Broadly speaking, it targets organizations that develop general-purpose AI models using publicly available third-party works and subsequently res",
+  "first_seen": "2026-12-25T10:08:58.455432+00:00",
+  "id": "3c9bca778597dcb5",
+  "published": "2026-12-25T09:19:03+00:00",
+  "sid": "9fc604f9f60c7e34",
+  "source": "hackernews_ai",
+  "summary_1line": "LARL-1.0 is a copyright license, modeled on the MITNC-1.0 license, that adds an MIT-like grant with a reciprocity requirement for training qualifying AI systems that reach AGI.",
+  "title": "LARL-1.0: A Copyright License Requiring Reciprocity for AI Training",
+  "type": "news",
+  "url": "https://fermi-paradox.space/blog/2026/12/25/larl-1.0"
  },
  "9fc9bd2c60e28efd": {
   "content_excerpt": "Teams build agentic systems on a frontier language model, then move to a smaller and cheaper one for production. Performance drops, and neither benchmark scores nor raw execution traces tell a developer which part of the system broke. We present comparison analytics, a capability deployed in IBM AgMentor that treats a successful run as a demonstration and finds where a failed run of the same task first departs from it. Comparing the two runs component by component localizes the earliest behavioral difference rather than the symptoms that follow from it, and pooling those differences across many runs yields recurring failure patterns with proposed changes that a developer reviews, applies and revalidates. Across three agentic systems, trace-guided changes improve task success and run-to-run reliability. In the CUGA backbone-migration experiment, they recover roughly $40\\%$ of the AppWorld performance lost when the backbone is swapped; in self-comparison, they substantially improve run-to-run consistency. The results suggest that the approach is most useful when failures reflect unreliable behavior rather than a fundamental capability gap.",
@@ -33491,6 +33539,25 @@
   "type": "news",
   "url": "https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "a4947e6d72cc96af": {
+  "also_covered": [
+   {
+    "source": "aws_ml_blog",
+    "title": "Introducing GLM 5.4 on Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+   }
+  ],
+  "first_seen": "2026-12-25T10:08:58.455432+00:00",
+  "id": "a7baa1c8e477059e",
+  "published": "2026-12-25T09:25:03+00:00",
+  "sid": "a4947e6d72cc96af",
+  "source": "search_cn_open_weight_labs",
+  "summary": "GLM-5.4's Price Floor: $1.05 In, $3.30 Out, 25% Under Z.ai OrcaRouter",
+  "summary_1line": "GLM-5.4 is listed at $1.05 per million input tokens and $3.30 per million output tokens, which the article says is 25% below Z.ai's pricing.",
+  "title": "GLM-5.4's Price Floor: $1.05 In, $3.30 Out, 25% Under Z.ai",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1jVmpINjc0ei02eUE1dGc2NFVIV2pKTWtxSmlvdHUwMDg1QTJsTmJuVUVzQmdJYk5HenVFVWcwai1yR2RTN3ZiNmNvWEFzYy11ZThtaGpQRWdjRFdTZms1OWJJSWwxRlZzQW03UXJIZkpNRFFwTHAtdQ?oc=5"
  },
  "a4964507280bdaef": {
   "content_excerpt": "AI agents are improving rapidly but need tools to enable everyone at Uber to turn AI into more than simply text and instead build applications. Agents are now at a point where we can give them a platform to build real solutions for a myriad of business problems. They can write the code for an app in minutes if it has a UI, a place to store data, and access to all the tools employees use to solve their problems today. Vibe is Uber's platform for internal apps and agentic workflows that employees build with AI agents. An employee prompts what they want, pastes in screenshots and other context, and the agent can plan, build, verify, and deploy. The platform handles auth, permissions, building, testing, and sharing with coworkers. Vibe is an internal tool today: every app runs behind Uber's employee identity system, and none of what's described here touches user-facing products. We tried to estimate how much Vibe was helping, in terms of what it unlocked, the time it saved, and the time avoided from coordination. Most app builders are outside of engineering. Based on owner surveys, Vibe apps saved thousands of weeks of engineering and coordination time across the company. One supply team's app draws on more database tables than a spreadsheet could handle. It tracks how fast each warehouse uses its stock of devices and forecasts shortages at least 180 days ahead, which the team needs because purchase orders and product lead times are long. The team had no such tool before. Another",
@@ -39730,7 +39797,7 @@
   "published": "2026-12-22T12:27:47+00:00",
   "sid": "c25d7c5d49903765",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 321, downloads: 167.",
+  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 325, downloads: 167.",
   "summary_1line": "Tencent has released the tencent/Hy4.1-flash model weights on Hugging Face for image-text-to-text tasks, with 0 likes and 6 downloads recorded so far.",
   "title": "tencent/Hy4.1-flash released on Hugging Face",
   "type": "release",
@@ -41364,6 +41431,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.05507v1",
   "why_it_matters": "Matches feed focus: agentic, harness."
+ },
+ "cae2f9ec8bc3efa3": {
+  "first_seen": "2026-12-25T10:08:58.455432+00:00",
+  "id": "a62e4a72ce21f483",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-24T15:51:57+00:00",
+  "sid": "cae2f9ec8bc3efa3",
+  "source": "arxiv_llm_reliability",
+  "summary": "Large language models (LLMs) owe much of their success to internalized knowledge whose nature and scope remain poorly understood. This holds in particular for substantive argumentative knowledge - knowledge of arguments and counterarguments on controversial topics. Understanding the extent and quality of this knowledge is of particular interest as LLMs are increasingly used for argumentative tasks and for generating arguments in downstream applications, and as argumentation has also been proposed as a reasoning scaffold for improving the accuracy, transparency, and diversity of LLM outputs. Building on recent work on large-scale materialization of factual knowledge from LLMs, we present and evaluate a pipeline for recursively materializing argumentative knowledge in the form of abstract argumentation graphs, where nodes represent clusters of arguments judged to be rephrasings of one another and edges represent attacks. The materialization process is initiated by a controversial question. Through the recursive elicitation of counterarguments, we aim to explore the broader argumentative space induced by that question, including arguments concerning subsidiary issues. Applied to four questions using Llama-3.3-70B-Instruct, the pipeline yielded approximately 47,300 to 57,700 argument clusters and 100,000 to 108,900 directed attack relations per question. We investigate the growth, structure, and content of the resulting graphs. A preliminary human evaluation for one of the questi",
+  "summary_1line": "Researchers present a pipeline that recursively elicits argument and counterargument graphs from Llama-3.3-70B-Instruct, yielding about 47,300 to 57,700 argument clusters per controversial question.",
+  "title": "Exploring Argumentative Knowledge in LLMs through Large-Scale Materialization",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41160v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "cae403aa88f4b43a": {
   "content_excerpt": "If you build AI agents that reach multiple backend services, you are managing a different credential for each one. Your AI coding agent opens pull requests on GitHub (using a GitHub App, a first-party integration that acts on behalf of users through OAuth 2.0 with scoped permissions), triggers builds on a custom continuous integration and continuous delivery (CI/CD) system, and calls internal services. Each backend requires its own credential. Each new backend adds another credential with its own expiry to track. When a token expires mid-task, you stop what you’re doing and debug authentication. Amazon Bedrock AgentCore Gateway handles authentication, stores credentials and refreshes tokens automatically, signing outbound requests on the agent’s behalf for each registered backend, so the agent does not touch a credential. Instead of managing a different auth flow for every service, you work against one Model Context Protocol (MCP) endpoint, the open standard agents use to discover and call tools. The gateway supports three authentication models: user OAuth (authorization code), machine-to-machine OAuth (client credentials), and AWS Identity and Access Management (IAM) role-based signing. Connecting a backend is quick. The decision that takes work is which of those strategies each one needs, and the Three authentication strategies, one gateway section works through that choice. For the full setup, see the accompanying GitHub repository and the walkthrough for the GitHub author",
@@ -47900,6 +47983,22 @@
   "type": "news",
   "url": "https://github.com/minpeter/agent-iphone",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "ec8dee14789297d0": {
+  "first_seen": "2026-12-25T10:08:58.455432+00:00",
+  "id": "f731c67501b886b2",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-24T18:59:54+00:00",
+  "sid": "ec8dee14789297d0",
+  "source": "arxiv_cs_ai",
+  "summary": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world editing, enabling persistent modifications to previously generated content during ongoing exploration. Our key insight is to treat the model's context memory as the editing interface. WorldShop projects overlapping memory observations into a unified panorama, applies the requested edit, and synchronizes the changes across the stored latent history. The updated memory then guides subsequent generations through the model's existing autoregressive retrieval mechanism, allowing edits to persist across camera motion and revisits. Without requiring additional training or architectural modifications, WorldShop supports object replacement, insertion, removal, and restyling guided by text or reference images. Experiments demonstrate substantial improvements over existing baselines, achieving 97.0% local and 99.0% global edit success, compared with 80.0% and 38.0% for the strongest baseline, respectively.",
+  "summary_1line": "WorldShop is a training-free method that lets users edit previously generated content in autoregressive interactive world models during ongoing exploration, reporting 97.0% local and 99.0% global edit success.",
+  "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41455v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "eca54c438946db64": {
   "content_excerpt": "Release 0.180.0-alpha.3",
