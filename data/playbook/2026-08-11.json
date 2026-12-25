@@ -143,19 +143,19 @@
     {
       "id": "pb-byzantine-tolerant-rag-defense",
       "kind": "source-backed",
-      "title": "Score source credibility before pooling retrieval across agents",
+      "title": "Score each retrieved document's credibility before it reaches the model",
       "area": "Retrieval",
-      "problem": "Multi-agent RAG systems that pool retrieval across sources are vulnerable to knowledge corruption — one compromised or malicious source can poison what every downstream agent treats as ground truth.",
-      "apply": "Score each retrieved source's credibility dynamically with a graph-neural-network validator before it reaches the model, instead of trusting every source in the pool equally, so a poisoned or Byzantine source gets down-weighted or filtered rather than blended into the answer.",
-      "result": "This design shape is intended to hold up multi-agent RAG accuracy even when some contributing sources are actively adversarial, without requiring every source in the pool to be trusted.",
+      "problem": "RAG systems that pool retrieval across sources are vulnerable to knowledge corruption — one compromised or malicious source can poison the documents the model answers from.",
+      "apply": "Score the credibility of each query's retrieved documents with a graph neural network, discard the ones below a threshold, and track a reliability score per source, instead of trusting every source in the pool equally.",
+      "result": "The paper reports that this design stays robust to poisoned documents when fewer than half of the sources are malicious.",
       "effort": "high",
       "source": "arxiv_llm_reliability",
       "source_url": "http://arxiv.org/abs/2608.04366v1",
       "source_sid": "c42746ce976fd829",
       "topic_url": "/topic/vector-kb",
       "evidence": {
-        "kind": "editorial-inference",
-        "note": "The paper's abstract describes the defense mechanism and its goal; specific quantitative benchmark results were not available in the reviewed excerpt."
+        "kind": "source-claimed",
+        "note": "The authors' own evaluation of their SecureCollaRAG framework."
       },
       "published": "2026-08-05T02:13:37Z"
     }

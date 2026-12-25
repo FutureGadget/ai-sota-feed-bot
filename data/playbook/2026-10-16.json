@@ -106,8 +106,8 @@
       "title": "Cap generative AI function spend before running LLM calls over whole tables",
       "area": "Cost & latency",
       "problem": "A single SQL query that calls an LLM per row can quietly run up a large bill.",
-      "apply": "Set per-query and per-project cost limits on BigQuery generative AI functions and test the query on a small sample to estimate spend before running it on the full table.",
-      "result": "Bulk classification jobs stop at a known ceiling instead of surprising you on the invoice.",
+      "apply": "Lower the daily token quotas for BigQuery generative AI functions, per project and per user, from their defaults to match your budget. Size the input with AI.COUNT_TOKENS and check a small sample run before running the query on the full table.",
+      "result": "Once a daily quota runs out, BigQuery stops sending new LLM calls, so a bulk job stops near a known ceiling instead of surprising you on the invoice. Rows it skipped get no generated value.",
       "effort": "low",
       "source": "google_cloud_blog",
       "source_url": "https://cloud.google.com/blog/products/data-analytics/using-bigquerys-generative-ai-cost-management-features/",
@@ -115,7 +115,7 @@
       "topic_url": "/topic/cost-controls",
       "evidence": {
         "kind": "editorial-inference",
-        "note": "Editorial inference from Google Cloud's announcement of cost management for generative AI functions."
+        "note": "Editorial inference from Google Cloud's description of how the daily token quotas are enforced."
       }
     }
   ]
