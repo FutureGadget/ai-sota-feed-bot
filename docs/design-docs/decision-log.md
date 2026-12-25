@@ -1,5 +1,29 @@
 # Decision Log
 
+## 2026-12-25 (One header, menu and footer)
+
+- **Decision:** `pipeline/site_chrome.py` owns every site link. The header always shows Today, Recaps, Agent Know-How and Models; the menu lists destinations first; every page has the same footer. Home search finds Agent Know-How topics by problem phrase. The 3D view on `/map` is removed. Skill Radar, Community, Voices and Updates are in the footer only.
+- **Context / Problem:** Pages showed 0 to 7 header links, footers differed, one page had several names, and "agent costs too much" found nothing.
+- **Rationale:** One list, with a test that names a page that lacks it, stays right when a routine or a developer adds a page.
+- **Impact:** Every page changes on the next render. `web/universe/` and its browser-local read log are gone.
+- **Rollback:** Revert the commit and re-render.
+
+## 2026-12-25 (Recaps carry an action and a topic)
+
+- **Decision:** A recap article may carry `do_this`, `do_this_quote` and `topic` (`pipeline/recap_fields.py`). Community quotes leave the recap pages and emails. Recap bundles mark stories that one of the last three recaps carried.
+- **Context / Problem:** About 7 of 63 recent stories suggested an action, none linked to a topic, and invented comments read as real people.
+- **Rationale:** An action rests on a quoted source sentence, and an empty day is valid, so the field does not invite filler.
+- **Impact:** Optional fields; older recaps are unchanged. Emails show every story's summary and are longer. A topic that a recap names cannot be removed.
+- **Rollback:** Revert the commit; remove the fields from later recaps and translations.
+
+## 2026-12-25 (A topic page can open with an ordered, sourced guide)
+
+- **Decision:** Optional `## What to do` on a wiki topic: This week, 3 to 8 steps with Do, Saves and Risk, and When to stop. The build refuses a number without a source link and a link to a removed entry or card. The wiki-curator updates a step when a finding changes it and writes at most one guide per run. Pages run guide, techniques, findings, essay, and the topic is the only H1.
+- **Context / Problem:** In a blind test on four problems, AI judges preferred an assistant's answer to our pages 10 of 10 times, because the page gave no ordered plan.
+- **Rationale:** The first full guide for `/topic/agent-cost` split four fresh judges 2 to 2. After one revision, four new judges chose it 3 to 1. The judges are models, so this is a signal, not proof.
+- **Impact:** All 25 topic pages get the new order; only agent-cost has a guide. New `question` and `guide` fields on wiki nodes and in the translation contract.
+- **Rollback:** Remove the section and `question:` and rebuild; revert the commit for the layout.
+
 ## 2026-12-25 (Only real threads reach readers)
 
 - **Decision:** A storyline the editor rejected stays rejected by membership: a candidate that shares at least 80% of its members with a rejected thread is dropped, members it gains join the rejection (`data/storylines/rejected/grown.json`), and a retired slug is never reused. Story pages show "Earlier in this storyline" only for a narrated storyline, or "Earlier releases of this project" for the same repository. Digests, follow alerts and push share one rule: narrated and not rejected. "Open in live feed" is removed. `web/sitemap.xml` is deploy output and no longer committed, and `scripts/git_commit_runtime.sh` keeps main's copy of a conflicting generated `web/` file and retries.

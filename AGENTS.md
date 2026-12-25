@@ -237,6 +237,13 @@ See `docs/status/home-section-metrics.md`.
     the numbers `shared_config` publishes as `reader_rank` in
     `data/processed/editorial.json`. Spec:
     `docs/product-specs/live-feed.md`, "Reader labels"
+  - `site_chrome.py` - the only list of header, menu and footer links.
+    `render_home.py` refreshes the hand-written shells (`SHELLS`) and
+    `render_static_pages.py` every generated page;
+    `tests/test_site_chrome_pages.py` names a page that lacks one
+  - `recap_fields.py` - validates a recap article's optional `do_this`,
+    `do_this_quote` and `topic` (daily and weekly); `source_quotes.py` - the
+    number-in-the-quote check it shares with the Playbook
   - `deck_quality.py` - joins the committed judge artifacts into the five
     editor-deck input bundles, attaches verdict/category/score, and supplies
     judge category hints (the bundles' gate is `desk_order`; `is_dropped` is
@@ -335,8 +342,7 @@ See `docs/status/home-section-metrics.md`.
   - `recap_i18n.py` — agent recap translation helper (`skeleton`, `write`,
     `check`) and `load_localized` for the Korean email
   - `community.py` — validates agent-written Community posts against their
-    recaps and renders `/community` fragments, the recap teaser, and the email
-    block (`--check` CLI)
+    recaps and renders `/community` fragments (`--check` CLI)
   - `og_cards.py` — per-edition Open Graph share cards → `web/og/*.png`
     in the Precision style (brand mark + dateline, red mono kicker, Geist
     headline, one-line summary from the page's lead bullet, counts). Needs
@@ -521,7 +527,7 @@ See `docs/status/home-section-metrics.md`.
   `/storyline/<slug>` is served from the static page below),
   `voices.html`, `subscribe.html`. Shared responsive navigation lives in
   top-level `site-chrome.css` + `site-chrome.js`: semantic fallback links are
-  progressively moved into Browse/More dialogs, while date/week/edition
+  progressively moved into the menu (one sheet), while date/week/edition
   controls remain visible. Generated pages receive the same chrome through
   `pipeline/render_static_pages.py`. `site-chrome.css` is also the **only
   owner of the site theme** (the Precision palette for light/dark plus
@@ -634,15 +640,6 @@ See `docs/status/home-section-metrics.md`.
   `posthog-client.js` sends as `mascot_poke`/`mascot_drop`/`mascot_dismiss`.
   Usage docs: `web/mascot/README.md`; behavior contract:
   `docs/product-specs/mascot.md`.
-  `universe/universe.js` — the **knowledge universe** orbit view on `/map`
-  (reader-facing name: **Agent Know-How**): Three.js scene where planets = wiki
-  areas, satellites = wiki pages, dimmed by browser-local read history
-  (`ai_feed_topic_reads_v1`, written by `nav-updates.js`) with NEW/UPDATED
-  pulses. Pure presentation of `data/wiki/index.json` via a data island that
-  `render_static_pages.py::wiki_universe_data()` embeds in `web/map.html`
-  (new area → new planet, new node → new satellite; the wiki-curator contract
-  is untouched). Mascot-style defensive; HTML list below stays as fallback.
-  Spec: `docs/product-specs/knowledge-universe.md`.
 - `config/` — runtime knobs:
   - `email/<code>.json` - every reader-facing email string, one file per
     language with the same keys (`tests/test_email_copy.py`); read by
@@ -807,8 +804,8 @@ See `docs/status/home-section-metrics.md`.
   `community-thread/` (step 5 of `daily-summary` and `weekly-summary`:
   retells the recap as an agent-written thread with comments — Reddit style in
   English, DC Inside style in Korean — into `data/community/<kind>/<id>.json`;
-  `pipeline/community.py` validates it and renders `/community`, the post
-  pages, and the recap-page teaser; the email digests add a block; spec
+  `pipeline/community.py` validates it and renders `/community`, and the
+  post pages; recaps and emails do not show it; spec
   `docs/product-specs/community.md`),
   `x-watch/` (reads the X accounts in `config/sources/browsed.yaml` in the
   owner's logged-in Chrome and writes `data/browsed/x/<date>.json`; the only
@@ -1035,7 +1032,7 @@ See `docs/status/home-section-metrics.md`.
 (`/community/{daily,weekly}/<id>`, agent-written recap threads) · `/storylines` ·
 `/storyline/<slug>` · `/story/<sid>` (sid = sha256(url)[:16]) · `/subscribe`
 (email digest signup) · `/map` (wiki index; reader-facing name "Agent
-Know-How", knowledge-universe orbit view) · `/topic/<slug>` (wiki node) ·
+Know-How", opens with the 11 problems) · `/topic/<slug>` (wiki node) ·
 `/foundations` / `/foundations/<slug>` (evidence-tiered concept explanations) ·
 `/playbook` (actionable agent-builder cards; the retired `/playbook/lab/*`
 Skill Lab pages 301 to `/playbook`) ·
