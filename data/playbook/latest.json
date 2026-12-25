@@ -1,144 +1,151 @@
 {
-  "date": "2026-12-18",
-  "title": "Agent Builder's Playbook - Dec 18, 2026",
-  "generated_at": "2026-12-19T17:39:50Z",
+  "date": "2026-12-25",
+  "title": "Agent Builder's Playbook — Dec 25, 2026",
+  "generated_at": "2026-12-25T13:32:04Z",
   "intro": [
-    "This edition focuses on tighter authority and cheaper, more observable agent work: decide when to hand off, make tools explain their next action, and test the state an agent actually uses."
+    "Most of this edition is about paying for fewer model calls: delegate, wait for a change, or run steps the model already decided. The rest is about checking that a saving or a safeguard is real."
   ],
   "card_count": 7,
   "cards": [
     {
-      "id": "pb-route-after-uncertainty-gate",
+      "id": "pb-lead-model-delegates-to-cheap-subagents",
       "kind": "source-backed",
-      "title": "Hand off only after the hard model resolves the uncertainty",
-      "area": "Orchestration",
-      "problem": "A capable model can keep doing routine steps after it has found a safe path, but handing off too early leaves a weaker model with unresolved decisions.",
-      "apply": "Collect successful and failed tool trajectories, label the earliest turn when a smaller model could finish, and train a readiness gate on the task plus the history available at that turn. Sweep the gate threshold on your own task and model pair against a solve-rate target, and include the gate's repeated history reads in the cost calculation.",
-      "result": "NVIDIA reports 44.2% lower actor-model API spend on Terminal-Bench 2.1, with 70 of 89 tasks solved across two passes versus 69 for the capable model alone. This small test excludes the decision model's own repeated reads, which averaged 261,000 to 733,000 input tokens per DeepSWE run as the threshold rose.",
-      "effort": "high",
-      "topic_url": "/topic/agent-orchestration",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "NVIDIA reports its own coding benchmarks; it says the Terminal-Bench difference is parity given the small number of runs, and the benchmark adapter uses internal base weights."
-      },
-      "source": "huggingface_blog",
-      "source_url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
-      "source_sid": "2a314de7e8671607",
-      "published": "Thu, 17 Dec 2026 22:51:03 GMT"
-    },
-    {
-      "id": "pb-make-cli-errors-return-next-action",
-      "kind": "source-backed",
-      "title": "Make tool errors return the next safe command",
-      "area": "Tool use",
-      "problem": "A vague tool error makes an agent guess, and each guess can trigger another model call with the full task history attached.",
-      "apply": "Give each failure type a stable exit code and return the exact correction or next command with the error. Make writes idempotent on request, require explicit approval for destructive actions, and add one-call commands for common multi-step jobs. Compare task transcripts against the raw API path so you can see which failures still make the agent guess.",
-      "result": "In LangChain's 15-task benchmark, named commands used 30-78% fewer tokens on debugging and analysis tasks. Results varied by task: some setup tasks cost up to 9 times more with the full CLI.",
-      "effort": "medium",
-      "topic_url": "/topic/tool-use",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "LangChain compares its CLI with its raw API command on its own task benchmark; only 13 tasks passed with both setups."
-      },
-      "source": "langchain_blog",
-      "source_url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
-      "source_sid": "cd48d5936e1429b7",
-      "published": "2026-12-18T01:20:00+00:00"
-    },
-    {
-      "id": "pb-train-adapters-across-reasoning-levels",
-      "kind": "source-backed",
-      "title": "Train one adapter across every reasoning level",
+      "title": "Keep your chosen model in the lead and delegate contained tasks to cheaper sub-agents",
       "area": "Cost & latency",
-      "problem": "An adapter trained at one reasoning effort may not transfer when the harness changes the effort instruction, and a token penalty can shorten answers at the cost of solving tasks.",
-      "apply": "For a custom coding adapter, train on the same tasks at low, high and xhigh effort, compute a separate policy loss for each level, and average those losses in each update. Tune length and tool-use rewards per effort, then choose a checkpoint on paired task results that report both solve rate and tokens per solved attempt.",
-      "result": "Hugging Face's selected checkpoint used 9-11% fewer output tokens per solved attempt on Terminal-Bench 2.1 and 19-33% fewer on SWE-bench Pro than the base model on tasks both solved at the same effort. The 95% accuracy intervals included zero for all six comparisons.",
+      "problem": "Paying a frontier model for every step of a long coding session is expensive, but moving the whole session to a cheaper model risks quality.",
+      "apply": "Let the model the engineer picked lead the session, and have it hand contained tasks to cheaper sub-agents. Give engineers a way to opt out. Test it as an A/B experiment that tracks cost per session, opt-out rate and reported quality, and look at long sessions separately.",
+      "result": "Databricks reports about 30% average savings in an A/B experiment with around 800 engineers, reaching 50% on the longest sessions. Fewer than 2% of sessions opted out.",
+      "effort": "medium",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Databricks reported its own A/B experiment in a QCon AI talk covered by InfoQ. Quality is what users reported, not a benchmark score from that experiment.",
+        "quote": "an engineer's chosen model lead a session and delegate contained tasks to cheaper sub-agents … Qiu described an A/B experiment involving around 800 engineers and said Databricks saw about 30% average savings, … with users reporting no qualitative loss. … He said fewer than 2% of sessions opted out and that savings reached 50% on the longest sessions."
+      },
+      "source": "infoq_ai_ml",
+      "source_url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "112c46f54595d347",
+      "published": "Wed, 23 Dec 2026 22:00:00 GMT"
+    },
+    {
+      "id": "pb-wake-model-only-on-change",
+      "kind": "source-backed",
+      "title": "Wake a monitoring agent only when its target changes",
+      "area": "Cost & latency",
+      "problem": "An always-on agent that polls a page, file or port pays for a model call on every check, even when nothing has changed.",
+      "apply": "Put a check without a model in front of the loop. Take a snapshot of the target, compare it with the one from the last look the model answered, and call the model only on the first look, on a change, a full day after its last answer, or after three failed looks in a row. A change that reverts between two looks is missed, so do not use this where that matters.",
+      "result": "In the author's first day of testing, four loops made 546 looks and 16 reached the model. The author calculates at most 1.58 model runs a day for a target that changes once a day, however often the loop looks.",
+      "effort": "low",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "A single developer reports one day of their own loops. The daily bound is a calculation, not a measurement.",
+        "quote": "The print is compared with the one from the last look the model answered. … Four loops made 546 looks over their first day. 16 reached the model, and 4 of those were first looks. … At one change a day that is 1.58 runs, whether it looks every five minutes or every second. … Something that changes and changes back between two looks is missed"
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://garrettstimpson.ca/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month/",
+      "source_sid": "23b8db4fddb4dbaa",
+      "published": "Thu, 24 Dec 2026 19:23:20 +0000"
+    },
+    {
+      "id": "pb-execute-decision-graph-across-tools",
+      "kind": "source-backed",
+      "title": "Turn already-decided tool steps into a guarded graph the harness runs",
+      "area": "Orchestration",
+      "problem": "A harness that calls the model after every tool result pays for reasoning that earlier calls already settled.",
+      "apply": "When the model has decided several steps ahead, store them as a graph: each node holds the exact tool call and arguments, the steps it depends on, and a guard that must pass before it runs. Let the harness run every node whose guard passes, use later tool results to decide when a node is ready, and log each model call you skipped.",
+      "result": "Microsoft reports 29.54% fewer tokens per task with Codex on HumanEval, with success unchanged at 90.82%.",
       "effort": "high",
+      "topic_url": "/topic/agent-cost",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Microsoft Research reports its own benchmark. HumanEval tasks are short coding problems, so test the saving on your own longer tasks.",
+        "quote": "An EDG binds resolved native actions and literal arguments to causal dependencies and public execution guards. … On HumanEval, HarnessMM preserves Codex success at 90.82% while reducing Tokens/task (k) from 66.72 to 47.02 (29.54% saving)."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://www.microsoft.com/en-us/research/publication/harnessminusminus-a-technical-report-on-efficient-agent-harnesses/",
+      "source_sid": "93f5c5cb4d0c006c",
+      "published": "Wed, 23 Dec 2026 14:40:40 +0000"
+    },
+    {
+      "id": "pb-price-token-savers-on-whole-sessions",
+      "kind": "source-backed",
+      "title": "Judge token-saving skills on the whole session bill, not on output tokens",
+      "area": "Cost & latency",
+      "problem": "A skill that makes an agent write less can show a large output cut and still leave the bill where it was, because input dominates an agent session.",
+      "apply": "Before you roll out a terse-output skill or an output compressor, run the same tasks with and without it in your real agent loop. Compare total cost, number of turns and pass rate for each task. Do not extend a saving measured on single calls to whole sessions.",
+      "result": "GreenPT's own test of its Honey skill in a Cline loop cut output by 39% but changed the bill by only 1%, which was not statistically significant.",
+      "effort": "low",
+      "topic_url": "/topic/cost-controls",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "GreenPT, the author of the skill, reports this limit in its own README.",
+        "quote": "In a real agent loop (Cline, Opus 5.5) the output cut holds (−39%, no extra turns) but the bill stays flat (−1%, ns) … because input dominates a session … the cost figure above is single-call only."
+      },
+      "source": "hackernews_ai",
+      "source_url": "https://github.com/Green-PT/honey-for-devs",
+      "source_sid": "4789838578d78625",
+      "published": "Wed, 23 Dec 2026 09:16:52 +0000"
+    },
+    {
+      "id": "pb-hold-out-test-set-when-tuning-harness",
+      "kind": "source-backed",
+      "title": "Hold out a test set when you auto-tune an agent harness",
+      "area": "Evals",
+      "problem": "If you tune prompts and harness settings on the same tasks you report, you cannot tell a real gain from overfitting.",
+      "apply": "Split your eval tasks into training, validation and test sets. Search for prompt and harness changes on the training set, pick the winner on validation, and compare it with your current agent on the test set. Set the objective and a limit together, such as lowest cost with pass rate within a few points of today.",
+      "result": "AWS reports that tuning this way with Strands Evals raised the pass rate on τ²-bench telecom from 60% to 99% with 16% fewer tokens. On Terminal-Bench 2.1 it cut tokens by 71% while holding pass rate within 5 points of baseline.",
+      "effort": "medium",
       "topic_url": "/topic/agent-evaluation",
       "evidence": {
         "kind": "source-measured",
-        "note": "Hugging Face reports its own Pi harness evaluations on 89 Terminal-Bench tasks and 51 SWE-bench Pro tasks, with three attempts per task."
-      },
-      "source": "huggingface_blog",
-      "source_url": "https://huggingface.co/blog/qwen4-harness-adapters",
-      "source_sid": "69748ed582278ac1",
-      "published": "Fri, 18 Dec 2026 00:00:00 GMT"
-    },
-    {
-      "id": "pb-scope-agent-grants-to-investigations",
-      "kind": "source-backed",
-      "title": "Scope each agent grant to one investigation",
-      "area": "Safety",
-      "problem": "A shared service account can authorize unrelated work, while an engineer's own access can silently hide resources the agent was expected to check.",
-      "apply": "Bind every long-running investigation to a grant naming the requester, resource, permitted action and expiry. Let each service keep its own credentials and issue only the smallest grant for its part of the task; require delegated workers to pass on less authority, check the parent grant on every read for revocation, and keep credentials outside the model context.",
-      "result": "Reads and audit records stay tied to the request that authorized them, and a revoked parent grant can stop later delegated reads. InfoQ reports this as an architecture pattern, not a measured deployment result.",
-      "effort": "high",
-      "topic_url": "/topic/agent-sandboxing",
-      "evidence": {
-        "kind": "editorial-inference",
-        "note": "The grant and service-worker design is reported from Nancy Wang's QCon AI keynote; the expected authorization and audit benefits are the editor's inference."
+        "note": "AWS reports its own benchmarks with an agent on Claude Haiku 5.5, as covered by InfoQ.",
+        "quote": "The first step in optimization is to split the experiment cases into training, validation, and test sets. … The finalists are then run against the validation set to pick a winner, … and then the winner is compared against the baseline agent performance on the test set. … the resulting changes improved the pass rate from 60% to 99% while reducing token usage by 16%. … On Terminal-Bench 2.1, they optimized cost while keeping pass rate within 5 points of baseline, … resulting in a 71% reduction in token usage."
       },
       "source": "infoq_ai_ml",
-      "source_url": "https://www.infoq.com/news/2026/12/agent-identity-authorization/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source_sid": "67ca65acbc3b1194",
-      "published": "Fri, 18 Dec 2026 16:18:00 GMT"
+      "source_url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source_sid": "629fb4bc69ce50bd",
+      "published": "Tue, 22 Dec 2026 13:00:00 GMT"
     },
     {
-      "id": "pb-sandbox-personal-data-tools",
+      "id": "pb-red-team-the-review-queue",
       "kind": "source-backed",
-      "title": "Put personal-data tools behind user-authorized sandboxes",
-      "area": "Safety",
-      "problem": "A personal assistant can expose sensitive device data if the model process receives unrestricted access instead of permission for a specific operation.",
-      "apply": "Keep personal-data tools behind a sandbox that checks user authorization for each operation. Expose bounded retrieval operations to the model instead of a general filesystem or search interface, and return only the matching results needed for the current step.",
-      "result": "ESPA combines sandboxed, user-authorized data access with bounded search and incremental context reuse. Its paper reports 6.3 times less retrieved text returned to the model, but does not separately measure privacy outcomes.",
-      "effort": "high",
-      "topic_url": "/topic/agent-sandboxing",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "The ESPA paper reports its own retrieval-volume measurement; its abstract does not provide a separate privacy evaluation."
-      },
-      "source": "huggingface_daily_papers",
-      "source_url": "https://arxiv.org/abs/2612.29160",
-      "source_sid": "765a567cb7dc7311",
-      "published": "2026-12-17T12:08:15.000Z"
-    },
-    {
-      "id": "pb-evaluate-cache-eviction-on-generated-replies",
-      "kind": "source-backed",
-      "title": "Judge cache eviction by the reply the agent generates",
-      "area": "Memory",
-      "problem": "Next-token loss can miss a cache eviction failure where a full-duplex voice agent takes its turn but loses the content needed for a useful reply.",
-      "apply": "When tuning a fixed KV-cache budget for a full-duplex speech model, evaluate the generated reply after eviction, including whether it responds to interruptions. Train the eviction gate with the model under that budget and tune it on judged replies, rather than using next-token loss as the only quality signal.",
-      "result": "On two speech-model backbones, DuplexKV with Judged Eviction Tuning achieved the highest judge score among the prior policies on the user-interruption task, including at small cache budgets; its advantage grew as conversations got longer.",
-      "effort": "high",
-      "topic_url": "/topic/agent-memory",
-      "evidence": {
-        "kind": "source-measured",
-        "note": "The authors report judge-scored results on Full-Duplex-Bench for MiniCPM-o 4.5 and Raon-SpeechChat."
-      },
-      "source": "arxiv_cs_cl",
-      "source_url": "http://arxiv.org/abs/2612.29415v1",
-      "source_sid": "a87fb56b92d8e01a",
-      "published": "2026-12-17T18:56:48Z"
-    },
-    {
-      "id": "pb-bound-test-time-memory-writes",
-      "kind": "source-backed",
-      "title": "Bound test-time memory writes and monitor state rank",
-      "area": "Memory",
-      "problem": "A test-time training memory can diverge or lose most of its representational diversity while ordinary prediction loss barely changes.",
-      "apply": "For a memory that updates its own weights during inference, bound the size of each write and keep a positive forgetting rate. Track the rank of the memory state as a collapse signal, since prediction loss alone may stay flat while the memory stops retaining distinct information.",
-      "result": "The study found that bounded writes plus a positive forgetting rate prevent its observed divergence mode, while memory-state rank reveals silent collapse that prediction loss misses. The rank check requires a singular value decomposition.",
+      "title": "Send simulated attacks through your monitors and count what a human catches",
+      "area": "Reliability",
+      "problem": "An automated monitor plus a human review queue looks like two layers of oversight, but nobody knows whether the second layer catches anything.",
+      "apply": "Run simulated bad actions through your production monitors. For each one, record whether it was blocked automatically, whether it reached a report a person reads, and whether that person flagged it. Report the three counts separately, so a weak human step does not hide behind the automatic one.",
+      "result": "In METR's test of Anthropic's production monitors, automated checks blocked 15% of 861 simulated rogue-agent attempts. Seventeen reached reports that humans skimmed, and reviewers flagged none.",
       "effort": "medium",
-      "topic_url": "/topic/agent-memory",
+      "topic_url": "/topic/agent-observability",
       "evidence": {
         "kind": "source-measured",
-        "note": "The paper studies two independent test-time-training memory implementations and reports design rules and a rank-based collapse signal."
+        "note": "METR ran the test on Anthropic's monitors; the figures here are as reported by Latent Space.",
+        "quote": "METR fed 861 simulated attempts to deploy a rogue agent through Anthropic's production monitors. … Automated checks blocked 15%. … Seventeen attempts appeared in reports that humans skimmed. Reviewers flagged none."
       },
-      "source": "arxiv_cs_lg",
-      "source_url": "http://arxiv.org/abs/2612.29065v1",
-      "source_sid": "81f4ff52f2e5b7ef",
-      "published": "2026-12-17T16:22:51Z"
+      "source": "latent_space",
+      "source_url": "https://latent.space/p/ainews-agent-oversight/",
+      "source_sid": "179e6b4e36091a02",
+      "published": "Thu, 24 Dec 2026 08:09:05 GMT"
+    },
+    {
+      "id": "pb-split-tokenize-encode-from-prefill",
+      "kind": "source-backed",
+      "title": "Move tokenization and image encoding off your prefill servers",
+      "area": "Cost & latency",
+      "problem": "When you serve a multimodal model yourself, image encoding and very large prompts compete with prefill for the same machines and delay other requests.",
+      "apply": "If you already split prefill from decode, move two more stages out: run tokenization on CPUs and vision encoding on its own GPUs, and scale each one separately. Measure very large text prompts separately: Cloudflare's median time to first token on million-token prompts rose from 1.01 to 1.43 seconds with two tokenizer servers.",
+      "result": "Cloudflare reports 51.9% lower p95 time to first token in production while serving 24.2% more prompt tokens per second.",
+      "effort": "high",
+      "topic_url": "/topic/agent-latency",
+      "evidence": {
+        "kind": "source-measured",
+        "note": "Cloudflare reports its own production traffic for DeepSeek-V4.1-Flash-1214, compared with its earlier prefill-decode setup.",
+        "quote": "we separated tokenization and vision encoding into independently scalable services. … In production, we reduced p95 TTFT by 51.9% while serving 24.2% more prompt tokens per second. … p50 time to first token rose from 1.01 seconds with local tokenization to 1.43 seconds with two renderers."
+      },
+      "source": "cloudflare_blog",
+      "source_url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "source_sid": "cc7e7e3933abac72",
+      "published": "Wed, 23 Dec 2026 20:11:04 GMT"
     }
   ]
 }
