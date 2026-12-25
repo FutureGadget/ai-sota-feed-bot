@@ -1,4 +1,9 @@
 {
+ "e02379004ce0041e": {
+  "brief": "這是 GitHub 上的 putramartins6/opencode-ai 儲存庫，定位為 Windows 桌面的終端機 AI 程式開發代理，主打多模型路由、感知儲存庫的編輯與腳本化任務自動化，目標使用者為開發人員與 DevOps 團隊。頁面顯示該儲存庫有 214 顆星、0 個 fork，共 16 筆提交，主題標籤包含 agent、cli、deepseek、gemini 與 self-hosted 等。README 以一位小型平台團隊的 DevOps 工程師為例，說明他使用約一年，主要處理 CI 管線串接、PowerShell 與 Python 指令碼，以及負責部署工具的 Go 服務。文中描述每天早上代理已在終端機分頁開啟，工程師會用 oc 指令請它查看夜間 CI 失敗的原因，例如 Windows 建置工作為何失敗。",
+  "brief_source": "edd43a38b82a370a",
+  "written_at": "2026-12-25T02:20:47.936459+00:00"
+ },
  "e08104d5ab7e1f33": {
   "brief": "作者團隊在三週內為 11 家新創公司進行滲透測試，並已協助各家修補發現的問題；本文彙整整輪結果，不針對單一公司。多數問題可歸為三類，且都不需要高明的攻擊，成因是團隊不清楚自己暴露了哪些資產。隨著企業讓員工使用 AI 代理，員工自行打造的客服機器人、資料分析儀表板與內部入口網站，往往未經審查、未列入資產清單，也沒有登入保護或更新，卻可能存放真實資料與金鑰。常見的發現包括 AWS、S3、Cloudflare R2、GitHub token 及 Zendesk、HubSpot 等 SaaS 憑證外洩，以及 Redis、MongoDB 對網際網路開放；許多金鑰來自員工個人的 Docker Hub、PyPI、npm、Hugging Face 等帳號，其中以 Docker Hub 最嚴重，例如 Dockerfile 使用 COPY . . 卻沒有 .dockerignore，使金鑰留在映像檔的各層中。",
   "brief_source": "e102243eac7a3910",
@@ -48,6 +53,11 @@
   "brief": "擴散與流匹配模型一般採用絕對目標訓練，逐一比較各樣本的預測與其迴歸目標，再取誤差平均，因此無法反映樣本之間的相對難度。擴散訓練的誤差也受取樣雜訊水準影響，高損失未必代表樣本困難。研究發現，在雜訊條件相同時，提示詞或樣本的相對難度能提供更清晰、更細緻的訓練訊號，據此提出 RPBT。此方法在 minibatch 內隨機配對樣本，兩者使用相同時間步與獨立雜訊，計算流匹配誤差差異並以平均值正規化，再以受 Bradley-Terry 啟發的邏輯比較，強調誤差相近的配對，並在差距擴大時逐漸飽和。RPBT 只作用於逐樣本的純量損失，僅增加 O(n) 開銷且不需額外前向傳播；在 3 個模型與 5 個資料集的實驗中，FID、CLIP score 與 LPIPS 均優於標準絕對損失訓練。",
   "brief_source": "688ea8a565b9c307",
   "written_at": "2026-12-09T02:12:50.700925+00:00"
+ },
+ "e2a596918445c1e8": {
+  "brief": "Antitype 是 GitHub 上的開源專案，可建立一個擁有使用者臉孔、聲音並能操作電腦的即時 AI 分身。分身影像串流透過將單張照片上傳至 Anam 產生，語音則由 Qwen3-TTS 在 Apple Silicon 的 MLX 上以本機模型執行。分身可非同步、自主地使用滑鼠與鍵盤，並以 Claude API 搭配 Sonnet 5.5 追蹤任務與檢視螢幕，使用者也能透過 LiveKit 從手機或電腦與分身進行視訊通話。專案提供緊急停止開關、可設定的封鎖應用程式清單與 token 驗證，目前僅支援 macOS，需備妥 LiveKit Cloud、Anam 與 Anthropic 的 API 金鑰，並以 uv 安裝相依套件。",
+  "brief_source": "175230daef8e598d",
+  "written_at": "2026-12-25T02:20:47.936459+00:00"
  },
  "e2ac2bbbec19352d": {
   "brief": "ai-motion-studio 是 @GMIDave 維護的 GitHub 開源專案，定位為一站式 AI 動態圖形與 3D 工作室工具包，整理了 38 款影片、3D、CAD、語音與音訊工具。專案希望讓 Codex、Claude Code 或 Cursor 等程式開發代理，成為涵蓋動態圖形、3D、VFX、剪輯與音訊的製作流程。作者未將 38 個體積龐大且授權混雜的儲存庫直接打包，而是提供單一的控制平面，包含代理路由規則（AGENTS.md 與 CLAUDE.md）、6 項獨立技能，以及可依設定檔分階段安裝的模組化安裝程式（setup/install.sh）。專案另附 HyperFrames、Remotion、Three.js、Manim 等入門範本，以及用於母帶處理與自動字幕等的製作流程腳本。截至擷取時，該儲存庫有 236 顆星、26 個 fork。",

@@ -159,6 +159,11 @@
   "brief_source": "bf194a12ba12ed15",
   "written_at": "2026-12-16T04:12:00.312400+00:00"
  },
+ "54e73d511dd5637f": {
+  "brief": "Madison 是 zernio-dev 在 GitHub 上發布的開源 AI 代理，用於處理 Google 與 Meta 廣告，採用 Apache-2.0 授權。儲存庫主題標籤包含 claude、mcp、google-ads、meta-ads 與 self-hosted 等，目前共有 10 筆提交。README 提供雲端試用，也可用一行指令自行架設。使用者可將提示詞貼進 Claude Code、Codex 或 Gemini CLI，由代理依照 AGENTS.md 的步驟安裝並設定 Madison。",
+  "brief_source": "5b235057959a0da6",
+  "written_at": "2026-12-25T02:20:47.936459+00:00"
+ },
  "551632e0f72aebf3": {
   "brief": "建置與部署 AI 模型的團隊，其資產分散在資料湖、特徵儲存庫、模型登錄庫、筆記本與團隊維基等處，導致資料科學家耗費數日尋找可信資料，也常重複建立既有的特徵與評估。這種分散也使治理審查困難，風險與合規人員難以追溯模型的訓練資料、評估方式、核准者與預測所用的模型版本。Amazon 宣布 SageMaker AI 現已整合 AWS Glue Data Catalog 與 AWS Context，啟用後會自動將模型、特徵群組、評估器與資料集編入 Glue Data Catalog，並提供從來源資料經訓練到部署的血緣。使用者可在 SageMaker AI Studio 中探索 AI 資產、確認其建置方式並加以重用；連接 AWS Context 後，資料科學家、ML 工程師與其 AI 代理還能依業務意義搜尋資產，並將任一模型追溯至來源資料。",
   "brief_source": "f5567b4af268f320",
@@ -478,6 +483,11 @@
   "brief": "trj-protocol（Task · Report · Journal）是一個輕量的專案控制元件，用來打造自己的代理式工作流程框架。它以 3 份純 Markdown 契約與強制性的 Stop hook，將單一聊天協調者（Claude、Antigravity）與多個平行的終端機代理（Claude Code、Cursor、Codex）串接起來。與 Claude、Cursor 或 Antigravity 內建的記憶與自動壓縮，以及需要向量資料庫與嵌入的 RAG 方案不同，它採取不使用 RAG 的確定性做法，讓所有代理共用任務、執行報告與依時間排序的日誌。SessionStart 時只注入最新的日誌條目並記錄 git 狀態；Stop 時若 git 檔案有變更但 JOURNAL.md 未更新，便會阻擋結束，且透過 stop_hook_active 檢查，不會連續阻擋兩次。專案另提供 examples/001-auth-timeout/ 範例，以及 trj.json 與 llms.txt 供 AI 代理快速讀取。",
   "brief_source": "274f790e3828e689",
   "written_at": "2026-12-13T04:09:32.549094+00:00"
+ },
+ "5ef94215163dd102": {
+  "brief": "這項研究探討如何在將結構化資料接入 LLM 時，提升其事實正確性。結構化資料是向 LLM 注入知識的重要方式，適用於一般知識到專業或專有領域，但 LLM 容易產生幻覺或錯誤回答，這仍是尚未解決的挑戰。研究提出一種方法，把結構化資料轉述為較長的上下文段落後再提供給 LLM。方法特別著重產生精密的對抗式段落，以增強 LLM 抵抗幻覺的能力，並協助找出現有解決方案中的事實錯誤。",
+  "brief_source": "20ac3b251dc1c4a3",
+  "written_at": "2026-12-25T02:20:47.936459+00:00"
  },
  "5f23c3b094b26fc2": {
   "brief": "System One 模型（SOM）只需一次呼叫，就能針對一段文字的提問給出型別明確的答案，例如是或否、類別標籤或機率。TypeSafe 的託管 SOM Jev 於 2026 年 9 月 15 日發布，數週內即出現開源 SOM，可用於資料往往不得離開機構內部的受監管領域。作者以相同題目與固定問題，在 13 個核心資料集（27,740 筆計分項目）上比較八個 SOM，涵蓋稅法、合約、保險保單、隱私政策、FDA 召回、藥物安全監視、生醫文獻、央行溝通與提示詞注入。兩個開源 27B SOM（Decider 與 InnerJev）的整體 AUROC 與 Jev 相當，第三個 27B 與兩個 9B 模型落後 0.019 至 0.028，兩個小於 1B 的模型平均 AUROC 為 0.63 與 0.69。在重複請求中，Jev 的是否標籤在 29,738 次中變動 314 次（1.06%），而所有本地 SOM 的標籤皆維持不變；作者結論是，在具備必要 GPU 容量的前提下，本地執行 9B 至 27B 的開源 SOM 可用於受監管與敏感文本。",
