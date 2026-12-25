@@ -836,22 +836,6 @@
     .catchup-toggle:hover {
       background: color-mix(in srgb, var(--accent) 12%, transparent);
     }
-    .pool-toggle {
-      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
-      background: transparent;
-      color: var(--accent);
-      font: inherit;
-      font-size: .875rem;
-      border-radius: 999px;
-      padding: 0.08rem 0.55rem;
-      cursor: pointer;
-    }
-    .pool-toggle:hover {
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
-    }
-    #list.pool-fold:not(.pool-open) > article.folded-card {
-      display: none;
-    }
     .catchup-dismiss {
       position: relative;
       margin-left: auto;
@@ -1223,10 +1207,6 @@
     .end-marker-title { font-family:var(--font-display);
       font-size:1.2rem; flex-shrink:0; }
     .end-marker-sub { color:var(--muted); }
-    /* Inline signup under the finish line: centered with it, one quiet step
-       below the "caught up" statement (web/subscribe-inline.js). */
-    .end-marker .subscribe-inline { margin:.35rem auto 0; max-width:30rem; text-align:center; }
-    .end-marker .subscribe-inline-row { text-align:left; }
     .state { border:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
       border-radius: var(--radius-control); }
     @media (max-width:640px) {
@@ -1410,14 +1390,12 @@
       .trust-banner-dismiss { min-width: 40px; min-height: 40px; margin-block: -10px; margin-right: -10px; }
       .catchup-dismiss::after,
       .trust-banner-dismiss::after { inset: 0; }
-      .pool-toggle,
       .catchup-toggle { position: relative; min-height: 32px; margin-block: -4px; }
-      .pool-toggle::after,
       .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
     }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261225-menu" />
-  <link rel="stylesheet" href="/home-sections.css?v=20261225-search" />
+  <link rel="stylesheet" href="/front-page.css?v=20261225-list" />
+  <link rel="stylesheet" href="/home-sections.css?v=20261225-list" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
@@ -1437,7 +1415,6 @@
 
       <section class="feed-hero">
         <h2 class="feed-title">{{t:hero.title}}</h2>
-        <p class="feed-deck">{{t:hero.deck}}</p>
         <p id="meta">{{t:hero.meta}}</p>
       </section>
 
@@ -1462,6 +1439,7 @@
     <section id="watchHome" class="watch-home" aria-label="{{t:watch.label}}" hidden></section>
     <p id="feedStatus" class="visually-hidden" role="status"></p>
     <div id="searchTopics" hidden></div>
+    <div class="home-main">
     <section id="list" tabindex="-1" aria-label="{{t:feed.listLabel}}">
       <!-- feed-seed:start -->
       <!-- feed-seed:end -->
@@ -1482,6 +1460,14 @@
         </ul>
       </noscript>
     </section>
+    <aside class="home-rail" aria-label="{{t:rail.label}}">
+      <div data-home-lesson hidden></div>
+      <div class="subscribe-cta home-mail">
+        <h2>{{t:rail.mailTitle}}</h2>
+        <a class="home-mail-btn" href="{{href:/subscribe}}" data-subscribe-channel="email" data-subscribe-placement="feed_rail" data-subscribe-inline>{{t:rail.mailCta}}</a>
+      </div>
+    </aside>
+    </div>
 
     <div id="homeSections">
       <!-- sections-seed:start -->
@@ -2013,6 +1999,9 @@
     // Front-page briefs the reader has opened, by item key. Cards render their
     // open state from this, so a feed refresh or lens round trip keeps them open.
     const openBriefKeys = new Set();
+    // The one open row of the short list: undefined until the reader opens or
+    // closes a row (then the first story is open), null when they closed it.
+    let openRowKey;
 
     function getVisibleCards() {
       const list = document.getElementById('list');
@@ -2102,7 +2091,7 @@
         } else if (e.key === 'o' || e.key === 'Enter') {
           if (!selectedItemKey) return;
           // Enter on a focused control is that control's own action (a
-          // front-page headline opens its brief); `o` always opens the article.
+          // row's headline opens the row); `o` always opens the article.
           if (e.key === 'Enter' && target?.closest?.('a[href], button, summary')) return;
           const cards = getVisibleCards();
           const current = cards.find((c) => c.dataset.itemKey === selectedItemKey);
@@ -2440,20 +2429,25 @@
       setSelectedLabels(labels.length ? labels.filter((l) => l !== ALL_VIEW_LABEL) : fallbackLabels);
     }
 
-    function syncUrlFromFilters() {
+    // The query of a feed view: the labels it filters on (none is All) and the
+    // date range on screen.
+    function viewQuery(labels) {
       const p = new URLSearchParams();
-      if (viewState === 'saved') p.set('view', 'saved');
-      if (searchQueryState.trim()) p.set('q', searchQueryState.trim());
-      const labels = getSelectedLabels();
       for (const l of labels.length ? labels : [ALL_VIEW_LABEL]) p.append('label', l);
-
       if (customRangeState.from || customRangeState.to) {
         if (customRangeState.from) p.set('from', customRangeState.from);
         if (customRangeState.to) p.set('to', customRangeState.to);
       } else if (presetDaysState !== '1') {
         p.set('days', presetDaysState);
       }
+      return p;
+    }
 
+    function syncUrlFromFilters() {
+      const p = new URLSearchParams();
+      if (viewState === 'saved') p.set('view', 'saved');
+      if (searchQueryState.trim()) p.set('q', searchQueryState.trim());
+      for (const [name, value] of viewQuery(getSelectedLabels())) p.append(name, value);
       if (limitState !== '200') p.set('limit', limitState);
 
       const qs = p.toString();
@@ -2593,7 +2587,13 @@
       select.style.width = `${Math.ceil(selectMeasure.measureText(text).width + chrome) + 1}px`;
     }
 
+    // The view bar shows once the reader has left the short list: another view,
+    // a date range, a search or Saved. front-page.css reads the attribute.
     function syncViewControls() {
+      const home = onHomeDefaultView();
+      // The bar goes away with the control the reader just used, so the list takes the focus.
+      if (home && document.activeElement?.closest('.controls-bar')) document.getElementById('list').focus({ preventScroll: true });
+      document.documentElement.toggleAttribute('data-feed-browse', !home);
       const model = viewControlsModel(currentViewKey(), feedCache.labelCounts, Object.keys(savedItemsState).length);
       for (const tab of model.tabs) {
         const btn = document.querySelector(`#sections button[data-view="${tab.key}"]`);
@@ -2870,10 +2870,10 @@
       };
     }
 
-    // eventType is `click` or `brief_open`. Only `click` feeds auto_tune.py's
-    // per-source CTR; opening a brief in place is not a visit to the source.
+    // eventType is `click`, `row_open` or `brief_open`. Only `click` feeds
+    // auto_tune.py's per-source CTR; opening a story in place is not a visit to the source.
     function trackItemLink(a, eventType) {
-      posthogCapture(eventType, { ...itemLinkFields(a), url: a.getAttribute('href') || null });
+      posthogCapture(eventType, { ...itemLinkFields(a), url: a.getAttribute('href') || a.dataset.url || null });
     }
 
     // Open briefs by item key: the link fields and when the brief was opened
@@ -2897,7 +2897,7 @@
       if (!key) return;
       if (open) {
         trackItemLink(a, 'brief_open');
-        briefOpenedAt.set(key, { fields: { ...itemLinkFields(a), url: a.getAttribute('href') || null }, start: performance.now() });
+        briefOpenedAt.set(key, { fields: { ...itemLinkFields(a), url: a.getAttribute('href') || a.dataset.url || null }, start: performance.now() });
         return;
       }
       const entry = briefOpenedAt.get(key);
@@ -3036,16 +3036,43 @@
     window.addEventListener('pagehide', flushImpressions);
 
     // Returns whether the brief is now open.
-    function toggleBrief(link) {
-      const key = link.closest('article[data-item-key]')?.dataset.itemKey;
-      const panel = document.getElementById(link.getAttribute('aria-controls') || '');
+    function toggleBrief(button) {
+      const key = button.closest('article[data-item-key]')?.dataset.itemKey;
+      const panel = document.getElementById(button.getAttribute('aria-controls') || '');
       if (!key || !panel) return false;
-      const open = link.getAttribute('aria-expanded') !== 'true';
+      const open = button.getAttribute('aria-expanded') !== 'true';
       if (open) openBriefKeys.add(key);
       else openBriefKeys.delete(key);
-      link.setAttribute('aria-expanded', open ? 'true' : 'false');
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
       panel.hidden = !open;
       return open;
+    }
+
+    // Opens a row of the short list and closes the one that was open, or closes
+    // the row itself. The row the reader pressed stays where it is on screen
+    // when a longer one above it closes. Returns whether the row is open now.
+    function toggleRow(card) {
+      const top = card.getBoundingClientRect().top;
+      const open = !card.classList.contains('is-open');
+      openRowKey = open ? card.dataset.itemKey : null;
+      for (const row of document.querySelectorAll('#list > article.story-row')) {
+        const on = open && row === card;
+        if (!on) {
+          const brief = row.querySelector('button[data-brief-toggle][aria-expanded="true"]');
+          if (brief) trackBriefToggle(brief, toggleBrief(brief));
+        }
+        row.classList.toggle('is-open', on);
+        row.querySelector('a[data-row-toggle]').setAttribute('aria-expanded', on ? 'true' : 'false');
+        row.querySelector('.row-panel').hidden = !on;
+      }
+      window.scrollBy(0, card.getBoundingClientRect().top - top);
+      return open;
+    }
+
+    // A row toggle as the click and the Space key both run it.
+    function pressRow(link) {
+      const card = link.closest('article[data-item-key]');
+      if (toggleRow(card)) trackItemLink(link, 'row_open');
     }
 
     // Source slug -> display_name from config/sources/*.yaml, embedded by
@@ -3296,20 +3323,6 @@
       overflow: t('slot.overflow'),
     };
 
-    // Front-page kickers read like a newspaper section, not like the pipeline's
-    // slot names. The judge category is the reader-facing subject; fall back to
-    // the slot label when an item is unjudged. Releases never lead the front
-    // page, so release_note is intentionally absent.
-    const FRONT_PAGE_CATEGORY_LABELS = {
-      agent_engineering: t('category.agent_engineering'),
-      inference_serving: t('category.inference_serving'),
-      evaluation_reliability: t('category.evaluation_reliability'),
-      research_method: t('category.research_method'),
-      frontier_product: t('category.frontier_product'),
-      business_policy: t('category.business_policy'),
-      off_topic: t('category.off_topic'),
-    };
-
     // Deterministic stand-in for the editorial why line: states the measurable
     // ranking reasons (matched topics, slot, freshness, score) so every card
     // carries a visible rationale. Pure - pinned against
@@ -3403,9 +3416,6 @@
       return looksLikeKeywordList(s) ? '' : s;
     }
 
-    // frontPage: '' (ledger card), 'lead', 'second', or 'pair' - the front-page
-    // layout's top stories (see renderFeedList). Same markup and controls;
-    // only a kicker replaces the rank column so CSS can set it as a column.
     // A card the translator skipped shows in English on a translated page. The
     // attribute tells browsers and screen readers; the tag tells the reader.
     function languageMarks(it) {
@@ -3416,26 +3426,8 @@
       };
     }
 
-    // The chevron shares an unbreakable run with the headline's last word, so
-    // it never wraps onto a line by itself. A word joiner does not hold an
-    // inline-block in Chrome. Titles without spaces (Chinese) glue only their
-    // last two characters, which keeps the rest of the headline wrappable.
-    // A cue ("Summary") rides in the same run, before the chevron, so readers
-    // can see the headline opens a brief. It is aria-hidden: the link's name
-    // stays the headline, and aria-expanded already says it toggles.
-    function titleWithChevronHtml(plainTitle, cue = '') {
-      const text = String(plainTitle).trim();
-      const cut = text.search(/\S+$/);
-      let tail = cut >= 0 ? text.slice(cut) : '';
-      const chars = Array.from(tail);
-      if (chars.length > 12) tail = chars.slice(-2).join('');
-      const head = text.slice(0, text.length - tail.length);
-      const chev = '<span class="brief-chev" aria-hidden="true"></span>';
-      const end = cue ? `<span class="brief-cue" aria-hidden="true">${esc(cue)}${chev}</span>` : chev;
-      return `${esc(head)}<span class="brief-tail">${esc(tail)}${end}</span>`;
-    }
-
-    function cardHtml(it, { rank = null, runId = '', hideable = true, frontPage = '', folded = false } = {}) {
+    // row: a line of the short list, which opens in place, instead of a card.
+    function cardHtml(it, { rank = null, runId = '', hideable = true, row = false, open = false } = {}) {
       const key = itemKey(it);
       const rawTitle = String(it.title || t('card.untitled'));
       const title = esc(trimTitleSuffix(rawTitle, it.source, it.url));
@@ -3471,11 +3463,8 @@
       if (echoesTitle(it.title, summaryRaw0)) summaryRaw = '';
       // The excerpt is the article's own English text: never put it under a
       // translated headline.
-      if (!summaryRaw && frontPage === 'lead' && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);
+      if (!summaryRaw && row && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);
       const summary = esc(summaryRaw);
-      // The brief's stories carry their one-line why; elsewhere only an
-      // opinion shows its summary, because its headline is the post's first words.
-      const summaryClass = frontPage ? 'why' : isOpinion ? 'opinion-summary' : '';
       const published = fmtCardDate(it.published || it.first_seen || it.last_seen);
       const watchDuration = fmtWatchDuration(it.duration_s);
       const whyRaw = whyItMattersText(it);
@@ -3523,48 +3512,14 @@
       const isReleaseRow = type === 'release' && (!summaryRaw || isGenericReleaseNotes(summaryRaw));
       // mqdefault (320x180) is the 16:9 still every video has. The headline is
       // the link a keyboard or screen reader reaches, so the still is a second
-      // link for the pointer only. The lead's still is on the first screen, so
-      // it is not lazy.
+      // link for the pointer only.
       const videoId = youtubeVideoId(it.url);
-      const thumbImg = `<img src="https://i.ytimg.com/vi/${videoId}/mqdefault.jpg" alt="" width="320" height="180"${frontPage === 'lead' ? '' : ' loading="lazy"'} decoding="async">`;
+      const thumbImg = `<img src="https://i.ytimg.com/vi/${videoId}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">`;
       const thumb = videoId
         ? `<a class="card-thumb" href="${href}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${thumbImg}</a>`
         : '';
-      // Only the five front-page stories carry a brief: there the headline
-      // opens it in place, and everywhere else the headline is a plain link.
-      const brief = (frontPage === 'lead' || frontPage === 'second') && rank !== null && !isOpinion ? String(it.brief || '').trim() : '';
-      const briefId = brief ? `fp-brief-${rank}` : '';
-      const briefOpen = !!brief && openBriefKeys.has(key);
-      const articleClass = [sourceCount >= 3 ? 'big-story' : '', hidden ? 'card-hidden' : '', isReleaseRow ? 'release-row' : '', thumb ? 'has-thumb' : '', folded ? 'folded-card' : '', frontPage ? `fp-${frontPage}` : ''].filter(Boolean).join(' ');
-      // An opinion lead's kicker already reads "Opinion"; a second badge would repeat it.
-      const showTypeBadge = type !== 'news' && !(isOpinion && frontPage === 'lead');
-      const kicker = isOpinion ? typeLabel
-        : (FRONT_PAGE_CATEGORY_LABELS[String(it.judge_category || '').toLowerCase()]
-          || SLOT_LABELS[it.slot]
-          || (type !== 'news' ? typeLabel : t('tabs.news')));
-      return `
-        <article${articleClass ? ` class="${articleClass}"` : ''} data-item-key="${itemId}">
-          ${rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${String(rank).padStart(2, '0')}</span>` : ''}
-          <div class="card-main">
-            <div class="card-text">
-              ${frontPage === 'lead' ? `<p class="fp-kicker">${esc(kicker)}</p>` : ''}
-              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}"${briefId ? ` data-brief-toggle aria-controls="${briefId}" aria-expanded="${briefOpen ? 'true' : 'false'}"` : ''}>${briefId ? titleWithChevronHtml(trimTitleSuffix(rawTitle, it.source, it.url), t('card.briefCue')) : title}</a></h3>
-              ${summary && summaryClass ? `<p class="${summaryClass}"${enAttr}>${summary}</p>` : ''}
-              ${briefId ? `<div class="card-brief" id="${briefId}"${briefOpen ? '' : ' hidden'}>
-                <p>${esc(brief)}</p>
-                <a href="${href}" target="_blank" rel="noopener" data-track="item-link" data-brief-source data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${esc(t('card.briefOriginal'))}<span aria-hidden="true">&nbsp;↗</span></a>
-              </div>` : ''}
-            </div>
-          </div>
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="card-byline${authorBio ? ' has-bio' : ''}"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${authorBio ? `<span class="src-bio">${esc(authorBio)}</span> ` : ''}${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
-              ${watchDuration ? `<span class="badge badge-watch">${esc(watchDuration)}</span>` : ''}
-              ${showTypeBadge ? `<span class="badge">${typeLabel}</span>` : ''}
-              ${languageTag}
-              ${isNew ? `<span class="badge badge-new">${esc(t('card.new'))}</span>` : ''}
-              ${storylineBadge}
-            </div>
+      const linkData = `data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}"`;
+      const actions = `
             <div class="card-actions">
               <button type="button" class="save-btn" data-save-id="${itemId}" aria-pressed="${saved ? 'true' : 'false'}" aria-label="${esc(saved ? t('card.unsave') : t('card.save'))}" title="${esc(saved ? t('card.unsave') : t('card.save'))}"><span class="ico ico-star" aria-hidden="true"></span></button>
               <span class="share-wrap"><button type="button" class="share-btn" data-share-id="${itemId}" aria-label="${esc(t('card.shareLabel'))}" title="${esc(t('card.shareTitle'))}"><span class="ico ico-share" aria-hidden="true"></span></button><span class="share-note" role="status"></span></span>
@@ -3585,7 +3540,62 @@
                   <div class="fb-row ${fbActive ? 'fb-has-voted' : ''}"><span class="fb-label">${fbActive ? FEEDBACK_THANKS : ''}</span><div class="fb-actions">${fbButtons}</div></div>
                 </div>
               </details>
+            </div>`;
+      const typeBadge = type !== 'news' ? `<span class="badge">${typeLabel}</span>` : '';
+      const watchBadge = watchDuration ? `<span class="badge badge-watch">${esc(watchDuration)}</span>` : '';
+      const newBadge = isNew ? `<span class="badge badge-new">${esc(t('card.new'))}</span>` : '';
+      const rankNo = rank !== null ? `<span class="rank-no"${isClimbing ? ` title="${esc(t('card.climbingTitle', { prev: prevRank, last: lastRank }))}"` : ''} aria-label="${esc(rankLabel)}">${row ? rank : String(rank).padStart(2, '0')}</span>` : '';
+      if (row) {
+        const brief = isOpinion ? '' : String(it.brief || '').trim();
+        const briefOpen = !!brief && openBriefKeys.has(key);
+        const rowClass = ['story-row', open ? 'is-open' : '', hidden ? 'card-hidden' : ''].filter(Boolean).join(' ');
+        // The headline of an opinion is someone's words, so its row says so; any
+        // other type waits in the panel. A dot goes with its line break.
+        const byline = [
+          newBadge,
+          isOpinion ? typeBadge : '',
+          `<span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span>`,
+          published ? `<span class="when">${esc(published)}</span>` : '',
+        ].filter(Boolean).join('<span class="meta-sep"> </span>');
+        return `
+        <article class="${rowClass}" data-item-key="${itemId}">
+          ${rankNo}
+          <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" ${linkData} data-title="${title}" data-row-toggle aria-controls="row-${rank}" aria-expanded="${open ? 'true' : 'false'}">${title}</a></h3>
+          <p class="row-by">${byline}</p>
+          <span class="row-chev" aria-hidden="true"></span>
+          <div class="row-panel" id="row-${rank}"${open ? '' : ' hidden'}>
+            ${thumb}
+            ${authorBio ? `<p class="src-bio">${esc(authorBio)}</p>` : ''}
+            ${summary ? `<p class="why"${enAttr}>${summary}</p>` : ''}
+            ${brief ? `<div class="card-brief" id="row-brief-${rank}"${briefOpen ? '' : ' hidden'}><p>${esc(brief)}</p></div>` : ''}
+            <div class="row-actions">
+              <a class="row-source" href="${href}" target="_blank" rel="noopener" data-track="item-link" data-brief-source ${linkData} data-title="${title}">${esc(t('card.briefOriginal'))}</a>
+              ${brief ? `<button type="button" class="row-brief" data-brief-toggle ${linkData} data-url="${href}" aria-controls="row-brief-${rank}" aria-expanded="${briefOpen ? 'true' : 'false'}">${esc(t('card.briefCue'))}</button>` : ''}${actions}
+              ${isOpinion ? '' : typeBadge}${watchBadge}${languageTag}${storylineBadge}
             </div>
+          </div>
+        </article>`;
+      }
+      const articleClass = [sourceCount >= 3 ? 'big-story' : '', hidden ? 'card-hidden' : '', isReleaseRow ? 'release-row' : '', thumb ? 'has-thumb' : ''].filter(Boolean).join(' ');
+      return `
+        <article${articleClass ? ` class="${articleClass}"` : ''} data-item-key="${itemId}">
+          ${rankNo}
+          <div class="card-main">
+            <div class="card-text">
+              <h3><a href="${href}"${enAttr} target="_blank" rel="noopener" data-track="item-link" data-item-id="${itemId}" data-source="${sourceSlug}" data-rank="${rank ?? ''}" data-run-id="${itemRunId}" data-title="${title}">${title}</a></h3>
+              ${isOpinion && summary ? `<p class="opinion-summary"${enAttr}>${summary}</p>` : ''}
+            </div>
+          </div>
+          <div class="card-top">
+            <div class="card-meta">
+              <span class="card-byline${authorBio ? ' has-bio' : ''}"><span class="src"${authorHandle ? ` title="${esc(authorHandle)}"` : ''}>${source}</span> ${authorBio ? `<span class="src-bio">${esc(authorBio)}</span> ` : ''}${published ? `<span class="when">${esc(published)}</span>` : ''}</span>
+              ${watchBadge}
+              ${typeBadge}
+              ${languageTag}
+              ${newBadge}
+              ${storylineBadge}
+            </div>
+            ${actions}
           </div>
           ${thumb}
         </article>`;
@@ -3964,7 +3974,6 @@
     // coverage first, then the feed's own ranking.
     const CATCHUP_DISMISS_KEY = 'ai_feed_catchup_dismissed';
     const CATCHUP_OPEN_KEY = 'ai_feed_catchup_open';
-    const POOL_OPEN_KEY = 'ai_feed_pool_open';
     let catchupViewCaptured = false;
 
     function isCatchupDismissed() {
@@ -3986,20 +3995,6 @@
     function setCatchupOpen(open) {
       try {
         sessionStorage.setItem(CATCHUP_OPEN_KEY, open ? '1' : '0');
-      } catch {}
-    }
-
-    function isPoolOpen() {
-      try {
-        return sessionStorage.getItem(POOL_OPEN_KEY) === '1';
-      } catch {
-        return false;
-      }
-    }
-
-    function setPoolOpen(open) {
-      try {
-        sessionStorage.setItem(POOL_OPEN_KEY, open ? '1' : '0');
       } catch {}
     }
 
@@ -4161,35 +4156,16 @@
       return keys[presetDaysState] ? t(keys[presetDaysState]) : '';
     }
 
-    // briefCount: the front page's story count, which the finish line names.
-    function endMarkerHtml(overflowCount = 0, briefCount = 0) {
-      const rangeLabel = presetRangeLabel();
-      const overflowNote = overflowCount > 0
-        ? t(overflowCount === 1 ? 'end.overflowOne' : 'end.overflowMany', { n: overflowCount, heading: t('pool.moreFrom', { range: rangeLabel || t('end.thisWindow') }) })
-        : '';
-      let sub = t('end.subNone');
-      if (briefCount > 0) sub = t('end.subBrief', { n: briefCount });
-      else if (overflowCount > 0) sub = t('end.subOverflow', { note: overflowNote });
-      else if (rangeLabel) sub = t('end.subRange', { range: rangeLabel });
-      return `
-        <div class="end-marker" data-brief-end>
-          <div class="end-marker-title">✓ ${esc(overflowCount > 0 ? t('end.caughtBrief') : t('end.caughtAll'))}</div>
-          <div class="end-marker-sub">${esc(sub)}</div>
-          <a class="end-marker-cta" href="${esc(localHref('/subscribe'))}" data-subscribe-channel="email" data-subscribe-placement="feed_finish" data-subscribe-inline>${esc(t('end.cta'))}</a>
-        </div>`;
+    function endMarkerHtml() {
+      return `<p class="end-marker" data-brief-end>✓ ${esc(t('end.caughtAll'))}</p>`;
     }
 
-    function truncatedMarkerHtml(totalItems, shownItems) {
-      // Past 24h is the default range, so "narrow the range" is only useful
-      // advice when the reader has actually widened past it.
-      const advice = presetDaysState === '1' && !customRangeState.from && !customRangeState.to
-        ? t('end.adviceDefault')
-        : t('end.adviceWide');
-      return `
-        <div class="end-marker">
-          <div class="end-marker-title">${esc(t('end.truncatedTitle', { shown: shownItems, total: totalItems }))}</div>
-          <div class="end-marker-sub">${esc(advice)}</div>
-        </div>`;
+    // The way from the short list to every story of the window, where the view
+    // tabs, the date range and the search are. A real link, so Back returns.
+    function moreStoriesHtml(count) {
+      const range = presetRangeLabel() || t('end.thisWindow');
+      const text = t(count === 1 ? 'list.moreOne' : 'list.moreMany', { n: count, range });
+      return `<p class="more-stories" data-brief-end><a href="${esc(localHref('/'))}?${esc(viewQuery([]).toString())}">${esc(text)}</a></p>`;
     }
 
     // Reader's hidden-items manager. Shows how many stories are hidden in the
@@ -4232,23 +4208,9 @@
       return cards;
     }
 
-    // Front page: "Today in 30 seconds" sets the Brief's first five stories as
-    // numbered statements with a rail beside them, then "The rest of the
-    // brief" runs as rows to its last story, the twelfth at most. Cards stay direct children of
-    // #list so selection, swipe, focus restore and feedback handlers are
-    // untouched. Four stories is the quiet-day floor; below that the ledger
-    // is clearer.
-    const FRONT_PAGE_STORIES = 5;
-    const FRONT_PAGE_MIN_STORIES = 4;
-    // The finishable brief ends here; later stories join the collapsed pool.
+    // The Brief is a short list of at most twelve rows; every later story is
+    // one link away, in the All view.
     const BRIEF_STORIES = 12;
-
-    // Rank 1 is the lead, ranks 2-5 the rest of the five, ranks 6-12 rows.
-    function frontPageRole(index) {
-      if (index === 0) return 'lead';
-      if (index < FRONT_PAGE_STORIES) return 'second';
-      return index < BRIEF_STORIES ? 'row' : '';
-    }
 
     // The stories before the first card that holds no place in the brief. On
     // the 24-hour Brief that is the first `ranked` card (lib/reader-order.js:
@@ -4261,33 +4223,14 @@
       return end >= 0 ? end : visible.length;
     }
 
-    // How the visible stories split on the Brief lens: whether they open as a
-    // front page, and where the fold starts. The brief ends at BRIEF_STORIES,
-    // or sooner where its places end, and the stories after it sit under the
-    // fold. Search and the other views never fold.
+    // Whether the visible stories show as the short list, and how many of them
+    // do. Search and the other views show every story as a card, and so does a
+    // Brief in which no story holds a place.
     function briefLayout(visible, briefLens) {
-      const places = briefLens ? briefPlaces(visible) : visible.length;
-      const frontPage = briefLens && places >= FRONT_PAGE_MIN_STORIES;
-      const overflowStart = frontPage ? Math.min(places, BRIEF_STORIES) : places;
-      const overflowCount = briefLens && overflowStart > 0 ? visible.length - overflowStart : 0;
-      return { frontPage, overflowStart, overflowCount };
-    }
-
-    // The rail beside the five: today's lesson (filled by
-    // web/home-sections.js), the latest daily recap and the email signup.
-    function frontPageRailHtml() {
-      return `
-        <aside class="fp-rail" aria-label="${esc(t('rail.label'))}">
-          <div class="fp-rail-in">
-            <div class="fp-lesson" data-home-lesson hidden></div>
-            <a class="fp-recap" href="${esc(localHref('/daily'))}">${esc(t('rail.recap'))}</a>
-            <div class="subscribe-cta fp-mail">
-              <p class="fp-mail-t">${esc(t('rail.mailTitle'))}</p>
-              <p class="fp-mail-s">${esc(t('rail.mailSub'))}</p>
-              <a class="fp-mail-btn" href="${esc(localHref('/subscribe'))}" data-subscribe-channel="email" data-subscribe-placement="feed_rail" data-subscribe-inline>${esc(t('rail.mailCta'))}</a>
-            </div>
-          </div>
-        </aside>`;
+      const places = briefLens ? briefPlaces(visible) : 0;
+      return places > 0
+        ? { shortList: true, shown: Math.min(places, BRIEF_STORIES) }
+        : { shortList: false, shown: visible.length };
     }
 
     // The row of problems and the lesson show on the default view only:
@@ -4299,52 +4242,6 @@
         && !customRangeState.from
         && !customRangeState.to
         && !searchQueryState.trim();
-    }
-
-    function frontPageEditionName(date) {
-      const hour = date.getHours();
-      if (hour >= 5 && hour < 12) return t('fp.editionMorning');
-      if (hour >= 12 && hour < 17) return t('fp.editionAfternoon');
-      if (hour >= 17 && hour < 21) return t('fp.editionEvening');
-      return t('fp.editionLate');
-    }
-
-    // Section headings in the style of a paper's section fronts: a bold
-    // title on the left, one quiet line of context on the right.
-    function frontPageEditionHtml(latestRunAt) {
-      const at = latestRunAt ? new Date(latestRunAt) : new Date();
-      const date = at.toLocaleDateString(t('format.dateLocale'), { weekday: 'long', month: 'short', day: 'numeric' });
-      return `
-        <div class="fp-head">
-          <h2>${esc(t('fp.title'))}</h2>
-          <span class="fp-head-meta">${esc(date)}&ensp;·&ensp;${frontPageEditionName(at)}</span>
-        </div>`;
-    }
-
-    function frontPageRuleHtml(remaining) {
-      return `
-        <div class="fp-head fp-head-more fp-head-rest">
-          <h2>${esc(t('fp.rest'))}</h2>
-          <span class="fp-head-meta">${esc(t(remaining === 1 ? 'fp.moreOne' : 'fp.moreMany', { n: remaining }))}</span>
-        </div>`;
-    }
-
-    // Every story after the brief is still admitted for the window,
-    // so it continues below this fold instead of disappearing.
-    function poolToggleLabel(open, remaining, where) {
-      const one = remaining === 1;
-      const key = open ? (one ? 'pool.hideOne' : 'pool.hideMany') : (one ? 'pool.showOne' : 'pool.showMany');
-      return t(key, { n: remaining, range: where });
-    }
-
-    function poolMarkerHtml(remaining, open, rangeLabel) {
-      const where = rangeLabel || t('end.thisWindow');
-      return `
-        <div class="fp-head fp-head-more pool-marker">
-          <h2>${esc(t('pool.moreFrom', { range: where }))}</h2>
-          <span class="fp-head-meta">${esc(t(remaining === 1 ? 'fp.moreOne' : 'fp.moreMany', { n: remaining }))}</span>
-          <button type="button" class="pool-toggle" data-pool-toggle="1" data-pool-remaining="${remaining}" data-pool-range="${esc(where)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="list" aria-label="${esc(poolToggleLabel(open, remaining, where))}">${esc(open ? t('common.hide') : t('common.show'))}</button>
-        </div>`;
     }
 
     // Stories the search left on screen, for the topics block above the list.
@@ -4367,10 +4264,10 @@
         if (showHiddenState || !hidden) visible.push(it);
       }
       searchMatches = visible.length;
-      // The editorial caps split the window into a mixed, finishable brief
-      // and the rest of the admitted pool. The rest stays expandable; it is
-      // never dropped. Search and the firehose views show everything.
-      const { frontPage, overflowStart, overflowCount } = briefLayout(visible, !q && activeSection() === 'brief');
+      const home = onHomeDefaultView();
+      const briefLens = !q && activeSection() === 'brief';
+      const { shortList, shown } = briefLayout(visible, briefLens);
+      const moreCount = shortList ? visible.length - shown + (hasMore ? Math.max(0, totalItems - items.length) : 0) : 0;
 
       // Reader-facing summary line: stories + recency, not pipeline jargon.
       const latestRunAt = runs.reduce((acc, r) => {
@@ -4392,11 +4289,13 @@
         : t(totalItems === 1 ? 'meta.storiesOne' : 'meta.storiesMany', { n: items.length });
       const countText = q
         ? t('meta.filtered', { n: visible.length, total: items.length })
-        : overflowCount > 0
-          ? t('meta.overflow', { top: overflowStart, more: overflowCount, range: rangeLabel || t('end.thisWindow') })
+        : moreCount > 0
+          ? t('meta.overflow', { top: shown, more: moreCount, range: rangeLabel || t('end.thisWindow') })
           : (rangeLabel ? t('meta.withRange', { count: storiesText, range: rangeLabel }) : storiesText);
       const hiddenNote = hiddenInView > 0 ? ` · ${t('meta.hidden', { n: hiddenInView })}` : '';
-      setMetaLine(`${countText}${newNote}${labelNote}${hiddenNote}`, liveCueParts());
+      const day = new Date(Date.parse(feedCache.updatedAt) || Date.now())
+        .toLocaleDateString(t('format.dateLocale'), { weekday: 'short', month: 'short', day: 'numeric' });
+      setMetaLine(home ? day : `${countText}${newNote}${labelNote}${hiddenNote}`, liveCueParts());
       setFeedStatus(countText);
       syncViewControls();
 
@@ -4442,47 +4341,26 @@
           }${somethingToClear ? ` <button type="button" data-clear-filters="1">${esc(t('state.clearFilters'))}</button>` : ''}</div>`;
         }
       } else {
-        const storyCards = visible.map((it, i) => cardHtml(it, {
+        const openKey = openRowKey === undefined ? itemKey(visible[0]) : openRowKey;
+        const storyCards = visible.slice(0, shown).map((it, i) => cardHtml(it, {
           rank: i + 1,
           runId,
-          frontPage: frontPage && i < overflowStart ? frontPageRole(i) : '',
-          folded: overflowCount > 0 && i >= overflowStart,
+          row: shortList,
+          open: shortList && itemKey(it) === openKey,
         }));
         if (!q) {
-          // Promos and editorial companion surfaces use story ranks, not the
-          // rendered-card index.
+          // Nothing interrupts the short list: what follows a list of cards at a
+          // story rank follows its last row. The home page asks for one thing,
+          // the email in its rail, so only the install card joins it there.
+          const promo = home ? installCardHtml() : (onboardingHtml() || subscribeNudgeHtml() || installCardHtml());
           const feedInserts = [];
-          const promo = onboardingHtml() || subscribeNudgeHtml() || installCardHtml();
-          if (promo) feedInserts.push({ after: 3, html: promo });
-          const followedNotice = storylineNoticeHtml();
-          if (followedNotice) feedInserts.push({ after: 6, html: followedNotice });
-          if (frontPage) {
-            // Nothing interrupts the brief: companions follow its last
-            // story, and never land in the hidden pool below it.
-            const companionAfter = overflowStart;
-            for (const insert of feedInserts) insert.after = companionAfter;
-            // The "rest of the brief" is the curated remainder, not the
-            // expandable pool below the fold.
-            const restOfBrief = overflowStart - FRONT_PAGE_STORIES;
-            if (restOfBrief > 0) {
-              feedInserts.unshift({ after: FRONT_PAGE_STORIES, html: frontPageRuleHtml(restOfBrief) });
-            }
-            feedInserts.unshift({ after: Math.min(FRONT_PAGE_STORIES, overflowStart), html: frontPageRailHtml() });
-          }
-          if (overflowCount > 0) {
-            feedInserts.push({ after: overflowStart, html: poolMarkerHtml(overflowCount, isPoolOpen(), rangeLabel) });
-          }
+          if (moreCount > 0) feedInserts.push({ after: shown, html: moreStoriesHtml(moreCount) });
+          else if (briefLens) feedInserts.push({ after: shown, html: endMarkerHtml() });
+          feedInserts.push({ after: shortList ? shown : 3, html: promo });
+          feedInserts.push({ after: shortList ? shown : 6, html: storylineNoticeHtml() });
+          if (hiddenInView > 0) feedInserts.push({ after: shortList ? shown : 0, html: hiddenBarHtml(hiddenInView) });
           const cards = interleaveFeedCards(storyCards, feedInserts);
-          if (hiddenInView > 0) cards.unshift(hiddenBarHtml(hiddenInView));
-          // New-arrival band sits above the edition heading so it reads as a
-          // separate catch-up layer, not as the first item of the front page.
-          if (frontPage) cards.unshift(frontPageEditionHtml(latestRunAt));
-          cards.unshift(catchupHtml(items));
-          // Finish line for the Brief default — make the "finishable" promise
-          // visible. Only on the Brief lens (not the firehose/topic views).
-          if (activeSection() === 'brief') {
-            cards.push(hasMore ? truncatedMarkerHtml(totalItems, items.length) : endMarkerHtml(overflowCount, frontPage ? overflowStart : 0));
-          }
+          if (!home) cards.unshift(catchupHtml(items));
           html = cards.join('');
         } else {
           const cards = storyCards;
@@ -4491,10 +4369,7 @@
         }
       }
 
-      // The fold is a CSS state on the list so toggling it does not rebuild
-      // every card (and lose reading position). Only the Brief folds.
-      list.classList.toggle('pool-fold', overflowCount > 0);
-      list.classList.toggle('pool-open', overflowCount > 0 && isPoolOpen());
+      list.classList.toggle('short-list', shortList && visible.length > 0);
 
       // Skip identical rewrites (the post-fetch decoration pass rebuilds the
       // same markup), and keep real card content as the fetch-failure fallback.
@@ -4517,6 +4392,7 @@
 
     async function run() {
       syncUrlFromFilters();
+      syncViewControls();
       // Saved view is a sync local render — no fetch — so it bypasses the
       // in-flight guard instead of queueing behind a live-feed run.
       if (viewState === 'saved') {
@@ -4907,18 +4783,6 @@
           return;
         }
 
-        const poolToggle = e.target.closest('button[data-pool-toggle]');
-        if (poolToggle) {
-          const open = !isPoolOpen();
-          setPoolOpen(open);
-          document.getElementById('list')?.classList.toggle('pool-open', open);
-          poolToggle.setAttribute('aria-expanded', String(open));
-          poolToggle.setAttribute('aria-label', poolToggleLabel(open, Number(poolToggle.dataset.poolRemaining), poolToggle.dataset.poolRange || ''));
-          poolToggle.textContent = open ? t('common.hide') : t('common.show');
-          posthogCapture('feed_pool_toggle', { open });
-          return;
-        }
-
         if (e.target.closest('button[data-subscribe-nudge-skip]')) {
           markSubscribeNudgeDone();
           posthogCapture('subscribe_nudge_dismiss', {});
@@ -5047,14 +4911,20 @@
           return;
         }
 
+        const briefToggle = e.target.closest('button[data-brief-toggle]');
+        if (briefToggle) {
+          trackBriefToggle(briefToggle, toggleBrief(briefToggle));
+          return;
+        }
+
         const a = e.target.closest('a[data-track="item-link"]');
-        // A plain click on a front-page headline opens its brief instead of
-        // the article; cmd/ctrl/shift/alt and middle clicks still open the link.
-        // The open brief is the feedback, so the card is not also selected.
+        // A plain click on a row's headline opens the row instead of the
+        // article; cmd/ctrl/shift/alt and middle clicks still open the link.
+        // The open row is the feedback, so the card is not also selected.
         const plainClick = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
-        if (plainClick && a?.hasAttribute('data-brief-toggle')) {
+        if (plainClick && a?.hasAttribute('data-row-toggle')) {
           e.preventDefault();
-          trackBriefToggle(a, toggleBrief(a));
+          pressRow(a);
           return;
         }
 
@@ -5065,13 +4935,13 @@
         if (a) trackItemLink(a, 'click');
       });
 
-      // Space activates a button but not a link; the brief headline is both.
+      // Space activates a button but not a link; a row's headline is both.
       list.addEventListener('keydown', (e) => {
         if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey) return;
-        const a = e.target.closest?.('a[data-brief-toggle]');
+        const a = e.target.closest?.('a[data-row-toggle]');
         if (!a) return;
         e.preventDefault();
-        trackBriefToggle(a, toggleBrief(a));
+        pressRow(a);
       });
 
       initSwipeToHide();
@@ -5252,7 +5122,7 @@
        docs/product-specs/nav-update-indicators.md. -->
   <script src="/nav-updates.js?v=20261225-menu" defer></script>
   <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
-  <script type="module" src="/home-sections.js?v=20261225-search"></script>
+  <script type="module" src="/home-sections.js?v=20261225-list"></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
     <div class="about-panel">

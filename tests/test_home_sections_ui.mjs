@@ -168,16 +168,15 @@ const concept = (extra = {}) => ({
   summary: `Summary ${'that keeps going '.repeat(40)}done.`, ...extra,
 });
 
-test('the lesson shows the technique and the concept in full, code spans rendered', () => {
-  const html = lessonHtml({ techniques: [technique()], concepts: [concept()] }, '2026-12-01', ctx());
-  assert.ok(html.includes(technique().apply), 'a long apply is never cut');
-  assert.ok(html.includes(concept().summary), 'a long summary is never cut');
-  assert.match(html, /Pin the <code>model<\/code> id/);
-  assert.match(html, /<h2 id="fpLessonTry">Try this today<\/h2><span class="fp-ls-src">Playbook · Safety · low effort<\/span>/);
-  assert.match(html, /<h2 id="fpLessonConcept">Concept of the day<\/h2>/);
-  assert.match(html, /<dt>Problem<\/dt><dd>Problem text\.<\/dd>/);
-  assert.match(html, /<a class="fp-ls-more" href="\/playbook" data-lesson-id="pb-x" data-lesson-target="more">More techniques →<\/a>/);
-  assert.match(html, /<a class="fp-ls-more" href="\/foundations\/evals" data-lesson-id="foundations:evals" data-lesson-target="more">Read the explanation →<\/a>/);
+test('the lesson shows the technique with its problem and the concept as a question, each with the way to the rest', () => {
+  const html = lessonHtml({ techniques: [technique()], concepts: [concept()] }, '2026-12-01');
+  assert.match(html, />Try this today<\/h2>/);
+  assert.match(html, /Pin the <code>model<\/code> id/, 'code spans are rendered');
+  assert.match(html, /<p>Problem text\.<\/p>/);
+  assert.match(html, /<a class="home-ls-more" href="\/playbook\/2026-12-01" data-lesson-id="pb-x" data-lesson-target="more">See how →<\/a>/);
+  assert.match(html, />Understand this today<\/h2>/);
+  assert.match(html, /<a class="home-ls-more" href="\/foundations\/evals" data-lesson-id="foundations:evals" data-lesson-target="more">Read the answer →<\/a>/);
+  assert.doesNotMatch(html, /every word|keeps going|Result text/, 'the steps and the answer are on the pages it links');
   assert.doesNotMatch(html, /\bnull\b|\bundefined\b|NaN/);
 });
 
@@ -185,28 +184,27 @@ test('lesson links use the localized page when there is one, and an English item
   const html = lessonHtml({
     techniques: [technique({ localized_href: '/ko/playbook/2026-12-01', lang: 'en' })],
     concepts: [concept({ localized_href: '/ko/foundations/evals' })],
-  }, '2026-12-01', ctx({ localHref: (path) => `/ko${path}` }));
+  }, '2026-12-01');
   const [tech, con] = html.split('data-lesson="concept"');
   assert.match(tech, /<a href="\/ko\/playbook\/2026-12-01" data-lesson-id="pb-x" data-lesson-target="title" lang="en">/);
-  assert.match(tech, /<dd lang="en">Problem text\.<\/dd>/);
+  assert.match(tech, /<p lang="en">Problem text\.<\/p>/);
   assert.match(tech, />English</);
-  assert.match(tech, /href="\/ko\/playbook"/);
   assert.match(con, /href="\/ko\/foundations\/evals"/);
   assert.doesNotMatch(con, /lang="en"|>English</);
 });
 
 test('one pool makes one block, and no pools make no lesson', () => {
-  const onlyConcepts = lessonHtml({ concepts: [concept()] }, '2026-12-01', ctx());
+  const onlyConcepts = lessonHtml({ concepts: [concept()] }, '2026-12-01');
   assert.deepEqual([...onlyConcepts.matchAll(/data-lesson="(\w+)"/g)].map((m) => m[1]), ['concept']);
-  assert.equal(lessonHtml({}, '2026-12-01', ctx()), '');
-  assert.equal(lessonHtml(undefined, '2026-12-01', ctx()), '');
+  assert.equal(lessonHtml({}, '2026-12-01'), '');
+  assert.equal(lessonHtml(undefined, '2026-12-01'), '');
 });
 
 for (const [name, payload] of Object.entries(PAYLOADS)) {
   test(`${name}: the committed lesson renders for any day`, () => {
     assert.ok(payload.lesson?.techniques?.length && payload.lesson?.concepts?.length);
-    const html = lessonHtml(payload.lesson, '2026-12-20', ctx());
-    assert.equal([...html.matchAll(/<section class="fp-ls"/g)].length, 2);
+    const html = lessonHtml(payload.lesson, '2026-12-20');
+    assert.equal([...html.matchAll(/<section class="home-ls"/g)].length, 2);
     assert.doesNotMatch(html, /\bnull\b|\bundefined\b|NaN|\[object/);
   });
 }

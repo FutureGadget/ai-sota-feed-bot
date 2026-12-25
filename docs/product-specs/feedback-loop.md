@@ -28,9 +28,8 @@ these events yet (exec plan `2026-12-05-feed-value-score.md`, phase 1).
 - **Seen:** a ranked story card counts once at least half of it is on screen,
   or half the viewport for a card taller than that, for 1 continuous second
   (`IMPRESSION_MIN_VISIBLE`, `IMPRESSION_DWELL_MS` in
-  `ui/templates/index.html`). Cards under the closed "More from the past 24
-  hours" fold are never on screen, so they count only after the reader opens
-  it. The Saved view and the catch-up list carry no rank and send nothing.
+  `ui/templates/index.html`). A closed row of the home page's short list
+  counts too: its headline is what the reader sees. The Saved view and the catch-up list carry no rank and send nothing.
 - **Once:** a card counts once per page load per position. The position is the
   lens (view, range, search on or off) plus the rank. Scrolling back to a card
   adds nothing; the same story at a new rank after a view switch or a refresh

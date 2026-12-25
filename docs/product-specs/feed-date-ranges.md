@@ -51,10 +51,10 @@ window).
 The feed API returns `total_items` and `has_more` after date and label filtering.
 The Brief may show "You're all caught up" only when `has_more` is false. When a
 range exceeds the requested `limit`, the UI states that it is showing a partial
-result and asks the reader to narrow the range. The Brief's fold is not a
-truncation: the stories under it are already in `items`. On the 24-hour Brief
-the fold starts after story 12 (`reader-order.md`). On a calendar range it can
-start earlier, at the first card with `beyond_cap: true`.
+result and asks the reader to narrow the range. The end of the Brief is
+not a truncation: a link after its last story opens every story in the range in
+the All view. The Brief ends after story 12 at most (`reader-order.md`). On a
+calendar range it can end earlier, before the first card with `beyond_cap: true`.
 
 The Brief lens of a calendar range is not the reader order. It reads the run
 pool in the edition ranking's order under the editorial caps, and the

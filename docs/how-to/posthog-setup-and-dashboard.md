@@ -12,10 +12,12 @@ This runbook describes how to enable PostHog for `ai-sota-feed-bot`, verify inge
   - `feed_view`
   - `impression_batch`
   - `click`
-  - `brief_open` (a front-page headline opened its brief in place; the same
+  - `row_open` (a reader opened a row of the home page's short list; the same
+    properties as `click`, and not a `click`)
+  - `brief_open` (the Summary button of an open row opened its brief; the same
     properties as `click`, and deliberately not a `click`, so `auto_tune.py`
     does not count it as a visit to the source)
-  - `brief_close` (a front-page brief closed: the same properties as `click`
+  - `brief_close` (a brief closed: the same properties as `click`
     plus `open_ms`, how long it was open, and `closed_by`, `reader` or
     `leave` when the page was hidden or left with it open)
   - `feed_new_stories_shown` (the home page's 10-minute poll found stories

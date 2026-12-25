@@ -269,8 +269,8 @@ They run after the daily digest (`publish/publish_follows.py`, `config/email.yam
 
 ## Inline signup at finish points (2026-09-24)
 
-The finish-point CTAs — the feed's "You're all caught up" marker
-(`feed_finish`) and the ends of story, daily, weekly and storyline pages
+The signup CTAs - the home page's rail (`feed_rail`; until 2026-12-25 also the
+end of its list, `feed_finish`) and the ends of story, daily, weekly and storyline pages
 (`story_end`, `daily_end`, `weekly_end`, `storyline_end`) — carry
 `data-subscribe-inline`. `web/subscribe-inline.js` (loaded by `web/index.html`
 and the static page template) swaps each one for an in-place email form, so the

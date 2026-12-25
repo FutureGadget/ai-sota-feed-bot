@@ -1,7 +1,6 @@
-// The home front page (Today in 30 seconds): which stories open it, where the
-// brief ends and the fold starts, and what the rail beside the five shows.
-// Runs the page's own functions, with its dictionary, from each language's
-// generated page.
+// The home page's short list: which stories it holds, where it ends, and the
+// link to the rest. Runs the page's own functions, with its dictionary, from
+// each language's generated page.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -30,21 +29,19 @@ function extractConst(source, name) {
 
 function page(file) {
   const source = fs.readFileSync(new URL(file, ROOT), 'utf8');
-  const context = vm.createContext({});
+  const context = vm.createContext({ URLSearchParams });
   vm.runInContext(uiRuntime(source), context);
   vm.runInContext(`
-    ${['FRONT_PAGE_STORIES', 'FRONT_PAGE_MIN_STORIES', 'BRIEF_STORIES'].map((name) => extractConst(source, name)).join('\n')}
-    const customRangeState = { from: '', to: '' };
-    const presetDaysState = '1';
-    ${['esc', 'presetRangeLabel', 'briefPlaces', 'briefLayout', 'frontPageRole', 'frontPageRailHtml', 'endMarkerHtml'].map((name) => extractFunction(source, name)).join('\n')}
-    globalThis.api = { briefLayout, frontPageRole, frontPageRailHtml, endMarkerHtml };
+    ${['BRIEF_STORIES', 'ALL_VIEW_LABEL'].map((name) => extractConst(source, name)).join('\n')}
+    let customRangeState = { from: '', to: '' };
+    let presetDaysState = '1';
+    ${['esc', 'presetRangeLabel', 'briefPlaces', 'briefLayout', 'viewQuery', 'moreStoriesHtml'].map((name) => extractFunction(source, name)).join('\n')}
+    globalThis.api = { briefLayout, more: (n, days, range) => { presetDaysState = days; customRangeState = range; return moreStoriesHtml(n); } };
   `, context);
   const { api } = context;
   return {
     layout: (visible, briefLens) => JSON.parse(JSON.stringify(api.briefLayout(visible, briefLens))),
-    role: (i) => api.frontPageRole(i),
-    rail: () => api.frontPageRailHtml(),
-    end: (overflow, brief) => api.endMarkerHtml(overflow, brief),
+    more: (n, days = '1', range = { from: '', to: '' }) => api.more(n, days, range),
   };
 }
 
@@ -60,63 +57,38 @@ const reader = (seated, fill = 0, ranked = 0) => [
   ...Array.from({ length: ranked }, (_, i) => ({ id: `r${i}`, reader_seat: 'ranked' })),
 ];
 
-test('a full day: five on the front page, twelve in the brief, the rest under the fold', () => {
+test('the short list holds twelve stories at most', () => {
   const home = page('web/index.html');
-  assert.deepEqual(home.layout(stories(40, 16), true), { frontPage: true, overflowStart: 12, overflowCount: 44 });
-  assert.deepEqual(Array.from({ length: 14 }, (_, i) => home.role(i)), [
-    'lead', 'second', 'second', 'second', 'second', 'row', 'row', 'row', 'row', 'row', 'row', 'row', '', '',
-  ]);
+  assert.deepEqual(home.layout(stories(40, 16), true), { shortList: true, shown: 12 });
+  assert.deepEqual(home.layout([...reader(12), ...reader(3, 0, 20)], true), { shortList: true, shown: 12 });
 });
 
-test('a thin day folds at the cap, and an over-cap card never fills a front-page slot', () => {
+test('it ends with its last seated story, and an over-cap or ranked card never fills a place', () => {
   const home = page('web/index.html');
-  assert.deepEqual(home.layout(stories(8, 4), true), { frontPage: true, overflowStart: 8, overflowCount: 4 });
-  assert.deepEqual(home.layout(stories(4), true), { frontPage: true, overflowStart: 4, overflowCount: 0 });
-  assert.deepEqual(home.layout(stories(3, 9), true), { frontPage: false, overflowStart: 3, overflowCount: 9 });
+  assert.deepEqual(home.layout(reader(7, 0, 30), true), { shortList: true, shown: 7 });
+  assert.deepEqual(home.layout(stories(8, 4), true), { shortList: true, shown: 8 });
+  assert.deepEqual(home.layout(reader(2, 0, 9), true), { shortList: true, shown: 2 });
 });
 
-test('the 24-hour Brief ends with its last seated story and folds the ranked ones', () => {
+test('unlabelled stories on free places join the seated ones', () => {
   const home = page('web/index.html');
-  assert.deepEqual(home.layout(reader(7, 0, 30), true), { frontPage: true, overflowStart: 7, overflowCount: 30 });
-  assert.deepEqual(home.layout(reader(12, 0, 30), true), { frontPage: true, overflowStart: 12, overflowCount: 30 });
-  assert.deepEqual(home.layout([...reader(12), ...reader(3, 0, 20)], true), { frontPage: true, overflowStart: 12, overflowCount: 23 }, 'never more than twelve');
+  assert.deepEqual(home.layout(reader(5, 3, 10), true), { shortList: true, shown: 8 });
+  assert.deepEqual(home.layout(reader(0, 30), true), { shortList: true, shown: 12 }, 'with no labels it is the newest twelve');
 });
 
-test('unlabelled stories on free places open with the seated ones', () => {
+test('search, the other views and a Brief with no placed story show every story as a card', () => {
   const home = page('web/index.html');
-  assert.deepEqual(home.layout(reader(5, 3, 10), true), { frontPage: true, overflowStart: 8, overflowCount: 10 });
-  assert.deepEqual(home.layout(reader(0, 30), true), { frontPage: true, overflowStart: 12, overflowCount: 18 }, 'with no labels the brief is the newest twelve');
+  assert.deepEqual(home.layout(stories(40, 16), false), { shortList: false, shown: 56 });
+  assert.deepEqual(home.layout(reader(0, 0, 9), true), { shortList: false, shown: 9 });
 });
 
-test('fewer than four places fall back to rows, with the rest folded', () => {
+test('the link after the list opens every story of the same window, in the page’s language', () => {
   const home = page('web/index.html');
-  assert.deepEqual(home.layout(reader(3, 0, 9), true), { frontPage: false, overflowStart: 3, overflowCount: 9 });
-});
-
-test('search and the other views keep the plain list, with no fold', () => {
-  const home = page('web/index.html');
-  assert.deepEqual(home.layout(stories(40, 16), false), { frontPage: false, overflowStart: 56, overflowCount: 0 });
-  assert.deepEqual(home.layout(reader(7, 0, 30), false), { frontPage: false, overflowStart: 37, overflowCount: 0 });
-});
-
-test('the finish line counts the stories in the brief', () => {
-  assert.match(page('web/index.html').end(44, 12), /12 stories\. The next brief/);
-  assert.match(page('web/ko/index.html').end(44, 12), /기사 12건/);
-});
-
-test('the rail holds the recap link and the signup, and no storylines', () => {
-  const rail = page('web/index.html').rail();
-  assert.doesNotMatch(rail, /storyline/i, 'the rail links no storylines');
-  assert.match(rail, /class="fp-recap" href="\/daily"/);
-  assert.match(rail, /data-subscribe-placement="feed_rail" data-subscribe-inline/);
-});
-
-test('the rail links the recap in the reader’s language', () => {
-  assert.match(page('web/ko/index.html').rail(), /class="fp-recap" href="\/ko\/daily"/);
-});
-
-test('the rail opens with an empty, hidden slot for the lesson, above the recap', () => {
-  assert.match(page('web/index.html').rail(), /<div class="fp-lesson" data-home-lesson hidden><\/div>\s*<a class="fp-recap"/);
+  assert.match(home.more(73), /<a href="\/\?label=all">73 more stories from the past 24 hours →<\/a>/);
+  assert.match(home.more(1), />1 more story from/);
+  assert.match(home.more(5, '7'), /href="\/\?label=all&amp;days=7">5 more stories from the last 7 days/);
+  assert.match(home.more(5, 'all', { from: '2026-12-01', to: '' }), /href="\/\?label=all&amp;from=2026-12-01">/);
+  assert.match(page('web/ko/index.html').more(73), /<a href="\/ko\/\?label=all">최근 24시간 기사 73건 더 보기 →<\/a>/);
 });
 
 test('the row of problems and the lesson show on the 24-hour Brief only', () => {

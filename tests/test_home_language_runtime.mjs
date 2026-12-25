@@ -70,7 +70,7 @@ test('text comes from the page dictionary and a missing key shows itself', () =>
 });
 
 test('placeholders are filled, and one with no value stays visible', () => {
-  assert.equal(english.t('pool.moreFrom', { range: 'Nov 22' }), 'More from Nov 22');
-  assert.equal(korean.t('pool.moreFrom', { range: '11월 22일' }), '11월 22일 기사 더 보기');
-  assert.equal(korean.t('pool.moreFrom', {}), '{range} 기사 더 보기');
+  assert.equal(english.t('list.moreMany', { n: 73, range: 'Nov 22' }), '73 more stories from Nov 22 →');
+  assert.equal(korean.t('list.moreMany', { n: 73, range: '11월 22일' }), '11월 22일 기사 73건 더 보기 →');
+  assert.equal(korean.t('list.moreMany', { n: 73 }), '{range} 기사 73건 더 보기 →');
 });

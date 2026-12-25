@@ -265,38 +265,22 @@ committed card.
 Examples: `docs/assets/share-images-2026-11-07/` (current) and
 `docs/assets/share-images-2026-10-10/` (the broadsheet cards).
 
-## Feed front page
+## Home page
 
-`web/front-page.css` sets the masthead (the title, its one-line deck and the
-status line), the Brief's first five stories as "Today in 30 seconds" (a lead
-and four more, each with its why line, floated down the text column beside the
-`.fp-rail` aside, which scrolls with them), stories 6 to 12 as rows, and styles every
-story card as a headline plus one source line, with share, hide, feedback and
-the ranking reason in a `details.card-more` panel behind an ellipsis icon. On
-desktop every row is a two-column grid whose source column lines up with the
-rail. It resets the UI library's boxed `<details>` styles for that panel. Every
-home page links it after its inline `<style>` so it wins ties with the ledger
-rules. It reflows ordinary cards via `#list:has(> article.fp-lead)` without
-wrapping them; keep `#list > article` as the card contract. Contract:
-`docs/product-specs/feed-front-page.md`.
+`web/front-page.css` lays out the short list, its rail and the cards of every
+other view. `<html data-feed-browse>`, set by `syncViewControls()`, tells it
+that the reader left the default view: the view controls show and the rail
+goes. Contract: `docs/product-specs/feed-front-page.md`.
 
-## Home sections
-
-`pipeline/home_sections.py` writes the row "What are you trying to fix?" into
-each home page (`#homeSections`), and `web/home-sections.css` styles it.
 `web/home-sections.js` (an ES module the home pages load) hides the row off the
 default view, sends its events and draws today's lesson in the rail
-(`[data-home-lesson]`). The rail is a size container (`.fp-rail-in`), so the
-lesson's Problem, Apply and Result labels stack above their text when it is
-narrower than 22rem. The page fetches `/home-sections.json` (or
+(`[data-home-lesson]`). The page fetches `/home-sections.json` (or
 `/home-sections-<code>.json`) beside the feed and hands it over in
 `window.homeSectionsHost`, with its link and analytics helpers and the
 default-view predicate (`onHomeDefaultView()`). The module keeps its rules pure
 (`lessonOfTheDay`, `lessonHtml`) for `tests/test_home_sections_ui.mjs`, and
-touches the DOM and storage only in `mount()`. The page rebuilds the rail on
-each feed render, so `sync()` fills the lesson slot again after each rebuild.
-The head rule `html[data-scripted] .home-lesson` hides the crawler copy of the
-lesson. Contract: `docs/product-specs/home-sections.md`.
+touches the DOM and storage only in `mount()`. The head rule
+`html[data-scripted] .home-lesson` hides the crawler copy of the lesson. Contract: `docs/product-specs/home-sections.md`.
 
 ## Editorial discovery
 

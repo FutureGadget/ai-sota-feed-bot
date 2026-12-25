@@ -652,7 +652,8 @@ def _lesson_seed(lesson: dict, code: str) -> str:
     out = ""
     if lesson.get("techniques"):
         card = current(lesson["techniques"])
-        parts = [(strings[f"sections.{f}"], card[f]) for f in ("problem", "apply", "result")]
+        labels = {"problem": "sections.problem", "apply": "sections.apply", "result": "sections.result"}
+        parts = [(strings[label], card[field]) for field, label in labels.items()]
         out += block("technique", "lesson.try", card, card["title"],
                      lambda lang: "<dl>" + "".join(f"<dt>{esc(k)}</dt><dd{lang}>{esc(v)}</dd>" for k, v in parts) + "</dl>")
     if lesson.get("concepts"):
@@ -684,7 +685,6 @@ def _problems_html(cells: list[dict], code: str) -> str:
     return (
         '      <nav class="home-problems" data-section="problems" aria-labelledby="homeProblemsHead">\n'
         f'        <h2 id="homeProblemsHead">{esc("problems.title")}</h2>\n'
-        f'        <p>{esc("problems.sub")}</p>\n'
         "        <ul>\n"
         + "".join(links)
         + f'          <li class="hp-all"><a href="{every}" data-problem="all" data-problem-pos="{len(cells) + 1}">{esc("problems.all")}</a></li>\n'

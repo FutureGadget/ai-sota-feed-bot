@@ -1,4 +1,4 @@
-// The home page's rail lesson ("Try this today" and "Concept of the day"), the
+// The home page's rail lesson ("Try this today" and "Understand this today"), the
 // Agent Know-How topics a search finds, and when the row "What are you trying to fix?" shows and is counted.
 // Spec: docs/product-specs/home-sections.md.
 //
@@ -86,74 +86,32 @@ function languageMarks(item) {
   };
 }
 
-// The Playbook's own area and effort tags, labelled as its page labels them.
-const PLAYBOOK_AREAS = {
-  'memory': () => tr('playbook.area.memory', 'Memory'),
-  'tool use': () => tr('playbook.area.toolUse', 'Tool use'),
-  'orchestration': () => tr('playbook.area.orchestration', 'Orchestration'),
-  'evals': () => tr('playbook.area.evals', 'Evals'),
-  'reliability': () => tr('playbook.area.reliability', 'Reliability'),
-  'cost & latency': () => tr('playbook.area.cost', 'Cost & latency'),
-  'safety': () => tr('playbook.area.safety', 'Safety'),
-  'retrieval': () => tr('playbook.area.retrieval', 'Retrieval'),
-};
-const PLAYBOOK_EFFORTS = {
-  low: () => tr('playbook.effortLow', 'low'),
-  medium: () => tr('playbook.effortMedium', 'medium'),
-  high: () => tr('playbook.effortHigh', 'high'),
-};
-
 // ----------------------------------------------------------------- lesson
 
 function lessonLink(href, item, target, cls, inner, attr = '') {
   return `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" data-lesson-id="${esc(item.id)}" data-lesson-target="${target}"${attr}>${inner}</a>`;
 }
 
-function lessonKicker(id, label, source) {
-  return `<div class="fp-ls-k"><h2 id="${id}">${esc(label)}</h2><span class="fp-ls-src">${esc(source)}</span></div>`;
-}
-
-function techniqueHtml(item, ctx) {
+function blockHtml(kind, label, item, title, text, more) {
   const { attr, tag } = languageMarks(item);
-  const area = String(item.area || '');
-  const effort = PLAYBOOK_EFFORTS[String(item.effort || '').toLowerCase()];
-  const source = [
-    tr('nav.playbook', 'Playbook'),
-    PLAYBOOK_AREAS[area.toLowerCase()]?.() || area,
-    effort ? tr('playbook.effortLevel', '{level} effort', { level: effort() }) : '',
-  ].filter(Boolean).join(' · ');
-  const part = (label, text, cls = '') => `<dt>${esc(label)}</dt><dd${cls}${attr}>${textHtml(text)}</dd>`;
+  const id = `lesson-${kind}`;
   return `
-    <section class="fp-ls" data-lesson="technique" aria-labelledby="fpLessonTry">
-      ${lessonKicker('fpLessonTry', tr('lesson.try', 'Try this today'), source)}
-      <h3 class="fp-ls-t">${lessonLink(itemHref(item), item, 'title', '', textHtml(item.title), attr)}${tag}</h3>
-      <dl class="fp-ls-par">
-        ${part(tr('sections.problem', 'Problem'), item.problem)}
-        ${part(tr('sections.apply', 'Apply'), item.apply, ' class="fp-ls-apply"')}
-        ${part(tr('sections.result', 'Result'), item.result)}
-      </dl>
-      ${lessonLink(ctx.localHref('/playbook'), item, 'more', 'fp-ls-more', esc(tr('lesson.tryMore', 'More techniques →')))}
+    <section class="home-ls" data-lesson="${kind}" aria-labelledby="${id}">
+      <h2 id="${id}">${esc(label)}</h2>
+      <h3>${lessonLink(itemHref(item), item, 'title', '', title, attr)}${tag}</h3>
+      ${text ? `<p${attr}>${text}</p>` : ''}
+      ${lessonLink(itemHref(item), item, 'more', 'home-ls-more', esc(more))}
     </section>`;
 }
 
-function conceptHtml(item) {
-  const { attr, tag } = languageMarks(item);
-  const href = itemHref(item);
-  return `
-    <section class="fp-ls" data-lesson="concept" aria-labelledby="fpLessonConcept">
-      ${lessonKicker('fpLessonConcept', tr('lesson.concept', 'Concept of the day'), tr('nav.foundations', 'Foundations'))}
-      <h3 class="fp-ls-t">${lessonLink(href, item, 'title', '', esc(item.question), attr)}${tag}</h3>
-      ${item.summary ? `<p class="fp-ls-a"${attr}>${esc(item.summary)}</p>` : ''}
-      ${lessonLink(href, item, 'more', 'fp-ls-more', esc(tr('lesson.conceptMore', 'Read the explanation →')))}
-    </section>`;
-}
-
-// The rail's "Today's lesson": the technique and the concept of `today`, each
-// in full. Either list may be missing; with neither, no lesson at all.
-export function lessonHtml(lesson, today, ctx) {
+// The rail's "Today's lesson": the technique of `today` with the problem it
+// fixes, and the concept as its question. Each links to the page that holds the
+// rest. Either list may be missing; with neither, no lesson at all.
+export function lessonHtml(lesson, today) {
   const technique = lessonOfTheDay(lesson?.techniques, today);
   const concept = lessonOfTheDay(lesson?.concepts, today);
-  return `${technique ? techniqueHtml(technique, ctx) : ''}${concept ? conceptHtml(concept) : ''}`;
+  return (technique ? blockHtml('technique', tr('lesson.try', 'Try this today'), technique, textHtml(technique.title), textHtml(technique.problem), tr('lesson.tryMore', 'See how →')) : '')
+    + (concept ? blockHtml('concept', tr('lesson.concept', 'Understand this today'), concept, esc(concept.question), '', tr('lesson.conceptMore', 'Read the answer →')) : '');
 }
 
 // ----------------------------------------------------------------- search
@@ -294,8 +252,7 @@ export function mount(host) {
 
   // The lesson shows on the default view only, and so does the row, except to
   // a reader whose search found no story or who followed the footer's link to
-  // it. The rail is part of the feed list, which the page rebuilds, so its
-  // slot is filled in again after each rebuild.
+  // it.
   function sync() {
     const visible = host.onDefaultView();
     const { query, empty } = host.search();
@@ -308,7 +265,7 @@ export function mount(host) {
     }
     const slot = document.querySelector('[data-home-lesson]');
     if (!payload || !slot) return;
-    const html = visible ? lessonHtml(payload.lesson, localDay(new Date()), ctx) : '';
+    const html = visible ? lessonHtml(payload.lesson, localDay(new Date())) : '';
     if (filled.slot === slot && filled.html === html) return;
     filled = { slot, html };
     slot.innerHTML = html;

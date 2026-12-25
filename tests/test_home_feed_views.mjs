@@ -89,7 +89,7 @@ function pageUrl(file) {
     const setSearchVisible = () => {}, syncRangeSelect = () => {}, renderSelectedLabelsChips = () => {}, syncViewControls = () => {};
     const setFeedStatus = () => {}, refreshFeed = () => {};
     const setDateRangeDays = (days) => { presetDaysState = String(days); };
-    ${['normalizeLabel', 'getSelectedLabels', 'setSelectedLabels', 'activeSection', 'currentViewKey', 'selectView', 'readFiltersFromUrl', 'syncUrlFromFilters'].map((name) => extractFunction(source, name)).join('\n')}
+    ${['normalizeLabel', 'getSelectedLabels', 'setSelectedLabels', 'activeSection', 'currentViewKey', 'selectView', 'readFiltersFromUrl', 'viewQuery', 'syncUrlFromFilters'].map((name) => extractFunction(source, name)).join('\n')}
     globalThis.url = {
       choose: (key) => { selectView(key); syncUrlFromFilters(); return window.location.search; },
       reload: () => { viewState = 'feed'; selectedLabelsState = new Set(); readFiltersFromUrl(); return currentViewKey(); },

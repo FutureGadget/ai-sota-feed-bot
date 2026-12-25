@@ -1,9 +1,7 @@
-// Front-page briefs (2026-12-03): a plain headline click opens the brief in
-// place and is sent as `brief_open`, never as `click`, because auto_tune.py
-// turns `click` into per-source CTR. The headline's chevron must stay on the
-// line of the last word in every language. Since 2026-12-13 a "Summary" cue
-// rides before the chevron, and closing a brief, or leaving the page with it
-// open, sends `brief_close` with how long it was open.
+// Opening a story in the short list: a row sends `row_open` and its brief
+// `brief_open`, never `click`, because auto_tune.py turns `click` into
+// per-source CTR. Closing a brief, or leaving the page with it open, sends
+// `brief_close` with how long it was open. One row is open at a time.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,37 +21,6 @@ function grab(name) {
   throw new Error(`unterminated ${name}`);
 }
 
-const titleWithChevronHtml = new Function(
-  ['esc', 'titleWithChevronHtml'].map(grab).join('\n') + '\nreturn titleWithChevronHtml;'
-)();
-const tail = (html) => /<span class="brief-tail">(.*?)<span class="brief-chev"/.exec(html)?.[1];
-
-assert.equal(tail(titleWithChevronHtml('How we ship terabyte LLM models 50x faster')), 'faster');
-assert.ok(titleWithChevronHtml('How we ship terabyte LLM models 50x faster').startsWith('How we ship terabyte LLM models 50x '));
-assert.equal(tail(titleWithChevronHtml('테라바이트급 LLM 모델을 50배 빠르게 배포한 방법')), '방법');
-// A title with no spaces glues only its last two characters, so the rest still wraps.
-assert.equal(tail(titleWithChevronHtml('以追蹤比對實現代理式系統的可操作診斷與改進')), '改進');
-assert.equal(tail(titleWithChevronHtml('Release 🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀')), '🚀🚀');
-assert.equal(
-  titleWithChevronHtml('Tools <b> & "agents"'),
-  'Tools &lt;b&gt; &amp; <span class="brief-tail">&quot;agents&quot;<span class="brief-chev" aria-hidden="true"></span></span>'
-);
-
-// The cue sits in the same unbreakable run, before the chevron, hidden from
-// screen readers so the link's name stays the headline.
-assert.equal(
-  titleWithChevronHtml('Agents ship faster', 'Summary'),
-  'Agents ship <span class="brief-tail">faster<span class="brief-cue" aria-hidden="true">Summary<span class="brief-chev" aria-hidden="true"></span></span></span>'
-);
-assert.equal(
-  titleWithChevronHtml('a', '<요약>'),
-  '<span class="brief-tail">a<span class="brief-cue" aria-hidden="true">&lt;요약&gt;<span class="brief-chev" aria-hidden="true"></span></span></span>'
-);
-for (const code of ['en', 'ko', 'ru', 'zh-tw']) {
-  const strings = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'ui', `${code}.json`), 'utf8'));
-  assert.ok(String(strings['card.briefCue'] || '').trim(), `config/ui/${code}.json lacks card.briefCue`);
-}
-
 const sent = [];
 const trackItemLink = new Function(
   'posthogCapture',
@@ -64,9 +31,9 @@ const link = {
   getAttribute: (name) => (name === 'href' ? 'https://example.com/a' : null),
 };
 
-trackItemLink(link, 'brief_open');
+trackItemLink(link, 'row_open');
 trackItemLink(link, 'click');
-assert.deepEqual(sent.map((s) => s.event), ['brief_open', 'click']);
+assert.deepEqual(sent.map((s) => s.event), ['row_open', 'click']);
 assert.deepEqual(sent[0].props, sent[1].props);
 assert.deepEqual(sent[0].props, { item_id: 'a1', source: 'openai_blog', rank_position: 2, run_id: 'r1', url: 'https://example.com/a' });
 
@@ -101,4 +68,41 @@ assert.deepEqual(closeSent.slice(2).map((s) => [s.event, s.props.open_ms, s.prop
   ['brief_close', 1000, 'leave'],
 ]);
 
-console.log('feed front-page brief OK');
+// The brief's button has no href, so it carries the article's URL itself.
+trackItemLink({ dataset: { ...link.dataset, url: 'https://example.com/a' }, getAttribute: () => null }, 'brief_open');
+assert.equal(sent.at(-1).props.url, 'https://example.com/a');
+
+// Rows: opening one closes the other and its brief, and the pressed row stays
+// where it was on screen.
+const calls = [];
+function fakeRow(key, open, briefOpen) {
+  const classes = new Set(open ? ['is-open'] : []);
+  const toggle = { expanded: String(open), setAttribute(_, value) { this.expanded = value; } };
+  const panel = { hidden: !open };
+  return {
+    key, toggle, panel, tops: [0],
+    dataset: { itemKey: key },
+    classList: { contains: (c) => classes.has(c), toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)) },
+    getBoundingClientRect() { return { top: this.tops.length > 1 ? this.tops.shift() : this.tops[0] }; },
+    querySelector: (sel) => (sel.startsWith('button') ? (briefOpen ? { key } : null) : sel.startsWith('a[') ? toggle : panel),
+  };
+}
+const first = fakeRow('a', true, true);
+const second = fakeRow('b', false, false);
+second.tops = [500, 300];
+const rows = new Function('document', 'window', 'toggleBrief', 'trackBriefToggle',
+  `let openRowKey;\n${grab('toggleRow')}\nreturn { toggleRow, open: () => openRowKey };`)(
+  { querySelectorAll: () => [first, second] },
+  { scrollBy: (x, y) => calls.push(['scroll', y]) },
+  (brief) => { calls.push(['close brief', brief.key]); return false; },
+  () => {},
+);
+assert.equal(rows.toggleRow(second), true);
+assert.equal(rows.open(), 'b');
+assert.deepEqual([first.panel.hidden, first.toggle.expanded, second.panel.hidden, second.toggle.expanded], [true, 'false', false, 'true']);
+assert.deepEqual(calls, [['close brief', 'a'], ['scroll', -200]]);
+assert.equal(rows.toggleRow(second), false);
+assert.equal(rows.open(), null, 'a closed row stays closed on the next render');
+assert.equal(second.panel.hidden, true);
+
+console.log('feed short-list rows OK');
