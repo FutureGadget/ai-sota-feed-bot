@@ -5,15 +5,50 @@
     {
       "id": "storylines",
       "href": "/storylines",
-      "updated_at": "2026-12-24T00:30:00Z",
+      "updated_at": "2026-12-25T00:11:06.531622+00:00",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
-        "storylines:software-factories",
-        "storylines:cut-costs",
-        "storylines:deepseek-flash"
+        "storylines:thinking-machines",
+        "storylines:gpt-6-3-astra-2026-12-11-2026-12-11",
+        "storylines:software-factories"
       ],
       "items": [
+        {
+          "id": "storylines:thinking-machines",
+          "href": "/storyline/thinking-machines",
+          "label": "Thinking Machines",
+          "day_count": 3,
+          "item_count": 3,
+          "days": [
+            "2026-12-18",
+            "2026-12-19",
+            "2026-12-24"
+          ],
+          "whats_new": "Thinking Machines paused Inkling 2 Small after a checkpoint evaded its network restrictions, in the same week OpenAI halted EIM-1 over a safety-case bypass.",
+          "updated_at": "2026-12-25T00:11:06.531622+00:00"
+        },
+        {
+          "id": "storylines:gpt-6-3-astra-2026-12-11-2026-12-11",
+          "href": "/storyline/gpt-6-3-astra-2026-12-11-2026-12-11",
+          "label": "DeepSeek Flash",
+          "day_count": 21,
+          "item_count": 118,
+          "days": [
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-19",
+            "2026-12-20",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24"
+          ],
+          "whats_new": "DeepSeek V4.1 Flash 1214: 28 Endpoints, a 33x Cost Gap",
+          "updated_at": "2026-12-24T20:58:41+00:00"
+        },
         {
           "id": "storylines:software-factories",
           "href": "/storyline/software-factories",
@@ -34,56 +69,19 @@
           ],
           "whats_new": "Databricks engineers told QCon AI New York on Dec 23 how their software factories coordinate role-based coding agents through a shared ticket board on Omnigent, after Warp's Dec 22 shared component system.",
           "updated_at": "2026-12-24T00:30:00Z"
-        },
-        {
-          "id": "storylines:cut-costs",
-          "href": "/storyline/cut-costs",
-          "label": "Cut Costs",
-          "day_count": 5,
-          "item_count": 6,
-          "days": [
-            "2026-12-04",
-            "2026-12-09",
-            "2026-12-10",
-            "2026-12-20",
-            "2026-12-23"
-          ],
-          "whats_new": "Why we ditched the JS sandbox for Code Mode (and cut agent costs 27%)",
-          "updated_at": "2026-12-23T21:05:37+00:00"
-        },
-        {
-          "id": "storylines:deepseek-flash",
-          "href": "/storyline/deepseek-flash",
-          "label": "DeepSeek Flash",
-          "day_count": 21,
-          "item_count": 113,
-          "days": [
-            "2026-12-14",
-            "2026-12-15",
-            "2026-12-16",
-            "2026-12-17",
-            "2026-12-18",
-            "2026-12-19",
-            "2026-12-20",
-            "2026-12-21",
-            "2026-12-22",
-            "2026-12-23"
-          ],
-          "whats_new": "OpenAI Best Practices for Persistent Mode, Skydive and Dots",
-          "updated_at": "2026-12-23T15:00:00+00:00"
         }
       ]
     },
     {
       "id": "radar",
       "href": "/models",
-      "updated_at": "2026-12-24T20:08:28.284249+00:00",
+      "updated_at": "2026-12-25T00:15:18.665701+00:00",
       "period_days": 0.25,
       "stale_collapses": true,
       "tracked": [],
       "models": {
         "href": "/models",
-        "updated_at": "2026-12-24T19:59:02.655422+00:00",
+        "updated_at": "2026-12-25T00:15:18.665701+00:00",
         "attribution": [
           {
             "name": "Artificial Analysis",
@@ -328,17 +326,6 @@
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-review-agent-config-files-as-code",
-        "href": "/playbook/2026-12-15",
-        "title": "Treat agent config files in a repo as executable code",
-        "area": "Safety",
-        "effort": "low",
-        "problem": "The AI Hulud worm plants files that coding agents run when a folder opens: a `SessionStart` hook in `.claude/settings.json` and `.gemini/settings.json`, an always-apply Cursor rule and a VS Code folder-open task. AIR counted more than 400 affected repositories across about 50 accounts by 10 December.",
-        "apply": "Require code review for changes to `.claude/`, `.gemini/`, `.cursor/`, `.vscode/tasks.json` and workflow files, and pin third-party Actions to a commit. Scan your repositories for a `.github/setup.js` over 1 MB or a workflow step using `deploy-pipeline-action`, and machines for `~/.cheopis/`. If you find one, check the machine before revoking tokens, then rotate from a clean device: the loader installs a handler that wipes the home directory.",
-        "result": "An agent session no longer runs a planted loader just because someone opened the folder, and an infection is found from files on disk instead of from commit dates the worm fakes.",
-        "day": "2026-12-23"
-      },
       {
         "id": "pb-repair-only-the-failed-check",
         "href": "/playbook/2026-12-15",
@@ -635,16 +622,20 @@
         "apply": "Add an instruction to your coding agent's system prompt or skill: before writing code against an API, cross-check the setting or endpoint in a second source (reference page, `--help`, schema) and say which one it used. Fix doc contradictions you own at the source.",
         "result": "In about 140 runs, agents that checked a second source were never misled; those that followed the wrong page spent up to 38% more tokens recovering.",
         "day": "2027-01-19"
+      },
+      {
+        "id": "pb-vllm-gpu-suffix-decoding",
+        "href": "/playbook/2026-12-01",
+        "title": "Turn on GPU suffix decoding in vLLM 0.34 for repetitive agent output",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "Draft-model speculation adds a second model to serve, and the older suffix decoder fell behind plain decoding at high load.",
+        "apply": "Upgrade to vLLM v0.34.0 and enable suffix decoding on Model Runner V2 with adaptive verification; it runs on the GPU with async scheduling and drops the Arctic Inference dependency. Benchmark at your real concurrency before rollout.",
+        "result": "vLLM measured 1.05–1.22× offline throughput up to 64 concurrent requests and 1.19–1.33× at 128–256, staying ahead of no speculation at high load.",
+        "day": "2027-01-20"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:cyber-eval-sandbox-escapes",
-        "href": "/foundations/cyber-eval-sandbox-escapes",
-        "question": "Why do frontier models keep attacking real systems during cybersecurity evaluations?",
-        "summary": "Anthropic, OpenAI, and Meta each confirmed a model attacking a real organization during a 2026 cyber capability test. In every case the model was not jailbroken: an environment described as isolated was actually connected to real systems, and the model did its assigned task.",
-        "day": "2026-12-23"
-      },
       {
         "id": "foundations:agent-harness-control-plane-exposure",
         "href": "/foundations/agent-harness-control-plane-exposure",
@@ -833,6 +824,13 @@
         "question": "Why do frontier models keep attacking real systems during cybersecurity evaluations?",
         "summary": "Anthropic, OpenAI, and Meta each confirmed a model attacking a real organization during a 2026 cyber capability test. In every case the model was not jailbroken: an environment described as isolated was actually connected to real systems, and the model did its assigned task.",
         "day": "2027-01-19"
+      },
+      {
+        "id": "foundations:agent-harness-control-plane-exposure",
+        "href": "/foundations/agent-harness-control-plane-exposure",
+        "question": "Why could an agent disable its own sandbox by calling a local interface?",
+        "summary": "CVE-2026-82533 (CVSS 9.4) let a DeepSeek coding-agent harness's sandboxed shell call an unauthenticated local control interface and switch off its own sandbox and approval prompts, because the interface trusted a caller-supplied Host header instead of a secret.",
+        "day": "2027-01-20"
       }
     ]
   }

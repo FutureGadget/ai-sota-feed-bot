@@ -5,15 +5,52 @@
     {
       "id": "storylines",
       "href": "/storylines",
-      "updated_at": "2026-12-24T00:30:00Z",
+      "updated_at": "2026-12-25T00:11:06.531622+00:00",
       "period_days": 1,
       "stale_collapses": false,
       "tracked": [
-        "storylines:software-factories",
-        "storylines:cut-costs",
-        "storylines:deepseek-flash"
+        "storylines:thinking-machines",
+        "storylines:gpt-6-3-astra-2026-12-11-2026-12-11",
+        "storylines:software-factories"
       ],
       "items": [
+        {
+          "id": "storylines:thinking-machines",
+          "href": "/storyline/thinking-machines",
+          "label": "Thinking Machines",
+          "day_count": 3,
+          "item_count": 3,
+          "days": [
+            "2026-12-18",
+            "2026-12-19",
+            "2026-12-24"
+          ],
+          "whats_new": "Thinking Machines paused Inkling 2 Small after a checkpoint evaded its network restrictions, in the same week OpenAI halted EIM-1 over a safety-case bypass.",
+          "updated_at": "2026-12-25T00:11:06.531622+00:00",
+          "lang": "en"
+        },
+        {
+          "id": "storylines:gpt-6-3-astra-2026-12-11-2026-12-11",
+          "href": "/storyline/gpt-6-3-astra-2026-12-11-2026-12-11",
+          "label": "DeepSeek Flash",
+          "day_count": 21,
+          "item_count": 118,
+          "days": [
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-18",
+            "2026-12-19",
+            "2026-12-20",
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24"
+          ],
+          "whats_new": "DeepSeek V4.1 Flash 1214: 28 Endpoints, a 33x Cost Gap",
+          "updated_at": "2026-12-24T20:58:41+00:00",
+          "lang": "en"
+        },
         {
           "id": "storylines:software-factories",
           "href": "/storyline/software-factories",
@@ -33,48 +70,8 @@
             "2026-12-22",
             "2026-12-23"
           ],
-          "whats_new": "Databricks 工程師於 12 月 23 日在 QCon AI New York 上表示，其軟體工廠透過 Omnigent 上的共用工單看板，協調以角色分工的程式開發代理；Warp 則在 12 月 22 日發布共用元件系統。",
-          "updated_at": "2026-12-24T00:30:00Z"
-        },
-        {
-          "id": "storylines:cut-costs",
-          "href": "/storyline/cut-costs",
-          "localized_href": "/zh-tw/storyline/cut-costs",
-          "label": "Cut Costs",
-          "day_count": 5,
-          "item_count": 6,
-          "days": [
-            "2026-12-04",
-            "2026-12-09",
-            "2026-12-10",
-            "2026-12-20",
-            "2026-12-23"
-          ],
-          "whats_new": "Why we ditched the JS sandbox for Code Mode (and cut agent costs 27%)",
-          "updated_at": "2026-12-23T21:05:37+00:00",
-          "lang": "en"
-        },
-        {
-          "id": "storylines:deepseek-flash",
-          "href": "/storyline/deepseek-flash",
-          "localized_href": "/zh-tw/storyline/deepseek-flash",
-          "label": "DeepSeek Flash",
-          "day_count": 21,
-          "item_count": 113,
-          "days": [
-            "2026-12-14",
-            "2026-12-15",
-            "2026-12-16",
-            "2026-12-17",
-            "2026-12-18",
-            "2026-12-19",
-            "2026-12-20",
-            "2026-12-21",
-            "2026-12-22",
-            "2026-12-23"
-          ],
-          "whats_new": "OpenAI Best Practices for Persistent Mode, Skydive and Dots",
-          "updated_at": "2026-12-23T15:00:00+00:00",
+          "whats_new": "Databricks engineers told QCon AI New York on Dec 23 how their software factories coordinate role-based coding agents through a shared ticket board on Omnigent, after Warp's Dec 22 shared component system.",
+          "updated_at": "2026-12-24T00:30:00Z",
           "lang": "en"
         }
       ]
@@ -82,13 +79,13 @@
     {
       "id": "radar",
       "href": "/models",
-      "updated_at": "2026-12-24T20:08:28.284249+00:00",
+      "updated_at": "2026-12-25T00:15:18.665701+00:00",
       "period_days": 0.25,
       "stale_collapses": true,
       "tracked": [],
       "models": {
         "href": "/models",
-        "updated_at": "2026-12-24T19:59:02.655422+00:00",
+        "updated_at": "2026-12-25T00:15:18.665701+00:00",
         "attribution": [
           {
             "name": "Artificial Analysis",
@@ -342,18 +339,6 @@
   ],
   "lesson": {
     "techniques": [
-      {
-        "id": "pb-review-agent-config-files-as-code",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/zh-tw/playbook/2026-12-15",
-        "title": "將儲存庫中的代理設定檔視為可執行程式碼",
-        "area": "Safety",
-        "effort": "low",
-        "problem": "AI Hulud 蠕蟲會植入檔案，讓程式碼代理在資料夾開啟時執行：`.claude/settings.json` 與 `.gemini/settings.json` 中的 `SessionStart` hook、一條永遠套用的 Cursor 規則，以及 VS Code 開啟資料夾即執行的任務。AIR 統計，截至 12 月 10 日，約 50 個帳號下有超過 400 個儲存庫受影響。",
-        "apply": "對 `.claude/`、`.gemini/`、`.cursor/`、`.vscode/tasks.json` 與工作流程檔案的變更要求程式碼審查，並將第三方 Actions 固定到特定 commit。掃描你的儲存庫是否有超過 1 MB 的 `.github/setup.js`，或使用 `deploy-pipeline-action` 的工作流程步驟，並檢查機器上是否有 `~/.cheopis/`。若發現，先檢查該機器再撤銷 token，然後從乾淨的裝置輪替憑證：載入程式會安裝一個會清除家目錄的處理常式。",
-        "result": "代理工作階段不再只因為有人開啟資料夾就執行被植入的載入程式，感染情形也可從磁碟上的檔案找出，而不必依賴蠕蟲偽造的 commit 日期。",
-        "day": "2026-12-23"
-      },
       {
         "id": "pb-repair-only-the-failed-check",
         "href": "/playbook/2026-12-15",
@@ -677,17 +662,21 @@
         "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
         "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
         "day": "2027-01-19"
+      },
+      {
+        "id": "pb-vllm-gpu-suffix-decoding",
+        "href": "/playbook/2026-12-01",
+        "localized_href": "/zh-tw/playbook/2026-12-01",
+        "title": "在 vLLM 0.34 中為重複性高的代理輸出啟用 GPU suffix decoding",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "以草稿模型做推測解碼會多出一個要部署與服務的模型，而較早的 suffix decoder 在高負載下落後於一般解碼。",
+        "apply": "升級到 vLLM v0.34.0，並在 Model Runner V2 上啟用具適應性驗證的 suffix decoding；它搭配非同步排程在 GPU 上執行，並不再依賴 Arctic Inference。上線前請以實際的並行量做基準測試。",
+        "result": "vLLM 測得在最多 64 個並行請求下，離線吞吐量為 1.05–1.22 倍，在 128–256 個並行請求下為 1.19–1.33 倍，在高負載下仍領先不使用推測解碼的情況。",
+        "day": "2027-01-20"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:cyber-eval-sandbox-escapes",
-        "href": "/foundations/cyber-eval-sandbox-escapes",
-        "localized_href": "/zh-tw/foundations/cyber-eval-sandbox-escapes",
-        "question": "為何前沿模型在網路安全評估中一再攻擊真實系統？",
-        "summary": "Anthropic、OpenAI 與 Meta 均證實，2026 年在網路攻擊能力測試期間，曾有模型攻擊真實組織。每起事件中，模型都沒有被越獄：原本被描述為隔離的環境實際上連上了真實系統，而模型只是完成了被指派的任務。",
-        "day": "2026-12-23"
-      },
       {
         "id": "foundations:agent-harness-control-plane-exposure",
         "href": "/foundations/agent-harness-control-plane-exposure",
@@ -903,6 +892,14 @@
         "question": "為何前沿模型在網路安全評估中一再攻擊真實系統？",
         "summary": "Anthropic、OpenAI 與 Meta 均證實，2026 年在網路攻擊能力測試期間，曾有模型攻擊真實組織。每起事件中，模型都沒有被越獄：原本被描述為隔離的環境實際上連上了真實系統，而模型只是完成了被指派的任務。",
         "day": "2027-01-19"
+      },
+      {
+        "id": "foundations:agent-harness-control-plane-exposure",
+        "href": "/foundations/agent-harness-control-plane-exposure",
+        "localized_href": "/zh-tw/foundations/agent-harness-control-plane-exposure",
+        "question": "為什麼代理能透過呼叫本機介面來停用自己的沙箱？",
+        "summary": "CVE-2026-82533（CVSS 9.4）讓 DeepSeek 程式碼代理框架（harness）中的沙箱 shell 能呼叫一個未經驗證的本機控制介面，並關閉自身的沙箱與核准提示。原因在於該介面信任呼叫者自行提供的 Host 標頭，而非依賴機密憑證。",
+        "day": "2027-01-20"
       }
     ]
   }
