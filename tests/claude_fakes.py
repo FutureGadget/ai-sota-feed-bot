@@ -66,3 +66,58 @@ class LimitedClient(EchoClient):
             self.calls.append(kwargs)
             raise APILimitError("usage limit reached for this API key")
         return super().create(**kwargs)
+
+
+class BatchClient(EchoClient):
+    """An EchoClient that also answers message batches, like EchoClient answers requests.
+
+    A batch ends once ``finish()`` is called, or at once with ``instant``.
+    ``unanswered`` is a predicate on the requested fields of a request that
+    expires instead of being answered. ``calls`` holds only the immediate
+    requests; ``batched`` holds each batch's requested fields.
+    """
+
+    def __init__(self, *, instant=False, unanswered=None, **kwargs):
+        super().__init__(**kwargs)
+        self.instant = instant
+        self.unanswered = unanswered or (lambda fields: False)
+        self.sent: dict[str, list[dict]] = {}
+        self.answers: dict[str, list] = {}
+        self.ended: set[str] = set()
+        self.canceled: list[str] = []
+        self.batches = SimpleNamespace(
+            create=self._create_batch, retrieve=self._retrieve, results=self._results, cancel=self.canceled.append,
+        )
+
+    def with_options(self, **_):
+        return self
+
+    @property
+    def batched(self) -> list[list[dict[str, str]]]:
+        return [[self.requested_fields(r["params"]) for r in requests] for requests in self.sent.values()]
+
+    def finish(self) -> None:
+        self.ended |= set(self.sent)
+
+    def _create_batch(self, *, requests):
+        batch_id = f"msgbatch_{len(self.sent) + 1}"
+        self.sent[batch_id] = json.loads(json.dumps(requests))
+        self.answers[batch_id] = [self._answer(request) for request in reversed(requests)]  # the API promises no order
+        if self.instant:
+            self.ended.add(batch_id)
+        return SimpleNamespace(id=batch_id)
+
+    def _retrieve(self, batch_id):
+        return SimpleNamespace(processing_status="ended" if batch_id in self.ended else "in_progress")
+
+    def _results(self, batch_id):
+        return iter(self.answers[batch_id])
+
+    def _answer(self, request):
+        fields = self.requested_fields(request["params"])
+        if self.unanswered(fields):
+            result = SimpleNamespace(type="expired")
+        else:
+            text = "not json" if self.fail_when and self.fail_when(fields) else {k: PREFIX + v for k, v in fields.items()}
+            result = SimpleNamespace(type="succeeded", message=reply(text, **self.usage))
+        return SimpleNamespace(custom_id=request["custom_id"], result=result)

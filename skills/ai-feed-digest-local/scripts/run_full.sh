@@ -123,6 +123,10 @@ if [ "${AUTO_PUSH_RUNTIME:-1}" = "1" ]; then
     # Commits what is staged, rebases over what the routines published meanwhile, and retries the push.
     bash scripts/git_commit_runtime.sh "chore(data): refresh feed artifacts $(date +%F\ %H:%M)"
   fi
+  # The records of translation batches whose results are on main now.
+  if [ "${TRANSLATION_BATCHES:-0}" = "1" ]; then
+    python pipeline/translation_batches.py prune || echo "translation_batches_prune_failed=1"
+  fi
 fi
 
 echo "FULL_RUN_OK"

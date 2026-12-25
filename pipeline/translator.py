@@ -1,6 +1,8 @@
-"""Claude calls for the site: translation and feed-card summaries. The only module that calls the API.
+"""Claude calls for the site: translation and feed-card summaries.
 
-``request_json`` is the one call site: it reserves budget in the shared ledger,
+``request_json`` is the one call site for an immediate answer
+(``pipeline/translation_batches.py`` sends the same requests as half-price
+batches, built by ``batch_requests`` and read by ``read_reply``): it reserves budget in the shared ledger,
 sends one Messages API request, records the real cost, and parses a JSON reply
 (retrying once). ``translate`` and ``pipeline/summaries.py`` both go through it.
 
@@ -39,6 +41,10 @@ GLOSSARY_PATH = ROOT / "config" / "glossary.yaml"
 DEFAULT_LEDGER_PATH = ROOT / "data" / "i18n" / "translation_spend.json"
 
 LEDGER_HISTORY_CAP = 200
+# Batches the ledger remembers as accounted for. A batch's record branch is
+# deleted within hours of that, so a few days' worth is plenty.
+SETTLED_BATCHES_CAP = 500
+BATCH_DISCOUNT = 0.5  # the Message Batches API bills every token at half price
 MIN_OUTPUT_TOKENS = 4096
 # Longest non-streaming request the SDK allows without raising.
 MAX_OUTPUT_TOKENS = 16000
@@ -169,6 +175,11 @@ def workers_for(surface: str) -> int:
     return max(1, int(_read_policy()["surfaces"][surface].get("workers", 1)))
 
 
+def batch_wait_minutes(surface: str) -> float:
+    """How long a run waits for the surface's batches before it leaves them to a later run."""
+    return float(_read_policy()["surfaces"][surface]["batch_wait_minutes"])
+
+
 def thinking_for(surface: str) -> dict | None:
     """The surface's ``thinking`` request parameter, None to leave the model's default.
 
@@ -260,7 +271,9 @@ class Ledger:
     """USD spent per calendar month (UTC), in a JSON file: a record, not a cap.
     Spend is limited by the Anthropic API key's own limits.
 
-    Shape: ``{"month": "YYYY-MM", "usd": float, "history": [...]}``. The file is
+    Shape: ``{"month": "YYYY-MM", "usd": float, "history": [...],
+    "settled_batches": [...]}``. The last lists the message batches whose cost
+    is already in here, so a batch collected again is not counted twice. The file is
     re-read on every operation, so a stale in-memory view never undercounts.
     """
 
@@ -283,20 +296,42 @@ class Ledger:
             raw = {}
         history = raw.get("history") if isinstance(raw.get("history"), list) else []
         usd = float(raw.get("usd") or 0.0) if raw.get("month") == month else 0.0
-        return {"month": month, "usd": usd, "history": history}
+        state = {"month": month, "usd": usd, "history": history}
+        if isinstance(raw.get("settled_batches"), list):
+            state["settled_batches"] = raw["settled_batches"]
+        return state
 
     @property
     def spent(self) -> float:
         return self._load()["usd"]
 
+    @property
+    def settled_batches(self) -> frozenset[str]:
+        return frozenset(self._load().get("settled_batches", []))
+
     def record(self, usd: float, *, key: str = "", surface: str = "") -> None:
+        self._add([(key, usd)], surface)
+
+    def settle_batch(self, batch_id: str, costs: list[tuple[str, float]], *, surface: str) -> None:
+        """Record a collected batch: what each job cost, and that the batch is accounted for."""
+        self._add(costs, surface, batch_id=batch_id)
+
+    def _add(self, costs: list[tuple[str, float]], surface: str, *, batch_id: str | None = None) -> None:
         # Read, add and write as one step: worker threads record at the same time.
         with self._recording:
             state = self._load()
-            state["usd"] += usd
-            state["history"].append(
-                {"at": self._now().isoformat(), "key": key, "surface": surface, "usd": round(usd, 6)}
-            )
+            if batch_id is not None:
+                settled = state.setdefault("settled_batches", [])
+                if batch_id in settled:
+                    return
+                settled.append(batch_id)
+                del settled[:-SETTLED_BATCHES_CAP]
+            for key, usd in costs:
+                state["usd"] += usd
+                state["history"].append({
+                    "at": self._now().isoformat(), "key": key, "surface": surface, "usd": round(usd, 6),
+                    **({"batch": True} if batch_id is not None else {}),
+                })
             del state["history"][:-LEDGER_HISTORY_CAP]
             state["usd"] = round(state["usd"], 6)
             self._write(state)
@@ -321,7 +356,7 @@ def _price(model: str) -> tuple[float, float, float, float]:
         raise ValueError(f"no price for model {model!r}; add it to translator.PRICES") from None
 
 
-def _cost(model: str, usage) -> float:
+def cost_usd(model: str, usage) -> float:
     p_in, p_out, p_read, p_write = _price(model)
     tokens = (
         (usage.input_tokens or 0) * p_in
@@ -479,6 +514,30 @@ def _unparsed(text: str, keys: set[str]) -> str:
     return "a value was not a string"
 
 
+def _params(*, model: str, system_text: str, user: str, limit: int, thinking: dict | None = None) -> dict[str, Any]:
+    """The Messages API request, the same for an immediate call and for a batch."""
+    return {
+        "model": model,
+        "max_tokens": limit,
+        "system": [{"type": "text", "text": system_text, "cache_control": {"type": "ephemeral"}}],
+        "messages": [{"role": "user", "content": user}],
+        **({"thinking": thinking} if thinking else {}),
+    }
+
+
+def read_reply(response, keys: set[str]) -> dict[str, str] | None:
+    """The fields a response holds, or None when it is not the JSON object asked for."""
+    return _parse(_text(response), keys, cut_off=_cut_off(response))
+
+
+def _text(response) -> str:
+    return "".join(b.text for b in response.content if b.type == "text")
+
+
+def _cut_off(response) -> bool:
+    return getattr(response, "stop_reason", None) == "max_tokens"
+
+
 def request_json(
     *,
     model: str,
@@ -500,34 +559,52 @@ def request_json(
     off at the output limit is not retried: the same request stops at the same
     place. Returns the parsed fields and the cost in USD.
     """
-    system = [{"type": "text", "text": system_text, "cache_control": {"type": "ephemeral"}}]
     limit = max_tokens or _max_tokens(field_chars)
     cost = 0.0
     for attempt in (1, 2):
         response = client.messages.create(
-            model=model,
-            max_tokens=limit,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-            **({"thinking": thinking} if thinking else {}),
+            **_params(model=model, system_text=system_text, user=user, limit=limit, thinking=thinking)
         )
-        spent = _cost(model, response.usage)
+        spent = cost_usd(model, response.usage)
         cost += spent
         if ledger is not None:
             ledger.record(spent, key=key, surface=surface)
-        text = "".join(b.text for b in response.content if b.type == "text")
-        cut_off = getattr(response, "stop_reason", None) == "max_tokens"
-        parsed = _parse(text, keys, cut_off=cut_off)
+        parsed = read_reply(response, keys)
         if parsed is not None:
             return parsed, cost
-        if cut_off:
+        if _cut_off(response):
             error = TranslationError(f"{key}: reply hit the {limit}-token output limit")
             break
     else:
         # The reply is public page text, so the log can hold the part that did not parse.
-        error = TranslationError(f"{key}: reply was not a JSON object with keys {sorted(keys)}: {_unparsed(text, keys)}")
+        error = TranslationError(f"{key}: reply was not a JSON object with keys {sorted(keys)}: {_unparsed(_text(response), keys)}")
     error.cost_usd = cost
     raise error
+
+
+def fields_to_send(job: Job) -> dict[str, str]:
+    """What the model is asked for: the fields with Latin letters, and the brief when the job wants one."""
+    todo = {k: v for k, v in job.fields.items() if LATIN.search(v)}
+    if job.brief and job.context.strip():
+        todo[BRIEF] = BRIEF_REQUEST
+    return todo
+
+
+def batch_requests(job: Job, locale: str, surface: str) -> list[tuple[list[str], dict[str, Any]]]:
+    """The requests ``translate`` would make for a job: each part's field names and its request.
+
+    Empty when the job needs no call. Raises ``TranslationError`` for a field
+    too long for any request.
+    """
+    system_text = _system_prompt(locale)
+    max_context = int(_read_policy()["max_context_chars"])
+    return [
+        (list(part), _params(
+            model=model_for(surface), system_text=system_text, user=_user_message(job.context, part, max_context),
+            limit=_max_tokens(sum(len(v) for v in part.values())),
+        ))
+        for part in _parts(job.key, fields_to_send(job))
+    ]
 
 
 def translate(
@@ -556,9 +633,7 @@ def translate(
 
     results = []
     for job in jobs:
-        todo = {k: v for k, v in job.fields.items() if LATIN.search(v)}
-        if job.brief and job.context.strip():
-            todo[BRIEF] = BRIEF_REQUEST
+        todo = fields_to_send(job)
         translated: dict[str, str] = {}
         cost = 0.0
         failures: list[BaseException] = []

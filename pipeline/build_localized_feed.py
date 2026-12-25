@@ -7,6 +7,10 @@ the cards the English home's default request returns; ``/api/feed?locale=<l>``
 overlays them onto the live English cards. Spend is metered in USD by the shared
 ``translator.Ledger``; when the monthly cap is reached the store keeps what was
 translated and the run ends normally. Untranslated cards stay English.
+
+Stories on the front page (``front_page``) are translated in the run that finds
+them. In production every other card goes into a half-price batch
+(``translation_batches``) that a later run, usually the next, collects.
 """
 
 import argparse
@@ -20,17 +24,20 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import brief_archive, card_store, locales, mechanical_why, translator
+    from . import brief_archive, card_store, locales, mechanical_why, translation_batches, translator
 except ImportError:
     import brief_archive
     import card_store
     import locales
     import mechanical_why
+    import translation_batches
     import translator
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ("title", "summary_1line", "why_it_matters")
-MAX_TRANSLATIONS = 60
+MAX_TRANSLATIONS = 60  # per run, for the immediate calls and for the batch each
+BATCH_KIND = "feed"
+FRONT_PAGE_SIZE = 12  # most stories the home page's short list shows
 
 def _norm_url(url: str | None) -> str:
     s = str(url or "").strip()
@@ -165,6 +172,17 @@ def _card_entry(
     }
 
 
+def front_page(brief: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The stories the home page's short list shows: it ends at the first ``ranked`` card (ui/templates/index.html)."""
+    end = next((i for i, it in enumerate(brief) if it.get("reader_seat") == "ranked"), len(brief))
+    return brief[: min(end, FRONT_PAGE_SIZE)]
+
+
+def batch_source(it: dict[str, Any]) -> str:
+    """What a card's translation depends on, the same facts ``is_fresh`` compares."""
+    return f"{_source_hash(it)}:{brief_source(it)}"
+
+
 def _unique(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """The cards in order, each translation key once."""
     seen: set[str] = set()
@@ -200,19 +218,19 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
     store = card_store.load(store_path, locale)
 
     print(f"Fetching the English home's default feed and its Releases tab (limit={HOME_LIMIT})...")
-    wanted = _unique([
-        it
-        for label in (HOME_LABEL, RELEASE_LABEL)
-        for it in fetch_english_feed(home_params(now, label)).get("items", [])
-    ])
+    brief, releases = (
+        fetch_english_feed(home_params(now, label)).get("items", []) for label in (HOME_LABEL, RELEASE_LABEL)
+    )
+    wanted = _unique([*brief, *releases])
+    front = {_translation_key(it) for it in front_page(brief)}
     if not wanted:
         print("No items in feed!")
         return
 
-    dirty = [
-        it for it in wanted
-        if not is_fresh(store["cards"].get(_translation_key(it)), it, model)
-    ]
+    def untranslated() -> list[dict[str, Any]]:
+        return [it for it in wanted if not is_fresh(store["cards"].get(_translation_key(it)), it, model)]
+
+    dirty = untranslated()
     to_translate = dirty[:MAX_TRANSLATIONS]
 
     if dry_run:
@@ -220,6 +238,41 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
         print(f"  Already translated: {len(wanted) - len(dirty)}")
         print(f"  Would translate: {len(to_translate)} of {len(dirty)} untranslated (max {MAX_TRANSLATIONS} per run)")
         return
+
+    collected = translation_batches.Collected()
+    if translation_batches.enabled():
+        try:
+            client = client or translator.make_client()
+            collected = translation_batches.gather(ROOT, BATCH_KIND, locale, ledger, client=client)
+            cards = {(_translation_key(it), batch_source(it)): it for it in wanted}
+            unanswered = set()
+            for answer in collected.answers:
+                it = cards.get((answer.job.key, answer.job.source))
+                if it is None:
+                    continue  # the card left the feed, or its English changed
+                if answer.complete:
+                    store["cards"][answer.job.key] = _card_entry(it, answer.result, answer.record.model, now)
+                else:
+                    unanswered.add(answer.job.key)
+            dirty = untranslated()
+            urgent = front | unanswered
+            in_flight = collected.in_flight()
+            later = [
+                it for it in dirty
+                if _translation_key(it) not in urgent and (_translation_key(it), batch_source(it)) not in in_flight
+            ]
+            sent = later[:MAX_TRANSLATIONS]
+            record = translation_batches.submit(
+                ROOT, BATCH_KIND, locale, "feed", [(item_job(it), batch_source(it)) for it in sent], client=client,
+            )
+            batched = {job.key for job in record.jobs} if record else set()
+            # A card the batch left out needs no call, or fails with its reason.
+            urgent |= {_translation_key(it) for it in sent} - batched
+        except Exception as exc:
+            # Nothing is known to be lost, so only the front page is worth the full price.
+            print(f" Batch step FAILED: {exc}", file=sys.stderr)
+            dirty, urgent = untranslated(), front
+        to_translate = [it for it in dirty if _translation_key(it) in urgent][:MAX_TRANSLATIONS]
 
     # Translate one card per call, so a card that fails does not discard the others.
     translated = 0
@@ -246,7 +299,7 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
             translated += 1
         print(f" Translated {translated} items.")
     else:
-        print("All wanted cards are already translated.")
+        print("No card needs an immediate translation.")
 
     for it in wanted:
         entry = store["cards"].get(_translation_key(it))
@@ -259,6 +312,7 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
     })
     pruned = card_store.prune(store, now)
     card_store.save(store_path, store, now)
+    collected.settle(ledger)
     print(f"Wrote {len(store['cards'])} cards to {store_path.relative_to(ROOT)} (pruned {pruned}, briefs archived {archived})")
 
 

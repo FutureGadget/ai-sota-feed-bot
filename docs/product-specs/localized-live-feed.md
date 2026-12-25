@@ -134,6 +134,12 @@ Translation failure never blocks the English publish. `run_full.sh` logs
 localized_feed_budget usd_spent=<n> cap=<n> month=<YYYY-MM>
 ```
 
+**Timing.** A story on the front page (the short list, at most 12) is translated
+in the run that finds it. Every other card, and every Editor's Desk item, goes
+into a half-price batch that a later run collects, usually the next one an hour
+later and at worst after a day. The card is English until then. How it works:
+`docs/how-to/translation-budget-and-quota.md`, section 2c.
+
 ## Per-item translations: the updates panels
 
 The updates panels (the menu, section roots and `/updates`) list the

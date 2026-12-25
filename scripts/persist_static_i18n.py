@@ -263,6 +263,10 @@ def _merge_spend(
         current["month"], current["usd"] = month, _usd(after)
     elif current_month == month:
         current["usd"] = round(_usd(current) + delta, 6)
+    settled = [*current.get("settled_batches", [])]
+    settled += [batch for batch in after.get("settled_batches", []) if batch not in settled]
+    if settled:
+        current["settled_batches"] = settled[-translator.SETTLED_BATCHES_CAP:]
     # A recovered old month belongs in its receipt and history, not this
     # month's counter. Never move the active month backwards.
     return delta, month

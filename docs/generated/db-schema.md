@@ -635,7 +635,11 @@ accumulated ranked pool (calendar ranges):
   and the card summaries (`surface` is `feed`, `static` or `summary`;
   `pipeline/translator.py` `Ledger`); never added to `vercel.json`
   `includeFiles`. Shape: `{month: "YYYY-MM", usd, history: [{at, key, surface,
-  usd}]}`. `usd` is the spend this UTC month and resets to 0 on rollover;
+  usd, batch?}], settled_batches?: [id]}`. `batch: true` marks a half-price
+  batch request, and `settled_batches` the last 500 batches already counted.
+  A batch not settled yet is not in `data/`: its record is `batch.json` on the
+  branch `i18n-batch/<batch id>` of origin (`pipeline/translation_batches.py`).
+  `usd` is the spend this UTC month and resets to 0 on rollover;
   `history[]` is a bounded (last 200 entries) audit trail of calls, not a source
   of truth. It is a record, not a cap: the Anthropic API key's limits bound
   spend. The file is re-read on every operation. See

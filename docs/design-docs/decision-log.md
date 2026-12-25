@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-25 (Translations nobody is waiting for go through half-price batches)
+
+- **Decision:** `pipeline/translation_batches.py` sends feed cards below the front page, Editor's Desk items and the static pages through Anthropic's Message Batches API. Front-page stories, English summaries and anything a batch failed to answer are still translated immediately. `TRANSLATION_BATCHES=1` in the two production workflows turns it on.
+- **Context / Problem:** Translation cost about $84 a month at the pace of 2026-12-08 to 12-25, and about 80% of it was feed cards. A batch costs half and usually ends within an hour, but may take 24.
+- **Options considered:** Batch the static pages only (saves $4 to $8 a month); batch everything but the front page (saves $20 to $35). The owner chose the second.
+- **Rationale:** Readers and push notifications see the front page first, so it keeps its speed. A pending batch is recorded on a branch of origin and not in `data/`, because a feed run's data reaches main only at its end, and a run that died before that would pay again. The ledger lists the settled batches in the same commit as their translations, so collecting twice is harmless.
+- **Impact:** Lower cards and static pages show English for about an hour longer, at worst a day. The translate job can wait up to two hours on batches.
+- **Rollback:** Remove `TRANSLATION_BATCHES` from `feed-full-publish.yml` and `i18n-translate.yml`.
+
 ## 2026-12-25 (The home page is a short list that opens in place)
 
 - **Decision:** The default view is the Brief as at most twelve rows, one open at a time, beside a rail with one technique, one concept and the email form. The view tabs, the date range and the story search leave the default view and show on every other one; a link after the last row leads there. The lead/second/row layout, the collapsed pool, the masthead deck, the lesson in full, the rail's recap link and the finish-line email button are removed.

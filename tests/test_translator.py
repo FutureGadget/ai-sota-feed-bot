@@ -98,7 +98,7 @@ class TranslateTest(unittest.TestCase):
             tr.translate([job], "ko", "static", client=client)
         self.assertEqual(raised.exception.fields, {"0": "가", "2": "다"})
         self.assertEqual(len(client.calls), 4, "the part after the failed one is still asked for")
-        self.assertAlmostEqual(raised.exception.cost_usd, 4 * tr._cost(tr.model_for("static"), reply({}).usage), places=6)
+        self.assertAlmostEqual(raised.exception.cost_usd, 4 * tr.cost_usd(tr.model_for("static"), reply({}).usage), places=6)
         self.assertIsInstance(raised.exception, tr.TranslationError, "a caller that keeps nothing still sees a failed job")
 
     def test_a_job_with_no_part_that_worked_fails_as_before(self):

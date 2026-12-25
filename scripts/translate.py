@@ -30,6 +30,8 @@ fields whose English changed; the rest are reused (see "Field reuse" below).
 Spend is metered in USD by the ledger shared with the live feed
 (data/i18n/translation_spend.json). Each page is saved as soon as it is
 translated, so a stop at the API limit keeps everything done so far. With
+TRANSLATION_BATCHES=1 (production) the fields go into one half-price batch per
+language first, and the run waits for the answers (see "Batches" below). With
 --checkpoint finished pages are also pushed to the run's checkpoint branch
 every 20 seconds, so a runner that dies loses at most that much work.
 """
@@ -43,7 +45,7 @@ import sys
 import threading
 import time
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
@@ -57,6 +59,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 import export_i18n_candidates as exporter  # noqa: E402
 import i18n_fields  # noqa: E402
 import locales  # noqa: E402
+import translation_batches  # noqa: E402
 import translator  # noqa: E402
 from i18n_fields import Entry  # noqa: E402
 import persist_static_i18n as persistence  # noqa: E402
@@ -165,29 +168,38 @@ def _assemble_artifact(
 class PagePlan:
     reused: dict[int, str]  # entry index -> translation carried over from the old artifact
     queued: list[int]  # entry indexes whose English has no stored translation
+    answered: dict[int, str] = field(default_factory=dict)  # entry index -> translation a batch just returned
 
 
-def plan_page(old_artifact: dict[str, Any] | None, entries: list[Entry], version: int) -> PagePlan:
+def plan_page(
+    old_artifact: dict[str, Any] | None, entries: list[Entry], version: int, answers: dict[str, str] | None = None,
+) -> PagePlan:
     """Which current fields keep their stored translation and which go to the model.
 
     A stored translation is reused when the old artifact's record has the same
     ``version`` and lists a field with the same English hash, and the page
     would show it (``i18n_fields.reusable``). Without a record, under another
     version, or when a retired translator wrote the artifact
-    (``translator.retired_translators``), every field is queued.
+    (``translator.retired_translators``), every field is queued. ``answers``
+    are a batch's translations by the hash of their English.
     """
     if str((old_artifact or {}).get("model") or "") in translator.retired_translators():
         old_artifact = None
     stored = i18n_fields.stored_translations(old_artifact or {}, version)
     reused: dict[int, str] = {}
+    answered: dict[int, str] = {}
     queued: list[int] = []
     for i, (address, text) in enumerate(entries):
         value = i18n_fields.reusable(stored, address, text)
-        if value is None:
-            queued.append(i)
-        else:
+        if value is not None:
             reused[i] = value
-    return PagePlan(reused=reused, queued=queued)
+            continue
+        value = i18n_fields.reusable(answers or {}, address, text)
+        if value is not None:
+            answered[i] = value
+        else:
+            queued.append(i)
+    return PagePlan(reused=reused, queued=queued, answered=answered)
 
 
 def _old_artifact(path: Path) -> dict[str, Any] | None:
@@ -287,13 +299,14 @@ class RunReport:
     translated: int = 0
     failed: int = 0
     skipped: int = 0  # paid output unavailable
+    waiting: int = 0  # in a batch that has not ended; a later run collects it
     fields_reused: int = 0
     fields_sent: int = 0
     stopped: str = ""  # "api_limit", "time_budget", "receipts", "checkpoint", or "" when every candidate was tried
 
     @property
     def not_tried(self) -> int:
-        return self.candidates - self.translated - self.failed - self.skipped
+        return self.candidates - self.translated - self.failed - self.skipped - self.waiting
 
     @property
     def exit_code(self) -> int:
@@ -302,16 +315,143 @@ class RunReport:
         return 0 if self.failed == 0 else 1
 
     def add(self, other: "RunReport") -> None:
-        for name in ("candidates", "translated", "failed", "skipped", "fields_reused", "fields_sent"):
+        for name in ("candidates", "translated", "failed", "skipped", "waiting", "fields_reused", "fields_sent"):
             setattr(self, name, getattr(self, name) + getattr(other, name))
         self.stopped = self.stopped or other.stopped
 
     def log_fields(self) -> str:
         return (
             f"candidates={self.candidates} translated={self.translated} failed={self.failed} "
-            f"skipped={self.skipped} not_tried={self.not_tried} "
+            f"skipped={self.skipped} waiting={self.waiting} not_tried={self.not_tried} "
             f"fields_reused={self.fields_reused} fields_sent={self.fields_sent} stopped={self.stopped or 'none'}"
         )
+
+
+def _candidates(
+    *, locale: str, surfaces: set[str] | None, target_id: str | None, limit: int, include_fresh: bool, days: int | None,
+) -> list[dict[str, Any]]:
+    payload = exporter.build_export(
+        locale=locale,
+        surfaces=run_surfaces(surfaces),
+        include_fresh=include_fresh,
+        include_source=True,  # We need the source to translate
+        limit=limit if target_id is None else None,
+        days=days,
+    )
+    return [it for it in payload.get("items", []) if target_id is None or it["id"] == target_id]
+
+
+def run_surfaces(named: set[str] | None) -> set[str]:
+    """The page kinds a run covers: the ones it names, else the policy's defaults."""
+    if named is not None:
+        return named
+    # Recap routines write their own Korean recaps; only an explicit
+    # --surface daily/weekly sends a recap to the translator.
+    surfaces = set(exporter.SURFACE_ORDER) - i18n_fields.AGENT_TRANSLATED_SURFACES
+    configured = translator.default_surfaces("static")
+    return surfaces if configured is None else surfaces & set(configured)
+
+
+# ---------------------------------------------------------------------------
+# Batches
+# ---------------------------------------------------------------------------
+#
+# A run collects what earlier runs left, sends every language's new fields as
+# one batch per language, and waits for them. Answers are keyed by the hash of
+# their English, like stored translations, so one collected by a later run
+# still fits a page whose entries have moved. The normal run then writes the
+# pages; a field its batch did not answer is translated there, at full price.
+
+BATCH_KIND = "static"
+BATCH_POLL_SECONDS = 30
+
+
+@dataclass
+class LanguageBatches:
+    """What the batches hold for one language's pages (``surface/id``)."""
+
+    answers: dict[str, dict[str, str]] = field(default_factory=dict)  # page -> English hash -> translation
+    waiting: set[str] = field(default_factory=set)  # pages in a batch that has not ended
+    ended: list[translation_batches.Collected] = field(default_factory=list)
+
+    def add(self, collected: translation_batches.Collected, version: int) -> None:
+        self.ended.append(collected)
+        model = translator.model_for("static")
+        for answer in collected.answers:
+            page = self.answers.setdefault(answer.job.key, {})
+            if answer.job.source["version"] == version and answer.record.model == model:
+                hashes = answer.job.source["fields"]
+                page |= {hashes[name]: text for name, text in answer.fields.items()}
+        self.waiting = {job.key for record in collected.waiting for job in record.jobs}
+
+    def settle(self, ledger: translator.Ledger) -> None:
+        for collected in self.ended:
+            collected.settle(ledger)
+
+
+def _page_key(candidate: dict[str, Any]) -> str:
+    return f"{candidate['surface']}/{candidate['id']}"
+
+
+def run_batches(
+    locales_to_run: Sequence[str], *, client, ledger: translator.Ledger, surfaces: set[str] | None,
+    target_id: str | None, limit: int, include_fresh: bool, days: int | None, wait_minutes: float,
+) -> dict[str, LanguageBatches]:
+    """Collect earlier batches, send this run's, and wait up to ``wait_minutes`` for the answers."""
+    version = translator.field_version("static")
+    found = {locale: LanguageBatches() for locale in locales_to_run}
+    covered = run_surfaces(surfaces)
+    pending: dict[str, list[translation_batches.Record]] = {locale: [] for locale in locales_to_run}
+    untouched: dict[str, set[str]] = {locale: set() for locale in locales_to_run}
+    for record in translation_batches.load(ROOT, BATCH_KIND, ledger):
+        if record.locale not in found:
+            continue
+        # A run for some pages would throw away the answers for the others.
+        if target_id is None and {job.key.split("/")[0] for job in record.jobs} <= covered:
+            pending[record.locale].append(record)
+        else:
+            untouched[record.locale] |= {job.key for job in record.jobs}
+
+    def collect(locale: str) -> None:
+        collected = translation_batches.collect(pending[locale], client=client)
+        found[locale].add(collected, version)
+        pending[locale] = collected.waiting
+
+    for locale in locales_to_run:
+        collect(locale)
+        jobs = []
+        for candidate in _candidates(
+            locale=locale, surfaces=surfaces, target_id=target_id, limit=limit, include_fresh=include_fresh, days=days,
+        ):
+            key = _page_key(candidate)
+            # An answered page's leftover fields are translated at once, not batched again.
+            if key in found[locale].answers or key in found[locale].waiting | untouched[locale]:
+                continue
+            if not candidate.get("source") or persistence.lost_output_run(
+                ROOT, candidate["artifact_path"], candidate["source_hash"], _candidate_payload_hash(candidate),
+            ):
+                continue
+            entries = _candidate_entries(candidate)
+            old = None if include_fresh else _old_artifact(ROOT / candidate["artifact_path"])
+            queued = plan_page(old, entries, version).queued
+            hashes = {str(i): i18n_fields.field_hash(entries[i][1]) for i in queued}
+            jobs.append((page_job(candidate, entries, queued), {"version": version, "fields": hashes}))
+        record = translation_batches.submit(ROOT, BATCH_KIND, locale, "static", jobs, client=client)
+        if record:
+            pending[locale].append(record)
+
+    deadline = time.monotonic() + wait_minutes * 60
+    while any(pending.values()):
+        for locale in locales_to_run:
+            if pending[locale]:
+                collect(locale)
+        if not any(pending.values()) or time.monotonic() >= deadline:
+            break
+        time.sleep(BATCH_POLL_SECONDS)
+    for locale in locales_to_run:
+        found[locale].waiting |= untouched[locale]
+    print(f"translate_static_batches waiting_pages={sum(len(f.waiting) for f in found.values())}")
+    return found
 
 
 def translate_candidates(
@@ -328,38 +468,26 @@ def translate_candidates(
     checkpoint_seconds: float = CHECKPOINT_SECONDS,
     workers: int = 1,
     client=None,
+    batches: LanguageBatches | None = None,
 ) -> RunReport:
     """Translate one language's candidates and write artifact files.
 
     ``workers`` pages are translated at once. With ``checkpoint_run`` (a run
     ``persist_static_i18n.py prepare`` started), the run's checkpoint is pushed
     whenever a page finishes and ``checkpoint_seconds`` have passed since the
-    last push, and once more when the language ends.
+    last push, and once more when the language ends. ``batches`` holds the
+    answers ``run_batches`` got for this language and the pages still waiting.
     """
     report = RunReport()
-    if surfaces is None:
-        # Recap routines write their own Korean recaps; only an explicit
-        # --surface daily/weekly sends a recap to the translator.
-        surfaces = set(exporter.SURFACE_ORDER) - i18n_fields.AGENT_TRANSLATED_SURFACES
-        configured = translator.default_surfaces("static")
-        if configured is not None:
-            surfaces &= set(configured)
-    payload = exporter.build_export(
-        locale=locale,
-        surfaces=surfaces,
-        include_fresh=include_fresh,
-        include_source=True,  # We need the source to translate
-        limit=limit if target_id is None else None,
-        days=days,
+    items = _candidates(
+        locale=locale, surfaces=surfaces, target_id=target_id, limit=limit, include_fresh=include_fresh, days=days,
     )
-    items = payload.get("items", [])
+    batches = batches or LanguageBatches()
 
-    if target_id is not None:
-        items = [it for it in items if it["id"] == target_id]
-        if not items:
-            print(f"ERROR: No candidate found with id '{target_id}'", file=sys.stderr)
-            report.failed = 1
-            return report
+    if target_id is not None and not items:
+        print(f"ERROR: No candidate found with id '{target_id}'", file=sys.stderr)
+        report.failed = 1
+        return report
 
     print(f"\n=== {locale}: {len(items)} candidate(s) ===")
     report.candidates = len(items)
@@ -431,6 +559,7 @@ def translate_candidates(
                     _translate_page, candidate, f"[{number}/{len(items)}]",
                     locale=locale, version=version, model=model, old_artifact=stored(ROOT / candidate["artifact_path"]),
                     clients=clients, ledger=ledger,
+                    answers=batches.answers.get(_page_key(candidate)), waiting=_page_key(candidate) in batches.waiting,
                 ))
             if not running:
                 break
@@ -446,6 +575,8 @@ def translate_candidates(
                     report.translated += 1
                 elif result.outcome == "skipped":
                     report.skipped += 1
+                elif result.outcome == "waiting":
+                    report.waiting += 1
                 elif result.outcome == "failed":
                     report.failed += 1
                 elif result.outcome == "receipts":
@@ -484,7 +615,7 @@ class _Clients:
 
 @dataclass
 class PageResult:
-    outcome: str  # "written", "failed", "skipped", "api_limit" or "receipts"; "failed" and "api_limit" may have written some fields
+    outcome: str  # "written", "failed", "skipped", "waiting", "api_limit" or "receipts"; "failed", "waiting" and "api_limit" may have written some fields
     lines: list[tuple[str, bool]]  # the page's log, in order: (text, goes to stderr)
     reused: int = 0
     sent: int = 0
@@ -493,8 +624,13 @@ class PageResult:
 def _translate_page(
     candidate: dict[str, Any], label: str, *, locale: str, version: int, model: str,
     old_artifact: dict[str, Any] | None, clients: _Clients, ledger: translator.Ledger,
+    answers: dict[str, str] | None = None, waiting: bool = False,
 ) -> PageResult:
-    """Translate one page and write its artifact. Runs on a worker thread and prints nothing."""
+    """Translate one page and write its artifact. Runs on a worker thread and prints nothing.
+
+    ``answers`` are what a batch returned for the page. While another batch
+    still holds the page (``waiting``), only they are written.
+    """
     surface, ident, status = candidate["surface"], candidate["id"], candidate["status"]
     lines: list[tuple[str, bool]] = [
         (f"\n{label} {surface}/{ident} ({status})", False),
@@ -524,15 +660,18 @@ def _translate_page(
 
     artifact_path = ROOT / candidate["artifact_path"]
     entries = _candidate_entries(candidate)
-    plan = plan_page(old_artifact, entries, version)
+    plan = plan_page(old_artifact, entries, version, answers)
     page_log = (
         f"translate_static_page locale={locale} surface={surface} id={ident} status={status} "
-        f"fields={len(entries)} reused={len(plan.reused)} sent={len(plan.queued)}"
+        f"fields={len(entries)} reused={len(plan.reused)} batched={len(plan.answered)} sent={len(plan.queued)}"
     )
-    values = dict(plan.reused)
+    if waiting and not plan.answered:
+        lines.append((f"{page_log} result=waiting", False))
+        return done("waiting")
+    values = plan.reused | plan.answered
     cost = 0.0
-    outcome = "written"
-    if plan.queued:
+    outcome = "waiting" if waiting and plan.queued else "written"
+    if plan.queued and not waiting:
         asked = f"  Translating {len(plan.queued)} of {len(entries)} fields via {model}..."
         start = time.monotonic()
         try:
@@ -557,8 +696,11 @@ def _translate_page(
                 return done("api_limit")
             lines.append((f"{asked} FAILED ({time.monotonic() - start:.1f}s)", False))
             lines.append((f"  Error: {exc}", True))
-            lines.append((f"{page_log} result=failed", False))
-            return done("failed")
+            if not plan.answered:
+                lines.append((f"{page_log} result=failed", False))
+                return done("failed")
+            # The batch's answers are paid for: write them, and ask for the rest next run.
+            answered, outcome = {}, "failed"
         values |= {j: answered[str(j)] for j in plan.queued if str(j) in answered}
 
     # A field with no translation, or with one the page would not show, is not
@@ -586,28 +728,50 @@ def _translate_page(
     temporary_path.replace(artifact_path)
     lines.append((f"  Written: {artifact_path.relative_to(ROOT)}", False))
     lines.append((f"{page_log} result={'written' if outcome == 'written' else 'partial'} usd={cost:.4f}", False))
-    return done(outcome, reused=len(plan.reused), sent=len(plan.queued) - len(unanswered))
+    return done(outcome, reused=len(plan.reused), sent=len(plan.answered) + len(plan.queued) - len(unanswered))
 
 
-def translate_locales(locales_to_run: Sequence[str], **options: Any) -> int:
+def translate_locales(
+    locales_to_run: Sequence[str], *, batch_wait_minutes: float | None = None, client=None, **options: Any,
+) -> int:
     """Translate each language in turn. Return the exit code of the whole run.
 
     A language that fails, even with an unexpected error, does not stop the
     next one; the run still exits 1. Reaching the API limit stops the run,
     since every later language would be refused too, and so does a checkpoint
-    that cannot be saved.
+    that cannot be saved. With ``batch_wait_minutes`` the fields go through
+    ``run_batches`` first; when that step fails nothing is translated, because
+    a page could be in a batch already.
     """
     total = RunReport()
     code = 0
+    batches: dict[str, LanguageBatches] = {}
+    ledger = translator.Ledger(ROOT / "data" / "i18n" / "translation_spend.json")
+    if batch_wait_minutes is not None and not options.get("dry_run"):
+        names = ("surfaces", "target_id", "limit", "include_fresh", "days")
+        try:
+            client = client or translator.make_client()
+            batches = run_batches(
+                locales_to_run, client=client, ledger=ledger, wait_minutes=batch_wait_minutes,
+                **{name: options.get(name) for name in names},
+            )
+        except Exception as exc:
+            limited = translator.is_api_limit(exc)
+            print(f"translate_static_batches_failed api_limit={limited} error={exc!r}", file=sys.stderr)
+            return 0 if limited else 1
     for locale in locales_to_run:
         try:
-            report = translate_candidates(locale=locale, **options)
+            report = translate_candidates(locale=locale, client=client, batches=batches.get(locale), **options)
         except Exception as exc:
             print(f"translate_static_locale_failed locale={locale} error={exc!r}", file=sys.stderr)
             code = 1
             continue
         total.add(report)
         code |= report.exit_code
+        if locale in batches and not report.stopped:
+            # Every page was handled, so the answers are written. After a stop
+            # the next run collects the same batches again, free of charge.
+            batches[locale].settle(ledger)
         if report.stopped in ("api_limit", "checkpoint"):
             break
     print(f"\ntranslate_static_run_done locales={','.join(locales_to_run)} {total.log_fields()}")
@@ -681,6 +845,7 @@ def main() -> int:
         max_minutes=args.max_minutes,
         checkpoint_run=args.checkpoint_run,
         workers=args.workers or translator.workers_for("static"),
+        batch_wait_minutes=translator.batch_wait_minutes("static") if translation_batches.enabled() else None,
     )
 
 
