@@ -99,6 +99,12 @@ after the Brief"). The home page shows a module per section after the Brief's
 replace the Library page this plan had in phase 2. Nothing is added above the
 first story. Spec: `docs/product-specs/home-sections.md`.
 
+**Amended 2026-12-25** (decision log, "One row of problems replaces the home
+page's section modules"). The modules are gone; the row "What are you trying to
+fix?" links the Agent Know-How pages instead. Where phase 2 and phase 5 speak
+of home sections, read that row. The menu is unchanged until the owner decides
+phase 2.
+
 ## Phases
 
 Each phase is its own pull request. The order is removal first, then polish, so

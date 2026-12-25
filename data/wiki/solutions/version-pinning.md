@@ -2,6 +2,7 @@
 slug: version-pinning
 kind: solution
 title: "Version pinning, compatibility ranges, and staged upgrades"
+area: drift
 status: active
 obstacles: []
 related_storylines: []

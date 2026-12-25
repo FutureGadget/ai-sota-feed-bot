@@ -89,7 +89,7 @@ NODES = {OBSTACLE["slug"]: OBSTACLE, SOLUTION["slug"]: SOLUTION}
 WIKI = {
     "nodes": NODES,
     "areas": [
-        {"area": "memory", "label": "Memory & context", "obstacles": ["agent-memory"]},
+        {"area": "memory", "label": "Memory & context", "obstacles": ["agent-memory"], "solutions": ["context-compaction"]},
     ],
 }
 
@@ -143,15 +143,16 @@ class MapBodyTest(unittest.TestCase):
         self.assertIn('href="/topic/agent-memory"', self.body)
         self.assertIn('href="/topic/context-compaction"', self.body)
 
-    def test_solutions_index_lists_every_solution(self) -> None:
-        self.assertIn('class="map-solindex"', self.body)
-        self.assertIn("Solutions in this map", self.body)
+    def test_a_solution_sits_in_its_area_beside_the_obstacles_it_addresses(self) -> None:
+        area = self.body[self.body.index('id="area-memory"'):]
+        self.assertLess(area.index('<h3><a href="/topic/agent-memory">'), area.index('<h3><a href="/topic/context-compaction">'))
+        self.assertIn(">Solution<", area)
+        self.assertIn(">Addresses<", area)
 
     def test_hero_readout_counts(self) -> None:
         self.assertIn("The essential know-how for production-grade agents", self.body)
-        self.assertIn("1 obstacle", self.body)
-        self.assertIn("1 solution", self.body)
-        self.assertIn("1 area", self.body)
+        self.assertIn("2 topics", self.body)
+        self.assertIn("1 problem area", self.body)
 
 
 class TopicBodyTest(unittest.TestCase):

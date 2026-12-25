@@ -2,6 +2,7 @@
 slug: mcp
 kind: solution
 title: "Model Context Protocol: a standard interface for agent tools"
+area: tool-use
 status: active
 obstacles: [tool-use]
 related_storylines: []

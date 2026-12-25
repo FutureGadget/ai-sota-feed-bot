@@ -40,34 +40,27 @@ about a minute; entries answer "what exactly happened, when, and where is the
 source". New sources become **new entry files**. The overview is **rewritten**
 when the synthesis changes — never appended to.
 
-## Obstacle areas (the spine)
+## Problem areas (the spine)
 
-Every obstacle belongs to exactly one `area`. Seed taxonomy:
+Every topic, obstacle or solution, belongs to exactly one `area`: the problem a
+builder is trying to fix when they need the page. `/map` groups topics by it.
 
-**Build-time** (getting an agent to work)
-| area | the problem |
-|---|---|
-| `reliability` | agent makes mistakes / unreliable or unfaithful output |
-| `memory` | forgetting, limited context, memory that doesn't scale |
-| `planning` | weak multi-step decomposition; loops; getting stuck |
-| `tool-use` | fragile tool calling, selection, schemas, interop |
-| `grounding` | weak/stale knowledge, retrieval quality, attribution |
-| `evaluation` | hard to measure quality; non-determinism; regressions |
-| `multi-agent` | coordination, handoffs, communication overhead |
+| area | label | the problem |
+|---|---|---|
+| `evaluation` | Evals | hard to measure quality; judges; benchmarks; regressions |
+| `security` | Security | prompt injection, exfiltration, sandboxing, permissions |
+| `orchestration` | Orchestration and planning | multi-step decomposition, handoffs, coordination, approvals and steering |
+| `memory` | Memory and context | forgetting, limited context, memory that doesn't scale |
+| `cost` | Cost | token-cost blowups, runaway loops, proving the return |
+| `latency` | Latency | latency / throughput / serving |
+| `tool-use` | Tools and MCP | fragile tool calling, selection, schemas, interop |
+| `reliability` | Reliability and scale | unfaithful output, error recovery, retries, concurrency, durable state |
+| `observability` | Observability | "why did it do that"; tracing; debugging |
+| `grounding` | Retrieval | weak/stale knowledge, retrieval quality, attribution |
+| `drift` | Model changes | model-upgrade regressions, behavior monitoring, version pinning |
 
-**Run-time** (keeping it working in production)
-| area | the problem |
-|---|---|
-| `cost` | token-cost blowups, runaway loops |
-| `latency` | latency / throughput / serving |
-| `observability` | "why did it do that"; tracing; debugging |
-| `security` | prompt injection, exfiltration, sandboxing, permissions |
-| `prod-reliability` | error recovery, retries, idempotency, determinism |
-| `scalability` | concurrency, durable state, horizontal scaling |
-| `human-control` | approvals, interruption, steering, escalation |
-| `drift` | model-upgrade regressions, behavior monitoring, maintenance |
-
-Adding an area is a schema change: add the row here, then use it.
+Adding an area is a schema change: add the row here and to `AREAS` in
+`pipeline/build_wiki.py`, then use it.
 
 ## Topic page format
 
@@ -78,7 +71,7 @@ Adding an area is a schema change: add the row here, then use it.
 slug: agent-memory            # matches filename; [a-z0-9-], unique across the wiki
 kind: obstacle                # obstacle | solution
 title: "Agents forget across steps and sessions"
-area: memory                  # obstacle pages only; must be a known area above
+area: memory                  # required on every page; one of the areas above
 status: active                # active | stub  (stub = seeded, not yet synthesized)
 solutions: [vector-kb, context-compaction]   # obstacle pages: edges to solutions
 obstacles: []                 # solution pages: edges to obstacles
@@ -174,8 +167,8 @@ the `themes:` list and update each affected entry's `theme:`.
 ## Invariants `build_wiki.py` enforces
 
 1. `slug` matches `^[a-z0-9][a-z0-9-]{0,80}$` and equals the filename stem; unique.
-2. `kind ∈ {obstacle, solution}` and matches its directory; obstacle `area` is
-   one of the known areas.
+2. `kind ∈ {obstacle, solution}` and matches its directory; `area` is one of
+   the known areas on every page.
 3. Every edge resolves to an existing node of the opposite kind (no dangling
    links); edges are symmetrized regardless of which side declared them.
 4. Every `evidence` sid (page and entry) resolves in `data/stories/index.json`;
@@ -187,6 +180,9 @@ the `themes:` list and update each affected entry's `theme:`.
    named `<YYYY-MM-DD>-<name>.md` with a matching `date`, has a title within
    caps, a declared `theme`, 1-6 resolving evidence sids, a body of at most 130
    words without headings, and `also` slugs that name other existing topics.
+8. Every topic a published Playbook card (`topic_url`) or Foundations concept
+   (`related_topics`) links to has a page. Those links are authored in
+   `data/playbook/` and `data/foundations/`; the wiki does not store them.
 
 `build_wiki.py` reports every violation at once and exits non-zero with
 `WIKI_BUILD_FAIL …`; `--slug <slug>` limits the report to one topic.

@@ -518,8 +518,8 @@ loads for the storyline badges on cards.
 
 The Skill Lab promotion, the Playbook takeaway matched to a story, and the
 daily recap card were removed on 2026-12-06, with their `/api/playbook` fetches
-and dismissal keys. What else the site published now shows after the Brief, in
-the home sections ([home-sections.md](home-sections.md)); the rail links the
+and dismissal keys. After the Brief comes one row of
+problems to fix ([home-sections.md](home-sections.md)); the rail links the
 daily recap.
 
 ## "New since your last visit"

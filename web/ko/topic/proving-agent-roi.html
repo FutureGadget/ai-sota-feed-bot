@@ -237,15 +237,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -258,6 +249,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -478,10 +482,11 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">에이전트 ROI 입증과 비용 효율 측정의 어려움</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>cost<span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-11-20</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">에이전트 ROI 입증과 비용 효율 측정의 어려움</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-cost">Cost</a><span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-11-20</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>에이전트 시스템의 실제 투자수익률(ROI)을 계산하기가 어렵다. 시간 절감 효과를 측정하기 어렵고, 작업당 토큰 사용량을 추적하기 어려우며, 양자화 모델의 토큰 인플레이션 같은 숨은 비용도 따져야 하기 때문이다. 플랫폼 엔지니어는 막연한 생산성 주장에서 벗어나, 계측 기반의 작업당 비용 집계와 성과에 대한 근거 기반 측정으로 옮겨가야 한다.</p></div>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>2</span></h2><article class="topic-technique" id="pb-track-pr-throughput-not-agent-usage-alone"><h3><a href="#pb-track-pr-throughput-not-agent-usage-alone" lang="en">Measure coding-agent rollout by merged-PR lift and peer adoption, not raw usage logs</a></h3><p class="technique-problem" lang="en">Coding-agent rollouts are usually judged by seat counts or session logs, which don&#x27;t say whether the tool changed anyone&#x27;s output, and usage alone doesn&#x27;t predict who keeps using it.</p><p class="technique-apply"><span>Apply</span><span lang="en">Track a concrete output proxy — Microsoft&#x27;s study used merged pull requests — before and after adoption, segmented by whether a developer&#x27;s teammates already used the tool. Expect retention to track existing coding activity more than seniority or team, and treat visible peer use, not mandates, as the lever that drives sustained adoption.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Microsoft&#x27;s four-month study of tens of thousands of engineers found adopters merged about 24% more pull requests than they otherwise would have, with the lift holding steady rather than fading as a novelty effect.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://arxiv.org/abs/2607.01418" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-07-10">Playbook, Jul 10, 2026</a></p></article><article class="topic-technique" id="pb-agent-code-review-budget"><h3><a href="#pb-agent-code-review-budget" lang="en">Optimize review for minimum human time that doesn&#x27;t raise reverts</a></h3><p class="technique-problem" lang="en">Agents produce code faster than humans can review it, so review becomes the bottleneck.</p><p class="technique-apply"><span>Apply</span><span lang="en">Raise automated test coverage and add deep automated review first, then shrink human review to the smallest slice that keeps your revert rate flat, using reverts as the guardrail metric.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The Claude Code team claims this cuts human review time without raising reverts.</span></p><p class="entry-meta">Source claim · medium effort · <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener" data-track="topic-technique-source">claude.dev →</a> · <a href="/playbook/2026-10-20">Playbook, Oct 20, 2026</a></p></article></section>
 <aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></li><li><a href="/topic/llm-as-judge">LLM-as-judge: model-graded evaluation of traces and outputs</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-20-fleet-feature-optimization-ab-lift">프로덕션 랭킹 모델용 에이전트형 피처 옵티마이저, A/B 테스트에서 주요 온라인 지표 0.20% 향상</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-langsmith-spend-per-merged-pr">LangSmith, 코딩 에이전트 지출을 풀 리퀘스트에 귀속시키며 PR로 이어지지 않은 지출도 포함</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-coding-agents-shift-bottleneck-to-review">718개 기업에서 코딩 에이전트가 코드 산출량을 30% 늘렸지만 리뷰 시간은 49% 늘고 출시된 작업량은 그대로</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-18-databricks-frontier-rollout-spend">Databricks의 프런티어 코딩 모델 롤아웃, 전체 코딩 지출 약 60% 증가</a></span></li><li><time datetime="2026-09-15">Sep 15, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-15-langchain-gtm-agent-outcomes">LangChain의 GTM 에이전트, 전환율 250% 향상과 담당자당 40시간 절감 보고</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>ROI 용어가 '성공한 작업당 비용'으로 수렴하고 있다.</strong> OpenAI의 CFO는 이를 핵심 스코어카드 지표로 제안했고, Anthropic은 구매자에게 리더보드가 아닌 자체 평가(eval)로 확정한 작업당 비용을 기준으로 모델을 고르라고 권한다. ROI를 입증하려면 지출과 성과를 같은 작업 단위에 귀속시켜야 한다.</p>

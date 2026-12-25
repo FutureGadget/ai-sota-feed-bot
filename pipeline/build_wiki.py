@@ -41,8 +41,12 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import topic_links  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-WIKI_DIR = ROOT / "data" / "wiki"
+DATA_DIR = ROOT / "data"
+WIKI_DIR = DATA_DIR / "wiki"
 ENTRIES_DIR = WIKI_DIR / "entries"
 STORIES_INDEX = ROOT / "data" / "stories" / "index.json"
 STORYLINES_INDEX = ROOT / "data" / "storylines" / "index.json"
@@ -52,23 +56,20 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ENTRY_FILE_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9][a-z0-9-]{0,80})$")
 FRONT_MATTER_RE = re.compile(r"^---\n(.*?)\n---\n?(.*)$", re.DOTALL)
 
-# Obstacle areas (the spine). Keep in sync with config/wiki_schema.md.
+# Problem areas (the spine): every topic, obstacle or solution, belongs to one.
+# Order is the order on /map. Keep in sync with config/wiki_schema.md.
 AREAS: list[tuple[str, str]] = [
-    ("reliability", "Reliability & correctness"),
-    ("memory", "Memory & context"),
-    ("planning", "Planning & reasoning"),
-    ("tool-use", "Tool use & interop"),
-    ("grounding", "Grounding & knowledge"),
-    ("evaluation", "Evaluation"),
-    ("multi-agent", "Multi-agent coordination"),
+    ("evaluation", "Evals"),
+    ("security", "Security"),
+    ("orchestration", "Orchestration and planning"),
+    ("memory", "Memory and context"),
     ("cost", "Cost"),
-    ("latency", "Latency & throughput"),
-    ("observability", "Observability & debugging"),
-    ("security", "Security & safety"),
-    ("prod-reliability", "Production reliability"),
-    ("scalability", "Scalability & state"),
-    ("human-control", "Human-in-the-loop & control"),
-    ("drift", "Drift & maintenance"),
+    ("latency", "Latency"),
+    ("tool-use", "Tools and MCP"),
+    ("reliability", "Reliability and scale"),
+    ("observability", "Observability"),
+    ("grounding", "Retrieval"),
+    ("drift", "Model changes"),
 ]
 AREA_LABELS = dict(AREAS)
 
@@ -256,8 +257,8 @@ def load_pages(errors: Errors) -> dict[str, dict]:
             if kind != expected:
                 errors.add(slug, f"{path.name}: page under {sub}/ must be kind: {expected}")
                 continue
-            if kind == "obstacle" and page.get("area") not in AREA_LABELS:
-                errors.add(slug, f"unknown area {page.get('area')!r}")
+            if page.get("area") not in AREA_LABELS:
+                errors.add(slug, f"`area:` {page.get('area')!r} is not one of {', '.join(AREA_LABELS)}")
             validate_page_body(slug, page, errors)
             page["_themes"] = parse_themes(slug, page.get("themes"), errors)
             pages[slug] = page
@@ -536,11 +537,12 @@ def build_index(
 
     areas = []
     for area, label in AREAS:
-        slugs = sorted(
-            s for s, n in nodes.items() if n["kind"] == "obstacle" and n["area"] == area
+        obstacles, solutions = (
+            sorted(s for s, n in nodes.items() if n["kind"] == kind and n["area"] == area)
+            for kind in ("obstacle", "solution")
         )
-        if slugs:
-            areas.append({"area": area, "label": label, "obstacles": slugs})
+        if obstacles or solutions:
+            areas.append({"area": area, "label": label, "obstacles": obstacles, "solutions": solutions})
 
     all_entries = [e for items in compiled.values() for e in items]
     all_entries.sort(key=lambda e: (e["date"], e["topic"], e["id"]), reverse=True)
@@ -574,7 +576,7 @@ def render_catalog(index: dict) -> str:
         "under `obstacles/` and `solutions/`; dated entries under `entries/<slug>/`.",
         "Schema: `config/wiki_schema.md`.",
         "",
-        "## Obstacles by area",
+        "## Topics by area",
     ]
 
     def topic_lines(n: dict, folder: str) -> list[str]:
@@ -592,9 +594,8 @@ def render_catalog(index: dict) -> str:
         lines += ["", f"### {area['area']}"]
         for slug in area["obstacles"]:
             lines += topic_lines(nodes[slug], "obstacles")
-    lines += ["", "## Solutions"]
-    for slug in sorted(s for s, n in nodes.items() if n["kind"] == "solution"):
-        lines += topic_lines(nodes[slug], "solutions")
+        for slug in area["solutions"]:
+            lines += topic_lines(nodes[slug], "solutions")
     return "\n".join(lines) + "\n"
 
 
@@ -604,6 +605,13 @@ def compile_wiki() -> tuple[dict, Errors]:
     entries = load_entries(pages, errors)
     symmetrize(pages, errors)
     index = build_index(pages, entries, errors)
+    for slug, sources in sorted(topic_links.linked_topics(DATA_DIR).items()):
+        if slug not in pages:
+            errors.add(
+                slug,
+                f"no topic page, but {len(sources)} published item(s) link to it ({', '.join(sources[:3])}); "
+                "keep the page and its slug",
+            )
     return index, errors
 
 

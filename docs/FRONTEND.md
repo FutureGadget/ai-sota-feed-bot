@@ -282,24 +282,21 @@ wrapping them; keep `#list > article` as the card contract. Contract:
 
 ## Home sections
 
-`web/home-sections.js` (an ES module the home pages load) and
-`web/home-sections.css` draw the "Beyond today" zone after the Brief and, in
-the rail, today's lesson (`[data-home-lesson]`) and the "Also new" index
-(`[data-home-index]`). The rail is a size container (`.fp-rail-in`), so the
+`pipeline/home_sections.py` writes the row "What are you trying to fix?" into
+each home page (`#homeSections`), and `web/home-sections.css` styles it.
+`web/home-sections.js` (an ES module the home pages load) hides the row off the
+default view, sends its events and draws today's lesson in the rail
+(`[data-home-lesson]`). The rail is a size container (`.fp-rail-in`), so the
 lesson's Problem, Apply and Result labels stack above their text when it is
 narrower than 22rem. The page fetches `/home-sections.json` (or
 `/home-sections-<code>.json`) beside the feed and hands it over in
-`window.homeSectionsHost`, with its last visit, relative-time, link and
-analytics helpers and the default-view predicate (`onHomeDefaultView()`). The
-module keeps its rules pure (`sectionState`, `sectionNews`, `lessonOfTheDay`,
-which looks today up in the days the build laid out, one renderer per section
-id in `SECTIONS`, `lessonHtml`) for
-`tests/test_home_sections_ui.mjs`, and touches the DOM and storage only in
-`mount()`. The page rebuilds the rail on each feed render, so `sync()` fills
-both rail slots again after each rebuild. It replaces the crawler copy in
-`#homeSections` and adds `hs-live`; until then the head rule
-`html[data-scripted] .home-sections:not(.hs-live)` hides the copy. Contract:
-`docs/product-specs/home-sections.md`.
+`window.homeSectionsHost`, with its link and analytics helpers and the
+default-view predicate (`onHomeDefaultView()`). The module keeps its rules pure
+(`lessonOfTheDay`, `lessonHtml`) for `tests/test_home_sections_ui.mjs`, and
+touches the DOM and storage only in `mount()`. The page rebuilds the rail on
+each feed render, so `sync()` fills the lesson slot again after each rebuild.
+The head rule `html[data-scripted] .home-lesson` hides the crawler copy of the
+lesson. Contract: `docs/product-specs/home-sections.md`.
 
 ## Editorial discovery
 

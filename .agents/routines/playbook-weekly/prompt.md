@@ -23,7 +23,18 @@ successfully and report that, without overwriting it.
 
 ## Publish
 
-Stage only `data/playbook/` and commit with:
+Run `python pipeline/render_static_pages.py` successfully, then stage only:
+
+```text
+data/playbook/
+web/map.html
+web/topic/
+web/ko/topic/
+web/ru/topic/
+web/zh-tw/topic/
+```
+
+Discard every other file the renderer changed. Commit with:
 
 ```text
 playbook: edition <date>
@@ -31,5 +42,5 @@ playbook: edition <date>
 
 Publish using the shared rebase-and-retry contract in `COMMON.md`.
 
-Report the edition date, number of cards published, commit status, and push
-status.
+Report the edition date, number of cards published, the topic each card links
+to, commit status, and push status.

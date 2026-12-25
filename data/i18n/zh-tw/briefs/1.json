@@ -394,6 +394,11 @@
   "brief_source": "62a9bcf64281a1b7",
   "written_at": "2026-12-02T14:09:37.178651+00:00"
  },
+ "1d6e8e67811db0c7": {
+  "brief": "稀疏注意力透過精確計算部分區塊、近似其餘區塊來加速影片擴散，但相同的精確區塊比例在不同注意力頭與不同生成請求間，可能造成差異很大的誤差。Astra-Attn 是一種免訓練方法，利用最後一個稠密暖身步驟，估計各注意力頭的投影誤差如何隨精確區塊配置量變化，並據此分配預算。在每個查詢列中，則依彙整後的注意力質量與沿查詢方向的鍵變化程度對區塊排序，且配置是針對當前請求擬合，不需離線的注意力頭表。在參考稀疏度約 85% 時，Astra-Attn 於 Wan2.1-14B、HunyuanVideo-13B 與 LTX-2.3-22B 上，相較 Sol-Attn 使相對稠密輸出的 PSNR 提升 0.30 至 2.48 dB，且 LPIPS 為受評方法中最低。其保真度優勢也讓部分設定得以採用更高稀疏度，在降低生成延遲的同時，仍比 Sol-Attn 更接近稠密參考結果。程式碼已公開於 GitHub。",
+  "brief_source": "2156e73cc1b7daf1",
+  "written_at": "2026-12-25T03:11:13.108300+00:00"
+ },
  "1da7d8d014844a5c": {
   "brief": "SynthID Detector 現在可檢查上傳的圖片、影片和音訊中的 C2PA Content Credentials，以及來自 Google 與合作夥伴的難以察覺的 SynthID 浮水印。合作夥伴包括 OpenAI、NVIDIA、Kakao、Apple，以及新加入的 HeyGen，讓使用者能在同一處取得更多背景資訊。此外，Google Cloud 也宣布 Verify AI API 的圖片功能正式推出（generally available）。該 API 將 C2PA Content Credentials 與更廣泛的 AI 圖片偵測整合在單一 API 中。",
   "brief_source": "4d00493d4d395869",

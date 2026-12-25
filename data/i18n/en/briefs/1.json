@@ -594,6 +594,11 @@
   "brief_source": "907f4874daa7a52d",
   "written_at": "2026-12-24T21:16:06.855377+00:00"
  },
+ "1d6e8e67811db0c7": {
+  "brief": "The method targets sparse attention in video diffusion, where computing only some blocks exactly causes uneven errors across attention heads and generation requests. It uses the last dense warm-up step to estimate how each head's projected error changes with its share of exact blocks, then allocates the budget accordingly on the current request, without an offline head table. Within each query row, blocks are ranked by pooled attention mass and key variation along the query direction. At matched reference sparsities near 85%, it improves PSNR to the dense output by 0.30 to 2.48 dB over Sol-Attn on Wan2.1-14B, HunyuanVideo-13B and LTX-2.3-22B, and yields the lowest LPIPS among the evaluated methods. Engineers can also use higher sparsity at selected operating points to cut generation latency while staying closer to the dense reference than Sol-Attn. Code is published at github.com/yuang-chen/Astra-Attn.",
+  "brief_source": "2156e73cc1b7daf1",
+  "written_at": "2026-12-25T03:09:31.402203+00:00"
+ },
  "1da7d8d014844a5c": {
   "brief": "SynthID Detector can now check uploaded images, video and audio for C2PA Content Credentials in addition to imperceptible SynthID watermarks. The watermark checks cover Google and partners including OpenAI, NVIDIA, Kakao, Apple, and the new partner HeyGen, so results from both sources appear in one place. Google Cloud is also making the Verify AI API generally available for images, which combines C2PA Content Credentials with broader AI image detection in a single API. For engineers, this means provenance metadata and watermark detection can be handled through one tool or one API call rather than separate checks.",
   "brief_source": "4d00493d4d395869",

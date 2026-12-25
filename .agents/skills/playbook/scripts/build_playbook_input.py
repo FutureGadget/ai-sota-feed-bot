@@ -33,6 +33,7 @@ from playbook_common import (
     fmt_day,
     judge_category_hint,
     rank_desk,
+    topic_choices,
     write_json,
 )
 
@@ -106,6 +107,7 @@ def main() -> None:
         "prior_edition_dedup": not args.no_prior_dedup,
         "prior_edition_urls": len(exclude_urls),
         "area_hints": AREAS,
+        "topics": topic_choices(),
         "article_count": len(articles),
         "must_consider": must_consider,
         "desk_order": order_diag,

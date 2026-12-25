@@ -149,8 +149,10 @@ same shape from the start — capped sections, no `Evidence` section, every
 evidence entry with `added:` (today) and a note — then validate it with
 `--check --slug <slug>`.
 
-For both: add only real evidence; cross-link to `/topic/<slug>`, Playbook card
-ids, or storylines only when those references resolve.
+For both: add only real evidence. Set `related_topics` to the 1-3 wiki topics
+whose reader needs this concept, best fit first; the build fails without one,
+and each topic's page lists the concept. Cross-link Playbook card ids or
+storylines only when those references resolve.
 
 ### 4. Validate and compile
 
@@ -175,6 +177,11 @@ web/foundations/
 web/ko/foundations/
 web/ru/foundations/
 web/zh-tw/foundations/
+web/map.html
+web/topic/
+web/ko/topic/
+web/ru/topic/
+web/zh-tw/topic/
 web/sitemap.xml
 ```
 

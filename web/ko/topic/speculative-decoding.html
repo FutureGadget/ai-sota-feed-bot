@@ -237,15 +237,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -258,6 +249,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -478,11 +482,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">추측 디코딩: 저렴하게 초안을 만들고 병렬로 검증한다</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>21 entries<span class="sep">·</span>21 sources<span class="sep">·</span>updated 2026-12-22</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">추측 디코딩: 저렴하게 초안을 만들고 병렬로 검증한다</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-latency">Latency</a><span class="sep">·</span>active<span class="sep">·</span>21 entries<span class="sep">·</span>21 sources<span class="sep">·</span>updated 2026-12-22</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>작은 <em>초안(draft)</em> 모델(또는 경량 헤드)로 후보 토큰 여러 개를 저렴하게 생성한 뒤, 전체 모델이 단일 병렬 포워드 패스로 이를 검증한다. 채택된 토큰은 &quot;공짜&quot;로 얻어지므로 출력 분포를 바꾸지 않고 레이턴시가 줄어든다. 에이전트의 실제 소요 시간을 좌우하는, 한 번에 토큰 하나씩 엄격히 순차적으로 진행되는 디코딩을 겨냥한다.</p></div>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li></ul></div></aside>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>2</span></h2><article class="topic-technique" id="pb-vllm-gpu-suffix-decoding"><h3><a href="#pb-vllm-gpu-suffix-decoding">반복적인 에이전트 출력에는 vLLM 0.34의 GPU suffix decoding을 켠다</a></h3><p class="technique-problem">드래프트 모델 방식의 추측 디코딩은 서빙할 모델이 하나 더 늘어나고, 이전 suffix decoder는 높은 부하에서 일반 디코딩보다 느려졌다.</p><p class="technique-apply"><span>Apply</span><span>vLLM v0.34.0으로 업그레이드하고 Model Runner V2에서 적응형 검증과 함께 suffix decoding을 켠다. GPU에서 비동기 스케줄링으로 실행되며 Arctic Inference 의존성이 사라진다. 배포 전에 실제 동시 처리 수준에서 벤치마크한다.</span></p><p class="technique-result"><span>Expected</span><span>vLLM은 동시 요청 64개까지 오프라인 처리량이 1.05~1.22배, 128~256개에서는 1.19~1.33배였으며, 높은 부하에서도 추측 디코딩을 쓰지 않을 때보다 앞섰다고 측정했다.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2" target="_blank" rel="noopener" data-track="topic-technique-source">vllm.ai →</a> · <a href="/playbook/2026-12-01">Playbook, Dec 1, 2026</a></p></article><article class="topic-technique" id="pb-spec-decode-vllm-latency"><h3><a href="#pb-spec-decode-vllm-latency" lang="en">Turn on speculative decoding in vLLM to cut agent token latency</a></h3><p class="technique-problem" lang="en">Agents that stream long tool-call chains pay full autoregressive decode latency on every response, even when most predicted tokens are easy to guess.</p><p class="technique-apply"><span>Apply</span><span lang="en">If you self-host inference through vLLM, enable one of its speculative decoding drafters (MTP, EAGLE-3, DFlash, or DSpark) instead of plain autoregressive decoding; vLLM&#x27;s guide covers configuration and tuning for each on AMD GPUs.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Draft-and-verify decoding produces the same output distribution while generating several tokens per forward pass, cutting time-to-completion for long agent responses.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://vllm.ai/blog/2026-08-23-speculative-decoding-amd-gpus" target="_blank" rel="noopener" data-track="topic-technique-source">vllm.ai →</a> · <a href="/playbook/2026-08-25">Playbook, Aug 25, 2026</a></p></article></section>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/speculative-decoding">스페큘레이티브 디코딩은 어떻게 LLM 추론 속도를 높이는가?</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-22">Dec 22, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-22-lfm3-dflash2-edge-drafters">Liquid AI, LFM3의 온디바이스 추측 디코딩용 4비트 튜닝 드래프터 공개</a></span></li><li><time datetime="2026-12-15">Dec 15, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-15-coda-lossless-kv-offload">Coda, self-speculative decoding과 호스트 메모리 KV 오프로드를 결합해 검증 패스마다 전체 캐시를 한 번만 로드</a></span></li><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-14-draft-length-flips-with-concurrency">Qwen3.8-27B에서 드래프트 길이 7은 단일 스트림에서 가장 빠르지만, 동시성이 높아지면 길이 2에 뒤진다</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-11-zaya-single-forward-self-speculation">하나의 가중치로 디퓨전 방식으로 초안을 만들고 단일 포워드 패스에서 자기회귀 방식으로 검증한다</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-08-loopmax-looped-self-draft">루프 트랜스포머가 자체 얕은 루프로 초안을 생성해, 보고된 디코딩 속도 향상이 최대 9.9배에 이른다</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>추측 디코딩은 이제 오픈 모델 배포 방식의 일부가 됐다. Kimi K3.1 Pro 같은 1조 파라미터급 모델은 공개된 DSpark, DFlash2 드래프터와 함께 나오며, vLLM은 새 모델의 day-0 지원에 추측 디코딩을 포함해 제공한다.</p>
 <p><strong>초안 방식은 워크로드별로 고르는 선택이다.</strong> 네이티브 MTP 헤드, EAGLE-3, 병렬 드래프터(DFlash, DSpark), 초안 모델이 필요 없는 suffix 디코딩은 모두 NVIDIA와 AMD 환경의 vLLM에서 동작한다. 일반적인 속도 향상은 1.6~2.9배이며, 벤더가 내세우는 최대 15배는 상한선일 뿐 계획용 수치가 아니다.</p>

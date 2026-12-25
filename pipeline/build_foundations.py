@@ -370,6 +370,8 @@ def resolve_references(
     ]
 
     topics = []
+    if not as_list(page.get("related_topics")):
+        err("`related_topics` needs at least one wiki topic; the concept is listed on that topic's page")
     for topic in as_list(page.get("related_topics")):
         if wiki_nodes and topic not in wiki_nodes:
             err(f"related topic {topic!r} not in wiki index")

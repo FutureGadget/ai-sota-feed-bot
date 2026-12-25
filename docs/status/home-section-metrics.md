@@ -1,13 +1,18 @@
 # Home Section Reach
 
-The home page shows section modules after the Brief: Storylines, Model Radar
-and Skill Radar (`radar`), This week (`weekly`), Playbook, Agent Know-How
-(`map`), Foundations and Community. This page defines how their reach is
-counted and how the retirement review reads those counts.
+After the Brief the home page shows one section, the row "What are you trying
+to fix?" (`problems`). Until 2026-12-25 it showed seven modules (`storylines`,
+`radar`, `weekly`, `playbook`, `map`, `foundations`, `community`). This page
+defines how their reach is counted and how the review reads the counts.
+
+The seven are retired (`RETIRED` in `pipeline/home_section_metrics.py`): their
+weekly counts stay in the history, and the review no longer judges them. The
+review of those seven, due after 2026-12-27, was replaced by the owner's
+decision to show the row instead.
 
 ## The retirement rule
 
-Three full weeks after the modules ship, a section that readers **saw and
+Three full weeks after a section ships, a section that readers **saw and
 never clicked** loses its home slot. With about 18 returning readers a week,
 a click rate is noise, so the rule is binary: any reader who clicked the
 section keeps it. The owner makes the retirement decision. The system only
@@ -15,17 +20,16 @@ reports.
 
 ## Events
 
-The home page sends four PostHog events:
+The home page sends the first two; the other two came from the retired modules:
 
 | Event | Properties | When |
 |---|---|---|
-| `home_section_view` | `section` | An open section is at least half on screen for one second. Once per reader per UTC day. |
-| `home_section_click` | `section`, `id`, `position` | A click on an item in the section. |
+| `home_section_view` | `section` | The section is at least half on screen for one second. Once per reader per UTC day. |
+| `home_section_click` | `section`, `id`, `position` | A click on a link in the section. For `problems`, `id` is the problem area or `all`. |
 | `home_section_collapse` | `section`, `collapsed` | The reader collapsed (`true`) or reopened (`false`) the section by hand. |
 | `home_index_click` | `section` | A click on the rail's "Also new" index line for the section. |
 
-`section` is one of `storylines`, `radar`, `weekly`, `playbook`, `map`,
-`foundations`, `community` (`SECTIONS` in `pipeline/home_section_metrics.py`).
+`section` is one of `SECTIONS` (`problems`) or `RETIRED`.
 Events with any other value are dropped.
 
 ## The numbers
@@ -79,10 +83,10 @@ week, because the history holds only completed weeks. A release on Monday
   `seen_never_clicked` sections (`none` when there are none). Without the data
   file the block is omitted.
 
-## When the modules ship
+## When a section ships
 
 1. Set `release_date` in `config/home_section_metrics.yaml` to the UTC date
-   the modules reached readers, for example `release_date: 2026-12-08`.
+   the section reached readers, for example `release_date: 2026-12-08`.
 2. Commit it. Until then the ops summary reports counts only.
 3. After `review_after_weeks` full weeks, read the `seen_never_clicked` list
    in the ops summary or run
