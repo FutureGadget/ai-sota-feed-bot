@@ -81,6 +81,17 @@ class ValidationTest(unittest.TestCase):
             with self.subTest(action[:30]):
                 self.assertIn(reason, self.errors(article(1, do_this=action)))
 
+    def test_an_action_that_names_no_step_is_refused(self) -> None:
+        for filler in (
+            "Try it on your own stack before the end of the week.",
+            "Read the post and decide whether your team needs it.",
+            "Consider whether this fits the way your team works.",
+            "Keep an eye on this release over the next few weeks.",
+            "This is an interesting result for teams that run agents.",
+        ):
+            with self.subTest(filler):
+                self.assertIn("no concrete step", self.errors(article(1, do_this=filler)))
+
     def test_the_count_and_the_place_are_limited(self) -> None:
         act = {"do_this": "Turn on request signing for every webhook you expose."}
         self.assertIn("in place 4", self.errors(article(1), article(2), article(3), article(4, **act)))
@@ -98,6 +109,9 @@ class ValidationTest(unittest.TestCase):
     def test_an_unknown_topic_is_refused_only_when_topics_are_given(self) -> None:
         self.assertIn("'nope' is not a topic", self.errors(article(1, topic="nope")))
         self.assertEqual(self.errors(article(1, topic="nope"), topics=None), "")
+
+    def test_a_topic_that_is_not_text_is_explained(self) -> None:
+        self.assertIn("must be a topic slug", self.errors(article(1, topic=["mcp"])))
 
     def test_the_skill_examples_pass(self) -> None:
         for kind, common in COMMON.items():
@@ -194,10 +208,20 @@ class TranslationTest(unittest.TestCase):
         }
         errors = "\n".join(recap_i18n.validate(ko, source, "ko"))
         self.assertIn("articles[0].do_this", errors)
-        ko["categories"][0]["articles"][0]["do_this"] = "업그레이드 전에 SDK를 2.1.3으로 고정하기"
+        ko["categories"][0]["articles"][0]["do_this"] = "업그레이드 전에 SDK를 2.1.3으로 고정하기. 2.2는 기본 제한 시간을 30초로 줄인다"
         self.assertEqual(recap_i18n.validate(ko, source, "ko"), [])
+        ko["categories"][0]["articles"][0]["do_this"] = "업그레이드 전에 SDK를 2.0.9로 고정하기"
+        self.assertIn("keep 2.1.3", "\n".join(recap_i18n.validate(ko, source, "ko")))
+        ko["categories"][0]["articles"][0]["do_this"] = "업그레이드 전에 SDK를 2.1.3으로 고정하기. 2.2는 기본 제한 시간을 30초로 줄인다"
         ko["categories"][0]["articles"][1]["do_this"] = "없는 할 일을 만들기"
         self.assertIn("the English article has none", "\n".join(recap_i18n.validate(ko, source, "ko")))
+
+    def test_a_recap_its_own_validator_refuses_is_not_translated(self) -> None:
+        report = "[invalid] 2026-12-24.json:\n  - no quote\n  - no topic\n[invalid] 2026-12-23.json:\n  - other\n"
+        for ident, expected in (("2026-12-24", ["no quote", "no topic"]), ("2026-12-22", [])):
+            with patch.object(recap_i18n.subprocess, "run") as run:
+                run.return_value.stderr = report
+                self.assertEqual(recap_i18n.source_errors("daily", ident), expected)
 
 
 if __name__ == "__main__":

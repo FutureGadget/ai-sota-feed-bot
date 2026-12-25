@@ -23,6 +23,12 @@ MIN_CHARS, MAX_CHARS = 25, 200
 # The weekly email carries the first three cards of a category.
 MAX_POSITION = 3
 _SENTENCE_BREAK = re.compile(r"(?<!\be\.g)(?<!\bi\.e)(?<!\bvs)[.!?][\"')\]]*\s+\S")
+# A sentence that names nothing to do, or only tells the reader to look.
+_FILLER = re.compile(
+    r"^(?:this|these|that|it|the)\b|^(?:try|test|evaluate) (?:it|this)\b|^consider (?:whether|if)\b"
+    r"|\bread the (?:post|article|paper|announcement|blog)\b|\bkeep an eye on\b|\bconsider whether\b",
+    re.IGNORECASE,
+)
 _WORD = re.compile(r"[a-z0-9][\w.-]{3,}")
 
 
@@ -49,6 +55,8 @@ def _action_errors(where: str, place: int, card: Mapping[str, Any]) -> list[str]
     errors = []
     if "\n" in action or _SENTENCE_BREAK.search(action):
         errors.append(f"{where} 'do_this' must be one sentence")
+    if _FILLER.search(action.strip()):
+        errors.append(f"{where} 'do_this' names no concrete step; start with the verb and name what to change, or remove it")
     if _restates(card):
         errors.append(f"{where} 'do_this' repeats the title or summary; say what the reader does, or remove it")
     if quote is not None and (not isinstance(quote, str) or not quote.strip()):
@@ -90,7 +98,7 @@ def unknown_topics(recap: Mapping[str, Any], topics: Collection[str]) -> list[st
     return [
         f"{where} 'topic' {card['topic']!r} is not a topic; use one of: {', '.join(sorted(topics))}"
         for where, _place, card in _cards(recap)
-        if card.get("topic") and card["topic"] not in topics
+        if isinstance(card.get("topic"), str) and card["topic"] and card["topic"] not in topics
     ]
 
 

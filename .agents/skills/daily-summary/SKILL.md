@@ -248,6 +248,12 @@ Write `data/daily/<date>.json` (e.g. `data/daily/2026-06-07.json`):
   deterministic rendering may show it inline. Daily remains news-first; a
   Playbook match does not force an article into the recap.
 
+Validate the English recap before you translate it, and fix it until it prints
+`ok`:
+```bash
+python .agents/skills/daily-summary/scripts/build_daily_index.py --check
+```
+
 ### 4. Write the localized recaps
 For each non-English language in `config/locales.json` (`ko`, `ru`, `zh-tw`), follow
 `.agents/skills/recap-translation/SKILL.md` with `kind: daily`,
@@ -268,6 +274,13 @@ Validates every recap against the schema and rebuilds
 `/daily/<date>` pages (`web/daily/`) via
 `pipeline/render_static_pages.py`. It exits non-zero on a malformed recap —
 fix and re-run until clean. (`--check` validates without writing.)
+
+When you changed the English recap after step 4, a translation is stale and that
+language's email is not sent. Check each language, and redo step 4 for one that
+prints `RECAP_I18N_INVALID`:
+```bash
+python pipeline/recap_i18n.py check --kind daily --id <date> --locale <locale>
+```
 
 ### 7. Post it (commit + push)
 ```bash

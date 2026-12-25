@@ -226,6 +226,12 @@ Write `data/weekly/<week>.json` (e.g. `data/weekly/2026-W23.json`):
 - Never author or copy `problem`, `apply`, or `result` into recap JSON. Inline
   Playbook takeaways are overlaid deterministically after validation.
 
+Validate the English recap before you translate it, and fix it until it prints
+`ok`:
+```bash
+python .agents/skills/weekly-summary/scripts/build_weekly_index.py --check
+```
+
 ### 4. Write the localized recaps
 For each non-English language in `config/locales.json` (`ko`, `ru`, `zh-tw`), follow
 `.agents/skills/recap-translation/SKILL.md` with `kind: weekly`,
@@ -246,6 +252,13 @@ Validates every recap against the schema and rebuilds
 static `/weekly/<week>` pages (`web/weekly/`) via
 `pipeline/render_static_pages.py`. It exits non-zero on a malformed recap —
 fix and re-run until clean. (`--check` validates without writing.)
+
+When you changed the English recap after step 4, a translation is stale and that
+language's email is not sent. Check each language, and redo step 4 for one that
+prints `RECAP_I18N_INVALID`:
+```bash
+python pipeline/recap_i18n.py check --kind weekly --id <week> --locale <locale>
+```
 
 ### 7. Post it (commit + push)
 ```bash
