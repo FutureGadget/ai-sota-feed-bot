@@ -236,15 +236,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -257,6 +248,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -479,11 +483,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Speculative decoding: draft cheaply, verify in parallel</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>21 entries<span class="sep">·</span>21 sources<span class="sep">·</span>updated 2026-12-22</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Speculative decoding: draft cheaply, verify in parallel</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-latency">Latency</a><span class="sep">·</span>active<span class="sep">·</span>21 entries<span class="sep">·</span>21 sources<span class="sep">·</span>updated 2026-12-22</p></section>
       <!-- range is included in the custom hero -->
       
       <div class="topic"><div class="topic-lead"><p>Generate several candidate tokens cheaply with a small <em>draft</em> model (or a lightweight head), then let the full model verify them in a single parallel forward pass. Accepted tokens come &quot;for free,&quot; so latency drops without changing the output distribution. It attacks the strictly sequential, one-token-at-a-time decode that dominates an agent&#x27;s wall-clock.</p></div>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li></ul></div></aside>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>2</span></h2><article class="topic-technique" id="pb-vllm-gpu-suffix-decoding"><h3><a href="#pb-vllm-gpu-suffix-decoding">Turn on GPU suffix decoding in vLLM 0.34 for repetitive agent output</a></h3><p class="technique-problem">Draft-model speculation adds a second model to serve, and the older suffix decoder fell behind plain decoding at high load.</p><p class="technique-apply"><span>Apply</span><span>Upgrade to vLLM v0.34.0 and enable suffix decoding on Model Runner V2 with adaptive verification; it runs on the GPU with async scheduling and drops the Arctic Inference dependency. Benchmark at your real concurrency before rollout.</span></p><p class="technique-result"><span>Expected</span><span>vLLM measured 1.05–1.22× offline throughput up to 64 concurrent requests and 1.19–1.33× at 128–256, staying ahead of no speculation at high load.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2" target="_blank" rel="noopener" data-track="topic-technique-source">vllm.ai →</a> · <a href="/playbook/2026-12-01">Playbook, Dec 1, 2026</a></p></article><article class="topic-technique" id="pb-spec-decode-vllm-latency"><h3><a href="#pb-spec-decode-vllm-latency">Turn on speculative decoding in vLLM to cut agent token latency</a></h3><p class="technique-problem">Agents that stream long tool-call chains pay full autoregressive decode latency on every response, even when most predicted tokens are easy to guess.</p><p class="technique-apply"><span>Apply</span><span>If you self-host inference through vLLM, enable one of its speculative decoding drafters (MTP, EAGLE-3, DFlash, or DSpark) instead of plain autoregressive decoding; vLLM&#x27;s guide covers configuration and tuning for each on AMD GPUs.</span></p><p class="technique-result"><span>Expected</span><span>Draft-and-verify decoding produces the same output distribution while generating several tokens per forward pass, cutting time-to-completion for long agent responses.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://vllm.ai/blog/2026-08-23-speculative-decoding-amd-gpus" target="_blank" rel="noopener" data-track="topic-technique-source">vllm.ai →</a> · <a href="/playbook/2026-08-25">Playbook, Aug 25, 2026</a></p></article></section>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/speculative-decoding">How does speculative decoding speed up LLM inference?</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-22">Dec 22, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-22-lfm3-dflash2-edge-drafters">Liquid AI ships 4-bit-tuned drafters for on-device speculative decoding of LFM3</a></span></li><li><time datetime="2026-12-15">Dec 15, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-15-coda-lossless-kv-offload">Coda pairs self-speculative decoding with host-memory KV offload and loads the full cache once per verify pass</a></span></li><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-14-draft-length-flips-with-concurrency">On Qwen3.8-27B, draft length 7 is fastest for one stream and loses to length 2 at high concurrency</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-11-zaya-single-forward-self-speculation">One set of weights drafts by diffusion and verifies autoregressively in a single forward pass</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-08-loopmax-looped-self-draft">Looped transformers can draft from their own shallow loops, reaching a reported 9.9x decode speedup</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>Speculative decoding is now part of how open models ship. Trillion-parameter releases such as Kimi K3.1 Pro arrive with published DSpark and DFlash2 drafters, and vLLM ships speculation in a new model&#x27;s day-0 support.</p>
 <p><strong>The draft method is a per-workload choice.</strong> Native MTP heads, EAGLE-3, parallel drafters (DFlash, DSpark), and draft-model-free suffix decoding all run in vLLM on NVIDIA and AMD. Typical speedups are 1.6-2.9x; vendor headlines of up to 15x are ceilings, not planning figures.</p>

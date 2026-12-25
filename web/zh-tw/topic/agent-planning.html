@@ -237,15 +237,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -258,6 +249,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -478,10 +482,11 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">AI 代理規劃多步驟工作的能力不佳——容易陷入迴圈、停滯或跳過步驟</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>planning<span class="sep">·</span>active<span class="sep">·</span>51 entries<span class="sep">·</span>52 sources<span class="sep">·</span>updated 2026-12-23</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">AI 代理規劃多步驟工作的能力不佳——容易陷入迴圈、停滯或跳過步驟</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-orchestration">Orchestration and planning</a><span class="sep">·</span>active<span class="sep">·</span>51 entries<span class="sep">·</span>52 sources<span class="sep">·</span>updated 2026-12-23</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>若交給代理一個需要十個步驟的目標，它往往會走錯路：面對含糊的請求不先詢問就貿然行動、沿著逐漸偏離的計畫執行、陷入重試迴圈，或略過必要的步驟。規劃，也就是把目標轉成正確順序的行動，並知道何時該停下或提問，是有別於工具使用或記憶的獨立失敗模式。</p></div>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>1</span></h2><article class="topic-technique" id="pb-octomind-external-plan-manager"><h3><a href="#pb-octomind-external-plan-manager" lang="en">Stop letting agents self-certify their own task completion</a></h3><p class="technique-problem" lang="en">A self-managed checklist lets an agent mark its own work &#x27;done&#x27; without proving it actually finished — appearing done isn&#x27;t the same as being done.</p><p class="technique-apply"><span>Apply</span><span lang="en">Remove any tool that lets the agent update its own progress or plan state. Route completion decisions to a separate, cheaper external plan manager that tracks evidence per phase and is the only party allowed to mark a phase complete, after deterministic checks (tests, linters, builds) run.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Octomind reports completion becomes tamper-proof — a verified pass closes every remaining phase it satisfies atomically instead of forcing busywork re-runs — and that dropping the self-managed plan schema from every turn cuts token overhead.</span></p><p class="entry-meta">Source claim · medium effort · <a href="https://octomind.run/blog/octomind-0-44-2-release" target="_blank" rel="noopener" data-track="topic-technique-source">octomind.run →</a> · <a href="/playbook/2026-08-21">Playbook, Aug 21, 2026</a></p></article></section>
 <aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-23">Dec 23, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-23-harnessmm-decision-graphs">可執行決策圖讓 harness 在每次工具結果之後略過模型呼叫</a></span></li><li><time datetime="2026-12-13">Dec 13, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-13-prospect-progress-state">ProSPECT 會根據外部進度狀態檢查每個動作，並回傳局部化的回饋</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-11-searchevo-locked-eval-layers">逐層演化搜尋 harness 並鎖定評審，工具呼叫次數最多減少 6.9 倍</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-11-intervened-partial-replay">在執行開始失敗處插入第二個代理的單一指令，即可修復長時程軌跡</a></span></li><li><time datetime="2026-12-07">Dec 7, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-07-reasoning-on-demand">先執行預先規劃、僅在出現異常時才呼叫 LLM，品質與 ReAct 相當，成本約低 40%</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>穩健的規劃來自圍繞迴圈建立的結構，而不是更好的提示詞。</strong>ReAct 迴圈（推理、行動、觀察、重複）是共同的基礎，目前業界已將它視為工程化的基礎設施：具備持久化狀態與分離式回合（detached turns）的框架 API、可移植的迴圈函式庫，以及能在執行途中更動代理工具的 hook。LangGraph、GitHub 與 OpenAI 以不同名稱描述同一種做法：graph、loop 或 harness engineering。</p>

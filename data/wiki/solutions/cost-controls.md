@@ -2,6 +2,7 @@
 slug: cost-controls
 kind: solution
 title: "Cost controls: budgets, metering, and per-task attribution"
+area: cost
 status: active
 obstacles: []
 related_storylines: []

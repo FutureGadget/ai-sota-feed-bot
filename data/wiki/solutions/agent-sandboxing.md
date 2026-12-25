@@ -2,6 +2,7 @@
 slug: agent-sandboxing
 kind: solution
 title: "Sandboxing, scoped credentials, and guardrails"
+area: security
 status: active
 obstacles: [prompt-injection]
 related_storylines: []

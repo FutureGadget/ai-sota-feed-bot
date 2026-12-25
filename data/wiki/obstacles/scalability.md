@@ -2,7 +2,7 @@
 slug: scalability
 kind: obstacle
 title: "Agent infrastructure buckles under concurrency, not just load"
-area: scalability
+area: reliability
 status: active
 solutions: [agent-sandboxing]
 obstacles: []

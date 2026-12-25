@@ -131,6 +131,8 @@
         "playbook.thesisResult": "результат",
         "playbook.thesisSignal": "сигнал",
         "playbook.title": "Playbook для создателей агентов",
+        "playbook.topic": "Agent Know-How",
+        "playbook.topicLink": "Подробнее об этой проблеме",
         "playbook.unavailable": "Не удалось загрузить Playbook. Обновите страницу чуть позже.",
         "playbook.unavailableMeta": "Playbook недоступен",
         "playbook.untitled": "Изменение без названия",
@@ -914,7 +916,8 @@
     }
 
     function renderRecord(c) {
-      const href = safeUrl(c.source_url || c.topic_url || c.url);
+      const href = safeUrl(c.source_url || c.url);
+      const topic = /^\/topic\/[a-z0-9-]+$/.test(c.topic_url || '') ? c.topic_url : '';
       const sourceLabel = c.source ? sourceDisplayName(c.source) : (href !== '#' ? t('playbook.sourceFallback') : '');
       return `
         <article class="pb-record">
@@ -928,6 +931,7 @@
             ${c.apply ? `<div class="pb-apply"><span class="pb-label">${esc(t('playbook.apply'))}</span><p>${esc(c.apply)}</p></div>` : ''}
             ${c.result ? `<div class="pb-expected"><span class="pb-label">→ ${esc(t('playbook.expected'))}</span><p>${esc(c.result)}</p></div>` : ''}
             ${href !== '#' ? `<p class="pb-source"><span>${esc(t('playbook.source'))}</span><a href="${href}" target="_blank" rel="noopener" data-track="playbook-link">${esc(sourceLabel)} →</a></p>` : ''}
+            ${topic ? `<p class="pb-source"><span>${esc(t('playbook.topic'))}</span><a href="${topic}" data-track="playbook-topic">${esc(t('playbook.topicLink'))} →</a></p>` : ''}
           </div>
         </article>`;
     }

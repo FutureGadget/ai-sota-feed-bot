@@ -2,6 +2,7 @@
 slug: agent-tracing
 kind: solution
 title: "Tracing and trace analysis for agent runs"
+area: observability
 status: active
 obstacles: [agent-observability]
 related_storylines: []

@@ -2,6 +2,7 @@
 slug: speculative-decoding
 kind: solution
 title: "Speculative decoding: draft cheaply, verify in parallel"
+area: latency
 status: active
 obstacles: [agent-latency]
 related_storylines: []

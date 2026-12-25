@@ -236,15 +236,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -257,6 +248,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -479,10 +483,11 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Agent behavior drifts as the model, SDK, and runtime churn under it</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>drift<span class="sep">·</span>active<span class="sep">·</span>42 entries<span class="sep">·</span>61 sources<span class="sep">·</span>updated 2026-12-14</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Agent behavior drifts as the model, SDK, and runtime churn under it</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-drift">Model changes</a><span class="sep">·</span>active<span class="sep">·</span>42 entries<span class="sep">·</span>61 sources<span class="sep">·</span>updated 2026-12-14</p></section>
       <!-- range is included in the custom hero -->
       
       <div class="topic"><div class="topic-lead"><p>An agent is built on a substrate you don&#x27;t control and that moves faster than your app: the model gets upgraded or deprecated, the agent SDK and framework ship several releases a week, and the serving runtime changes behavior. Every bump can silently change what the agent does, between two deploys where your own code never changed.</p></div>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>3</span></h2><article class="topic-technique" id="pb-tool-interface-drift"><h3><a href="#pb-tool-interface-drift">Test your agent against drifting tool descriptions and schemas</a></h3><p class="technique-problem">Tool descriptions, argument schemas and tool lists change after deployment while the agent&#x27;s behavior was only tested on the old text.</p><p class="technique-apply"><span>Apply</span><span>Add a regression suite that perturbs tool descriptions, argument names and tool ordering, and fail the build if function-call accuracy drops.</span></p><p class="technique-result"><span>Expected</span><span>Interface changes get caught in CI instead of as silent tool-call failures in production.</span></p><p class="entry-meta">Editorial inference · low effort · <a href="http://arxiv.org/abs/2610.23342v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-10-20">Playbook, Oct 20, 2026</a></p></article><article class="topic-technique" id="pb-model-swap-history-transfer"><h3><a href="#pb-model-swap-history-transfer">Test behavior carryover before switching models mid-session</a></h3><p class="technique-problem">Swapping to a cheaper model mid-session passes along a history the new model may imitate, including the old model&#x27;s habits.</p><p class="technique-apply"><span>Apply</span><span>Before routing sessions between models for cost, replay a sample of real multi-session histories through the swap and compare behavior, not just task success, against a fresh start on the recipient.</span></p><p class="technique-result"><span>Expected</span><span>You catch inherited quirks before a cost-driven model switch ships to users.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="http://arxiv.org/abs/2610.19712v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-10-16">Playbook, Oct 16, 2026</a></p></article><article class="topic-technique" id="pb-track-behavioral-identity-not-agent-name"><h3><a href="#pb-track-behavioral-identity-not-agent-name">Track an agent&#x27;s behavioral identity, not its name, across eval and deployment</a></h3><p class="technique-problem">Prompt edits, tool-schema changes, model fallbacks, and routing tweaks can drift a deployed agent away from the version that passed evaluation, so the agent in production may no longer be the one that was tested — while still answering to the same name.</p><p class="technique-apply"><span>Apply</span><span>Bind certification to a specific tracked revision instead of a name: record the context sources, policies, and capabilities each production action actually used, so any run can be replayed to show what governed it, even without deterministic outputs.</span></p><p class="technique-result"><span>Expected</span><span>This closes the gap where a config change silently invalidates an eval result, because certification, authorization, and audit all point at the exact behavior that ran rather than just a label.</span></p><p class="entry-meta">Editorial inference · high effort · <a href="https://www.anuclei.com/blog/you-didnt-deploy-the-agent-you-evaluated" target="_blank" rel="noopener" data-track="topic-technique-source">anuclei.com →</a> · <a href="/playbook/2026-09-15">Playbook, Sep 15, 2026</a></p></article></section>
 <aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-benchmarks">Agent benchmarks: fixed tasks that exercise real tool use</a></li><li><a href="/topic/version-pinning">Version pinning, compatibility ranges, and staged upgrades</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-12-14-daily-behavior-baseline-big-five">Google Cloud&#x27;s drift check: score agents daily on fixed ambiguous prompts against a Big Five behavior baseline</a></span></li><li><time datetime="2026-12-09">Dec 9, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-12-09-gemini-argon-routes-to-carbon">Gemini 4 Argon API requests route to Carbon from 15 December, with longer and larger responses</a></span></li><li><time datetime="2026-12-09">Dec 9, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-12-09-agentcop-instruction-linter">agentcop lints agent instruction files for stale commands, ignored fields and conflicting rules</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-12-08-translated-safety-probes">Activation-probe monitors can move to a new model with a regression fit on a few hundred unlabelled chats</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/model-drift#2026-12-08-one-character-model-equality-test">A one-character-per-response test can audit whether an API serves the advertised model</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Every layer under the agent is a drift source.</strong> Frameworks ship regressions and fix them two releases later. Coding-agent CLIs change permission checks, auto-review policy, and model metadata in point releases. Serving runtimes move latency and sampling, and the backend alone explains a large share of benchmark variance. Even the provider is a version: about one in four hosted endpoints of an open-weight model score below its reference deployment.</p>
