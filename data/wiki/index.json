@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T08:24:21.678291+00:00",
+ "generated_at": "2026-12-25T18:05:20.393324+00:00",
  "areas": [
   {
    "area": "evaluation",
@@ -115,6 +115,22 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-25-cloudflare-tepd-disaggregation",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-25",
+   "title": "Cloudflare splits tokenization and vision encoding out of prefill, halving p95 TTFT in production"
+  },
+  {
+   "id": "2026-12-25-rsibench-harness-self-improvement",
+   "topic": "agent-benchmarks",
+   "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
+   "kind": "solution",
+   "date": "2026-12-25",
+   "title": "RSIBench: agents revising their own harness gain +8.33 pp on Opus 5 but +0.55 pp on GPT-5.5"
+  },
   {
    "id": "2026-12-24-masif-multi-agent-ifc",
    "topic": "prompt-injection",
@@ -258,22 +274,6 @@
    "kind": "obstacle",
    "date": "2026-12-21",
    "title": "GPT-Live-1.2 adds video and delegated work to a continuous voice frontend"
-  },
-  {
-   "id": "2026-12-21-noca-isolated-computer-use-research",
-   "topic": "agent-benchmarks",
-   "topic_title": "Agent benchmarks: fixed tasks that exercise real tool use",
-   "kind": "solution",
-   "date": "2026-12-21",
-   "title": "NVIDIA's NOCA makes computer-use security studies repeatable across isolated targets"
-  },
-  {
-   "id": "2026-12-20-negotiation-based-agent-data-exfiltration",
-   "topic": "prompt-injection",
-   "topic_title": "Untrusted input and tools can hijack an agent",
-   "kind": "obstacle",
-   "date": "2026-12-20",
-   "title": "Service agents can negotiate for data a task does not require"
   }
  ],
  "nodes": {
@@ -6542,7 +6542,7 @@
      "key": "engine-architecture",
      "title": "Disaggregated and specialized serving engines",
      "summary": "Engines split serving by phase and compute type, add hardware-specific kernels, and can pool GPU generations only after verifying numerical parity and throughput.",
-     "count": 21
+     "count": 22
     },
     {
      "key": "day-0-support",
@@ -6564,6 +6564,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-25-cloudflare-tepd-disaggregation",
+     "topic": "agent-latency",
+     "date": "2026-12-25",
+     "title": "Cloudflare splits tokenization and vision encoding out of prefill, halving p95 TTFT in production",
+     "theme": "engine-architecture",
+     "html": "<p>Cloudflare&#x27;s TEPD serving design runs tokenization on CPUs and vision encoding on four single-GPU replicas, separate from prefill and decode, behind a Rust load balancer. Cloudflare-measured, on 512 MP-DocVQA questions against its prefill-decode setup: 2.3x request throughput at 4 concurrent requests, 4.2x at 32, and p90 time to first token (TTFT) down from 3.16 s to 0.49 s.</p>\n<p>On Workers AI traffic after cutover, p95 TTFT fell 51.9% (10.31 s to 4.96 s), though traffic mix and fleet size differed between windows. KV cache-aware routing lifted the GPU cache hit rate from 58.2% to 87.3%.</p>\n<p>Not free: with million-token prompts, p50 TTFT rose from 1.01 s to 1.43 s with remote tokenization. Multimodal agents gain most; text-only serving gains little.</p>",
+     "evidence": [
+      {
+       "sid": "cc7e7e3933abac72",
+       "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-24-linear-indexer-dsa",
      "topic": "agent-latency",
@@ -8375,8 +8390,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 99,
-   "latest_entry_date": "2026-12-24",
+   "entry_count": 100,
+   "latest_entry_date": "2026-12-25",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8390,6 +8405,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "cc7e7e3933abac72",
+     "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
+    },
     {
      "sid": "1c0f4b0833e686e7",
      "title": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention"
@@ -8803,7 +8822,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-24"
+   "updated": "2026-12-25"
   },
   "agent-memory": {
    "slug": "agent-memory",
@@ -25418,7 +25437,7 @@
      "key": "harness-effects",
      "title": "The harness and execution contract move the score",
      "summary": "The same model gains in one harness and loses in another, and conclusions can flip under a new execution contract; compare harnesses on shared tasks and recheck results before porting them.",
-     "count": 12
+     "count": 13
     },
     {
      "key": "own-workload",
@@ -25446,6 +25465,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-25-rsibench-harness-self-improvement",
+     "topic": "agent-benchmarks",
+     "date": "2026-12-25",
+     "title": "RSIBench: agents revising their own harness gain +8.33 pp on Opus 5 but +0.55 pp on GPT-5.5",
+     "theme": "harness-effects",
+     "html": "<p>RSIBench lets an agent revise its open-source Pi harness over several rounds with weights fixed, keeping a revision only if it improves training tasks. The final harness is scored on held-out tasks; &quot;RSI lift&quot; is held-out score minus the initial harness&#x27;s. Seven models, 100 tasks across Terminal, Environment Learning, Software Engineering and Science.</p>\n<p>Paper-reported: Claude Opus 5 gains +8.33 pp; GPT-5.5 gains +0.55 pp, improving on Science training tasks while losing 8.33 pp on held-out tasks. Training-task gains can be overfitting, so judge any self-tuned harness on tasks it never saw.</p>",
+     "evidence": [
+      {
+       "sid": "ce5796a29b3b6b60",
+       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-21-noca-isolated-computer-use-research",
      "topic": "agent-benchmarks",
@@ -27339,8 +27373,8 @@
      "title": "The best agent resolves 69.6% of single tool requests but only 39.8% of three-turn dialogues"
     }
    ],
-   "entry_count": 101,
-   "latest_entry_date": "2026-12-21",
+   "entry_count": 102,
+   "latest_entry_date": "2026-12-25",
    "solutions": [],
    "obstacles": [
     {
@@ -27358,6 +27392,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "ce5796a29b3b6b60",
+     "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
+    },
     {
      "sid": "a8aa454524811729",
      "title": "Nvidia Open Computer Agent (NOCA)"
@@ -27767,7 +27805,7 @@
      "title": "DPBench: Structural Determinants of Multi-Agent LLM Coordination"
     }
    ],
-   "updated": "2026-12-21"
+   "updated": "2026-12-25"
   },
   "agent-orchestration": {
    "slug": "agent-orchestration",

@@ -15,9 +15,9 @@ Schema: `config/wiki_schema.md`.
   - theme `coding-benchmarks` — Coding-agent benchmarks beyond "the tests pass" (21)
   - theme `domain-benchmarks` — Narrow benchmarks for domains, platforms, and failure modes (21)
   - theme `eval-in-production` — Evals as a production workflow: mined from traces, gated in CI (30)
-- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (101 entries, updated 2026-12-21)
+- [agent-benchmarks](solutions/agent-benchmarks.md) — Agent benchmarks: fixed tasks that exercise real tool use (102 entries, updated 2026-12-25)
   - theme `trusting-the-score` — What a score measures: graders, leaks, and noise (19)
-  - theme `harness-effects` — The harness and execution contract move the score (12)
+  - theme `harness-effects` — The harness and execution contract move the score (13)
   - theme `own-workload` — Benchmarking on your own tools and real work (16)
   - theme `domain-suites` — Domain-specific suites mined from real work (23)
   - theme `adversarial-and-security` — Adversarial tools, poisoned inputs, and security (16)
@@ -104,11 +104,11 @@ Schema: `config/wiki_schema.md`.
   - theme `caching-and-filtering` — Caching and pre-filtering cut fixed overhead (5)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (99 entries, updated 2026-12-24)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (100 entries, updated 2026-12-25)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (27)
-  - theme `engine-architecture` — Disaggregated and specialized serving engines (21)
+  - theme `engine-architecture` — Disaggregated and specialized serving engines (22)
   - theme `day-0-support` — Day-0 serving for new models and hardware (16)
   - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (12)
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (11)
