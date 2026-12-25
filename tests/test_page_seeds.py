@@ -2,7 +2,7 @@
 
 ``pipeline/page_seeds.py`` writes the default view of each page into the page,
 and the page's script draws it again on load. These tests run each script on
-the same committed data (``tests/page_script.mjs``) and compare the two, so a
+the same committed data (``tests/fixtures/page_script.mjs``) and compare the two, so a
 change to one of them alone fails here.
 """
 
@@ -57,7 +57,7 @@ def draw(file: str, data: dict, now=None) -> dict[str, str]:
     """What the page's script leaves in each element."""
     payload = json.dumps({"data": data, "now": now and int(now.timestamp() * 1000)})
     done = subprocess.run(
-        ["node", "tests/page_script.mjs", file],
+        ["node", "tests/fixtures/page_script.mjs", file],
         input=payload, capture_output=True, text=True, encoding="utf-8", cwd=render.ROOT, env={**os.environ, "TZ": "UTC"},
     )
     if done.returncode:

@@ -1,6 +1,6 @@
 // Runs a page's own script without a browser and prints what it draws.
 //
-//   node tests/page_script.mjs <page.html | model-comparison.mjs> < {"data": ..., "now": ms}
+//   node tests/fixtures/page_script.mjs <page.html | model-comparison.mjs> < {"data": ..., "now": ms}
 //
 // Prints {element id: HTML}. tests/test_page_seeds.py compares it with the
 // HTML pipeline/page_seeds.py writes into the page.
