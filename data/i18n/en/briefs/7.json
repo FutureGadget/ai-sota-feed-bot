@@ -309,6 +309,11 @@
   "brief_source": "1b549cc36cee65fb",
   "written_at": "2026-12-11T07:09:45.544760+00:00"
  },
+ "76e5f3d68080ab50": {
+  "brief": "Researchers audited 20 decision models, LLMs trained to return each option's probability directly, for seven biases that generative LLM judges show, comparing 19 open-weight models with the backbones they were trained from. The models were tested by checking how an option's probability shifts when one detail changes, such as answer position or an authority statement, and by having models judge blind pairs of answers from their own backbone and an unrelated model. Overall, the decision models favor the first open-ended answer, follow authority statements, and prefer their backbone's answers, and on financial questions an authority backing the wrong option lowers accuracy from 79% to 53%. Training reduces every cue's effect, though open-ended answer order and authority keep the largest share, and models from the same backbone vary widely. Engineers should audit each model individually, especially for answer order and authority, before its probabilities drive decisions; the tests, requests, and judgments are released as DECIBEL.",
+  "brief_source": "d12d532175667e46",
+  "written_at": "2026-12-25T06:12:49.998472+00:00"
+ },
  "7708b63371013a2d": {
   "brief": "The paper defines the value of a memory unit for LLM agents by how much it contributes to downstream task utility for a given query, rather than by relevance or novelty. It introduces VAM, a trajectory-grounded estimator that yields a low-overhead Top-K memory selection method that needs no additional learned selectors or rollouts. A companion Valuation Reliability Assessment (VRA) method quantifies how much trajectory evidence is sufficient for reliable valuation. Reported experiments on HotpotQA, ALFWorld, and ToolBench show a favorable performance-cost trade-off, and values estimated only from training-task trajectories transfer to structurally matched unseen ALFWorld tasks. The authors also report that VAM's downstream utility improves as execution history accumulates.",
   "brief_source": "0d526ca1d50b2aee",
@@ -353,6 +358,11 @@
   "brief": "The langgraph 1.3.0 release, which follows 1.2.25, optimizes the StreamMessagesHandler output, subgraph, and v2 streaming paths, and makes stream_mode=messages scan only new input messages. A fix forwards cancel messages through the v3 run stream, and a sync stream waiter no longer takes a max_concurrency worker. Input messages without IDs now receive IDs derived from the run ID. Python 3.10 support is dropped from langgraph, prebuilt, the CLI, and the SDK, so engineers on 3.10 will need to upgrade their interpreter. Dependency bumps include syrupy to 7.0.3, tornado to 6.6.1, and soupsieve to 4.0.",
   "brief_source": "ea91d0b056b695ae",
   "written_at": "2026-12-08T23:10:40.117308+00:00"
+ },
+ "7896a221f3e85652": {
+  "brief": "Large language models can produce different predictions and parameter updates when moved between existing GPU and NPU software stacks, and reproducing and fixing these differences across versions is time-consuming. NumericBridge addresses this with an agent that, from one natural-language request, adapts both environments, runs experiments, identifies the cause, implements and verifies a fix, and drafts an upstream pull request. It also provides a shared community where contributors add cases, tests, and fixes that later agent investigations can reuse. By December 2026, the community had documented 1,109 cases, 677 issues, and 279 validated repairs. Contributors had submitted 45 pull and merge requests to 21 upstream projects, three of which had been merged.",
+  "brief_source": "cb0b11cb879f6335",
+  "written_at": "2026-12-25T07:08:20.777566+00:00"
  },
  "789c2feb83d61cc6": {
   "brief": "The paper presents PIC-VAE, which pairs a variational autoencoder with a state-space structural causal model whose physical priors constrain dependencies among latent states while learned nonlinear mechanisms model unknown interactions. A structure-aware gated propagation mechanism lets the model reconstruct from context alone, which supports anomaly scoring and recovery of missing measurements. On real heavy-lift drone telemetry, PIC-VAE reports lower nominal prediction error than a fine-tuned Moirai transformer baseline, and ablations indicate that gated state propagation helps maintain detection under persistent corruption. On the DAMADICS industrial actuator benchmark, the authors adapt the causal graph and retrain the model to detect annotated real-world faults. The model also supports counterfactual what-if queries intended for human-in-the-loop diagnosis.",
